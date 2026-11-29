@@ -325,7 +325,7 @@ function live(msg){var l=$("live"); if(l) l.textContent=msg;}
 function setLang(fr,persist){FR=!!fr;document.documentElement.classList.toggle("fr",FR);document.documentElement.lang=FR?"fr-CA":"en-CA";
  document.title=FR?"Personnes en situation de handicap dans la fonction publique f\u00e9d\u00e9rale":"People with Disabilities in the Federal Public Service / Personnes en situation de handicap dans la fonction publique f\u00e9d\u00e9rale";
  var be=$("enBtn"),bf=$("frBtn"); if(be)be.setAttribute("aria-pressed",FR?"false":"true"); if(bf)bf.setAttribute("aria-pressed",FR?"true":"false");
- if(persist){try{localStorage.setItem("pwdlang",FR?"fr":"en");localStorage.setItem("gcEquityLang",FR?"fr":"en");}catch(e){}}
+ if(persist){try{localStorage.setItem("pwdlang",FR?"fr":"en");localStorage.setItem("gcEquityLang",FR?"fr":"en");var url=new URL(location.href);url.searchParams.set("lang",FR?"fr":"en");history.replaceState(null,"",url.href);}catch(e){}}
  doSearch();}
 function pref(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function keep(k,v){try{localStorage.setItem(k,v);}catch(e){}}
