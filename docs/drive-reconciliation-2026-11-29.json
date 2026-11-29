@@ -1,0 +1,35 @@
+{
+  "asOf": "2026-11-29",
+  "method": "Connected Drive readable CSV text compared with GitHub readable CSV text; exact text equality is not a byte checksum. GitHub blob IDs bind the observations to versions. No independent publisher-byte certification.",
+  "records": [
+    {
+      "name": "TBS_EE_representation_with_WFA_2017-2025.csv",
+      "path": "data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv",
+      "blob": "66892ada023b8e0aecf85338bd4586053689d1ad",
+      "comparison": "normalized decoded text matches"
+    },
+    {
+      "name": "TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv",
+      "path": "data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv",
+      "blob": "c0c327f414158927879884f2610814815c526d8c",
+      "comparison": "normalized decoded text matches"
+    },
+    {
+      "name": "TBS_Indigenous_subgroups_by_department_2025.csv",
+      "path": "docs/drive-originals/TBS_Indigenous_subgroups_by_department_2025-original.csv",
+      "blob": "ab5e00616c677856dcf2a16fc5e23f63625d542d",
+      "comparison": "exact readable text matches; analytical CSV omits terminal source note"
+    },
+    {
+      "name": "TBS_disability_subgroups_by_department_2024.csv",
+      "path": "docs/drive-originals/TBS_disability_subgroups_by_department_2024-original.csv",
+      "blob": "33b00baeca1c92737a1d1830afe490c84734c934",
+      "comparison": "exact readable text matches; analytical CSV omits terminal source note and blanks one nonnumeric anomaly annotation, not a verified count"
+    }
+  ],
+  "limitations": [
+    "The departmental representation JSON is a separately sourced derivative, not an original Drive CSV.",
+    "NRC ten report snapshots remain unverified due to publisher HTTP 403 in prior attempts.",
+    "Drive FOLDV 1,366,069,856 bytes differs from manifest source 1,380,025,990 bytes; do not call exact byte match."
+  ]
+}
