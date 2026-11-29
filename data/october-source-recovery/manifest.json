@@ -6,7 +6,11 @@
       "bytes": 919,
       "en": "CSIS employment equity occupational groups, 2017–2018",
       "fr": "Groupes professionnels d’équité en matière d’emploi du SCRS, 2017–2018",
-      "stored": false
+      "stored": true,
+      "path": "data/october-source-recovery/representation-designated-groups_occupational-groups.csv",
+      "sha256": "d42e83cdcb74598e879f2d132cae8b9911fcaa93bc2714e57e67dcbbdcfdd349",
+      "publisherBytes": 919,
+      "driveSizeMatch": true
     },
     {
       "file": "snps-2025-data-release-supporting-documentation_en.docx",
@@ -14,7 +18,11 @@
       "bytes": 40176,
       "en": "2025 Staffing and Non-Partisanship Survey: supporting documentation (English)",
       "fr": "Sondage sur la dotation et l’impartialité politique de 2025 : document d’appui (anglais)",
-      "stored": false
+      "stored": true,
+      "path": "data/october-source-recovery/snps-2025-data-release-supporting-documentation_en.docx",
+      "sha256": "e9e89faf2c4cd6db1e24deef22051806360aef05d76a80be4ef0d70fd37bb84c",
+      "publisherBytes": 40176,
+      "driveSizeMatch": true
     },
     {
       "file": "snps-2025-data-release-supporting-documentation_fr.docx",
@@ -22,7 +30,11 @@
       "bytes": null,
       "en": "2025 Staffing and Non-Partisanship Survey: supporting documentation (French)",
       "fr": "Sondage sur la dotation et l’impartialité politique de 2025 : document d’appui (français)",
-      "stored": false
+      "stored": true,
+      "path": "data/october-source-recovery/snps-2025-data-release-supporting-documentation_fr.docx",
+      "sha256": "d2afaf471ddb5205cad7676fd16a60d55a94dbc7ab5e4abc58a12535a7340cb3",
+      "publisherBytes": 41904,
+      "driveSizeMatch": null
     },
     {
       "file": "psc-staffing-dashboard-supporting-documentation-english-2024-2025.docx",
@@ -30,7 +42,11 @@
       "bytes": 53463,
       "en": "PSC Staffing Dashboard 2024–2025: supporting documentation (English)",
       "fr": "Tableau de bord de la dotation de la CFP 2024–2025 : document d’appui (anglais)",
-      "stored": false
+      "stored": true,
+      "path": "data/october-source-recovery/psc-staffing-dashboard-supporting-documentation-english-2024-2025.docx",
+      "sha256": "56d8fdcb947dd7fa97ecc8a0d7ec08e83ca159197484e70f180f7c9a13992ac8",
+      "publisherBytes": 53463,
+      "driveSizeMatch": true
     },
     {
       "file": "psc-staffing-dashboard-supporting-documentation-french-2024-2025.docx",
@@ -38,8 +54,12 @@
       "bytes": null,
       "en": "PSC Staffing Dashboard 2024–2025: supporting documentation (French)",
       "fr": "Tableau de bord de la dotation de la CFP 2024–2025 : document d’appui (français)",
-      "stored": false
+      "stored": true,
+      "path": "data/october-source-recovery/psc-staffing-dashboard-supporting-documentation-french-2024-2025.docx",
+      "sha256": "3d8f92ec6b61958f90f40cc72abc6fa897e10c2dfdb7b69f46ad5b07671a8458",
+      "publisherBytes": 58400,
+      "driveSizeMatch": null
     }
   ],
-  "method": "Publisher retrieval not yet completed."
+  "method": "Downloaded publisher files; SHA-256 of actual bytes; Drive size match is not byte identity."
 }
