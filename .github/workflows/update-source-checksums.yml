@@ -18,6 +18,7 @@ on:
       - 'scripts/build-data-coverage.py'
       - '**/index.html'
       - 'sources.html'
+      - 'data-catalogue.html'
       - '.github/workflows/update-source-checksums.yml'
   workflow_dispatch:
 
