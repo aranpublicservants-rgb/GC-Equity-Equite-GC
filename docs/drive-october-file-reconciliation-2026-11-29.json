@@ -3,9 +3,8 @@
   "baseCommit": "35ba9478595f6eabafd9dad6efdbfb24bfb397b1",
   "method": "Complete 73-file October public-data staging folder metadata comparison to main tree, source archive and 2024 partition manifests. Name/size candidates are not byte identity; separately recorded original text equality is not a raw-byte hash. Drive IDs omitted. The source inventory is a historical tracking artifact, not a dataset.",
   "counts": {
-    "publisher-file-identified": 3,
-    "name-and-size-candidate": 66,
-    "readable-original-text-match": 3,
+    "exact-drive-byte-match": 8,
+    "name-and-size-candidate": 64,
     "inventory-not-a-dataset": 1
   },
   "rows": [
@@ -17,7 +16,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": "https://open.canada.ca/data/dataset/e7db3b72-e459-44a6-a749-5d64b57dc3d9/resource/1fd24a95-8f39-410f-a669-46d11e48583b/download/representation-designated-groups_occupational-groups.csv",
-      "status": "publisher-file-identified"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "name": "representation-designated-groups_occupational-groups.csv",
+        "bytes": 919,
+        "sha256": "d42e83cdcb74598e879f2d132cae8b9911fcaa93bc2714e57e67dcbbdcfdd349",
+        "gitBlob": "1a177f05cfd3049ea7234caeef63f29106da7470",
+        "path": "data/october-source-recovery/representation-designated-groups_occupational-groups.csv",
+        "match": true
+      }
     },
     {
       "name": "ar4e.csv",
@@ -707,7 +714,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": "https://open.canada.ca/data/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22/resource/fc3e0cda-1d7c-4502-8b39-a4be26dc9341/download/snps-2025-data-release-supporting-documentation_en.docx",
-      "status": "publisher-file-identified"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "name": "snps-2025-data-release-supporting-documentation_en.docx",
+        "bytes": 40176,
+        "sha256": "e9e89faf2c4cd6db1e24deef22051806360aef05d76a80be4ef0d70fd37bb84c",
+        "gitBlob": "cce14afbcb49b5b24d1af6008e0647cace96ce85",
+        "path": "data/october-source-recovery/snps-2025-data-release-supporting-documentation_en.docx",
+        "match": true
+      }
     },
     {
       "name": "psc-staffing-dashboard-supporting-documentation-english-2024-2025.docx",
@@ -717,7 +732,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": "https://open.canada.ca/data/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c/resource/65f12418-f207-4e0c-9d7c-87c407d20e21/download/psc-staffing-dashboard-supporting-documentation-english-2024-2025.docx",
-      "status": "publisher-file-identified"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "name": "psc-staffing-dashboard-supporting-documentation-english-2024-2025.docx",
+        "bytes": 53463,
+        "sha256": "56d8fdcb947dd7fa97ecc8a0d7ec08e83ca159197484e70f180f7c9a13992ac8",
+        "gitBlob": "66c687ff2c0a091009f933e73e4f1534d4951dc0",
+        "path": "data/october-source-recovery/psc-staffing-dashboard-supporting-documentation-english-2024-2025.docx",
+        "match": true
+      }
     },
     {
       "name": "adv_type.csv",
@@ -1054,7 +1077,15 @@
         "blob": "33b00baeca1c92737a1d1830afe490c84734c934"
       },
       "officialSource": null,
-      "status": "readable-original-text-match"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "name": "TBS_disability_subgroups_by_department_2024.csv",
+        "bytes": 10473,
+        "sha256": "40e3472660cb8eda6dfd7d2a5dafaa91b856e1fbf528ba45e85b49c50655f650",
+        "gitBlob": "33b00baeca1c92737a1d1830afe490c84734c934",
+        "path": "docs/drive-originals/TBS_disability_subgroups_by_department_2024-original.csv",
+        "match": true
+      }
     },
     {
       "name": "TBS_Indigenous_subgroups_by_department_2025.csv",
@@ -1067,7 +1098,15 @@
         "blob": "ab5e00616c677856dcf2a16fc5e23f63625d542d"
       },
       "officialSource": null,
-      "status": "readable-original-text-match"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "name": "TBS_Indigenous_subgroups_by_department_2025.csv",
+        "bytes": 8633,
+        "sha256": "70450fd960bc682c3835506132d17ce12763504cdf6af170c4459d1f8aeb173a",
+        "gitBlob": "ab5e00616c677856dcf2a16fc5e23f63625d542d",
+        "path": "docs/drive-originals/TBS_Indigenous_subgroups_by_department_2025-original.csv",
+        "match": true
+      }
     },
     {
       "name": "00_source_inventory_and_download_status.csv",
@@ -1092,7 +1131,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "name": "TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv",
+        "bytes": 3611,
+        "sha256": "028b77def2303638caff519de7a479b78a2b411d4b3246a70fc04cb387ebde54",
+        "gitBlob": "c0c327f414158927879884f2610814815c526d8c",
+        "path": "data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv",
+        "match": true
+      }
     },
     {
       "name": "TBS_EE_representation_with_WFA_2017-2025.csv",
@@ -1107,7 +1154,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "name": "TBS_EE_representation_with_WFA_2017-2025.csv",
+        "bytes": 2644,
+        "sha256": "a87c28a74aa8404c99607ab0e2805cc0e1e9f557f53f72daa113ddf523632205",
+        "gitBlob": "66892ada023b8e0aecf85338bd4586053689d1ad",
+        "path": "data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv",
+        "match": true
+      }
     },
     {
       "name": "DI_imputation_estimates_NOT_TBS_PUBLISHED.csv",
@@ -1165,7 +1220,17 @@
         "blob": "e360f4fc55f1c2e2c56a44e510e5bde386e96e6d"
       },
       "officialSource": null,
-      "status": "readable-original-text-match"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "name": "DI_di_disproportionality_index_2017-2025.csv",
+        "bytes": 6133,
+        "sha256": "f981eae0c47b0682b96815fd4561b769b89e1baeca0eef66370523f3e2737dd4",
+        "gitBlob": "e360f4fc55f1c2e2c56a44e510e5bde386e96e6d",
+        "path": "docs/drive-originals/DI_di_disproportionality_index_2017-2025-original.csv",
+        "match": true
+      }
     }
-  ]
+  ],
+  "byteVerificationMethod": "Original bytes materialized from the designated Google Drive public-data folder and hashed locally (SHA-256 and Git blob SHA-1). The repository object SHA and byte count were compared at the recorded commit. Three publisher downloads also match the Drive SHA-256 exactly.",
+  "byteVerificationCommit": "7faaedc37ca60d9626090e0a58f4f855dca12290"
 }
