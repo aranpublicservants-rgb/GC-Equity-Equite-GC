@@ -1,5 +1,11 @@
 [
   {
+    "path": "accessibility-inclusion/disability-data.html",
+    "en": "People with Disabilities in the Federal Public Service",
+    "fr": null,
+    "group": "other"
+  },
+  {
     "path": "accessibility-inclusion/",
     "en": "Accessibility and inclusion",
     "fr": "Accessibilité et inclusion",
