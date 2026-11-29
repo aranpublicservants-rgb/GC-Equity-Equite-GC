@@ -184,12 +184,30 @@ def _take_file(url, entry_id, work, label=None, fmt=None):
     if tmp.exists():
         tmp.unlink()
     big = MAX_SIZE is None or MAX_SIZE > SMALL_MAX
-    curl(url, tmp, max_time=3000 if big else 900, max_size=MAX_SIZE or None)
+    retrieved_url = url
+    try:
+        curl(url, tmp, max_time=3000 if big else 900, max_size=MAX_SIZE or None)
+    except RuntimeError:
+        # The NRC publishes the same bilingual reports under its English and
+        # French official domain names. Try that publisher's alternate address.
+        if (fmt or '').upper() != 'HTML' or urllib.parse.urlsplit(url).hostname != 'nrc.canada.ca':
+            raise
+        retrieved_url = url.replace('https://nrc.canada.ca/', 'https://cnrc.canada.ca/', 1)
+        curl(retrieved_url, tmp, max_time=180, max_size=MAX_SIZE or 10000000)
+    if (fmt or '').upper() == 'HTML' and urllib.parse.urlsplit(url).hostname == 'nrc.canada.ca':
+        import html as html_module
+        import unicodedata
+        raw = tmp.read_text(encoding='utf-8', errors='replace')
+        title = re.search(r'<title[^>]*>(.*?)</title>', raw, re.I | re.S)
+        folded = unicodedata.normalize('NFKD', html_module.unescape(title.group(1) if title else '')).encode('ascii','ignore').decode().lower()
+        years = re.findall(r'20\d\d', url.rsplit('/',1)[-1])
+        if not ('employment equity' in folded or 'equite en matiere d' in folded) or not all(y in folded for y in years) or '<table' not in raw.lower():
+            raise RuntimeError('NRC response was not the expected annual report')
     digest, size = sha_and_size(tmp)
     name = safe_name(url)
     is_csv = (fmt or '').upper() == 'CSV' or name.lower().endswith('.csv')
     rec = {'url': url, 'title': label, 'bytes': size, 'sha256': digest,
-           'retrieved': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+           'retrieved': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'retrievedUrl': retrieved_url}
     if is_csv:
         rec['rows'] = csv_rows(tmp)
     if is_csv and size > SMALL_MAX:
