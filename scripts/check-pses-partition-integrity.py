@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the actual hosted 2024 PSES gzip files, not just manifest totals."""
+"""Check actual hosted PSES gzip files, not just manifest totals."""
 import csv
 import gzip
 import hashlib
@@ -10,9 +10,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(sys.argv[1])
 branch = sys.argv[2]
+collection = sys.argv[3] if len(sys.argv) > 3 else "pses-2024"
 main = json.loads((ROOT / "data/pses-large-manifest.json").read_text())
-expected = next(d for d in main["datasets"] if d["folder"] == "pses-2024")["sources"]
-actual = json.loads((DATA / "pses/pses-2024/manifest.json").read_text())["sources"]
+expected = next(d for d in main["datasets"] if d["folder"] == collection)["sources"]
+actual = json.loads((DATA / "pses" / collection / "manifest.json").read_text())["sources"]
 assert expected == actual, "The main and data-branch manifests differ"
 csv.field_size_limit(10_000_000)
 results = []
@@ -49,6 +50,6 @@ for source in expected:
               "sourceSha256":source["sha256"]}
     results.append(result)
     print("PASS", json.dumps(result), flush=True)
-out = {"dataBranchCommit":branch,"method":"Actual gzip size and SHA-256; CSV record counts and identical headers in every partition; compared with both manifests. This verifies stored partitions, not byte identity of a separate Google Drive copy or original source row order.","sources":results}
+out = {"collection":collection,"dataBranchCommit":branch,"method":"Actual gzip size and SHA-256; CSV record counts and identical headers in every partition; compared with both manifests. This verifies stored partitions, not byte identity of a separate Google Drive copy or original source row order.","sources":results}
 (ROOT / "pses-partition-integrity-report.json").write_text(json.dumps(out,indent=2)+"\n")
 print("PASS:", len(results), "sources,", sum(r["files"] for r in results), "files,", sum(r["rows"] for r in results), "published table rows (not people)", flush=True)

@@ -1,4 +1,4 @@
-name: Verify large 2024 survey partitions
+name: Verify large survey partitions
 on:
   push:
     branches: [main]
@@ -10,21 +10,25 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        collection: [pses-2018, pses-2019, pses-2020, pses-2022-2023, pses-2024]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
           ref: pses-data
           path: partition-source
-          sparse-checkout: pses/pses-2024
+          sparse-checkout: pses/${{ matrix.collection }}
           fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Verify every partition and its CSV records
-        run: python scripts/check-pses-partition-integrity.py partition-source "$(git -C partition-source rev-parse HEAD)"
+        run: python scripts/check-pses-partition-integrity.py partition-source "$(git -C partition-source rev-parse HEAD)" "${{ matrix.collection }}"
       - uses: actions/upload-artifact@v4
         with:
-          name: pses-2024-partition-integrity
+          name: ${{ matrix.collection }}-partition-integrity
           path: pses-partition-integrity-report.json
           retention-days: 7

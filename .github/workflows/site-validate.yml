@@ -5,13 +5,21 @@ on:
     paths: ['**.html', '**.js', '**.mjs', '**.css', 'assets/**', 'data/**', 'scripts/**', 'tests/**', '_config.yml', '.github/workflows/site-validate.yml']
   pull_request:
     paths: ['**.html', '**.js', '**.mjs', '**.css', 'assets/**', 'data/**', 'scripts/**', 'tests/**', '_config.yml', '.github/workflows/site-validate.yml']
+  workflow_run:
+    workflows: ['Refresh hosted source checksums']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   validate:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

@@ -1,0 +1,52 @@
+{
+  "asOf": "2026-11-29",
+  "dataBranchCommit": "4fb600a96c8985976cb3630b7fc86be3ed9ece2e",
+  "method": "Tree inventory for all five historical survey collections: compare every listed partition path and compressed file size to the GitHub branch tree, and sum manifest rows. 2024 separately passed actual SHA-256, CSV header and row audit on run 46242169237. Earlier collections pending actual checksum audit.",
+  "collections": [
+    {
+      "folder": "pses-2018",
+      "sources": 4,
+      "parts": 260,
+      "rows": 5788069,
+      "missingPaths": 0,
+      "sizeMismatches": 0,
+      "manifestRowMismatches": 0
+    },
+    {
+      "folder": "pses-2019",
+      "sources": 5,
+      "parts": 334,
+      "rows": 10634782,
+      "missingPaths": 0,
+      "sizeMismatches": 0,
+      "manifestRowMismatches": 0
+    },
+    {
+      "folder": "pses-2020",
+      "sources": 7,
+      "parts": 474,
+      "rows": 12108734,
+      "missingPaths": 0,
+      "sizeMismatches": 0,
+      "manifestRowMismatches": 0
+    },
+    {
+      "folder": "pses-2022-2023",
+      "sources": 10,
+      "parts": 621,
+      "rows": 24325328,
+      "missingPaths": 0,
+      "sizeMismatches": 0,
+      "manifestRowMismatches": 0
+    },
+    {
+      "folder": "pses-2024",
+      "sources": 11,
+      "parts": 716,
+      "rows": 31044776,
+      "missingPaths": 0,
+      "sizeMismatches": 0,
+      "manifestRowMismatches": 0
+    }
+  ]
+}
