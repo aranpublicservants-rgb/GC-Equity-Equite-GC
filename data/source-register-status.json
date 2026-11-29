@@ -6,8 +6,8 @@
  "counts": {
   "verified": 389,
   "hosted": 392,
-  "downloadable": 377,
-  "searchable": 178,
+  "downloadable": 392,
+  "searchable": 193,
   "departmental": 176,
   "analysis": 117,
   "excluded": 155,
@@ -65,8 +65,8 @@
    "hosted": [
     "data/public-source-archive-2026-11-24/pses2011-overall.csv"
    ],
-   "downloadable": false,
-   "searchable": false,
+   "downloadable": true,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -84,8 +84,8 @@
    "hosted": [
     "data/public-source-archive-2026-11-24/pses2011-dept.xls"
    ],
-   "downloadable": false,
-   "searchable": false,
+   "downloadable": true,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -103,8 +103,8 @@
    "hosted": [
     "data/public-source-archive-2026-11-24/pses2011-supporting-documentation.xls"
    ],
-   "downloadable": false,
-   "searchable": false,
+   "downloadable": true,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -475,8 +475,8 @@
    "hosted": [
     "data/public-source-archive-2026-11-24/pseas2017-supporting-documentation.xls"
    ],
-   "downloadable": false,
-   "searchable": false,
+   "downloadable": true,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -7327,8 +7327,8 @@
    "hosted": [
     "data/public-source-archive-2026-11-24/drr-actual-fte-2017-18-en.csv"
    ],
-   "downloadable": false,
-   "searchable": false,
+   "downloadable": true,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -7346,8 +7346,8 @@
    "hosted": [
     "data/public-source-archive-2026-11-24/drr-actual-fte-2017-18-fr.csv"
    ],
-   "downloadable": false,
-   "searchable": false,
+   "downloadable": true,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -7365,8 +7365,8 @@
    "hosted": [
     "data/public-source-archive-2026-11-24/federal-programs-actual-planned-employees.csv"
    ],
-   "downloadable": false,
-   "searchable": false,
+   "downloadable": true,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -7384,8 +7384,8 @@
    "hosted": [
     "data/public-source-archive-2026-11-24/rbpo-rppo-2020-21-to-2025-26-en.csv"
    ],
-   "downloadable": false,
-   "searchable": false,
+   "downloadable": true,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -7479,8 +7479,8 @@
    "hosted": [
     "data/public-source-archive-2026-11-24/rbpo-rppo-2018-to-2021-en.csv"
    ],
-   "downloadable": false,
-   "searchable": false,
+   "downloadable": true,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -7555,8 +7555,8 @@
    "hosted": [
     "data/public-source-archive-2026-11-24/gc-infobase-dprr-data-dictionary.xlsx"
    ],
-   "downloadable": false,
-   "searchable": false,
+   "downloadable": true,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -7971,8 +7971,8 @@
    "hosted": [
     "data/public-source-archive-2026-11-24/csis-occupational-representation-2015-2016.csv"
    ],
-   "downloadable": false,
-   "searchable": false,
+   "downloadable": true,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -8217,8 +8217,8 @@
    "hosted": [
     "data/public-source-archive-2026-11-24/csps-ee-representation-2017-2018.xlsx"
    ],
-   "downloadable": false,
-   "searchable": false,
+   "downloadable": true,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -8568,8 +8568,8 @@
    "hosted": [
     "data/public-source-archive-2026-11-24/cse-annual-pay-rate-in-dollars.csv"
    ],
-   "downloadable": false,
-   "searchable": false,
+   "downloadable": true,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -10152,8 +10152,8 @@
    "hosted": [
     "data/public-source-archive-2026-11-24/fett-publicdata.xlsx"
    ],
-   "downloadable": false,
-   "searchable": false,
+   "downloadable": true,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -10171,8 +10171,8 @@
    "hosted": [
     "data/public-source-archive-2026-11-24/pbo-personnel-expenditure-db.xlsx"
    ],
-   "downloadable": false,
-   "searchable": false,
+   "downloadable": true,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
