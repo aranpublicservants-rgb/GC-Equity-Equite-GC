@@ -10,7 +10,10 @@
       "path": "data/october-source-recovery/representation-designated-groups_occupational-groups.csv",
       "sha256": "d42e83cdcb74598e879f2d132cae8b9911fcaa93bc2714e57e67dcbbdcfdd349",
       "publisherBytes": 919,
-      "driveSizeMatch": true
+      "driveSizeMatch": true,
+      "encoding": "windows-1252",
+      "headerRows": 3,
+      "rows": 13
     },
     {
       "file": "snps-2025-data-release-supporting-documentation_en.docx",

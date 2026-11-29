@@ -15,6 +15,12 @@ for item in cfg['sources']:
         elif b'Professional Category' not in raw or b'2017-2018' not in raw:
             raise ValueError('Unexpected occupational group CSV')
         result.update(stored=True,path='data/october-source-recovery/'+item['file'],sha256=hashlib.sha256(raw).hexdigest(),publisherBytes=len(raw),driveSizeMatch=None if item['bytes'] is None else len(raw)==item['bytes'])
+        if item['file']=='representation-designated-groups_occupational-groups.csv':
+            import csv
+            parsed=list(csv.reader(io.StringIO(raw.decode('cp1252'), newline='')))
+            if len(parsed)!=16 or not parsed[2][0].startswith('Professional Category'):
+                raise ValueError('Unexpected occupational group CSV record layout')
+            result.update(encoding='windows-1252',headerRows=3,rows=13)
         (dest/item['file']).write_bytes(raw)
     except Exception as e:
         result['error']=str(e)[:300]

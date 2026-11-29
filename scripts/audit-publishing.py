@@ -100,6 +100,16 @@ if archive_manifest.exists():
         if item.get('encoding') in ('windows-1252', 'utf-8'):
             archive_encodings[item['path']] = item
 
+# Recovered October originals have an explicit publisher encoding and preamble.
+recovered = ROOT/'data/october-source-recovery/manifest.json'
+if recovered.exists():
+    for item in json.loads(recovered.read_text(encoding='utf-8'))['sources']:
+        if item.get('stored') and item.get('encoding') and item.get('path','').endswith('.csv'):
+            p = ROOT/item['path']
+            if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != item['sha256']:
+                errors.append('Recovered publisher checksum mismatch: '+item['path'])
+            else:
+                archive_encodings[item['path']] = dict(item, bytes=item['publisherBytes'])
 csv_columns={}
 import hashlib as _hl
 header_review={r['path']:r for r in json.loads((ROOT/'data/csv-header-review-2026-11-26.json').read_text(encoding='utf-8'))['files']}
