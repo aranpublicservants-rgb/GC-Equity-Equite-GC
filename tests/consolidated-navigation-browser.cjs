@@ -151,6 +151,6 @@ async function cellText(box,rowLocator,label){
  await page.waitForFunction(()=>document.querySelector('#org-picker').options.length>1);
  assert.equal(await page.locator('#org-topic-picker').inputValue(),'branches');
  await Promise.all([page.waitForURL(u=>u.pathname==='/isc/'&&u.hash==='#unites'),page.locator('#org-picker').selectOption('Indigenous Services Canada')]);
- await page.goto(base+'youth-and-students/',{waitUntil:'domcontentloaded'});assert.ok(await page.locator('a[href="../fswep-browser.html"]').count());
+ await page.goto(base+'youth-and-students/?lang=fr',{waitUntil:'domcontentloaded'});const studentLink=page.locator('main a[href*="fswep-browser.html"]');assert.equal(await studentLink.count(),1);assert.equal(new URL(await studentLink.getAttribute('href'),page.url()).searchParams.get('lang'),'fr','student browser retains French');await page.locator('#lang').click();assert.equal(new URL(await studentLink.getAttribute('href'),page.url()).searchParams.get('lang'),'en','student browser retains English');
  await context.close();console.log('PASS: 66 source partitions, default comparison on open, heatmap chart on open, exact views brought into view, Q65 minimum-response and higher-group filters, exact and suppressed branch cells in three departments, English/French, desktop/mobile, missing coverage, directory and youth links');
  }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exit(1)});

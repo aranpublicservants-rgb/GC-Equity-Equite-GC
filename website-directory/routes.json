@@ -716,20 +716,20 @@
   {
     "path": "equity-history/employee-networks/historical-research/",
     "en": "History of Employee Advocacy",
-    "fr": null,
-    "group": "other"
+    "fr": "Histoire de la défense des intérêts des employés",
+    "group": "equity"
   },
   {
     "path": "equity-history/employee-networks/",
     "en": "History of Employee Advocacy in the Federal Public Service",
-    "fr": null,
-    "group": "other"
+    "fr": "Histoire de la défense des intérêts des employés dans la fonction publique fédérale",
+    "group": "equity"
   },
   {
     "path": "equity-history/employee-networks/support-tracker/",
     "en": "Employee Network Support and Accountability Tracker, 2024 to 2026",
-    "fr": null,
-    "group": "other"
+    "fr": "Suivi du soutien aux réseaux d’employés et de la reddition de comptes, 2024 à 2026",
+    "group": "equity"
   },
   {
     "path": "equity-history/",

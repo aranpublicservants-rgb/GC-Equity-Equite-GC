@@ -10,6 +10,11 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'website-directory/routes.json'
 old=json.loads(OUT.read_text())
 previous={r['path']:r for r in old}
+CURATED_HISTORY={
+  "equity-history/employee-networks/historical-research/": "Histoire de la défense des intérêts des employés",
+  "equity-history/employee-networks/": "Histoire de la défense des intérêts des employés dans la fonction publique fédérale",
+  "equity-history/employee-networks/support-tracker/": "Suivi du soutien aux réseaux d’employés et de la reddition de comptes, 2024 à 2026"
+}
 reg=json.loads((ROOT/'assets/department-pages.json').read_text())['organizations']
 org={r['path']:r for r in reg if r['id']!='youth'}
 paths=subprocess.check_output(['git','ls-files','*.html'],cwd=ROOT,text=True).splitlines()
@@ -34,6 +39,8 @@ def title_of(p):
 def entry(p):
     route='./' if p=='index.html' else p[:-10] if p.endswith('/index.html') else p
     r=org.get(route)
+    if route in CURATED_HISTORY:
+        return dict(path=route,en=title_of(p) or previous[route]['en'],fr=CURATED_HISTORY[route],group='equity')
     kept=previous.get(route)
     if kept and (kept.get('fr') or r): return kept
     group=kept['group'] if kept else 'departments' if r or route.startswith('isc/') else 'systemic' if route.startswith('systemic-change/') else 'rights' if route.startswith(('recourse/','duty-to-accommodate/','career-development/')) else 'other'
