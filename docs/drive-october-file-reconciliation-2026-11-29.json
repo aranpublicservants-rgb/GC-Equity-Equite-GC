@@ -3,8 +3,9 @@
   "baseCommit": "35ba9478595f6eabafd9dad6efdbfb24bfb397b1",
   "method": "Complete 73-file October public-data staging folder metadata comparison to main tree, source archive and 2024 partition manifests. Name/size candidates are not byte identity; separately recorded original text equality is not a raw-byte hash. Drive IDs omitted. The source inventory is a historical tracking artifact, not a dataset.",
   "counts": {
-    "exact-drive-byte-match": 8,
-    "name-and-size-candidate": 64,
+    "exact-drive-byte-match": 66,
+    "exact-drive-source-hash-match": 2,
+    "name-and-size-candidate": 4,
     "inventory-not-a-dataset": 1
   },
   "rows": [
@@ -39,7 +40,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "d6de54cd9de8e25194225979ef12f285b2c5b774",
+        "paths": [
+          "data/psc/ar4e.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar4d.csv",
@@ -54,7 +63,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "2e88d6b55f6b8b97a3610a13cde94011298dd4c5",
+        "paths": [
+          "data/psc/ar4d.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar4c.csv",
@@ -69,7 +86,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "3ee306099a97553af8275809499255e80163493c",
+        "paths": [
+          "data/psc/ar4c.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar4b.csv",
@@ -84,7 +109,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "8edc08906f3fd285bdba2c9ce4ad8f7a28eca53d",
+        "paths": [
+          "data/psc/ar4b.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar4a.csv",
@@ -99,7 +132,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "64da3173f4ad2ac7a427870b807e86bc560573c1",
+        "paths": [
+          "data/psc/ar4a.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "separation-trends-for-emloyment-equity-designated-groups-psea-organisations-2020-2021-en.docx",
@@ -114,7 +155,17 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-source-hash-match",
+      "driveComputedHash": {
+        "gitBlob": "1cb3e9c093f34e4c3a9ee91048e3ba5cf8b3bf91",
+        "sha256": "1512507dcb9f4cdb48f0c390afeb70507a8910b5e3da9cb9703beba5b0563bf2"
+      },
+      "byteVerification": {
+        "sha256": "1512507dcb9f4cdb48f0c390afeb70507a8910b5e3da9cb9703beba5b0563bf2",
+        "path": "data/register-gaps-2026-11/u-6d3a207ec5ca5547/separation-trends-for-emloyment-equity-designated-groups-psea-organisations-2020-2021-en.docx.gz",
+        "match": true,
+        "method": "original Drive SHA-256 matches published archive manifest's original file hash"
+      }
     },
     {
       "name": "CFPPSC_AR2C.csv",
@@ -129,7 +180,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "0a0848cf1bf390e30ddd3ce827822463d27bb5b0",
+        "paths": [
+          "data/psc/CFPPSC_AR2C.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar2d.csv",
@@ -144,7 +203,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "e86a9dd31d923f20822455f66b386dd8c9ef76fb",
+        "paths": [
+          "data/psc/ar2d.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar2a.csv",
@@ -159,7 +226,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "02333872f0c01604ccec931da9744854b74ebf13",
+        "paths": [
+          "data/psc/ar2a.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1ii.csv",
@@ -174,7 +249,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "3e13125d17586896ef353c313228c0c4dbef2fbf",
+        "paths": [
+          "data/psc/ar1ii.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1hh.csv",
@@ -194,7 +277,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "c972d12fefcc3a2e37b0d06dc532323fb005dfe0",
+        "paths": [
+          "data/psc/ar1hh.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1z.csv",
@@ -214,7 +305,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "ad84a4c125db1f303102a0094cec8281f300240d",
+        "paths": [
+          "data/psc/ar1z.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1gg.csv",
@@ -229,7 +328,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "f607c45f0b9111010c347fd5cda9b7730ad0ab4b",
+        "paths": [
+          "data/psc/ar1gg.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1ff.csv",
@@ -244,7 +351,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "c8e38fa0f37956a9551f498218c0e70e1203d112",
+        "paths": [
+          "data/psc/ar1ff.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "CFPPSC_AR1EE.csv",
@@ -259,7 +374,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "242bbe539eb5f7c9d6e63047e932b26a94e30904",
+        "paths": [
+          "data/psc/CFPPSC_AR1EE.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1dd.csv",
@@ -274,7 +397,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "3e4292dd2c13c03874476d32b008ecabcf975f93",
+        "paths": [
+          "data/psc/ar1dd.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "CFPPSC_AR1CC.csv",
@@ -289,7 +420,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "6d1b36d77cf3720a7678796756490df4947b3e0b",
+        "paths": [
+          "data/psc/CFPPSC_AR1CC.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1bb.csv",
@@ -304,7 +443,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "01b2090cb1f0126068df8f1143293e1956133d0b",
+        "paths": [
+          "data/psc/ar1bb.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1aa.csv",
@@ -324,7 +471,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "5abe441f926aede64cd09453ec1db2de9d8ecb48",
+        "paths": [
+          "data/psc/ar1aa.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1y.csv",
@@ -344,7 +499,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "980e80fee7a8ca032396c3b4176ef06a0dc97caa",
+        "paths": [
+          "data/psc/ar1y.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "CFPPSC_AR1X.csv",
@@ -359,7 +522,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "e165b2d39ac3c1660b1a526635cb86462ea06173",
+        "paths": [
+          "data/psc/CFPPSC_AR1X.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "CFPPSC_AR1W.csv",
@@ -379,7 +550,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "a6b60d3948d3a526ff749de50c404163ac886406",
+        "paths": [
+          "data/psc/CFPPSC_AR1W.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "CFPPSC_AR1V.csv",
@@ -394,7 +573,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "0ab233ad0f1d945ee730f6d63f1a000fed7710a0",
+        "paths": [
+          "data/psc/CFPPSC_AR1V.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "CFPPSC_AR1U.csv",
@@ -409,7 +596,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "d45339dca39fb36fcd9be8bd02ec60ecb7c5ab90",
+        "paths": [
+          "data/psc/CFPPSC_AR1U.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "CFPPSC_AR1T.csv",
@@ -429,7 +624,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "97ffea8c7b4ae04a8e2bf140a499ec405f2fc1c8",
+        "paths": [
+          "data/psc/CFPPSC_AR1T.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "CFPPSC_AR1S.csv",
@@ -444,7 +647,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "5b6d045b44df37d0b960f09616bebb428f9e844a",
+        "paths": [
+          "data/psc/CFPPSC_AR1S.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "CFPPSC_AR1R.csv",
@@ -459,7 +670,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "2d2eb166dd17cbeb7ca02fc051f7540cba2ff0c9",
+        "paths": [
+          "data/psc/CFPPSC_AR1R.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1q.csv",
@@ -474,7 +693,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "cdbdf6f7b9adea9a0d90f698f34f13ed2c24c46a",
+        "paths": [
+          "data/psc/ar1q.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "CFPPSC_AR1O.csv",
@@ -494,7 +721,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "3b1cd659afd6c111b38c15b3f0d9fd770577224a",
+        "paths": [
+          "data/psc/CFPPSC_AR1O.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "CFPPSC_AR1N.csv",
@@ -514,7 +749,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "7520b77be27d45220e3878fc3100c855a41fd699",
+        "paths": [
+          "data/psc/CFPPSC_AR1N.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1l.csv",
@@ -529,7 +772,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "1533fe48b22a1d935af2b5a849e16b076450f23c",
+        "paths": [
+          "data/psc/ar1l.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "CFPPSC_AR1K.csv",
@@ -544,7 +795,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "b0e531386833b61ce0a1dc310cb7dcf84839529b",
+        "paths": [
+          "data/psc/CFPPSC_AR1K.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "CFPPSC_AR1J.csv",
@@ -564,7 +823,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "9be2338b182b35b00b340ea5f01a903209624260",
+        "paths": [
+          "data/psc/CFPPSC_AR1J.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1i.csv",
@@ -579,7 +846,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "a903c110cfcdd9ed221ed93ce3ba4191fa16f491",
+        "paths": [
+          "data/psc/ar1i.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1h.csv",
@@ -594,7 +869,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "5a299436483ba7105a4cccd566c9ce2abf911ab4",
+        "paths": [
+          "data/psc/ar1h.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1g.csv",
@@ -609,7 +892,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "392a4d039fd87fe0ced9fef7a3bde02c46a35033",
+        "paths": [
+          "data/psc/ar1g.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1f.csv",
@@ -629,7 +920,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "0cd39d7390e57f491d3b9a42e97e1ed30adcc12f",
+        "paths": [
+          "data/psc/ar1f.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "CFPPSC_AR1E.csv",
@@ -644,7 +943,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "3c026837a618fe3a476e91a0ff2971e458694599",
+        "paths": [
+          "data/psc/CFPPSC_AR1E.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "CFPPSC_AR1D.csv",
@@ -659,7 +966,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "4ff13b9903a36a4bc0984a00a8ac368df99d3de5",
+        "paths": [
+          "data/psc/CFPPSC_AR1D.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1c.csv",
@@ -674,7 +989,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "71ddecd4b4f84362f26cbc0e3b09cdef545780e7",
+        "paths": [
+          "data/psc/ar1c.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1b.csv",
@@ -689,7 +1012,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "0feb4123f871eba1297c3d15bcd719df05f7276e",
+        "paths": [
+          "data/psc/ar1b.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "ar1a.csv",
@@ -704,7 +1035,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "89d09dcf3cdc9652683eeec13094f7e7865087ae",
+        "paths": [
+          "data/psc/ar1a.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "snps-2025-data-release-supporting-documentation_en.docx",
@@ -755,7 +1094,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "88c114f48ceca3920b3c39e3a31636635102cdea",
+        "paths": [
+          "data/psc/adv_type.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "advs.csv",
@@ -770,7 +1117,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "c67e53b9b7611ccd621c9c75277a687a7c14313c",
+        "paths": [
+          "data/psc/advs.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "demo_age.csv",
@@ -785,7 +1140,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "90b8ed0ce27582efc396358b94d321f398201bef",
+        "paths": [
+          "data/psc/demo_age.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "demo_fol.csv",
@@ -800,7 +1163,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "fe1e4f8112c452fbfbd089b1c3864e18cbb61870",
+        "paths": [
+          "data/psc/demo_fol.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "vha_2.csv",
@@ -820,7 +1191,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "26b37c78d7e595a9027f39d9f324ad8be36a0b38",
+        "paths": [
+          "data/psc/vha_2.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "vha_1.csv",
@@ -840,7 +1219,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "e9e86d18969504995f26bf5eb656952f1873a6d3",
+        "paths": [
+          "data/psc/vha_1.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "vha_3.csv",
@@ -860,7 +1247,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "bb28a1a2ae35497a3bf35ad279e4e5d5c6dfbaf1",
+        "paths": [
+          "data/psc/vha_3.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "reappointments.csv",
@@ -875,7 +1270,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "003c4c56d4fabe7ad84dff1b61ebbd50fad59e5d",
+        "paths": [
+          "data/psc/reappointments.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "demo_group.csv",
@@ -890,7 +1293,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "8da6933ea9661be9e800dfcba95bdc41c1f056ff",
+        "paths": [
+          "data/psc/demo_group.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "demo_region.csv",
@@ -905,7 +1316,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "e717e858aeb9e33bb277897bc521e744e0809d71",
+        "paths": [
+          "data/psc/demo_region.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "main-principal (1).csv",
@@ -1004,7 +1423,17 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-source-hash-match",
+      "driveComputedHash": {
+        "gitBlob": "37ed411918d02eeafcc60f3534e770135534c898",
+        "sha256": "571941638b6f76e8281f23010c858c68f8873ba59bedb09175c8a8901716a52a"
+      },
+      "byteVerification": {
+        "sha256": "571941638b6f76e8281f23010c858c68f8873ba59bedb09175c8a8901716a52a",
+        "path": "data/register-gaps-2026-11/u-e565d85f55d817e9/HRINFO.csv.gz",
+        "match": true,
+        "method": "original Drive SHA-256 matches published archive manifest's original file hash"
+      }
     },
     {
       "name": "outflow.csv",
@@ -1019,7 +1448,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "9fac282d319e5bb917c4894c17413e82d796bdca",
+        "paths": [
+          "data/psc/outflow.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "internal_mob.csv",
@@ -1034,7 +1471,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "0a1a20b8898d248e7fc308b06e054e5e1883996b",
+        "paths": [
+          "data/psc/internal_mob.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "demo_ee.csv",
@@ -1049,7 +1494,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "9f00c046108113e8601f9a6d671eccd1de2fb983",
+        "paths": [
+          "data/psc/demo_ee.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "inflow.csv",
@@ -1064,7 +1517,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "1d2064adbca3561538f50a81e90b564a47d26a35",
+        "paths": [
+          "data/psc/inflow.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "TBS_disability_subgroups_by_department_2024.csv",
@@ -1177,7 +1638,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "a7b7ff79d5c44b8c093ca577eb7f28962693238a",
+        "paths": [
+          "data/october-2026/DI_imputation_estimates_NOT_TBS_PUBLISHED.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "DI_cleaned_imputed_salary_counts_2017-2025.csv",
@@ -1192,7 +1661,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "61d81ba27b273341b3ad02bc8ae190f0cb86d374",
+        "paths": [
+          "data/october-2026/DI_cleaned_imputed_salary_counts_2017-2025.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "DI_medians_salary_by_group_2017-2025.csv",
@@ -1207,7 +1684,15 @@
       "partitionNameSize": [],
       "originalTextMatch": null,
       "officialSource": null,
-      "status": "name-and-size-candidate"
+      "status": "exact-drive-byte-match",
+      "byteVerification": {
+        "gitBlob": "3d35b43f4284c7520b36c2473dc037f05761ea6a",
+        "paths": [
+          "data/october-2026/DI_medians_salary_by_group_2017-2025.csv"
+        ],
+        "match": true,
+        "method": "original Drive Git blob hash and byte count matched repository object"
+      }
     },
     {
       "name": "DI_di_disproportionality_index_2017-2025.csv",
@@ -1232,5 +1717,5 @@
     }
   ],
   "byteVerificationMethod": "Original bytes materialized from the designated Google Drive public-data folder and hashed locally (SHA-256 and Git blob SHA-1). The repository object SHA and byte count were compared at the recorded commit. Three publisher downloads also match the Drive SHA-256 exactly.",
-  "byteVerificationCommit": "7faaedc37ca60d9626090e0a58f4f855dca12290"
+  "byteVerificationCommit": "5bb5eeb53dce4810f192fb3cd887d833c6fbfaad"
 }
