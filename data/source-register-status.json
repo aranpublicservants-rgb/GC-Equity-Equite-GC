@@ -4,11 +4,11 @@
  "method": "Each register entry is checked against the current repository: recorded SHA-256 values, the pses-data partition manifest, original Drive staging-file byte or decoded-text checks, publisher URLs, resource UUIDs, file names and repository paths. Counts for departmental pages are the number of organization files citing the source. Hosted and verified are entry-level indicators of at least one copy, not proof that all editions or languages are held. Multi-report snapshot coverage is reported separately. No match means no evidence was found in this repository, not that the source is unavailable.",
  "entries": 538,
  "counts": {
-  "verified": 388,
-  "hosted": 391,
-  "downloadable": 391,
-  "searchable": 192,
-  "departmental": 176,
+  "verified": 389,
+  "hosted": 392,
+  "downloadable": 392,
+  "searchable": 193,
+  "departmental": 175,
   "analysis": 117,
   "excluded": 155,
   "noEvidence": 0
@@ -3750,7 +3750,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1a.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0185",
@@ -3769,7 +3775,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1b.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0186",
@@ -3811,7 +3823,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/CFPPSC_AR1D.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0188",
@@ -3830,7 +3848,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/CFPPSC_AR1E.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0189",
@@ -3849,7 +3873,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1f.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0190",
@@ -3868,7 +3898,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1g.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0191",
@@ -3887,7 +3923,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1h.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0192",
@@ -3906,7 +3948,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1i.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0193",
@@ -3925,7 +3973,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/CFPPSC_AR1J.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0194",
@@ -3944,7 +3998,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/CFPPSC_AR1K.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0195",
@@ -3963,7 +4023,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1l.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0196",
@@ -4001,7 +4067,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/CFPPSC_AR1N.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0198",
@@ -4061,7 +4133,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1q.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0201",
@@ -4080,7 +4158,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/CFPPSC_AR1R.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0202",
@@ -4099,7 +4183,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/CFPPSC_AR1S.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0203",
@@ -4118,7 +4208,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/CFPPSC_AR1T.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0204",
@@ -4137,7 +4233,13 @@
    "searchable": true,
    "departmental": 3,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/CFPPSC_AR1U.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0205",
@@ -4156,7 +4258,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/CFPPSC_AR1V.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0206",
@@ -4175,7 +4283,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/CFPPSC_AR1W.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0207",
@@ -4194,7 +4308,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/CFPPSC_AR1X.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0208",
@@ -4213,7 +4333,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1y.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0209",
@@ -4232,7 +4358,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1aa.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0210",
@@ -4251,7 +4383,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1bb.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0211",
@@ -4270,7 +4408,13 @@
    "searchable": true,
    "departmental": 3,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/CFPPSC_AR1CC.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0212",
@@ -4289,7 +4433,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1dd.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0213",
@@ -4308,7 +4458,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/CFPPSC_AR1EE.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0214",
@@ -4327,7 +4483,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1ff.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0215",
@@ -4346,7 +4508,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1gg.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0216",
@@ -4365,7 +4533,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1z.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0217",
@@ -4384,7 +4558,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1hh.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0218",
@@ -4423,7 +4603,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar2a.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0220",
@@ -4461,7 +4647,13 @@
    "searchable": true,
    "departmental": 3,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/CFPPSC_AR2C.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0222",
@@ -4480,7 +4672,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar2d.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0223",
@@ -4499,7 +4697,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar4a.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0224",
@@ -4518,7 +4722,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar4b.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0225",
@@ -4537,7 +4747,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar4c.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0226",
@@ -4556,7 +4772,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar4d.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0227",
@@ -4575,7 +4797,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar4e.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0228",
@@ -4594,7 +4822,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/adv_type.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0229",
@@ -4613,7 +4847,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/advs.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0230",
@@ -4632,7 +4872,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/demo_age.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0231",
@@ -4651,7 +4897,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/demo_ee.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0232",
@@ -4670,7 +4922,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/demo_fol.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0233",
@@ -4689,7 +4947,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/demo_group.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0234",
@@ -4708,7 +4972,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/demo_region.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0235",
@@ -4727,7 +4997,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/inflow.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0236",
@@ -4746,7 +5022,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/outflow.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0237",
@@ -4765,7 +5047,13 @@
    "searchable": true,
    "departmental": 5,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/internal_mob.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0238",
@@ -4784,7 +5072,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/reappointments.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0239",
@@ -4803,7 +5097,13 @@
    "searchable": true,
    "departmental": 2,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/vha_1.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0240",
@@ -4843,7 +5143,13 @@
    "searchable": true,
    "departmental": 2,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/vha_3.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0242",
@@ -6741,7 +7047,161 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab01-designated-group-by-department-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab01-designated-group-by-department-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab02-designated-group-by-region-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab02-designated-group-by-region-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab03-designated-group-by-occupational-category-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab03-designated-group-by-occupational-category-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab04-designated-group-by-salary-range-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab04-designated-group-by-salary-range-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab05-hirings-promotions-separations-by-designated-group-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab05-hirings-promotions-separations-by-designated-group-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab06-designated-group-by-age-range-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab06-designated-group-by-age-range-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab07-representation-of-designated-groups-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab07-representation-of-designated-groups-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab08-designated-group-by-employment-type-and-gender-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab08-designated-group-by-employment-type-and-gender-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab09-occupational-category-and-group-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab09-occupational-category-and-group-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab10-occupational-category-and-age-group-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab10-occupational-category-and-age-group-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab11-hirings-by-designated-group-and-region-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab11-hirings-by-designated-group-and-region-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab12-hirings-by-designated-group-and-occupational-category-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab12-hirings-by-designated-group-and-occupational-category-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab13-hirings-by-designated-group-and-employment-type-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab13-hirings-by-designated-group-and-employment-type-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab14-promotions-by-designated-group-and-region-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab14-promotions-by-designated-group-and-region-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab15-promotions-by-designated-group-and-occupational-category-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab15-promotions-by-designated-group-and-occupational-category-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab16-promotions-by-designated-group-and-employment-type-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab16-promotions-by-designated-group-and-employment-type-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab17-separations-by-designated-group-and-region-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab17-separations-by-designated-group-and-region-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab18-separations-by-designated-group-and-occupational-category-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab18-separations-by-designated-group-and-occupational-category-fr.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab19-separations-by-designated-group-and-employment-type-en.xls",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab19-separations-by-designated-group-and-employment-type-fr.xls",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0331",
@@ -6981,7 +7441,17 @@
     "systemic-change/austerity-enhancements.js",
     "systemic-change/department-evidence.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0343",
@@ -7007,7 +7477,17 @@
     "scripts/build-where-data-agree.py",
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "docs/drive-originals/TBS_Indigenous_subgroups_by_department_2025-original.csv",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "docs/drive-originals/TBS_disability_subgroups_by_department_2024-original.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0344",
@@ -7752,7 +8232,13 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/cse/cse-ee-and-first-official-languages-2024-2025.csv",
+     "method": "drive-original-decoded-text-match"
+    }
+   ]
   },
   {
    "id": "GC-0382",
@@ -7771,7 +8257,13 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/cse/cse-ee-and-first-official-languages-2022-2023.csv",
+     "method": "drive-original-decoded-text-match"
+    }
+   ]
   },
   {
    "id": "GC-0383",
@@ -7791,7 +8283,17 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/cse/cse-workforce-representation-2022-06-30-en.csv",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/employer-equity-sources-2026-11/cse/cse-workforce-representation-2022-06-30-fr.csv",
+     "method": "drive-original-decoded-text-match"
+    }
+   ]
   },
   {
    "id": "GC-0384",
@@ -7812,7 +8314,21 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/cse/cse-employment-equity-2018.csv",
+     "method": "drive-original-decoded-text-match"
+    },
+    {
+     "path": "data/employer-equity-sources-2026-11/cse/cse-employment-equity-2019.csv",
+     "method": "drive-original-decoded-text-match"
+    },
+    {
+     "path": "data/employer-equity-sources-2026-11/cse/cse-employment-equity-2020.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0385",
@@ -7899,7 +8415,13 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/csis/csis-ee-representation-2020.csv",
+     "method": "drive-original-decoded-text-match"
+    }
+   ]
   },
   {
    "id": "GC-0390",
@@ -7937,7 +8459,13 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/csis/csis-designated-group-members-by-age-range-2018-2019.csv",
+     "method": "drive-original-decoded-text-match"
+    }
+   ]
   },
   {
    "id": "GC-0392",
@@ -7945,16 +8473,24 @@
    "family": "departmental-EE",
    "period": "2017-2018",
    "publisher": "Canadian Security Intelligence Service",
-   "source": "https://open.canada.ca/data/en/dataset/e7db3b72-e459-44a6-a749-5d64b57dc3d9",
+   "source": "https://open.canada.ca/data/dataset/e7db3b72-e459-44a6-a749-5d64b57dc3d9/resource/1fd24a95-8f39-410f-a669-46d11e48583b/download/representation-designated-groups_occupational-groups.csv",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": false,
-   "hosted": [],
-   "downloadable": false,
-   "searchable": false,
-   "departmental": 1,
+   "verified": "sha256",
+   "hosted": [
+    "data/october-source-recovery/representation-designated-groups_occupational-groups.csv"
+   ],
+   "downloadable": true,
+   "searchable": true,
+   "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/october-source-recovery/representation-designated-groups_occupational-groups.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0393",
@@ -7973,7 +8509,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/public-source-archive-2026-11-24/csis-occupational-representation-2015-2016.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0394",
@@ -8010,7 +8552,17 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2018-2019.csv",
+     "method": "drive-original-decoded-text-match"
+    },
+    {
+     "path": "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2018-2019.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0396",
@@ -8030,7 +8582,17 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2019-2020.csv",
+     "method": "drive-original-decoded-text-match"
+    },
+    {
+     "path": "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2019-2020.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0397",
@@ -8050,7 +8612,17 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2020-2021.csv",
+     "method": "drive-original-decoded-text-match"
+    },
+    {
+     "path": "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2020-2021.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0398",
@@ -8070,7 +8642,17 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2021-2022.csv",
+     "method": "drive-original-decoded-text-match"
+    },
+    {
+     "path": "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2021-2022.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0399",
@@ -8090,7 +8672,17 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2022-2023.csv",
+     "method": "drive-original-decoded-text-match"
+    },
+    {
+     "path": "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2022-2023.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0400",
@@ -8110,7 +8702,17 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2023-2024.csv",
+     "method": "drive-original-decoded-text-match"
+    },
+    {
+     "path": "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2023-2024.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0401",
@@ -8130,7 +8732,17 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2024-2025.csv",
+     "method": "drive-original-decoded-text-match"
+    },
+    {
+     "path": "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2024-2025.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0402",
@@ -8149,7 +8761,13 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/csps/csps-ee-representation-data-dictionary-2021-present.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0403",
@@ -8219,7 +8837,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/public-source-archive-2026-11-24/csps-ee-representation-2017-2018.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0407",
@@ -8286,7 +8910,13 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/dnd/dnd-civilians-workplace-representation-2019-2022.csv",
+     "method": "drive-original-decoded-text-match"
+    }
+   ]
   },
   {
    "id": "GC-0410",
@@ -8307,7 +8937,21 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/dnd/dnd-civilians-self-identify-indigenous-2019-2025.xlsx",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/employer-equity-sources-2026-11/dnd/dnd-civilians-self-identify-visible-minority-2019-2025.xlsx",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/employer-equity-sources-2026-11/dnd/dnd-civilians-self-identify-woman-2019-2025.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0411",
@@ -8327,7 +8971,17 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/dnd/dnd-civilian-employee-gender-distribution-2009-2024.xlsx",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/employer-equity-sources-2026-11/dnd/dnd-civilian-employee-gender-distribution-2021-2023.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0412",
@@ -8346,7 +9000,13 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": "not approved in the source register"
+   "excluded": "not approved in the source register",
+   "verifiedDrivePaths": [
+    {
+     "path": "data/employer-equity-sources-2026-11/dnd/dnd-civilians-workplace-representation-2019-2022.csv",
+     "method": "drive-original-decoded-text-match"
+    }
+   ]
   },
   {
    "id": "GC-0413",
@@ -8417,7 +9077,17 @@
    "searchable": true,
    "departmental": 1,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/restored/7a743875-2b16-4464-ae28-524def42e692.csv",
+     "method": "drive-original-decoded-text-match"
+    },
+    {
+     "path": "data/restored/aae683dc-c33c-47c9-8ffe-7b6bdef8ef40.csv",
+     "method": "drive-original-decoded-text-match"
+    }
+   ]
   },
   {
    "id": "GC-0417",
@@ -8570,7 +9240,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/public-source-archive-2026-11-24/cse-annual-pay-rate-in-dollars.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0424",
