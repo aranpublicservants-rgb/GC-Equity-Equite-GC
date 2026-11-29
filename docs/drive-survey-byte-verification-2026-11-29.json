@@ -2,11 +2,10 @@
   "asOf": "2026-11-29",
   "scope": "Public PSES, PSEAS and SNPS staging datasets only",
   "baseCommit": "ad6abb324928585819ade116a13d99a8ec1a8f2c",
-  "method": "Materialized original Drive files; computed Git blob SHA-1 and SHA-256 locally. Compared with repository tree and archived original-source hash manifest. No Drive IDs or URLs included.",
+  "method": "Materialized original Drive files; computed Git blob SHA-1 and SHA-256 locally. Compared with repository tree and archived original-source hash manifest. No Drive IDs or URLs included. Also compared the per-collection compressed-file manifests for the 2018 PSES and 2021 SNPS.",
   "counts": {
-    "exact-drive-byte-match": 24,
-    "exact-drive-source-hash-match": 11,
-    "unresolved": 5
+    "exact-drive-byte-match": 27,
+    "exact-drive-source-hash-match": 18
   },
   "rows": [
     {
@@ -95,8 +94,13 @@
       "gitBlob": "a6d8bc22488caf721331f515090ff13d744ff590",
       "sha256": "f018626b80ee881c24454bb83945bbbc06b50f726a2ed1137d6b81da40c5b2ad",
       "exactPaths": [],
-      "archiveMatches": [],
-      "status": "unresolved"
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/pses-2018/2018_PSES_SAFF_Subset-1_Sous-ensemble-1.csv.gz",
+          "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-saff/2018/2018_PSES_SAFF_Subset-1_Sous-ensemble-1.csv"
+        }
+      ],
+      "status": "exact-drive-source-hash-match"
     },
     {
       "name": "pses2018-supporting-documentation.xlsx",
@@ -433,8 +437,13 @@
       "gitBlob": "0227ef49bd8a00305899b139e35d2330956ca2c2",
       "sha256": "01a9951e8e80470c1234d658739a02c50770df467a7621fe43c0b0fa9a2eb76a",
       "exactPaths": [],
-      "archiveMatches": [],
-      "status": "unresolved"
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS04.csv.gz",
+          "source": "https://www.canada.ca/content/dam/psc-cfp/documents/data-donnees/snps-sdip/2021/CFPPSC_SNPS04.csv"
+        }
+      ],
+      "status": "exact-drive-source-hash-match"
     },
     {
       "name": "snps-2021-by-ee-group-women.csv",
@@ -442,8 +451,13 @@
       "gitBlob": "32034f1a81a938562556aebb2648ea178f5f90ae",
       "sha256": "0294989bbe8ab076234c78ac6def54fe2f24bb6a66362e78be3f77befd275422",
       "exactPaths": [],
-      "archiveMatches": [],
-      "status": "unresolved"
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS02.csv.gz",
+          "source": "https://www.canada.ca/content/dam/psc-cfp/documents/data-donnees/snps-sdip/2021/CFPPSC_SNPS02.csv"
+        }
+      ],
+      "status": "exact-drive-source-hash-match"
     },
     {
       "name": "snps-2021-by-first-official-language.csv",
@@ -451,8 +465,13 @@
       "gitBlob": "1ae88053808a283b69719789b3c16f505c376467",
       "sha256": "584dd16855d508e491fc435e013a1e343abcac406d8741f5ed513a11809b90b7",
       "exactPaths": [],
-      "archiveMatches": [],
-      "status": "unresolved"
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS06.csv.gz",
+          "source": "https://www.canada.ca/content/dam/psc-cfp/documents/data-donnees/snps-sdip/2021/CFPPSC_SNPS06.csv"
+        }
+      ],
+      "status": "exact-drive-source-hash-match"
     },
     {
       "name": "snps-2021-by-tenure.csv",
@@ -460,8 +479,13 @@
       "gitBlob": "27d3158b36264d47f4d9f22633b92cfc0909c247",
       "sha256": "5341042b7c5a36dc2749e74a10d4c9808e2c1e9378bcf001363a96f8f11fe393",
       "exactPaths": [],
-      "archiveMatches": [],
-      "status": "unresolved"
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS11.csv.gz",
+          "source": "https://www.canada.ca/content/dam/psc-cfp/documents/data-donnees/snps-sdip/2021/CFPPSC_SNPS11.csv"
+        }
+      ],
+      "status": "exact-drive-source-hash-match"
     },
     {
       "name": "snps-2021-data-visualization-dataset.csv",
@@ -506,6 +530,68 @@
       ],
       "archiveMatches": [],
       "status": "exact-drive-byte-match"
+    },
+    {
+      "name": "snps-2021-by-ee-group-persons-with-disabilities.csv",
+      "bytes": 18462134,
+      "gitBlob": "9d9382907749d7d887997133f8a842f758646258",
+      "sha256": "b3a83fa60ec4b6e337c5b41f2f23ac996d061a62900eb676c80a71d618201a24",
+      "status": "exact-drive-source-hash-match",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS03.csv.gz",
+          "source": "https://www.canada.ca/content/dam/psc-cfp/documents/data-donnees/snps-sdip/2021/CFPPSC_SNPS03.csv"
+        }
+      ]
+    },
+    {
+      "name": "snps-2021-by-ee-group-indigenous-peoples.csv",
+      "bytes": 15633676,
+      "gitBlob": "ae8d67b0baebe9d0216d248252f46f0b04239b05",
+      "sha256": "74697180d27e3ab44a5f74be5d8527b4811518cf1124a99a0eba19045919f8db",
+      "status": "exact-drive-source-hash-match",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS05.csv.gz",
+          "source": "https://www.canada.ca/content/dam/psc-cfp/documents/data-donnees/snps-sdip/2021/CFPPSC_SNPS05.csv"
+        }
+      ]
+    },
+    {
+      "name": "snps-2021-by-department.csv",
+      "bytes": 4565930,
+      "gitBlob": "661a82505162d994c8ded70084c814a3b86a0c10",
+      "sha256": "f44462349f731d487656a757ad08c7b6cd1dc3425ed15cd49db8a6c5b93db12d",
+      "status": "exact-drive-byte-match",
+      "exactPaths": [
+        "data/open-canada-2026-11/snps-2021/snps-2021-by-department.csv"
+      ],
+      "archiveMatches": []
+    },
+    {
+      "name": "sos-2017-summary-of-results-by-organization.csv",
+      "bytes": 4736494,
+      "gitBlob": "07571d9d6d0d28861e32d4ee8962bed3afab68f6",
+      "sha256": "e3ad5c5634fc11b07e02b8770e1a2a06666c6a9424cd1560b3239f31d47e1acf",
+      "status": "exact-drive-byte-match",
+      "exactPaths": [
+        "data/open-canada-2026-11/survey-of-staffing-2017/sos-2017-summary-of-results-by-organization.csv"
+      ],
+      "archiveMatches": []
+    },
+    {
+      "name": "sos-2017-organizational-data-profiles.csv",
+      "bytes": 11875,
+      "gitBlob": "eb62598c3276bb37c2ce2f905436e073435d210b",
+      "sha256": "b5c021eba994ef1d6cf90a7a2c3f03c95ed0a48259692401683dca2007f56296",
+      "status": "exact-drive-byte-match",
+      "exactPaths": [
+        "data/open-canada-2026-11/survey-of-staffing-2017/sos-2017-organizational-data-profiles.csv"
+      ],
+      "archiveMatches": []
     }
-  ]
+  ],
+  "lastCheckedCommit": "2dcc59c74f5143065f3b3e017776f440194582e9"
 }
