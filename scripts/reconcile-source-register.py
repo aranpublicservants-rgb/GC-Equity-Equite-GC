@@ -180,6 +180,12 @@ def main():
         for side in ('en', 'fr'):
             if t.get(side, {}).get('path'):
                 url_paths.setdefault(t['url'], []).append((t[side]['path'], None))
+    # Small public publisher files recovered from the October Drive staging list.
+    recovered = ROOT / 'data/october-source-recovery/manifest.json'
+    if recovered.exists():
+        for item in json.loads(recovered.read_text(encoding='utf-8'))['sources']:
+            if item.get('stored') and item.get('path') and item.get('sha256'):
+                url_paths.setdefault(item['url'], []).append((item['path'], item['sha256']))
     gaps = {}
     gap_file = ROOT / 'data/register-gaps-manifest.json'
     if gap_file.exists():
@@ -198,6 +204,14 @@ def main():
         for rec in json.loads(encoding_audit.read_text(encoding='utf-8'))['rows']:
             if rec.get('expected') == rec.get('actual') and rec.get('blob'):
                 audited.setdefault(rec['path'], (rec['blob'], 'drive-original-decoded-text-match'))
+
+    october_audit = ROOT / 'docs/drive-october-file-reconciliation-2026-11-29.json'
+    if october_audit.exists():
+        for rec in json.loads(october_audit.read_text(encoding='utf-8'))['rows']:
+            evidence = rec.get('byteVerification') or {}
+            if rec.get('status') == 'exact-drive-byte-match' and evidence.get('match') and evidence.get('gitBlob'):
+                for path in evidence.get('paths', []) + ([evidence['path']] if evidence.get('path') else []):
+                    audited[path] = (evidence['gitBlob'], 'drive-original-byte-match')
 
     def audited_method(path):
         item = audited.get(path)
@@ -310,6 +324,11 @@ def main():
             'analysis': found_in(groups['analysis'], keys),
             'excluded': None,
         }
+        # A multi-file entry may be partially verified; disclose per-file evidence
+        # without promoting the entire entry or equating derived tables to originals.
+        verified_paths = [{'path': p, 'method': audited_method(p)} for p in plain if audited_method(p)]
+        if verified_paths:
+            status['verifiedDrivePaths'] = verified_paths
         if snapshot_coverage is not None:
             status['snapshotCoverage'] = snapshot_coverage
         if e['id'] in RULE_EXCLUDED:

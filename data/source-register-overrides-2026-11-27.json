@@ -132,5 +132,12 @@
       "data/employer-equity-sources-2026-11/dnd/dnd-civilians-self-identify-indigenous-2019-2025.xlsx"
     ],
     "note": "All three distinct DND civilian series directly located and size matched against Drive."
+  },
+  "GC-0392": {
+    "source": "https://open.canada.ca/data/dataset/e7db3b72-e459-44a6-a749-5d64b57dc3d9/resource/1fd24a95-8f39-410f-a669-46d11e48583b/download/representation-designated-groups_occupational-groups.csv",
+    "paths": [
+      "data/october-source-recovery/representation-designated-groups_occupational-groups.csv"
+    ],
+    "note": "Recovered exact 2017–2018 CSIS occupational-group CSV from official publisher. Independently materialized Drive file matches archived publisher SHA-256 and Git blob."
   }
 }
