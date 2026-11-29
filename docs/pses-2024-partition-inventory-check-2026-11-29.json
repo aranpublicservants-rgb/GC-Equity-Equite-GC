@@ -1,0 +1,110 @@
+{
+  "asOf": "2026-11-29",
+  "dataBranchCommit": "4fb600a96c8985976cb3630b7fc86be3ed9ece2e",
+  "method": "Repository tree matched to every 2024 part path and stored compressed byte count; main and branch manifest sources match. Manifest row totals reconcile. Actual gzip checksum and CSV record audit is a separate workflow.",
+  "sourceCount": 11,
+  "parts": 716,
+  "rows": 31044776,
+  "compressedBytes": 560042925,
+  "sources": [
+    {
+      "directory": "pses-2024/subset-2-sous-ensemble-2",
+      "originalBytes": 567122256,
+      "publishedRows": 1027431,
+      "parts": 71,
+      "largestCompressedPart": 353554,
+      "allListedPathsPresent": true,
+      "allListedSizesMatch": true
+    },
+    {
+      "directory": "pses-2024/subset-3-sous-ensemble-3",
+      "originalBytes": 1055619170,
+      "publishedRows": 1942832,
+      "parts": 71,
+      "largestCompressedPart": 919835,
+      "allListedPathsPresent": true,
+      "allListedSizesMatch": true
+    },
+    {
+      "directory": "pses-2024/subset-4-sous-ensemble-4",
+      "originalBytes": 727834064,
+      "publishedRows": 1459764,
+      "parts": 71,
+      "largestCompressedPart": 3000472,
+      "allListedPathsPresent": true,
+      "allListedSizesMatch": true
+    },
+    {
+      "directory": "pses-2024/subset-4-sous-ensemble-4_hist",
+      "originalBytes": 1764970504,
+      "publishedRows": 3695523,
+      "parts": 68,
+      "largestCompressedPart": 5573579,
+      "allListedPathsPresent": true,
+      "allListedSizesMatch": true
+    },
+    {
+      "directory": "pses-2024/subset-5-sous-ensemble-5",
+      "originalBytes": 1071506850,
+      "publishedRows": 2036152,
+      "parts": 71,
+      "largestCompressedPart": 800107,
+      "allListedPathsPresent": true,
+      "allListedSizesMatch": true
+    },
+    {
+      "directory": "pses-2024/subset-6-sous-ensemble-6",
+      "originalBytes": 615339095,
+      "publishedRows": 1083231,
+      "parts": 71,
+      "largestCompressedPart": 570723,
+      "allListedPathsPresent": true,
+      "allListedSizesMatch": true
+    },
+    {
+      "directory": "pses-2024/EEINFODV",
+      "originalBytes": 1251517011,
+      "publishedRows": 2286315,
+      "parts": 71,
+      "largestCompressedPart": 1074472,
+      "allListedPathsPresent": true,
+      "allListedSizesMatch": true
+    },
+    {
+      "directory": "pses-2024/subset-7-sous-ensemble-7",
+      "originalBytes": 529256466,
+      "publishedRows": 885960,
+      "parts": 71,
+      "largestCompressedPart": 4670565,
+      "allListedPathsPresent": true,
+      "allListedSizesMatch": true
+    },
+    {
+      "directory": "pses-2024/main-principal",
+      "originalBytes": 912355173,
+      "publishedRows": 12179345,
+      "parts": 71,
+      "largestCompressedPart": 6522734,
+      "allListedPathsPresent": true,
+      "allListedSizesMatch": true
+    },
+    {
+      "directory": "pses-2024/FOLDV",
+      "originalBytes": 1380025990,
+      "publishedRows": 2436390,
+      "parts": 71,
+      "largestCompressedPart": 2034898,
+      "allListedPathsPresent": true,
+      "allListedSizesMatch": true
+    },
+    {
+      "directory": "pses-2024/EELEVEL2ID",
+      "originalBytes": 1151526222,
+      "publishedRows": 2011833,
+      "parts": 9,
+      "largestCompressedPart": 10762718,
+      "allListedPathsPresent": true,
+      "allListedSizesMatch": true
+    }
+  ]
+}
