@@ -1,6 +1,6 @@
 781a0ae481fd368b2edcd141a946c3be48daab14f56eff9fba76fc03d5486f9d  assets/added-sources.json
 020732b86cf1127ab3b95959c915c1ad05dbec5927d216f9706246ee6e3abb43  assets/assistant-catalogue.json
-928287838ab00ff8d031b493852505e861f9d511d4f698b2d874175bf5bc3274  assets/assistant-catalogue.json.gz
+c3124f7210f4e80200644e60b945251c8088db2c1e2d19d61e0057fcad1c38f8  assets/assistant-catalogue.json.gz
 bd9d899cd3c321770851416ccab3a12ff84392f63423075459b63bcbb9352b0e  assets/branch-q65-gaps/part-00.json
 8171155883fd855b7bbdbc71fbc9578c70b2618136b6c75b39fa7072c387c6f1  assets/branch-q65-gaps/part-01.json
 0bdaffd423f9e1e8c70069c00506e1d8a154baccdf83a755961e6ea588add46e  assets/branch-q65-gaps/part-02.json
@@ -372,6 +372,12 @@ f981eae0c47b0682b96815fd4561b769b89e1baeca0eef66370523f3e2737dd4  data/october-2
 2849da4622de335b9b9c784ed24adfbaa6c618ca399bfac32031be6c329f4674  data/october-2026/package-integrity-audit.json
 10f9c91d5f643e68aaa29c5c0b9ee8d4b99145cb30e27eabcbb878e776eac880  data/october-2026/provenance-notes.json
 b0af2635e89befd1cd44d6891c86a480ec061d982fea99f984f7f23bed594cf6  data/october-2026/public-source-inventory.csv
+afceadab3f5128a90935c939c3d7f5d62434448f6f40793a66a2273228731753  data/october-source-recovery/manifest.json
+56d8fdcb947dd7fa97ecc8a0d7ec08e83ca159197484e70f180f7c9a13992ac8  data/october-source-recovery/psc-staffing-dashboard-supporting-documentation-english-2024-2025.docx
+3d8f92ec6b61958f90f40cc72abc6fa897e10c2dfdb7b69f46ad5b07671a8458  data/october-source-recovery/psc-staffing-dashboard-supporting-documentation-french-2024-2025.docx
+d42e83cdcb74598e879f2d132cae8b9911fcaa93bc2714e57e67dcbbdcfdd349  data/october-source-recovery/representation-designated-groups_occupational-groups.csv
+e9e89faf2c4cd6db1e24deef22051806360aef05d76a80be4ef0d70fd37bb84c  data/october-source-recovery/snps-2025-data-release-supporting-documentation_en.docx
+d2afaf471ddb5205cad7676fd16a60d55a94dbc7ab5e4abc58a12535a7340cb3  data/october-source-recovery/snps-2025-data-release-supporting-documentation_fr.docx
 2b22e8306aa664579daed81e73c7e2e1a622f645f690f8233fdd16f4b41bb0ac  data/open-canada-2026-11/esdc-wfa-benchmarks/esdc-ee-occupational-groups-noc-mapping-2021-census-en.csv
 c94a31b13fd77c15c3e8117d8cb9d526dafcc1847041424803fa75c6e534d92f  data/open-canada-2026-11/esdc-wfa-benchmarks/esdc-ee-occupational-groups-noc-mapping-2021-census-fr.csv
 afac9e3f0ebd88328f69af38960557883d0f425e59609ce055bf1d8de8e9393a  data/open-canada-2026-11/esdc-wfa-benchmarks/esdc-wfa-2006-visible-minorities-eeog-en.csv
