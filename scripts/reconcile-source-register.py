@@ -337,6 +337,14 @@ def main():
             status['excluded'] = 'not approved in the source register'
         elif e.get('inventoryStatus') in EXCLUDED_STATUS:
             status['excluded'] = 'register status: ' + e['inventoryStatus']
+        # Excluded inventory records remain in the register for audit, but must
+        # never advertise a download or analytical coverage on this public site.
+        # In particular, a coincidental file-size match is not a source identity.
+        if status['excluded']:
+            status.update(verified=False, hosted=[], downloadable=False, searchable=False,
+                          departmental=0, analysis=[])
+            status.pop('verifiedDrivePaths', None)
+            status.pop('snapshotCoverage', None)
         for k in ('verified', 'hosted', 'downloadable', 'searchable', 'departmental', 'analysis'):
             if status[k]:
                 counts[k] += 1
