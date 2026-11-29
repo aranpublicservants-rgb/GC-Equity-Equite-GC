@@ -1,0 +1,40 @@
+{
+  "sources": [
+    {
+      "file": "representation-designated-groups_occupational-groups.csv",
+      "url": "https://open.canada.ca/data/dataset/e7db3b72-e459-44a6-a749-5d64b57dc3d9/resource/1fd24a95-8f39-410f-a669-46d11e48583b/download/representation-designated-groups_occupational-groups.csv",
+      "bytes": 919,
+      "en": "CSIS employment equity occupational groups, 2017–2018",
+      "fr": "Groupes professionnels d’équité en matière d’emploi du SCRS, 2017–2018"
+    },
+    {
+      "file": "snps-2025-data-release-supporting-documentation_en.docx",
+      "url": "https://open.canada.ca/data/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22/resource/fc3e0cda-1d7c-4502-8b39-a4be26dc9341/download/snps-2025-data-release-supporting-documentation_en.docx",
+      "bytes": 40176,
+      "en": "2025 Staffing and Non-Partisanship Survey: supporting documentation (English)",
+      "fr": "Sondage sur la dotation et l’impartialité politique de 2025 : document d’appui (anglais)"
+    },
+    {
+      "file": "snps-2025-data-release-supporting-documentation_fr.docx",
+      "url": "https://open.canada.ca/data/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22/resource/c5606da0-4239-4b0f-b459-4b24d3c3d0f1/download/snps-2025-data-release-supporting-documentation_fr.docx",
+      "bytes": null,
+      "en": "2025 Staffing and Non-Partisanship Survey: supporting documentation (French)",
+      "fr": "Sondage sur la dotation et l’impartialité politique de 2025 : document d’appui (français)"
+    },
+    {
+      "file": "psc-staffing-dashboard-supporting-documentation-english-2024-2025.docx",
+      "url": "https://open.canada.ca/data/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c/resource/65f12418-f207-4e0c-9d7c-87c407d20e21/download/psc-staffing-dashboard-supporting-documentation-english-2024-2025.docx",
+      "bytes": 53463,
+      "en": "PSC Staffing Dashboard 2024–2025: supporting documentation (English)",
+      "fr": "Tableau de bord de la dotation de la CFP 2024–2025 : document d’appui (anglais)"
+    },
+    {
+      "file": "psc-staffing-dashboard-supporting-documentation-french-2024-2025.docx",
+      "url": "https://open.canada.ca/data/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c/resource/087dec3a-8072-4282-8c9b-cc833ca81ab5/download/psc-staffing-dashboard-supporting-documentation-french-2024-2025.docx",
+      "bytes": null,
+      "en": "PSC Staffing Dashboard 2024–2025: supporting documentation (French)",
+      "fr": "Tableau de bord de la dotation de la CFP 2024–2025 : document d’appui (français)"
+    }
+  ],
+  "notes": "Original publisher downloads only. Size comparison to Drive is not byte verification. Store French counterparts separately."
+}

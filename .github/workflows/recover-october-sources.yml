@@ -1,0 +1,33 @@
+name: Recover October public source documents
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/october-source-recovery.json','scripts/recover-october-sources.py','.github/workflows/recover-october-sources.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: recover-october-sources
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/recover-october-sources.py
+      - name: Publish original sources and verification results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/october-source-recovery
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive October public source documents and checksums"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Verify every requested source was stored
+        run: python -c "import json; x=json.load(open('data/october-source-recovery/manifest.json')); assert all(r['stored'] for r in x['sources']), 'Some publisher downloads failed; see manifest'"
