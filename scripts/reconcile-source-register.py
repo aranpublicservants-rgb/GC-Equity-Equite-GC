@@ -28,6 +28,7 @@ Usage: python3 scripts/reconcile-source-register.py [--check]
 """
 import gzip, hashlib, json, re, sys
 from pathlib import Path
+from functools import lru_cache
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -213,7 +214,31 @@ def main():
                 for path in evidence.get('paths', []) + ([evidence['path']] if evidence.get('path') else []):
                     audited[path] = (evidence['gitBlob'], 'drive-original-byte-match')
 
+    # Independent November 29 original survey audit. Gzip copies are checked
+    # against the original uncompressed SHA-256, not their compressed bytes.
+    survey_paths = {}
+    survey_audit = ROOT / 'docs/drive-survey-byte-verification-2026-11-29.json'
+    if survey_audit.exists():
+        for rec in json.loads(survey_audit.read_text(encoding='utf-8'))['rows']:
+            for path in rec['exactPaths']:
+                survey_paths[path] = (rec['sha256'], False)
+            for item in rec['archiveMatches']:
+                if item['path'].endswith('.gz'):
+                    survey_paths[item['path']] = (rec['sha256'], True)
+    psc_by_path = {f['path']: f for f in psc.get('files', []) if f.get('path') and f.get('sha256')}
+
+    @lru_cache(maxsize=None)
     def audited_method(path):
+        survey = survey_paths.get(path)
+        p = ROOT / path
+        if survey and p.is_file():
+            expected, compressed = survey
+            digest = hashlib.sha256()
+            with (gzip.open(p, 'rb') if compressed else p.open('rb')) as f:
+                for block in iter(lambda: f.read(1 << 20), b''):
+                    digest.update(block)
+            if digest.hexdigest() == expected:
+                return 'drive-original-byte-match'
         item = audited.get(path)
         p = ROOT / path
         if not item or not p.is_file():
@@ -295,7 +320,7 @@ def main():
                     verified = 'sha256-recorded-at-download'
         # Only promote a multi-file entry when every hosted path has been audited.
         audit_methods = [audited_method(p) for p in set(hosted)]
-        if not verified and audit_methods and all(audit_methods):
+        if (not verified or verified.startswith('exact-size-')) and audit_methods and all(audit_methods):
             verified = ('drive-original-decoded-text-match' if 'drive-original-decoded-text-match' in audit_methods else 'drive-original-byte-match')
         expected_snapshots = overrides.get(e['id'], {}).get('snapshots', [])
         snapshot_coverage = None
@@ -313,6 +338,15 @@ def main():
             verified = None
         hosted = sorted(set(hosted))
         plain = [h for h in hosted if not h.startswith('pses-data:')]
+        # Same publisher dataset UUID and exact filename identify a PSC resource.
+        # Require its recorded publisher-download hash to match the actual file.
+        if verified and verified.startswith('exact-size-') and len(hosted) == 1:
+            f = psc_by_path.get(hosted[0])
+            dataset = re.search(r'/dataset/(' + UUID.pattern + r')', url)
+            if (f and dataset and dataset.group(1) in f.get('url', '')
+                    and f.get('file', '').lower() in e['name'].lower()
+                    and sha256(ROOT / hosted[0]) == f['sha256']):
+                verified = 'sha256'
         keys = keys_for(e, plain + [h.split(':', 1)[1] for h in hosted if h.startswith('pses-data:')])
         link_keys = keys if plain else {k for k in keys if not k.startswith('data/')}
         status = {
@@ -356,7 +390,7 @@ def main():
                      'publisher': e.get('publisher'), 'source': url, 'inventoryStatus': e.get('inventoryStatus'),
                      'approved': e.get('approved'), **status})
     out = {
-        'asOf': '2026-11-27',
+        'asOf': '2026-11-29',
         'register': REGISTER.relative_to(ROOT).as_posix(),
         'method': ('Each register entry is checked against the current repository: recorded SHA-256 values, '
                    'the pses-data partition manifest, original Drive staging-file byte or decoded-text checks, publisher URLs, resource UUIDs, file names and repository '

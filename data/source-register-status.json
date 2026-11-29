@@ -1,5 +1,5 @@
 {
- "asOf": "2026-11-27",
+ "asOf": "2026-11-29",
  "register": "data/public-source-register-2026-11-24.json",
  "method": "Each register entry is checked against the current repository: recorded SHA-256 values, the pses-data partition manifest, original Drive staging-file byte or decoded-text checks, publisher URLs, resource UUIDs, file names and repository paths. Counts for departmental pages are the number of organization files citing the source. Hosted and verified are entry-level indicators of at least one copy, not proof that all editions or languages are held. Multi-report snapshot coverage is reported separately. No match means no evidence was found in this repository, not that the source is unavailable.",
  "entries": 538,
@@ -50,7 +50,13 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/register-gaps-2026-11/u-60de0d1d997e7577/2008_results-resultats.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0003",
@@ -61,7 +67,7 @@
    "source": "https://open.canada.ca/data/dataset/55aafdd7-78c4-4fc1-afd3-5611c1c33dd3/resource/142af1d0-a177-4b69-8686-7aae9f83363d/download/pses-saff2011_overallps.csv",
    "inventoryStatus": "batch-2",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/public-source-archive-2026-11-24/pses2011-overall.csv"
    ],
@@ -69,7 +75,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/public-source-archive-2026-11-24/pses2011-overall.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0004",
@@ -80,7 +92,7 @@
    "source": "https://open.canada.ca/data/dataset/55aafdd7-78c4-4fc1-afd3-5611c1c33dd3/resource/456e7b80-be19-4971-84bc-9456e71f4386/download/pses-saff2011_dept.xls",
    "inventoryStatus": "batch-2",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/public-source-archive-2026-11-24/pses2011-dept.xls"
    ],
@@ -88,7 +100,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/public-source-archive-2026-11-24/pses2011-dept.xls",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0005",
@@ -99,7 +117,7 @@
    "source": "https://open.canada.ca/data/dataset/55aafdd7-78c4-4fc1-afd3-5611c1c33dd3/resource/8413ff87-b68c-4d91-88bb-0352338c6ba4/download/pses2011_documentation.xls",
    "inventoryStatus": "batch-2",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/public-source-archive-2026-11-24/pses2011-supporting-documentation.xls"
    ],
@@ -107,7 +125,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/public-source-archive-2026-11-24/pses2011-supporting-documentation.xls",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0006",
@@ -270,7 +294,13 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/pses-supporting-documentation/pses2014-supporting-documentation.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0015",
@@ -342,7 +372,13 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/register-gaps-2026-11/u-dda73ba98ab67f4d/2017_PSES_SAFF_Subset-1_Sous-ensemble-1.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0019",
@@ -437,7 +473,13 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/pses-supporting-documentation/pses2017-supporting-documentation.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0024",
@@ -467,7 +509,7 @@
    "source": "https://www.canada.ca/content/dam/tbs-sct/images/modernizing-modernisation/pses-saff/2017-pses-supporting-saff-reference.xls",
    "inventoryStatus": "batch-2",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/public-source-archive-2026-11-24/pseas2017-supporting-documentation.xls"
    ],
@@ -475,7 +517,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/public-source-archive-2026-11-24/pseas2017-supporting-documentation.xls",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0026",
@@ -496,7 +544,13 @@
    "analysis": [
     "scripts/build-department-survey-trends.py"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/pses-2018/2018_PSES_SAFF_Subset-1_Sous-ensemble-1.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0027",
@@ -612,7 +666,13 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/pses-supporting-documentation/pses2018-supporting-documentation.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0033",
@@ -633,7 +693,13 @@
    "analysis": [
     "scripts/build-department-survey-trends.py"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/pses-2019/2019_PSES_SAFF_-20subset-1_Sous-ensemble-1.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0034",
@@ -749,7 +815,13 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/pses-supporting-documentation/pses2019-supporting-documentation.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0040",
@@ -760,7 +832,7 @@
    "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/2019-PSES-Diversity-and-Inclusion-Tables_SAFF-2019-Tableaux-diversit%C3%A9-et-inclusion.xlsx",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/pses-2019/pses2019-diversity-inclusion-tables.xlsx"
    ],
@@ -768,7 +840,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/pses-2019/pses2019-diversity-inclusion-tables.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0041",
@@ -793,7 +871,13 @@
     "scripts/build-pses-level1-map.py",
     "scripts/build-pses-trend.py"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/pses-2020/subset-1-sous-ensemble-1.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0042",
@@ -975,7 +1059,13 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/pses-supporting-documentation/pses2020-supporting-documentation.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0051",
@@ -986,7 +1076,7 @@
    "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/2020-PSES-Diversity-and-Inclusion-Tables_SAFF-2020-Tableaux-diversit%C3%A9-et-inclusion.xlsx",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/pses-2020/pses2020-diversity-inclusion-tables.xlsx"
    ],
@@ -994,7 +1084,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/pses-2020/pses2020-diversity-inclusion-tables.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0052",
@@ -1015,7 +1111,13 @@
    "analysis": [
     "scripts/build-department-survey-trends.py"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/pses-2022-2023/subset-1-2022_2023-pses-open-dataset-with-labels_sous-ensemble-1-ensemble-de-donnees-ouvertes-du.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0053",
@@ -1218,7 +1320,7 @@
    "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/2022-2023%20PSES%20Supporting%20Documentation-Documents%20de%20r%C3%A9f%C3%A9rence%20du%20SAFF%202022-2023.xlsx",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/ee-reports/pses2022-23-supporting-documentation.xlsx"
    ],
@@ -1226,7 +1328,13 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/ee-reports/pses2022-23-supporting-documentation.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0064",
@@ -1237,7 +1345,7 @@
    "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/2022%C2%AD_2023_PSES_Results%20Tables_2022_2023_SAFF_tableaux_de_r%C3%A9sultats.xlsx",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/pses-2022-2023/pses2022-23-results-tables.xlsx"
    ],
@@ -1245,7 +1353,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/pses-2022-2023/pses2022-23-results-tables.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0065",
@@ -1287,7 +1401,13 @@
     "scripts/build-pses-level1-map.py",
     "scripts/build-pses-trend.py"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/pses-2024/subset-1-sous-ensemble-1.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0067",
@@ -1444,7 +1564,7 @@
    "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/2024%20PSES%20Supporting%20Documentation-Documents%20de%20r%C3%A9f%C3%A9rence%20du%20SAFF%202024.xlsx",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/pses-2024/pses2024-supporting-documentation.xlsx"
    ],
@@ -1452,7 +1572,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/pses-2024/pses2024-supporting-documentation.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0075",
@@ -1463,7 +1589,7 @@
    "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2024/PSES_Employment%20Equity%20Results%20Tables%202024%20-%20Tableaux%20des%20r%C3%A9sultats%20de%20l%E2%80%99%C3%A9quit%C3%A9%20en%20mati%C3%A8re%20d%E2%80%99emploi%20du%20SAFF%202024.xlsx",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/pses-2024/pses2024-ee-results-tables.xlsx"
    ],
@@ -1471,7 +1597,13 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/pses-2024/pses2024-ee-results-tables.xlsx",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0076",
@@ -1571,7 +1703,21 @@
     "scripts/build-pses-level1-map.py",
     "scripts/build-pses-trend.py"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/register-gaps-2026-11/u-103fbb486beee226/subset-1-sous-ensemble-1.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-3bf8325676eabc46/2024-PSES-Supporting-Documentation-Documents-de-r-f-rence-du-SAFF-2024.xlsx.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-4f94d5d1bcb8a375/PSES_Employment-Equity-Results-Tables-2024---Tableaux-des-r-sultats-de-l-quit-en-mati-re-d-emploi-du-SAFF-2024.xlsx.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0080",
@@ -1685,7 +1831,89 @@
    "analysis": [
     "scripts/build-where-data-agree.py"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/register-gaps-2026-11/u-19c4349f76a63b8a/CFPPSC_SNPS16.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-31b783184b087081/CFPPSC_SNPS14E.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-3b83260c5c867a39/CFPPSC_SNPS15.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-5fde9ce7673e6f1c/CFPPSC_SNPS05.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-627fc3a62ce3cd88/CFPPSC_SNPS13.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-65ec039d460189f6/CFPPSC_SNPS12.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-6eed70996b087a2d/CFPPSC_SNPS01.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-73c6675638d8f103/CFPPSC_SNPS03.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-83434887acf6dec5/CFPPSC_SNPS19.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-89928e6eacc184cd/CFPPSC_SNPS14F.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-a37a68061e9f1e57/CFPPSC_SNPS11.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-be532840a223520c/CFPPSC_SNPS04.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-bfeec51f343ed4a3/CFPPSC_SNPS14V.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-cf53f3af630d6e5b/CFPPSC_SNPS17.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-d8052cf99d05844f/CFPPSC_SNPS02.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-d853f95b9b4bfcfa/CFPPSC_SNPS06.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-de523c8013a0a34d/CFPPSC_SNPS07.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-ea191abfa539ebf3/CFPPSC_SNPS09.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-f023613324ee393a/CFPPSC_SNPS18.csv.gz",
+     "method": "drive-original-byte-match"
+    },
+    {
+     "path": "data/register-gaps-2026-11/u-f78e79665efd69ff/CFPPSC_SNPS10.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0085",
@@ -1799,7 +2027,7 @@
    "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS07.csv.gz"
    ],
@@ -1807,7 +2035,13 @@
    "searchable": true,
    "departmental": 5,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS07.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0091",
@@ -1818,7 +2052,7 @@
    "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS08.csv.gz"
    ],
@@ -1826,7 +2060,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS08.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0092",
@@ -1837,7 +2077,7 @@
    "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS09.csv.gz"
    ],
@@ -1845,7 +2085,13 @@
    "searchable": true,
    "departmental": 5,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS09.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0093",
@@ -1856,7 +2102,7 @@
    "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS10.csv.gz"
    ],
@@ -1864,7 +2110,13 @@
    "searchable": true,
    "departmental": 5,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS10.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0094",
@@ -1913,7 +2165,7 @@
    "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2018/snps-2018-organization-level-report-dataset.csv"
    ],
@@ -1921,7 +2173,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2018/snps-2018-organization-level-report-dataset.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0097",
@@ -1951,7 +2209,7 @@
    "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS14F.csv.gz"
    ],
@@ -1959,7 +2217,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS14F.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0099",
@@ -1970,7 +2234,7 @@
    "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2018/snps-2018-by-first-official-language-and-region-v.csv"
    ],
@@ -1978,7 +2242,13 @@
    "searchable": true,
    "departmental": 3,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2018/snps-2018-by-first-official-language-and-region-v.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0100",
@@ -1989,7 +2259,7 @@
    "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2018/snps-2018-response-profile-data.csv"
    ],
@@ -1997,7 +2267,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2018/snps-2018-response-profile-data.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0101",
@@ -2008,7 +2284,7 @@
    "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2018/snps-2018-list-of-questions.csv"
    ],
@@ -2016,7 +2292,13 @@
    "searchable": true,
    "departmental": 3,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2018/snps-2018-list-of-questions.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0102",
@@ -2027,7 +2309,7 @@
    "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2018/snps-2018-list-of-departments.csv"
    ],
@@ -2035,7 +2317,13 @@
    "searchable": true,
    "departmental": 3,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2018/snps-2018-list-of-departments.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0103",
@@ -2065,7 +2353,7 @@
    "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS19.csv.gz"
    ],
@@ -2073,7 +2361,13 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS19.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0105",
@@ -2084,7 +2378,7 @@
    "source": "https://open.canada.ca/data/en/dataset/90705678-982e-49db-8f1b-13e93ede3a95",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2021/snps-2021-by-department.csv"
    ],
@@ -2094,7 +2388,13 @@
    "analysis": [
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2021/snps-2021-by-department.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0106",
@@ -2105,7 +2405,7 @@
    "source": "https://open.canada.ca/data/en/dataset/90705678-982e-49db-8f1b-13e93ede3a95",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS02.csv.gz"
    ],
@@ -2116,7 +2416,13 @@
     "scripts/build-where-data-agree.py",
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS02.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0107",
@@ -2127,7 +2433,7 @@
    "source": "https://open.canada.ca/data/en/dataset/90705678-982e-49db-8f1b-13e93ede3a95",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS03.csv.gz"
    ],
@@ -2138,7 +2444,13 @@
     "scripts/build-where-data-agree.py",
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS03.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0108",
@@ -2149,7 +2461,7 @@
    "source": "https://open.canada.ca/data/en/dataset/90705678-982e-49db-8f1b-13e93ede3a95",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS04.csv.gz"
    ],
@@ -2160,7 +2472,13 @@
     "scripts/build-where-data-agree.py",
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS04.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0109",
@@ -2171,7 +2489,7 @@
    "source": "https://open.canada.ca/data/en/dataset/90705678-982e-49db-8f1b-13e93ede3a95",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS05.csv.gz"
    ],
@@ -2182,7 +2500,13 @@
     "scripts/build-where-data-agree.py",
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS05.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0110",
@@ -2193,7 +2517,7 @@
    "source": "https://open.canada.ca/data/en/dataset/90705678-982e-49db-8f1b-13e93ede3a95",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS06.csv.gz"
    ],
@@ -2203,7 +2527,13 @@
    "analysis": [
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS06.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0111",
@@ -2214,7 +2544,7 @@
    "source": "https://open.canada.ca/data/en/dataset/90705678-982e-49db-8f1b-13e93ede3a95",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS07.csv.gz"
    ],
@@ -2224,7 +2554,13 @@
    "analysis": [
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS07.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0112",
@@ -2235,7 +2571,7 @@
    "source": "https://open.canada.ca/data/en/dataset/90705678-982e-49db-8f1b-13e93ede3a95",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS08.csv.gz"
    ],
@@ -2245,7 +2581,13 @@
    "analysis": [
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS08.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0113",
@@ -2256,7 +2598,7 @@
    "source": "https://open.canada.ca/data/en/dataset/90705678-982e-49db-8f1b-13e93ede3a95",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS09.csv.gz"
    ],
@@ -2266,7 +2608,13 @@
    "analysis": [
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS09.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0114",
@@ -2277,7 +2625,7 @@
    "source": "https://open.canada.ca/data/en/dataset/90705678-982e-49db-8f1b-13e93ede3a95",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS10.csv.gz"
    ],
@@ -2287,7 +2635,13 @@
    "analysis": [
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS10.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0115",
@@ -2298,7 +2652,7 @@
    "source": "https://open.canada.ca/data/en/dataset/90705678-982e-49db-8f1b-13e93ede3a95",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS11.csv.gz"
    ],
@@ -2308,7 +2662,13 @@
    "analysis": [
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS11.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0116",
@@ -2319,7 +2679,7 @@
    "source": "https://open.canada.ca/data/en/dataset/90705678-982e-49db-8f1b-13e93ede3a95",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2021/snps-2021-data-visualization-dataset.csv"
    ],
@@ -2329,7 +2689,13 @@
    "analysis": [
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2021/snps-2021-data-visualization-dataset.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0117",
@@ -2340,7 +2706,7 @@
    "source": "https://open.canada.ca/data/en/dataset/90705678-982e-49db-8f1b-13e93ede3a95",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2021/snps-2021-response-profile-data.csv"
    ],
@@ -2350,7 +2716,13 @@
    "analysis": [
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2021/snps-2021-response-profile-data.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0118",
@@ -2361,7 +2733,7 @@
    "source": "https://open.canada.ca/data/en/dataset/90705678-982e-49db-8f1b-13e93ede3a95",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2021/snps-2021-list-of-questions.csv"
    ],
@@ -2371,7 +2743,13 @@
    "analysis": [
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2021/snps-2021-list-of-questions.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0119",
@@ -2382,7 +2760,7 @@
    "source": "https://open.canada.ca/data/en/dataset/90705678-982e-49db-8f1b-13e93ede3a95",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2021/snps-2021-list-of-departments.csv"
    ],
@@ -2392,7 +2770,13 @@
    "analysis": [
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2021/snps-2021-list-of-departments.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0120",
@@ -2403,7 +2787,7 @@
    "source": "https://open.canada.ca/data/en/dataset/90705678-982e-49db-8f1b-13e93ede3a95",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-decompressed",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS16.csv.gz"
    ],
@@ -2413,7 +2797,13 @@
    "analysis": [
     "where-data-agree.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS16.csv.gz",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0121",
@@ -3495,7 +3885,7 @@
    "source": "https://open.canada.ca/data/en/dataset/a8d64d9c-db9a-4f71-8be4-f11eaf4d306d",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/survey-of-staffing-2017/sos-2017-summary-of-results-by-organization.csv"
    ],
@@ -3505,7 +3895,13 @@
    "analysis": [
     "scripts/build-where-data-agree.py"
    ],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/survey-of-staffing-2017/sos-2017-summary-of-results-by-organization.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0173",
@@ -3516,7 +3912,7 @@
    "source": "https://open.canada.ca/data/en/dataset/a8d64d9c-db9a-4f71-8be4-f11eaf4d306d",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/open-canada-2026-11/survey-of-staffing-2017/sos-2017-organizational-data-profiles.csv"
    ],
@@ -3524,7 +3920,13 @@
    "searchable": true,
    "departmental": 3,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/open-canada-2026-11/survey-of-staffing-2017/sos-2017-organizational-data-profiles.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0174",
@@ -3724,7 +4126,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar1a.csv"
    ],
@@ -3749,7 +4151,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar1b.csv"
    ],
@@ -3797,7 +4199,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/CFPPSC_AR1D.csv"
    ],
@@ -3822,7 +4224,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/CFPPSC_AR1E.csv"
    ],
@@ -3847,7 +4249,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar1f.csv"
    ],
@@ -3872,7 +4274,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar1g.csv"
    ],
@@ -3897,7 +4299,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar1h.csv"
    ],
@@ -3922,7 +4324,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar1i.csv"
    ],
@@ -3947,7 +4349,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/CFPPSC_AR1J.csv"
    ],
@@ -3972,7 +4374,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/CFPPSC_AR1K.csv"
    ],
@@ -3997,7 +4399,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar1l.csv"
    ],
@@ -4041,7 +4443,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/CFPPSC_AR1N.csv"
    ],
@@ -4107,7 +4509,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar1q.csv"
    ],
@@ -4132,7 +4534,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/CFPPSC_AR1R.csv"
    ],
@@ -4157,7 +4559,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/CFPPSC_AR1S.csv"
    ],
@@ -4182,7 +4584,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/CFPPSC_AR1T.csv"
    ],
@@ -4207,7 +4609,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/CFPPSC_AR1U.csv"
    ],
@@ -4232,7 +4634,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/CFPPSC_AR1V.csv"
    ],
@@ -4257,7 +4659,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/CFPPSC_AR1W.csv"
    ],
@@ -4282,7 +4684,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/CFPPSC_AR1X.csv"
    ],
@@ -4307,7 +4709,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar1y.csv"
    ],
@@ -4332,7 +4734,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar1aa.csv"
    ],
@@ -4357,7 +4759,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar1bb.csv"
    ],
@@ -4382,7 +4784,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/CFPPSC_AR1CC.csv"
    ],
@@ -4407,7 +4809,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar1dd.csv"
    ],
@@ -4432,7 +4834,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/CFPPSC_AR1EE.csv"
    ],
@@ -4457,7 +4859,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar1ff.csv"
    ],
@@ -4482,7 +4884,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar1gg.csv"
    ],
@@ -4507,7 +4909,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar1z.csv"
    ],
@@ -4532,7 +4934,7 @@
    "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar1hh.csv"
    ],
@@ -4577,7 +4979,7 @@
    "source": "https://open.canada.ca/data/en/dataset/845f9e76-d03e-4652-8f43-bb777ab1d52b",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar2a.csv"
    ],
@@ -4621,7 +5023,7 @@
    "source": "https://open.canada.ca/data/en/dataset/845f9e76-d03e-4652-8f43-bb777ab1d52b",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/CFPPSC_AR2C.csv"
    ],
@@ -4646,7 +5048,7 @@
    "source": "https://open.canada.ca/data/en/dataset/845f9e76-d03e-4652-8f43-bb777ab1d52b",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar2d.csv"
    ],
@@ -4671,7 +5073,7 @@
    "source": "https://open.canada.ca/data/en/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar4a.csv"
    ],
@@ -4696,7 +5098,7 @@
    "source": "https://open.canada.ca/data/en/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar4b.csv"
    ],
@@ -4721,7 +5123,7 @@
    "source": "https://open.canada.ca/data/en/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar4c.csv"
    ],
@@ -4746,7 +5148,7 @@
    "source": "https://open.canada.ca/data/en/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar4d.csv"
    ],
@@ -4771,7 +5173,7 @@
    "source": "https://open.canada.ca/data/en/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/ar4e.csv"
    ],
@@ -4796,7 +5198,7 @@
    "source": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/adv_type.csv"
    ],
@@ -4821,7 +5223,7 @@
    "source": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/advs.csv"
    ],
@@ -4846,7 +5248,7 @@
    "source": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/demo_age.csv"
    ],
@@ -4871,7 +5273,7 @@
    "source": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/demo_ee.csv"
    ],
@@ -4896,7 +5298,7 @@
    "source": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/demo_fol.csv"
    ],
@@ -4921,7 +5323,7 @@
    "source": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/demo_group.csv"
    ],
@@ -4946,7 +5348,7 @@
    "source": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/demo_region.csv"
    ],
@@ -4971,7 +5373,7 @@
    "source": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/inflow.csv"
    ],
@@ -4996,7 +5398,7 @@
    "source": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/outflow.csv"
    ],
@@ -5021,7 +5423,7 @@
    "source": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/internal_mob.csv"
    ],
@@ -5046,7 +5448,7 @@
    "source": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/reappointments.csv"
    ],
@@ -5071,7 +5473,7 @@
    "source": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/vha_1.csv"
    ],
@@ -5117,7 +5519,7 @@
    "source": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/psc/vha_3.csv"
    ],
@@ -8483,7 +8885,7 @@
    "source": "https://www.canada.ca/content/dam/csis-scrs/dataset/Representation-of-Designated-Group-Members-by-Employment-Representation-de-membres-de-groupes-designes.csv",
    "inventoryStatus": "batch-2",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/public-source-archive-2026-11-24/csis-occupational-representation-2015-2016.csv"
    ],
@@ -8735,7 +9137,7 @@
    "source": "https://open.canada.ca/data/en/dataset/c57a38fb-62e0-4025-b83d-583f4f880a43",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/employer-equity-sources-2026-11/csps/csps-ee-representation-data-dictionary-2021-present.xlsx"
    ],
@@ -8811,7 +9213,7 @@
    "source": "https://web.archive.org/web/20201127190453id_/https://www.csps-efpc.gc.ca/OpenGov/Employment_Equity_Representation_2017_2018.xlsx",
    "inventoryStatus": "batch-2",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/public-source-archive-2026-11-24/csps-ee-representation-2017-2018.xlsx"
    ],
@@ -9206,7 +9608,7 @@
    "source": "https://open.canada.ca/data/dataset/e3d448a2-3d6a-465e-b900-93c0b3666a6f/resource/23705252-1708-4327-a8bd-e23021bb9fee/download/cse-annual-ray-in-dollars.csv",
    "inventoryStatus": "batch-2",
    "approved": true,
-   "verified": "exact-size-file",
+   "verified": "drive-original-byte-match",
    "hosted": [
     "data/public-source-archive-2026-11-24/cse-annual-pay-rate-in-dollars.csv"
    ],
