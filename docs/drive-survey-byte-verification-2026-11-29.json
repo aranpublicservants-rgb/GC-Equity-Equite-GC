@@ -5,7 +5,7 @@
   "method": "Materialized original Drive files; computed Git blob SHA-1 and SHA-256 locally. Compared with repository tree and archived original-source hash manifest. No Drive IDs or URLs included. Also compared the per-collection compressed-file manifests for the 2018 PSES and 2021 SNPS.",
   "counts": {
     "exact-drive-byte-match": 27,
-    "exact-drive-source-hash-match": 34
+    "exact-drive-source-hash-match": 41
   },
   "rows": [
     {
@@ -839,7 +839,105 @@
         }
       ],
       "status": "exact-drive-source-hash-match"
+    },
+    {
+      "name": "pses2014-main-dataset.csv",
+      "bytes": 140283325,
+      "sha256": "beff4ed4bc17e0fa59b45415e067065b13e924c3f2fe7e8c3504d9fd2e730335",
+      "gitBlob": "5d5e0dc5f96e0929e96dbdde249a0caa3f76e194",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "register-gaps/u-a62010940867c1b2",
+          "source": "https://www.canada.ca/content/dam/canada/tbs-sct/migration/psm-fpfm/modernizing-modernisation/pses-saff/data/2014-results-resultats.csv"
+        }
+      ],
+      "status": "exact-drive-source-hash-match"
+    },
+    {
+      "name": "pses2014-results-organization.csv",
+      "bytes": 130711720,
+      "sha256": "81f5ee8163a219b4b3d4fad8770518e2953ddd5c040ee5d8fa8f42befe40a2c8",
+      "gitBlob": "92fc86f2ed27470b4553ebe68a03e06c7fec1eec",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "register-gaps/u-ca96a743cc92c9bd",
+          "source": "https://www.canada.ca/content/dam/canada/tbs-sct/migration/psm-fpfm/modernizing-modernisation/pses-saff/data/2014-results-resultats-organization.csv"
+        }
+      ],
+      "status": "exact-drive-source-hash-match"
+    },
+    {
+      "name": "pses2014-subset-group.csv",
+      "bytes": 186699275,
+      "sha256": "792700714e347673e55e0ccb1087a4838cd50664a0794df27effe52d6b4a3031",
+      "gitBlob": "39e7c9a82055489ea4e7dbac1b781525c28dc937",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "register-gaps/u-1482696fddf9dd8f",
+          "source": "https://www.canada.ca/content/dam/canada/tbs-sct/migration/psm-fpfm/modernizing-modernisation/pses-saff/data/2014-results-resultats-group.csv"
+        }
+      ],
+      "status": "exact-drive-source-hash-match"
+    },
+    {
+      "name": "pses2017-subset5.csv",
+      "bytes": 181577190,
+      "sha256": "2a64a13b6fa6adc834bca354fd9ba1a515b22d9a1267045abd78bd060e15bc82",
+      "gitBlob": "c16d9ee6f4a04a04cd93ddd7849ab89906bff651",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "register-gaps/u-3c610efaa01774df",
+          "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-saff/2017/2017_PSES_SAFF_Subset-5_Sous-ensemble-5.csv"
+        }
+      ],
+      "status": "exact-drive-source-hash-match"
+    },
+    {
+      "name": "pses2018-subset5.csv",
+      "bytes": 124205627,
+      "sha256": "f47f29f91bc356b0326f040e58c2630cc4f016cff64a1f3cfcdecadb384a4c48",
+      "gitBlob": "2d94ddc3449b7c7c7558592049bb73bcc7f55b0d",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "register-gaps/u-a265121493deea01",
+          "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-saff/2018/2018_PSES_SAFF_Subset-5_Sous-ensemble-5.csv"
+        }
+      ],
+      "status": "exact-drive-source-hash-match"
+    },
+    {
+      "name": "snps-2018-by-occupational-group.csv",
+      "bytes": 139556206,
+      "sha256": "6d8bab1ae9b550cb2025df94f41f16a751d4c917f719058787c36e935a49f359",
+      "gitBlob": "01c02516eb8bb0ac72a543977977d437e45b78e1",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS08.csv.gz",
+          "source": "https://www.canada.ca/content/dam/psc-cfp/documents/data-donnees/snps-sdip/CFPPSC_SNPS08.csv"
+        }
+      ],
+      "status": "exact-drive-source-hash-match"
+    },
+    {
+      "name": "snps-2021-by-occupational-group.csv",
+      "bytes": 132900894,
+      "sha256": "d1ba83e7698bbe543ddaeb5ae94c7acf76bf769aface4988316b9c75dc1dbff2",
+      "gitBlob": "acb432532f05f29871524619c78074b12ec16393",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS08.csv.gz",
+          "source": "https://www.canada.ca/content/dam/psc-cfp/documents/data-donnees/snps-sdip/2021/CFPPSC_SNPS08.csv"
+        }
+      ],
+      "status": "exact-drive-source-hash-match"
     }
   ],
-  "lastCheckedCommit": "5468d806eb7e8a0c74665199804413c393c746cf"
+  "lastCheckedCommit": "3d2b1b8c9a453269a63edfa301e2c7f70a0ac820"
 }
