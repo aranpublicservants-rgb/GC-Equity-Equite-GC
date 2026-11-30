@@ -7,7 +7,7 @@ const server=http.createServer((req,res)=>{try{const url=new URL(req.url,'http:/
 (async()=>{let browser;try{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+prefix;browser=await chromium.launch({headless:true});
  const employer=reg.organizations.find(o=>o.id==='dfo');
- for(const [lang,width] of [['en',1280],['fr',390]]){
+ for(const [lang,width] of [['en',1280],['fr',1280],['en',390],['fr',390]]){
   const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'dfo/?lang='+lang,{waitUntil:'domcontentloaded'});
   const panel=page.locator('#staff-explorer-'+lang);await panel.locator(':scope > summary').click();
