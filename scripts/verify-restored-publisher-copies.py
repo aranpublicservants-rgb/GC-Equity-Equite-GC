@@ -23,12 +23,12 @@ def row_key(row):
     return hashlib.blake2b("\x1f".join(row).encode("utf-8"), digest_size=12).digest()
 
 
-def publisher_rows(url):
+def publisher_rows(url, encoding="utf-8-sig"):
     """Stream the original: return (sha256, bytes, Counter of row keys, header)."""
     req = urllib.request.Request(urllib.parse.quote(url, safe=":/?&=%#~+"), headers=AGENT)
     h, n, rows, header = hashlib.sha256(), 0, collections.Counter(), None
     with urllib.request.urlopen(req, timeout=180) as r:
-        dec = codecs.getincrementaldecoder("utf-8-sig")(errors="strict")
+        dec = codecs.getincrementaldecoder(encoding)(errors="strict")   # the encoding recorded at restoration
         buf = ""
         def lines():
             nonlocal buf, n
@@ -66,13 +66,17 @@ def main():
     for f in files:
         rec = {"originalName": f["originalName"], "dataset": f.get("dataset"), "title": f.get("title"), "publisherUrl": f["publisherUrl"],
                "expectedSha256": f.get("archivedSha256"), "expectedBytes": f.get("sourceBytes"), "expectedRows": f.get("rows")}
+        ok, err = False, None
         for attempt in range(3):
             try:
-                sha, size, prow, phdr = publisher_rows(f["publisherUrl"]); break
+                sha, size, prow, phdr = publisher_rows(f["publisherUrl"], f.get("encodingConvertedFrom") or "utf-8-sig"); ok = True; break
+            except UnicodeDecodeError as e:   # not a network problem: retrying will not help
+                err = f"{type(e).__name__}: {e}"; break
             except Exception as e:
                 err = f"{type(e).__name__}: {e}"; time.sleep(10 * (attempt + 1))
-        else:
-            rec.update(status="unreachable", error=err); unreachable += 1; out.append(rec); print("unreachable", f["originalName"], err, flush=True); continue
+        if not ok:
+            status = "unreadable" if err and err.startswith("UnicodeDecodeError") else "unreachable"
+            rec.update(status=status, error=err); unreachable += 1; out.append(rec); print(status, f["originalName"], err, flush=True); continue
         qrow, qhdr = partition_rows(f)
         only_pub, only_part = prow - qrow, qrow - prow
         rec.update(sha256=sha, bytes=size, publisherRows=sum(prow.values()), partitionRows=sum(qrow.values()),

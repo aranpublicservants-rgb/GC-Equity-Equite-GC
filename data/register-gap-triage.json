@@ -2015,6 +2015,28 @@
    "departmental": 5
   },
   {
+   "id": "GC-0129",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by Age group",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0151",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - By department and by Age group",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
    "id": "GC-0243",
    "family": "PSC-staffing",
    "name": "Advertisements to the Public Service - FY2017-2018 (adv_2017_2018.csv)",
@@ -2162,28 +2184,6 @@
    "family": "PSC-surveys",
    "name": "SNPS 2021 - By department and by diploma",
    "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0129",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by Age group",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0151",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by Age group",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "class": "substantive",
    "missing": [
     "analysis"

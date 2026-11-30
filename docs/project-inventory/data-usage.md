@@ -9,26 +9,25 @@ or it is only held for fetching and checks. Static evidence only: no browser run
 
 - Pages: 341 (233 department profile, 83 page, 25 tool).
 - Data files: 5167 (2852 in a folder a build script reads, 1746 in a catalogue or folder the site reads, 282 offered for download only, 217 used by the site, 41 feeds a build script, 26 held for fetching or checks, 3 unclear: a build script names a file of the same name).
-- GitHub Actions workflows: 40.
-- Source register (2026-11-29): 383 eligible entries; 382 hosted, 205 searchable, 67 used in analysis, 380 fully verified. "Searchable" and "used in analysis" are narrow technical flags (in the assistant catalogue; named by a build script); the per-file table below is the better guide to what the site actually uses.
+- GitHub Actions workflows: 42.
+- Source register (2026-11-29): 383 eligible entries; 383 hosted, 205 searchable, 67 used in analysis, 381 fully verified. "Searchable" and "used in analysis" are narrow technical flags (in the assistant catalogue; named by a build script); the per-file table below is the better guide to what the site actually uses.
 
 ## Source register vs what the site does 
 
-- The register says **not used in analysis**, but the site uses or builds from the files: 0 entries.
+- The register says **not used in analysis**, but the site uses or builds from the files: 1 entries.
 - The register says **used in analysis**, but no page or build script reads the entry's own hosted copies: 0 entries. This is a lead, not a defect: the code the register names (`registerAnalysisBy` in the JSON) may read another copy of the same data. Check that code before treating any of these as unused.
 - Reviewed by reading the code (`data/register-analysis-review-*.json`, applied by the register): 108 entries, 45 used and 63 not used. These are not listed as leads.
 
 | What the site does with the entry's files | Entries |
 |---|---|
-| offered for download only | 128 |
-| in a catalogue or folder the site reads | 117 |
+| offered for download only | 127 |
+| in a catalogue or folder the site reads | 118 |
 | large file on the pses-data branch | 47 |
 | feeds a build script | 37 |
 | in a folder a build script reads | 36 |
-| used by the site | 12 |
+| used by the site | 13 |
 | held for fetching or checks | 3 |
 | unclear: a build script names a file of the same name | 2 |
-| no hosted copy | 1 |
 
 Per-entry detail: `registerVsSite` in `docs/project-inventory/data-usage.json`.
 
@@ -216,12 +215,14 @@ a lead, not a verdict: check the file before treating it as unused.
 | `.github/workflows/refresh-profile-publications.yml` Refresh employer publication routes | workflow_dispatch |
 | `.github/workflows/refresh-website-directory.yml` Refresh master website directory | workflow_dispatch |
 | `.github/workflows/restore-verified-source-files.yml` Restore verified GC Equity source tables | workflow_dispatch |
+| `.github/workflows/restored-publisher-copies.yml` Verify restored copies against the publisher | push, workflow_dispatch |
 | `.github/workflows/semantic-search-evaluation.yml` Evaluate existing optional meaning search | workflow_dispatch |
 | `.github/workflows/shared-site-format.yml` Standardize shared website format | push |
 | `.github/workflows/site-accessibility.yml` Site-wide accessibility check | pull_request, schedule, workflow_dispatch |
 | `.github/workflows/site-validate.yml` GC Equity site validation | pull_request, workflow_dispatch, workflow_run |
 | `.github/workflows/source-catalogue-access.yml` Source catalogue access tests | workflow_dispatch, workflow_run |
 | `.github/workflows/source-check.yml` Weekly check of official sources | workflow_dispatch |
+| `.github/workflows/staffing-source-cuts.yml` Staffing survey source partitions | workflow_dispatch |
 | `.github/workflows/survey-options.yml` Clear survey questions and staffing explorer | push |
 | `.github/workflows/update-source-checksums.yml` Refresh hosted source checksums | workflow_dispatch |
 | `.github/workflows/verify-public-deployment.yml` Verify public website deployment | workflow_dispatch |

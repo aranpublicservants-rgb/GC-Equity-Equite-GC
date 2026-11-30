@@ -25,13 +25,10 @@
    "interactive": 1
   },
   "withoutFullVerification": [
-   "GC-0129",
    "GC-0342",
    "GC-0343"
   ],
-  "noHostedCopy": [
-   "GC-0129"
-  ]
+  "noHostedCopy": []
  },
  "entries": [
   {
@@ -2130,7 +2127,7 @@
    "family": "PSC-surveys",
    "name": "SNPS 2023 - By department and by Age group",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "bestHostedCopy": "none",
+   "bestHostedCopy": "csv",
    "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",

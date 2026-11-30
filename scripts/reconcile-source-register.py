@@ -45,6 +45,18 @@ SELF = {OUT.name, REGISTER.name, PRIOR.name, 'source-reconciliation-2026-11-24.j
 RULE_EXCLUDED = {'GC-0460': 'site content rule: no vaccination data'}
 # Reviewed "used in analysis" decisions (data/register-analysis-review-*.json). Text matching credits an entry whenever
 # its dataset page is linked; these entries were checked by reading the code.
+# Restored originals kept as per-organization partitions (assets/restored-datasets.json) and the result of the publisher
+# check (docs/project-inventory/restored-publisher-copies.json): an entry whose source is that resource is hosted as the
+# partitions, and verified when the check found the same bytes and the same rows.
+_rest = ROOT / 'assets/restored-datasets.json'
+_chk = ROOT / 'docs/project-inventory/restored-publisher-copies.json'
+RESTORED = {}
+_checks = json.loads(_chk.read_text(encoding='utf-8'))['files'] if _chk.exists() else {}
+for _f in (json.loads(_rest.read_text(encoding='utf-8'))['files'] if _rest.exists() else []):
+    _m = re.search(r'/resource/([0-9a-f-]{36})', _f.get('publisherUrl') or '')
+    if _m and _f.get('partitions'):
+        RESTORED[_m.group(1)] = {'paths': sorted(p['path'] for p in _f['partitions'].values()),
+                                 'match': _checks.get(_f['originalName'], {}).get('status') == 'match'}
 ANALYSIS_REVIEW = {}
 for _f in sorted((ROOT / 'data').glob('register-analysis-review-*.json')):
     for _id, _r in json.loads(_f.read_text(encoding='utf-8'))['entries'].items():
@@ -323,6 +335,11 @@ def main():
                 verified = 'sha256'
             elif expected and p.suffix == '.gz' and hashlib.sha256(gzip.decompress(p.read_bytes())).hexdigest() == expected:
                 verified = 'sha256-of-decompressed-original'
+        _rm = re.search(r'/resource/([0-9a-f-]{36})', url)
+        if _rm and _rm.group(1) in RESTORED and not hosted:
+            hosted = RESTORED[_rm.group(1)]['paths']
+            if RESTORED[_rm.group(1)]['match']:
+                verified = 'publisher-check-sha256-and-rows'
         size = None if e['id'] in REVIEWED_RESOURCE_URLS else e.get('bytes')
         same = sizes.get(size, []) if size and size > 400 else []
         if hosted and not verified and any(p in hosted for p, _ in same):
