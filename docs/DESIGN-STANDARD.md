@@ -7,10 +7,10 @@ Rules marked **checked** are enforced on every change by `scripts/check-site.py`
 ## Page structure
 
 - Every page loads `gc-shared-shell.css` and `gc-shared-shell.js` with the current stylesheet version marker (`20261130-recourse-2`). Use `python3 scripts/apply-shared-shell.py` to add them. **Checked** (`apply-shared-shell.py --check`, `check-design-standard.py`).
-- The shared shell provides the site name, the four main navigation links, the language button, a skip link and the independence notice. Do not add a second site-wide header.
+- The shared shell provides the site name, the three main navigation links, the language button, a skip link and the independence notice. Do not add a second site-wide header.
 - Every page declares `lang` on `<html>`, a character set, a mobile viewport and a title, and has one `<main>` landmark. **Checked** (`check-design-standard.py`).
 - Every image has an `alt` attribute. Decorative images use `alt=""`. **Checked**.
-- The home page keeps exactly two primary choices on the same page: `#department-data` and `#equity-data`. They stay visible, outside any collapsed section. **Checked** (`audit-publishing.py`, desktop and mobile smoke test).
+- The home page keeps exactly three primary choices on the same page: `#department-data` (Departments and agencies), `#equity-groups` (Equity groups), and `#equity-data` (Equity across the public service). They stay visible, outside any collapsed section. **Checked** (`audit-publishing.py`, desktop and mobile smoke test).
 - Dedicated department pages follow `data/department-page-template.json`: the same ordered sections, a 236px sticky contents column on desktop, a section selector on phones, current-section highlighting and print styles. **Checked** (`check-dedicated-departments.py`, `check-all-department-pages.py`).
 
 ## Language

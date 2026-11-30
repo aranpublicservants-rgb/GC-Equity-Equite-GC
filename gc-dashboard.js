@@ -972,7 +972,7 @@ document.addEventListener('click',e=>{
  if(!same)return;
  const hash=next.hash;
  if(!hash)return;
- if(a.classList.contains('gce-primary-choice')){const area=hash==='#department-data'?'org':'public';$(area+'-topic-picker').value='all';applyTopics(area);}
+ if(a.classList.contains('gce-primary-choice')&&['#department-data','#equity-data'].includes(hash)){const area=hash==='#department-data'?'org':'public';$(area+'-topic-picker').value='all';applyTopics(area);}
  if(selected&&/^#(?:equity-data|public-|related-public-resources)/.test(hash)){
   const picker=$('org-picker');if(picker){picker.value='';renderOrg();}
   if(!$('public-output').children.length)publicTables();

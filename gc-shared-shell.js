@@ -13,7 +13,7 @@ function mount(){
  const inner=el('div','',bar);inner.className='gce-global-inner';
  const brand=el('a','',inner);brand.className='gce-global-brand';
  const nav=el('nav','',inner);
- const items=[['index.html','department-data','Departments and agencies','Ministères et organismes'],['index.html','equity-data','Equity across the public service','Équité dans la fonction publique'],['website-directory/','workplace','Workplace rights and support','Droits et soutien au travail'],['companion-sites/','','All tools and websites','Tous les outils et sites']];
+ const items=[['index.html','department-data','Departments and agencies','Ministères et organismes'],['index.html','equity-groups','Equity groups','Groupes visés par l’équité'],['index.html','equity-data','Equity across the public service','Équité dans la fonction publique']];
  const links=items.map(()=>el('a','',nav));
  const language=el('button','',inner);language.type='button';language.className='gce-global-language';language.hidden=true;
  function nativeLanguage(){
@@ -132,7 +132,7 @@ function carry(event){
  // An explicit public-service-wide destination must not inherit a department.
  // Keep this separate from links to department views and compatible data tools.
  const relative=u.pathname.slice(base.pathname.length);
- if((relative===''||relative==='index.html')&&u.hash==='#equity-data')return;
+ if((relative===''||relative==='index.html')&&['#equity-data','#equity-groups'].includes(u.hash))return;
  if(u.pathname===here.pathname)return;
  if(org&&!u.searchParams.has('org')&&!u.searchParams.has('dept'))u.searchParams.set('org',org);
  if(group&&group!=='all'&&!u.searchParams.has('group'))u.searchParams.set('group',group);

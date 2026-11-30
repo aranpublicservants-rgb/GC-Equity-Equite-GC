@@ -56,8 +56,8 @@ for path in html_files:
     if len(parser.id_values) != len(set(parser.id_values)):
         errors.append('Duplicate IDs: '+str(path.relative_to(ROOT)))
     if path == ROOT/'index.html':
-        if parser.topics != ['#department-data','#equity-data']:
-            errors.append('Homepage must have exactly two same-page choices')
+        if parser.topics != ['#department-data','#equity-groups','#equity-data']:
+            errors.append('Homepage must have exactly three same-page choices')
         if 'org-topic-picker' not in parser.id_values or 'public-topic-picker' not in parser.id_values:
             errors.append('Missing primary topic selectors')
         if len(parser.h1) < 1:
