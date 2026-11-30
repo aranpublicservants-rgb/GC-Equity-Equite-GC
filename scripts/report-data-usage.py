@@ -236,7 +236,7 @@ def main(check=False):
     if check:
         stale = [p.name for p, new in ((OUT_JSON, new_json), (OUT_MD, new_md)) if not p.exists() or p.read_text(encoding="utf-8") != new]
         if stale: print("Out of date:", ", ".join(stale), "- run python3 scripts/report-data-usage.py"); return 1
-        print("Site inventory is up to date."); return 0
+        print("Data-usage report is up to date."); return 0
     OUT_JSON.write_text(new_json, encoding="utf-8"); OUT_MD.write_text(new_md, encoding="utf-8")
     print(json.dumps(inv["totals"], indent=1))
     return 0
