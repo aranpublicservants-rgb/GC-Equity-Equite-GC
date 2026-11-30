@@ -5,6 +5,7 @@
   function pref(k) { try { return localStorage.getItem('pride-' + k); } catch (e) { return null; } }
   var lang = null;
   try { lang = new URLSearchParams(location.search).get('lang'); } catch (e) { lang = null; }
+  if (lang !== 'fr' && lang !== 'en') { try { lang = localStorage.getItem('gcEquityLang'); } catch(e) { lang = null; } }
   if (lang !== 'fr' && lang !== 'en') lang = pref('lang');
   if (lang !== 'fr' && lang !== 'en') lang = (navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
   root.setAttribute('lang', lang === 'fr' ? 'fr-CA' : 'en-CA');
