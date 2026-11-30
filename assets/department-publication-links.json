@@ -14,7 +14,16 @@
     },
     "Administrative Tribunals Support Service of Canada": {
       "plan": "https://www.canada.ca/en/administrative-tribunals-support-service/reports/dp-2026-27.html",
-      "publications": []
+      "publications": [
+        {
+          "title": "Accessibility plan 2026–2029",
+          "titleFr": "Plan sur l’accessibilité 2026-2029",
+          "url": "https://www.canada.ca/en/administrative-tribunals-support-service/accessibility/accessibility-plan-2026-2029.html",
+          "urlFr": "https://www.canada.ca/fr/service-canadien-appui-tribunaux-administratifs/accessibilite/plan-accessibilite-2026-2029.html",
+          "source": "https://www.canada.ca/en/administrative-tribunals-support-service/accessibility/accessibility-plan-2026-2029.html",
+          "lang": "en"
+        }
+      ]
     },
     "Agriculture and Agri-Food Canada": {
       "plan": "https://agriculture.canada.ca/en/department/transparency/departmental-plan/2026-27-departmental-plan",
@@ -130,7 +139,16 @@
     },
     "Canadian Grain Commission": {
       "plan": "https://www.grainscanada.gc.ca/en/about-us/reports/planning-performance-reporting/departmental-plan/2026-2027/",
-      "publications": [],
+      "publications": [
+        {
+          "title": "Accessibility plan 2026–2028",
+          "titleFr": "Plan d’accessibilité 2026-2028",
+          "url": "https://www.canada.ca/en/grain-commission/corporate/accessibility/accessibility-plan-2026-2028.html",
+          "urlFr": "https://www.canada.ca/fr/commission-grains/organisation/accessibilite/plan-accessibilite-2026-2028.html",
+          "source": "https://www.canada.ca/en/grain-commission/corporate/accessibility/accessibility-plan-2026-2028.html",
+          "lang": "en"
+        }
+      ],
       "unverified": "HTTPError"
     },
     "Canadian Heritage": {
@@ -246,11 +264,29 @@
     },
     "Department of Finance Canada": {
       "plan": "https://www.canada.ca/en/department-finance/corporate/transparency/plans-performance/departmental-plans/2026-2027/dp-combined.html",
-      "publications": []
+      "publications": [
+        {
+          "title": "Accessibility progress report 2024",
+          "titleFr": "Rapport d’étape sur l’accessibilité 2024",
+          "url": "https://www.canada.ca/en/department-finance/accessibility/progress-reports/accessibility-progress-report-2024.html",
+          "urlFr": "https://www.canada.ca/fr/ministere-finances/accessibilite/rapports-etape/rapport-etape-accessibilite-2024.html",
+          "source": "https://www.canada.ca/en/department-finance/accessibility/progress-reports/accessibility-progress-report-2024.html",
+          "lang": "en"
+        }
+      ]
     },
     "Department of Justice Canada": {
       "plan": "https://www.justice.gc.ca/eng/rp-pr/cp-pm/rpp/2026_2027/rep-rap/index.html",
-      "publications": []
+      "publications": [
+        {
+          "title": "Accessibility plan 2026–2028",
+          "titleFr": "Plan sur l’accessibilité 2026-2028",
+          "url": "https://justice.canada.ca/eng/trans/ap-pa/index.html",
+          "urlFr": "https://www.justice.gc.ca/fra/trans/pa-ap/index.html",
+          "source": "https://justice.canada.ca/eng/trans/ap-pa/index.html",
+          "lang": "en"
+        }
+      ]
     },
     "Employment and Social Development Canada": {
       "plan": "https://www.canada.ca/en/employment-social-development/corporate/reports/departmental-plan/2026-2027.html",
@@ -298,6 +334,14 @@
           "urlFr": "https://feddev-ontario.canada.ca/fr/accessibilite-feddev-ontario/plan-laccessibilite-feddev-ontario-2026-2028",
           "source": "https://feddev-ontario.canada.ca/en/accessibility-feddev-ontario/feddev-ontario-accessibility-plan-2026-28",
           "lang": "en"
+        },
+        {
+          "title": "Accessibility progress report December 2024",
+          "titleFr": "Rapport d’étape sur l’accessibilité, décembre 2024",
+          "url": "https://feddev-ontario.canada.ca/en/accessibility-feddev-ontario/accessibility-plan-progress-report-december-2024",
+          "urlFr": "https://feddev-ontario.canada.ca/fr/accessibilite-feddev-ontario/rapport-detape-plan-laccessibilite-decembre-2024",
+          "source": "https://feddev-ontario.canada.ca/en/accessibility-feddev-ontario/accessibility-plan-progress-report-december-2024",
+          "lang": "en"
         }
       ]
     },
@@ -316,7 +360,16 @@
     },
     "Financial Transactions and Reports Analysis Centre of Canada": {
       "plan": "https://fintrac-canafe.canada.ca/publications/dp/2026-2027/dp-pm-eng",
-      "publications": []
+      "publications": [
+        {
+          "title": "Accessibility plan 2026–2028",
+          "titleFr": "Plan sur l’accessibilité 2026-2028",
+          "url": "https://fintrac-canafe.canada.ca/accessibility-accessibilite/action-eng",
+          "urlFr": "https://fintrac-canafe.canada.ca/accessibility-accessibilite/action-fra",
+          "source": "https://fintrac-canafe.canada.ca/accessibility-accessibilite/action-eng",
+          "lang": "en"
+        }
+      ]
     },
     "Fisheries and Oceans Canada": {
       "plan": "https://www.dfo-mpo.gc.ca/dp-pm/2026-27/index-eng.html",
@@ -397,7 +450,16 @@
     },
     "Innovation, Science and Economic Development Canada": {
       "plan": "https://ised-isde.canada.ca/site/planning-performance-reporting/en/planning-and-performance-reporting/departmental-plans/innovation-science-and-economic-development-canadas-2026-27-departmental-plan",
-      "publications": []
+      "publications": [
+        {
+          "title": "Accessibility plan 2026–2028",
+          "titleFr": "Plan sur l’accessibilité 2026-2028",
+          "url": "https://ised-isde.canada.ca/site/ised/en/iseds-accessibility-plans/2026-2028-innovation-science-and-economic-development-canada-accessibility-plan",
+          "urlFr": "https://ised-isde.canada.ca/site/isde/fr/plans-laccessibilite-disde/plan-laccessibilite-dinnovation-sciences-developpement-economique-canada-pour-2026-2028",
+          "source": "https://ised-isde.canada.ca/site/ised/en/iseds-accessibility-plans/2026-2028-innovation-science-and-economic-development-canada-accessibility-plan",
+          "lang": "en"
+        }
+      ]
     },
     "Invest in Canada Hub": {
       "plan": "https://www.investcanada.ca/transparency/2026-2027-departmental-plan",
@@ -442,6 +504,19 @@
     "National Film Board": {
       "plan": "https://www.canada.ca/en/national-film-board/corporate/publications/plans-reports/departmental-plans/2026-2027/departmental-plan-2026-2027.html",
       "publications": []
+    },
+    "National Film Board of Canada": {
+      "plan": null,
+      "publications": [
+        {
+          "title": "Accessibility plan 2026–2028",
+          "titleFr": "Plan d’accessibilité 2026-2028",
+          "url": "https://www.canada.ca/en/national-film-board/corporate/publications/plans-reports/accessibility/2026-2028-accessibility-plan.html",
+          "urlFr": "https://www.canada.ca/fr/office-national-film/organisation/publications/plans-rapports/accessibilite/plan-accessibilite-2026-2028.html",
+          "source": "https://www.canada.ca/en/national-film-board/corporate/publications/plans-reports/accessibility/2026-2028-accessibility-plan.html",
+          "lang": "en"
+        }
+      ]
     },
     "National Research Council of Canada": {
       "plan": "https://nrc.canada.ca/en/corporate/planning-reporting/national-research-council-canadas-2026-27-departmental-plan",
@@ -517,6 +592,22 @@
           "urlFr": "https://nrc.canada.ca/fr/organisation/accessibilite/plan-laccessibilite-cnrc-2026-2028",
           "source": "https://nrc.canada.ca/en/corporate/accessibility/nrc-accessibility-plan-2026-2028",
           "lang": "en"
+        },
+        {
+          "title": "Accessibility plans and progress reports",
+          "titleFr": "Plans et rapports d’étape sur l’accessibilité",
+          "url": "https://nrc.canada.ca/en/corporate/accessibility/accessibility-plans-progress-reports",
+          "urlFr": "https://nrc.canada.ca/fr/organisation/accessibilite/plans-laccessibilite-rapports-detape",
+          "source": "https://nrc.canada.ca/en/corporate/accessibility/accessibility-plans-progress-reports",
+          "lang": "en"
+        },
+        {
+          "title": "Accessibility progress report 2025",
+          "titleFr": "Rapport d’étape sur l’accessibilité 2025",
+          "url": "https://nrc.canada.ca/en/corporate/accessibility/accessibility-plan-2025-progress-report-national-research-council-canada",
+          "urlFr": "https://nrc.canada.ca/fr/organisation/accessibilite/rapport-detape-laccessibilite-2025-conseil-national-recherches-canada",
+          "source": "https://nrc.canada.ca/en/corporate/accessibility/accessibility-plan-2025-progress-report-national-research-council-canada",
+          "lang": "en"
         }
       ]
     },
@@ -539,7 +630,16 @@
     },
     "Office of the Auditor General of Canada": {
       "plan": "https://www.canada.ca/en/auditor-general/transparency/departmental-plans/2026-27-full-report.html",
-      "publications": []
+      "publications": [
+        {
+          "title": "Accessibility plans and progress reports",
+          "titleFr": "Plans et rapports d’étape sur l’accessibilité",
+          "url": "https://www.canada.ca/en/auditor-general/transparency/accessibility-plan.html",
+          "urlFr": "https://www.canada.ca/fr/verificateur-general/transparence/plan-sur-laccessibilite.html",
+          "source": "https://www.canada.ca/en/auditor-general/transparency/accessibility-plan.html",
+          "lang": "en"
+        }
+      ]
     },
     "Office of the Chief Electoral Officer": {
       "plan": "https://www.elections.ca/content.aspx?section=abo&dir=dp/dp2026&document=index&lang=e",
@@ -593,6 +693,19 @@
     "Office of the Registrar of the Supreme Court of Canada": {
       "plan": "https://www.scc-csc.ca/resources-ressources/reports-rapports/planning-planification/2026-2027-departmental-ministeriel/",
       "publications": []
+    },
+    "Pacific Economic Development Agency of Canada": {
+      "plan": null,
+      "publications": [
+        {
+          "title": "Accessibility plan 2026–2028",
+          "titleFr": "Plan d’accessibilité 2026-2028",
+          "url": "https://www.canada.ca/en/pacific-economic-development/corporate/transparency/departmental-reports-other/accessibility/2026-2028-accessibility-plan.html",
+          "urlFr": "https://www.canada.ca/fr/developpement-economique-pacifique/organisation/transparence/rapports-ministeriels-autres/accessibilite/2026-2028-plan-accessibilite.html",
+          "source": "https://www.canada.ca/en/pacific-economic-development/corporate/transparency/departmental-reports-other/accessibility/2026-2028-accessibility-plan.html",
+          "lang": "en"
+        }
+      ]
     },
     "Pacific Economic Development Canada": {
       "plan": "https://www.canada.ca/en/pacific-economic-development/corporate/transparency/departmental-plans/2026-2027-departmental-plan.html",
@@ -656,12 +769,53 @@
           "urlFr": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?lang=fr&q=Parcs",
           "source": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html",
           "lang": "en"
+        },
+        {
+          "title": "Accessibility plans, reports and feedback",
+          "titleFr": "Plans, rapports et rétroaction sur l’accessibilité",
+          "url": "https://www.parks.canada.ca/agence-agency/accessibilite-accessibility",
+          "urlFr": "https://parcs.canada.ca/agence-agency/accessibilite-accessibility",
+          "source": "https://www.parks.canada.ca/agence-agency/accessibilite-accessibility",
+          "lang": "en"
+        },
+        {
+          "title": "Accessibility action plan 2026–2028",
+          "titleFr": "Plan d’action pour l’accessibilité 2026-2028",
+          "url": "https://www.parks.canada.ca/agence-agency/accessibilite-accessibility/plan-action-accessibilite-accessibility-action-plan-2026-2028",
+          "urlFr": "https://parcs.canada.ca/agence-agency/accessibilite-accessibility/plan-action-accessibilite-accessibility-action-plan-2026-2028",
+          "source": "https://www.parks.canada.ca/agence-agency/accessibilite-accessibility/plan-action-accessibilite-accessibility-action-plan-2026-2028",
+          "lang": "en"
+        },
+        {
+          "title": "Accessibility progress report 2024",
+          "titleFr": "Rapport d’étape sur l’accessibilité 2024",
+          "url": "https://www.parks.canada.ca/agence-agency/accessibilite-accessibility/rapport-sur-le-plan-action-plan-report-2024",
+          "urlFr": "https://parcs.canada.ca/agence-agency/accessibilite-accessibility/rapport-sur-le-plan-action-plan-report-2024",
+          "source": "https://www.parks.canada.ca/agence-agency/accessibilite-accessibility/rapport-sur-le-plan-action-plan-report-2024",
+          "lang": "en"
+        },
+        {
+          "title": "Accessibility progress report 2023",
+          "titleFr": "Rapport d’étape sur l’accessibilité 2023",
+          "url": "https://www.parks.canada.ca/agence-agency/accessibilite-accessibility/rapport-sur-le-plan-action-plan-report-2023",
+          "urlFr": "https://parcs.canada.ca/agence-agency/accessibilite-accessibility/rapport-sur-le-plan-action-plan-report-2023",
+          "source": "https://www.parks.canada.ca/agence-agency/accessibilite-accessibility/rapport-sur-le-plan-action-plan-report-2023",
+          "lang": "en"
         }
       ]
     },
     "Parole Board of Canada": {
       "plan": "https://www.canada.ca/en/parole-board/corporate/transparency/reporting-to-canadians/report-on-plans-and-priorities/2026-27-departmental-plan.html",
-      "publications": []
+      "publications": [
+        {
+          "title": "Accessibility plan 2026–2028",
+          "titleFr": "Plan d’accessibilité 2026-2028",
+          "url": "https://www.canada.ca/en/parole-board/accessibility-at-parole-board-of-canada/accessibility-plan/accessibility-plan-2026-28.html",
+          "urlFr": "https://www.canada.ca/fr/commission-liberations-conditionnelles/accessibilite-commission-des-liberations-conditionnelles-du-canada/plan-accessibilite/plan-accessibilite-2026-2028.html",
+          "source": "https://www.canada.ca/en/parole-board/accessibility-at-parole-board-of-canada/accessibility-plan/accessibility-plan-2026-28.html",
+          "lang": "en"
+        }
+      ]
     },
     "Patented Medicine Prices Review Board Canada": {
       "plan": "https://www.canada.ca/en/patented-medicine-prices-review/corporate/transparency/departmental-plan/2026-27-departmental-plan.html",
@@ -693,6 +847,14 @@
           "title": "Past Departmental Results Reports",
           "url": "https://www.canada.ca/en/prairies-economic-development/corporate/transparency/departmental-results-report.html",
           "source": "https://www.canada.ca/en/prairies-economic-development/corporate/transparency/departmental-plans/dp-2026-2027.html",
+          "lang": "en"
+        },
+        {
+          "title": "Accessibility plan 2026–2028",
+          "titleFr": "Plan sur l’accessibilité 2026-2028",
+          "url": "https://www.canada.ca/en/prairies-economic-development/corporate/transparency/departmental-reports-other/accessibility/plan-2026-2028.html",
+          "urlFr": "https://www.canada.ca/fr/developpement-economique-prairies/organisation/transparence/rapports-ministeriels-autres/accessibilite/plan-2026-2028.html",
+          "source": "https://www.canada.ca/en/prairies-economic-development/corporate/transparency/departmental-reports-other/accessibility/plan-2026-2028.html",
           "lang": "en"
         }
       ]
@@ -758,12 +920,53 @@
           "urlFr": "https://www.canada.ca/fr/services-publics-approvisionnement/organisation/accessibilite/2026-2028-plan.html",
           "source": "https://www.canada.ca/en/public-services-procurement/corporate/accessibility/2026-2028-plan.html",
           "lang": "en"
+        },
+        {
+          "title": "Accessibility plan 2023–2025",
+          "titleFr": "Plan d’accessibilité 2023-2025",
+          "url": "https://www.canada.ca/en/public-services-procurement/corporate/accessibility/2023-2025-plan.html",
+          "urlFr": "https://www.canada.ca/fr/services-publics-approvisionnement/organisation/accessibilite/2023-2025-plan.html",
+          "source": "https://www.canada.ca/en/public-services-procurement/corporate/accessibility/2023-2025-plan.html",
+          "lang": "en"
+        },
+        {
+          "title": "Accessibility progress reports 2023–2025",
+          "titleFr": "Rapports d’étape sur l’accessibilité 2023-2025",
+          "url": "https://www.canada.ca/en/public-services-procurement/corporate/accessibility/progress-reports.html",
+          "urlFr": "https://www.canada.ca/fr/services-publics-approvisionnement/organisation/accessibilite/rapports-etape.html",
+          "source": "https://www.canada.ca/en/public-services-procurement/corporate/accessibility/progress-reports.html",
+          "lang": "en"
+        },
+        {
+          "title": "Accessibility progress report 2024",
+          "titleFr": "Rapport d’étape sur l’accessibilité 2024",
+          "url": "https://www.canada.ca/en/public-services-procurement/corporate/accessibility/progress-reports/2024-progress-report.html",
+          "urlFr": "https://www.canada.ca/fr/services-publics-approvisionnement/organisation/accessibilite/rapports-etape/2024-rapport-etape.html",
+          "source": "https://www.canada.ca/en/public-services-procurement/corporate/accessibility/progress-reports/2024-progress-report.html",
+          "lang": "en"
+        },
+        {
+          "title": "Accessibility progress report 2023",
+          "titleFr": "Rapport d’étape sur l’accessibilité 2023",
+          "url": "https://www.canada.ca/en/public-services-procurement/corporate/accessibility/2023-progress-report.html",
+          "urlFr": "https://www.canada.ca/fr/services-publics-approvisionnement/organisation/accessibilite/2023-rapport-etape.html",
+          "source": "https://www.canada.ca/en/public-services-procurement/corporate/accessibility/2023-progress-report.html",
+          "lang": "en"
         }
       ]
     },
     "RCMP External Review Committee": {
       "plan": "https://www.canada.ca/en/rcmp-external-review-committee/corporate/reports-information-resources/departmental-plans/departmental-plan-2026-27.html",
-      "publications": []
+      "publications": [
+        {
+          "title": "Accessibility plan 2026–2028",
+          "titleFr": "Plan d’accessibilité 2026-2028",
+          "url": "https://www.canada.ca/en/rcmp-external-review-committee/corporate/accessiblity/accessibility-plan-2026-2028.html",
+          "urlFr": "https://www.canada.ca/fr/comite-externe-examen-grc/organisation/accessibilite/plan-daccessibilite-2026-2028.html",
+          "source": "https://www.canada.ca/en/rcmp-external-review-committee/corporate/accessiblity/accessibility-plan-2026-2028.html",
+          "lang": "en"
+        }
+      ]
     },
     "Royal Canadian Mounted Police": {
       "plan": "https://rcmp.ca/en/corporate-information/publications-and-manuals/departmental-plans/2026-2027",
@@ -790,6 +993,14 @@
           "url": "https://www.canada.ca/en/shared-services/corporate/about-us/transparency/publications/ssc-accessibility-plan-2025-2028.html",
           "urlFr": "https://www.canada.ca/fr/services-partages/organisation/propos-nous/transparence/publications/spc-plan-daccessibilite-2025-2028.html",
           "source": "https://www.canada.ca/en/shared-services/corporate/about-us/transparency/publications/ssc-accessibility-plan-2025-2028.html",
+          "lang": "en"
+        },
+        {
+          "title": "Accessibility progress report 2024–2025",
+          "titleFr": "Rapport d’étape sur l’accessibilité 2024-2025",
+          "url": "https://www.canada.ca/en/shared-services/corporate/about-us/transparency/publications/ssc-2024-25-accessibility-progress-report.html",
+          "urlFr": "https://www.canada.ca/fr/services-partages/organisation/propos-nous/transparence/publications/apport-etape-accessibilite-2024-2025-spc.html",
+          "source": "https://www.canada.ca/en/shared-services/corporate/about-us/transparency/publications/ssc-2024-25-accessibility-progress-report.html",
           "lang": "en"
         }
       ]
@@ -870,6 +1081,14 @@
           "url": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html#vac-ee-historical-original",
           "urlFr": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?lang=fr#vac-ee-historical-original",
           "source": "https://open.canada.ca/data/en/dataset/16f12254-53d0-44e7-8ec0-f597ce6c073e",
+          "lang": "en"
+        },
+        {
+          "title": "Accessibility action plan 2025–2028",
+          "titleFr": "Plan d’action en matière d’accessibilité 2025-2028",
+          "url": "https://www.veterans.gc.ca/en/about-vac/our-values/accessibility-veterans-affairs-canada/accessibility-action-plan-2025-2028",
+          "urlFr": "https://www.veterans.gc.ca/fr/propos-dacc/nos-valeurs/laccessibilite-anciens-combattants-canada/plan-daction-en-matiere-daccessibilite-2025-2028",
+          "source": "https://www.veterans.gc.ca/en/about-vac/our-values/accessibility-veterans-affairs-canada/accessibility-action-plan-2025-2028",
           "lang": "en"
         }
       ]
