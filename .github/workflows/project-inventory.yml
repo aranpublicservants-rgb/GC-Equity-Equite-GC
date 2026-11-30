@@ -1,0 +1,32 @@
+name: Shared website inventory
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/project-inventory/**'
+      - 'scripts/scan-project-inventory.py'
+      - '.github/workflows/project-inventory.yml'
+  pull_request:
+    paths:
+      - '**.html'
+      - '**.js'
+      - 'assets/department-pages.json'
+      - 'data/source-register-status.json'
+      - 'website-directory/**'
+      - 'docs/project-inventory/**'
+      - 'scripts/scan-project-inventory.py'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan current checkout without modifying website
+        run: python scripts/scan-project-inventory.py --output /tmp/gc-equity-inventory.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gc-equity-inventory
+          path: /tmp/gc-equity-inventory.json
