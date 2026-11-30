@@ -7,9 +7,9 @@
   "verified": 380,
   "hosted": 383,
   "downloadable": 383,
-  "searchable": 202,
+  "searchable": 217,
   "departmental": 164,
-  "analysis": 109,
+  "analysis": 118,
   "excluded": 155,
   "noEvidence": 0
  },
@@ -8285,7 +8285,7 @@
     "data/register-gaps-2026-11/u-f3c638b0450fb266/population-of-the-federal-public-service-by-age-band-and-executive-level-march-2026.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [
     "systemic-change/department-evidence.js"
@@ -8309,7 +8309,7 @@
     "data/register-gaps-2026-11/u-f122340fb75ae80e/federal-public-service-executive-and-non-executive-statistics-about-the-data.docx.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [
     "systemic-change/department-evidence.js"
@@ -8331,7 +8331,7 @@
     "data/register-gaps-2026-11/u-2e86556fea593e00/effectif-de-la-fonction-publique-federale-par-region-et-niveau-de-cadres-superieurs-mars-2026.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [
     "systemic-change/department-evidence.js"
@@ -8353,7 +8353,7 @@
     "data/register-gaps-2026-11/u-3057e7a741a21a17/effectif-de-la-fonction-publique-federale-par-province-et-niveau-de-cadres-superieurs-mars-2026.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [
     "systemic-change/department-evidence.js"
@@ -8377,7 +8377,7 @@
     "data/register-gaps-2026-11/u-f3c638b0450fb266/population-of-the-federal-public-service-by-age-band-and-executive-level-march-2026.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [
     "systemic-change/department-evidence.js"
@@ -8421,7 +8421,7 @@
     "data/register-gaps-2026-11/u-8c6d7e3a45317539/population-of-the-federal-public-service-by-fol-and-executive-level-march-2026.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [
     "systemic-change/department-evidence.js"
@@ -8658,7 +8658,7 @@
     "data/register-gaps-2026-11/u-985103c2cc5349e1/rbpo_rppo_fr.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -8677,7 +8677,7 @@
     "data/register-gaps-2026-11/u-27e040fa2521e5cb/pipo_irpo_en.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -8696,7 +8696,7 @@
     "data/register-gaps-2026-11/u-2ebe9dfaeb6c08eb/pipo_irpo_fr.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -8759,7 +8759,7 @@
     "data/public-source-archive-2026-11-24/rbpo-rppo-2018-to-2021-fr.csv"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -8784,7 +8784,7 @@
     "data/register-gaps-2026-11/u-aa2efd4e6c754a04/pipo_irpo_en.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -8803,7 +8803,7 @@
     "data/register-gaps-2026-11/u-86ebe5555599fa53/pipo_irpo_fr.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -8847,7 +8847,7 @@
     "data/register-gaps-2026-11/u-b25be5b33300d9fb/a_per_1718_en.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -8866,7 +8866,7 @@
     "data/register-gaps-2026-11/u-3d9f82329a1141f3/a_per_1718_fr.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -9105,7 +9105,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9206,7 +9208,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9343,7 +9347,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9373,7 +9379,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9403,7 +9411,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9433,7 +9443,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9463,7 +9475,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9493,7 +9507,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9523,7 +9539,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9945,10 +9963,11 @@
     "data/nrc-ee-staffing-2024-2025.csv"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 1,
    "analysis": [
-    "scripts/build-department-pages.py"
+    "scripts/build-department-pages.py",
+    "scripts/build-departmental-ee-series.py"
    ],
    "excluded": null,
    "snapshotCoverage": {

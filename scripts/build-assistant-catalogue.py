@@ -71,7 +71,7 @@ for f in psc['files']:
  i=next((x for x in ix['files'] if x['file']==f['file']),{})
  add(f['path'],f['en'],f['fr'],f['url'],' – '.join(f.get('years',[])),[psc['publisher'],psc['publisher_fr']],i.get('field'),list(i.get('organizations',{})),view='org-additional-psc' if i else 'public-data-library')
 for category,files in h['hostedAdditional'].items():
- for f in files:add(f['path'],f.get('titleEn') or f['name'],f.get('titleFr') or f.get('titleEn') or f['name'],kind='derived' if f.get('kind')=='derived' else 'source',view='public-data-library')
+ for f in files:add(f['path'],f.get('titleEn') or f['name'],f.get('titleFr') or f.get('titleEn') or f['name'],kind='derived' if f.get('kind')=='derived' else 'source',view='public-data-library',scan=f.get('scan',True))
 for f in rest['files']+sc.get('files',[]):
  override=next((o for o in sc['scopeOverrides'] if f.get('originalName','').startswith(o['namePrefix'])),{});scope=f.get('organizationScope') or override.get('organizationScope');path=f.get('path') or 'partitioned:'+f['originalName'];title=f.get('title') or f.get('dataset') or f['originalName'];dataset=f.get('dataset','');en=title;fr=french(title)
  if re.match(r'20\d\d Staffing',dataset):en=dataset[:4]+' staffing survey: '+title;fr='Sondage sur la dotation de '+dataset[:4]+' : '+fr

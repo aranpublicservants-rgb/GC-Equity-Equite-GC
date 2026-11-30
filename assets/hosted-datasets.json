@@ -750,6 +750,309 @@
   ],
   "register": [
    {
+    "name": "TBS_Indigenous_subgroups_by_department_2025-original.csv",
+    "path": "docs/drive-originals/TBS_Indigenous_subgroups_by_department_2025-original.csv",
+    "bytes": 8633,
+    "titleEn": "TBS disability and Indigenous subgroup representation by department",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0343"
+   },
+   {
+    "name": "TBS_disability_subgroups_by_department_2024-original.csv",
+    "path": "docs/drive-originals/TBS_disability_subgroups_by_department_2024-original.csv",
+    "bytes": 10473,
+    "titleEn": "TBS disability and Indigenous subgroup representation by department",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0343"
+   },
+   {
+    "name": "effectif-de-la-fonction-publique-par-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-07d3750026fc61cd/effectif-de-la-fonction-publique-par-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "bytes": 1135,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "population-of-the-federal-public-service-by-province-and-executive-level-march-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-0cadf955ce8225d7/population-of-the-federal-public-service-by-province-and-executive-level-march-2026.csv.gz",
+    "bytes": 10968,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "population-of-the-federal-public-service-by-region-of-work-and-executive-level-march-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-2b8dbef5892f9f47/population-of-the-federal-public-service-by-region-of-work-and-executive-level-march-2026.csv.gz",
+    "bytes": 6909,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "effectif-de-la-fonction-publique-federale-par-region-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-2e86556fea593e00/effectif-de-la-fonction-publique-federale-par-region-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "bytes": 7069,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "effectif-de-la-fonction-publique-federale-par-province-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-3057e7a741a21a17/effectif-de-la-fonction-publique-federale-par-province-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "bytes": 11193,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "effectif-de-la-fonction-publique-federale-par-sexe-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-50e0f393a5c9dc1c/effectif-de-la-fonction-publique-federale-par-sexe-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "bytes": 2807,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "population-of-the-federal-public-service-by-executive-level-march-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-6be144516e9fdc4b/population-of-the-federal-public-service-by-executive-level-march-2026.csv.gz",
+    "bytes": 1113,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "effectif-de-la-fonction-publique-federale-par-langue-officiel-et-niveau-de-cadres-superieurs-mar.csv.gz",
+    "path": "data/register-gaps-2026-11/u-6d4acc3bf65b36ae/effectif-de-la-fonction-publique-federale-par-langue-officiel-et-niveau-de-cadres-superieurs-mar.csv.gz",
+    "bytes": 3254,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "effectif-de-la-fonction-publique-federale-par-age-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-72291847bf0666c4/effectif-de-la-fonction-publique-federale-par-age-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "bytes": 7376,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "population-of-the-federal-public-service-by-fol-and-executive-level-march-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-8c6d7e3a45317539/population-of-the-federal-public-service-by-fol-and-executive-level-march-2026.csv.gz",
+    "bytes": 3182,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "population-of-the-federal-public-service-by-sex-and-executive-level-march-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-a6c880dd4b05d0eb/population-of-the-federal-public-service-by-sex-and-executive-level-march-2026.csv.gz",
+    "bytes": 2748,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "population-of-the-federal-public-service-by-age-band-and-executive-level-march-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-f3c638b0450fb266/population-of-the-federal-public-service-by-age-band-and-executive-level-march-2026.csv.gz",
+    "bytes": 7278,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "population-of-the-federal-public-service-executives-non-executives-by-department-march-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-3df9893bc3f4190e/population-of-the-federal-public-service-executives-non-executives-by-department-march-2026.csv.gz",
+    "bytes": 17574,
+    "titleEn": "TBS executive and non-executive statistics, by department or agency (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0346"
+   },
+   {
+    "name": "effectif-des-cadres-superieurs-et-non-cadres-superieurs-de-la-fonction-publique-par-ministere-ma.csv.gz",
+    "path": "data/register-gaps-2026-11/u-478091cbe2a10d69/effectif-des-cadres-superieurs-et-non-cadres-superieurs-de-la-fonction-publique-par-ministere-ma.csv.gz",
+    "bytes": 18796,
+    "titleEn": "TBS executive and non-executive statistics, by department or agency (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0346"
+   },
+   {
+    "name": "drr-actual-fte-2017-18-en.csv",
+    "path": "data/public-source-archive-2026-11-24/drr-actual-fte-2017-18-en.csv",
+    "bytes": 1511627,
+    "titleEn": "GC InfoBase open datasets (a35cf382): DRR actual FTE 2017-18, EN",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0358",
+    "scan": false
+   },
+   {
+    "name": "drr-actual-fte-2017-18-fr.csv",
+    "path": "data/public-source-archive-2026-11-24/drr-actual-fte-2017-18-fr.csv",
+    "bytes": 1579254,
+    "titleEn": "GC InfoBase open datasets (a35cf382): DRR actual FTE 2017-18, FR",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0359",
+    "scan": false
+   },
+   {
+    "name": "federal-programs-actual-planned-employees.csv",
+    "path": "data/public-source-archive-2026-11-24/federal-programs-actual-planned-employees.csv",
+    "bytes": 708134,
+    "titleEn": "GC InfoBase open datasets (a35cf382): Federal programs actual and planned employees, 2010-2026",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0360",
+    "scan": false
+   },
+   {
+    "name": "rbpo-rppo-2020-21-to-2025-26-en.csv",
+    "path": "data/public-source-archive-2026-11-24/rbpo-rppo-2020-21-to-2025-26-en.csv",
+    "bytes": 2992912,
+    "titleEn": "GC InfoBase open datasets (a35cf382): RBPO/RPPO expenditures and FTE by program and organization 2020-21 to 2025-26, EN",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0361",
+    "scan": false
+   },
+   {
+    "name": "rbpo_rppo_fr.csv.gz",
+    "path": "data/register-gaps-2026-11/u-985103c2cc5349e1/rbpo_rppo_fr.csv.gz",
+    "bytes": 694115,
+    "titleEn": "GC InfoBase open datasets (a35cf382): RBPO/RPPO expenditures and FTE by program and organization 2020-21 to 2025-26, FR",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0362",
+    "scan": false
+   },
+   {
+    "name": "pipo_irpo_en.csv.gz",
+    "path": "data/register-gaps-2026-11/u-27e040fa2521e5cb/pipo_irpo_en.csv.gz",
+    "bytes": 6112566,
+    "titleEn": "GC InfoBase open datasets (a35cf382): Performance information by program and organization 2020-21 to 2026-27, EN",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0363",
+    "scan": false
+   },
+   {
+    "name": "pipo_irpo_fr.csv.gz",
+    "path": "data/register-gaps-2026-11/u-2ebe9dfaeb6c08eb/pipo_irpo_fr.csv.gz",
+    "bytes": 7318230,
+    "titleEn": "GC InfoBase open datasets (a35cf382): Performance information by program and organization 2020-21 to 2026-27, FR",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0364",
+    "scan": false
+   },
+   {
+    "name": "rbpo-rppo-2018-to-2021-en.csv",
+    "path": "data/public-source-archive-2026-11-24/rbpo-rppo-2018-to-2021-en.csv",
+    "bytes": 1585668,
+    "titleEn": "GC InfoBase DPRR 2018-2021 (b15ee8d7): RBPO/RPPO expenditures and FTE 2018-2021, EN",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0366",
+    "scan": false
+   },
+   {
+    "name": "rbpo-rppo-2018-to-2021-fr.csv",
+    "path": "data/public-source-archive-2026-11-24/rbpo-rppo-2018-to-2021-fr.csv",
+    "bytes": 1910229,
+    "titleEn": "GC InfoBase DPRR 2018-2021 (b15ee8d7): RBPO/RPPO expenditures and FTE 2018-2021, FR",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0367",
+    "scan": false
+   },
+   {
+    "name": "pipo_irpo_en.csv.gz",
+    "path": "data/register-gaps-2026-11/u-aa2efd4e6c754a04/pipo_irpo_en.csv.gz",
+    "bytes": 3079140,
+    "titleEn": "GC InfoBase DPRR 2018-2021 (b15ee8d7): Performance information 2018-2021, EN",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0368",
+    "scan": false
+   },
+   {
+    "name": "pipo_irpo_fr.csv.gz",
+    "path": "data/register-gaps-2026-11/u-86ebe5555599fa53/pipo_irpo_fr.csv.gz",
+    "bytes": 3692260,
+    "titleEn": "GC InfoBase DPRR 2018-2021 (b15ee8d7): Performance information 2018-2021, FR",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0369",
+    "scan": false
+   },
+   {
+    "name": "a_per_1718_en.csv.gz",
+    "path": "data/register-gaps-2026-11/u-b25be5b33300d9fb/a_per_1718_en.csv.gz",
+    "bytes": 575720,
+    "titleEn": "GC InfoBase open datasets (a35cf382): DRR actual performance information 2017-18, EN",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0371",
+    "scan": false
+   },
+   {
+    "name": "a_per_1718_fr.csv.gz",
+    "path": "data/register-gaps-2026-11/u-3d9f82329a1141f3/a_per_1718_fr.csv.gz",
+    "bytes": 677234,
+    "titleEn": "GC InfoBase open datasets (a35cf382): DRR actual performance information 2017-18, FR",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0372",
+    "scan": false
+   },
+   {
     "name": "cse-ee-and-first-official-languages-2024-2025.csv",
     "path": "data/employer-equity-sources-2026-11/cse/cse-ee-and-first-official-languages-2024-2025.csv",
     "bytes": 1025,
@@ -1110,6 +1413,26 @@
     "registerId": "GC-0417"
    },
    {
+    "name": "nrc-ee-representation-2022-2025.csv",
+    "path": "data/nrc-ee-representation-2022-2025.csv",
+    "bytes": 3158,
+    "titleEn": "National Research Council employment equity reports, 2020-2021 to 2024-2025",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0420"
+   },
+   {
+    "name": "nrc-ee-staffing-2024-2025.csv",
+    "path": "data/nrc-ee-staffing-2024-2025.csv",
+    "bytes": 7499,
+    "titleEn": "National Research Council employment equity reports, 2020-2021 to 2024-2025",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0420"
+   },
+   {
     "name": "HRS-Datasets-2019.csv.gz",
     "path": "data/register-gaps-2026-11/u-db0a462f90443d00/HRS-Datasets-2019.csv.gz",
     "bytes": 1599,
@@ -1128,6 +1451,17 @@
     "kind": "source",
     "status": "hosted",
     "registerId": "GC-0423"
+   },
+   {
+    "name": "departmental-ee-series.csv",
+    "path": "data/departmental-ee-series.csv",
+    "bytes": 41425,
+    "titleEn": "Departmental employment equity representation series (CSPS, CSE, CSIS, NRC)",
+    "titleFr": "Série de représentation en équité en matière d’emploi par organisme (ESFP, CST, SCRS, CNRC)",
+    "kind": "derived",
+    "status": "hosted",
+    "registerId": "derived",
+    "scan": false
    }
   ]
  }

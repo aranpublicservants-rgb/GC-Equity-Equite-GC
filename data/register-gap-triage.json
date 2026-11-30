@@ -1,9 +1,9 @@
 {
  "asOf": "2026-11-29",
  "eligible": 383,
- "gapEntries": 323,
+ "gapEntries": 307,
  "byClass": {
-  "substantive": 312,
+  "substantive": 296,
   "documentation": 8,
   "interactive": 1,
   "language-twin": 2
@@ -20,11 +20,11 @@
   "PSC-surveys|substantive": 63,
   "PSES|substantive": 67,
   "TBS-EE-reports|interactive": 1,
-  "TBS-EE-reports|substantive": 22,
+  "TBS-EE-reports|substantive": 16,
   "accessibility|documentation": 1,
   "accessibility|substantive": 2,
   "departmental-EE|documentation": 1,
-  "departmental-EE|substantive": 26,
+  "departmental-EE|substantive": 16,
   "harassment-violence|substantive": 1,
   "pay-equity|substantive": 2
  },
@@ -1326,106 +1326,10 @@
    "departmental": 0
   },
   {
-   "id": "GC-0362",
-   "family": "InfoBase",
-   "name": "GC InfoBase open datasets (a35cf382): RBPO/RPPO expenditures and FTE by program and organization 2020-21 to 2025-26, FR",
-   "period": "2017-18 to 2026-27 (varies by file)",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0363",
-   "family": "InfoBase",
-   "name": "GC InfoBase open datasets (a35cf382): Performance information by program and organization 2020-21 to 2026-27, EN",
-   "period": "2017-18 to 2026-27 (varies by file)",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0364",
-   "family": "InfoBase",
-   "name": "GC InfoBase open datasets (a35cf382): Performance information by program and organization 2020-21 to 2026-27, FR",
-   "period": "2017-18 to 2026-27 (varies by file)",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0365",
    "family": "InfoBase",
    "name": "GC InfoBase open datasets (a35cf382): Federal programs results indicators (full catalogue)",
    "period": "2017-18 to 2026-27 (varies by file)",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0367",
-   "family": "InfoBase",
-   "name": "GC InfoBase DPRR 2018-2021 (b15ee8d7): RBPO/RPPO expenditures and FTE 2018-2021, FR",
-   "period": "2018-2021",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0368",
-   "family": "InfoBase",
-   "name": "GC InfoBase DPRR 2018-2021 (b15ee8d7): Performance information 2018-2021, EN",
-   "period": "2018-2021",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0369",
-   "family": "InfoBase",
-   "name": "GC InfoBase DPRR 2018-2021 (b15ee8d7): Performance information 2018-2021, FR",
-   "period": "2018-2021",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0371",
-   "family": "InfoBase",
-   "name": "GC InfoBase open datasets (a35cf382): DRR actual performance information 2017-18, EN",
-   "period": "2017-18",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0372",
-   "family": "InfoBase",
-   "name": "GC InfoBase open datasets (a35cf382): DRR actual performance information 2017-18, FR",
-   "period": "2017-18",
    "class": "substantive",
    "missing": [
     "searchable",
@@ -2344,17 +2248,6 @@
    "departmental": 1
   },
   {
-   "id": "GC-0420",
-   "family": "departmental-EE",
-   "name": "National Research Council employment equity reports, 2020-2021 to 2024-2025",
-   "period": "2020-2021 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 1
-  },
-  {
    "id": "GC-0003",
    "family": "PSES",
    "name": "PSES 2011",
@@ -3191,75 +3084,9 @@
    "departmental": 0
   },
   {
-   "id": "GC-0345",
-   "family": "TBS-EE-reports",
-   "name": "TBS executive and non-executive statistics, by executive level (EN+FR)",
-   "period": "March 2010 to March 2026",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0346",
-   "family": "TBS-EE-reports",
-   "name": "TBS executive and non-executive statistics, by department or agency (EN+FR)",
-   "period": "March 2010 to March 2026",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0347",
-   "family": "TBS-EE-reports",
-   "name": "TBS executive and non-executive statistics, by region of work (EN+FR)",
-   "period": "March 2010 to March 2026",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0348",
-   "family": "TBS-EE-reports",
-   "name": "TBS executive and non-executive statistics, by province or territory of work (EN+FR)",
-   "period": "March 2010 to March 2026",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0349",
-   "family": "TBS-EE-reports",
-   "name": "TBS executive and non-executive statistics, by age band (EN+FR)",
-   "period": "March 2010 to March 2026",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0350",
    "family": "TBS-EE-reports",
    "name": "TBS executive and non-executive statistics, by sex (EN+FR)",
-   "period": "March 2010 to March 2026",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0351",
-   "family": "TBS-EE-reports",
-   "name": "TBS executive and non-executive statistics, by first official language (EN+FR)",
    "period": "March 2010 to March 2026",
    "class": "substantive",
    "missing": [
@@ -3312,10 +3139,98 @@
    "departmental": 0
   },
   {
+   "id": "GC-0362",
+   "family": "InfoBase",
+   "name": "GC InfoBase open datasets (a35cf382): RBPO/RPPO expenditures and FTE by program and organization 2020-21 to 2025-26, FR",
+   "period": "2017-18 to 2026-27 (varies by file)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0363",
+   "family": "InfoBase",
+   "name": "GC InfoBase open datasets (a35cf382): Performance information by program and organization 2020-21 to 2026-27, EN",
+   "period": "2017-18 to 2026-27 (varies by file)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0364",
+   "family": "InfoBase",
+   "name": "GC InfoBase open datasets (a35cf382): Performance information by program and organization 2020-21 to 2026-27, FR",
+   "period": "2017-18 to 2026-27 (varies by file)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
    "id": "GC-0366",
    "family": "InfoBase",
    "name": "GC InfoBase DPRR 2018-2021 (b15ee8d7): RBPO/RPPO expenditures and FTE 2018-2021, EN",
    "period": "2018-2021",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0367",
+   "family": "InfoBase",
+   "name": "GC InfoBase DPRR 2018-2021 (b15ee8d7): RBPO/RPPO expenditures and FTE 2018-2021, FR",
+   "period": "2018-2021",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0368",
+   "family": "InfoBase",
+   "name": "GC InfoBase DPRR 2018-2021 (b15ee8d7): Performance information 2018-2021, EN",
+   "period": "2018-2021",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0369",
+   "family": "InfoBase",
+   "name": "GC InfoBase DPRR 2018-2021 (b15ee8d7): Performance information 2018-2021, FR",
+   "period": "2018-2021",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0371",
+   "family": "InfoBase",
+   "name": "GC InfoBase open datasets (a35cf382): DRR actual performance information 2017-18, EN",
+   "period": "2017-18",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0372",
+   "family": "InfoBase",
+   "name": "GC InfoBase open datasets (a35cf382): DRR actual performance information 2017-18, FR",
+   "period": "2017-18",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -3349,28 +3264,6 @@
    "family": "departmental-EE",
    "name": "CSE workforce representation as of June 30, 2022 (EN+FR)",
    "period": "2022-06-30",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0384",
-   "family": "departmental-EE",
-   "name": "CSE employment equity series, 2018, 2019 and 2020",
-   "period": "March 2010 to March 2020",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0389",
-   "family": "departmental-EE",
-   "name": "CSIS employment equity representation, time series from 1988/89",
-   "period": "1988/89 onwards",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -3415,83 +3308,6 @@
    "family": "departmental-EE",
    "name": "CSIS representation of designated group members by employment equity occupational group, 2015-2016",
    "period": "2015-2016",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0395",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation, 2018-2019 (CSV+XLSX)",
-   "period": "2018-2019",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0396",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation, 2019-2020 (CSV+XLSX)",
-   "period": "2019-2020",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0397",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation, 2020-2021 (CSV+XLSX)",
-   "period": "2020-2021",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0398",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation, 2021-2022 (CSV+XLSX)",
-   "period": "2021-2022",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0399",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation, 2022-2023 (CSV+XLSX)",
-   "period": "2022-2023",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0400",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation, 2023-2024 (CSV+XLSX)",
-   "period": "2023-2024",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0401",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation, 2024-2025 (CSV+XLSX)",
-   "period": "2024-2025",
    "class": "substantive",
    "missing": [
     "analysis"
