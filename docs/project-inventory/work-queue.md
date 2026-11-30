@@ -73,7 +73,7 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Evidence:** `PR #38`, `https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46374439399`, `scripts/build-department-pages.py`
 - **Acceptance:** Compare generated content and data against all committed profiles, preserve existing features, source scopes, bilingual layout and navigation, rerun full browser and data tests.
 - **Avoid duplication:** Never run stale builder on working pages.
-- **Update 2026-11-30 (W-003):** proposed a hard guard that refuses generation in normal checkouts even with an opt-in flag, plus an isolated detailed preservation audit (sections, embedded data, IDs, links, controls and scripts). Candidate checks are recorded but never treated as approval to publish. Existing profiles stay unchanged; full reconciliation still requires reviewing losses. Branch `fix/w003-isolate-legacy-department-builder`.
+- **Update 2026-11-30 (W-003, PR #46):** guard and isolated audit passed on `097c773aa33341ceecee5344690e497888f0aec3`: 244 changed profile files, 112 changed embedded data records, 91 with lost links, 233 with lost scripts, 233 changed sections, 1 lost ID. Both candidate source/static checks passed despite these losses. Fix candidate's half-removed shared-shell marker, inherited DFO canonical/depth CSS, and rerun existing evidence-gap patch in scratch only. Full regeneration remains prohibited. Audit: https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46397976802. No live department content changed.
 
 ### W-004 — CAP-015,CAP-019
 
@@ -99,6 +99,7 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Evidence:** `PR #38`, `https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46391047148`, `https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46391047289`
 - **Acceptance:** Check current merge base, CI, merge verified scope, confirm live deployment; exclude experimental rankings.
 - **Avoid duplication:** Do not redo these patches.
+- **Update 2026-11-30 (W-006):** isolated six previously tested production/test files from PR #38 head `c4a3230467f68bead7ed644961fa10924c9041b1` onto latest main `fb6389d42f60467e297f75e0ee659134a576de2d`. All six original file blob IDs were unchanged from the reviewed base. No experimental ranking, generator or source register changes included. Prior verification: six PR #38 checks passed; fresh CI on scoped branch required before merging. Branch: `fix/w006-verified-directory-and-source-rows`.
 
 ### W-007 — CAP-033
 

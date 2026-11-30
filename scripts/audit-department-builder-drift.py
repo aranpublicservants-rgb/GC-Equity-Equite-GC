@@ -80,8 +80,9 @@ def main():
             run=check(work,'scripts/build-department-pages.py','--isolated-review')
             if run['exit']==0:
                 shell=check(work,'scripts/apply-shared-shell.py')
+                gaps=check(work,'scripts/patch-department-evidence-gap-key.py')
                 tests=[check(work,'scripts/check-all-department-pages.py'),check(work,'scripts/check-dedicated-departments.py')]
-            else:shell=None;tests=[]
+            else:shell=None;gaps=None;tests=[]
             changed=git('diff','--name-only','HEAD',cwd=work).splitlines()
             profiles=[]
             for path in paths:
@@ -97,11 +98,12 @@ def main():
                 'profiles_with_lost_controls':sum(bool(p['lost_controls']) for p in profiles),
                 'profiles_with_changed_sections':sum(bool(p['changed_sections']) for p in profiles)}
             report={'baseline':baseline,'normal_invocation_refused':True,'flagged_normal_invocation_refused':True,
-                'summary':summary,'builder':run,'shared_shell':shell,'candidate_checks':tests,'profiles':profiles,
+                'summary':summary,'builder':run,'shared_shell':shell,'evidence_gap_patch':gaps,'candidate_checks':tests,'profiles':profiles,
                 'safe_to_publish':False,'reason':'Legacy generator output is a review candidate only. A passing check does not establish preservation of reviewed wording or controls.'}
             dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
             print(json.dumps({'summary':summary,'builder_exit':run['exit'],'candidate_checks':[(t['script'],t['exit']) for t in tests],'output':str(dest)},ensure_ascii=False))
         finally:git('worktree','remove','--force',str(work))
     if git('status','--porcelain').strip():raise SystemExit('Original checkout changed during audit.')
     if run['exit']!=0:raise SystemExit(run['exit'])
+    if shell['exit']!=0 or gaps['exit']!=0:raise SystemExit('Candidate shell or evidence-gap patch failed; inspect report.')
 if __name__=='__main__':main()

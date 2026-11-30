@@ -403,6 +403,9 @@ def content(s,d,l,sections):
 base=(R/'dfo/index.html').read_text();header=base[:base.index('<main id="main"')]
 header=re.sub(r'<script[^>]*src="[^"]+"[^>]*></script>','',header)
 header=header.replace('href="site.css"','href="../assets/department-page.css"')
+# DFO is a visual scaffold, not the identity or script configuration of other employers.
+header=re.sub(r'<link\b[^>]*rel="canonical"[^>]*>','',header,flags=re.I)
+header=re.sub(r'<link\b[^>]*(?:data-gce-shared-shell|department-depth\.css)[^>]*>','',header,flags=re.I)
 header=header.replace('</head>','<script src="../assets/department-page.js" defer></script></head>')
 common={'definitions':pses['definitions'],'staffingQuestions':snps['questions'],'staffingMethod':{'en':snps['method'],'fr':snps['method_fr']},'sources':source,'frids':frids}
 (R/'assets/department-page-model.json').write_text(json.dumps(common,ensure_ascii=False,separators=(',',':'))+'\n')
