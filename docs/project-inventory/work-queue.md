@@ -60,6 +60,8 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 
 ### W-002 — CAP-034
 
+- **Release-gate candidate (2026-11-30):** enforce balanced bilingual fixture size, provenance fields, independent topic/intersectional coverage, disjoint controls and no per-language regression. Negative controls are separately scored for forbidden destinations. No ranking change or release approval; actual blind human fixture and browser warning validation remain outstanding. Downloaded semantic artifact identifies the single regression as the French FSWEP referral query.
+
 - **Follow-up:** PR #48 merged at `712d014a2d71e1cf6eabdb6871fdb24a9534865c`. The existing optional meaning search scored 21/32 vs ordinary 12/32, ten improvements and one regression (Node CPU, previously inspected synthetic questions). All 964 stored vectors matched current non-guide documents. [Benchmark](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46417862579). PR #38 closed as superseded; rejected experiments retained. Independent validation remains open.
 
 - **Priority:** high; **owner:** search/department session; **status at baseline:** PR #38, experiment not released
