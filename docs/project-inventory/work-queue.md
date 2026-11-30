@@ -6,7 +6,26 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 
 This is the current priority direction for both maintenance sessions and supersedes older priority labels below where they conflict. GC Equity is primarily a bilingual, accessible evidence and barrier-identification platform for the Canadian federal public service, not a document archive. Success means visitors can find, understand, compare and use reliable evidence, not that the repository contains more files.
 
-**Stop expanding the collection by default.** Defer general report retrieval (W-001 remaining archival recovery), source-register completeness work (W-005/W-007) where it does not affect a visible result, new standalone sites, and additional resource-library features. Preserve existing sources, references, downloads and tools; do not delete or unpublish them under this direction. Complete any in-flight integrity fix that protects displayed evidence. New acquisition is justified only by a documented missing, stale or incorrect value or comparison in an existing priority interface; identify the visitor task, affected view, needed source and planned integration before retrieving it. Maintain original publisher links and privacy/suppression rules.
+**Stop expanding the collection by default.** Defer general report retrieval (W-001 remaining archival recovery), source-register completeness work (W-005/W-007) where it does not affect a visible result, new standalone sites (except the two expressly authorized equity-group hubs below), and additional resource-library features. Preserve existing sources, references, downloads and tools; do not delete or unpublish them under this direction. Complete any in-flight integrity fix that protects displayed evidence. New acquisition is justified only by a documented missing, stale or incorrect value or comparison in an existing priority interface; identify the visitor task, affected view, needed source and planned integration before retrieving it. Maintain original publisher links and privacy/suppression rules.
+
+## Coordinated product structure and two authorized equity-group hubs (2026-11-30)
+
+The owner has explicitly requested that both sessions organize GC Equity around exactly three primary areas:
+
+1. Departments and agencies: one canonical profile per organization; branch/team evidence belongs in that profile.
+2. Equity groups: group-specific evidence and analysis, including the two newly authorized hubs below.
+3. Equity across the public service: cross-organization and cross-group comparisons, systemic barriers, accountability, accessibility and inclusion, workplace rights and support (including recourse, accommodation, career development and systemic change), and historical context. Source archives and resource libraries are supporting destinations, not primary navigation.
+
+The other AI/session is developing **Racialized Public Servants** and **Pride in the Public Service** (2SLGBTQIA+ employee data). These are the two explicit exceptions to the pause on new sites. That session owns their research, implementation and validation; the existing-site UX session must not build competing hubs, duplicate their research or pre-empt their route choices. Confirm their canonical bilingual routes from the owning session's commits before adding links; place each under Equity groups on GC Equity and the directories only after validation. Distinguish the federal-wide racialized hub from the existing ISC-specific racialized employee page and the separately managed Racialized Executive Network; do not merge or reinstate excluded legacy sites. Pride is a group data hub, not a new independent network assumed to exist. Use published federal public service data, retain intersectional breakdowns where available, and state limitations rather than fabricating figures.
+
+Apply the recourse reference design, one logical page title, one primary site navigation, one local contents menu where needed, and the flow **Select → Explore → Compare → Identify barriers → Take action**. Put key findings, filters and evidence before supporting publications. Prefer shared controls and canonical deep links over repeated menus. Preserve all existing unique analysis, assistants, exports, source links, accessible alternatives and old public addresses. No new paid services. Keep bilingual parity and accessibility checks mandatory; record pending deployment or review separately.
+
+### W-009 — CAP-001/009/010/011/012/013: coordinated equity-group additions
+
+- **Owner:** other AI/session (user explicitly confirmed); **status:** in development, canonical paths and verification not yet confirmed.
+- **Scope:** racialized public servants and Pride in the Public Service (2SLGBTQIA+ data); no duplicate hubs.
+- **Integration acceptance:** same three-area hierarchy, recourse design, bilingual navigation and substantive evidence, verified group/population definitions, privacy and suppression, meaningful comparisons, accessible controls, exact sources and download routes. Update home and both directory views once the owning session has provided verified destinations.
+- **Existing-site UX session:** continue improving present pages and shared components, leave the two new hubs to their owner; avoid W-003 builder and pending independent review work.
 
 ### Ordered delivery priorities
 

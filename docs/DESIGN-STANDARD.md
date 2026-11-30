@@ -15,6 +15,12 @@ Rules marked **checked** are enforced on every change by `scripts/check-site.py`
 
 - Keep the three-area hierarchy throughout the directories. The main directory is a searchable index; the companion guide explains what individual tools do. Do not duplicate their full navigation on the home page. Supporting sources and archives remain secondary, and bookmarked anchors must remain usable.
 
+## Evidence-first page flow
+
+- Present the page title and purpose first, then the main finding or selection control, followed by comparative evidence, interpretation and practical actions. Keep reports and source catalogues subordinate to analysis.
+- Use a single local contents menu where necessary. Do not repeat the same anchors in multiple introductory cards or add competing headers. Preserve unique tools and old bookmarked URLs.
+- The two owner-authorized new equity hubs (Racialized Public Servants and Pride in the Public Service, 2SLGBTQIA+ data) belong under Equity groups, with the same visual and functional standard. Their canonical routes must come from the owning development session; do not publish placeholders or overlapping hubs.
+
 ## Language
 
 - English and French content carry the same facts, figures and links. A page switches language with `?lang=fr` or `?lang=en` and remembers the choice in `gcEquityLang`.

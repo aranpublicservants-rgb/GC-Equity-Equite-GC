@@ -53,6 +53,18 @@ These categories overlap. A route is not a distinct website, a file is not proof
 5. After each completed change, update the capability or work record in the same PR with commit, test links, deployment status, and what still remains. Refresh the current scan; do not overwrite the baseline or a concurrent session’s work.
 6. A new proposed capability must cite the existing nearest capability and the demonstrated gap. “More data”, “improve UX”, or an unintegrated register flag alone is not a work item.
 
+## Coordinated product structure and two authorized equity-group hubs (2026-11-30)
+
+The owner has explicitly requested that both sessions organize GC Equity around exactly three primary areas:
+
+1. Departments and agencies: one canonical profile per organization; branch/team evidence belongs in that profile.
+2. Equity groups: group-specific evidence and analysis, including the two newly authorized hubs below.
+3. Equity across the public service: cross-organization and cross-group comparisons, systemic barriers, accountability, accessibility and inclusion, workplace rights and support (including recourse, accommodation, career development and systemic change), and historical context. Source archives and resource libraries are supporting destinations, not primary navigation.
+
+The other AI/session is developing **Racialized Public Servants** and **Pride in the Public Service** (2SLGBTQIA+ employee data). These are the two explicit exceptions to the pause on new sites. That session owns their research, implementation and validation; the existing-site UX session must not build competing hubs, duplicate their research or pre-empt their route choices. Confirm their canonical bilingual routes from the owning session's commits before adding links; place each under Equity groups on GC Equity and the directories only after validation. Distinguish the federal-wide racialized hub from the existing ISC-specific racialized employee page and the separately managed Racialized Executive Network; do not merge or reinstate excluded legacy sites. Pride is a group data hub, not a new independent network assumed to exist. Use published federal public service data, retain intersectional breakdowns where available, and state limitations rather than fabricating figures.
+
+Apply the recourse reference design, one logical page title, one primary site navigation, one local contents menu where needed, and the flow **Select → Explore → Compare → Identify barriers → Take action**. Put key findings, filters and evidence before supporting publications. Prefer shared controls and canonical deep links over repeated menus. Preserve all existing unique analysis, assistants, exports, source links, accessible alternatives and old public addresses. No new paid services. Keep bilingual parity and accessibility checks mandatory; record pending deployment or review separately.
+
 ## Limits
 
 All tracked HTML paths and repository trees were inventoried, but not all dynamic controls or datasets have been manually reviewed. The structured capability map identifies major existing functions; the scan exposes static headings, controls and dependencies to facilitate incremental inspection. Unknown and unlisted paths must be inspected rather than declared broken or retired. No live browser certification or data/legal audit is implied. Missing referenced paths in the curated map at baseline: none. Separate source-data branch tree was observed as 4fb600a96c8985976cb3630b7fc86be3ed9ece2e with 2,455 blobs; it is not part of the main file manifest.

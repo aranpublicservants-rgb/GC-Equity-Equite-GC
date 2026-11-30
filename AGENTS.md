@@ -25,3 +25,16 @@ Run `python scripts/check-dedicated-departments.py` and the existing checks for 
 ## Shared project inventory and coordination (2026-11-30)
 
 Before proposing or implementing any work, read `docs/project-inventory/README.md`, `docs/project-inventory/work-queue.md`, the current registry and relevant implementation, and check open PRs and current main. Use stable capability/work IDs. Do not label a feature missing without checking its actual page, data dependencies and tests; do not duplicate the other session's work. Every completed change must update the corresponding inventory work/capability record in the same PR with exact commit, verification and remaining limitations. Run `python scripts/scan-project-inventory.py --output /tmp/gc-equity-inventory.json` for an up-to-date static inventory when needed. A baseline count is not a current count; a static route is not a functioning page. No new paid services, duplicate sites, or unverified completion claims.
+
+## Coordinated product structure and two authorized equity-group hubs (2026-11-30)
+
+The owner has explicitly requested that both sessions organize GC Equity around exactly three primary areas:
+
+1. Departments and agencies: one canonical profile per organization; branch/team evidence belongs in that profile.
+2. Equity groups: group-specific evidence and analysis, including the two newly authorized hubs below.
+3. Equity across the public service: cross-organization and cross-group comparisons, systemic barriers, accountability, accessibility and inclusion, workplace rights and support (including recourse, accommodation, career development and systemic change), and historical context. Source archives and resource libraries are supporting destinations, not primary navigation.
+
+The other AI/session is developing **Racialized Public Servants** and **Pride in the Public Service** (2SLGBTQIA+ employee data). These are the two explicit exceptions to the pause on new sites. That session owns their research, implementation and validation; the existing-site UX session must not build competing hubs, duplicate their research or pre-empt their route choices. Confirm their canonical bilingual routes from the owning session's commits before adding links; place each under Equity groups on GC Equity and the directories only after validation. Distinguish the federal-wide racialized hub from the existing ISC-specific racialized employee page and the separately managed Racialized Executive Network; do not merge or reinstate excluded legacy sites. Pride is a group data hub, not a new independent network assumed to exist. Use published federal public service data, retain intersectional breakdowns where available, and state limitations rather than fabricating figures.
+
+Apply the recourse reference design, one logical page title, one primary site navigation, one local contents menu where needed, and the flow **Select → Explore → Compare → Identify barriers → Take action**. Put key findings, filters and evidence before supporting publications. Prefer shared controls and canonical deep links over repeated menus. Preserve all existing unique analysis, assistants, exports, source links, accessible alternatives and old public addresses. No new paid services. Keep bilingual parity and accessibility checks mandatory; record pending deployment or review separately.
+
