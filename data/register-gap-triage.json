@@ -1,12 +1,12 @@
 {
  "asOf": "2026-11-29",
  "eligible": 383,
- "gapEntries": 313,
+ "gapEntries": 317,
  "byClass": {
-  "substantive": 298,
+  "substantive": 302,
   "documentation": 8,
-  "interactive": 1,
-  "language-twin": 6
+  "language-twin": 6,
+  "interactive": 1
  },
  "byFamilyClass": {
   "CHRC|substantive": 2,
@@ -20,7 +20,7 @@
   "PSC-surveys|substantive": 63,
   "PSES|substantive": 67,
   "TBS-EE-reports|interactive": 1,
-  "TBS-EE-reports|substantive": 16,
+  "TBS-EE-reports|substantive": 20,
   "accessibility|documentation": 1,
   "accessibility|substantive": 2,
   "departmental-EE|documentation": 1,
@@ -29,6 +29,210 @@
   "pay-equity|substantive": 2
  },
  "entries": [
+  {
+   "id": "GC-0148",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - By department and by First Official Language",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
+   "id": "GC-0149",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - By department and by Region",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
+   "id": "GC-0150",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - By department and by Occupational group",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
+   "id": "GC-0152",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - By department and by Years of Service",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
+   "id": "GC-0153",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - By department and by Tenure",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
+   "id": "GC-0154",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - Data Visualization Dataset (Dataset A)",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
+   "id": "GC-0155",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - Data Visualization Dataset (Dataset B)",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
+   "id": "GC-0156",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - Response profile data",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
+   "id": "GC-0158",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - List of departments",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
+   "id": "GC-0159",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - By department and by diploma",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
+   "id": "GC-0160",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - By department and by marital status",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
+   "id": "GC-0161",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - By department and by sexual orientation",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
+   "id": "GC-0162",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - By department and by identity",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
+   "id": "GC-0163",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - By department and by family status",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
+   "id": "GC-0164",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - By department and by religion",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
+   "id": "GC-0166",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - By department and by Indigenous subgroup",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
+   "id": "GC-0167",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - By department and by type of disability",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
   {
    "id": "GC-0121",
    "family": "PSC-surveys",
@@ -262,6 +466,18 @@
    "family": "PSC-surveys",
    "name": "SNPS 2023 - By department and by type of disability",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0275",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and age band (EN)",
+   "period": "March 2010 to March 2026",
    "class": "substantive",
    "missing": [
     "searchable",
@@ -586,6 +802,54 @@
    "family": "PSES",
    "name": "PSES 2019",
    "period": "2019",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0042",
+   "family": "PSES",
+   "name": "PSES 2020",
+   "period": "2020",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0044",
+   "family": "PSES",
+   "name": "PSES 2020",
+   "period": "2020",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0045",
+   "family": "PSES",
+   "name": "PSES 2020",
+   "period": "2020",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0046",
+   "family": "PSES",
+   "name": "PSES 2020",
+   "period": "2020",
    "class": "substantive",
    "missing": [
     "searchable",
@@ -1290,6 +1554,18 @@
    "departmental": 0
   },
   {
+   "id": "GC-0350",
+   "family": "TBS-EE-reports",
+   "name": "TBS executive and non-executive statistics, by sex (EN+FR)",
+   "period": "March 2010 to March 2026",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
    "id": "GC-0356",
    "family": "TBS-EE-reports",
    "name": "Employment Equity Demographic Snapshot 2023-2024",
@@ -1561,171 +1837,6 @@
    "departmental": 246
   },
   {
-   "id": "GC-0148",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by First Official Language",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
-  },
-  {
-   "id": "GC-0149",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by Region",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
-  },
-  {
-   "id": "GC-0150",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by Occupational group",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
-  },
-  {
-   "id": "GC-0152",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by Years of Service",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
-  },
-  {
-   "id": "GC-0153",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by Tenure",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
-  },
-  {
-   "id": "GC-0154",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - Data Visualization Dataset (Dataset A)",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
-  },
-  {
-   "id": "GC-0155",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - Data Visualization Dataset (Dataset B)",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
-  },
-  {
-   "id": "GC-0156",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - Response profile data",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
-  },
-  {
-   "id": "GC-0158",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - List of departments",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
-  },
-  {
-   "id": "GC-0159",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by diploma",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
-  },
-  {
-   "id": "GC-0160",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by marital status",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
-  },
-  {
-   "id": "GC-0161",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by sexual orientation",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
-  },
-  {
-   "id": "GC-0162",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by identity",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
-  },
-  {
-   "id": "GC-0163",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by family status",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
-  },
-  {
-   "id": "GC-0164",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by religion",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
-  },
-  {
    "id": "GC-0165",
    "family": "PSC-surveys",
    "name": "SNPS 2025 - By department and by visible minority subgroup",
@@ -1737,26 +1848,15 @@
    "departmental": 246
   },
   {
-   "id": "GC-0166",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by Indigenous subgroup",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "id": "GC-0354",
+   "family": "TBS-EE-reports",
+   "name": "TBS diversity and inclusion statistics page",
+   "period": "to March 31, 2025",
    "class": "substantive",
    "missing": [
-    "searchable"
+    "analysis"
    ],
-   "departmental": 246
-  },
-  {
-   "id": "GC-0167",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by type of disability",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
+   "departmental": 237
   },
   {
    "id": "GC-0078",
@@ -2210,17 +2310,6 @@
    "departmental": 4
   },
   {
-   "id": "GC-0275",
-   "family": "PSC-staffing",
-   "name": "Federal public service statistics - Population by department and age band (EN)",
-   "period": "March 2010 to March 2026",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 4
-  },
-  {
    "id": "GC-0099",
    "family": "PSC-surveys",
    "name": "SNPS 2018 - By department, by First Official Language and region (V)",
@@ -2430,51 +2519,7 @@
    "departmental": 0
   },
   {
-   "id": "GC-0042",
-   "family": "PSES",
-   "name": "PSES 2020",
-   "period": "2020",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0043",
-   "family": "PSES",
-   "name": "PSES 2020",
-   "period": "2020",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0044",
-   "family": "PSES",
-   "name": "PSES 2020",
-   "period": "2020",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0045",
-   "family": "PSES",
-   "name": "PSES 2020",
-   "period": "2020",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0046",
    "family": "PSES",
    "name": "PSES 2020",
    "period": "2020",
@@ -3200,13 +3245,35 @@
    "departmental": 0
   },
   {
-   "id": "GC-0350",
+   "id": "GC-0347",
    "family": "TBS-EE-reports",
-   "name": "TBS executive and non-executive statistics, by sex (EN+FR)",
+   "name": "TBS executive and non-executive statistics, by region of work (EN+FR)",
    "period": "March 2010 to March 2026",
    "class": "substantive",
    "missing": [
-    "searchable"
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0348",
+   "family": "TBS-EE-reports",
+   "name": "TBS executive and non-executive statistics, by province or territory of work (EN+FR)",
+   "period": "March 2010 to March 2026",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0351",
+   "family": "TBS-EE-reports",
+   "name": "TBS executive and non-executive statistics, by first official language (EN+FR)",
+   "period": "March 2010 to March 2026",
+   "class": "substantive",
+   "missing": [
+    "analysis"
    ],
    "departmental": 0
   },
@@ -3431,11 +3498,71 @@
    "departmental": 0
   },
   {
+   "id": "GC-0157",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - List of questions",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "documentation",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 246
+  },
+  {
    "id": "GC-0134",
    "family": "PSC-surveys",
    "name": "SNPS 2023 - List of questions",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
    "class": "documentation",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0268",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population of the federal public service (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0276",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and age band (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0280",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and first official language (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0282",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and sex (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
    "missing": [
     "searchable",
     "analysis"
@@ -3515,17 +3642,6 @@
    "departmental": 0
   },
   {
-   "id": "GC-0157",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - List of questions",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "class": "documentation",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 246
-  },
-  {
    "id": "GC-0098",
    "family": "PSC-surveys",
    "name": "SNPS 2018 - By department, by First Official Language and region (FR)",
@@ -3533,50 +3649,6 @@
    "class": "language-twin",
    "missing": [
     "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0268",
-   "family": "PSC-staffing",
-   "name": "Federal public service statistics - Population of the federal public service (FR)",
-   "period": "March 2010 to March 2026",
-   "class": "language-twin",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0276",
-   "family": "PSC-staffing",
-   "name": "Federal public service statistics - Population by department and age band (FR)",
-   "period": "March 2010 to March 2026",
-   "class": "language-twin",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0280",
-   "family": "PSC-staffing",
-   "name": "Federal public service statistics - Population by department and first official language (FR)",
-   "period": "March 2010 to March 2026",
-   "class": "language-twin",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0282",
-   "family": "PSC-staffing",
-   "name": "Federal public service statistics - Population by department and sex (FR)",
-   "period": "March 2010 to March 2026",
-   "class": "language-twin",
-   "missing": [
-    "searchable"
    ],
    "departmental": 4
   },

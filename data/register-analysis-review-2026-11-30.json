@@ -1,0 +1,296 @@
+{
+ "about": "Reviewed decisions on the source register's \"used in analysis\" flag, 2026-11-30 (shared work queue W-007). The automatic flag matches any mention of an entry's URL or file name, so a link to a shared dataset page counts as use. Each entry here was checked by reading the code. scripts/reconcile-source-register.py applies these decisions; delete an entry to return to the automatic flag.",
+ "reviewedBy": "Claude Code (source-recovery session)",
+ "reviewedOn": "2026-11-30",
+ "entries": {
+  "GC-0027": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-department-group-trends.py"
+   ],
+   "evidence": "build-department-group-trends.py names this collection and folder on the pses-data branch and reads its partitions."
+  },
+  "GC-0034": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-department-group-trends.py"
+   ],
+   "evidence": "build-department-group-trends.py names this collection and folder on the pses-data branch and reads its partitions."
+  },
+  "GC-0042": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because department-evidence.js names the same folder names for pses-2024; no script reads these 2020 folders."
+  },
+  "GC-0043": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-department-group-trends.py"
+   ],
+   "evidence": "build-department-group-trends.py reads pses-2020/subset-3-sous-ensemble-3. department-evidence.js reads only pses-2024, so it does not use this 2020 file."
+  },
+  "GC-0044": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because department-evidence.js names the same folder names for pses-2024; no script reads these 2020 folders."
+  },
+  "GC-0045": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because department-evidence.js names the same folder names for pses-2024; no script reads these 2020 folders."
+  },
+  "GC-0046": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because department-evidence.js names the same folder names for pses-2024; no script reads these 2020 folders."
+  },
+  "GC-0055": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-department-group-trends.py"
+   ],
+   "evidence": "build-department-group-trends.py names this collection and folder on the pses-data branch and reads its partitions."
+  },
+  "GC-0067": {
+   "verdict": "used",
+   "analysis": [
+    "systemic-change/department-evidence.js"
+   ],
+   "evidence": "department-evidence.js reads pses-2024/<this folder> partitions (folder families at lines ~700-880)."
+  },
+  "GC-0068": {
+   "verdict": "used",
+   "analysis": [
+    "systemic-change/department-evidence.js"
+   ],
+   "evidence": "department-evidence.js reads pses-2024/<this folder> partitions (folder families at lines ~700-880)."
+  },
+  "GC-0069": {
+   "verdict": "used",
+   "analysis": [
+    "systemic-change/department-evidence.js"
+   ],
+   "evidence": "department-evidence.js reads pses-2024/<this folder> partitions (folder families at lines ~700-880)."
+  },
+  "GC-0071": {
+   "verdict": "used",
+   "analysis": [
+    "systemic-change/department-evidence.js"
+   ],
+   "evidence": "department-evidence.js reads pses-2024/<this folder> partitions (folder families at lines ~700-880)."
+  },
+  "GC-0072": {
+   "verdict": "used",
+   "analysis": [
+    "systemic-change/department-evidence.js"
+   ],
+   "evidence": "department-evidence.js reads pses-2024/<this folder> partitions (folder families at lines ~700-880)."
+  },
+  "GC-0073": {
+   "verdict": "used",
+   "analysis": [
+    "systemic-change/department-evidence.js"
+   ],
+   "evidence": "department-evidence.js reads pses-2024/<this folder> partitions (folder families at lines ~700-880)."
+  },
+  "GC-0076": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-where-data-agree.py"
+   ],
+   "evidence": "build-where-data-agree.py reads 'pses-2024/main-principal'."
+  },
+  "GC-0077": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-department-group-trends.py",
+    "systemic-change/department-evidence.js"
+   ],
+   "evidence": "Both read pses-2024/EEINFODV partitions."
+  },
+  "GC-0079": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-department-profiles.py",
+    "scripts/build-pses-level1-map.py",
+    "scripts/build-pses-trend.py"
+   ],
+   "evidence": "These read data/open-canada-2026-11/pses-2024/subset-1-sous-ensemble-1.csv.gz, another copy of the same file."
+  },
+  "GC-0084": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-where-data-agree.py"
+   ],
+   "evidence": "build-where-data-agree.py reads the 2018 files from data/open-canada-2026-11/snps-2018/ (S18_FILES), another copy of the same files."
+  },
+  "GC-0148": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0149": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0150": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0152": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0153": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0154": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0155": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0156": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0157": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0158": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0159": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0160": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0161": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0162": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0163": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0164": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0165": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-call-to-action-data.py"
+   ],
+   "evidence": "build-call-to-action-data.py SNPS_FILES reads 'cfppsc_snps22.csv' (Black employees)."
+  },
+  "GC-0166": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0167": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
+  },
+  "GC-0267": {
+   "verdict": "used",
+   "analysis": [
+    "systemic-change/department-evidence.js"
+   ],
+   "evidence": "department-evidence.js reads data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-or-agency-march-2026-en.csv."
+  },
+  "GC-0268": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "French twin of GC-0267. Its hosted list holds the English by-department file and the French first-official-language file, not the French by-department file (attribution to correct)."
+  },
+  "GC-0275": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page as a source note; no script reads this file."
+  },
+  "GC-0276": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page as a source note; no script reads this file."
+  },
+  "GC-0280": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "French twin; the English file (GC-0279) is the one department-evidence.js reads."
+  },
+  "GC-0282": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "French population by sex: its hosted list holds the by-department and first-official-language files, not a sex file (attribution to correct)."
+  },
+  "GC-0346": {
+   "verdict": "used",
+   "analysis": [
+    "systemic-change/department-evidence.js"
+   ],
+   "evidence": "department-evidence.js SRC.ex reads data/restored/16c75ddc-475b-4e62-b883-d5517181c9cf.csv, the restored copy of this resource."
+  },
+  "GC-0347": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page as a source note; no script reads this file."
+  },
+  "GC-0348": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page as a source note; no script reads this file."
+  },
+  "GC-0350": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Data dictionary (Word file), credited by a dataset-page link: supporting documentation, not analysed data."
+  },
+  "GC-0351": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Credited only because code links to the shared dataset page as a source note; no script reads this file."
+  },
+  "GC-0354": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "The statistics index page, cited as a source link in build-department-pages.py."
+  },
+  "GC-0355": {
+   "verdict": "used",
+   "analysis": [
+    "explorer.html"
+   ],
+   "evidence": "explorer.html shows figures transcribed from this snapshot (11 citations, e.g. hires, promotions and separations 2024-25; regional shares)."
+  }
+ }
+}

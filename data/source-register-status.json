@@ -9,7 +9,7 @@
   "downloadable": 382,
   "searchable": 206,
   "departmental": 163,
-  "analysis": 117,
+  "analysis": 85,
   "excluded": 155,
   "noEvidence": 0
  },
@@ -571,7 +571,8 @@
    "analysis": [
     "scripts/build-department-group-trends.py"
    ],
-   "excluded": null
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0028",
@@ -720,7 +721,8 @@
    "analysis": [
     "scripts/build-department-group-trends.py"
    ],
-   "excluded": null
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0035",
@@ -895,10 +897,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0043",
@@ -917,10 +918,10 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [
-    "scripts/build-department-group-trends.py",
-    "systemic-change/department-evidence.js"
+    "scripts/build-department-group-trends.py"
    ],
-   "excluded": null
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0044",
@@ -938,10 +939,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0045",
@@ -959,10 +959,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0046",
@@ -980,10 +979,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0047",
@@ -1176,7 +1174,8 @@
    "analysis": [
     "scripts/build-department-group-trends.py"
    ],
-   "excluded": null
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0056",
@@ -1428,7 +1427,8 @@
    "analysis": [
     "systemic-change/department-evidence.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0068",
@@ -1447,10 +1447,10 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [
-    "scripts/build-department-group-trends.py",
     "systemic-change/department-evidence.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0069",
@@ -1471,7 +1471,8 @@
    "analysis": [
     "systemic-change/department-evidence.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0070",
@@ -1511,7 +1512,8 @@
    "analysis": [
     "systemic-change/department-evidence.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0072",
@@ -1532,7 +1534,8 @@
    "analysis": [
     "systemic-change/department-evidence.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0073",
@@ -1553,7 +1556,8 @@
    "analysis": [
     "systemic-change/department-evidence.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0074",
@@ -1624,7 +1628,8 @@
    "analysis": [
     "scripts/build-where-data-agree.py"
    ],
-   "excluded": null
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0077",
@@ -1644,9 +1649,10 @@
    "departmental": 110,
    "analysis": [
     "scripts/build-department-group-trends.py",
-    "scripts/build-department-profiles.py"
+    "systemic-change/department-evidence.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0078",
@@ -1699,11 +1705,11 @@
    "departmental": 7,
    "analysis": [
     "scripts/build-department-profiles.py",
-    "scripts/build-department-survey-trends.py",
     "scripts/build-pses-level1-map.py",
     "scripts/build-pses-trend.py"
    ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/register-gaps-2026-11/u-103fbb486beee226/subset-1-sous-ensemble-1.csv.gz",
@@ -1832,6 +1838,7 @@
     "scripts/build-where-data-agree.py"
    ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/register-gaps-2026-11/u-19c4349f76a63b8a/CFPPSC_SNPS16.csv.gz",
@@ -3406,12 +3413,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0149",
@@ -3429,12 +3433,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0150",
@@ -3452,12 +3453,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0151",
@@ -3494,12 +3492,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0153",
@@ -3517,12 +3512,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0154",
@@ -3541,12 +3533,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0155",
@@ -3565,12 +3554,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0156",
@@ -3588,12 +3574,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0157",
@@ -3611,12 +3594,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0158",
@@ -3634,12 +3614,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0159",
@@ -3657,12 +3634,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0160",
@@ -3680,12 +3654,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0161",
@@ -3703,12 +3674,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0162",
@@ -3726,12 +3694,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0163",
@@ -3749,12 +3714,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0164",
@@ -3772,12 +3734,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0165",
@@ -3796,11 +3755,10 @@
    "searchable": false,
    "departmental": 246,
    "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
+    "scripts/build-call-to-action-data.py"
    ],
-   "excluded": null
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0166",
@@ -3818,12 +3776,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0167",
@@ -3841,12 +3796,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0168",
@@ -6278,7 +6230,8 @@
    "analysis": [
     "systemic-change/department-evidence.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0268",
@@ -6327,10 +6280,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0269",
@@ -6513,10 +6465,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0276",
@@ -6535,10 +6486,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0277",
@@ -6638,10 +6588,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0281",
@@ -6701,10 +6650,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0283",
@@ -8315,10 +8263,10 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
-    "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
-   "excluded": null
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0347",
@@ -8337,11 +8285,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [
-    "scripts/build-youth-age-profile.py",
-    "systemic-change/department-evidence.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0348",
@@ -8360,11 +8306,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [
-    "scripts/build-youth-age-profile.py",
-    "systemic-change/department-evidence.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0349",
@@ -8408,11 +8352,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [
-    "scripts/build-youth-age-profile.py",
-    "systemic-change/department-evidence.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0351",
@@ -8431,11 +8373,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [
-    "scripts/build-youth-age-profile.py",
-    "systemic-change/department-evidence.js"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0352",
@@ -8487,10 +8427,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 237,
-   "analysis": [
-    "scripts/build-department-pages.py"
-   ],
-   "excluded": null
+   "analysis": [],
+   "excluded": null,
+   "analysisReview": "not used"
   },
   {
    "id": "GC-0355",
@@ -8509,11 +8448,10 @@
    "searchable": false,
    "departmental": 8,
    "analysis": [
-    "scripts/build-workspace.mjs",
-    "systemic-change/department-evidence.js",
-    "systemic-change/tools-content.js"
+    "explorer.html"
    ],
-   "excluded": null
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0356",
