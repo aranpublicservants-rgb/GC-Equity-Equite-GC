@@ -34,6 +34,8 @@ const server = http.createServer((req, res) => {
         const response = await page.goto(base + 'accessibility-inclusion/?lang=' + lang);
         assert.equal(response.status(), 200);
         const publications = page.locator('#access-publications-' + lang);
+        assert.equal(await publications.evaluate(el=>el.open),false,'publication search stays secondary on first visit');
+        await publications.locator('summary').click();
         await publications.locator('[data-results] li').first().waitFor({state:'visible', timeout:20000});
         const indexedCount = await publications.locator('[data-results] li').count();
         assert.ok(indexedCount > 1, 'indexed accessibility publications must load');
