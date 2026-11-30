@@ -47,6 +47,15 @@ Apply the recourse reference design, one logical page title, one primary site na
 
 The historical capability inventory and work records below remain intact for traceability. Source collection is supporting work, not the primary delivery queue.
 
+### Existing-site usability work — 2026-11-30
+
+**Owner:** existing-site UX session (CAP-001/009–013/036, W-008). **Status:** committed; latest browser and deployment checks not yet confirmed.
+
+- Homepage and directories: three-area navigation, fewer repeated menus, data and action tools before supporting sources; searchable index and descriptive companion guide separated. Commits `84c6c109`, `f6d14c07`, `14e9250c`, `a11f2a1f`.
+- Group hubs: women and youth evidence-first layout (`d013150f`, `d98cd9ab`); Indigenous accessible tabs and direct links (`1b00a28f`), French route (`6ef75376`); accessibility publication search secondary to evidence (`0d43e319`); Black indicators before local navigation (`bb0d3275`). Regression tests `5d9baefd`, `57db76be`, `921e58e6`.
+- Latest `d6d2974f`: move broad accessibility/inclusion and cross-group comparisons under public-service-wide analysis, retain disability data under Equity groups, preserve French routes from home/companion guide, connect women's local language buttons to the common header. Added browser assertions. No new group hubs or source acquisition; existing data and analytical controls retained.
+- **Remaining:** check [Actions](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions) for latest site validation, shared format/browser tests and Pages deployment. Validate the actual live paths in both languages and at mobile widths; Indigenous French interactive functional parity and detailed disability data review remain outstanding. Do not treat code presence as a passing browser test. Coordinate W-003 with its existing owner, W-004 with independent reviewers, and W-009 with the other AI.
+
 ## Existing capabilities
 
 | ID | Capability | Existing destination | Verified scope / boundary |
