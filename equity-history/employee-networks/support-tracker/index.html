@@ -5259,7 +5259,7 @@ else if(f==='nobaseline'){okF=el.getAttribute('data-baseline')==='no';}
 el.classList.toggle('hidden',!(okQ&&okF));
 });
 var shown=document.querySelectorAll('.org:not(.hidden)').length;
-document.getElementById('trk-count').textContent=shown+(shown===1?' organization shown / ':' organizations shown / ')+shown+(shown===1?' organisation affichée':' organisations affichées');
+document.getElementById('trk-count').textContent=shown+(shown===1?' organization shown / ':' organizations shown / ')+shown+(shown<=1?' organisation affichée':' organisations affichées');
 }
 search.addEventListener('input',apply);
 filter.addEventListener('change',apply);
