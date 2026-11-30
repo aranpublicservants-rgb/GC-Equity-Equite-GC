@@ -250,3 +250,7 @@ subprocess.run(["python3","scripts/build-register-copies.py","--check"],cwd=ROOT
 subprocess.run(["python3","scripts/check-historical-republished.py"],cwd=ROOT,check=True)
 subprocess.run(["python3","scripts/check-historical-group-fingerprints.py"],cwd=ROOT,check=True)
 subprocess.run(["python3","scripts/check-2008-republished.py"],cwd=ROOT,check=True)
+
+# Accessibility publication search: bilingual filtering, safe links and source boundaries.
+subprocess.run(["node","--check","accessibility-inclusion/publication-finder.js"],cwd=ROOT,check=True)
+subprocess.run(["node","--test","tests/accessibility-publication-finder.test.cjs"],cwd=ROOT,check=True)
