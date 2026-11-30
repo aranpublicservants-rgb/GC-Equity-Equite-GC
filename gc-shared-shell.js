@@ -29,7 +29,7 @@ function mount(){
  language.addEventListener('click',()=>{const candidate=nativeLanguage();if(candidate)candidate.click();});
  const main=document.querySelector('main,[role="main"]');
  const targetId=main?(main.id||(main.id='gce-global-main')):'';
- const existing=[...document.querySelectorAll('a.skip-link,a.gcw-skip,a.gce-global-skip')].filter(a=>a.getAttribute('href')==='#'+targetId);
+ const existing=[...document.querySelectorAll('a.skip-link,a.gcw-skip,a.gce-global-skip,a.skip,a#skip')].filter(a=>a.getAttribute('href')==='#'+targetId);
  const skip=existing.find(a=>a.id==='skip')||existing[0]||el('a','');
  skip.classList.add('gce-global-skip');skip.dataset.gcePrimarySkip='1';
  for(const duplicate of existing)if(duplicate!==skip)duplicate.remove();
