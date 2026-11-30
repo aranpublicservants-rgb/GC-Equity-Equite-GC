@@ -127,7 +127,7 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 
 ### W-008 — all
 
-- **Update 2026-11-30 (website implementation session):** PR #52 merged at `9ee1ac2ce6bf61d07ddee11027c05ad41d295156` after seven successful workflows. Follow-up candidate adds plural tracker source-link coverage, correct French zero-result count, French mobile tracker assertions and localized footer navigation. Validate candidate and live deployment before declaring complete. W-001, W-005 and W-007 remain with source-recovery session; this change does not touch source data or classifications.
+- **Update 2026-11-30 (website implementation session):** PR #52 merged at `9ee1ac2ce6bf61d07ddee11027c05ad41d295156` after seven successful workflows. Follow-up candidate adds plural tracker source-link coverage, correct French zero-result count, French mobile tracker assertions localized footer navigation and four exact-name DFO/DND legacy aliases that retain query parameters and fragments. Validate candidate and live deployment before declaring complete. W-001, W-005 and W-007 remain with source-recovery session; this change does not touch source data or classifications.
 
 - **Scoped implementation candidate (2026-11-30):** shared shell and workspace consolidate the main skip link, place it first in DOM order and provide direct skip links for the department picker and tracker filters. Add visible skip-target focus, descriptive tracker source names, live filter status and collapsed per-table action disclosures retaining all four functions. Browser regression assertions added; CI, live keyboard/phone/assistive-technology review and URL alias review remain outstanding. No department regeneration.
 

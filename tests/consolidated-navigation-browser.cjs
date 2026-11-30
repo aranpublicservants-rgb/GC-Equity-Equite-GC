@@ -74,6 +74,11 @@ async function cellText(box,rowLocator,label){
   }
   await context.close();
  }
+ // Reviewed legacy paths: preserve language, query and anchor without creating a second profile.
+ for(const [alias,target] of [['dfo','dfo'],['fisheries-and-oceans-canada','dfo'],['dnd','dnd'],['national-defence','dnd']]){
+  const page=await browser.newPage();await page.goto(base+'departments/'+alias+'/?lang=fr&group=b#'+(target==='dfo'?'harcelement':'harcelement'),{waitUntil:'domcontentloaded'});await page.waitForURL(u=>u.pathname==='/'+target+'/');
+  const actual=new URL(page.url());assert.equal(actual.searchParams.get('lang'),'fr',alias);assert.equal(actual.searchParams.get('group'),'b',alias);assert.equal(actual.hash,'#harcelement',alias);await page.close();
+ }
  // Selecting a topic before a department must open the requested section in the current language.
  for(const [name,slug,language,topic,anchor,width] of [
   ['Indigenous Services Canada','isc','en','branches','branches',1366],
