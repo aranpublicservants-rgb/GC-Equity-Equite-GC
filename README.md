@@ -25,3 +25,23 @@ Source originals are tracked in `assets/restored-datasets.json`, `assets/organiz
 The earlier full PSES assembly, with historical 2019/2020/2022/2024 data and competing same-key records, is a distinct unresolved historical survey restoration. It is not declared reconciled. Suppressed values, differing methods and source conflicts must remain clearly distinguished.
 
 **Maintenance documentation:** [MAINTAINING.md](MAINTAINING.md) and [QUALITY-REVIEW-2026-11.md](QUALITY-REVIEW-2026-11.md). These are not linked from the public website.
+
+## Maintenance direction (proposed for review)
+
+1. Repair navigation and accessibility defects.
+2. Consolidate redundant interfaces without removing unique functions.
+3. Standardize the three-category structure.
+4. Bring departmental profiles to a consistent functional standard.
+5. Improve existing equity-group websites.
+6. Integrate the two authorized equity-group websites after owner verification.
+7. Make evidence, barriers and actionable recommendations central.
+8. Consolidate tools, charts and assistants only after overlap checks.
+9. Verify English/French functional equivalence and accessibility.
+10. Complete automated, rendered and independent human verification.
+11. Acquire further data only for a named analytical need.
+
+Record a separate outcome and evidence for each of these 14 checks: deployment; navigation and direct links; source-data accuracy; English/French functional parity; desktop/mobile layout; filter/sort behavior; charts and tables; downloads and copying; assistants and failure paths; keyboard operation; accessibility and contrast; missing/suppressed data; preserved functionality; reference-design consistency. A static pass is not a rendered pass. Screen-reader and independent legal/statistical reviews must remain distinct.
+
+For large handoffs, split into approximately 50 MB chunks with headers, reconciled row counts and a manifest of checksums and byte sizes. Never hand off an unsplit file above 256 MiB.
+
+Record unmerged branches even when they have no PR, including owner, scope and current status. The two new equity-group sites remain assigned to the other development session; record its branch/repository, verified bilingual canonical route and status date before integration. See [the shared work queue](docs/project-inventory/work-queue.md) for current status.
