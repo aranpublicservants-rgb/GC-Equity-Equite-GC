@@ -13,7 +13,12 @@ function orgLabel(value){const o=[...($('org-picker')?.options||[])].find(o=>key
 function organizations(){const native=[...($('org-picker')?.options||[])].filter(o=>o.value).map(o=>({en:o.value,label:o.textContent}));const data=[...native,...(s.catalogue?.organizations||[]).map(o=>({en:o.en,label:fr()?o.fr:o.en}))];const seen=new Set();return data.filter(o=>{const k=key(o.en);if(!k||F.national(o.en)||seen.has(k))return false;seen.add(k);return true;}).sort((a,b)=>a.label.localeCompare(b.label,fr()?'fr':'en'));}
 function q(){return s.edit?F.questions(s.answers).find(q=>q.id===s.edit):s.stopped?null:F.next(s.answers);}
 function closeViewer(){s.run++;s.viewer=null;if($('gca-viewer')){$('gca-viewer').replaceChildren();$('gca-viewer').hidden=true;}}
-function choose(id,value){s.answers=F.set(s.answers,id,value);s.edit=null;s.stopped=false;s.limit=10;s.query='';$('gca-result-search').value='';closeViewer();render(true);}
+// Remember an explicitly chosen department for this browser tab only (sessionStorage). It is offered back as an opt-in button, never applied automatically, and can be forgotten.
+const ORG_KEY='gcEquityAssistantOrganization';
+function savedOrg(){try{return sessionStorage.getItem(ORG_KEY)||'';}catch{return '';}}
+function saveOrg(v){try{if(v)sessionStorage.setItem(ORG_KEY,v);}catch{}}
+function forgetOrg(){try{sessionStorage.removeItem(ORG_KEY);}catch{}}
+function choose(id,value){if(id==='organization')saveOrg(value);s.answers=F.set(s.answers,id,value);s.edit=null;s.stopped=false;s.limit=10;s.query='';$('gca-result-search').value='';closeViewer();render(true);}
 function renderOrganizations(){
  const root=$('gca-choices');root.replaceChildren();
  const all=organizations(),term=F.normalize(s.orgQuery);
@@ -21,6 +26,11 @@ function renderOrganizations(){
  const common=['indigenous services canada','national defence','fisheries and oceans canada','canada revenue agency','employment and social development canada','treasury board of canada secretariat','health canada','immigration refugees and citizenship canada'];
  const quick=common.map(n=>all.find(o=>F.normalize(o.en)===F.normalize(n)||F.normalize(o.label)===F.normalize(n))).filter(Boolean);
  const displayed=term?matches.slice(0,12):(quick.length?quick:all.slice(0,8));
+ const remembered=!term&&savedOrg()?all.find(o=>key(o.en)===key(savedOrg())):null;
+ if(remembered){const box=el('div',null,root,'gca-remembered');box.setAttribute('role','group');box.setAttribute('aria-label',T('Department chosen earlier','Ministère choisi plus tôt'));
+  el('p',T('You chose '+remembered.label+' earlier in this browser tab. This is kept in this tab only and is cleared when you close it.','Vous avez choisi '+remembered.label+' plus tôt dans cet onglet. Cette information reste dans cet onglet seulement et s’efface à sa fermeture.'),box,'gca-note');
+  btn(T('Use '+remembered.label+' again','Utiliser de nouveau '+remembered.label),box,()=>choose('organization',remembered.en));
+  btn(T('Forget it','L’oublier'),box,()=>{forgetOrg();renderOrganizations();},'gca-button');}
  const label=el('label',T('Choose from matching departments and agencies','Choisir parmi les ministères et organismes correspondants'),root);
  label.htmlFor='gca-org-select';
  const select=el('select',null,root,'gca-org-select');select.id='gca-org-select';

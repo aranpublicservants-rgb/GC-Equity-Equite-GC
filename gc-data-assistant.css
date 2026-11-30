@@ -5,3 +5,4 @@
 #data-assistant .gca-org-select{display:block;width:100%;max-width:650px;min-height:46px;padding:.65rem .75rem;border:1px solid #71889a;border-radius:7px;background:var(--card,#fff);color:var(--ink,#17324d);font:inherit;margin:.4rem 0 .6rem}
 #data-assistant .gca-choices:has(.gca-org-select){display:block}
 #data-assistant .gca-choices:has(.gca-org-select)>.gca-note{margin:.6rem 0 0}
+#data-assistant .gca-remembered{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:.6rem 0 1rem;padding:.8rem;border:1px solid var(--line,#c9d8e5);border-radius:10px;background:var(--card,#fff)}#data-assistant .gca-remembered .gca-note{flex-basis:100%;margin:0}
