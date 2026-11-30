@@ -468,12 +468,6 @@
     "group": "departments"
   },
   {
-    "path": "career-development/index-fr.html",
-    "en": "Career development (French page)",
-    "fr": "Perfectionnement professionnel dans la fonction publique",
-    "group": "rights"
-  },
-  {
     "path": "career-development/",
     "en": "Career Development in the Public Service",
     "fr": "Perfectionnement professionnel dans la fonction publique",
@@ -525,12 +519,6 @@
     "path": "communities/black/",
     "en": "Black employees in the federal public service",
     "fr": "Employés noirs de la fonction publique fédérale",
-    "group": "equity"
-  },
-  {
-    "path": "communities/indigenous/fr.html",
-    "en": "Indigenous public servants: data and barriers (French page)",
-    "fr": "Fonctionnaires autochtones : données et obstacles",
     "group": "equity"
   },
   {
@@ -735,12 +723,6 @@
     "path": "equity-history/",
     "en": "From Exclusion to Accountability",
     "fr": "Histoire de l’équité : de l’exclusion à la responsabilisation",
-    "group": "equity"
-  },
-  {
-    "path": "equity.html",
-    "en": "Equity across the public service",
-    "fr": "Équité dans l’ensemble de la fonction publique",
     "group": "equity"
   },
   {
@@ -1374,12 +1356,6 @@
     "group": "departments"
   },
   {
-    "path": "racism-hazard-prevention/index-fr.html",
-    "en": "Racism and discrimination as workplace hazards (French page)",
-    "fr": "Le racisme et la discrimination comme risques professionnels",
-    "group": "rights"
-  },
-  {
     "path": "racism-hazard-prevention/",
     "en": "Racism and discrimination as workplace hazards",
     "fr": "Le racisme et la discrimination comme risques au travail",
@@ -1851,6 +1827,12 @@
     "path": "website-directory/#all-links",
     "en": "Search all individual pages",
     "fr": "Rechercher dans toutes les pages",
+    "group": "views"
+  },
+  {
+    "path": "sources.html#source-navigation",
+    "en": "Sources, methods and downloads",
+    "fr": "Sources, méthodes et téléchargements",
     "group": "views"
   }
 ]

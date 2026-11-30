@@ -71,6 +71,8 @@ The historical capability inventory and work records below remain intact for tra
 - **Status:** static audit recorded; claim candidate C-01 to C-12 before editing. [Consolidation plan](route-consolidation-plan.md), [static route inventory](route-consolidation-inventory-2026-11-30.json), snapshot `7787ca149f83bb0f556045c8e2c0a4740626c987`.
 - Prioritize navigation aliases, source-discovery entry points, department and cross-source evidence overlap. Preserve all unique functionality and accessible variants. No blanket deletion, and do not duplicate W-003/W-004/W-009.
 
+- **C-01/C-02/C-12 implementation (existing-site UX session):** consolidated sources and download navigation at `sources.html#source-navigation` (data search, complete files, survey and workbook readers, reports, employer publications, QA and community resources). Home and companion guide route there rather than listing redundant source tools. Resource library retains community/external resources, and its seven specific report deep links are preserved in the sources hub. Exclude `equity.html` redirect and three duplicate language-variant directory rows; keep all underlying URLs and language switching. No data or underlying analytical tools removed. Check generated directory, sitemap, links, bilingual search and mobile layout; browser and publication verification pending.
+
 ## Existing capabilities
 
 | ID | Capability | Existing destination | Verified scope / boundary |
