@@ -338,3 +338,12 @@ Two workflows keep it honest:
 - `pses-publisher-checksums.yml` (monthly, or run by hand) re-downloads each original from canada.ca and
   compares it with the manifest. A `differs` result means the publisher changed the file or the manifest is
   wrong; a person must decide which before re-partitioning. `unreachable` files are reported, not failed.
+
+## Restored copies: publisher checks
+
+`assets/restored-datasets.json` lists files kept as per-organization partitions under `data/restored/`, each with
+its publisher URL, original SHA-256, size and row count. `restored-publisher-copies.yml` (monthly, by hand, or when
+the list changes) runs `scripts/verify-restored-publisher-copies.py`: it streams each original from open.canada.ca,
+compares its SHA-256 and size with the record, and compares every row with the partitions. `match` means the
+partitions hold exactly the publisher's rows; `rows match; publisher file changed since restoration` means the
+rows agree but the bytes differ (for example a re-encoding); `differs` fails the run and needs a person.
