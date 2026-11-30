@@ -73,6 +73,8 @@ The historical capability inventory and work records below remain intact for tra
 
 - **C-01/C-02/C-12 implementation (existing-site UX session):** consolidated sources and download navigation at `sources.html#source-navigation` (data search, complete files, survey and workbook readers, reports, employer publications, QA and community resources). Home and companion guide route there rather than listing redundant source tools. Resource library retains community/external resources, and its seven specific report deep links are preserved in the sources hub. Exclude `equity.html` redirect and three duplicate language-variant directory rows; keep all underlying URLs and language switching. No data or underlying analytical tools removed. Check generated directory, sitemap, links, bilingual search and mobile layout; browser and publication verification pending.
 
+- **Implementation commits:** `614708fca195ac97d9ecbb9ddeecc8be01f0caea` (consolidation); `b7aca5e7`, `c98259d0` (language retention); `939fcc28` (visible shared-header smoke selector); `5914c7ec`, `f59c86ed` (new consolidation browser assertions and workflow triggers). Static reread verifies 306 directory entries, five remaining community resource cards, seven specific report links retained in the sources hub and no four removed aliases in the directory. The previous browser failure was the hidden legacy header selector. Latest CI and deployment must still be verified. C-03 through C-11 require separate feature-level review before further retirement.
+
 ## Existing capabilities
 
 | ID | Capability | Existing destination | Verified scope / boundary |
