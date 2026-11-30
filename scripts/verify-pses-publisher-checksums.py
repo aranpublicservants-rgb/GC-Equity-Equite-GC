@@ -22,12 +22,17 @@ sets = [d for d in manifest["datasets"] if not args or d["folder"] in args]
 assert sets, ("no such collection", args)
 
 
+# Same identification as scripts/partition-large-pses.py, which downloaded these files successfully.  With a
+# generic agent, www.canada.ca accepted the connection but sent nothing (read timeouts on every file, 2026-11-30).
+AGENT = {"User-Agent": "GC-Equity-Equite-GC site maintenance (github.com/aranpublicservants-rgb/GC-Equity-Equite-GC)"}
+
+
 def fetch(url):
     last = None
-    for attempt in range(4):
+    for attempt in range(3):
         try:
             safe = urllib.parse.quote(url, safe=":/?&=%#~")   # non-ASCII names (e.g. "données") must be percent-encoded
-            req = urllib.request.Request(safe, headers={"User-Agent": "gc-equity-source-check"})
+            req = urllib.request.Request(safe, headers=AGENT)
             h, n = hashlib.sha256(), 0
             with urllib.request.urlopen(req, timeout=120) as r:
                 for block in iter(lambda: r.read(1 << 20), b""):
