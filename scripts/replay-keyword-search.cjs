@@ -35,7 +35,26 @@ function rank(q,lang,candidate){
 }
 const sets0=new Function(probe.slice(probe.indexOf('const A='),probe.indexOf('const idx='))+'return [Q,Q2];')();
 const sets=[['development-1',sets0[0]],['development-2',sets0[1]],['illustrative',json('scripts/keyword-search-illustrative-2026-11-30.json').queries],['spent-fresh',json('scripts/keyword-search-fresh-2026-11-30.json').queries]];
-if(process.argv[2]){const ext=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));if(!Array.isArray(ext.queries))throw Error('External fixture requires queries array');sets.push(['external',ext.queries]);}
+let ext=null;
+if(process.argv[2]){ext=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));if(!Array.isArray(ext.queries))throw Error('External fixture requires queries array');sets.push(['external',ext.queries]);}
+function coverage(rows,lang){return rows.filter(x=>x[0]===lang).length}
+function fixtureIssues(f){
+ const issues=[],qs=f.queries||[],cs=f.negativeControls||[],meta=f.metadata||[];
+ if(coverage(qs,'en')<50||coverage(qs,'fr')<50||coverage(qs,'en')!==coverage(qs,'fr'))issues.push('Require at least 50 scored questions per language, balanced.');
+ if(coverage(cs,'en')<10||coverage(cs,'fr')<10)issues.push('Require at least 10 separate negative controls per language.');
+ if(!/^[a-f0-9]{40}$/i.test(f.rulesCommit||'')||!f.frozenAt||f.scoringDefinition!=='top-3 destination hit')issues.push('Record frozen rules commit, date and scoring definition.');
+ if(meta.length!==qs.length+cs.length||meta.some(m=>!m.author||!m.date||!m.source||!m.destinationReviewer||m.author===m.destinationReviewer||!m.topic))issues.push('Require provenance and separate destination reviewer for every question/control.');
+ const known=new Set(sets.filter(([n])=>n!=='external').flatMap(([,rows])=>rows.map(x=>norm(x[1]))));const seen=new Set;
+ for(const x of [...qs,...cs]){const k=norm(x[1]);if(!k||known.has(k)||seen.has(k))issues.push('Duplicate or previously inspected question: '+x[1]);seen.add(k);}
+ const topics=['duty-to-accommodate','recourse','career-development','racism-hazard-prevention','departmental-plans','systemic-change','equity-history','explorer','barrier-comparisons'];
+ for(const l of ['en','fr']){
+  const counts=new Map;qs.forEach((x,i)=>{if(x[0]===l){const t=meta[i]?.topic;counts.set(t,(counts.get(t)||0)+1)}});
+  for(const t of topics)if((counts.get(t)||0)<5)issues.push(l+' needs five scored questions on '+t);
+  if(qs.filter((x,i)=>x[0]===l&&meta[i]?.intersectional===true).length<5)issues.push(l+' needs five intersectional questions');
+  if([...counts.values()].some(n=>n>coverage(qs,l)*.2))issues.push(l+' has an overrepresented topic');
+ }
+ return issues;
+}
 function evaluate(qs){
  let before=0,after=0,improvements=0,regressions=0;const changes=[],outcomes=[];
  for(const [lang,q,want] of qs){
@@ -44,9 +63,19 @@ function evaluate(qs){
    const x=hit(a),y=hit(b);before+=+x;after+=+y;if(x!==y){improvements+=+y;regressions+=+!y;changes.push({lang,q,improved:y,baseline:a,candidate:b})}
    outcomes.push({lang,q,want,baselineHit:x,candidateHit:y,baseline:a,candidate:b});
  }
- return {n:qs.length,before,after,improvements,regressions,changes,outcomes};
+ const languages=Object.fromEntries(['en','fr'].map(l=>{const o=outcomes.filter(x=>x.lang===l);return [l,{n:o.length,before:o.filter(x=>x.baselineHit).length,after:o.filter(x=>x.candidateHit).length,regressions:o.filter(x=>x.baselineHit&&!x.candidateHit).length}]}));
+ return {n:qs.length,before,after,improvements,regressions,languages,changes,outcomes};
 }
 const report={scope:'Production keyword replay; candidate title/IDF experiment; URL scoring tests, not actual user traffic. Optional semantic model not tested.',documents:docs.length,sets:sets.map(([name,qs])=>({name,...evaluate(qs)}))};
 const external=report.sets.find(s=>s.name==='external');
-report.externalGate=external?{meetsNumericalThreshold:external.after-external.before>=4&&external.regressions===0,otherSetsNoNetRegression:report.sets.filter(s=>s.name!=='external').every(s=>s.after>=s.before),note:'Independent provenance and negative controls still require review; this is not automatic deployment approval.'}:{meetsNumericalThreshold:false,note:'No independent external fixture supplied.'};
+if(external){
+ const issues=fixtureIssues(ext),controls=(ext.negativeControls||[]).map(([lang,q,forbidden])=>{
+  if(!['en','fr'].includes(lang)||typeof q!=='string'||!Array.isArray(forbidden)||!forbidden.length)throw Error('Negative control requires language, question and forbidden destination substrings');
+  const baseline=rank(q,lang,false),candidate=rank(q,lang,true);
+  return {lang,q,forbidden,baseline,candidate,baselineOvermatch:baseline.some(u=>forbidden.some(w=>u.includes(w))),candidateOvermatch:candidate.some(u=>forbidden.some(w=>u.includes(w)))};
+ });
+ const numeric=external.after-external.before>=4&&external.regressions===0&&Object.values(external.languages).every(x=>x.after-x.before>=2&&x.regressions===0);
+ const other=report.sets.filter(s=>s.name!=='external').every(s=>s.after>=s.before);
+ report.externalGate={meetsNumericalThreshold:numeric,otherSetsNoNetRegression:other,fixtureIssues:issues,negativeControls:controls,negativeControlsPass:controls.length>=20&&controls.every(x=>!x.candidateOvermatch),eligibleForHumanReview:!issues.length&&numeric&&other&&controls.length>=20&&controls.every(x=>!x.candidateOvermatch),releaseApproved:false,note:'Independent authorship, frozen commit and destination judgments must be independently confirmed. Browser warning behavior and bilingual usability still require review.'};
+}else report.externalGate={meetsNumericalThreshold:false,releaseApproved:false,note:'No independent external fixture supplied.'};
 console.log(JSON.stringify(report,null,2));
