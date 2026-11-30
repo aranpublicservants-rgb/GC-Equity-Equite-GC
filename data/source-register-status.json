@@ -9973,7 +9973,9 @@
     "data/register-gaps-2026-11/u-11465c0f31d1c17b/page-snapshot.html.gz",
     "data/register-gaps-2026-11/u-16fe15c7baefba0b/page-snapshot.html.gz",
     "data/register-gaps-2026-11/u-4754bcf91e7d92e6/page-snapshot.html.gz",
+    "data/register-gaps-2026-11/u-5563ae8125746154/page-snapshot.html.gz",
     "data/register-gaps-2026-11/u-5f540f312658bdb1/page-snapshot.html.gz",
+    "data/register-gaps-2026-11/u-7ab98fef3c649a73/page-snapshot.html.gz",
     "data/register-gaps-2026-11/u-ca1c09a9e2fae733/page-snapshot.html.gz",
     "data/register-gaps-2026-11/u-ebfbba12608936ea/page-snapshot.html.gz",
     "data/register-gaps-2026-11/u-f13c248567f3e677/page-snapshot.html.gz",
@@ -9990,12 +9992,9 @@
    "excluded": null,
    "snapshotCoverage": {
     "expected": 10,
-    "verifiedCopies": 8,
-    "complete": false,
-    "missingUrls": [
-     "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2022-2023",
-     "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2023-2024"
-    ]
+    "verifiedCopies": 10,
+    "complete": true,
+    "missingUrls": []
    }
   },
   {

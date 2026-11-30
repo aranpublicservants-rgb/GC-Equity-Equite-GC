@@ -33,6 +33,16 @@
    "path": "data/register-gaps-2026-11/u-16fe15c7baefba0b/page-snapshot.html.gz"
   },
   {
+   "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2022-2023",
+   "language": "en",
+   "title": "Employment Equity Annual Report 2022-2023 - National Research Council Canada",
+   "tables": 15,
+   "storedHtmlBytes": 224433,
+   "sha256": "99ec63296bf67483064bf70f3dbf756cf4df6b42739d7434838557043fd10113",
+   "savedAt": "2026-11-30T06:34:33Z",
+   "path": "data/register-gaps-2026-11/u-5563ae8125746154/page-snapshot.html.gz"
+  },
+  {
    "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2020-2021",
    "language": "en",
    "title": "Employment Equity Annual Report 2020-2021 - National Research Council Canada",
@@ -41,6 +51,16 @@
    "sha256": "cd397bccbe16b2a087d81dc0f3b1046e85dff60d7a2ff18f0bba1bff065ff26e",
    "savedAt": "2026-11-30T05:54:46Z",
    "path": "data/register-gaps-2026-11/u-f13c248567f3e677/page-snapshot.html.gz"
+  },
+  {
+   "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2023-2024",
+   "language": "fr",
+   "title": "Rapport annuel sur l'équité en matière d'emploi 2023-2024 - Conseil national de recherches Canada",
+   "tables": 22,
+   "storedHtmlBytes": 218028,
+   "sha256": "f0367a6c8eb883f0698a0f8396788b8032c925d38db83e11dedbcc2715a39e70",
+   "savedAt": "2026-11-30T06:34:45Z",
+   "path": "data/register-gaps-2026-11/u-7ab98fef3c649a73/page-snapshot.html.gz"
   },
   {
    "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2021-2022",
@@ -133,6 +153,113 @@
    "different": []
   },
   {
+   "period": "2022-2023",
+   "tablesEn": 15,
+   "tablesFr": 15,
+   "identicalNumbers": 12,
+   "different": [
+    {
+     "table": 3,
+     "rowsOnlyInEnglish": [
+      [
+       "5",
+       "3",
+       "60.0",
+       "3",
+       "62.8",
+       "0"
+      ]
+     ],
+     "rowsOnlyInFrench": [
+      [
+       "5",
+       "3",
+       "60",
+       "0",
+       "3",
+       "62.8",
+       "0"
+      ]
+     ]
+    },
+    {
+     "table": 10,
+     "rowsOnlyInEnglish": [
+      [
+       "418",
+       "486",
+       "99",
+       "122",
+       "13.7",
+       "25.1",
+       "90",
+       "107",
+       "21.5",
+       "22.1",
+       "9",
+       "15"
+      ]
+     ],
+     "rowsOnlyInFrench": [
+      [
+       "418",
+       "486",
+       "99",
+       "122",
+       "23.7",
+       "25.1",
+       "90",
+       "107",
+       "21.5",
+       "22.1",
+       "9",
+       "15"
+      ]
+     ]
+    },
+    {
+     "table": 15,
+     "rowsOnlyInEnglish": [
+      [
+       "80000",
+       "89999",
+       "619",
+       "241",
+       "38.9",
+       "7",
+       "1.1",
+       "26",
+       "4.2",
+       "138",
+       "23.0"
+      ]
+     ],
+     "rowsOnlyInFrench": [
+      [
+       "80000",
+       "89999",
+       "619",
+       "241",
+       "38.9",
+       "7",
+       "1.1",
+       "26",
+       "4.2",
+       "138",
+       "22.3"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "period": "2023-2024",
+   "tablesEn": 22,
+   "tablesFr": 22,
+   "identicalNumbers": 22,
+   "different": []
+  },
+  {
    "period": "2024-2025",
    "tablesEn": 22,
    "tablesFr": 22,
@@ -142,6 +269,17 @@
  ],
  "percentCheck": {
   "languagesDisagree": [
+   {
+    "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2022-2023",
+    "language": "en",
+    "table": 15,
+    "row": "$80,000-$89,999",
+    "count": 138.0,
+    "total": 619.0,
+    "published": 23.0,
+    "expected": 22.3,
+    "note": "the other language's page has different numbers in this row"
+   },
    {
     "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2020-2021",
     "language": "en",
@@ -276,7 +414,7 @@
     "expected": 1.0
    }
   ],
-  "languagesAgreeWithinRounding": 2,
-  "noCounterpart": 1
+  "languagesAgreeWithinRounding": 4,
+  "noCounterpart": 0
  }
 }
