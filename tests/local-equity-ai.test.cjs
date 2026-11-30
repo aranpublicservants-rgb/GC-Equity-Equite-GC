@@ -11,7 +11,7 @@ function shard(p){if(!shards.has(p))shards.set(p,json(p));return shards.get(p)}
 const base='https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/';
 function api(lang='en'){
  const document={currentScript:{src:base+'gc-built-in-ai.js'},documentElement:{lang}};
- const src=read('gc-built-in-ai.js'),body=src.slice(src.indexOf('(()=>'),src.indexOf('window.GCEBuiltIn='))+'return {lexical,route,percent,count,prompt,keyFindingData,dot};})();';
+ const src=read('gc-built-in-ai.js'),body=src.slice(src.indexOf('(()=>'),src.indexOf('window.GCEBuiltIn='))+'return {lexical,route,percent,count,prompt,keyFindingData,dot,exactNavigationMap,preferExact,norm,orgDoc,allowed};})();';
  return new Function('window','document','URL','location','fetch','return '+body)({},document,URL,new URL(base),async u=>{const f=u.pathname.slice(new URL(base).pathname.length);try{return {ok:true,json:async()=>json(f)}}catch{return{ok:false,status:404}}});
 }
 test('Every indexed source profile maps uniquely or through an explicit alias',()=>{
@@ -35,7 +35,7 @@ test('Briefing prompts preserve exact numbers and official sources in both langu
 });
 test('Department browser loader reads current manifest and a missing-profile boundary',async()=>{
  const a=api();
- for(const id of ['isc','cra','communications-security-establishment']){const m=manifest.organizations[id];assert.ok(m);const x=await a.keyFindingData(id);assert.deepEqual(x.org,shard(m.shard).organizations[id]);}
+ for(const id of ['isc','cra','communications-security-establishment']){const m=manifest.organizations[id];assert.ok(m);const x=await a.keyFindingData(id);assert.deepEqual(x.org,shard(m.shard).organizations[id]);assert.equal(x.sourceName,m.sourceName);}
  const missing=registry.organizations.find(o=>!manifest.organizations[o.id]);const y=await a.keyFindingData(missing.id);assert.equal(y.org.status,'not-indexed');assert.deepEqual(y.org.groups,{});
 });
 test('Published page index contains unique IDs and titles',()=>{
@@ -63,4 +63,13 @@ test('Plain-language English and French paraphrases route to the right resource'
  // Department comparison questions may legitimately go to the organization list or the data explorer.
  const a=api('fr'),top=a.route.map(d=>[d.url,a.lexical(d,'Comment se compare mon ministère aux autres?')]).sort((x,y)=>y[1]-x[1])[0][0];
  assert.ok(['organizations.html','explorer.html'].includes(top),top);
+});
+
+
+test('Frozen exact named destinations: canonical paths, both languages, ambiguity and negative controls',()=>{
+ const a=api(),fixture=json('scripts/keyword-search-named-destinations-2026-11-30.json'),directory=json('website-directory/routes.json');
+ const exact=a.exactNavigationMap(registry,directory);
+ for(const [lang,q,expected] of fixture.cases){const d=exact.get(a.norm(q));assert.ok(d,lang+': '+q);assert.equal(d.url,expected,q);assert.ok(a.allowed(d),q);assert.ok(fs.existsSync(path.join(root,expected.endsWith('/')?expected+'index.html':expected)),q+' missing route');assert.equal(a.preferExact([{url:'index.html'}],d)[0].url,expected,q);}
+ for(const {q} of fixture.ambiguous)assert.equal(exact.get(a.norm(q)),undefined,q+' ambiguous');
+ for(const q of fixture.negative)assert.equal(exact.get(a.norm(q)),undefined,q+' negative control');
 });

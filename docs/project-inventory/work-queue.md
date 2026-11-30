@@ -65,7 +65,7 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Evidence:** `PR #38`, `scripts/probe-keyword-search.cjs`
 - **Acceptance:** Independent frozen bilingual queries, negative controls, exact browser ranking, no regressions and established release gate.
 - **Avoid duplication:** Do not replace or remove existing assistants.
-- **Update 2026-11-30 (W-002):** additional whole-token/title/IDF candidate failed the spent fresh set (12/32 to 12/32, one regression, preliminary test). Added exact URL/corpus replay with per-question output and an external-frozen-fixture interface; no production ranking change. See `docs/project-inventory/search-evaluation.md`. Independent questions and negative-control review still needed.
+- **Update 2026-11-30 (PR #47):** exact title and reviewed organization-alias navigation is a distinct deterministic defect. Frozen 630 label cases; preliminary replay 581/630 → 630/630; no changes across the prior 150 free-text queries. Ambiguous and excluded destinations are not overridden. General-purpose IDF and synonym ranking experiments remain unreleased. Fresh independent human-authored questions still required. See `docs/project-inventory/search-evaluation.md`.
 
 ### W-003 — CAP-002
 
@@ -74,6 +74,7 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Evidence:** `PR #38`, `https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46374439399`, `scripts/build-department-pages.py`
 - **Acceptance:** Compare generated content and data against all committed profiles, preserve existing features, source scopes, bilingual layout and navigation, rerun full browser and data tests.
 - **Avoid duplication:** Never run stale builder on working pages.
+- **Update 2026-11-30 (W-003, PR #46):** guard and isolated audit passed on `097c773aa33341ceecee5344690e497888f0aec3`: 244 changed profile files, 112 changed embedded data records, 91 with lost links, 233 with lost scripts, 233 changed sections, 1 lost ID. Both candidate source/static checks passed despite these losses. Fix candidate's half-removed shared-shell marker, inherited DFO canonical/depth CSS, and rerun existing evidence-gap patch in scratch only. Full regeneration remains prohibited. Audit: https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46397976802. No live department content changed.
 
 ### W-004 — CAP-015,CAP-019
 
@@ -99,6 +100,8 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Evidence:** `PR #38`, `https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46391047148`, `https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46391047289`
 - **Acceptance:** Check current merge base, CI, merge verified scope, confirm live deployment; exclude experimental rankings.
 - **Avoid duplication:** Do not redo these patches.
+- **Completed 2026-11-30:** PR #45 merged at `33b04ea37c8e10010dcafa701320f3eeeab8a4ed`. All six pre-merge workflows passed; deployment https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46398512972 succeeded.
+- **Update 2026-11-30 (W-006):** isolated six previously tested production/test files from PR #38 head `c4a3230467f68bead7ed644961fa10924c9041b1` onto latest main `fb6389d42f60467e297f75e0ee659134a576de2d`. All six original file blob IDs were unchanged from the reviewed base. No experimental ranking, generator or source register changes included. Prior verification: six PR #38 checks passed; fresh CI on scoped branch required before merging. Branch: `fix/w006-verified-directory-and-source-rows`.
 
 ### W-007 — CAP-033
 

@@ -11,3 +11,7 @@ Ask bilingual reviewers to author queries without seeing the candidate, its voca
 Run `node scripts/replay-keyword-search.cjs /path/to/frozen-questions.json`. The established gate is at least four additional hits with no regressions on the independent set and no net regression on the other sets. Also test weak-match controls, mobile and both official languages. Numerical success alone is not independent validation; review destination relevance and source accuracy.
 
 No candidate ranking changes have been released. This is an evaluation improvement, not a claim that search accuracy has been solved.
+
+## Scoped named-destination correction
+
+The exact-name route contract is not a broad ranking experiment. A query that is exactly a unique normalized bilingual directory title or reviewed organization alias should open the corresponding canonical page. The existing ranking is unchanged for any other query, for ambiguous names, and when the explicit optional meaning-search mode is selected. The deterministic fixture was derived from the reviewed registry and directory at `ea8f1550a19a9487e4a4c95de950b0418654d3de`; 630 unique names and 2 ambiguous names, not independently authored natural-language questions. A preliminary runtime replay found 581/630 before and 630/630 after for exact known labels; the previous 150 synthetic free-text cases were unchanged (23/44, 33/42, 14/32, 12/32). CI reruns the exact route contract and free-text replay with Node URLs and bilingual desktop/mobile browser controls. No failed general-purpose ranking candidate is deployed.

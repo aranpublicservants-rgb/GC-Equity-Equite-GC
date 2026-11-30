@@ -16,11 +16,18 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
   await p.locator('#gce-local-query').fill(lang==='fr'?'mon gestionnaire refuse le télétravail':'my boss will not let me work from home');
   await p.locator('#gce-local-search button[type=submit]').click();
   await p.locator('#gce-local-search ol a[href*="duty-to-accommodate"]').first().waitFor({state:'visible'});
+  // A named directory title uses the canonical resource even when generic words score highly elsewhere.
+  await p.locator('#gce-local-query').fill(lang==='fr'?'Employés noirs de la fonction publique fédérale':'Office of the Chief Electoral Officer');
+  await p.locator('#gce-local-search button[type=submit]').click();
+  await p.waitForFunction(expected=>document.querySelector('#gce-local-search ol a')?.href.includes(expected),lang==='fr'?'/communities/black/':'/elections-canada/');
+  assert.match(await p.locator('#gce-local-search ol a').first().getAttribute('href'),lang==='fr'?/communities\/black\//:/elections-canada\//);
+
   await p.getByRole('button',{name:lang==='fr'?'Voir les extraits clés':'Show key excerpts',exact:true}).click();
   assert.ok(await p.locator('#gce-local-tools li').count()>0);
   await p.goto(base+'isc/?lang='+lang,{waitUntil:'domcontentloaded'});
   const findings=p.locator('#gce-key-findings');await findings.locator('select').waitFor({state:'visible'});
   const choices=await findings.locator('select option').count();assert.ok(choices>1);
+  const rowRef=await findings.locator('.gce-source-row').first().innerText();assert.match(rowRef,/DEPT_E = /);assert.match(rowRef,/DESCRIP_E = /);assert.match(rowRef,/QUESTION = Q\d+/);assert.match(rowRef,/ANSCOUNT/);
   await findings.locator('select').selectOption({index:Math.min(1,choices-1)});
   await findings.getByRole('button',{name:lang==='fr'?'Créer une invite de note':'Create briefing prompt',exact:true}).click();
   const prompt=await findings.locator('textarea').inputValue();assert.match(prompt,/2024/);assert.match(prompt,/canada\.ca/);

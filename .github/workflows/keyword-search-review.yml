@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'scripts/replay-keyword-search.cjs'
+      - 'scripts/probe-exact-named-destinations.cjs'
+      - 'scripts/keyword-search-named-destinations-2026-11-30.json'
+      - 'gc-built-in-ai.js'
       - 'scripts/keyword-search-fresh-2026-11-30.json'
       - 'docs/project-inventory/search-evaluation.md'
       - '.github/workflows/keyword-search-review.yml'
@@ -20,9 +23,13 @@ jobs:
           node-version: '22'
       - name: Replay baseline and candidate on frozen fixtures
         run: node scripts/replay-keyword-search.cjs > /tmp/keyword-search-review.json
+      - name: Verify exact directory-name navigation and no free-text regression
+        run: node scripts/probe-exact-named-destinations.cjs | tee /tmp/named-destinations.json
       - name: Print summary
         run: python -c "import json;d=json.load(open('/tmp/keyword-search-review.json'));print([(x['name'],x['n'],x['before'],x['after'],x['regressions']) for x in d['sets']]);print(d['externalGate'])"
       - uses: actions/upload-artifact@v4
         with:
           name: keyword-search-review
-          path: /tmp/keyword-search-review.json
+          path: |
+            /tmp/keyword-search-review.json
+            /tmp/named-destinations.json
