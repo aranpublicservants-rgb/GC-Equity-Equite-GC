@@ -134,3 +134,9 @@ html:not([data-theme=dark]):not([data-theme=contrast]):not([data-contrast=on]):n
 html:not([data-theme=dark]):not([data-theme=contrast]):not([data-contrast=on]):not(.dark):not(.hc):not(.high-contrast) body:not(.dark):not(.hc):not(.high-contrast):not([data-theme=dark]):not([data-theme=contrast]):not(.recourse-guide) .gcw-header .gcw-brand{color:#083c6b!important}
 @media(max-width:650px){body:has(.page-heading) .container{width:min(1190px,calc(100% - 1.5rem))}body:has(.page-heading) .page-heading{padding:2rem 0}}
 }
+
+/* Opt-in evidence-to-action notes: use the current theme and preserve readable links. */
+.gce-evidence-next{border-inline-start:.25rem solid currentColor;padding:.75rem 1rem;margin:.85rem 0;line-height:1.6;overflow-wrap:anywhere}
+.gce-evidence-next a{text-decoration:underline;text-underline-offset:.16em}
+.gce-evidence-next a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(forced-colors:active){.gce-evidence-next{border-color:CanvasText}}
