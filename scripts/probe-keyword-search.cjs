@@ -55,3 +55,11 @@ for(const [lang,q,want] of Q){
 }
 console.log(name+' misses '+bad+' / '+Q.length);if(process.argv[2]==='-v')miss.forEach(m=>console.log(' MISS '+m.slice(0,230)))}
 run('SET1 (held-out 2026-11-30)',Q);run('SET2 (written before the stemming test)',Q2);
+// Optional illustrative set, frozen before a synonym-layer change. Not actual search logs.
+if(process.argv.includes('--illustrative')){
+ const q3=JSON.parse(fs.readFileSync(path.join(__dirname,'keyword-search-illustrative-2026-11-30.json'),'utf8')).queries;
+ run('SET3 (illustrative, all)',q3);
+ run('SET3 (English)',q3.filter(q=>q[0]==='en'));
+ run('SET3 (French)',q3.filter(q=>q[0]==='fr'));
+}
+

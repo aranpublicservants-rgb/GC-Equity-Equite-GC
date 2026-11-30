@@ -1,0 +1,272 @@
+{
+  "description": "32 newly authored illustrative queries, 16 English and 16 French, organized as translation pairs. Not collected from visitors or copied from private conversations. Frozen before any new synonym-layer implementation. Expected destinations are proposed relevance labels, not evidence of successful retrieval. Review labels before scoring; once used for tuning, reserve a different independent set.",
+  "metric": "Top-three acceptable destination substring, consistent with probe-keyword-search.cjs. Score each language separately as well as overall.",
+  "queries": [
+    [
+      "en",
+      "Why does the number of employees with disabilities look smaller than the number available to work?",
+      [
+        "explorer.html",
+        "barrier-comparisons",
+        "data-coverage"
+      ]
+    ],
+    [
+      "fr",
+      "Pourquoi y a-t-il moins de personnes en situation de handicap dans l’effectif que sur le marché du travail?",
+      [
+        "explorer.html",
+        "barrier-comparisons",
+        "data-coverage"
+      ]
+    ],
+    [
+      "en",
+      "Where can I see whether Black staff in different federal organizations report unequal treatment?",
+      [
+        "barrier-comparisons",
+        "explorer.html",
+        "where-data-agree"
+      ]
+    ],
+    [
+      "fr",
+      "Où voir si le personnel noir de différents organismes fédéraux signale des traitements inéquitables?",
+      [
+        "barrier-comparisons",
+        "explorer.html",
+        "where-data-agree"
+      ]
+    ],
+    [
+      "en",
+      "I need figures for my own work unit rather than the department as a whole",
+      [
+        "branch-equity",
+        "organizations.html",
+        "index.html#department-data"
+      ]
+    ],
+    [
+      "fr",
+      "Je cherche des chiffres pour mon unité de travail plutôt que pour tout le ministère",
+      [
+        "branch-equity",
+        "organizations.html",
+        "index.html#department-data"
+      ]
+    ],
+    [
+      "en",
+      "Who is getting permanent jobs after working as a student?",
+      [
+        "fswep-browser",
+        "staffing",
+        "career-development"
+      ]
+    ],
+    [
+      "fr",
+      "Qui obtient un poste permanent après avoir travaillé comme étudiant?",
+      [
+        "fswep-browser",
+        "staffing",
+        "career-development"
+      ]
+    ],
+    [
+      "en",
+      "Is there somewhere I can get help when the office setup makes it impossible for me to do my job?",
+      [
+        "duty-to-accommodate",
+        "accessibility-inclusion"
+      ]
+    ],
+    [
+      "fr",
+      "Où trouver de l’aide quand l’aménagement du bureau m’empêche de faire mon travail?",
+      [
+        "duty-to-accommodate",
+        "accessibility-inclusion"
+      ]
+    ],
+    [
+      "en",
+      "My supervisor says I must tell everyone about my diagnosis before I can get an adjustment",
+      [
+        "duty-to-accommodate",
+        "recourse"
+      ]
+    ],
+    [
+      "fr",
+      "Mon superviseur dit que je dois révéler mon diagnostic avant d’obtenir un aménagement",
+      [
+        "duty-to-accommodate",
+        "recourse"
+      ]
+    ],
+    [
+      "en",
+      "I am worried that reporting unfair treatment will cost me my job",
+      [
+        "recourse",
+        "racism-hazard-prevention"
+      ]
+    ],
+    [
+      "fr",
+      "J’ai peur de perdre mon emploi si je signale un traitement injuste",
+      [
+        "recourse",
+        "racism-hazard-prevention"
+      ]
+    ],
+    [
+      "en",
+      "How much time do I have to challenge an employment decision?",
+      [
+        "recourse"
+      ]
+    ],
+    [
+      "fr",
+      "Combien de temps ai-je pour contester une décision concernant mon emploi?",
+      [
+        "recourse"
+      ]
+    ],
+    [
+      "en",
+      "I want to see actual decisions about unequal treatment at work rather than general advice",
+      [
+        "recourse"
+      ]
+    ],
+    [
+      "fr",
+      "Je veux lire de vraies décisions sur les traitements inéquitables au travail plutôt que des conseils généraux",
+      [
+        "recourse"
+      ]
+    ],
+    [
+      "en",
+      "Who gets a chance to move into management and who gets left behind?",
+      [
+        "staffing",
+        "career-development",
+        "explorer.html",
+        "barrier-comparisons"
+      ]
+    ],
+    [
+      "fr",
+      "Qui a la possibilité d’accéder à la gestion et qui reste à l’écart?",
+      [
+        "staffing",
+        "career-development",
+        "explorer.html",
+        "barrier-comparisons"
+      ]
+    ],
+    [
+      "en",
+      "How can employees get their leaders to remove a rule that keeps some groups out?",
+      [
+        "systemic-change"
+      ]
+    ],
+    [
+      "fr",
+      "Comment les employés peuvent-ils amener les dirigeants à retirer une règle qui exclut certains groupes?",
+      [
+        "systemic-change"
+      ]
+    ],
+    [
+      "en",
+      "What happened to the federal committees that once represented designated groups?",
+      [
+        "equity-history"
+      ]
+    ],
+    [
+      "fr",
+      "Que sont devenus les comités fédéraux qui représentaient autrefois les groupes désignés?",
+      [
+        "equity-history"
+      ]
+    ],
+    [
+      "en",
+      "Where can I find the original spreadsheet behind a chart?",
+      [
+        "data-catalogue",
+        "source-access",
+        "sources.html",
+        "resource-library",
+        "source-table"
+      ]
+    ],
+    [
+      "fr",
+      "Où trouver le fichier de données original derrière un graphique?",
+      [
+        "data-catalogue",
+        "source-access",
+        "sources.html",
+        "resource-library",
+        "source-table"
+      ]
+    ],
+    [
+      "en",
+      "Do departments with poor survey results also have fewer employees from equity groups?",
+      [
+        "where-data-agree",
+        "barrier-comparisons"
+      ]
+    ],
+    [
+      "fr",
+      "Les ministères dont les résultats de sondage sont faibles comptent-ils aussi moins d’employés des groupes visés par l’équité?",
+      [
+        "where-data-agree",
+        "barrier-comparisons"
+      ]
+    ],
+    [
+      "en",
+      "What did senior officials promise to change and what evidence shows progress?",
+      [
+        "call-to-action",
+        "departmental-plans",
+        "evidence-review"
+      ]
+    ],
+    [
+      "fr",
+      "Quels changements les hauts fonctionnaires ont-ils promis et quelles données montrent les progrès?",
+      [
+        "call-to-action",
+        "departmental-plans",
+        "evidence-review"
+      ]
+    ],
+    [
+      "en",
+      "Can a workplace make people sick even when nobody is physically injured?",
+      [
+        "racism-hazard-prevention"
+      ]
+    ],
+    [
+      "fr",
+      "Un milieu de travail peut-il rendre les gens malades même sans blessure physique?",
+      [
+        "racism-hazard-prevention"
+      ]
+    ]
+  ]
+}
