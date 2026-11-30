@@ -123,7 +123,32 @@ for category,files in h['hostedAdditional'].items():
     p=meta['period'];opts['period']=[p,period_fr.get(p,p)]
    if meta.get('publisher'):
     pub=meta['publisher'];opts['publisher']=[pub,publisher_fr.get(pub,pub)]
-  add(f['path'],en,fr,kind='derived' if f.get('kind')=='derived' else 'source',view='public-data-library',**opts)
+   # The publisher is not always the measured population. Limit only reviewed,
+   # employer-specific record IDs; do not conflate CAF members with DND civilians.
+   employer=None
+   rid=meta['id']
+   if rid in {'GC-0381','GC-0382','GC-0383','GC-0384','GC-0423'}:
+    employer='Communications Security Establishment'
+   elif rid in {'GC-0389','GC-0390','GC-0391','GC-0392','GC-0393','GC-0422'}:
+    employer='Canadian Security Intelligence Service'
+   elif rid in {f'GC-{i:04d}' for i in range(395,402)}:
+    employer='Canada School of Public Service'
+   elif rid=='GC-0407':employer='Veterans Affairs Canada'
+   elif rid in {'GC-0409','GC-0411'}:employer='National Defence'
+   elif rid=='GC-0416':employer='Shared Services Canada'
+   if employer:opts['scope']=employer
+  add(f['path'],en,fr,kind='derived' if f.get('kind')=='derived' else 'source',view='org-added-sources' if opts.get('scope') else 'public-data-library',**opts)
+# Existing department-specific transcriptions are searchable without being
+# represented as complete original reports or public-service-wide results.
+nrc_scope='National Research Council of Canada'
+nrc_source='https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2024-2025'
+nrc_publisher=['National Research Council Canada','Conseil national de recherches Canada']
+for path,en,fr,period,topics,details in [
+ ('data/nrc-ee-representation-2022-2025.csv','NRC: representation and labour market availability, 2022–2025','CNRC : représentation et disponibilité sur le marché du travail, 2022-2025','2022–2025',['representation'],['availability','trend']),
+ ('data/nrc-ee-staffing-2024-2025.csv','NRC: hiring, promotions and departures, 2023–2025','CNRC : embauches, promotions et départs, 2023-2025','2023–2025',['staffing'],['hiring','promotion','departures','availability'])]:
+ e=add(path,en,fr,source=nrc_source,period=[period,period],publisher=nrc_publisher,scope=nrc_scope,topics=topics,details=details,groups=['w','i','d','v'],view='org-added-sources',kind='extract')
+ e['population']=['NRC indeterminate employees and terms of at least three months; transcribed tables, not a complete report archive','Personnel du CNRC nommé pour une période indéterminée ou une durée d’au moins trois mois; tableaux transcrits, et non une archive complète des rapports']
+ e['strictGroups']=True
 for f in rest['files']+sc.get('files',[]):
  override=next((o for o in sc['scopeOverrides'] if f.get('originalName','').startswith(o['namePrefix'])),{});scope=f.get('organizationScope') or override.get('organizationScope');path=f.get('path') or 'partitioned:'+f['originalName'];title=f.get('title') or f.get('dataset') or f['originalName'];dataset=f.get('dataset','');en=title;fr=french(title)
  if re.match(r'20\d\d Staffing',dataset):en=dataset[:4]+' staffing survey: '+title;fr='Sondage sur la dotation de '+dataset[:4]+' : '+fr
