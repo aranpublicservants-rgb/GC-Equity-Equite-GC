@@ -245,3 +245,138 @@ Do not treat the queue as a complete list of possible improvements: only add a t
 ### Staffing survey analytical integration (GC-0122–0125, GC-0166–0167)
 
 - **Candidate 2026-11-30:** existing department staffing explorer offers original published response categories for six verified manifest cuts, lazily loaded from exact employer partitions (four 2023 broad-group cuts, two 2025 subgroup cuts). No inferred or aggregated figures, cross-period comparisons, new site or register change. Test exact headers, counts and identity of every partition; browser and bilingual validation pending.
+
+## Reconciled 76-item handoff: existing-site batch (2026-11-30)
+
+Scope claimed: W-008/CAP-036 confirmed contrast and direct branch-view defects; maintenance documentation and read-only reconciliation. Base: a582aa5f391754851da096e894cbac71f2a7e408. No production merge, new hubs, data acquisition, workflow edit, department regeneration, legal interpretation changes or chart removals. Other owners retain their work.
+
+**Candidate fixes:** d760f56e (light-mode Tools and guides summary foreground; dark/contrast exclusions); 922ee379 and c6ce3141 (directory builder + bilingual branch-view entry), b2fea388 (generator order), d8908e3 (extend original directory test to both languages and anchor). Candidate documentation: 705be199 (AGENTS), 782a422f (design standard), 3eabf8f1 (README). Browser checks and deployment for this candidate are pending. Original assertions remain in place.
+
+**Authenticated base checks:** [site validation](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46487750414) passed, [source catalogue](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46487750126) passed, [Pages](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46487736347) passed. [Browser smoke](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46487750022) failed in Where the data agree; [consolidated navigation](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46486904968) failed. Do not report candidate checks as passed based on main.
+
+### Reconciled work-item record (30 dispositions, not 30 completed implementations)
+
+| Plan item | Disposition and evidence |
+| --- | --- |
+| 1.1 | Partial: PR #52 merged 9ee1ac2c, #55 merged 5f8deda9; authenticated base runs above; specific rendered PR verification outstanding. |
+| 1.2 | Existing follow-up branch fix/w008-footer-language-tracker-followup is 3 ahead and 91 behind main at inspection; plural source handling and localized footer code already present in main. Rebase/review zero count and aliases with owner; no duplicate patch or alias change here. |
+| 1.3 | Direct directory entry patched, not the separately assigned redirect; redirect decision remains open. |
+| 1.5 | Four legacy aliases present on follow-up branch only; no publication/redirect decision made. |
+| 1.8 | Existing keyboard report states 52 page-language runs and 9,802 controls, zero findings; manual assistive-technology validation remains open. |
+| 1.9 | Base rendered smoke failure confirmed through authenticated jobs; no fresh rendered run here. |
+| 1.10 | Verified recourse/data/cases.json: 176 records and 176 unique IDs. Source types: 109 full decisions, 58 official summaries, 3 official dockets, 5 secondary summaries, 1 representative statement. 176 explained records is accurate; do not call all 176 decisions. The separate 165-decision count has not been reconciled. |
+| 2.4 | Existing canonical sources.html#source-navigation retained; underlying index consolidation still owned by other session. |
+| 3.2 | Drafted canonical dedicated-department rule in DESIGN-STANDARD; no redirects changed. |
+| 3.3 | Receiving structure and no-placeholder rule confirmed in AGENTS and design standard; no competing hubs. |
+| 3.4 | All five tools found in the generated directory and MAINTAINING: systemic-change/equity-impact-simulator/, decision-equity-check/, managers-equity-toolkit/, hr-process-toolkit/, invisible-work-project/. This closes the static existence check only. |
+| 4.2 | W-003 unresolved: queue records 244 changed profiles, embedded-data/link/section differences; no builder run. |
+| 4.3 | No isolated generation audit run or approved in this candidate. |
+| 5.2 | Dedicated accessibility-inclusion/disability-data.html exists and is curated by generator; improve existing page rather than duplicate it. |
+| 6.1 | Racialized and Pride routes not supplied by owner; no integration. |
+| 8.4 | Read current gc-built-in-ai.js as text: site-local JSON fetches and optional public jsDelivr import of @huggingface/transformers@3.8.1 using Xenova/multilingual-e5-small via WASM. No paid API, key or subscription seen in this script. Third-party model/runtime download still depends on network availability; no whole-site or runtime certification. |
+| 8.5 | No chart or table removed; builder-drift overlap is not analytical duplication. Pair-by-pair inventory remains open. |
+| 8.6 | Do not release revised search without independent fixture, per-destination coverage, bilingual parity, zero regressions. Existing search release gate remains with owning session. |
+| 8.7 | Scope of 20 unmapped scored questions per language needs decision; no fixture release or score claim. |
+| 8.8 | PR #55 merge verified; do not rebuild six source cuts. Rendered placement still open. |
+| 9.5 | Confirmed failing baseline contrast test; targeted CSS candidate committed; rerun original axe/browser test. |
+| 10.3 | Authenticated base jobs verified above; candidate runs and manual checks remain pending. |
+| 10.4 | PR #61 open; fallback work remains with its owner; not merged. |
+| 10.5 | Fourteen-check acceptance gate drafted in AGENTS/design standard/README; whole-site verdict not complete. |
+| C.1 | Reconciliation overlay drafted here rather than replacing queue history; W-007 remains disputed. |
+| C.3 | Main queue reports GC-0129 publisher SHA/size and 410,280 rows across 78 partitions verified; prior unknown-provenance workbook comparison superseded per current main. Original audit not rerun here. |
+| C.5 | Drafted priority order, test gate, coordination checklist and split-first policy in AGENTS/design standard/README and this queue. |
+| C.6 | Four plan-listed branches still present without open PR: fix/w003-survey-panel-review, fix/w002-independent-fixture-preflight, fix/w003-reviewed-nrc-reconciliation, fix/w008-footer-language-tracker-followup. First three remain with their search/department owners; fourth existing-site follow-up. Do not delete merged branches. New hubs: owner location and canonical routes pending, not evidence of no work elsewhere. |
+| C.8 | Current baseline a582aa5f391754851da096e894cbac71f2a7e408; open PRs #61, #51 and #24 at inspection. #49 merged b242f3a0; historical open-PR lists remain historical. |
+| C.9 | After-work checklist drafted and applied to this record; actual candidate tests and merge remain outstanding. |
+
+**W-007 caution:** The queue's third pass reports no unexplained direct-reference disagreements, 67/383 used, and 108 reviewed entries. The older handover uses a separate per-entry method. Do not treat the methods as interchangeable or mark W-007 resolved without owner confirmation.
+
+### Proposed controlling delivery order
+
+1. Navigation and accessibility defects
+2. Redundant interfaces
+3. Three-category structure
+4. Departmental functional standard
+5. Existing equity-group sites
+6. Verified integration of the two authorized new group sites
+7. Evidence, barrier identification and practical action
+8. Tools, charts and assistants
+9. Bilingual equivalence and accessibility
+10. Full verification
+11. Named-need data acquisition only
+
+Fourteen separate outcomes: deployment; direct navigation; source-data accuracy; bilingual functionality; desktop/mobile layout; filtering/sorting; charts/tables; downloads/copy; assistants/fallback; keyboard; accessibility/contrast; missing/suppressed values; preservation of unique functions; reference-design consistency. Separate human screen-reader and independent legal/statistical review. Split handoff files into roughly 50 MB chunks with headers, row counts, SHA and byte-size manifest; never an unsplit file >256 MiB.
+
+## Existing-site implementation batch 2 (2026-11-30)
+
+Scope: W-008/CAP-009–014/016, evidence-to-action integration and bilingual UX. Continued on fix/reconciled-existing-site-defects-20261130. No production merge, source acquisition, new group website, legal analysis or department regeneration. This batch contains more than 30 targeted changes, not 30 completed top-level items in the 76-item plan.
+
+| Work area | Implemented | Commit |
+|---|---|---|
+| Barrier comparison | Eight distinct measure-specific bilingual follow-up notes; canonical racism-prevention, recourse and organization links; all 16 table bodies retained | fd28add5 |
+| Shared UI | Opt-in evidence-to-action styling, visible focus and forced-colors support; reuse same-target legacy skip links | b2b1a2f2, 3e53ff49 |
+| Youth/student evidence | Recruitment, development and data-request follow-up; persist language choice | b07c69cb |
+| Women | Four actionable routes covering experiences, staffing, accommodation and recourse; direct contents entry | bda808a9 |
+| Accessibility | Three practical follow-up routes for commitments, HR processes and accommodation implementation | 9c6608f7 |
+| Black employees | Four practical routes for workplace racism, career barriers, department evidence and individual recourse; persist language choice | 59beba66 |
+| Accommodation | Direct bilingual Q86 comparison, actual accessibility destination in header/footer, canonical French recourse, persistent language choice; full bilingual Q86–88 labels and rounded response bases; localized table accessible name | feb6a328, ab4e5463, de4fe33c, 71e3b6c4, bad7114e |
+| Regression coverage | Existing desktop/mobile browser test extended to check bilingual actions, same-target skip links, persistent language, correct French/English accommodation destinations and localized table labels | 516db9e2 |
+
+Verification limits: source table bodies compared before/after; browser assertions written but not executed. No claim of WCAG conformance, production deployment, complete bilingual functional parity, full chart consolidation, or completed independent review. The other AI retains W-003, W-004, W-009 and its existing assignments. Before merging, run the existing browser and accessibility workflows on this candidate, review link destinations and preserve all original numerical results.
+
+## Takeover and additional implementation, 2026-11-30
+
+User asked this session to take over the other AI's assignments and continue with 50 further items. New hub routes are already in main at d3de6107a95a57e7862712b09540d2cebf437fd0, including the latest 2023/2025 Pride staffing analyses. No new competing hubs. Preserve the other session's data files and latest commits. Older candidate fix/reconciled-existing-site-defects-20261130 is superseded for review by this branch: carried forward previous unchanged paths; merged branch directory entry and retained both new hub rows; kept current main queue history rather than overwriting it.
+
+### Implemented on this candidate
+
+Shared group-hub code for both Pride and Racialized employees (commits cc768405, 0e29a902, 6dab483d, f8c95fdc). Each line below is one feature or safeguard applied to both actual destinations, not an assertion that all original plan items are closed. Existing data, case and legal interpretation rules remain intact. Baseline 2026-11-30 source verification reported by prior owner is historical; fresh browser results are pending.
+
+| Targeted change | Pride | Racialized |
+| --- | --- | --- |
+| Use shared site language preference on first load | Candidate | Candidate |
+| Persist language choice across GC Equity | Candidate | Candidate |
+| Retain explicit English or French URL on toggle | Candidate | Candidate |
+| Expose the global header language switch | Candidate | Candidate |
+| Reuse the existing same-target skip link | Candidate | Candidate |
+| Preserve the selected question when language changes | Candidate | Candidate |
+| Preserve selected respondent group | Candidate | Candidate |
+| Use language-independent topic keys | Candidate | Candidate |
+| Translate visible topic labels without changing their keys | Candidate | Candidate |
+| Prevent empty/duplicate option groups on repeated toggles | Candidate | Candidate |
+| Recover from invalid stored select values | Candidate | Candidate |
+| Normalize apostrophes and hyphens in search | Candidate | Candidate |
+| Display an explicit zero-result message | Candidate | Candidate |
+| Restore question/group display mode from URL | Candidate | Candidate |
+| Restore exact survey question from URL | Candidate | Candidate |
+| Restore respondent group from URL | Candidate | Candidate |
+| Restore topic from URL | Candidate | Candidate |
+| Restore organization profile by published organization ID | Candidate | Candidate |
+| Restore branch department by published ID | Candidate | Candidate |
+| Restore branch selection | Candidate | Candidate |
+| Restore branch measure | Candidate | Candidate |
+| Restore branch comparison mode | Candidate | Candidate |
+| Ignore stale branch responses after a rapid department switch | Candidate | Candidate |
+| Retain survey profile if optional staffing data fails | Candidate | Candidate |
+| Add filtered survey CSV export | Candidate | Candidate |
+| Add filtered organization CSV export | Candidate | Candidate |
+| Add filtered branch CSV export | Candidate | Candidate |
+| Add copyable survey view link | Candidate | Candidate |
+| Add copyable organization view link | Candidate | Candidate |
+| Add copyable branch view link | Candidate | Candidate |
+| Protect exported text from spreadsheet formulas | Candidate | Candidate |
+| Label unavailable published values without treating them as zero | Candidate | Candidate |
+| Add next steps for workplace experience | Candidate | Candidate |
+| Add next steps for staffing | Candidate | Candidate |
+| Add next steps for accountability | Candidate | Candidate |
+| Add workplace recourse link | Candidate | Candidate |
+| Add privacy-safe data-request guidance | Candidate | Candidate |
+
+Other commits: shared early preference (133b26d3, 3fc81549, 2356e97c); styling and generator source (502662bc, eeaf6eb2, ea3d3f1b); shared shell (cb4a6d42); directory restoration (f35758de, 0a486a54); evidence-to-action sections and regeneration support (d9eaa6e2, bd68464b, 91da57cf); women’s shared preference (ac9f9431); new browser assertions (16d30532, 56903076); reciprocal network tracker and Call to Action cross-links (5cac6f94, 3a9f028b, f7390fe9). Original 54 static table bodies in the two new hubs checked byte-for-byte unchanged; previous existing-site data-body checks preserved.
+
+### Acceptance and remaining work
+
+- 6.1: already implemented by prior owner in main, both hub routes integrated; new candidate extends shared reliability and practical actions. 5.5: additional action links, no changes to original figures. 2.6: reciprocal cross-links implemented, without merging distinct pages. 9.1: language controls and preference improved for both hubs and women; site-wide equivalence not established. 7.7: earlier accommodation full question labels included, site-wide label audit not closed. 1.3: directory branch link restored; external legacy redirect requires separate URL disposition.
+- Candidate test assertions cover source-backed fixtures, two widths, both languages, filtered export, reloading selected views, optional data failure, branch race, no duplicate option groups and new action links. No candidate test pass claimed until authenticated Actions results are obtained.
+- W-003 department generator still unsafe for wholesale regeneration; independent W-004 legal and statistical review, independent search fixture review, human screen-reader testing, unresolved scope/URL decisions and unsent publisher correspondence remain separate.
+- Source register and data checksum files untouched. No new paid service, no visitor tracking, no new datasets and no removal of original charts or tools. Do not merge without review and verified CI.
