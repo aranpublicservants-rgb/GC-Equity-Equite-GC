@@ -5,14 +5,31 @@ R=Path(__file__).resolve().parent.parent
 J=lambda p:json.loads((R/p).read_text())
 def norm(s):return re.sub('[^a-z0-9]','',unicodedata.normalize('NFD',str(s)).encode('ascii','ignore').decode().lower()).replace('civilianstaffonly','').replace('publicserviceemployees','')
 m=J('assets/workspace-data.json');h=J('assets/hosted-datasets.json');psc=J('data/psc/catalogue.json');ix=J('assets/psc-organization-index.json');rest=J('assets/restored-datasets.json');sc=J('assets/organization-source-scopes.json');added=J('assets/added-sources.json');entries=[];seen={};orgs={};aliases={}
+# Reviewed naming variants for the same institution. Keep historic predecessor,
+# combined, separate-agency and military populations distinct. This mapping affects
+# selector names only; published row values and organization labels stay unchanged.
+reviewed_names={
+ 'Health Canada':('Santé Canada',['Department of Health','Ministère de la Santé']),
+ 'National Defence':('Défense nationale',['Department of National Defence','Ministère de la Défense nationale']),
+ 'Department of Justice Canada':('Ministère de la Justice Canada',['Justice Canada (Department of)','Justice Canada','Department of Justice','Ministère de la Justice']),
+ 'Department of Finance Canada':('Ministère des Finances Canada',['Finance Canada','Department of Finance','Ministère des Finances']),
+ 'National Research Council of Canada':('Conseil national de recherches Canada',['National Research Council Canada']),
+}
+reviewed_lookup={norm(v):n for n,(fr,names) in reviewed_names.items() for v in [n,fr,*names]}
 def org(n,fr=''):
- n=re.sub(r' Total$','',str(n)).strip();k=norm(n)
- if not k or k in ['federalpublicservice','publicservice','publicservicetotal','total','allorganizations']:return
+ n=re.sub(r' Total$','',str(n)).strip();raw=n;n=reviewed_lookup.get(norm(n),n);k=norm(n)
+ if not k or k in ['federalpublicservice','publicservice','publicservicetotal','total','allorganizations','touslesorganismes','fonctionpubliquefederale']:return
+ if n in reviewed_names:
+  official_fr,variants=reviewed_names[n]
+  aliases.setdefault(n,set()).update([official_fr,*variants,raw])
+  if fr and fr!=n:aliases[n].add(fr)
+  orgs[k]={'en':n,'fr':official_fr}
+  return
  if k not in orgs:orgs[k]={'en':n,'fr':fr or m.get('DEPT_FR',{}).get(n,n)}
  if fr and fr!=n:aliases.setdefault(n,set()).add(fr)
 for n,fr in m.get('DEPT_FR',{}).items():org(n,fr)
 for o in added['organizations'].values():
- org(o['en'],(o.get('fr') or [''])[0]);aliases.setdefault(o['en'],set()).update(o.get('fr') or [])
+ org(o['en'],(o.get('fr') or [''])[0]);aliases.setdefault(reviewed_lookup.get(norm(o['en']),o['en']),set()).update(o.get('fr') or [])
 for n in J('assets/federal-organizations-2026-10-15.json')['organizations']:
  if isinstance(n,str):org(n)
 fields=['organization_e','department_e','dept_e','Department or agency','Ministère ou organisme','Organization','Organisation','organization','Department','DEPARTMENT_EN','DEPT_EN','DEPT_E','DEPT_NAME_E','DEPARTMENT','Organization name','Department Name','department_name_en']
@@ -123,7 +140,32 @@ for category,files in h['hostedAdditional'].items():
     p=meta['period'];opts['period']=[p,period_fr.get(p,p)]
    if meta.get('publisher'):
     pub=meta['publisher'];opts['publisher']=[pub,publisher_fr.get(pub,pub)]
-  add(f['path'],en,fr,kind='derived' if f.get('kind')=='derived' else 'source',view='public-data-library',scan=f.get('scan',True),**opts)
+   # The publisher is not always the measured population. Limit only reviewed,
+   # employer-specific record IDs; do not conflate CAF members with DND civilians.
+   employer=None
+   rid=meta['id']
+   if rid in {'GC-0381','GC-0382','GC-0383','GC-0384','GC-0423'}:
+    employer='Communications Security Establishment'
+   elif rid in {'GC-0389','GC-0390','GC-0391','GC-0392','GC-0393','GC-0422'}:
+    employer='Canadian Security Intelligence Service'
+   elif rid in {f'GC-{i:04d}' for i in range(395,402)}:
+    employer='Canada School of Public Service'
+   elif rid=='GC-0407':employer='Veterans Affairs Canada'
+   elif rid in {'GC-0409','GC-0411'}:employer='National Defence'
+   elif rid=='GC-0416':employer='Shared Services Canada'
+   if employer:opts['scope']=employer
+  add(f['path'],en,fr,kind='derived' if f.get('kind')=='derived' else 'source',view='org-added-sources' if opts.get('scope') else 'public-data-library',scan=f.get('scan',True),**opts)
+# Existing department-specific transcriptions are searchable without being
+# represented as complete original reports or public-service-wide results.
+nrc_scope='National Research Council of Canada'
+nrc_source='https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2024-2025'
+nrc_publisher=['National Research Council Canada','Conseil national de recherches Canada']
+for path,en,fr,period,topics,details in [
+ ('data/nrc-ee-representation-2022-2025.csv','NRC: representation and labour market availability, 2022–2025','CNRC : représentation et disponibilité sur le marché du travail, 2022-2025','2022–2025',['representation'],['availability','trend']),
+ ('data/nrc-ee-staffing-2024-2025.csv','NRC: hiring, promotions and departures, 2023–2025','CNRC : embauches, promotions et départs, 2023-2025','2023–2025',['staffing'],['hiring','promotion','departures','availability'])]:
+ e=add(path,en,fr,source=nrc_source,period=[period,period],publisher=nrc_publisher,scope=nrc_scope,topics=topics,details=details,groups=['w','i','d','v'],view='org-added-sources',kind='extract')
+ e['population']=['NRC indeterminate employees and terms of at least three months; transcribed tables, not a complete report archive','Personnel du CNRC nommé pour une période indéterminée ou une durée d’au moins trois mois; tableaux transcrits, et non une archive complète des rapports']
+ e['strictGroups']=True
 for f in rest['files']+sc.get('files',[]):
  override=next((o for o in sc['scopeOverrides'] if f.get('originalName','').startswith(o['namePrefix'])),{});scope=f.get('organizationScope') or override.get('organizationScope');path=f.get('path') or 'partitioned:'+f['originalName'];title=f.get('title') or f.get('dataset') or f['originalName'];dataset=f.get('dataset','');en=title;fr=french(title)
  if re.match(r'20\d\d Staffing',dataset):en=dataset[:4]+' staffing survey: '+title;fr='Sondage sur la dotation de '+dataset[:4]+' : '+fr

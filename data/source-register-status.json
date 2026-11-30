@@ -7,7 +7,7 @@
   "verified": 380,
   "hosted": 383,
   "downloadable": 383,
-  "searchable": 208,
+  "searchable": 200,
   "departmental": 164,
   "analysis": 118,
   "excluded": 155,
@@ -8658,7 +8658,7 @@
     "data/register-gaps-2026-11/u-985103c2cc5349e1/rbpo_rppo_fr.csv.gz"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -8677,7 +8677,7 @@
     "data/register-gaps-2026-11/u-27e040fa2521e5cb/pipo_irpo_en.csv.gz"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -8696,7 +8696,7 @@
     "data/register-gaps-2026-11/u-2ebe9dfaeb6c08eb/pipo_irpo_fr.csv.gz"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -8759,7 +8759,7 @@
     "data/public-source-archive-2026-11-24/rbpo-rppo-2018-to-2021-fr.csv"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -8784,7 +8784,7 @@
     "data/register-gaps-2026-11/u-aa2efd4e6c754a04/pipo_irpo_en.csv.gz"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -8803,7 +8803,7 @@
     "data/register-gaps-2026-11/u-86ebe5555599fa53/pipo_irpo_fr.csv.gz"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -8847,7 +8847,7 @@
     "data/register-gaps-2026-11/u-b25be5b33300d9fb/a_per_1718_en.csv.gz"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -8866,7 +8866,7 @@
     "data/register-gaps-2026-11/u-3d9f82329a1141f3/a_per_1718_fr.csv.gz"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -9966,6 +9966,7 @@
    "searchable": true,
    "departmental": 1,
    "analysis": [
+    "scripts/build-assistant-catalogue.py",
     "scripts/build-department-pages.py",
     "scripts/build-departmental-ee-series.py"
    ],

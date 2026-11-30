@@ -1362,10 +1362,106 @@
    "departmental": 0
   },
   {
+   "id": "GC-0362",
+   "family": "InfoBase",
+   "name": "GC InfoBase open datasets (a35cf382): RBPO/RPPO expenditures and FTE by program and organization 2020-21 to 2025-26, FR",
+   "period": "2017-18 to 2026-27 (varies by file)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0363",
+   "family": "InfoBase",
+   "name": "GC InfoBase open datasets (a35cf382): Performance information by program and organization 2020-21 to 2026-27, EN",
+   "period": "2017-18 to 2026-27 (varies by file)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0364",
+   "family": "InfoBase",
+   "name": "GC InfoBase open datasets (a35cf382): Performance information by program and organization 2020-21 to 2026-27, FR",
+   "period": "2017-18 to 2026-27 (varies by file)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
    "id": "GC-0365",
    "family": "InfoBase",
    "name": "GC InfoBase open datasets (a35cf382): Federal programs results indicators (full catalogue)",
    "period": "2017-18 to 2026-27 (varies by file)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0367",
+   "family": "InfoBase",
+   "name": "GC InfoBase DPRR 2018-2021 (b15ee8d7): RBPO/RPPO expenditures and FTE 2018-2021, FR",
+   "period": "2018-2021",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0368",
+   "family": "InfoBase",
+   "name": "GC InfoBase DPRR 2018-2021 (b15ee8d7): Performance information 2018-2021, EN",
+   "period": "2018-2021",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0369",
+   "family": "InfoBase",
+   "name": "GC InfoBase DPRR 2018-2021 (b15ee8d7): Performance information 2018-2021, FR",
+   "period": "2018-2021",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0371",
+   "family": "InfoBase",
+   "name": "GC InfoBase open datasets (a35cf382): DRR actual performance information 2017-18, EN",
+   "period": "2017-18",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0372",
+   "family": "InfoBase",
+   "name": "GC InfoBase open datasets (a35cf382): DRR actual performance information 2017-18, FR",
+   "period": "2017-18",
    "class": "substantive",
    "missing": [
     "searchable",
@@ -3164,98 +3260,10 @@
    "departmental": 0
   },
   {
-   "id": "GC-0362",
-   "family": "InfoBase",
-   "name": "GC InfoBase open datasets (a35cf382): RBPO/RPPO expenditures and FTE by program and organization 2020-21 to 2025-26, FR",
-   "period": "2017-18 to 2026-27 (varies by file)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0363",
-   "family": "InfoBase",
-   "name": "GC InfoBase open datasets (a35cf382): Performance information by program and organization 2020-21 to 2026-27, EN",
-   "period": "2017-18 to 2026-27 (varies by file)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0364",
-   "family": "InfoBase",
-   "name": "GC InfoBase open datasets (a35cf382): Performance information by program and organization 2020-21 to 2026-27, FR",
-   "period": "2017-18 to 2026-27 (varies by file)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0366",
    "family": "InfoBase",
    "name": "GC InfoBase DPRR 2018-2021 (b15ee8d7): RBPO/RPPO expenditures and FTE 2018-2021, EN",
    "period": "2018-2021",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0367",
-   "family": "InfoBase",
-   "name": "GC InfoBase DPRR 2018-2021 (b15ee8d7): RBPO/RPPO expenditures and FTE 2018-2021, FR",
-   "period": "2018-2021",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0368",
-   "family": "InfoBase",
-   "name": "GC InfoBase DPRR 2018-2021 (b15ee8d7): Performance information 2018-2021, EN",
-   "period": "2018-2021",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0369",
-   "family": "InfoBase",
-   "name": "GC InfoBase DPRR 2018-2021 (b15ee8d7): Performance information 2018-2021, FR",
-   "period": "2018-2021",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0371",
-   "family": "InfoBase",
-   "name": "GC InfoBase open datasets (a35cf382): DRR actual performance information 2017-18, EN",
-   "period": "2017-18",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0372",
-   "family": "InfoBase",
-   "name": "GC InfoBase open datasets (a35cf382): DRR actual performance information 2017-18, FR",
-   "period": "2017-18",
    "class": "substantive",
    "missing": [
     "analysis"

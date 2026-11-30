@@ -11,12 +11,10 @@ cannot read their values.  Run afterwards:
 """
 import json, re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-# InfoBase organization columns use legal or historical department names (e.g.
-# "Department of Health"; "Indian Affairs and Northern Development" maps to two current
-# organizations). Those files are catalogued as public datasets only (scan=False), so
-# their names never enter the organization selector until a reviewed alias table exists.
-NO_ORG_SCAN = {"InfoBase"}
-FAMILIES = {"TBS-EE-reports", "departmental-EE", "InfoBase", "CHRC", "PBO", "pay-equity",
+# InfoBase is held back: its organization columns use legal or historical department
+# names (e.g. "Department of Health") that need an alias table before they can feed
+# the organization selector without creating duplicate choices.
+FAMILIES = {"TBS-EE-reports", "departmental-EE", "CHRC", "PBO", "pay-equity",
             "harassment-violence", "accessibility"}
 reg = {r["id"]: r for r in json.load(open(ROOT / "data/source-register-status.json"))["rows"]}
 triage = json.load(open(ROOT / "data/register-gap-triage.json"))["entries"]
@@ -44,18 +42,18 @@ for rid in sorted(candidate_ids):
         existing.add(p)
         out.append({"name": pathlib.Path(p).name, "path": p, "bytes": (ROOT / p).stat().st_size,
                     "titleEn": r["name"], "titleFr": "", "kind": "source", "status": "hosted",
-                    "registerId": r["id"], **({"scan": False} if r["family"] in NO_ORG_SCAN else {})})
-# Derived table built by scripts/build-departmental-ee-series.py from register entries
-# GC-0384, GC-0389, GC-0395..GC-0401 and GC-0420.
+                    "registerId": r["id"]})
+# Derived multi-organization table built by scripts/build-departmental-ee-series.py from
+# register entries GC-0384, GC-0389, GC-0395..GC-0401 and GC-0420.  It is not a register entry,
+# so it has its own category ('register' is reserved for sources with register provenance,
+# see tests/data-assistant.test.cjs).  scan=False keeps its organization names out of the selector.
 DERIVED = "data/departmental-ee-series.csv"
-# It is not a register entry, so it lives in its own category: the 'register' category is
-# reserved for sources that carry register provenance (checked by tests/data-assistant.test.cjs).
 derived = []
 if (ROOT / DERIVED).is_file() and DERIVED not in existing:
     derived.append({"name": "departmental-ee-series.csv", "path": DERIVED, "bytes": (ROOT / DERIVED).stat().st_size,
-                "titleEn": "Departmental employment equity representation series (CSPS, CSE, CSIS, NRC)",
-                "titleFr": "Série de représentation en équité en matière d’emploi par organisme (ESFP, CST, SCRS, CNRC)",
-                "kind": "derived", "status": "hosted", "scan": False})
+                    "titleEn": "Departmental employment equity representation series (CSPS, CSE, CSIS, NRC)",
+                    "titleFr": "Série de représentation en équité en matière d’emploi par organisme (ESFP, CST, SCRS, CNRC)",
+                    "kind": "derived", "status": "hosted", "scan": False})
 h["hostedAdditional"]["departmentalDerived"] = derived
 h["hostedAdditional"]["register"] = sorted(out, key=lambda x: (x["registerId"], x["path"]))
 hp.write_text(json.dumps(h, indent=1, ensure_ascii=False) + "\n")
