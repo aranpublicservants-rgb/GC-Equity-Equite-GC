@@ -54,11 +54,14 @@ def entry(p):
     return dict(path=route,en=r['en'] if r else title_of(p) or label,fr=r['fr'] if r else None,group=group)
 # Pages kept at their old addresses but no longer part of GC Equity navigation.
 NOT_LISTED=('communities/filipino/','racialized-executives/')
-rows=[entry(p) for p in sorted(paths) if p!='404.html' and not redirect_only(p) and not p.startswith(NOT_LISTED)]
+# These old URLs remain reachable for saved bookmarks, not as separate directory entries.
+RETIRED_FILES={'youth/index.html','equity-history/employee-networks/historical-research/index.html'}
+RETIRED_ROUTES={'youth/','equity-history/employee-networks/historical-research/'}
+rows=[entry(p) for p in sorted(paths) if p!='404.html' and p not in RETIRED_FILES and not redirect_only(p) and not p.startswith(NOT_LISTED)]
 links=Links();links.feed((ROOT/'companion-sites/index.html').read_text())
 known={r['path'] for r in rows}
 for r in links.rows:
-    if r['path'] not in known:
+    if r['path'] not in known and urlsplit(r['path']).path not in RETIRED_ROUTES:
         target=urlsplit(r['path']).path
         if not target or not (ROOT/target).exists(): continue
         rows.append(r);known.add(r['path'])

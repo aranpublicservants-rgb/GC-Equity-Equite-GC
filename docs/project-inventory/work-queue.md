@@ -60,6 +60,8 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 
 ### W-002 — CAP-034
 
+- **Follow-up:** PR #48 merged at `712d014a2d71e1cf6eabdb6871fdb24a9534865c`. The existing optional meaning search scored 21/32 vs ordinary 12/32, ten improvements and one regression (Node CPU, previously inspected synthetic questions). All 964 stored vectors matched current non-guide documents. [Benchmark](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46417862579). PR #38 closed as superseded; rejected experiments retained. Independent validation remains open.
+
 - **Priority:** high; **owner:** search/department session; **status at baseline:** PR #38, experiment not released
 - **Specific issue:** Fresh synthetic questions: 12/32 baseline versus 13/32 experiment, one regression. No robust generalization.
 - **Evidence:** `PR #38`, `scripts/probe-keyword-search.cjs`
@@ -69,6 +71,8 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Update 2026-11-30 (PR #47):** exact title and reviewed organization-alias navigation is a distinct deterministic defect. Frozen 630 label cases; preliminary replay 581/630 → 630/630; no changes across the prior 150 free-text queries. Ambiguous and excluded destinations are not overridden. General-purpose IDF and synonym ranking experiments remain unreleased. Fresh independent human-authored questions still required. See `docs/project-inventory/search-evaluation.md`.
 
 ### W-003 — CAP-002
+
+- **Reconciliation evidence:** [aggregated audit](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46417862607) shows 101 catalogueCount, 97 CTA, 91 rawCatalogueCount, 32 publications and 30 sections embedded-key differences. 89 profiles lose two legacy ARAN recourse URLs; whether canonical replacements preserve meaning requires checking. Do not count those as 178 distinct profiles. No lost scripts. Full generator output is still not approved.
 
 - **Priority:** high; **owner:** search/department session; **status at baseline:** PR #38; partial safeguards
 - **Specific issue:** Isolated builder regenerates 244 registered HTML files and two shared assets; preservation of reviewed content unproven.
@@ -96,6 +100,8 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Update 2026-11-30 (source-recovery session, PRs #40, #43):** GC-0342: 8,940 values on browser-saved Treasury Board pages equal the site's JSON. GC-0343: disability 2024 (944 cells) and Indigenous 2025 (792 cells) equal the original CSVs. GC-0129: an uploaded workbook holds the same 410,280 rows as the restored copy, but its provenance is unknown. Saved pages are not publisher bytes, so the register's "verified" flag was **not** changed. **Remaining:** publisher-byte verification for all three needs files obtained directly from the publisher. Notes: `docs/tbs-page-verification-findings-2026-11-30.md`, `docs/gc-0129-workbook-comparison-2026-11-30.md`.
 
 ### W-006 — CAP-036,CAP-003
+
+- **Directory follow-up, PR #49:** corrected two retired listing entries, regeneration exclusions, punctuation/diacritic search, three dedicated French destinations and generated manifest link checking. See `docs/project-inventory/directory-correctness-2026-11-30.md`; CI pending.
 
 - **Priority:** high; **owner:** search/department session; **status at baseline:** PR #38; six workflows previously passed
 - **Specific issue:** Missing French disability-directory label and insufficient exact source identifiers corrected in PR #38; not production until merged.

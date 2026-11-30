@@ -1,0 +1,5 @@
+# CAP-036 directory correctness follow-up
+
+Baseline: 39e62f29cbb8352efb907ced16bf344fffb40ab8. Direct inspection of Git tree and both search manifests found all 310 directory route targets present, and all 718 local search index references present (121 other-origin/outside-site records excluded from this local check). That does not establish browser operation or external URL availability.
+
+Five scoped fixes: remove two duplicate retired destination rows while preserving redirect pages; prevent regeneration of these rows; normalize punctuation and accents in directory filtering; route three known separate-language destinations to their actual French files while preserving explicit French-page labels; validate generated directory and local search manifest paths with the existing internal-link check. Added browser tests for retired rows, French apostrophe/accents and direct French hrefs. No changes to search ranking, source data or profile content. Automated validation required before merge; no live certification yet.

@@ -19,3 +19,7 @@ The exact-name route contract is not a broad ranking experiment. A query that is
 ## Existing optional meaning-search benchmark
 
 The optional mode is already implemented, but the prior keyword benchmarks do not measure it. `scripts/evaluate-existing-semantic-search.mjs` reuses the production semantic ranking function, matching stored vectors, and the existing quantized E5 model in Node CPU inference. It records separate English and French outcomes, per-question regressions, unmatched vectors, and ordinary versus meaning-search top-three destinations. Run only with synthetic public questions. This does not test browser WASM availability, speed or human relevance and is not an independent release gate. The read-only workflow does not update model assets or publish results to visitor pages. No new paid API is introduced.
+
+### Verified benchmark result, PR #48
+
+[CI run 46417862579](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46417862579), head `aab9bf4d55831d09130f2c0ae16b804e06ed058d`: 975 documents, 964 stored vectors, 964 matching, zero unmatched current non-guide documents. On 32 spent synthetic questions, ordinary search hit 12, meaning search hit 21 (10 improvements, 1 regression). English 8/16 → 13/16; French 4/16 → 8/16 (one regression). This measures the current Node CPU path, not browser WASM availability, speed, or independent generalization. No automatic default-mode change is justified.
