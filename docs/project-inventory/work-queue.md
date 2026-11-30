@@ -300,3 +300,20 @@ Scope claimed: W-008/CAP-036 confirmed contrast and direct branch-view defects; 
 11. Named-need data acquisition only
 
 Fourteen separate outcomes: deployment; direct navigation; source-data accuracy; bilingual functionality; desktop/mobile layout; filtering/sorting; charts/tables; downloads/copy; assistants/fallback; keyboard; accessibility/contrast; missing/suppressed values; preservation of unique functions; reference-design consistency. Separate human screen-reader and independent legal/statistical review. Split handoff files into roughly 50 MB chunks with headers, row counts, SHA and byte-size manifest; never an unsplit file >256 MiB.
+
+## Existing-site implementation batch 2 (2026-11-30)
+
+Scope: W-008/CAP-009–014/016, evidence-to-action integration and bilingual UX. Continued on fix/reconciled-existing-site-defects-20261130. No production merge, source acquisition, new group website, legal analysis or department regeneration. This batch contains more than 30 targeted changes, not 30 completed top-level items in the 76-item plan.
+
+| Work area | Implemented | Commit |
+|---|---|---|
+| Barrier comparison | Eight distinct measure-specific bilingual follow-up notes; canonical racism-prevention, recourse and organization links; all 16 table bodies retained | fd28add5 |
+| Shared UI | Opt-in evidence-to-action styling, visible focus and forced-colors support; reuse same-target legacy skip links | b2b1a2f2, 3e53ff49 |
+| Youth/student evidence | Recruitment, development and data-request follow-up; persist language choice | b07c69cb |
+| Women | Four actionable routes covering experiences, staffing, accommodation and recourse; direct contents entry | bda808a9 |
+| Accessibility | Three practical follow-up routes for commitments, HR processes and accommodation implementation | 9c6608f7 |
+| Black employees | Four practical routes for workplace racism, career barriers, department evidence and individual recourse; persist language choice | 59beba66 |
+| Accommodation | Direct bilingual Q86 comparison, actual accessibility destination in header/footer, canonical French recourse, persistent language choice; full bilingual Q86–88 labels and rounded response bases; localized table accessible name | feb6a328, ab4e5463, de4fe33c, 71e3b6c4, bad7114e |
+| Regression coverage | Existing desktop/mobile browser test extended to check bilingual actions, same-target skip links, persistent language, correct French/English accommodation destinations and localized table labels | 516db9e2 |
+
+Verification limits: source table bodies compared before/after; browser assertions written but not executed. No claim of WCAG conformance, production deployment, complete bilingual functional parity, full chart consolidation, or completed independent review. The other AI retains W-003, W-004, W-009 and its existing assignments. Before merging, run the existing browser and accessibility workflows on this candidate, review link destinations and preserve all original numerical results.
