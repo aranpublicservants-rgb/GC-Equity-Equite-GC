@@ -55,6 +55,12 @@ async function cellText(box,rowLocator,label){
    const labels=await page.locator('main a[aria-label^="Source:"]').evaluateAll(a=>a.map(x=>x.getAttribute('aria-label')));
    assert.ok(labels.length>0);assert.equal(new Set(labels).size,labels.length);
    assert.equal(await page.locator('#trk-count').getAttribute('role'),'status');
+   await page.locator('#trk-search').fill('Fisheries');
+   assert.equal(await page.locator('#trk-count').innerText(),'1 organization shown / 1 organisation affichée');
+   await page.locator('#trk-search').fill('');
+   assert.match(await page.locator('#trk-count').innerText(),/100 organizations shown \/ 100 organisations affichées/);
+   const mismatches=await page.locator('main a[aria-label^="Source:"]').evaluateAll(links=>links.filter(a=>a.innerText.replace(/\s+/g,' ').trim()!=='Source'||!a.getAttribute('aria-label').startsWith('Source: ')).length);
+   assert.equal(mismatches,0,'shared bilingual visible source label matches accessible name');
   }
   await context.close();
  }

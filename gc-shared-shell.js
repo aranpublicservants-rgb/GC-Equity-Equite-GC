@@ -66,7 +66,10 @@ function nameTrackerSources(){
   const context=tidy(header?.innerText||section?.querySelector('h2,h3,h4')?.innerText||table?.caption?.innerText||'');
   const detail=period&&period!==header?tidy(period.innerText).slice(0,180):'';
   const dest=new URL(a.href);const documentId=dest.hostname+dest.pathname;
-  const label=[tidy(a.textContent),context,detail,documentId].filter(Boolean).join(': ');
+  // Source is the same word in both official languages. Use one visible label
+  // rather than two identical words separated by a line break. Keep context.
+  if(/^sourcesource$/i.test(a.textContent.replace(/\s+/g,'')))a.textContent='Source';
+  const label=[tidy(a.innerText||a.textContent),context,detail,documentId].filter(Boolean).join(': ');
   const ordinal=(used.get(label)||0)+1;used.set(label,ordinal);
   a.setAttribute('aria-label',label+(ordinal>1?' ('+ordinal+')':''));
  }
