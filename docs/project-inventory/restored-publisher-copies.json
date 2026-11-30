@@ -59,9 +59,10 @@
    "partitions": 77
   },
   "2ae9d18b-3ccc-409a-935b-197bf2a580d6_cfppsc_snps12-1.csv": {
-   "status": "not checked",
-   "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 277: invalid continuation byte",
-   "note": "The script decoded this cp1252 original as UTF-8; fixed to use the recorded encoding. Recheck on the next run."
+   "status": "match",
+   "rows": 31311,
+   "partitions": 1,
+   "note": "Checked in run 46454219228 with the recorded cp1252 encoding."
   },
   "2c7fd358-5262-446e-9ddf-980252552e76_cfppsc_snps10-1.csv": {
    "status": "match",
@@ -199,14 +200,16 @@
    "partitions": 75
   },
   "ed359432-8f40-4096-a0fd-1f6bc44c7490_cfppsc_snps22.csv": {
-   "status": "not checked",
-   "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 140: invalid continuation byte",
-   "note": "The script decoded this cp1252 original as UTF-8; fixed to use the recorded encoding. Recheck on the next run."
+   "status": "match",
+   "rows": 123084,
+   "partitions": 78,
+   "note": "Checked in run 46454219228 with the recorded cp1252 encoding."
   },
   "ff6d0c37-9b0d-4eca-9f32-d348f8048d48_cfppsc_snps16-1.csv": {
    "status": "match",
    "rows": 227096,
    "partitions": 77
   }
- }
+ },
+ "secondRun": "https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46454219228"
 }
