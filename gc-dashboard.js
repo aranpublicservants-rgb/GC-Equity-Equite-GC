@@ -910,7 +910,7 @@ function applyTopics(scope){
   el.hidden=value!=='all'&&!categories.includes(value);
   el.querySelectorAll('[data-gce-topics]').forEach(child=>{child.hidden=value!=='all'&&!child.dataset.gceTopics.split(' ').includes(value);});
  }
- if(scope==='public'){const related=$('related-public-resources');if(related)related.hidden=!!selected||(value!=='all'&&value!=='sources');}
+ if(scope==='public'){const related=$('related-public-resources');if(related)related.hidden=!!selected;}
  const status=$(scope+'-topic-status');
  if(status){
   const total=targets.filter(el=>el.querySelector('table')||el.querySelector('h3')||el.id==='org-branches'||el.id==='org-complete-sources').length;
@@ -926,7 +926,7 @@ function updateSectionIndex(scope,targets){
  const sections=targets.filter(el=>!el.hidden&&el.id&&el.querySelector('h3')&&!el.classList.contains('gce-profile-hero'));
  const signature=(lang()?'fr':'en')+'|'+sections.map(el=>el.id+'|'+el.querySelector('h3').textContent).join('|');
  if(host.dataset.signature===signature)return;
- const opened=host.querySelector('details')?.open??(scope!=='org');
+ const opened=host.querySelector('details')?.open??false;
  host.dataset.signature=signature;host.hidden=!sections.length;
  host.innerHTML=sections.length?'<details'+(opened?' open':'')+'><summary>'+escape(scope==='org'?L('Detailed table index','Index détaillé des tableaux'):L('On this page','Sur cette page'))+'</summary><nav aria-label="'+escape(L('Data sections','Sections de données'))+'"><ul>'+sections.map(el=>'<li><a href="#'+el.id+'">'+escape(el.querySelector('h3').textContent)+'</a></li>').join('')+'</ul></nav></details>':'';
 }
@@ -942,13 +942,14 @@ function restoreSelectionURL(){
  if(orgTopic&&orgPicker&&[...orgPicker.options].some(o=>o.value===orgTopic))orgPicker.value=orgTopic;
  for(const [suffix,key] of [['group-picker','group'],['topic-picker','topic']]){const el=$(scope+'-'+suffix),raw=p.get(key)||'all',aliases={black:'b',indigenous:'i',ind:'i',racialized:'v',rac:'v',women:'w',woman:'w',disability:'d',pwd:'d',men:'man'},v=key==='group'?(aliases[raw]||raw):raw;if(el&&[...el.options].some(o=>o.value===v))el.value=v;}
 }
+function revealAnchor(target){if(!target)return;for(let node=target;node;node=node.parentElement){if(node.tagName==='DETAILS')node.open=true;}}
 function restoreNavigation(){
  if(!D)return;
  const url=new URL(location.href),requested=url.searchParams.get('org')||url.searchParams.get('dept')||'',page=D.departmentPages?.organizations.find(o=>o.id===departmentLinkID(requested)),name=organizationNames.find(n=>norm(n)===norm(page?.en||requested))||'';
  $('org-search').value='';filterOrganizations();$('org-picker').value=name;selected=name;
  restoreSelectionURL();renderOrg();if(!selected)publicTables();
  const target=$(url.hash.slice(1));
- if(target){if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({block:'start'});}
+ if(target){revealAnchor(target);target.scrollIntoView({block:'start'});}
 }
 function updateStatic(){
  document.querySelectorAll('[data-gce-en]').forEach(el=>{const value=lang()?el.dataset.gceFr:el.dataset.gceEn;if(el.tagName==='INPUT')el.placeholder=value;else el.textContent=value;});
@@ -973,7 +974,7 @@ document.addEventListener('click',e=>{
  const hash=next.hash;
  if(!hash)return;
  if(a.classList.contains('gce-primary-choice')&&['#department-data','#equity-data'].includes(hash)){const area=hash==='#department-data'?'org':'public';$(area+'-topic-picker').value='all';applyTopics(area);}
- if(selected&&/^#(?:equity-data|public-|related-public-resources)/.test(hash)){
+ if(selected&&/^#(?:equity-data|public-|related-public-resources|barrier-start|guided-start|staffing-summary|staffing-headlines|employee-network-history)/.test(hash)){
   const picker=$('org-picker');if(picker){picker.value='';renderOrg();}
   if(!$('public-output').children.length)publicTables();
  }
@@ -983,7 +984,7 @@ document.addEventListener('click',e=>{
   if(picker){picker.value=topic;applyTopics(scope);}
  }
  const target=document.getElementById(hash.slice(1));
- if(target){e.preventDefault();if(target.tagName==='DETAILS')target.open=true;const url=new URL(location.href);url.hash=hash;history.pushState(null,'',url.pathname+url.search+url.hash);target.scrollIntoView({block:'start'});const focus=target.querySelector('h2,h3')||target;focus.setAttribute('tabindex','-1');focus.focus({preventScroll:true});}
+ if(target){e.preventDefault();revealAnchor(target);const url=new URL(location.href);url.hash=hash;history.pushState(null,'',url.pathname+url.search+url.hash);target.scrollIntoView({block:'start'});const focus=target.querySelector('h2,h3')||target;focus.setAttribute('tabindex','-1');focus.focus({preventScroll:true});}
 });
 window.addEventListener('popstate',restoreNavigation);
 $('org-picker')?.addEventListener('change',()=>renderOrg());
@@ -998,6 +999,6 @@ new MutationObserver(()=>{clearTimeout(rerenderTimer);rerenderTimer=setTimeout(u
  updateStatic();D=await load();updateGroupLabels();populatePicker();restoreSelectionURL();renderOrg();$('gce-loading').hidden=true;
  let indexTimer;
  new MutationObserver(()=>{clearTimeout(indexTimer);indexTimer=setTimeout(()=>{applyTopics(selected?'org':'public');},90);}).observe(root,{childList:true,subtree:true});
- const hash=location.hash.slice(1),target=$(hash);if(target?.tagName==='DETAILS'){target.open=true;target.scrollIntoView({block:'start'});}else if(target&&/^public-/.test(hash)){$('public-topic-picker').value=tableCategory(hash,'public');applyTopics('public');target.scrollIntoView({block:'start'});}
+ const hash=location.hash.slice(1),target=$(hash);if(target&&(target.tagName==='DETAILS'||target.closest('details'))){revealAnchor(target);target.scrollIntoView({block:'start'});}else if(target&&/^public-/.test(hash)){$('public-topic-picker').value=tableCategory(hash,'public');applyTopics('public');target.scrollIntoView({block:'start'});}
 }catch(e){const status=$('gce-loading');if(status)status.textContent=L('The published data could not be loaded. Please reload the page.','Impossible de charger les données publiées. Veuillez recharger la page.');console.error('GC Equity data tables:',e);}})();
 })();
