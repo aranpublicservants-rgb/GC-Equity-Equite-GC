@@ -39,3 +39,34 @@ body > a.gce-global-skip:focus{left:.5rem!important;outline:3px solid #b65c00!im
 .gce-skip-target:focus{outline:3px solid currentColor!important;outline-offset:-3px!important}
 @media(forced-colors:active){body > a.gce-global-skip:focus,.gce-skip-target:focus{outline-color:Highlight!important}}
 @media print{body > a.gce-global-skip{display:none!important}}
+
+
+/* Recourse reference design — shared presentation v1 */
+/* Match recourse typography, blue/red identity, spacing and accessible controls.
+   Keep local layout, data encodings, selected states and dark/contrast settings. */
+:root{--rec-ink:#173044;--rec-muted:#486174;--rec-accent:#0a5795;--rec-accent-dark:#083c6b;--rec-border:#b9cad8;--rec-soft:#f1f6f9;--rec-focus:#ffbf47;--rec-red:#a22f3b;--rec-width:1190px;--rec-font:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+@media screen{
+.gce-global-shell{--gce-ink:var(--rec-ink);--gce-paper:#fff;--gce-line:var(--rec-border);--gce-accent:var(--rec-red);border:0;border-top:5px solid var(--gce-accent);border-bottom:1px solid var(--gce-line);border-radius:0;padding:.65rem 1.1rem;background:var(--gce-paper);font-family:var(--rec-font)}
+.gce-global-inner{width:min(100%,var(--rec-width))}
+.gce-global-shell .gce-global-brand{font-size:1.07rem;font-weight:800}
+.gce-global-shell nav a{font-size:.93rem;font-weight:700}
+.gce-global-shell nav a[aria-current=page],.gce-global-shell a:hover{background:#eaf3fb;border-color:#a5c8e5;color:#083c6b!important}
+.gce-global-shell .gce-global-language{border:2px solid var(--rec-accent);border-radius:.45rem;color:var(--rec-accent-dark);font-weight:750}
+.gce-global-shell :is(a,button):focus-visible{outline:3px solid var(--rec-focus)!important;outline-offset:3px!important}
+.gce-global-shell .gce-global-note{max-width:var(--rec-width);margin:.15rem auto 0}
+html:not([data-theme=dark]):not([data-theme=contrast]):not(.dark):not(.high-contrast) body:not(.dark):not(.high-contrast):not([data-theme=dark]):not([data-theme=contrast]):not(.recourse-guide){--gw-navy:#153b59;--gw-teal:#0a5795;--gw-paper:#fff;--gw-ink:#173044;--gw-muted:#486174;--gw-line:#b9cad8;--gw-soft:#eaf3fb;--gw-focus:#b26900;--gw-serif:var(--rec-font);font-family:var(--rec-font);line-height:1.65;color:var(--rec-ink);background:#fff}
+body:not(.recourse-guide) :is(main,header,footer) :is(h1,h2,h3,h4),body:not(.recourse-guide) #gc-dashboard :is(h1,h2,h3){font-family:var(--rec-font);line-height:1.23;letter-spacing:-.015em}
+body:not(.recourse-guide) :is(main,header) h1,body:not(.recourse-guide) #gc-dashboard h1{font-size:clamp(2.05rem,5vw,3.6rem)}
+body:not(.recourse-guide) main h2,body:not(.recourse-guide) #gc-dashboard h2{font-size:clamp(1.55rem,3vw,2.15rem)}
+body:not(.recourse-guide) main h3{font-size:1.25rem}
+body:not(.recourse-guide) :is(.card,.panel,.first-visit,.gce-choice,.gce-front-door,.theme){border-radius:.75rem}
+body:not(.recourse-guide) :is(.btn,.button,.language,.gce-primary-choice){border-radius:.48rem}
+body:not(.recourse-guide) :is(.wrap,.gcw-top,.gcw-frame){max-width:var(--rec-width)}
+html:not([data-theme=dark]):not([data-theme=contrast]):not(.dark):not(.high-contrast) body:not(.dark):not(.high-contrast):not([data-theme=dark]):not([data-theme=contrast]):not(.recourse-guide) :is(.hero,.gce-intro,.gcw-hero){background:linear-gradient(120deg,#eaf3fb,#fff 64%);color:var(--rec-ink);border-bottom:1px solid #d3e1ed}
+body:not(.recourse-guide) .gce-intro{padding:clamp(1.25rem,3vw,2.4rem)}
+html[data-theme=dark] .gce-global-shell .gce-global-language,html.dark .gce-global-shell .gce-global-language,body.dark .gce-global-shell .gce-global-language{color:var(--gce-ink);border-color:var(--gce-line)}
+html[data-theme=contrast] .gce-global-shell .gce-global-language,html.high-contrast .gce-global-shell .gce-global-language,body.high-contrast .gce-global-shell .gce-global-language{color:#000;border-color:#000}
+html[data-theme=contrast] .gce-global-shell nav a[aria-current=page],html.high-contrast .gce-global-shell nav a[aria-current=page],body.high-contrast .gce-global-shell nav a[aria-current=page]{background:#fff;color:#000!important;border:2px solid #000}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+@media(forced-colors:active){.gce-global-shell :is(a,button):focus-visible{outline-color:Highlight!important}}
