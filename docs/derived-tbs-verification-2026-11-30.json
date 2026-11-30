@@ -1,0 +1,53 @@
+{
+ "asOf": "2026-11-30",
+ "limits": "Publisher pages could not be re-fetched in this environment; this is a consistency check against byte-verified originals, not publisher verification.",
+ "gc0343": {
+  "indigenous-2025": {
+   "departmentRows": 72,
+   "rowsOnlyInOriginal": [
+    "SOURCE: Treasury Board of Canada Secretariat. Distribution o..."
+   ],
+   "rowsOnlyInDerived": [],
+   "changedCells": [],
+   "sameRowOrder": true,
+   "unexplainedDifference": false
+  },
+  "disability-2024": {
+   "departmentRows": 72,
+   "rowsOnlyInOriginal": [
+    "SOURCE: Treasury Board of Canada Secretariat. Distribution o..."
+   ],
+   "rowsOnlyInDerived": [],
+   "changedCells": [
+    {
+     "department": "Canadian Northern Economic Development Agency",
+     "column": "mobility_number",
+     "derived": "",
+     "original": "ANOMALY: TBS page shows 175"
+    }
+   ],
+   "sameRowOrder": true,
+   "unexplainedDifference": false
+  }
+ },
+ "gc0342": {
+  "indigenous-2025": {
+   "compared": 57,
+   "matches": 57,
+   "mismatches": [],
+   "inJsonNotInOriginal": [],
+   "suppressedInEither": 15,
+   "nameMapped": 7,
+   "inOriginalNotInJson": []
+  },
+  "disability-2024": {
+   "compared": 64,
+   "matches": 64,
+   "mismatches": [],
+   "inJsonNotInOriginal": [],
+   "suppressedInEither": 8,
+   "nameMapped": 7,
+   "inOriginalNotInJson": []
+  }
+ }
+}
