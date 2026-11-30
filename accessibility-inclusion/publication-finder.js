@@ -1,5 +1,5 @@
 /* Find indexed federal organization accessibility publications; no external AI or data transfer. */
-(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else {root.GCEAccessibilityPublications=api;document.addEventListener('DOMContentLoaded',()=>api.mount(document));}})(typeof window!=='undefined'?window:this,()=>{
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else {root.GCEAccessibilityPublications=api;const run=()=>{api.mount(document);api.mountDirectory(document);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();}})(typeof window!=='undefined'?window:this,()=>{
 'use strict';
 const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const safeURL=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}};
@@ -20,7 +20,7 @@ function records(publications,registry){
    if(!en&&!fr)continue;
    const id=org+'|'+(en||fr);
    if(seen.has(id))continue;seen.add(id);
-   out.push({org,orgFr:profile?.fr||org,profile:profile?.path||'',title:p.title||p.titleFr,titleFr:p.titleFr||p.title,url:en,urlFr:fr,lang:p.lang==='fr'?'fr':'en',types:kinds((p.title||'')+' '+(p.titleFr||''))});
+   out.push({org,orgFr:profile?.fr||org,id:profile?.id||'',profile:profile?.path||'',title:p.title||p.titleFr,titleFr:p.titleFr||p.title,url:en,urlFr:fr,lang:p.lang==='fr'?'fr':'en',types:kinds((p.title||'')+' '+(p.titleFr||''))});
   }
  }
  return out;
@@ -60,5 +60,40 @@ function mount(doc){
  render();
  Promise.all(['../assets/department-publication-links.json','../assets/department-pages.json'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('Index unavailable');return r.json();})).then(([pub,reg])=>{state.rows=records(pub,reg);render();}).catch(()=>{state.error=true;render();});
 }
-return {normalize,kinds,records,filter,mount};
+// The existing employer-publications directory is already linked from department
+// profiles. Refresh only newly indexed links at runtime; never regenerate profiles
+// from a stale template, or replace the directory's independently reviewed links.
+function directoryAdditions(rows,id,existing){
+ const urls=new Set(existing.map(safeURL).filter(Boolean)),out=[];
+ for(const x of rows.filter(x=>x.id===id)){
+  const links=[];
+  for(const [url,lang,title] of [[x.url,x.lang,x.title],[x.urlFr,'fr',x.titleFr]]){
+   if(!url||urls.has(url))continue;urls.add(url);links.push({url,lang,title});
+  }
+  if(links.length)out.push(links);
+ }
+ return out;
+}
+function mountDirectory(doc){
+ const host=doc.querySelector('main[data-accessibility-publications]');
+ if(!host)return;
+ Promise.all(['../assets/department-publication-links.json','../assets/department-pages.json'].map(async url=>{const r=await fetch(url);if(!r.ok)throw Error('Index unavailable');return r.json();})).then(([pub,reg])=>{
+  const rows=records(pub,reg),ids=new Set(rows.map(x=>x.id).filter(Boolean));
+  for(const id of ids){
+   const target=doc.getElementById(id);if(!target||target.tagName!=='DETAILS'||!host.contains(target))continue;
+   const links=directoryAdditions(rows,id,[...target.querySelectorAll('a[href]')].map(a=>a.href));
+   if(!links.length)continue;
+   const header=doc.createElement('p'),title=doc.createElement('strong'),fr=doc.createElement('span');
+   title.textContent='Additional accessibility publications / ';fr.lang='fr';fr.textContent='Autres publications sur l’accessibilité';title.append(fr);header.append(title);
+   const ul=doc.createElement('ul');ul.className='gce-accessibility-publications';
+   for(const group of links){
+    const li=doc.createElement('li');group.forEach((x,i)=>{if(i)li.append(' · ');const a=doc.createElement('a');a.href=x.url;a.lang=x.lang;a.hreflang=x.lang;a.textContent=x.title;li.append(a);});ul.append(li);
+   }
+   const empty=[...target.querySelectorAll(':scope > p')].find(p=>p.textContent.startsWith('No direct employer report link verified in this index.'));
+   if(empty)empty.remove();
+   target.append(header,ul);
+  }
+ }).catch(()=>{/* Keep the existing static directory available if the index cannot load. */});
+}
+return {normalize,kinds,records,filter,mount,directoryAdditions,mountDirectory};
 });
