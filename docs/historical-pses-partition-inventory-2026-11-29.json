@@ -1,7 +1,7 @@
 {
   "asOf": "2026-11-29",
   "dataBranchCommit": "4fb600a96c8985976cb3630b7fc86be3ed9ece2e",
-  "method": "Tree inventory for all five historical survey collections: compare every listed partition path and compressed file size to the GitHub branch tree, and sum manifest rows. 2024 separately passed actual SHA-256, CSV header and row audit on run 46242169237. Earlier collections pending actual checksum audit.",
+  "method": "Tree inventory for all five historical survey collections: compare every listed partition path and compressed file size to the GitHub branch tree, and sum manifest rows. 2024 separately passed actual SHA-256, CSV header and row audit on run 46242169237. 2018, 2019, 2020 and 2022-23 subsequently passed the same actual size, SHA-256, CSV header and row audit against both manifests (see docs/pses-partition-integrity-*.json). This verifies stored partitions against the manifests, not byte identity with a separate Drive copy.",
   "collections": [
     {
       "folder": "pses-2018",

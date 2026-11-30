@@ -1,0 +1,35 @@
+{
+  "collection": "pses-2018",
+  "dataBranchCommit": "4fb600a96c8985976cb3630b7fc86be3ed9ece2e",
+  "method": "Actual gzip size and SHA-256; CSV record counts and identical headers in every partition; compared with both manifests. This verifies stored partitions, not byte identity of a separate Google Drive copy or original source row order.",
+  "sources": [
+    {
+      "source": "pses-2018/2018_PSES_SAFF_Subset-2_Sous-ensemble-2",
+      "files": 65,
+      "rows": 1022931,
+      "compressedBytes": 25395908,
+      "sourceSha256": "cf462953ffe53de9065fed6931a979e664e09712e4c1c9cb2921888d2e2488c7"
+    },
+    {
+      "source": "pses-2018/2018_PSES_SAFF_Subset-3_Sous-ensemble-3",
+      "files": 65,
+      "rows": 1813872,
+      "compressedBytes": 33532971,
+      "sourceSha256": "1ce96abb30cfc866ddcfe74d7544c5f81615bae78cae9062fe8056072b8679a4"
+    },
+    {
+      "source": "pses-2018/2018_PSES_SAFF_Subset-4_Sous-ensemble-4",
+      "files": 65,
+      "rows": 638343,
+      "compressedBytes": 14113257,
+      "sourceSha256": "212ef80a03832f2b663a94e3635b8bea3d8c5caf8de2c3a513f9abb8732dce25"
+    },
+    {
+      "source": "pses-2018/2018_PSES_open_dataset_Ensemble_de_donn-es_ouvertes_du_SAFF_2018",
+      "files": 65,
+      "rows": 2312923,
+      "compressedBytes": 36566393,
+      "sourceSha256": "05f9e245d77e187d2e77ceb846db1fe8bd4cad826a00ea8b34afb8fc50f37a14"
+    }
+  ]
+}
