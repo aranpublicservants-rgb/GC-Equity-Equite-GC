@@ -21,3 +21,7 @@ Keep every figure within its own department, source, population, reporting perio
 Ali's latest November 19 instruction authorizes completing the conversion for all departments and publishing the changes directly on GitHub. Do not return ZIP files as the deliverable. Use the existing GitHub connection and confirm the resulting publication. Preserve department-specific populations and identify evidence gaps rather than filling them with another employer's figures.
 
 Run `python scripts/check-dedicated-departments.py` and the existing checks for any dedicated pages changed. Regenerate `data/checksums.sha256` after a reviewed data change.
+
+## Shared project inventory and coordination (2026-11-30)
+
+Before proposing or implementing any work, read `docs/project-inventory/README.md`, `docs/project-inventory/work-queue.md`, the current registry and relevant implementation, and check open PRs and current main. Use stable capability/work IDs. Do not label a feature missing without checking its actual page, data dependencies and tests; do not duplicate the other session's work. Every completed change must update the corresponding inventory work/capability record in the same PR with exact commit, verification and remaining limitations. Run `python scripts/scan-project-inventory.py --output /tmp/gc-equity-inventory.json` for an up-to-date static inventory when needed. A baseline count is not a current count; a static route is not a functioning page. No new paid services, duplicate sites, or unverified completion claims.
