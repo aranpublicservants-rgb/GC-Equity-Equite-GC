@@ -1,0 +1,36 @@
+name: Evaluate existing optional meaning search
+on:
+  pull_request:
+    paths:
+      - 'scripts/evaluate-existing-semantic-search.mjs'
+      - '.github/workflows/semantic-search-evaluation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/gce-transformers-cache
+          key: gce-multilingual-e5-small-q8-transformers-3.8.1
+      - name: Install existing free inference runtime
+        run: npm install --no-save --no-package-lock --no-audit --no-fund @huggingface/transformers@3.8.1
+      - name: Evaluate the existing optional ranking without publishing changes
+        env:
+          TRANSFORMERS_CACHE: ${{ runner.temp }}/gce-transformers-cache
+        run: node scripts/evaluate-existing-semantic-search.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: existing-semantic-search-results
+          path: /tmp/semantic-search-evaluation.json
+          if-no-files-found: warn
