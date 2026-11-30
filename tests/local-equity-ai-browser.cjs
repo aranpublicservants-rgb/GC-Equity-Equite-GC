@@ -21,6 +21,7 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
   await p.goto(base+'isc/?lang='+lang,{waitUntil:'domcontentloaded'});
   const findings=p.locator('#gce-key-findings');await findings.locator('select').waitFor({state:'visible'});
   const choices=await findings.locator('select option').count();assert.ok(choices>1);
+  const rowRef=await findings.locator('.gce-source-row').first().innerText();assert.match(rowRef,/DEPT_E = /);assert.match(rowRef,/DESCRIP_E = /);assert.match(rowRef,/QUESTION = Q\d+/);assert.match(rowRef,/ANSCOUNT/);
   await findings.locator('select').selectOption({index:Math.min(1,choices-1)});
   await findings.getByRole('button',{name:lang==='fr'?'Créer une invite de note':'Create briefing prompt',exact:true}).click();
   const prompt=await findings.locator('textarea').inputValue();assert.match(prompt,/2024/);assert.match(prompt,/canada\.ca/);

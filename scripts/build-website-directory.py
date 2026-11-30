@@ -10,6 +10,9 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'website-directory/routes.json'
 old=json.loads(OUT.read_text())
 previous={r['path']:r for r in old}
+CURATED_LABELS={
+  'accessibility-inclusion/disability-data.html': ('People with Disabilities in the Federal Public Service', 'Personnes en situation de handicap dans la fonction publique fédérale', 'equity'),
+}
 CURATED_HISTORY={
   "equity-history/employee-networks/historical-research/": "Histoire de la défense des intérêts des employés",
   "equity-history/employee-networks/": "Histoire de la défense des intérêts des employés dans la fonction publique fédérale",
@@ -39,6 +42,9 @@ def title_of(p):
 def entry(p):
     route='./' if p=='index.html' else p[:-10] if p.endswith('/index.html') else p
     r=org.get(route)
+    if route in CURATED_LABELS:
+        en,fr,group=CURATED_LABELS[route]
+        return dict(path=route,en=en,fr=fr,group=group)
     if route in CURATED_HISTORY:
         return dict(path=route,en=title_of(p) or previous[route]['en'],fr=CURATED_HISTORY[route],group='equity')
     kept=previous.get(route)
