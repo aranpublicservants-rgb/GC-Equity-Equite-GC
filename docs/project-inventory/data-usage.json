@@ -7,7 +7,7 @@
    "tool": 25
   },
   "dataFiles": {
-   "used by the site": 2096,
+   "used by the site": 2097,
    "feeds a build script": 2785,
    "held for fetching or checks": 23,
    "offered for download only": 259,
@@ -4796,7 +4796,7 @@
    "title": "Indigenous Federal Public Servants: Representation and Workplace Experience",
    "scripts": [],
    "data": [],
-   "bytes": 114032
+   "bytes": 114134
   },
   {
    "path": "companion-sites/index.html",
@@ -21828,6 +21828,14 @@
     "isc/index.html"
    ],
    "pageCount": 3,
+   "buildScripts": [],
+   "otherScripts": []
+  },
+  {
+   "path": "data/register-analysis-review-2026-11-30.json",
+   "state": "used by the site",
+   "pages": [],
+   "pageCount": 0,
    "buildScripts": [],
    "otherScripts": []
   },

@@ -116,6 +116,7 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Evidence:** `.github/workflows/site-accessibility.yml`, `MAINTAINING.md`
 - **Acceptance:** Record manual bilingual keyboard, screen reader, mobile and chart alternative checks, exact URLs and outcomes.
 - **Avoid duplication:** Preserve automated checks.
+- **Update 2026-11-30 (source-recovery session, PR #50):** `tests/keyboard-reflow-browser.cjs` drives 26 main pages in English and French. It tabs through every control, checks for a visible focus indicator, keyboard traps and a skip link near the start, checks reflow at 320 px and phone tap targets (WCAG 2.2 2.5.8 with its spacing exception), and checks the heading structure and that every chart has a text alternative. It now runs in CI as the `keyboard-reflow` job of `site-accessibility.yml`. Fixed: the skip link is now the first Tab stop on every page (shared shell); a survey table on the Indigenous community page made the page scroll sideways at 320 px; breadcrumb and recourse source links were smaller than 24 px and crowded together. Final run: 52 page-language runs, 9,802 controls reached by keyboard, 0 findings (`docs/project-inventory/keyboard-reflow-report.json`). **Remaining for a person:** a real screen reader (NVDA or JAWS on Windows, VoiceOver on Mac or iPhone), screen magnification, voice control and a usability check with disabled employees. These tests check what a screen reader depends on, not how it announces the pages.
 
 
 ## Open pull requests observed at baseline

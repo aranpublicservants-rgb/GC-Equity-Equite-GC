@@ -8,7 +8,7 @@ or it is only held for fetching and checks. Static evidence only: no browser run
 ## Totals
 
 - Pages: 341 (233 department profile, 83 page, 25 tool).
-- Data files: 5166 (2785 feeds a build script, 2096 used by the site, 259 offered for download only, 23 held for fetching or checks, 3 unclear: a build script names a file of the same name).
+- Data files: 5167 (2785 feeds a build script, 2097 used by the site, 259 offered for download only, 23 held for fetching or checks, 3 unclear: a build script names a file of the same name).
 - GitHub Actions workflows: 37.
 - Source register (2026-11-29): 383 eligible entries; 382 hosted, 206 searchable, 85 used in analysis, 380 fully verified. "Searchable" and "used in analysis" are narrow technical flags (in the assistant catalogue; named by a build script); the per-file table below is the better guide to what the site actually uses.
 
@@ -153,7 +153,7 @@ Department profiles: 233 pages built by `scripts/build-department-pages.py`; lis
 | `assets/department-group-trends` | 70 | 70 | 0 | 0 | 0 | 0 | 0 |
 | `assets/department-key-findings` | 10 | 0 | 10 | 0 | 0 | 0 | 0 |
 | `assets/department-survey-trends` | 70 | 70 | 0 | 0 | 0 | 0 | 0 |
-| `data` | 29 | 29 | 0 | 0 | 0 | 0 | 0 |
+| `data` | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
 | `data/department-profiles` | 92 | 89 | 3 | 0 | 0 | 0 | 0 |
 | `data/ee-reports` | 12 | 10 | 2 | 0 | 0 | 0 | 0 |
 | `data/employer-equity-sources-2026-11` | 44 | 44 | 0 | 0 | 0 | 0 | 0 |
