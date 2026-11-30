@@ -3,7 +3,8 @@
 //              and Tab must not get stuck (focus trap); a working "skip to content" link should be among the first stops.
 //              Controls inside closed <details> panels, and controls added after tabbing started, are not expected.
 //   reflow     at 320 CSS pixels wide (WCAG 1.4.10, equal to 400% zoom) the page must not scroll sideways.
-//   targets    on a phone, controls should be at least 24 x 24 pixels (WCAG 2.2 2.5.8), links inside sentences excepted.
+//   targets    on a phone, controls should be at least 24 x 24 pixels or spaced so that a 24 px circle around each
+//              does not touch another (WCAG 2.2 2.5.8); links inside sentences are exempt.
 //   structure  one h1, no skipped heading levels, a main landmark, and every chart (canvas or svg) has a text
 //              alternative: an accessible name, or a table or text description next to it.
 // This is not a screen reader test: it checks what a screen reader depends on, not how one announces the page.
@@ -45,20 +46,24 @@ async function keyboard(page) {
       await page.keyboard.press('Tab');
       const f = await page.evaluate(() => {
         const el = document.activeElement; if (!el || el === document.body) return null; el.dataset.kbReached = '1';
-        const key = el.tagName + '|' + (el.id || '') + '|' + (el.getAttribute('href') || '') + '|' + (el.textContent || el.value || '').trim().slice(0, 40) + '|' + Math.round(el.getBoundingClientRect().top + scrollY);
+        if (!el.dataset.kbId) el.dataset.kbId = String((window.__kbN = (window.__kbN || 0) + 1));   // identity, not label/position
+        const key = el.dataset.kbId;
         const s = getComputedStyle(el), r = el.getBoundingClientRect();
         const indicator = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || (s.boxShadow && s.boxShadow !== 'none') ||
           el.matches(':focus-visible') && (s.textDecorationLine.includes('underline') && el.tagName === 'A' ? false : false);
         // compare with the same element unfocused: a changed border, background or shadow also counts as an indicator
         const before = [s.backgroundColor, s.borderColor, s.color, s.boxShadow, s.outlineStyle, s.textDecorationLine].join();
-        el.blur(); const s2 = getComputedStyle(el); const after = [s2.backgroundColor, s2.borderColor, s2.color, s2.boxShadow, s2.outlineStyle, s2.textDecorationLine].join(); el.focus({preventScroll: true});
-        return {key, indicator: indicator || before !== after, offscreen: r.width === 0 || r.height === 0, label: (el.getAttribute('aria-label') || el.textContent || el.value || el.tagName).trim().slice(0, 50),
+        const segmentedNow = el.tagName === 'INPUT' && /^(date|time|datetime-local|month|week)$/.test(el.type);
+        let after = before;   // re-focusing a date or time field would reset it to its first part, so it is not compared
+        if (!segmentedNow) { el.blur(); const s2 = getComputedStyle(el); after = [s2.backgroundColor, s2.borderColor, s2.color, s2.boxShadow, s2.outlineStyle, s2.textDecorationLine].join(); el.focus({preventScroll: true}); }
+        const segmented = el.tagName === 'INPUT' && /^(date|time|datetime-local|month|week)$/.test(el.type);   // Tab moves between its parts
+        return {key, segmented, indicator: indicator || before !== after, offscreen: r.width === 0 || r.height === 0, label: (el.getAttribute('aria-label') || el.textContent || el.value || el.tagName).trim().slice(0, 50),
                 isSkip: el.tagName === 'A' && /^#/.test(el.getAttribute('href') || '') && !!document.querySelector(el.getAttribute('href') === '#' ? 'x' : el.getAttribute('href'))};
       });
       if (!f) { loops++; if (loops > 1) break; continue; }
       if (i === 0 || first === null) first = f;
       if (seen.size < 5 && f.isSkip) skipEarly = true;
-      if (f.key === last) { stuck++; if (stuck > 3) break; } else stuck = 0;
+      if (f.key === last && !f.segmented) { stuck++; if (stuck > 3) break; } else stuck = 0;
       last = f.key;
       if (first && f.key === first.key && seen.size > 1) break;   // focus went all the way round
       if (seen.has(f.key)) continue;
@@ -71,7 +76,8 @@ async function keyboard(page) {
     const inClosed = el => { for (let a = el.parentElement, c = el; a; c = a, a = a.parentElement) if (a.tagName === 'DETAILS' && !a.open && !(c.tagName === 'SUMMARY' && c.parentElement === a)) return true; return false; };
       const sel = 'a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])';
       const all = [...document.querySelectorAll(sel)].filter(el => vis(el) && el.tabIndex >= 0 && !el.dataset.kbReached);
-      const left = all.filter(el => el.dataset.kbStart);
+      const reachedGroups = new Set([...document.querySelectorAll('input[type=radio][data-kb-reached]')].map(r => (r.form ? 'f' : 'd') + r.name));
+      const left = all.filter(el => el.dataset.kbStart && !(el.type === 'radio' && reachedGroups.has((el.form ? 'f' : 'd') + el.name)));
       return {n: left.length, addedLater: all.length - left.length, examples: left.slice(0, 5).map(el => el.tagName + ': ' + (el.getAttribute('aria-label') || el.textContent || el.value || '').trim().slice(0, 40))};
     });
     return {tabbable: info.tabbable, reached: info.tabbable - unreached.n, unreached: unreached.n, unreachedExamples: unreached.examples, addedAfterTabbingStarted: unreached.addedLater, trap: stuck > 3, skipLinkInFirstFiveStops: skipEarly,
@@ -99,14 +105,25 @@ async function structure(page) {
 }
 
 async function targets(page) {
+  // WCAG 2.2 2.5.8 (AA): a target under 24 x 24 passes if a 24 px circle centred on it does not intersect another
+  // target, or the 24 px circle of another undersized target (the spacing exception). Links inside sentences are exempt.
   return page.evaluate(() => {
-    const out = [];
-    for (const el of document.querySelectorAll('a[href],button,input:not([type=hidden]),select,summary,[role=button]')) {
+    const items = [];
+    for (const el of document.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button]')) {
       const r = el.getBoundingClientRect(); if (!r.width || !r.height || el.closest('[hidden],[aria-hidden="true"]')) continue;
-      if (el.tagName === 'A' && getComputedStyle(el).display === 'inline' && el.parentElement && /\S/.test((el.parentElement.textContent || '').replace(el.textContent, ''))) continue; // link in a sentence
-      if (r.width < 24 || r.height < 24) out.push((el.getAttribute('aria-label') || el.textContent || el.value || el.tagName).trim().slice(0, 40) + ` (${Math.round(r.width)}x${Math.round(r.height)})`);
+      let d = el.closest('details:not([open])'); if (d && !(el.tagName === 'SUMMARY' && el.parentElement === d)) continue;
+      const inline = el.tagName === 'A' && getComputedStyle(el).display === 'inline' && el.parentElement && /\S/.test((el.parentElement.textContent || '').replace(el.textContent, ''));
+      items.push({el, r, small: !inline && (r.width < 24 || r.height < 24), inline});
     }
-    return {small: out.length, examples: out.slice(0, 5)};
+    const hitsRect = (cx, cy, rad, r) => { const x = Math.max(r.left, Math.min(cx, r.right)), y = Math.max(r.top, Math.min(cy, r.bottom)); return (cx - x) ** 2 + (cy - y) ** 2 < rad * rad; };
+    const fail = [];
+    for (const t of items.filter(i => i.small)) {
+      const cx = t.r.left + t.r.width / 2, cy = t.r.top + t.r.height / 2;
+      const clash = items.some(o => o !== t && !o.el.contains(t.el) && !t.el.contains(o.el) &&
+        (o.small ? Math.hypot(cx - (o.r.left + o.r.width / 2), cy - (o.r.top + o.r.height / 2)) < 24 : hitsRect(cx, cy, 12, o.r)));
+      if (clash) fail.push((t.el.getAttribute('aria-label') || t.el.textContent || t.el.value || t.el.tagName).trim().slice(0, 40) + ` (${Math.round(t.r.width)}x${Math.round(t.r.height)})`);
+    }
+    return {undersized: items.filter(i => i.small).length, failing: fail.length, examples: fail.slice(0, 6)};
   });
 }
 
@@ -126,11 +143,25 @@ async function targets(page) {
         page = await open(phone, p, lang); r.targets = await targets(page); await page.close();
       } catch (e) { r.error = String(e.message).slice(0, 200); }
       console.log(k, JSON.stringify({reach: r.keyboard && `${r.keyboard.reached}/${r.keyboard.tabbable}`, trap: r.keyboard?.trap, skip: r.keyboard?.skipLinkInFirstFiveStops,
-        noFocus: r.keyboard?.noFocusIndicator, reflow: r.reflow320?.sidewaysScroll, small: r.targets?.small, h1: r.structure?.h1, skips: r.structure?.headingSkips?.length,
+        noFocus: r.keyboard?.noFocusIndicator, reflow: r.reflow320?.sidewaysScroll, smallFail: r.targets?.failing, h1: r.structure?.h1, skips: r.structure?.headingSkips?.length,
         chartsNoAlt: r.structure?.chartsWithoutTextAlternative, err: r.error}));
     }
     await desk.close(); await narrow.close(); await phone.close();
   }
   await browser.close(); server.close();
   fs.writeFileSync(process.argv[2] || 'keyboard-reflow-report.json', JSON.stringify(report, null, 1) + '\n');
+  const findings = [];
+  for (const [k, v] of Object.entries(report)) {
+    if (v.error) { findings.push(k + ': page did not load: ' + v.error); continue; }
+    const kb = v.keyboard, st = v.structure;
+    if (kb.unreached) findings.push(`${k}: ${kb.unreached} controls not reachable with Tab, e.g. ${kb.unreachedExamples.join('; ')}`);
+    if (kb.trap) findings.push(`${k}: keyboard focus stuck`);
+    if (kb.noFocusIndicator) findings.push(`${k}: ${kb.noFocusIndicator} controls with no visible focus, e.g. ${kb.noFocusIndicatorExamples.join('; ')}`);
+    if (!kb.skipLinkInFirstFiveStops) findings.push(`${k}: no skip link among the first Tab stops`);
+    if (v.reflow320.sidewaysScroll) findings.push(`${k}: scrolls sideways at 320 px`);
+    if (v.targets.failing) findings.push(`${k}: ${v.targets.failing} small, crowded tap targets, e.g. ${v.targets.examples.join('; ')}`);
+    if (st.h1 !== 1 || st.headingSkips.length || !st.main || st.chartsWithoutTextAlternative) findings.push(`${k}: structure ${JSON.stringify(st)}`);
+  }
+  console.log(findings.length ? 'FINDINGS\n' + findings.join('\n') : 'No findings on ' + Object.keys(report).length + ' page and language runs.');
+  process.exit(findings.length ? 1 : 0);
 })().catch(e => { console.error(e); server.close(); process.exit(1); });

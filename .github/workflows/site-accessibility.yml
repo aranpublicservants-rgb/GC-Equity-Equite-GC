@@ -4,9 +4,9 @@ name: Site-wide accessibility check
 on:
   push:
     branches: [main]
-    paths: ['**.html', '**.css', 'gc-shared-shell.js', 'tests/site-accessibility-browser.cjs', '.github/workflows/site-accessibility.yml']
+    paths: ['**.html', '**.css', 'gc-shared-shell.js', 'tests/site-accessibility-browser.cjs', 'tests/keyboard-reflow-browser.cjs', '.github/workflows/site-accessibility.yml']
   pull_request:
-    paths: ['**.html', '**.css', '**.js', 'assets/**', 'tests/site-accessibility-browser.cjs', '.github/workflows/site-accessibility.yml']
+    paths: ['**.html', '**.css', '**.js', 'assets/**', 'tests/site-accessibility-browser.cjs', 'tests/keyboard-reflow-browser.cjs', '.github/workflows/site-accessibility.yml']
   schedule:
     - cron: '7 8 * * 4'
   workflow_dispatch:
@@ -30,4 +30,24 @@ jobs:
         with:
           name: accessibility-report
           path: a11y-report.json
+          retention-days: 14
+  keyboard-reflow:
+    # Drives the main pages with the keyboard, at 320 px and on a phone (tests/keyboard-reflow-browser.cjs):
+    # reachable controls, visible focus, no traps, skip link, reflow, tap-target size and spacing, chart text.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - run: node tests/keyboard-reflow-browser.cjs keyboard-reflow-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: keyboard-reflow-report
+          path: keyboard-reflow-report.json
           retention-days: 14
