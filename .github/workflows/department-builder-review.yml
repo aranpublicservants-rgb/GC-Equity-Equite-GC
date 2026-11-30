@@ -7,6 +7,7 @@ on:
       - 'scripts/build-department-pages.py'
       - 'scripts/probe-curated-synonyms.cjs'
       - 'scripts/probe-concept-pairs.cjs'
+      - 'scripts/keyword-search-fresh-2026-11-30.json'
       - 'scripts/curated-synonyms-proposal.json'
       - 'scripts/probe-keyword-search.cjs'
       - 'gc-built-in-ai.js'

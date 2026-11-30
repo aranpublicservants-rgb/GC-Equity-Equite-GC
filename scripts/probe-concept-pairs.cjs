@@ -7,7 +7,8 @@ const body=src.slice(src.indexOf('(()=>'),src.indexOf('window.GCEBuiltIn='))+'re
 const mk=lang=>new Function('window','document','URL','location','fetch','return '+body)({},{currentScript:{src:base+'gc-built-in-ai.js'},documentElement:{lang}},URL,new URL(base),async()=>({ok:false}));
 const models={en:mk('en'),fr:mk('fr')},norm=models.en.norm;
 const old=new Function(probe.slice(probe.indexOf("const A="),probe.indexOf("const idx="))+"return [Q,Q2];")();
-const sets=[...old,json('scripts/keyword-search-illustrative-2026-11-30.json').queries];
+const fresh=json('scripts/keyword-search-fresh-2026-11-30.json').queries;
+const sets=[...old,json('scripts/keyword-search-illustrative-2026-11-30.json').queries,fresh,fresh.filter(q=>q[0]==='en'),fresh.filter(q=>q[0]==='fr')];
 const ds=[...models.en.route,...json('assets/department-pages.json').organizations.map(models.en.orgDoc),...json('assets/local-search-pages.json').docs,...json('assets/search-index.json').docs].filter(d=>!/^https?:/.test(d.url)||d.url.startsWith(base)).filter(d=>!/(?:^|\/)(?:racialized-executives|communities\/filipino|youth)(?:\/|$)/i.test(d.url));
 const rules=[
 ["duty-to-accommodate/",[/medical|doctor|diagnos|autis|adhd|disabil|handicap|maladie|medecin|tdah|autis|sensor|screen reader|ergonom|religio|ramadan|childcare|caregiv|garde|familial/,/work|office|schedule|request|denied|need|support|adjust|desk|travail|bureau|horaire|demande|refus|besoin|amenag|adapt/]],
