@@ -72,6 +72,8 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 
 ### W-003 — CAP-002
 
+- **Reconciliation candidate (2026-11-30):** downloaded full [prior audit artifact](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46417862607), exact overlaps: data/sections 112, links/sections 91, data/links 89. The only removed section and lost ID are `youth-public-service` on the existing Youth redirect. Four distinct original employer report anchors are lost (CSPS, CSIS, CSE, VAC); all four anchors exist in `reports.html`. Preserve those bilingual links in the generator and protect the reviewed Youth redirect from both generator and publication refresh. The ARAN recourse route is an exact redirect preserving language and hash (aran-raar/recourse/index.html); audit now reports both raw and canonicalized link differences, exact old/new embedded values and section texts. No generated page published. Candidate CI and substantive per-profile dispositions remain required.
+
 - **Reconciliation evidence:** [aggregated audit](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46417862607) shows 101 catalogueCount, 97 CTA, 91 rawCatalogueCount, 32 publications and 30 sections embedded-key differences. 89 profiles lose two legacy ARAN recourse URLs; whether canonical replacements preserve meaning requires checking. Do not count those as 178 distinct profiles. No lost scripts. Full generator output is still not approved.
 
 - **Priority:** high; **owner:** search/department session; **status at baseline:** PR #38; partial safeguards
