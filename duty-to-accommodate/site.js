@@ -1,7 +1,9 @@
 
 (function(){
 "use strict";
-let lang=new URLSearchParams(location.search).get("lang")==="fr"?"fr":"en";
+let preferred=new URLSearchParams(location.search).get("lang");
+if(!["en","fr"].includes(preferred)){try{preferred=localStorage.getItem("gcEquityLang")}catch{}}
+let lang=preferred==="fr"?"fr":"en";
 let data=[],filtered=[],shown=12,ready=false;
 const el=id=>document.getElementById(id);
 const msg=(en,fr)=>lang==="fr"?fr:en;
@@ -95,8 +97,10 @@ function setLang(l){
   el("enLang").setAttribute("aria-pressed",String(l==="en"));
   el("frLang").setAttribute("aria-pressed",String(l==="fr"));
   document.querySelectorAll("a[data-local]").forEach(a=>{let base=a.getAttribute("data-local");a.href=base+(l==="fr"?"?lang=fr":"")});
-  let u=new URL(location.href);if(l==="fr")u.searchParams.set("lang","fr");else u.searchParams.delete("lang");
+  document.querySelectorAll("a[data-href-en][data-href-fr]").forEach(a=>{a.href=a.getAttribute("data-href-"+l)});
+  let u=new URL(location.href);u.searchParams.set("lang",l);
   history.replaceState(null,"",u.pathname+u.search+u.hash);
+  try{localStorage.setItem("gcEquityLang",l)}catch{}
   letter();render();
 }
 function copy(){
