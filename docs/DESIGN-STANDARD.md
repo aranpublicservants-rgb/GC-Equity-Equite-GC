@@ -13,6 +13,8 @@ Rules marked **checked** are enforced on every change by `scripts/check-site.py`
 - The home page keeps exactly three primary choices on the same page: `#department-data` (Departments and agencies), `#equity-groups` (Equity groups), and `#equity-data` (Equity across the public service). They stay visible, outside any collapsed section. **Checked** (`audit-publishing.py`, desktop and mobile smoke test).
 - Dedicated department pages follow `data/department-page-template.json`: the same ordered sections, a 236px sticky contents column on desktop, a section selector on phones, current-section highlighting and print styles. **Checked** (`check-dedicated-departments.py`, `check-all-department-pages.py`).
 
+- Keep the three-area hierarchy throughout the directories. The main directory is a searchable index; the companion guide explains what individual tools do. Do not duplicate their full navigation on the home page. Supporting sources and archives remain secondary, and bookmarked anchors must remain usable.
+
 ## Language
 
 - English and French content carry the same facts, figures and links. A page switches language with `?lang=fr` or `?lang=en` and remembers the choice in `gcEquityLang`.
