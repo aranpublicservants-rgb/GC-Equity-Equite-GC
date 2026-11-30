@@ -18,6 +18,9 @@ from pathlib import Path
 from urllib.parse import quote
 
 R=Path(__file__).resolve().parents[1]
+import sys
+if '--allow-profile-rewrite' not in sys.argv:
+ raise SystemExit('Refusing to rewrite reviewed department pages. Run scripts/audit-department-builder-drift.py first; explicit --allow-profile-rewrite is required.')
 J=lambda p:json.loads((R/p).read_text())
 E=lambda s:html.escape(str(s if s is not None else ''),quote=True)
 N=lambda s:re.sub('[^a-z0-9]','',unicodedata.normalize('NFD',str(s)).encode('ascii','ignore').decode().lower())
@@ -391,6 +394,9 @@ def content(s,d,l,sections):
 base=(R/'dfo/index.html').read_text();header=base[:base.index('<main id="main"')]
 header=re.sub(r'<script[^>]*src="[^"]+"[^>]*></script>','',header)
 header=header.replace('href="site.css"','href="../assets/department-page.css"')
+# Do not inherit DFO canonical URL or a half-removed shared shell.
+header=re.sub(r'<link\b[^>]*rel="canonical"[^>]*>','',header,flags=re.I)
+header=re.sub(r'<link\b[^>]*(?:data-gce-shared-shell|department-depth\.css)[^>]*>','',header,flags=re.I)
 header=header.replace('</head>','<script src="../assets/department-page.js" defer></script></head>')
 common={'definitions':pses['definitions'],'staffingQuestions':snps['questions'],'staffingMethod':{'en':snps['method'],'fr':snps['method_fr']},'sources':source,'frids':frids}
 (R/'assets/department-page-model.json').write_text(json.dumps(common,ensure_ascii=False,separators=(',',':'))+'\n')
@@ -461,3 +467,5 @@ print(json.dumps({'pages':len(registry['organizations']),'generated':len(registr
 import subprocess
 import sys
 subprocess.run([sys.executable, str(R/"scripts/refresh-profile-publications.py")], check=True)
+subprocess.run([sys.executable, str(R/"scripts/apply-shared-shell.py")], check=True)
+

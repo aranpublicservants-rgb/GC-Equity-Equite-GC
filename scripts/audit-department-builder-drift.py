@@ -18,7 +18,7 @@ def main():
         try:
             registry = json.loads((work/'assets/department-pages.json').read_text())
             before = {o['path']+'index.html': o for o in registry['organizations']}
-            result = subprocess.run([sys.executable, str(work/'scripts/build-department-pages.py')], cwd=work, text=True, capture_output=True)
+            result = subprocess.run([sys.executable, str(work/'scripts/build-department-pages.py'), '--allow-profile-rewrite'], cwd=work, text=True, capture_output=True)
             changed = git('diff', '--name-only', 'HEAD', cwd=work).splitlines()
             untracked = git('ls-files', '--others', '--exclude-standard', cwd=work).splitlines()
             report = {'base':git('rev-parse','HEAD',cwd=work).strip(),
