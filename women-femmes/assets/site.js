@@ -18,7 +18,8 @@
     var p = null;
     try { p = new URLSearchParams(location.search).get('lang'); } catch (e) { p = null; }
     if (p === 'fr' || p === 'en') return p;
-    var s = getPref('lang');
+    var s; try { s = localStorage.getItem('gcEquityLang'); } catch(e) { s = null; }
+    if (s !== 'fr' && s !== 'en') s = getPref('lang');
     if (s === 'fr' || s === 'en') return s;
     var n = (navigator.language || 'en').toLowerCase();
     return n.indexOf('fr') === 0 ? 'fr' : 'en';
@@ -36,9 +37,10 @@
     document.querySelectorAll('option[data-en]').forEach(function (o) { o.textContent = lang === 'fr' ? o.getAttribute('data-fr') : o.getAttribute('data-en'); });
     document.querySelectorAll('[data-aria-en]').forEach(function (el) { el.setAttribute('aria-label', lang === 'fr' ? el.getAttribute('data-aria-fr') : el.getAttribute('data-aria-en')); });
     setPref('lang', lang);
+    try { localStorage.setItem('gcEquityLang',lang); } catch(e) { /* storage unavailable */ }
     try {
       var u = new URL(location.href);
-      if (lang === 'fr') u.searchParams.set('lang', 'fr'); else u.searchParams.delete('lang');
+      u.searchParams.set('lang', lang);
       history.replaceState(null, '', u.pathname + u.search + u.hash);
     } catch (e) { /* ignore */ }
     if (announce) say(lang === 'fr' ? 'Page affichée en français.' : 'Page shown in English.');
