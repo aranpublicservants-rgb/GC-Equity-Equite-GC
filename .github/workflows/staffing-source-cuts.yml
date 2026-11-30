@@ -4,6 +4,7 @@ on:
     paths:
       - 'gc-staffing-explorer.js'
       - 'tests/staffing-source-cuts.cjs'
+      - 'tests/staffing-source-cuts-browser.cjs'
       - '.github/workflows/staffing-source-cuts.yml'
   workflow_dispatch:
 permissions:
@@ -17,3 +18,6 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/staffing-source-cuts.cjs
+      - run: npm install --no-save --no-package-lock playwright@1.55.0
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/staffing-source-cuts-browser.cjs
