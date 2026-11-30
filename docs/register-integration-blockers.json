@@ -3,7 +3,7 @@
   "asOf": "2026-11-29",
   "eligible": 383,
   "notSearchable": 177,
-  "notAnalysis": 266,
+  "notAnalysis": 298,
   "notSearchableByBestHostedCopy": {
    "page-snapshot": 19,
    "csv": 55,
@@ -19,9 +19,9 @@
    "PSES": 2
   },
   "notAnalysisByTriageClass": {
-   "substantive": 256,
-   "documentation": 7,
-   "language-twin": 2,
+   "substantive": 283,
+   "documentation": 8,
+   "language-twin": 6,
    "interactive": 1
   },
   "withoutFullVerification": [
@@ -1212,10 +1212,11 @@
    "period": "March 2010 to March 2026",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "language-twin",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
   },
   {
    "id": "GC-0275",
@@ -1224,10 +1225,11 @@
    "period": "March 2010 to March 2026",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0276",
@@ -1236,10 +1238,11 @@
    "period": "March 2010 to March 2026",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "language-twin",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
   },
   {
    "id": "GC-0280",
@@ -1248,10 +1251,11 @@
    "period": "March 2010 to March 2026",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "language-twin",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
   },
   {
    "id": "GC-0282",
@@ -1260,10 +1264,11 @@
    "period": "March 2010 to March 2026",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "language-twin",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
   },
   {
    "id": "GC-0295",
@@ -2156,10 +2161,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0149",
@@ -2168,10 +2174,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0150",
@@ -2180,10 +2187,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "branch-partitions",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "branch-partitions",
-   "searchableAction": "Large file stored as partitions on the pses-data branch; the catalogue builder reads files in the main tree only. Needs a decision on how a partitioned source should be searchable."
+   "searchableAction": "Large file stored as partitions on the pses-data branch; the catalogue builder reads files in the main tree only. Needs a decision on how a partitioned source should be searchable.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0151",
@@ -2203,10 +2211,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0153",
@@ -2215,10 +2224,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0154",
@@ -2227,10 +2237,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "branch-partitions",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "branch-partitions",
-   "searchableAction": "Large file stored as partitions on the pses-data branch; the catalogue builder reads files in the main tree only. Needs a decision on how a partitioned source should be searchable."
+   "searchableAction": "Large file stored as partitions on the pses-data branch; the catalogue builder reads files in the main tree only. Needs a decision on how a partitioned source should be searchable.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0155",
@@ -2239,10 +2250,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "branch-partitions",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "branch-partitions",
-   "searchableAction": "Large file stored as partitions on the pses-data branch; the catalogue builder reads files in the main tree only. Needs a decision on how a partitioned source should be searchable."
+   "searchableAction": "Large file stored as partitions on the pses-data branch; the catalogue builder reads files in the main tree only. Needs a decision on how a partitioned source should be searchable.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0156",
@@ -2251,10 +2263,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0157",
@@ -2263,10 +2276,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "documentation",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Documentation (dictionary, questions, methodology): usually needs no analysis; confirm and mark it as supporting material."
   },
   {
    "id": "GC-0158",
@@ -2275,10 +2289,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0159",
@@ -2287,10 +2302,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0160",
@@ -2299,10 +2315,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0161",
@@ -2311,10 +2328,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0162",
@@ -2323,10 +2341,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0163",
@@ -2335,10 +2354,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0164",
@@ -2347,10 +2367,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0165",
@@ -2371,10 +2392,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0167",
@@ -2383,10 +2405,11 @@
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0173",
@@ -2875,10 +2898,11 @@
    "period": "2020",
    "bestHostedCopy": "branch-partitions",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "branch-partitions",
-   "searchableAction": "Large file stored as partitions on the pses-data branch; the catalogue builder reads files in the main tree only. Needs a decision on how a partitioned source should be searchable."
+   "searchableAction": "Large file stored as partitions on the pses-data branch; the catalogue builder reads files in the main tree only. Needs a decision on how a partitioned source should be searchable.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0043",
@@ -2899,10 +2923,11 @@
    "period": "2020",
    "bestHostedCopy": "branch-partitions",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "branch-partitions",
-   "searchableAction": "Large file stored as partitions on the pses-data branch; the catalogue builder reads files in the main tree only. Needs a decision on how a partitioned source should be searchable."
+   "searchableAction": "Large file stored as partitions on the pses-data branch; the catalogue builder reads files in the main tree only. Needs a decision on how a partitioned source should be searchable.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0045",
@@ -2911,10 +2936,11 @@
    "period": "2020",
    "bestHostedCopy": "branch-partitions",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "branch-partitions",
-   "searchableAction": "Large file stored as partitions on the pses-data branch; the catalogue builder reads files in the main tree only. Needs a decision on how a partitioned source should be searchable."
+   "searchableAction": "Large file stored as partitions on the pses-data branch; the catalogue builder reads files in the main tree only. Needs a decision on how a partitioned source should be searchable.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0046",
@@ -2923,10 +2949,11 @@
    "period": "2020",
    "bestHostedCopy": "branch-partitions",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "branch-partitions",
-   "searchableAction": "Large file stored as partitions on the pses-data branch; the catalogue builder reads files in the main tree only. Needs a decision on how a partitioned source should be searchable."
+   "searchableAction": "Large file stored as partitions on the pses-data branch; the catalogue builder reads files in the main tree only. Needs a decision on how a partitioned source should be searchable.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0047",
@@ -3466,16 +3493,61 @@
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
+   "id": "GC-0347",
+   "family": "TBS-EE-reports",
+   "name": "TBS executive and non-executive statistics, by region of work (EN+FR)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0348",
+   "family": "TBS-EE-reports",
+   "name": "TBS executive and non-executive statistics, by province or territory of work (EN+FR)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
    "id": "GC-0350",
    "family": "TBS-EE-reports",
    "name": "TBS executive and non-executive statistics, by sex (EN+FR)",
    "period": "March 2010 to March 2026",
    "bestHostedCopy": "document",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "document",
-   "searchableAction": "Only a PDF or Word file is hosted: tables must be extracted and checked before cataloguing."
+   "searchableAction": "Only a PDF or Word file is hosted: tables must be extracted and checked before cataloguing.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0351",
+   "family": "TBS-EE-reports",
+   "name": "TBS executive and non-executive statistics, by first official language (EN+FR)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0354",
+   "family": "TBS-EE-reports",
+   "name": "TBS diversity and inclusion statistics page",
+   "period": "to March 31, 2025",
+   "bestHostedCopy": "page-snapshot",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0355",

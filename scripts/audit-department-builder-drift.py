@@ -48,12 +48,28 @@ def difference(a,b):
 def compare(path,before,after):
     a,b=Profile(before),Profile(after); x,y=a.fingerprints(),b.fingerprints()
     da,db=a.data,b.data
+    keys=sorted(k for k in (set(da or {})|set(db or {})) if (da or {}).get(k)!=(db or {}).get(k))
+    sections=sorted(k for k in x.keys()&y.keys() if x[k]!=y[k])
+    # The separately maintained ARAN recourse page is an exact redirect to GC
+    # Equity, preserving the query and fragment. Keep raw losses too; a lower
+    # link count can still indicate removed context, not only a renamed URL.
+    def canonical_links(links):
+        result=collections.Counter()
+        for url,count in links.items():
+            prefix='https://aranpublicservants-rgb.github.io/aran-raar/recourse/'
+            if url==prefix or url.startswith(prefix+'?') or url.startswith(prefix+'#'):
+                url='https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/recourse/'+url[len(prefix):]
+            result[url]+=count
+        return result
     return {'path':path,'before_sha256':digest(before),'after_sha256':digest(after),
             'removed_sections':sorted(set(x)-set(y)),'added_sections':sorted(set(y)-set(x)),
-            'changed_sections':sorted(k for k in x.keys()&y.keys() if x[k]!=y[k]),
+            'changed_sections':sections,
+            'section_text_differences':{k:{'before':clean(' '.join(a.sections[k])),'after':clean(' '.join(b.sections[k]))} for k in sections},
             'lost_ids':difference(a.ids,b.ids),'lost_links':difference(a.links,b.links),
+            'lost_links_after_reviewed_redirects':difference(canonical_links(a.links),canonical_links(b.links)),
             'lost_scripts':difference(a.scripts,b.scripts),'lost_controls':difference(a.controls,b.controls),
-            'changed_embedded_keys':sorted(k for k in (set(da or {})|set(db or {})) if (da or {}).get(k)!=(db or {}).get(k)),
+            'changed_embedded_keys':keys,
+            'embedded_value_differences':{k:{'before_present':k in (da or {}),'after_present':k in (db or {}),'before':(da or {}).get(k),'after':(db or {}).get(k)} for k in keys},
             'embedded_data_equal':da==db}
 def check(work,script,*args):
     p=subprocess.run([sys.executable,str(work/script),*args],cwd=work,text=True,capture_output=True)
@@ -96,13 +112,17 @@ def main():
                 'profiles_with_lost_links':sum(bool(p['lost_links']) for p in profiles),
                 'profiles_with_lost_scripts':sum(bool(p['lost_scripts']) for p in profiles),
                 'profiles_with_lost_controls':sum(bool(p['lost_controls']) for p in profiles),
-                'profiles_with_changed_sections':sum(bool(p['changed_sections']) for p in profiles)}
+                'profiles_with_changed_sections':sum(bool(p['changed_sections']) for p in profiles),
+                'profiles_with_lost_links_after_reviewed_redirects':sum(bool(p['lost_links_after_reviewed_redirects']) for p in profiles),
+                'overlap_data_and_sections':sum(not p['embedded_data_equal'] and bool(p['changed_sections']) for p in profiles),
+                'overlap_links_and_sections':sum(bool(p['lost_links']) and bool(p['changed_sections']) for p in profiles),
+                'overlap_data_and_links':sum(not p['embedded_data_equal'] and bool(p['lost_links']) for p in profiles)}
             # Count affected profiles per feature, not occurrences of repeated links.
             def affected(key):
                 counts=collections.Counter()
                 for profile in profiles:counts.update(set(profile[key]))
                 return dict(counts.most_common())
-            priorities={key:affected(key) for key in ('removed_sections','added_sections','changed_sections','changed_embedded_keys','lost_ids','lost_links','lost_scripts','lost_controls')}
+            priorities={key:affected(key) for key in ('removed_sections','added_sections','changed_sections','changed_embedded_keys','lost_ids','lost_links','lost_links_after_reviewed_redirects','lost_scripts','lost_controls')}
             report={'baseline':baseline,'normal_invocation_refused':True,'flagged_normal_invocation_refused':True,
                 'summary':summary,'reconciliation_priorities':priorities,'builder':run,'shared_shell':shell,'evidence_gap_patch':gaps,'candidate_checks':tests,'profiles':profiles,
                 'safe_to_publish':False,'reason':'Legacy generator output is a review candidate only. A passing check does not establish preservation of reviewed wording or controls.'}

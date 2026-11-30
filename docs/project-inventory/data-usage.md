@@ -8,21 +8,22 @@ or it is only held for fetching and checks. Static evidence only: no browser run
 ## Totals
 
 - Pages: 341 (233 department profile, 83 page, 25 tool).
-- Data files: 5166 (2785 feeds a build script, 2096 used by the site, 259 offered for download only, 23 held for fetching or checks, 3 unclear: a build script names a file of the same name).
+- Data files: 5167 (2785 feeds a build script, 2097 used by the site, 259 offered for download only, 23 held for fetching or checks, 3 unclear: a build script names a file of the same name).
 - GitHub Actions workflows: 37.
-- Source register (2026-11-29): 383 eligible entries; 382 hosted, 206 searchable, 117 used in analysis, 380 fully verified. "Searchable" and "used in analysis" are narrow technical flags (in the assistant catalogue; named by a build script); the per-file table below is the better guide to what the site actually uses.
+- Source register (2026-11-29): 383 eligible entries; 382 hosted, 206 searchable, 85 used in analysis, 380 fully verified. "Searchable" and "used in analysis" are narrow technical flags (in the assistant catalogue; named by a build script); the per-file table below is the better guide to what the site actually uses.
 
 ## Source register vs what the site does 
 
-- The register says **not used in analysis**, but the site uses or builds from the files: 142 entries.
-- The register says **used in analysis**, but no page or build script reads the entry's own hosted copies: 50 entries: GC-0027, GC-0034, GC-0042, GC-0043, GC-0044, GC-0045, GC-0046, GC-0055, GC-0067, GC-0068, GC-0069, GC-0071, GC-0072, GC-0073, GC-0076, GC-0077, GC-0079, GC-0084, GC-0148, GC-0149, GC-0150, GC-0152, GC-0153, GC-0154, GC-0155, GC-0156, GC-0157, GC-0158, GC-0159, GC-0160, GC-0161, GC-0162, GC-0163, GC-0164, GC-0165, GC-0166, GC-0167, GC-0267, GC-0268, GC-0275, GC-0276, GC-0280, GC-0282, GC-0346, GC-0347, GC-0348, GC-0350, GC-0351, GC-0354, GC-0355. This is a lead, not a defect: the code the register names (`registerAnalysisBy` in the JSON) may read another copy of the same data. Check that code before treating any of these as unused.
+- The register says **not used in analysis**, but the site uses or builds from the files: 143 entries.
+- The register says **used in analysis**, but no page or build script reads the entry's own hosted copies: 0 entries. This is a lead, not a defect: the code the register names (`registerAnalysisBy` in the JSON) may read another copy of the same data. Check that code before treating any of these as unused.
+- Reviewed by reading the code (`data/register-analysis-review-*.json`, applied by the register): 50 entries, 18 used and 32 not used. These are not listed as leads.
 
 | What the site does with the entry's files | Entries |
 |---|---|
 | used by the site | 158 |
 | offered for download only | 111 |
-| large file on the pses-data branch | 60 |
-| feeds a build script | 51 |
+| feeds a build script | 64 |
+| large file on the pses-data branch | 47 |
 | unclear: a build script names a file of the same name | 2 |
 | no hosted copy | 1 |
 
@@ -152,7 +153,7 @@ Department profiles: 233 pages built by `scripts/build-department-pages.py`; lis
 | `assets/department-group-trends` | 70 | 70 | 0 | 0 | 0 | 0 | 0 |
 | `assets/department-key-findings` | 10 | 0 | 10 | 0 | 0 | 0 | 0 |
 | `assets/department-survey-trends` | 70 | 70 | 0 | 0 | 0 | 0 | 0 |
-| `data` | 29 | 29 | 0 | 0 | 0 | 0 | 0 |
+| `data` | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
 | `data/department-profiles` | 92 | 89 | 3 | 0 | 0 | 0 | 0 |
 | `data/ee-reports` | 12 | 10 | 2 | 0 | 0 | 0 | 0 |
 | `data/employer-equity-sources-2026-11` | 44 | 44 | 0 | 0 | 0 | 0 | 0 |

@@ -66,7 +66,7 @@ function nameTrackerSources(){
   const context=tidy(header?.innerText||section?.querySelector('h2,h3,h4')?.innerText||table?.caption?.innerText||'');
   const detail=period&&period!==header?tidy(period.innerText).slice(0,180):'';
   const dest=new URL(a.href);const documentId=dest.hostname+dest.pathname;
-  const label=['Source',context,detail,documentId].filter(Boolean).join(': ');
+  const label=[tidy(a.textContent),context,detail,documentId].filter(Boolean).join(': ');
   const ordinal=(used.get(label)||0)+1;used.set(label,ordinal);
   a.setAttribute('aria-label',label+(ordinal>1?' ('+ordinal+')':''));
  }

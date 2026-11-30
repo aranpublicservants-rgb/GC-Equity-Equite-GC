@@ -7,7 +7,7 @@
    "tool": 25
   },
   "dataFiles": {
-   "used by the site": 2096,
+   "used by the site": 2097,
    "feeds a build script": 2785,
    "held for fetching or checks": 23,
    "offered for download only": 259,
@@ -19,7 +19,7 @@
    "eligible": 383,
    "hosted": 382,
    "searchable": 206,
-   "analysis": 117,
+   "analysis": 85,
    "verified": 380
   }
  },
@@ -40,6 +40,7 @@
    "GC-0064",
    "GC-0074",
    "GC-0075",
+   "GC-0078",
    "GC-0080",
    "GC-0089",
    "GC-0090",
@@ -168,58 +169,7 @@
    "GC-0515",
    "GC-0516"
   ],
-  "registerSaysUsedButSiteDoesNot": [
-   "GC-0027",
-   "GC-0034",
-   "GC-0042",
-   "GC-0043",
-   "GC-0044",
-   "GC-0045",
-   "GC-0046",
-   "GC-0055",
-   "GC-0067",
-   "GC-0068",
-   "GC-0069",
-   "GC-0071",
-   "GC-0072",
-   "GC-0073",
-   "GC-0076",
-   "GC-0077",
-   "GC-0079",
-   "GC-0084",
-   "GC-0148",
-   "GC-0149",
-   "GC-0150",
-   "GC-0152",
-   "GC-0153",
-   "GC-0154",
-   "GC-0155",
-   "GC-0156",
-   "GC-0157",
-   "GC-0158",
-   "GC-0159",
-   "GC-0160",
-   "GC-0161",
-   "GC-0162",
-   "GC-0163",
-   "GC-0164",
-   "GC-0165",
-   "GC-0166",
-   "GC-0167",
-   "GC-0267",
-   "GC-0268",
-   "GC-0275",
-   "GC-0276",
-   "GC-0280",
-   "GC-0282",
-   "GC-0346",
-   "GC-0347",
-   "GC-0348",
-   "GC-0350",
-   "GC-0351",
-   "GC-0354",
-   "GC-0355"
-  ],
+  "registerSaysUsedButSiteDoesNot": [],
   "entries": [
    {
     "id": "GC-0001",
@@ -369,10 +319,11 @@
     "name": "PSES 2018",
     "registerAnalysis": true,
     "registerSearchable": false,
-    "site": "large file on the pses-data branch",
+    "site": "feeds a build script",
     "registerAnalysisBy": [
      "scripts/build-department-group-trends.py"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0028",
@@ -424,10 +375,11 @@
     "name": "PSES 2019",
     "registerAnalysis": true,
     "registerSearchable": false,
-    "site": "large file on the pses-data branch",
+    "site": "feeds a build script",
     "registerAnalysisBy": [
      "scripts/build-department-group-trends.py"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0035",
@@ -488,53 +440,45 @@
    {
     "id": "GC-0042",
     "name": "PSES 2020",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "large file on the pses-data branch",
-    "registerAnalysisBy": [
-     "systemic-change/department-evidence.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0043",
     "name": "PSES 2020",
     "registerAnalysis": true,
     "registerSearchable": false,
-    "site": "large file on the pses-data branch",
+    "site": "feeds a build script",
     "registerAnalysisBy": [
-     "scripts/build-department-group-trends.py",
-     "systemic-change/department-evidence.js"
-    ]
+     "scripts/build-department-group-trends.py"
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0044",
     "name": "PSES 2020",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "large file on the pses-data branch",
-    "registerAnalysisBy": [
-     "systemic-change/department-evidence.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0045",
     "name": "PSES 2020",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "large file on the pses-data branch",
-    "registerAnalysisBy": [
-     "systemic-change/department-evidence.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0046",
     "name": "PSES 2020",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "large file on the pses-data branch",
-    "registerAnalysisBy": [
-     "systemic-change/department-evidence.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0047",
@@ -600,10 +544,11 @@
     "name": "PSES 2022-23",
     "registerAnalysis": true,
     "registerSearchable": false,
-    "site": "large file on the pses-data branch",
+    "site": "feeds a build script",
     "registerAnalysisBy": [
      "scripts/build-department-group-trends.py"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0056",
@@ -687,31 +632,33 @@
     "name": "PSES 2024",
     "registerAnalysis": true,
     "registerSearchable": false,
-    "site": "large file on the pses-data branch",
+    "site": "feeds a build script",
     "registerAnalysisBy": [
      "systemic-change/department-evidence.js"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0068",
     "name": "PSES 2024",
     "registerAnalysis": true,
     "registerSearchable": false,
-    "site": "large file on the pses-data branch",
+    "site": "feeds a build script",
     "registerAnalysisBy": [
-     "scripts/build-department-group-trends.py",
      "systemic-change/department-evidence.js"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0069",
     "name": "PSES 2024",
     "registerAnalysis": true,
     "registerSearchable": false,
-    "site": "large file on the pses-data branch",
+    "site": "feeds a build script",
     "registerAnalysisBy": [
      "systemic-change/department-evidence.js"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0070",
@@ -725,30 +672,33 @@
     "name": "PSES 2024",
     "registerAnalysis": true,
     "registerSearchable": false,
-    "site": "large file on the pses-data branch",
+    "site": "feeds a build script",
     "registerAnalysisBy": [
      "systemic-change/department-evidence.js"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0072",
     "name": "PSES 2024",
     "registerAnalysis": true,
     "registerSearchable": false,
-    "site": "large file on the pses-data branch",
+    "site": "feeds a build script",
     "registerAnalysisBy": [
      "systemic-change/department-evidence.js"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0073",
     "name": "PSES 2024",
     "registerAnalysis": true,
     "registerSearchable": false,
-    "site": "large file on the pses-data branch",
+    "site": "feeds a build script",
     "registerAnalysisBy": [
      "systemic-change/department-evidence.js"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0074",
@@ -769,28 +719,30 @@
     "name": "PSES 2024",
     "registerAnalysis": true,
     "registerSearchable": false,
-    "site": "large file on the pses-data branch",
+    "site": "feeds a build script",
     "registerAnalysisBy": [
      "scripts/build-where-data-agree.py"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0077",
     "name": "PSES 2024",
     "registerAnalysis": true,
     "registerSearchable": true,
-    "site": "large file on the pses-data branch",
+    "site": "feeds a build script",
     "registerAnalysisBy": [
      "scripts/build-department-group-trends.py",
-     "scripts/build-department-profiles.py"
-    ]
+     "systemic-change/department-evidence.js"
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0078",
     "name": "PSES 2024",
     "registerAnalysis": false,
     "registerSearchable": true,
-    "site": "large file on the pses-data branch"
+    "site": "feeds a build script"
    },
    {
     "id": "GC-0079",
@@ -800,10 +752,10 @@
     "site": "offered for download only",
     "registerAnalysisBy": [
      "scripts/build-department-profiles.py",
-     "scripts/build-department-survey-trends.py",
      "scripts/build-pses-level1-map.py",
      "scripts/build-pses-trend.py"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0080",
@@ -827,7 +779,8 @@
     "site": "offered for download only",
     "registerAnalysisBy": [
      "scripts/build-where-data-agree.py"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0085",
@@ -1362,38 +1315,26 @@
    {
     "id": "GC-0148",
     "name": "SNPS 2025 - By department and by First Official Language",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0149",
     "name": "SNPS 2025 - By department and by Region",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0150",
     "name": "SNPS 2025 - By department and by Occupational group",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "large file on the pses-data branch",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0151",
@@ -1405,158 +1346,106 @@
    {
     "id": "GC-0152",
     "name": "SNPS 2025 - By department and by Years of Service",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0153",
     "name": "SNPS 2025 - By department and by Tenure",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0154",
     "name": "SNPS 2025 - Data Visualization Dataset (Dataset A)",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "large file on the pses-data branch",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0155",
     "name": "SNPS 2025 - Data Visualization Dataset (Dataset B)",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "large file on the pses-data branch",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0156",
     "name": "SNPS 2025 - Response profile data",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0157",
     "name": "SNPS 2025 - List of questions",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0158",
     "name": "SNPS 2025 - List of departments",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0159",
     "name": "SNPS 2025 - By department and by diploma",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0160",
     "name": "SNPS 2025 - By department and by marital status",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0161",
     "name": "SNPS 2025 - By department and by sexual orientation",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0162",
     "name": "SNPS 2025 - By department and by identity",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0163",
     "name": "SNPS 2025 - By department and by family status",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0164",
     "name": "SNPS 2025 - By department and by religion",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0165",
@@ -1565,34 +1454,25 @@
     "registerSearchable": false,
     "site": "unclear: a build script names a file of the same name",
     "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+     "scripts/build-call-to-action-data.py"
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0166",
     "name": "SNPS 2025 - By department and by Indigenous subgroup",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0167",
     "name": "SNPS 2025 - By department and by type of disability",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-call-to-action-data.py",
-     "scripts/build-isc-page.py",
-     "where-data-agree.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0172",
@@ -2235,17 +2115,16 @@
     "site": "offered for download only",
     "registerAnalysisBy": [
      "systemic-change/department-evidence.js"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0268",
     "name": "Federal public service statistics - Population of the federal public service (FR)",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "systemic-change/department-evidence.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0269",
@@ -2312,22 +2191,18 @@
    {
     "id": "GC-0275",
     "name": "Federal public service statistics - Population by department and age band (EN)",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "systemic-change/department-evidence.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0276",
     "name": "Federal public service statistics - Population by department and age band (FR)",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "systemic-change/department-evidence.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0277",
@@ -2362,12 +2237,10 @@
    {
     "id": "GC-0280",
     "name": "Federal public service statistics - Population by department and first official language (FR)",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "systemic-change/department-evidence.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0281",
@@ -2382,12 +2255,10 @@
    {
     "id": "GC-0282",
     "name": "Federal public service statistics - Population by department and sex (FR)",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "systemic-change/department-evidence.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0283",
@@ -2843,31 +2714,25 @@
     "registerSearchable": true,
     "site": "offered for download only",
     "registerAnalysisBy": [
-     "scripts/build-youth-age-profile.py",
      "systemic-change/department-evidence.js"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0347",
     "name": "TBS executive and non-executive statistics, by region of work (EN+FR)",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": true,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-youth-age-profile.py",
-     "systemic-change/department-evidence.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0348",
     "name": "TBS executive and non-executive statistics, by province or territory of work (EN+FR)",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": true,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-youth-age-profile.py",
-     "systemic-change/department-evidence.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0349",
@@ -2883,34 +2748,26 @@
    {
     "id": "GC-0350",
     "name": "TBS executive and non-executive statistics, by sex (EN+FR)",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-youth-age-profile.py",
-     "systemic-change/department-evidence.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0351",
     "name": "TBS executive and non-executive statistics, by first official language (EN+FR)",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": true,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-youth-age-profile.py",
-     "systemic-change/department-evidence.js"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0354",
     "name": "TBS diversity and inclusion statistics page",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": true,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-department-pages.py"
-    ]
+    "reviewed": "not used"
    },
    {
     "id": "GC-0355",
@@ -2919,10 +2776,9 @@
     "registerSearchable": false,
     "site": "offered for download only",
     "registerAnalysisBy": [
-     "scripts/build-workspace.mjs",
-     "systemic-change/department-evidence.js",
-     "systemic-change/tools-content.js"
-    ]
+     "explorer.html"
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0356",
@@ -4940,7 +4796,7 @@
    "title": "Indigenous Federal Public Servants: Representation and Workplace Experience",
    "scripts": [],
    "data": [],
-   "bytes": 114032
+   "bytes": 114134
   },
   {
    "path": "companion-sites/index.html",
@@ -5223,7 +5079,7 @@
     "data/public-source-register-2026-11-24.json",
     "data/source-register-status.json"
    ],
-   "bytes": 282212
+   "bytes": 282208
   },
   {
    "path": "defence-construction-canada/index.html",
@@ -21972,6 +21828,14 @@
     "isc/index.html"
    ],
    "pageCount": 3,
+   "buildScripts": [],
+   "otherScripts": []
+  },
+  {
+   "path": "data/register-analysis-review-2026-11-30.json",
+   "state": "used by the site",
+   "pages": [],
+   "pageCount": 0,
    "buildScripts": [],
    "otherScripts": []
   },

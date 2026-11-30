@@ -1,0 +1,1674 @@
+{
+ "index.html en": {
+  "keyboard": {
+   "tabbable": 421,
+   "reached": 421,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 6,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 20,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "explorer.html en": {
+  "keyboard": {
+   "tabbable": 421,
+   "reached": 421,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 9,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 20,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "staffing.html en": {
+  "keyboard": {
+   "tabbable": 344,
+   "reached": 344,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 56,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "organizations.html en": {
+  "keyboard": {
+   "tabbable": 324,
+   "reached": 324,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 18,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "veterans-affairs-canada/index.html en": {
+  "keyboard": {
+   "tabbable": 347,
+   "reached": 347,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 30,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 31,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "women-femmes/index.html en": {
+  "keyboard": {
+   "tabbable": 364,
+   "reached": 364,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 1,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en-CA",
+   "charts": 1,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 59,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "communities/indigenous/index.html en": {
+  "keyboard": {
+   "tabbable": 37,
+   "reached": 37,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 16,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "communities/black/index.html en": {
+  "keyboard": {
+   "tabbable": 56,
+   "reached": 56,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 2,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 4,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 8,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "youth-and-students/index.html en": {
+  "keyboard": {
+   "tabbable": 18,
+   "reached": 18,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 1,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 4,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "accessibility-inclusion/index.html en": {
+  "keyboard": {
+   "tabbable": 152,
+   "reached": 152,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 87,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "accessibility-inclusion/disability-data.html en": {
+  "keyboard": {
+   "tabbable": 301,
+   "reached": 301,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 9,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en-CA",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 95,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "duty-to-accommodate/index.html en": {
+  "keyboard": {
+   "tabbable": 131,
+   "reached": 131,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 4,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "recourse/index.html en": {
+  "keyboard": {
+   "tabbable": 125,
+   "reached": 125,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 2,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 29,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "where-data-agree.html en": {
+  "keyboard": {
+   "tabbable": 226,
+   "reached": 226,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 1,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 60,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "call-to-action.html en": {
+  "keyboard": {
+   "tabbable": 302,
+   "reached": 302,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 36,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "systemic-change/index.html en": {
+  "keyboard": {
+   "tabbable": 24,
+   "reached": 24,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 7,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "systemic-change/commitments-tracker/index.html en": {
+  "keyboard": {
+   "tabbable": 82,
+   "reached": 82,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 16,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "systemic-change/department-evidence-explorer/index.html en": {
+  "keyboard": {
+   "tabbable": 33,
+   "reached": 33,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 1,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "branch-equity.html en": {
+  "keyboard": {
+   "tabbable": 89,
+   "reached": 89,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 3,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "racism-hazard-prevention/index.html en": {
+  "keyboard": {
+   "tabbable": 380,
+   "reached": 380,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 43,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "career-development/index.html en": {
+  "keyboard": {
+   "tabbable": 132,
+   "reached": 132,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 37,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "equity-history/index.html en": {
+  "keyboard": {
+   "tabbable": 176,
+   "reached": 176,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 1,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": [
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "targets": {
+   "undersized": 20,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "data-catalogue.html en": {
+  "keyboard": {
+   "tabbable": 108,
+   "reached": 108,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 0,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "data-coverage.html en": {
+  "keyboard": {
+   "tabbable": 20,
+   "reached": 20,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 1,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "reports.html en": {
+  "keyboard": {
+   "tabbable": 237,
+   "reached": 237,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 111,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "website-directory/index.html en": {
+  "keyboard": {
+   "tabbable": 66,
+   "reached": 66,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 28,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "index.html fr": {
+  "keyboard": {
+   "tabbable": 425,
+   "reached": 425,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 5,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 24,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "explorer.html fr": {
+  "keyboard": {
+   "tabbable": 425,
+   "reached": 425,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 6,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 24,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "staffing.html fr": {
+  "keyboard": {
+   "tabbable": 342,
+   "reached": 342,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 2,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 55,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "organizations.html fr": {
+  "keyboard": {
+   "tabbable": 323,
+   "reached": 323,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 18,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "veterans-affairs-canada/index.html fr": {
+  "keyboard": {
+   "tabbable": 342,
+   "reached": 342,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 29,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 26,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "women-femmes/index.html fr": {
+  "keyboard": {
+   "tabbable": 363,
+   "reached": 363,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 1,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr-CA",
+   "charts": 1,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 57,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "communities/indigenous/index.html fr": {
+  "keyboard": {
+   "tabbable": 77,
+   "reached": 77,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 1,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 0,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "communities/black/index.html fr": {
+  "keyboard": {
+   "tabbable": 56,
+   "reached": 56,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 3,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 4,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 8,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "youth-and-students/index.html fr": {
+  "keyboard": {
+   "tabbable": 18,
+   "reached": 18,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 1,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 0,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "accessibility-inclusion/index.html fr": {
+  "keyboard": {
+   "tabbable": 151,
+   "reached": 151,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 64,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "accessibility-inclusion/disability-data.html fr": {
+  "keyboard": {
+   "tabbable": 306,
+   "reached": 306,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 7,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr-CA",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 101,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "duty-to-accommodate/index.html fr": {
+  "keyboard": {
+   "tabbable": 130,
+   "reached": 130,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 4,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "recourse/index.html fr": {
+  "keyboard": {
+   "tabbable": 124,
+   "reached": 124,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 2,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 27,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "where-data-agree.html fr": {
+  "keyboard": {
+   "tabbable": 225,
+   "reached": 225,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 48,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "call-to-action.html fr": {
+  "keyboard": {
+   "tabbable": 301,
+   "reached": 301,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 27,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "systemic-change/index.html fr": {
+  "keyboard": {
+   "tabbable": 23,
+   "reached": 23,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 4,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "systemic-change/commitments-tracker/index.html fr": {
+  "keyboard": {
+   "tabbable": 82,
+   "reached": 82,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 14,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "systemic-change/department-evidence-explorer/index.html fr": {
+  "keyboard": {
+   "tabbable": 33,
+   "reached": 33,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 1,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "branch-equity.html fr": {
+  "keyboard": {
+   "tabbable": 25,
+   "reached": 25,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 2,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "racism-hazard-prevention/index.html fr": {
+  "keyboard": {
+   "tabbable": 380,
+   "reached": 380,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 43,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "career-development/index.html fr": {
+  "keyboard": {
+   "tabbable": 131,
+   "reached": 131,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 34,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "equity-history/index.html fr": {
+  "keyboard": {
+   "tabbable": 176,
+   "reached": 176,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 1,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "en",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": [
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "targets": {
+   "undersized": 20,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "data-catalogue.html fr": {
+  "keyboard": {
+   "tabbable": 107,
+   "reached": 107,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 0,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "data-coverage.html fr": {
+  "keyboard": {
+   "tabbable": 20,
+   "reached": 20,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 1,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "reports.html fr": {
+  "keyboard": {
+   "tabbable": 236,
+   "reached": 236,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 111,
+   "failing": 0,
+   "examples": []
+  }
+ },
+ "website-directory/index.html fr": {
+  "keyboard": {
+   "tabbable": 65,
+   "reached": 65,
+   "unreached": 0,
+   "unreachedExamples": [],
+   "addedAfterTabbingStarted": 0,
+   "trap": false,
+   "skipLinkInFirstFiveStops": true,
+   "noFocusIndicator": 0,
+   "noFocusIndicatorExamples": [],
+   "focusOnInvisible": 0,
+   "focusOnInvisibleExamples": []
+  },
+  "structure": {
+   "h1": 1,
+   "headingSkips": [],
+   "main": true,
+   "lang": "fr",
+   "charts": 0,
+   "chartsWithoutTextAlternative": 0
+  },
+  "reflow320": {
+   "sidewaysScroll": false,
+   "widest": []
+  },
+  "targets": {
+   "undersized": 23,
+   "failing": 0,
+   "examples": []
+  }
+ }
+}
