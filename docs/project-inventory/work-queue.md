@@ -98,6 +98,7 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Evidence:** `PR #38`, `https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46391047148`, `https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46391047289`
 - **Acceptance:** Check current merge base, CI, merge verified scope, confirm live deployment; exclude experimental rankings.
 - **Avoid duplication:** Do not redo these patches.
+- **Update 2026-11-30 (W-006):** isolated six previously tested production/test files from PR #38 head `c4a3230467f68bead7ed644961fa10924c9041b1` onto latest main `fb6389d42f60467e297f75e0ee659134a576de2d`. All six original file blob IDs were unchanged from the reviewed base. No experimental ranking, generator or source register changes included. Prior verification: six PR #38 checks passed; fresh CI on scoped branch required before merging. Branch: `fix/w006-verified-directory-and-source-rows`.
 
 ### W-007 — CAP-033
 

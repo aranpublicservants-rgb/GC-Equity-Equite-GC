@@ -35,7 +35,7 @@ test('Briefing prompts preserve exact numbers and official sources in both langu
 });
 test('Department browser loader reads current manifest and a missing-profile boundary',async()=>{
  const a=api();
- for(const id of ['isc','cra','communications-security-establishment']){const m=manifest.organizations[id];assert.ok(m);const x=await a.keyFindingData(id);assert.deepEqual(x.org,shard(m.shard).organizations[id]);}
+ for(const id of ['isc','cra','communications-security-establishment']){const m=manifest.organizations[id];assert.ok(m);const x=await a.keyFindingData(id);assert.deepEqual(x.org,shard(m.shard).organizations[id]);assert.equal(x.sourceName,m.sourceName);}
  const missing=registry.organizations.find(o=>!manifest.organizations[o.id]);const y=await a.keyFindingData(missing.id);assert.equal(y.org.status,'not-indexed');assert.deepEqual(y.org.groups,{});
 });
 test('Published page index contains unique IDs and titles',()=>{
