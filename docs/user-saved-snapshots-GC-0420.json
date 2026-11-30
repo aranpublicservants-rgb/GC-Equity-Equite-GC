@@ -1,0 +1,282 @@
+{
+ "register": "GC-0420",
+ "asOf": "2026-11-30",
+ "pages": [
+  {
+   "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2023-2024",
+   "language": "en",
+   "title": "Employment Equity Annual Report 2023-2024 - National Research Council Canada",
+   "tables": 22,
+   "storedHtmlBytes": 194338,
+   "sha256": "e1405bb97b3b4c43c896bf1e5c0e4dda456e7790c150a63cb18defc4ace86dce",
+   "savedAt": "2026-11-30T05:57:50Z",
+   "path": "data/register-gaps-2026-11/u-ca1c09a9e2fae733/page-snapshot.html.gz"
+  },
+  {
+   "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2024-2025",
+   "language": "en",
+   "title": "Employment Equity Annual Report 2024 to 2025 - National Research Council Canada",
+   "tables": 22,
+   "storedHtmlBytes": 193287,
+   "sha256": "9f9cc355dd8b9feb29d2a5c7d256f93bb49692ddb9afe7c3f1bfa972f6fc4ec2",
+   "savedAt": "2026-11-30T05:58:05Z",
+   "path": "data/register-gaps-2026-11/u-4754bcf91e7d92e6/page-snapshot.html.gz"
+  },
+  {
+   "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2024-2025",
+   "language": "fr",
+   "title": "Rapport annuel sur l'équité en matière d'emploi 2024-2025 - Conseil national de recherches Canada",
+   "tables": 22,
+   "storedHtmlBytes": 215249,
+   "sha256": "912e9fa528de3b2340b8e84dc15fb651f175a4c0fbccb141889b5dccc0182366",
+   "savedAt": "2026-11-30T05:58:12Z",
+   "path": "data/register-gaps-2026-11/u-16fe15c7baefba0b/page-snapshot.html.gz"
+  },
+  {
+   "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2020-2021",
+   "language": "en",
+   "title": "Employment Equity Annual Report 2020-2021 - National Research Council Canada",
+   "tables": 15,
+   "storedHtmlBytes": 261173,
+   "sha256": "cd397bccbe16b2a087d81dc0f3b1046e85dff60d7a2ff18f0bba1bff065ff26e",
+   "savedAt": "2026-11-30T05:54:46Z",
+   "path": "data/register-gaps-2026-11/u-f13c248567f3e677/page-snapshot.html.gz"
+  },
+  {
+   "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2021-2022",
+   "language": "en",
+   "title": "Employment Equity Annual Report 2021-2022 - National Research Council Canada",
+   "tables": 15,
+   "storedHtmlBytes": 226331,
+   "sha256": "c2d2d5ba0f65d019b96f68e19699349f8d0c5c76fd0ec4ff23aec7853805e523",
+   "savedAt": "2026-11-30T05:57:05Z",
+   "path": "data/register-gaps-2026-11/u-11465c0f31d1c17b/page-snapshot.html.gz"
+  },
+  {
+   "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2020-2021",
+   "language": "fr",
+   "title": "Rapport annuel sur l'équité en matière d'emploi 2020-2021 - Conseil national de recherches Canada",
+   "tables": 15,
+   "storedHtmlBytes": 282375,
+   "sha256": "51b94f100a9e5b10bd1117d0aa1c2fc3c1b538d644c384ea9baf8d57a551e25f",
+   "savedAt": "2026-11-30T05:55:02Z",
+   "path": "data/register-gaps-2026-11/u-ebfbba12608936ea/page-snapshot.html.gz"
+  },
+  {
+   "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2021-2022",
+   "language": "fr",
+   "title": "Rapport annuel sur l'équité en matière d'emploi 2021-2022 - Conseil national de recherches Canada",
+   "tables": 15,
+   "storedHtmlBytes": 247144,
+   "sha256": "0a5b661324f3c38c91d0789040186d316ec25057128a933200799043af396e0d",
+   "savedAt": "2026-11-30T05:57:19Z",
+   "path": "data/register-gaps-2026-11/u-f9382ae9e34ae11b/page-snapshot.html.gz"
+  },
+  {
+   "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2022-2023",
+   "language": "fr",
+   "title": "Rapport annuel sur l’équité en matière d’emploi 2022-2023 - Conseil national de recherches Canada",
+   "tables": 15,
+   "storedHtmlBytes": 244167,
+   "sha256": "f320894f0a82ee419a02965c30d8696b2ca2d405656f18c3b51ebe1134afbc58",
+   "savedAt": "2026-11-30T05:57:39Z",
+   "path": "data/register-gaps-2026-11/u-5f540f312658bdb1/page-snapshot.html.gz"
+  }
+ ],
+ "crossCheck": [
+  {
+   "period": "2020-2021",
+   "tablesEn": 15,
+   "tablesFr": 15,
+   "identicalNumbers": 14,
+   "different": [
+    {
+     "table": 15,
+     "rowsOnlyInEnglish": [
+      [
+       "60000",
+       "69999",
+       "411",
+       "275",
+       "69.9",
+       "10",
+       "2.4",
+       "23",
+       "5.6",
+       "71",
+       "17.3"
+      ]
+     ],
+     "rowsOnlyInFrench": [
+      [
+       "60000",
+       "69999",
+       "411",
+       "275",
+       "66.9",
+       "10",
+       "2.4",
+       "23",
+       "5.6",
+       "71",
+       "17.3"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "period": "2021-2022",
+   "tablesEn": 15,
+   "tablesFr": 15,
+   "identicalNumbers": 15,
+   "different": []
+  },
+  {
+   "period": "2024-2025",
+   "tablesEn": 22,
+   "tablesFr": 22,
+   "identicalNumbers": 22,
+   "different": []
+  }
+ ],
+ "percentCheck": {
+  "languagesDisagree": [
+   {
+    "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2020-2021",
+    "language": "en",
+    "table": 15,
+    "row": "$60,000–$69,999",
+    "count": 275.0,
+    "total": 411.0,
+    "published": 69.9,
+    "expected": 66.9,
+    "note": "the other language's page has different numbers in this row"
+   }
+  ],
+  "languagesAgreeUnexplained": [
+   {
+    "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2024-2025",
+    "language": "en",
+    "table": 22,
+    "row": "$70,000 to $79,999",
+    "count": 16.0,
+    "total": 405.0,
+    "published": 7.1,
+    "expected": 4.0
+   },
+   {
+    "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2024-2025",
+    "language": "en",
+    "table": 22,
+    "row": "$80,000 to $89,999",
+    "count": 6.0,
+    "total": 511.0,
+    "published": 1.5,
+    "expected": 1.2
+   },
+   {
+    "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2024-2025",
+    "language": "en",
+    "table": 22,
+    "row": "$90,000 to $99,999",
+    "count": 6.0,
+    "total": 590.0,
+    "published": 1.2,
+    "expected": 1.0
+   },
+   {
+    "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2024-2025",
+    "language": "en",
+    "table": 22,
+    "row": "$100,000 to $109,999",
+    "count": 7.0,
+    "total": 476.0,
+    "published": 1.2,
+    "expected": 1.5
+   },
+   {
+    "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2024-2025",
+    "language": "en",
+    "table": 22,
+    "row": "$110,000 to $119,999",
+    "count": 8.0,
+    "total": 292.0,
+    "published": 1.7,
+    "expected": 2.7
+   },
+   {
+    "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2024-2025",
+    "language": "en",
+    "table": 22,
+    "row": "$150,000 and above",
+    "count": 11.0,
+    "total": 1050.0,
+    "published": 3.5,
+    "expected": 1.0
+   },
+   {
+    "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2024-2025",
+    "language": "fr",
+    "table": 22,
+    "row": "De 70 000 $ à 79 999 $",
+    "count": 16.0,
+    "total": 405.0,
+    "published": 7.1,
+    "expected": 4.0
+   },
+   {
+    "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2024-2025",
+    "language": "fr",
+    "table": 22,
+    "row": "De 80 000 $ à 89 999 $",
+    "count": 6.0,
+    "total": 511.0,
+    "published": 1.5,
+    "expected": 1.2
+   },
+   {
+    "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2024-2025",
+    "language": "fr",
+    "table": 22,
+    "row": "De 90 000 $ à 99 999 $",
+    "count": 6.0,
+    "total": 590.0,
+    "published": 1.2,
+    "expected": 1.0
+   },
+   {
+    "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2024-2025",
+    "language": "fr",
+    "table": 22,
+    "row": "De 100 000 $ à 109 999 $",
+    "count": 7.0,
+    "total": 476.0,
+    "published": 1.2,
+    "expected": 1.5
+   },
+   {
+    "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2024-2025",
+    "language": "fr",
+    "table": 22,
+    "row": "De 110 000 $ à 119 999 $",
+    "count": 8.0,
+    "total": 292.0,
+    "published": 1.7,
+    "expected": 2.7
+   },
+   {
+    "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2024-2025",
+    "language": "fr",
+    "table": 22,
+    "row": "150 000 $ et plus",
+    "count": 11.0,
+    "total": 1050.0,
+    "published": 3.5,
+    "expected": 1.0
+   }
+  ],
+  "languagesAgreeWithinRounding": 2,
+  "noCounterpart": 1
+ }
+}
