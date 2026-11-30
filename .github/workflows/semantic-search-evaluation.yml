@@ -13,7 +13,6 @@ jobs:
     timeout-minutes: 30
     env:
       ONNXRUNTIME_NODE_INSTALL_CUDA: skip
-      TRANSFORMERS_CACHE: ${{ runner.temp }}/gce-transformers-cache
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,6 +25,8 @@ jobs:
       - name: Install existing free inference runtime
         run: npm install --no-save --no-package-lock --no-audit --no-fund @huggingface/transformers@3.8.1
       - name: Evaluate the existing optional ranking without publishing changes
+        env:
+          TRANSFORMERS_CACHE: ${{ runner.temp }}/gce-transformers-cache
         run: node scripts/evaluate-existing-semantic-search.mjs
       - uses: actions/upload-artifact@v4
         if: always()
