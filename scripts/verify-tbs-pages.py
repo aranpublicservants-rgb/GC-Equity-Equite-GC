@@ -166,15 +166,21 @@ def verify():
             for y in rec.get(grp, {}): cmp_["siteValuesNotOnPage"] += (org, y) not in seen_pairs
         cmp_["pageOnlyOrganizations"] = sorted(cmp_["pageOnlyOrganizations"])
         rep["checks"][f"site-json-vs-page-{kind}-{grp}"] = cmp_; problems |= bool(cmp_["mismatch"])
-    # 3: disability subgroup page, 2024, vs the verified original CSV
-    pg = pages.get(("sub", "d", "en"))
-    if pg:
-        order = ["coordination_dexterity", "mobility", "speech_impairment", "blind_visual_impairment", "deaf_hard_of_hearing", "other_disability", "persons_with_disabilities"]
-        orig = list(csv.reader(open(SUB_CSV, encoding="utf-8-sig"))); hdr = orig[0]
-        csvrows = {key(r[0]): r for r in orig[1:] if not r[0].startswith("SOURCE:")}
+    # 3: subgroup pages vs the verified original CSVs in docs/drive-originals (disability 2024 = 2nd table; Indigenous 2025 = 1st)
+    SUBGROUP_CHECKS = [
+        ("d", SUB_CSV, 1, "subgroup-disability-2024-vs-verified-csv",
+         ["coordination_dexterity", "mobility", "speech_impairment", "blind_visual_impairment", "deaf_hard_of_hearing", "other_disability", "persons_with_disabilities"]),
+        ("i", ROOT / "docs/drive-originals/TBS_Indigenous_subgroups_by_department_2025-original.csv", 0, "subgroup-indigenous-2025-vs-verified-csv",
+         ["inuit", "metis", "first_nations", "other", "indigenous_peoples"]),
+    ]
+    for grp_, csv_path, tab_i, name, order in SUBGROUP_CHECKS:
+        pg = pages.get(("sub", grp_, "en"))
+        if not pg: continue
+        orig = list(csv.reader(open(csv_path, encoding="utf-8-sig"))); hdr = orig[0]
+        csvrows = {key(r[0]): r for r in orig[1:] if r and not r[0].startswith("SOURCE:")}
         res = {"compared": 0, "match": 0, "mismatch": [], "pageOnly": [], "csvOnly": []}
         used = set()
-        for r in data_rows(pg[1], 2 + 2 * len(order)):
+        for r in data_rows(pg[tab_i], 2 + 2 * len(order)):
             k = key(r[0]); row = csvrows.get(k)
             if not row: res["pageOnly"].append(clean(r[0])); continue
             used.add(k)
@@ -189,7 +195,7 @@ def verify():
                 if (a is None and b is None) or (a is not None and b is not None and abs(a - b) < 1e-9): res["match"] += 1
                 else: res["mismatch"].append({"organization": r[0], "column": col, "page": a, "csv": raw_b})
         res["csvOnly"] = sorted(csvrows[k][0] for k in csvrows if k not in used)
-        rep["checks"]["subgroup-disability-2024-vs-verified-csv"] = res; problems |= bool(res["mismatch"])
+        rep["checks"][name] = res; problems |= bool(res["mismatch"])
     # 4: English vs French, table by table.  Position-aware (a suppressed cell and a zero are different), rows compared as a
     #    set because French names sort differently.  Differing rows are paired by their all-employees value and every
     #    differing cell is listed with both pages' raw text.
