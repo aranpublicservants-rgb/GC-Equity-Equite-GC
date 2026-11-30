@@ -187,6 +187,8 @@ async function cellText(box,rowLocator,label){
  assert.ok(directoryRows.every(r=>r.fr&&r.en),'every directory route has both language labels');
  assert.ok(!directoryRows.some(r=>['youth/','equity-history/employee-networks/historical-research/'].includes(r.path)),'retired addresses excluded from directory');
  assert.equal(new Set(directoryRows.map(r=>r.path)).size,directoryRows.length,'unique directory paths');
+ assert.ok(!directoryRows.some(r=>['equity.html','communities/indigenous/fr.html','career-development/index-fr.html','racism-hazard-prevention/index-fr.html'].includes(r.path)),'legacy and language-specific aliases are not counted separately');
+ assert.ok(directoryRows.some(r=>r.path==='sources.html#source-navigation'),'canonical source navigation entry');
  // Use straight apostrophe against a label containing a curly apostrophe.
  await page.locator('#route-query').fill("appel a l'action");
  assert.ok(await page.locator('#route-list a[href*="call-to-action.html"]').count()>0,'normalized French apostrophe and accents');
@@ -212,5 +214,12 @@ async function cellText(box,rowLocator,label){
  assert.equal(await page.locator('#org-topic-picker').inputValue(),'branches');
  await Promise.all([page.waitForURL(u=>u.pathname==='/isc/'&&u.hash==='#unites'),page.locator('#org-picker').selectOption('Indigenous Services Canada')]);
  await page.goto(base+'youth-and-students/?lang=fr',{waitUntil:'domcontentloaded'});const studentLink=page.locator('main a[href*="fswep-browser.html"]');assert.equal(await studentLink.count(),1);assert.equal(new URL(await studentLink.getAttribute('href'),page.url()).searchParams.get('lang'),'fr','student browser retains French');await page.locator('#lang').click();assert.equal(new URL(await studentLink.getAttribute('href'),page.url()).searchParams.get('lang'),'en','student browser retains English');
+ await page.goto(base+'sources.html?lang=fr#source-navigation',{waitUntil:'domcontentloaded'});
+ const sourceNav=page.locator('#source-navigation');await sourceNav.waitFor({state:'visible'});
+ for(const target of ['data-catalogue.html','source-access.html','survey-file-browser.html','source-table.html','workbook-browser.html','reports.html','official-employer-publications/','data-coverage.html','register-copies.html','evidence-review.html','resource-library/']){const a=sourceNav.locator('a[href*="'+target+'"]').first();assert.ok(await a.count(),target+' retained in source navigation');assert.equal(new URL(await a.getAttribute('href'),page.url()).searchParams.get('lang'),'fr',target+' French route');}
+ assert.equal(await sourceNav.locator('details li a[href*="reports.html"]').count(),7,'all specific report editions remain linked');
+ await page.goto(base+'resource-library/?lang=fr',{waitUntil:'domcontentloaded'});
+ assert.equal(await page.locator('#resources article').count(),5,'community resources remain distinct from the data directory');
+ assert.equal(await page.locator('main a[href*="sources.html"]').count(),1,'one source portal link');
  await context.close();console.log('PASS: 66 source partitions, default comparison on open, heatmap chart on open, exact views brought into view, Q65 minimum-response and higher-group filters, exact and suppressed branch cells in three departments, English/French, desktop/mobile, missing coverage, directory and youth links');
  }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exit(1)});
