@@ -34,7 +34,7 @@ async function cellText(box,rowLocator,label){
 }
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';const browser=await chromium.launch({headless:true,args:['--no-sandbox']});try{
  // W-008: verify first/second keyboard stops, skip landing and the collapsed table action group.
- for(const [route,lang,width,target,extra] of [['','en',1366,'gcw-home','org-search'],['','fr',390,'gcw-home','org-search'],['dfo/','en',1366,'main',null],['equity-history/employee-networks/support-tracker/','en',1366,'gce-global-main','trk-search']]){
+ for(const [route,lang,width,target,extra] of [['','en',1366,'gcw-home','org-search'],['','fr',390,'gcw-home','org-search'],['dfo/','en',1366,'main',null],['equity-history/employee-networks/support-tracker/','en',1366,'gce-global-main','trk-search'],['equity-history/employee-networks/support-tracker/','fr',390,'gce-global-main','trk-search']]){
   const context=await browser.newContext({viewport:{width,height:850}}),page=await context.newPage();
   await page.goto(base+route+'?lang='+lang,{waitUntil:'domcontentloaded'});
   await page.locator('a[data-gce-primary-skip]').waitFor({state:'attached'});
@@ -52,15 +52,25 @@ async function cellText(box,rowLocator,label){
    assert.ok((await details.locator('button[data-local-label]').first().getAttribute('aria-label')).includes(':'));
   }
   if(extra==='trk-search'){
-   const labels=await page.locator('main a[aria-label^="Source:"]').evaluateAll(a=>a.map(x=>x.getAttribute('aria-label')));
+   const labels=await page.locator('main a[aria-label^="Source:"],main a[aria-label^="Sources:"]').evaluateAll(a=>a.map(x=>x.getAttribute('aria-label')));
    assert.ok(labels.length>0);assert.equal(new Set(labels).size,labels.length);
    assert.equal(await page.locator('#trk-count').getAttribute('role'),'status');
+   await page.locator('#trk-search').fill('gc-equity-no-matching-organization-492783');
+   assert.equal(await page.locator('#trk-count').innerText(),'0 organizations shown / 0 organisation affichée');
+   const two=await page.evaluate(()=>{const texts=[...document.querySelectorAll('.org')].map(x=>x.textContent.toLowerCase());const terms=[...new Set([...document.querySelectorAll('.org h2')].flatMap(h=>h.textContent.toLowerCase().match(/[a-z]{4,}/g)||[]))];return terms.find(q=>texts.filter(t=>t.includes(q)).length===2)});
+   assert.ok(two,'two-result test query');await page.locator('#trk-search').fill(two);
+   assert.equal(await page.locator('#trk-count').innerText(),'2 organizations shown / 2 organisations affichées');
    await page.locator('#trk-search').fill('Fisheries');
    assert.equal(await page.locator('#trk-count').innerText(),'1 organization shown / 1 organisation affichée');
    await page.locator('#trk-search').fill('');
    assert.match(await page.locator('#trk-count').innerText(),/100 organizations shown \/ 100 organisations affichées/);
    const mismatches=await page.locator('main a[aria-label^="Source:"]').evaluateAll(links=>links.filter(a=>a.innerText.replace(/\s+/g,' ').trim()!=='Source'||!a.getAttribute('aria-label').startsWith('Source: ')).length);
    assert.equal(mismatches,0,'shared bilingual visible source label matches accessible name');
+   const generic=await page.locator('main a[href]').evaluateAll(aa=>aa.filter(a=>/^(source|sources)$/i.test(a.textContent.trim())).filter(a=>!a.getAttribute('aria-label')?.startsWith(a.textContent.trim()+': ')).length);assert.equal(generic,0,'all singular/plural generic source links named');
+  }
+  if(route===''&&lang==='fr'){
+   const foot=page.locator('footer a[href]').filter({hasText:/D’où viennent les données/}).first();await foot.waitFor();assert.equal(new URL(await foot.getAttribute('href'),page.url()).searchParams.get('lang'),'fr');
+   const aran=page.locator('footer a[href*="/aran-raar/"]').first();if(await aran.count())assert.match(await aran.getAttribute('href'),/\/aran-raar\/fr\.html/);
   }
   await context.close();
  }

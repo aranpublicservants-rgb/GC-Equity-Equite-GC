@@ -56,7 +56,7 @@ function mount(){
 // actual row, reporting context and linked document, without changing destinations.
 function nameTrackerSources(){
  if(!document.getElementById('trk-search'))return;
- const links=[...document.querySelectorAll('main a[href]')].filter(a=>/^source(?:source)?$/i.test(a.textContent.replace(/\s+/g,'')));
+ const links=[...document.querySelectorAll('main a[href]')].filter(a=>/^(?:sources?|sourcesources?|sourcessources?)$/i.test(a.textContent.replace(/\s+/g,'')));
  const used=new Map();
  const tidy=v=>String(v||'').replace(/\s+/g,' ').trim();
  for(const a of links){
@@ -68,7 +68,8 @@ function nameTrackerSources(){
   const dest=new URL(a.href);const documentId=dest.hostname+dest.pathname;
   // Source is the same word in both official languages. Use one visible label
   // rather than two identical words separated by a line break. Keep context.
-  if(/^sourcesource$/i.test(a.textContent.replace(/\s+/g,'')))a.textContent='Source';
+  const compact=a.textContent.replace(/\s+/g,'');
+  if(/^(source|sources)\1$/i.test(compact))a.textContent=/^sources/i.test(compact)&&compact.toLowerCase()==='sourcessources'?'Sources':'Source';
   const label=[tidy(a.innerText||a.textContent),context,detail,documentId].filter(Boolean).join(': ');
   const ordinal=(used.get(label)||0)+1;used.set(label,ordinal);
   a.setAttribute('aria-label',label+(ordinal>1?' ('+ordinal+')':''));
@@ -98,6 +99,28 @@ function loadSourceDates(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(loadSourceDates,0),{once:true});else setTimeout(loadSourceDates,0);
 let sourceWatch=new MutationObserver(()=>{if(!sourceDates&&document.querySelector('.source a[href]')){sourceWatch.disconnect();loadSourceDates();}});
 if(document.documentElement)sourceWatch.observe(document.documentElement,{childList:true,subtree:true});
+// Preserve the active language for ordinary footer navigation. Keep intentional
+// language links, downloads, external publishers and same-page fragments intact.
+const footerFrench={'communities/indigenous/':'communities/indigenous/fr.html','career-development/':'career-development/index-fr.html','racism-hazard-prevention/':'racism-hazard-prevention/index-fr.html','recourse/':'recourse/fr/'};
+function localizeFooterLink(a){
+ if(!a||a.hasAttribute('download')||a.hasAttribute('hreflang')||a.getAttribute('href')?.startsWith('#'))return;
+ const href=a.getAttribute('href');if(!href)return;
+ let u;try{u=new URL(href,location.href)}catch{return}
+ const lang=fr()?'fr':'en';
+ if(u.origin===base.origin&&u.pathname.startsWith(base.pathname)){
+  let rel=u.pathname.slice(base.pathname.length);
+  if(rel&&!rel.endsWith('/')&&!rel.endsWith('.html'))return;
+  for(const [en,f] of Object.entries(footerFrench)){if(rel===en||rel===f||rel===en+'index.html'||rel===f+'index.html'){u.pathname=new URL(lang==='fr'?f:en,base).pathname;break}}
+  u.searchParams.set('lang',lang);
+ }else if(u.origin==='https://aranpublicservants-rgb.github.io'&&['/aran-raar/','/aran-raar/index.html','/aran-raar/fr.html'].includes(u.pathname)){
+  u.pathname=lang==='fr'?'/aran-raar/fr.html':'/aran-raar/';
+ }else return;
+ if(a.href!==u.href)a.href=u.href;
+}
+function localizeFooters(){document.querySelectorAll('footer a[href]').forEach(localizeFooterLink)}
+function watchFooters(){localizeFooters();new MutationObserver(localizeFooters).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});new MutationObserver(records=>{if(records.some(r=>r.target.closest?.('footer')||[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('footer')||n.querySelector('footer')))))localizeFooters()}).observe(document.body,{subtree:true,childList:true});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watchFooters,{once:true});else watchFooters();
+document.addEventListener('click',e=>localizeFooterLink(e.target.closest?.('footer a[href]')),true);
 // Carry the chosen organization and employee group to the tools that accept them.
 const CARRY=/(?:^|\/)(?:index\.html|where-data-agree\.html)?$/;
 function carry(event){
