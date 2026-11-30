@@ -71,6 +71,43 @@ def compare(path,before,after):
             'changed_embedded_keys':keys,
             'embedded_value_differences':{k:{'before_present':k in (da or {}),'after_present':k in (db or {}),'before':(da or {}).get(k),'after':(db or {}).get(k)} for k in keys},
             'embedded_data_equal':da==db}
+def additive_mapping(old,new):
+    """Identify additions without interpreting them as verified data."""
+    if isinstance(old,dict) and isinstance(new,dict):
+        return all(k in new and additive_mapping(v,new[k]) for k,v in old.items())
+    return old==new
+
+def dispositions(profile):
+    """Route every changed field/section to a concrete review; never approve it."""
+    data={}
+    for key,diff in profile['embedded_value_differences'].items():
+        old,new=diff['before'],diff['after']
+        if key in ('catalogueCount','rawCatalogueCount'):
+            action='Reconcile exact matched catalogue paths and employer scope against current main; do not infer coverage from counts.'
+        elif key=='cta':
+            action=('Additive record; verify new fields against the exact employer source.' if additive_mapping(old,new) else 'Review changed commitment values and exact employer source.')
+        elif key=='publications':
+            action='Verify original URL, title, language, reporting period, and employer scope for every added or altered record.'
+        elif key=='sections':
+            action='Check section eligibility and its exact source; retain previous reviewed sections and labels.'
+        else:
+            action='Review original and candidate values against exact source and population before any change.'
+        data[key]={'status':'requires-review','action':action}
+    sections={}
+    for key in sorted(set(profile['changed_sections']+profile['added_sections']+profile['removed_sections'])):
+        if key in ('missing','lacunes'):
+            action='Preserve reviewed limitations; validate every changed coverage assertion against current evidence.'
+        elif key in ('recourse','recours'):
+            action='Preserve reviewed wording and verify each changed link and case-library claim; URL normalization alone is insufficient.'
+        elif key in ('experience','experience-fr','harassment','harcelement','accommodation','mesures-adaptation'):
+            action='Verify question code, selected measure, wording, values, suppression, and accessible chart/table agreement.'
+        elif key in ('publications','publications-fr','accessibility-plan','plan-accessibilite'):
+            action='Verify source records, bilingual publication identity and employer-specific applicability.'
+        else:
+            action='Preserve reviewed wording until the proposed change is verified against source material.'
+        sections[key]={'status':'requires-review','action':action}
+    return {'embedded_fields':data,'sections':sections,'link_review_required':bool(profile['lost_links']),'preservation_failure':bool(profile['removed_sections'] or profile['lost_ids'] or profile['lost_scripts'] or profile['lost_controls'] or profile['lost_links_after_reviewed_redirects'])}
+
 def check(work,script,*args):
     p=subprocess.run([sys.executable,str(work/script),*args],cwd=work,text=True,capture_output=True)
     return {'script':script,'exit':p.returncode,'stdout':p.stdout[-4000:],'stderr':p.stderr[-4000:]}
@@ -104,7 +141,15 @@ def main():
             for path in paths:
                 if path in changed:
                     old=(R/path).read_text(encoding='utf-8');new=(work/path).read_text(encoding='utf-8') if (work/path).exists() else ''
-                    profiles.append(compare(path,old,new))
+                    profile=compare(path,old,new)
+                    profile['reconciliation']=dispositions(profile)
+                    profiles.append(profile)
+            nrc='national-research-council-of-canada/index.html'
+            protected=('who-works','qui-travaille','hiring','embauche')
+            old=Profile((R/nrc).read_text(encoding='utf-8')).fingerprints()
+            candidate=Profile((work/nrc).read_text(encoding='utf-8')).fingerprints()
+            if run['exit']==0 and any(key not in old or old[key]!=candidate.get(key) for key in protected):
+                raise SystemExit('Reviewed NRC section wording changed in candidate; do not publish.')
             summary={'registered_profiles':len(paths),'changed_profiles':len(profiles),
                 'changed_other_files':[p for p in changed if p not in paths],
                 'profiles_with_changed_embedded_data':sum(not p['embedded_data_equal'] for p in profiles),
@@ -124,7 +169,7 @@ def main():
                 return dict(counts.most_common())
             priorities={key:affected(key) for key in ('removed_sections','added_sections','changed_sections','changed_embedded_keys','lost_ids','lost_links','lost_links_after_reviewed_redirects','lost_scripts','lost_controls')}
             report={'baseline':baseline,'normal_invocation_refused':True,'flagged_normal_invocation_refused':True,
-                'summary':summary,'reconciliation_priorities':priorities,'builder':run,'shared_shell':shell,'evidence_gap_patch':gaps,'candidate_checks':tests,'profiles':profiles,
+                'summary':summary,'reconciliation_priorities':priorities,'protected_nrc_sections':list(protected),'builder':run,'shared_shell':shell,'evidence_gap_patch':gaps,'candidate_checks':tests,'profiles':profiles,
                 'safe_to_publish':False,'reason':'Legacy generator output is a review candidate only. A passing check does not establish preservation of reviewed wording or controls.'}
             dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
             print(json.dumps({'summary':summary,'top_changed_sections':list(priorities['changed_sections'].items())[:15],'top_changed_embedded_keys':list(priorities['changed_embedded_keys'].items())[:15],'top_lost_links':list(priorities['lost_links'].items())[:15],'builder_exit':run['exit'],'candidate_checks':[(t['script'],t['exit']) for t in tests],'output':str(dest)},ensure_ascii=False))
