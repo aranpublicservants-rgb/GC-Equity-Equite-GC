@@ -11,16 +11,21 @@ cannot read their values.  Run afterwards:
 """
 import json, re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FAMILIES = {"TBS-EE-reports", "departmental-EE", "InfoBase", "CHRC", "PBO", "pay-equity",
+# InfoBase is held back: its organization columns use legal or historical department
+# names (e.g. "Department of Health") that need an alias table before they can feed
+# the organization selector without creating duplicate choices.
+FAMILIES = {"TBS-EE-reports", "departmental-EE", "CHRC", "PBO", "pay-equity",
             "harassment-violence", "accessibility"}
 reg = {r["id"]: r for r in json.load(open(ROOT / "data/source-register-status.json"))["rows"]}
 triage = json.load(open(ROOT / "data/register-gap-triage.json"))["entries"]
 hp = ROOT / "assets/hosted-datasets.json"
 h = json.load(open(hp))
-existing = {x["path"] for cat in h["hostedAdditional"].values() for x in cat}
+existing = {x["path"] for k, cat in h["hostedAdditional"].items() if k != "register" for x in cat}
 out, skipped = [], []
 for e in triage:
-    if e["class"] != "substantive" or e["family"] not in FAMILIES or "searchable" not in e["missing"]:
+    # Selection must not depend on the current searchable flag, or a re-run would
+    # drop files it added earlier (the flag turns true once they are catalogued).
+    if e["class"] != "substantive" or e["family"] not in FAMILIES:
         continue
     r = reg[e["id"]]
     paths = [p for p in r["hosted"] if re.search(r"\.csv(\.gz)?$", p, re.I) and (ROOT / p).is_file()]

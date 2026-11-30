@@ -217,14 +217,16 @@ def main():
     # Independent November 29 original survey audit. Gzip copies are checked
     # against the original uncompressed SHA-256, not their compressed bytes.
     survey_paths = {}
-    survey_audit = ROOT / 'docs/drive-survey-byte-verification-2026-11-29.json'
-    if survey_audit.exists():
-        for rec in json.loads(survey_audit.read_text(encoding='utf-8'))['rows']:
-            for path in rec['exactPaths']:
-                survey_paths[path] = (rec['sha256'], False)
-            for item in rec['archiveMatches']:
-                if item['path'].endswith('.gz'):
-                    survey_paths[item['path']] = (rec['sha256'], True)
+    for audit_name in ('drive-survey-byte-verification-2026-11-29.json',
+                       'drive-staffing-workforce-byte-verification-2026-11-29.json'):
+        survey_audit = ROOT / 'docs' / audit_name
+        if survey_audit.exists():
+            for rec in json.loads(survey_audit.read_text(encoding='utf-8'))['rows']:
+                for path in rec['exactPaths']:
+                    survey_paths[path] = (rec['sha256'], False)
+                for item in rec['archiveMatches']:
+                    if item['path'].endswith('.gz'):
+                        survey_paths[item['path']] = (rec['sha256'], True)
     psc_by_path = {f['path']: f for f in psc.get('files', []) if f.get('path') and f.get('sha256')}
 
     @lru_cache(maxsize=None)

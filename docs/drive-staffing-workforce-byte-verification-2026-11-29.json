@@ -1,0 +1,672 @@
+{
+  "asOf": "2026-11-29",
+  "method": "Independent SHA-256 of raw original staging files, no Drive identifiers published. For the 59 uncompressed files, the SHA-256 of the ordered filename/hash lines from local Drive originals matched the same aggregate calculated from the repository checksum manifest. Compressed aliases are candidates until the generator checks actual decompressed bytes against each original hash. Original evidence is not a statement that all editions of a dataset are present.",
+  "uncompressedOriginals": 59,
+  "uncompressedAggregateSHA256": "fb95f1cd0818a5cdf93e555357764d63ae80f2fdab38b09f306e60afe78d2e2e",
+  "compressedCandidates": 11,
+  "rows": [
+    {
+      "name": "drr-actual-fte-2017-18-en.csv",
+      "sha256": "18e06d3dcab69d90cc770dc8f18d1fee2558dd1c39d6af31495863cc2174c2c8",
+      "exactPaths": [
+        "data/public-source-archive-2026-11-24/drr-actual-fte-2017-18-en.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "drr-actual-fte-2017-18-fr.csv",
+      "sha256": "76619920e61743228d5c0bba1cc4393dd6f2e7f29b5347c161e72cb76e734e05",
+      "exactPaths": [
+        "data/public-source-archive-2026-11-24/drr-actual-fte-2017-18-fr.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "federal-programs-actual-planned-employees.csv",
+      "sha256": "7fbb5efec549069c75a759d10e4a7f8fb607d70b3dbafff93d6db0e7bbd04c8b",
+      "exactPaths": [
+        "data/public-source-archive-2026-11-24/federal-programs-actual-planned-employees.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "fett-publicdata.xlsx",
+      "sha256": "0367a8d8dde23613129043a50f3baf0fc599b109aa8cda790286a25f7991fce5",
+      "exactPaths": [
+        "data/public-source-archive-2026-11-24/fett-publicdata.xlsx"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "gc-infobase-dprr-data-dictionary.xlsx",
+      "sha256": "af58176d8d6bbbf99eadc8af1924778b0a0f19f0f6453e5f2927d4cb46b79c5f",
+      "exactPaths": [
+        "data/public-source-archive-2026-11-24/gc-infobase-dprr-data-dictionary.xlsx"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "pbo-personnel-expenditure-db.xlsx",
+      "sha256": "8beb6f36606017fcb3e77875bc41ec911693ca70f6bc84eaf1d2197fb62ee66e",
+      "exactPaths": [
+        "data/public-source-archive-2026-11-24/pbo-personnel-expenditure-db.xlsx"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-age-band-march-2026-en.csv",
+      "sha256": "598a34d4582f18fa92b609db3f5864f9fad153bbbb8f43dd494a8bff0d09992f",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-age-band-march-2026-en.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-age-band-march-2026-fr.csv",
+      "sha256": "c4dd99103394e44fbe68b1ab1af12f10e43784875d7efa66444a42bb8b868eb6",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-age-band-march-2026-fr.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-department-and-average-age-march-2026-en.csv",
+      "sha256": "9c713eeaeb3250221fce7140bc1ba6c993b95fb1ad0bab72748aea206bdad2ef",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-average-age-march-2026-en.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-department-and-average-age-march-2026-fr.csv",
+      "sha256": "cfc4d5be4fc833b56eefb6fdbd6012f5d878f8bfb5e2e8ecfc33fc19bf9129a5",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-average-age-march-2026-fr.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-department-and-executive-level-march-2026-en.csv",
+      "sha256": "0fa627832828feaf1a6a15c276d6162cf6f9df6d36b913d362f8b1c6ef8ace04",
+      "exactPaths": [
+        "data/public-source-archive-2026-11-24/population-of-the-federal-public-service-by-department-and-executive-level-march-2026-en.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-department-and-executive-level-march-2026-fr.csv",
+      "sha256": "91e2a990e670bf6b77a5c99b09cdeb63f86e242719a67f89c7f183830e2538d4",
+      "exactPaths": [
+        "data/public-source-archive-2026-11-24/population-of-the-federal-public-service-by-department-and-executive-level-march-2026-fr.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-department-and-first-official-language-march-2026-en.csv",
+      "sha256": "40aa7f8ea3121e444a35f8ee29a6fa5164c81dd1e32fdf8bcc496acab78c087d",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-first-official-language-march-2026-en.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-department-and-province-march-2026-en.csv",
+      "sha256": "49ac4390e08ba7099cf7b100e4c99859732745c45bf7bb07e4f18d419790e4be",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-province-march-2026-en.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-department-and-province-march-2026-fr.csv",
+      "sha256": "ab524459ce6a54c892649c6267641c05b67dfebfa717c60a71c0581dc83a5e04",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-province-march-2026-fr.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-department-and-sex-march-2026-en.csv",
+      "sha256": "6a4a85460789cfad5883481e1bf85dbc102093479b2c1d761f22b26ececed430",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-sex-march-2026-en.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-department-and-tenure-march-2026-en.csv",
+      "sha256": "3e8ae08e4819c3f4dcdfcbc5edce4e43344e3ef51c571a51f861936945d38740",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-tenure-march-2026-en.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-department-and-tenure-march-2026-fr.csv",
+      "sha256": "e20affaec6ab3b99876cfaa23291653d4de1d93d3a255e32b7ffd00244d0c2b5",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-tenure-march-2026-fr.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-department-or-agency-march-2026-en.csv",
+      "sha256": "b8c69a374789066ad444bdb2dc1031e081ec71a6effcd950d634218e39229284",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-or-agency-march-2026-en.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-department-or-agency-march-2026-fr.csv",
+      "sha256": "65c7c1acdd55e219bfa97ddb80dadfec7bab05d088ea8f54612ba904f207af91",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-or-agency-march-2026-fr.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-first-official-language-march-2026-en.csv",
+      "sha256": "5abc317bdd8771667bda513102fb4a5faa12614e7db78d0914a13c82fb122376",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-first-official-language-march-2026-en.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-first-official-language-march-2026-fr.csv",
+      "sha256": "4577427fac7b4143b5ad31a0d6c18060508a29d6c6b9171ab279e78b37f5cc79",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-first-official-language-march-2026-fr.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-province-and-tenure-march-2026-en.csv",
+      "sha256": "fc6c332fea305942b759eb894bb995308dedb081d457f21dda199cb7931421f8",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-province-and-tenure-march-2026-en.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-province-and-tenure-march-2026-fr.csv",
+      "sha256": "2d8cfb3096d9e2f88ebe07ba13a5001b5cb509cb07d8b696b0f2e8f1e42f0c35",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-province-and-tenure-march-2026-fr.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-province-march-2026-en.csv",
+      "sha256": "ab28f992690d937f5541e14cddc768055a634a1585931b44b738cecd7f66516d",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-province-march-2026-en.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-province-march-2026-fr.csv",
+      "sha256": "b81c7460fda03a6e49f940c167c885b070acec0104f56fbdfa3cf9324f4ff169",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-province-march-2026-fr.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-tenure-march-2026-en.csv",
+      "sha256": "7a7fdd96ddca651eb70834d51107e5c8472baa00c2660689da4614e42d221e74",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-tenure-march-2026-en.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-by-tenure-march-2026-fr.csv",
+      "sha256": "22979551f706cc7333d8bc0cb751435ff59636ec91e02577bb4c218fd884f45d",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-tenure-march-2026-fr.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-national-capital-region-march-2026-en.csv",
+      "sha256": "cb214be36edba8d65d09740968f2ba5886336a6c39be68ad881fab22ee1cf4d9",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-national-capital-region-march-2026-en.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "population-of-the-federal-public-service-national-capital-region-march-2026-fr.csv",
+      "sha256": "9890db9453f7ba071700c9137c756394141cbbefc7544f1ead7107b82fca3f00",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-national-capital-region-march-2026-fr.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-advertisements-2017-2018.csv",
+      "sha256": "cf9a7c40a13a70da216413960fd862b2a1918b44a52f909f045408d4da963449",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-advertisements-by-year/psc-advertisements-2017-2018.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-advertisements-2018-2019.csv",
+      "sha256": "16842c754261e4de2e56fd59d5455cb6ff9d18fb505685cd47952c716fb322d9",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-advertisements-by-year/psc-advertisements-2018-2019.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-advertisements-2019-2020.csv",
+      "sha256": "949d71c4dda846c26cacefa50c504499de64d19e77067c9bf0e89f074514c4b9",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-advertisements-by-year/psc-advertisements-2019-2020.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-advertisements-2020-2021.csv",
+      "sha256": "1d3c6f8707032a507bc4990938c53e841f31c4833850db103fb403046941261e",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-advertisements-by-year/psc-advertisements-2020-2021.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-advertisements-2021-2022.csv",
+      "sha256": "30ec679a7461a1c3d7aa7362c7f04bd44be80816c2fe8e38a9b2297f563b801f",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-advertisements-by-year/psc-advertisements-2021-2022.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-advertisements-2022-2023.csv",
+      "sha256": "ae839d311c5e9f41520947878999b85664a85c5db876e44fa29776188690bd55",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-advertisements-by-year/psc-advertisements-2022-2023.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-advertisements-2023-2024.csv",
+      "sha256": "7774ff0ec745e6b33bed16930a2ed7da46f44bd34cd1ac78313a1dd89f130499",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-advertisements-by-year/psc-advertisements-2023-2024.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-advertisements-2024-2025.csv",
+      "sha256": "c74adc108e58ff92eb21c77bdb9b4dc3e9cd67d77542827367416e1b5e297f0d",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-advertisements-by-year/psc-advertisements-2024-2025.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-advertisements-2025-2026.csv",
+      "sha256": "0f18bedc4ce803061d996545d4cb92825ec2013b682065e7681d5272bda2edcd",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-advertisements-by-year/psc-advertisements-2025-2026.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-advertisements-2026-2027.csv",
+      "sha256": "9f52c2e02587d1a00237c504c383f9127b3bb0e0b985ab7a5e7505400fcb5d28",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-advertisements-by-year/psc-advertisements-2026-2027.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-applicants-by-recruitment-program-and-region-ar6c.csv",
+      "sha256": "34228038e98c0c3a4fbbe7c7ade32ab74b0b4b1d78b6514977c271e6de82963b",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-applicants-ar6/psc-applicants-by-recruitment-program-and-region-ar6c.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-applicants-by-recruitment-program-and-region-ontario-ncr-quebec-ar6d.csv",
+      "sha256": "d260f3f65cbc791aad6a1701f002c6c1512b47840398d25689c2e989790e4162",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-applicants-ar6/psc-applicants-by-recruitment-program-and-region-ontario-ncr-quebec-ar6d.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-applicants-to-external-advertisements-ar6e.csv",
+      "sha256": "8c3f27cdf57cf51cdf6411f0e6bf6e45b63e4828bd09be9a2a987253a67642cf",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-applicants-ar6/psc-applicants-to-external-advertisements-ar6e.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-applications-appointments-nationally-advertised-non-officer-level-ar6b.csv",
+      "sha256": "acc1d0ca6385be35cbe88c8efba78cda890b715bc183c55df2b121ecd8e917fc",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-applicants-ar6/psc-applications-appointments-nationally-advertised-non-officer-level-ar6b.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-applications-appointments-nationally-advertised-officer-level-ar6a.csv",
+      "sha256": "0b4c8057b2163df20e76e54b1560c326f6cf724fb078e5edc300720855ea541a",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-applicants-ar6/psc-applications-appointments-nationally-advertised-officer-level-ar6a.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-ar1m-indeterminate-appointments-by-recruitment-mechanism-to-2018.csv",
+      "sha256": "af13891f6f78dd13b60bb907e02706c2b5a5cd48916a2f87b2ac20aa82933049",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-hiring-staffing-ar1-legacy/psc-ar1m-indeterminate-appointments-by-recruitment-mechanism-to-2018.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-ar1p-staffing-activities-by-type-and-occupational-group-to-2018.csv",
+      "sha256": "85348a891b1da6b1c564df1e59f3d3ca6c4a562186b74c593b9af091f584f780",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-hiring-staffing-ar1-legacy/psc-ar1p-staffing-activities-by-type-and-occupational-group-to-2018.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-ar2b-indeterminate-employees-under-35-share-by-year.csv",
+      "sha256": "d3c0e842f692bb464145e4066f15bf4e42a9c44dd30ff35896ec62130d5713be",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-population-ar2/psc-ar2b-indeterminate-employees-under-35-share-by-year.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-drf-indicator-i1-days-to-complete-external-staffing.csv",
+      "sha256": "2ca07f0634432bad249f846444a496ae0d6f9c7f6026859a417dd2bfa2dbd289",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-drf-indicators/psc-drf-indicator-i1-days-to-complete-external-staffing.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-drf-indicator-i11-new-hires-outside-ncr.csv",
+      "sha256": "50a9ed4f5a9856152d11b9fe45aa99f1ce947a78db871f94edc22998d9883e11",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-drf-indicators/psc-drf-indicator-i11-new-hires-outside-ncr.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-drf-indicator-i9-new-hires-under-35.csv",
+      "sha256": "56e561194c4a585ec4beafa7ffc9e0c62bb92d8ff36384abd69efc2b6082adf6",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-drf-indicators/psc-drf-indicator-i9-new-hires-under-35.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-medically-released-and-surplus-priority-entitlements-vs-appointments.csv",
+      "sha256": "47cdd5ffda21591819e079c27ce084216f5ac9c38864b6200cbba4e91b46a842",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-priority-entitlements/psc-medically-released-and-surplus-priority-entitlements-vs-appointments.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-priority-entitlements-public-service-total.csv",
+      "sha256": "0c99c22c270a8d892b57f331a4f68cd7dd61947e883748b67baa9ec32bdd4641",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-priority-entitlements/psc-priority-entitlements-public-service-total.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-staffing-audit-tool-appointment-records-2013-2016.csv",
+      "sha256": "01b46f242db07a2bde879064d8a463c7002042a702dd29f3bdf1bea8e9cb89b9",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-staffing-audit-tool/psc-staffing-audit-tool-appointment-records-2013-2016.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "psc-system-wide-staffing-audit-program-2016.csv",
+      "sha256": "80ce7ca416be7bc7b43696945024705a852d9e4414cf9f9b6765783831e4b556",
+      "exactPaths": [
+        "data/open-canada-2026-11/psc-system-wide-staffing-audit/psc-system-wide-staffing-audit-program-2016.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "rbpo-rppo-2018-to-2021-en.csv",
+      "sha256": "5249c979ca26b83c42df82a090d82bc1905d678ec6c79ff8b97a3645734273be",
+      "exactPaths": [
+        "data/public-source-archive-2026-11-24/rbpo-rppo-2018-to-2021-en.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "rbpo-rppo-2018-to-2021-fr.csv",
+      "sha256": "713eb6a18aac1b851bad4b77df393698d09cf5fee3ab07aa3776a2a0d84846e0",
+      "exactPaths": [
+        "data/public-source-archive-2026-11-24/rbpo-rppo-2018-to-2021-fr.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "rbpo-rppo-2020-21-to-2025-26-en.csv",
+      "sha256": "510188c50020a52f2cac81f122fe2ad460a505939d426b53c8754fcd9d0fd3fc",
+      "exactPaths": [
+        "data/public-source-archive-2026-11-24/rbpo-rppo-2020-21-to-2025-26-en.csv"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "tbs-executives-distribution-wfa-estimates-2019.xlsx",
+      "sha256": "54c7261f24b96dcd700f8680d72fd8eef3121f30385995add8c058e1ecfff2df",
+      "exactPaths": [
+        "data/open-canada-2026-11/tbs-executives-wfa-2019/tbs-executives-distribution-wfa-estimates-2019.xlsx"
+      ],
+      "archiveMatches": [],
+      "evidence": "Raw Drive file SHA-256 matches repository checksum; generator rechecks hosted bytes"
+    },
+    {
+      "name": "snps-2018-by-ee-group-women.csv",
+      "sha256": "c25a1db63ec3636e9e06c709cc5c12a739939b5b9620d295fbbee4d59471c8ff",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS02.csv.gz",
+          "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480"
+        }
+      ],
+      "evidence": "Original Drive file hash from prior survey audit, matched to same publisher filename and survey cycle; verify decompressed hosted bytes"
+    },
+    {
+      "name": "snps-2018-by-ee-group-persons-with-disabilities.csv",
+      "sha256": "c949efebc17159a544791285a6d53f96cc0eab5314dedcb39dee59009199a3c2",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS03.csv.gz",
+          "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480"
+        }
+      ],
+      "evidence": "Original Drive file hash from prior survey audit, matched to same publisher filename and survey cycle; verify decompressed hosted bytes"
+    },
+    {
+      "name": "snps-2018-by-ee-group-visible-minorities.csv",
+      "sha256": "79c52ea26f4523d8ebcbe44ebe20b8c10f1f06f210e62e45eb6f560607e9c632",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS04.csv.gz",
+          "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480"
+        }
+      ],
+      "evidence": "Original Drive file hash from prior survey audit, matched to same publisher filename and survey cycle; verify decompressed hosted bytes"
+    },
+    {
+      "name": "snps-2018-by-ee-group-aboriginal-peoples.csv",
+      "sha256": "18efcbd81bb968f07d25b7d14817dfd5ed0c02c389d33cac72333ad331844b20",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS05.csv.gz",
+          "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480"
+        }
+      ],
+      "evidence": "Original Drive file hash from prior survey audit, matched to same publisher filename and survey cycle; verify decompressed hosted bytes"
+    },
+    {
+      "name": "snps-2018-by-first-official-language.csv",
+      "sha256": "b2a0bcc80e9508bca1d19c37adbfcd1753ca16c622bcd90bbf2d13dceb07ff4b",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS06.csv.gz",
+          "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480"
+        }
+      ],
+      "evidence": "Original Drive file hash from prior survey audit, matched to same publisher filename and survey cycle; verify decompressed hosted bytes"
+    },
+    {
+      "name": "snps-2018-by-tenure.csv",
+      "sha256": "23858f72d89f2566165c48ae64ae6b96a33ab56dc27a3220a1d470c1272d7efa",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS11.csv.gz",
+          "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480"
+        }
+      ],
+      "evidence": "Original Drive file hash from prior survey audit, matched to same publisher filename and survey cycle; verify decompressed hosted bytes"
+    },
+    {
+      "name": "snps-2018-by-full-time-part-time-status.csv",
+      "sha256": "7c07154240d4d8c89742529249cc820da17530252318f5d970f7e4e0c1418d5b",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS12.csv.gz",
+          "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480"
+        }
+      ],
+      "evidence": "Original Drive file hash from prior survey audit, matched to same publisher filename and survey cycle; verify decompressed hosted bytes"
+    },
+    {
+      "name": "snps-2018-by-first-official-language-and-region-en.csv",
+      "sha256": "a63e07753dc9fcca1033e310ba7fb650f802080aa6ec402d42f085ef2e7e1d03",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS14E.csv.gz",
+          "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480"
+        }
+      ],
+      "evidence": "Original Drive file hash from prior survey audit, matched to same publisher filename and survey cycle; verify decompressed hosted bytes"
+    },
+    {
+      "name": "snps-2018-by-shift-worker.csv",
+      "sha256": "8c43e7ec3b3c30d2a584a617985894d53256f3127d19a42cd6bcfcbe07858426",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS18.csv.gz",
+          "source": "https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480"
+        }
+      ],
+      "evidence": "Original Drive file hash from prior survey audit, matched to same publisher filename and survey cycle; verify decompressed hosted bytes"
+    },
+    {
+      "name": "psc-fswep-requests-for-referrals-2017-2026.csv",
+      "sha256": "b075d45784fe9f4145a9686c6746f60fb970fe5106ad09025aba3b5431b41515",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/psc-fswep-referrals/fswep_depts_ads_referrals_opengov-as-of-october-2-2026-single-tab.csv.gz",
+          "source": "https://open.canada.ca/data/en/dataset/3fe41e48-850e-4df2-81db-9df16d3c56a5"
+        }
+      ],
+      "evidence": "Independently hashed raw Drive snapshot; verify decompressed hosted bytes"
+    },
+    {
+      "name": "psc-fswep-requests-for-referrals-2017-2026-as-of-2026-11-05.csv",
+      "sha256": "382602926e4dc69f6333817d402c6a58cfe7f768f5d79e93dda6fc19b84a8fdd",
+      "exactPaths": [],
+      "archiveMatches": [
+        {
+          "path": "data/open-canada-2026-11/psc-fswep-referrals/fswep_depts_ads_referrals_opengov-as-of-november-5-2026-single-tab.csv.gz",
+          "source": "https://open.canada.ca/data/en/dataset/3fe41e48-850e-4df2-81db-9df16d3c56a5"
+        }
+      ],
+      "evidence": "Independently hashed raw Drive snapshot; verify decompressed hosted bytes"
+    }
+  ]
+}
