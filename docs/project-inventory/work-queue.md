@@ -65,6 +65,7 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Evidence:** `PR #38`, `scripts/probe-keyword-search.cjs`
 - **Acceptance:** Independent frozen bilingual queries, negative controls, exact browser ranking, no regressions and established release gate.
 - **Avoid duplication:** Do not replace or remove existing assistants.
+- **Update 2026-11-30 (W-002):** additional whole-token/title/IDF candidate failed the spent fresh set (12/32 to 12/32, one regression, preliminary test). Added exact URL/corpus replay with per-question output and an external-frozen-fixture interface; no production ranking change. See `docs/project-inventory/search-evaluation.md`. Independent questions and negative-control review still needed.
 
 ### W-003 — CAP-002
 

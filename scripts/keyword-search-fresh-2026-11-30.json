@@ -1,0 +1,260 @@
+{
+  "description": "Fresh synthetic questions authored after rules frozen, before scoring; no real visitor traffic.",
+  "rules_commit": "13512b65dd8575baf1be83d86c8961eb247c7feb",
+  "queries": [
+    [
+      "en",
+      "My workstation is triggering migraines and I need changes to the lighting",
+      [
+        "duty-to-accommodate",
+        "accessibility-inclusion"
+      ]
+    ],
+    [
+      "fr",
+      "Les éclairages de mon poste me donnent des migraines et je cherche une solution",
+      [
+        "duty-to-accommodate",
+        "accessibility-inclusion"
+      ]
+    ],
+    [
+      "en",
+      "I have to care for my elderly parent during core hours",
+      [
+        "duty-to-accommodate"
+      ]
+    ],
+    [
+      "fr",
+      "Je dois prendre soin de mon père âgé pendant les heures normales",
+      [
+        "duty-to-accommodate"
+      ]
+    ],
+    [
+      "en",
+      "I received a written warning after challenging a racist joke",
+      [
+        "recourse",
+        "racism-hazard-prevention"
+      ]
+    ],
+    [
+      "fr",
+      "J’ai reçu un avertissement écrit après avoir dénoncé une blague raciste",
+      [
+        "recourse",
+        "racism-hazard-prevention"
+      ]
+    ],
+    [
+      "en",
+      "Nobody on my team will speak to me after I raised a concern",
+      [
+        "recourse",
+        "racism-hazard-prevention"
+      ]
+    ],
+    [
+      "fr",
+      "Personne dans mon équipe ne me parle depuis que j’ai soulevé un problème",
+      [
+        "recourse",
+        "racism-hazard-prevention"
+      ]
+    ],
+    [
+      "en",
+      "I want to learn how to move from an administrative job to a policy job",
+      [
+        "career-development"
+      ]
+    ],
+    [
+      "fr",
+      "Je voudrais passer d’un poste administratif à un poste en politiques",
+      [
+        "career-development"
+      ]
+    ],
+    [
+      "en",
+      "The assessment board ruled me out before I could demonstrate my skills",
+      [
+        "recourse",
+        "career-development"
+      ]
+    ],
+    [
+      "fr",
+      "Le comité d’évaluation a écarté ma candidature avant que je puisse démontrer mes compétences",
+      [
+        "recourse",
+        "career-development"
+      ]
+    ],
+    [
+      "en",
+      "Does the public service have fewer disabled people at senior levels?",
+      [
+        "explorer.html",
+        "accessibility-inclusion",
+        "barrier-comparisons"
+      ]
+    ],
+    [
+      "fr",
+      "Les personnes handicapées sont-elles moins présentes aux échelons supérieurs?",
+      [
+        "explorer.html",
+        "accessibility-inclusion",
+        "barrier-comparisons"
+      ]
+    ],
+    [
+      "en",
+      "What does the evidence say about unfair treatment of women who are also racialized?",
+      [
+        "women-femmes",
+        "explorer.html",
+        "barrier-comparisons"
+      ]
+    ],
+    [
+      "fr",
+      "Que révèlent les données sur les traitements injustes envers les femmes également racialisées?",
+      [
+        "women-femmes",
+        "explorer.html",
+        "barrier-comparisons"
+      ]
+    ],
+    [
+      "en",
+      "I need a checklist for assessing a proposed reorganization",
+      [
+        "systemic-change"
+      ]
+    ],
+    [
+      "fr",
+      "Je cherche une liste de vérification pour évaluer une réorganisation proposée",
+      [
+        "systemic-change"
+      ]
+    ],
+    [
+      "en",
+      "How did government employee advocacy bodies develop over the decades?",
+      [
+        "equity-history"
+      ]
+    ],
+    [
+      "fr",
+      "Comment les organismes de défense des employés de l’État ont-ils évolué au fil des décennies?",
+      [
+        "equity-history"
+      ]
+    ],
+    [
+      "en",
+      "Where are the promises my agency made to improve inclusion?",
+      [
+        "departmental-plans",
+        "call-to-action",
+        "commitments-tracker"
+      ]
+    ],
+    [
+      "fr",
+      "Où sont les promesses de mon organisme pour améliorer l’inclusion?",
+      [
+        "departmental-plans",
+        "call-to-action",
+        "commitments-tracker"
+      ]
+    ],
+    [
+      "en",
+      "I want to read the actual survey file rather than a chart",
+      [
+        "survey-file-browser",
+        "data-catalogue",
+        "source-access"
+      ]
+    ],
+    [
+      "fr",
+      "Je veux consulter le fichier du sondage lui-même plutôt qu’un graphique",
+      [
+        "survey-file-browser",
+        "data-catalogue",
+        "source-access"
+      ]
+    ],
+    [
+      "en",
+      "What are other countries doing in their civil services?",
+      [
+        "global-public-service-equity"
+      ]
+    ],
+    [
+      "fr",
+      "Que font les fonctions publiques des autres pays?",
+      [
+        "global-public-service-equity"
+      ]
+    ],
+    [
+      "en",
+      "Federal Student Work Experience Program referrals",
+      [
+        "fswep-browser",
+        "youth-and-students"
+      ]
+    ],
+    [
+      "fr",
+      "Demandes de présentation du Programme fédéral d’expérience de travail étudiant",
+      [
+        "fswep-browser",
+        "youth-and-students"
+      ]
+    ],
+    [
+      "en",
+      "Find the official employer publications library",
+      [
+        "official-employer-publications",
+        "resource-library"
+      ]
+    ],
+    [
+      "fr",
+      "Trouver la bibliothèque des publications officielles des employeurs",
+      [
+        "official-employer-publications",
+        "resource-library"
+      ]
+    ],
+    [
+      "en",
+      "Where the data agree user guide",
+      [
+        "where-data-agree-guide",
+        "where-data-agree.html"
+      ]
+    ],
+    [
+      "fr",
+      "Guide pour comprendre les liens entre les sources de données",
+      [
+        "where-data-agree-guide",
+        "where-data-agree.html"
+      ]
+    ]
+  ]
+}
