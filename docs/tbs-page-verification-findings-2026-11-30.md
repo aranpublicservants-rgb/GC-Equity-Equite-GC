@@ -11,8 +11,10 @@ Reproduce with `python3 scripts/verify-tbs-pages.py` (writes `docs/tbs-page-veri
   the three representation groups and 1,740 for the Black subgroup, all equal (8,940 compared, 0 mismatches).
 - Persons-with-disabilities subgroup page, 2024, against `docs/drive-originals/TBS_disability_subgroups_by_department_2024-original.csv`:
   944 of 944 cells equal.
+- Indigenous subgroup page, 2025, against `docs/drive-originals/TBS_Indigenous_subgroups_by_department_2025-original.csv`:
+  792 of 792 cells equal; every organization on the page is in the CSV and vice versa.
 - English and French representation pages are identical in every table (27 of 27). Subgroup pages: 7 of 9 (Black)
-  and 5 of 9 (disability) tables identical.
+  5 of 9 (disability) and 8 of 9 (Indigenous) tables identical.
 
 ## Differences between the English and French subgroup pages
 
@@ -23,6 +25,7 @@ Reproduce with `python3 scripts/verify-tbs-pages.py` (writes `docs/tbs-page-veri
 | Black subgroups | 2023 | Patented Medicine Prices Review Board | footnote marker | 0 and 0,0 | suppressed in English, zero in French |
 | disability subgroups | 2018 | Office of the Commissioner for Federal Judicial Affairs | footnote marker | 0 / 0,0 | same pattern |
 | disability subgroups | 2019 | Office of the Commissioner of Lobbying | 0 / 0.0 | footnote marker | reverse pattern |
+| Indigenous subgroups | 2023 | Canada Economic Development for Quebec Regions; Canadian Transportation Agency | footnote marker | 0 / 0,0 | suppressed in English, zero in French |
 | Black subgroups | 2017 | (empty row) | empty English row | none | rendering artifact, no data |
 
 Interpretation is limited: the site does not publish any of these cells, and the verified CSV already records the
@@ -30,5 +33,4 @@ Interpretation is limited: the site does not publish any of these cells, and the
 
 ## Not covered
 
-- Indigenous subgroup pages (GC-0343, 2025) were not supplied.
 - A browser save is not server bytes, so this is not a checksum match against the publisher.

@@ -2,39 +2,6 @@
  "asOf": "2026-11-30",
  "pagesStored": [
   {
-   "file": "data/tbs-source-pages-2026-11-30/rep-d-en.html.gz",
-   "kind": "rep",
-   "group": "d",
-   "language": "en",
-   "url": "https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-public-service-representation-persons-disabilities-department-agency-departmental-workforce-availability-estimates.html",
-   "savedAt": "2026-11-30T07:05:04Z",
-   "sha256Html": "b23f5c0a8df47b4df7e6bed4b97008444f39e7d5ffa5536ae336489712b05495",
-   "copiesSaved": 1,
-   "copiesTablesIdentical": true
-  },
-  {
-   "file": "data/tbs-source-pages-2026-11-30/rep-d-fr.html.gz",
-   "kind": "rep",
-   "group": "d",
-   "language": "fr",
-   "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/representation-personnes-handicapees-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active.html",
-   "savedAt": "2026-11-30T07:05:10Z",
-   "sha256Html": "245e29eeaab0213f1c165355d338d32faf07f0ed99fa3c635c7e21d55ca59644",
-   "copiesSaved": 1,
-   "copiesTablesIdentical": true
-  },
-  {
-   "file": "data/tbs-source-pages-2026-11-30/rep-i-en.html.gz",
-   "kind": "rep",
-   "group": "i",
-   "language": "en",
-   "url": "https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-public-service-representation-indigenous-peoples-department-agency-departmental-workforce-availability-estimates.html",
-   "savedAt": "2026-11-30T07:04:37Z",
-   "sha256Html": "062cc29119722551247137d3a980b55e3f8c7fc93c26bf61463ad1bec4869a8f",
-   "copiesSaved": 1,
-   "copiesTablesIdentical": true
-  },
-  {
    "file": "data/tbs-source-pages-2026-11-30/rep-i-fr.html.gz",
    "kind": "rep",
    "group": "i",
@@ -46,68 +13,24 @@
    "copiesTablesIdentical": true
   },
   {
-   "file": "data/tbs-source-pages-2026-11-30/rep-v-en.html.gz",
-   "kind": "rep",
-   "group": "v",
+   "file": "data/tbs-source-pages-2026-11-30/sub-i-en.html.gz",
+   "kind": "sub",
+   "group": "i",
    "language": "en",
-   "url": "https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-public-service-representation-members-visible-minority-group-department-agency-departmental-workforce-availability-estimates.html",
-   "savedAt": "2026-11-30T07:05:30Z",
-   "sha256Html": "689229a06f03265bdb13df5aa894da464f6e6ff539b7a60c597b9d9bf4985dfc",
+   "url": "https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/distribution-public-service-canada-employees-designated-sub-group-department-indigenous-peoples.html",
+   "savedAt": "2026-11-30T09:24:11Z",
+   "sha256Html": "b090cd2fbf21949e2701e6250846f1e977808da053075bc66c5c03e5f18250ff",
    "copiesSaved": 1,
    "copiesTablesIdentical": true
   },
   {
-   "file": "data/tbs-source-pages-2026-11-30/rep-v-fr.html.gz",
-   "kind": "rep",
-   "group": "v",
+   "file": "data/tbs-source-pages-2026-11-30/sub-i-fr.html.gz",
+   "kind": "sub",
+   "group": "i",
    "language": "fr",
-   "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/representation-membres-minorites-visibles-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active.html",
-   "savedAt": "2026-11-30T07:05:39Z",
-   "sha256Html": "44ededfef2784c96acd4c71fbee95c0f6ddb596cf9b555f25166a6fd4918a5da",
-   "copiesSaved": 1,
-   "copiesTablesIdentical": true
-  },
-  {
-   "file": "data/tbs-source-pages-2026-11-30/sub-b-en.html.gz",
-   "kind": "sub",
-   "group": "b",
-   "language": "en",
-   "url": "https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/distribution-public-service-canada-employees-designated-sub-group-department-members-visible-minorities.html",
-   "savedAt": "2026-11-30T07:06:28Z",
-   "sha256Html": "6cc063091f7fe1b265dba5b92677ddabf704dfd3322092737b6a98d84d76e529",
-   "copiesSaved": 2,
-   "copiesTablesIdentical": true
-  },
-  {
-   "file": "data/tbs-source-pages-2026-11-30/sub-b-fr.html.gz",
-   "kind": "sub",
-   "group": "b",
-   "language": "fr",
-   "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/repartition-employes-fonction-publique-canada-sous-groupe-designe-ministere-membres-minorites-visibles.html",
-   "savedAt": "2026-11-30T07:06:37Z",
-   "sha256Html": "d1aef297a4ff556e455cee6ef9e7c421ba3d9f9e42be235c09d07a7188c60ac0",
-   "copiesSaved": 2,
-   "copiesTablesIdentical": true
-  },
-  {
-   "file": "data/tbs-source-pages-2026-11-30/sub-d-en.html.gz",
-   "kind": "sub",
-   "group": "d",
-   "language": "en",
-   "url": "https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/distribution-public-service-canada-employees-designated-sub-group-department-persons-disabilities.html",
-   "savedAt": "2026-11-30T07:06:52Z",
-   "sha256Html": "1ea5c733baffd74f51e170de333010eb31f4a497f150eb86b052ca936dc03220",
-   "copiesSaved": 1,
-   "copiesTablesIdentical": true
-  },
-  {
-   "file": "data/tbs-source-pages-2026-11-30/sub-d-fr.html.gz",
-   "kind": "sub",
-   "group": "d",
-   "language": "fr",
-   "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/repartition-employes-fonction-publique-canada-sous-groupe-designe-ministere-personnes-situation-handicapees.html",
-   "savedAt": "2026-11-30T07:06:58Z",
-   "sha256Html": "181435c8e604cda8a4cef0858ef489198dc0ecb7be38a9ad36cb6fb2cbeb3e2b",
+   "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/repartition-employes-fonction-publique-canada-sous-groupe-designe-ministere-peuples-autochtones.html",
+   "savedAt": "2026-11-30T09:24:24Z",
+   "sha256Html": "3bb70513917ddd5d9ac99a43af2c6b5f9ebb2bfb6f592593304369157cf744c3",
    "copiesSaved": 1,
    "copiesTablesIdentical": true
   }
@@ -212,6 +135,13 @@
      "pageShows": 175.0
     }
    ]
+  },
+  "subgroup-indigenous-2025-vs-verified-csv": {
+   "compared": 792,
+   "match": 792,
+   "mismatch": [],
+   "pageOnly": [],
+   "csvOnly": []
   },
   "english-vs-french": {
    "rep-d": {
@@ -414,12 +344,50 @@
       "unpairedFrenchRows": []
      }
     ]
+   },
+   "sub-i": {
+    "tables": 9,
+    "identical": 8,
+    "different": [
+     {
+      "table": 3,
+      "year": "2023",
+      "differingCells": [
+       {
+        "englishOrganization": "Canada Economic Development for Quebec Regions",
+        "frenchOrganization": "Développement économique Canada pour les régions du Québec",
+        "column": 8,
+        "english": "Footnote *",
+        "french": "0"
+       },
+       {
+        "englishOrganization": "Canada Economic Development for Quebec Regions",
+        "frenchOrganization": "Développement économique Canada pour les régions du Québec",
+        "column": 9,
+        "english": "Footnote *",
+        "french": "0,0"
+       },
+       {
+        "englishOrganization": "Canadian Transportation Agency",
+        "frenchOrganization": "Office des transports du Canada",
+        "column": 8,
+        "english": "Footnote *",
+        "french": "0"
+       },
+       {
+        "englishOrganization": "Canadian Transportation Agency",
+        "frenchOrganization": "Office des transports du Canada",
+        "column": 9,
+        "english": "Footnote *",
+        "french": "0,0"
+       }
+      ],
+      "unpairedFrenchRows": []
+     }
+    ]
    }
   }
  },
- "notSupplied": [
-  "sub-i-en",
-  "sub-i-fr"
- ],
+ "notSupplied": [],
  "limits": "A browser save is the page as the browser rebuilt it, not the server's bytes. This verifies values on the pages against the site's files, not the publisher's file."
 }

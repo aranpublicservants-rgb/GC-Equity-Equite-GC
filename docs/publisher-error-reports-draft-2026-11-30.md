@@ -39,5 +39,6 @@ The English and French versions of the subgroup representation tables on canada.
 - Black employees, 2023, Patented Medicine Prices Review Board; persons with disabilities, 2018, Office of the
   Commissioner for Federal Judicial Affairs: suppressed in English, shown as 0 in French.
 - Persons with disabilities, 2019, Office of the Commissioner of Lobbying: shown as 0 in English, suppressed in French.
+- Indigenous Peoples, 2023, Canada Economic Development for Quebec Regions and Canadian Transportation Agency: suppressed in English, shown as 0 in French.
 
 Could you confirm which version is correct, and whether the zero values should be suppressed?
