@@ -24,6 +24,7 @@ for(const hub of ['pride-fierte','racialized-racises']){
  await page.locator('#profileOut table').first().waitFor({timeout:60000});
  await page.locator('#brOut table').waitFor({timeout:60000});
  assert.equal(await page.locator('#qxTheme').inputValue(),q.ind_en,hub+' topic restored');
+ assert.equal(await page.locator('#evidence-actions ul.en a').count(),5,hub+' action pathways');
  assert.equal(await page.locator('#qxGroup').inputValue(),group.id,hub+' group restored');
  assert.equal(await page.locator('#qxQuestion').inputValue(),q.id,hub+' question restored');
  assert.equal(await page.locator('#brDept').inputValue(),String(dept.id),hub+' branch department restored');
@@ -86,6 +87,35 @@ await page.goto(base+'women-femmes/?lang=en',{waitUntil:'domcontentloaded',timeo
 await page.locator('#gce-global-shell .gce-global-language').click();
 await page.waitForFunction(()=>document.documentElement.lang.startsWith('fr'));
 console.log('PASS equity-group language continuity',width);
+assert.equal(await page.locator('#evidence-actions').isVisible(),true,'women action section available in French');
+assert.equal(await page.locator('#evidence-actions ul.fr a:visible').count(),4);
+assert.equal(await page.locator('a.skip[href="#main"],a.gce-global-skip[href="#main"]').count(),1,'one same-target skip link');
+await page.goto(base+'communities/black/?lang=fr',{waitUntil:'domcontentloaded',timeout:90000});
+await page.locator('#black-evidence-actions').waitFor({state:'visible'});
+assert.equal(await page.locator('#black-evidence-actions a').count(),4);
+assert.ok((await page.locator('#black-evidence-actions a[href*="recourse/fr/"]').getAttribute('href')).includes('lang=fr'));
+assert.equal(await page.locator('a.skip[href="#content"],a.gce-global-skip[href="#content"]').count(),1);
+await page.goto(base+'youth-and-students/?lang=fr',{waitUntil:'domcontentloaded',timeout:90000});
+assert.equal(await page.locator('#youth-action-h').textContent(),'Passer des données à l’action');
+assert.equal(await page.locator('#youth-action-h + ul a').count(),3);
+await page.locator('#lang').click();
+await page.goto(base+'youth-and-students/',{waitUntil:'domcontentloaded',timeout:90000});
+assert.equal(await page.locator('html').getAttribute('lang'),'en','youth preference survives navigation');
+await page.goto(base+'accessibility-inclusion/?lang=fr',{waitUntil:'domcontentloaded',timeout:90000});
+assert.equal(await page.locator('#access-action-fr').isVisible(),true);
+assert.equal(await page.locator('#access-action-fr + ul a').count(),3);
+await page.goto(base+'duty-to-accommodate/?lang=fr',{waitUntil:'domcontentloaded',timeout:90000});
+const accommodationLink=page.locator('main a[data-href-fr*="fr-q86"]');
+assert.equal(new URL(await accommodationLink.getAttribute('href'),page.url()).hash,'#fr-q86');
+assert.equal(new URL(await accommodationLink.getAttribute('href'),page.url()).searchParams.get('lang'),'fr');
+await page.locator('#static-accommodation-table summary').click();
+assert.match(await page.locator('#static-accommodation-table th').nth(1).textContent(),/mesures d’adaptation/);
+assert.equal(await page.locator('#static-accommodation-table [role="region"]').getAttribute('aria-label'),'Tableau statique des mesures d’adaptation par organisme');
+await page.locator('#enLang').click();
+assert.equal(new URL(await accommodationLink.getAttribute('href'),page.url()).hash,'#en-q86');
+console.log('PASS evidence-to-action group pages and localized accommodation links',width);
+
+
 // A focused barrier measure keeps complete published rows and the original exports.
 await page.goto(base+'barrier-comparisons/?lang=en',{waitUntil:'domcontentloaded',timeout:90000});
 await page.locator('#barrier-measure').waitFor({state:'visible'});
@@ -101,6 +131,7 @@ assert.equal(await page.locator('#en-q86 tbody tr:visible').count(),0);
 assert.equal(await page.locator('#en-q86 tbody tr').count(),total);
 await page.locator('.barrier-reset').click();
 assert.equal(await page.locator('#barrier-measure').inputValue(),'all');
+for(const id of ['q72','q86','q87','q88','rep-w','rep-i','rep-d','rep-v']){assert.equal(await page.locator('#en-'+id+' .gce-evidence-next a').count(),1,id+' English action');assert.equal(await page.locator('#fr-'+id+' .gce-evidence-next a').count(),1,id+' French action');}
 assert.equal(await page.locator('#en-q86 tbody tr:visible').count(),total);
 await page.goto(base+'barrier-comparisons/?lang=fr#fr-q87',{waitUntil:'domcontentloaded',timeout:90000});
 assert.equal(await page.locator('#barrier-measure').inputValue(),'q87');
