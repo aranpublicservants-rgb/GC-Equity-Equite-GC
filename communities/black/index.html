@@ -110,7 +110,9 @@
 <noscript><p>Interactive charts need JavaScript. The published figures above remain available. / Les graphiques interactifs nécessitent JavaScript. Les données publiées ci-dessus restent accessibles.</p></noscript>
 <script>
 "use strict";
-var lang = new URLSearchParams(location.search).get("lang")==="fr" ? "fr" : "en";
+var preferred = new URLSearchParams(location.search).get("lang");
+if(preferred!=="en" && preferred!=="fr"){try{preferred=localStorage.getItem("gcEquityLang");}catch(e){}}
+var lang=preferred==="fr"?"fr":"en";
 var root = document.documentElement;
 
 /* Every figure is transcribed from published Government of Canada data.
@@ -660,6 +662,7 @@ function buildDeptCompare(){
 function render(){
   var R = DATA.rep, b = DATA.black, e = DATA.all, M = DATA.median, D = DATA.deptDist;
   root.lang = lang;
+  try{var langURL=new URL(location.href);langURL.searchParams.set("lang",lang);history.replaceState(history.state,"",langURL);localStorage.setItem("gcEquityLang",lang);}catch(e){}
   document.title = L("Black employees in the federal public service", "Les employ\u00e9s noirs dans la fonction publique f\u00e9d\u00e9rale");
   document.getElementById("brand").textContent = document.title;
   document.getElementById("skip").textContent = L("Skip to content","Aller au contenu");
@@ -885,6 +888,8 @@ function render(){
       "Petits d\u00e9nombrements supprim\u00e9s : les donn\u00e9es de sondage pour les employ\u00e9s noirs sont supprim\u00e9es dans "+(DATA.deptDist.total - DATA.deptDist.withBlack)+" des "+DATA.deptDist.total+" organisations, les niveaux EX-04 et EX-05 sont supprim\u00e9s, et le d\u00e9nombrement noir est supprim\u00e9 dans "+DATA.occSuppressed+" cat\u00e9gories professionnelles et dans deux territoires.")
   ].map(function(x){ return "<li>"+x+"</li>"; }).join("");
   H.push('<ul>'+gaps+'</ul>');
+
+  H.push(L("<section id=\"black-evidence-actions\" class=\"gce-evidence-next\" aria-labelledby=\"black-action-h\"><h2 id=\"black-action-h\">Turn the evidence into action</h2><ul><li>For reported racism and discrimination, examine complaint handling, reporting barriers and prevention measures. <a href=\"../../racism-hazard-prevention/?lang=en\">Review systemic workplace risks</a>.</li><li>For career and leadership differences, review criteria, screening and access to acting and promotion opportunities. <a href=\"../../systemic-change/hr-process-toolkit/?lang=en#stages\">Review staffing stages</a>.</li><li>For organizational differences, identify the group, comparison, period and response base before asking for follow-up. <a href=\"../../organizations.html?lang=en\">Find your department’s evidence</a>.</li><li>For an individual concern, use the separate <a href=\"../../recourse/?lang=en\">recourse options guide</a>. Group-level evidence does not determine an individual case.</li></ul></section>","<section id=\"black-evidence-actions\" class=\"gce-evidence-next\" aria-labelledby=\"black-action-h\"><h2 id=\"black-action-h\">Passer des données à l’action</h2><ul><li>Pour les expériences déclarées de racisme et de discrimination, examinez le traitement des plaintes, les obstacles au signalement et les mesures de prévention. <a href=\"../../racism-hazard-prevention/index-fr.html?lang=fr\">Examiner les risques systémiques au travail</a>.</li><li>Pour les écarts de carrière et de leadership, examinez les critères, la présélection et l’accès aux affectations intérimaires et aux promotions. <a href=\"../../systemic-change/hr-process-toolkit/?lang=fr#stages\">Examiner les étapes de dotation</a>.</li><li>Pour les écarts entre organismes, précisez le groupe, la comparaison, la période et la base de répondants avant de demander un suivi. <a href=\"../../organizations.html?lang=fr\">Trouver les données de votre ministère</a>.</li><li>Pour un problème individuel, consultez le <a href=\"../../recourse/fr/?lang=fr\">guide distinct sur les options de recours</a>. Les données sur un groupe ne déterminent pas l’issue d’un cas individuel.</li></ul></section>"));
 
   /* 9. Builders */
   H.push('<h2 id="first-brief">'+L("Build a briefing note or data request","Cr\u00e9er une note d'information ou une demande de donn\u00e9es")+'</h2>');
