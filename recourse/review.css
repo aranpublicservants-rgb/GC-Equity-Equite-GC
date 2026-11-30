@@ -11,3 +11,8 @@
 
 /* Tap targets (WCAG 2.2 2.5.8): each source link gets at least 24 px of height. */
 #sources li a{display:inline-block;min-height:24px;padding:2px 0}
+
+/* Reflow (WCAG 1.4.10): glossary columns may shrink below their longest word; stack on narrow screens. */
+dl{grid-template-columns:minmax(0,1fr) minmax(0,2.5fr)}
+dl dt,dl dd{overflow-wrap:anywhere;min-width:0}
+@media (max-width:30rem){dl{grid-template-columns:minmax(0,1fr)}}
