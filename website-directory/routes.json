@@ -1764,12 +1764,6 @@
     "group": "equity"
   },
   {
-    "path": "branch-equity.html#q65-comparisons",
-    "en": "Compare reported discrimination across departments and branches",
-    "fr": "Comparer la discrimination déclarée entre ministères et directions",
-    "group": "views"
-  },
-  {
     "path": "systemic-change/department-evidence-explorer/?lens=workforce",
     "en": "How people are represented and leave the workforce",
     "fr": "Représentation et départs",
@@ -1803,6 +1797,12 @@
     "path": "systemic-change/department-evidence-explorer/?lens=regions",
     "en": "Regional opportunities",
     "fr": "Possibilités régionales",
+    "group": "views"
+  },
+  {
+    "path": "branch-equity.html#q65-comparisons",
+    "en": "Compare reported discrimination across departments and branches",
+    "fr": "Comparer la discrimination déclarée entre ministères et directions",
     "group": "views"
   },
   {
@@ -1845,6 +1845,12 @@
     "path": "systemic-change/decision-equity-check/#system",
     "en": "Review an existing system",
     "fr": "Examiner un système existant",
+    "group": "views"
+  },
+  {
+    "path": "website-directory/#all-links",
+    "en": "Search all individual pages",
+    "fr": "Rechercher dans toutes les pages",
     "group": "views"
   }
 ]
