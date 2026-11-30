@@ -9,7 +9,7 @@
   "downloadable": 382,
   "searchable": 205,
   "departmental": 163,
-  "analysis": 83,
+  "analysis": 67,
   "excluded": 155,
   "noEvidence": 0
  },
@@ -545,6 +545,7 @@
     "scripts/build-department-survey-trends.py"
    ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/pses-2018/2018_PSES_SAFF_Subset-1_Sous-ensemble-1.csv.gz",
@@ -695,6 +696,7 @@
     "scripts/build-department-survey-trends.py"
    ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/pses-2019/2019_PSES_SAFF_-20subset-1_Sous-ensemble-1.csv.gz",
@@ -867,13 +869,10 @@
    "searchable": true,
    "departmental": 246,
    "analysis": [
-    "data/pses-trend-2019-2024.json",
-    "scripts/build-department-profiles.py",
-    "scripts/build-department-survey-trends.py",
-    "scripts/build-pses-level1-map.py",
-    "scripts/build-pses-trend.py"
+    "scripts/build-department-survey-trends.py"
    ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/pses-2020/subset-1-sous-ensemble-1.csv.gz",
@@ -1110,6 +1109,7 @@
     "scripts/build-department-survey-trends.py"
    ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/pses-2022-2023/subset-1-2022_2023-pses-open-dataset-with-labels_sous-ensemble-1-ensemble-de-donnees-ouvertes-du.csv.gz",
@@ -1670,8 +1670,11 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 74,
-   "analysis": [],
-   "excluded": null
+   "analysis": [
+    "assets/department-page.js"
+   ],
+   "excluded": null,
+   "analysisReview": "used"
   },
   {
    "id": "GC-0079",
@@ -2351,10 +2354,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "where-data-agree.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/snps-2021/snps-2021-by-department.csv",
@@ -2379,10 +2381,10 @@
    "searchable": true,
    "departmental": 5,
    "analysis": [
-    "scripts/build-where-data-agree.py",
-    "where-data-agree.js"
+    "scripts/build-where-data-agree.py"
    ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS02.csv.gz",
@@ -2407,10 +2409,10 @@
    "searchable": true,
    "departmental": 5,
    "analysis": [
-    "scripts/build-where-data-agree.py",
-    "where-data-agree.js"
+    "scripts/build-where-data-agree.py"
    ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS03.csv.gz",
@@ -2435,10 +2437,10 @@
    "searchable": true,
    "departmental": 5,
    "analysis": [
-    "scripts/build-where-data-agree.py",
-    "where-data-agree.js"
+    "scripts/build-where-data-agree.py"
    ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS04.csv.gz",
@@ -2463,10 +2465,10 @@
    "searchable": true,
    "departmental": 5,
    "analysis": [
-    "scripts/build-where-data-agree.py",
-    "where-data-agree.js"
+    "scripts/build-where-data-agree.py"
    ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS05.csv.gz",
@@ -2490,10 +2492,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 5,
-   "analysis": [
-    "where-data-agree.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS06.csv.gz",
@@ -2517,10 +2518,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 5,
-   "analysis": [
-    "where-data-agree.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS07.csv.gz",
@@ -2544,10 +2544,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 5,
-   "analysis": [
-    "where-data-agree.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS08.csv.gz",
@@ -2571,10 +2570,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 5,
-   "analysis": [
-    "where-data-agree.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS09.csv.gz",
@@ -2598,10 +2596,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 5,
-   "analysis": [
-    "where-data-agree.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS10.csv.gz",
@@ -2625,10 +2622,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 5,
-   "analysis": [
-    "where-data-agree.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS11.csv.gz",
@@ -2652,10 +2648,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "where-data-agree.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/snps-2021/snps-2021-data-visualization-dataset.csv",
@@ -2679,10 +2674,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "where-data-agree.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/snps-2021/snps-2021-response-profile-data.csv",
@@ -2706,10 +2700,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "where-data-agree.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/snps-2021/snps-2021-list-of-questions.csv",
@@ -2733,10 +2726,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "where-data-agree.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/snps-2021/snps-2021-list-of-departments.csv",
@@ -2760,10 +2752,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "where-data-agree.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/snps-2021/CFPPSC_SNPS16.csv.gz",
@@ -4904,8 +4895,11 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "gc-dashboard.js"
+   ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/psc/ar2a.csv",
@@ -4954,8 +4948,11 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 3,
-   "analysis": [],
+   "analysis": [
+    "gc-dashboard.js"
+   ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/psc/CFPPSC_AR2C.csv",
@@ -4979,8 +4976,11 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "gc-dashboard.js"
+   ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/psc/ar2d.csv",
@@ -5004,8 +5004,11 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-psc-data.py"
+   ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/psc/ar4a.csv",
@@ -5029,8 +5032,11 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-psc-data.py"
+   ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/psc/ar4b.csv",
@@ -5054,8 +5060,11 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-psc-data.py"
+   ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/psc/ar4c.csv",
@@ -5079,8 +5088,11 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-psc-data.py"
+   ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/psc/ar4d.csv",
@@ -5104,8 +5116,11 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-psc-data.py"
+   ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/psc/ar4e.csv",
@@ -5204,8 +5219,11 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-psc-data.py"
+   ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/psc/demo_ee.csv",
@@ -5229,8 +5247,11 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "gc-dashboard.js"
+   ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/psc/demo_fol.csv",
@@ -5354,8 +5375,11 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 5,
-   "analysis": [],
+   "analysis": [
+    "gc-dashboard.js"
+   ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/psc/internal_mob.csv",
@@ -5774,8 +5798,11 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "assets/fswep-browser.js"
+   ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/psc-fswep-referrals/fswep_depts_ads_referrals_opengov-as-of-november-5-2026-single-tab.csv.gz",
@@ -6167,10 +6194,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-or-agency-march-2026-fr.csv",
@@ -6198,6 +6224,7 @@
     "systemic-change/department-evidence.js"
    ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-tenure-march-2026-en.csv",
@@ -6221,10 +6248,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-tenure-march-2026-fr.csv",
@@ -6249,10 +6275,11 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [
-    "systemic-change/austerity-enhancements.js",
-    "systemic-change/department-evidence.js"
+    "systemic-change/department-evidence.js",
+    "systemic-change/austerity-enhancements.js"
    ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-province-march-2026-en.csv",
@@ -6276,10 +6303,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-province-march-2026-fr.csv",
@@ -6343,10 +6369,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-average-age-march-2026-en.csv",
@@ -6370,10 +6395,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-average-age-march-2026-fr.csv",
@@ -6398,9 +6422,11 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [
+    "scripts/build-harmonized-population.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null,
+   "analysisReview": "used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-first-official-language-march-2026-en.csv",
@@ -6424,9 +6450,11 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-harmonized-population.py"
+   ],
    "excluded": null,
-   "analysisReview": "not used"
+   "analysisReview": "used"
   },
   {
    "id": "GC-0281",
@@ -6444,10 +6472,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-sex-march-2026-en.csv",
@@ -6491,10 +6518,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-province-and-tenure-march-2026-en.csv",
@@ -6518,10 +6544,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-province-and-tenure-march-2026-fr.csv",
@@ -6545,10 +6570,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-province-march-2026-en.csv",
@@ -6572,10 +6596,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-province-march-2026-fr.csv",
@@ -6599,10 +6622,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-national-capital-region-march-2026-en.csv",
@@ -6626,10 +6648,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-national-capital-region-march-2026-fr.csv",
@@ -6653,10 +6674,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-tenure-march-2026-en.csv",
@@ -6680,10 +6700,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-tenure-march-2026-fr.csv",
@@ -6707,10 +6726,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-first-official-language-march-2026-en.csv",
@@ -6734,10 +6752,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-first-official-language-march-2026-fr.csv",
@@ -6761,10 +6778,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-age-band-march-2026-en.csv",
@@ -6788,10 +6804,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
+   "analysis": [],
    "excluded": null,
+   "analysisReview": "not used",
    "verifiedDrivePaths": [
     {
      "path": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-age-band-march-2026-fr.csv",

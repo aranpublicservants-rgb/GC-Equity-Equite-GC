@@ -8,22 +8,25 @@ or it is only held for fetching and checks. Static evidence only: no browser run
 ## Totals
 
 - Pages: 341 (233 department profile, 83 page, 25 tool).
-- Data files: 5167 (2785 feeds a build script, 2097 used by the site, 259 offered for download only, 23 held for fetching or checks, 3 unclear: a build script names a file of the same name).
+- Data files: 5167 (2852 in a folder a build script reads, 1746 in a catalogue or folder the site reads, 282 offered for download only, 217 used by the site, 41 feeds a build script, 26 held for fetching or checks, 3 unclear: a build script names a file of the same name).
 - GitHub Actions workflows: 40.
-- Source register (2026-11-29): 383 eligible entries; 382 hosted, 205 searchable, 83 used in analysis, 380 fully verified. "Searchable" and "used in analysis" are narrow technical flags (in the assistant catalogue; named by a build script); the per-file table below is the better guide to what the site actually uses.
+- Source register (2026-11-29): 383 eligible entries; 382 hosted, 205 searchable, 67 used in analysis, 380 fully verified. "Searchable" and "used in analysis" are narrow technical flags (in the assistant catalogue; named by a build script); the per-file table below is the better guide to what the site actually uses.
 
 ## Source register vs what the site does 
 
-- The register says **not used in analysis**, but the site uses or builds from the files: 143 entries.
+- The register says **not used in analysis**, but the site uses or builds from the files: 0 entries.
 - The register says **used in analysis**, but no page or build script reads the entry's own hosted copies: 0 entries. This is a lead, not a defect: the code the register names (`registerAnalysisBy` in the JSON) may read another copy of the same data. Check that code before treating any of these as unused.
-- Reviewed by reading the code (`data/register-analysis-review-*.json`, applied by the register): 54 entries, 20 used and 34 not used. These are not listed as leads.
+- Reviewed by reading the code (`data/register-analysis-review-*.json`, applied by the register): 108 entries, 45 used and 63 not used. These are not listed as leads.
 
 | What the site does with the entry's files | Entries |
 |---|---|
-| used by the site | 158 |
-| offered for download only | 111 |
-| feeds a build script | 64 |
+| offered for download only | 128 |
+| in a catalogue or folder the site reads | 117 |
 | large file on the pses-data branch | 47 |
+| feeds a build script | 37 |
+| in a folder a build script reads | 36 |
+| used by the site | 12 |
+| held for fetching or checks | 3 |
 | unclear: a build script names a file of the same name | 2 |
 | no hosted copy | 1 |
 
@@ -148,32 +151,32 @@ Department profiles: 233 pages built by `scripts/build-department-pages.py`; lis
 
 | Folder | Files | Used by the site | Feeds a build script | Unclear (same file name) | Offered for download only | Held for fetching or checks | Not referenced |
 |---|---|---|---|---|---|---|---|
-| `assets` | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
-| `assets/branch-q65-gaps` | 7 | 7 | 0 | 0 | 0 | 0 | 0 |
-| `assets/department-group-trends` | 70 | 70 | 0 | 0 | 0 | 0 | 0 |
-| `assets/department-key-findings` | 10 | 0 | 10 | 0 | 0 | 0 | 0 |
-| `assets/department-survey-trends` | 70 | 70 | 0 | 0 | 0 | 0 | 0 |
-| `data` | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
-| `data/department-profiles` | 92 | 89 | 3 | 0 | 0 | 0 | 0 |
-| `data/ee-reports` | 12 | 10 | 2 | 0 | 0 | 0 | 0 |
-| `data/employer-equity-sources-2026-11` | 44 | 44 | 0 | 0 | 0 | 0 | 0 |
-| `data/october-2026` | 12 | 11 | 1 | 0 | 0 | 0 | 0 |
-| `data/october-source-recovery` | 6 | 0 | 6 | 0 | 0 | 0 | 0 |
-| `data/open-canada-2026-11` | 208 | 153 | 55 | 0 | 0 | 0 | 0 |
-| `data/psc` | 57 | 57 | 0 | 0 | 0 | 0 | 0 |
-| `data/pses-2024-branches` | 67 | 67 | 0 | 0 | 0 | 0 | 0 |
-| `data/public-source-archive-2026-11-24` | 20 | 0 | 20 | 0 | 0 | 0 | 0 |
+| `assets` | 25 | 22 | 2 | 0 | 0 | 0 | 0 |
+| `assets/branch-q65-gaps` | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `assets/department-group-trends` | 70 | 0 | 1 | 0 | 0 | 0 | 0 |
+| `assets/department-key-findings` | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `assets/department-survey-trends` | 70 | 0 | 1 | 0 | 0 | 0 | 0 |
+| `data` | 30 | 15 | 7 | 0 | 0 | 0 | 0 |
+| `data/department-profiles` | 92 | 89 | 0 | 0 | 0 | 0 | 0 |
+| `data/ee-reports` | 12 | 0 | 1 | 0 | 0 | 0 | 0 |
+| `data/employer-equity-sources-2026-11` | 44 | 0 | 11 | 0 | 0 | 0 | 0 |
+| `data/october-2026` | 12 | 6 | 2 | 0 | 0 | 0 | 0 |
+| `data/october-source-recovery` | 6 | 0 | 0 | 0 | 6 | 0 | 0 |
+| `data/open-canada-2026-11` | 208 | 4 | 4 | 0 | 0 | 0 | 0 |
+| `data/psc` | 57 | 8 | 5 | 0 | 0 | 0 | 0 |
+| `data/pses-2024-branches` | 67 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `data/public-source-archive-2026-11-24` | 20 | 0 | 0 | 0 | 17 | 3 | 0 |
 | `data/qa` | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
 | `data/register-gaps-2026-11` | 268 | 0 | 7 | 2 | 259 | 0 | 0 |
-| `data/restored` | 2957 | 276 | 2681 | 0 | 0 | 0 | 0 |
+| `data/restored` | 2957 | 25 | 0 | 0 | 0 | 0 | 0 |
 | `data/tbs-ee-annual-reports` | 10 | 0 | 0 | 1 | 0 | 9 | 0 |
 | `data/tbs-source-pages-2026-11-30` | 13 | 0 | 0 | 0 | 0 | 13 | 0 |
-| `dfo/data` | 100 | 100 | 0 | 0 | 0 | 0 | 0 |
-| `dnd/data` | 813 | 813 | 0 | 0 | 0 | 0 | 0 |
-| `isc/data` | 54 | 54 | 0 | 0 | 0 | 0 | 0 |
-| `isc/equity-explorer` | 121 | 121 | 0 | 0 | 0 | 0 | 0 |
-| `recourse/data` | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
-| `women-femmes/data` | 95 | 95 | 0 | 0 | 0 | 0 | 0 |
+| `dfo/data` | 100 | 3 | 0 | 0 | 0 | 0 | 0 |
+| `dnd/data` | 813 | 7 | 0 | 0 | 0 | 0 | 0 |
+| `isc/data` | 54 | 3 | 0 | 0 | 0 | 0 | 0 |
+| `isc/equity-explorer` | 121 | 4 | 0 | 0 | 0 | 0 | 0 |
+| `recourse/data` | 5 | 4 | 0 | 0 | 0 | 0 | 0 |
+| `women-femmes/data` | 95 | 27 | 0 | 0 | 0 | 0 | 0 |
 
 "Not referenced" means no page, shared script, build script or workflow names the file or its folder. That is
 a lead, not a verdict: check the file before treating it as unused.
