@@ -1,0 +1,425 @@
+{
+ "asOf": "2026-11-30",
+ "pagesStored": [
+  {
+   "file": "data/tbs-source-pages-2026-11-30/rep-d-en.html.gz",
+   "kind": "rep",
+   "group": "d",
+   "language": "en",
+   "url": "https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-public-service-representation-persons-disabilities-department-agency-departmental-workforce-availability-estimates.html",
+   "savedAt": "2026-11-30T07:05:04Z",
+   "sha256Html": "b23f5c0a8df47b4df7e6bed4b97008444f39e7d5ffa5536ae336489712b05495",
+   "copiesSaved": 1,
+   "copiesTablesIdentical": true
+  },
+  {
+   "file": "data/tbs-source-pages-2026-11-30/rep-d-fr.html.gz",
+   "kind": "rep",
+   "group": "d",
+   "language": "fr",
+   "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/representation-personnes-handicapees-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active.html",
+   "savedAt": "2026-11-30T07:05:10Z",
+   "sha256Html": "245e29eeaab0213f1c165355d338d32faf07f0ed99fa3c635c7e21d55ca59644",
+   "copiesSaved": 1,
+   "copiesTablesIdentical": true
+  },
+  {
+   "file": "data/tbs-source-pages-2026-11-30/rep-i-en.html.gz",
+   "kind": "rep",
+   "group": "i",
+   "language": "en",
+   "url": "https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-public-service-representation-indigenous-peoples-department-agency-departmental-workforce-availability-estimates.html",
+   "savedAt": "2026-11-30T07:04:37Z",
+   "sha256Html": "062cc29119722551247137d3a980b55e3f8c7fc93c26bf61463ad1bec4869a8f",
+   "copiesSaved": 1,
+   "copiesTablesIdentical": true
+  },
+  {
+   "file": "data/tbs-source-pages-2026-11-30/rep-i-fr.html.gz",
+   "kind": "rep",
+   "group": "i",
+   "language": "fr",
+   "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/representation-autochtones-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active.html",
+   "savedAt": "2026-11-30T07:04:44Z",
+   "sha256Html": "6cc7600848333565e24f96f3842d3af82163f3111a58988aa66c884d1cf6e6b7",
+   "copiesSaved": 1,
+   "copiesTablesIdentical": true
+  },
+  {
+   "file": "data/tbs-source-pages-2026-11-30/rep-v-en.html.gz",
+   "kind": "rep",
+   "group": "v",
+   "language": "en",
+   "url": "https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-public-service-representation-members-visible-minority-group-department-agency-departmental-workforce-availability-estimates.html",
+   "savedAt": "2026-11-30T07:05:30Z",
+   "sha256Html": "689229a06f03265bdb13df5aa894da464f6e6ff539b7a60c597b9d9bf4985dfc",
+   "copiesSaved": 1,
+   "copiesTablesIdentical": true
+  },
+  {
+   "file": "data/tbs-source-pages-2026-11-30/rep-v-fr.html.gz",
+   "kind": "rep",
+   "group": "v",
+   "language": "fr",
+   "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/representation-membres-minorites-visibles-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active.html",
+   "savedAt": "2026-11-30T07:05:39Z",
+   "sha256Html": "44ededfef2784c96acd4c71fbee95c0f6ddb596cf9b555f25166a6fd4918a5da",
+   "copiesSaved": 1,
+   "copiesTablesIdentical": true
+  },
+  {
+   "file": "data/tbs-source-pages-2026-11-30/sub-b-en.html.gz",
+   "kind": "sub",
+   "group": "b",
+   "language": "en",
+   "url": "https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/distribution-public-service-canada-employees-designated-sub-group-department-members-visible-minorities.html",
+   "savedAt": "2026-11-30T07:06:28Z",
+   "sha256Html": "6cc063091f7fe1b265dba5b92677ddabf704dfd3322092737b6a98d84d76e529",
+   "copiesSaved": 2,
+   "copiesTablesIdentical": true
+  },
+  {
+   "file": "data/tbs-source-pages-2026-11-30/sub-b-fr.html.gz",
+   "kind": "sub",
+   "group": "b",
+   "language": "fr",
+   "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/repartition-employes-fonction-publique-canada-sous-groupe-designe-ministere-membres-minorites-visibles.html",
+   "savedAt": "2026-11-30T07:06:37Z",
+   "sha256Html": "d1aef297a4ff556e455cee6ef9e7c421ba3d9f9e42be235c09d07a7188c60ac0",
+   "copiesSaved": 2,
+   "copiesTablesIdentical": true
+  },
+  {
+   "file": "data/tbs-source-pages-2026-11-30/sub-d-en.html.gz",
+   "kind": "sub",
+   "group": "d",
+   "language": "en",
+   "url": "https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/distribution-public-service-canada-employees-designated-sub-group-department-persons-disabilities.html",
+   "savedAt": "2026-11-30T07:06:52Z",
+   "sha256Html": "1ea5c733baffd74f51e170de333010eb31f4a497f150eb86b052ca936dc03220",
+   "copiesSaved": 1,
+   "copiesTablesIdentical": true
+  },
+  {
+   "file": "data/tbs-source-pages-2026-11-30/sub-d-fr.html.gz",
+   "kind": "sub",
+   "group": "d",
+   "language": "fr",
+   "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/repartition-employes-fonction-publique-canada-sous-groupe-designe-ministere-personnes-situation-handicapees.html",
+   "savedAt": "2026-11-30T07:06:58Z",
+   "sha256Html": "181435c8e604cda8a4cef0858ef489198dc0ecb7be38a9ad36cb6fb2cbeb3e2b",
+   "copiesSaved": 1,
+   "copiesTablesIdentical": true
+  }
+ ],
+ "checks": {
+  "site-json-vs-page-rep-i": {
+   "compared": 2400,
+   "match": 2400,
+   "mismatch": [],
+   "pageOnlyOrganizations": [
+    "Canadian Environmental Assessment Agency",
+    "Crown-Indigenous Relations and Northern Affairs",
+    "Infrastructure Canada",
+    "Office of the Governor General's Secretary",
+    "Office of the Governor General’s Secretary",
+    "lmpact Assessment Agency of Canada"
+   ],
+   "siteValuesNotOnPage": 23
+  },
+  "site-json-vs-page-rep-d": {
+   "compared": 2400,
+   "match": 2400,
+   "mismatch": [],
+   "pageOnlyOrganizations": [
+    "Canadian Environmental Assessment Agency",
+    "Crown-Indigenous Relations and Northern Affairs",
+    "Infrastructure Canada",
+    "Office of the Governor General’s Secretary",
+    "lmpact Assessment Agency of Canada"
+   ],
+   "siteValuesNotOnPage": 23
+  },
+  "site-json-vs-page-rep-v": {
+   "compared": 2400,
+   "match": 2400,
+   "mismatch": [],
+   "pageOnlyOrganizations": [
+    "Canadian Environmental Assessment Agency",
+    "Crown-Indigenous Relations and Northern Affairs",
+    "Infrastructure Canada",
+    "Office of the Governor General’s Secretary",
+    "lmpact Assessment Agency of Canada"
+   ],
+   "siteValuesNotOnPage": 23
+  },
+  "site-json-vs-page-sub-b": {
+   "compared": 1740,
+   "match": 1740,
+   "mismatch": [],
+   "pageOnlyOrganizations": [
+    "",
+    "Crown-Indigenous Relations and Northern Affairs CanadaFootnote 3",
+    "Crown-Indigenous Relations and Northern Affairs CanadaFootnote 4",
+    "Fisheries and Oceans CanadaFootnote 2",
+    "Health CanadaFootnote 3",
+    "Health CanadaFootnote 4",
+    "Impact Assessment Agency of CanadaFootnote 5",
+    "Indigenous Services CanadaFootnote 3",
+    "Indigenous Services CanadaFootnote 4",
+    "Infrastructure Canada",
+    "National DefenceFootnote 1",
+    "Office of the Governor General's Secretary",
+    "Office of the Governor General’s Secretary",
+    "Royal Canadian Mounted PoliceFootnote 3",
+    "Western Economic Diversification CanadaFootnote 4",
+    "Western Economic Diversification CanadaFootnote 6",
+    "lmpact Assessment Agency of Canada"
+   ],
+   "siteValuesNotOnPage": 43
+  },
+  "subgroup-disability-2024-vs-verified-csv": {
+   "compared": 944,
+   "match": 944,
+   "mismatch": [],
+   "pageOnly": [
+    "National DefenceFootnote 1",
+    "Fisheries and Oceans CanadaFootnote 2",
+    "Royal Canadian Mounted PoliceFootnote 3",
+    "Health CanadaFootnote 4",
+    "Indigenous Services CanadaFootnote 4",
+    "Crown-Indigenous Relations and Northern Affairs CanadaFootnote 4",
+    "Impact Assessment Agency of CanadaFootnote 5",
+    "Western Economic Diversification CanadaFootnote 6",
+    "TotalFootnote 7"
+   ],
+   "csvOnly": [
+    "Crown-Indigenous Relations and Northern Affairs Canada",
+    "Fisheries and Oceans Canada (includes Canadian Coast Guard)",
+    "Health Canada",
+    "Impact Assessment Agency of Canada",
+    "Indigenous Services Canada",
+    "National Defence (civilian staff only)",
+    "Royal Canadian Mounted Police (public service employees only)",
+    "Total",
+    "Western Economic Diversification Canada (includes PacifiCan and PrairiesCan)"
+   ],
+   "annotatedAnomalies": [
+    {
+     "organization": "Canadian Northern Economic Development Agency",
+     "column": "mobility_number",
+     "csvAnnotation": "ANOMALY: TBS page shows 175",
+     "pageShows": 175.0
+    }
+   ]
+  },
+  "english-vs-french": {
+   "rep-d": {
+    "tables": 9,
+    "identical": 9,
+    "different": []
+   },
+   "rep-i": {
+    "tables": 9,
+    "identical": 9,
+    "different": []
+   },
+   "rep-v": {
+    "tables": 9,
+    "identical": 9,
+    "different": []
+   },
+   "sub-b": {
+    "tables": 9,
+    "identical": 7,
+    "different": [
+     {
+      "table": 3,
+      "year": "2023",
+      "differingCells": [
+       {
+        "englishOrganization": "Patented Medicine Prices Review Board Canada",
+        "frenchOrganization": "Conseil d’examen du prix des médicaments brevetés Canada",
+        "column": 14,
+        "english": "Footnote *",
+        "french": "0"
+       },
+       {
+        "englishOrganization": "Patented Medicine Prices Review Board Canada",
+        "frenchOrganization": "Conseil d’examen du prix des médicaments brevetés Canada",
+        "column": 15,
+        "english": "Footnote *",
+        "french": "0,0"
+       }
+      ],
+      "unpairedFrenchRows": []
+     },
+     {
+      "table": 9,
+      "year": "2017",
+      "differingCells": [
+       {
+        "englishRow": "",
+        "note": "no French row with the same all-employees value"
+       }
+      ],
+      "unpairedFrenchRows": []
+     }
+    ]
+   },
+   "sub-d": {
+    "tables": 9,
+    "identical": 5,
+    "different": [
+     {
+      "table": 1,
+      "year": "2025",
+      "differingCells": [
+       {
+        "englishOrganization": "Veterans Affairs Canada",
+        "frenchOrganization": "Anciens Combattants Canada",
+        "column": 7,
+        "english": "0.2",
+        "french": "0,0"
+       }
+      ],
+      "unpairedFrenchRows": []
+     },
+     {
+      "table": 2,
+      "year": "2024",
+      "differingCells": [
+       {
+        "englishOrganization": "Canadian Northern Economic Development Agency",
+        "frenchOrganization": "Agence canadienne de développement économique du Nord",
+        "column": 4,
+        "english": "175",
+        "french": "note *"
+       }
+      ],
+      "unpairedFrenchRows": []
+     },
+     {
+      "table": 7,
+      "year": "2019",
+      "differingCells": [
+       {
+        "englishOrganization": "Office of the Commissioner of Lobbying of Canada",
+        "frenchOrganization": "Commissariat à l'intégrité du secteur public du Canada",
+        "column": 4,
+        "english": "0",
+        "french": "Note * du tableau 2"
+       },
+       {
+        "englishOrganization": "Office of the Commissioner of Lobbying of Canada",
+        "frenchOrganization": "Commissariat à l'intégrité du secteur public du Canada",
+        "column": 5,
+        "english": "0.0",
+        "french": "Note * du tableau 2"
+       },
+       {
+        "englishOrganization": "Office of the Commissioner of Lobbying of Canada",
+        "frenchOrganization": "Commissariat à l'intégrité du secteur public du Canada",
+        "column": 6,
+        "english": "0",
+        "french": "Note * du tableau 2"
+       },
+       {
+        "englishOrganization": "Office of the Commissioner of Lobbying of Canada",
+        "frenchOrganization": "Commissariat à l'intégrité du secteur public du Canada",
+        "column": 7,
+        "english": "0.0",
+        "french": "Note * du tableau 2"
+       },
+       {
+        "englishOrganization": "Office of the Commissioner of Lobbying of Canada",
+        "frenchOrganization": "Commissariat à l'intégrité du secteur public du Canada",
+        "column": 10,
+        "english": "0",
+        "french": "Note * du tableau 2"
+       },
+       {
+        "englishOrganization": "Office of the Commissioner of Lobbying of Canada",
+        "frenchOrganization": "Commissariat à l'intégrité du secteur public du Canada",
+        "column": 11,
+        "english": "0.0",
+        "french": "Note * du tableau 2"
+       }
+      ],
+      "unpairedFrenchRows": [
+       "Commissariat au lobbying du Canada"
+      ]
+     },
+     {
+      "table": 8,
+      "year": "2018",
+      "differingCells": [
+       {
+        "englishOrganization": "Office of the Commissioner for Federal Judicial Affairs Canada",
+        "frenchOrganization": "Commissariat à la magistrature fédérale Canada",
+        "column": 4,
+        "english": "Table 4 Footnote *",
+        "french": "0"
+       },
+       {
+        "englishOrganization": "Office of the Commissioner for Federal Judicial Affairs Canada",
+        "frenchOrganization": "Commissariat à la magistrature fédérale Canada",
+        "column": 5,
+        "english": "Table 4 Footnote *",
+        "french": "0,0"
+       },
+       {
+        "englishOrganization": "Office of the Commissioner for Federal Judicial Affairs Canada",
+        "frenchOrganization": "Commissariat à la magistrature fédérale Canada",
+        "column": 6,
+        "english": "Table 4 Footnote *",
+        "french": "0"
+       },
+       {
+        "englishOrganization": "Office of the Commissioner for Federal Judicial Affairs Canada",
+        "frenchOrganization": "Commissariat à la magistrature fédérale Canada",
+        "column": 7,
+        "english": "Table 4 Footnote *",
+        "french": "0,0"
+       },
+       {
+        "englishOrganization": "Office of the Commissioner for Federal Judicial Affairs Canada",
+        "frenchOrganization": "Commissariat à la magistrature fédérale Canada",
+        "column": 8,
+        "english": "Table 4 Footnote *",
+        "french": "0"
+       },
+       {
+        "englishOrganization": "Office of the Commissioner for Federal Judicial Affairs Canada",
+        "frenchOrganization": "Commissariat à la magistrature fédérale Canada",
+        "column": 9,
+        "english": "Table 4 Footnote *",
+        "french": "0,0"
+       },
+       {
+        "englishOrganization": "Office of the Commissioner for Federal Judicial Affairs Canada",
+        "frenchOrganization": "Commissariat à la magistrature fédérale Canada",
+        "column": 10,
+        "english": "Table 4 Footnote *",
+        "french": "0"
+       },
+       {
+        "englishOrganization": "Office of the Commissioner for Federal Judicial Affairs Canada",
+        "frenchOrganization": "Commissariat à la magistrature fédérale Canada",
+        "column": 11,
+        "english": "Table 4 Footnote *",
+        "french": "0,0"
+       }
+      ],
+      "unpairedFrenchRows": []
+     }
+    ]
+   }
+  }
+ },
+ "notSupplied": [
+  "sub-i-en",
+  "sub-i-fr"
+ ],
+ "limits": "A browser save is the page as the browser rebuilt it, not the server's bytes. This verifies values on the pages against the site's files, not the publisher's file."
+}
