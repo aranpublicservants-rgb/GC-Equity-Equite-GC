@@ -1,9 +1,9 @@
 {
  "asOf": "2026-11-29",
  "eligible": 383,
- "gapEntries": 335,
+ "gapEntries": 334,
  "byClass": {
-  "substantive": 309,
+  "substantive": 308,
   "documentation": 9,
   "language-twin": 16,
   "interactive": 1
@@ -18,7 +18,7 @@
   "PSC-surveys|documentation": 6,
   "PSC-surveys|language-twin": 1,
   "PSC-surveys|substantive": 75,
-  "PSES|substantive": 66,
+  "PSES|substantive": 65,
   "TBS-EE-reports|interactive": 1,
   "TBS-EE-reports|substantive": 20,
   "accessibility|documentation": 1,
@@ -39,7 +39,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0149",
@@ -51,7 +51,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0150",
@@ -63,7 +63,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0152",
@@ -75,7 +75,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0153",
@@ -87,7 +87,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0154",
@@ -99,7 +99,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0155",
@@ -111,7 +111,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0156",
@@ -123,7 +123,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0158",
@@ -135,7 +135,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0159",
@@ -147,7 +147,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0160",
@@ -159,7 +159,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0161",
@@ -171,7 +171,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0162",
@@ -183,7 +183,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0163",
@@ -195,7 +195,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0164",
@@ -207,7 +207,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0166",
@@ -219,7 +219,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0167",
@@ -231,7 +231,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0121",
@@ -520,6 +520,126 @@
     "analysis"
    ],
    "departmental": 2
+  },
+  {
+   "id": "GC-0331",
+   "family": "TBS-EE-reports",
+   "name": "Employment Equity in the Public Service of Canada, 2014-2015 annual report tables",
+   "period": "2014-2015",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0332",
+   "family": "TBS-EE-reports",
+   "name": "Employment Equity in the Public Service of Canada, 2015-2016 annual report tables",
+   "period": "2015-2016",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0333",
+   "family": "TBS-EE-reports",
+   "name": "Employment Equity in the Public Service of Canada, 2016-2017 annual report tables",
+   "period": "2016-2017",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0334",
+   "family": "TBS-EE-reports",
+   "name": "Employment Equity in the Public Service of Canada, 2017-2018 annual report tables",
+   "period": "2017-2018",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0335",
+   "family": "TBS-EE-reports",
+   "name": "Employment Equity in the Public Service of Canada, 2018-2019 annual report tables",
+   "period": "2018-2019",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0336",
+   "family": "TBS-EE-reports",
+   "name": "Employment Equity in the Public Service of Canada, 2019-2020 annual report tables",
+   "period": "2019-2020",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0337",
+   "family": "TBS-EE-reports",
+   "name": "Employment Equity in the Public Service of Canada, 2020-2021 annual report tables",
+   "period": "2020-2021",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0338",
+   "family": "TBS-EE-reports",
+   "name": "Employment Equity in the Public Service of Canada, 2021-2022 annual report tables",
+   "period": "2021-2022",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0339",
+   "family": "TBS-EE-reports",
+   "name": "Employment Equity in the Public Service of Canada, 2022-2023 annual report tables",
+   "period": "2022-2023",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0341",
+   "family": "TBS-EE-reports",
+   "name": "Employment Equity in the Public Service of Canada, 2024-2025 annual report",
+   "period": "2024-2025",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
   },
   {
    "id": "GC-0462",
@@ -1446,130 +1566,10 @@
    "departmental": 0
   },
   {
-   "id": "GC-0331",
-   "family": "TBS-EE-reports",
-   "name": "Employment Equity in the Public Service of Canada, 2014-2015 annual report tables",
-   "period": "2014-2015",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0332",
-   "family": "TBS-EE-reports",
-   "name": "Employment Equity in the Public Service of Canada, 2015-2016 annual report tables",
-   "period": "2015-2016",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0333",
-   "family": "TBS-EE-reports",
-   "name": "Employment Equity in the Public Service of Canada, 2016-2017 annual report tables",
-   "period": "2016-2017",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0334",
-   "family": "TBS-EE-reports",
-   "name": "Employment Equity in the Public Service of Canada, 2017-2018 annual report tables",
-   "period": "2017-2018",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0335",
-   "family": "TBS-EE-reports",
-   "name": "Employment Equity in the Public Service of Canada, 2018-2019 annual report tables",
-   "period": "2018-2019",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0336",
-   "family": "TBS-EE-reports",
-   "name": "Employment Equity in the Public Service of Canada, 2019-2020 annual report tables",
-   "period": "2019-2020",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0337",
-   "family": "TBS-EE-reports",
-   "name": "Employment Equity in the Public Service of Canada, 2020-2021 annual report tables",
-   "period": "2020-2021",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0338",
-   "family": "TBS-EE-reports",
-   "name": "Employment Equity in the Public Service of Canada, 2021-2022 annual report tables",
-   "period": "2021-2022",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0339",
-   "family": "TBS-EE-reports",
-   "name": "Employment Equity in the Public Service of Canada, 2022-2023 annual report tables",
-   "period": "2022-2023",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0340",
    "family": "TBS-EE-reports",
    "name": "Employment Equity in the Public Service of Canada, 2023-2024 annual report",
    "period": "2023-2024",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0341",
-   "family": "TBS-EE-reports",
-   "name": "Employment Equity in the Public Service of Canada, 2024-2025 annual report",
-   "period": "2024-2025",
    "class": "substantive",
    "missing": [
     "searchable",
@@ -1814,7 +1814,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0144",
@@ -1825,7 +1825,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0145",
@@ -1836,7 +1836,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0146",
@@ -1847,7 +1847,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0147",
@@ -1858,7 +1858,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0165",
@@ -1869,7 +1869,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0354",
@@ -1891,7 +1891,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 8
+   "departmental": 9
   },
   {
    "id": "GC-0089",
@@ -2030,6 +2030,28 @@
    "family": "PSC-surveys",
    "name": "SNPS 2025 - By department and by Age group",
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0214",
+   "family": "PSC-staffing",
+   "name": "AR1 - Student hiring by organization, region and program (ar1ff.csv)",
+   "period": "2017-2018 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0215",
+   "family": "PSC-staffing",
+   "name": "AR1 - Staffing by organization, region and appointment type (ar1gg.csv)",
+   "period": "2015-2016 to 2024-2025",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -2191,10 +2213,10 @@
    "departmental": 4
   },
   {
-   "id": "GC-0214",
+   "id": "GC-0204",
    "family": "PSC-staffing",
-   "name": "AR1 - Student hiring by organization, region and program (ar1ff.csv)",
-   "period": "2017-2018 to 2024-2025",
+   "name": "AR1 - Staffing by organization and appointment type (CFPPSC_AR1U.csv)",
+   "period": "Valid until March 2018",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -2202,10 +2224,10 @@
    "departmental": 4
   },
   {
-   "id": "GC-0215",
+   "id": "GC-0211",
    "family": "PSC-staffing",
-   "name": "AR1 - Staffing by organization, region and appointment type (ar1gg.csv)",
-   "period": "2015-2016 to 2024-2025",
+   "name": "AR1 - Hiring and staffing by organization and region (CFPPSC_AR1CC.csv)",
+   "period": "Valid until March 2018",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -2510,28 +2532,6 @@
    "departmental": 3
   },
   {
-   "id": "GC-0204",
-   "family": "PSC-staffing",
-   "name": "AR1 - Staffing by organization and appointment type (CFPPSC_AR1U.csv)",
-   "period": "Valid until March 2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 3
-  },
-  {
-   "id": "GC-0211",
-   "family": "PSC-staffing",
-   "name": "AR1 - Hiring and staffing by organization and region (CFPPSC_AR1CC.csv)",
-   "period": "Valid until March 2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 3
-  },
-  {
    "id": "GC-0253",
    "family": "PSC-staffing",
    "name": "FSWEP Requests for Referrals - snapshot 2026-10-02",
@@ -2583,6 +2583,314 @@
    "class": "substantive",
    "missing": [
     "searchable"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0184",
+   "family": "PSC-staffing",
+   "name": "AR1 - Hiring activities by tenure (ar1a.csv)",
+   "period": "2013-2014 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0185",
+   "family": "PSC-staffing",
+   "name": "AR1 - Hiring and population by region (ar1b.csv)",
+   "period": "2015-2016 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0187",
+   "family": "PSC-staffing",
+   "name": "AR1 - Staffing activities (CFPPSC_AR1D.csv)",
+   "period": "Valid until March 2018",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0188",
+   "family": "PSC-staffing",
+   "name": "AR1 - Separations (CFPPSC_AR1E.csv)",
+   "period": "Valid until March 2018",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0189",
+   "family": "PSC-staffing",
+   "name": "AR1 - New indeterminate employees (ar1f.csv)",
+   "period": "2000-2001 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0190",
+   "family": "PSC-staffing",
+   "name": "AR1 - Internal staffing by activity (ar1g.csv)",
+   "period": "2013-2014 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0191",
+   "family": "PSC-staffing",
+   "name": "AR1 - Internal staffing by type (ar1h.csv)",
+   "period": "2011-2012 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0192",
+   "family": "PSC-staffing",
+   "name": "AR1 - Advertised and non-advertised staffing (%) (ar1i.csv)",
+   "period": "2013-2014 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0193",
+   "family": "PSC-staffing",
+   "name": "AR1 - Appointments by position and language requirements (CFPPSC_AR1J.csv)",
+   "period": "Valid until March 2017",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0194",
+   "family": "PSC-staffing",
+   "name": "AR1 - Student applications and hiring (CFPPSC_AR1K.csv)",
+   "period": "Valid until March 2018",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0195",
+   "family": "PSC-staffing",
+   "name": "AR1 - Post-secondary recruitment (ar1l.csv)",
+   "period": "2013-2014 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0196",
+   "family": "PSC-staffing",
+   "name": "AR1 - Indeterminate appointments by recruitment mechanism (CFPPSC_AR1M.csv)",
+   "period": "FY2013-2014 to FY2017-2018",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0197",
+   "family": "PSC-staffing",
+   "name": "AR1 - Hiring and staffing by tenure (CFPPSC_AR1N.csv)",
+   "period": "Valid until March 2018",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0199",
+   "family": "PSC-staffing",
+   "name": "AR1 - Staffing activities by type and occupational group (CFPPSC_AR1P.csv)",
+   "period": "FY2015-2016 to FY2017-2018",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0200",
+   "family": "PSC-staffing",
+   "name": "AR1 - Hiring and staffing by region (ar1q.csv)",
+   "period": "2015-2016 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0201",
+   "family": "PSC-staffing",
+   "name": "AR1 - Staffing by first official language (CFPPSC_AR1R.csv)",
+   "period": "Valid until March 2018",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0202",
+   "family": "PSC-staffing",
+   "name": "AR1 - Appointments by type and language requirements (CFPPSC_AR1S.csv)",
+   "period": "Valid until March 2017",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0203",
+   "family": "PSC-staffing",
+   "name": "AR1 - Student recruitment by region and program (CFPPSC_AR1T.csv)",
+   "period": "Valid until March 2018",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0205",
+   "family": "PSC-staffing",
+   "name": "AR1 - Executive staffing language requirements (CFPPSC_AR1V.csv)",
+   "period": "Valid until March 2017",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0206",
+   "family": "PSC-staffing",
+   "name": "AR1 - Executive indeterminate staffing requirements (CFPPSC_AR1W.csv)",
+   "period": "Valid until March 2017",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0207",
+   "family": "PSC-staffing",
+   "name": "AR1 - Appointments by type and language requirements (CFPPSC_AR1X.csv)",
+   "period": "Valid until March 2017",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0208",
+   "family": "PSC-staffing",
+   "name": "AR1 - Appointments by first official language and region (ar1y.csv)",
+   "period": "2011-2012 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0209",
+   "family": "PSC-staffing",
+   "name": "AR1 - Tenure transitions (ar1aa.csv)",
+   "period": "2015-2016 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0210",
+   "family": "PSC-staffing",
+   "name": "AR1 - Hiring and staffing by region and occupational group (ar1bb.csv)",
+   "period": "2015-2016 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0212",
+   "family": "PSC-staffing",
+   "name": "AR1 - Hiring and staffing by first official language and region (ar1dd.csv)",
+   "period": "2015-2016 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0213",
+   "family": "PSC-staffing",
+   "name": "AR1 - Staffing by language requirements and region (CFPPSC_AR1EE.csv)",
+   "period": "Valid until March 2017",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0216",
+   "family": "PSC-staffing",
+   "name": "AR1 - Hiring and staffing by region and tenure (ar1z.csv)",
+   "period": "2015-2016 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0217",
+   "family": "PSC-staffing",
+   "name": "AR1 - Recruitment program appointments by region (ar1hh.csv)",
+   "period": "2017-2018 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
    ],
    "departmental": 1
   },
@@ -2708,17 +3016,6 @@
    "departmental": 0
   },
   {
-   "id": "GC-0064",
-   "family": "PSES",
-   "name": "PSES 2022-23",
-   "period": "2022-23",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0067",
    "family": "PSES",
    "name": "PSES 2024",
@@ -2818,28 +3115,6 @@
    "departmental": 0
   },
   {
-   "id": "GC-0184",
-   "family": "PSC-staffing",
-   "name": "AR1 - Hiring activities by tenure (ar1a.csv)",
-   "period": "2013-2014 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0185",
-   "family": "PSC-staffing",
-   "name": "AR1 - Hiring and population by region (ar1b.csv)",
-   "period": "2015-2016 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0186",
    "family": "PSC-staffing",
    "name": "AR1 - Indeterminate appointments and conversions (ar1c.csv)",
@@ -2851,296 +3126,10 @@
    "departmental": 0
   },
   {
-   "id": "GC-0187",
-   "family": "PSC-staffing",
-   "name": "AR1 - Staffing activities (CFPPSC_AR1D.csv)",
-   "period": "Valid until March 2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0188",
-   "family": "PSC-staffing",
-   "name": "AR1 - Separations (CFPPSC_AR1E.csv)",
-   "period": "Valid until March 2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0189",
-   "family": "PSC-staffing",
-   "name": "AR1 - New indeterminate employees (ar1f.csv)",
-   "period": "2000-2001 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0190",
-   "family": "PSC-staffing",
-   "name": "AR1 - Internal staffing by activity (ar1g.csv)",
-   "period": "2013-2014 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0191",
-   "family": "PSC-staffing",
-   "name": "AR1 - Internal staffing by type (ar1h.csv)",
-   "period": "2011-2012 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0192",
-   "family": "PSC-staffing",
-   "name": "AR1 - Advertised and non-advertised staffing (%) (ar1i.csv)",
-   "period": "2013-2014 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0193",
-   "family": "PSC-staffing",
-   "name": "AR1 - Appointments by position and language requirements (CFPPSC_AR1J.csv)",
-   "period": "Valid until March 2017",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0194",
-   "family": "PSC-staffing",
-   "name": "AR1 - Student applications and hiring (CFPPSC_AR1K.csv)",
-   "period": "Valid until March 2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0195",
-   "family": "PSC-staffing",
-   "name": "AR1 - Post-secondary recruitment (ar1l.csv)",
-   "period": "2013-2014 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0196",
-   "family": "PSC-staffing",
-   "name": "AR1 - Indeterminate appointments by recruitment mechanism (CFPPSC_AR1M.csv)",
-   "period": "FY2013-2014 to FY2017-2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0197",
-   "family": "PSC-staffing",
-   "name": "AR1 - Hiring and staffing by tenure (CFPPSC_AR1N.csv)",
-   "period": "Valid until March 2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0198",
    "family": "PSC-staffing",
    "name": "AR1 - Hiring and staffing by tenure transition (CFPPSC_AR1O.csv)",
    "period": "Valid until March 2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0199",
-   "family": "PSC-staffing",
-   "name": "AR1 - Staffing activities by type and occupational group (CFPPSC_AR1P.csv)",
-   "period": "FY2015-2016 to FY2017-2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0200",
-   "family": "PSC-staffing",
-   "name": "AR1 - Hiring and staffing by region (ar1q.csv)",
-   "period": "2015-2016 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0201",
-   "family": "PSC-staffing",
-   "name": "AR1 - Staffing by first official language (CFPPSC_AR1R.csv)",
-   "period": "Valid until March 2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0202",
-   "family": "PSC-staffing",
-   "name": "AR1 - Appointments by type and language requirements (CFPPSC_AR1S.csv)",
-   "period": "Valid until March 2017",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0203",
-   "family": "PSC-staffing",
-   "name": "AR1 - Student recruitment by region and program (CFPPSC_AR1T.csv)",
-   "period": "Valid until March 2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0205",
-   "family": "PSC-staffing",
-   "name": "AR1 - Executive staffing language requirements (CFPPSC_AR1V.csv)",
-   "period": "Valid until March 2017",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0206",
-   "family": "PSC-staffing",
-   "name": "AR1 - Executive indeterminate staffing requirements (CFPPSC_AR1W.csv)",
-   "period": "Valid until March 2017",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0207",
-   "family": "PSC-staffing",
-   "name": "AR1 - Appointments by type and language requirements (CFPPSC_AR1X.csv)",
-   "period": "Valid until March 2017",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0208",
-   "family": "PSC-staffing",
-   "name": "AR1 - Appointments by first official language and region (ar1y.csv)",
-   "period": "2011-2012 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0209",
-   "family": "PSC-staffing",
-   "name": "AR1 - Tenure transitions (ar1aa.csv)",
-   "period": "2015-2016 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0210",
-   "family": "PSC-staffing",
-   "name": "AR1 - Hiring and staffing by region and occupational group (ar1bb.csv)",
-   "period": "2015-2016 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0212",
-   "family": "PSC-staffing",
-   "name": "AR1 - Hiring and staffing by first official language and region (ar1dd.csv)",
-   "period": "2015-2016 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0213",
-   "family": "PSC-staffing",
-   "name": "AR1 - Staffing by language requirements and region (CFPPSC_AR1EE.csv)",
-   "period": "Valid until March 2017",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0216",
-   "family": "PSC-staffing",
-   "name": "AR1 - Hiring and staffing by region and tenure (ar1z.csv)",
-   "period": "2015-2016 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0217",
-   "family": "PSC-staffing",
-   "name": "AR1 - Recruitment program appointments by region (ar1hh.csv)",
-   "period": "2017-2018 to 2024-2025",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -3586,7 +3575,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 247
   },
   {
    "id": "GC-0134",
