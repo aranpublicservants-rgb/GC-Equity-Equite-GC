@@ -1,0 +1,447 @@
+{
+ "about": "Hand-maintained part of the site inventory. Read with docs/SITE-INVENTORY.md. Every path must exist (scripts/build-site-inventory.py checks). Status values - capabilities: in place | in place, needs review | partial; work: open | in progress | blocked | done | dropped. 'verifiedBy' says how it was checked: 'files inspected' means the code and data were read, not tested in a browser.",
+ "owners": {
+  "claude-code": "Claude Code session working on source files, publisher verification and register classification",
+  "other-ai": "The other AI session working on departmental consistency, the department page builder, search and the data assistant",
+  "human": "A person: legal or statistical review, manual accessibility testing, contact with publishers"
+ },
+ "capabilities": [
+  {
+   "id": "C01",
+   "title": "Hiring pipeline: applicants vs appointments by group; appointments by sex, region and organization; students",
+   "status": "in place",
+   "pages": [
+    "staffing.html",
+    "staffing.js"
+   ],
+   "data": [
+    "data/psc/psc-equity.json"
+   ],
+   "verifiedBy": "Claude Code, files inspected",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "C02",
+   "title": "Hires, promotions and separations by group and Black employees, 2016-17 to 2024-25",
+   "status": "in place",
+   "pages": [
+    "explorer.html",
+    "women-femmes/index.html"
+   ],
+   "data": [
+    "women-femmes/data/csv/women-hires-promotions-separations.csv",
+    "data/tbs-ee-annual-reports/2024-2025-en.html.gz"
+   ],
+   "evidence": [
+    "docs/ee-annual-report-flows-findings-2026-11-30.md"
+   ],
+   "verifiedBy": "Claude Code, values checked against the publisher (216 values, 0 differences)",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "C03",
+   "title": "Women in the public service: representation, salary, executives, intersectional promotion rates, departments and branches",
+   "status": "in place",
+   "pages": [
+    "women-femmes/index.html"
+   ],
+   "data": [
+    "women-femmes/data/csv/women-representation-2017-2025.csv",
+    "women-femmes/data/csv/psc-promotion-rates-women-by-group-2010-2023.csv"
+   ],
+   "verifiedBy": "Claude Code, files inspected",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "C04",
+   "title": "Department profiles (canonical organization pages, branch sections and survey trends where published)",
+   "status": "in place, needs review",
+   "pages": [
+    "organizations.html",
+    "assets/department-page.js"
+   ],
+   "data": [
+    "assets/department-survey-trends.json"
+   ],
+   "evidence": [
+    "scripts/build-department-pages.py"
+   ],
+   "verifiedBy": "Claude Code, files inspected; builder reconciliation is open (W02)",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "C05",
+   "title": "Departmental representation by group vs workforce availability, 2017-2025, and subgroup tables",
+   "status": "in place",
+   "pages": [
+    "explorer.html"
+   ],
+   "data": [
+    "data/tbs-departmental-representation-2017-2025.json"
+   ],
+   "evidence": [
+    "docs/tbs-page-verification-findings-2026-11-30.md"
+   ],
+   "verifiedBy": "Claude Code, values checked against saved Treasury Board pages (9,676 values, 0 mismatches)",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "C06",
+   "title": "Public Service Employee Survey explorer, nine cycles 2008-2024 with matched questions",
+   "status": "in place",
+   "pages": [
+    "explorer.html",
+    "assets/pses-explorer.js"
+   ],
+   "data": [
+    "data/pses-large-manifest.json"
+   ],
+   "evidence": [
+    ".github/workflows/pses-publisher-checksums.yml"
+   ],
+   "verifiedBy": "Claude Code, files inspected; 37 large originals match canada.ca",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "C07",
+   "title": "Duty to accommodate: departmental comparisons, racialized, Black and racialized women employees, audits, privacy",
+   "status": "in place, needs review",
+   "pages": [
+    "duty-to-accommodate/index.html",
+    "duty-to-accommodate/evidence.html"
+   ],
+   "data": [
+    "duty-to-accommodate/data.csv"
+   ],
+   "evidence": [
+    "duty-to-accommodate/METHODOLOGY.md"
+   ],
+   "verifiedBy": "Claude Code, files inspected",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "C08",
+   "title": "Accessibility and inclusion: disability evidence, accessibility audits, plans and progress reports",
+   "status": "in place",
+   "pages": [
+    "accessibility-inclusion/index.html",
+    "accessibility-inclusion/disability-data.html"
+   ],
+   "data": [
+    "accessibility-inclusion/oag-accessibility-2026.csv"
+   ],
+   "verifiedBy": "Claude Code, files inspected",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "C09",
+   "title": "Call to action and commitments: organizational commitments compared with outcome evidence",
+   "status": "in place",
+   "pages": [
+    "call-to-action.html",
+    "systemic-change/commitments-tracker/index.html"
+   ],
+   "verifiedBy": "Claude Code, files inspected",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "C10",
+   "title": "Employee recourse: choosing a route, collective agreements, deadlines, case law, remedies",
+   "status": "in place, needs review",
+   "pages": [
+    "recourse/index.html",
+    "recourse/app.js"
+   ],
+   "verifiedBy": "Claude Code, files inspected; independent legal review open (W05)",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "C11",
+   "title": "Built-in search and data assistant (bilingual)",
+   "status": "partial",
+   "pages": [
+    "gc-built-in-ai.js",
+    "gc-data-assistant.js"
+   ],
+   "evidence": [
+    "scripts/probe-keyword-search.cjs"
+   ],
+   "verifiedBy": "Claude Code, probe sets run; accuracy work open (W01)",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "C12",
+   "title": "Youth and students: age profile and student hiring",
+   "status": "in place",
+   "pages": [
+    "youth-and-students/index.html"
+   ],
+   "data": [
+    "data/youth-age-profile-2010-2026.csv"
+   ],
+   "verifiedBy": "Claude Code, built this session",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "C13",
+   "title": "Where the data agree: comparisons across surveys and administrative data",
+   "status": "in place",
+   "pages": [
+    "where-data-agree.html",
+    "where-data-agree.js"
+   ],
+   "verifiedBy": "Claude Code, files inspected",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "C14",
+   "title": "Systemic change tools (barrier comparisons, staffing lab, pay gap atlas and others)",
+   "status": "in place",
+   "pages": [
+    "systemic-change/index.html"
+   ],
+   "verifiedBy": "Claude Code, files inspected",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "C15",
+   "title": "Sources, data catalogue, coverage and register copies",
+   "status": "in place",
+   "pages": [
+    "sources.html",
+    "data-catalogue.html",
+    "data-coverage.html",
+    "register-copies.html"
+   ],
+   "data": [
+    "data/source-register-status.json"
+   ],
+   "verifiedBy": "Claude Code, files inspected",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "C16",
+   "title": "Monthly check of the large PSES originals against canada.ca",
+   "status": "in place",
+   "pages": [
+    ".github/workflows/pses-publisher-checksums.yml",
+    "scripts/verify-pses-publisher-checksums.py"
+   ],
+   "verifiedBy": "Claude Code, first run: 37 of 37 match",
+   "verifiedOn": "2026-11-30"
+  }
+ ],
+ "work": [
+  {
+   "id": "W01",
+   "title": "Improve bilingual search accuracy, measured on a pre-registered query set it was not tuned on",
+   "owner": "other-ai",
+   "status": "open",
+   "evidence": [
+    "scripts/probe-keyword-search.cjs"
+   ],
+   "test": "Misses on an unseen query set fall; no rise on existing browser tests",
+   "verifiedBy": "Claude Code",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "W02",
+   "title": "Reconcile the department page builder with the published department pages",
+   "owner": "other-ai",
+   "status": "open",
+   "evidence": [
+    "scripts/build-department-pages.py"
+   ],
+   "test": "Builder output equals the committed pages; department browser tests pass",
+   "verifiedBy": "Claude Code (reported by the other AI)",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "W03",
+   "title": "Data assistant improvements (draft pull request #38)",
+   "owner": "other-ai",
+   "status": "in progress",
+   "evidenceNote": "Draft PR #38",
+   "test": "data-assistant workflow",
+   "verifiedBy": "Claude Code (reported by the other AI)",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "W04",
+   "title": "Independent review of statistical methods and interpretations",
+   "owner": "human",
+   "status": "open",
+   "evidence": [
+    "duty-to-accommodate/METHODOLOGY.md"
+   ],
+   "test": "Written review with findings resolved or recorded",
+   "verifiedBy": "Claude Code",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "W05",
+   "title": "Independent legal review of the recourse guidance",
+   "owner": "human",
+   "status": "open",
+   "evidence": [
+    "recourse/index.html"
+   ],
+   "test": "Written review by a qualified person",
+   "verifiedBy": "Claude Code",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "W06",
+   "title": "Manual accessibility and usability testing (screen reader, keyboard, zoom)",
+   "owner": "human",
+   "status": "open",
+   "evidence": [
+    "duty-to-accommodate/ACCESSIBILITY-REVIEW.md",
+    ".github/workflows/site-accessibility.yml"
+   ],
+   "test": "Test notes per page; automated axe checks stay green",
+   "verifiedBy": "Claude Code",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "W07",
+   "title": "Send the figure-error reports to NRC and Treasury Board",
+   "owner": "human",
+   "status": "open",
+   "evidence": [
+    "docs/publisher-error-reports-draft-2026-11-30.md"
+   ],
+   "test": "Publisher reply recorded",
+   "verifiedBy": "Claude Code",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "W08",
+   "title": "Correct the source register flags. Generated comparison: 142 entries flagged 'not used in analysis' are used or built from by the site; 50 flagged 'used' have hosted copies no page or build script reads (leads to check). GC-0331 to GC-0339 and GC-0341 point to the report index, not the reports",
+   "owner": "claude-code",
+   "status": "open",
+   "evidence": [
+    "docs/register-integration-blockers.md",
+    "data/register-gaps-manifest.json",
+    "docs/site-inventory.json"
+   ],
+   "test": "Register entries that a page uses (per site-inventory.json) are marked used; annual-report entries point to report pages",
+   "verifiedBy": "Claude Code",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "W09",
+   "title": "Recover the 2014-15 to 2020-21 Treasury Board annual report tables",
+   "owner": "claude-code",
+   "status": "blocked",
+   "evidence": [
+    "docs/ee-annual-report-flows-findings-2026-11-30.md",
+    "data/tbs-ee-annual-reports/sources.json"
+   ],
+   "test": "Tables stored and checked English against French",
+   "evidenceNote": "No longer linked from canada.ca or the archived index; needs the old addresses",
+   "verifiedBy": "Claude Code",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "W10",
+   "title": "Publisher-level verification of GC-0129 (staffing survey workbook)",
+   "owner": "claude-code",
+   "status": "blocked",
+   "evidence": [
+    "docs/gc-0129-workbook-comparison-2026-11-30.md"
+   ],
+   "test": "Checksum or row match against a file obtained from the publisher",
+   "evidenceNote": "Needs the publisher's own file",
+   "verifiedBy": "Claude Code",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "W11",
+   "title": "2023 staffing survey results by equity group (GC-0122 to GC-0125): only offered for download (register-copies.html); no page or build script uses them. The 2025 equivalents feed scripts/build-call-to-action-data.py",
+   "owner": "claude-code",
+   "status": "done",
+   "evidence": [
+    "data/source-register-status.json",
+    "docs/site-inventory.json"
+   ],
+   "test": "docs/site-inventory.json registerVsSite",
+   "verifiedBy": "Claude Code",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "W20",
+   "title": "Verify Treasury Board representation and subgroup pages against the site's data",
+   "owner": "claude-code",
+   "status": "done",
+   "evidence": [
+    "docs/tbs-page-verification-findings-2026-11-30.md"
+   ],
+   "test": "scripts/verify-tbs-pages.py",
+   "verifiedBy": "Claude Code",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "W21",
+   "title": "Verify the hires, promotions and separations series against the annual reports",
+   "owner": "claude-code",
+   "status": "done",
+   "evidence": [
+    "docs/ee-annual-report-flows-findings-2026-11-30.md"
+   ],
+   "test": "scripts/verify-ee-annual-report-flows.py",
+   "verifiedBy": "Claude Code",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "W22",
+   "title": "Archive and check the NRC employment equity report pages (GC-0420)",
+   "owner": "claude-code",
+   "status": "done",
+   "evidence": [
+    "docs/nrc-report-findings-2026-11-30.md"
+   ],
+   "test": "scripts/archive-user-saved-page.py",
+   "verifiedBy": "Claude Code",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "W23",
+   "title": "Check the large PSES originals against canada.ca every month",
+   "owner": "claude-code",
+   "status": "done",
+   "evidence": [
+    ".github/workflows/pses-publisher-checksums.yml"
+   ],
+   "test": "Workflow run: 37 of 37 match",
+   "verifiedBy": "Claude Code",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "W12",
+   "title": "2025 staffing survey by Indigenous subgroup and by type of disability (GC-0166, GC-0167): the register says used in analysis, but no build script reads them (build-call-to-action-data.py reads the 2025 visible minority subgroup file only). Decide whether to add them",
+   "owner": "claude-code",
+   "status": "open",
+   "evidence": [
+    "scripts/build-call-to-action-data.py",
+    "docs/site-inventory.json"
+   ],
+   "test": "Values shown match the published files; English and French labels checked",
+   "verifiedBy": "Claude Code, file read",
+   "verifiedOn": "2026-11-30"
+  },
+  {
+   "id": "W13",
+   "title": "Keep this inventory current: re-run scripts/build-site-inventory.py after changes and update this register",
+   "owner": "claude-code",
+   "status": "in progress",
+   "evidence": [
+    "scripts/build-site-inventory.py",
+    "MAINTAINING.md"
+   ],
+   "test": "python3 scripts/build-site-inventory.py --check",
+   "verifiedBy": "Claude Code",
+   "verifiedOn": "2026-11-30"
+  }
+ ]
+}

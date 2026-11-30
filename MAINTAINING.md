@@ -338,3 +338,15 @@ Two workflows keep it honest:
 - `pses-publisher-checksums.yml` (monthly, or run by hand) re-downloads each original from canada.ca and
   compares it with the manifest. A `differs` result means the publisher changed the file or the manifest is
   wrong; a person must decide which before re-partitioning. `unreachable` files are reported, not failed.
+
+## Site inventory: read it before proposing work
+
+`docs/SITE-INVENTORY.md` is the shared record of what the site already has: every page and tool, what each data file
+is used for, every workflow, how the source register compares with what the site actually does, the capabilities
+already in place and the open work with its owner. Before proposing an improvement, find the existing page or tool
+it changes there and name the specific deficiency, its evidence, the benefit and the test.
+
+- The capability and work sections live in `docs/site-work-register.json` and are edited by hand. Update the
+  entry (status, evidence, `verifiedBy`, `verifiedOn`) when you finish or start a piece of work.
+- Everything else is generated: run `python3 scripts/build-site-inventory.py` after changing pages, data or
+  scripts, and commit the result. `--check` reports whether the committed inventory is current.
