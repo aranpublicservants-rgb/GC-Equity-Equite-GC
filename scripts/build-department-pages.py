@@ -18,6 +18,18 @@ from pathlib import Path
 from urllib.parse import quote
 
 R=Path(__file__).resolve().parents[1]
+# The legacy generator does not reproduce all reviewed content. Restrict it to
+# the disposable, detached worktree created by the audit wrapper.
+import os
+import subprocess
+import sys
+review_marker=R/'.department-builder-review'
+if (sys.argv[1:]!=['--isolated-review'] or not (R/'.git').is_file()
+    or not review_marker.is_file()
+    or review_marker.read_text().strip()!=str(R)
+    or subprocess.run(['git','symbolic-ref','-q','HEAD'],cwd=R,capture_output=True).returncode!=1):
+ raise SystemExit('Legacy generator disabled in normal checkouts. Run python scripts/audit-department-builder-drift.py --output /tmp/department-builder-review.json. Do not publish generated profiles without reconciliation.')
+
 J=lambda p:json.loads((R/p).read_text())
 E=lambda s:html.escape(str(s if s is not None else ''),quote=True)
 N=lambda s:re.sub('[^a-z0-9]','',unicodedata.normalize('NFD',str(s)).encode('ascii','ignore').decode().lower())
@@ -391,6 +403,9 @@ def content(s,d,l,sections):
 base=(R/'dfo/index.html').read_text();header=base[:base.index('<main id="main"')]
 header=re.sub(r'<script[^>]*src="[^"]+"[^>]*></script>','',header)
 header=header.replace('href="site.css"','href="../assets/department-page.css"')
+# DFO is a visual scaffold, not the identity or script configuration of other employers.
+header=re.sub(r'<link\b[^>]*rel="canonical"[^>]*>','',header,flags=re.I)
+header=re.sub(r'<link\b[^>]*(?:data-gce-shared-shell|department-depth\.css)[^>]*>','',header,flags=re.I)
 header=header.replace('</head>','<script src="../assets/department-page.js" defer></script></head>')
 common={'definitions':pses['definitions'],'staffingQuestions':snps['questions'],'staffingMethod':{'en':snps['method'],'fr':snps['method_fr']},'sources':source,'frids':frids}
 (R/'assets/department-page-model.json').write_text(json.dumps(common,ensure_ascii=False,separators=(',',':'))+'\n')

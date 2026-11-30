@@ -73,6 +73,7 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Evidence:** `PR #38`, `https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46374439399`, `scripts/build-department-pages.py`
 - **Acceptance:** Compare generated content and data against all committed profiles, preserve existing features, source scopes, bilingual layout and navigation, rerun full browser and data tests.
 - **Avoid duplication:** Never run stale builder on working pages.
+- **Update 2026-11-30 (W-003, PR #46):** guard and isolated audit passed on `097c773aa33341ceecee5344690e497888f0aec3`: 244 changed profile files, 112 changed embedded data records, 91 with lost links, 233 with lost scripts, 233 changed sections, 1 lost ID. Both candidate source/static checks passed despite these losses. Fix candidate's half-removed shared-shell marker, inherited DFO canonical/depth CSS, and rerun existing evidence-gap patch in scratch only. Full regeneration remains prohibited. Audit: https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46397976802. No live department content changed.
 
 ### W-004 — CAP-015,CAP-019
 

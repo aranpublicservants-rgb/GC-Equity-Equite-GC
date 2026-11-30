@@ -1,0 +1,27 @@
+name: Department builder safety and preservation audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/build-department-pages.py'
+      - 'scripts/audit-department-builder-drift.py'
+      - '.github/workflows/department-builder-safety.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify guard and compare candidate output in scratch checkout
+        run: python scripts/audit-department-builder-drift.py --output /tmp/department-builder-review.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: department-builder-review
+          path: /tmp/department-builder-review.json
+          if-no-files-found: warn

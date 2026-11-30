@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Run the legacy generator only in an isolated detached Git worktree.
+Compare content, embedded data, controls, navigation and scripts without applying changes.
+Never commits, stages, or changes a published department page.
+"""
+import argparse, collections, hashlib, json, re, subprocess, sys, tempfile
+from html.parser import HTMLParser
+from pathlib import Path
+
+R=Path(__file__).resolve().parents[1]
+def git(*args,cwd=R):
+    return subprocess.check_output(['git',*args],cwd=cwd,text=True)
+def readj(p): return json.loads(p.read_text(encoding='utf-8'))
+def digest(s): return hashlib.sha256(s.encode('utf-8')).hexdigest()
+def clean(s): return ' '.join(s.split())
+class Profile(HTMLParser):
+    def __init__(self,raw):
+        super().__init__(convert_charrefs=True)
+        self.ids=collections.Counter(); self.links=collections.Counter(); self.scripts=collections.Counter()
+        self.controls=collections.Counter(); self.sections={}; self.stack=[]; self.text=[]; self.data=None
+        self.feed(raw)
+        m=re.search(r'<script\b[^>]*\bid=["\']dp-data["\'][^>]*>(.*?)</script>',raw,re.S|re.I)
+        if m:
+            try:self.data=json.loads(m.group(1))
+            except ValueError:self.data={'_invalid_json':True}
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if a.get('id'):self.ids[a['id']]+=1
+        if tag=='a' and a.get('href'):self.links[a['href']]+=1
+        if tag=='script' and a.get('src'):self.scripts[a['src'].split('?')[0]]+=1
+        if tag in ('select','input','button','textarea','table','canvas','svg'):
+            self.controls[tag]+=1
+        if tag=='section':
+            key=a.get('aria-labelledby') or a.get('id') or ''
+            self.stack.append(key)
+            if key:self.sections.setdefault(key,[])
+    def handle_endtag(self,tag):
+        if tag=='section' and self.stack:self.stack.pop()
+    def handle_data(self,data):
+        if self.stack:
+            for key in self.stack:
+                if key:self.sections[key].append(data)
+    def fingerprints(self):
+        return {k:digest(clean(' '.join(v))) for k,v in self.sections.items()}
+def difference(a,b):
+    """Report lost items including multiplicities, not only presence."""
+    return dict(a-b)
+def compare(path,before,after):
+    a,b=Profile(before),Profile(after); x,y=a.fingerprints(),b.fingerprints()
+    da,db=a.data,b.data
+    return {'path':path,'before_sha256':digest(before),'after_sha256':digest(after),
+            'removed_sections':sorted(set(x)-set(y)),'added_sections':sorted(set(y)-set(x)),
+            'changed_sections':sorted(k for k in x.keys()&y.keys() if x[k]!=y[k]),
+            'lost_ids':difference(a.ids,b.ids),'lost_links':difference(a.links,b.links),
+            'lost_scripts':difference(a.scripts,b.scripts),'lost_controls':difference(a.controls,b.controls),
+            'changed_embedded_keys':sorted(k for k in (set(da or {})|set(db or {})) if (da or {}).get(k)!=(db or {}).get(k)),
+            'embedded_data_equal':da==db}
+def check(work,script,*args):
+    p=subprocess.run([sys.executable,str(work/script),*args],cwd=work,text=True,capture_output=True)
+    return {'script':script,'exit':p.returncode,'stdout':p.stdout[-4000:],'stderr':p.stderr[-4000:]}
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--output',required=True);args=p.parse_args()
+    dest=Path(args.output).resolve()
+    # Never write an audit report inside the source checkout.
+    if dest.is_relative_to(R):raise SystemExit('Choose an output path outside the repository.')
+    baseline=git('rev-parse','HEAD').strip()
+    if git('status','--porcelain').strip():raise SystemExit('Use a clean checkout so the review baseline is reproducible.')
+    # Verify the guard refuses both ordinary invocation and an explicit review flag in this checkout.
+    normal=check(R,'scripts/build-department-pages.py')
+    flagged=check(R,'scripts/build-department-pages.py','--isolated-review')
+    if normal['exit']==0 or flagged['exit']==0 or 'Legacy generator disabled' not in normal['stderr'] or 'Legacy generator disabled' not in flagged['stderr']:
+        raise SystemExit('Builder write guard did not refuse the current checkout.')
+    if git('status','--porcelain').strip():raise SystemExit('Guard check altered the checkout.')
+    with tempfile.TemporaryDirectory(prefix='gce-department-review-') as tmp:
+        work=Path(tmp)/'checkout';git('worktree','add','--detach',str(work),baseline)
+        try:
+            reg=readj(work/'assets/department-pages.json')
+            paths=[o['path']+'index.html' for o in reg['organizations']]
+            (work/'.department-builder-review').write_text(str(work.resolve()),encoding='utf-8')
+            run=check(work,'scripts/build-department-pages.py','--isolated-review')
+            if run['exit']==0:
+                shell=check(work,'scripts/apply-shared-shell.py')
+                gaps=check(work,'scripts/patch-department-evidence-gap-key.py')
+                tests=[check(work,'scripts/check-all-department-pages.py'),check(work,'scripts/check-dedicated-departments.py')]
+            else:shell=None;gaps=None;tests=[]
+            changed=git('diff','--name-only','HEAD',cwd=work).splitlines()
+            profiles=[]
+            for path in paths:
+                if path in changed:
+                    old=(R/path).read_text(encoding='utf-8');new=(work/path).read_text(encoding='utf-8') if (work/path).exists() else ''
+                    profiles.append(compare(path,old,new))
+            summary={'registered_profiles':len(paths),'changed_profiles':len(profiles),
+                'changed_other_files':[p for p in changed if p not in paths],
+                'profiles_with_changed_embedded_data':sum(not p['embedded_data_equal'] for p in profiles),
+                'profiles_with_lost_ids':sum(bool(p['lost_ids']) for p in profiles),
+                'profiles_with_lost_links':sum(bool(p['lost_links']) for p in profiles),
+                'profiles_with_lost_scripts':sum(bool(p['lost_scripts']) for p in profiles),
+                'profiles_with_lost_controls':sum(bool(p['lost_controls']) for p in profiles),
+                'profiles_with_changed_sections':sum(bool(p['changed_sections']) for p in profiles)}
+            report={'baseline':baseline,'normal_invocation_refused':True,'flagged_normal_invocation_refused':True,
+                'summary':summary,'builder':run,'shared_shell':shell,'evidence_gap_patch':gaps,'candidate_checks':tests,'profiles':profiles,
+                'safe_to_publish':False,'reason':'Legacy generator output is a review candidate only. A passing check does not establish preservation of reviewed wording or controls.'}
+            dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+            print(json.dumps({'summary':summary,'builder_exit':run['exit'],'candidate_checks':[(t['script'],t['exit']) for t in tests],'output':str(dest)},ensure_ascii=False))
+        finally:git('worktree','remove','--force',str(work))
+    if git('status','--porcelain').strip():raise SystemExit('Original checkout changed during audit.')
+    if run['exit']!=0:raise SystemExit(run['exit'])
+    if shell['exit']!=0 or gaps['exit']!=0:raise SystemExit('Candidate shell or evidence-gap patch failed; inspect report.')
+if __name__=='__main__':main()
