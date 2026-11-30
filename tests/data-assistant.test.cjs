@@ -45,3 +45,24 @@ test('employer-specific register data and NRC transcriptions cannot substitute p
   const e=datasets.get(p);check(e,'National Research Council of Canada');assert.equal(e.kind,'extract');
  }
 });
+
+test('reviewed legal names resolve to one selector choice and preserve published source labels',()=>{
+ const alias=new Map();
+ for(const a of data.aliases)for(const n of [a.en,...a.names])alias.set(F.normalize(n),a.en);
+ const key=n=>F.normalize(alias.get(F.normalize(n))||n);
+ for(const [canonical,variants] of [
+  ['Health Canada',['Department of Health','Santé Canada']],
+  ['National Defence',['Department of National Defence','Ministère de la Défense nationale']],
+  ['Department of Justice Canada',['Justice Canada (Department of)','Department of Justice']],
+  ['Department of Finance Canada',['Finance Canada','Department of Finance']],
+  ['National Research Council of Canada',['National Research Council Canada']]
+ ]){
+  assert.equal(data.organizations.filter(o=>key(o.en)===key(canonical)).length,1,canonical);
+  for(const variant of variants)assert.equal(key(variant),key(canonical),variant);
+ }
+ const source=F.parseCSV('Department,Value\nDepartment of Health,7\nPublic Health Agency of Canada,8\nHealth Canada,9\n');
+ assert.deepEqual(F.organizationRows(source,{organization:'Health Canada',field:'Department'},key),[['Department of Health','7'],['Health Canada','9']]);
+ assert.notEqual(key('Health Canada'),key('Public Health Agency of Canada'));
+ assert.notEqual(key('National Defence'),key('Canadian Armed Forces'));
+ assert.notEqual(key('Indigenous Services Canada'),key('Crown-Indigenous Relations and Northern Affairs Canada'));
+});
