@@ -6,6 +6,7 @@ on:
       - 'scripts/audit-department-builder-drift.py'
       - 'scripts/build-department-pages.py'
       - 'scripts/probe-curated-synonyms.cjs'
+      - 'scripts/probe-concept-pairs.cjs'
       - 'scripts/curated-synonyms-proposal.json'
       - 'scripts/probe-keyword-search.cjs'
       - 'gc-built-in-ai.js'
@@ -25,8 +26,11 @@ jobs:
       - name: Audit existing department routes without writing files
         run: python scripts/audit-department-route-consistency.py | tee /tmp/department-route-audit.json
       - name: Reproduce keyword search experiments
-        run: node scripts/probe-curated-synonyms.cjs
+        run: |
+          node scripts/probe-curated-synonyms.cjs
+          node scripts/probe-concept-pairs.cjs
       - name: Compare builder output in an isolated checkout
+        shell: bash
         run: python scripts/audit-department-builder-drift.py | tee /tmp/department-builder-drift.json
       - name: Upload read-only audit results
         if: always()
