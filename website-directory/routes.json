@@ -720,12 +720,6 @@
     "group": "departments"
   },
   {
-    "path": "equity-history/employee-networks/historical-research/",
-    "en": "History of Employee Advocacy",
-    "fr": "Histoire de la défense des intérêts des employés",
-    "group": "equity"
-  },
-  {
     "path": "equity-history/employee-networks/",
     "en": "History of Employee Advocacy in the Federal Public Service",
     "fr": "Histoire de la défense des intérêts des employés dans la fonction publique fédérale",
@@ -1767,12 +1761,6 @@
     "path": "youth-and-students/",
     "en": "Youth and students",
     "fr": "Jeunes et étudiants",
-    "group": "equity"
-  },
-  {
-    "path": "youth/",
-    "en": "Youth (previous address)",
-    "fr": "Jeunesse (ancienne adresse)",
     "group": "equity"
   },
   {

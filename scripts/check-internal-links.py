@@ -76,6 +76,37 @@ for page in pages:
         if not exists(resolved):
             broken.append({'page': page, 'tag': tag, 'ref': ref, 'resolved': resolved})
 
+# JSON manifests generate links at runtime and are not covered by HTML parsing.
+from urllib.parse import urljoin
+def local_target(ref):
+    u=urlsplit(urljoin(SITE,ref))
+    site=urlsplit(SITE)
+    if (u.scheme,u.netloc)!=(site.scheme,site.netloc) or not u.path.startswith(site.path):
+        return None
+    return unquote(u.path[len(site.path):])
+directory=json.loads((ROOT/'website-directory/routes.json').read_text(encoding='utf-8'))
+seen_routes=set()
+retired={'youth/','equity-history/employee-networks/historical-research/'}
+for row in directory:
+    ref=row.get('path','')
+    target=local_target(ref)
+    issues=[]
+    if target is None or not exists(target):issues.append('missing or outside site')
+    if not all(isinstance(row.get(k),str) and row[k].strip() for k in ('en','fr')):issues.append('missing bilingual label')
+    if ref in seen_routes:issues.append('duplicate route')
+    if target in retired:issues.append('retired destination')
+    seen_routes.add(ref)
+    for issue in issues:broken.append({'page':'website-directory/routes.json','tag':'manifest','ref':ref,'resolved':target,'issue':issue})
+manifest_count=0
+for manifest in ('assets/search-index.json','assets/local-search-pages.json'):
+    for record in json.loads((ROOT/manifest).read_text(encoding='utf-8'))['docs']:
+        ref=record.get('url','')
+        target=local_target(ref)
+        if target is None:continue # external URLs are a separate verification scope
+        manifest_count+=1
+        if not ref or not exists(target):broken.append({'page':manifest,'tag':'manifest','ref':ref,'resolved':target,'issue':'missing local search target'})
+print(f'GENERATED LINKS: {len(directory)} directory entries and {manifest_count} local search entries checked (file paths, not dynamic anchors)')
+
 if '--report' in sys.argv:
     Path(sys.argv[sys.argv.index('--report') + 1]).write_text(json.dumps(broken, indent=1), encoding='utf-8')
 print(f'INTERNAL LINKS: {len(pages)} pages checked, {len(broken)} broken references')

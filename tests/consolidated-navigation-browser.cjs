@@ -139,11 +139,25 @@ async function cellText(box,rowLocator,label){
  // The master directory exposes all categories, retains French on internal links and opens the chosen topic.
  const directoryRows=read('website-directory/routes.json');
  assert.ok(directoryRows.every(r=>r.fr&&r.en),'every directory route has both language labels');
+ assert.ok(!directoryRows.some(r=>['youth/','equity-history/employee-networks/historical-research/'].includes(r.path)),'retired addresses excluded from directory');
+ assert.equal(new Set(directoryRows.map(r=>r.path)).size,directoryRows.length,'unique directory paths');
+ // Use straight apostrophe against a label containing a curly apostrophe.
+ await page.locator('#route-query').fill("appel a l'action");
+ assert.ok(await page.locator('#route-list a[href*="call-to-action.html"]').count()>0,'normalized French apostrophe and accents');
+ await page.locator('#route-query').fill('');
  await page.locator('#route-query').fill('');
  await page.locator('#route-group').selectOption('comparisons');
  assert.ok(await page.locator('#route-list a').count()>0,'comparison category');
  await page.locator('#lang').click();
  assert.equal(await page.locator('html').getAttribute('lang'),'fr');
+ // French links open the actual French files, not merely an English URL with lang=fr.
+ await page.locator('#route-group').selectOption('');
+ for(const target of ['communities/indigenous/fr.html','career-development/index-fr.html','racism-hazard-prevention/index-fr.html']){
+   const link=page.locator('#route-list a[href*="'+target+'"]').first();
+   assert.ok(await link.count()>0,target+' directory French route');
+   assert.equal(new URL(await link.getAttribute('href')).searchParams.get('lang'),'fr');
+ }
+ await page.locator('#route-group').selectOption('comparisons');
  const branchEntry=page.locator('a[href*="orgTopic=branches"]').first();
  assert.equal(new URL(await branchEntry.getAttribute('href')).searchParams.get('lang'),'fr');
  await branchEntry.click();
