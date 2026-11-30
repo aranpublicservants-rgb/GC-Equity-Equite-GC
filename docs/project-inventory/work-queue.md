@@ -127,6 +127,10 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 
 ### W-008 — all
 
+- **Scoped implementation candidate (2026-11-30):** shared shell and workspace consolidate the main skip link, place it first in DOM order and provide direct skip links for the department picker and tracker filters. Add visible skip-target focus, descriptive tracker source names, live filter status and collapsed per-table action disclosures retaining all four functions. Browser regression assertions added; CI, live keyboard/phone/assistive-technology review and URL alias review remain outstanding. No department regeneration.
+
+- **Regression correction:** CI found a French punctuation issue and accessible names excluding one of the two visible language labels. Preserve visible labels in the accessible name, use French nonbreaking spacing, and keep the first-Tab behavior from the parallel source session.
+
 - **Priority:** high; **owner:** manual testers and website maintainers; **status at baseline:** manual review outstanding
 - **Specific issue:** Automated browser and accessibility results do not establish usability with screen readers or full legal/data validity.
 - **Evidence:** `.github/workflows/site-accessibility.yml`, `MAINTAINING.md`

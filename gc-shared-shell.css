@@ -32,3 +32,10 @@ main p,main li,main dd,main figcaption{overflow-wrap:break-word}
  body:has(#timeSearch) nav > *,body:has(#trk-filter) nav > *{min-width:0;max-width:100%;overflow-wrap:anywhere}
  body:has(#trk-filter) .stat{box-sizing:border-box}
 }
+
+/* Skip destinations are keyboard navigation, not ordinary header links. */
+body > a.gce-global-skip{position:fixed!important;top:.5rem!important;left:-10000px!important;transform:none!important;padding:.65rem 1rem!important;background:#fff!important;color:#173848!important;border:2px solid #173848!important;z-index:10000!important;max-width:calc(100vw - 2rem)!important}
+body > a.gce-global-skip:focus{left:.5rem!important;outline:3px solid #b65c00!important;outline-offset:3px!important}
+.gce-skip-target:focus{outline:3px solid currentColor!important;outline-offset:-3px!important}
+@media(forced-colors:active){body > a.gce-global-skip:focus,.gce-skip-target:focus{outline-color:Highlight!important}}
+@media print{body > a.gce-global-skip{display:none!important}}
