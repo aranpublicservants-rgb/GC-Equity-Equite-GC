@@ -7,6 +7,74 @@ const valid=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(N
 function employer(data,org){const names=Object.keys(data.orgs||{}),matches=names.filter(n=>[org.en,org.fr,...(org.aliases||[])].includes(n)||[org.en,org.fr,...(org.aliases||[])].includes(data.orgs[n].fr));return names.includes(org.en)?org.en:matches.length===1?matches[0]:null;}
 function current(record,q,a,b){if(!record||!Object.hasOwn(record,a))return [];return [...new Set([a,b].filter(g=>g&&Object.hasOwn(record,g)))].map(g=>({group:g,value:record[g][q]??null}));}
 function historical(data,name,q,g){if(!['STA_01A','STA_01E'].includes(q)||!['woman','pwd','rac','ind'].includes(g))return [];const cell=data?.staffing_trend?.groups?.[g]?.[name]?.[q];if(!cell)return [];return [{year:'2021',value:cell[0]??null},{year:'2025',value:cell[2]??null}];}
+
+// Exact source cuts from the existing restored-dataset manifest. No pooling or inferred counts.
+const cuts=[
+ ['d0437695-b1da-4bcd-bd4e-4eef0f62d8a8_cfppsc_snps02.csv','gdr_10','2023','Women / gender','Femmes / genre'],
+ ['be6fe4fa-37f7-4224-8108-095e66008b05_cfppsc_snps03-1.csv','ddis_fl','2023','Disability status','Situation de handicap'],
+ ['0eded731-2004-4f00-aa05-606801f5dafc_cfppsc_snps04.csv','vismin_fl','2023','Visible minority status (publisher category)','Statut de minorité visible (catégorie de la source)'],
+ ['77c9c20e-691b-4c13-8243-9cf9cf81c8dc_cfppsc_snps05.csv','iidflag','2023','Indigenous identity','Identité autochtone'],
+ ['692c27f1-7dba-48d8-9e6d-8dcddb35bb87_cfppsc_snps23.csv','abm_01','2025','Indigenous subgroups','Sous-groupes autochtones'],
+ ['00b9cfee-3b00-4d2a-980b-72c81017af74_cfppsc_snps24.csv','dis_01','2025','Disability types','Types de handicap']
+];
+function parseCSV(text){
+ const rows=[];let row=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else quoted=false}else field+=c;}else if(c==='"'&&!field)quoted=true;else if(c===','){row.push(field);field=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(x=>x!==''))rows.push(row);row=[];field=''}else field+=c;}
+ if(quoted)throw Error('Malformed quoted CSV');if(field||row.length){row.push(field);rows.push(row)}
+ return rows;
+}
+// Official question lists for the respective survey cycles. Do not use a
+// question from a different year merely because its code looks similar.
+const questionLists={'2023':'d583d90e-4aca-43b3-95cb-5137c239d05d_cfppsc_snps14.csv','2025':'5878befe-05bd-42f0-b8cc-1b081a5d5ea7_cfppsc_snps14-1.csv'};
+const questionKey=code=>String(code).toUpperCase();
+function readQuestionList(text,file){
+ const rows=parseCSV(text),h=rows.shift();if(!h)throw Error('Empty question list');h[0]=h[0].replace(/^\uFEFF/,'');
+ if(JSON.stringify(h)!==JSON.stringify(file.headers)||rows.length!==file.rows||!['question','question_e','question_f'].every(k=>h.includes(k)))throw Error('Question list schema or count mismatch');
+ const indices=['question','question_e','question_f'].map(k=>h.indexOf(k)),map=new Map(),ambiguous=new Set();
+ for(const row of rows){if(row.length!==h.length)throw Error('Question list row width mismatch');const [rawCode,en,fr]=indices.map(i=>row[i]),code=questionKey(rawCode);if(!code||!en||!fr)continue;
+  const old=map.get(code);if(old&&(old.en!==en||old.fr!==fr)){ambiguous.add(code);map.delete(code)}
+  else if(!ambiguous.has(code))map.set(code,{en,fr});
+ }
+ return map;
+}
+function questionLabel(map,code,lang){return map?.get(questionKey(code))?.[lang]||code+' · '+L(lang,'Wording not matched to the published list','Libellé non apparié à la liste publiée')}
+function cutPartition(file,org){
+ const entries=Object.entries(file.partitions||{}),names=new Set([org.en,org.fr,...(org.aliases||[])]);
+ const matches=entries.filter(([name])=>names.has(name));
+ return matches.length===1?{name:matches[0][0],...matches[0][1]}:null;
+}
+function readCut(text,file,part,field){
+ const parsed=parseCSV(text),h=parsed.shift();if(!h)throw Error('Empty source');
+ h[0]=h[0].replace(/^\uFEFF/,'');
+ const required=['dept_e','dept_f',field+'_e',field+'_f','question','question_value_e','question_value_f','shr_w_resp','total_w_resp'];
+ if(required.some(k=>!h.includes(k))||JSON.stringify(h)!==JSON.stringify(file.headers)||parsed.length!==part.rows)throw Error('Source schema or row count mismatch');
+ const result=parsed.map(r=>{if(r.length!==h.length)throw Error('Source row width mismatch');return Object.fromEntries(h.map((k,i)=>[k,r[i]]))});
+ if(result.some(r=>r.dept_e!==part.name))throw Error('Department identity mismatch');
+ return result;
+}
+function attachPublishedCuts(win,body,l,orgPromise,base,el,get){
+ const box=el('details',undefined,'psx-source-cuts');box.append(el('summary',L(l,'Explore original survey breakdowns (2023 and 2025)','Explorer les ventilations originales du sondage (2023 et 2025)')));
+ const status=el('p','');status.setAttribute('role','status');const controls=el('div',undefined,'psx-controls'),output=el('div');
+ const source=el('select'),question=el('select');const sl=el('label',L(l,'Source breakdown','Ventilation de la source')),ql=el('label',L(l,'Survey question (published wording)','Question du sondage (libellé publié)'));sl.append(source);ql.append(question);controls.append(sl,ql);controls.hidden=true;box.append(status,controls,output);body.append(box);
+ let files=[],org,loaded=false,rows=[],chosen,token=0,manifestFiles=[],questionMap=null,questionFile=null;
+ const lists=new Map();async function getQuestions(year){if(!lists.has(year)){const f=manifestFiles.find(x=>x.originalName===questionLists[year]);if(!f?.path)return {map:null,file:null};const promise=fetch(new URL(f.path,base)).then(r=>{if(!r.ok)throw Error('Question list unavailable');return r.text()}).then(txt=>({map:readQuestionList(txt,f),file:f})).catch(()=>({map:null,file:f}));lists.set(year,promise)}return lists.get(year)}
+ function render(){
+  if(!chosen)return;const code=question.value,field=chosen.cut[1],suffix=l==='fr'?'_f':'_e';output.replaceChildren();
+  output.append(el('p',L(l,'Original response categories, not combined indicators. Shares and weighted totals are reproduced as published. Blank or suppressed cells are not zero. Groups may overlap; do not sum them or compare unlike questions across years.','Catégories de réponse originales, et non indicateurs combinés. Les parts et totaux pondérés sont reproduits tels que publiés. Les cellules vides ou supprimées ne sont pas des zéros. Les groupes peuvent se chevaucher; ne pas les additionner ni comparer des questions différentes entre les années.')));
+  const wrap=el('div',undefined,'table-scroll psx-table'),table=el('table'),cap=el('caption',chosen.cut[2]+' · '+(l==='fr'?org.fr:chosen.part.name)+' · '+questionLabel(questionMap,code,l));wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',cap.textContent);table.append(cap);
+  const header=table.createTHead().insertRow();for(const t of [L(l,'Group as published','Groupe publié'),L(l,'Response category','Catégorie de réponse'),L(l,'Weighted share (published field)','Part pondérée (champ publié)'),L(l,'Weighted total (published field)','Total pondéré (champ publié)')]){const th=el('th',t);th.scope='col';header.append(th)}
+  const tbody=table.createTBody();for(const r of rows.filter(x=>x.question===code)){const tr=tbody.insertRow();[r[field+suffix],r['question_value'+suffix],r.shr_w_resp,r.total_w_resp].forEach((v,i)=>{const cell=el(i?'td':'th',v.trim()===''?L(l,'Not published','Non publié'):v);if(!i)cell.scope='row';tr.append(cell)})}
+  wrap.append(table);output.append(wrap);const link=el('a',L(l,'Original publisher CSV','CSV original de la source'));link.href=chosen.file.publisherUrl;const p=el('p');p.append(link);if(questionFile){const ql=el('a',L(l,'Published list of questions','Liste publiée des questions'));ql.href=questionFile.publisherUrl;p.append(' · ',ql)}output.append(p);if(!questionMap?.has(questionKey(code)))output.append(el('p',L(l,'The published question wording could not be matched exactly. The code and original response categories are shown without interpretation.','Le libellé de la question publiée n’a pas pu être apparié exactement. Le code et les catégories de réponse originales sont affichés sans interprétation.')));
+ }
+ async function select(){
+  const n=++token;chosen=null;rows=[];questionMap=null;questionFile=null;question.replaceChildren();output.replaceChildren();const item=files[Number(source.value)];if(!item)return;
+  status.textContent=L(l,'Loading exact department source…','Chargement de la source ministérielle exacte…');
+  try{const response=await fetch(new URL(item.part.path,base));if(!response.ok||!response.body)throw Error('Missing source');const txt=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).text();const result=readCut(txt,item.file,item.part,item.cut[1]);const dictionary=await getQuestions(item.cut[2]);if(n!==token)return;chosen=item;rows=result;questionMap=dictionary.map;questionFile=dictionary.file;for(const q of [...new Set(rows.map(r=>r.question))].sort()){const label=questionLabel(questionMap,q,l),option=new Option(label,q);option.title=label;question.append(option)}status.textContent=L(l,'Published department source loaded.','Source ministérielle publiée chargée.');render();}catch(e){if(n===token)status.textContent=L(l,'The original source could not be verified or loaded. No results shown.','Impossible de vérifier ou de charger la source originale. Aucun résultat affiché.');}
+ }
+ source.addEventListener('change',select);question.addEventListener('change',render);
+ box.addEventListener('toggle',async()=>{if(!box.open||loaded)return;loaded=true;status.textContent=L(l,'Checking available source breakdowns…','Vérification des ventilations disponibles…');try{const [manifest,employer]=await Promise.all([get('assets/restored-datasets.json'),orgPromise()]);org=employer;manifestFiles=manifest.files;files=cuts.flatMap(cut=>{const file=manifest.files.find(f=>f.originalName===cut[0]),part=file&&cutPartition(file,org);return part?[{file,part,cut}]:[]});if(!files.length){status.textContent=L(l,'No exact employer partition was found in these six sources.','Aucune partition exacte de cet employeur dans ces six sources.');return}files.forEach((x,i)=>source.append(new Option(x.cut[2]+' · '+x.cut[l==='fr'?4:3],String(i))));controls.hidden=false;await select();}catch(e){loaded=false;status.textContent=L(l,'Source manifest unavailable. Close and reopen to retry.','Manifeste de sources indisponible. Fermez et rouvrez pour réessayer.');}});
+}
+
 function start(win){
 const d=win.document,s=d.currentScript;if(!s?.src||d.querySelector('[data-staff-explorer]'))return;
 const base=new URL('./',s.src),slug=win.location.pathname.slice(base.pathname.length).replace(/index\.html$/,'').replace(/\/$/,'');if(!slug||slug.includes('/'))return;
@@ -29,7 +97,7 @@ const p=el('p',L(l,'Source: ','Source : '),'source'),a=el('a',L(l,'Public Servic
 const b=el('button',L(l,'Download selected results (CSV)','Télécharger les résultats sélectionnés (CSV)'));b.type='button';b.onclick=()=>{const csv=[headers,...rows].map(r=>r.map(x=>'"'+String(x).replace(/^[=+@]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n'),u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=u;a.download='staffing-'+slug+'-'+state.q+'-'+l+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);};v.output.append(b);}
 async function refresh(){const n=++token;const active=views.filter(v=>v.loaded&&v.panel.open);for(const v of active)fill(v);let trend;if(state.mode==='history'){for(const v of active)v.output.replaceChildren(el('p',L(v.l,'Loading historical results…','Chargement des résultats historiques…')));if(!trendPromise)trendPromise=get('data/where-data-agree.json').catch(()=>null);trend=await trendPromise;}if(n!==token)return;for(const v of active)render(v,trend);}
 for(const [l,h]of heads){const panel=el('details',undefined,'pses-explorer staff-explorer');panel.id='staff-explorer-'+l;panel.lang=l;panel.dataset.staffExplorer='1';panel.append(el('summary',L(l,'Explore staffing survey results','Explorer les résultats du sondage sur la dotation')));const body=el('div',undefined,'psx-body'),status=el('p',L(l,'Open to load published staffing measures.','Ouvrez pour charger les mesures de dotation publiées.'));status.setAttribute('role','status');const controls=el('div',undefined,'psx-controls');controls.hidden=true;function control(label,id){const lab=el('label',label),s=el('select');s.id='staff-explorer-'+id+'-'+l;lab.htmlFor=s.id;lab.append(s);controls.append(lab);return s;}
-const q=control(L(l,'Staffing survey question','Question du sondage sur la dotation'),'question'),a=control(L(l,'Employee group','Groupe d’employés'),'group'),b=control(L(l,'Compare with','Comparer avec'),'comparison'),mode=control(L(l,'Reporting period','Période de référence'),'period');mode.append(new Option(L(l,'2025 weighted survey results','Résultats pondérés du sondage de 2025'),'current'),new Option(L(l,'2021 and 2025 matched questions','Questions appariées de 2021 et 2025'),'history'));const output=el('div',undefined,'psx-output');body.append(status,controls,output);panel.append(body);h.after(panel);const v={l,panel,status,controls,q,a,b,mode,output,loaded:false};views.push(v);for(const [control,key]of [[q,'q'],[a,'a'],[b,'b'],[mode,'mode']])control.addEventListener('change',()=>{state[key]=control.value;refresh();});panel.addEventListener('toggle',async()=>{if(!panel.open)return;if(!v.loaded){status.textContent=L(l,'Loading employer-specific data…','Chargement des données propres à l’employeur…');try{await load();v.loaded=true;controls.hidden=false;status.textContent=L(l,'Seven selected staffing measures; historical matches where available.','Sept mesures de dotation sélectionnées; appariements historiques si disponibles.');}catch(e){status.textContent=e.missing?L(l,'No published result for this employer in the selected 2025 staffing extract. Original tables remain available below.','Aucun résultat publié pour cet employeur dans l’extrait de dotation de 2025 sélectionné. Les tableaux originaux demeurent accessibles ci-dessous.'):L(l,'The staffing source could not be loaded. Close and reopen to try again. Original tables remain available below.','La source de dotation n’a pas pu être chargée. Fermez et rouvrez pour réessayer. Les tableaux originaux demeurent accessibles ci-dessous.');return;}}refresh();});}
+const q=control(L(l,'Staffing survey question','Question du sondage sur la dotation'),'question'),a=control(L(l,'Employee group','Groupe d’employés'),'group'),b=control(L(l,'Compare with','Comparer avec'),'comparison'),mode=control(L(l,'Reporting period','Période de référence'),'period');mode.append(new Option(L(l,'2025 weighted survey results','Résultats pondérés du sondage de 2025'),'current'),new Option(L(l,'2021 and 2025 matched questions','Questions appariées de 2021 et 2025'),'history'));const output=el('div',undefined,'psx-output');body.append(status,controls,output);attachPublishedCuts(win,body,l,async()=>{const reg=await get('assets/department-pages.json');const found=reg.organizations.find(o=>o.id===slug);if(!found)throw Error('Unknown employer');return found},base,el,get);panel.append(body);h.after(panel);const v={l,panel,status,controls,q,a,b,mode,output,loaded:false};views.push(v);for(const [control,key]of [[q,'q'],[a,'a'],[b,'b'],[mode,'mode']])control.addEventListener('change',()=>{state[key]=control.value;refresh();});panel.addEventListener('toggle',async()=>{if(!panel.open)return;if(!v.loaded){status.textContent=L(l,'Loading employer-specific data…','Chargement des données propres à l’employeur…');try{await load();v.loaded=true;controls.hidden=false;status.textContent=L(l,'Seven selected staffing measures; historical matches where available.','Sept mesures de dotation sélectionnées; appariements historiques si disponibles.');}catch(e){status.textContent=e.missing?L(l,'No published result for this employer in the selected 2025 staffing extract. Original tables remain available below.','Aucun résultat publié pour cet employeur dans l’extrait de dotation de 2025 sélectionné. Les tableaux originaux demeurent accessibles ci-dessous.'):L(l,'The staffing source could not be loaded. Close and reopen to try again. Original tables remain available below.','La source de dotation n’a pas pu être chargée. Fermez et rouvrez pour réessayer. Les tableaux originaux demeurent accessibles ci-dessous.');return;}}refresh();});}
 }
-return {groups,valid,employer,current,historical,start};
+return {groups,valid,employer,current,historical,start,cuts,parseCSV,cutPartition,readCut,questionLists,readQuestionList,questionLabel,questionKey};
 });
