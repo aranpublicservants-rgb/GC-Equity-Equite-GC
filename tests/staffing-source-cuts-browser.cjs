@@ -19,7 +19,9 @@ const server=http.createServer((req,res)=>{try{const url=new URL(req.url,'http:/
    const rows=api.readCut(zlib.gunzipSync(fs.readFileSync(path.join(root,part.path))).toString('utf8'),file,part,cut[1]);
    await source.selectOption(String(i));await cuts.locator('table caption').waitFor({state:'visible'});
    await page.waitForFunction(({url,year,lang})=>{const box=document.querySelector('#staff-explorer-'+lang+' .psx-source-cuts');return box.querySelector('a[href="'+url+'"]')&&box.querySelector('caption')?.textContent.startsWith(year)}, {url:file.publisherUrl,year:cut[2],lang});
-   const code=await question.inputValue(),suffix=lang==='fr'?'_f':'_e',empty=lang==='fr'?'Non publié':'Not published';
+   const dictionaryFile=manifest.files.find(f=>f.originalName===api.questionLists[cut[2]]),dictionary=api.readQuestionList(fs.readFileSync(path.join(root,dictionaryFile.path),'utf8'),dictionaryFile);
+   const code=await question.inputValue();assert.equal(await question.locator('option:checked').textContent(),api.questionLabel(dictionary,code,lang));assert.ok((await cuts.locator('caption').textContent()).endsWith(api.questionLabel(dictionary,code,lang)));assert.equal(await cuts.locator('a[href="'+dictionaryFile.publisherUrl+'"]').count(),1);
+   const suffix=lang==='fr'?'_f':'_e',empty=lang==='fr'?'Non publié':'Not published';
    const expected=rows.filter(r=>r.question===code).map(r=>[r[cut[1]+suffix],r['question_value'+suffix],r.shr_w_resp,r.total_w_resp].map(x=>x===''?empty:x));
    const actual=await cuts.locator('table tbody tr').evaluateAll(rr=>rr.map(r=>[...r.cells].map(c=>c.textContent)));
    assert.deepEqual(actual,expected,cut[0]+' '+lang+' source cells');
