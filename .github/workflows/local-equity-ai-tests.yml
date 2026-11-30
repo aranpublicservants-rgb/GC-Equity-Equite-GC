@@ -22,12 +22,14 @@ on:
       - 'accessibility-inclusion/index.html'
       - 'scripts/equity-findings-core.js'
       - 'tests/local-equity-ai*'
+      - 'tests/local-search-weak-match-browser.cjs'
       - '.github/workflows/local-equity-ai-tests.yml'
   pull_request:
     paths:
       - 'gc-built-in-ai.js'
       - 'assets/department-*.js'
       - 'tests/local-equity-ai*'
+      - 'tests/local-search-weak-match-browser.cjs'
 permissions:
   contents: read
 concurrency:
@@ -49,4 +51,6 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.55.0
           npx playwright install --with-deps chromium
       - name: Test desktop and mobile browser controls
-        run: node tests/local-equity-ai-browser.cjs
+        run: |
+          node tests/local-equity-ai-browser.cjs
+          node tests/local-search-weak-match-browser.cjs
