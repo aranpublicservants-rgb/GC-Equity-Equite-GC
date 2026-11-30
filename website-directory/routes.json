@@ -1824,15 +1824,15 @@
     "group": "views"
   },
   {
-    "path": "website-directory/#all-links",
-    "en": "Search all individual pages",
-    "fr": "Rechercher dans toutes les pages",
-    "group": "views"
-  },
-  {
     "path": "sources.html#source-navigation",
     "en": "Sources, methods and downloads",
     "fr": "Sources, méthodes et téléchargements",
+    "group": "views"
+  },
+  {
+    "path": "website-directory/#all-links",
+    "en": "Search all individual pages",
+    "fr": "Rechercher dans toutes les pages",
     "group": "views"
   }
 ]
