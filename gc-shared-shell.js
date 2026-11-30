@@ -34,7 +34,7 @@ function mount(){
  skip.classList.add('gce-global-skip');skip.dataset.gcePrimarySkip='1';
  for(const duplicate of existing)if(duplicate!==skip)duplicate.remove();
  let extra=null;const extraTarget=document.getElementById('org-search')||document.getElementById('trk-search');
- if(extraTarget){extra=el('a','');extra.className='gce-global-skip';extra.dataset.gceSkipExtra='1';extra.href='#'+extraTarget.id;extra.addEventListener('click',e=>{e.preventDefault();extraTarget.focus({preventScroll:true});extraTarget.scrollIntoView({block:'center'});});}
+ if(extraTarget){extra=el('a','');extra.className='gce-global-skip';extra.dataset.gceSkipExtra='1';extra.href='#'+extraTarget.id;}
  const note=el('p','',bar);note.className='gce-global-note';
  function refresh(){
   brand.textContent=L('GC Equity / Équité-GC','Équité-GC / GC Equity');brand.href=route('index.html');brand.setAttribute('aria-label',L('GC Equity / Équité-GC home page','Équité-GC / GC Equity, page d’accueil'));
@@ -45,8 +45,10 @@ function mount(){
   if(extra)extra.textContent=extraTarget.id==='org-search'?L('Skip to department picker','Passer au choix du ministère ou de l’organisme'):L('Skip to filters','Passer aux filtres');
   note.textContent=L('Independent resource based on published information. Not an official Government of Canada website.','Ressource indépendante fondée sur des renseignements publiés. Ce site n’est pas un site officiel du gouvernement du Canada.');
  }
- if(main){skip.href='#'+targetId;if(!main.hasAttribute('tabindex'))main.tabIndex=-1;main.classList.add('gce-skip-target');skip.addEventListener('click',e=>{e.preventDefault();main.focus({preventScroll:true});main.scrollIntoView({block:'start'});});}else skip.hidden=true;
+ if(main){skip.href='#'+targetId;main.setAttribute('tabindex','-1');main.classList.add('gce-skip-target');}else skip.hidden=true;
  document.body.prepend(bar);if(main){document.body.prepend(skip);if(extra)skip.after(extra);}refresh();
+ function activateSkip(e){const a=e.target.closest?.('a[data-gce-primary-skip],a[data-gce-skip-extra]');if(!a||e.type==='keydown'&&e.key!=='Enter')return;const target=document.getElementById(a.getAttribute('href').slice(1));if(!target)return;e.preventDefault();e.stopImmediatePropagation();if(a.hasAttribute('data-gce-primary-skip'))target.setAttribute('tabindex','-1');target.scrollIntoView({block:a.hasAttribute('data-gce-primary-skip')?'start':'center',behavior:'instant'});target.focus({preventScroll:true});}
+ document.addEventListener('keydown',activateSkip,true);document.addEventListener('click',activateSkip,true);
  new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  window.addEventListener('hashchange',refresh);
 }

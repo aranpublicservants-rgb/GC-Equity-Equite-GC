@@ -43,12 +43,12 @@ async function cellText(box,rowLocator,label){
   assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute('data-gce-primary-skip')),'1',route+' first tab');
   if(extra){await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute('href')),'#'+extra);await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement?.id),extra);}
   await page.locator('a[data-gce-primary-skip]').focus();await page.keyboard.press('Enter');
-  assert.equal(await page.evaluate(()=>document.activeElement?.id),target,route+' skip target');
+  await page.waitForFunction(id=>document.activeElement?.id===id,target,{timeout:10000});
   if(route==='dfo/'){
-   const details=page.locator('details.gce-local-table-tools:visible').first();await details.waitFor();
+   const details=page.locator('.gce-local-table-tools:visible').first();await details.waitFor();
    assert.equal(await details.locator('button[data-local-label]').count(),4);
    assert.equal(await details.locator('button[data-local-label]:visible').count(),0);
-   await details.locator('summary').click();assert.equal(await details.locator('button[data-local-label]:visible').count(),4);
+   await details.locator('.gce-local-table-toggle').click();assert.equal(await details.locator('button[data-local-label]:visible').count(),4);
    assert.ok((await details.locator('button[data-local-label]').first().getAttribute('aria-label')).includes(':'));
   }
   if(extra==='trk-search'){
