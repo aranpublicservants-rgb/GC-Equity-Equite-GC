@@ -110,6 +110,26 @@ def check_snps():
     return bad
 
 
+def check_inx():
+    """The Pride hub's 2SLGBTQIA+ by racial and Indigenous group tables must match the data explorer exactly."""
+    src = (ROOT / 'explorer.html').read_text(encoding='utf-8')
+    i = src.index('var INX = ') + len('var INX = ')
+    inx, _ = json.JSONDecoder().raw_decode(src[i:])
+    bad = checked = 0
+    for key, name in (('lgb_rac', 'pses2024-2slgbtqia-by-racial-group.csv'), ('lgb_ind', 'pses2024-2slgbtqia-by-indigenous-group.csv')):
+        rows = list(csv.reader(open(ROOT / 'pride-fierte/data/csv' / name, encoding='utf-8-sig')))
+        st = inx['sets'][key]
+        for r in rows[1:]:
+            want = st['q'][r[0]]
+            got = [None if x == '' else int(x) for x in r[3:]]
+            checked += len(want)
+            if got != want:
+                bad += 1
+                print('EXPLORER MISMATCH', key, r[0], got, want)
+    print(f'explorer intersections: {checked} Pride hub values match the data explorer')
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pses-cache', required=True)
@@ -186,6 +206,7 @@ def main():
                 bad += 1
                 print('page missing', q, g, r[q][g][0])
     bad += check_snps()
+    bad += check_inx()
     if bad:
         print('FAILED', bad)
         sys.exit(1)
