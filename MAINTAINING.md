@@ -310,3 +310,15 @@ The department evidence explorer has a "Results by group" lens. It reads the 202
 `scripts/build-where-data-agree.py` also reads the 2021 and 2018 staffing survey files under `data/open-canada-2026-11/`. 2021 results are the share answering "to a moderate extent" or "to a great extent", from the Commission's weighted counts. 2018 used a five-point agreement scale (strongly or somewhat agree), so it is shown for reference and never compared with 2021 or 2025. The 2018 and 2021 questions are matched to the 2025 questions by wording (`ALL_05D` and `sta_10g` to `STA_01E`; `ALL_05A` and `sta_10a` to `STA_01A`). The `OLD_NAMES` table attaches renamed or cut-short organization names to their current names. Indigenous and Northern Affairs Canada and Western Economic Diversification Canada were split later and are listed as unmatched in the data file. The data file's `orgs` list holds every organization with any result, including three that have survey results but no Call to Action record. The build stops if a survey-gap organization is missing from that list. To rebuild the gaps over time, run `git worktree add /tmp/pses/co origin/pses-data` and pass `--pses /tmp/pses/co`.
 
 The organization view also shows the Survey of Staffing results for 2011 to 2013 (published in 2017, `data/open-canada-2026-11/survey-of-staffing-2017/`): the share of all employees who agree that selection is fair, that staffing is transparent and that job requirements do not pose barriers. That file has no results by employee group. `SOS_NAMES` in the build script maps its older organization names to current ones. Passport Canada, the Canadian International Development Agency and Aboriginal Affairs and Northern Development Canada have no single current organization and are listed as unmatched in the data file.
+
+## Register integration pipeline (added 2026-11-30)
+
+Run in this order after changing hosted source files; every step is idempotent:
+
+1. `python3 scripts/build-departmental-ee-series.py` — builds `data/departmental-ee-series.csv` from the literal `SOURCES` manifest in that script (representation percentages only; CSE "% of identifying employees" snapshots are excluded because they are a different measure).
+2. `python3 scripts/add-register-datasets-to-catalogue.py` — writes the `register` category of `assets/hosted-datasets.json` straight from the register. GC InfoBase files are catalogued with `scan: false` so their legal department names never enter the organization selector; add a reviewed alias table before changing that.
+3. `python3 scripts/build-assistant-catalogue.py`, then `python3 scripts/reconcile-source-register.py`.
+4. `python3 scripts/build-data-coverage.py`, `python3 scripts/build-register-copies.py`, `python3 scripts/classify-register-gaps.py`.
+5. `python3 scripts/update-data-checksums.py`, then `python3 scripts/check-site.py`.
+
+A register entry counts as "used in analysis" only when a `scripts/build-*` file (or one of the listed analysis outputs) names its hosted path; do not add a path to a script just to change the count.

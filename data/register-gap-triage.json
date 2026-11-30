@@ -1,9 +1,9 @@
 {
  "asOf": "2026-11-29",
  "eligible": 383,
- "gapEntries": 328,
+ "gapEntries": 313,
  "byClass": {
-  "substantive": 313,
+  "substantive": 298,
   "documentation": 8,
   "interactive": 1,
   "language-twin": 6
@@ -20,11 +20,11 @@
   "PSC-surveys|substantive": 63,
   "PSES|substantive": 67,
   "TBS-EE-reports|interactive": 1,
-  "TBS-EE-reports|substantive": 22,
+  "TBS-EE-reports|substantive": 16,
   "accessibility|documentation": 1,
   "accessibility|substantive": 2,
   "departmental-EE|documentation": 1,
-  "departmental-EE|substantive": 25,
+  "departmental-EE|substantive": 16,
   "harassment-violence|substantive": 1,
   "pay-equity|substantive": 2
  },
@@ -3205,75 +3205,9 @@
    "departmental": 0
   },
   {
-   "id": "GC-0345",
-   "family": "TBS-EE-reports",
-   "name": "TBS executive and non-executive statistics, by executive level (EN+FR)",
-   "period": "March 2010 to March 2026",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0346",
-   "family": "TBS-EE-reports",
-   "name": "TBS executive and non-executive statistics, by department or agency (EN+FR)",
-   "period": "March 2010 to March 2026",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0347",
-   "family": "TBS-EE-reports",
-   "name": "TBS executive and non-executive statistics, by region of work (EN+FR)",
-   "period": "March 2010 to March 2026",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0348",
-   "family": "TBS-EE-reports",
-   "name": "TBS executive and non-executive statistics, by province or territory of work (EN+FR)",
-   "period": "March 2010 to March 2026",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0349",
-   "family": "TBS-EE-reports",
-   "name": "TBS executive and non-executive statistics, by age band (EN+FR)",
-   "period": "March 2010 to March 2026",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0350",
    "family": "TBS-EE-reports",
    "name": "TBS executive and non-executive statistics, by sex (EN+FR)",
-   "period": "March 2010 to March 2026",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0351",
-   "family": "TBS-EE-reports",
-   "name": "TBS executive and non-executive statistics, by first official language (EN+FR)",
    "period": "March 2010 to March 2026",
    "class": "substantive",
    "missing": [
@@ -3370,28 +3304,6 @@
    "departmental": 0
   },
   {
-   "id": "GC-0384",
-   "family": "departmental-EE",
-   "name": "CSE employment equity series, 2018, 2019 and 2020",
-   "period": "March 2010 to March 2020",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0389",
-   "family": "departmental-EE",
-   "name": "CSIS employment equity representation, time series from 1988/89",
-   "period": "1988/89 onwards",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0390",
    "family": "departmental-EE",
    "name": "CSIS designated group members by age range, 2017-2018",
@@ -3429,83 +3341,6 @@
    "family": "departmental-EE",
    "name": "CSIS representation of designated group members by employment equity occupational group, 2015-2016",
    "period": "2015-2016",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0395",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation, 2018-2019 (CSV+XLSX)",
-   "period": "2018-2019",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0396",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation, 2019-2020 (CSV+XLSX)",
-   "period": "2019-2020",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0397",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation, 2020-2021 (CSV+XLSX)",
-   "period": "2020-2021",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0398",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation, 2021-2022 (CSV+XLSX)",
-   "period": "2021-2022",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0399",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation, 2022-2023 (CSV+XLSX)",
-   "period": "2022-2023",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0400",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation, 2023-2024 (CSV+XLSX)",
-   "period": "2023-2024",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0401",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation, 2024-2025 (CSV+XLSX)",
-   "period": "2024-2025",
    "class": "substantive",
    "missing": [
     "analysis"

@@ -20,7 +20,7 @@ reg = {r["id"]: r for r in json.load(open(ROOT / "data/source-register-status.js
 triage = json.load(open(ROOT / "data/register-gap-triage.json"))["entries"]
 hp = ROOT / "assets/hosted-datasets.json"
 h = json.load(open(hp))
-existing = {x["path"] for k, cat in h["hostedAdditional"].items() if k != "register" for x in cat}
+existing = {x["path"] for k, cat in h["hostedAdditional"].items() if k not in ("register", "departmentalDerived") for x in cat}
 out, skipped = [], []
 # Triage only contains entries with a remaining gap. Keep previously indexed
 # records eligible after both searchable and analysis become true. Always
@@ -43,6 +43,18 @@ for rid in sorted(candidate_ids):
         out.append({"name": pathlib.Path(p).name, "path": p, "bytes": (ROOT / p).stat().st_size,
                     "titleEn": r["name"], "titleFr": "", "kind": "source", "status": "hosted",
                     "registerId": r["id"]})
+# Derived multi-organization table built by scripts/build-departmental-ee-series.py from
+# register entries GC-0384, GC-0389, GC-0395..GC-0401 and GC-0420.  It is not a register entry,
+# so it has its own category ('register' is reserved for sources with register provenance,
+# see tests/data-assistant.test.cjs).  scan=False keeps its organization names out of the selector.
+DERIVED = "data/departmental-ee-series.csv"
+derived = []
+if (ROOT / DERIVED).is_file() and DERIVED not in existing:
+    derived.append({"name": "departmental-ee-series.csv", "path": DERIVED, "bytes": (ROOT / DERIVED).stat().st_size,
+                    "titleEn": "Departmental employment equity representation series (CSPS, CSE, CSIS, NRC)",
+                    "titleFr": "Série de représentation en équité en matière d’emploi par organisme (ESFP, CST, SCRS, CNRC)",
+                    "kind": "derived", "status": "hosted", "scan": False})
+h["hostedAdditional"]["departmentalDerived"] = derived
 h["hostedAdditional"]["register"] = sorted(out, key=lambda x: (x["registerId"], x["path"]))
 hp.write_text(json.dumps(h, indent=1, ensure_ascii=False) + "\n")
 print(f"added {len(out)} files for {len({o['registerId'] for o in out})} entries; skipped {len(skipped)}")

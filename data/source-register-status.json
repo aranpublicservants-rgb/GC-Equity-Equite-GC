@@ -7,9 +7,9 @@
   "verified": 380,
   "hosted": 383,
   "downloadable": 383,
-  "searchable": 194,
+  "searchable": 200,
   "departmental": 164,
-  "analysis": 109,
+  "analysis": 118,
   "excluded": 155,
   "noEvidence": 0
  },
@@ -8285,9 +8285,10 @@
     "data/register-gaps-2026-11/u-f3c638b0450fb266/population-of-the-federal-public-service-by-age-band-and-executive-level-march-2026.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null
@@ -8309,9 +8310,10 @@
     "data/register-gaps-2026-11/u-f122340fb75ae80e/federal-public-service-executive-and-non-executive-statistics-about-the-data.docx.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null
@@ -8331,9 +8333,10 @@
     "data/register-gaps-2026-11/u-2e86556fea593e00/effectif-de-la-fonction-publique-federale-par-region-et-niveau-de-cadres-superieurs-mars-2026.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null
@@ -8353,9 +8356,10 @@
     "data/register-gaps-2026-11/u-3057e7a741a21a17/effectif-de-la-fonction-publique-federale-par-province-et-niveau-de-cadres-superieurs-mars-2026.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null
@@ -8377,9 +8381,10 @@
     "data/register-gaps-2026-11/u-f3c638b0450fb266/population-of-the-federal-public-service-by-age-band-and-executive-level-march-2026.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null
@@ -8402,6 +8407,7 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [
+    "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null
@@ -8421,9 +8427,10 @@
     "data/register-gaps-2026-11/u-8c6d7e3a45317539/population-of-the-federal-public-service-by-fol-and-executive-level-march-2026.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null
@@ -9105,7 +9112,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9206,7 +9215,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9343,7 +9354,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9373,7 +9386,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9403,7 +9418,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9433,7 +9450,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9463,7 +9482,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9493,7 +9514,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9523,7 +9546,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-departmental-ee-series.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9949,7 +9974,8 @@
    "departmental": 1,
    "analysis": [
     "scripts/build-assistant-catalogue.py",
-    "scripts/build-department-pages.py"
+    "scripts/build-department-pages.py",
+    "scripts/build-departmental-ee-series.py"
    ],
    "excluded": null,
    "snapshotCoverage": {
