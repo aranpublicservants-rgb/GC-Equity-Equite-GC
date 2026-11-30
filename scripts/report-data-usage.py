@@ -166,20 +166,32 @@ def main(check=False):
     register = {"asOf": reg.get("asOf"), "eligible": len(rows),
                 **{k: sum(bool(r.get(k)) for r in rows) for k in ("hosted", "searchable", "analysis", "verified")}}
 
+    partition_readers = {s: text(s) for s in build_scripts + site_js if "pses-20" in text(s)}
     # Register entries: what the site actually does with each entry's hosted files, against the register's flags.
     RANK = ["used by the site", "feeds a build script", "unclear: a build script names a file of the same name",
             "offered for download only", "held for fetching or checks", "not referenced anywhere", "not a tracked data file"]
     by_path = {d["path"]: d["state"] for d in data_recs}
     reg_recs = []
     for r in rows:
-        states = [by_path.get(h.split(":")[-1] if h.startswith("pses-data:") else h, "not a tracked data file") for h in r.get("hosted", [])]
-        best = min(states, key=RANK.index) if states else "no hosted copy"
-        if any(h.startswith("pses-data:") for h in r.get("hosted", [])) and best == "not a tracked data file": best = "large file on the pses-data branch"
+        states = []
+        for h in r.get("hosted", []):
+            if h.startswith("pses-data:"):
+                # Partitions on the pses-data branch are read by collection and folder name, e.g. ('pses-2020',
+                # 'subset-3-sous-ensemble-3') or "pses-2024/" + dir: both names must appear in the same script.
+                parts = h.split(":", 1)[1].split("/")
+                coll, folder = (parts[1], parts[2]) if len(parts) >= 3 else (None, None)
+                hit = coll and any(coll in t and folder in t for t in partition_readers.values())
+                states.append("feeds a build script" if hit else "large file on the pses-data branch")
+            else:
+                states.append(by_path.get(h, "not a tracked data file"))
+        best = min(states, key=lambda x: RANK.index(x) if x in RANK else len(RANK)) if states else "no hosted copy"
         reg_recs.append({"id": r["id"], "name": r.get("name", ""), "registerAnalysis": bool(r.get("analysis")),
                          "registerSearchable": bool(r.get("searchable")), "site": best,
-                         **({"registerAnalysisBy": r.get("analysis")} if r.get("analysis") else {})})
-    disagree_up = [e for e in reg_recs if not e["registerAnalysis"] and e["site"] in RANK[:2]]
-    disagree_down = [e for e in reg_recs if e["registerAnalysis"] and e["site"] not in RANK[:2]]
+                         **({"registerAnalysisBy": r.get("analysis")} if r.get("analysis") else {}),
+                         **({"reviewed": r["analysisReview"]} if r.get("analysisReview") else {})})
+    disagree_up = [e for e in reg_recs if not e["registerAnalysis"] and e["site"] in RANK[:2] and not e.get("reviewed")]
+    disagree_down = [e for e in reg_recs if e["registerAnalysis"] and e["site"] not in RANK[:2] and not e.get("reviewed")]
+    reviewed = [e for e in reg_recs if e.get("reviewed")]
 
     kinds = collections.Counter(p["kind"] for p in page_recs)
     states = collections.Counter(d["state"] for d in data_recs)
@@ -209,7 +221,9 @@ def main(check=False):
           f"- The register says **used in analysis**, but no page or build script reads the entry's own hosted copies: {len(disagree_down)} entries"
           + (": " + ", ".join(e["id"] for e in disagree_down) if disagree_down else "") + ". "
           "This is a lead, not a defect: the code the register names (`registerAnalysisBy` in the JSON) may read another copy of the same data. "
-          "Check that code before treating any of these as unused.", "",
+          "Check that code before treating any of these as unused.",
+          f"- Reviewed by reading the code (`data/register-analysis-review-*.json`, applied by the register): {len(reviewed)} entries, "
+          f"{sum(e['reviewed'] == 'used' for e in reviewed)} used and {sum(e['reviewed'] == 'not used' for e in reviewed)} not used. These are not listed as leads.", "",
           "| What the site does with the entry's files | Entries |", "|---|---|"]
     for k, v in collections.Counter(e["site"] for e in reg_recs).most_common(): L.append(f"| {k} | {v} |")
     L += ["", "Per-entry detail: `registerVsSite` in `docs/project-inventory/data-usage.json`.", "",

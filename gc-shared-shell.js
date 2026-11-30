@@ -27,7 +27,7 @@ function mount(){
   }}return null;
  }
  language.addEventListener('click',()=>{const candidate=nativeLanguage();if(candidate)candidate.click();});
- const skip=el('a','',bar);skip.className='gce-global-skip';
+ const skip=el('a','',bar);skip.className='gce-global-skip';bar.prepend(skip);   // first Tab stop on every page (WCAG 2.4.1); hidden until focused
  const note=el('p','',bar);note.className='gce-global-note';
  function refresh(){
   brand.textContent=L('GC Equity / Équité-GC','Équité-GC / GC Equity');brand.href=route('index.html');brand.setAttribute('aria-label',L('GC Equity / Équité-GC home page','Équité-GC / GC Equity, page d’accueil'));

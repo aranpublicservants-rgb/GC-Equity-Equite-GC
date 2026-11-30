@@ -154,3 +154,6 @@
 @media print{.gcw-tools-menu{display:none!important}.gcw-page main [id]{scroll-margin-top:0}}
 .gcw-simple-item a{overflow-wrap:anywhere}
 @media(max-width:720px){.gcw-branch-note{margin:12px 16px 0}.gcw-main-choices a.gcw-choice{min-height:150px}}
+
+/* Tap targets (WCAG 2.2 2.5.8): breadcrumb links at least 24 px tall. */
+.gcw-breadcrumb a{display:inline-block;min-height:24px;line-height:24px}
