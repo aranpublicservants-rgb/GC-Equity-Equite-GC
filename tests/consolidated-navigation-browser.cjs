@@ -206,7 +206,16 @@ async function cellText(box,rowLocator,label){
    assert.equal(new URL(await link.getAttribute('href')).searchParams.get('lang'),'fr');
  }
  await page.locator('#route-group').selectOption('comparisons');
- const branchEntry=page.locator('a[href*="orgTopic=branches"]').first();
+ const branchEntry=page.locator('#route-list a[href*="orgTopic=branches"]').first();
+ await branchEntry.waitFor({state:'visible'});
+ const branchURL=new URL(await branchEntry.getAttribute('href'));
+ assert.equal(branchURL.searchParams.get('lang'),'fr');
+ assert.equal(branchURL.hash,'#department-data','directory preserves the branch selection anchor');
+ await page.locator('#lang').click();
+ assert.equal(await page.locator('html').getAttribute('lang'),'en');
+ assert.equal(new URL(await branchEntry.getAttribute('href')).searchParams.get('lang'),'en','English branch view keeps its language');
+ assert.equal(new URL(await branchEntry.getAttribute('href')).hash,'#department-data');
+ await page.locator('#lang').click();
  assert.equal(new URL(await branchEntry.getAttribute('href')).searchParams.get('lang'),'fr');
  await branchEntry.click();
  await page.waitForURL(u=>u.searchParams.get('orgTopic')==='branches');
