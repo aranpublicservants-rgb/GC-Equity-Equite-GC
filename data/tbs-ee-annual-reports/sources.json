@@ -1,0 +1,104 @@
+{
+ "indexes": [
+  {
+   "index": "https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports.html",
+   "final": "https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports.html",
+   "reportLinks": 4
+  },
+  {
+   "index": "https://webarchiveweb.wayback.bac-lac.canada.ca/web/2025/https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports.html",
+   "final": "https://webarchiveweb.wayback.bac-lac.canada.ca/web/2025/https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports.html",
+   "reportLinks": 0
+  }
+ ],
+ "pages": [
+  {
+   "period": "2021-2022",
+   "language": "en",
+   "url": "https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports/employment-equity-public-service-canada-2021-2022.html",
+   "final": "https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports/employment-equity-public-service-canada-2021-2022.html",
+   "archived": false,
+   "tables": 31,
+   "bytes": 296913,
+   "sha256": "20709e1d98c3e0672a64944c8fb0633774e0b8ded47a14121f89ac6886493c0f",
+   "path": "data/tbs-ee-annual-reports/2021-2022-en.html.gz"
+  },
+  {
+   "period": "2021-2022",
+   "language": "fr",
+   "url": "https://www.canada.ca/fr/gouvernement/fonctionpublique/mieux-etre-inclusion-diversite-fonction-publique/diversite-equite-matiere-emploi/equite-emploi-rapports-annuel/equite-emploi-fonction-publique-canada-2021-2022.html",
+   "final": "https://www.canada.ca/fr/gouvernement/fonctionpublique/mieux-etre-inclusion-diversite-fonction-publique/diversite-equite-matiere-emploi/equite-emploi-rapports-annuel/equite-emploi-fonction-publique-canada-2021-2022.html",
+   "archived": false,
+   "tables": 31,
+   "bytes": 351857,
+   "sha256": "d670083fdb8ad6d91220960a03f20c2a9ac8c10a372287a7bf4a3e8e7fd93748",
+   "path": "data/tbs-ee-annual-reports/2021-2022-fr.html.gz"
+  },
+  {
+   "period": "2022-2023",
+   "language": "en",
+   "url": "https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports/employment-equity-public-service-canada-2022-2023.html",
+   "final": "https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports/employment-equity-public-service-canada-2022-2023.html",
+   "archived": false,
+   "tables": 58,
+   "bytes": 550560,
+   "sha256": "e8001b40f739fbb276b9686afdf58f0d3b42545b743db66533cb230eefb1728a",
+   "path": "data/tbs-ee-annual-reports/2022-2023-en.html.gz"
+  },
+  {
+   "period": "2022-2023",
+   "language": "fr",
+   "url": "https://www.canada.ca/fr/gouvernement/fonctionpublique/mieux-etre-inclusion-diversite-fonction-publique/diversite-equite-matiere-emploi/equite-emploi-rapports-annuel/equite-emploi-fonction-publique-canada-2022-2023.html",
+   "final": "https://www.canada.ca/fr/gouvernement/fonctionpublique/mieux-etre-inclusion-diversite-fonction-publique/diversite-equite-matiere-emploi/equite-emploi-rapports-annuel/equite-emploi-fonction-publique-canada-2022-2023.html",
+   "archived": false,
+   "tables": 58,
+   "bytes": 612845,
+   "sha256": "74ea785505da6e7cccb24007bb1ab9f2f66338954a68b1a043052bf6ac1b309e",
+   "path": "data/tbs-ee-annual-reports/2022-2023-fr.html.gz"
+  },
+  {
+   "period": "2023-2024",
+   "language": "en",
+   "url": "https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports/employment-equity-public-service-canada-2023-2024.html",
+   "final": "https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports/employment-equity-public-service-canada-2023-2024.html",
+   "archived": false,
+   "tables": 5,
+   "bytes": 131993,
+   "sha256": "7ed11bee236cdf517cd562484cdc0715d72b9897386a0872494c3f4687383658",
+   "path": "data/tbs-ee-annual-reports/2023-2024-en.html.gz"
+  },
+  {
+   "period": "2023-2024",
+   "language": "fr",
+   "url": "https://www.canada.ca/fr/gouvernement/fonctionpublique/mieux-etre-inclusion-diversite-fonction-publique/diversite-equite-matiere-emploi/equite-emploi-rapports-annuel/equite-emploi-fonction-publique-canada-2023-2024.html",
+   "final": "https://www.canada.ca/fr/gouvernement/fonctionpublique/mieux-etre-inclusion-diversite-fonction-publique/diversite-equite-matiere-emploi/equite-emploi-rapports-annuel/equite-emploi-fonction-publique-canada-2023-2024.html",
+   "archived": false,
+   "tables": 5,
+   "bytes": 158940,
+   "sha256": "560d0cb912b7c1b1d88f86ee064b5946ea26c066ff0a9d0fa977f3a70daa91fb",
+   "path": "data/tbs-ee-annual-reports/2023-2024-fr.html.gz"
+  },
+  {
+   "period": "2024-2025",
+   "language": "en",
+   "url": "https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports/employment-equity-public-service-canada-2024-2025.html",
+   "final": "https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports/employment-equity-public-service-canada-2024-2025.html",
+   "archived": false,
+   "tables": 8,
+   "bytes": 109529,
+   "sha256": "55a2fcd0747a59023500b6e8f5a5ed7bf510d821a01bf598243f98c6444c2265",
+   "path": "data/tbs-ee-annual-reports/2024-2025-en.html.gz"
+  },
+  {
+   "period": "2024-2025",
+   "language": "fr",
+   "url": "https://www.canada.ca/fr/gouvernement/fonctionpublique/mieux-etre-inclusion-diversite-fonction-publique/diversite-equite-matiere-emploi/equite-emploi-rapports-annuel/equite-emploi-fonction-publique-canada-2024-2025.html",
+   "final": "https://www.canada.ca/fr/gouvernement/fonctionpublique/mieux-etre-inclusion-diversite-fonction-publique/diversite-equite-matiere-emploi/equite-emploi-rapports-annuel/equite-emploi-fonction-publique-canada-2024-2025.html",
+   "archived": false,
+   "tables": 8,
+   "bytes": 130877,
+   "sha256": "65598cbf8f8092662ddf7f73bada99c15b956a7f2544604a91b91434c7b80d71",
+   "path": "data/tbs-ee-annual-reports/2024-2025-fr.html.gz"
+  }
+ ]
+}

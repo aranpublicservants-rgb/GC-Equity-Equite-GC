@@ -3969,6 +3969,16 @@ fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-da
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
 b37674a54d775c88fd685e3f083fd69ec00c656a31da0a9ea18fd6fb509e7310  data/source-register-status.json
 2af455a42aab0be5881e71e5ddd9ee547e5c7afd816720bc5a2f45108908a4b4  data/tbs-departmental-representation-2017-2025.json
+e195ad74f14b636febb3e438e761f2082701d673f19757877dd68e7218b2607a  data/tbs-ee-annual-reports/2021-2022-en.html.gz
+6787e56d35f593335b1d13dfa43b29ab8a56e24602f23789d3151c66d34c95b5  data/tbs-ee-annual-reports/2021-2022-fr.html.gz
+50fcf72db2ecead0a83de97edb67ad1b0e1df623182fa336352f36a971c6cffd  data/tbs-ee-annual-reports/2022-2023-en.html.gz
+92301b43c0c24addcefd468ca33cc631ad879ae3054ac68f0b6ab9bc238ef063  data/tbs-ee-annual-reports/2022-2023-fr.html.gz
+0765678568a65b4e735284f722c829abad8b8a5d3fe3ac419fedf6bf965c20b5  data/tbs-ee-annual-reports/2023-2024-en.html.gz
+8836810fd15a01c2d376b22f42beb935b0a52367b2a91437590936eeb70cbae1  data/tbs-ee-annual-reports/2023-2024-fr.html.gz
+e3a995d668633898d2247b51f6d1cd1b881e2373707edd189def637739b4b784  data/tbs-ee-annual-reports/2024-2025-en.html.gz
+a73dd6ab9ec2d399d559aa531d1d37facf591b92389808161e64d520b29f0d7d  data/tbs-ee-annual-reports/2024-2025-fr.html.gz
+0e32e168474cdd09e301e490456882a08cb00bad3d8c04e0a3c149e29044bc89  data/tbs-ee-annual-reports/catalogue.json
+9a93dc5b31c79a21b6732db25217a9ec53a13fc65035a6d96eac274752bf05e8  data/tbs-ee-annual-reports/sources.json
 f89c7c748072e7e509332d3118d0288f0baf9e2423448b9fcbf6cbce20a3c884  data/tbs-source-pages-2026-11-30/rep-d-en.html.gz
 fe0b7a0fa5d843faf9a1f6d01fc96371acdb43259dfed84cbfb16483d126e37b  data/tbs-source-pages-2026-11-30/rep-d-fr.html.gz
 8847097c3055a0fe6189d29b19e9eac045f20353dbbe0eeac721a34fd30d2366  data/tbs-source-pages-2026-11-30/rep-i-en.html.gz

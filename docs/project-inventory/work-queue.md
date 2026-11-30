@@ -56,6 +56,7 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Evidence:** `.github/workflows/fetch-ee-annual-reports.yml`, `women-femmes/index.html`, `reports.html`
 - **Acceptance:** Reconcile exact report tables with existing extracts, integrate only new validated values into existing staffing/equity interfaces; compare both official languages and record suppression.
 - **Avoid duplication:** Do not rebuild staffing or women’s tools.
+- **Update 2026-11-30 (source-recovery session, PR #44):** the fetch workflow stored the 2021-22 to 2024-25 reports (English and French) in `data/tbs-ee-annual-reports/`. The 2024-25 report's tables 5-7 hold hires, promotions and separations for every group and Black employees, 2016-17 to 2024-25. The existing `FLOWS` series in `explorer.html` and the women's CSV match them exactly (216 values; English vs French 297 values, 0 differences). Between the 2022-23 and 2024-25 reports the publisher revised only Black employees' 2016-17 figures, and the site uses the later ones. No new values to integrate. **Remaining:** 2014-15 to 2020-21 reports are not linked from canada.ca or the archived index (blocked on their old addresses); 2013-14 tables cover a different population and are not joined. Test: `python3 scripts/verify-ee-annual-report-flows.py`; notes: `docs/ee-annual-report-flows-findings-2026-11-30.md`.
 
 ### W-002 — CAP-034
 
@@ -88,6 +89,7 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Evidence:** `data/source-register-status.json`, `docs/tbs-page-verification-findings-2026-11-30.md`
 - **Acceptance:** Reconcile GC-0129, GC-0342, GC-0343 against available original and documented page evidence without overstating verification.
 - **Avoid duplication:** Check current PRs and status register before source recovery.
+- **Update 2026-11-30 (source-recovery session, PRs #40, #43):** GC-0342: 8,940 values on browser-saved Treasury Board pages equal the site's JSON. GC-0343: disability 2024 (944 cells) and Indigenous 2025 (792 cells) equal the original CSVs. GC-0129: an uploaded workbook holds the same 410,280 rows as the restored copy, but its provenance is unknown. Saved pages are not publisher bytes, so the register's "verified" flag was **not** changed. **Remaining:** publisher-byte verification for all three needs files obtained directly from the publisher. Notes: `docs/tbs-page-verification-findings-2026-11-30.md`, `docs/gc-0129-workbook-comparison-2026-11-30.md`.
 
 ### W-006 — CAP-036,CAP-003
 
@@ -104,6 +106,7 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Evidence:** `docs/register-integration-blockers.md`, `data/source-register-status.json`
 - **Acceptance:** For each candidate prove current interface and build dependencies before labeling unused; add only genuinely missing substantive analysis.
 - **Avoid duplication:** Do not create duplicate charts or standalone sites.
+- **Update 2026-11-30 (source-recovery session):** `scripts/report-data-usage.py` now writes `docs/project-inventory/data-usage.{md,json}`. It shows, file by file, whether a page or site script uses each data file, a build script reads it, it is only offered for download, or it is only held for checks, and compares this with the register. 142 entries flagged "not used in analysis" are in fact used or built from (false negatives). 50 flagged "used" have hosted copies no page or build script reads (leads only: the code the register names may read another copy). Two confirmed by reading the code: the 2023 staffing survey by equity group (GC-0122 to GC-0125) is only offered for download. The 2025 survey by Indigenous subgroup and by type of disability (GC-0166, GC-0167) is flagged "used", but `scripts/build-call-to-action-data.py` reads only the 2025 visible minority subgroup file. **Remaining:** check the 50 leads, then correct the register flags; decide with the owner of CAP-017/CAP-015 whether GC-0166/GC-0167 belong in an existing interface.
 
 ### W-008 — all
 
