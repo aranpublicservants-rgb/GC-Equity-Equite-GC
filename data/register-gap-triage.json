@@ -1,20 +1,20 @@
 {
  "asOf": "2026-11-29",
  "eligible": 383,
- "gapEntries": 323,
+ "gapEntries": 328,
  "byClass": {
-  "substantive": 312,
+  "substantive": 313,
   "documentation": 8,
   "interactive": 1,
-  "language-twin": 2
+  "language-twin": 6
  },
  "byFamilyClass": {
   "CHRC|substantive": 2,
   "InfoBase|documentation": 1,
   "InfoBase|substantive": 14,
   "PBO|substantive": 3,
-  "PSC-staffing|language-twin": 1,
-  "PSC-staffing|substantive": 110,
+  "PSC-staffing|language-twin": 5,
+  "PSC-staffing|substantive": 112,
   "PSC-surveys|documentation": 5,
   "PSC-surveys|language-twin": 1,
   "PSC-surveys|substantive": 63,
@@ -24,7 +24,7 @@
   "accessibility|documentation": 1,
   "accessibility|substantive": 2,
   "departmental-EE|documentation": 1,
-  "departmental-EE|substantive": 26,
+  "departmental-EE|substantive": 25,
   "harassment-violence|substantive": 1,
   "pay-equity|substantive": 2
  },
@@ -838,6 +838,42 @@
    "family": "PSC-surveys",
    "name": "2021 SNPS presentation",
    "period": "2021/2022",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0186",
+   "family": "PSC-staffing",
+   "name": "AR1 - Indeterminate appointments and conversions (ar1c.csv)",
+   "period": "2013-2014 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0198",
+   "family": "PSC-staffing",
+   "name": "AR1 - Hiring and staffing by tenure transition (CFPPSC_AR1O.csv)",
+   "period": "Valid until March 2018",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0218",
+   "family": "PSC-staffing",
+   "name": "AR1 - Recruitment program appointments (ar1ii.csv)",
+   "period": "2017-2018 to 2024-2025",
    "class": "substantive",
    "missing": [
     "searchable",
@@ -2212,6 +2248,28 @@
    "departmental": 4
   },
   {
+   "id": "GC-0267",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population of the federal public service (EN)",
+   "period": "March 2010 to March 2026",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0275",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and age band (EN)",
+   "period": "March 2010 to March 2026",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 4
+  },
+  {
    "id": "GC-0099",
    "family": "PSC-surveys",
    "name": "SNPS 2018 - By department, by First Official Language and region (V)",
@@ -2340,17 +2398,6 @@
    "class": "substantive",
    "missing": [
     "analysis"
-   ],
-   "departmental": 1
-  },
-  {
-   "id": "GC-0420",
-   "family": "departmental-EE",
-   "name": "National Research Council employment equity reports, 2020-2021 to 2024-2025",
-   "period": "2020-2021 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "searchable"
    ],
    "departmental": 1
   },
@@ -2641,17 +2688,6 @@
    "departmental": 0
   },
   {
-   "id": "GC-0186",
-   "family": "PSC-staffing",
-   "name": "AR1 - Indeterminate appointments and conversions (ar1c.csv)",
-   "period": "2013-2014 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0187",
    "family": "PSC-staffing",
    "name": "AR1 - Staffing activities (CFPPSC_AR1D.csv)",
@@ -2765,17 +2801,6 @@
    "id": "GC-0197",
    "family": "PSC-staffing",
    "name": "AR1 - Hiring and staffing by tenure (CFPPSC_AR1N.csv)",
-   "period": "Valid until March 2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0198",
-   "family": "PSC-staffing",
-   "name": "AR1 - Hiring and staffing by tenure transition (CFPPSC_AR1O.csv)",
    "period": "Valid until March 2018",
    "class": "substantive",
    "missing": [
@@ -2941,17 +2966,6 @@
    "id": "GC-0217",
    "family": "PSC-staffing",
    "name": "AR1 - Recruitment program appointments by region (ar1hh.csv)",
-   "period": "2017-2018 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0218",
-   "family": "PSC-staffing",
-   "name": "AR1 - Recruitment program appointments (ar1ii.csv)",
    "period": "2017-2018 to 2024-2025",
    "class": "substantive",
    "missing": [
@@ -3689,6 +3703,50 @@
    "class": "language-twin",
    "missing": [
     "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0268",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population of the federal public service (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0276",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and age band (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0280",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and first official language (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0282",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and sex (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "searchable"
    ],
    "departmental": 4
   },

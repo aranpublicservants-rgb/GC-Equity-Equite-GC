@@ -7,7 +7,7 @@
   "verified": 380,
   "hosted": 383,
   "downloadable": 383,
-  "searchable": 193,
+  "searchable": 194,
   "departmental": 164,
   "analysis": 109,
   "excluded": 155,
@@ -9945,9 +9945,10 @@
     "data/nrc-ee-staffing-2024-2025.csv"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 1,
    "analysis": [
+    "scripts/build-assistant-catalogue.py",
     "scripts/build-department-pages.py"
    ],
    "excluded": null,
