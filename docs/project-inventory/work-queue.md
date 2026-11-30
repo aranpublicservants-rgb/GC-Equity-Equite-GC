@@ -2,6 +2,32 @@
 
 Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.json) for data, asset and test paths. Review current main and open pull requests before claiming work.
 
+## Product direction — 2026-11-30: improve existing data sites before expanding collections
+
+This is the current priority direction for both maintenance sessions and supersedes older priority labels below where they conflict. GC Equity is primarily a bilingual, accessible evidence and barrier-identification platform for the Canadian federal public service, not a document archive. Success means visitors can find, understand, compare and use reliable evidence, not that the repository contains more files.
+
+**Stop expanding the collection by default.** Defer general report retrieval (W-001 remaining archival recovery), source-register completeness work (W-005/W-007) where it does not affect a visible result, new standalone sites, and additional resource-library features. Preserve existing sources, references, downloads and tools; do not delete or unpublish them under this direction. Complete any in-flight integrity fix that protects displayed evidence. New acquisition is justified only by a documented missing, stale or incorrect value or comparison in an existing priority interface; identify the visitor task, affected view, needed source and planned integration before retrieving it. Maintain original publisher links and privacy/suppression rules.
+
+### Ordered delivery priorities
+
+1. **GC Equity home and navigation (CAP-001/034/036):** retain two primary choices, use task-oriented entry points and plain-language question labels, ensure the recourse reference design is actually rendered. Keep supporting resources secondary, not a competing front door. Make the shortest paths to department, equity group and barrier comparisons obvious. Finish existing assistant reliability work rather than introducing new assistants.
+2. **Uniform departmental experience (CAP-002/003/004/005/037; W-003):** compare the existing strongest profiles against the rest, identify reusable best practices, retain hand-reviewed evidence and working controls, and close functional parity gaps. No wholesale builder deployment until every affected profile is reconciled. Separate feature parity from real source availability; never invent equivalent employer statistics.
+3. **Barrier discovery and comparisons (CAP-006/008/015/016/017):** prioritize published survey questions and outcomes for discrimination, harassment, accommodation, staffing and career progression, representation and leadership, psychological safety and trust, where available. Provide relevant group and employer comparisons, direction of result, descriptive percentage-point gaps, trend and source context, and uncertainty/suppression caveats. Do not claim discrimination or causation from a gap alone.
+4. **Existing equity-group data hubs (CAP-009/010/011/012/013 and retained resources):** audit actual user tasks, harmonize reusable controls, charts, labels, exports and evidence summaries. Keep group-specific context and intersectional results where the publisher provides them. Do not reinstate intentionally excluded routes into active navigation.
+5. **Existing workplace rights and systemic change tools (CAP-014/019–030):** maintain working guidance and link it from relevant evidence, preserve legal safeguards and independent-review requirements (W-004), and remove duplicate navigation only when equivalent functionality is demonstrably available. No deletion of unique functionality.
+6. **Cross-site quality gate (W-008):** apply the recourse visual master to all active pages, test both languages, phone and desktop layouts, keyboard navigation, screen-reader basics, high contrast, data filter behavior, exact sources, exports and direct links. Check actual rendered pages, not just CSS references. Record gaps by page and user task; do not equate a passing static check with usability or completeness.
+
+### Acceptance for every substantive improvement
+
+- Record existing capability ID, visitor problem, demonstrated gap, affected files and owner; check current main and open PRs first.
+- Prefer consolidation and shared components over duplicated tools. Preserve working data assistants, evidence and accessible alternatives.
+- Compare strongest existing implementation with target; verify English/French parity, accessible controls, meaningful labels and output interpretation.
+- Distinguish published values, descriptive comparisons, missing data, suppressed data and noncomparable populations. Attach publisher, period and relevant denominator to results.
+- Verify code, live functionality and data separately; report test and deployment links and outstanding independent reviews. No claim of perfection or complete parity without evidence.
+- Do not expand scope with a new page or dataset unless the visitor benefit cannot be delivered through an existing interface.
+
+The historical capability inventory and work records below remain intact for traceability. Source collection is supporting work, not the primary delivery queue.
+
 ## Existing capabilities
 
 | ID | Capability | Existing destination | Verified scope / boundary |
