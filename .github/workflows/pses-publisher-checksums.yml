@@ -1,0 +1,31 @@
+name: Verify PSES originals against the publisher
+on:
+  schedule:
+    - cron: '17 9 3 * *'   # monthly
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/verify-pses-publisher-checksums.py', '.github/workflows/pses-publisher-checksums.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        collection: [pses-2018, pses-2019, pses-2020, pses-2022-2023, pses-2024]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download each original and compare size and SHA-256 with the manifest
+        run: python scripts/verify-pses-publisher-checksums.py "${{ matrix.collection }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.collection }}-publisher-checksums
+          path: pses-publisher-checksums-*.json
+          retention-days: 30
