@@ -7,7 +7,7 @@
   "verified": 380,
   "hosted": 383,
   "downloadable": 383,
-  "searchable": 217,
+  "searchable": 208,
   "departmental": 164,
   "analysis": 118,
   "excluded": 155,
@@ -4239,7 +4239,7 @@
     "data/register-gaps-2026-11/u-7f939a55cf70df18/ar1y.csv.gz"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -4536,7 +4536,7 @@
     "data/register-gaps-2026-11/u-f5c81e62c01090f2/CFPPSC_AR1N.csv.gz"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -5031,7 +5031,7 @@
     "data/register-gaps-2026-11/u-f637bc70dbecb16d/ar1hh.csv.gz"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -6271,7 +6271,7 @@
     "data/register-gaps-2026-11/u-f110f22862b549cd/pop-of-the-federal-public-service-by-province-or-territory-of-work-and-tenure-march-2026.csv.gz"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 4,
    "analysis": [
     "systemic-change/department-evidence.js"
@@ -6323,7 +6323,7 @@
     "data/register-gaps-2026-11/u-f110f22862b549cd/pop-of-the-federal-public-service-by-province-or-territory-of-work-and-tenure-march-2026.csv.gz"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 4,
    "analysis": [
     "systemic-change/department-evidence.js"
@@ -6509,7 +6509,7 @@
     "data/register-gaps-2026-11/u-98184a0fc075b66d/population-of-the-federal-public-service-by-department-and-age-band-march-2026.csv.gz"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 4,
    "analysis": [
     "systemic-change/department-evidence.js"
@@ -6531,7 +6531,7 @@
     "data/register-gaps-2026-11/u-98184a0fc075b66d/population-of-the-federal-public-service-by-department-and-age-band-march-2026.csv.gz"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 4,
    "analysis": [
     "systemic-change/department-evidence.js"
@@ -6634,7 +6634,7 @@
     "data/register-gaps-2026-11/u-be1a9b013aca4987/population-of-the-federal-public-service-by-department-and-first-official-language-march-2026.csv.gz"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 4,
    "analysis": [
     "systemic-change/department-evidence.js"
@@ -6697,7 +6697,7 @@
     "data/register-gaps-2026-11/u-e6e13b7853bec5c2/pop-of-the-federal-public-service-by-department-and-province-or-territory-of-work-march-2026.csv.gz"
    ],
    "downloadable": true,
-   "searchable": true,
+   "searchable": false,
    "departmental": 4,
    "analysis": [
     "systemic-change/department-evidence.js"

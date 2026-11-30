@@ -70,8 +70,60 @@ def add(path,en,fr='',source='sources.html',period=None,publisher=None,field=Non
 for f in psc['files']:
  i=next((x for x in ix['files'] if x['file']==f['file']),{})
  add(f['path'],f['en'],f['fr'],f['url'],' – '.join(f.get('years',[])),[psc['publisher'],psc['publisher_fr']],i.get('field'),list(i.get('organizations',{})),view='org-additional-psc' if i else 'public-data-library')
+# Register entries carry their original publisher, date and source URL. Keep the
+# provenance independent of the generated coverage register to avoid a build cycle.
+register={x['id']:x for x in J('data/public-source-register-2026-11-24.json')['entries']}
+publisher_fr={
+ 'Communications Security Establishment':'Centre de la sécurité des télécommunications',
+ 'Canadian Security Intelligence Service':'Service canadien du renseignement de sécurité',
+ 'Canada School of Public Service':'École de la fonction publique du Canada',
+ 'Veterans Affairs Canada':'Anciens Combattants Canada',
+ 'Department of National Defence':'Ministère de la Défense nationale',
+ 'Shared Services Canada':'Services partagés Canada',
+ 'Treasury Board of Canada Secretariat':'Secrétariat du Conseil du Trésor du Canada',
+ 'Public Service Commission of Canada':'Commission de la fonction publique du Canada',
+ 'Canadian Human Rights Commission':'Commission canadienne des droits de la personne',
+ 'Office of the Parliamentary Budget Officer':'Bureau du directeur parlementaire du budget',
+}
+register_fr={
+ 'GC-0381':'CST : représentation selon l’équité en matière d’emploi et la première langue officielle, 2024-2025',
+ 'GC-0382':'CST : représentation selon l’équité en matière d’emploi et la première langue officielle, 2022-2023',
+ 'GC-0383':'CST : représentation de l’effectif au 30 juin 2022 (EN et FR)',
+ 'GC-0384':'CST : série sur l’équité en matière d’emploi, 2018, 2019 et 2020',
+ 'GC-0389':'SCRS : représentation selon l’équité en matière d’emploi, série depuis 1988/89',
+ 'GC-0390':'SCRS : membres des groupes désignés par tranche d’âge, 2017-2018',
+ 'GC-0391':'SCRS : membres des groupes désignés par tranche d’âge, 2018-2019',
+ 'GC-0392':'SCRS : représentation des groupes désignés par catégorie professionnelle de l’équité en matière d’emploi, 2017-2018',
+ 'GC-0393':'SCRS : représentation des groupes désignés par catégorie professionnelle de l’équité en matière d’emploi, 2015-2016',
+ 'GC-0407':'ACC : représentation selon l’équité en matière d’emploi par catégorie professionnelle et groupe désigné',
+ 'GC-0409':'MDN : représentation de l’effectif civil, 2019-2022',
+ 'GC-0411':'MDN : répartition du personnel civil selon le genre, 2009-2024',
+ 'GC-0416':'SPC : représentation selon l’équité en matière d’emploi et disponibilité au sein de la population active, 2015-2016 à 2025-2026',
+ 'GC-0417':'Forces armées canadiennes : statistiques sur l’équité en matière d’emploi, janvier 2021 à septembre 2022',
+ 'GC-0422':'Échelle salariale du SCRS, 2019',
+ 'GC-0423':'Taux de rémunération annuelle du CST en dollars (niveaux UNI et UNMA)',
+}
+for year,rid in enumerate(range(395,402),2018):
+ register_fr[f'GC-{rid:04d}']=f'ÉFPC : représentation selon l’équité en matière d’emploi, {year}-{year+1} (CSV et XLSX)'
+period_fr={'March 2010 to March 2020':'Mars 2010 à mars 2020',
+ '1988/89 onwards':'Depuis 1988-1989',
+ '2018-12-31 and 2019-03-31':'2018-12-31 et 2019-03-31',
+ '2015-2016 to 2025-2026':'2015-2016 à 2025-2026',
+ 'January 2021 to September 2022':'Janvier 2021 à septembre 2022',
+ 'unknown (file created 2022-04-12)':'Inconnue (fichier créé le 2022-04-12)'}
 for category,files in h['hostedAdditional'].items():
- for f in files:add(f['path'],f.get('titleEn') or f['name'],f.get('titleFr') or f.get('titleEn') or f['name'],kind='derived' if f.get('kind')=='derived' else 'source',view='public-data-library',scan=f.get('scan',True))
+ for f in files:
+  en=f.get('titleEn') or f['name'];fr=f.get('titleFr') or en
+  meta=register.get(f.get('registerId')) if category=='register' else None
+  opts={}
+  if meta:
+   fr=f.get('titleFr') or register_fr.get(meta['id']) or french(en)
+   if meta.get('source'):opts['source']=meta['source']
+   if meta.get('period'):
+    p=meta['period'];opts['period']=[p,period_fr.get(p,p)]
+   if meta.get('publisher'):
+    pub=meta['publisher'];opts['publisher']=[pub,publisher_fr.get(pub,pub)]
+  add(f['path'],en,fr,kind='derived' if f.get('kind')=='derived' else 'source',view='public-data-library',scan=f.get('scan',True),**opts)
 for f in rest['files']+sc.get('files',[]):
  override=next((o for o in sc['scopeOverrides'] if f.get('originalName','').startswith(o['namePrefix'])),{});scope=f.get('organizationScope') or override.get('organizationScope');path=f.get('path') or 'partitioned:'+f['originalName'];title=f.get('title') or f.get('dataset') or f['originalName'];dataset=f.get('dataset','');en=title;fr=french(title)
  if re.match(r'20\d\d Staffing',dataset):en=dataset[:4]+' staffing survey: '+title;fr='Sondage sur la dotation de '+dataset[:4]+' : '+fr

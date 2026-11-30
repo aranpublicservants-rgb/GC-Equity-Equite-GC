@@ -1451,7 +1451,9 @@
     "kind": "source",
     "status": "hosted",
     "registerId": "GC-0423"
-   },
+   }
+  ],
+  "departmentalDerived": [
    {
     "name": "departmental-ee-series.csv",
     "path": "data/departmental-ee-series.csv",
@@ -1460,7 +1462,6 @@
     "titleFr": "Série de représentation en équité en matière d’emploi par organisme (ESFP, CST, SCRS, CNRC)",
     "kind": "derived",
     "status": "hosted",
-    "registerId": "derived",
     "scan": false
    }
   ]

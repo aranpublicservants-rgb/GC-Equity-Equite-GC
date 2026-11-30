@@ -351,11 +351,17 @@ def main():
                 verified = 'sha256'
         keys = keys_for(e, plain + [h.split(':', 1)[1] for h in hosted if h.startswith('pses-data:')])
         link_keys = keys if plain else {k for k in keys if not k.startswith('data/')}
+        # A shared dataset landing page does not establish that every individual
+        # resource is searchable. Require a resource-specific link or hosted path.
+        search_keys = keys.copy()
+        if url_count.get(url, 0) > 1:
+            search_keys.discard(url)
+            search_keys.discard(unquote(url).split('?')[0].rstrip('/'))
         status = {
             'verified': verified or False,
             'hosted': hosted,
             'downloadable': bool(hosted) and bool(found_in(groups['visitor'], keys)),
-            'searchable': found_in(groups['assistant'], keys) != [],
+            'searchable': found_in(groups['assistant'], search_keys) != [],
             'departmental': len(found_in(groups['departmental'], link_keys)),
             'analysis': found_in(groups['analysis'], keys),
             'excluded': None,
