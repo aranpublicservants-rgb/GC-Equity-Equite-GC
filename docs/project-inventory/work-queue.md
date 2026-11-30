@@ -66,6 +66,11 @@ The historical capability inventory and work records below remain intact for tra
 - Where the data agree: align the section order with the existing navigation, show comparison before single-organization analysis, and place the complete source note in Sources. Existing sources, findings and controls retained.
 - Verify both languages, saved filter URLs, keyboard access, download completeness and desktop/mobile reflow; see Actions. Do not change W-009 routes or W-003 builder work.
 
+### W-010 — route and capability consolidation
+
+- **Status:** static audit recorded; claim candidate C-01 to C-12 before editing. [Consolidation plan](route-consolidation-plan.md), [static route inventory](route-consolidation-inventory-2026-11-30.json), snapshot `7787ca149f83bb0f556045c8e2c0a4740626c987`.
+- Prioritize navigation aliases, source-discovery entry points, department and cross-source evidence overlap. Preserve all unique functionality and accessible variants. No blanket deletion, and do not duplicate W-003/W-004/W-009.
+
 ## Existing capabilities
 
 | ID | Capability | Existing destination | Verified scope / boundary |
