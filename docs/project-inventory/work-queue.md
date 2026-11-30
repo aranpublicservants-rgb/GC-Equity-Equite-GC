@@ -103,6 +103,12 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Avoid duplication:** Check current PRs and status register before source recovery.
 - **Update 2026-11-30 (source-recovery session, PRs #40, #43):** GC-0342: 8,940 values on browser-saved Treasury Board pages equal the site's JSON. GC-0343: disability 2024 (944 cells) and Indigenous 2025 (792 cells) equal the original CSVs. GC-0129: an uploaded workbook holds the same 410,280 rows as the restored copy, but its provenance is unknown. Saved pages are not publisher bytes, so the register's "verified" flag was **not** changed. **Remaining:** publisher-byte verification for all three needs files obtained directly from the publisher. Notes: `docs/tbs-page-verification-findings-2026-11-30.md`, `docs/gc-0129-workbook-comparison-2026-11-30.md`.
 
+- **Update 2026-11-30, publisher check (source-recovery session):**
+  - **New check:** `.github/workflows/restored-publisher-copies.yml` runs `scripts/verify-restored-publisher-copies.py`, monthly and when its inputs change. It streams each of the 41 restored originals kept as per-organization partitions from open.canada.ca, then compares the SHA-256 and size with the restoration record and compares every row with the partitions.
+  - **First run:** 39 of 41 match. Two cp1252 originals were not checked because of a decoding bug in the script, now fixed; they are rechecked on the next run. Results are in `docs/project-inventory/restored-publisher-copies.json`.
+  - **GC-0129 (items 61-64):** `cfppsc_snps09.csv` has the same SHA-256 and size as recorded, and the same 410,280 rows across 78 partitions. The register now lists the partitions as GC-0129's hosted copy, verified by `publisher-check-sha256-and-rows`. The uploaded workbook comparison is superseded.
+  - **Remaining:** items 65-66 and 69 (documentation already in `docs/tbs-page-verification-findings-2026-11-30.md`; browser-saved pages are not publisher bytes); item 68 (NRC GC-0420: saved pages only).
+
 ### W-006 — CAP-036,CAP-003
 
 - **Directory follow-up, PR #49:** corrected two retired listing entries, regeneration exclusions, punctuation/diacritic search, three dedicated French destinations and generated manifest link checking. See `docs/project-inventory/directory-correctness-2026-11-30.md`; CI pending.

@@ -39,7 +39,7 @@ legal or historical department names can create duplicate choices in the organiz
 
 ## Source integrity
 
-- No hosted copy: GC-0129.
-- Not fully verified: GC-0129, GC-0342, GC-0343.
+- No hosted copy: none.
+- Not fully verified: GC-0342, GC-0343.
 
 Per-entry detail is in `docs/register-integration-blockers.json`.

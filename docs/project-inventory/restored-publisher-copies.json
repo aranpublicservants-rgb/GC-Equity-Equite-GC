@@ -1,0 +1,212 @@
+{
+ "about": "Results of .github/workflows/restored-publisher-copies.yml (scripts/verify-restored-publisher-copies.py): each original streamed from open.canada.ca and compared with its restored per-organization partitions. \"match\" = same SHA-256 and size as recorded at restoration, and the same rows. Transcribed from the job logs.",
+ "run": "https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46451477760",
+ "checked": "2026-11-30",
+ "files": {
+  "00b9cfee-3b00-4d2a-980b-72c81017af74_cfppsc_snps24.csv": {
+   "status": "match",
+   "rows": 263995,
+   "partitions": 57
+  },
+  "05442d31-89b6-4b97-a40f-7ee8f1cf756e_cfppsc_snps16.csv": {
+   "status": "match",
+   "rows": 328224,
+   "partitions": 78
+  },
+  "0aa3b961-db7b-492e-a692-01af431ad854_cfppsc_snps04-1.csv": {
+   "status": "match",
+   "rows": 141829,
+   "partitions": 77
+  },
+  "0c3a30e1-e97a-4f47-a1f6-7ae8976b17d1_cfppsc_snps18.csv": {
+   "status": "match",
+   "rows": 164112,
+   "partitions": 78
+  },
+  "0eded731-2004-4f00-aa05-606801f5dafc_cfppsc_snps04.csv": {
+   "status": "match",
+   "rows": 123084,
+   "partitions": 78
+  },
+  "143635eb-63b9-4756-8831-d8a2b0585e78_cfppsc_snps22.csv": {
+   "status": "match",
+   "rows": 141240,
+   "partitions": 50
+  },
+  "15f9967d-608d-41b2-bced-8d7e61a6d53f_cfppsc_snps01.csv": {
+   "status": "match",
+   "rows": 41028,
+   "partitions": 78
+  },
+  "16e1bab4-ef46-4857-8ac6-67ee9c99fa53_cfppsc_snps08-1.csv": {
+   "status": "match",
+   "rows": 716895,
+   "partitions": 77
+  },
+  "1a6f545e-d7cf-4a46-abd2-ad29cf11b5ab_cfppsc_snps23.csv": {
+   "status": "match",
+   "rows": 533364,
+   "partitions": 78
+  },
+  "1c3e883f-b5c4-4ac8-96f0-f9757139bd13_cfppsc_snps21.csv": {
+   "status": "match",
+   "rows": 451308,
+   "partitions": 78
+  },
+  "242e8a2e-4604-48c2-afaa-5fff0aba51f6_cfppsc_snps17.csv": {
+   "status": "match",
+   "rows": 209310,
+   "partitions": 77
+  },
+  "2ae9d18b-3ccc-409a-935b-197bf2a580d6_cfppsc_snps12-1.csv": {
+   "status": "not checked",
+   "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 277: invalid continuation byte",
+   "note": "The script decoded this cp1252 original as UTF-8; fixed to use the recorded encoding. Recheck on the next run."
+  },
+  "2c7fd358-5262-446e-9ddf-980252552e76_cfppsc_snps10-1.csv": {
+   "status": "match",
+   "rows": 223072,
+   "partitions": 77
+  },
+  "37a83f7c-1352-42a5-ac94-d49391535793_cfppsc_snps02-1.csv": {
+   "status": "match",
+   "rows": 173459,
+   "partitions": 77
+  },
+  "54b1b522-573f-469e-97f8-de9c75a46106_cfppsc_snps11.csv": {
+   "status": "match",
+   "rows": 123084,
+   "partitions": 78
+  },
+  "5903d97e-3ff7-4db9-8a9b-5338cddc0f12_cfppsc_snps05-1.csv": {
+   "status": "match",
+   "rows": 128118,
+   "partitions": 77
+  },
+  "5a913b41-78d7-4378-9fa5-6be450950731_cfppsc_snps20.csv": {
+   "status": "match",
+   "rows": 282049,
+   "partitions": 77
+  },
+  "5daa5fd7-6597-4edf-93b5-ea2b43854df4_cfppsc_snps20.csv": {
+   "status": "match",
+   "rows": 492336,
+   "partitions": 78
+  },
+  "68c92f22-dc23-4027-a714-214600063ed6_cfppsc_snps06.csv": {
+   "status": "match",
+   "rows": 123084,
+   "partitions": 78
+  },
+  "692c27f1-7dba-48d8-9e6d-8dcddb35bb87_cfppsc_snps23.csv": {
+   "status": "match",
+   "rows": 54550,
+   "partitions": 39
+  },
+  "74bfd99f-b71b-44ab-9c5f-174f1eb4c602_cfppsc_snps12_b.csv": {
+   "status": "match",
+   "rows": 559075,
+   "partitions": 38
+  },
+  "77c9c20e-691b-4c13-8243-9cf9cf81c8dc_cfppsc_snps05.csv": {
+   "status": "match",
+   "rows": 123084,
+   "partitions": 78
+  },
+  "7a37434b-a859-477c-a753-0a1c5fc77e0d_cfppsc_snps21.csv": {
+   "status": "match",
+   "rows": 250411,
+   "partitions": 77
+  },
+  "7b6df281-e5ff-47a3-a3e3-aba70168fefd_cfppsc_snps07-1.csv": {
+   "status": "match",
+   "rows": 199494,
+   "partitions": 77
+  },
+  "840e8e64-9177-4c72-a84d-3d1cfb8e280e_cfppsc_snps03-2.csv": {
+   "status": "match",
+   "rows": 166394,
+   "partitions": 77
+  },
+  "85ec7faf-90e5-4015-932b-f24fb97133b2_cfppsc_snps09.csv": {
+   "status": "match",
+   "rows": 410280,
+   "partitions": 78
+  },
+  "8c22ddff-2ff6-4e33-be6b-a1973005d861_cfppsc_snps09-1.csv": {
+   "status": "match",
+   "rows": 296142,
+   "partitions": 77
+  },
+  "95829e14-df60-4766-afd5-ae8864580266_cfppsc_snps08.csv": {
+   "status": "match",
+   "rows": 414550,
+   "partitions": 74
+  },
+  "9ed3ae74-9458-47ec-882d-e3d785e34389_cfppsc_snps12_a.csv": {
+   "status": "match",
+   "rows": 738821,
+   "partitions": 40
+  },
+  "a45a3101-33be-453b-b5e2-144d8c50a7a0_cfppsc_snps10.csv": {
+   "status": "match",
+   "rows": 287196,
+   "partitions": 78
+  },
+  "a5a37b44-448e-4c2e-8c2f-e6ccf0ea128b_cfppsc_snps01-1.csv": {
+   "status": "match",
+   "rows": 54749,
+   "partitions": 77
+  },
+  "aae3c25b-c61d-425a-9a1e-ed0deb7865b1_cfppsc_snps06-1.csv": {
+   "status": "match",
+   "rows": 144849,
+   "partitions": 77
+  },
+  "be6fe4fa-37f7-4224-8108-095e66008b05_cfppsc_snps03-1.csv": {
+   "status": "match",
+   "rows": 164112,
+   "partitions": 78
+  },
+  "bf726802-12f3-4337-a5a0-facd70299a28_cfppsc_snps17.csv": {
+   "status": "match",
+   "rows": 369252,
+   "partitions": 78
+  },
+  "c46d24c1-dcbc-4cce-87a1-fc42e6311720_cfppsc_snps11-1.csv": {
+   "status": "match",
+   "rows": 127022,
+   "partitions": 77
+  },
+  "cdabf3bd-cfca-42b0-a58f-1d963a1af5ec_cfppsc_snps07.csv": {
+   "status": "match",
+   "rows": 328224,
+   "partitions": 78
+  },
+  "d0437695-b1da-4bcd-bd4e-4eef0f62d8a8_cfppsc_snps02.csv": {
+   "status": "match",
+   "rows": 205140,
+   "partitions": 78
+  },
+  "e5fdffd2-d510-4fc5-b57f-512a9f1ac261_cfppsc_snps19.csv": {
+   "status": "match",
+   "rows": 95795,
+   "partitions": 72
+  },
+  "e80977dc-ef10-436f-b154-af08c420cd3d_cfppsc_snps18.csv": {
+   "status": "match",
+   "rows": 153008,
+   "partitions": 75
+  },
+  "ed359432-8f40-4096-a0fd-1f6bc44c7490_cfppsc_snps22.csv": {
+   "status": "not checked",
+   "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 140: invalid continuation byte",
+   "note": "The script decoded this cp1252 original as UTF-8; fixed to use the recorded encoding. Recheck on the next run."
+  },
+  "ff6d0c37-9b0d-4eca-9f32-d348f8048d48_cfppsc_snps16-1.csv": {
+   "status": "match",
+   "rows": 227096,
+   "partitions": 77
+  }
+ }
+}
