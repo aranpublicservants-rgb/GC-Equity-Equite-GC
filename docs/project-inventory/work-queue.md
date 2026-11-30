@@ -84,6 +84,8 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 
 ### W-004 — CAP-015,CAP-019
 
+- **Technical follow-up (2026-11-30):** PR #24 was 69 commits behind main. Scoped candidate carries its nine reviewed files forward, preserving the newer script versions on recourse, resource library and methods guide. Fresh CI and independent legal/statistical reviews are required before publication. Original PR retained for provenance.
+
 - **Priority:** high; **owner:** independent legal/statistical reviewers; PR #24 maintainer; **status at baseline:** open review
 - **Specific issue:** Statistical interpretation and legal guidance require independent expert review; draft wording changes are not certification.
 - **Evidence:** `PR #24`, `where-data-agree.html`, `recourse/index.html`

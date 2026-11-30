@@ -1,0 +1,37 @@
+name: Independent evidence reproducibility
+on:
+  pull_request:
+    paths:
+      - 'scripts/check-independent-evidence.cjs'
+      - '.github/workflows/independent-evidence.yml'
+      - 'data/where-data-agree.json'
+      - 'data/call-to-action-comparisons.json'
+      - 'data/department-identity-crosswalk.json'
+      - 'data/october-2026/TBS_*subgroups*.csv'
+      - 'data/nrc-ee-*.csv'
+      - 'docs/nrc-selected-table-source-audit-2026-11-29.json'
+      - 'recourse/index.html'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/check-independent-evidence.cjs'
+      - '.github/workflows/independent-evidence.yml'
+      - 'data/where-data-agree.json'
+      - 'data/call-to-action-comparisons.json'
+      - 'data/department-identity-crosswalk.json'
+      - 'data/october-2026/TBS_*subgroups*.csv'
+      - 'data/nrc-ee-*.csv'
+      - 'docs/nrc-selected-table-source-audit-2026-11-29.json'
+      - 'recourse/index.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/check-independent-evidence.cjs
