@@ -56,6 +56,17 @@ html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboa
 }
 </style>
 <style id="three-data-areas-style">#gc-dashboard .gce-two-choices .gce-choice{display:flex;flex-direction:column;gap:.5rem}#gc-dashboard .gce-two-choices .gce-primary-choice{display:block;width:100%;text-align:start}#gc-dashboard .gce-two-choices .gce-choice>p{margin:.5rem 0 0}#gc-dashboard .gce-front-door{margin-top:.75rem}#gc-dashboard .gce-related-groups{align-items:start}#gc-dashboard .gce-two-choices{grid-template-columns:repeat(3,minmax(0,1fr))}#gc-dashboard .gce-two-choices .gce-choice{min-width:0}#gc-dashboard .gce-two-choices .gce-choice ul{grid-template-columns:minmax(0,1fr)}.gce-group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.75rem}.gce-group-grid a{display:flex;align-items:center;min-height:44px;padding:1rem;border:1px solid var(--gw-line);border-radius:.75rem;background:var(--gw-card);color:var(--gw-teal);font-weight:700;overflow-wrap:anywhere}.gce-group-grid a:focus-visible{outline:3px solid var(--gw-focus);outline-offset:3px}@media(max-width:850px){#gc-dashboard .gce-two-choices{grid-template-columns:1fr}}</style>
+<style id="home-navigation-cleanup">
+/* One site-wide navigation; preserve the workspace's unique tools and accessibility controls. */
+@media screen{
+body:has(#gce-global-shell) #gcw-header .gcw-brand,body:has(#gce-global-shell) #gcw-header .gcw-nav>a{display:none}
+body:has(#gce-global-shell) #gcw-header{position:relative;top:auto;display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.35rem max(1rem,calc((100% - 1190px)/2));z-index:3}
+body:has(#gce-global-shell) #gcw-header .gcw-top,body:has(#gce-global-shell) #gcw-header .gcw-nav{padding:0;margin:0;width:auto;max-width:100%;border:0;background:transparent;overflow:visible}
+body:has(#gce-global-shell) #gcw-header .gcw-utilities{flex-wrap:wrap}
+body:has(#gce-global-shell) #gcw-header .gcw-nav{margin-inline-start:auto}
+body:has(#gcw-footer) #equity-related-static{display:none}
+}
+</style>
 </head>
 <body class="gcw-page">
 <main id="gcw-home" class="gcw-frame gcw-landing">
@@ -198,7 +209,7 @@ html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboa
 </ul></section>
 <section><h3  data-gce-en="Historical context" data-gce-fr="Contexte historique">Historical context</h3><ul class="gce-resource-list">
 <li><a href="equity-history/"  data-gce-en="History of equity in the public service" data-gce-fr="Histoire de l’équité dans la fonction publique">History of equity in the public service</a></li>
-<li><a href="equity-history/employee-networks/?lang=en" id="employee-network-history-link" data-gce-en="History of employee advocacy" data-gce-fr="Histoire de la défense des intérêts des employés">History of employee advocacy</a></li>
+<li><a href="equity-history/employee-networks/" id="employee-network-history-link" data-gce-en="History of employee advocacy" data-gce-fr="Histoire de la défense des intérêts des employés">History of employee advocacy</a></li>
 <li><a href="equity-history/employee-networks/#governance"  data-gce-en="Changes in network governance" data-gce-fr="Évolution de la gouvernance des réseaux">Changes in network governance</a></li>
 </ul><span id="employee-network-history"></span></section>
 </div></section>
