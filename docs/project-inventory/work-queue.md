@@ -60,6 +60,8 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 
 ### W-002 — CAP-034
 
+- **Release-gate candidate (2026-11-30):** enforce balanced bilingual fixture size, provenance fields, independent topic/intersectional coverage, disjoint controls and no per-language regression. Negative controls are separately scored for forbidden destinations. No ranking change or release approval; actual blind human fixture and browser warning validation remain outstanding. Downloaded semantic artifact identifies the single regression as the French FSWEP referral query.
+
 - **Follow-up:** PR #48 merged at `712d014a2d71e1cf6eabdb6871fdb24a9534865c`. The existing optional meaning search scored 21/32 vs ordinary 12/32, ten improvements and one regression (Node CPU, previously inspected synthetic questions). All 964 stored vectors matched current non-guide documents. [Benchmark](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46417862579). PR #38 closed as superseded; rejected experiments retained. Independent validation remains open.
 
 - **Priority:** high; **owner:** search/department session; **status at baseline:** PR #38, experiment not released
@@ -71,6 +73,8 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Update 2026-11-30 (PR #47):** exact title and reviewed organization-alias navigation is a distinct deterministic defect. Frozen 630 label cases; preliminary replay 581/630 → 630/630; no changes across the prior 150 free-text queries. Ambiguous and excluded destinations are not overridden. General-purpose IDF and synonym ranking experiments remain unreleased. Fresh independent human-authored questions still required. See `docs/project-inventory/search-evaluation.md`.
 
 ### W-003 — CAP-002
+
+- **Reconciliation candidate (2026-11-30):** downloaded full [prior audit artifact](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46417862607), exact overlaps: data/sections 112, links/sections 91, data/links 89. The only removed section and lost ID are `youth-public-service` on the existing Youth redirect. Four distinct original employer report anchors are lost (CSPS, CSIS, CSE, VAC); all four anchors exist in `reports.html`. Preserve those bilingual links in the generator and protect the reviewed Youth redirect from both generator and publication refresh. The ARAN recourse route is an exact redirect preserving language and hash (aran-raar/recourse/index.html); audit now reports both raw and canonicalized link differences, exact old/new embedded values and section texts. No generated page published. Candidate CI and substantive per-profile dispositions remain required.
 
 - **Reconciliation evidence:** [aggregated audit](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46417862607) shows 101 catalogueCount, 97 CTA, 91 rawCatalogueCount, 32 publications and 30 sections embedded-key differences. 89 profiles lose two legacy ARAN recourse URLs; whether canonical replacements preserve meaning requires checking. Do not count those as 178 distinct profiles. No lost scripts. Full generator output is still not approved.
 
@@ -85,6 +89,8 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 ### W-004 — CAP-015,CAP-019
 
 - **Technical follow-up (2026-11-30):** PR #24 was 69 commits behind main. Scoped candidate carries its nine reviewed files forward, preserving the newer script versions on recourse, resource library and methods guide. Fresh CI and independent legal/statistical reviews are required before publication. Original PR retained for provenance.
+
+- **Validation:** five automated workflows passed on the first candidate; independent professional review remains a separate requirement.
 
 - **Priority:** high; **owner:** independent legal/statistical reviewers; PR #24 maintainer; **status at baseline:** open review
 - **Specific issue:** Statistical interpretation and legal guidance require independent expert review; draft wording changes are not certification.
@@ -120,6 +126,7 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Evidence:** `docs/register-integration-blockers.md`, `data/source-register-status.json`
 - **Acceptance:** For each candidate prove current interface and build dependencies before labeling unused; add only genuinely missing substantive analysis.
 - **Avoid duplication:** Do not create duplicate charts or standalone sites.
+- **Update 2026-11-30, second pass (source-recovery session):** all 50 leads checked by reading the code. The decisions are in `data/register-analysis-review-2026-11-30.json`, which `scripts/reconcile-source-register.py` now applies per entry. **18 are used:** PSES partitions read by folder; the 2018 staffing survey, the 2024 subset 1, population by department, executives by department and the Demographic Snapshot, each through another copy or transcribed figures. **32 are not used:** 22 are credited only because code links to the shared dataset page (including the 2025 staffing survey by Indigenous subgroup and by type of disability, GC-0166 and GC-0167); 4 are 2020 survey folders that share their names with 2024 folders; the rest are documentation, a French twin or an attribution error. Attribution errors found: GC-0268 and GC-0282 list the wrong hosted files (no French by-department file, no sex file); GC-0275 and GC-0276 each list both language files. **Remaining:** review the 143 entries in the other direction (flagged "not used" but read by the site). The report counts a file as used when an analysis page's catalogue lists it, which may overcount: 67 are staffing files listed in `data/psc/catalogue.json`. Then fix the four attribution errors.
 - **Update 2026-11-30 (source-recovery session):** `scripts/report-data-usage.py` now writes `docs/project-inventory/data-usage.{md,json}`. It shows, file by file, whether a page or site script uses each data file, a build script reads it, it is only offered for download, or it is only held for checks, and compares this with the register. 142 entries flagged "not used in analysis" are in fact used or built from (false negatives). 50 flagged "used" have hosted copies no page or build script reads (leads only: the code the register names may read another copy). Two confirmed by reading the code: the 2023 staffing survey by equity group (GC-0122 to GC-0125) is only offered for download. The 2025 survey by Indigenous subgroup and by type of disability (GC-0166, GC-0167) is flagged "used", but `scripts/build-call-to-action-data.py` reads only the 2025 visible minority subgroup file. **Remaining:** check the 50 leads, then correct the register flags; decide with the owner of CAP-017/CAP-015 whether GC-0166/GC-0167 belong in an existing interface.
 
 ### W-008 — all
@@ -129,6 +136,7 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Evidence:** `.github/workflows/site-accessibility.yml`, `MAINTAINING.md`
 - **Acceptance:** Record manual bilingual keyboard, screen reader, mobile and chart alternative checks, exact URLs and outcomes.
 - **Avoid duplication:** Preserve automated checks.
+- **Update 2026-11-30 (source-recovery session, PR #50):** `tests/keyboard-reflow-browser.cjs` drives 26 main pages in English and French. It tabs through every control, checks for a visible focus indicator, keyboard traps and a skip link near the start, checks reflow at 320 px and phone tap targets (WCAG 2.2 2.5.8 with its spacing exception), and checks the heading structure and that every chart has a text alternative. It now runs in CI as the `keyboard-reflow` job of `site-accessibility.yml`. Fixed: the skip link is now the first Tab stop on every page (shared shell); a survey table on the Indigenous community page made the page scroll sideways at 320 px; breadcrumb and recourse source links were smaller than 24 px and crowded together. Final run: 52 page-language runs, 9,802 controls reached by keyboard, 0 findings (`docs/project-inventory/keyboard-reflow-report.json`). **Remaining for a person:** a real screen reader (NVDA or JAWS on Windows, VoiceOver on Mac or iPhone), screen magnification, voice control and a usability check with disabled employees. These tests check what a screen reader depends on, not how it announces the pages.
 
 
 ## Open pull requests observed at baseline

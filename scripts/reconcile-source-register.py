@@ -43,6 +43,14 @@ SELF = {OUT.name, REGISTER.name, PRIOR.name, 'source-reconciliation-2026-11-24.j
 
 # Entries excluded by standing site content rules, in addition to the register's own statuses.
 RULE_EXCLUDED = {'GC-0460': 'site content rule: no vaccination data'}
+# Reviewed "used in analysis" decisions (data/register-analysis-review-*.json). Text matching credits an entry whenever
+# its dataset page is linked; these entries were checked by reading the code.
+ANALYSIS_REVIEW = {}
+for _f in sorted((ROOT / 'data').glob('register-analysis-review-*.json')):
+    for _id, _r in json.loads(_f.read_text(encoding='utf-8'))['entries'].items():
+        missing = [a for a in _r['analysis'] if not (ROOT / a).exists()]
+        assert not missing, (_id, 'reviewed analysis file missing', missing)
+        ANALYSIS_REVIEW[_id] = _r
 GAP_DIR = 'data/register-gaps-2026-11/'  # copies listed in the gap manifest are matched through it
 DATA_ROOTS = ('data/', 'women-femmes/data/', 'dfo/data/', 'dnd/data/', 'isc/data/')
 
@@ -387,6 +395,10 @@ def main():
         }
         # A multi-file entry may be partially verified; disclose per-file evidence
         # without promoting the entire entry or equating derived tables to originals.
+        review = ANALYSIS_REVIEW.get(e['id'])
+        if review:   # a person or session read the code: replaces the text-match result for this entry only
+            status['analysis'] = review['analysis']
+            status['analysisReview'] = review['verdict']
         verified_paths = [{'path': p, 'method': audited_method(p)} for p in plain if audited_method(p)]
         if verified_paths:
             status['verifiedDrivePaths'] = verified_paths

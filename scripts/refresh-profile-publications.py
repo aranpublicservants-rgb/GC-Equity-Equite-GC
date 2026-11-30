@@ -18,7 +18,7 @@ check=args.parse_args().check
 changed=[]; compacted=0; direct=0; scope=0
 for rec in REG['organizations']:
     slug=rec['id']
-    if rec.get('specialized') or slug in REG.get('redirects',{}):
+    if rec.get('specialized') or slug in REG.get('redirects',{}) or slug=='youth':
         continue
     path=R/rec['path']/'index.html'
     original=path.read_text()

@@ -372,7 +372,18 @@ def content(s,d,l,sections):
  if key=='data-library':
   return '<p>'+B('Read the source files whose published organization labels match this page. National totals and other employers’ rows are not substituted. Files and historical editions can overlap; rows are not employee counts.','Consultez les fichiers dont les libellés d’organisme publiés correspondent à cette page. Aucun total national ni résultat d’un autre employeur ne les remplace. Les fichiers et éditions peuvent se chevaucher; les lignes ne sont pas des effectifs.')+'</p><div class="dp-library"><label>'+B('Find a dataset','Trouver un jeu de données')+'<input class="dp-file-search" type="search"></label><label>'+B('Dataset','Jeu de données')+'<select class="dp-file-picker"><option>'+B('Loading the source register…','Chargement du registre…')+'</option></select></label><div class="dp-data-view" aria-live="polite"></div></div>'
  if key=='publications':
+  # Preserve the reviewed bilingual routes to original employer source tables.
+  employer_tables={
+   'canada-school-of-public-service':('csps-ee-2018-2025-original','Original employer equity tables, 2018–2025','Tableaux originaux d’équité en emploi de l’organisme, 2018-2025'),
+   'canadian-security-intelligence-service':('csis-ee-2020-original','CSIS original representation and age-group tables','Tableaux originaux du SCRS sur la représentation et les groupes d’âge'),
+   'communications-security-establishment':('cse-ee-2024-2025-original','CSE original employment-equity tables, 2018–2025','Tableaux originaux sur l’équité en emploi au CST, 2018-2025'),
+   'veterans-affairs-canada':('vac-ee-historical-original','Original employer equity tables, 2018–2019','Tableaux originaux d’équité en emploi de l’organisme, 2018-2019'),
+  }
   links=[]
+  if d['id'] in employer_tables:
+   anchor,en,fr=employer_tables[d['id']]
+   assert 'id="'+anchor+'"' in (R/'reports.html').read_text(),anchor
+   links.append(('../reports.html'+('?lang=fr' if l=='fr' else '')+'#'+anchor,B(en,fr)))
   if d['plan']:links.append((d['plan']['url'],B('Departmental Plan 2026–27','Plan ministériel de 2026-2027')))
   if d['cta']:
    for k,en,fr in [('letter','Original Call to Action letter, 2021','Lettre originale liée à l’Appel à l’action, 2021'),('self_assessment','Original Call to Action self-assessment, 2024','Autoévaluation originale liée à l’Appel à l’action, 2024')]:
@@ -427,6 +438,11 @@ for rec in cross['organizations']:
  registry.append(entry)
  for k,flag in [('representation',bool(d['representation'])),('surveys',bool(d['overall'])),('staffing',bool(d['staffing'])),('plans',bool(d['plan'])),('noReadingFigures',not(d['overall'] or d['representation']))]:counts[k]+=int(flag)
  if name in special:continue
+ # The Youth directory identity shares a route with the retained youth/student
+ # resource. Never replace its reviewed redirect and fallback content.
+ if slug=='youth':
+  assert 'location.replace("../youth-and-students/"+location.search+location.hash)' in (R/'youth/index.html').read_text(), 'Reviewed youth redirect missing'
+  continue
  folder=R/slug;folder.mkdir(exist_ok=True)
  if slug in redirects:
   target=redirects[slug]

@@ -8,3 +8,11 @@
 @media(max-width:750px){.task-grid{grid-template-columns:1fr}.recourse-guide .hero{padding:1.7rem 0 1.4rem}.recourse-guide .hero h1{font-size:2.1rem}.recourse-guide .brand small{max-width:230px}.recourse-guide .mark{display:none}.recourse-guide .section{padding:1.8rem 0}.recourse-guide .nav .wrap{gap:0 .6rem}.recourse-guide .nav a{font-size:.86rem}.recourse-shell .page-width{padding-inline:1rem}.shared-nav .page-width{gap:0 1rem}.shared-nav a{font-size:.86rem}.recourse-shell .intro{padding-top:1.75rem}.recourse-topbar .brand{font-size:.96rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{animation:none!important;transition:none!important}}
 @media print{.shared-nav,.recourse-topbar,.recourse-guide .nav,.topic-actions,.recourse-guide .head,.recourse-shell .button-row{display:none!important}.recourse-shell .case{break-inside:avoid}.companion-review .conversation,.companion-review .introduction,.companion-review .topbar,.companion-review .shared-nav,.companion-review .plan-actions,.companion-review .share-panel,.companion-review footer,.companion-review #cases-details{display:none!important}.companion-review details#answer-summary{display:block}.companion-review #reference-section{border:0;box-shadow:none;padding:0;margin:0}.companion-review .page-width{max-width:none;width:auto;padding:0}}
+
+/* Tap targets (WCAG 2.2 2.5.8): each source link gets at least 24 px of height. */
+#sources li a{display:inline-block;min-height:24px;padding:2px 0}
+
+/* Reflow (WCAG 1.4.10): glossary columns may shrink below their longest word; stack on narrow screens. */
+dl{grid-template-columns:minmax(0,1fr) minmax(0,2.5fr)}
+dl dt,dl dd{overflow-wrap:anywhere;min-width:0}
+@media (max-width:30rem){dl{grid-template-columns:minmax(0,1fr)}}
