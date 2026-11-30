@@ -108,6 +108,26 @@ def dispositions(profile):
         sections[key]={'status':'requires-review','action':action}
     return {'embedded_fields':data,'sections':sections,'link_review_required':bool(profile['lost_links']),'preservation_failure':bool(profile['removed_sections'] or profile['lost_ids'] or profile['lost_scripts'] or profile['lost_controls'] or profile['lost_links_after_reviewed_redirects'])}
 
+# Source-aware review of the survey panels: preserve all table text and
+# distinguish a changed chart's selected measures from a wording-only change.
+SURVEY_SECTIONS={'experience':'en','experience-fr':'fr','harassment':'en','harcelement':'fr','accommodation':'en','mesures-adaptation':'fr'}
+TABLE_HEADER=re.compile(r'(?=Question Published result Rounded responses|Question Résultat publié Réponses arrondies)')
+def survey_review(profile):
+    result={}
+    for key,lang in SURVEY_SECTIONS.items():
+        diff=profile['section_text_differences'].get(key)
+        if not diff:continue
+        a=TABLE_HEADER.split(diff['before'],maxsplit=1);b=TABLE_HEADER.split(diff['after'],maxsplit=1)
+        # The full suffix includes the actual published table, all suppression
+        # text, historical comparisons, source labels, cautions and controls.
+        identical=len(a)==len(b)==2 and a[1]==b[1]
+        old_codes=re.findall(r'\bQ(\d+[a-z]?)\b',a[0],re.I)
+        new_codes=re.findall(r'\bQuestion\s+(\d+[a-z]?)\.',b[0],re.I)
+        result[key]={'table_and_following_text_equal':identical,'previous_chart_codes':old_codes,'candidate_chart_codes':new_codes,
+            'removed_chart_codes':sorted(set(old_codes)-set(new_codes)),'added_chart_codes':sorted(set(new_codes)-set(old_codes)),
+            'status':'requires-review' if not identical or old_codes!=new_codes else 'wording-candidate'}
+    return result
+
 def check(work,script,*args):
     p=subprocess.run([sys.executable,str(work/script),*args],cwd=work,text=True,capture_output=True)
     return {'script':script,'exit':p.returncode,'stdout':p.stdout[-4000:],'stderr':p.stderr[-4000:]}
@@ -143,6 +163,7 @@ def main():
                     old=(R/path).read_text(encoding='utf-8');new=(work/path).read_text(encoding='utf-8') if (work/path).exists() else ''
                     profile=compare(path,old,new)
                     profile['reconciliation']=dispositions(profile)
+                    profile['survey_review']=survey_review(profile)
                     profiles.append(profile)
             nrc='national-research-council-of-canada/index.html'
             protected=('who-works','qui-travaille','hiring','embauche')
@@ -169,7 +190,7 @@ def main():
                 return dict(counts.most_common())
             priorities={key:affected(key) for key in ('removed_sections','added_sections','changed_sections','changed_embedded_keys','lost_ids','lost_links','lost_links_after_reviewed_redirects','lost_scripts','lost_controls')}
             report={'baseline':baseline,'normal_invocation_refused':True,'flagged_normal_invocation_refused':True,
-                'summary':summary,'reconciliation_priorities':priorities,'protected_nrc_sections':list(protected),'builder':run,'shared_shell':shell,'evidence_gap_patch':gaps,'candidate_checks':tests,'profiles':profiles,
+                'summary':summary,'reconciliation_priorities':priorities,'protected_nrc_sections':list(protected),'survey_review_summary':{'sections_checked':sum(len(p['survey_review']) for p in profiles),'sections_with_identical_table_suffix':sum(v['table_and_following_text_equal'] for p in profiles for v in p['survey_review'].values()),'sections_with_changed_chart_selection':sum(v['previous_chart_codes']!=v['candidate_chart_codes'] for p in profiles for v in p['survey_review'].values())},'builder':run,'shared_shell':shell,'evidence_gap_patch':gaps,'candidate_checks':tests,'profiles':profiles,
                 'safe_to_publish':False,'reason':'Legacy generator output is a review candidate only. A passing check does not establish preservation of reviewed wording or controls.'}
             dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
             print(json.dumps({'summary':summary,'top_changed_sections':list(priorities['changed_sections'].items())[:15],'top_changed_embedded_keys':list(priorities['changed_embedded_keys'].items())[:15],'top_lost_links':list(priorities['lost_links'].items())[:15],'builder_exit':run['exit'],'candidate_checks':[(t['script'],t['exit']) for t in tests],'output':str(dest)},ensure_ascii=False))
