@@ -65,6 +65,8 @@ rows=[entry(p) for p in sorted(paths) if p!='404.html' and p not in RETIRED_FILE
 links=Links();links.feed((ROOT/'companion-sites/index.html').read_text())
 known={r['path'] for r in rows}
 for r in links.rows:
+    if r['path']=='?orgTopic=branches#department-data':
+        r=dict(r,path='index.html?orgTopic=branches#department-data',group='comparisons')
     if r['path'] not in known and urlsplit(r['path']).path not in RETIRED_ROUTES and urlsplit(r['path']).path not in LANGUAGE_VARIANTS:
         target=urlsplit(r['path']).path
         if not target or not (ROOT/target).exists(): continue
