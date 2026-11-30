@@ -1,0 +1,67 @@
+{
+ "source": {
+  "2024-2025": "data/tbs-ee-annual-reports/2024-2025-en.html.gz",
+  "2022-2023": "data/tbs-ee-annual-reports/2022-2023-en.html.gz"
+ },
+ "checks": {
+  "explorer-flows-vs-2024-25-report": {
+   "compared": 162,
+   "differences": []
+  },
+  "women-csv-vs-2024-25-report": {
+   "compared": 54,
+   "differences": []
+  },
+  "english-vs-french-2024-25": {
+   "compared": 297,
+   "differences": []
+  },
+  "revisions-2022-23-vs-2024-25-report": {
+   "compared": 231,
+   "revised": [
+    {
+     "table": "hires",
+     "year": "2016-17",
+     "value": "Black n",
+     "2022-23 report": 456.0,
+     "2024-25 report": 433.0
+    },
+    {
+     "table": "hires",
+     "year": "2016-17",
+     "value": "Black %",
+     "2022-23 report": 2.8,
+     "2024-25 report": 2.7
+    },
+    {
+     "table": "promotions",
+     "year": "2016-17",
+     "value": "Black n",
+     "2022-23 report": 470.0,
+     "2024-25 report": 460.0
+    },
+    {
+     "table": "promotions",
+     "year": "2016-17",
+     "value": "Black %",
+     "2022-23 report": 2.7,
+     "2024-25 report": 2.6
+    },
+    {
+     "table": "separations",
+     "year": "2016-17",
+     "value": "Black n",
+     "2022-23 report": 357.0,
+     "2024-25 report": 344.0
+    },
+    {
+     "table": "separations",
+     "year": "2016-17",
+     "value": "Black %",
+     "2022-23 report": 2.9,
+     "2024-25 report": 2.8
+    }
+   ]
+  }
+ }
+}
