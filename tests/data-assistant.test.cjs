@@ -23,3 +23,25 @@ test('register catalogue entries preserve original provenance and translated lab
   }
  }
 });
+
+test('employer-specific register data and NRC transcriptions cannot substitute public totals or other employers',()=>{
+ const datasets=new Map(data.datasets.map(e=>[e.path,e]));
+ const entries=read('assets/hosted-datasets.json').hostedAdditional.register||[];
+ const scopes=new Map([
+  ...['GC-0381','GC-0382','GC-0383','GC-0384','GC-0423'].map(id=>[id,'Communications Security Establishment']),
+  ...['GC-0389','GC-0390','GC-0391','GC-0392','GC-0393','GC-0422'].map(id=>[id,'Canadian Security Intelligence Service']),
+  ...Array.from({length:7},(_,i)=>['GC-'+String(395+i).padStart(4,'0'),'Canada School of Public Service']),
+  ['GC-0407','Veterans Affairs Canada'],['GC-0409','National Defence'],['GC-0411','National Defence'],['GC-0416','Shared Services Canada']
+ ]);
+ function check(e,org){
+  assert.equal(e.organizationScope,org,e.path);
+  assert.deepEqual(e.scopes,['org'],e.path);
+  assert.ok(F.match(e,{scope:'org',organization:org}),e.path);
+  assert.equal(F.match(e,{scope:'public'}),null,e.path);
+  assert.equal(F.match(e,{scope:'org',organization:'Health Canada'}),null,e.path);
+ }
+ for(const f of entries)if(scopes.has(f.registerId))check(datasets.get(f.path),scopes.get(f.registerId));
+ for(const p of ['data/nrc-ee-representation-2022-2025.csv','data/nrc-ee-staffing-2024-2025.csv']){
+  const e=datasets.get(p);check(e,'National Research Council of Canada');assert.equal(e.kind,'extract');
+ }
+});
