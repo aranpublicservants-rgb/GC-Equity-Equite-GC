@@ -6,9 +6,11 @@ An independent, bilingual resource created by the Anti-Racism Ambassadors Networ
 
 Ressource bilingue indépendante du Réseau des ambassadeurs de l'antiracisme (RAAR), fondée sur des jeux de données publiés déjà recueillis. **Il ne s'agit pas d'un site officiel du gouvernement du Canada.**
 
-## Two data areas / Deux domaines de données
+## Three data areas / Trois domaines de données
 
 **Departments and agencies / Ministères et organismes:** Select one organization, then view only its published representation, surveys, staffing, branch results, 2026 executive workforce, departmental plans and Call to Action results. The source viewer loads only that employer's compressed records.
+
+**Equity groups / Groupes visés par l’équité:** Dedicated group evidence and intersectional data, with links to existing group hubs and the public-service comparison controls.
 
 **Equity across the public service / Équité dans l'ensemble de la fonction publique:** Published public-service-wide equity histories and group comparisons, 38 existing PSC source CSVs without an employer column, 26 previously incorporated women/intersectional CSVs, nine Treasury Board/derived source files, and the original whole-service results from the recovered archived collections.
 
@@ -16,7 +18,7 @@ Original tables support search, 18-row previews and full filtered CSV exports. S
 
 ## Exact original source restoration
 
-The source register was recovered from the prior GC Equity Google Drive collection and its own publication metadata. **All 69 complete original source files are now represented**, covering **10,200,710 original source records**. Large survey files were divided losslessly into **2,927 employer partitions**, and every published source file retains its original SHA-256, byte count and source URL. The 2023 and 2025 staffing-survey breakdowns and 2026 executive-population series are available within the two primary areas. Employer-only SSC and CSIS datasets are displayed only under those employers.
+The source register was recovered from the prior GC Equity Google Drive collection and its own publication metadata. **All 69 complete original source files are now represented**, covering **10,200,710 original source records**. Large survey files were divided losslessly into **2,927 employer partitions**, and every published source file retains its original SHA-256, byte count and source URL. The 2023 and 2025 staffing-survey breakdowns and 2026 executive-population series are available within the primary data areas. Employer-only SSC and CSIS datasets are displayed only under those employers.
 
 Source originals are tracked in `assets/restored-datasets.json`, `assets/organization-source-scopes.json` and `scripts/archived-source-registry.json`. `scripts/audit-publishing.py` and the GitHub Actions browser tests check presence, organization isolation and data integrity.
 

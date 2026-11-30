@@ -45,7 +45,7 @@ for name in ['index.html','equity.html','branch-equity.html','explorer.html','so
         with tempfile.NamedTemporaryFile(suffix='.js',mode='w') as f:
             f.write(script);f.flush();subprocess.run(['node','--check',f.name],check=True,capture_output=True)
     assert p.stat().st_size<2_500_000,f'page too large: {name}'
-# Two homepage links lead to the two sections of the same page.
+# Three homepage choices lead to the three sections of the same page.
 home_html=(ROOT/'index.html').read_text()
 assert 'href="#department-data"' in home_html, 'department anchor missing'
 assert 'href="#equity-data"' in home_html, 'public service-wide anchor missing'
@@ -56,7 +56,7 @@ assert 'gc-dashboard.js' in home_html and 'gc-dashboard.css' in home_html, 'dash
 assert 'gc-org-sources.js' in home_html, 'department-only PSC source integration missing'
 assert 'gc-data-library.js' in home_html, 'public service-wide dataset browser missing'
 assert 'id="org-topic-picker"' in home_html and 'id="public-topic-picker"' in home_html, 'topic controls missing'
-assert 'href="#department-data"' in home_html and 'href="#equity-data"' in home_html, 'homepage two-area navigation broken'
+assert all(f'href="#{area}"' in home_html and f'id="{area}"' in home_html for area in ('department-data','equity-groups','equity-data')), 'homepage three-area navigation broken'
 assert 'Browse below' not in home_html and 'Open the second page' not in home_html, 'navigation instructions leaked onto visitor page'
 assert home_html.count('href="systemic-change/"')==1, 'the home page keeps one link to the systemic change tools'
 

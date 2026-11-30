@@ -63,7 +63,7 @@ jobs:
                 page.on('pageerror',e=>errors.push(e.message));
                 await page.goto(addr+'index.html?lang=en&view=table');
                 const choices=await page.$$eval('.gce-primary-choice',els=>els.map(a=>a.getAttribute('href')));
-                if(JSON.stringify(choices)!==JSON.stringify(['#department-data','#equity-data']))throw Error('The two choices must stay on this page: '+choices);
+                if(JSON.stringify(choices)!==JSON.stringify(['#department-data','#equity-groups','#equity-data']))throw Error('The three choices must stay on this page: '+choices);
                 await page.waitForFunction(()=>document.querySelectorAll('#public-output table').length>=10,null,{timeout:120000});
                 await page.waitForFunction(()=>document.querySelectorAll('#org-picker option').length>150,null,{timeout:30000});
                 const namedOptions=await page.locator('#org-picker option').allTextContents();
