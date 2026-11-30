@@ -1776,6 +1776,12 @@
     "group": "views"
   },
   {
+    "path": "index.html?orgTopic=branches#department-data",
+    "en": "Compare teams or branches inside a department",
+    "fr": "Comparer les équipes ou directions d’un ministère",
+    "group": "comparisons"
+  },
+  {
     "path": "branch-equity.html#q65-comparisons",
     "en": "Compare reported discrimination across departments and branches",
     "fr": "Comparer la discrimination déclarée entre ministères et directions",
@@ -1822,12 +1828,6 @@
     "en": "Review an existing system",
     "fr": "Examiner un système existant",
     "group": "views"
-  },
-  {
-    "path": "index.html?orgTopic=branches#department-data",
-    "en": "Compare teams or branches inside a department",
-    "fr": "Comparer les équipes ou directions d’un ministère",
-    "group": "comparisons"
   },
   {
     "path": "sources.html#source-navigation",
