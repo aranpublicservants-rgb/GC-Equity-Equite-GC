@@ -22,15 +22,21 @@ hp = ROOT / "assets/hosted-datasets.json"
 h = json.load(open(hp))
 existing = {x["path"] for k, cat in h["hostedAdditional"].items() if k != "register" for x in cat}
 out, skipped = [], []
-for e in triage:
-    # Selection must not depend on the current searchable flag, or a re-run would
-    # drop files it added earlier (the flag turns true once they are catalogued).
-    if e["class"] != "substantive" or e["family"] not in FAMILIES:
+# Triage only contains entries with a remaining gap. Keep previously indexed
+# records eligible after both searchable and analysis become true. Always
+# re-check the current source register: withdrawn/excluded records must not
+# survive a rebuild.
+candidate_ids = {e["id"] for e in triage
+                 if e["class"] == "substantive" and e["family"] in FAMILIES}
+candidate_ids.update(x["registerId"] for x in h["hostedAdditional"].get("register", [])
+                     if x.get("registerId"))
+for rid in sorted(candidate_ids):
+    r = reg.get(rid)
+    if not r or not r.get("approved") or r.get("excluded") or r["family"] not in FAMILIES:
         continue
-    r = reg[e["id"]]
     paths = [p for p in r["hosted"] if re.search(r"\.csv(\.gz)?$", p, re.I) and (ROOT / p).is_file()]
     if not paths:
-        skipped.append((e["id"], "no hosted CSV in repository")); continue
+        skipped.append((rid, "no hosted CSV in repository")); continue
     for p in paths:
         if p in existing: continue
         existing.add(p)
