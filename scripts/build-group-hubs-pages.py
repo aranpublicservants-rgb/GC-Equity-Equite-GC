@@ -187,6 +187,11 @@ def build_pride():
 
     t16 = SNPS['tables']['t16']['rows']
     t5 = SNPS['tables']['t5']['rows']
+    import group_hub_pride_snps
+    T2 = Tables(HD)
+    T2.n = 100
+    SP = group_hub_pride_snps.parts(T2, orgs['orgs'])
+    print('SNPS organizations not matched to the 2024 survey list:', SP['unmatched'])
     t8 = SNPS['tables']['t8']['rows']
 
     r22 = s22['r']
@@ -214,6 +219,10 @@ def build_pride():
     f_fr.append(f'Dans le sondage de 2025 sur la dotation, {pf(t16["twospirit"][0])} des employés bispirituels ayant participé à un processus annoncé ont dit avoir été désavantagés par des préjugés ou des obstacles, tout comme {pf(t16["trans"][0])} des employés transgenres et {pf(t16["nonbinary"][0])} des employés de genre non binaire, comparativement à {pf(t16["hetero"][0])} des employés hétérosexuels et à {pf(t16["all"][0])} de l’ensemble des employés. <a href="#staffing">Voir la dotation</a>.')
     f_en.append(f'In {len(dworse)} of the {len(dpub)} organizations with published results for both groups, 2SLGBTQIA+ respondents reported discrimination more often than other respondents in the same organization (count calculated). Among organizations with at least 100 2SLGBTQIA+ respondents, the highest rate was at {esc(top["o"]["en"])}: {pe(top["d"][0])}, compared with {pe(top["do"][0])} of other respondents there. <a href="#departments">See departments</a>.')
     f_fr.append(f'Dans {len(dworse)} des {len(dpub)} organisations où les résultats des deux groupes sont publiés, les répondants 2ELGBTQIA+ ont déclaré de la discrimination plus souvent que les autres répondants de la même organisation (décompte calculé). Parmi les organisations comptant au moins 100 répondants 2ELGBTQIA+, le taux le plus élevé était à {esc(top["o"]["fr"])} : {pf(top["d"][0])}, comparativement à {pf(top["do"][0])} des autres répondants de cette organisation. <a href="#departments">Voir les ministères</a>.')
+    f_en.append(SP['f_inter'][0])
+    f_fr.append(SP['f_inter'][1])
+    f_en.append(SP['f_staff'][0])
+    f_fr.append(SP['f_staff'][1])
     f_en.append('The Treasury Board of Canada Secretariat does not report 2SLGBTQIA+ employees in its workforce statistics, because they are not a designated group under the Employment Equity Act. No published source shows their representation, hiring, promotion, pay or separation. <a href="#gaps">See what the data does not show</a>.')
     f_fr.append('Le Secrétariat du Conseil du Trésor du Canada ne présente pas les employés 2ELGBTQIA+ dans ses statistiques sur l’effectif, parce qu’ils ne constituent pas un groupe désigné en vertu de la Loi sur l’équité en matière d’emploi. Aucune source publiée ne présente leur représentation, leur embauche, leur promotion, leur rémunération ou leurs départs. <a href="#gaps">Voir ce que les données ne montrent pas</a>.')
 
@@ -426,7 +435,8 @@ def build_pride():
                        + h3('staff-merit', 'Views on merit, fairness and transparency, 2025 survey', 'Opinions sur le mérite, l’équité et la transparence, sondage de 2025') + blocks[1] + blocks[2] + blocks[3]
                        + P(f'Intersex employees had the lowest agreement that advertised job requirements reflect the position ({pe(t5["intersex"][1])}) and, with Two-Spirit employees, the lowest agreement that non-advertised appointments are done fairly ({pe(t8["intersex"][1])} and {pe(t8["twospirit"][1])}, compared with {pe(t8["cis"][1])} of cisgender employees).',
                            f'Les employés intersexes étaient les moins nombreux à convenir que les exigences annoncées correspondent au poste ({pf(t5["intersex"][1])}) et, avec les employés bispirituels, à convenir que les nominations non annoncées sont équitables ({pf(t8["intersex"][1])} et {pf(t8["twospirit"][1])}, comparativement à {pf(t8["cis"][1])} des employés cisgenres).')
-                       + srcline('src-snps25', 'PSC, 2025 Staffing and Non-Partisanship Survey, Tables 5, 8, 10 and 16', 'CFP, Sondage sur la dotation et l’impartialité politique de 2025, tableaux 5, 8, 10 et 16'),
+                       + srcline('src-snps25', 'PSC, 2025 Staffing and Non-Partisanship Survey, Tables 5, 8, 10 and 16', 'CFP, Sondage sur la dotation et l’impartialité politique de 2025, tableaux 5, 8, 10 et 16')
+                       + SP['staffing'],
                        lede=('The Public Service Commission (PSC) asks employees about merit, fairness and biases in staffing. Its 2025 report shows results by sexual orientation and identity. Each group is shown on its own, so the rows overlap.',
                              'La Commission de la fonction publique (CFP) interroge les employés sur le mérite, l’équité et les préjugés dans la dotation. Son rapport de 2025 présente les résultats selon l’orientation sexuelle et l’identité. Chaque groupe est présenté séparément; les lignes se chevauchent donc.'))
 
@@ -437,17 +447,19 @@ def build_pride():
         worse_d = x['d'][0] is not None and x['do'][0] is not None and x['d'][0] > x['do'][0]
         name = (o['en'] + ' ' + o['fr']).lower()
         rows.append(f'<tr data-name="{esc(name)}" data-worse="{1 if worse_d else 0}" data-pub="{1 if x["d"][0] is not None else 0}">' + th_row(esc(o['en']), esc(o['fr']), sort=o['en'].lower())
-                    + td_num(x['d'][1]) + td_pct(x['h'][0], 1) + td_pct(x['ho'][0], 2) + td_pct(x['d'][0], 1) + td_pct(x['do'][0], 2) + td_pct(x['c'][0], 1) + td_pct(x['r'][0], 1) + td_pct(x['m'][0], 1) + '</tr>')
-        csvr.append([o['en'], o['fr'], x['d'][1], x['h'][0], x['ho'][0], x['d'][0], x['do'][0], x['c'][0], x['co'][0], x['r'][0], x['ro'][0], x['m'][0], x['mo'][0]])
+                    + td_num(x['d'][1]) + td_pct(x['h'][0], 1) + td_pct(x['ho'][0], 2) + td_pct(x['d'][0], 1) + td_pct(x['do'][0], 2) + td_pct(x['c'][0], 1) + td_pct(x['r'][0], 1) + td_pct(x['m'][0], 1)
+                    + td_pct(SP['dept23'].get(o['en'], (None, None))[0], 1) + td_pct(SP['dept23'].get(o['en'], (None, None))[1], 2) + '</tr>')
+        csvr.append([o['en'], o['fr'], x['d'][1], x['h'][0], x['ho'][0], x['d'][0], x['do'][0], x['c'][0], x['co'][0], x['r'][0], x['ro'][0], x['m'][0], x['mo'][0]] + list(SP['dept23'].get(o['en'], (None, None))))
     dep_t = T.table('2SLGBTQIA+ and other respondents by organization, 2024 survey', 'Répondants 2ELGBTQIA+ et autres répondants selon l’organisation, sondage de 2024',
                     [('Organization', 'Organisation'), ('2SLGBTQIA+ respondents (discrimination question)', 'Répondants 2ELGBTQIA+ (question sur la discrimination)'), ('Harassment: 2SLGBTQIA+', 'Harcèlement : 2ELGBTQIA+', 1), ('Harassment: not 2SLGBTQIA+', 'Harcèlement : non 2ELGBTQIA+', 2),
                      ('Discrimination: 2SLGBTQIA+', 'Discrimination : 2ELGBTQIA+', 1), ('Discrimination: not 2SLGBTQIA+', 'Discrimination : non 2ELGBTQIA+', 2), ('Discrimination hurt career: 2SLGBTQIA+', 'La discrimination a nui à la carrière : 2ELGBTQIA+', 1),
-                     ('Could start recourse without fear: 2SLGBTQIA+', 'Recours sans crainte : 2ELGBTQIA+', 1), ('Satisfied with how harassment is resolved: 2SLGBTQIA+', 'Satisfaits du règlement du harcèlement : 2ELGBTQIA+', 1)],
+                     ('Could start recourse without fear: 2SLGBTQIA+', 'Recours sans crainte : 2ELGBTQIA+', 1), ('Satisfied with how harassment is resolved: 2SLGBTQIA+', 'Satisfaits du règlement du harcèlement : 2ELGBTQIA+', 1),
+                     ('Biases or barriers in staffing, 2023: 2SLGBTQIA+', 'Préjugés ou obstacles en dotation, 2023 : 2ELGBTQIA+', 1), ('Biases or barriers in staffing, 2023: not 2SLGBTQIA+', 'Préjugés ou obstacles en dotation, 2023 : non 2ELGBTQIA+', 2)],
                     rows, wide=True, sortable=True, tid='tdept',
-                    note=('Harassment, discrimination and “discrimination hurt career” are shares who said yes, so lower is better. The other columns are shares of positive answers. Small organizations often have suppressed results.',
-                          'Le harcèlement, la discrimination et « la discrimination a nui à la carrière » sont des parts ayant répondu oui; un résultat plus bas est donc préférable. Les autres colonnes sont des parts de réponses positives. Les résultats des petites organisations sont souvent supprimés.'),
+                    note=('Harassment, discrimination, “discrimination hurt career” and biases or barriers in staffing are shares who said yes, so lower is better. The other columns are shares of positive answers. The last two columns come from the PSC 2023 staffing survey, which covers organizations under the Public Service Employment Act and asks about advertised processes between September 2022 and September 2023. Small organizations often have suppressed results.',
+                          'Le harcèlement, la discrimination, « la discrimination a nui à la carrière » et les préjugés ou obstacles en dotation sont des parts ayant répondu oui; un résultat plus bas est donc préférable. Les autres colonnes sont des parts de réponses positives. Les deux dernières colonnes proviennent du sondage de 2023 de la CFP sur la dotation, qui porte sur les organisations assujetties à la Loi sur l’emploi dans la fonction publique et sur les processus annoncés entre septembre 2022 et septembre 2023. Les résultats des petites organisations sont souvent supprimés.'),
                     csv_name='pses2024-2slgbtqia-by-organization.csv',
-                    csv_header=['Organization', 'Organisation', '2SLGBTQIA+ respondents (Q65)', 'Harassment 2SLGBTQIA+ (%)', 'Harassment not 2SLGBTQIA+ (%)', 'Discrimination 2SLGBTQIA+ (%)', 'Discrimination not 2SLGBTQIA+ (%)', 'Discrimination hurt career 2SLGBTQIA+ (%)', 'Discrimination hurt career not 2SLGBTQIA+ (%)', 'Recourse without fear 2SLGBTQIA+ (%)', 'Recourse without fear not 2SLGBTQIA+ (%)', 'Satisfied harassment resolution 2SLGBTQIA+ (%)', 'Satisfied harassment resolution not 2SLGBTQIA+ (%)'],
+                    csv_header=['Organization', 'Organisation', '2SLGBTQIA+ respondents (Q65)', 'Harassment 2SLGBTQIA+ (%)', 'Harassment not 2SLGBTQIA+ (%)', 'Discrimination 2SLGBTQIA+ (%)', 'Discrimination not 2SLGBTQIA+ (%)', 'Discrimination hurt career 2SLGBTQIA+ (%)', 'Discrimination hurt career not 2SLGBTQIA+ (%)', 'Recourse without fear 2SLGBTQIA+ (%)', 'Recourse without fear not 2SLGBTQIA+ (%)', 'Satisfied harassment resolution 2SLGBTQIA+ (%)', 'Satisfied harassment resolution not 2SLGBTQIA+ (%)', 'SNPS 2023 biases or barriers 2SLGBTQIA+ (%)', 'SNPS 2023 biases or barriers not 2SLGBTQIA+ (%)'],
                     csv_rows=csvr)
     top3 = big[:3]
     departments = section('departments', 'Departments and agencies', 'Ministères et organismes',
@@ -459,9 +471,12 @@ def build_pride():
                               f'Les résultats sur la discrimination des deux groupes sont publiés pour {len(dpub)} organisations. Les répondants 2ELGBTQIA+ ont déclaré plus de discrimination que les autres répondants dans {len(dworse)} d’entre elles, autant dans {len(dsame)} et moins dans {len(dpub) - len(dworse) - len(dsame)}. Pour le harcèlement, ils en ont déclaré plus dans {len(hworse)} sur {len(hpub)} (décomptes calculés). Parmi les organisations comptant au moins 100 répondants 2ELGBTQIA+, les taux de discrimination les plus élevés étaient à '
                               + '; '.join(f'{esc(x["o"]["fr"])} ({pf(x["d"][0])}, comparativement à {pf(x["do"][0])})' for x in top3) + '.')
                           + h3('dept-profile', 'One organization: all key measures', 'Une organisation : toutes les mesures clés')
-                          + tool_profile(P(f'Choose an organization to see its 2024 results for 2SLGBTQIA+ and other respondents on {len(keyq)} measures, with the public service result for 2SLGBTQIA+ respondents.',
-                                           f'Choisissez une organisation pour voir ses résultats de 2024 pour les répondants 2ELGBTQIA+ et les autres répondants sur {len(keyq)} mesures, avec le résultat de la fonction publique pour les répondants 2ELGBTQIA+.'))
-                          + srcline('src-pses24ee', '2024 PSES, results by employment equity group (EEINFODV)', 'SAFF 2024, résultats par groupe visé par l’équité (EEINFODV)'),
+                          + P(f'In the 2023 staffing survey, 2SLGBTQIA+ respondents reported biases or barriers more often than other respondents in {SP["dept23_counts"][0]} of the {SP["dept23_counts"][1]} organizations with published results for both groups (count calculated).',
+                              f'Dans le sondage de 2023 sur la dotation, les répondants 2ELGBTQIA+ ont signalé des préjugés ou obstacles plus souvent que les autres répondants dans {SP["dept23_counts"][0]} des {SP["dept23_counts"][1]} organisations ayant des résultats publiés pour les deux groupes (décompte calculé).')
+                          + tool_profile(P(f'Choose an organization to see its 2024 results for 2SLGBTQIA+ and other respondents on {len(keyq)} measures, with the public service result for 2SLGBTQIA+ respondents, and its staffing survey results for 2023 and 2025.',
+                                           f'Choisissez une organisation pour voir ses résultats de 2024 pour les répondants 2ELGBTQIA+ et les autres répondants sur {len(keyq)} mesures, avec le résultat de la fonction publique pour les répondants 2ELGBTQIA+, ainsi que ses résultats aux sondages sur la dotation de 2023 et de 2025.'))
+                          + srcline('src-pses24ee', '2024 PSES, results by employment equity group (EEINFODV)', 'SAFF 2024, résultats par groupe visé par l’équité (EEINFODV)')
+                          + srcline('src-snps23open', 'PSC, 2023 and 2025 Staffing and Non-Partisanship Survey open data by organization', 'CFP, données ouvertes des sondages sur la dotation et l’impartialité politique de 2023 et de 2025 par organisation'),
                           lede=('The 2024 survey publishes results for 2SLGBTQIA+ respondents in each participating organization. There are no workforce figures by organization for this group.',
                                 'Le sondage de 2024 publie des résultats pour les répondants 2ELGBTQIA+ de chaque organisation participante. Il n’existe aucun chiffre sur l’effectif par organisation pour ce groupe.'))
 
@@ -478,14 +493,14 @@ def build_pride():
                    UL(['<strong>Representation.</strong> The Treasury Board of Canada Secretariat publishes workforce counts only for the four designated groups and for Black employees. No published source gives the number or share of 2SLGBTQIA+ federal employees, by organization, occupation, level or region.',
                        '<strong>Hiring, promotion, separation and pay.</strong> None of these are published for 2SLGBTQIA+ employees. The PSC promotion rate study and the TBS employment equity reports cover designated groups only.',
                        '<strong>Executives.</strong> The 2024 survey file used here does not combine 2SLGBTQIA+ identity with executive status, so the experience of 2SLGBTQIA+ executives cannot be read from it.',
-                       '<strong>Intersections.</strong> The published files do not combine 2SLGBTQIA+ identity with race, Indigenous identity or disability. Two-Spirit is a term used by some Indigenous people, but results for Two-Spirit respondents are not split further.',
-                       '<strong>Staffing by organization.</strong> The 2025 staffing survey report shows sexual orientation and identity for the whole public service only. The organization-level PSC files held on this site cover the four designated groups.',
+                       '<strong>Intersections.</strong> The 2025 staffing survey shows how many racialized, Indigenous and disabled respondents are in each 2SLGBTQIA+ group, and how many in each racial and Indigenous subgroup are 2SLGBTQIA+ (see the intersections section). No published file gives workplace or staffing results for combined groups, such as Black 2SLGBTQIA+ or Two-Spirit First Nations employees.',
+                       '<strong>Staffing by organization.</strong> The PSC open data gives staffing results by organization for 2SLGBTQIA+ respondents in 2023 and by sexual orientation and identity in 2025, but many results in small organizations are not published. The 2023 and 2025 groups are defined differently and cannot be compared directly.',
                        '<strong>Earlier years.</strong> Surveys before 2022 did not ask the current 2SLGBTQIA+ question, so longer trends are not available.'],
                       ['<strong>Représentation.</strong> Le Secrétariat du Conseil du Trésor du Canada publie des chiffres sur l’effectif seulement pour les quatre groupes désignés et pour les employés noirs. Aucune source publiée ne donne le nombre ou la part des employés fédéraux 2ELGBTQIA+, par organisation, profession, niveau ou région.',
                        '<strong>Embauche, promotion, départs et rémunération.</strong> Aucune de ces données n’est publiée pour les employés 2ELGBTQIA+. L’étude de la CFP sur les taux de promotion et les rapports du SCT sur l’équité en matière d’emploi portent seulement sur les groupes désignés.',
                        '<strong>Cadres.</strong> Le fichier du sondage de 2024 utilisé ici ne combine pas l’identité 2ELGBTQIA+ et le statut de cadre; l’expérience des cadres 2ELGBTQIA+ ne peut donc pas en être tirée.',
-                       '<strong>Intersections.</strong> Les fichiers publiés ne combinent pas l’identité 2ELGBTQIA+ avec la race, l’identité autochtone ou le handicap. Le terme bispirituel est utilisé par certaines personnes autochtones, mais les résultats des répondants bispirituels ne sont pas ventilés davantage.',
-                       '<strong>Dotation par organisation.</strong> Le rapport du sondage de 2025 sur la dotation présente l’orientation sexuelle et l’identité seulement pour l’ensemble de la fonction publique. Les fichiers de la CFP par organisation conservés sur ce site portent sur les quatre groupes désignés.',
+                       '<strong>Intersections.</strong> Le sondage de 2025 sur la dotation montre combien de répondants racisés, autochtones et en situation de handicap font partie de chaque groupe 2ELGBTQIA+, et combien de répondants de chaque sous-groupe racial et autochtone sont 2ELGBTQIA+ (voir la section sur les intersections). Aucun fichier publié ne donne de résultats sur le milieu de travail ou la dotation pour des groupes combinés, comme les employés noirs 2ELGBTQIA+ ou les employés bispirituels des Premières Nations.',
+                       '<strong>Dotation par organisation.</strong> Les données ouvertes de la CFP donnent des résultats sur la dotation par organisation pour les répondants 2ELGBTQIA+ en 2023 et selon l’orientation sexuelle et l’identité en 2025, mais de nombreux résultats des petites organisations ne sont pas publiés. Les groupes de 2023 et de 2025 sont définis différemment et ne peuvent pas être comparés directement.',
                        '<strong>Années antérieures.</strong> Les sondages antérieurs à 2022 ne posaient pas la question 2ELGBTQIA+ actuelle; des tendances plus longues ne sont donc pas disponibles.'])
                    + P('These gaps are themselves a finding. Advocates can ask an organization for the data it holds, such as its own survey breakdowns, complaint records and exit interviews, within privacy limits.',
                        'Ces lacunes constituent en soi un constat. Les défenseurs peuvent demander à une organisation les données qu’elle détient, comme ses propres ventilations de sondage, ses registres de plaintes et ses entrevues de départ, dans le respect de la protection des renseignements personnels.'))
@@ -496,7 +511,7 @@ def build_pride():
     ask = section('ask', 'Ask an AI chatbot', 'Poser une question à un agent conversationnel', AI_SECTION,
                   lede=('Type a question about the data and choose a chatbot. Your question is copied, and the chatbot opens in a new tab. Nothing is sent until you choose one.',
                         'Tapez une question sur les données et choisissez un agent conversationnel. Votre question est copiée, et l’agent s’ouvre dans un nouvel onglet. Rien n’est envoyé avant que vous en choisissiez un.'))
-    sources = section('sources', 'Sources and methods', 'Sources et méthode', '<div class="srclist">' + SOURCES_COMMON() + SRC_PRIDE + '</div>' + METHOD_NOTE('pride-fierte'),
+    sources = section('sources', 'Sources and methods', 'Sources et méthode', '<div class="srclist">' + SOURCES_COMMON() + SRC_PRIDE + SP['sources'] + '</div>' + METHOD_NOTE('pride-fierte'),
                       lede=('Each figure on this site comes from one of these sources. Open data from the Government of Canada is used under the Open Government Licence – Canada.',
                             'Chaque chiffre de ce site provient de l’une de ces sources. Les données ouvertes du gouvernement du Canada sont utilisées en vertu de la Licence du gouvernement ouvert – Canada.'))
 
@@ -504,14 +519,14 @@ def build_pride():
                  ('Pride in the public service: 2SLGBTQIA+ employees', 'Fierté dans la fonction publique : employés 2ELGBTQIA+'),
                  ('2SLGBTQIA+ public servants answer the same employee surveys as everyone else, but they are not counted in federal workforce statistics. This site brings together every published Government of Canada result on their experience at work: harassment and discrimination, careers, mental health, staffing, and results by organization and branch. It also shows where the published data stops.',
                   'Les fonctionnaires 2ELGBTQIA+ répondent aux mêmes sondages que tous les autres employés, mais ils ne sont pas dénombrés dans les statistiques fédérales sur l’effectif. Ce site rassemble tous les résultats publiés par le gouvernement du Canada sur leur expérience au travail : harcèlement et discrimination, carrière, santé mentale, dotation, et résultats par organisation et par direction générale. Il montre aussi où s’arrêtent les données publiées.'),
-                 ('Employee survey results from 2022 and 2024. Staffing survey results from 2025.', 'Résultats des sondages auprès des fonctionnaires de 2022 et de 2024. Résultats du sondage sur la dotation de 2025.'),
+                 ('Employee survey results from 2022 and 2024. Staffing survey results from 2023 and 2025.', 'Résultats des sondages auprès des fonctionnaires de 2022 et de 2024. Résultats des sondages sur la dotation de 2023 et de 2025.'),
                  ('Read the main findings', 'Lire les principaux constats'))
             + toc([('findings', 'Main findings', 'Principaux constats'), ('who', 'Who responded', 'Qui a répondu'), ('experience', 'Workplace experience', 'Expérience au travail'),
-                   ('identities', 'Results by identity', 'Résultats selon l’identité'), ('what', 'Harassment and discrimination', 'Harcèlement et discrimination'), ('trend', 'Change since 2022', 'Évolution depuis 2022'),
+                   ('identities', 'Results by identity', 'Résultats selon l’identité'), ('intersections', 'Racialized and Indigenous 2SLGBTQIA+ employees', 'Employés 2ELGBTQIA+ racisés et autochtones'), ('what', 'Harassment and discrimination', 'Harcèlement et discrimination'), ('trend', 'Change since 2022', 'Évolution depuis 2022'),
                    ('explorer', 'Explore every question', 'Explorer toutes les questions'), ('staffing', 'Hiring and staffing', 'Embauche et dotation'), ('departments', 'Departments and agencies', 'Ministères et organismes'),
                    ('branches', 'Results by branch', 'Résultats par direction générale'), ('gaps', 'What the data does not show', 'Ce que les données ne montrent pas'), ('law', 'Laws and commitments', 'Lois et engagements'),
                    ('ask', 'Ask an AI chatbot', 'Poser une question à un agent conversationnel'), ('sources', 'Sources and methods', 'Sources et méthode')])
-            + findings + who + experience + identities + what + trend + explorer + staffing + departments + branches + gaps + law + ask + sources)
+            + findings + who + experience + identities + SP['inter'] + what + trend + explorer + staffing + departments + branches + gaps + law + ask + sources)
 
     ps_g = {q['id']: R.get(q['id'], {}).get(G) for q in keyq}
     cfg = {'dir': hub, 'modified': MODIFIED,
@@ -520,6 +535,7 @@ def build_pride():
            'description': 'Published Government of Canada survey data on 2SLGBTQIA+ federal public servants: harassment, discrimination, careers, mental health, staffing, and results by organization and branch.',
            'js': {'prefix': 'pride-', 'title': {'en': 'Pride in the public service: 2SLGBTQIA+ employees | GC Equity', 'fr': 'Fierté dans la fonction publique : employés 2ELGBTQIA+ | Équité GC'},
                   'surveyFile': 'data/survey-2024.json', 'orgFile': 'data/pses-orgs-2024.json', 'branchDir': 'data/branches/',
+                  'snpsFile': 'data/snps-orgs.json', 'snpsSets': SP['snpsSets'],
                   'groupLabel': {'en': '2SLGBTQIA+', 'fr': '2ELGBTQIA+'}, 'otherLabel': {'en': 'Not 2SLGBTQIA+', 'fr': 'Non 2ELGBTQIA+'},
                   'explorerComparator': O, 'explorerDefaultQ': 'Q65', 'ps': ps_g,
                   'aiQuestion': {'en': 'What do published Government of Canada data show about harassment and discrimination experienced by 2SLGBTQIA+ employees in the federal public service?', 'fr': 'Que montrent les données publiées du gouvernement du Canada sur le harcèlement et la discrimination subis par les employés 2ELGBTQIA+ de la fonction publique fédérale?'},

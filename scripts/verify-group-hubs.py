@@ -40,6 +40,76 @@ def qid(q):
     return 'Q57_1' if q == 'D57_1' else q
 
 
+def check_snps():
+    """Recompute the Pride hub's staffing survey figures from the raw PSC files."""
+    from decimal import Decimal, ROUND_HALF_UP
+    rg = ROOT / 'data/register-gaps-2026-11'
+    d = json.load(open(ROOT / 'pride-fierte/data/snps-sogi.json', encoding='utf-8'))
+    bad = checked = 0
+
+    def load(rel):
+        return list(csv.DictReader(gzip.open(rg / rel, 'rt', encoding='utf-8-sig')))
+
+    def pct(rows, dept, col, grp, q, answers, one_decimal=False):
+        sel = [r for r in rows if r['dept_e'] == dept and (col is None or r[col] == grp) and r['question'] == q]
+        tot = [r for r in sel if r['question_value_e'] == 'All respondents']
+        if not tot or not tot[0]['total_w_resp'].strip():
+            return None
+        share = sum(Decimal(r['shr_w_resp']) for r in sel if r['question_value_e'] in answers)
+        count = sum(int(r['total_w_resp']) for r in sel if r['question_value_e'] in answers)
+        total = int(tot[0]['total_w_resp'])
+        if one_decimal:
+            return float((100 * share).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP))
+        val = Decimal(100 * count) / total if total >= 2000 else 100 * share
+        return int(val.quantize(Decimal(1), rounding=ROUND_HALF_UP))
+    y = d['y2025']
+    agree = ['To a moderate extent', 'To a great extent']
+    ans = {'STA_14A': ['Yes'], 'STA_13': ['Yes'], 'STA_01E': agree, 'STA_01F': agree, 'STA_01A': agree, 'STA_09C': ['Yes'], 'STA_04': ['Yes']}
+    files = {'orient': ('u-1f6059cc279a04b5/cfppsc_snps18.csv.gz', 'gdr_11A_e'), 'ident': ('u-969fabf4c089fd6c/cfppsc_snps19.csv.gz', 'gdr_11B_e')}
+    cache = {k: load(f) for k, (f, _) in files.items()}
+    for g in y['groups']:
+        if g['kind'] == 'all':
+            continue
+        col = files[g['kind']][1]
+        for q, a in ans.items():
+            mine = pct(cache[g['kind']], 'Federal Public Service', col, g['en'], q, a)
+            pub = (y['ps'].get(g['id'], {}).get(q) or [None])[0]
+            checked += 1
+            if mine != pub:
+                bad += 1
+                print('SNPS MISMATCH', g['en'], q, pub, mine)
+    for key, rel, col in (('vmsub', 'u-ef5190c33dd0919e/cfppsc_snps22.csv.gz', 'pg_05_e'), ('indsub', 'u-041b1683aef966ce/cfppsc_snps23.csv.gz', 'abm_01_e')):
+        rows = load(rel)
+        for s in y['inter'][key]:
+            for q in y['inter']['options']:
+                mine = pct(rows, 'Federal Public Service', col, s['en'], q, ['Selected'], True)
+                pub = (s['r'].get(q) or [None])[0]
+                checked += 1
+                if mine != pub:
+                    bad += 1
+                    print('SUBGROUP MISMATCH', s['en'], q, pub, mine)
+    rows = list(csv.DictReader(gzip.open(rg / 'u-8a4016ff8d2c3856/cfppsc_snps18.csv.gz', 'rt', encoding='utf-8-sig')))
+    ans23 = {'sta_57': ['Yes'], 'sta_56': ['Yes'], 'sta_10a_e': agree, 'sta_10a_a': agree, 'sta_38c': ['Yes'], 'sta_20': ['Yes'], 'sta_66': agree}
+    for g, lab in (('lgbt', 'Identifies as 2SLGBTQIA+'), ('notlgbt', 'Does not identify as 2SLGBTQIA+'), ('all', 'All respondents')):
+        for q, a in ans23.items():
+            mine = pct(rows, 'Federal public service', 'gdrplus_fl_e', lab, q, a)
+            pub = (d['y2023']['ps'].get(g, {}).get(q) or [None])[0]
+            checked += 1
+            if mine != pub:
+                bad += 1
+                print('2023 MISMATCH', g, q, pub, mine)
+    # The 2025 open data must agree with Table 16 of the PSC report, which was transcribed separately.
+    t16 = json.load(open(ROOT / 'data/psc/snps-2025-report-tables.json', encoding='utf-8'))['tables']['t16']['rows']
+    for g, row in t16.items():
+        if g in y['ps'] and row[0] is not None:
+            checked += 1
+            if y['ps'][g]['STA_14A'][0] != row[0]:
+                bad += 1
+                print('REPORT MISMATCH', g, row[0], y['ps'][g]['STA_14A'][0])
+    print(f'staffing survey: {checked} Pride hub values recomputed from the PSC files and the report')
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pses-cache', required=True)
@@ -115,6 +185,7 @@ def main():
             if f'{r[q][g][0]}%' not in page:
                 bad += 1
                 print('page missing', q, g, r[q][g][0])
+    bad += check_snps()
     if bad:
         print('FAILED', bad)
         sys.exit(1)

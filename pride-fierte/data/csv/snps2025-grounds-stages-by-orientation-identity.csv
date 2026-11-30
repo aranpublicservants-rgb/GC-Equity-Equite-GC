@@ -1,0 +1,273 @@
+﻿Question,Item,Élément,Group,Groupe,Selected (%),Weighted respondents in base
+STA_14B_7,Sexual orientation,Orientation sexuelle,All respondents,Ensemble des répondants,6,13438
+STA_14B_7,Sexual orientation,Orientation sexuelle,Heterosexual,Hétérosexuels,4,8609
+STA_14B_7,Sexual orientation,Orientation sexuelle,Lesbian,Lesbiennes,23,186
+STA_14B_7,Sexual orientation,Orientation sexuelle,Gay,Gais,36,412
+STA_14B_7,Sexual orientation,Orientation sexuelle,Bisexual,Bisexuels,3,639
+STA_14B_7,Sexual orientation,Orientation sexuelle,Asexual,Asexuels,5,129
+STA_14B_7,Sexual orientation,Orientation sexuelle,Pansexual,Pansexuels,12,263
+STA_14B_7,Sexual orientation,Orientation sexuelle,Another sexual orientation,Autre orientation sexuelle,11,397
+STA_14B_7,Sexual orientation,Orientation sexuelle,Prefer not to specify,Préfèrent ne pas répondre (orientation),5,2883
+STA_14B_7,Sexual orientation,Orientation sexuelle,Cisgender,Cisgenres,6,6854
+STA_14B_7,Sexual orientation,Orientation sexuelle,Two-Spirit,Bispirituels,8,68
+STA_14B_7,Sexual orientation,Orientation sexuelle,Transgender,Transgenres,12,79
+STA_14B_7,Sexual orientation,Orientation sexuelle,Queer,Queers,22,396
+STA_14B_7,Sexual orientation,Orientation sexuelle,Questioning,En questionnement,8,130
+STA_14B_7,Sexual orientation,Orientation sexuelle,Intersex,Intersexes,25,41
+STA_14B_7,Sexual orientation,Orientation sexuelle,Gender non-binary,Non binaires,19,148
+STA_14B_7,Sexual orientation,Orientation sexuelle,Another gender identity,Autre identité de genre,12,608
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,All respondents,Ensemble des répondants,5,13438
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,Heterosexual,Hétérosexuels,3,8609
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,Lesbian,Lesbiennes,8,186
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,Gay,Gais,13,412
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,Bisexual,Bisexuels,3,639
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,Asexual,Asexuels,11,129
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,Pansexual,Pansexuels,16,263
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,Another sexual orientation,Autre orientation sexuelle,13,397
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,Prefer not to specify,Préfèrent ne pas répondre (orientation),6,2883
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,Cisgender,Cisgenres,4,6854
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,Two-Spirit,Bispirituels,9,68
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,Transgender,Transgenres,34,79
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,Queer,Queers,17,396
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,Questioning,En questionnement,12,130
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,Intersex,Intersexes,38,41
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,Gender non-binary,Non binaires,28,148
+STA_14B_8,Gender identity or expression,Identité ou expression de genre,Another gender identity,Autre identité de genre,11,608
+STA_14B_6,Sex,Sexe,All respondents,Ensemble des répondants,23,13438
+STA_14B_6,Sex,Sexe,Heterosexual,Hétérosexuels,23,8609
+STA_14B_6,Sex,Sexe,Lesbian,Lesbiennes,16,186
+STA_14B_6,Sex,Sexe,Gay,Gais,13,412
+STA_14B_6,Sex,Sexe,Bisexual,Bisexuels,23,639
+STA_14B_6,Sex,Sexe,Asexual,Asexuels,18,129
+STA_14B_6,Sex,Sexe,Pansexual,Pansexuels,22,263
+STA_14B_6,Sex,Sexe,Another sexual orientation,Autre orientation sexuelle,25,397
+STA_14B_6,Sex,Sexe,Prefer not to specify,Préfèrent ne pas répondre (orientation),22,2883
+STA_14B_6,Sex,Sexe,Cisgender,Cisgenres,22,6854
+STA_14B_6,Sex,Sexe,Two-Spirit,Bispirituels,27,68
+STA_14B_6,Sex,Sexe,Transgender,Transgenres,16,79
+STA_14B_6,Sex,Sexe,Queer,Queers,25,396
+STA_14B_6,Sex,Sexe,Questioning,En questionnement,21,130
+STA_14B_6,Sex,Sexe,Intersex,Intersexes,47,41
+STA_14B_6,Sex,Sexe,Gender non-binary,Non binaires,36,148
+STA_14B_6,Sex,Sexe,Another gender identity,Autre identité de genre,34,608
+STA_14B_1,Race,Race,All respondents,Ensemble des répondants,31,13438
+STA_14B_1,Race,Race,Heterosexual,Hétérosexuels,32,8609
+STA_14B_1,Race,Race,Lesbian,Lesbiennes,13,186
+STA_14B_1,Race,Race,Gay,Gais,27,412
+STA_14B_1,Race,Race,Bisexual,Bisexuels,15,639
+STA_14B_1,Race,Race,Asexual,Asexuels,19,129
+STA_14B_1,Race,Race,Pansexual,Pansexuels,16,263
+STA_14B_1,Race,Race,Another sexual orientation,Autre orientation sexuelle,40,397
+STA_14B_1,Race,Race,Prefer not to specify,Préfèrent ne pas répondre (orientation),31,2883
+STA_14B_1,Race,Race,Cisgender,Cisgenres,29,6854
+STA_14B_1,Race,Race,Two-Spirit,Bispirituels,49,68
+STA_14B_1,Race,Race,Transgender,Transgenres,14,79
+STA_14B_1,Race,Race,Queer,Queers,18,396
+STA_14B_1,Race,Race,Questioning,En questionnement,18,130
+STA_14B_1,Race,Race,Intersex,Intersexes,22,41
+STA_14B_1,Race,Race,Gender non-binary,Non binaires,27,148
+STA_14B_1,Race,Race,Another gender identity,Autre identité de genre,55,608
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,All respondents,Ensemble des répondants,23,13438
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,Heterosexual,Hétérosexuels,23,8609
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,Lesbian,Lesbiennes,5,186
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,Gay,Gais,24,412
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,Bisexual,Bisexuels,11,639
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,Asexual,Asexuels,22,129
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,Pansexual,Pansexuels,10,263
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,Another sexual orientation,Autre orientation sexuelle,27,397
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,Prefer not to specify,Préfèrent ne pas répondre (orientation),24,2883
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,Cisgender,Cisgenres,22,6854
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,Two-Spirit,Bispirituels,41,68
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,Transgender,Transgenres,9,79
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,Queer,Queers,14,396
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,Questioning,En questionnement,23,130
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,Intersex,Intersexes,14,41
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,Gender non-binary,Non binaires,26,148
+STA_14B_2,National or ethnic origin,Origine nationale ou ethnique,Another gender identity,Autre identité de genre,39,608
+STA_14B_12,Disability,Déficience,All respondents,Ensemble des répondants,22,13438
+STA_14B_12,Disability,Déficience,Heterosexual,Hétérosexuels,20,8609
+STA_14B_12,Disability,Déficience,Lesbian,Lesbiennes,44,186
+STA_14B_12,Disability,Déficience,Gay,Gais,33,412
+STA_14B_12,Disability,Déficience,Bisexual,Bisexuels,46,639
+STA_14B_12,Disability,Déficience,Asexual,Asexuels,49,129
+STA_14B_12,Disability,Déficience,Pansexual,Pansexuels,51,263
+STA_14B_12,Disability,Déficience,Another sexual orientation,Autre orientation sexuelle,31,397
+STA_14B_12,Disability,Déficience,Prefer not to specify,Préfèrent ne pas répondre (orientation),22,2883
+STA_14B_12,Disability,Déficience,Cisgender,Cisgenres,24,6854
+STA_14B_12,Disability,Déficience,Two-Spirit,Bispirituels,46,68
+STA_14B_12,Disability,Déficience,Transgender,Transgenres,48,79
+STA_14B_12,Disability,Déficience,Queer,Queers,55,396
+STA_14B_12,Disability,Déficience,Questioning,En questionnement,63,130
+STA_14B_12,Disability,Déficience,Intersex,Intersexes,42,41
+STA_14B_12,Disability,Déficience,Gender non-binary,Non binaires,61,148
+STA_14B_12,Disability,Déficience,Another gender identity,Autre identité de genre,12,608
+STA_14B_5,Age,Âge,All respondents,Ensemble des répondants,20,13438
+STA_14B_5,Age,Âge,Heterosexual,Hétérosexuels,20,8609
+STA_14B_5,Age,Âge,Lesbian,Lesbiennes,15,186
+STA_14B_5,Age,Âge,Gay,Gais,19,412
+STA_14B_5,Age,Âge,Bisexual,Bisexuels,19,639
+STA_14B_5,Age,Âge,Asexual,Asexuels,16,129
+STA_14B_5,Age,Âge,Pansexual,Pansexuels,21,263
+STA_14B_5,Age,Âge,Another sexual orientation,Autre orientation sexuelle,16,397
+STA_14B_5,Age,Âge,Prefer not to specify,Préfèrent ne pas répondre (orientation),22,2883
+STA_14B_5,Age,Âge,Cisgender,Cisgenres,20,6854
+STA_14B_5,Age,Âge,Two-Spirit,Bispirituels,33,68
+STA_14B_5,Age,Âge,Transgender,Transgenres,28,79
+STA_14B_5,Age,Âge,Queer,Queers,26,396
+STA_14B_5,Age,Âge,Questioning,En questionnement,23,130
+STA_14B_5,Age,Âge,Intersex,Intersexes,25,41
+STA_14B_5,Age,Âge,Gender non-binary,Non binaires,38,148
+STA_14B_5,Age,Âge,Another gender identity,Autre identité de genre,16,608
+STA_14C_1,Job application,Soumission de la candidature,All respondents,Ensemble des répondants,33,13624
+STA_14C_1,Job application,Soumission de la candidature,Heterosexual,Hétérosexuels,32,8736
+STA_14C_1,Job application,Soumission de la candidature,Lesbian,Lesbiennes,33,186
+STA_14C_1,Job application,Soumission de la candidature,Gay,Gais,33,415
+STA_14C_1,Job application,Soumission de la candidature,Bisexual,Bisexuels,31,657
+STA_14C_1,Job application,Soumission de la candidature,Asexual,Asexuels,32,129
+STA_14C_1,Job application,Soumission de la candidature,Pansexual,Pansexuels,22,265
+STA_14C_1,Job application,Soumission de la candidature,Another sexual orientation,Autre orientation sexuelle,50,398
+STA_14C_1,Job application,Soumission de la candidature,Prefer not to specify,Préfèrent ne pas répondre (orientation),35,2909
+STA_14C_1,Job application,Soumission de la candidature,Cisgender,Cisgenres,33,6951
+STA_14C_1,Job application,Soumission de la candidature,Two-Spirit,Bispirituels,41,68
+STA_14C_1,Job application,Soumission de la candidature,Transgender,Transgenres,45,83
+STA_14C_1,Job application,Soumission de la candidature,Queer,Queers,35,400
+STA_14C_1,Job application,Soumission de la candidature,Questioning,En questionnement,43,130
+STA_14C_1,Job application,Soumission de la candidature,Intersex,Intersexes,34,41
+STA_14C_1,Job application,Soumission de la candidature,Gender non-binary,Non binaires,55,152
+STA_14C_1,Job application,Soumission de la candidature,Another gender identity,Autre identité de genre,51,608
+STA_14C_2,Automated screening,Présélection automatisée,All respondents,Ensemble des répondants,27,13624
+STA_14C_2,Automated screening,Présélection automatisée,Heterosexual,Hétérosexuels,26,8736
+STA_14C_2,Automated screening,Présélection automatisée,Lesbian,Lesbiennes,28,186
+STA_14C_2,Automated screening,Présélection automatisée,Gay,Gais,26,415
+STA_14C_2,Automated screening,Présélection automatisée,Bisexual,Bisexuels,29,657
+STA_14C_2,Automated screening,Présélection automatisée,Asexual,Asexuels,45,129
+STA_14C_2,Automated screening,Présélection automatisée,Pansexual,Pansexuels,30,265
+STA_14C_2,Automated screening,Présélection automatisée,Another sexual orientation,Autre orientation sexuelle,31,398
+STA_14C_2,Automated screening,Présélection automatisée,Prefer not to specify,Préfèrent ne pas répondre (orientation),29,2909
+STA_14C_2,Automated screening,Présélection automatisée,Cisgender,Cisgenres,27,6951
+STA_14C_2,Automated screening,Présélection automatisée,Two-Spirit,Bispirituels,49,68
+STA_14C_2,Automated screening,Présélection automatisée,Transgender,Transgenres,39,83
+STA_14C_2,Automated screening,Présélection automatisée,Queer,Queers,35,400
+STA_14C_2,Automated screening,Présélection automatisée,Questioning,En questionnement,42,130
+STA_14C_2,Automated screening,Présélection automatisée,Intersex,Intersexes,26,41
+STA_14C_2,Automated screening,Présélection automatisée,Gender non-binary,Non binaires,52,152
+STA_14C_2,Automated screening,Présélection automatisée,Another gender identity,Autre identité de genre,35,608
+STA_14C_3,Organizational screening,Présélection organisationnelle,All respondents,Ensemble des répondants,38,13624
+STA_14C_3,Organizational screening,Présélection organisationnelle,Heterosexual,Hétérosexuels,38,8736
+STA_14C_3,Organizational screening,Présélection organisationnelle,Lesbian,Lesbiennes,31,186
+STA_14C_3,Organizational screening,Présélection organisationnelle,Gay,Gais,36,415
+STA_14C_3,Organizational screening,Présélection organisationnelle,Bisexual,Bisexuels,31,657
+STA_14C_3,Organizational screening,Présélection organisationnelle,Asexual,Asexuels,44,129
+STA_14C_3,Organizational screening,Présélection organisationnelle,Pansexual,Pansexuels,32,265
+STA_14C_3,Organizational screening,Présélection organisationnelle,Another sexual orientation,Autre orientation sexuelle,43,398
+STA_14C_3,Organizational screening,Présélection organisationnelle,Prefer not to specify,Préfèrent ne pas répondre (orientation),40,2909
+STA_14C_3,Organizational screening,Présélection organisationnelle,Cisgender,Cisgenres,37,6951
+STA_14C_3,Organizational screening,Présélection organisationnelle,Two-Spirit,Bispirituels,38,68
+STA_14C_3,Organizational screening,Présélection organisationnelle,Transgender,Transgenres,31,83
+STA_14C_3,Organizational screening,Présélection organisationnelle,Queer,Queers,36,400
+STA_14C_3,Organizational screening,Présélection organisationnelle,Questioning,En questionnement,45,130
+STA_14C_3,Organizational screening,Présélection organisationnelle,Intersex,Intersexes,39,41
+STA_14C_3,Organizational screening,Présélection organisationnelle,Gender non-binary,Non binaires,41,152
+STA_14C_3,Organizational screening,Présélection organisationnelle,Another gender identity,Autre identité de genre,47,608
+STA_14C_4,Written exam,Examen écrit,All respondents,Ensemble des répondants,15,13624
+STA_14C_4,Written exam,Examen écrit,Heterosexual,Hétérosexuels,14,8736
+STA_14C_4,Written exam,Examen écrit,Lesbian,Lesbiennes,16,186
+STA_14C_4,Written exam,Examen écrit,Gay,Gais,17,415
+STA_14C_4,Written exam,Examen écrit,Bisexual,Bisexuels,22,657
+STA_14C_4,Written exam,Examen écrit,Asexual,Asexuels,25,129
+STA_14C_4,Written exam,Examen écrit,Pansexual,Pansexuels,17,265
+STA_14C_4,Written exam,Examen écrit,Another sexual orientation,Autre orientation sexuelle,13,398
+STA_14C_4,Written exam,Examen écrit,Prefer not to specify,Préfèrent ne pas répondre (orientation),17,2909
+STA_14C_4,Written exam,Examen écrit,Cisgender,Cisgenres,16,6951
+STA_14C_4,Written exam,Examen écrit,Two-Spirit,Bispirituels,7,68
+STA_14C_4,Written exam,Examen écrit,Transgender,Transgenres,9,83
+STA_14C_4,Written exam,Examen écrit,Queer,Queers,20,400
+STA_14C_4,Written exam,Examen écrit,Questioning,En questionnement,24,130
+STA_14C_4,Written exam,Examen écrit,Intersex,Intersexes,0,41
+STA_14C_4,Written exam,Examen écrit,Gender non-binary,Non binaires,20,152
+STA_14C_4,Written exam,Examen écrit,Another gender identity,Autre identité de genre,15,608
+STA_14C_5,Interviews,Entrevues,All respondents,Ensemble des répondants,35,13624
+STA_14C_5,Interviews,Entrevues,Heterosexual,Hétérosexuels,33,8736
+STA_14C_5,Interviews,Entrevues,Lesbian,Lesbiennes,32,186
+STA_14C_5,Interviews,Entrevues,Gay,Gais,35,415
+STA_14C_5,Interviews,Entrevues,Bisexual,Bisexuels,42,657
+STA_14C_5,Interviews,Entrevues,Asexual,Asexuels,61,129
+STA_14C_5,Interviews,Entrevues,Pansexual,Pansexuels,47,265
+STA_14C_5,Interviews,Entrevues,Another sexual orientation,Autre orientation sexuelle,35,398
+STA_14C_5,Interviews,Entrevues,Prefer not to specify,Préfèrent ne pas répondre (orientation),38,2909
+STA_14C_5,Interviews,Entrevues,Cisgender,Cisgenres,35,6951
+STA_14C_5,Interviews,Entrevues,Two-Spirit,Bispirituels,37,68
+STA_14C_5,Interviews,Entrevues,Transgender,Transgenres,43,83
+STA_14C_5,Interviews,Entrevues,Queer,Queers,42,400
+STA_14C_5,Interviews,Entrevues,Questioning,En questionnement,54,130
+STA_14C_5,Interviews,Entrevues,Intersex,Intersexes,49,41
+STA_14C_5,Interviews,Entrevues,Gender non-binary,Non binaires,52,152
+STA_14C_5,Interviews,Entrevues,Another gender identity,Autre identité de genre,32,608
+STA_14C_6,Reference checks,Vérification des références,All respondents,Ensemble des répondants,7,13624
+STA_14C_6,Reference checks,Vérification des références,Heterosexual,Hétérosexuels,7,8736
+STA_14C_6,Reference checks,Vérification des références,Lesbian,Lesbiennes,14,186
+STA_14C_6,Reference checks,Vérification des références,Gay,Gais,7,415
+STA_14C_6,Reference checks,Vérification des références,Bisexual,Bisexuels,5,657
+STA_14C_6,Reference checks,Vérification des références,Asexual,Asexuels,11,129
+STA_14C_6,Reference checks,Vérification des références,Pansexual,Pansexuels,9,265
+STA_14C_6,Reference checks,Vérification des références,Another sexual orientation,Autre orientation sexuelle,11,398
+STA_14C_6,Reference checks,Vérification des références,Prefer not to specify,Préfèrent ne pas répondre (orientation),8,2909
+STA_14C_6,Reference checks,Vérification des références,Cisgender,Cisgenres,7,6951
+STA_14C_6,Reference checks,Vérification des références,Two-Spirit,Bispirituels,29,68
+STA_14C_6,Reference checks,Vérification des références,Transgender,Transgenres,18,83
+STA_14C_6,Reference checks,Vérification des références,Queer,Queers,10,400
+STA_14C_6,Reference checks,Vérification des références,Questioning,En questionnement,16,130
+STA_14C_6,Reference checks,Vérification des références,Intersex,Intersexes,19,41
+STA_14C_6,Reference checks,Vérification des références,Gender non-binary,Non binaires,21,152
+STA_14C_6,Reference checks,Vérification des références,Another gender identity,Autre identité de genre,8,608
+STA_14C_7,Appointments,Nominations,All respondents,Ensemble des répondants,30,13624
+STA_14C_7,Appointments,Nominations,Heterosexual,Hétérosexuels,30,8736
+STA_14C_7,Appointments,Nominations,Lesbian,Lesbiennes,26,186
+STA_14C_7,Appointments,Nominations,Gay,Gais,32,415
+STA_14C_7,Appointments,Nominations,Bisexual,Bisexuels,23,657
+STA_14C_7,Appointments,Nominations,Asexual,Asexuels,28,129
+STA_14C_7,Appointments,Nominations,Pansexual,Pansexuels,32,265
+STA_14C_7,Appointments,Nominations,Another sexual orientation,Autre orientation sexuelle,35,398
+STA_14C_7,Appointments,Nominations,Prefer not to specify,Préfèrent ne pas répondre (orientation),31,2909
+STA_14C_7,Appointments,Nominations,Cisgender,Cisgenres,29,6951
+STA_14C_7,Appointments,Nominations,Two-Spirit,Bispirituels,35,68
+STA_14C_7,Appointments,Nominations,Transgender,Transgenres,18,83
+STA_14C_7,Appointments,Nominations,Queer,Queers,27,400
+STA_14C_7,Appointments,Nominations,Questioning,En questionnement,40,130
+STA_14C_7,Appointments,Nominations,Intersex,Intersexes,29,41
+STA_14C_7,Appointments,Nominations,Gender non-binary,Non binaires,35,152
+STA_14C_7,Appointments,Nominations,Another gender identity,Autre identité de genre,27,608
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,All respondents,Ensemble des répondants,15,13624
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,Heterosexual,Hétérosexuels,14,8736
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,Lesbian,Lesbiennes,5,186
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,Gay,Gais,15,415
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,Bisexual,Bisexuels,22,657
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,Asexual,Asexuels,14,129
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,Pansexual,Pansexuels,16,265
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,Another sexual orientation,Autre orientation sexuelle,14,398
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,Prefer not to specify,Préfèrent ne pas répondre (orientation),17,2909
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,Cisgender,Cisgenres,14,6951
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,Two-Spirit,Bispirituels,19,68
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,Transgender,Transgenres,17,83
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,Queer,Queers,14,400
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,Questioning,En questionnement,33,130
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,Intersex,Intersexes,16,41
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,Gender non-binary,Non binaires,29,152
+STA_14C_8,Second language evaluation,Évaluation de langue seconde,Another gender identity,Autre identité de genre,12,608
+STA_14C_9,Security clearance,Autorisation de sécurité,All respondents,Ensemble des répondants,2,13624
+STA_14C_9,Security clearance,Autorisation de sécurité,Heterosexual,Hétérosexuels,2,8736
+STA_14C_9,Security clearance,Autorisation de sécurité,Lesbian,Lesbiennes,0,186
+STA_14C_9,Security clearance,Autorisation de sécurité,Gay,Gais,2,415
+STA_14C_9,Security clearance,Autorisation de sécurité,Bisexual,Bisexuels,2,657
+STA_14C_9,Security clearance,Autorisation de sécurité,Asexual,Asexuels,7,129
+STA_14C_9,Security clearance,Autorisation de sécurité,Pansexual,Pansexuels,4,265
+STA_14C_9,Security clearance,Autorisation de sécurité,Another sexual orientation,Autre orientation sexuelle,4,398
+STA_14C_9,Security clearance,Autorisation de sécurité,Prefer not to specify,Préfèrent ne pas répondre (orientation),2,2909
+STA_14C_9,Security clearance,Autorisation de sécurité,Cisgender,Cisgenres,2,6951
+STA_14C_9,Security clearance,Autorisation de sécurité,Two-Spirit,Bispirituels,4,68
+STA_14C_9,Security clearance,Autorisation de sécurité,Transgender,Transgenres,5,83
+STA_14C_9,Security clearance,Autorisation de sécurité,Queer,Queers,3,400
+STA_14C_9,Security clearance,Autorisation de sécurité,Questioning,En questionnement,11,130
+STA_14C_9,Security clearance,Autorisation de sécurité,Intersex,Intersexes,0,41
+STA_14C_9,Security clearance,Autorisation de sécurité,Gender non-binary,Non binaires,11,152
+STA_14C_9,Security clearance,Autorisation de sécurité,Another gender identity,Autre identité de genre,2,608

@@ -326,7 +326,22 @@
         h.push('</tbody></table></div>');
       }
       var s = findBy(SNPS, o);
-      if (SNPS && s) {
+      if (SNPS && s && CFG.snpsSets) {
+        CFG.snpsSets.forEach(function (set) {
+          var data = (s.sets || {})[set.key];
+          if (!data) return;
+          // Show only the groups with at least one published result in this organization.
+          var groups = set.groups.filter(function (x) { return data[x.id] && Object.keys(data[x.id]).length; });
+          if (!groups.length) return;
+          var capS = L(set.caption);
+          h.push('<div class="tblwrap" role="region" tabindex="0" aria-label="' + esc(capS) + '"><table class="data wide"><caption>' + esc(capS) + '</caption><thead><tr><th scope="col">' + tr('Measure', 'Mesure') + '</th>' + groups.map(function (x) { return '<th scope="col">' + esc(L(x)) + '</th>'; }).join('') + '</tr></thead><tbody>');
+          Object.keys(set.qs).forEach(function (k) {
+            var q = set.qs[k];
+            h.push('<tr><th scope="row">' + esc(L(q)) + (q.dir === 'neg' ? ' <span class="dir">' + tr('(lower is better)', '(un résultat plus bas est préférable)') + '</span>' : '') + '</th>' + groups.map(function (x) { var v = (data[x.id] || {})[k]; return pctCell(v === undefined ? null : v, null, null); }).join('') + '</tr>');
+          });
+          h.push('</tbody></table></div><p class="tnote">' + esc(L(set.note)) + '</p>');
+        });
+      } else if (SNPS && s) {
         var cap4 = tr('2025 Staffing and Non-Partisanship Survey in this organization', 'Sondage sur la dotation et l’impartialité politique de 2025 dans cette organisation');
         h.push('<div class="tblwrap" role="region" tabindex="0" aria-label="' + esc(cap4) + '"><table class="data wide"><caption>' + esc(cap4) + '</caption><thead><tr><th scope="col">' + tr('Measure', 'Mesure') + '</th>' + CFG.snpsGroups.map(function (x) { return '<th scope="col">' + esc(L(x)) + '</th>'; }).join('') + '</tr></thead><tbody>');
         Object.keys(CFG.snpsQs).forEach(function (k) {
