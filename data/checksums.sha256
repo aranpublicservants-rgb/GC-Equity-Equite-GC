@@ -1,6 +1,6 @@
 781a0ae481fd368b2edcd141a946c3be48daab14f56eff9fba76fc03d5486f9d  assets/added-sources.json
 323e2c6f57e9635f22a267849d3c10170c997b5a727c6bc5a96dc5cf0ee06b46  assets/assistant-catalogue.json
-57261764c672e7db3765392a64148bb6f880f6d3ac3f7da7b6665a0a0432b3c9  assets/assistant-catalogue.json.gz
+bb1a054e566a902313d4b3ff37338c755184a5a573061b3354be0fce0f3145ad  assets/assistant-catalogue.json.gz
 bd9d899cd3c321770851416ccab3a12ff84392f63423075459b63bcbb9352b0e  assets/branch-q65-gaps/part-00.json
 8171155883fd855b7bbdbc71fbc9578c70b2618136b6c75b39fa7072c387c6f1  assets/branch-q65-gaps/part-01.json
 0bdaffd423f9e1e8c70069c00506e1d8a154baccdf83a755961e6ea588add46e  assets/branch-q65-gaps/part-02.json
@@ -735,7 +735,7 @@ fa418a834355dbaad096cabf1b7e96a6c2a39441df13e673bea65c0715e0f235  data/public-so
 713eb6a18aac1b851bad4b77df393698d09cf5fee3ab07aa3776a2a0d84846e0  data/public-source-archive-2026-11-24/rbpo-rppo-2018-to-2021-fr.csv
 510188c50020a52f2cac81f122fe2ad460a505939d426b53c8754fcd9d0fd3fc  data/public-source-archive-2026-11-24/rbpo-rppo-2020-21-to-2025-26-en.csv
 daf79e0a76f5c6684daaecfeb6b1228831b21bed5054f9c1fb56a513f97447df  data/public-source-register-2026-11-24.json
-e8f3aed231e7e110f4dd006511a5b30252e834817e706b475bb0bb03e699da91  data/qa/fswep-browser.json
+afcb4e34f3625fadfce9d1c579229ecbf27e7f66ce8851d6a46f9dc4660b68d3  data/qa/fswep-browser.json
 ed5defd4d91bd719605ca9134da7f1146bd77e3864f8926ae15df35429fe29f1  data/recourse-case-index-2026-11.json
 0f6d18c543536b0a18bc4767fad4add53803c75b95233e4538e57b9d5ca2c1a8  data/register-gap-triage.json
 1371becec38266e3c95b7c105754386f067b56888fd8b09f3bff5107aa27d43e  data/register-gaps-2026-11/u-01e56443a278f399/dsad-6002-analysis-part-3-fra.docx.gz
