@@ -73,6 +73,7 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - **Evidence:** `PR #38`, `https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46374439399`, `scripts/build-department-pages.py`
 - **Acceptance:** Compare generated content and data against all committed profiles, preserve existing features, source scopes, bilingual layout and navigation, rerun full browser and data tests.
 - **Avoid duplication:** Never run stale builder on working pages.
+- **Update 2026-11-30 (W-003):** proposed a hard guard that refuses generation in normal checkouts even with an opt-in flag, plus an isolated detailed preservation audit (sections, embedded data, IDs, links, controls and scripts). Candidate checks are recorded but never treated as approval to publish. Existing profiles stay unchanged; full reconciliation still requires reviewing losses. Branch `fix/w003-isolate-legacy-department-builder`.
 
 ### W-004 — CAP-015,CAP-019
 

@@ -18,6 +18,18 @@ from pathlib import Path
 from urllib.parse import quote
 
 R=Path(__file__).resolve().parents[1]
+# The legacy generator does not reproduce all reviewed content. Restrict it to
+# the disposable, detached worktree created by the audit wrapper.
+import os
+import subprocess
+import sys
+review_marker=R/'.department-builder-review'
+if (sys.argv[1:]!=['--isolated-review'] or not (R/'.git').is_file()
+    or not review_marker.is_file()
+    or review_marker.read_text().strip()!=str(R)
+    or subprocess.run(['git','symbolic-ref','-q','HEAD'],cwd=R,capture_output=True).returncode!=1):
+ raise SystemExit('Legacy generator disabled in normal checkouts. Run python scripts/audit-department-builder-drift.py --output /tmp/department-builder-review.json. Do not publish generated profiles without reconciliation.')
+
 J=lambda p:json.loads((R/p).read_text())
 E=lambda s:html.escape(str(s if s is not None else ''),quote=True)
 N=lambda s:re.sub('[^a-z0-9]','',unicodedata.normalize('NFD',str(s)).encode('ascii','ignore').decode().lower())
