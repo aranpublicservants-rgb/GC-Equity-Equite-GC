@@ -4,12 +4,12 @@
  "method": "Each register entry is checked against the current repository: recorded SHA-256 values, the pses-data partition manifest, original Drive staging-file byte or decoded-text checks, publisher URLs, resource UUIDs, file names and repository paths. Counts for departmental pages are the number of organization files citing the source. Hosted and verified are entry-level indicators of at least one copy, not proof that all editions or languages are held. Multi-report snapshot coverage is reported separately. No match means no evidence was found in this repository, not that the source is unavailable.",
  "entries": 538,
  "counts": {
-  "verified": 380,
-  "hosted": 383,
-  "downloadable": 383,
-  "searchable": 200,
-  "departmental": 164,
-  "analysis": 118,
+  "verified": 379,
+  "hosted": 382,
+  "downloadable": 382,
+  "searchable": 206,
+  "departmental": 163,
+  "analysis": 117,
   "excluded": 155,
   "noEvidence": 0
  },
@@ -3017,19 +3017,13 @@
    "family": "PSC-surveys",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
    "publisher": "Public Service Commission of Canada",
-   "source": "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039",
+   "source": "https://open.canada.ca/data/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/85ec7faf-90e5-4015-932b-f24fb97133b2/download/cfppsc_snps09.csv",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "sha256-recorded-at-download",
-   "hosted": [
-    "data/register-gaps-2026-11/u-455d64a8489771f5/cfppsc_snps03-1.csv.gz",
-    "data/register-gaps-2026-11/u-51b226e89a52fde2/cfppsc_snps02.csv.gz",
-    "data/register-gaps-2026-11/u-9c0b3b0ec64c027c/cfppsc_snps04.csv.gz",
-    "data/register-gaps-2026-11/u-b516add77198baf7/cfppsc_snps05.csv.gz",
-    "data/register-gaps-2026-11/u-d0648d99001ea5ae/cfppsc_snps08.csv.gz"
-   ],
-   "downloadable": true,
-   "searchable": false,
+   "verified": false,
+   "hosted": [],
+   "downloadable": false,
+   "searchable": true,
    "departmental": 4,
    "analysis": [],
    "excluded": null
@@ -3471,25 +3465,17 @@
    "family": "PSC-surveys",
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "publisher": "Public Service Commission of Canada",
-   "source": "https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
+   "source": "https://open.canada.ca/data/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22/resource/8c22ddff-2ff6-4e33-be6b-a1973005d861/download/cfppsc_snps09-1.csv",
    "inventoryStatus": "held",
    "approved": true,
    "verified": "sha256-recorded-at-download",
    "hosted": [
-    "data/register-gaps-2026-11/u-02b6a6a4e9c7c458/cfppsc_snps09-1.csv.gz",
-    "data/register-gaps-2026-11/u-24ebe34a9e2e7c82/cfppsc_snps02-1.csv.gz",
-    "data/register-gaps-2026-11/u-6737bbc4706467bd/cfppsc_snps05-1.csv.gz",
-    "data/register-gaps-2026-11/u-7d755779ff59b2f9/cfppsc_snps03-2.csv.gz",
-    "data/register-gaps-2026-11/u-def38a8a1ff025f7/cfppsc_snps04-1.csv.gz"
+    "data/register-gaps-2026-11/u-02b6a6a4e9c7c458/cfppsc_snps09-1.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
-   "departmental": 246,
-   "analysis": [
-    "scripts/build-call-to-action-data.py",
-    "scripts/build-isc-page.py",
-    "where-data-agree.js"
-   ],
+   "searchable": true,
+   "departmental": 4,
+   "analysis": [],
    "excluded": null
   },
   {
@@ -4227,22 +4213,24 @@
    "family": "PSC-staffing",
    "period": "2013-2014 to 2024-2025",
    "publisher": "Public Service Commission of Canada",
-   "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
+   "source": "https://open.canada.ca/data/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/952ee162-1ef9-4c28-9bfd-20e8b02e7f4b/download/ar1c.csv",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "sha256-recorded-at-download",
+   "verified": "sha256",
    "hosted": [
-    "data/register-gaps-2026-11/u-4528d3baf5a7d652/CFPPSC_AR1M.csv.gz",
-    "data/register-gaps-2026-11/u-4743294e9bf582df/ar1f.csv.gz",
-    "data/register-gaps-2026-11/u-60737bbb8d8249e4/CFPPSC_AR1W.csv.gz",
-    "data/register-gaps-2026-11/u-69d5acf1fb06d6ef/CFPPSC_AR1J.csv.gz",
-    "data/register-gaps-2026-11/u-7f939a55cf70df18/ar1y.csv.gz"
+    "data/psc/ar1c.csv"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1c.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0187",
@@ -4525,21 +4513,25 @@
    "family": "PSC-staffing",
    "period": "Valid until March 2018",
    "publisher": "Public Service Commission of Canada",
-   "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
+   "source": "https://www.canada.ca/content/dam/psc-cfp/documents/data-donnees/ar-ra/2016/staff-dot/CFPPSC_AR1O.csv",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "sha256-recorded-at-download",
+   "verified": "sha256",
    "hosted": [
-    "data/register-gaps-2026-11/u-22ef81c431fd096a/ar1aa.csv.gz",
-    "data/register-gaps-2026-11/u-4d0576999a8f8e78/CFPPSC_AR1O.csv.gz",
-    "data/register-gaps-2026-11/u-ae5adc47cb6dab5c/ar1z.csv.gz",
-    "data/register-gaps-2026-11/u-f5c81e62c01090f2/CFPPSC_AR1N.csv.gz"
+    "data/psc/CFPPSC_AR1O.csv",
+    "data/register-gaps-2026-11/u-4d0576999a8f8e78/CFPPSC_AR1O.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/CFPPSC_AR1O.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0199",
@@ -5022,19 +5014,24 @@
    "family": "PSC-staffing",
    "period": "2017-2018 to 2024-2025",
    "publisher": "Public Service Commission of Canada",
-   "source": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
+   "source": "https://open.canada.ca/data/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/adfef7af-54da-4b2a-880e-0cbe2266e6c1/download/ar1ii.csv",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "sha256-recorded-at-download",
+   "verified": "sha256",
    "hosted": [
-    "data/register-gaps-2026-11/u-05966c24e45d8806/CFPPSC_AR1T.csv.gz",
-    "data/register-gaps-2026-11/u-f637bc70dbecb16d/ar1hh.csv.gz"
+    "data/psc/ar1ii.csv"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/ar1ii.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0219",
@@ -5567,20 +5564,25 @@
    "family": "PSC-staffing",
    "period": "2015-2016 to 2026-2027",
    "publisher": "Public Service Commission of Canada",
-   "source": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
+   "source": "https://open.canada.ca/data/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c/resource/0065a7ca-6495-45fc-a457-5a27e1a28889/download/vha_2.csv",
    "inventoryStatus": "held",
    "approved": true,
-   "verified": "sha256-recorded-at-download",
+   "verified": "sha256",
    "hosted": [
-    "data/register-gaps-2026-11/u-03cafef72bc8c2b7/vha_3.csv.gz",
-    "data/register-gaps-2026-11/u-0e10e848c039faab/vha_1.csv.gz",
+    "data/psc/vha_2.csv",
     "data/register-gaps-2026-11/u-7d6ab1990e960ca3/vha_2.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
-   "departmental": 2,
+   "searchable": true,
+   "departmental": 0,
    "analysis": [],
-   "excluded": null
+   "excluded": null,
+   "verifiedDrivePaths": [
+    {
+     "path": "data/psc/vha_2.csv",
+     "method": "drive-original-byte-match"
+    }
+   ]
   },
   {
    "id": "GC-0241",

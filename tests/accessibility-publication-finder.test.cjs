@@ -25,3 +25,18 @@ test('employer directory adds only missing links to the exact organization',()=>
  assert.deepEqual(F.directoryAdditions(x,'example-department',['https://example.ca/plan']),[[{url:'https://example.ca/fr/plan',lang:'fr',title:'Plan d’accessibilité 2026–2028'}],[{url:'https://example.ca/report',lang:'en',title:'Accessibility progress report 2024'}]]);
  assert.deepEqual(F.directoryAdditions(x,'another-department',[]),[]);
 });
+
+test('2026 accessibility audit: published bilingual tables match the downloadable extract',()=>{
+ const fs=require('node:fs'),path=require('node:path'),dir=path.join(__dirname,'../accessibility-inclusion');
+ const [header,...rows]=fs.readFileSync(path.join(dir,'oag-accessibility-2026.csv'),'utf8').trim().split(/\r?\n/).map(s=>s.split(','));
+ assert.equal(rows.length,7);assert.equal(new Set(rows.map(r=>r[0])).size,7);assert.ok(rows.every(r=>r.length===header.length));
+ const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+ const num=(v,l)=>Number(v.replace(/[\s\u00a0\u202f%]/g,'').replaceAll(',',l==='fr'?'.':''));
+ for(const l of ['en','fr']){
+  const section=html.slice(html.indexOf('<section id="oag-audit-'+l+'"'),html.indexOf('<section id="access-publications-'+l+'"'));
+  const tables=[...section.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)];assert.equal(tables.length,3);
+  const vals=tables.map(t=>[...t[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(r=>[...r[1].matchAll(/<td>(.*?)<\/td>/g)].map(x=>x[1])));
+  for(const [table,start,end] of [[0,3,7],[1,9,13],[2,7,9]])assert.deepEqual(vals[table].map(r=>r.slice(0,end-start).map(x=>num(x,l))),rows.map(r=>r.slice(start,end).map(Number)));
+  assert.equal((section.match(/oag-accessibility-2026\.csv/g)||[]).length,1);
+ }
+});

@@ -46,6 +46,19 @@ RULE_EXCLUDED = {'GC-0460': 'site content rule: no vaccination data'}
 GAP_DIR = 'data/register-gaps-2026-11/'  # copies listed in the gap manifest are matched through it
 DATA_ROOTS = ('data/', 'women-femmes/data/', 'dfo/data/', 'dnd/data/', 'isc/data/')
 
+# Reviewed file identities for records whose dataset landing page returned sibling
+# resources. A related resource is not a copy of the named table. Keep the source
+# archive unchanged, but restrict reconciliation to these exact publisher files.
+REVIEWED_RESOURCE_URLS = {
+    'GC-0129': 'https://open.canada.ca/data/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/85ec7faf-90e5-4015-932b-f24fb97133b2/download/cfppsc_snps09.csv',
+    'GC-0151': 'https://open.canada.ca/data/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22/resource/8c22ddff-2ff6-4e33-be6b-a1973005d861/download/cfppsc_snps09-1.csv',
+    'GC-0186': 'https://open.canada.ca/data/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/952ee162-1ef9-4c28-9bfd-20e8b02e7f4b/download/ar1c.csv',
+    'GC-0198': 'https://www.canada.ca/content/dam/psc-cfp/documents/data-donnees/ar-ra/2016/staff-dot/CFPPSC_AR1O.csv',
+    'GC-0218': 'https://open.canada.ca/data/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/adfef7af-54da-4b2a-880e-0cbe2266e6c1/download/ar1ii.csv',
+    'GC-0240': 'https://open.canada.ca/data/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c/resource/0065a7ca-6495-45fc-a457-5a27e1a28889/download/vha_2.csv',
+}
+
+
 
 def period_match(period, path):
     """True when a file name carries the entry's period (2018-2019, 2018-19, 2018_2019)."""
@@ -148,6 +161,8 @@ def main():
     for e in register['entries']:
         if overrides.get(e['id'], {}).get('source'):
             e['source'] = overrides[e['id']]['source']
+        if e['id'] in REVIEWED_RESOURCE_URLS:
+            e['source'] = REVIEWED_RESOURCE_URLS[e['id']]
     prior = {r['id']: r for r in json.loads(PRIOR.read_text(encoding='utf-8'))['rows']}
     checksums = {}
     for line in (ROOT / 'data/checksums.sha256').read_text().splitlines():
@@ -277,6 +292,8 @@ def main():
             candidates.append((m.get('path'), m.get('sha256'), m.get('type'), m))
         for path, digest in url_candidates(url, e):
             candidates.append((path, digest, 'publisher-catalogue', {}))
+        if e['id'] in REVIEWED_RESOURCE_URLS:
+            candidates = [(p, d, 'publisher-catalogue', {}) for p, d in url_paths.get(url, []) if (ROOT / p).is_file()]
         hosted, verified = [], None
         for path, digest, how, m in candidates:
             if not path:
@@ -298,7 +315,7 @@ def main():
                 verified = 'sha256'
             elif expected and p.suffix == '.gz' and hashlib.sha256(gzip.decompress(p.read_bytes())).hexdigest() == expected:
                 verified = 'sha256-of-decompressed-original'
-        size = e.get('bytes')
+        size = None if e['id'] in REVIEWED_RESOURCE_URLS else e.get('bytes')
         same = sizes.get(size, []) if size and size > 400 else []
         if hosted and not verified and any(p in hosted for p, _ in same):
             verified = 'exact-size-' + next(h for p, h in same if p in hosted)
@@ -308,6 +325,8 @@ def main():
             hosted = [path]
             verified = 'exact-size-' + how
         for f in gaps.get(e['id'], []):
+            if e['id'] in REVIEWED_RESOURCE_URLS and f.get('url') != url:
+                continue
             # Copies made by scripts/fetch-register-gaps.py: check the stored bytes again.
             if f.get('path') and (ROOT / f['path']).is_file():
                 p = ROOT / f['path']
