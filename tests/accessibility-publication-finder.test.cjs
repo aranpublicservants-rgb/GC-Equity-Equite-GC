@@ -6,7 +6,7 @@ const catalogue={organizations:{'Example Department':{publications:[
  {title:'Employment equity report',url:'https://example.ca/ee'},
  {title:'Accessibility plan',url:'javascript:alert(1)'}
 ]}}};
-const reg={organizations:[{en:'Example Department',fr:'Ministère exemple',path:'example-department/'}]};
+const reg={organizations:[{en:'Example Department',fr:'Ministère exemple',id:'example-department',path:'example-department/'}]};
 test('only accessibility publications with safe HTTPS URLs; duplicate copies do not inflate results',()=>{
  const x=F.records(catalogue,reg);assert.equal(x.length,2);assert.equal(x[0].profile,'example-department/');assert.equal(x[1].urlFr,null);
 });
@@ -18,4 +18,10 @@ test('combined plan and progress publication is available in both categories',()
 });
 test('unindexed organization does not receive invented profile or French name',()=>{
  const x=F.records(catalogue,{organizations:[]});assert.equal(x[0].orgFr,x[0].org);assert.equal(x[0].profile,'');
+});
+
+test('employer directory adds only missing links to the exact organization',()=>{
+ const x=F.records(catalogue,reg);
+ assert.deepEqual(F.directoryAdditions(x,'example-department',['https://example.ca/plan']),[[{url:'https://example.ca/fr/plan',lang:'fr',title:'Plan d’accessibilité 2026–2028'}],[{url:'https://example.ca/report',lang:'en',title:'Accessibility progress report 2024'}]]);
+ assert.deepEqual(F.directoryAdditions(x,'another-department',[]),[]);
 });
