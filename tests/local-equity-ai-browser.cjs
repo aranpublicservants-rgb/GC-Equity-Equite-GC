@@ -16,6 +16,12 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
   await p.locator('#gce-local-query').fill(lang==='fr'?'mon gestionnaire refuse le télétravail':'my boss will not let me work from home');
   await p.locator('#gce-local-search button[type=submit]').click();
   await p.locator('#gce-local-search ol a[href*="duty-to-accommodate"]').first().waitFor({state:'visible'});
+  // A named directory title uses the canonical resource even when generic words score highly elsewhere.
+  await p.locator('#gce-local-query').fill(lang==='fr'?'Employés noirs de la fonction publique fédérale':'Office of the Chief Electoral Officer');
+  await p.locator('#gce-local-search button[type=submit]').click();
+  await p.waitForFunction(expected=>document.querySelector('#gce-local-search ol a')?.href.includes(expected),lang==='fr'?'/communities/black/':'/elections-canada/');
+  assert.match(await p.locator('#gce-local-search ol a').first().getAttribute('href'),lang==='fr'?/communities\/black\//:/elections-canada\//);
+
   await p.getByRole('button',{name:lang==='fr'?'Voir les extraits clés':'Show key excerpts',exact:true}).click();
   assert.ok(await p.locator('#gce-local-tools li').count()>0);
   await p.goto(base+'isc/?lang='+lang,{waitUntil:'domcontentloaded'});

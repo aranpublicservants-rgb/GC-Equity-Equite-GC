@@ -1,0 +1,3179 @@
+{
+  "schema": 1,
+  "sourceCommit": "ea8f1550a19a9487e4a4c95de950b0418654d3de",
+  "method": "Frozen deterministic label-to-destination contract from reviewed organization registry and website directory. Not free-text or external human test.",
+  "cases": [
+    [
+      "en",
+      "Accessibility Standards Canada",
+      "accessibility-standards-canada/"
+    ],
+    [
+      "fr",
+      "Normes d'accessibilité Canada",
+      "accessibility-standards-canada/"
+    ],
+    [
+      "en",
+      "Administrative Tribunals Support Service of Canada",
+      "administrative-tribunals-support-service-of-canada/"
+    ],
+    [
+      "fr",
+      "Service canadien d'appui aux tribunaux administratifs",
+      "administrative-tribunals-support-service-of-canada/"
+    ],
+    [
+      "en",
+      "Agriculture and Agri-Food Canada",
+      "agriculture-and-agri-food-canada/"
+    ],
+    [
+      "fr",
+      "Agriculture et Agroalimentaire Canada",
+      "agriculture-and-agri-food-canada/"
+    ],
+    [
+      "en",
+      "Assisted Human Reproduction Agency of Canada",
+      "assisted-human-reproduction-agency-of-canada/"
+    ],
+    [
+      "fr",
+      "Agence Canadienne de contrôle de la procréation assistée",
+      "assisted-human-reproduction-agency-of-canada/"
+    ],
+    [
+      "en",
+      "Atlantic Canada Opportunities Agency",
+      "atlantic-canada-opportunities-agency/"
+    ],
+    [
+      "fr",
+      "Agence de promotion économique du Canada atlantique",
+      "atlantic-canada-opportunities-agency/"
+    ],
+    [
+      "en",
+      "Atlantic Pilotage Authority Canada",
+      "atlantic-pilotage-authority-canada/"
+    ],
+    [
+      "fr",
+      "Administration de pilotage de l'Atlantique Canada",
+      "atlantic-pilotage-authority-canada/"
+    ],
+    [
+      "en",
+      "Atomic Energy of Canada Limited",
+      "atomic-energy-of-canada-limited/"
+    ],
+    [
+      "fr",
+      "Énergie atomique du Canada, Limitée",
+      "atomic-energy-of-canada-limited/"
+    ],
+    [
+      "en",
+      "Bank of Canada",
+      "bank-of-canada/"
+    ],
+    [
+      "fr",
+      "Banque du Canada",
+      "bank-of-canada/"
+    ],
+    [
+      "en",
+      "Bank of Canada Museum",
+      "bank-of-canada-museum/"
+    ],
+    [
+      "fr",
+      "Musée de la Banque du Canada",
+      "bank-of-canada-museum/"
+    ],
+    [
+      "en",
+      "Blue Water Bridge Canada",
+      "blue-water-bridge-canada/"
+    ],
+    [
+      "fr",
+      "Pont Blue Water Canada",
+      "blue-water-bridge-canada/"
+    ],
+    [
+      "en",
+      "Business Development Bank of Canada",
+      "business-development-bank-of-canada/"
+    ],
+    [
+      "fr",
+      "Banque de développement du Canada",
+      "business-development-bank-of-canada/"
+    ],
+    [
+      "en",
+      "CBC/Radio-Canada",
+      "cbc-radio-canada/"
+    ],
+    [
+      "fr",
+      "Radio Canada",
+      "cbc-radio-canada/"
+    ],
+    [
+      "en",
+      "CORCAN",
+      "corcan/"
+    ],
+    [
+      "en",
+      "Canada Agricultural Review Tribunal",
+      "canada-agricultural-review-tribunal/"
+    ],
+    [
+      "fr",
+      "Commission de révision agricole du Canada",
+      "canada-agricultural-review-tribunal/"
+    ],
+    [
+      "en",
+      "Canada Agriculture and Food Museum",
+      "canada-agriculture-and-food-museum/"
+    ],
+    [
+      "fr",
+      "Musée de l'agriculture et de l'alimentation du Canada",
+      "canada-agriculture-and-food-museum/"
+    ],
+    [
+      "en",
+      "Canada Aviation and Space Museum",
+      "canada-aviation-and-space-museum/"
+    ],
+    [
+      "fr",
+      "Musée de l'aviation et de l'espace du Canada",
+      "canada-aviation-and-space-museum/"
+    ],
+    [
+      "en",
+      "Canada Border Services Agency",
+      "canada-border-services-agency/"
+    ],
+    [
+      "fr",
+      "Agence des services frontaliers du Canada",
+      "canada-border-services-agency/"
+    ],
+    [
+      "en",
+      "Canada Council for the Arts",
+      "canada-council-for-the-arts/"
+    ],
+    [
+      "fr",
+      "Conseil des arts du Canada",
+      "canada-council-for-the-arts/"
+    ],
+    [
+      "en",
+      "Canada Deposit Insurance Corporation",
+      "canada-deposit-insurance-corporation/"
+    ],
+    [
+      "fr",
+      "Société d'assurance-dépôts du Canada",
+      "canada-deposit-insurance-corporation/"
+    ],
+    [
+      "en",
+      "Canada Development Investment Corporation",
+      "canada-development-investment-corporation/"
+    ],
+    [
+      "fr",
+      "Corporation de développement des investissements du Canada",
+      "canada-development-investment-corporation/"
+    ],
+    [
+      "en",
+      "Canada Economic Development for Quebec Regions",
+      "canada-economic-development-for-quebec-regions/"
+    ],
+    [
+      "fr",
+      "Développement économique Canada pour les régions du Québec",
+      "canada-economic-development-for-quebec-regions/"
+    ],
+    [
+      "en",
+      "Canada Economic Development Quebec Regions",
+      "canada-economic-development-for-quebec-regions/"
+    ],
+    [
+      "en",
+      "Canada Employment Insurance Commission",
+      "canada-employment-insurance-commission/"
+    ],
+    [
+      "fr",
+      "Commission de l'assurance-emploi du Canada",
+      "canada-employment-insurance-commission/"
+    ],
+    [
+      "en",
+      "Canada Energy Regulator",
+      "canada-energy-regulator/"
+    ],
+    [
+      "fr",
+      "Régie de l’énergie du Canada",
+      "canada-energy-regulator/"
+    ],
+    [
+      "en",
+      "Canada Firearms Centre",
+      "canada-firearms-centre/"
+    ],
+    [
+      "fr",
+      "Centre des armes à feu Canada",
+      "canada-firearms-centre/"
+    ],
+    [
+      "en",
+      "Canada Industrial Relations Board",
+      "canada-industrial-relations-board/"
+    ],
+    [
+      "fr",
+      "Conseil canadien des relations industrielles",
+      "canada-industrial-relations-board/"
+    ],
+    [
+      "en",
+      "Canada Infrastructure Bank",
+      "canada-infrastructure-bank/"
+    ],
+    [
+      "fr",
+      "Banque de L’infrastructure du Canada",
+      "canada-infrastructure-bank/"
+    ],
+    [
+      "en",
+      "Canada Lands Company Limited",
+      "canada-lands-company-limited/"
+    ],
+    [
+      "fr",
+      "Société immobilière du Canada Limitée",
+      "canada-lands-company-limited/"
+    ],
+    [
+      "en",
+      "Canada Mortgage and Housing Corporation",
+      "canada-mortgage-and-housing-corporation/"
+    ],
+    [
+      "fr",
+      "Société canadienne d'hypothèques et de logement",
+      "canada-mortgage-and-housing-corporation/"
+    ],
+    [
+      "en",
+      "Canada Pension Plan",
+      "canada-pension-plan/"
+    ],
+    [
+      "fr",
+      "Régime de pensions du Canada",
+      "canada-pension-plan/"
+    ],
+    [
+      "en",
+      "Canada Pension Plan Investment Board",
+      "canada-pension-plan-investment-board/"
+    ],
+    [
+      "fr",
+      "Office d'investissement du régime de pensions du Canada",
+      "canada-pension-plan-investment-board/"
+    ],
+    [
+      "en",
+      "Canada Post",
+      "canada-post/"
+    ],
+    [
+      "fr",
+      "Postes Canada",
+      "canada-post/"
+    ],
+    [
+      "en",
+      "Canada Research Chairs",
+      "canada-research-chairs/"
+    ],
+    [
+      "fr",
+      "Chaires de recherche du Canada",
+      "canada-research-chairs/"
+    ],
+    [
+      "en",
+      "Canada Revenue Agency",
+      "cra/"
+    ],
+    [
+      "fr",
+      "Agence du revenu du Canada",
+      "cra/"
+    ],
+    [
+      "en",
+      "Canada School of Public Service",
+      "canada-school-of-public-service/"
+    ],
+    [
+      "fr",
+      "École de la fonction publique du Canada",
+      "canada-school-of-public-service/"
+    ],
+    [
+      "en",
+      "Canada Science and Technology Museum",
+      "canada-science-and-technology-museum/"
+    ],
+    [
+      "fr",
+      "Musée des sciences et de la technologie du Canada",
+      "canada-science-and-technology-museum/"
+    ],
+    [
+      "en",
+      "Canada Water Agency",
+      "canada-water-agency/"
+    ],
+    [
+      "fr",
+      "Agence de l'eau du Canada",
+      "canada-water-agency/"
+    ],
+    [
+      "en",
+      "Canadian Air Transport Security Authority",
+      "canadian-air-transport-security-authority/"
+    ],
+    [
+      "fr",
+      "Administration canadienne de la sûreté du transport aérien",
+      "canadian-air-transport-security-authority/"
+    ],
+    [
+      "en",
+      "Canadian Army",
+      "canadian-army/"
+    ],
+    [
+      "fr",
+      "Armée canadienne",
+      "canadian-army/"
+    ],
+    [
+      "en",
+      "Canadian Artists and Producers Professional Relations Tribunal",
+      "canadian-artists-and-producers-professional-relations-tribunal/"
+    ],
+    [
+      "fr",
+      "Tribunal canadien des relations professionnelles artistes-producteurs",
+      "canadian-artists-and-producers-professional-relations-tribunal/"
+    ],
+    [
+      "en",
+      "Canadian Centre for Occupational Health and Safety",
+      "canadian-centre-for-occupational-health-and-safety/"
+    ],
+    [
+      "fr",
+      "Centre canadien d’hygiène et de sécurité au travail",
+      "canadian-centre-for-occupational-health-and-safety/"
+    ],
+    [
+      "en",
+      "Canadian Centre on Substance Use and Addiction",
+      "canadian-centre-on-substance-use-and-addiction/"
+    ],
+    [
+      "fr",
+      "Centre canadien sur les dépendances et l’usage de substances",
+      "canadian-centre-on-substance-use-and-addiction/"
+    ],
+    [
+      "en",
+      "Canadian Coast Guard",
+      "canadian-coast-guard/"
+    ],
+    [
+      "fr",
+      "Garde côtière canadienne",
+      "canadian-coast-guard/"
+    ],
+    [
+      "en",
+      "Canadian Commercial Corporation",
+      "canadian-commercial-corporation/"
+    ],
+    [
+      "fr",
+      "Corporation commerciale canadienne",
+      "canadian-commercial-corporation/"
+    ],
+    [
+      "en",
+      "Canadian Conservation Institute",
+      "canadian-conservation-institute/"
+    ],
+    [
+      "fr",
+      "Institut canadien de conservation",
+      "canadian-conservation-institute/"
+    ],
+    [
+      "en",
+      "Canadian Cultural Property Export Review Board",
+      "canadian-cultural-property-export-review-board/"
+    ],
+    [
+      "fr",
+      "Commission canadienne d'examen des exportations de biens culturels",
+      "canadian-cultural-property-export-review-board/"
+    ],
+    [
+      "en",
+      "Canadian Dairy Commission",
+      "canadian-dairy-commission/"
+    ],
+    [
+      "fr",
+      "Commission canadienne du lait",
+      "canadian-dairy-commission/"
+    ],
+    [
+      "en",
+      "Canadian Environmental Assessment Agency",
+      "canadian-environmental-assessment-agency/"
+    ],
+    [
+      "fr",
+      "Agence canadienne d'évaluation environnementale",
+      "canadian-environmental-assessment-agency/"
+    ],
+    [
+      "en",
+      "Canadian Food Inspection Agency",
+      "canadian-food-inspection-agency/"
+    ],
+    [
+      "fr",
+      "Agence canadienne d'inspection des aliments",
+      "canadian-food-inspection-agency/"
+    ],
+    [
+      "en",
+      "Canadian Forces Housing Agency",
+      "canadian-forces-housing-agency/"
+    ],
+    [
+      "fr",
+      "Agence de logement des Forces canadiennes",
+      "canadian-forces-housing-agency/"
+    ],
+    [
+      "en",
+      "Canadian Grain Commission",
+      "canadian-grain-commission/"
+    ],
+    [
+      "fr",
+      "Commission canadienne des grains",
+      "canadian-grain-commission/"
+    ],
+    [
+      "en",
+      "Canadian Heritage",
+      "canadian-heritage/"
+    ],
+    [
+      "fr",
+      "Patrimoine canadien",
+      "canadian-heritage/"
+    ],
+    [
+      "en",
+      "Canadian Heritage Information Network",
+      "canadian-heritage-information-network/"
+    ],
+    [
+      "fr",
+      "Réseau canadien d'information sur le patrimoine",
+      "canadian-heritage-information-network/"
+    ],
+    [
+      "en",
+      "Canadian Human Rights Commission",
+      "canadian-human-rights-commission/"
+    ],
+    [
+      "fr",
+      "Commission canadienne des droits de la personne",
+      "canadian-human-rights-commission/"
+    ],
+    [
+      "en",
+      "Canadian Human Rights Tribunal",
+      "canadian-human-rights-tribunal/"
+    ],
+    [
+      "fr",
+      "Tribunal canadien des droits de la personne",
+      "canadian-human-rights-tribunal/"
+    ],
+    [
+      "en",
+      "Canadian Institutes of Health Research",
+      "canadian-institutes-of-health-research/"
+    ],
+    [
+      "fr",
+      "Instituts de recherche en santé du Canada",
+      "canadian-institutes-of-health-research/"
+    ],
+    [
+      "en",
+      "Canadian Intellectual Property Office",
+      "canadian-intellectual-property-office/"
+    ],
+    [
+      "fr",
+      "Office de la propriété intellectuelle du Canada",
+      "canadian-intellectual-property-office/"
+    ],
+    [
+      "en",
+      "Canadian Intergovernmental Conference Secretariat",
+      "canadian-intergovernmental-conference-secretariat/"
+    ],
+    [
+      "fr",
+      "Secrétariat des conférences intergouvernementales canadiennes",
+      "canadian-intergovernmental-conference-secretariat/"
+    ],
+    [
+      "en",
+      "Canadian International Development Agency",
+      "canadian-international-development-agency/"
+    ],
+    [
+      "fr",
+      "Agence canadienne de développement international",
+      "canadian-international-development-agency/"
+    ],
+    [
+      "en",
+      "Canadian International Trade Tribunal",
+      "canadian-international-trade-tribunal/"
+    ],
+    [
+      "fr",
+      "Tribunal canadien du commerce extérieur",
+      "canadian-international-trade-tribunal/"
+    ],
+    [
+      "en",
+      "Canadian Judicial Council",
+      "canadian-judicial-council/"
+    ],
+    [
+      "fr",
+      "Conseil canadien de la magistrature",
+      "canadian-judicial-council/"
+    ],
+    [
+      "en",
+      "Canadian Museum for Human Rights",
+      "canadian-museum-for-human-rights/"
+    ],
+    [
+      "fr",
+      "Musée canadien pour les droits de la personne",
+      "canadian-museum-for-human-rights/"
+    ],
+    [
+      "en",
+      "Canadian Museum of History",
+      "canadian-museum-of-history/"
+    ],
+    [
+      "fr",
+      "Musée canadien de l'histoire",
+      "canadian-museum-of-history/"
+    ],
+    [
+      "en",
+      "Canadian Museum of Immigration at Pier 21",
+      "canadian-museum-of-immigration-at-pier-21/"
+    ],
+    [
+      "fr",
+      "Musée canadien de l'immigration du Quai 21",
+      "canadian-museum-of-immigration-at-pier-21/"
+    ],
+    [
+      "en",
+      "Canadian Museum of Nature",
+      "canadian-museum-of-nature/"
+    ],
+    [
+      "fr",
+      "Musée canadien de la nature",
+      "canadian-museum-of-nature/"
+    ],
+    [
+      "en",
+      "Canadian Northern Economic Development Agency",
+      "canadian-northern-economic-development-agency/"
+    ],
+    [
+      "fr",
+      "Agence canadienne de développement économique du Nord",
+      "canadian-northern-economic-development-agency/"
+    ],
+    [
+      "en",
+      "Canadian Nuclear Safety Commission",
+      "canadian-nuclear-safety-commission/"
+    ],
+    [
+      "fr",
+      "Commission canadienne de sûreté nucléaire",
+      "canadian-nuclear-safety-commission/"
+    ],
+    [
+      "en",
+      "Canadian Pari-Mutuel Agency",
+      "canadian-pari-mutuel-agency/"
+    ],
+    [
+      "fr",
+      "Agence canadienne du pari mutuel",
+      "canadian-pari-mutuel-agency/"
+    ],
+    [
+      "en",
+      "Canadian Police College",
+      "canadian-police-college/"
+    ],
+    [
+      "fr",
+      "Collège canadien de police",
+      "canadian-police-college/"
+    ],
+    [
+      "en",
+      "Canadian Race Relations Foundation",
+      "canadian-race-relations-foundation/"
+    ],
+    [
+      "fr",
+      "Fondation canadienne des relations raciales",
+      "canadian-race-relations-foundation/"
+    ],
+    [
+      "en",
+      "Canadian Radio-television and Telecommunications Commission",
+      "canadian-radio-television-and-telecommunications-commission/"
+    ],
+    [
+      "fr",
+      "Conseil de la radiodiffusion et des télécommunications canadiennes",
+      "canadian-radio-television-and-telecommunications-commission/"
+    ],
+    [
+      "en",
+      "Canadian Security Intelligence Service",
+      "canadian-security-intelligence-service/"
+    ],
+    [
+      "fr",
+      "Service canadien du renseignement de sécurité",
+      "canadian-security-intelligence-service/"
+    ],
+    [
+      "en",
+      "Canadian Space Agency",
+      "canadian-space-agency/"
+    ],
+    [
+      "fr",
+      "Agence spatiale canadienne",
+      "canadian-space-agency/"
+    ],
+    [
+      "en",
+      "Canadian Special Operations Forces Command",
+      "canadian-special-operations-forces-command/"
+    ],
+    [
+      "fr",
+      "Commandement des Forces d’opérations spéciales du Canada",
+      "canadian-special-operations-forces-command/"
+    ],
+    [
+      "en",
+      "Canadian Trade Commissioner Service",
+      "canadian-trade-commissioner-service/"
+    ],
+    [
+      "fr",
+      "Service des délégués commerciaux du Canada",
+      "canadian-trade-commissioner-service/"
+    ],
+    [
+      "en",
+      "Canadian Transportation Agency",
+      "canadian-transportation-agency/"
+    ],
+    [
+      "fr",
+      "Office des transports du Canada",
+      "canadian-transportation-agency/"
+    ],
+    [
+      "en",
+      "Canadian War Museum",
+      "canadian-war-museum/"
+    ],
+    [
+      "fr",
+      "Musée canadien de la guerre",
+      "canadian-war-museum/"
+    ],
+    [
+      "en",
+      "Chief Accessibility Officer (Office of the)",
+      "chief-accessibility-officer-office-of-the/"
+    ],
+    [
+      "fr",
+      "Bureau de la dirigeante principale de l’accessibilité",
+      "chief-accessibility-officer-office-of-the/"
+    ],
+    [
+      "en",
+      "Chief Military Judge (Office of the)",
+      "chief-military-judge-office-of-the/"
+    ],
+    [
+      "fr",
+      "Le cabinet du juge militaire en chef",
+      "chief-military-judge-office-of-the/"
+    ],
+    [
+      "en",
+      "Civilian Review and Complaints Commission for the RCMP",
+      "civilian-review-and-complaints-commission-for-the-rcmp/"
+    ],
+    [
+      "fr",
+      "Commission civile d'examen et de traitement des plaintes relatives à la GRC",
+      "civilian-review-and-complaints-commission-for-the-rcmp/"
+    ],
+    [
+      "en",
+      "Civilian Review and Complaints Commission for the Royal Canadian Mounted Police",
+      "civilian-review-and-complaints-commission-for-the-rcmp/"
+    ],
+    [
+      "en",
+      "Civilian Review and Complaints Commission for the RCMP (Royal Canadian Mounted Police)",
+      "civilian-review-and-complaints-commission-for-the-rcmp/"
+    ],
+    [
+      "en",
+      "Commissioner for Federal Judicial Affairs Canada (Office of the)",
+      "office-of-the-commissioner-for-federal-judicial-affairs-canada/"
+    ],
+    [
+      "fr",
+      "Commissariat à la magistrature fédérale Canada",
+      "office-of-the-commissioner-for-federal-judicial-affairs-canada/"
+    ],
+    [
+      "en",
+      "Commissioner of Lobbying of Canada (Office of the)",
+      "office-of-the-commissioner-of-lobbying-of-canada/"
+    ],
+    [
+      "fr",
+      "Commissariat au lobbying du Canada",
+      "office-of-the-commissioner-of-lobbying-of-canada/"
+    ],
+    [
+      "en",
+      "Commissioner of Official Languages (Office of the)",
+      "office-of-the-commissioner-of-official-languages/"
+    ],
+    [
+      "fr",
+      "Commissariat aux langues officielles",
+      "office-of-the-commissioner-of-official-languages/"
+    ],
+    [
+      "en",
+      "Communications Research Centre Canada",
+      "communications-research-centre-canada/"
+    ],
+    [
+      "fr",
+      "Centre de recherches sur les communications Canada",
+      "communications-research-centre-canada/"
+    ],
+    [
+      "en",
+      "Communications Security Establishment",
+      "communications-security-establishment/"
+    ],
+    [
+      "fr",
+      "Centre de la sécurité des télécommunications Canada",
+      "communications-security-establishment/"
+    ],
+    [
+      "en",
+      "Communications Security Establishment Canada",
+      "communications-security-establishment/"
+    ],
+    [
+      "en",
+      "Competition Bureau Canada",
+      "competition-bureau-canada/"
+    ],
+    [
+      "fr",
+      "Bureau de la concurrence Canada",
+      "competition-bureau-canada/"
+    ],
+    [
+      "en",
+      "Competition Tribunal",
+      "competition-tribunal/"
+    ],
+    [
+      "fr",
+      "Tribunal de la concurrence",
+      "competition-tribunal/"
+    ],
+    [
+      "en",
+      "Conflict of Interest and Ethics Commissioner (Office of the)",
+      "conflict-of-interest-and-ethics-commissioner-office-of-the/"
+    ],
+    [
+      "fr",
+      "Commissariat aux conflits d'intérêts et à l'éthique",
+      "conflict-of-interest-and-ethics-commissioner-office-of-the/"
+    ],
+    [
+      "en",
+      "Copyright Board Canada",
+      "copyright-board-canada/"
+    ],
+    [
+      "fr",
+      "Commission du droit d'auteur Canada",
+      "copyright-board-canada/"
+    ],
+    [
+      "en",
+      "Copyright Board of Canada",
+      "copyright-board-canada/"
+    ],
+    [
+      "en",
+      "Correctional Investigator (Office of the)",
+      "office-of-the-correctional-investigator/"
+    ],
+    [
+      "fr",
+      "Bureau de l’enquêteur correctionnel",
+      "office-of-the-correctional-investigator/"
+    ],
+    [
+      "en",
+      "Correctional Investigator Canada (The)",
+      "office-of-the-correctional-investigator/"
+    ],
+    [
+      "fr",
+      "Enquêteur correctionnel Canada (L')",
+      "office-of-the-correctional-investigator/"
+    ],
+    [
+      "en",
+      "Correctional Service Canada",
+      "correctional-service-canada/"
+    ],
+    [
+      "fr",
+      "Service correctionnel Canada",
+      "correctional-service-canada/"
+    ],
+    [
+      "en",
+      "Correctional Service of Canada",
+      "correctional-service-canada/"
+    ],
+    [
+      "en",
+      "Court Martial Appeal Court of Canada",
+      "court-martial-appeal-court-of-canada/"
+    ],
+    [
+      "fr",
+      "Cour d'appel de la cour martiale du Canada",
+      "court-martial-appeal-court-of-canada/"
+    ],
+    [
+      "en",
+      "Courts Administration Service",
+      "courts-administration-service/"
+    ],
+    [
+      "fr",
+      "Service administratif des tribunaux judiciaires",
+      "courts-administration-service/"
+    ],
+    [
+      "en",
+      "Crown-Indigenous Relations and Northern Affairs Canada",
+      "cirnac/"
+    ],
+    [
+      "fr",
+      "Relations Couronne-Autochtones et Affaires du Nord Canada",
+      "cirnac/"
+    ],
+    [
+      "en",
+      "Defence Construction Canada",
+      "defence-construction-canada/"
+    ],
+    [
+      "fr",
+      "Construction de Défense Canada",
+      "defence-construction-canada/"
+    ],
+    [
+      "en",
+      "Defence Investment Agency",
+      "defence-investment-agency/"
+    ],
+    [
+      "fr",
+      "Agence Investissement Défense",
+      "defence-investment-agency/"
+    ],
+    [
+      "en",
+      "Defence Research and Development Canada",
+      "defence-research-and-development-canada/"
+    ],
+    [
+      "fr",
+      "Recherche et développement pour la Défense Canada",
+      "defence-research-and-development-canada/"
+    ],
+    [
+      "en",
+      "Democratic Institutions",
+      "democratic-institutions/"
+    ],
+    [
+      "fr",
+      "Institutions démocratiques",
+      "democratic-institutions/"
+    ],
+    [
+      "en",
+      "Department of Finance Canada",
+      "department-of-finance-canada/"
+    ],
+    [
+      "fr",
+      "Ministère des Finances Canada",
+      "department-of-finance-canada/"
+    ],
+    [
+      "en",
+      "Finance Canada (Department of)",
+      "department-of-finance-canada/"
+    ],
+    [
+      "en",
+      "Finances Canada (Ministère des)",
+      "department-of-finance-canada/"
+    ],
+    [
+      "en",
+      "Department of Justice Canada",
+      "department-of-justice-canada/"
+    ],
+    [
+      "fr",
+      "Ministère de la Justice Canada",
+      "department-of-justice-canada/"
+    ],
+    [
+      "en",
+      "Department of Justice",
+      "department-of-justice-canada/"
+    ],
+    [
+      "en",
+      "Justice Canada (Department of)",
+      "department-of-justice-canada/"
+    ],
+    [
+      "en",
+      "Justice Canada (Ministère de la)",
+      "department-of-justice-canada/"
+    ],
+    [
+      "en",
+      "Destination Canada",
+      "destination-canada/"
+    ],
+    [
+      "en",
+      "Digital Museums Canada",
+      "digital-museums-canada/"
+    ],
+    [
+      "fr",
+      "Musées numériques Canada",
+      "digital-museums-canada/"
+    ],
+    [
+      "en",
+      "Elections Canada",
+      "elections-canada/"
+    ],
+    [
+      "en",
+      "Office of the Chief Electoral Officer",
+      "elections-canada/"
+    ],
+    [
+      "en",
+      "Employment and Social Development Canada",
+      "esdc/"
+    ],
+    [
+      "fr",
+      "Emploi et Développement social Canada",
+      "esdc/"
+    ],
+    [
+      "en",
+      "Environment and Climate Change Canada",
+      "environment-and-climate-change-canada/"
+    ],
+    [
+      "fr",
+      "Environnement et Changement climatique Canada",
+      "environment-and-climate-change-canada/"
+    ],
+    [
+      "en",
+      "Environmental Protection Review Canada",
+      "environmental-protection-review-canada/"
+    ],
+    [
+      "fr",
+      "Révision de la protection de l'environnement Canada",
+      "environmental-protection-review-canada/"
+    ],
+    [
+      "en",
+      "Environmental Protection Tribunal of Canada",
+      "environmental-protection-tribunal-of-canada/"
+    ],
+    [
+      "fr",
+      "Tribunal de la protection de l’environnement du Canada",
+      "environmental-protection-tribunal-of-canada/"
+    ],
+    [
+      "en",
+      "Export Development Canada",
+      "export-development-canada/"
+    ],
+    [
+      "fr",
+      "Exportation et développement Canada",
+      "export-development-canada/"
+    ],
+    [
+      "en",
+      "Farm Credit Canada",
+      "farm-credit-canada/"
+    ],
+    [
+      "fr",
+      "Financement agricole Canada",
+      "farm-credit-canada/"
+    ],
+    [
+      "en",
+      "Farm Products Council of Canada",
+      "farm-products-council-of-canada/"
+    ],
+    [
+      "fr",
+      "Conseil des produits agricoles du Canada",
+      "farm-products-council-of-canada/"
+    ],
+    [
+      "en",
+      "Federal Bridge Corporation",
+      "federal-bridge-corporation/"
+    ],
+    [
+      "fr",
+      "Société des ponts fédéraux",
+      "federal-bridge-corporation/"
+    ],
+    [
+      "en",
+      "Federal Court of Appeal",
+      "federal-court-of-appeal/"
+    ],
+    [
+      "fr",
+      "Cour d'appel fédérale",
+      "federal-court-of-appeal/"
+    ],
+    [
+      "en",
+      "Federal Court of Canada",
+      "federal-court-of-canada/"
+    ],
+    [
+      "fr",
+      "Cour fédérale",
+      "federal-court-of-canada/"
+    ],
+    [
+      "en",
+      "Federal Economic Development Agency for Northern Ontario",
+      "federal-economic-development-agency-for-northern-ontario/"
+    ],
+    [
+      "fr",
+      "Agence fédérale de développement économique pour le Nord de l'Ontario",
+      "federal-economic-development-agency-for-northern-ontario/"
+    ],
+    [
+      "en",
+      "Federal Economic Development Agency of Northern Ontario",
+      "federal-economic-development-agency-for-northern-ontario/"
+    ],
+    [
+      "en",
+      "Federal Economic Development Agency for Southern Ontario",
+      "federal-economic-development-agency-for-southern-ontario/"
+    ],
+    [
+      "fr",
+      "Agence fédérale de développement économique pour le Sud de l'Ontario",
+      "federal-economic-development-agency-for-southern-ontario/"
+    ],
+    [
+      "en",
+      "Federal Ombudsperson for Victims Of Crime (Office of the)",
+      "federal-ombudsperson-for-victims-of-crime-office-of-the/"
+    ],
+    [
+      "fr",
+      "Bureau de l'ombudsman fédéral des victimes d'actes criminels",
+      "federal-ombudsperson-for-victims-of-crime-office-of-the/"
+    ],
+    [
+      "en",
+      "Financial Consumer Agency of Canada",
+      "financial-consumer-agency-of-canada/"
+    ],
+    [
+      "fr",
+      "Agence de la consommation en matière financière du Canada",
+      "financial-consumer-agency-of-canada/"
+    ],
+    [
+      "en",
+      "Financial Transactions and Reports Analysis Centre of Canada",
+      "financial-transactions-and-reports-analysis-centre-of-canada/"
+    ],
+    [
+      "fr",
+      "Centre d'analyse des opérations et déclarations financières du Canada",
+      "financial-transactions-and-reports-analysis-centre-of-canada/"
+    ],
+    [
+      "en",
+      "Fisheries and Oceans Canada",
+      "dfo/"
+    ],
+    [
+      "fr",
+      "Pêches et Océans Canada",
+      "dfo/"
+    ],
+    [
+      "en",
+      "Freshwater Fish Marketing Corporation",
+      "freshwater-fish-marketing-corporation/"
+    ],
+    [
+      "fr",
+      "Office de commercialisation du poisson d'eau douce",
+      "freshwater-fish-marketing-corporation/"
+    ],
+    [
+      "en",
+      "Global Affairs Canada",
+      "global-affairs-canada/"
+    ],
+    [
+      "fr",
+      "Affaires mondiales Canada",
+      "global-affairs-canada/"
+    ],
+    [
+      "en",
+      "Governor General of Canada",
+      "governor-general-of-canada/"
+    ],
+    [
+      "fr",
+      "Gouverneur général du Canada",
+      "governor-general-of-canada/"
+    ],
+    [
+      "en",
+      "Great Lakes Pilotage Authority Canada",
+      "great-lakes-pilotage-authority-canada/"
+    ],
+    [
+      "fr",
+      "Administration de pilotage des Grands Lacs Canada",
+      "great-lakes-pilotage-authority-canada/"
+    ],
+    [
+      "en",
+      "Hazardous Materials Information Review Commission",
+      "hazardous-materials-information-review-commission/"
+    ],
+    [
+      "fr",
+      "Conseil de contrôle des renseignements relatifs aux matières dangereuses",
+      "hazardous-materials-information-review-commission/"
+    ],
+    [
+      "en",
+      "Health Canada",
+      "health-canada/"
+    ],
+    [
+      "fr",
+      "Santé Canada",
+      "health-canada/"
+    ],
+    [
+      "en",
+      "Historic Sites and Monuments Board of Canada",
+      "historic-sites-and-monuments-board-of-canada/"
+    ],
+    [
+      "fr",
+      "Commission des lieux et monuments historiques du Canada",
+      "historic-sites-and-monuments-board-of-canada/"
+    ],
+    [
+      "en",
+      "Housing, Infrastructure and Communities Canada",
+      "housing-infrastructure-and-communities-canada/"
+    ],
+    [
+      "fr",
+      "Logement, Infrastructures et Collectivités Canada",
+      "housing-infrastructure-and-communities-canada/"
+    ],
+    [
+      "en",
+      "Infrastructure Canada",
+      "housing-infrastructure-and-communities-canada/"
+    ],
+    [
+      "en",
+      "Human Rights Tribunal of Canada",
+      "human-rights-tribunal-of-canada/"
+    ],
+    [
+      "fr",
+      "Tribunal des droits de la personne du Canada",
+      "human-rights-tribunal-of-canada/"
+    ],
+    [
+      "en",
+      "Immigration and Refugee Board of Canada",
+      "immigration-and-refugee-board-of-canada/"
+    ],
+    [
+      "fr",
+      "Commission de l'immigration et du statut de réfugié du Canada",
+      "immigration-and-refugee-board-of-canada/"
+    ],
+    [
+      "en",
+      "Immigration, Refugees and Citizenship Canada",
+      "immigration-refugees-and-citizenship-canada/"
+    ],
+    [
+      "fr",
+      "Immigration, Réfugiés et Citoyenneté Canada",
+      "immigration-refugees-and-citizenship-canada/"
+    ],
+    [
+      "en",
+      "Impact Assessment Agency of Canada",
+      "impact-assessment-agency-of-canada/"
+    ],
+    [
+      "fr",
+      "Agence d'évaluation d'impact du Canada",
+      "impact-assessment-agency-of-canada/"
+    ],
+    [
+      "en",
+      "Impact Canada",
+      "impact-canada/"
+    ],
+    [
+      "en",
+      "Independent Review Panel for Defence Acquisition",
+      "independent-review-panel-for-defence-acquisition/"
+    ],
+    [
+      "fr",
+      "Commission indépendante d’examen des acquisitions de la Défense",
+      "independent-review-panel-for-defence-acquisition/"
+    ],
+    [
+      "en",
+      "Indian Oil and Gas Canada",
+      "indian-oil-and-gas-canada/"
+    ],
+    [
+      "fr",
+      "Pétrole et gaz des Indiens du Canada",
+      "indian-oil-and-gas-canada/"
+    ],
+    [
+      "en",
+      "Indian Residential Schools Truth and Reconciliation Commission",
+      "indian-residential-schools-truth-and-reconciliation-commission/"
+    ],
+    [
+      "fr",
+      "Commission de vérité et de réconciliation relative aux pensionnats indiens",
+      "indian-residential-schools-truth-and-reconciliation-commission/"
+    ],
+    [
+      "en",
+      "Indian Residential Schools Truth and Reconciliation Commission Secretariat",
+      "indian-residential-schools-truth-and-reconciliation-commission-secretariat/"
+    ],
+    [
+      "fr",
+      "Secrétariat de la Commission de vérité et de réconciliation relative aux pensionnats indiens",
+      "indian-residential-schools-truth-and-reconciliation-commission-secretariat/"
+    ],
+    [
+      "en",
+      "Indigenous Services Canada",
+      "isc/"
+    ],
+    [
+      "fr",
+      "Services aux Autochtones Canada",
+      "isc/"
+    ],
+    [
+      "en",
+      "Indigenous and Northern Affairs Canada",
+      "indigenous-and-northern-affairs-canada/"
+    ],
+    [
+      "fr",
+      "Affaires autochtones et du Nord Canada",
+      "indigenous-and-northern-affairs-canada/"
+    ],
+    [
+      "en",
+      "Industrial Technologies Office",
+      "industrial-technologies-office/"
+    ],
+    [
+      "fr",
+      "Office des technologies industrielles",
+      "industrial-technologies-office/"
+    ],
+    [
+      "en",
+      "Innovation, Science and Economic Development Canada",
+      "innovation-science-and-economic-development-canada/"
+    ],
+    [
+      "fr",
+      "Innovation, Sciences et Développement économique Canada",
+      "innovation-science-and-economic-development-canada/"
+    ],
+    [
+      "en",
+      "Intelligence Commissioner (Office of the)",
+      "office-of-the-intelligence-commissioner/"
+    ],
+    [
+      "fr",
+      "Bureau du commissaire au renseignement",
+      "office-of-the-intelligence-commissioner/"
+    ],
+    [
+      "en",
+      "Intergovernmental Affairs",
+      "intergovernmental-affairs/"
+    ],
+    [
+      "fr",
+      "Affaires intergouvernementales",
+      "intergovernmental-affairs/"
+    ],
+    [
+      "en",
+      "International Development Research Centre",
+      "international-development-research-centre/"
+    ],
+    [
+      "fr",
+      "Centre de recherches pour le développement international",
+      "international-development-research-centre/"
+    ],
+    [
+      "en",
+      "International Joint Commission",
+      "international-joint-commission/"
+    ],
+    [
+      "fr",
+      "Commission mixte internationale",
+      "international-joint-commission/"
+    ],
+    [
+      "en",
+      "International Joint Commission (Canadian section)",
+      "international-joint-commission/"
+    ],
+    [
+      "en",
+      "Commission mixte internationale (section canadienne)",
+      "international-joint-commission/"
+    ],
+    [
+      "en",
+      "Invest in Canada",
+      "invest-in-canada/"
+    ],
+    [
+      "fr",
+      "Investir au Canada",
+      "invest-in-canada/"
+    ],
+    [
+      "en",
+      "Invest in Canada Hub",
+      "invest-in-canada/"
+    ],
+    [
+      "en",
+      "Jacques Cartier and Champlain Bridges",
+      "jacques-cartier-and-champlain-bridges/"
+    ],
+    [
+      "fr",
+      "Ponts Jacques-Cartier et Champlain",
+      "jacques-cartier-and-champlain-bridges/"
+    ],
+    [
+      "en",
+      "Judicial Compensation and Benefits Commission",
+      "judicial-compensation-and-benefits-commission/"
+    ],
+    [
+      "fr",
+      "Commission d'examen de la rémunération des juges",
+      "judicial-compensation-and-benefits-commission/"
+    ],
+    [
+      "en",
+      "Labour Program",
+      "labour-program/"
+    ],
+    [
+      "fr",
+      "Programme du travail",
+      "labour-program/"
+    ],
+    [
+      "en",
+      "Laurentian Pilotage Authority Canada",
+      "laurentian-pilotage-authority-canada/"
+    ],
+    [
+      "fr",
+      "Administration de pilotage des Laurentides Canada",
+      "laurentian-pilotage-authority-canada/"
+    ],
+    [
+      "en",
+      "Law Commission of Canada",
+      "law-commission-of-canada/"
+    ],
+    [
+      "fr",
+      "Commission du droit du Canada",
+      "law-commission-of-canada/"
+    ],
+    [
+      "en",
+      "Leader of the Government in the House of Commons",
+      "leader-of-the-government-in-the-house-of-commons/"
+    ],
+    [
+      "fr",
+      "Leader du gouvernement à la Chambre des communes",
+      "leader-of-the-government-in-the-house-of-commons/"
+    ],
+    [
+      "en",
+      "Library and Archives Canada",
+      "library-and-archives-canada/"
+    ],
+    [
+      "fr",
+      "Bibliothèque et Archives Canada",
+      "library-and-archives-canada/"
+    ],
+    [
+      "en",
+      "Library and Archives of Canada",
+      "library-and-archives-canada/"
+    ],
+    [
+      "en",
+      "Management Advisory Board for the RCMP (Royal Canadian Mounted Police)",
+      "management-advisory-board-for-the-rcmp-royal-canadian-mounted-police/"
+    ],
+    [
+      "fr",
+      "Conseil consultatif de gestion pour la GRC",
+      "management-advisory-board-for-the-rcmp-royal-canadian-mounted-police/"
+    ],
+    [
+      "en",
+      "Marine Atlantic",
+      "marine-atlantic/"
+    ],
+    [
+      "fr",
+      "Marine Atlantique",
+      "marine-atlantic/"
+    ],
+    [
+      "en",
+      "Measurement Canada",
+      "measurement-canada/"
+    ],
+    [
+      "fr",
+      "Mesures Canada",
+      "measurement-canada/"
+    ],
+    [
+      "en",
+      "Military Grievances External Review Committee",
+      "military-grievances-external-review-committee/"
+    ],
+    [
+      "fr",
+      "Comité externe d'examen des griefs militaires",
+      "military-grievances-external-review-committee/"
+    ],
+    [
+      "en",
+      "Military Police Complaints Commission of Canada",
+      "military-police-complaints-commission-of-canada/"
+    ],
+    [
+      "fr",
+      "Commission d'examen des plaintes concernant la police militaire du Canada",
+      "military-police-complaints-commission-of-canada/"
+    ],
+    [
+      "en",
+      "National Arts Centre",
+      "national-arts-centre/"
+    ],
+    [
+      "fr",
+      "Centre national des arts",
+      "national-arts-centre/"
+    ],
+    [
+      "en",
+      "National Battlefields Commission",
+      "the-national-battlefields-commission/"
+    ],
+    [
+      "fr",
+      "Commission des champs de bataille nationaux",
+      "the-national-battlefields-commission/"
+    ],
+    [
+      "en",
+      "National Capital Commission",
+      "national-capital-commission/"
+    ],
+    [
+      "fr",
+      "Commission de la capitale nationale",
+      "national-capital-commission/"
+    ],
+    [
+      "en",
+      "National Defence",
+      "dnd/"
+    ],
+    [
+      "fr",
+      "Défense nationale",
+      "dnd/"
+    ],
+    [
+      "en",
+      "Department of National Defence",
+      "dnd/"
+    ],
+    [
+      "en",
+      "National Defence (Public service employees)",
+      "dnd/"
+    ],
+    [
+      "en",
+      "National Defence and the Canadian Armed Forces",
+      "dnd/"
+    ],
+    [
+      "en",
+      "National Energy Board",
+      "national-energy-board/"
+    ],
+    [
+      "fr",
+      "Office national de l'énergie",
+      "national-energy-board/"
+    ],
+    [
+      "en",
+      "National Film Board of Canada",
+      "national-film-board-of-canada/"
+    ],
+    [
+      "fr",
+      "Office national du film du Canada",
+      "national-film-board-of-canada/"
+    ],
+    [
+      "en",
+      "National Film Board",
+      "national-film-board-of-canada/"
+    ],
+    [
+      "en",
+      "Office national du film",
+      "national-film-board-of-canada/"
+    ],
+    [
+      "en",
+      "National Gallery of Canada",
+      "national-gallery-of-canada/"
+    ],
+    [
+      "fr",
+      "Musée des beaux-arts du Canada",
+      "national-gallery-of-canada/"
+    ],
+    [
+      "en",
+      "National Research Council of Canada",
+      "national-research-council-of-canada/"
+    ],
+    [
+      "fr",
+      "Conseil national de recherches Canada",
+      "national-research-council-of-canada/"
+    ],
+    [
+      "en",
+      "National Research Council Canada",
+      "national-research-council-of-canada/"
+    ],
+    [
+      "en",
+      "National Security and Intelligence Review Agency",
+      "national-security-and-intelligence-review-agency/"
+    ],
+    [
+      "fr",
+      "Office de surveillance des activités en matière de sécurité nationale et de renseignement",
+      "national-security-and-intelligence-review-agency/"
+    ],
+    [
+      "en",
+      "National Seniors Council",
+      "national-seniors-council/"
+    ],
+    [
+      "fr",
+      "Conseil national des aînés",
+      "national-seniors-council/"
+    ],
+    [
+      "en",
+      "Natural Resources Canada",
+      "natural-resources-canada/"
+    ],
+    [
+      "fr",
+      "Ressources naturelles Canada",
+      "natural-resources-canada/"
+    ],
+    [
+      "en",
+      "Natural Sciences and Engineering Research Council of Canada",
+      "natural-sciences-and-engineering-research-council-of-canada/"
+    ],
+    [
+      "fr",
+      "Conseil de recherches en sciences naturelles et en génie du Canada",
+      "natural-sciences-and-engineering-research-council-of-canada/"
+    ],
+    [
+      "en",
+      "Natural Sciences and Engineering Research Canada",
+      "natural-sciences-and-engineering-research-council-of-canada/"
+    ],
+    [
+      "en",
+      "Conseil de recherches en sciences et en génie Canada",
+      "natural-sciences-and-engineering-research-council-of-canada/"
+    ],
+    [
+      "en",
+      "Northern Pipeline Agency Canada",
+      "northern-pipeline-agency-canada/"
+    ],
+    [
+      "fr",
+      "Administration du pipe-line du Nord",
+      "northern-pipeline-agency-canada/"
+    ],
+    [
+      "en",
+      "Administration du pipe-line du Nord Canada",
+      "northern-pipeline-agency-canada/"
+    ],
+    [
+      "en",
+      "Occupational Health and Safety Tribunal Canada",
+      "occupational-health-and-safety-tribunal-canada/"
+    ],
+    [
+      "fr",
+      "Tribunal de santé et sécurité au travail Canada",
+      "occupational-health-and-safety-tribunal-canada/"
+    ],
+    [
+      "en",
+      "Office of the Auditor General of Canada",
+      "office-of-the-auditor-general-of-canada/"
+    ],
+    [
+      "fr",
+      "Bureau du vérificateur général du Canada",
+      "office-of-the-auditor-general-of-canada/"
+    ],
+    [
+      "en",
+      "Auditor General of Canada (Office of the)",
+      "office-of-the-auditor-general-of-canada/"
+    ],
+    [
+      "en",
+      "Office of the Commissioner for Federal Judicial Affairs Canada",
+      "office-of-the-commissioner-for-federal-judicial-affairs-canada/"
+    ],
+    [
+      "en",
+      "Office of the Commissioner for Federal Judicial Affairs",
+      "office-of-the-commissioner-for-federal-judicial-affairs-canada/"
+    ],
+    [
+      "en",
+      "Office of the Commissioner of Lobbying of Canada",
+      "office-of-the-commissioner-of-lobbying-of-canada/"
+    ],
+    [
+      "en",
+      "Office of the Commissioner of Lobbying",
+      "office-of-the-commissioner-of-lobbying-of-canada/"
+    ],
+    [
+      "en",
+      "Office of the Commissioner of Official Languages",
+      "office-of-the-commissioner-of-official-languages/"
+    ],
+    [
+      "en",
+      "Office of the Correctional Investigator",
+      "office-of-the-correctional-investigator/"
+    ],
+    [
+      "fr",
+      "L'Enquêteur correctionnel Canada",
+      "office-of-the-correctional-investigator/"
+    ],
+    [
+      "en",
+      "Office of the Correctional Investigator Canada",
+      "office-of-the-correctional-investigator/"
+    ],
+    [
+      "en",
+      "The Correctional Investigator Canada",
+      "office-of-the-correctional-investigator/"
+    ],
+    [
+      "en",
+      "Office of the Foreign Influence Commissioner of Canada",
+      "office-of-the-foreign-influence-commissioner-of-canada/"
+    ],
+    [
+      "fr",
+      "Commissariat à l'influence étrangère du Canada",
+      "office-of-the-foreign-influence-commissioner-of-canada/"
+    ],
+    [
+      "en",
+      "Office of the Information Commissioner of Canada",
+      "office-of-the-information-commissioner-of-canada/"
+    ],
+    [
+      "fr",
+      "Commissariat à l'information du Canada",
+      "office-of-the-information-commissioner-of-canada/"
+    ],
+    [
+      "en",
+      "Information Commissioner (Office of the)",
+      "office-of-the-information-commissioner-of-canada/"
+    ],
+    [
+      "en",
+      "Commissariat à l'information au Canada",
+      "office-of-the-information-commissioner-of-canada/"
+    ],
+    [
+      "en",
+      "Office of the Intelligence Commissioner",
+      "office-of-the-intelligence-commissioner/"
+    ],
+    [
+      "en",
+      "Office of the National Defence and Canadian Armed Forces Ombudsman",
+      "office-of-the-national-defence-and-canadian-armed-forces-ombudsman/"
+    ],
+    [
+      "en",
+      "Office of the Privacy Commissioner of Canada",
+      "office-of-the-privacy-commissioner-of-canada/"
+    ],
+    [
+      "fr",
+      "Commissariat à la protection de la vie privée du Canada",
+      "office-of-the-privacy-commissioner-of-canada/"
+    ],
+    [
+      "en",
+      "Privacy Commissioner of Canada (Office of the)",
+      "office-of-the-privacy-commissioner-of-canada/"
+    ],
+    [
+      "en",
+      "Office of the Procurement Ombudsman",
+      "office-of-the-procurement-ombudsman/"
+    ],
+    [
+      "fr",
+      "Bureau de l’Ombudsman de l’approvisionnement",
+      "office-of-the-procurement-ombudsman/"
+    ],
+    [
+      "en",
+      "Office of the Public Sector Integrity Commissioner of Canada",
+      "office-of-the-public-sector-integrity-commissioner-of-canada/"
+    ],
+    [
+      "fr",
+      "Commissariat à l'intégrité du secteur public du Canada",
+      "office-of-the-public-sector-integrity-commissioner-of-canada/"
+    ],
+    [
+      "en",
+      "Office of the Secretary to the Governor General",
+      "office-of-the-secretary-to-the-governor-general/"
+    ],
+    [
+      "fr",
+      "Bureau du secrétaire du gouverneur général",
+      "office-of-the-secretary-to-the-governor-general/"
+    ],
+    [
+      "en",
+      "Office of the Superintendent of Financial Institutions Canada",
+      "office-of-the-superintendent-of-financial-institutions-canada/"
+    ],
+    [
+      "fr",
+      "Bureau du surintendant des institutions financières",
+      "office-of-the-superintendent-of-financial-institutions-canada/"
+    ],
+    [
+      "en",
+      "Office of the Superintendent of Financial Institutions",
+      "office-of-the-superintendent-of-financial-institutions-canada/"
+    ],
+    [
+      "en",
+      "Offices of the Information and Privacy Commissioners of Canada",
+      "offices-of-the-information-and-privacy-commissioners-of-canada/"
+    ],
+    [
+      "fr",
+      "Commissariats à l'information et à la protection de la vie privée du Canada",
+      "offices-of-the-information-and-privacy-commissioners-of-canada/"
+    ],
+    [
+      "en",
+      "Ombudsman for the Department of National Defence and the Canadian Armed Forces (Office of the)",
+      "ombudsman-for-the-department-of-national-defence-and-the-canadian-armed-forces-office-of-the/"
+    ],
+    [
+      "en",
+      "Pacific Economic Development Agency of Canada",
+      "pacific-economic-development-agency-of-canada/"
+    ],
+    [
+      "fr",
+      "Développement économique Canada pour le Pacifique",
+      "pacific-economic-development-agency-of-canada/"
+    ],
+    [
+      "en",
+      "Pacific Economic Development Canada",
+      "pacific-economic-development-agency-of-canada/"
+    ],
+    [
+      "en",
+      "Pacific Pilotage Authority Canada",
+      "pacific-pilotage-authority-canada/"
+    ],
+    [
+      "fr",
+      "Administration de pilotage du Pacifique Canada",
+      "pacific-pilotage-authority-canada/"
+    ],
+    [
+      "en",
+      "Parks Canada",
+      "parks-canada/"
+    ],
+    [
+      "fr",
+      "Parcs Canada",
+      "parks-canada/"
+    ],
+    [
+      "en",
+      "Parliament of Canada",
+      "parliament-of-canada/"
+    ],
+    [
+      "fr",
+      "Parlement du Canada",
+      "parliament-of-canada/"
+    ],
+    [
+      "en",
+      "Parole Board of Canada",
+      "parole-board-of-canada/"
+    ],
+    [
+      "fr",
+      "Commission des libérations conditionnelles du Canada",
+      "parole-board-of-canada/"
+    ],
+    [
+      "en",
+      "Passport Canada",
+      "passport-canada/"
+    ],
+    [
+      "fr",
+      "Passeport Canada",
+      "passport-canada/"
+    ],
+    [
+      "en",
+      "Passport Program",
+      "passport-program/"
+    ],
+    [
+      "fr",
+      "Programme de passeport",
+      "passport-program/"
+    ],
+    [
+      "en",
+      "Patented Medicine Prices Review Board Canada",
+      "patented-medicine-prices-review-board-canada/"
+    ],
+    [
+      "fr",
+      "Conseil d'examen du prix des médicaments brevetés Canada",
+      "patented-medicine-prices-review-board-canada/"
+    ],
+    [
+      "en",
+      "Patented Medicine Prices Review Board",
+      "patented-medicine-prices-review-board-canada/"
+    ],
+    [
+      "en",
+      "Polar Knowledge Canada",
+      "polar-knowledge-canada/"
+    ],
+    [
+      "fr",
+      "Savoir polaire Canada",
+      "polar-knowledge-canada/"
+    ],
+    [
+      "en",
+      "Prairies Economic Development Canada",
+      "prairies-economic-development-canada/"
+    ],
+    [
+      "fr",
+      "Développement économique Canada pour les Prairies",
+      "prairies-economic-development-canada/"
+    ],
+    [
+      "en",
+      "Prime Minister of Canada",
+      "prime-minister-of-canada/"
+    ],
+    [
+      "fr",
+      "Premier ministre du Canada",
+      "prime-minister-of-canada/"
+    ],
+    [
+      "en",
+      "Privy Council Office",
+      "privy-council-office/"
+    ],
+    [
+      "fr",
+      "Bureau du Conseil privé",
+      "privy-council-office/"
+    ],
+    [
+      "en",
+      "Procurement Ombud (Office of the)",
+      "office-of-the-procurement-ombudsman/"
+    ],
+    [
+      "fr",
+      "Bureau de l'ombud de l'approvisionnement",
+      "office-of-the-procurement-ombudsman/"
+    ],
+    [
+      "en",
+      "Public Health Agency of Canada",
+      "public-health-agency-of-canada/"
+    ],
+    [
+      "fr",
+      "Agence de la santé publique du Canada",
+      "public-health-agency-of-canada/"
+    ],
+    [
+      "en",
+      "Public Prosecution Service of Canada",
+      "public-prosecution-service-of-canada/"
+    ],
+    [
+      "fr",
+      "Service des poursuites pénales du Canada",
+      "public-prosecution-service-of-canada/"
+    ],
+    [
+      "en",
+      "Public Safety Canada",
+      "public-safety-canada/"
+    ],
+    [
+      "fr",
+      "Sécurité publique Canada",
+      "public-safety-canada/"
+    ],
+    [
+      "en",
+      "Public Sector Integrity Commissioner of Canada (Office of the)",
+      "office-of-the-public-sector-integrity-commissioner-of-canada/"
+    ],
+    [
+      "en",
+      "Public Sector Pension Investment Board",
+      "public-sector-pension-investment-board/"
+    ],
+    [
+      "fr",
+      "Office d'investissement des régimes de pensions du secteur public",
+      "public-sector-pension-investment-board/"
+    ],
+    [
+      "en",
+      "Public Servants Disclosure Protection Tribunal Canada",
+      "public-servants-disclosure-protection-tribunal-canada/"
+    ],
+    [
+      "fr",
+      "Tribunal de la protection des fonctionnaires divulgateurs Canada",
+      "public-servants-disclosure-protection-tribunal-canada/"
+    ],
+    [
+      "en",
+      "Public Service Commission of Canada",
+      "public-service-commission-of-canada/"
+    ],
+    [
+      "fr",
+      "Commission de la fonction publique du Canada",
+      "public-service-commission-of-canada/"
+    ],
+    [
+      "en",
+      "Public Service Labour Relations and Employment Board",
+      "public-service-labour-relations-and-employment-board/"
+    ],
+    [
+      "fr",
+      "Commission des relations de travail et de l'emploi dans la fonction publique",
+      "public-service-labour-relations-and-employment-board/"
+    ],
+    [
+      "en",
+      "Public Services and Procurement Canada",
+      "public-services-and-procurement-canada/"
+    ],
+    [
+      "fr",
+      "Services publics et Approvisionnement Canada",
+      "public-services-and-procurement-canada/"
+    ],
+    [
+      "en",
+      "RCMP External Review Committee",
+      "rcmp-external-review-committee/"
+    ],
+    [
+      "fr",
+      "Comité externe d'examen de la GRC",
+      "rcmp-external-review-committee/"
+    ],
+    [
+      "en",
+      "Royal Canadian Mounted Police External Review Committee",
+      "rcmp-external-review-committee/"
+    ],
+    [
+      "en",
+      "Comité externe d'examen de la Gendarmerie royale du Canada",
+      "rcmp-external-review-committee/"
+    ],
+    [
+      "en",
+      "Registrar of the Supreme Court of Canada",
+      "registrar-of-the-supreme-court-of-canada/"
+    ],
+    [
+      "fr",
+      "Bureau du registraire de la Cour suprême du Canada",
+      "registrar-of-the-supreme-court-of-canada/"
+    ],
+    [
+      "en",
+      "Office of the Registrar of the Supreme Court of Canada",
+      "registrar-of-the-supreme-court-of-canada/"
+    ],
+    [
+      "en",
+      "Supreme Court of Canada",
+      "registrar-of-the-supreme-court-of-canada/"
+    ],
+    [
+      "en",
+      "Cour suprême du Canada",
+      "registrar-of-the-supreme-court-of-canada/"
+    ],
+    [
+      "en",
+      "Registry of the Competition Tribunal",
+      "registry-of-the-competition-tribunal/"
+    ],
+    [
+      "fr",
+      "Greffe du Tribunal de la concurrence",
+      "registry-of-the-competition-tribunal/"
+    ],
+    [
+      "en",
+      "Registry of the Specific Claims Tribunal of Canada",
+      "registry-of-the-specific-claims-tribunal-of-canada/"
+    ],
+    [
+      "fr",
+      "Greffe du Tribunal des revendications particulières du Canada",
+      "registry-of-the-specific-claims-tribunal-of-canada/"
+    ],
+    [
+      "en",
+      "Royal Canadian Air Force",
+      "royal-canadian-air-force/"
+    ],
+    [
+      "fr",
+      "Aviation royale canadienne",
+      "royal-canadian-air-force/"
+    ],
+    [
+      "en",
+      "Royal Canadian Mint",
+      "royal-canadian-mint/"
+    ],
+    [
+      "fr",
+      "Monnaie royale canadienne",
+      "royal-canadian-mint/"
+    ],
+    [
+      "en",
+      "Royal Canadian Mounted Police (public service employees)",
+      "rcmp/"
+    ],
+    [
+      "fr",
+      "Gendarmerie royale du Canada (employés de la fonction publique)",
+      "rcmp/"
+    ],
+    [
+      "en",
+      "Royal Canadian Mounted Police",
+      "rcmp/"
+    ],
+    [
+      "en",
+      "Gendarmerie royale du Canada",
+      "rcmp/"
+    ],
+    [
+      "en",
+      "Royal Canadian Navy",
+      "royal-canadian-navy/"
+    ],
+    [
+      "fr",
+      "Marine royale canadienne",
+      "royal-canadian-navy/"
+    ],
+    [
+      "en",
+      "Royal Military College of Canada",
+      "royal-military-college-of-canada/"
+    ],
+    [
+      "fr",
+      "Collège militaire royal du Canada",
+      "royal-military-college-of-canada/"
+    ],
+    [
+      "en",
+      "Secretariat of the National Security and Intelligence Committee of Parliamentarians",
+      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/"
+    ],
+    [
+      "fr",
+      "Secrétariat du Comité des parlementaires sur la sécurité nationale et le renseignement",
+      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/"
+    ],
+    [
+      "en",
+      "Service Canada",
+      "service-canada/"
+    ],
+    [
+      "en",
+      "Shared Services Canada",
+      "shared-services-canada/"
+    ],
+    [
+      "fr",
+      "Services partagés Canada",
+      "shared-services-canada/"
+    ],
+    [
+      "en",
+      "Social Sciences and Humanities Research Council",
+      "social-sciences-and-humanities-research-council/"
+    ],
+    [
+      "fr",
+      "Conseil de recherches en sciences humaines du Canada",
+      "social-sciences-and-humanities-research-council/"
+    ],
+    [
+      "en",
+      "Social Sciences and Humanities Research Council of Canada",
+      "social-sciences-and-humanities-research-council/"
+    ],
+    [
+      "en",
+      "Social Security Tribunal of Canada",
+      "social-security-tribunal-of-canada/"
+    ],
+    [
+      "fr",
+      "Tribunal de la sécurité sociale du Canada",
+      "social-security-tribunal-of-canada/"
+    ],
+    [
+      "en",
+      "Standards Council of Canada",
+      "standards-council-of-canada/"
+    ],
+    [
+      "fr",
+      "Conseil canadien des normes",
+      "standards-council-of-canada/"
+    ],
+    [
+      "en",
+      "Statistics Canada",
+      "statistics-canada/"
+    ],
+    [
+      "fr",
+      "Statistique Canada",
+      "statistics-canada/"
+    ],
+    [
+      "en",
+      "Status of Women Canada",
+      "status-of-women-canada/"
+    ],
+    [
+      "fr",
+      "Condition féminine Canada",
+      "status-of-women-canada/"
+    ],
+    [
+      "en",
+      "Superintendent of Bankruptcy Canada (Office of the)",
+      "superintendent-of-bankruptcy-canada-office-of-the/"
+    ],
+    [
+      "fr",
+      "Bureau du surintendant des faillites Canada",
+      "superintendent-of-bankruptcy-canada-office-of-the/"
+    ],
+    [
+      "en",
+      "Superintendent of Financial Institutions Canada (Office of the)",
+      "office-of-the-superintendent-of-financial-institutions-canada/"
+    ],
+    [
+      "fr",
+      "Bureau du surintendant des institutions financières Canada",
+      "office-of-the-superintendent-of-financial-institutions-canada/"
+    ],
+    [
+      "en",
+      "Tax Court of Canada",
+      "tax-court-of-canada/"
+    ],
+    [
+      "fr",
+      "Cour canadienne de l'impôt",
+      "tax-court-of-canada/"
+    ],
+    [
+      "en",
+      "Taxpayers' Ombudsperson (Office of the)",
+      "taxpayers-ombudsperson-office-of-the/"
+    ],
+    [
+      "fr",
+      "Bureau de l'ombudsman des contribuables",
+      "taxpayers-ombudsperson-office-of-the/"
+    ],
+    [
+      "en",
+      "Telefilm Canada",
+      "telefilm-canada/"
+    ],
+    [
+      "en",
+      "The National Battlefields Commission",
+      "the-national-battlefields-commission/"
+    ],
+    [
+      "en",
+      "Translation Bureau",
+      "translation-bureau/"
+    ],
+    [
+      "fr",
+      "Bureau de la traduction",
+      "translation-bureau/"
+    ],
+    [
+      "en",
+      "Transport Canada",
+      "transport-canada/"
+    ],
+    [
+      "fr",
+      "Transports Canada",
+      "transport-canada/"
+    ],
+    [
+      "en",
+      "Transportation Appeal Tribunal of Canada",
+      "transportation-appeal-tribunal-of-canada/"
+    ],
+    [
+      "fr",
+      "Tribunal d'appel des transports du Canada",
+      "transportation-appeal-tribunal-of-canada/"
+    ],
+    [
+      "en",
+      "Transportation Safety Board of Canada",
+      "transportation-safety-board-of-canada/"
+    ],
+    [
+      "fr",
+      "Bureau de la sécurité des transports du Canada",
+      "transportation-safety-board-of-canada/"
+    ],
+    [
+      "en",
+      "Treasury Board of Canada Secretariat",
+      "treasury-board-of-canada-secretariat/"
+    ],
+    [
+      "fr",
+      "Secrétariat du Conseil du Trésor du Canada",
+      "treasury-board-of-canada-secretariat/"
+    ],
+    [
+      "en",
+      "VIA Rail Canada",
+      "via-rail-canada/"
+    ],
+    [
+      "en",
+      "Veterans Affairs Canada",
+      "veterans-affairs-canada/"
+    ],
+    [
+      "fr",
+      "Anciens Combattants Canada",
+      "veterans-affairs-canada/"
+    ],
+    [
+      "en",
+      "Veteran Affairs Canada",
+      "veterans-affairs-canada/"
+    ],
+    [
+      "en",
+      "Veterans Review and Appeal Board",
+      "veterans-review-and-appeal-board/"
+    ],
+    [
+      "fr",
+      "Tribunal des anciens combattants (révision et appel)",
+      "veterans-review-and-appeal-board/"
+    ],
+    [
+      "en",
+      "Veterans' Ombudsman (Office of the)",
+      "veterans-ombudsman-office-of-the/"
+    ],
+    [
+      "fr",
+      "Ombudsman des vétérans",
+      "veterans-ombudsman-office-of-the/"
+    ],
+    [
+      "en",
+      "Western Economic Diversification Canada",
+      "western-economic-diversification-canada/"
+    ],
+    [
+      "fr",
+      "Diversification de l'économie de l'Ouest Canada",
+      "western-economic-diversification-canada/"
+    ],
+    [
+      "en",
+      "Western Economic Diversification Canada (incl. PacifiCan and PrairiesCan)",
+      "western-economic-diversification-canada-incl-pacifican-and-prairiescan/"
+    ],
+    [
+      "fr",
+      "Diversification de l'économie de l'Ouest Canada (y compris PacifiCan et PrairiesCan)",
+      "western-economic-diversification-canada-incl-pacifican-and-prairiescan/"
+    ],
+    [
+      "en",
+      "Windsor-Detroit Bridge Authority",
+      "windsor-detroit-bridge-authority/"
+    ],
+    [
+      "fr",
+      "Autorité du pont Windsor-Détroit",
+      "windsor-detroit-bridge-authority/"
+    ],
+    [
+      "en",
+      "Women and Gender Equality Canada",
+      "women-and-gender-equality-canada/"
+    ],
+    [
+      "fr",
+      "Femmes et Égalité des genres Canada",
+      "women-and-gender-equality-canada/"
+    ],
+    [
+      "en",
+      "People with Disabilities in the Federal Public Service",
+      "accessibility-inclusion/disability-data.html"
+    ],
+    [
+      "fr",
+      "Personnes en situation de handicap dans la fonction publique fédérale",
+      "accessibility-inclusion/disability-data.html"
+    ],
+    [
+      "en",
+      "Accessibility and inclusion",
+      "accessibility-inclusion/"
+    ],
+    [
+      "fr",
+      "Accessibilité et inclusion",
+      "accessibility-inclusion/"
+    ],
+    [
+      "en",
+      "Compare workplace barriers",
+      "barrier-comparisons/"
+    ],
+    [
+      "fr",
+      "Comparer les obstacles au travail",
+      "barrier-comparisons/"
+    ],
+    [
+      "en",
+      "2024 employee survey results by branch",
+      "branch-equity.html"
+    ],
+    [
+      "fr",
+      "Résultats du sondage de 2024 par direction",
+      "branch-equity.html"
+    ],
+    [
+      "en",
+      "Call to Action: commitments and results by organization",
+      "call-to-action.html"
+    ],
+    [
+      "fr",
+      "Appel à l’action : engagements et résultats par organisme",
+      "call-to-action.html"
+    ],
+    [
+      "en",
+      "Career development (French page)",
+      "career-development/index-fr.html"
+    ],
+    [
+      "en",
+      "Career Development in the Public Service",
+      "career-development/"
+    ],
+    [
+      "en",
+      "Black employees in the federal public service",
+      "communities/black/"
+    ],
+    [
+      "fr",
+      "Employés noirs de la fonction publique fédérale",
+      "communities/black/"
+    ],
+    [
+      "en",
+      "Indigenous public servants: data and barriers (French page)",
+      "communities/indigenous/fr.html"
+    ],
+    [
+      "fr",
+      "Fonctionnaires autochtones : données et obstacles",
+      "communities/indigenous/fr.html"
+    ],
+    [
+      "en",
+      "Indigenous Federal Public Servants: Representation and Workplace Experience",
+      "communities/indigenous/"
+    ],
+    [
+      "fr",
+      "Fonctionnaires autochtones : représentation et expérience au travail",
+      "communities/indigenous/"
+    ],
+    [
+      "en",
+      "Websites and tools",
+      "companion-sites/"
+    ],
+    [
+      "fr",
+      "Sites Web et outils par thème",
+      "companion-sites/"
+    ],
+    [
+      "en",
+      "Find and download public equity data",
+      "data-catalogue.html"
+    ],
+    [
+      "fr",
+      "Trouver et télécharger les données publiques sur l’équité",
+      "data-catalogue.html"
+    ],
+    [
+      "en",
+      "Data coverage and limitations",
+      "data-coverage.html"
+    ],
+    [
+      "fr",
+      "Couverture des données et limites",
+      "data-coverage.html"
+    ],
+    [
+      "en",
+      "Accessibility and plain-language statement",
+      "duty-to-accommodate/accessibility.html"
+    ],
+    [
+      "fr",
+      "Déclaration sur l’accessibilité et le langage clair",
+      "duty-to-accommodate/accessibility.html"
+    ],
+    [
+      "en",
+      "DTA Evidence Library",
+      "duty-to-accommodate/evidence.html"
+    ],
+    [
+      "fr",
+      "Bibliothèque de données sur les mesures d’adaptation",
+      "duty-to-accommodate/evidence.html"
+    ],
+    [
+      "en",
+      "Workplace accommodation: evidence and employee guidance",
+      "duty-to-accommodate/"
+    ],
+    [
+      "fr",
+      "Mesures d’adaptation au travail : données et conseils aux employés",
+      "duty-to-accommodate/"
+    ],
+    [
+      "en",
+      "History of Employee Advocacy in the Federal Public Service",
+      "equity-history/employee-networks/"
+    ],
+    [
+      "fr",
+      "Histoire de la défense des intérêts des employés dans la fonction publique fédérale",
+      "equity-history/employee-networks/"
+    ],
+    [
+      "en",
+      "Employee Network Support and Accountability Tracker, 2024 to 2026",
+      "equity-history/employee-networks/support-tracker/"
+    ],
+    [
+      "fr",
+      "Suivi du soutien aux réseaux d’employés et de la reddition de comptes, 2024 à 2026",
+      "equity-history/employee-networks/support-tracker/"
+    ],
+    [
+      "en",
+      "From Exclusion to Accountability",
+      "equity-history/"
+    ],
+    [
+      "fr",
+      "Histoire de l’équité : de l’exclusion à la responsabilisation",
+      "equity-history/"
+    ],
+    [
+      "en",
+      "Equity across the public service",
+      "equity.html"
+    ],
+    [
+      "fr",
+      "Équité dans l’ensemble de la fonction publique",
+      "equity.html"
+    ],
+    [
+      "en",
+      "Evidence quality review: 50 checks",
+      "evidence-review.html"
+    ],
+    [
+      "fr",
+      "Examen de la qualité des données : 50 vérifications",
+      "evidence-review.html"
+    ],
+    [
+      "en",
+      "Public Service Equity Data Explorer",
+      "explorer.html"
+    ],
+    [
+      "fr",
+      "Explorateur des données sur l’équité dans la fonction publique",
+      "explorer.html"
+    ],
+    [
+      "en",
+      "FSWEP public referral requests",
+      "fswep-browser.html"
+    ],
+    [
+      "fr",
+      "Demandes de présentation de candidatures du PFETE",
+      "fswep-browser.html"
+    ],
+    [
+      "en",
+      "GC Equity home",
+      "./"
+    ],
+    [
+      "fr",
+      "Accueil Équité-GC",
+      "./"
+    ],
+    [
+      "en",
+      "Official employer publications",
+      "official-employer-publications/"
+    ],
+    [
+      "fr",
+      "Publications officielles des employeurs",
+      "official-employer-publications/"
+    ],
+    [
+      "en",
+      "Racism and discrimination as workplace hazards (French page)",
+      "racism-hazard-prevention/index-fr.html"
+    ],
+    [
+      "fr",
+      "Le racisme et la discrimination comme risques professionnels",
+      "racism-hazard-prevention/index-fr.html"
+    ],
+    [
+      "en",
+      "Racism and discrimination as workplace hazards",
+      "racism-hazard-prevention/"
+    ],
+    [
+      "fr",
+      "Le racisme et la discrimination comme risques au travail",
+      "racism-hazard-prevention/"
+    ],
+    [
+      "en",
+      "Decision library",
+      "recourse/cases/"
+    ],
+    [
+      "fr",
+      "Bibliothèque de décisions",
+      "recourse/cases/"
+    ],
+    [
+      "en",
+      "Static decision library",
+      "recourse/cases/static.html"
+    ],
+    [
+      "fr",
+      "Bibliothèque de décisions (version statique)",
+      "recourse/cases/static.html"
+    ],
+    [
+      "en",
+      "Recourse Assistant",
+      "recourse/companion/"
+    ],
+    [
+      "fr",
+      "Assistant de recours",
+      "recourse/companion/"
+    ],
+    [
+      "en",
+      "Public service recourse",
+      "recourse/"
+    ],
+    [
+      "fr",
+      "Recours dans la fonction publique",
+      "recourse/"
+    ],
+    [
+      "en",
+      "Copies of public source register entries",
+      "register-copies.html"
+    ],
+    [
+      "fr",
+      "Copies des entrées du registre public des sources",
+      "register-copies.html"
+    ],
+    [
+      "en",
+      "Employment equity reports",
+      "reports.html"
+    ],
+    [
+      "fr",
+      "Rapports sur l’équité en matière d’emploi",
+      "reports.html"
+    ],
+    [
+      "en",
+      "Resource library",
+      "resource-library/"
+    ],
+    [
+      "fr",
+      "Bibliothèque de ressources",
+      "resource-library/"
+    ],
+    [
+      "en",
+      "Download full public data files",
+      "source-access.html"
+    ],
+    [
+      "fr",
+      "Télécharger les fichiers de données publiques complets",
+      "source-access.html"
+    ],
+    [
+      "en",
+      "Public source table",
+      "source-table.html"
+    ],
+    [
+      "fr",
+      "Tableau des données sources publiques",
+      "source-table.html"
+    ],
+    [
+      "en",
+      "GC Equity: data sources",
+      "sources.html"
+    ],
+    [
+      "fr",
+      "Équité-GC : sources de données",
+      "sources.html"
+    ],
+    [
+      "en",
+      "Hiring and staffing data from the Public Service Commission",
+      "staffing.html"
+    ],
+    [
+      "fr",
+      "Données sur l’embauche et la dotation de la Commission de la fonction publique",
+      "staffing.html"
+    ],
+    [
+      "en",
+      "Read and search data files",
+      "survey-file-browser.html"
+    ],
+    [
+      "fr",
+      "Lire et rechercher dans les fichiers de données",
+      "survey-file-browser.html"
+    ],
+    [
+      "en",
+      "Commitments and accountability tracker",
+      "systemic-change/commitments-tracker/"
+    ],
+    [
+      "fr",
+      "Suivi des engagements et de la responsabilisation",
+      "systemic-change/commitments-tracker/"
+    ],
+    [
+      "en",
+      "Decision equity check",
+      "systemic-change/decision-equity-check/"
+    ],
+    [
+      "fr",
+      "Vérification de l’équité des décisions",
+      "systemic-change/decision-equity-check/"
+    ],
+    [
+      "en",
+      "Department evidence explorer",
+      "systemic-change/department-evidence-explorer/"
+    ],
+    [
+      "fr",
+      "Explorateur des données ministérielles",
+      "systemic-change/department-evidence-explorer/"
+    ],
+    [
+      "en",
+      "Equity impact simulator",
+      "systemic-change/equity-impact-simulator/"
+    ],
+    [
+      "fr",
+      "Simulateur des effets sur l’équité",
+      "systemic-change/equity-impact-simulator/"
+    ],
+    [
+      "en",
+      "Equity under austerity",
+      "systemic-change/equity-under-austerity/"
+    ],
+    [
+      "fr",
+      "Équité en période d’austérité",
+      "systemic-change/equity-under-austerity/"
+    ],
+    [
+      "en",
+      "Global public service equity observatory",
+      "systemic-change/global-public-service-equity/"
+    ],
+    [
+      "fr",
+      "Observatoire international de l’équité dans les fonctions publiques",
+      "systemic-change/global-public-service-equity/"
+    ],
+    [
+      "en",
+      "HR process review toolkit",
+      "systemic-change/hr-process-toolkit/"
+    ],
+    [
+      "fr",
+      "Outils d’examen des processus de ressources humaines",
+      "systemic-change/hr-process-toolkit/"
+    ],
+    [
+      "en",
+      "Systemic change tools",
+      "systemic-change/"
+    ],
+    [
+      "fr",
+      "Outils de changement systémique",
+      "systemic-change/"
+    ],
+    [
+      "en",
+      "The Invisible Work Project",
+      "systemic-change/invisible-work-project/"
+    ],
+    [
+      "fr",
+      "Projet sur le travail invisible",
+      "systemic-change/invisible-work-project/"
+    ],
+    [
+      "en",
+      "The Manager’s Equity Toolkit",
+      "systemic-change/managers-equity-toolkit/"
+    ],
+    [
+      "fr",
+      "Trousse d’équité pour les gestionnaires",
+      "systemic-change/managers-equity-toolkit/"
+    ],
+    [
+      "en",
+      "Find equity information and tools",
+      "website-directory/"
+    ],
+    [
+      "fr",
+      "Trouver les données et outils sur l’équité",
+      "website-directory/"
+    ],
+    [
+      "en",
+      "How to use Where the data agree",
+      "where-data-agree-guide.html"
+    ],
+    [
+      "fr",
+      "Guide de l’outil Là où les données concordent",
+      "where-data-agree-guide.html"
+    ],
+    [
+      "en",
+      "Where the data agree",
+      "where-data-agree.html"
+    ],
+    [
+      "fr",
+      "Là où les données concordent",
+      "where-data-agree.html"
+    ],
+    [
+      "en",
+      "Women in the federal public service: intersectional barriers",
+      "women-femmes/"
+    ],
+    [
+      "fr",
+      "Femmes dans la fonction publique fédérale : obstacles intersectionnels",
+      "women-femmes/"
+    ],
+    [
+      "en",
+      "Archived source workbook",
+      "workbook-browser.html"
+    ],
+    [
+      "fr",
+      "Classeur de données sources archivé",
+      "workbook-browser.html"
+    ],
+    [
+      "en",
+      "Youth and students",
+      "youth-and-students/"
+    ],
+    [
+      "fr",
+      "Jeunes et étudiants",
+      "youth-and-students/"
+    ]
+  ],
+  "ambiguous": [
+    {
+      "q": "Bureau de l’ombudsman de la Défense nationale et des Forces armées canadiennes",
+      "paths": [
+        "office-of-the-national-defence-and-canadian-armed-forces-ombudsman/",
+        "ombudsman-for-the-department-of-national-defence-and-the-canadian-armed-forces-office-of-the/"
+      ]
+    },
+    {
+      "q": "Perfectionnement professionnel dans la fonction publique",
+      "paths": [
+        "career-development/index-fr.html",
+        "career-development/"
+      ]
+    }
+  ],
+  "negative": [
+    "a made-up department that does not exist 73951",
+    "aider une personne qui cherche quelque chose 73951",
+    "racialized executives network",
+    "Filipino employees in the federal public service"
+  ]
+}
