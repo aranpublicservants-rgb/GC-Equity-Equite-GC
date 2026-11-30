@@ -2,8 +2,8 @@
   "status": "passed",
   "source": "Public Service Commission FSWEP referral requests as of 2026-11-05",
   "original_source_records": 72822,
-  "tested_commit": "b0197146eaf1a5267f15cdb60806778e778c8b6f",
-  "completed_utc": "2026-11-27T06:30:50.659105+00:00",
+  "tested_commit": "488fa200c7640a25fb99fdfb9b8d9c966db0c102",
+  "completed_utc": "2026-11-30T03:41:02.868396+00:00",
   "coverage": [
     "desktop Chromium",
     "mobile Pixel 5 viewport",
