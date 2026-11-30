@@ -12,6 +12,8 @@ old=json.loads(OUT.read_text())
 previous={r['path']:r for r in old}
 CURATED_LABELS={
   'accessibility-inclusion/disability-data.html': ('People with Disabilities in the Federal Public Service', 'Personnes en situation de handicap dans la fonction publique fédérale', 'equity'),
+  'racialized-racises/': ('Racialized employees in the federal public service', 'Employés racisés dans la fonction publique fédérale', 'equity'),
+  'pride-fierte/': ('Pride: 2SLGBTQIA+ employees in the federal public service', 'Fierté : employés 2ELGBTQIA+ dans la fonction publique fédérale', 'equity'),
 }
 CURATED_HISTORY={
   "equity-history/employee-networks/historical-research/": "Histoire de la défense des intérêts des employés",

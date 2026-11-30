@@ -1296,6 +1296,12 @@
     "group": "departments"
   },
   {
+    "path": "pride-fierte/",
+    "en": "Pride: 2SLGBTQIA+ employees in the federal public service",
+    "fr": "Fierté : employés 2ELGBTQIA+ dans la fonction publique fédérale",
+    "group": "equity"
+  },
+  {
     "path": "prime-minister-of-canada/",
     "en": "Prime Minister of Canada",
     "fr": "Premier ministre du Canada",
@@ -1354,6 +1360,12 @@
     "en": "Public Services and Procurement Canada",
     "fr": "Services publics et Approvisionnement Canada",
     "group": "departments"
+  },
+  {
+    "path": "racialized-racises/",
+    "en": "Racialized employees in the federal public service",
+    "fr": "Employés racisés dans la fonction publique fédérale",
+    "group": "equity"
   },
   {
     "path": "racism-hazard-prevention/",
