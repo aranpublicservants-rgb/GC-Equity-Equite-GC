@@ -1,0 +1,42 @@
+{
+  "collection": "pses-2019",
+  "dataBranchCommit": "4fb600a96c8985976cb3630b7fc86be3ed9ece2e",
+  "method": "Actual gzip size and SHA-256; CSV record counts and identical headers in every partition; compared with both manifests. This verifies stored partitions, not byte identity of a separate Google Drive copy or original source row order.",
+  "sources": [
+    {
+      "source": "pses-2019/Main_9.12.03.b_subset_2",
+      "files": 68,
+      "rows": 1888191,
+      "compressedBytes": 60808935,
+      "sourceSha256": "f6455457c5d7dbabadf1c6e3495e1d38237c363cb3dbd81f6c7be0373b503fed"
+    },
+    {
+      "source": "pses-2019/Main_9.12.03.b_subset_3",
+      "files": 68,
+      "rows": 3177825,
+      "compressedBytes": 50973125,
+      "sourceSha256": "b90de8252b9694f3adabfc212852ba0af92cbe197d6e42a9f856e2d959575c1c"
+    },
+    {
+      "source": "pses-2019/Main_9.12.03.b_subset_4",
+      "files": 68,
+      "rows": 1804844,
+      "compressedBytes": 53233363,
+      "sourceSha256": "843191e2e7cc6c0ea5dd70bd722fc712d77fc22c2eabc92ddb61580ae5997707"
+    },
+    {
+      "source": "pses-2019/2019-20Public-20Service-20Employee-20Survey-20open-20dataset_Ensemble-20de-20donn-C3-83-C2-A9es-20ouvertes-20du-20Sondage-20aupr-C3-83-C2-A8s-20des-20fonctionnaires-20f-C3-83-C2-A9d-C3-83-C2-A9raux-20de-202019",
+      "files": 65,
+      "rows": 3270234,
+      "compressedBytes": 50202404,
+      "sourceSha256": "8d641819de1369305a5a162ceb3aa5d08261a22b29ccbe219609b6d985593173"
+    },
+    {
+      "source": "pses-2019/2019_PSES_SAFF_Subset-5_Sous-ensemble-5",
+      "files": 65,
+      "rows": 493688,
+      "compressedBytes": 21573894,
+      "sourceSha256": "ac70dab5352b4c6a4f585d6676e4bd0fb0f913c02f553e4abc507e6a9d649701"
+    }
+  ]
+}

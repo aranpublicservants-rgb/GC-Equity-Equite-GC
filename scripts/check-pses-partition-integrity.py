@@ -51,5 +51,5 @@ for source in expected:
     results.append(result)
     print("PASS", json.dumps(result), flush=True)
 out = {"collection":collection,"dataBranchCommit":branch,"method":"Actual gzip size and SHA-256; CSV record counts and identical headers in every partition; compared with both manifests. This verifies stored partitions, not byte identity of a separate Google Drive copy or original source row order.","sources":results}
-(ROOT / "pses-partition-integrity-report.json").write_text(json.dumps(out,indent=2)+"\n")
+(ROOT / "docs" / f"pses-partition-integrity-{collection}-{__import__('datetime').date.today().isoformat()}.json").write_text(json.dumps(out,indent=2)+"\n")
 print("PASS:", len(results), "sources,", sum(r["files"] for r in results), "files,", sum(r["rows"] for r in results), "published table rows (not people)", flush=True)

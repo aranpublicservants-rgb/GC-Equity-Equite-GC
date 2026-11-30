@@ -1,0 +1,56 @@
+{
+  "collection": "pses-2020",
+  "dataBranchCommit": "4fb600a96c8985976cb3630b7fc86be3ed9ece2e",
+  "method": "Actual gzip size and SHA-256; CSV record counts and identical headers in every partition; compared with both manifests. This verifies stored partitions, not byte identity of a separate Google Drive copy or original source row order.",
+  "sources": [
+    {
+      "source": "pses-2020/subset-2-sous-ensemble-2",
+      "files": 68,
+      "rows": 703195,
+      "compressedBytes": 12746317,
+      "sourceSha256": "0ae40fe2225c13fde537f94a3d3cded88e74f04e4f566a52f12b9c721ff07bf0"
+    },
+    {
+      "source": "pses-2020/subset-3-sous-ensemble-3",
+      "files": 68,
+      "rows": 1405579,
+      "compressedBytes": 55075644,
+      "sourceSha256": "6bcc33c3ad5a736c8643228d366c4bac715321391135aac84ee64392ac62ac35"
+    },
+    {
+      "source": "pses-2020/subset-4-sous-ensemble-4",
+      "files": 68,
+      "rows": 3835367,
+      "compressedBytes": 51207885,
+      "sourceSha256": "4c613cc2069b84eec55c59371d9a5b5b787eb019c606aeaf13fa0441a1a75718"
+    },
+    {
+      "source": "pses-2020/subset-5-sous-ensemble-5",
+      "files": 68,
+      "rows": 1511450,
+      "compressedBytes": 39006119,
+      "sourceSha256": "c4978be846bfd96dc5da5c1cc8cc9ec5bccf8e7cb21267eaa92924d84ec29ade"
+    },
+    {
+      "source": "pses-2020/subset-6-sous-ensemble-6",
+      "files": 68,
+      "rows": 583628,
+      "compressedBytes": 11372393,
+      "sourceSha256": "200e021a3db6d8bb0db60af50da80b6c962fc53cd6288df90f75446f1ac087df"
+    },
+    {
+      "source": "pses-2020/2020-public-service-employee-survey-open-dataset-ensemble-de-donnees-ouvertes-du-sondage-aupres-",
+      "files": 68,
+      "rows": 3325179,
+      "compressedBytes": 49625298,
+      "sourceSha256": "33818de8fb277830c8857e7b7dab89d947a8586fd055bef041766541e485cd2f"
+    },
+    {
+      "source": "pses-2020/subset-7-sous-ensemble-7-1",
+      "files": 66,
+      "rows": 744336,
+      "compressedBytes": 32963647,
+      "sourceSha256": "e93b2e540b73ad0738b8ffb070a9179bfe212db4259b681dff5ab860ba5ed587"
+    }
+  ]
+}

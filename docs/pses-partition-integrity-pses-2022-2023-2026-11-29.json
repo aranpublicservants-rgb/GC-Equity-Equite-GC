@@ -1,0 +1,77 @@
+{
+  "collection": "pses-2022-2023",
+  "dataBranchCommit": "4fb600a96c8985976cb3630b7fc86be3ed9ece2e",
+  "method": "Actual gzip size and SHA-256; CSV record counts and identical headers in every partition; compared with both manifests. This verifies stored partitions, not byte identity of a separate Google Drive copy or original source row order.",
+  "sources": [
+    {
+      "source": "pses-2022-2023/Main-20Subset-20--202022_2023-20PSES-20open-20dataset-20--20with-20labels_Sous-ensemble-20principal-20--20Ensemble-20de-20donn-C3-A9es-20ouvertes-20du-20SAFF-20de-202022_23",
+      "files": 69,
+      "rows": 11367363,
+      "compressedBytes": 103016651,
+      "sourceSha256": "8140a01d56e6f13bfaf21311bd068fe10dbabc135f1719d680eca8b5276e8e5a"
+    },
+    {
+      "source": "pses-2022-2023/Subset-202-20--202022_2023-20PSES-20open-20dataset-20--20with-20labels_Sous-ensemble-202-20--20Ensemble-20de-20donn-C3-A9es-20ouvertes-20du-20SAFF-20de-202022_23",
+      "files": 69,
+      "rows": 960422,
+      "compressedBytes": 18848237,
+      "sourceSha256": "ca63b4fa2822e288c5c2883b9afafdc3b37233dcb7933870d8f1d73daec53a1f"
+    },
+    {
+      "source": "pses-2022-2023/Subset-203-20--202022_2023-20PSES-20open-20dataset-20--20with-20labels_Sous-ensemble-203-20--20Ensemble-20de-20donn-C3-A9es-20ouvertes-20du-20SAFF-20de-202022_23",
+      "files": 69,
+      "rows": 1630641,
+      "compressedBytes": 42449484,
+      "sourceSha256": "3c136afdcee300acffddc38607228acd247b279ed6e4fa9005ab5854e665fecf"
+    },
+    {
+      "source": "pses-2022-2023/Subset-204-20--202022_2023-20PSES-20open-20dataset-20--20with-20labels_Sous-ensemble-204-20--20Ensemble-20de-20donn-C3-A9es-20ouvertes-20du-20SAFF-20de-202022_23",
+      "files": 69,
+      "rows": 1472748,
+      "compressedBytes": 25763425,
+      "sourceSha256": "695b7e3055251b500df400c1c471b48430de76bebfd7eb3b016765f0be12ba13"
+    },
+    {
+      "source": "pses-2022-2023/Subset-204-20--202022_2023-20PSES-20open-20dataset-20historical-20--20with-20labels_Sous-ensemble-204-20--20Ensemble-20de-20donn-C3-A9es-20ouvertes-20historique-20du-20SAFF-20de-202022_23",
+      "files": 68,
+      "rows": 3496440,
+      "compressedBytes": 44666306,
+      "sourceSha256": "57fd45990ca7b417097869aa9ba5f2972b690a49b78c03c37e9d63e4cda878a5"
+    },
+    {
+      "source": "pses-2022-2023/Subset-205-20--202022_2023-20PSES-20open-20dataset-20--20with-20labels_Sous-ensemble-205-20--20Ensemble-20de-20donn-C3-A9es-20ouvertes-20du-20SAFF-20de-202022_23",
+      "files": 69,
+      "rows": 1925827,
+      "compressedBytes": 39621256,
+      "sourceSha256": "ea74c7dcc7b9eb41b48766e783852bbbbfd2b26b47704c13caf6b41bbf5dd5e5"
+    },
+    {
+      "source": "pses-2022-2023/Subset-206-20--202022_2023-20PSES-20open-20dataset-20--20with-20labels_Sous-ensemble-206-20--20Ensemble-20de-20donn-C3-A9es-20ouvertes-20du-20SAFF-20de-202022_23",
+      "files": 69,
+      "rows": 954922,
+      "compressedBytes": 22097611,
+      "sourceSha256": "7bafae6838ffed3464021d87a01fe728a8ffb152478f977cb03358a6da343bff"
+    },
+    {
+      "source": "pses-2022-2023/Subset-207-20--202022_2023-20PSES-20open-20dataset-20--20with-20labels_Sous-ensemble-207-20--20Ensemble-20de-20donn-C3-A9es-20ouvertes-20du-20SAFF-20de-202022_23",
+      "files": 69,
+      "rows": 880452,
+      "compressedBytes": 38834581,
+      "sourceSha256": "b2796cedbfaed6cdd8237a8a698a477dad97a693611fed87c8397efe84c25760"
+    },
+    {
+      "source": "pses-2022-2023/2022_2023_PSES_EEinfoDV_LEVEL1ID_0_to_35_SAFF_2022_2023_EEinfoDV_LEVELID_0_a_35",
+      "files": 34,
+      "rows": 890374,
+      "compressedBytes": 22156035,
+      "sourceSha256": "bf9b2e7eec60e75cb1211743de659f599895e6e06776095f7bfc41d17c06f596"
+    },
+    {
+      "source": "pses-2022-2023/2022_2023_PSES_EEinfoDV_LEVEL1I_0_36_to_95_SAFF_2022_2023__EEinfoDV_LEVEL1I_Dept_0_et_36-95",
+      "files": 36,
+      "rows": 746139,
+      "compressedBytes": 17479853,
+      "sourceSha256": "cec8ecad0ee871b27472faa8d0a70f7d11ecd7a116d8aa51cca266aeee835381"
+    }
+  ]
+}

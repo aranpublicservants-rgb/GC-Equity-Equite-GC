@@ -7,7 +7,7 @@
   "verified": 380,
   "hosted": 383,
   "downloadable": 383,
-  "searchable": 183,
+  "searchable": 202,
   "departmental": 164,
   "analysis": 109,
   "excluded": 155,
@@ -9021,7 +9021,7 @@
     "data/employer-equity-sources-2026-11/cse/cse-ee-and-first-official-languages-2024-2025.csv"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -9046,7 +9046,7 @@
     "data/employer-equity-sources-2026-11/cse/cse-ee-and-first-official-languages-2022-2023.csv"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -9072,7 +9072,7 @@
     "data/employer-equity-sources-2026-11/cse/cse-workforce-representation-2022-06-30-fr.csv"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -9103,7 +9103,7 @@
     "data/employer-equity-sources-2026-11/cse/cse-employment-equity-2020.csv"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -9204,7 +9204,7 @@
     "data/employer-equity-sources-2026-11/csis/csis-ee-representation-2020.csv"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -9229,7 +9229,7 @@
     "data/register-gaps-2026-11/u-8e3153d0ba4b43bd/distribution-designated-groups_age.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -9248,7 +9248,7 @@
     "data/employer-equity-sources-2026-11/csis/csis-designated-group-members-by-age-range-2018-2019.csv"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -9341,7 +9341,7 @@
     "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2018-2019.xlsx"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -9371,7 +9371,7 @@
     "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2019-2020.xlsx"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -9401,7 +9401,7 @@
     "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2020-2021.xlsx"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -9431,7 +9431,7 @@
     "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2021-2022.xlsx"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -9461,7 +9461,7 @@
     "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2022-2023.xlsx"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -9491,7 +9491,7 @@
     "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2023-2024.xlsx"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -9521,7 +9521,7 @@
     "data/employer-equity-sources-2026-11/csps/csps-ee-representation-2024-2025.xlsx"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -9663,7 +9663,7 @@
     "data/register-gaps-2026-11/u-f1c18b7250d578c5/notes_vacacc.xlsx.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
@@ -9699,7 +9699,7 @@
     "data/employer-equity-sources-2026-11/dnd/dnd-civilians-workplace-representation-2019-2022.csv"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -9760,7 +9760,7 @@
     "data/employer-equity-sources-2026-11/dnd/dnd-civilian-employee-gender-distribution-2021-2023.csv"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null,
@@ -9888,7 +9888,7 @@
     "data/register-gaps-2026-11/u-b9a02f24cfb7f2a6/od-2020-00005-caf-designated-groups-by-component-and-deu-01-january-2021-fr-2.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 3,
    "analysis": [],
    "excluded": null
@@ -10002,7 +10002,7 @@
     "data/register-gaps-2026-11/u-db0a462f90443d00/HRS-Datasets-2019.csv.gz"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
