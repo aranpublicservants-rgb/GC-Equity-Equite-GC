@@ -11,6 +11,16 @@ const reference=await page.evaluate(()=>({stylesheet:[...document.querySelectorA
 if(route==='index.html'){const hero=await page.locator('#gc-dashboard>.gce-intro').evaluate(el=>({background:getComputedStyle(el).backgroundImage,font:getComputedStyle(el.querySelector('h1')).fontFamily}));assert.match(hero.background,/linear-gradient/,'GC Equity must have the reference hero');assert.match(hero.font,/system-ui/,'GC Equity must use recourse typography');}
 console.log('PASS shared header',width,route);
 }
+// French equity-group navigation preserves the language and the canonical French Indigenous route.
+await page.goto(base+'index.html?lang=fr#equity-groups',{waitUntil:'domcontentloaded',timeout:90000});
+await page.waitForFunction(()=>document.documentElement.lang.startsWith('fr'));
+const indigenous=page.locator('#equity-groups a[href*="communities/indigenous/"]');
+assert.match(await indigenous.getAttribute('href'),/communities\/indigenous\/fr\.html\?lang=fr/);
+assert.equal(await page.locator('#equity-groups a[href*="accessibility-inclusion/disability-data.html"]').count(),1);
+await page.goto(base+'women-femmes/?lang=en',{waitUntil:'domcontentloaded',timeout:90000});
+await page.locator('#gce-global-shell .gce-global-language').click();
+await page.waitForFunction(()=>document.documentElement.lang.startsWith('fr'));
+console.log('PASS equity-group language continuity',width);
 // Indigenous analytical sections support direct links and keyboard navigation.
 await page.goto(base+'communities/indigenous/#view-experience',{waitUntil:'domcontentloaded',timeout:90000});
 await page.locator('#view-experience').waitFor({state:'visible'});

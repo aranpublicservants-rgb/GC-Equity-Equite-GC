@@ -145,12 +145,10 @@ body:has(#gcw-footer) #equity-related-static{display:none}
 <a href="women-femmes/" data-gce-en="Women" data-gce-fr="Femmes">Women</a>
 <a href="communities/indigenous/" data-gce-en="Indigenous employees" data-gce-fr="Employés autochtones">Indigenous employees</a>
 <a href="accessibility-inclusion/disability-data.html" data-gce-en="Employees with disabilities" data-gce-fr="Employés en situation de handicap">Employees with disabilities</a>
-<a href="accessibility-inclusion/"  data-gce-en="Accessibility and inclusion" data-gce-fr="Accessibilité et inclusion">Accessibility and inclusion</a>
 <a href="?group=v#equity-data" data-gce-en="Racialized employees" data-gce-fr="Employés racisés">Racialized employees</a>
 <a href="communities/black/" data-gce-en="Black employees" data-gce-fr="Employés noirs">Black employees</a>
 <a href="?group=lgbt#equity-data" data-gce-en="2SLGBTQIA+ employees" data-gce-fr="Employés 2ELGBTQIA+">2SLGBTQIA+ employees</a>
 <a href="youth-and-students/" data-gce-en="Youth and students" data-gce-fr="Jeunes et étudiants">Youth and students</a>
-<a href="#public-group-picker" data-gce-en="Compare employee groups" data-gce-fr="Comparer les groupes d’employés">Compare employee groups</a>
 </div></section>
 <section id="equity-data" class="gce-major-section" aria-labelledby="equity-title">
 <h2 id="equity-title" data-gce-en="Equity across the public service" data-gce-fr="Équité dans l’ensemble de la fonction publique">Equity across the public service</h2>
@@ -159,6 +157,8 @@ body:has(#gcw-footer) #equity-related-static{display:none}
 <h2 id="resources-title" data-gce-en="Compare evidence and take action" data-gce-fr="Comparer les données et agir">Compare evidence and take action</h2>
 <p class="gce-action-intro" data-gce-en="Choose a comparison tool below, or use the filters to explore published data." data-gce-fr="Choisissez un outil de comparaison ci-dessous ou utilisez les filtres pour explorer les données publiées.">Choose a comparison tool below, or use the filters to explore published data.</p><div class="gce-related-groups">
 <details id="barrier-start"><summary  data-gce-en="Identify and compare barriers" data-gce-fr="Repérer et comparer les obstacles">Identify and compare barriers</summary><ul class="gce-resource-list">
+<li><a href="#public-group-picker" data-gce-en="Compare employee groups" data-gce-fr="Comparer les groupes d’employés">Compare employee groups</a></li>
+<li><a href="accessibility-inclusion/"  data-gce-en="Accessibility and inclusion" data-gce-fr="Accessibilité et inclusion">Accessibility and inclusion</a></li>
 <li><a href="barrier-comparisons/"  data-gce-en="Compare workplace barriers across organizations" data-gce-fr="Comparer les obstacles au travail entre les organismes">Compare workplace barriers across organizations</a></li>
 <li><a href="explorer.html"  data-gce-en="Explore harassment, discrimination and other survey results" data-gce-fr="Explorer les résultats des sondages sur le harcèlement, la discrimination et d’autres sujets">Explore harassment, discrimination and other survey results</a></li>
 <li><a href="#public-organization-comparison" data-gce-scope="public" data-gce-topic="workforce" data-gce-en="Compare departments and agencies" data-gce-fr="Comparer les ministères et organismes">Compare departments and agencies</a></li>
@@ -269,7 +269,7 @@ body:has(#gcw-footer) #equity-related-static{display:none}
 <li><a href="https://trello.com/b/jvPOpcye/aran-community-resource-library"  data-gce-en="ARAN community resource library" data-gce-fr="Bibliothèque communautaire de ressources du RAAR">ARAN community resource library</a></li>
 </ul><span id="companion-site-directory"></span></div></details></div>
 <noscript><p>JavaScript is required to display the tables for individual organizations. The original source files can be read in <a href="sources.html">Sources and methods</a>. / JavaScript est nécessaire pour afficher les tableaux par organisme. Les fichiers sources se trouvent dans <a href="sources.html">Sources et méthodes</a>.</p></noscript>
-</main>
+</main><script id="gce-group-language-routing">(()=>{const root=document.getElementById('gc-dashboard');if(!root)return;function sync(){const fr=document.documentElement.lang.startsWith('fr'),base=new URL('./',location.href);for(const a of root.querySelectorAll('#equity-groups a[href],#related-public-resources a[href]')){const raw=a.getAttribute('href');if(!raw||raw.startsWith('#'))continue;const u=new URL(raw,location.href);if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))continue;const relative=u.pathname.slice(base.pathname.length);if(relative==='communities/indigenous/'||relative==='communities/indigenous/fr.html')u.pathname=base.pathname+'communities/indigenous/'+(fr?'fr.html':'');u.searchParams.set('lang',fr?'fr':'en');a.href=u.href;}}sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
 <footer id="equity-related-static" style="max-width:1190px;margin:2rem auto;padding:1rem;border-top:1px solid currentColor"><p><a href="https://aranpublicservants-rgb.github.io/aran-raar/"  data-gce-en="Independent resource created by ARAN" data-gce-fr="Ressource indépendante créée par le RAAR">Independent resource created by ARAN</a></p></footer><script>(()=>{const sync=()=>{document.title=document.documentElement.lang.startsWith('fr')?'Équité-GC | Données sur l’équité dans la fonction publique fédérale':'GC Equity | Federal public service equity data';};new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});sync();})();</script><script id="gce-front-door-script">
 (function(){'use strict';
 const $=id=>document.getElementById(id),fr=()=>document.documentElement.lang.startsWith('fr'),L=(en,f)=>fr()?f:en;
