@@ -1,31 +1,20 @@
 #!/usr/bin/env python3
-"""Build the shared site inventory: one record, generated from the repository, of what exists.
+"""Report what the site does with every data file, and compare it with the source register's flags.
 
-Both AI sessions and people working on this site should read docs/SITE-INVENTORY.md before proposing work and
-re-run this script after changing the site.  It has two parts:
-
-  Generated (never edit by hand; derived from git-tracked files):
-    * every page: title, kind (section page, tool, department profile), the scripts it loads and the data files it
-      or its scripts read;
-    * every data file under data/ and assets/ (and section data folders): which pages and which build or check
-      scripts reference it, so "hosted but used nowhere" is a fact, not a guess;
-    * every GitHub Actions workflow and what starts it;
-    * source register totals.
-
-  Maintained by hand in docs/site-work-register.json (checked by this script):
-    * capabilities: what the site can already do, with the pages and data that do it;
-    * known defects and outstanding work: owner, status, the evidence for the problem and how it will be tested.
-    Every path named there must exist, or this script fails.  Each entry says who last verified it and when.
-
-Writes docs/site-inventory.json and docs/SITE-INVENTORY.md.  Exit 1 if the work register names a missing path or
-is malformed.  Run it with --check to fail when the committed files are out of date.
+Supports the shared inventory in docs/project-inventory/ (maintained with the other session; read its README and
+work queue before proposing work).  Generated from git-tracked files, read-only on everything else:
+  * every page: title, kind, the scripts it loads and the data files it or its scripts read;
+  * every data file under data/, assets/ and section data folders: used by the site, feeds a build script, offered
+    for download only, held for fetching or checks, or not referenced, with the pages and scripts involved;
+  * every workflow and what starts it;
+  * the source register's "used in analysis" flag against what the site actually does with each entry's files.
+Writes docs/project-inventory/data-usage.json and data-usage.md.  --check fails if they are out of date.
 """
 import collections, html, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REGISTER = ROOT / "docs/site-work-register.json"
-OUT_JSON = ROOT / "docs/site-inventory.json"
-OUT_MD = ROOT / "docs/SITE-INVENTORY.md"
+OUT_JSON = ROOT / "docs/project-inventory/data-usage.json"
+OUT_MD = ROOT / "docs/project-inventory/data-usage.md"
 # Pages and scripts whose job is to list or offer files for download (catalogues, source tables, register copies).
 # A file used only by these is "offered for download only", not analysed or displayed.
 LISTING_PAGES = {"register-copies.html", "data-catalogue.html", "sources.html", "source-table.html", "source-access.html",
@@ -139,7 +128,7 @@ def main(check=False):
     # Build scripts that turn source files into what pages show (not fetchers, checkers or listings).  They often
     # name a source by its published file name only, with the folder passed on the command line.
     UTILITY = re.compile(r"scripts/(fetch|archive|update-data-checksums|check|verify|classify|reconcile|build-register|"
-                         r"build-data-coverage|build-site-inventory|inventory|recover|partition|import|restore|add-register|probe)")
+                         r"build-data-coverage|report-data-usage|scan-project-inventory|inventory|recover|partition|import|restore|add-register|probe)")
     build_scripts = [s for s in scripts if not UTILITY.match(s)]
     build_text = {s: text(s) for s in build_scripts}
     names = collections.Counter(re.sub(r"\.gz$", "", pathlib.PurePosixPath(d).name) for d in data_files)
@@ -192,26 +181,9 @@ def main(check=False):
     disagree_up = [e for e in reg_recs if not e["registerAnalysis"] and e["site"] in RANK[:2]]
     disagree_down = [e for e in reg_recs if e["registerAnalysis"] and e["site"] not in RANK[:2]]
 
-    # Hand-maintained work register: validate.
-    wr = json.loads(REGISTER.read_text(encoding="utf-8"))
-    problems = []
-    for section in ("capabilities", "work"):
-        for e in wr.get(section, []):
-            for need in ("id", "title", "status", "verifiedBy", "verifiedOn"):
-                if not e.get(need): problems.append(f"{section} {e.get('id')}: missing {need}")
-            for p in e.get("pages", []) + e.get("data", []) + e.get("evidence", []):
-                if not (p.startswith("http") or p in ("docs/site-inventory.json", "docs/SITE-INVENTORY.md") or (ROOT / p.split("#")[0]).exists()): problems.append(f"{section} {e['id']}: no such path {p}")
-    statuses = {"capabilities": {"in place", "in place, needs review", "partial"},
-                "work": {"open", "in progress", "blocked", "done", "dropped"}}
-    for section, allowed in statuses.items():
-        for e in wr.get(section, []):
-            if e.get("status") not in allowed: problems.append(f"{section} {e.get('id')}: status must be one of {sorted(allowed)}")
-    if problems:
-        print("\n".join(problems)); return 1
-
     kinds = collections.Counter(p["kind"] for p in page_recs)
     states = collections.Counter(d["state"] for d in data_recs)
-    inv = {"generatedFrom": "git-tracked files; run python3 scripts/build-site-inventory.py",
+    inv = {"generatedFrom": "git-tracked files; run python3 scripts/report-data-usage.py",
            "totals": {"pages": dict(kinds), "dataFiles": dict(states), "workflows": len(wf_recs), "register": register},
            "registerVsSite": {"registerSaysUnusedButSiteUses": [e["id"] for e in disagree_up],
                               "registerSaysUsedButSiteDoesNot": [e["id"] for e in disagree_down], "entries": reg_recs},
@@ -219,26 +191,12 @@ def main(check=False):
     new_json = json.dumps(inv, indent=1, ensure_ascii=False) + "\n"
 
     # Markdown
-    L = ["# Site inventory", "",
-         "**Read this before proposing work. Update `docs/site-work-register.json` and re-run",
-         "`python3 scripts/build-site-inventory.py` after changing the site.** Sections marked *generated* come from the",
-         "repository itself; the capability and work sections are maintained by hand and checked by the script.", "",
-         "## Rules for proposing work", "",
-         "A proposed improvement must name: (1) the existing page, tool or data it changes, from this inventory;",
-         "(2) the specific deficiency, with evidence a reviewer can check; (3) the measurable benefit; (4) how it will be",
-         "tested. If it is not in this inventory, check the repository before assuming it is missing: a dataset listed",
-         "as not searchable or not used in analysis in the source register may still be shown on a page.", "",
-         "## Capabilities (maintained by hand)", "", "| ID | Capability | Status | Where | Last verified |", "|---|---|---|---|---|"]
-    for e in wr["capabilities"]:
-        where = ", ".join(f"`{p}`" for p in e.get("pages", [])[:4])
-        L.append(f"| {e['id']} | {e['title']} | {e['status']} | {where} | {e['verifiedBy']}, {e['verifiedOn']} |")
-    L += ["", "## Known defects and outstanding work (maintained by hand)", "",
-          "| ID | Item | Owner | Status | Evidence | Test |", "|---|---|---|---|---|---|"]
-    order = {"in progress": 0, "open": 1, "blocked": 2, "done": 3, "dropped": 4}
-    for e in sorted(wr["work"], key=lambda e: (order[e["status"]], e["id"])):
-        ev = "; ".join(f"`{p}`" for p in e.get("evidence", [])[:3]) or e.get("evidenceNote", "")
-        L.append(f"| {e['id']} | {e['title']} | {e.get('owner', '')} | {e['status']} | {ev} | {e.get('test', '')} |")
-    L += ["", "## Totals (generated)", "",
+    L = ["# Data usage: what the site does with each data file", "",
+         "Generated by `scripts/report-data-usage.py` from git-tracked files; supports the shared inventory in",
+         "`docs/project-inventory/` (read its README and work queue first). It answers, file by file, whether a page or",
+         "site script uses the file, a build script turns it into something a page shows, it is only offered for download,",
+         "or it is only held for fetching and checks. Static evidence only: no browser run, no judgement of value.", ""]
+    L += ["## Totals", "",
           f"- Pages: {sum(kinds.values())} ({', '.join(f'{v} {k}' for k, v in kinds.most_common())}).",
           f"- Data files: {sum(states.values())} ({', '.join(f'{v} {k}' for k, v in states.most_common())}).",
           f"- GitHub Actions workflows: {len(wf_recs)}.",
@@ -246,7 +204,7 @@ def main(check=False):
           f"{register['searchable']} searchable, {register['analysis']} used in analysis, {register['verified']} fully verified. "
           "\"Searchable\" and \"used in analysis\" are narrow technical flags (in the assistant catalogue; named by a build script); "
           "the per-file table below is the better guide to what the site actually uses.", "",
-          "## Source register vs what the site does (generated)", "",
+          "## Source register vs what the site does ", "",
           f"- The register says **not used in analysis**, but the site uses or builds from the files: {len(disagree_up)} entries.",
           f"- The register says **used in analysis**, but no page or build script reads the entry's own hosted copies: {len(disagree_down)} entries"
           + (": " + ", ".join(e["id"] for e in disagree_down) if disagree_down else "") + ". "
@@ -254,14 +212,14 @@ def main(check=False):
           "Check that code before treating any of these as unused.", "",
           "| What the site does with the entry's files | Entries |", "|---|---|"]
     for k, v in collections.Counter(e["site"] for e in reg_recs).most_common(): L.append(f"| {k} | {v} |")
-    L += ["", "Per-entry detail: `registerVsSite` in `docs/site-inventory.json`.", "",
-          "## Section pages and tools (generated)", "", "| Page | Kind | Title | Data files read |", "|---|---|---|---|"]
+    L += ["", "Per-entry detail: `registerVsSite` in `docs/project-inventory/data-usage.json`.", "",
+          "## Section pages and tools ", "", "| Page | Kind | Title | Data files read |", "|---|---|---|---|"]
     for p in page_recs:
         if p["kind"] != "department profile":
             L.append(f"| `{p['path']}` | {p['kind']} | {p['title'][:70].replace('|', '/')} | {len(p['data'])} |")
     L += ["", f"Department profiles: {kinds.get('department profile', 0)} pages built by `scripts/build-department-pages.py`; "
-          "listed individually in `docs/site-inventory.json`.", "",
-          "## Data files by folder (generated)", "",
+          "listed individually in `docs/project-inventory/data-usage.json`.", "",
+          "## Data files by folder ", "",
           "| Folder | Files | Used by the site | Feeds a build script | Unclear (same file name) | Offered for download only | Held for fetching or checks | Not referenced |", "|---|---|---|---|---|---|---|---|"]
     by_dir = collections.defaultdict(collections.Counter)
     for d in data_recs:
@@ -271,13 +229,13 @@ def main(check=False):
         L.append(f"| `{k}` | {sum(c.values())} | {c['used by the site']} | {c['feeds a build script']} | {c['unclear: a build script names a file of the same name']} | {c['offered for download only']} | {c['held for fetching or checks']} | {c['not referenced anywhere']} |")
     L += ["", "\"Not referenced\" means no page, shared script, build script or workflow names the file or its folder. That is",
           "a lead, not a verdict: check the file before treating it as unused.", "",
-          "## Workflows (generated)", "", "| Workflow | Started by |", "|---|---|"]
+          "## Workflows ", "", "| Workflow | Started by |", "|---|---|"]
     for w in wf_recs: L.append(f"| `{w['path']}` {w['name']} | {', '.join(w['triggers'])} |")
     new_md = "\n".join(L) + "\n"
 
     if check:
         stale = [p.name for p, new in ((OUT_JSON, new_json), (OUT_MD, new_md)) if not p.exists() or p.read_text(encoding="utf-8") != new]
-        if stale: print("Out of date:", ", ".join(stale), "- run python3 scripts/build-site-inventory.py"); return 1
+        if stale: print("Out of date:", ", ".join(stale), "- run python3 scripts/report-data-usage.py"); return 1
         print("Site inventory is up to date."); return 0
     OUT_JSON.write_text(new_json, encoding="utf-8"); OUT_MD.write_text(new_md, encoding="utf-8")
     print(json.dumps(inv["totals"], indent=1))
