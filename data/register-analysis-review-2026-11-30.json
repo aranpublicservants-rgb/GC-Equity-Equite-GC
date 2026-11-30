@@ -1,5 +1,5 @@
 {
- "about": "Reviewed decisions on the source register's \"used in analysis\" flag, 2026-11-30 (shared work queue W-007). The automatic flag matches any mention of an entry's URL or file name, so a link to a shared dataset page counts as use. Each entry here was checked by reading the code. scripts/reconcile-source-register.py applies these decisions; delete an entry to return to the automatic flag.",
+ "about": "Reviewed decisions on the source register's \"used in analysis\" flag, 2026-11-30 (shared work queue W-007). The automatic flag matches any mention of an entry's URL or file name, so a link to a shared dataset page counts as use. Each entry here was checked by reading the code. scripts/reconcile-source-register.py applies these decisions; delete an entry to return to the automatic flag. Second pass (same day): GC-0084 and GC-0267 corrected after the register stopped attaching a whole dataset's files to one entry; GC-0085 to GC-0088 added.",
  "reviewedBy": "Claude Code (source-recovery session)",
  "reviewedOn": "2026-11-30",
  "entries": {
@@ -118,11 +118,37 @@
    "evidence": "These read data/open-canada-2026-11/pses-2024/subset-1-sous-ensemble-1.csv.gz, another copy of the same file."
   },
   "GC-0084": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Corrected: GC-0084 is the 2018 all-departments table (CFPPSC_SNPS01). build-where-data-agree.py S18_FILES reads CFPPSC_SNPS02 to 05 (GC-0085 to GC-0088), not SNPS01. The first review relied on a dataset-level hosted list that held all 22 files."
+  },
+  "GC-0085": {
    "verdict": "used",
    "analysis": [
     "scripts/build-where-data-agree.py"
    ],
-   "evidence": "build-where-data-agree.py reads the 2018 files from data/open-canada-2026-11/snps-2018/ (S18_FILES), another copy of the same files."
+   "evidence": "build-where-data-agree.py S18_FILES reads the 2018 file for women from data/open-canada-2026-11/snps-2018/."
+  },
+  "GC-0086": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-where-data-agree.py"
+   ],
+   "evidence": "build-where-data-agree.py S18_FILES reads the 2018 file for persons with disabilities from data/open-canada-2026-11/snps-2018/."
+  },
+  "GC-0087": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-where-data-agree.py"
+   ],
+   "evidence": "build-where-data-agree.py S18_FILES reads the 2018 file for visible minorities from data/open-canada-2026-11/snps-2018/."
+  },
+  "GC-0088": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-where-data-agree.py"
+   ],
+   "evidence": "build-where-data-agree.py S18_FILES reads the 2018 file for Indigenous Peoples from data/open-canada-2026-11/snps-2018/."
   },
   "GC-0148": {
    "verdict": "not used",
@@ -222,11 +248,9 @@
    "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
   },
   "GC-0267": {
-   "verdict": "used",
-   "analysis": [
-    "systemic-change/department-evidence.js"
-   ],
-   "evidence": "department-evidence.js reads data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-or-agency-march-2026-en.csv."
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Corrected: GC-0267 is the total-population table (579 bytes, 34 rows: population-of-the-federal-public-service-march-2026). No page or script reads it. department-evidence.js reads the by-department table, which is GC-0269. The first review relied on a dataset-level hosted list."
   },
   "GC-0268": {
    "verdict": "not used",

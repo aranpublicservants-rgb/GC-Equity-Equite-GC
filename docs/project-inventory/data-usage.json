@@ -13,13 +13,13 @@
    "offered for download only": 259,
    "unclear: a build script names a file of the same name": 3
   },
-  "workflows": 37,
+  "workflows": 40,
   "register": {
    "asOf": "2026-11-29",
    "eligible": 383,
    "hosted": 382,
-   "searchable": 206,
-   "analysis": 85,
+   "searchable": 205,
+   "analysis": 83,
    "verified": 380
   }
  },
@@ -774,13 +774,10 @@
    {
     "id": "GC-0084",
     "name": "SNPS 2018 - By department (including all departments)",
-    "registerAnalysis": true,
-    "registerSearchable": true,
+    "registerAnalysis": false,
+    "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "scripts/build-where-data-agree.py"
-    ],
-    "reviewed": "used"
+    "reviewed": "not used"
    },
    {
     "id": "GC-0085",
@@ -790,7 +787,8 @@
     "site": "used by the site",
     "registerAnalysisBy": [
      "scripts/build-where-data-agree.py"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0086",
@@ -800,7 +798,8 @@
     "site": "used by the site",
     "registerAnalysisBy": [
      "scripts/build-where-data-agree.py"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0087",
@@ -810,7 +809,8 @@
     "site": "used by the site",
     "registerAnalysisBy": [
      "scripts/build-where-data-agree.py"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0088",
@@ -820,7 +820,8 @@
     "site": "used by the site",
     "registerAnalysisBy": [
      "scripts/build-where-data-agree.py"
-    ]
+    ],
+    "reviewed": "used"
    },
    {
     "id": "GC-0089",
@@ -2110,13 +2111,10 @@
    {
     "id": "GC-0267",
     "name": "Federal public service statistics - Population of the federal public service (EN)",
-    "registerAnalysis": true,
+    "registerAnalysis": false,
     "registerSearchable": false,
     "site": "offered for download only",
-    "registerAnalysisBy": [
-     "systemic-change/department-evidence.js"
-    ],
-    "reviewed": "used"
+    "reviewed": "not used"
    },
    {
     "id": "GC-0268",
@@ -8982,7 +8980,7 @@
    "title": "Find equity information and tools | GC Equity",
    "scripts": [],
    "data": [],
-   "bytes": 17636
+   "bytes": 18111
   },
   {
    "path": "western-economic-diversification-canada-incl-pacifican-and-prairiescan/index.html",
@@ -10574,12 +10572,16 @@
    ],
    "pageCount": 250,
    "buildScripts": [
+    "scripts/audit-department-builder-drift.py",
+    "scripts/audit-department-route-consistency.py",
     "scripts/build-department-group-trends.py",
     "scripts/build-department-pages.py",
     "scripts/build-department-survey-trends.py",
     "scripts/build-local-equity-ai.mjs",
     "scripts/build-website-directory.py",
-    "scripts/refresh-profile-publications.py"
+    "scripts/evaluate-existing-semantic-search.mjs",
+    "scripts/refresh-profile-publications.py",
+    "scripts/replay-keyword-search.cjs"
    ],
    "otherScripts": [
     ".github/workflows/consolidated-navigation-check.yml",
@@ -11513,14 +11515,16 @@
    "pages": [],
    "pageCount": 0,
    "buildScripts": [
-    "scripts/build-local-equity-ai.mjs"
+    "scripts/build-local-equity-ai.mjs",
+    "scripts/evaluate-existing-semantic-search.mjs",
+    "scripts/replay-keyword-search.cjs"
    ],
    "otherScripts": [
     ".github/workflows/local-equity-ai-tests.yml",
     ".github/workflows/local-equity-ai.yml",
     "scripts/build-local-equity-ai.mjs",
-    "scripts/probe-curated-synonyms.cjs",
-    "scripts/probe-keyword-search.cjs"
+    "scripts/check-internal-links.py",
+    "scripts/evaluate-existing-semantic-search.mjs"
    ]
   },
   {
@@ -11606,7 +11610,9 @@
    "buildScripts": [
     "scripts/build-equity-reports.py",
     "scripts/build-local-equity-ai.mjs",
-    "scripts/build-workspace.mjs"
+    "scripts/build-workspace.mjs",
+    "scripts/evaluate-existing-semantic-search.mjs",
+    "scripts/replay-keyword-search.cjs"
    ],
    "otherScripts": [
     ".github/workflows/local-equity-ai.yml",
@@ -11622,11 +11628,13 @@
    "pages": [],
    "pageCount": 0,
    "buildScripts": [
-    "scripts/build-local-equity-ai.mjs"
+    "scripts/build-local-equity-ai.mjs",
+    "scripts/evaluate-existing-semantic-search.mjs"
    ],
    "otherScripts": [
     ".github/workflows/local-equity-ai.yml",
-    "scripts/build-local-equity-ai.mjs"
+    "scripts/build-local-equity-ai.mjs",
+    "scripts/evaluate-existing-semantic-search.mjs"
    ]
   },
   {
@@ -71329,6 +71337,7 @@
    "path": ".github/workflows/consolidated-navigation-check.yml",
    "name": "Consolidated navigation and branch browser checks",
    "triggers": [
+    "pull_request",
     "workflow_dispatch"
    ]
   },
@@ -71344,6 +71353,13 @@
    "name": "Department assistants against original survey rows",
    "triggers": [
     "schedule",
+    "workflow_dispatch"
+   ]
+  },
+  {
+   "path": ".github/workflows/department-builder-safety.yml",
+   "name": "Department builder safety and preservation audit",
+   "triggers": [
     "workflow_dispatch"
    ]
   },
@@ -71378,6 +71394,13 @@
   {
    "path": ".github/workflows/inventory-large-sources.yml",
    "name": "Inventory large open.canada.ca files",
+   "triggers": [
+    "workflow_dispatch"
+   ]
+  },
+  {
+   "path": ".github/workflows/keyword-search-review.yml",
+   "name": "Exact keyword search evaluation",
    "triggers": [
     "workflow_dispatch"
    ]
@@ -71486,6 +71509,13 @@
   {
    "path": ".github/workflows/restore-verified-source-files.yml",
    "name": "Restore verified GC Equity source tables",
+   "triggers": [
+    "workflow_dispatch"
+   ]
+  },
+  {
+   "path": ".github/workflows/semantic-search-evaluation.yml",
+   "name": "Evaluate existing optional meaning search",
    "triggers": [
     "workflow_dispatch"
    ]

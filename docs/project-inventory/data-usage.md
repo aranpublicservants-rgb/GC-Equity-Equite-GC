@@ -9,14 +9,14 @@ or it is only held for fetching and checks. Static evidence only: no browser run
 
 - Pages: 341 (233 department profile, 83 page, 25 tool).
 - Data files: 5167 (2785 feeds a build script, 2097 used by the site, 259 offered for download only, 23 held for fetching or checks, 3 unclear: a build script names a file of the same name).
-- GitHub Actions workflows: 37.
-- Source register (2026-11-29): 383 eligible entries; 382 hosted, 206 searchable, 85 used in analysis, 380 fully verified. "Searchable" and "used in analysis" are narrow technical flags (in the assistant catalogue; named by a build script); the per-file table below is the better guide to what the site actually uses.
+- GitHub Actions workflows: 40.
+- Source register (2026-11-29): 383 eligible entries; 382 hosted, 205 searchable, 83 used in analysis, 380 fully verified. "Searchable" and "used in analysis" are narrow technical flags (in the assistant catalogue; named by a build script); the per-file table below is the better guide to what the site actually uses.
 
 ## Source register vs what the site does 
 
 - The register says **not used in analysis**, but the site uses or builds from the files: 143 entries.
 - The register says **used in analysis**, but no page or build script reads the entry's own hosted copies: 0 entries. This is a lead, not a defect: the code the register names (`registerAnalysisBy` in the JSON) may read another copy of the same data. Check that code before treating any of these as unused.
-- Reviewed by reading the code (`data/register-analysis-review-*.json`, applied by the register): 50 entries, 18 used and 32 not used. These are not listed as leads.
+- Reviewed by reading the code (`data/register-analysis-review-*.json`, applied by the register): 54 entries, 20 used and 34 not used. These are not listed as leads.
 
 | What the site does with the entry's files | Entries |
 |---|---|
@@ -188,14 +188,16 @@ a lead, not a verdict: check the file before treating it as unused.
 | `.github/workflows/chart-explorer.yml` Consolidated chart explorer verification | push |
 | `.github/workflows/companion-live-browser.yml` Companion sites live browser audit | workflow_dispatch |
 | `.github/workflows/consolidate-equity-sites.yml` Consolidate equity sites | workflow_dispatch |
-| `.github/workflows/consolidated-navigation-check.yml` Consolidated navigation and branch browser checks | workflow_dispatch |
+| `.github/workflows/consolidated-navigation-check.yml` Consolidated navigation and branch browser checks | pull_request, workflow_dispatch |
 | `.github/workflows/data-assistant.yml` Guided dataset assistant | pull_request |
 | `.github/workflows/department-assistant-sources.yml` Department assistants against original survey rows | schedule, workflow_dispatch |
+| `.github/workflows/department-builder-safety.yml` Department builder safety and preservation audit | workflow_dispatch |
 | `.github/workflows/fetch-ee-annual-reports.yml` Fetch Treasury Board employment equity annual reports | workflow_dispatch |
 | `.github/workflows/fetch-large-sources.yml` Fetch large open.canada.ca files | push |
 | `.github/workflows/fetch-register-gaps.yml` Fetch public source register gaps | workflow_dispatch |
 | `.github/workflows/fswep-browser-check.yml` GC Equity FSWEP browser verification | workflow_dispatch |
 | `.github/workflows/inventory-large-sources.yml` Inventory large open.canada.ca files | workflow_dispatch |
+| `.github/workflows/keyword-search-review.yml` Exact keyword search evaluation | workflow_dispatch |
 | `.github/workflows/link-check.yml` Weekly link check | workflow_dispatch |
 | `.github/workflows/local-equity-ai-tests.yml` Built-in equity tools regression tests | pull_request, push |
 | `.github/workflows/local-equity-ai.yml` Refresh built-in equity evidence | push |
@@ -211,6 +213,7 @@ a lead, not a verdict: check the file before treating it as unused.
 | `.github/workflows/refresh-profile-publications.yml` Refresh employer publication routes | workflow_dispatch |
 | `.github/workflows/refresh-website-directory.yml` Refresh master website directory | workflow_dispatch |
 | `.github/workflows/restore-verified-source-files.yml` Restore verified GC Equity source tables | workflow_dispatch |
+| `.github/workflows/semantic-search-evaluation.yml` Evaluate existing optional meaning search | workflow_dispatch |
 | `.github/workflows/shared-site-format.yml` Standardize shared website format | push |
 | `.github/workflows/site-accessibility.yml` Site-wide accessibility check | pull_request, schedule, workflow_dispatch |
 | `.github/workflows/site-validate.yml` GC Equity site validation | pull_request, workflow_dispatch, workflow_run |

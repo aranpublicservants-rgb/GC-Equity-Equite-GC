@@ -2,11 +2,11 @@
  "summary": {
   "asOf": "2026-11-29",
   "eligible": 383,
-  "notSearchable": 177,
-  "notAnalysis": 298,
+  "notSearchable": 178,
+  "notAnalysis": 300,
   "notSearchableByBestHostedCopy": {
    "page-snapshot": 19,
-   "csv": 55,
+   "csv": 56,
    "branch-partitions": 58,
    "spreadsheet": 10,
    "document": 32,
@@ -15,11 +15,11 @@
   "readyToCatalogueByFamily": {
    "InfoBase": 8,
    "PSC-staffing": 9,
-   "PSC-surveys": 36,
+   "PSC-surveys": 37,
    "PSES": 2
   },
   "notAnalysisByTriageClass": {
-   "substantive": 283,
+   "substantive": 285,
    "documentation": 8,
    "language-twin": 6,
    "interactive": 1
@@ -1200,10 +1200,11 @@
    "period": "March 2010 to March 2026",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0268",
@@ -1632,6 +1633,19 @@
    "triageClass": "substantive",
    "searchableBlocker": "page-snapshot",
    "searchableAction": "Only a saved web page is hosted: tables must be extracted and checked (as was done for the NRC report pages).",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0084",
+   "family": "PSC-surveys",
+   "name": "SNPS 2018 - By department (including all departments)",
+   "period": "2018 (published 2019-02-20)",
+   "bestHostedCopy": "csv",
+   "notSearchable": true,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "searchableBlocker": "csv",
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {

@@ -332,7 +332,20 @@ def main():
             path, how = same[0]
             hosted = [path]
             verified = 'exact-size-' + how
-        for f in gaps.get(e['id'], []):
+        gap_files = gaps.get(e['id'], [])
+        # A dataset-level download stores every file on the shared dataset page. When some of them have exactly the
+        # register's recorded size for this entry, those are this entry's file (for example the French table only);
+        # the others belong to sibling entries and are not this entry's copy.
+        exact = [f for f in gap_files if e.get('bytes') and f.get('bytes') == e.get('bytes')]
+        if exact and len(exact) < len(gap_files):
+            gap_files = exact
+        # English and French tables can have the same size: an entry named "(EN)" or "(FR)" keeps its own language.
+        lang = re.search(r'\((EN|FR)\)\s*$', e.get('name', ''))
+        if lang and len(gap_files) > 1:
+            french = lambda f: bool(re.search(r'(effectif|statistiques|-mars-|[-_]fr(a)?[._-]|francais)', (f.get('url') or f.get('path') or '').lower()))
+            same_lang = [f for f in gap_files if french(f) == (lang.group(1) == 'FR')]
+            if same_lang: gap_files = same_lang
+        for f in gap_files:
             if e['id'] in REVIEWED_RESOURCE_URLS and f.get('url') != url:
                 continue
             # Copies made by scripts/fetch-register-gaps.py: check the stored bytes again.
