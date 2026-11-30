@@ -138,3 +138,7 @@ Baseline 14e3fce3a181f765fde99fc4bf03f558f1b5aae3. Consult [snapshot](snapshot.j
 - [#24: Clarify recourse deadlines and statistical interpretation; audit NRC tables](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/pull/24) — open, head `94e3a4bd1876ba78c182f149add197715a3cf0ca`, branch `fix/recourse-methods-nrc-review-2026-11-29`.
 
 Do not treat the queue as a complete list of possible improvements: only add a task after proving the specific deficiency. Do not remove existing capabilities based on this inventory.
+
+### Staffing survey analytical integration (GC-0122–0125, GC-0166–0167)
+
+- **Candidate 2026-11-30:** existing department staffing explorer offers original published response categories for six verified manifest cuts, lazily loaded from exact employer partitions (four 2023 broad-group cuts, two 2025 subgroup cuts). No inferred or aggregated figures, cross-period comparisons, new site or register change. Test exact headers, counts and identity of every partition; browser and bilingual validation pending.
