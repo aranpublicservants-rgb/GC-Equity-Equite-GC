@@ -56,6 +56,11 @@ function mount(){
 // actual row, reporting context and linked document, without changing destinations.
 function nameTrackerSources(){
  if(!document.getElementById('trk-search'))return;
+ if(location.pathname.includes('/employee-networks/support-tracker/')&&!document.getElementById('gce-cta-network-link')){
+  const p=el('p');p.id='gce-cta-network-link';p.className='gce-evidence-next';
+  const a=el('a','',p);const refresh=()=>{a.textContent=L('Compare the same 2024 Call to Action self-assessments with organization-wide results','Comparer les mêmes autoévaluations de 2024 de l’appel à l’action aux résultats de l’ensemble de l’organisme');a.href=route('call-to-action.html','record');};refresh();
+  const main=document.querySelector('main');if(main){const heading=main.querySelector('h1,h2');if(heading)heading.after(p);else main.prepend(p);new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
+ }
  const links=[...document.querySelectorAll('main a[href]')].filter(a=>/^(?:sources?|sourcesources?|sourcessources?)$/i.test(a.textContent.replace(/\s+/g,'')));
  const used=new Map();
  const tidy=v=>String(v||'').replace(/\s+/g,' ').trim();
