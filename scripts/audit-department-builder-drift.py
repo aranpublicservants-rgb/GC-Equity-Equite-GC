@@ -97,11 +97,17 @@ def main():
                 'profiles_with_lost_scripts':sum(bool(p['lost_scripts']) for p in profiles),
                 'profiles_with_lost_controls':sum(bool(p['lost_controls']) for p in profiles),
                 'profiles_with_changed_sections':sum(bool(p['changed_sections']) for p in profiles)}
+            # Count affected profiles per feature, not occurrences of repeated links.
+            def affected(key):
+                counts=collections.Counter()
+                for profile in profiles:counts.update(set(profile[key]))
+                return dict(counts.most_common())
+            priorities={key:affected(key) for key in ('removed_sections','added_sections','changed_sections','changed_embedded_keys','lost_ids','lost_links','lost_scripts','lost_controls')}
             report={'baseline':baseline,'normal_invocation_refused':True,'flagged_normal_invocation_refused':True,
-                'summary':summary,'builder':run,'shared_shell':shell,'evidence_gap_patch':gaps,'candidate_checks':tests,'profiles':profiles,
+                'summary':summary,'reconciliation_priorities':priorities,'builder':run,'shared_shell':shell,'evidence_gap_patch':gaps,'candidate_checks':tests,'profiles':profiles,
                 'safe_to_publish':False,'reason':'Legacy generator output is a review candidate only. A passing check does not establish preservation of reviewed wording or controls.'}
             dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-            print(json.dumps({'summary':summary,'builder_exit':run['exit'],'candidate_checks':[(t['script'],t['exit']) for t in tests],'output':str(dest)},ensure_ascii=False))
+            print(json.dumps({'summary':summary,'top_changed_sections':list(priorities['changed_sections'].items())[:15],'top_changed_embedded_keys':list(priorities['changed_embedded_keys'].items())[:15],'top_lost_links':list(priorities['lost_links'].items())[:15],'builder_exit':run['exit'],'candidate_checks':[(t['script'],t['exit']) for t in tests],'output':str(dest)},ensure_ascii=False))
         finally:git('worktree','remove','--force',str(work))
     if git('status','--porcelain').strip():raise SystemExit('Original checkout changed during audit.')
     if run['exit']!=0:raise SystemExit(run['exit'])
