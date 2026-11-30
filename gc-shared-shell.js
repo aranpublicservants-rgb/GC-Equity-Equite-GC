@@ -27,21 +27,55 @@ function mount(){
   }}return null;
  }
  language.addEventListener('click',()=>{const candidate=nativeLanguage();if(candidate)candidate.click();});
- const skip=el('a','',bar);skip.className='gce-global-skip';bar.prepend(skip);   // first Tab stop on every page (WCAG 2.4.1); hidden until focused
+ const main=document.querySelector('main,[role="main"]');
+ const targetId=main?(main.id||(main.id='gce-global-main')):'';
+ const existing=[...document.querySelectorAll('a.skip-link,a.gcw-skip,a.gce-global-skip')].filter(a=>a.getAttribute('href')==='#'+targetId);
+ const skip=existing.find(a=>a.id==='skip')||existing[0]||el('a','');
+ skip.classList.add('gce-global-skip');skip.dataset.gcePrimarySkip='1';
+ for(const duplicate of existing)if(duplicate!==skip)duplicate.remove();
+ let extra=null;const extraTarget=document.getElementById('org-search')||document.getElementById('trk-search');
+ if(extraTarget){extra=el('a','');extra.className='gce-global-skip';extra.dataset.gceSkipExtra='1';extra.href='#'+extraTarget.id;}
  const note=el('p','',bar);note.className='gce-global-note';
  function refresh(){
   brand.textContent=L('GC Equity / Équité-GC','Équité-GC / GC Equity');brand.href=route('index.html');brand.setAttribute('aria-label',L('GC Equity / Équité-GC home page','Équité-GC / GC Equity, page d’accueil'));
   nav.setAttribute('aria-label',L('GC Equity site navigation','Navigation du site Équité-GC'));
   for(let i=0;i<items.length;i++){const [path,hash,en,f]=items[i],a=links[i];a.textContent=L(en,f);a.href=route(path,hash);const u=new URL(a.href);const current=location.pathname.replace(/index\.html$/,'');const next=u.pathname.replace(/index\.html$/,'');if(next===current&&hash===location.hash.slice(1))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   const target=nativeLanguage();language.hidden=!target;language.textContent=L('Français','English');language.lang=fr()?'en':'fr';language.setAttribute('aria-label',L('Lire cette page en français','Read this page in English'));
-  skip.textContent=L('Skip to page content','Passer au contenu de la page');
+  skip.textContent=L('Skip to main content','Passer au contenu principal');
+  if(extra)extra.textContent=extraTarget.id==='org-search'?L('Skip to department picker','Passer au choix du ministère ou de l’organisme'):L('Skip to filters','Passer aux filtres');
   note.textContent=L('Independent resource based on published information. Not an official Government of Canada website.','Ressource indépendante fondée sur des renseignements publiés. Ce site n’est pas un site officiel du gouvernement du Canada.');
  }
- const main=document.querySelector('main,[role="main"]');if(main){if(!main.id)main.id='gce-global-main';skip.href='#'+main.id;skip.addEventListener('click',()=>{if(!main.hasAttribute('tabindex'))main.tabIndex=-1;main.focus({preventScroll:true});});}else skip.hidden=true;
- document.body.prepend(bar);refresh();
+ if(main){skip.href='#'+targetId;main.setAttribute('tabindex','-1');main.classList.add('gce-skip-target');}else skip.hidden=true;
+ document.body.prepend(bar);if(main){document.body.prepend(skip);if(extra)skip.after(extra);}refresh();
+ function activateSkip(e){const a=e.target.closest?.('a[data-gce-primary-skip],a[data-gce-skip-extra]');if(!a||e.type==='keydown'&&e.key!=='Enter')return;const target=document.getElementById(a.getAttribute('href').slice(1));if(!target)return;e.preventDefault();e.stopImmediatePropagation();if(a.hasAttribute('data-gce-primary-skip'))target.setAttribute('tabindex','-1');target.scrollIntoView({block:a.hasAttribute('data-gce-primary-skip')?'start':'center',behavior:'instant'});target.focus({preventScroll:true});}
+ document.addEventListener('keydown',activateSkip,true);document.addEventListener('click',activateSkip,true);
  new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  window.addEventListener('hashchange',refresh);
 }
+// The tracker displays both languages together. Name generic source links by the
+// actual row, reporting context and linked document, without changing destinations.
+function nameTrackerSources(){
+ if(!document.getElementById('trk-search'))return;
+ const links=[...document.querySelectorAll('main a[href]')].filter(a=>/^source(?:source)?$/i.test(a.textContent.replace(/\s+/g,'')));
+ const used=new Map();
+ const tidy=v=>String(v||'').replace(/\s+/g,' ').trim();
+ for(const a of links){
+  const row=a.closest('tr'),table=a.closest('table'),section=a.closest('section,article,.org');
+  const header=row?.querySelector('th[scope="row"],th')||row?.cells?.[0];
+  const period=row?.cells?.[1];
+  const context=tidy(header?.innerText||section?.querySelector('h2,h3,h4')?.innerText||table?.caption?.innerText||'');
+  const detail=period&&period!==header?tidy(period.innerText).slice(0,180):'';
+  const dest=new URL(a.href);const documentId=dest.hostname+dest.pathname;
+  // Source is the same word in both official languages. Use one visible label
+  // rather than two identical words separated by a line break. Keep context.
+  if(/^sourcesource$/i.test(a.textContent.replace(/\s+/g,'')))a.textContent='Source';
+  const label=[tidy(a.innerText||a.textContent),context,detail,documentId].filter(Boolean).join(': ');
+  const ordinal=(used.get(label)||0)+1;used.set(label,ordinal);
+  a.setAttribute('aria-label',label+(ordinal>1?' ('+ordinal+')':''));
+ }
+ const count=document.getElementById('trk-count');if(count){count.setAttribute('role','status');count.setAttribute('aria-live','polite');}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nameTrackerSources,{once:true});else nameTrackerSources();
 // Source lines under tables: show the date modified recorded for the official source
 // (data/source-dates.json, refreshed by the weekly source check).
 let sourceDates=null;

@@ -32,7 +32,7 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
   await findings.getByRole('button',{name:lang==='fr'?'Créer une invite de note':'Create briefing prompt',exact:true}).click();
   const prompt=await findings.locator('textarea').inputValue();assert.match(prompt,/2024/);assert.match(prompt,/canada\.ca/);
   const branch=p.locator('#branch-results');await branch.scrollIntoViewIfNeeded();await branch.locator('table').waitFor({state:'visible',timeout:60000});
-  const btn=branch.getByRole('button',{name:lang==='fr'?'Créer une invite de note':'Create briefing prompt',exact:true}).first();await btn.click();const branchPrompt=await branch.locator('.gce-local-copy').first().inputValue();assert.match(branchPrompt,/2024/);assert.match(branchPrompt,/canada\.ca/);
+  const tools=branch.locator('.gce-local-table-tools').first();await tools.locator('.gce-local-table-toggle').click();const btn=tools.locator('button[data-local-label="brief"]');await btn.click();assert.ok((await btn.getAttribute('aria-label')).includes(':'));const branchPrompt=await branch.locator('.gce-local-copy').first().inputValue();assert.match(branchPrompt,/2024/);assert.match(branchPrompt,/canada\.ca/);
   await branch.locator('#gce-branch-group').selectOption('Black');
   await branch.locator('#gce-branch-unit').selectOption('203');
   await branch.locator('#gce-branch-view').selectOption('heatmap');
