@@ -41,6 +41,34 @@ const CASES={
    const w=await search(CASES[lang].weak[0]);
    assert.ok(w.results>=0);
    await page.close();
+   // Real browser failure injection: no model/network dependency for ordinary results.
+   // Run at both widths in both languages, without downloading the optional model.
+   for(const width of [1280,390]){
+    const testPage=await browser.newPage({viewport:{width,height:850}});
+    try{
+     let requested=0,release;const barrier=new Promise(resolve=>{release=resolve});
+     await testPage.route('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1',async route=>{requested++;await barrier;await route.abort('failed')});
+     await testPage.goto(base+'?lang='+lang);
+     const panel=testPage.locator('#gce-local-search'),input=panel.locator('input[type=search]'),submit=panel.locator('button[type=submit]'),smart=panel.getByRole('button',{name:lang==='en'?'Search by meaning (AI)':'Rechercher par sens (IA)',exact:true}),state=panel.locator('[role=status]').first();
+     await input.waitFor();await input.fill(CASES[lang].strong[0]);await submit.click();
+     await state.filter({hasText:CASES[lang].ok}).waitFor();
+     const links=()=>panel.locator('ol a').evaluateAll(aa=>aa.map(a=>a.href));
+     const ordinary=await links();assert.ok(ordinary.length>0);
+     assert.equal(requested,0,'Ordinary search must not download the model');
+     await smart.click();
+     await state.filter({hasText:lang==='en'?'Loading local AI':'Chargement de l’IA locale'}).waitFor();
+     assert.deepEqual(await links(),ordinary,'Ordinary links remain visible while the optional model loads');
+     assert.equal(await smart.isEnabled(),false);
+     assert.equal(await submit.isEnabled(),true);
+     release();
+     await state.filter({hasText:lang==='en'?'AI model unavailable':'Modèle d’IA indisponible'}).waitFor();
+     assert.deepEqual(await links(),ordinary,'Model failure preserves ordinary search results');
+     assert.equal(await smart.isEnabled(),true);
+     assert.equal(requested,1,'Optional model request intercepted');
+     assert.equal(await testPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'Search layout fits viewport');
+     console.log('PASS optional AI failure fallback '+lang+' '+width);
+    }finally{await testPage.close()}
+   }
   }
   console.log('PASS keyword search says when it is not confident (EN/FR), ordinary status for strong matches');
  }finally{await browser.close();server.close();}
