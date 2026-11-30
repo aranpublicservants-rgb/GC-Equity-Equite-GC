@@ -61,3 +61,7 @@ After work: (1) record commit/PR, (2) update the matching queue entry, (3) descr
 Record a separate outcome and evidence for each of these 14 checks: deployment; navigation and direct links; source-data accuracy; English/French functional parity; desktop/mobile layout; filter/sort behavior; charts and tables; downloads and copying; assistants and failure paths; keyboard operation; accessibility and contrast; missing/suppressed data; preserved functionality; reference-design consistency. A static pass is not a rendered pass. Screen-reader and independent legal/statistical reviews must remain distinct.
 
 For large handoffs, split into approximately 50 MB chunks with headers, reconciled row counts and a manifest of checksums and byte sizes. Never hand off an unsplit file above 256 MiB.
+
+## Current takeover instruction (2026-11-30)
+
+The owner has asked the current implementation session to take over remaining assignments. Check current main and open branches before editing. Racialized and Pride have already been integrated; do not duplicate them or overwrite the prior owner's verified source data. Existing branch work is consolidated for review on fix/group-hubs-and-coordinated-takeover-20261130. The 76-item plan's explicit independent review, scope, removal and publication safeguards still apply. Never count a prepared patch as a verified deployment.
