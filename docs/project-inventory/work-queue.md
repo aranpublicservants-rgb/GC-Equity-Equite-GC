@@ -239,3 +239,64 @@ Do not treat the queue as a complete list of possible improvements: only add a t
 ### Staffing survey analytical integration (GC-0122–0125, GC-0166–0167)
 
 - **Candidate 2026-11-30:** existing department staffing explorer offers original published response categories for six verified manifest cuts, lazily loaded from exact employer partitions (four 2023 broad-group cuts, two 2025 subgroup cuts). No inferred or aggregated figures, cross-period comparisons, new site or register change. Test exact headers, counts and identity of every partition; browser and bilingual validation pending.
+
+## Reconciled 76-item handoff: existing-site batch (2026-11-30)
+
+Scope claimed: W-008/CAP-036 confirmed contrast and direct branch-view defects; maintenance documentation and read-only reconciliation. Base: a582aa5f391754851da096e894cbac71f2a7e408. No production merge, new hubs, data acquisition, workflow edit, department regeneration, legal interpretation changes or chart removals. Other owners retain their work.
+
+**Candidate fixes:** d760f56e (light-mode Tools and guides summary foreground; dark/contrast exclusions); 922ee379 and c6ce3141 (directory builder + bilingual branch-view entry), b2fea388 (generator order), d8908e3 (extend original directory test to both languages and anchor). Candidate documentation: 705be199 (AGENTS), 782a422f (design standard), 3eabf8f1 (README). Browser checks and deployment for this candidate are pending. Original assertions remain in place.
+
+**Authenticated base checks:** [site validation](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46487750414) passed, [source catalogue](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46487750126) passed, [Pages](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46487736347) passed. [Browser smoke](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46487750022) failed in Where the data agree; [consolidated navigation](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/46486904968) failed. Do not report candidate checks as passed based on main.
+
+### Reconciled work-item record (30 dispositions, not 30 completed implementations)
+
+| Plan item | Disposition and evidence |
+| --- | --- |
+| 1.1 | Partial: PR #52 merged 9ee1ac2c, #55 merged 5f8deda9; authenticated base runs above; specific rendered PR verification outstanding. |
+| 1.2 | Existing follow-up branch fix/w008-footer-language-tracker-followup is 3 ahead and 91 behind main at inspection; plural source handling and localized footer code already present in main. Rebase/review zero count and aliases with owner; no duplicate patch or alias change here. |
+| 1.3 | Direct directory entry patched, not the separately assigned redirect; redirect decision remains open. |
+| 1.5 | Four legacy aliases present on follow-up branch only; no publication/redirect decision made. |
+| 1.8 | Existing keyboard report states 52 page-language runs and 9,802 controls, zero findings; manual assistive-technology validation remains open. |
+| 1.9 | Base rendered smoke failure confirmed through authenticated jobs; no fresh rendered run here. |
+| 1.10 | Verified recourse/data/cases.json: 176 records and 176 unique IDs. Source types: 109 full decisions, 58 official summaries, 3 official dockets, 5 secondary summaries, 1 representative statement. 176 explained records is accurate; do not call all 176 decisions. The separate 165-decision count has not been reconciled. |
+| 2.4 | Existing canonical sources.html#source-navigation retained; underlying index consolidation still owned by other session. |
+| 3.2 | Drafted canonical dedicated-department rule in DESIGN-STANDARD; no redirects changed. |
+| 3.3 | Receiving structure and no-placeholder rule confirmed in AGENTS and design standard; no competing hubs. |
+| 3.4 | All five tools found in the generated directory and MAINTAINING: systemic-change/equity-impact-simulator/, decision-equity-check/, managers-equity-toolkit/, hr-process-toolkit/, invisible-work-project/. This closes the static existence check only. |
+| 4.2 | W-003 unresolved: queue records 244 changed profiles, embedded-data/link/section differences; no builder run. |
+| 4.3 | No isolated generation audit run or approved in this candidate. |
+| 5.2 | Dedicated accessibility-inclusion/disability-data.html exists and is curated by generator; improve existing page rather than duplicate it. |
+| 6.1 | Racialized and Pride routes not supplied by owner; no integration. |
+| 8.4 | Read current gc-built-in-ai.js as text: site-local JSON fetches and optional public jsDelivr import of @huggingface/transformers@3.8.1 using Xenova/multilingual-e5-small via WASM. No paid API, key or subscription seen in this script. Third-party model/runtime download still depends on network availability; no whole-site or runtime certification. |
+| 8.5 | No chart or table removed; builder-drift overlap is not analytical duplication. Pair-by-pair inventory remains open. |
+| 8.6 | Do not release revised search without independent fixture, per-destination coverage, bilingual parity, zero regressions. Existing search release gate remains with owning session. |
+| 8.7 | Scope of 20 unmapped scored questions per language needs decision; no fixture release or score claim. |
+| 8.8 | PR #55 merge verified; do not rebuild six source cuts. Rendered placement still open. |
+| 9.5 | Confirmed failing baseline contrast test; targeted CSS candidate committed; rerun original axe/browser test. |
+| 10.3 | Authenticated base jobs verified above; candidate runs and manual checks remain pending. |
+| 10.4 | PR #61 open; fallback work remains with its owner; not merged. |
+| 10.5 | Fourteen-check acceptance gate drafted in AGENTS/design standard/README; whole-site verdict not complete. |
+| C.1 | Reconciliation overlay drafted here rather than replacing queue history; W-007 remains disputed. |
+| C.3 | Main queue reports GC-0129 publisher SHA/size and 410,280 rows across 78 partitions verified; prior unknown-provenance workbook comparison superseded per current main. Original audit not rerun here. |
+| C.5 | Drafted priority order, test gate, coordination checklist and split-first policy in AGENTS/design standard/README and this queue. |
+| C.6 | Four plan-listed branches still present without open PR: fix/w003-survey-panel-review, fix/w002-independent-fixture-preflight, fix/w003-reviewed-nrc-reconciliation, fix/w008-footer-language-tracker-followup. First three remain with their search/department owners; fourth existing-site follow-up. Do not delete merged branches. New hubs: owner location and canonical routes pending, not evidence of no work elsewhere. |
+| C.8 | Current baseline a582aa5f391754851da096e894cbac71f2a7e408; open PRs #61, #51 and #24 at inspection. #49 merged b242f3a0; historical open-PR lists remain historical. |
+| C.9 | After-work checklist drafted and applied to this record; actual candidate tests and merge remain outstanding. |
+
+**W-007 caution:** The queue's third pass reports no unexplained direct-reference disagreements, 67/383 used, and 108 reviewed entries. The older handover uses a separate per-entry method. Do not treat the methods as interchangeable or mark W-007 resolved without owner confirmation.
+
+### Proposed controlling delivery order
+
+1. Navigation and accessibility defects
+2. Redundant interfaces
+3. Three-category structure
+4. Departmental functional standard
+5. Existing equity-group sites
+6. Verified integration of the two authorized new group sites
+7. Evidence, barrier identification and practical action
+8. Tools, charts and assistants
+9. Bilingual equivalence and accessibility
+10. Full verification
+11. Named-need data acquisition only
+
+Fourteen separate outcomes: deployment; direct navigation; source-data accuracy; bilingual functionality; desktop/mobile layout; filtering/sorting; charts/tables; downloads/copy; assistants/fallback; keyboard; accessibility/contrast; missing/suppressed values; preservation of unique functions; reference-design consistency. Separate human screen-reader and independent legal/statistical review. Split handoff files into roughly 50 MB chunks with headers, row counts, SHA and byte-size manifest; never an unsplit file >256 MiB.
