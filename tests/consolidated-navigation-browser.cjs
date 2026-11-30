@@ -33,6 +33,31 @@ async function cellText(box,rowLocator,label){
  return cells.length===headers.length?cells[col]:cells[col-1];
 }
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';const browser=await chromium.launch({headless:true,args:['--no-sandbox']});try{
+ // W-008: verify first/second keyboard stops, skip landing and the collapsed table action group.
+ for(const [route,lang,width,target,extra] of [['','en',1366,'gcw-home','org-search'],['','fr',390,'gcw-home','org-search'],['dfo/','en',1366,'main',null],['equity-history/employee-networks/support-tracker/','en',1366,'gce-global-main','trk-search']]){
+  const context=await browser.newContext({viewport:{width,height:850}}),page=await context.newPage();
+  await page.goto(base+route+'?lang='+lang,{waitUntil:'domcontentloaded'});
+  await page.locator('a[data-gce-primary-skip]').waitFor({state:'attached'});
+  assert.equal(await page.locator('a[data-gce-primary-skip]').count(),1,route+' one main skip');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute('data-gce-primary-skip')),'1',route+' first tab');
+  if(extra){await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute('href')),'#'+extra);await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement?.id),extra);}
+  await page.locator('a[data-gce-primary-skip]').focus();await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(()=>document.activeElement?.id),target,route+' skip target');
+  if(route==='dfo/'){
+   const details=page.locator('details.gce-local-table-tools:visible').first();await details.waitFor();
+   assert.equal(await details.locator('button[data-local-label]').count(),4);
+   assert.equal(await details.locator('button[data-local-label]:visible').count(),0);
+   await details.locator('summary').click();assert.equal(await details.locator('button[data-local-label]:visible').count(),4);
+   assert.ok((await details.locator('button[data-local-label]').first().getAttribute('aria-label')).includes(':'));
+  }
+  if(extra==='trk-search'){
+   const labels=await page.locator('main a[aria-label^="Source:"]').evaluateAll(a=>a.map(x=>x.getAttribute('aria-label')));
+   assert.ok(labels.length>0);assert.equal(new Set(labels).size,labels.length);
+   assert.equal(await page.locator('#trk-count').getAttribute('role'),'status');
+  }
+  await context.close();
+ }
  // Selecting a topic before a department must open the requested section in the current language.
  for(const [name,slug,language,topic,anchor,width] of [
   ['Indigenous Services Canada','isc','en','branches','branches',1366],
