@@ -98,6 +98,7 @@ function setLang(l){
   el("frLang").setAttribute("aria-pressed",String(l==="fr"));
   document.querySelectorAll("a[data-local]").forEach(a=>{let base=a.getAttribute("data-local");a.href=base+(l==="fr"?"?lang=fr":"")});
   document.querySelectorAll("a[data-href-en][data-href-fr]").forEach(a=>{a.href=a.getAttribute("data-href-"+l)});
+  document.querySelectorAll("[data-aria-en][data-aria-fr]").forEach(e=>e.setAttribute("aria-label",e.getAttribute("data-aria-"+l)));
   let u=new URL(location.href);u.searchParams.set("lang",l);
   history.replaceState(null,"",u.pathname+u.search+u.hash);
   try{localStorage.setItem("gcEquityLang",l)}catch{}
