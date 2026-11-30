@@ -66,3 +66,11 @@ The Public Service Recourse Options page is the visual master: system sans-serif
 
 - Use only static GitHub Pages hosting and free GitHub Actions. Do not add paid services, paid API calls, analytics, subscriptions or hosting charges.
 - Do not publish personal contact information.
+
+## Verification and implementation flow (proposed)
+
+Every analytical page follows **Select → Explore → Compare → Identify barriers → Take action**. A dedicated department profile is canonical; other routes should guide visitors to the relevant section without changing old public URLs or losing functionality. Keep the two new equity hubs with their owning session until its verified canonical routes are received.
+
+Record a separate outcome and evidence for each of these 14 checks: deployment; navigation and direct links; source-data accuracy; English/French functional parity; desktop/mobile layout; filter/sort behavior; charts and tables; downloads and copying; assistants and failure paths; keyboard operation; accessibility and contrast; missing/suppressed data; preserved functionality; reference-design consistency. A static pass is not a rendered pass. Screen-reader and independent legal/statistical reviews must remain distinct.
+
+Use [AGENTS.md](../AGENTS.md) and [the work queue](project-inventory/work-queue.md) for ownership and approvals.
