@@ -1,6 +1,8 @@
 # Route and capability consolidation plan
 
-Snapshot `7787ca149f83bb0f556045c8e2c0a4740626c987`, 2026-11-30. [Static inventory](route-consolidation-inventory-2026-11-30.json) lists all 345 tracked HTML paths in main, all 309 current directory entries, all 247 organization registry rows, 0 literal GitHub Pages link occurrences on the home page, companion guide, resource library and website directory, and exact duplicate blob IDs. It is not a live crawl or a full inventory of dynamic/external publisher links or subpages in other repositories. Use the existing project scanner, baseline repository manifest and link checks for those.
+Snapshot `7787ca149f83bb0f556045c8e2c0a4740626c987`, 2026-11-30. [Static inventory](route-consolidation-inventory-2026-11-30.json) lists all 345 tracked HTML paths in main, all 309 current directory entries, all 247 organization registry rows, 129 literal GitHub Pages link occurrences on the home page, companion guide, resource library and website directory, and exact duplicate blob IDs. It is not a live crawl or a full inventory of dynamic/external publisher links or subpages in other repositories. Use the existing project scanner, baseline repository manifest and link checks for those.
+
+Link references were extracted from `5e6af47b7d9161eb97ae7e784dea8e6c10246b90`. 26 normalized destinations recur among these pages (exact repeated links and intentional entry points are both included). Review labels and context before removing any occurrence.
 
 ## Current counts
 

@@ -16,7 +16,7 @@
       "views": 15
     },
     "organizationRegistry": 247,
-    "hubLinkOccurrences": 0,
+    "hubLinkOccurrences": 129,
     "exactDuplicateBlobGroups": 4,
     "visibleRepositories": 10
   },
@@ -5151,5 +5151,1177 @@
     "https://aranpublicservants-rgb.github.io/aran-raar/",
     "https://aranpublicservants-rgb.github.io/https-aranpublicservants-rgb.github.io-nadia-ferrara-ombuds-ombud-/"
   ],
-  "staticHubLinks": []
+  "staticHubLinks": [
+    {
+      "from": "index.html",
+      "href": "#department-data",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/index.html#department-data",
+      "label": "Departments and agencies"
+    },
+    {
+      "from": "index.html",
+      "href": "#equity-groups",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/index.html#equity-groups",
+      "label": "Equity groups"
+    },
+    {
+      "from": "index.html",
+      "href": "#equity-data",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/index.html#equity-data",
+      "label": "Equity across the public service"
+    },
+    {
+      "from": "index.html",
+      "href": "organizations.html#static-org-directory",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/organizations.html#static-org-directory",
+      "label": "Browse departments A–Z"
+    },
+    {
+      "from": "index.html",
+      "href": "women-femmes/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/women-femmes/",
+      "label": "Women"
+    },
+    {
+      "from": "index.html",
+      "href": "communities/indigenous/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/",
+      "label": "Indigenous employees"
+    },
+    {
+      "from": "index.html",
+      "href": "accessibility-inclusion/disability-data.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/accessibility-inclusion/disability-data.html",
+      "label": "Employees with disabilities"
+    },
+    {
+      "from": "index.html",
+      "href": "?group=v#equity-data",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/index.html?group=v#equity-data",
+      "label": "Racialized employees"
+    },
+    {
+      "from": "index.html",
+      "href": "communities/black/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/",
+      "label": "Black employees"
+    },
+    {
+      "from": "index.html",
+      "href": "?group=lgbt#equity-data",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/index.html?group=lgbt#equity-data",
+      "label": "2SLGBTQIA+ employees"
+    },
+    {
+      "from": "index.html",
+      "href": "youth-and-students/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/youth-and-students/",
+      "label": "Youth and students"
+    },
+    {
+      "from": "index.html",
+      "href": "#public-group-picker",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/index.html#public-group-picker",
+      "label": "Compare employee groups"
+    },
+    {
+      "from": "index.html",
+      "href": "accessibility-inclusion/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/accessibility-inclusion/",
+      "label": "Accessibility and inclusion"
+    },
+    {
+      "from": "index.html",
+      "href": "barrier-comparisons/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/barrier-comparisons/",
+      "label": "Compare workplace barriers across organizations"
+    },
+    {
+      "from": "index.html",
+      "href": "explorer.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/explorer.html",
+      "label": "Explore harassment, discrimination and other survey results"
+    },
+    {
+      "from": "index.html",
+      "href": "#public-organization-comparison",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/index.html#public-organization-comparison",
+      "label": "Compare departments and agencies"
+    },
+    {
+      "from": "index.html",
+      "href": "staffing.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/staffing.html",
+      "label": "Detailed hiring and staffing evidence"
+    },
+    {
+      "from": "index.html",
+      "href": "where-data-agree.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/where-data-agree.html",
+      "label": "Compare patterns across data sources"
+    },
+    {
+      "from": "index.html",
+      "href": "where-data-agree-guide.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/where-data-agree-guide.html",
+      "label": "Guide to comparing data sources"
+    },
+    {
+      "from": "index.html",
+      "href": "call-to-action.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/call-to-action.html",
+      "label": "Call to Action commitments and results"
+    },
+    {
+      "from": "index.html",
+      "href": "departmental-plans-2026-27/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/departmental-plans-2026-27/",
+      "label": "Compare departmental plans"
+    },
+    {
+      "from": "index.html",
+      "href": "explorer.html#bhome",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/explorer.html#bhome",
+      "label": "Prepare briefing notes and reports"
+    },
+    {
+      "from": "index.html",
+      "href": "recourse/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/recourse/",
+      "label": "Employee recourse, complaints and deadlines"
+    },
+    {
+      "from": "index.html",
+      "href": "duty-to-accommodate/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/duty-to-accommodate/",
+      "label": "Duty to accommodate"
+    },
+    {
+      "from": "index.html",
+      "href": "racism-hazard-prevention/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/racism-hazard-prevention/",
+      "label": "Racism and workplace hazard prevention"
+    },
+    {
+      "from": "index.html",
+      "href": "career-development/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/career-development/",
+      "label": "Career development"
+    },
+    {
+      "from": "index.html",
+      "href": "systemic-change/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/",
+      "label": "Systemic change tools"
+    },
+    {
+      "from": "index.html",
+      "href": "equity-history/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/equity-history/",
+      "label": "History of equity in the public service"
+    },
+    {
+      "from": "index.html",
+      "href": "equity-history/employee-networks/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/equity-history/employee-networks/",
+      "label": "History of employee advocacy"
+    },
+    {
+      "from": "index.html",
+      "href": "equity-history/employee-networks/#governance",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/equity-history/employee-networks/#governance",
+      "label": "Changes in network governance"
+    },
+    {
+      "from": "index.html",
+      "href": "#equity-data",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/index.html#equity-data",
+      "label": "Browse source data and downloads"
+    },
+    {
+      "from": "index.html",
+      "href": "staffing.html#st-snps",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/staffing.html#st-snps",
+      "label": "Source and detailed staffing survey tables – PSC 2025 SNPS report, Table 16"
+    },
+    {
+      "from": "index.html",
+      "href": "#equity-data",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/index.html#equity-data",
+      "label": "Who is represented in the workforce"
+    },
+    {
+      "from": "index.html",
+      "href": "#equity-data",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/index.html#equity-data",
+      "label": "Public Service Employee Survey (PSES)"
+    },
+    {
+      "from": "index.html",
+      "href": "#equity-data",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/index.html#equity-data",
+      "label": "Public Service Commission staffing data"
+    },
+    {
+      "from": "index.html",
+      "href": "#equity-data",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/index.html#equity-data",
+      "label": "Staffing and Non-Partisanship Survey (SNPS)"
+    },
+    {
+      "from": "index.html",
+      "href": "#equity-data",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/index.html#equity-data",
+      "label": "Call to Action and departmental plans"
+    },
+    {
+      "from": "index.html",
+      "href": "sources.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/sources.html",
+      "label": "Read the source inventory and methods"
+    },
+    {
+      "from": "index.html",
+      "href": "evidence-review.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/evidence-review.html",
+      "label": "Use the 50-point evidence quality review"
+    },
+    {
+      "from": "index.html",
+      "href": "sources.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/sources.html",
+      "label": "Sources, methods and downloads"
+    },
+    {
+      "from": "index.html",
+      "href": "data-coverage.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/data-coverage.html",
+      "label": "Data coverage and limitations"
+    },
+    {
+      "from": "index.html",
+      "href": "data-catalogue.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/data-catalogue.html",
+      "label": "Search the data catalogue"
+    },
+    {
+      "from": "index.html",
+      "href": "official-employer-publications/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/official-employer-publications/",
+      "label": "Official employer reports"
+    },
+    {
+      "from": "index.html",
+      "href": "index.html?tool=guide",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/index.html?tool=guide",
+      "label": "Data guide"
+    },
+    {
+      "from": "index.html",
+      "href": "website-directory/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/website-directory/",
+      "label": "Search the website and tool directory"
+    },
+    {
+      "from": "index.html",
+      "href": "resource-library/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/resource-library/",
+      "label": "Resource library"
+    },
+    {
+      "from": "index.html",
+      "href": "companion-sites/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/companion-sites/",
+      "label": "Browse tools by theme"
+    },
+    {
+      "from": "index.html",
+      "href": "sources.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/sources.html",
+      "label": "Sources and methods"
+    },
+    {
+      "from": "index.html",
+      "href": "sources.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/sources.html",
+      "label": "Sources et méthodes"
+    },
+    {
+      "from": "index.html",
+      "href": "https://aranpublicservants-rgb.github.io/aran-raar/",
+      "resolved": "https://aranpublicservants-rgb.github.io/aran-raar/",
+      "label": "Independent resource created by ARAN"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "#main",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/companion-sites/index.html#main",
+      "label": "Skip to main content / Passer au contenu principal"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC//",
+      "label": "GC Equity / Équité-GC"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "#data",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/companion-sites/index.html#data",
+      "label": "Departments and agencies"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "#groups",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/companion-sites/index.html#groups",
+      "label": "Equity groups"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "#comparisons",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/companion-sites/index.html#comparisons",
+      "label": "Equity across the public service"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/department-evidence-explorer/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/department-evidence-explorer/",
+      "label": "Explore data about your department"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/department-evidence-explorer/?lens=workforce",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/department-evidence-explorer/?lens=workforce",
+      "label": "How people are represented and leave the workforce"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/department-evidence-explorer/?lens=pay",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/department-evidence-explorer/?lens=pay",
+      "label": "How pay compares"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/department-evidence-explorer/?lens=career",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/department-evidence-explorer/?lens=career",
+      "label": "Career advancement"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/department-evidence-explorer/?lens=safety",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/department-evidence-explorer/?lens=safety",
+      "label": "Experiences of safety and discrimination"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/department-evidence-explorer/?lens=accom",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/department-evidence-explorer/?lens=accom",
+      "label": "Workplace accommodation"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/department-evidence-explorer/?lens=regions",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/department-evidence-explorer/?lens=regions",
+      "label": "Regional opportunities"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../organizations.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/organizations.html",
+      "label": "Find a department by name"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../?orgTopic=branches#department-data",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC//?orgTopic=branches#department-data",
+      "label": "Compare teams or branches inside a department"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../women-femmes/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/women-femmes/",
+      "label": "Women’s workplace experiences and overlapping barriers"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/",
+      "label": "Indigenous public servants"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/",
+      "label": "Black public servants"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../accessibility-inclusion/disability-data.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/accessibility-inclusion/disability-data.html",
+      "label": "Employees with disabilities"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../youth-and-students/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/youth-and-students/",
+      "label": "Youth and students"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../accessibility-inclusion/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/accessibility-inclusion/",
+      "label": "Accessibility and inclusion"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../branch-equity.html#q65-comparisons",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/branch-equity.html#q65-comparisons",
+      "label": "Compare reported discrimination across departments and branches"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/equity-under-austerity/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/equity-under-austerity/",
+      "label": "Understand workforce reductions and possible effects"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/global-public-service-equity/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/global-public-service-equity/",
+      "label": "Compare public services in other countries"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/commitments-tracker/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/commitments-tracker/",
+      "label": "Track promised changes and results"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/commitments-tracker/#practices",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/commitments-tracker/#practices",
+      "label": "Find examples of reported practices"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/commitments-tracker/#responses",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/commitments-tracker/#responses",
+      "label": "Review responses to recommendations"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../barrier-comparisons/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/barrier-comparisons/",
+      "label": "Compare workplace barriers"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/hr-process-toolkit/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/hr-process-toolkit/",
+      "label": "Make hiring and workplace processes fairer"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/hr-process-toolkit/#posting",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/hr-process-toolkit/#posting",
+      "label": "Review a job advertisement"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/hr-process-toolkit/#stages",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/hr-process-toolkit/#stages",
+      "label": "Review hiring stages"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/hr-process-toolkit/#barriers",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/hr-process-toolkit/#barriers",
+      "label": "Find barriers and options"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/hr-process-toolkit/#language-profile",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/hr-process-toolkit/#language-profile",
+      "label": "Review language requirements"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/decision-equity-check/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/decision-equity-check/",
+      "label": "Check whether a decision is fair"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/decision-equity-check/#system",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/decision-equity-check/#system",
+      "label": "Review an existing system"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/equity-impact-simulator/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/equity-impact-simulator/",
+      "label": "Compare the possible effects of decisions"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/managers-equity-toolkit/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/managers-equity-toolkit/",
+      "label": "Help managers remove barriers"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/invisible-work-project/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/invisible-work-project/",
+      "label": "The Invisible Work Project"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../career-development/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/career-development/",
+      "label": "Career development"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/recourse/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/recourse/",
+      "label": "Get help with a workplace problem or find your union"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/duty-to-accommodate/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/duty-to-accommodate/",
+      "label": "Request a workplace adjustment (duty to accommodate)"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../racism-hazard-prevention/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/racism-hazard-prevention/",
+      "label": "Racism and discrimination as workplace hazards"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../systemic-change/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/",
+      "label": "Systemic change tools"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/equity-history/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/equity-history/",
+      "label": "History of equity in the public service"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../equity-history/employee-networks/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/equity-history/employee-networks/",
+      "label": "History of Employment Equity and Employee Networks"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/aran-raar/",
+      "resolved": "https://aranpublicservants-rgb.github.io/aran-raar/",
+      "label": "ARAN / RAAR community site"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../#data-assistant",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC//#data-assistant",
+      "label": "Guided data assistant"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../data-catalogue.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/data-catalogue.html",
+      "label": "Find and download public data"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../survey-file-browser.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/survey-file-browser.html",
+      "label": "Read or chart published survey data"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../website-directory/#all-links",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/website-directory/#all-links",
+      "label": "Search all individual pages"
+    },
+    {
+      "from": "companion-sites/index.html",
+      "href": "../",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC//",
+      "label": "Return to GC Equity"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/",
+      "label": "GC Equity / Équité-GC"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/recourse/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/recourse/",
+      "label": "Workplace recourse and decision library"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/",
+      "label": "GC Equity"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/",
+      "label": "Indigenous public servants"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/",
+      "label": "Black public servants"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/accessibility-inclusion/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/accessibility-inclusion/",
+      "label": "Public servants with disabilities"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/women-femmes/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/women-femmes/",
+      "label": "Women in the federal public service"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/organizations.html",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/organizations.html",
+      "label": "2024 employee survey explorer"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/equity-history/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/equity-history/",
+      "label": "From exclusion to accountability"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/departmental-plans-2026-27/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/departmental-plans-2026-27/",
+      "label": "Departmental plans, 2026–27"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html#psc-five-year-update-2024",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html#psc-five-year-update-2024",
+      "label": "Employment equity promotion-rate study: five-year update (2024)"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html#psc-three-year-update-2022",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html#psc-three-year-update-2022",
+      "label": "Employment equity promotion-rate study: three-year update (2022)"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html#psc-original",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html#psc-original",
+      "label": "Employment equity promotion-rate study: original study"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html#cra-2024-2025",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html#cra-2024-2025",
+      "label": "CRA employment equity report 2024-2025"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?q=NRC",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?q=NRC",
+      "label": "NRC employment equity reports, 2018-2019 to 2024-2025"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?q=Parks",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?q=Parks",
+      "label": "Parks Canada employment equity reports, 2019-2020 to 2024-2025"
+    },
+    {
+      "from": "resource-library/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?scope=private#external-context",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?scope=private#external-context",
+      "label": "Employment Equity Act reports: federally regulated private sector"
+    },
+    {
+      "from": "website-directory/index.html",
+      "href": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/",
+      "label": "GC Equity / Équité-GC"
+    },
+    {
+      "from": "website-directory/index.html",
+      "href": "../#department-data",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC//#department-data",
+      "label": "Departments and agencies"
+    },
+    {
+      "from": "website-directory/index.html",
+      "href": "../#equity-groups",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC//#equity-groups",
+      "label": "Equity groups"
+    },
+    {
+      "from": "website-directory/index.html",
+      "href": "../#equity-data",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC//#equity-data",
+      "label": "Equity across the public service"
+    },
+    {
+      "from": "website-directory/index.html",
+      "href": "../sitemap.xml",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/sitemap.xml",
+      "label": "Sitemap / Plan du site"
+    },
+    {
+      "from": "website-directory/index.html",
+      "href": "../#department-data",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC//#department-data",
+      "label": "Departments and agencies"
+    },
+    {
+      "from": "website-directory/index.html",
+      "href": "../#equity-groups",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC//#equity-groups",
+      "label": "Equity groups"
+    },
+    {
+      "from": "website-directory/index.html",
+      "href": "../companion-sites/#comparisons",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/companion-sites/#comparisons",
+      "label": "Compare evidence"
+    },
+    {
+      "from": "website-directory/index.html",
+      "href": "../companion-sites/#rights",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/companion-sites/#rights",
+      "label": "Workplace rights and support"
+    },
+    {
+      "from": "website-directory/index.html",
+      "href": "../#gce-more-home",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC//#gce-more-home",
+      "label": "Sources and supporting resources"
+    },
+    {
+      "from": "website-directory/index.html",
+      "href": "../companion-sites/#history",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/companion-sites/#history",
+      "label": "Employee networks"
+    },
+    {
+      "from": "website-directory/index.html",
+      "href": "../companion-sites/",
+      "resolved": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/companion-sites/",
+      "label": "View detailed descriptions of the tools"
+    }
+  ],
+  "linkSnapshotCommit": "5e6af47b7d9161eb97ae7e784dea8e6c10246b90",
+  "repeatedHubDestinations": [
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/#equity-data",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Equity across the public service"
+        },
+        {
+          "from": "index.html",
+          "label": "Browse source data and downloads"
+        },
+        {
+          "from": "index.html",
+          "label": "Who is represented in the workforce"
+        },
+        {
+          "from": "index.html",
+          "label": "Public Service Employee Survey (PSES)"
+        },
+        {
+          "from": "index.html",
+          "label": "Public Service Commission staffing data"
+        },
+        {
+          "from": "index.html",
+          "label": "Staffing and Non-Partisanship Survey (SNPS)"
+        },
+        {
+          "from": "index.html",
+          "label": "Call to Action and departmental plans"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/women-femmes/",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Women"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "Women’s workplace experiences and overlapping barriers"
+        },
+        {
+          "from": "resource-library/index.html",
+          "label": "Women in the federal public service"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Indigenous employees"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "Indigenous public servants"
+        },
+        {
+          "from": "resource-library/index.html",
+          "label": "Indigenous public servants"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/accessibility-inclusion/disability-data.html",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Employees with disabilities"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "Employees with disabilities"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Black employees"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "Black public servants"
+        },
+        {
+          "from": "resource-library/index.html",
+          "label": "Black public servants"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/youth-and-students/",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Youth and students"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "Youth and students"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/accessibility-inclusion/",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Accessibility and inclusion"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "Accessibility and inclusion"
+        },
+        {
+          "from": "resource-library/index.html",
+          "label": "Public servants with disabilities"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/barrier-comparisons/",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Compare workplace barriers across organizations"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "Compare workplace barriers"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/departmental-plans-2026-27/",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Compare departmental plans"
+        },
+        {
+          "from": "resource-library/index.html",
+          "label": "Departmental plans, 2026–27"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/recourse/",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Employee recourse, complaints and deadlines"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "Get help with a workplace problem or find your union"
+        },
+        {
+          "from": "resource-library/index.html",
+          "label": "Workplace recourse and decision library"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/duty-to-accommodate/",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Duty to accommodate"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "Request a workplace adjustment (duty to accommodate)"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/racism-hazard-prevention/",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Racism and workplace hazard prevention"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "Racism and discrimination as workplace hazards"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/career-development/",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Career development"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "Career development"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/systemic-change/",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Systemic change tools"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "Systemic change tools"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/equity-history/",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "History of equity in the public service"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "History of equity in the public service"
+        },
+        {
+          "from": "resource-library/index.html",
+          "label": "From exclusion to accountability"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/equity-history/employee-networks/",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "History of employee advocacy"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "History of Employment Equity and Employee Networks"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/sources.html",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Read the source inventory and methods"
+        },
+        {
+          "from": "index.html",
+          "label": "Sources, methods and downloads"
+        },
+        {
+          "from": "index.html",
+          "label": "Sources and methods"
+        },
+        {
+          "from": "index.html",
+          "label": "Sources et méthodes"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/data-catalogue.html",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Search the data catalogue"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "Find and download public data"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/companion-sites/",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Browse tools by theme"
+        },
+        {
+          "from": "website-directory/index.html",
+          "label": "View detailed descriptions of the tools"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/aran-raar/",
+      "occurrences": [
+        {
+          "from": "index.html",
+          "label": "Independent resource created by ARAN"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "ARAN / RAAR community site"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC//",
+      "occurrences": [
+        {
+          "from": "companion-sites/index.html",
+          "label": "GC Equity / Équité-GC"
+        },
+        {
+          "from": "companion-sites/index.html",
+          "label": "Return to GC Equity"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/companion-sites/#comparisons",
+      "occurrences": [
+        {
+          "from": "companion-sites/index.html",
+          "label": "Equity across the public service"
+        },
+        {
+          "from": "website-directory/index.html",
+          "label": "Compare evidence"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/organizations.html",
+      "occurrences": [
+        {
+          "from": "companion-sites/index.html",
+          "label": "Find a department by name"
+        },
+        {
+          "from": "resource-library/index.html",
+          "label": "2024 employee survey explorer"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/",
+      "occurrences": [
+        {
+          "from": "resource-library/index.html",
+          "label": "GC Equity / Équité-GC"
+        },
+        {
+          "from": "resource-library/index.html",
+          "label": "GC Equity"
+        },
+        {
+          "from": "website-directory/index.html",
+          "label": "GC Equity / Équité-GC"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC//#department-data",
+      "occurrences": [
+        {
+          "from": "website-directory/index.html",
+          "label": "Departments and agencies"
+        },
+        {
+          "from": "website-directory/index.html",
+          "label": "Departments and agencies"
+        }
+      ]
+    },
+    {
+      "destination": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC//#equity-groups",
+      "occurrences": [
+        {
+          "from": "website-directory/index.html",
+          "label": "Equity groups"
+        },
+        {
+          "from": "website-directory/index.html",
+          "label": "Equity groups"
+        }
+      ]
+    }
+  ]
 }
