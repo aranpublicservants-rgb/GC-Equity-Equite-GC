@@ -1,12 +1,12 @@
 # GC Equity / Équité-GC design standard
 
-This standard applies to every page published from this repository. Pages kept at their old addresses for separately managed networks (`racialized-executives/`) are outside GC Equity navigation and do not load the shared shell.
+This standard applies to every page published from this repository. Pages kept at their old addresses for separately managed networks (`racialized-executives/`) are outside GC Equity navigation and load the recourse reference stylesheet only.
 
 Rules marked **checked** are enforced on every change by `scripts/check-site.py`. Changes by any developer or AI assistant must keep those checks passing.
 
 ## Page structure
 
-- Every page loads `gc-shared-shell.css` and `gc-shared-shell.js` with the current version marker. Use `python3 scripts/apply-shared-shell.py` to add them. **Checked** (`apply-shared-shell.py --check`, `check-design-standard.py`).
+- Every page loads `gc-shared-shell.css` and `gc-shared-shell.js` with the current stylesheet version marker (`20261130-recourse-2`). Use `python3 scripts/apply-shared-shell.py` to add them. **Checked** (`apply-shared-shell.py --check`, `check-design-standard.py`).
 - The shared shell provides the site name, the four main navigation links, the language button, a skip link and the independence notice. Do not add a second site-wide header.
 - Every page declares `lang` on `<html>`, a character set, a mobile viewport and a title, and has one `<main>` landmark. **Checked** (`check-design-standard.py`).
 - Every image has an `alt` attribute. Decorative images use `alt=""`. **Checked**.
@@ -24,14 +24,16 @@ Rules marked **checked** are enforced on every change by `scripts/check-site.py`
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| Ink | `#173848` (shell), `#1c2e42` (workspace) | `#edf3fa` | Body text |
-| Accent | `#10665e` (shell), `#006b66` (workspace) | `#71d9ce` | Shell top border, active items |
-| Line | `#c2d0d5` | `#4c6172` | Table and card borders |
+| Ink | `#173044` (recourse reference) | `#edf3fa` | Body text |
+| Accent | `#0a5795` (links and actions), `#a22f3b` (identity stripe) | `#71d9ce` | Shell top border, active items |
+| Line | `#b9cad8` | `#4c6172` | Table and card borders |
 | Focus | `#ba7900` or `#a94c04` | `#ffba69` | 3px focus outline, 2 to 3px offset |
 | Link | `#0b5c8c` | inherits | Text links |
 
-- Text uses the system sans-serif stack (`system-ui, -apple-system, "Segoe UI", sans-serif`) at 1rem with 1.5 line height. Headings use sentence case.
+- Text uses the system sans-serif stack (`system-ui, -apple-system, "Segoe UI", sans-serif`) at 1rem with 1.65 line height. Headings use sentence case.
 - Text and interface colours meet WCAG 2.1 AA contrast. Forced-colours mode keeps borders and focus outlines.
+
+The Public Service Recourse Options page is the visual master: system sans-serif headings, navy identity badge, burgundy stripe, pale blue introductory gradient, white cards with 0.75rem radius and a 1190px content-width target. Keep the layout of specialized tables, charts, filters, forms and accessibility settings intact. The site-wide formatting workflow refreshes stylesheet links on all visitor pages, and the homepage carries the reference hero styling directly.
 
 ## Tables and charts
 
