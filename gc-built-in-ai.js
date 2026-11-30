@@ -105,10 +105,11 @@ function printDisplayedTable(table){
  document.body.append(sheet);document.body.classList.add('gce-print-one-table');window.print();
 }
 window.addEventListener?.('afterprint',()=>{document.body.classList.remove('gce-print-one-table');document.getElementById('gce-selected-print')?.remove()});
+function langPart(node){if(!node)return null;const fr=String(document.documentElement.lang||'').toLowerCase().startsWith('fr');return node.querySelector(fr?':scope > .fr,:scope > [lang^="fr"]':':scope > .en,:scope > [lang^="en"]')||node}
 function tableActionTitle(table){
  const root=table.closest('#branch-results,#gce-depth-root,.gce-data-block,section,article,.card')||table.closest('main')||document.body;
  const headings=[...root.querySelectorAll('h2,h3,h4')].filter(h=>h.compareDocumentPosition(table)&Node.DOCUMENT_POSITION_FOLLOWING);
- return clean(table.caption?.textContent||headings.at(-1)?.textContent||root.querySelector('h2,h3,h4')?.textContent||document.title);
+ return clean(langPart(table.caption)?.textContent||headings.at(-1)?.textContent||root.querySelector('h2,h3,h4')?.textContent||document.title);
 }
 function labelTableTools(bar,table){
  const title=tableActionTitle(table);

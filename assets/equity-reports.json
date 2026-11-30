@@ -554,6 +554,49 @@
         "fr": "https://www.canada.ca/fr/gouvernement/fonctionpublique/mieux-etre-inclusion-diversite-fonction-publique/diversite-equite-matiere-emploi/equite-emploi-rapports-annuel/equite-emploi-fonction-publique-canada-2023-2024.html"
       },
       "files": []
+    },
+    {
+      "id": "oag-2023-report-5",
+      "title": {
+        "en": "Report 5: Inclusion in the Workplace for Racialized Employees",
+        "fr": "Rapport 5 : L’inclusion en milieu de travail pour le personnel racisé"
+      },
+      "publisher": {
+        "en": "Office of the Auditor General of Canada",
+        "fr": "Bureau du vérificateur général du Canada"
+      },
+      "organization": "",
+      "scope": "public",
+      "period": {
+        "en": "Tabled October 19, 2023",
+        "fr": "Déposé le 19 octobre 2023"
+      },
+      "population": {
+        "en": "Six audited organizations: Canada Border Services Agency, Correctional Service Canada, Department of Justice Canada, Public Prosecution Service of Canada, Public Safety Canada and the Royal Canadian Mounted Police.",
+        "fr": "Six organisations auditées : Agence des services frontaliers du Canada, Service correctionnel Canada, ministère de la Justice Canada, Service des poursuites pénales du Canada, Sécurité publique Canada et Gendarmerie royale du Canada."
+      },
+      "sources": {
+        "en": "https://www.oag-bvg.gc.ca/internet/English/parl_oag_202310_05_e_44338.html",
+        "fr": "https://www.oag-bvg.gc.ca/internet/Francais/parl_oag_202310_05_f_44338.html"
+      },
+      "files": [
+        {
+          "path": "data/ee-reports/oag-2023-report-5-inclusion-racialized-employees-en.pdf",
+          "source": "https://www.oag-bvg.gc.ca/internet/docs/parl_oag_202310_05_e.pdf",
+          "lang": "en",
+          "format": "PDF",
+          "bytes": 1090763,
+          "sha256": "9806b12fdf5b070b8c9ddf4c448977d0df42ba2c4bf845087b878e2b7ff92b34"
+        },
+        {
+          "path": "data/ee-reports/oag-2023-report-5-inclusion-racialized-employees-fr.pdf",
+          "source": "https://www.oag-bvg.gc.ca/internet/docs/parl_oag_202310_05_f.pdf",
+          "lang": "fr",
+          "format": "PDF",
+          "bytes": 1218898,
+          "sha256": "37de9a73372660e5b576708b25a641d6b154626633ebc7b31dc27024ccdf9b25"
+        }
+      ]
     }
   ],
   "datasets": [

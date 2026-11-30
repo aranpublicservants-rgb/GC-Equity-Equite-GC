@@ -1,0 +1,14 @@
+﻿Question,Answer,Réponse,Racialized (%),Non-racialized (%),Black (%),South Asian (%),East Asian (%),Arab (%),West Asian (%),Latin American (%)
+Q67a,Race,Race,61,18,78,67,60,48,49,40
+Q67b,National or ethnic origin,Origine nationale ou ethnique,43,14,32,50,41,54,61,52
+Q67c,Colour,Couleur,33,12,49,45,22,18,19,19
+Q67d,Religion,Religion,17,4,9,27,5,35,26,9
+Q67e,Age,Âge,23,27,18,23,33,26,19,22
+Q67f,Sex,Sexe,20,34,16,20,24,21,25,22
+Q67g,Sexual orientation,Orientation sexuelle,4,7,2,5,5,5,4,8
+Q67h,"Gender identity or expression (including gender diverse identities or expressions such as transgender, two-spirit or non-binary)","Identité ou expression de genre (incluant l'identité ou l'expression de divers genres telle que transgenre, bispirituelle ou non-binaire)",3,4,2,4,3,2,5,4
+Q67i,Marital status,État matrimonial,7,7,5,8,9,8,10,5
+Q67j,Family status,Situation familiale,15,21,12,17,17,13,16,13
+Q67k,Genetic characteristics (including a requirement to undergo a genetic test or disclose the results of a genetic test),Caractéristiques génétiques (y compris l'obligation de subir un test génétique ou à communiquer les résultats d'un test génétique),2,2,1,1,3,1,,2
+Q67l,Disability,Déficience (ou handicap),15,32,10,15,17,16,18,19
+Q67m,Pardoned conviction or suspended record,État de personne graciée,0,0,1,,,1,,
