@@ -750,6 +750,146 @@
   ],
   "register": [
    {
+    "name": "effectif-de-la-fonction-publique-par-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-07d3750026fc61cd/effectif-de-la-fonction-publique-par-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "bytes": 1135,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "population-of-the-federal-public-service-by-province-and-executive-level-march-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-0cadf955ce8225d7/population-of-the-federal-public-service-by-province-and-executive-level-march-2026.csv.gz",
+    "bytes": 10968,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "population-of-the-federal-public-service-by-region-of-work-and-executive-level-march-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-2b8dbef5892f9f47/population-of-the-federal-public-service-by-region-of-work-and-executive-level-march-2026.csv.gz",
+    "bytes": 6909,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "effectif-de-la-fonction-publique-federale-par-region-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-2e86556fea593e00/effectif-de-la-fonction-publique-federale-par-region-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "bytes": 7069,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "effectif-de-la-fonction-publique-federale-par-province-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-3057e7a741a21a17/effectif-de-la-fonction-publique-federale-par-province-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "bytes": 11193,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "effectif-de-la-fonction-publique-federale-par-sexe-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-50e0f393a5c9dc1c/effectif-de-la-fonction-publique-federale-par-sexe-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "bytes": 2807,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "population-of-the-federal-public-service-by-executive-level-march-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-6be144516e9fdc4b/population-of-the-federal-public-service-by-executive-level-march-2026.csv.gz",
+    "bytes": 1113,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "effectif-de-la-fonction-publique-federale-par-langue-officiel-et-niveau-de-cadres-superieurs-mar.csv.gz",
+    "path": "data/register-gaps-2026-11/u-6d4acc3bf65b36ae/effectif-de-la-fonction-publique-federale-par-langue-officiel-et-niveau-de-cadres-superieurs-mar.csv.gz",
+    "bytes": 3254,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "effectif-de-la-fonction-publique-federale-par-age-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-72291847bf0666c4/effectif-de-la-fonction-publique-federale-par-age-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "bytes": 7376,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "population-of-the-federal-public-service-by-fol-and-executive-level-march-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-8c6d7e3a45317539/population-of-the-federal-public-service-by-fol-and-executive-level-march-2026.csv.gz",
+    "bytes": 3182,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "population-of-the-federal-public-service-by-sex-and-executive-level-march-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-a6c880dd4b05d0eb/population-of-the-federal-public-service-by-sex-and-executive-level-march-2026.csv.gz",
+    "bytes": 2748,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "population-of-the-federal-public-service-by-age-band-and-executive-level-march-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-f3c638b0450fb266/population-of-the-federal-public-service-by-age-band-and-executive-level-march-2026.csv.gz",
+    "bytes": 7278,
+    "titleEn": "TBS executive and non-executive statistics, by executive level (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0345"
+   },
+   {
+    "name": "population-of-the-federal-public-service-executives-non-executives-by-department-march-2026.csv.gz",
+    "path": "data/register-gaps-2026-11/u-3df9893bc3f4190e/population-of-the-federal-public-service-executives-non-executives-by-department-march-2026.csv.gz",
+    "bytes": 17574,
+    "titleEn": "TBS executive and non-executive statistics, by department or agency (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0346"
+   },
+   {
+    "name": "effectif-des-cadres-superieurs-et-non-cadres-superieurs-de-la-fonction-publique-par-ministere-ma.csv.gz",
+    "path": "data/register-gaps-2026-11/u-478091cbe2a10d69/effectif-des-cadres-superieurs-et-non-cadres-superieurs-de-la-fonction-publique-par-ministere-ma.csv.gz",
+    "bytes": 18796,
+    "titleEn": "TBS executive and non-executive statistics, by department or agency (EN+FR)",
+    "titleFr": "",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0346"
+   },
+   {
     "name": "cse-ee-and-first-official-languages-2024-2025.csv",
     "path": "data/employer-equity-sources-2026-11/cse/cse-ee-and-first-official-languages-2024-2025.csv",
     "bytes": 1025,
@@ -1128,6 +1268,18 @@
     "kind": "source",
     "status": "hosted",
     "registerId": "GC-0423"
+   }
+  ],
+  "departmentalDerived": [
+   {
+    "name": "departmental-ee-series.csv",
+    "path": "data/departmental-ee-series.csv",
+    "bytes": 41425,
+    "titleEn": "Departmental employment equity representation series (CSPS, CSE, CSIS, NRC)",
+    "titleFr": "Série de représentation en équité en matière d’emploi par organisme (ESFP, CST, SCRS, CNRC)",
+    "kind": "derived",
+    "status": "hosted",
+    "scan": false
    }
   ]
  }

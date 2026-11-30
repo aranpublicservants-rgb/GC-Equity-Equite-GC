@@ -107,7 +107,7 @@ register_fr={
  'GC-0382':'CST : représentation selon l’équité en matière d’emploi et la première langue officielle, 2022-2023',
  'GC-0383':'CST : représentation de l’effectif au 30 juin 2022 (EN et FR)',
  'GC-0384':'CST : série sur l’équité en matière d’emploi, 2018, 2019 et 2020',
- 'GC-0389':'SCRS : représentation selon l’équité en matière d’emploi, série depuis 1988-1989',
+ 'GC-0389':'SCRS : représentation selon l’équité en matière d’emploi, série depuis 1988/89',
  'GC-0390':'SCRS : membres des groupes désignés par tranche d’âge, 2017-2018',
  'GC-0391':'SCRS : membres des groupes désignés par tranche d’âge, 2018-2019',
  'GC-0392':'SCRS : représentation des groupes désignés par catégorie professionnelle de l’équité en matière d’emploi, 2017-2018',
@@ -154,7 +154,7 @@ for category,files in h['hostedAdditional'].items():
    elif rid in {'GC-0409','GC-0411'}:employer='National Defence'
    elif rid=='GC-0416':employer='Shared Services Canada'
    if employer:opts['scope']=employer
-  add(f['path'],en,fr,kind='derived' if f.get('kind')=='derived' else 'source',view='org-added-sources' if opts.get('scope') else 'public-data-library',**opts)
+  add(f['path'],en,fr,kind='derived' if f.get('kind')=='derived' else 'source',view='org-added-sources' if opts.get('scope') else 'public-data-library',scan=f.get('scan',True),**opts)
 # Existing department-specific transcriptions are searchable without being
 # represented as complete original reports or public-service-wide results.
 nrc_scope='National Research Council of Canada'

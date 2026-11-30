@@ -41,3 +41,26 @@ test('Department browser loader reads current manifest and a missing-profile bou
 test('Published page index contains unique IDs and titles',()=>{
  const x=json('assets/local-search-pages.json');assert.ok(x.docs.length);assert.equal(new Set(x.docs.map(d=>d.id)).size,x.docs.length);for(const d of x.docs)assert.ok(d.en||d.fr);
 });
+
+test('Plain-language English and French paraphrases route to the right resource',()=>{
+ // Checked 2026-11-30: every case below routes correctly with the checked-in lexicon.
+ const cases=[
+  ['en','My manager keeps denying my medical accommodation','duty-to-accommodate/'],
+  ['fr','Mon gestionnaire refuse mes mesures d’adaptation pour raisons médicales','duty-to-accommodate/'],
+  ['fr','On me refuse le télétravail à cause de mon handicap','duty-to-accommodate/'],
+  ['fr','Je suis victime de harcèlement au travail','recourse/'],
+  ['fr','Je veux porter plainte pour discrimination','recourse/'],
+  ['fr','On m’a puni après ma plainte, c’est des représailles','recourse/'],
+  ['fr','Quel est le délai pour déposer un grief?','recourse/'],
+  ['en','I think I was passed over for a promotion because of my race','career-development/'],
+  ['fr','On ne m’a pas promu à cause de ma race','career-development/'],
+  ['fr','Je cherche des occasions d’avancement professionnel','career-development/'],
+  ['fr','Je veux comparer les obstacles systémiques entre ministères','barrier-comparisons/'],
+  ['fr','Mon milieu de travail est toxique et affecte ma santé mentale','racism-hazard-prevention/'],
+  ['en','racism is making my workplace unsafe','racism-hazard-prevention/']];
+ for(const [lang,q,want] of cases){const a=api(lang);
+  assert.equal(a.route.map(d=>[d.url,a.lexical(d,q)]).sort((x,y)=>y[1]-x[1])[0][0],want,lang+': '+q)}
+ // Department comparison questions may legitimately go to the organization list or the data explorer.
+ const a=api('fr'),top=a.route.map(d=>[d.url,a.lexical(d,'Comment se compare mon ministère aux autres?')]).sort((x,y)=>y[1]-x[1])[0][0];
+ assert.ok(['organizations.html','explorer.html'].includes(top),top);
+});
