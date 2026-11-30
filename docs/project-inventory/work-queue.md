@@ -56,6 +56,16 @@ The historical capability inventory and work records below remain intact for tra
 - Latest `d6d2974f`: move broad accessibility/inclusion and cross-group comparisons under public-service-wide analysis, retain disability data under Equity groups, preserve French routes from home/companion guide, connect women's local language buttons to the common header. Added browser assertions. No new group hubs or source acquisition; existing data and analytical controls retained.
 - **Remaining:** check [Actions](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions) for latest site validation, shared format/browser tests and Pages deployment. Validate the actual live paths in both languages and at mobile widths; Indigenous French interactive functional parity and detailed disability data review remain outstanding. Do not treat code presence as a passing browser test. Coordinate W-003 with its existing owner, W-004 with independent reviewers, and W-009 with the other AI.
 
+### Barrier and analytical page usability — 2026-11-30
+
+**Owner:** existing-site UX session, CAP-004/006/008/015/017, W-008. **Status:** implementation committed or included in this change; browser and deployment verification outstanding.
+
+- Workplace barrier comparisons (`09eb7263`): one measure at a time by default, all measures option, organization search, bilingual filter state and direct links, published row counts and explicit empty results. All 576 static conditional-question table rows (English and French) were compared verbatim before and after the edit; complete table CSV downloads and source CSV remain intact. No data acquisition or new figures. Browser assertions in `6a589837`; run the shared format/browser workflow and original source-cell audit.
+- Branch comparisons: move the existing discrimination comparison directly after the department selection link, ahead of explanatory material. Full instructions and all original links retained.
+- Staffing: move original promotion studies link into the methodology section; keep the published static table available in a disclosure instead of displaying it alongside the interactive explorer by default.
+- Where the data agree: align the section order with the existing navigation, show comparison before single-organization analysis, and place the complete source note in Sources. Existing sources, findings and controls retained.
+- Verify both languages, saved filter URLs, keyboard access, download completeness and desktop/mobile reflow; see Actions. Do not change W-009 routes or W-003 builder work.
+
 ## Existing capabilities
 
 | ID | Capability | Existing destination | Verified scope / boundary |
