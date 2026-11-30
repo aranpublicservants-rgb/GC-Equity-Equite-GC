@@ -328,3 +328,13 @@ A register entry counts as "used in analysis" only when a `scripts/build-*` file
 ## Pages the publisher blocks (added 2026-11-30)
 
 Some publishers (for example the National Research Council) put a browser check in front of automated clients, and this repository does not try to get past it. When a person can open the page normally, have them save it from their browser as a single-file web page (MHTML, `.mht`) and run `python3 scripts/archive-user-saved-page.py --register <id> --page <url>=<file>` (repeat `--page`). The script refuses a page that is a security check, is in the wrong language, has no tables or was saved from a different address; stores it in the same layout as `scripts/fetch-register-gaps.py`; records in the manifest that a person saved it and that it is not the server's original bytes; and compares the English and French tables and each percentage with its own counts. Its report is `docs/user-saved-snapshots-<id>.json`. Then run the regeneration steps above.
+
+## Large PSES originals: publisher checksums
+
+`data/pses-large-manifest.json` records each large PSES original's publisher URL, size and SHA-256.
+Two workflows keep it honest:
+
+- `pses-partition-integrity.yml` checks that the partitions on the `pses-data` branch match the manifest.
+- `pses-publisher-checksums.yml` (monthly, or run by hand) re-downloads each original from canada.ca and
+  compares it with the manifest. A `differs` result means the publisher changed the file or the manifest is
+  wrong; a person must decide which before re-partitioning. `unreachable` files are reported, not failed.
