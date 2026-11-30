@@ -21,6 +21,27 @@ await page.goto(base+'women-femmes/?lang=en',{waitUntil:'domcontentloaded',timeo
 await page.locator('#gce-global-shell .gce-global-language').click();
 await page.waitForFunction(()=>document.documentElement.lang.startsWith('fr'));
 console.log('PASS equity-group language continuity',width);
+// A focused barrier measure keeps complete published rows and the original exports.
+await page.goto(base+'barrier-comparisons/?lang=en',{waitUntil:'domcontentloaded',timeout:90000});
+await page.locator('#barrier-measure').waitFor({state:'visible'});
+assert.equal(await page.locator('#barrier-measure').inputValue(),'q72');
+assert.equal(await page.locator('#en-q86').isVisible(),false);
+await page.locator('#barrier-measure').selectOption('q86');
+assert.equal(await page.locator('#en-q86').isVisible(),true);
+await page.locator('#barrier-organization').fill('Canada');
+const total=await page.locator('#en-q86 tbody tr').count(),visible=await page.locator('#en-q86 tbody tr:visible').count();
+assert.ok(visible>0&&visible<total,'search narrows the displayed rows only');
+await page.locator('#barrier-organization').fill('no-matching-organization-91827');
+assert.equal(await page.locator('#en-q86 tbody tr:visible').count(),0);
+assert.equal(await page.locator('#en-q86 tbody tr').count(),total);
+await page.locator('.barrier-reset').click();
+assert.equal(await page.locator('#barrier-measure').inputValue(),'all');
+assert.equal(await page.locator('#en-q86 tbody tr:visible').count(),total);
+await page.goto(base+'barrier-comparisons/?lang=fr#fr-q87',{waitUntil:'domcontentloaded',timeout:90000});
+assert.equal(await page.locator('#barrier-measure').inputValue(),'q87');
+assert.equal(await page.locator('#fr-q87').isVisible(),true);
+assert.equal(await page.locator('#fr-q72').isVisible(),false);
+console.log('PASS barrier measure and organization filters',width);
 // Indigenous analytical sections support direct links and keyboard navigation.
 await page.goto(base+'communities/indigenous/#view-experience',{waitUntil:'domcontentloaded',timeout:90000});
 await page.locator('#view-experience').waitFor({state:'visible'});
