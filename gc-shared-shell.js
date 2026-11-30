@@ -72,6 +72,10 @@ function carry(event){
  if(!org&&!group)return;
  let u;try{u=new URL(a.href);}catch{return;}
  if(u.origin!==location.origin||!u.pathname.startsWith(base.pathname)||!CARRY.test(u.pathname.slice(base.pathname.length)))return;
+ // An explicit public-service-wide destination must not inherit a department.
+ // Keep this separate from links to department views and compatible data tools.
+ const relative=u.pathname.slice(base.pathname.length);
+ if((relative===''||relative==='index.html')&&u.hash==='#equity-data')return;
  if(u.pathname===here.pathname)return;
  if(org&&!u.searchParams.has('org')&&!u.searchParams.has('dept'))u.searchParams.set('org',org);
  if(group&&group!=='all'&&!u.searchParams.has('group'))u.searchParams.set('group',group);

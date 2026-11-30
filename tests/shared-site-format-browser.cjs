@@ -16,5 +16,12 @@ await page.locator('#gce-global-shell nav a').first().click();
 await page.waitForURL(u=>/\/dfo\/$/.test(new URL(u).pathname),{timeout:120000});
 assert.equal(new URL(page.url()).searchParams.get('group'),'b','employee group carried to the department page');
 console.log('PASS selections carried',width);
+// An explicit public-service-wide navigation choice must not inherit the selected employer.
+await page.goto(base+'where-data-agree.html?lang=en&group=black&org=Fisheries%20and%20Oceans%20Canada',{waitUntil:'domcontentloaded',timeout:90000});
+await page.locator('#gce-global-shell nav a').nth(1).click();
+await page.waitForURL(u=>new URL(u).pathname===prefix+'index.html'&&new URL(u).hash==='#equity-data',{timeout:30000});
+assert.equal(new URL(page.url()).searchParams.has('org'),false,'public view must not carry a department');
+assert.equal(new URL(page.url()).searchParams.has('dept'),false,'public view must not carry a department alias');
+console.log('PASS public-service navigation clears employer',width);
 await ctx.close()}
 }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exit(1)});
