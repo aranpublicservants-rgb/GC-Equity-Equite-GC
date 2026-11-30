@@ -8288,6 +8288,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null
@@ -8312,6 +8313,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null
@@ -8334,6 +8336,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null
@@ -8356,6 +8359,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null
@@ -8380,6 +8384,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null
@@ -8402,6 +8407,7 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [
+    "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null
@@ -8424,6 +8430,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null
