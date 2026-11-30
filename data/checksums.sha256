@@ -835,6 +835,7 @@ b42b97fcd6018719196a917c32b7ffa779de8989131098e864c1668dd732a2f4  data/register-
 d9d06ae40f55427cf38deb15e2152655756b7cf06322bc45cbdeb8f36b7308c8  data/register-gaps-2026-11/u-5487d621042a47ce/visibleminoritiesminoritesvisible_vacacc.csv.gz
 d0ddcdbc762870ea88507a326d8663acf543aaf3271d220ec1fcac7e37335d2a  data/register-gaps-2026-11/u-552e6634ad6c1d8b/resultats-2018-2019-rapports-organisationnels-instrument-delegation-responsabilisation-matiere-nomination-annexe-d-fra.d.gz
 7b3702dd234d1e0486473504a3977a687e6e56b141ef16130b853f93540e2dd0  data/register-gaps-2026-11/u-553a822927c964e0/cfppsc_snps06.csv.gz
+f82b653a86a9bbe5a486f298db8740bc83bd89232645c5503e17012d5877db3f  data/register-gaps-2026-11/u-5563ae8125746154/page-snapshot.html.gz
 16f74207a67ba8181772b7b92022cb5b09c4f49f47569cb5367303b02143b56e  data/register-gaps-2026-11/u-5676d0f7f7980e27/2019-2020-findings-from-the-organizational-reporting-regarding-annex-d-adai-moc-accessible-word.docx.gz
 722dd1a7459731ff2e3a94ac5779e84a88b3b951e1bc27562f71945a5a1169fc  data/register-gaps-2026-11/u-5a76aa77a5a1ba66/page-snapshot.html.gz
 a2d3b65f58174062f91c69bd9f08249c8bfabdd992fffb217896e52ff471ae15  data/register-gaps-2026-11/u-5d8d86ec4b127670/population-of-the-federal-public-service-by-first-official-language-march-2026.csv.gz
@@ -872,6 +873,7 @@ c8b2031dd6a752371dfbc81080b964641257ed0bd09a5a6c7cffa986b3e29e5c  data/register-
 0e0a7f2a062f78242e76d5ae8a2d127870df428137e418ed9e4af0c42ebe696b  data/register-gaps-2026-11/u-73c6675638d8f103/CFPPSC_SNPS03.csv.gz
 bc5ff2fff25f7be8e5bb27c4fbc6198b22f8334004a923d7cc31b78a0829fcd3  data/register-gaps-2026-11/u-786953b8f8e0be82/non-advertised-appointments-by-employment-equity-designated-group-2020-2021_fr.docx.gz
 b512b463dd39f9376181e145f4e9ab1d15433693cf8c83d7ede5f3b5f35eb8b1  data/register-gaps-2026-11/u-78e2664a59e1eacb/accessible-22022-staffing-update-report-october-2021-march-2022-en.docx.gz
+e572f383a3b150afafa1a643a04a7327ef6c3f1abd9504283b6942d368a5bf7a  data/register-gaps-2026-11/u-7ab98fef3c649a73/page-snapshot.html.gz
 12ef74e9ce7ed830849916296a89ae532727049b3dfadbfc9f1e4d591963daf7  data/register-gaps-2026-11/u-7c42c3b835a35c14/snps-sdip-documentation-eng.pdf.gz
 c40c3cacb9ec1e3a83c96155c740d3a183b958ebecab40a2d0f7ee63a54b99b4  data/register-gaps-2026-11/u-7d6ab1990e960ca3/vha_2.csv.gz
 68ee342b4e2ce42cfac4406be1793024db90f350c8dcc69d6ef07c3b1557902f  data/register-gaps-2026-11/u-7d755779ff59b2f9/cfppsc_snps03-2.csv.gz
@@ -1004,7 +1006,7 @@ bab0dbcb7c13e86b9da963038e5eaa17ffbb45d3bc6a9d76b94617d59e2d3ed1  data/register-
 4a0644003de5000e445afc66c857589b4aa76d5ff6add9947a3f65ceadee1b98  data/register-gaps-2026-11/u-fd874e7db3a3dae6/cfppsc_snps14-1.csv.gz
 afac349b06872613601feecb070b4bd123b95cc8cee6a600de770fd7930ba04f  data/register-gaps-2026-11/u-fdd1a279e7b0c501/page-snapshot.html.gz
 11078f5982a9ac7d96674e69677e44bcb34704b6cac7a7100a577afcea43c4cf  data/register-gaps-2026-11/u-febcb0d9da7d25b2/priority.csv.gz
-c1170888cc31ea0b0e5fb0123de1451bdc1018979f441032c1c6559cc89fc380  data/register-gaps-manifest.json
+9d931f5b61cfac02b894d636bcc41c3bf11b3ddf1fdd12247c23f6c11f2b0924  data/register-gaps-manifest.json
 d7b843fbe94f3fcb03ef457fbf980044a293cdd386f33040387edfdf5cf7225f  data/restored/06890686-ef92-41f2-877b-d481bccef120.csv
 57af2f7ded83be1b9b0a8cdba3dd464710e5bf77e4d0ec7f5040050113882f5b  data/restored/1478662e-17d0-4e3a-aacb-e9c4fb87ae8f.csv
 66806aee938753473064e4cf601b7710c582b472e42d3579a9548c2195186c31  data/restored/16c75ddc-475b-4e62-b883-d5517181c9cf.csv
@@ -3965,7 +3967,7 @@ d8872458484d7382ea5f5aad94f22165906f4c02ff5cea9847735a3dceb3a31a  data/restored/
 9f1a5920cd429f642db8b02afc9cf61c10ab7fb741f1600a9801a91062cc32f6  data/snps-2025-by-organization.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
-61f48662461f973ecc04a93b2788381f209118edc7af49e1c6065bc68cd7168e  data/source-register-status.json
+b37674a54d775c88fd685e3f083fd69ec00c656a31da0a9ea18fd6fb509e7310  data/source-register-status.json
 2af455a42aab0be5881e71e5ddd9ee547e5c7afd816720bc5a2f45108908a4b4  data/tbs-departmental-representation-2017-2025.json
 b0d1023fb99d878968b563b43423f6df0a49e88dea6947bbc4fc5510ee149de8  data/tbs-women-departmental-2025.json
 7d37034848c0fea4392040270cb1a05c30237b24884f2efc06e7545fce1d3e2d  data/where-data-agree.json
