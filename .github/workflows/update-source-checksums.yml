@@ -14,6 +14,7 @@ on:
       - 'racism-hazard-prevention/data/**'
       - 'scripts/build-assistant-catalogue.py'
       - 'scripts/reconcile-source-register.py'
+      - 'scripts/classify-register-gaps.py'
       - 'scripts/build-register-copies.py'
       - 'scripts/build-data-coverage.py'
       - '**/index.html'
@@ -48,19 +49,20 @@ jobs:
           python scripts/build-assistant-catalogue.py --check
           python scripts/build-register-copies.py
           python scripts/reconcile-source-register.py
+          python scripts/classify-register-gaps.py
           python scripts/build-data-coverage.py
           python scripts/update-data-checksums.py
           python scripts/reconcile-source-register.py --check
           python scripts/build-data-coverage.py --check
       - name: Commit generated indexes and register only when changed
         run: |
-          if git diff --quiet -- assets/assistant-catalogue.json assets/assistant-catalogue.json.gz data/checksums.sha256 data/source-register-status.json data-coverage.html register-copies.html; then
+          if git diff --quiet -- assets/assistant-catalogue.json assets/assistant-catalogue.json.gz data/checksums.sha256 data/source-register-status.json data-coverage.html register-copies.html data/register-gap-triage.json docs/register-gap-triage.md; then
             echo "No generated index or checksum updates needed"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/assistant-catalogue.json assets/assistant-catalogue.json.gz data/checksums.sha256 data/source-register-status.json data-coverage.html register-copies.html
+          git add assets/assistant-catalogue.json assets/assistant-catalogue.json.gz data/checksums.sha256 data/source-register-status.json data-coverage.html register-copies.html data/register-gap-triage.json docs/register-gap-triage.md
           git commit -m "Synchronize generated source catalogue and hosted checksums"
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then exit 0; fi
@@ -69,11 +71,12 @@ jobs:
             python scripts/build-assistant-catalogue.py
             python scripts/build-register-copies.py
             python scripts/reconcile-source-register.py
+            python scripts/classify-register-gaps.py
             python scripts/build-data-coverage.py
             python scripts/update-data-checksums.py
             python scripts/reconcile-source-register.py --check
             python scripts/build-data-coverage.py --check
-            git add assets/assistant-catalogue.json assets/assistant-catalogue.json.gz data/checksums.sha256 data/source-register-status.json data-coverage.html register-copies.html
+            git add assets/assistant-catalogue.json assets/assistant-catalogue.json.gz data/checksums.sha256 data/source-register-status.json data-coverage.html register-copies.html data/register-gap-triage.json docs/register-gap-triage.md
             if git diff --cached --quiet; then exit 0; fi
             git commit -m "Synchronize generated source catalogue and hosted checksums"
           done
