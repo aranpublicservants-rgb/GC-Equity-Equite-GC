@@ -12,7 +12,7 @@ and does not fail the run (publisher outages are common), unless --strict is giv
 
 Usage: python3 scripts/verify-pses-publisher-checksums.py [collection ...] [--strict]
 """
-import datetime, hashlib, json, pathlib, sys, time, urllib.request
+import datetime, hashlib, json, pathlib, sys, time, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -26,7 +26,8 @@ def fetch(url):
     last = None
     for attempt in range(4):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "gc-equity-source-check"})
+            safe = urllib.parse.quote(url, safe=":/?&=%#~")   # non-ASCII names (e.g. "données") must be percent-encoded
+            req = urllib.request.Request(safe, headers={"User-Agent": "gc-equity-source-check"})
             h, n = hashlib.sha256(), 0
             with urllib.request.urlopen(req, timeout=120) as r:
                 for block in iter(lambda: r.read(1 << 20), b""):
@@ -47,7 +48,7 @@ for d in sets:
         else: status = "differs"; bad += 1
         out["files"].append({"url": s["url"], "status": status, "expectedBytes": s["bytes"], "expectedSha256": s["sha256"],
                              "bytes": n, "sha256": sha, **({"error": err} if err else {})})
-        print(status.ljust(11), d["folder"], s["url"].rsplit("/", 1)[-1], flush=True)
+        print(status.ljust(11), d["folder"], s["url"].rsplit("/", 1)[-1], err or "", flush=True)
     pathlib.Path(f"pses-publisher-checksums-{d['folder']}.json").write_text(json.dumps(out, indent=1) + "\n")
 print(f"differs {bad}, unreachable {unreachable}")
 sys.exit(1 if bad or (strict and unreachable) else 0)
