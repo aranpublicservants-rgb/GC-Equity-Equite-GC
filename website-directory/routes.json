@@ -1824,6 +1824,12 @@
     "group": "views"
   },
   {
+    "path": "index.html?orgTopic=branches#department-data",
+    "en": "Compare teams or branches inside a department",
+    "fr": "Comparer les équipes ou directions d’un ministère",
+    "group": "comparisons"
+  },
+  {
     "path": "sources.html#source-navigation",
     "en": "Sources, methods and downloads",
     "fr": "Sources, méthodes et téléchargements",
