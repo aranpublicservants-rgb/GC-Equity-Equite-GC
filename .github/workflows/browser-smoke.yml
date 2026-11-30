@@ -217,7 +217,8 @@ jobs:
                 await page.waitForFunction(()=>document.querySelectorAll('#org-output table').length>=1);
                 if(!/Not in this collection|Not published/.test(await page.locator('#org-output').innerText()))throw Error('Missing-data distinction not shown');
 
-                await page.locator('#gcw-header a[href$="#equity-data"]').click();
+                await page.locator('#gce-global-shell nav a[href$="#equity-data"]').click();
+                await page.waitForFunction(()=>document.querySelector('#org-picker')?.value===''&&document.querySelector('#equity-data')?.hidden===false);
                 if(await page.locator('#org-picker').inputValue())throw Error('Top navigation did not clear department');
                 await page.locator('a.gce-primary-choice[href="#equity-data"]').click();
                 await page.waitForFunction(()=>document.querySelector('#equity-data').hidden===false&&document.querySelector('#org-picker').value==='');
