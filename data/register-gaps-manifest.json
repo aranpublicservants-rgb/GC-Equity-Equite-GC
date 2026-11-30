@@ -8670,46 +8670,135 @@
    "id": "GC-0420",
    "name": "National Research Council employment equity reports, 2020-2021 to 2024-2025",
    "source": "https://open.canada.ca/data/en/info/8d99a66c-8dad-41b8-9b0b-49dbc50c7e6b",
-   "files": [],
-   "failures": [
+   "files": [
     {
-     "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2020-2021",
-     "error": "curl exit 22: curl: (22) The requested URL returned error: 403\n"
+     "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2023-2024",
+     "kind": "page-snapshot",
+     "stored": true,
+     "path": "data/register-gaps-2026-11/u-ca1c09a9e2fae733/page-snapshot.html.gz",
+     "bytes": 194338,
+     "sha256": "e1405bb97b3b4c43c896bf1e5c0e4dda456e7790c150a63cb18defc4ace86dce",
+     "retrieved": "2026-11-30T05:57:50Z",
+     "provenance": "saved-by-person-from-browser",
+     "savedWith": "Saved by Blink",
+     "savedFrom": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2023-2024?utm_source=chatgpt.com",
+     "uploadSha256": "20c3f093eb8ccd0b371117038791986402f55ad61e216cae7ca1c4e365e880ea",
+     "language": "en",
+     "note": "Saved by a person in a normal browser because the publisher blocks automated retrieval. The HTML is the page as the browser rebuilt it, not the server's original bytes; the SHA-256 describes this stored HTML only."
     },
     {
-     "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2020-2021",
-     "error": "curl exit 22: curl: (22) The requested URL returned error: 403\n"
+     "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2024-2025",
+     "kind": "page-snapshot",
+     "stored": true,
+     "path": "data/register-gaps-2026-11/u-4754bcf91e7d92e6/page-snapshot.html.gz",
+     "bytes": 193287,
+     "sha256": "9f9cc355dd8b9feb29d2a5c7d256f93bb49692ddb9afe7c3f1bfa972f6fc4ec2",
+     "retrieved": "2026-11-30T05:58:05Z",
+     "provenance": "saved-by-person-from-browser",
+     "savedWith": "Saved by Blink",
+     "savedFrom": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2024-2025?utm_source=chatgpt.com",
+     "uploadSha256": "4c19ec35a11db30792d515b86e3ee5e715100af8ec59f3e8798b8364f93a8142",
+     "language": "en",
+     "note": "Saved by a person in a normal browser because the publisher blocks automated retrieval. The HTML is the page as the browser rebuilt it, not the server's original bytes; the SHA-256 describes this stored HTML only."
+    },
+    {
+     "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2024-2025",
+     "kind": "page-snapshot",
+     "stored": true,
+     "path": "data/register-gaps-2026-11/u-16fe15c7baefba0b/page-snapshot.html.gz",
+     "bytes": 215249,
+     "sha256": "912e9fa528de3b2340b8e84dc15fb651f175a4c0fbccb141889b5dccc0182366",
+     "retrieved": "2026-11-30T05:58:12Z",
+     "provenance": "saved-by-person-from-browser",
+     "savedWith": "Saved by Blink",
+     "savedFrom": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2024-2025?utm_source=chatgpt.com",
+     "uploadSha256": "dfeda446d168a319115df4adc4ec6a4ecece68bdf0c20700ff66830face013b0",
+     "language": "fr",
+     "note": "Saved by a person in a normal browser because the publisher blocks automated retrieval. The HTML is the page as the browser rebuilt it, not the server's original bytes; the SHA-256 describes this stored HTML only."
+    },
+    {
+     "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2020-2021",
+     "kind": "page-snapshot",
+     "stored": true,
+     "path": "data/register-gaps-2026-11/u-f13c248567f3e677/page-snapshot.html.gz",
+     "bytes": 261173,
+     "sha256": "cd397bccbe16b2a087d81dc0f3b1046e85dff60d7a2ff18f0bba1bff065ff26e",
+     "retrieved": "2026-11-30T05:54:46Z",
+     "provenance": "saved-by-person-from-browser",
+     "savedWith": "Saved by Blink",
+     "savedFrom": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2020-2021?utm_source=chatgpt.com",
+     "uploadSha256": "dd8c4e8b22d58b8933601ce08fb1c4013e0ae5f3791eae961c75bd50476593c5",
+     "language": "en",
+     "note": "Saved by a person in a normal browser because the publisher blocks automated retrieval. The HTML is the page as the browser rebuilt it, not the server's original bytes; the SHA-256 describes this stored HTML only."
     },
     {
      "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2021-2022",
-     "error": "curl exit 22: curl: (22) The requested URL returned error: 403\n"
+     "kind": "page-snapshot",
+     "stored": true,
+     "path": "data/register-gaps-2026-11/u-11465c0f31d1c17b/page-snapshot.html.gz",
+     "bytes": 226331,
+     "sha256": "c2d2d5ba0f65d019b96f68e19699349f8d0c5c76fd0ec4ff23aec7853805e523",
+     "retrieved": "2026-11-30T05:57:05Z",
+     "provenance": "saved-by-person-from-browser",
+     "savedWith": "Saved by Blink",
+     "savedFrom": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2021-2022?utm_source=chatgpt.com",
+     "uploadSha256": "0adbb6b49aa25c9d1934cff2010e150b29dc8570451c12fc5713ccf49a09b2b5",
+     "language": "en",
+     "note": "Saved by a person in a normal browser because the publisher blocks automated retrieval. The HTML is the page as the browser rebuilt it, not the server's original bytes; the SHA-256 describes this stored HTML only."
+    },
+    {
+     "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2020-2021",
+     "kind": "page-snapshot",
+     "stored": true,
+     "path": "data/register-gaps-2026-11/u-ebfbba12608936ea/page-snapshot.html.gz",
+     "bytes": 282375,
+     "sha256": "51b94f100a9e5b10bd1117d0aa1c2fc3c1b538d644c384ea9baf8d57a551e25f",
+     "retrieved": "2026-11-30T05:55:02Z",
+     "provenance": "saved-by-person-from-browser",
+     "savedWith": "Saved by Blink",
+     "savedFrom": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2020-2021?utm_source=chatgpt.com",
+     "uploadSha256": "121a3fefa5864a6eef4b2d8d35db79787e2a0d92d3b22f0900f4d0b4a296e25d",
+     "language": "fr",
+     "note": "Saved by a person in a normal browser because the publisher blocks automated retrieval. The HTML is the page as the browser rebuilt it, not the server's original bytes; the SHA-256 describes this stored HTML only."
     },
     {
      "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2021-2022",
-     "error": "curl exit 22: curl: (22) The requested URL returned error: 403\n"
+     "kind": "page-snapshot",
+     "stored": true,
+     "path": "data/register-gaps-2026-11/u-f9382ae9e34ae11b/page-snapshot.html.gz",
+     "bytes": 247144,
+     "sha256": "0a5b661324f3c38c91d0789040186d316ec25057128a933200799043af396e0d",
+     "retrieved": "2026-11-30T05:57:19Z",
+     "provenance": "saved-by-person-from-browser",
+     "savedWith": "Saved by Blink",
+     "savedFrom": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2021-2022?utm_source=chatgpt.com",
+     "uploadSha256": "26d6cc9189fae495799bb25408588f65020eccb7994c2393b5c5bbe259c34d8d",
+     "language": "fr",
+     "note": "Saved by a person in a normal browser because the publisher blocks automated retrieval. The HTML is the page as the browser rebuilt it, not the server's original bytes; the SHA-256 describes this stored HTML only."
     },
+    {
+     "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2022-2023",
+     "kind": "page-snapshot",
+     "stored": true,
+     "path": "data/register-gaps-2026-11/u-5f540f312658bdb1/page-snapshot.html.gz",
+     "bytes": 244167,
+     "sha256": "f320894f0a82ee419a02965c30d8696b2ca2d405656f18c3b51ebe1134afbc58",
+     "retrieved": "2026-11-30T05:57:39Z",
+     "provenance": "saved-by-person-from-browser",
+     "savedWith": "Saved by Blink",
+     "savedFrom": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2022-2023?utm_source=chatgpt.com",
+     "uploadSha256": "053b7a0e99f03e1c1425a297f4c8a044c9e45a00e5ee249108b58226a8d24fea",
+     "language": "fr",
+     "note": "Saved by a person in a normal browser because the publisher blocks automated retrieval. The HTML is the page as the browser rebuilt it, not the server's original bytes; the SHA-256 describes this stored HTML only."
+    }
+   ],
+   "failures": [
     {
      "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2022-2023",
      "error": "curl exit 22: curl: (22) The requested URL returned error: 403\n"
     },
     {
-     "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2022-2023",
-     "error": "curl exit 22: curl: (22) The requested URL returned error: 403\n"
-    },
-    {
-     "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2023-2024",
-     "error": "curl exit 22: curl: (22) The requested URL returned error: 403\n"
-    },
-    {
      "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2023-2024",
-     "error": "curl exit 22: curl: (22) The requested URL returned error: 403\n"
-    },
-    {
-     "url": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2024-2025",
-     "error": "curl exit 22: curl: (22) The requested URL returned error: 403\n"
-    },
-    {
-     "url": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2024-2025",
      "error": "curl exit 22: curl: (22) The requested URL returned error: 403\n"
     }
    ]
