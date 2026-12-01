@@ -21,3 +21,14 @@ td.np{color:var(--muted)}
   .tblwrap{min-width:0;max-width:100%}
   .actions a,.btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 }
+
+/* The common sidebar must not widen a French-language group hub or its table region. */
+@media screen and (max-width:850px){
+ .gce-reference-content,.gce-reference-content section,.gce-reference-content .tool,.gce-reference-content .card,.gce-reference-content .row,.gce-reference-content .row>*,
+ .gce-reference-content .tblwrap,.gce-reference-content .chartfig,.gce-reference-content .keyfig,.gce-reference-content .filters{min-width:0;max-width:100%;box-sizing:border-box}
+ .gce-reference-content .tool :is(select,input,textarea),.gce-reference-content .filters :is(select,input){max-width:100%;min-width:0}
+ .gce-reference-content .tblwrap{overflow-x:auto}
+ .gce-reference-content :is(p,li,dd,a){overflow-wrap:anywhere}
+ .gce-reference-content .tool .row>*{flex:0 1 100%}
+ .gce-reference-content .kv{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+}
