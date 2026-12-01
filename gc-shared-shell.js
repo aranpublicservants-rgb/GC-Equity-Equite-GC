@@ -17,7 +17,8 @@ function mount(){
  const links=items.map(()=>el('a','',nav));
  // For the two directories, adopt the actual local switch instead of duplicating it.
  const relative=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
- const adopted=relative==='website-directory/'?document.getElementById('lang'):relative==='companion-sites/'?document.getElementById('lang-switch'):null;
+ const simpleSwitches={'website-directory/':'lang','companion-sites/':'lang-switch','resource-library/':'lang','youth-and-students/':'lang','accessibility-inclusion/':'switch-language','evidence-review.html':'language-switch','organizations.html':'lang'};
+ const adopted=simpleSwitches[relative]?document.getElementById(simpleSwitches[relative]):null;
  const language=adopted||el('button','',inner);if(adopted)inner.append(adopted);
  language.type='button';language.classList.add('gce-global-language');language.hidden=!adopted;
  function nativeLanguage(){
