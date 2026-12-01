@@ -167,3 +167,70 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',layout,{once:true});else layout();
 })();
+
+/* Reference outline for legacy evidence pages. Use existing content and anchors, not
+   duplicate pages, copied data or a second set of controls. Explicitly scoped to
+   reviewed legacy routes; complex filters retain their native section controls. */
+(()=>{const script=document.currentScript;if(!script?.src)return;
+ const root=new URL('./',script.src),route=location.pathname.slice(root.pathname.length).replace(/\/index\.html$/,'/');
+ const plans={
+ 'branch-equity.html':{scope:'main',head:'h2',min:3},
+ 'duty-to-accommodate/accessibility.html':{scope:'main > .wrap',head:'h2',min:3},
+ 'communities/indigenous/fr.html':{scope:'main',existing:':scope > nav'},
+ 'equity-history/employee-networks/':{scope:'main',existing:'header nav:has(a[href="#timeline"])',outer:true},
+ 'reports.html':{scope:'main',existing:'.report-nav'},
+ 'source-access.html':{scope:'main',head:'h2[id]',min:3},
+ 'data-coverage.html':{scope:'main > [data-cov-lang]',head:':scope > h2',min:2},
+ 'register-copies.html':{scope:'main > [data-cov-lang]',head:':scope > h2',min:2},
+ 'where-data-agree-guide.html':{scope:'main > [lang]',head:'h2',min:3},
+ 'isc/racialized-employees/':{scope:'main',head:'h2',min:3},
+ 'departmental-plans-2026-27/':{scope:'main',head:'h2',min:3},
+ 'accessibility-inclusion/disability-data.html':{scope:'main',head:'h2',min:3},
+ 'communities/black/':{scope:'main',head:'h2[id^="first-"]',min:3},
+ 'equity-history/employee-networks/support-tracker/':{scope:'main',head:'h2',min:3}
+ };
+ const p=plans[route];if(!p)return;
+ const fr=()=>document.documentElement.lang.toLowerCase().startsWith('fr');
+ const label=()=>fr()?'Sur cette page':'On this page';
+ const visible=e=>e.getClientRects().length>0&&!e.closest('[hidden]')&&getComputedStyle(e).visibility!=='hidden';
+ function name(h){return (h.innerText||h.textContent).replace(/\s+/g,' ').trim();}
+ function layout(){
+  for(const scope of document.querySelectorAll(p.scope)){
+   if(scope.querySelector(':scope > .gce-reference-layout'))continue;
+   let menu=p.existing?(p.outer?document.querySelector(p.existing):scope.querySelector(p.existing)):null;
+   const heads=p.head?[...scope.querySelectorAll(p.head)].filter(h=>!h.closest('table,details,nav,[data-gce-extension],.first-visit,.gce-reference-contents')):[];
+   if(!menu&&heads.length<(p.min||3))continue;
+   let first=menu&&!p.outer?menu:heads[0]||scope.firstElementChild;
+   while(first&&first.parentElement!==scope)first=first.parentElement;
+   if(!first)continue;
+   // Never move a title/introduction into the contents column; if the first
+   // heading is inside the only content wrapper, use that whole wrapper.
+   if(!menu){
+    menu=document.createElement('nav');menu.setAttribute('aria-label',label());
+    const ul=document.createElement('ul');menu.append(ul);
+    heads.forEach((h,i)=>{
+     if(!h.id){let id='gce-outline-'+(scope.getAttribute('lang')||scope.id||'main')+'-'+(i+1);while(document.getElementById(id))id+='-section';h.id=id;}
+     const li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;a.textContent=name(h);a.dataset.gceHeading=h.id;li.append(a);ul.append(li);
+    });
+    first.before(menu);
+   }else if(p.outer){first.before(menu);}
+   // Retain all original nav destinations and any existing event handlers.
+   menu.classList.add('gce-reference-contents');menu.setAttribute('aria-label',label());
+   if(!menu.querySelector('ul,ol')){
+    const direct=[...menu.children].filter(e=>e.matches('a[href]'));
+    if(direct.length>=2){const list=document.createElement('ul');for(const a of direct){const li=document.createElement('li');li.append(a);list.append(li);}for(const n of [...menu.childNodes])if(n.nodeType===3&&/^[\s·|]+$/.test(n.textContent))n.remove();menu.append(list);}
+   }
+   const grid=document.createElement('div'),content=document.createElement('div');grid.className='gce-reference-layout';content.className='gce-reference-content';
+   const nodes=[];for(let n=menu.nextSibling;n;n=n.nextSibling)nodes.push(n);
+   if(!nodes.some(n=>n.nodeType===1))continue;
+   menu.before(grid);grid.append(menu,content);content.append(...nodes);
+  }
+ }
+ function refresh(){
+  for(const menu of document.querySelectorAll('.gce-reference-contents')){
+   menu.setAttribute('aria-label',label());for(const a of menu.querySelectorAll('[data-gce-heading]')){const h=document.getElementById(a.dataset.gceHeading);if(h&&visible(h))a.textContent=name(h);}
+  }
+ }
+ function init(){layout();refresh();new MutationObserver(()=>{layout();refresh()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
