@@ -466,16 +466,16 @@ function show(view){
  for(const a of links){if(sectionFor(a.hash.slice(1))===view)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}
 }
 function route(){const u=new URL(location.href),id=u.hash.slice(1),p=u.searchParams;
- const view=sectionFor(id)||(p.get('view')==='table'?'all':p.has('org')||p.has('dept')?'departments':p.get('tool')==='guide'?'help':p.has('topic')||p.has('group')?'public':'home');
+ const view=p.get('view')==='table'?'all':sectionFor(id)||(p.has('org')||p.has('dept')?'departments':p.get('tool')==='guide'?'help':p.has('topic')||p.has('group')?'public':'home');
  show(view);
  if(view==='public'&&(/^public-/.test(id)||p.has('topic')||p.has('group')))$('gce-public-tables').open=true;
 }
 route();window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
 document.addEventListener('click',e=>{
- const action=e.target.closest('[data-gcw="guide"]');if(action){show('help');$('gce-guided-finder').open=true;}
+ const action=e.target.closest('[data-gcw="guide"]');if(action){if(new URL(location.href).searchParams.get('view')!=='table')show('help');$('gce-supporting-tools').open=true;$('gce-guided-finder').open=true;}
  const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href)}catch{return}
  if(u.origin!==location.origin||u.pathname.replace(/index\.html$/,'')!==location.pathname.replace(/index\.html$/,'')||!u.hash)return;
- const view=sectionFor(u.hash.slice(1));if(view)show(view);if(sidebar.contains(a))menu(false);
+ const view=sectionFor(u.hash.slice(1));if(view){if(new URL(location.href).searchParams.get('view')==='table'){if(view==='help')$('gce-supporting-tools').open=true;}else show(view);}if(sidebar.contains(a))menu(false);
 },true);
 // Move the workspace toolbar into the help view, retaining all its existing
 // actions; keep only its native language button in the compact global header.
@@ -484,7 +484,7 @@ function integrate(){
  pending=false;const workspace=$('gcw-header'),global=$('gce-global-shell')?.querySelector('.gce-global-inner'),support=$('gce-supporting-tools');
  if(!workspace||!global||!support)return;
  const native=workspace.querySelector('#gcw-lang');
- if(native){const prior=global.querySelector('#gcw-lang');if(prior)prior.remove();global.append(native);}
+ if(native){const prior=global.querySelector('#gcw-lang'),focused=prior===document.activeElement;if(prior)prior.remove();global.append(native);if(focused)native.focus({preventScroll:true});}
  if(workspace.parentElement!==support)support.insertBefore(workspace,support.querySelector('summary').nextSibling);
 }
 function schedule(){if(!pending){pending=true;requestAnimationFrame(integrate);}}
