@@ -316,6 +316,8 @@ jobs:
         run: node tests/department-audit-browser.cjs
       - name: Briefing notes on organization pages
         run: node tests/department-briefing-browser.cjs
+      - name: Verify consistent page layout and connected visitor journeys before publication
+        run: node tests/shared-site-format-browser.cjs
       - name: Save preview images
         if: always()
         uses: actions/upload-artifact@v4
