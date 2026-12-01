@@ -50,11 +50,12 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>[1280,390].map(width=
       const nav=Array.from(shell?.querySelectorAll('nav a')||[]).map(a=>new URL(a.href).pathname+new URL(a.href).hash);
       const candidates=[...new Set(localSelectors.flatMap(s=>Array.from(document.querySelectorAll(s))))].filter(visible);
       // A desktop aside and the nav inside it are one component, not two menus.
-      const menus=candidates.filter(m=>!candidates.some(other=>other!==m&&other.contains(m)));
+      const menus=candidates.filter(m=>!m.hasAttribute('data-gce-section-navigation')&&!candidates.some(other=>other!==m&&other.contains(m)));
       const mains=[...document.querySelectorAll('main,[role="main"]')].filter(visible);
       const h1=[...document.querySelectorAll('h1')].filter(visible);
       const targets=menus.flatMap(m=>m.tagName==='SELECT'&&m.matches('.mobile-jump select,#section-jump')?[...m.options].filter(o=>o.value).map(o=>({href:'#'+o.value,exists:!!document.getElementById(o.value.replace(/^#/,''))})):Array.from(m.querySelectorAll('a[href^="#"]')).filter(visible).map(a=>({href:a.hash,exists:!!document.getElementById(decodeURIComponent(a.hash.slice(1)))})));
       const href=decodeURIComponent(location.hash.slice(1));
+      const secondary=[...document.querySelectorAll('[data-gce-section-navigation] a[href^="#"]')].map(a=>({href:a.hash,exists:!!document.getElementById(decodeURIComponent(a.hash.slice(1)))}));
       const findings=[];
       if(document.querySelectorAll('#gce-global-shell').length!==1)findings.push('shared-header-count');
       if(JSON.stringify(nav)!==JSON.stringify(['department-data','equity-groups','equity-data'].map(h=>prefix+'index.html#'+h)))findings.push('primary-navigation');
@@ -62,7 +63,7 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>[1280,390].map(width=
       if(h1.length!==1)findings.push('visible-heading-count');
       if(!document.documentElement.lang.startsWith(t.lang))findings.push('language');
       if(document.documentElement.scrollWidth>innerWidth+3)findings.push('page-overflow');
-      if(targets.some(a=>!a.exists))findings.push('missing-local-target');
+      if([...targets,...secondary].some(a=>!a.exists))findings.push('missing-local-target');
       if(href&&!document.getElementById(href))findings.push('route-fragment-needs-review');
       if(menus.length>1)findings.push('multiple-local-menus');
       // Complex evidence pages should have an identifiable local navigation.
