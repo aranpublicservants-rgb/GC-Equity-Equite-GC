@@ -61,9 +61,23 @@ function renderHeader(){
  document.querySelectorAll('.gcw-close').forEach(el=>el.setAttribute('aria-label',tr('Close','Fermer')));
 }
 function renderFooter(){
- let foot=$('gcw-footer');
- if(!foot){foot=document.createElement('footer');foot.id='gcw-footer';foot.className='gcw-footer';document.body.append(foot);}
- foot.innerHTML='<p>'+esc(tr('Independent resource using published Government of Canada data. Data sources, populations and reference periods vary. This is not an official Government of Canada website.','Ressource indépendante utilisant des données publiées du gouvernement du Canada. Les sources, les populations et les périodes varient. Il ne s’agit pas d’un site officiel du gouvernement du Canada.'))+'</p><p>'+link(localized('sources.html'),tr('Where the data come from','D’où viennent les données'))+' · <a href="#'+($('gcw-home')?'gcw-home':'main')+'">'+esc(tr('Back to top','Retour en haut'))+'</a></p><p class="gcw-credit">'+esc(tr('Created by','Créé par'))+' '+link('https://aranpublicservants-rgb.github.io/aran-raar/',tr('Anti-Racism Ambassadors Network (ARAN)','Réseau des ambassadeurs de l’antiracisme (RAAR)'))+'.</p>';
+ let foot=$('gcw-footer'),native=document.querySelector('footer:not(#gcw-footer)');
+ if(!foot){
+  foot=document.createElement(native?'div':'footer');foot.id='gcw-footer';foot.className='gcw-footer';
+  if(native){native.classList.add('gcw-native-footer');(native.querySelector(':scope > .in')||native).append(foot);}
+  else document.body.append(foot);
+ }
+ native=foot.closest('footer:not(#gcw-footer)');
+ const text=Array.from(native?.children||[]).filter(n=>n!==foot).map(n=>n===foot.parentElement?Array.from(n.children).filter(x=>x!==foot).map(x=>x.textContent).join(' '):n.textContent).join(' ');
+ const nativeLinks=[...native?.querySelectorAll('a[href]')||[]].filter(a=>!foot.contains(a));
+ const hasSource=nativeLinks.some(a=>new URL(a.href).pathname===new URL('sources.html',BASE).pathname);
+ const hasCredit=nativeLinks.some(a=>new URL(a.href).pathname.startsWith('/aran-raar/'));
+ const hasTop=nativeLinks.some(a=>a.hash&&['#top','#main','#content','#gcw-home'].includes(a.hash)&&new URL(a.href).pathname===location.pathname);
+ const hasNotice=/not an official|not a government|pas un site officiel|pas d.un site officiel|independent resource|ressource indépendante/i.test(text);
+ const items=[];
+ if(!hasSource)items.push(link(localized('sources.html'),tr('Where the data come from','D’où viennent les données')));
+ if(!hasTop)items.push('<a href="#'+esc(document.querySelector('main,[role=main]')?.id||'main')+'">'+esc(tr('Back to top','Retour en haut'))+'</a>');
+ foot.innerHTML=(hasNotice?'':'<p>'+esc(tr('Independent resource using published Government of Canada data. Data sources, populations and reference periods vary. This is not an official Government of Canada website.','Ressource indépendante utilisant des données publiées du gouvernement du Canada. Les sources, les populations et les périodes varient. Il ne s’agit pas d’un site officiel du gouvernement du Canada.'))+'</p>')+(items.length?'<p>'+items.join(' · ')+'</p>':'')+(hasCredit?'':'<p class="gcw-credit">'+esc(tr('Created by','Créé par'))+' '+link('https://aranpublicservants-rgb.github.io/aran-raar/',tr('Anti-Racism Ambassadors Network (ARAN)','Réseau des ambassadeurs de l’antiracisme (RAAR)'))+'.</p>');
 }
 function installDialog(){dialog=document.createElement('dialog');dialog.id='gcw-dialog';dialog.className='gcw-dialog';dialog.setAttribute('aria-labelledby','gcw-dialog-title');dialog.innerHTML='<div class="gcw-dialog-head"><h2 id="gcw-dialog-title"></h2><button type="button" class="gcw-close" data-gcw="close" aria-label="'+esc(tr('Close','Fermer'))+'">×</button></div><div id="gcw-content" class="gcw-panel"></div>';document.body.append(dialog);dialog.addEventListener('close',()=>{activePanel='';lastFocus?.focus?.({preventScroll:true});});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});}
 function open(title,panel){if(!dialog.open)lastFocus=document.activeElement;activePanel=panel;$('gcw-dialog-title').textContent=title;$('gcw-content').innerHTML='<p role="status">'+esc(tr('Loading…','Chargement…'))+'</p>';if(!dialog.open)dialog.showModal();dialog.scrollTop=0;}
