@@ -112,21 +112,62 @@ body.gcw-page #gc-dashboard .gce-home-content .gce-group-grid a{padding:.65rem;b
 #gc-dashboard #gce-supporting-tools>summary{padding:.65rem 0;font-size:1.1rem;font-weight:700;cursor:pointer}
 @media(max-width:430px){#gc-dashboard .gce-home-contents{grid-template-columns:1fr}body.gcw-page #gc-dashboard .gce-home-content .gce-major-section{padding:.7rem}}
 }
+</style><style id="gce-single-view-home">
+@media screen{
+ body.gcw-page #gcw-home.gcw-frame{width:min(100%,1240px);padding:0 1.1rem 2rem;margin:0 auto}
+ #gc-dashboard .gce-home-layout{grid-template-columns:236px minmax(0,1fr);align-items:start;gap:1.5rem;margin:1.1rem 0 0;min-height:50vh}
+ #gc-dashboard .gce-home-contents{display:flex;flex-direction:column;position:sticky;top:1rem;padding:0 1rem 0 0;border-right:1px solid var(--gw-line);border-radius:0;background:transparent;gap:.35rem;margin:0;overflow:auto;max-height:calc(100vh - 2rem)}
+ body.gcw-page #gc-dashboard .gce-home-contents .gce-primary-choice{min-height:46px;padding:.7rem .75rem;font-size:1rem;line-height:1.35;border:1px solid transparent;border-radius:.35rem;background:transparent;color:var(--gw-ink)!important;text-decoration:none;font-weight:650}
+ body.gcw-page #gc-dashboard .gce-home-contents .gce-primary-choice:hover,body.gcw-page #gc-dashboard .gce-home-contents a[aria-current=location]{background:var(--gw-soft);border-color:var(--gw-line);color:var(--gw-ink)!important}
+ #gc-dashboard .gce-home-secondary{display:block;padding:.75rem;margin-top:.7rem;border-top:1px solid var(--gw-line);font-size:.9rem}
+ body.gcw-page #gc-dashboard .gce-home-content>.gce-intro{padding:0;margin:0 0 1.4rem;background:none;border:0;color:var(--gw-ink)}
+ body.gcw-page #gc-dashboard .gce-home-content>.gce-intro h1{font-size:clamp(1.65rem,3.1vw,2.55rem);line-height:1.2;margin:0 0 .65rem;max-width:32ch;letter-spacing:-.015em}
+ body.gcw-page #gc-dashboard .gce-home-content>.gce-intro .gcw-lede{max-width:58ch;line-height:1.6;font-size:1.02rem;margin:0}
+ #gc-dashboard #gce-home-instruction{margin:1.2rem 0;font-size:1rem}
+ #gc-dashboard[data-home-view]:not([data-home-view="home"]) #gce-home-instruction,#gc-dashboard[data-home-view]:not([data-home-view="home"]) .gce-intro .gcw-lede{display:none}
+ #gc-dashboard[data-home-view]:not([data-home-view="home"]) .gce-intro h1{font-size:1.3rem;font-weight:700;margin:0 0 1rem}
+ #gc-dashboard[data-home-view]:not([data-home-view="departments"]):not([data-home-view="all"]) #department-data,
+ #gc-dashboard[data-home-view]:not([data-home-view="groups"]):not([data-home-view="all"]) #equity-groups,
+ #gc-dashboard[data-home-view]:not([data-home-view="public"]):not([data-home-view="all"]) :is(#equity-data,#related-public-resources),
+ #gc-dashboard[data-home-view]:not([data-home-view="help"]):not([data-home-view="all"]) #gce-supporting-tools,
+ #gc-dashboard[data-home-view="home"] #gce-loading{display:none!important}
+ #gc-dashboard[data-home-view="departments"] #department-data,#gc-dashboard[data-home-view="groups"] #equity-groups,#gc-dashboard[data-home-view="public"] #equity-data{border:0;padding:0;margin:0}
+ #gc-dashboard #gce-home-menu-toggle,#gc-dashboard #gce-home-menu-close,#gc-dashboard #gce-home-menu-backdrop{display:none}
+ body:has(#gc-dashboard) #gce-global-shell .gce-global-note{font-size:.74rem;line-height:1.3}
+ body:has(#gc-dashboard) #gce-global-shell .gce-global-brand{font-size:.95rem;padding:.45rem .6rem}
+ /* Workspace settings and unique tools stay available without a second top bar. */
+ body:has(#gc-dashboard) #gce-supporting-tools #gcw-header{padding:.3rem 0;margin:.7rem 0;border:0;background:none;box-shadow:none;width:100%;max-width:100%;position:static}
+ body:has(#gc-dashboard) #gce-supporting-tools #gcw-header .gcw-nav{margin:0}
+ #gce-global-shell #gcw-lang{min-height:44px;padding:.45rem .7rem;font:inherit;font-weight:700;color:var(--gce-ink);background:var(--gce-paper);border:1px solid var(--gce-line);border-radius:.35rem}
+ @media(max-width:720px){
+ body.gcw-page #gcw-home.gcw-frame{width:100%;padding:0 .9rem 1.5rem}
+ #gc-dashboard .gce-home-layout{display:block;margin:.6rem 0 0}
+ #gc-dashboard[data-home-view] #gce-home-menu-toggle{display:inline-flex;align-items:center;gap:.5rem;position:sticky;top:.4rem;z-index:8;min-height:44px;border:1px solid var(--gw-line);background:var(--gw-card);color:var(--gw-ink);padding:.45rem .75rem;border-radius:.35rem;font:inherit;font-weight:700;margin:0 0 1rem}
+ #gc-dashboard[data-home-view] .gce-home-contents{display:none;position:fixed;inset:0 auto 0 0;width:min(310px,88vw);max-height:none;overflow:auto;z-index:10002;padding:1rem;box-sizing:border-box;background:var(--gw-card);color:var(--gw-ink);border-right:1px solid var(--gw-line);box-shadow:6px 0 24px rgba(0,0,0,.2)}
+ #gc-dashboard[data-home-view][data-home-menu="open"] .gce-home-contents{display:flex}
+ #gc-dashboard[data-home-view][data-home-menu="open"] #gce-home-menu-backdrop{display:block;position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.35);border:0;border-radius:0;margin:0;padding:0}
+ #gc-dashboard[data-home-view][data-home-menu="open"] #gce-home-menu-close{display:block;min-height:44px;margin-top:.5rem;color:inherit;background:transparent;border:1px solid var(--gw-line);border-radius:.35rem;font:inherit}
+ #gc-dashboard .gce-home-contents .gce-primary-choice{overflow-wrap:anywhere}
+ #gc-dashboard .gce-home-content>.gce-intro h1{font-size:1.75rem}
+ #gce-global-shell .gce-global-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem}
+ }
+}
+@media print{#gc-dashboard #gce-home-menu-toggle,#gc-dashboard #gce-home-menu-backdrop,#gc-dashboard #gce-home-menu-close{display:none!important}}
 </style></head>
 <body class="gcw-page">
 <main id="gcw-home" class="gcw-frame gcw-landing">
 <div id="gc-dashboard">
-<header class="gce-intro">
-<p class="gcw-eyebrow">GC Equity · <span lang="fr">Équité-GC</span></p>
-<h1 data-gce-en="Equity data in the federal public service" data-gce-fr="Données sur l’équité dans la fonction publique fédérale">Equity data in the federal public service</h1>
-<p class="gcw-lede" data-gce-en="Find out who works in the federal public service, what employees report about their workplace, and what organizations have committed to change." data-gce-fr="Découvrez qui travaille dans la fonction publique fédérale, ce que les employés disent de leur milieu de travail et les changements auxquels les organismes se sont engagés.">Find out who works in the federal public service, what employees report about their workplace, and what organizations have committed to change.</p>
-<p class="gce-intro-note" data-gce-en="An independent resource based on published Government of Canada data. Each table identifies its source and reporting period." data-gce-fr="Une ressource indépendante fondée sur des données publiées du gouvernement du Canada. Chaque tableau indique sa source et sa période de référence.">An independent resource based on published Government of Canada data. Each table identifies its source and reporting period.</p>
-
-</header><div class="gce-home-layout"><nav class="gce-two-choices gce-home-contents" aria-label="Main data areas" data-gce-aria-en="Main data areas" data-gce-aria-fr="Principaux domaines de données">
+<div class="gce-home-layout"><button type="button" id="gce-home-menu-toggle" aria-controls="gce-home-sidebar" aria-expanded="false" hidden><span aria-hidden="true">☰</span> <span data-gce-en="Menu" data-gce-fr="Menu">Menu</span></button><button type="button" id="gce-home-menu-backdrop" aria-label="Close menu / Fermer le menu" hidden></button><nav id="gce-home-sidebar" class="gce-two-choices gce-home-contents" aria-label="Main data areas" data-gce-aria-en="Main data areas" data-gce-aria-fr="Principaux domaines de données">
 <article class="gce-choice"><a href="#department-data" class="gce-primary-choice" data-gce-en="Departments and agencies" data-gce-fr="Ministères et organismes">Departments and agencies</a></article>
 <article class="gce-choice"><a href="#equity-groups" class="gce-primary-choice" data-gce-en="Equity groups" data-gce-fr="Groupes visés par l’équité">Equity groups</a></article>
 <article class="gce-choice"><a href="#equity-data" class="gce-primary-choice" data-gce-en="Equity across the public service" data-gce-fr="Équité dans l’ensemble de la fonction publique">Equity across the public service</a></article>
-</nav><div class="gce-home-content">
+<a class="gce-home-secondary" href="#gce-supporting-tools" data-gce-en="Search, help and resources" data-gce-fr="Recherche, aide et ressources">Search, help and resources</a><button type="button" id="gce-home-menu-close" hidden data-gce-en="Close menu" data-gce-fr="Fermer le menu">Close menu</button></nav><div class="gce-home-content"><header class="gce-intro">
+
+<h1 data-gce-en="Equity data in the federal public service" data-gce-fr="Données sur l’équité dans la fonction publique fédérale">Equity data in the federal public service</h1>
+<p class="gcw-lede" data-gce-en="Explore published equity data by organization, employee group or across the federal public service." data-gce-fr="Explorez les données publiées sur l’équité par organisme, groupe d’employés ou dans l’ensemble de la fonction publique fédérale.">Explore published equity data by organization, employee group or across the federal public service.</p>
+
+
+</header><p id="gce-home-instruction" data-gce-en="Choose a section from the menu." data-gce-fr="Choisissez une section dans le menu.">Choose a section from the menu.</p>
 <p id="gce-loading" class="gce-loading" role="status" data-gce-en="Loading the published data tables…" data-gce-fr="Chargement des tableaux de données publiées…">Loading the published data tables…</p>
 <section id="department-data" class="gce-major-section" aria-labelledby="org-title">
 <h2 id="org-title" data-gce-en="Departments and agencies" data-gce-fr="Ministères et organismes">Departments and agencies</h2>
@@ -395,6 +436,59 @@ for(const th of table.querySelectorAll('thead th')){const label=normalize(th.tex
 }}
 let pending;const schedule=()=>{clearTimeout(pending);pending=setTimeout(enhance,150);};
 new MutationObserver(schedule).observe($('org-output'),{childList:true,subtree:true});new MutationObserver(schedule).observe($('public-output'),{childList:true,subtree:true});new MutationObserver(()=>{prompts();if($('gce-query').value&&$('gce-quick-results').children.length)search();schedule();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});prompts();schedule();
+})();
+</script><script id="gce-home-single-view">
+(()=>{'use strict';
+const $=id=>document.getElementById(id),root=$('gc-dashboard'),sidebar=$('gce-home-sidebar'),toggle=$('gce-home-menu-toggle'),backdrop=$('gce-home-menu-backdrop'),close=$('gce-home-menu-close');
+if(!root||!sidebar||!toggle)return;
+const mobile=matchMedia('(max-width:720px)');
+const links=[...sidebar.querySelectorAll('a[href^="#"]')];
+function menu(open,restore=false){
+ const active=!!open&&mobile.matches;
+ root.dataset.homeMenu=active?'open':'closed';toggle.setAttribute('aria-expanded',String(active));backdrop.hidden=!active;close.hidden=!active;
+ if(active)sidebar.querySelector('a')?.focus({preventScroll:true});
+ else if(restore&&mobile.matches)toggle.focus({preventScroll:true});
+}
+toggle.hidden=false;toggle.addEventListener('click',()=>menu(root.dataset.homeMenu!=='open',true));close.addEventListener('click',()=>menu(false,true));backdrop.addEventListener('click',()=>menu(false,true));mobile.addEventListener('change',()=>menu(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.dataset.homeMenu==='open'){e.preventDefault();menu(false,true);}});
+function sectionFor(id){
+ const target=$(id);
+ if(id==='department-data'||/^org-/.test(id)||target?.closest('#department-data'))return 'departments';
+ if(id==='equity-groups'||target?.closest('#equity-groups'))return 'groups';
+ if(id==='equity-data'||/^public-|^staffing-|^employee-network-history/.test(id)||['gce-public-tables','related-public-resources','barrier-start','guided-start'].includes(id)||target?.closest('#equity-data,#related-public-resources'))return 'public';
+ if(id==='gce-supporting-tools'||/^gce-(?:front-door|guided-finder|local-|safe-ai|more-home|quick-|secondary-search)|^gca-|^data-assistant|^understand-data|^evidence-review-entry|^companion-site-directory/.test(id)||target?.closest('#gce-supporting-tools'))return 'help';
+ return '';
+}
+function show(view){
+ root.dataset.homeView=view;
+ if(view==='help')$('gce-supporting-tools').open=true;
+ if(view==='public'&&$('org-picker')?.value){$('org-picker').value='';$('org-picker').dispatchEvent(new Event('change',{bubbles:true}));}
+ for(const a of links){if(sectionFor(a.hash.slice(1))===view)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}
+}
+function route(){const u=new URL(location.href),id=u.hash.slice(1),p=u.searchParams;
+ const view=sectionFor(id)||(p.get('view')==='table'?'all':p.has('org')||p.has('dept')?'departments':p.get('tool')==='guide'?'help':p.has('topic')||p.has('group')?'public':'home');
+ show(view);
+ if(view==='public'&&(/^public-/.test(id)||p.has('topic')||p.has('group')))$('gce-public-tables').open=true;
+}
+route();window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
+document.addEventListener('click',e=>{
+ const action=e.target.closest('[data-gcw="guide"]');if(action){show('help');$('gce-guided-finder').open=true;}
+ const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href)}catch{return}
+ if(u.origin!==location.origin||u.pathname.replace(/index\.html$/,'')!==location.pathname.replace(/index\.html$/,'')||!u.hash)return;
+ const view=sectionFor(u.hash.slice(1));if(view)show(view);if(sidebar.contains(a))menu(false);
+},true);
+// Move the workspace toolbar into the help view, retaining all its existing
+// actions; keep only its native language button in the compact global header.
+let pending=false;
+function integrate(){
+ pending=false;const workspace=$('gcw-header'),global=$('gce-global-shell')?.querySelector('.gce-global-inner'),support=$('gce-supporting-tools');
+ if(!workspace||!global||!support)return;
+ const native=workspace.querySelector('#gcw-lang');
+ if(native){const prior=global.querySelector('#gcw-lang');if(prior)prior.remove();global.append(native);}
+ if(workspace.parentElement!==support)support.insertBefore(workspace,support.querySelector('summary').nextSibling);
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(integrate);}}
+ integrate();new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
 })();
 </script><script id="home-simplified-flow">
 (()=>{'use strict';
