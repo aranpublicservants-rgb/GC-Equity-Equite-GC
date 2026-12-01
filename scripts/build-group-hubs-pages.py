@@ -197,7 +197,9 @@ def build_pride():
     import group_hub_pride_snps
     T2 = Tables(HD)
     T2.n = 100
-    SP = group_hub_pride_snps.parts(T2, orgs['orgs'])
+    import group_hub_inx
+    INX = group_hub_inx.parts(T2)
+    SP = group_hub_pride_snps.parts(T2, orgs['orgs'], INX['html'])
     print('SNPS organizations not matched to the 2024 survey list:', SP['unmatched'])
     t8 = SNPS['tables']['t8']['rows']
 
@@ -226,6 +228,8 @@ def build_pride():
     f_fr.append(f'Dans le sondage de 2025 sur la dotation, {pf(t16["twospirit"][0])} des employés bispirituels ayant participé à un processus annoncé ont dit avoir été désavantagés par des préjugés ou des obstacles, tout comme {pf(t16["trans"][0])} des employés transgenres et {pf(t16["nonbinary"][0])} des employés de genre non binaire, comparativement à {pf(t16["hetero"][0])} des employés hétérosexuels et à {pf(t16["all"][0])} de l’ensemble des employés. <a href="#staffing">Voir la dotation</a>.')
     f_en.append(f'In {len(dworse)} of the {len(dpub)} organizations with published results for both groups, 2SLGBTQIA+ respondents reported discrimination more often than other respondents in the same organization (count calculated). Among organizations with at least 100 2SLGBTQIA+ respondents, the highest rate was at {esc(top["o"]["en"])}: {pe(top["d"][0])}, compared with {pe(top["do"][0])} of other respondents there. <a href="#departments">See departments</a>.')
     f_fr.append(f'Dans {len(dworse)} des {len(dpub)} organisations où les résultats des deux groupes sont publiés, les répondants 2ELGBTQIA+ ont déclaré de la discrimination plus souvent que les autres répondants de la même organisation (décompte calculé). Parmi les organisations comptant au moins 100 répondants 2ELGBTQIA+, le taux le plus élevé était à {esc(top["o"]["fr"])} : {pf(top["d"][0])}, comparativement à {pf(top["do"][0])} des autres répondants de cette organisation. <a href="#departments">Voir les ministères</a>.')
+    f_en.append(INX['finding'][0])
+    f_fr.append(INX['finding'][1])
     f_en.append(SP['f_inter'][0])
     f_fr.append(SP['f_inter'][1])
     f_en.append(SP['f_staff'][0])
@@ -500,13 +504,13 @@ def build_pride():
                    UL(['<strong>Representation.</strong> The Treasury Board of Canada Secretariat publishes workforce counts only for the four designated groups and for Black employees. No published source gives the number or share of 2SLGBTQIA+ federal employees, by organization, occupation, level or region.',
                        '<strong>Hiring, promotion, separation and pay.</strong> None of these are published for 2SLGBTQIA+ employees. The PSC promotion rate study and the TBS employment equity reports cover designated groups only.',
                        '<strong>Executives.</strong> The 2024 survey file used here does not combine 2SLGBTQIA+ identity with executive status, so the experience of 2SLGBTQIA+ executives cannot be read from it.',
-                       '<strong>Intersections.</strong> The 2025 staffing survey shows how many racialized, Indigenous and disabled respondents are in each 2SLGBTQIA+ group, and how many in each racial and Indigenous subgroup are 2SLGBTQIA+ (see the intersections section). No published file gives workplace or staffing results for combined groups, such as Black 2SLGBTQIA+ or Two-Spirit First Nations employees.',
+                       '<strong>Intersections.</strong> Results for 2SLGBTQIA+ employees by racial and Indigenous group are available for ten anti-racism and career questions of the 2024 survey only (see the intersections section). They are not available for harassment, discrimination, general mental health or the other survey questions, for staffing, or by organization.',
                        '<strong>Staffing by organization.</strong> The PSC open data gives staffing results by organization for 2SLGBTQIA+ respondents in 2023 and by sexual orientation and identity in 2025, but many results in small organizations are not published. The 2023 and 2025 groups are defined differently and cannot be compared directly.',
                        '<strong>Earlier years.</strong> Surveys before 2022 did not ask the current 2SLGBTQIA+ question, so longer trends are not available.'],
                       ['<strong>Représentation.</strong> Le Secrétariat du Conseil du Trésor du Canada publie des chiffres sur l’effectif seulement pour les quatre groupes désignés et pour les employés noirs. Aucune source publiée ne donne le nombre ou la part des employés fédéraux 2ELGBTQIA+, par organisation, profession, niveau ou région.',
                        '<strong>Embauche, promotion, départs et rémunération.</strong> Aucune de ces données n’est publiée pour les employés 2ELGBTQIA+. L’étude de la CFP sur les taux de promotion et les rapports du SCT sur l’équité en matière d’emploi portent seulement sur les groupes désignés.',
                        '<strong>Cadres.</strong> Le fichier du sondage de 2024 utilisé ici ne combine pas l’identité 2ELGBTQIA+ et le statut de cadre; l’expérience des cadres 2ELGBTQIA+ ne peut donc pas en être tirée.',
-                       '<strong>Intersections.</strong> Le sondage de 2025 sur la dotation montre combien de répondants racisés, autochtones et en situation de handicap font partie de chaque groupe 2ELGBTQIA+, et combien de répondants de chaque sous-groupe racial et autochtone sont 2ELGBTQIA+ (voir la section sur les intersections). Aucun fichier publié ne donne de résultats sur le milieu de travail ou la dotation pour des groupes combinés, comme les employés noirs 2ELGBTQIA+ ou les employés bispirituels des Premières Nations.',
+                       '<strong>Intersections.</strong> Les résultats des employés 2ELGBTQIA+ selon le groupe racial et autochtone sont disponibles seulement pour dix questions du sondage de 2024 sur la lutte contre le racisme et la carrière (voir la section sur les intersections). Ils ne sont pas disponibles pour le harcèlement, la discrimination, la santé mentale en général ou les autres questions du sondage, ni pour la dotation ou par organisation.',
                        '<strong>Dotation par organisation.</strong> Les données ouvertes de la CFP donnent des résultats sur la dotation par organisation pour les répondants 2ELGBTQIA+ en 2023 et selon l’orientation sexuelle et l’identité en 2025, mais de nombreux résultats des petites organisations ne sont pas publiés. Les groupes de 2023 et de 2025 sont définis différemment et ne peuvent pas être comparés directement.',
                        '<strong>Années antérieures.</strong> Les sondages antérieurs à 2022 ne posaient pas la question 2ELGBTQIA+ actuelle; des tendances plus longues ne sont donc pas disponibles.'])
                    + P('These gaps are themselves a finding. Advocates can ask an organization for the data it holds, such as its own survey breakdowns, complaint records and exit interviews, within privacy limits.',
@@ -518,7 +522,7 @@ def build_pride():
     ask = section('ask', 'Ask an AI chatbot', 'Poser une question à un agent conversationnel', AI_SECTION,
                   lede=('Type a question about the data and choose a chatbot. Your question is copied, and the chatbot opens in a new tab. Nothing is sent until you choose one.',
                         'Tapez une question sur les données et choisissez un agent conversationnel. Votre question est copiée, et l’agent s’ouvre dans un nouvel onglet. Rien n’est envoyé avant que vous en choisissiez un.'))
-    sources = section('sources', 'Sources and methods', 'Sources et méthode', '<div class="srclist">' + SOURCES_COMMON() + SRC_PRIDE + SP['sources'] + '</div>' + METHOD_NOTE('pride-fierte'),
+    sources = section('sources', 'Sources and methods', 'Sources et méthode', '<div class="srclist">' + SOURCES_COMMON() + SRC_PRIDE + SP['sources'] + INX['source'] + '</div>' + METHOD_NOTE('pride-fierte'),
                       lede=('Each figure on this site comes from one of these sources. Open data from the Government of Canada is used under the Open Government Licence – Canada.',
                             'Chaque chiffre de ce site provient de l’une de ces sources. Les données ouvertes du gouvernement du Canada sont utilisées en vertu de la Licence du gouvernement ouvert – Canada.'))
 
