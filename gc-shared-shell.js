@@ -175,6 +175,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  const root=new URL('./',script.src),route=location.pathname.slice(root.pathname.length).replace(/\/index\.html$/,'/');
  const plans={
  'branch-equity.html':{scope:'main',head:'h2',min:3},
+ 'communities/filipino/':{scope:'main',head:':scope > section[id] > h2',min:3},
+ 'resource-library/':{scope:'main',head:'#resources > article > h2',min:3},
  'duty-to-accommodate/accessibility.html':{scope:'main > .wrap',head:'h2',min:3},
  'communities/indigenous/fr.html':{scope:'main',existing:':scope > nav'},
  'equity-history/employee-networks/':{scope:'main',existing:'header nav:has(a[href="#timeline"])',outer:true},
@@ -209,8 +211,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     menu=document.createElement('nav');menu.setAttribute('aria-label',label());
     const ul=document.createElement('ul');menu.append(ul);
     heads.forEach((h,i)=>{
-     if(!h.id){let id='gce-outline-'+(scope.getAttribute('lang')||scope.id||'main')+'-'+(i+1);while(document.getElementById(id))id+='-section';h.id=id;}
-     const li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;a.textContent=name(h);a.dataset.gceHeading=h.id;li.append(a);ul.append(li);
+     let target=h.closest('section[id],article[id]')||h;
+     if(!target.id){let id='gce-outline-'+(scope.getAttribute('lang')||scope.id||'main')+'-'+(i+1);while(document.getElementById(id))id+='-section';target.id=id;}
+     const li=document.createElement('li'),a=document.createElement('a');a.href='#'+target.id;a.textContent=name(h);a.dataset.gceHeading=target.id;li.append(a);ul.append(li);
     });
     first.before(menu);
    }else if(p.outer){first.before(menu);}
@@ -228,7 +231,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  }
  function refresh(){
   for(const menu of document.querySelectorAll('.gce-reference-contents')){
-   menu.setAttribute('aria-label',label());for(const a of menu.querySelectorAll('[data-gce-heading]')){const h=document.getElementById(a.dataset.gceHeading);if(h&&visible(h))a.textContent=name(h);}
+   menu.setAttribute('aria-label',label());for(const a of menu.querySelectorAll('[data-gce-heading]')){const h=document.getElementById(a.dataset.gceHeading);if(h&&visible(h)){const heading=h.matches('h2,h3')?h:h.querySelector('h2,h3');if(heading)a.textContent=name(heading);}}
   }
  }
  function init(){layout();refresh();new MutationObserver(()=>{layout();refresh()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
