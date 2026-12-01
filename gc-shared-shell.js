@@ -150,3 +150,134 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* Readable native options and full keyboard/touch question menus, plus consolidated staffing evidence. */
 (()=>{const current=document.currentScript;if(!current?.src)return;for(const file of ['gc-option-descriptions.js','gc-staffing-explorer.js']){if(document.querySelector('script[data-gce-extension="'+file+'"]'))continue;const script=document.createElement('script');script.src=new URL(file+'?v=20261127-1',current.src).href;script.dataset.gceExtension=file;script.defer=true;document.head.append(script);}})();
+
+
+/* Shared local contents menu. Keep established department/career sidebars and
+   turn inline contents lists into a single sticky desktop menu on other pages. */
+(()=>{
+'use strict';
+const init=()=>{
+ const main=document.querySelector('main,[role="main"]');
+ if(!main||document.querySelector('[data-gce-page-contents]'))return;
+ // These templates already provide a desktop sidebar and mobile selector.
+ if(main.querySelector('.page-grid nav.contents,.desktop-toc nav'))return;
+ const isFr=()=>document.documentElement.lang.toLowerCase().startsWith('fr');
+ const t=(en,fr)=>isFr()?fr:en;
+ const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
+ const shown=n=>!!n?.getClientRects().length&&!n.closest('[hidden]')&&getComputedStyle(n).visibility!=='hidden';
+ const title=n=>{
+  if(!n)return '';
+  const lang=isFr()?'fr':'en';
+  const translated=n.getAttribute('data-gce-'+lang)||n.getAttribute('data-'+lang)||n.getAttribute('data-label-'+lang);
+  if(translated)return clean(translated);
+  const specific=[...n.querySelectorAll('[lang],.recourse-en,.recourse-fr,.en,.fr')].filter(x=>(x.lang|| (x.classList.contains('fr')||x.classList.contains('recourse-fr')?'fr':x.classList.contains('en')||x.classList.contains('recourse-en')?'en':'')).toLowerCase().startsWith(lang));
+  if(specific.length)return clean(specific.filter(x=>!specific.some(y=>y!==x&&y.contains(x))).map(x=>x.getAttribute('data-'+lang)||x.textContent).join(' '));
+  const translatedChild=[...n.querySelectorAll('[data-'+lang+'],[data-gce-'+lang+']')].find(x=>x.getAttribute('data-'+lang)||x.getAttribute('data-gce-'+lang));
+  return clean(translatedChild?.getAttribute('data-'+lang)||translatedChild?.getAttribute('data-gce-'+lang)||n.textContent);
+ };
+ const target=a=>{
+  const href=a.getAttribute('href')||'';
+  if(!href.startsWith('#')||href.length<2)return null;
+  try{const n=document.getElementById(decodeURIComponent(href.slice(1)));return n&&main.contains(n)?n:null;}catch{return null;}
+ };
+ const nativeMenus=[...main.querySelectorAll('nav.toc,nav.contents,nav.page-toc,nav[aria-label],aside nav')].filter(n=>
+  n.matches('nav.toc,nav.contents,nav.page-toc')||/^(on this page|sur cette page)(?:\s*\/.*)?$/i.test(clean(n.getAttribute('aria-label'))));
+ // Keep a functioning sticky menu on any additional template.
+ if(nativeMenus.some(n=>{for(let a=n;a&&a!==main;a=a.parentElement)if(['sticky','fixed'].includes(getComputedStyle(a).position))return true;return false;}))return;
+ const source=nativeMenus.find(n=>shown(n)&&n.querySelectorAll('a[href^="#"]').length>=2&&[...n.querySelectorAll('a[href]')].every(a=>target(a))&&!n.querySelector('button,input,select'));
+ const entries=[],seen=new Set();
+ const add=(node,label)=>{
+  if(!node||seen.has(node)||!shown(node))return;
+  if(!title(label))return;
+  if(!node.id){let i=entries.length+1;while(document.getElementById('gce-section-'+i))i++;node.id='gce-section-'+i;}
+  seen.add(node);entries.push({node,label});
+ };
+ if(source)for(const a of source.querySelectorAll('a[href]'))add(target(a),a);
+ else {
+  const headingFor=n=>n.querySelector('h2,h3')||null;
+  for(const n of main.querySelectorAll('section,article,h2')){
+   if(n.closest('nav,aside,footer,dialog,[role="dialog"],.first-visit'))continue;
+   const parent=n.parentElement.closest('section,article');
+   if(parent&&main.contains(parent)&&headingFor(parent))continue;
+   if(n.matches('h2')){add(n,n);continue;}
+   const h=headingFor(n);if(h)add(n.id?n:h,h);
+  }
+ }
+ // Short pages do not need a redundant one-link menu.
+ if(entries.length<2)return;
+ const style=document.createElement('style');
+ style.textContent=[
+ '.gce-page-layout{display:grid;grid-template-columns:minmax(190px,236px) minmax(0,1fr);align-items:start;gap:clamp(1rem,2vw,2rem);width:min(100%,1550px);margin-inline:auto;padding-inline:clamp(.6rem,1.5vw,1.25rem);box-sizing:border-box}',
+ '.gce-page-layout>main,.gce-page-layout>[role=main]{min-width:0;width:100%;max-width:100%;margin-inline:0;box-sizing:border-box}',
+ '.gce-page-contents{position:sticky;top:1rem;align-self:start;min-width:0;max-height:calc(100vh - 2rem);overflow:auto;overscroll-behavior:contain;background:var(--gce-toc-bg,#f1f6f9);color:var(--gce-toc-ink,#173044);border:1px solid var(--gce-toc-border,#b9cad8);border-radius:.6rem;padding:.8rem .65rem;font:400 .9rem/1.4 system-ui,sans-serif;box-sizing:border-box;z-index:4}',
+ '.gce-page-contents .gce-toc-title{font-weight:750;margin:0 .4rem .55rem;font-size:1rem;color:inherit}',
+ '.gce-page-contents ol{list-style:none;margin:0;padding:0;display:block}',
+ '.gce-page-contents li{margin:0;padding:0;display:block}',
+ '.gce-page-contents a{display:block;padding:.48rem .5rem;margin:0;border-left:3px solid transparent;border-radius:.2rem;color:inherit!important;text-decoration:none;overflow-wrap:anywhere;font-weight:550;white-space:normal}',
+ '.gce-page-contents a:hover,.gce-page-contents a[aria-current=location]{background:var(--gce-toc-active,#dcebf7);border-left-color:var(--gce-toc-accent,#0a5795);text-decoration:underline;text-underline-offset:.15em;font-weight:750}',
+ '.gce-page-contents a:focus-visible,.gce-page-contents select:focus-visible{outline:3px solid var(--gce-toc-accent,#0a5795);outline-offset:2px}',
+ '.gce-page-contents select,.gce-page-contents label{display:none}',
+ '.gce-toc-replaced[hidden]{display:none!important}',
+ 'html[data-theme=dark],html.dark,body[data-theme=dark],body.dark{--gce-toc-bg:#152c38;--gce-toc-ink:#f2f6f7;--gce-toc-border:#6f8791;--gce-toc-active:#294b5f;--gce-toc-accent:#a2dfd5}',
+ '@media(max-width:1099px){.gce-page-layout{display:block;padding-inline:0}.gce-page-contents{top:0;max-height:none;margin:0 .65rem .65rem;padding:.55rem .7rem;overflow:visible}.gce-page-contents ol,.gce-page-contents .gce-toc-title{display:none}.gce-page-contents label{display:block;font-weight:750;margin-bottom:.25rem}.gce-page-contents select{display:block;width:100%;min-width:0;max-width:100%;font:inherit;color:inherit;background:var(--gce-toc-bg,#f1f6f9);border:1px solid var(--gce-toc-border,#b9cad8);border-radius:.3rem;padding:.45rem}.gce-section-target{scroll-margin-top:5.5rem}}',
+ '@media print{.gce-page-contents{display:none!important}.gce-page-layout{display:block;padding:0;width:100%}}',
+ '@media(forced-colors:active){.gce-page-contents a[aria-current=location]{border-left-color:Highlight;outline:1px solid Highlight}}'
+ ].join('\n');
+ document.head.append(style);
+ const layout=document.createElement('div');layout.className='gce-page-layout';
+ const nav=document.createElement('nav');nav.className='gce-page-contents';nav.dataset.gcePageContents='1';
+ const caption=document.createElement('p');caption.className='gce-toc-title';nav.append(caption);
+ const label=document.createElement('label');label.htmlFor='gce-page-section';nav.append(label);
+ const select=document.createElement('select');select.id='gce-page-section';nav.append(select);
+ const placeholder=document.createElement('option');placeholder.value='';select.append(placeholder);
+ const ol=document.createElement('ol');nav.append(ol);
+ for(const item of entries){
+  const li=document.createElement('li'),a=document.createElement('a'),option=document.createElement('option');
+  a.href='#'+encodeURIComponent(item.node.id);option.value=item.node.id;
+  item.node.classList.add('gce-section-target');li.append(a);ol.append(li);select.append(option);
+  item.a=a;item.li=li;item.option=option;
+ }
+ main.before(layout);layout.append(nav,main);
+ if(source){source.classList.add('gce-toc-replaced');source.hidden=true;}
+ // The recourse header mixes links to other pages with same-page shortcuts.
+ // Keep cross-page links, remove only shortcuts now available in the local menu.
+ if(document.body.classList.contains('recourse-guide')){
+  for(const a of document.querySelectorAll('body > nav.nav a[href^="#"]')){
+   if(entries.some(e=>e.node===target(a))){a.classList.add('gce-toc-replaced');a.hidden=true;}
+  }
+ }
+ function refresh(){
+  const heading=t('On this page','Sur cette page');
+  caption.textContent=label.textContent=heading;nav.setAttribute('aria-label',heading);
+  placeholder.textContent=t('Choose a section','Choisir une section');
+  for(const e of entries){e.a.textContent=e.option.textContent=title(e.label);const visible=shown(e.node);e.li.hidden=e.option.hidden=!visible;}
+ }
+ let active=null,queued=false;
+ function update(){
+  queued=false;const visible=entries.filter(e=>shown(e.node));
+  const line=Math.max(96,nav.getBoundingClientRect().bottom*(matchMedia('(max-width:1099px)').matches?1:0)+12);
+  let next=visible[0]||null;
+  for(const e of visible){if(e.node.getBoundingClientRect().top<=line)next=e;else break;}
+  if(visible.length&&window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)next=visible[visible.length-1];
+  if(next===active)return;
+  if(active)active.a.removeAttribute('aria-current');
+  active=next;select.value=next?.node.id||'';
+  if(next){
+   next.a.setAttribute('aria-current','location');
+   if(matchMedia('(min-width:1100px)').matches){
+    const r=next.a.getBoundingClientRect(),box=nav.getBoundingClientRect();
+    if(r.top<box.top+8)nav.scrollTop-=box.top+8-r.top;
+    else if(r.bottom>box.bottom-8)nav.scrollTop+=r.bottom-box.bottom+8;
+   }
+  }
+ }
+ const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(update);}};
+ select.addEventListener('change',()=>{const e=entries.find(x=>x.node.id===select.value);if(!e)return;location.hash=encodeURIComponent(e.node.id);e.node.scrollIntoView({block:'start'});schedule();});
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',()=>{refresh();schedule();});window.addEventListener('hashchange',schedule);
+ new MutationObserver(()=>{refresh();schedule();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ // Language switches may update translated text and visibility asynchronously.
+ for(const event of ['recourse:language','gcw:language','languagechange'])document.addEventListener(event,()=>requestAnimationFrame(()=>{refresh();schedule();}));
+ refresh();schedule();
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
