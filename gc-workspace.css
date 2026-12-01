@@ -157,3 +157,21 @@
 
 /* Tap targets (WCAG 2.2 2.5.8): breadcrumb links at least 24 px tall. */
 .gcw-breadcrumb a{display:inline-block;min-height:24px;line-height:24px}
+
+/* One header: the workspace is a utility strip inside the common site shell. */
+.gce-global-shell{z-index:85}
+.gce-global-shell #gcw-header.gcw-embedded{display:block;position:static;inset:auto;flex:0 1 auto;min-width:0;max-width:100%;background:transparent;color:var(--gce-ink);border:0;padding:0;z-index:auto}
+.gce-global-shell #gcw-header.gcw-embedded .gcw-utilities{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}
+.gce-global-shell #gcw-header.gcw-embedded :is(button,select,summary){font:600 .9rem/1.4 system-ui,sans-serif;color:var(--gce-ink)!important;border:1px solid var(--gce-line);background:var(--gce-paper);border-radius:5px;padding:.4rem .65rem;min-height:44px;max-width:100%;white-space:normal;cursor:pointer}
+.gce-global-shell #gcw-header.gcw-embedded .gcw-tools-menu{margin:0;position:relative;width:auto;border:0}
+.gce-global-shell #gcw-header.gcw-embedded .gcw-tools-menu>ul{z-index:105;right:0;left:auto;border:1px solid var(--gce-line);background:var(--gce-paper);color:var(--gce-ink)}
+.gce-global-shell #gcw-header.gcw-embedded .gcw-tools-menu>ul :is(a,button){color:var(--gce-ink)!important;background:transparent;border:0;font-weight:500}
+.gce-global-shell #gcw-header.gcw-embedded .gcw-tools-menu>ul :is(a,button):hover{background:var(--gw-soft)}
+.gce-global-shell #gcw-header.gcw-embedded details.settings{position:relative;max-width:100%;margin:0;background:transparent;border:0;padding:0}
+.gce-global-shell #gcw-header.gcw-embedded details.settings>.ctrlwrap{position:absolute;right:0;top:100%;z-index:106;background:var(--gce-paper);color:var(--gce-ink);padding:.85rem;border:1px solid var(--gce-line);border-radius:6px;width:min(23rem,calc(100vw - 2rem));box-shadow:0 8px 22px #0003}
+.gce-global-shell #gcw-header.gcw-embedded details.settings .ctrlgrp{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}
+.gce-global-shell #gcw-header.gcw-embedded details.settings .lbl{flex-basis:100%}
+.gce-global-shell #gcw-header.gcw-embedded details.settings button[aria-pressed=true]{border:2px solid currentColor;background:var(--gw-soft)}
+@media(max-width:900px){.gce-global-shell #gcw-header.gcw-embedded{flex:1 1 100%;margin-top:.3rem}.gce-global-shell #gcw-header.gcw-embedded .gcw-utilities{justify-content:flex-start}.gce-global-shell #gcw-header.gcw-embedded .gcw-tools-menu>ul,.gce-global-shell #gcw-header.gcw-embedded details.settings>.ctrlwrap{right:auto;left:0}}
+@media(max-width:600px){.gce-global-shell #gcw-header.gcw-embedded .gcw-utilities{gap:.35rem}.gce-global-shell #gcw-header.gcw-embedded details.settings>.ctrlwrap{position:static;width:100%;box-shadow:none}.gce-global-shell #gcw-header.gcw-embedded details.settings[open]{flex-basis:100%}}
+@media print{.gce-global-shell #gcw-header.gcw-embedded{display:none!important}}
