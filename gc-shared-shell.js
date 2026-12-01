@@ -134,6 +134,94 @@ function localizeFooters(){document.querySelectorAll('footer a[href]').forEach(l
 function watchFooters(){localizeFooters();new MutationObserver(localizeFooters).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});new MutationObserver(records=>{if(records.some(r=>r.target.closest?.('footer')||[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('footer')||n.querySelector('footer')))))localizeFooters()}).observe(document.body,{subtree:true,childList:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watchFooters,{once:true});else watchFooters();
 document.addEventListener('click',e=>localizeFooterLink(e.target.closest?.('footer a[href]')),true);
+// Contextual links answer the next question inside the existing evidence section.
+// These are not another site menu. Each row names a verified destination and its purpose.
+const contextualLinks={
+ 'women-femmes/':[
+  ['intersections','racialized-racises/#intersections',null,'Compare the published intersections for racialized employees','Comparer les intersections publiées pour les employés racisés'],
+  ['intersections','pride-fierte/#int-pses',null,'Explore the separate Pride intersectional survey results','Explorer les résultats intersectionnels distincts du sondage sur la Fierté'],
+  ['careers','career-development/#mobility','career-development/index-fr.html#mobility','Find career mobility guidance','Consulter les conseils sur la mobilité professionnelle'],
+  ['pay','systemic-change/department-evidence-explorer/?lens=pay',null,'Explore departmental pay comparisons','Explorer les comparaisons de rémunération ministérielles'],
+  ['branches','branch-equity.html#q65-comparisons',null,'Compare reported discrimination across departments and branches','Comparer la discrimination déclarée entre ministères et directions']
+ ],
+ 'pride-fierte/':[
+  ['int-pses','racialized-racises/#groups',null,'Explore the broader published racial-group results separately','Explorer séparément les résultats publiés plus larges selon le groupe racial'],
+  ['int-pses','communities/indigenous/#view-subgroups','communities/indigenous/fr.html#subgroups','Explore First Nations, Inuit and Métis evidence separately','Explorer séparément les données sur les Premières Nations, les Inuit et les Métis'],
+  ['what','barrier-comparisons/#en-q72','barrier-comparisons/#fr-q72','Compare published satisfaction with racism complaint handling by organization','Comparer la satisfaction publiée concernant le traitement des plaintes de racisme par organisme'],
+  ['staffing','staffing.html',null,'Consult the broader Public Service Commission staffing datasets','Consulter les jeux de données plus larges de la Commission de la fonction publique sur la dotation'],
+  ['branches','index.html?orgTopic=branches#department-data',null,'Open the department-specific branch explorer','Ouvrir l’explorateur des directions par ministère'],
+  ['gaps','data-coverage.html',null,'Review the wider collection’s data coverage and limitations','Examiner la couverture et les limites de la collection élargie']
+ ],
+ 'racialized-racises/':[
+  ['groups','communities/black/',null,'Explore the dedicated evidence on Black public servants','Explorer les données consacrées aux fonctionnaires noirs'],
+  ['intersections','women-femmes/#intersections',null,'Explore women’s intersectional evidence','Explorer les données intersectionnelles sur les femmes'],
+  ['careers','career-development/#mobility','career-development/index-fr.html#mobility','Find career mobility guidance','Consulter les conseils sur la mobilité professionnelle'],
+  ['audit','call-to-action.html#record',null,'Review organizations’ published Call to Action records separately','Examiner séparément les dossiers publiés des organismes concernant l’appel à l’action'],
+  ['pay','systemic-change/department-evidence-explorer/?lens=pay',null,'Explore departmental pay comparisons','Explorer les comparaisons de rémunération ministérielles']
+ ],
+ 'communities/indigenous/':[
+  ['view-subgroups','pride-fierte/#int-pses',null,'Explore separately reported 2SLGBTQIA+ results by Indigenous group','Explorer les résultats distincts publiés pour les personnes 2ELGBTQIA+ selon le groupe autochtone'],
+  ['view-staffing','systemic-change/hr-process-toolkit/#barriers',null,'Review potential barriers in staffing processes','Examiner les obstacles possibles dans les processus de dotation'],
+  ['view-scan','racism-hazard-prevention/#assess','racism-hazard-prevention/index-fr.html#assess','Review how to identify and assess workplace risks','Examiner comment identifier et évaluer les risques au travail'],
+  ['view-request','source-access.html',null,'Check what complete public data files are already available','Vérifier quels fichiers de données publiques complets sont déjà disponibles']
+ ],
+ 'communities/indigenous/fr.html':[
+  ['subgroups','pride-fierte/#int-pses',null,'Explore separately reported 2SLGBTQIA+ results by Indigenous group','Explorer les résultats distincts publiés pour les personnes 2ELGBTQIA+ selon le groupe autochtone'],
+  ['staff','systemic-change/hr-process-toolkit/#barriers',null,'Review potential barriers in staffing processes','Examiner les obstacles possibles dans les processus de dotation'],
+  ['scan','racism-hazard-prevention/#assess','racism-hazard-prevention/index-fr.html#assess','Review how to identify and assess workplace risks','Examiner comment identifier et évaluer les risques au travail'],
+  ['request','source-access.html',null,'Check what complete public data files are already available','Vérifier quels fichiers de données publiques complets sont déjà disponibles']
+ ],
+ 'communities/black/':[
+  ['black-evidence-actions','racialized-racises/#groups',null,'Put the dedicated Black employee evidence beside the broader racial-group results','Mettre les données consacrées aux employés noirs en regard des résultats des autres groupes raciaux'],
+  ['black-evidence-actions','career-development/#mobility','career-development/index-fr.html#mobility','Find practical career mobility guidance','Consulter les conseils pratiques sur la mobilité professionnelle']
+ ],
+ 'barrier-comparisons/':[
+  ['en-rep-w','women-femmes/#departments',null,'Explore the detailed results for women by department','Explorer les résultats détaillés concernant les femmes par ministère'],
+  ['fr-rep-w','women-femmes/#departments',null,'Explore the detailed results for women by department','Explorer les résultats détaillés concernant les femmes par ministère'],
+  ['en-rep-i','communities/indigenous/#view-representation','communities/indigenous/fr.html#representation','Explore Indigenous representation, including population definitions','Explorer la représentation autochtone, y compris les définitions de la population'],
+  ['fr-rep-i','communities/indigenous/#view-representation','communities/indigenous/fr.html#representation','Explore Indigenous representation, including population definitions','Explorer la représentation autochtone, y compris les définitions de la population'],
+  ['en-rep-d','accessibility-inclusion/disability-data.html',null,'Explore the dedicated disability evidence','Explorer les données consacrées aux personnes en situation de handicap'],
+  ['fr-rep-d','accessibility-inclusion/disability-data.html',null,'Explore the dedicated disability evidence','Explorer les données consacrées aux personnes en situation de handicap'],
+  ['en-rep-v','racialized-racises/#representation',null,'Explore representation and racial-group breakdowns','Explorer la représentation et les ventilations selon le groupe racial'],
+  ['fr-rep-v','racialized-racises/#representation',null,'Explore representation and racial-group breakdowns','Explorer la représentation et les ventilations selon le groupe racial']
+ ],
+ 'call-to-action.html':[
+  ['record','systemic-change/commitments-tracker/#responses',null,'Follow responses to recommendations using the accountability tracker','Suivre les réponses aux recommandations au moyen du suivi de la responsabilisation']
+ ],
+ 'accessibility-inclusion/':[
+  ['oag-audit-en','duty-to-accommodate/#compare',null,'Compare the separate published accommodation survey measures','Comparer les indicateurs distincts du sondage sur les mesures d’adaptation'],
+  ['oag-audit-fr','duty-to-accommodate/#compare',null,'Compare the separate published accommodation survey measures','Comparer les indicateurs distincts du sondage sur les mesures d’adaptation']
+ ]
+};
+function addContextualLinks(){
+ const rel=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
+ const entries=contextualLinks[rel];if(!entries)return;
+ const main=document.querySelector('main');if(!main)return;
+ const key=u=>{u=new URL(u,base);u.searchParams.delete('lang');return u.pathname.replace(/index\.html$/,'')+u.search+u.hash;};
+ function refresh(){
+  for(const [id,enPath,frPath,enLabel,frLabel] of entries){
+   const host=document.getElementById(id);if(!host)continue;
+   const french=id.startsWith('fr-')||id.endsWith('-fr')||(!id.startsWith('en-')&&!id.endsWith('-en')&&fr());
+   const target=new URL(french&&frPath?frPath:enPath,base);target.searchParams.set('lang',french?'fr':'en');
+   const marker=id+'|'+enPath;let p=[...host.querySelectorAll('[data-gce-related]')].find(n=>n.dataset.gceRelated===marker);
+   if(!p){
+    if([...host.querySelectorAll('a[href]')].some(a=>key(a.href)===key(target)))continue;
+    p=el('p');p.dataset.gceRelated=marker;p.className='gce-related-evidence';
+    const a=el('a','',p);
+    const heading=host.querySelector(':scope > h2,:scope > h3,:scope > h4');
+    if(heading){let at=heading;while(at.nextElementSibling?.classList.contains('gce-related-evidence'))at=at.nextElementSibling;at.after(p);}else host.append(p);
+   }
+   const a=p.querySelector('a'),label=french?frLabel:enLabel;
+   if(a.href!==target.href)a.href=target.href;
+   if(a.textContent!==label)a.textContent=label;
+  }
+ }
+ refresh();
+ new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ if(rel==='communities/black/')new MutationObserver(refresh).observe(main,{childList:true,subtree:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addContextualLinks,{once:true});else addContextualLinks();
+
 // Carry the chosen organization and employee group to the tools that accept them.
 const CARRY=/(?:^|\/)(?:index\.html|where-data-agree\.html)?$/;
 function carry(event){
