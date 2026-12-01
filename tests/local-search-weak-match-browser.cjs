@@ -18,6 +18,7 @@ const CASES={
   for(const lang of ['en','fr']){
    const page=await browser.newPage({viewport:{width:1100,height:900}});
    await page.goto(base+'?lang='+lang);
+   await page.locator('#gce-local-search').locator('..').locator(':scope > summary').click();
    const form=page.locator('#gce-local-search form');
    await form.waitFor();
    const status=page.locator('#gce-local-search [role=status]').first();
