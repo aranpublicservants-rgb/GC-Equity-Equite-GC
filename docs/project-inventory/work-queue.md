@@ -278,3 +278,10 @@ Do not treat the queue as a complete list of possible improvements: only add a t
 ### Staffing survey analytical integration (GC-0122–0125, GC-0166–0167)
 
 - **Candidate 2026-11-30:** existing department staffing explorer offers original published response categories for six verified manifest cuts, lazily loaded from exact employer partitions (four 2023 broad-group cuts, two 2025 subgroup cuts). No inferred or aggregated figures, cross-period comparisons, new site or register change. Test exact headers, counts and identity of every partition; browser and bilingual validation pending.
+
+
+### W-014 — evidence-page local navigation (C-04/C-05, 2026-12-01)
+
+- Existing-site UX session: candidate branch `fix/2026-12-01-evidence-sidebars`. Converts existing section links to a consistent 236px sticky sidebar for Where the data agree, Staffing, and Call to Action, with mobile equivalent. All original HTML IDs and literal link destinations retained; no data, statistical interpretation, legal text, filters or exports changed.
+- Commits `44d6a5e4`, `5e7d1f10`, `387c0db4`, `529d15a3`. Browser assertions cover both languages and widths, unique links and target presence. Full CI and live verification pending. W-004's expert review is not addressed by this layout change.
+- C-10 verification: ten former systemic-change routes were checked directly in the repository; all ten are redirects, none are in the current directory manifest or systemic-change landing page. Keep the original URLs. No duplicate redevelopment needed.
