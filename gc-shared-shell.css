@@ -140,3 +140,16 @@ html:not([data-theme=dark]):not([data-theme=contrast]):not([data-contrast=on]):n
 .gce-evidence-next a{text-decoration:underline;text-underline-offset:.16em}
 .gce-evidence-next a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 @media(forced-colors:active){.gce-evidence-next{border-color:CanvasText}}
+
+/* Narrow-screen group hubs and directory: constrain intrinsic widths, not the document. */
+@media (max-width:650px){
+ body.gcw-integrated-women :is(main,.tool,.row,.row>*,.filters,.filters>*,.card,.src,.tblwrap,.keyfig,.keyfig li,.kv,.kv>*,.settings,.ctrlwrap,.ctrlgrp){min-width:0;max-width:100%;box-sizing:border-box}
+ body.gcw-integrated-women :is(select,input:not([type=checkbox]):not([type=radio]),textarea,button,.btn){max-width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;white-space:normal}
+ body.gcw-integrated-women .tool select{width:100%}
+ body.gcw-integrated-women .tblwrap{overflow-x:auto}
+ body.gcw-integrated-women :is(.actions,.bar-ctrl,.ctrlgrp,.hub-result-actions){flex-wrap:wrap}
+ body:has(#route-query) :is(main,section,nav,details,fieldset,select,input,button,.directory-shortcuts,.directory-areas,.gce-local-panel,.gce-local-panel form,.gce-local-panel form>* ){min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+ body:has(#route-query) :is(#route-query,#route-group,#gce-local-query){width:100%;max-width:100%}
+ body:has(#route-query) .gce-local-panel form{flex-wrap:wrap}
+ body:has(#tabbar) #tabbar button{min-height:32px;padding:.35rem .55rem;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
