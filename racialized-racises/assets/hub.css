@@ -9,3 +9,26 @@
 .keyfig .big{display:block;font-size:1.6rem;font-weight:700;line-height:1.2}
 .keyfig .what{display:block;font-size:.95rem;color:var(--muted)}
 td.np{color:var(--muted)}
+
+/* Keep French labels and native controls inside the phone viewport; tables retain their own horizontal scroll. */
+@media screen and (max-width:40rem){
+  .mast-in,.bar-ctrl,.ctrlgrp,.tool,.tool .row,.tool .row>*,.tool fieldset,.tool label,.filters,.kv,.kv>div{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .tool select,.tool input,.tool textarea,.filters input,.filters select{min-width:0;max-width:100%;box-sizing:border-box}
+  .tool fieldset{min-inline-size:0}
+  .kv{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+  .radio,.chk{max-width:100%;margin-inline-end:.4rem}
+  .radio input,.chk input{flex:none}
+  .tblwrap{min-width:0;max-width:100%}
+  .actions a,.btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
+
+/* The common sidebar must not widen a French-language group hub or its table region. */
+@media screen and (max-width:850px){
+ .gce-reference-content,.gce-reference-content section,.gce-reference-content .tool,.gce-reference-content .card,.gce-reference-content .row,.gce-reference-content .row>*,
+ .gce-reference-content .tblwrap,.gce-reference-content .chartfig,.gce-reference-content .keyfig,.gce-reference-content .filters{min-width:0;max-width:100%;box-sizing:border-box}
+ .gce-reference-content .tool :is(select,input,textarea),.gce-reference-content .filters :is(select,input){max-width:100%;min-width:0}
+ .gce-reference-content .tblwrap{overflow-x:auto}
+ .gce-reference-content :is(p,li,dd,a){overflow-wrap:anywhere}
+ .gce-reference-content .tool .row>*{flex:0 1 100%}
+ .gce-reference-content .kv{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+}

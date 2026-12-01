@@ -11,6 +11,7 @@ OUT=ROOT/'website-directory/routes.json'
 old=json.loads(OUT.read_text())
 previous={r['path']:r for r in old}
 CURATED_LABELS={
+  'youth-and-students/': ('Youth and students', 'Jeunes et étudiants', 'rights'),
   'accessibility-inclusion/disability-data.html': ('People with Disabilities in the Federal Public Service', 'Personnes en situation de handicap dans la fonction publique fédérale', 'equity'),
   'racialized-racises/': ('Racialized employees in the federal public service', 'Employés racisés dans la fonction publique fédérale', 'equity'),
   'pride-fierte/': ('Pride: 2SLGBTQIA+ employees in the federal public service', 'Fierté : employés 2ELGBTQIA+ dans la fonction publique fédérale', 'equity'),
@@ -28,7 +29,8 @@ class Links(HTMLParser):
     def handle_starttag(self,tag,attrs):
         a=dict(attrs);h=a.get('href','')
         if tag=='a' and h.startswith('../') and ('?' in h or '#' in h) and a.get('data-en') and a.get('data-fr'):
-            self.rows.append(dict(path=h[3:],en=a['data-en'],fr=a['data-fr'],group='views'))
+            route=h[3:]
+            self.rows.append(dict(path=route,en=a['data-en'],fr=a['data-fr'],group='comparisons' if route=='index.html?orgTopic=branches#department-data' else 'views'))
 def redirect_only(p):
     """A small page whose head immediately sends the visitor to another address."""
     f=ROOT/p

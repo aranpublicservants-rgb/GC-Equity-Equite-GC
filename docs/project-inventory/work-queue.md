@@ -95,6 +95,15 @@ The historical capability inventory and work records below remain intact for tra
 
 - **Implementation commits:** `614708fca195ac97d9ecbb9ddeecc8be01f0caea` (consolidation); `b7aca5e7`, `c98259d0` (language retention); `939fcc28` (visible shared-header smoke selector); `5914c7ec`, `f59c86ed` (new consolidation browser assertions and workflow triggers). Static reread verifies 306 directory entries, five remaining community resource cards, seven specific report links retained in the sources hub and no four removed aliases in the directory. The previous browser failure was the hidden legacy header selector. Latest CI and deployment must still be verified. C-03 through C-11 require separate feature-level review before further retirement.
 
+### W-013 — homepage and group classification (owner instruction 2026-12-01)
+
+- **Owner:** existing-site UX session. **Status:** candidate on `fix/2026-12-01-home-navigation`, not yet deployed. Scope overlaps C-01/C-09, not the department generator or group hub data.
+- `065f05ef9293819248964dfa58f6f2448d7ee74a`: existing three-area navigation becomes the sticky desktop contents column, with a static responsive equivalent on phones. Main evidence areas precede optional search and guided assistance; public data precedes action links. All 63 original HTML IDs retained. No assistant, table, dataset or legacy address deleted.
+- `ab654ff8`, `05d9849a`, `df72d428`, `1108cd08`: youth/student resources moved from equity groups to workplace rights/career development in home, companion and directory; directory classification explicitly includes the racialized and Pride hubs under equity groups.
+- `5427523a`: regression assertions for area order, sticky navigation, youth placement, and preserved links. Full browser/CI and Pages deployment pending; do not mark this complete until verified. Department generator W-003 and other consolidation packages remain open.
+
+- First CI: static validation and inventory passed; guided assistant test was targeting a retired redundant link, and directory branch comparison direct link was absent. Updated tests to exercise the actual guided assistant disclosure (same end-to-end assertions); restored the generated bilingual direct branch comparison entry using the explicit index.html path. Fixes `5128a552`, `2c026924`, `40ded703`, `de5c0f7a`, `c817f837`, `c50fa34b`. Fresh CI required.
+
 ## Existing capabilities
 
 | ID | Capability | Existing destination | Verified scope / boundary |
@@ -278,3 +287,51 @@ Do not treat the queue as a complete list of possible improvements: only add a t
 ### Staffing survey analytical integration (GC-0122–0125, GC-0166–0167)
 
 - **Candidate 2026-11-30:** existing department staffing explorer offers original published response categories for six verified manifest cuts, lazily loaded from exact employer partitions (four 2023 broad-group cuts, two 2025 subgroup cuts). No inferred or aggregated figures, cross-period comparisons, new site or register change. Test exact headers, counts and identity of every partition; browser and bilingual validation pending.
+
+### W-014 — evidence-page local navigation (C-04/C-05, 2026-12-01)
+
+- Existing-site UX session: candidate branch `fix/2026-12-01-evidence-sidebars`. Converts existing section links to a consistent 236px sticky sidebar for Where the data agree, Staffing, and Call to Action, with mobile equivalent. All original HTML IDs and literal link destinations retained; no data, statistical interpretation, legal text, filters or exports changed.
+- Commits `44d6a5e4`, `5e7d1f10`, `387c0db4`, `529d15a3`. Browser assertions cover both languages and widths, unique links and target presence. Full CI and live verification pending. W-004's expert review is not addressed by this layout change.
+- C-10 verification: ten former systemic-change routes were checked directly in the repository; all ten are redirects, none are in the current directory manifest or systemic-change landing page. Keep the original URLs. No duplicate redevelopment needed.
+
+### W-015 — connected accessibility, recourse and historical navigation (C-06/C-07/C-08, 2026-12-01)
+
+- Existing-site UX session; candidate branch `fix/2026-12-01-connected-support-history`. C-06: correct the accommodation guide's accessibility overview destination; carry selected language and precise audit/Q86 section links when switching between evidence and support. C-07: correct the decision library's ARAN link and protect the explicit French static-library link from automatic language rewriting. Preserve all legal guidance, decisions, deadlines and static alternatives; W-004 independent review remains open. C-08: connect the broader history, detailed employee advocacy history and support tracker at their relevant sections; accept the shared language query and preserve the selected section when switching languages, including compatibility with the older #fr link.
+- Code commits `b288eeec`, `8d7ef8b7`, `6439b9cb`, `24ea4752`, `212f5bf8`, `8d637c76`, `4e4c28c1`, `1755eb6a`. Desktop/phone journey assertions in `2a4413d4`. No new site or duplicate analysis, no data deletion. The tracker destination is in the existing directory registry; its full page could not be retrieved through the connector, so its rendered functionality must still be checked. CI and live deployment pending.
+
+
+### Integrated validation — W-013/W-014/W-015
+
+- The three packages are combined in PR #66 for one deployment gate; #67 and #68 retain the original branch records. First CI on #66 passed static site validation, inventory, guided assistant and desktop/mobile smoke. Consolidated navigation identified a stale seven-report assertion after W-012, and language-specific report fragments were incorrect for CRA/NRC/Parks. Updated assertions to verify all seven destinations and fixed French fragments. Narrow viewport fixes target directory, Indigenous tabs, racialized hub and historical layout. Full integrated CI remains required; independent legal/statistical review is unchanged.
+
+
+### W-016 — three substantive visitor journeys (2026-12-01)
+
+- C-03: the searchable organization directory now links to canonical employer profiles using unique registry identities and aliases (ambiguous identities remain unlinked); existing coverage details and CSV export remain. Commit `1c1d6ca9`. No department builder run or profile replacement.
+- C-04: the existing detailed comparison links move to the public evidence selectors and respond to the selected topic. Separate workplace support and historical context below the tables. Remove one redundant link to the immediately preceding group selector; retain unique tools and existing section IDs. Commits `4148b327`, `42bf0d08`.
+- C-05/C-10: restore three existing distinct tools (workforce reductions, impact simulator, international comparisons) missing from the systemic-change hub. Group all ten destinations once, use canonical equity history and one responsive local contents menu. Commits `e26f2188`, `816c7fb1`, `8dc47c9d`. No new sites, new datasets or duplicate calculations.
+- Browser assertions added in `fce2970b` and `277d0088`; configuration parsed successfully and registry identities confirmed statically. Full integrated CI and publication remain pending in PR #66. Keep these changes separate from the other session’s search and department-generation work.
+
+
+### W-017 — reference-outline upgrades and full destination audit (2026-12-01)
+
+- Six visitor-facing improvements: (1) companion guide uses a seven-section local sidebar rather than repeated primary-area navigation; (2) source portal has a local menu including the file search and verification sections; (3) accessibility evidence links to language-specific audit, publications, official guidance and support; (4) accommodation guide presents title/purpose before evidence and practical guidance with a single local section menu; (5) Women, Racialized and Pride hubs reuse their original bilingual contents lists as a shared sticky sidebar without rebuilding data or controls; (6) English/French career pages start with their title and existing career guide, remove the redundant first-visit menu, and point to canonical recourse.
+- Changes share the same 236px reference navigation component; no department generation or data change. Existing tests remain enabled. Commits `49809f67`, `bc98e5d2`, `711d5b2f`, `0420c3d5`, `ddbc2193`, `60aa6516`, `4cdfa91d`, `e3008bdb`, `2aeac8d1`; browser assertions `3e09f374`, `8cedee57`.
+- Verified previous candidate `47026447`: static internal links 347 pages, 0 broken references; design-standard checker 305 pages, 0 issues; 304 shared pages, one separate network page, 42 excluded redirects/source pages. Desktop/mobile smoke, consolidated navigation, guided assistant and inventory passed. Site-wide accessibility still failed; no claim of full compliance.
+- New exhaustive diagnostic audit `tests/site-outline-all-routes.cjs` and workflow `site-outline-all-routes.yml` (`f0742b73`, `8e14161a`) attempt all 309 indexed destinations in English desktop and French mobile (618 visits, including distinct query/anchor views). Reports visible headings/landmarks, language, primary navigation, local-menu structure and target existence, overflow and runtime errors. Existing required checks are unaltered. The diagnostic report must be inspected before any claim that every page follows the same outline; distinct layouts and independent/redirect pages are not forced into an inappropriate template. Full report, integrated CI and live deployment pending.
+
+
+### W-018 — all-page reference outline and remaining exception fixes (2026-12-01)
+
+- Expanded diagnostic at `d888755d` completed **1,268** visits across 309 indexed destinations plus eight additional tracked pages, both languages and both widths. **1,227** had no reported findings; the remaining **41** included 16 visits to absolute legacy accommodation redirects blocked by the local test server, two unstable branch heading links, eight primary-versus-subsection menu detections, three language failures and 12 long-page menu findings (overlapping findings). The run reported no page overflow. Static validation, inventory, guided assistant, consolidated navigation and smoke passed for that commit.
+- Shared legacy page layout, reference recourse menu, native mobile section selector verification and systemic-change tool outline are implemented in `347e7be9`, `f65f2c86`, `a26e38b9`, `cb139928`, `d888755d`.
+- Four legacy accommodation redirects now preserve the canonical path, language and hash locally and when deployed (`df58d7f3`, `088251af`, `7a2e42bd`, `7833b16a`); stable section links, retired Filipino bookmark page outline, and resource library outline (`1e22a50d`, `d74778e5`); interactive evidence review menu tracks actual filtered sections (`8d92bf78`); explicit English explorer redirect (`40ad9a2c`); network tracker uses a concise localized menu and controls while retaining parallel bilingual source evidence (`4ad06a7f`); historical-period picker is subordinate to the primary outline, with all its section targets still checked (`7aae48e4`, `7c4bd7f`).
+- No data or legal findings removed; source quotations and independent networks are not forced into a fabricated translation or the GC Equity template. Final full audit results, accessibility checks, merge and deployment must be confirmed against the latest commit. Do not claim full consistency on the basis of a diagnostic workflow exit code alone.
+
+
+### W-019 — integrate existing AI-assisted visitor journeys (2026-12-01)
+
+- Keep W-002 search model/ranking research with its assigned session: no new model, paid API, separate chatbot, embeddings regeneration or new dataset. This work integrates the already-reviewed exact-title and local search engines into the existing home search; optional AI remains explicit opt-in and ordinary results survive model failure. A single global utility opens the home assistant, outside the three primary evidence areas.
+- `90bf1fc6`, `30c51abc`, `76a5679a`, `220c0a43`: one homepage form; shared engine API; ordinary bilingual topic/keyword and exact navigation; optional meaning search supplements contextual links; no duplicate engine mount. `a6dd39d5`, `e6c5ca72`, `32bd954f`: only validated public route/group context is offered to the guided finder; user opts in, no question text, case details or arbitrary query parameters forwarded. Existing assistant answers and evidence exports stay available.
+- `e7f5847f`: consistent responsive assistant utility. `eb5d14b4`, `ddc78564`: local page summaries and extracts available after the evidence and in the homepage's existing AI guidance disclosure. Distinguish source excerpts from AI summaries; stale-language results cannot overwrite a newer request; unsupported device uses source excerpts.
+- `9052a2ea`, `e2d4446a`: browser tests cover both languages and desktop/phone, exact links, simulated blocked model download, opt-in departmental context, and existing source-traced findings. Run actual integrated functional and layout checks before publication. Neural model availability/quality on real devices and independent review are not certified. Previous full layout audit at `7872bbbb`: 1,268/1,268 without reported findings; regenerated catalogue/static checks passed later, but the last expanded smoke reported a career footer assertion and accessibility checks reported outstanding findings. Do not claim a perfect or deployed release.

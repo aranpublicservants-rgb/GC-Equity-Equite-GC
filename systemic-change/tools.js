@@ -63,24 +63,24 @@
   }
 
   function hub(sec) {
-    let out = "";
-    out += '<section class="notice"><h2>' + esc(L("Find all websites and tools", "Trouver tous les sites et outils")) + '</h2><p>' +
-      esc(L("The complete directory describes distinct sites, their outputs and how much input they need. Older tools that were combined are identified there too.",
-      "Le répertoire complet décrit les sites distincts, leurs résultats et les renseignements nécessaires. Il indique aussi les outils qui ont été regroupés.")) +
-      ' <a href="' + esc(href("../companion-sites/")) + '">' + esc(L("See all websites and what they do", "Voir tous les sites et leur utilité")) + '</a>.</p></section>';
-    if (org) out += '<p class="notice">' + esc(L("The department you chose will be selected when you open the department evidence explorer, the equity under austerity tool and the commitments tracker.",
-      "Le ministère choisi sera sélectionné à l’ouverture de l’explorateur des données ministérielles, de l’outil sur l’équité en période d’austérité et du suivi des engagements.")) + ' <a href="' + esc(new URL("./?lang=" + lang, root).href) + '">' +
-      esc(L("Clear the department", "Retirer le ministère")) + "</a></p>";
     const seenTools = new Set();
-    for (const g of sec.groups) {
-      const uniqueTools = g.tools.filter(k => { if (seenTools.has(k)) return false; seenTools.add(k); return true; });
-      if (!uniqueTools.length) continue;
-      out += "<h2>" + esc(tr(g.title)) + '</h2><div class="cards">' + uniqueTools.map(k => {
+    const groups = sec.groups.map((g,i)=>({...g,id:"tool-group-"+(i+1),tools:g.tools.filter(k=>{
+      if(seenTools.has(k)||!C.tools[k])return false;
+      seenTools.add(k);return true;
+    })})).filter(g=>g.tools.length);
+    let out = "";
+    if (org) out += '<p class="notice">' + esc(L("Your selected organization stays with compatible evidence and accountability tools.", "L’organisme choisi reste sélectionné dans les outils de données et de suivi compatibles.")) +
+      ' <a href="' + esc(new URL("./?lang=" + lang, root).href) + '">' + esc(L("Clear the department", "Retirer le ministère")) + "</a> · " +
+      '<a href="' + esc(href("../index.html#department-data")) + '">' + esc(L("Return to departmental evidence", "Revenir aux données ministérielles")) + "</a></p>";
+    out += '<div class="systemic-hub-layout"><nav class="systemic-hub-contents" aria-label="' + esc(L("On this page","Sur cette page")) + '"><ul>' +
+      groups.map(g=>'<li><a href="#'+esc(g.id)+'">'+esc(tr(g.title))+'</a></li>').join("") + '</ul></nav><div class="systemic-hub-content">';
+    for (const g of groups) {
+      out += '<section id="'+esc(g.id)+'" aria-labelledby="'+esc(g.id)+'-title"><h2 id="'+esc(g.id)+'-title">' + esc(tr(g.title)) + '</h2><div class="cards">' + g.tools.map(k => {
         const t = C.tools[k];
         return '<article class="card"><h3><a href="' + esc(t.external ? tr(t.href) : href(t.href)) + '">' + esc(tr(t.title)) + "</a></h3><p>" + esc(tr(t.intro)) + "</p></article>";
-      }).join("") + "</div>";
+      }).join("") + "</div></section>";
     }
-    return out;
+    return out + '<p><a href="' + esc(href("../companion-sites/")) + '">' + esc(L("Browse the complete guide to websites and tools","Parcourir le guide complet des sites et outils")) + '</a></p></div></div>';
   }
 
   function field(f) {
@@ -412,6 +412,18 @@
       else if (sec.type === "text") main += '<section aria-labelledby="' + esc(sec.id) + '-title"><h2 id="' + esc(sec.id) + '-title">' + esc(tr(sec.title)) + "</h2>" + tr(sec.paragraphs).map(p => "<p>" + esc(p) + "</p>").join("") + "</section>";
     }
     app.innerHTML = header() + '<main id="main" tabindex="-1">' + firstVisit() + main + related() + "</main>" + footer();
+    // Reuse the existing section links as the one local contents menu. Keep
+    // the actual tool in the same event-delegation root, including saved inputs.
+    if(slug !== "hub"){
+      const host=$("main"),intro=host.querySelector(':scope > section.notice'),list=intro?.querySelector(':scope > ul');
+      if(list&&list.querySelectorAll('a[href^="#"]').length>1){
+        const grid=document.createElement('div'),menu=document.createElement('nav'),content=document.createElement('div');
+        grid.className='gce-reference-layout';menu.className='gce-reference-contents';content.className='gce-reference-content';
+        menu.setAttribute('aria-label',L("On this page","Sur cette page"));menu.append(list);
+        const following=[...host.childNodes].filter(n=>n!==intro);
+        host.append(grid);grid.append(menu,content);content.append(...following);
+      }
+    }
     for (const sec of P.sections) if (sec.type === "library" && st.query[sec.id]) filter(sec.id);
     if (focusSwitch) $("switch").focus();
   }

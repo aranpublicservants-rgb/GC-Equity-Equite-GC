@@ -98,6 +98,23 @@ function render(){
  }
  if(!total)make('p','empty',S[lang()].nothing,root);
  root.setAttribute('aria-busy','false');count();
+ // The review filter changes visible categories; keep one corresponding contents menu.
+ const main=$('review-main');
+ let layout=main.querySelector(':scope > .gce-reference-layout');
+ if(!layout){
+  layout=make('div','gce-reference-layout',null,main);
+  const menu=make('nav','gce-reference-contents',null,layout);
+  menu.id='review-contents';
+  const content=make('div','gce-reference-content',null,layout);
+  const controls=$('filter-title').closest('section');
+  const following=[...main.children].filter(e=>e!==layout&&e!==main.querySelector('.hero'));
+  content.append(...following);
+ }
+ const menu=$('review-contents');menu.setAttribute('aria-label',t('On this page','Sur cette page'));menu.replaceChildren();
+ const list=make('ul','',null,menu);
+ for(const [id,label] of [['filter-title',t('Find the checks you need','Trouver les vérifications pertinentes')],...G.filter(g=>$('checks-'+g)).map(g=>['checks-'+g,data.groups[g][lang()]])]){
+  const li=make('li','',null,list),a=make('a','',label,li);a.href='#'+id;
+ }
 }
 function csvCell(value){
  let text=String(value??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');

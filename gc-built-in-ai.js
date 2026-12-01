@@ -78,7 +78,45 @@ function snapshot(table){const root=table.closest('#branch-results,#gce-depth-ro
 function prompt(s){return [t('Draft a concise, evidence-based briefing in English. Use only the supplied figures. Distinguish observations, limitations and options for action. Cite the original source links; if none are listed, state that verification is required.','Rédigez une note concise et factuelle en français. Utilisez uniquement les chiffres fournis. Distinguez les observations, limites et options d’action. Citez les sources originales; si aucun lien ne figure, indiquez qu’une vérification est nécessaire.'),s.title,...(s.filters||[]),s.context||'',...(s.rows||[]).map(r=>r.join('\t')),t('Source links','Liens sources')+':\n'+(s.sources||[]).join('\n'),t('Supporting view','Vue justificative')+': '+s.url,caveat(),t('Identify questions for management and possible process changes; do not invent evidence or make legal findings.','Proposez des questions à la direction et des ajustements de processus; n’inventez pas de preuves et ne formulez pas de conclusions juridiques.')].join('\n\n')}
 function copyPanel(parent,value){let area=parent.querySelector('textarea.gce-local-copy');if(!area){area=el('textarea',null,parent);area.className='gce-local-copy';area.rows=8;area.readOnly=true;area.setAttribute('aria-label',t('Briefing text','Texte de la note'))}area.value=value;area.focus();area.select();let status=parent.querySelector('.gce-copy-status');if(!status){status=el('p','',parent);status.className='gce-copy-status';status.setAttribute('role','status')}if(navigator.clipboard?.writeText){navigator.clipboard.writeText(value).then(()=>{status.textContent=t('Copied.','Copié.')}).catch(()=>{status.textContent=t('Copy the selected text manually.','Copiez le texte sélectionné manuellement.')})}else status.textContent=t('Copy the selected text manually.','Copiez le texte sélectionné manuellement.');}
 function summaryText(root){return [...root.querySelectorAll('h1,h2,h3,p,li')].filter(visible).filter(x=>!x.closest('nav,header,footer,form,.gce-local-panel,.gce-local-table-tools')&&!x.querySelector('p,li')).map(x=>clean(x.innerText)).filter(x=>x.length>60).join('\n').slice(0,18000)}
-function summaryPanel(parent,root){const p=el('section',null,parent);p.className='gce-local-panel';const title=el('h2',null,p),status=el('p','',p),out=el('div',null,p);status.setAttribute('role','status');const plain=btn('',p,()=>{const lines=summaryText(root).split('\n').filter(Boolean);out.replaceChildren();const ul=el('ul',null,out);for(const l of [...new Set(lines)].slice(0,3))el('li',l,ul);status.textContent=t('Extracts from the current page, not a generated summary.','Extraits de la page actuelle, et non un résumé généré.')});const ai=btn('',p,async()=>{ai.disabled=true;let session;try{const lang=fr()?'fr':'en',options={type:'key-points',format:'plain-text',length:'short',expectedInputLanguages:[lang],outputLanguage:lang};session=await self.Summarizer.create(options);const text=summaryText(root);if(!text)throw Error();const result=await session.summarize(text);out.replaceChildren();el('p',result,out).style.whiteSpace='pre-wrap';status.textContent=t('AI summary — check against the original page.','Résumé par IA — vérifiez dans la page originale.')}catch{status.textContent=t('On-device AI is unavailable. Use the page extracts instead.','IA locale indisponible. Utilisez plutôt les extraits.')}finally{session?.destroy?.();ai.disabled=false}});function labels(){title.textContent=t('Summarize this page','Résumer cette page');plain.textContent=t('Show key excerpts','Voir les extraits clés');ai.textContent=t('Summarize with local AI','Résumer avec l’IA locale');ai.hidden=true;if(typeof self.Summarizer?.availability==='function'&&typeof self.Summarizer?.create==='function'){const lang=fr()?'fr':'en';self.Summarizer.availability({type:'key-points',format:'plain-text',length:'short',expectedInputLanguages:[lang],outputLanguage:lang}).then(v=>{if((fr()?'fr':'en')===lang)ai.hidden=!['available','downloadable','downloading'].includes(v)}).catch(()=>{})}}labels();return labels}
+function summaryPanel(parent,root){
+ const p=el('section',null,parent);p.className='gce-local-panel';
+ const title=el('h2',null,p),status=el('p','',p),out=el('div',null,p);status.setAttribute('role','status');
+ let revision=0;
+ const content=()=>summaryText(root);
+ function excerpts(note){
+  revision++;out.replaceChildren();
+  const lines=[...new Set(content().split('\n').filter(Boolean))].slice(0,3);
+  if(lines.length){const ul=el('ul',null,out);for(const l of lines)el('li',l,ul);}
+  else el('p',t('No visible explanatory text was found. Open a relevant evidence section first.','Aucun texte explicatif visible. Ouvrez d’abord une section de données pertinente.'),out);
+  status.textContent=note||t('Extracts from the current page, not a generated summary.','Extraits de la page actuelle, et non un résumé généré.');
+ }
+ const plain=btn('',p,()=>excerpts());
+ const ai=btn('',p,async()=>{
+  const lang=fr()?'fr':'en',id=++revision;ai.disabled=true;let session;
+  try{
+   const text=content();if(!text)throw Error('No text');
+   const options={type:'key-points',format:'plain-text',length:'short',expectedInputLanguages:[lang],outputLanguage:lang};
+   session=await self.Summarizer.create(options);
+   const result=await session.summarize(text);
+   if(id!==revision||lang!==(fr()?'fr':'en'))return;
+   out.replaceChildren();el('p',result,out).style.whiteSpace='pre-wrap';
+   status.textContent=t('AI summary — check each statement against the original page.','Résumé par IA — vérifiez chaque énoncé dans la page originale.');
+  }catch{
+   if(id===revision&&lang===(fr()?'fr':'en'))excerpts(t('On-device AI is unavailable. Showing original page excerpts instead.','IA locale indisponible. Voici plutôt des extraits de la page originale.'));
+  }finally{session?.destroy?.();ai.disabled=false;}
+ });
+ function labels(){
+  revision++;out.replaceChildren();status.textContent='';
+  title.textContent=t('Summarize displayed evidence','Résumer les données affichées');
+  plain.textContent=t('Show key excerpts','Voir les extraits clés');
+  ai.textContent=t('Summarize with local AI','Résumer avec l’IA locale');ai.hidden=true;
+  if(typeof self.Summarizer?.availability==='function'&&typeof self.Summarizer?.create==='function'){
+   const lang=fr()?'fr':'en';
+   self.Summarizer.availability({type:'key-points',format:'plain-text',length:'short',expectedInputLanguages:[lang],outputLanguage:lang}).then(v=>{if((fr()?'fr':'en')===lang)ai.hidden=!['available','downloadable','downloading'].includes(v)}).catch(()=>{});
+  }
+ }
+ labels();return labels;
+}
 
 function explainCell(parent,table){let panel=parent.querySelector('.gce-stat-explanation');if(panel){panel.remove();return}panel=el('div',null,parent);panel.className='gce-stat-explanation';const s=snapshot(table),header=[...table.tHead?.rows||[]].at(-1),cells=[];for(const row of [...table.rows].filter(visible)){if(row.closest('thead'))continue;const name=clean(row.cells[0]?.innerText);for(const cell of [...row.cells].filter(visible)){const value=clean(cell.innerText);if(cell.cellIndex===0||!/^[-+−]?\d[\d\s,.]*(?:%| pp| points?)?$/.test(value))continue;const col=clean(header?.cells[cell.cellIndex]?.innerText||s.rows[0]?.[cell.cellIndex]);cells.push({name,col,value});if(cells.length>=300)break}if(cells.length>=300)break}
 if(!cells.length){el('p',t('No visible numeric cells to explain. Read the original source and table labels.','Aucune cellule numérique visible à expliquer. Consultez la source originale et les libellés.'),panel);return}
@@ -156,7 +194,30 @@ function keyFindings(parent,slug){const section=el('section',null,parent);sectio
 }
 
 function start(){const root=document.querySelector('main')||document.body;const style=el('style',null,document.head);style.textContent='.gce-selected-print{display:none}@media print{body.gce-print-one-table>*:not(#gce-selected-print){display:none!important}body.gce-print-one-table #gce-selected-print{display:block!important;color:#111;background:#fff;font:11pt/1.4 system-ui,sans-serif}#gce-selected-print table{width:100%;border-collapse:collapse;font-size:9pt}#gce-selected-print th,#gce-selected-print td{border:1px solid #777;padding:4px;vertical-align:top;overflow-wrap:anywhere}#gce-selected-print tr{break-inside:avoid}#gce-selected-print li{overflow-wrap:anywhere}}.gce-local-panel{border:1px solid currentColor;border-radius:.6rem;padding:1rem;margin:1rem 0;line-height:1.5;max-width:76rem}.gce-local-panel label{display:block;font-weight:650}.gce-local-panel input,.gce-local-panel button,.gce-local-table-tools button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.3rem;padding:.55rem;margin:.25rem;min-height:44px}.gce-local-panel input{width:min(95%,40rem)}.gce-local-panel button:focus-visible,.gce-local-table-tools button:focus-visible{outline:3px solid currentColor;outline-offset:3px} .gce-local-table-tools{margin:.35rem 0}.gce-local-table-tools [hidden]{display:none!important}.gce-local-table-toggle{cursor:pointer;text-align:start}.gce-local-table-toggle[aria-expanded=false]::before{content:"▸ ";}.gce-local-table-toggle[aria-expanded=true]::before{content:"▾ ";}.gce-local-copy{display:block;width:95%;font:inherit;color:inherit;background:transparent}.gce-local-panel [hidden]{display:none!important}';
-const tools=el('div',null);tools.id='gce-local-tools';const anchor=root.querySelector('h1');const home=location.pathname===base.pathname||location.pathname===base.pathname+'index.html';if(home&&anchor?.closest('header'))anchor.closest('header').after(tools);else root.prepend(tools);
+const tools=el('div',null);tools.id='gce-local-tools';const anchor=root.querySelector('h1');const home=location.pathname===base.pathname||location.pathname===base.pathname+'index.html';if(home&&anchor?.closest('header'))anchor.closest('header').after(tools);else {const disclosure=el('details',null);disclosure.className='gce-local-tools-disclosure';const title=el('summary',t('Page evidence tools','Outils de données de cette page'),disclosure);title.dataset.gcePageToolsLabel='1';disclosure.append(tools);root.append(disclosure);new MutationObserver(()=>title.textContent=t('Page evidence tools','Outils de données de cette page')).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
 const refresh=[];if(location.pathname===base.pathname||location.pathname===base.pathname+'index.html'||location.pathname.includes('/website-directory/')){refresh.push(searchPanel(tools),actionPanel(tools))}const slug=location.pathname.slice(base.pathname.length).replace(/\/index\.html$|\/$/g,'');if(document.querySelector('#gce-depth-root')||document.querySelector('script[src*="department-depth.js"]'))refresh.push(keyFindings(tools,slug));refresh.push(summaryPanel(tools,root));addTableTools(root);let timer;new MutationObserver(m=>{if(m.every(x=>x.target.closest?.('.gce-local-panel,.gce-local-table-tools')))return;clearTimeout(timer);timer=setTimeout(()=>addTableTools(root),180)}).observe(root,{childList:true,subtree:true});new MutationObserver(()=>{refresh.forEach(f=>f());document.querySelectorAll('[data-local-label]').forEach(b=>{b.textContent=b.dataset.localLabel==='brief'?t('Create briefing prompt','Créer une invite de note'):b.dataset.localLabel==='action'?t('Turn evidence into action','Passer des données à l’action'):b.dataset.localLabel==='print'?t('Print / save displayed table','Imprimer / enregistrer le tableau affiché'):t('Explain this statistic','Expliquer cette statistique')});document.querySelectorAll('.gce-local-table-tools').forEach(bar=>{if(bar._gceTable)labelTableTools(bar,bar._gceTable)})}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
-window.GCEBuiltIn={snapshot,prompt,copyPanel,route,embedText};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+// Reuse the existing resource-search engine from the homepage without mounting a
+// second search form, table actions or page summary. Model downloads are opt-in.
+async function findResources(q,{meaning=false}={}){
+ const question=clean(q).slice(0,500);if(!question)return {mode:'keyword',matches:[]};
+ const [ds,navigation]=await Promise.all([docs(),exactNavigation()]);
+ const exact=navigation.get(norm(question)),scored=ds.map(d=>({d,s:lexical(d,question)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+ const ordinary=preferExact(scored.slice(0,12).map(x=>x.d),exact);
+ let ranked=ordinary,mode=exact?'exact':'keyword';
+ if(meaning&&!exact){try{ranked=[...await semantic(question,ds),...ordinary];mode='meaning'}catch{mode='fallback'}}
+ const seen=new Set(),matches=[];
+ for(const d of ranked){if(!allowed(d))continue;const u=url(d.url);if(fr()){
+  if(u.pathname.endsWith('/communities/indigenous/'))u.pathname+='fr.html';
+  else if(u.pathname.endsWith('/racism-hazard-prevention/')||u.pathname.endsWith('/career-development/'))u.pathname+='index-fr.html';
+ }
+ u.searchParams.set('lang',fr()?'fr':'en');
+ if(seen.has(u.href))continue;seen.add(u.href);matches.push({href:u.href,label:fr()?d.fr||d.en:d.en||d.fr});if(matches.length>=8)break;}
+ return {mode,matches,weak:!exact&&(scored[0]?.s||0)<WEAK_MATCH};
+}
+window.GCEBuiltIn={snapshot,prompt,copyPanel,route,embedText,findResources};
+if(!script.hasAttribute('data-gce-engine-only')){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();}
+else{
+ const mount=()=>{const parent=document.getElementById('gce-home-summary'),root=document.getElementById('gc-dashboard');if(!parent||!root)return;const refresh=summaryPanel(parent,root);new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+}
 })();

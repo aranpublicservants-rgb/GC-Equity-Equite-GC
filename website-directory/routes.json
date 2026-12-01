@@ -1749,7 +1749,7 @@
     "path": "youth-and-students/",
     "en": "Youth and students",
     "fr": "Jeunes et étudiants",
-    "group": "equity"
+    "group": "rights"
   },
   {
     "path": "systemic-change/department-evidence-explorer/?lens=workforce",
@@ -1786,6 +1786,12 @@
     "en": "Regional opportunities",
     "fr": "Possibilités régionales",
     "group": "views"
+  },
+  {
+    "path": "index.html?orgTopic=branches#department-data",
+    "en": "Compare teams or branches inside a department",
+    "fr": "Comparer les équipes ou directions d’un ministère",
+    "group": "comparisons"
   },
   {
     "path": "branch-equity.html#q65-comparisons",

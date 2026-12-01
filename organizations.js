@@ -50,6 +50,29 @@ const namesFix={
 const getKey=s=>namesFix[norm(s)]||norm(s);
 const load=p=>fetch(p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(p+': '+r.status);return r.json()});
 let models=[],rows=[],extras=[],entries=new Map(),byKey=new Map(),visible=[],selected=null;
+let profileIndex=new Map();
+function indexProfiles(registry){
+ const byId=new Map((registry.organizations||[]).map(p=>[p.id,p])),aliases=registry.redirects||{};
+ const buckets=new Map();
+ for(const p of byId.values()){
+  const canonical=byId.get(aliases[p.id]||p.id);
+  if(!canonical||canonical.id==='youth')continue;
+  for(const name of [p.en,p.fr,...(p.aliases||[]),p.id]){
+   if(!name)continue;
+   const key=getKey(name);if(!buckets.has(key))buckets.set(key,new Map());
+   buckets.get(key).set(canonical.id,canonical);
+  }
+ }
+ profileIndex=new Map([...buckets].filter(([,matches])=>matches.size===1).map(([key,matches])=>[key,[...matches.values()][0]]));
+}
+function profileFor(r){
+ const a=profileIndex.get(getKey(r.name)),b=r.fr&&profileIndex.get(getKey(r.fr));
+ return a&&b&&a.id!==b.id?null:a||b||null;
+}
+function profileURL(p){
+ const u=new URL(p.path,location.href);u.searchParams.set('lang',lang);
+ return u.href;
+}
 function add(name,langName,flag,url,extraMeta){
  if(!name||['Public Service','Micro-organizations combined','Total','Public Service (Canada)','Youth'].includes(name))return;
  const key=getKey(name);let rec=byKey.get(key);
@@ -67,6 +90,7 @@ function urlFor(k,m,item){
 }
 function renderLang(){
  document.documentElement.lang=lang;
+ const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(history.state,'',u.href);
  localStorage.setItem('gcEquityLang',lang);
  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
  $('lang').textContent=lang==='fr'?'English':'Français';
@@ -80,12 +104,12 @@ const any=r=>Object.values(r.flags).some(Boolean);
 function render(){
  if(!rows.length)return;
  const q=norm($('q').value),cat=$('category').value;
- const hits=r=>(!q||norm(r.name).includes(q)||norm(r.fr).includes(q)||(r.name==='Communications Security Establishment Canada'&&['cse','cstc'].includes(q)))&&
+ const hits=r=>(!q||norm(r.name).includes(q)||norm(r.fr).includes(q)||(profileFor(r)?.aliases||[]).some(a=>norm(a).includes(q))||(r.name==='Communications Security Establishment Canada'&&['cse','cstc'].includes(q)))&&
  (cat==='all'||cat==='data'&&any(r)||cat==='nodata'&&!any(r)||r.flags[cat]);
  visible=rows.filter(hits).sort((a,b)=>label(a).localeCompare(label(b),lang));
  const extended=extras.filter(r=>!r.official&&hits(r)).sort((a,b)=>label(a).localeCompare(label(b),lang));
  $('count').textContent=visible.length+' '+t('results')+' ('+rows.length+' '+(lang==='fr'?'au répertoire':'in the directory')+').';
- const show=(r)=>'<tr><th scope="row">'+h(label(r))+(r.fr&&lang==='en'?'':'')+'</th><td>'+(Object.keys(r.flags).length?Object.keys(r.flags).map(k=>'<span class="pill">'+h(sourceNames[k]?.[lang==='fr'?1:0]||k)+'</span>').join(''):'<span class="small">'+h(t('none'))+'</span>')+'</td><td><button type="button" data-org="'+h(r.name)+'">'+h(t('view'))+'</button></td></tr>';
+ const show=(r)=>{const p=profileFor(r);return '<tr><th scope="row">'+(p?'<a class="org-profile-link" href="'+h(profileURL(p))+'">'+h(label(r))+'</a>':h(label(r)))+'</th><td>'+(Object.keys(r.flags).length?Object.keys(r.flags).map(k=>'<span class="pill">'+h(sourceNames[k]?.[lang==='fr'?1:0]||k)+'</span>').join(''):'<span class="small">'+h(t('none'))+'</span>')+'</td><td><button type="button" data-org="'+h(r.name)+'">'+h(t('view'))+'</button></td></tr>';};
  $('rows').innerHTML=visible.map(show).join('')+(extended.length?'<tr><th colspan="3">'+h(t('extra'))+'</th></tr>'+extended.map(show).join(''):'');
  if(!visible.length&&!extended.length)$('rows').innerHTML='<tr><td colspan="3">'+(lang==='fr'?'Aucun résultat.':'No matches.')+'</td></tr>';
  if(selected){const rec=byKey.get(getKey(selected));if(rec)detail(rec);}
@@ -101,7 +125,7 @@ function detail(r){
   extra+='<p><a href="https://www.cse-cst.gc.ca/en/accountability/transparency/reports/communications-security-establishment-canada-annual-report-2025-2026" target="_blank" rel="noopener noreferrer">'+h(t('annual'))+'</a></p>';
  }
  d.innerHTML='<div class="actions" style="justify-content:space-between;align-items:center"><h2>'+h(label(r))+'</h2><button type="button" id="close">'+h(t('close'))+'</button></div>'+
- '<p class="small">'+h(r.official?t('directory'):t('sourceonly'))+'</p>'+extra+
+ '<p class="small">'+h(r.official?t('directory'):t('sourceonly'))+'</p>'+(profileFor(r)?'<p><a class="button primary org-profile-link" href="'+h(profileURL(profileFor(r)))+'">'+h(lang==='fr'?'Ouvrir le profil complet de cet organisme':'Open this organization’s complete profile')+'</a></p>':'')+extra+
  (links?'<h3>'+h(t('coverage'))+'</h3><ul>'+links+'</ul>':'<p>'+h(t('none'))+'</p>')+
  '<p class="small">'+h(t('scope'))+'</p>';
  $('close').addEventListener('click',()=>{d.innerHTML='';selected=null;});
@@ -116,7 +140,8 @@ function csv(){
 }
 async function init(){
  try{
-  const [m,d,c,s]=await Promise.all([load('assets/workspace-data.json'),load('assets/federal-organizations-2026-10-15.json'),load('data/call-to-action-comparisons.json'),load('data/snps-2025-by-organization.json')]);
+  const [m,d,c,s,registry]=await Promise.all([load('assets/workspace-data.json'),load('assets/federal-organizations-2026-10-15.json'),load('data/call-to-action-comparisons.json'),load('data/snps-2025-by-organization.json'),load('assets/department-pages.json').catch(()=>({organizations:[]}))]);
+  indexProfiles(registry);
   models=[m,d,c,s];
   for(const name of d.organizations){if(name==='Youth')continue;const rec={name,fr:m.DEPT_FR?.[name]||'',official:true,flags:{},links:{},meta:{}};rows.push(rec);byKey.set(getKey(name),rec);}
   m.DEPTS.forEach(x=>add(x[0],m.DEPT_FR?.[x[0]],'rep',urlFor('rep',m)));

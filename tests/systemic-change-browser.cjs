@@ -63,6 +63,13 @@ async function common(page, label, lang, errors) {
         await page.goto(base + '?lang=' + lang);
         await page.locator('#app h1').waitFor();
         for (const t of ['department-evidence-explorer/', 'equity-under-austerity/', ...TOOLS]) assert.ok(await page.locator('#app a[href*="' + t + '"]').count() >= 1, 'Hub link missing: ' + t);
+        const menu=page.locator('.systemic-hub-contents');
+        assert.equal(await menu.count(),1);
+        const destinations=await page.locator('.systemic-hub-content .card h3 a').evaluateAll(links=>links.map(a=>({path:new URL(a.href).pathname,lang:new URL(a.href).searchParams.get('lang')})));
+        assert.equal(destinations.length,10,'each existing tool appears exactly once');
+        assert.equal(new Set(destinations.map(a=>a.path)).size,10);
+        assert.ok(destinations.every(a=>a.lang===lang));
+        assert.ok(destinations.some(a=>a.path.endsWith('/equity-history/')));
         await common(page, where('hub'), lang, errors);
 
         /* Department evidence explorer: findings for one department, three topics and a brief. */

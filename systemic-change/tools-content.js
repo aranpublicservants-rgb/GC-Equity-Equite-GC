@@ -207,12 +207,41 @@ window.GCE_TOOLS = {
     "Six types de travail en matière d’équité et d’inclusion souvent non reconnus, avec une estimation du temps consacré et des façons de le reconnaître."
    ]
   },
-  "history": {
-   "external": true,
-   "href": [
-    "https://aranpublicservants-rgb.github.io/GC-Equity-History-Histoire-de-l-equite-au-GC/",
-    "https://aranpublicservants-rgb.github.io/GC-Equity-History-Histoire-de-l-equite-au-GC/?lang=fr"
+  "equity-under-austerity": {
+   "href": "equity-under-austerity/",
+   "title": [
+    "Review workforce reductions",
+    "Examiner les réductions de l’effectif"
    ],
+   "intro": [
+    "Compare published headcount changes and explore hypothetical reduction scenarios before making workforce decisions.",
+    "Comparer les changements publiés de l’effectif et examiner des scénarios hypothétiques de réduction avant de prendre des décisions concernant l’effectif."
+   ]
+  },
+  "equity-impact-simulator": {
+   "href": "equity-impact-simulator/",
+   "title": [
+    "Compare the possible effects of two decisions",
+    "Comparer les effets possibles de deux décisions"
+   ],
+   "intro": [
+    "Assess two options side by side using your own evidence and judgments; record mitigations, not predictions.",
+    "Évaluer deux options côte à côte à partir de vos preuves et de vos jugements; consigner les mesures d’atténuation, sans prédire les résultats."
+   ]
+  },
+  "global-public-service-equity": {
+   "href": "global-public-service-equity/",
+   "title": [
+    "Compare public services in other countries",
+    "Comparer les fonctions publiques d’autres pays"
+   ],
+   "intro": [
+    "Explore published workforce figures by country, with separate definitions and sources.",
+    "Explorer les chiffres publiés sur les effectifs par pays, avec des définitions et des sources distinctes."
+   ]
+  },
+  "history": {
+   "href": "../equity-history/",
    "title": [
     "History of Equity in Canada’s Public Service",
     "Histoire de l’équité dans la fonction publique du Canada"
@@ -230,6 +259,9 @@ window.GCE_TOOLS = {
   "decision-equity-check",
   "commitments-tracker",
   "invisible-work-project",
+  "equity-under-austerity",
+  "equity-impact-simulator",
+  "global-public-service-equity",
   "history"
  ],
  "pages": {
@@ -239,8 +271,8 @@ window.GCE_TOOLS = {
     "Outils pour rendre les milieux de travail plus équitables"
    ],
    "intro": [
-    "Nine tools for finding barriers in published data, reviewing HR processes and decisions, comparing with other countries, and following commitments in the federal public service.",
-    "Neuf outils pour repérer les obstacles dans les données publiées, examiner les processus et les décisions de RH, comparer avec d’autres pays et suivre les engagements dans la fonction publique fédérale."
+    "Find evidence, review workplace processes and decisions, and track follow-up using the tools below.",
+    "Trouvez des données, examinez les processus et les décisions au travail et suivez les mesures prises à l’aide des outils ci-dessous."
    ],
    "sections": [
     {
@@ -252,7 +284,8 @@ window.GCE_TOOLS = {
         "Comprendre les données d’un ministère"
        ],
        "tools": [
-        "department-evidence-explorer"
+        "department-evidence-explorer",
+        "global-public-service-equity"
        ]
       },
       {
@@ -263,7 +296,9 @@ window.GCE_TOOLS = {
        "tools": [
         "hr-process-toolkit",
         "decision-equity-check",
-        "managers-equity-toolkit"
+        "managers-equity-toolkit",
+        "equity-impact-simulator",
+        "equity-under-austerity"
        ]
       },
       {

@@ -60,3 +60,15 @@ caption{text-align:left;font-weight:650;padding:.3rem 0}
 th,td{border:1px solid var(--line);padding:.4rem .55rem;text-align:left;vertical-align:top}
 thead th{background:var(--soft)}
 ol.steps li{margin:.45rem 0}
+
+/* One local contents menu for the task-oriented systemic-change hub. */
+@media screen{
+.systemic-hub-layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:1.5rem;align-items:start}
+.systemic-hub-content{min-width:0}
+.systemic-hub-content section{scroll-margin-top:1rem}
+.systemic-hub-contents{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto}
+.systemic-hub-contents ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.systemic-hub-contents a{display:block;padding:.6rem .7rem;min-height:44px;border:1px solid var(--line);border-radius:.5rem;overflow-wrap:anywhere;font-weight:650}
+@media(max-width:850px){.systemic-hub-layout{display:block}.systemic-hub-contents{position:static;max-height:none;overflow:visible;margin-bottom:1rem}.systemic-hub-contents ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}}
+}
+@media print{.systemic-hub-contents{display:none}.systemic-hub-layout{display:block}}

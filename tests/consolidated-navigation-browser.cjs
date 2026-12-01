@@ -217,7 +217,12 @@ async function cellText(box,rowLocator,label){
  await page.goto(base+'sources.html?lang=fr#source-navigation',{waitUntil:'domcontentloaded'});
  const sourceNav=page.locator('#source-navigation');await sourceNav.waitFor({state:'visible'});
  for(const target of ['data-catalogue.html','source-access.html','survey-file-browser.html','source-table.html','workbook-browser.html','reports.html','official-employer-publications/','data-coverage.html','register-copies.html','evidence-review.html','resource-library/']){const a=sourceNav.locator('a[href*="'+target+'"]').first();assert.ok(await a.count(),target+' retained in source navigation');assert.equal(new URL(await a.getAttribute('href'),page.url()).searchParams.get('lang'),'fr',target+' French route');}
- assert.equal(await sourceNav.locator('details li a[href*="reports.html"]').count(),7,'all specific report editions remain linked');
+ const editionLinks=await sourceNav.locator('details li > a').evaluateAll(links=>links.map(a=>{const u=new URL(a.href);return {path:u.pathname,hash:u.hash,lang:u.searchParams.get('lang'),scope:u.searchParams.get('scope')};}));
+ assert.equal(editionLinks.length,7,'all seven specific report entries remain linked');
+ for(const [path,hash] of [['reports.html','#psc-five-year-update-2024'],['reports.html','#psc-three-year-update-2022'],['reports.html','#psc-original'],['cra/','#cra-2024-2025-fr'],['national-research-council-of-canada/','#bibliotheque'],['parks-canada/','#bibliotheque'],['reports.html','#external-context']]){
+   assert.ok(editionLinks.some(x=>x.path.endsWith('/'+path)&&x.hash===hash&&x.lang==='fr'),path+hash+' retains destination and French language');
+ }
+ assert.equal(editionLinks.find(x=>x.hash==='#external-context').scope,'private','external-context report remains separately scoped');
  await page.goto(base+'resource-library/?lang=fr',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('#resources article').count(),5,'community resources remain distinct from the data directory');
  assert.equal(await page.locator('main a[href*="sources.html"]').count(),1,'one source portal link');
