@@ -618,6 +618,42 @@
    "departmental": 1
   },
   {
+   "id": "GC-0410",
+   "family": "departmental-EE",
+   "name": "DND civilian self-identification as visible minority, woman, Indigenous Person, 2019-2025",
+   "period": "2019-2025",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0419",
+   "family": "departmental-EE",
+   "name": "Parks Canada employment equity reports, 2019-2020 to 2024-2025",
+   "period": "2019-2020 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0421",
+   "family": "departmental-EE",
+   "name": "Canada Energy Regulator employment equity reports, 2019-2020 to 2024-2025",
+   "period": "2019-2020 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
    "id": "GC-0462",
    "family": "accessibility",
    "name": "TBS Accessibility Plan 2022-25 (Our Future Is Accessible)",
@@ -1686,42 +1722,6 @@
    "departmental": 0
   },
   {
-   "id": "GC-0410",
-   "family": "departmental-EE",
-   "name": "DND civilian self-identification as visible minority, woman, Indigenous Person, 2019-2025",
-   "period": "2019-2025",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0419",
-   "family": "departmental-EE",
-   "name": "Parks Canada employment equity reports, 2019-2020 to 2024-2025",
-   "period": "2019-2020 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0421",
-   "family": "departmental-EE",
-   "name": "Canada Energy Regulator employment equity reports, 2019-2020 to 2024-2025",
-   "period": "2019-2020 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0459",
    "family": "harassment-violence",
    "name": "OAG Respect in the Workplace (2019 Fall Report, Report 1)",
@@ -2497,6 +2497,17 @@
    "departmental": 4
   },
   {
+   "id": "GC-0417",
+   "family": "departmental-EE",
+   "name": "Canadian Armed Forces employment equity statistics, January 2021 to September 2022",
+   "period": "January 2021 to September 2022",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
    "id": "GC-0099",
    "family": "PSC-surveys",
    "name": "SNPS 2018 - By department, by First Official Language and region (V)",
@@ -2534,17 +2545,6 @@
    "family": "PSC-staffing",
    "name": "FSWEP Requests for Referrals - snapshot 2026-10-02",
    "period": "2017-03-01 to 2026-10-02",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 3
-  },
-  {
-   "id": "GC-0417",
-   "family": "departmental-EE",
-   "name": "Canadian Armed Forces employment equity statistics, January 2021 to September 2022",
-   "period": "January 2021 to September 2022",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -2893,10 +2893,153 @@
    "departmental": 1
   },
   {
+   "id": "GC-0381",
+   "family": "departmental-EE",
+   "name": "CSE employment equity and first official languages representation, 2024-2025",
+   "period": "2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0382",
+   "family": "departmental-EE",
+   "name": "CSE employment equity and first official languages representation, 2022-2023",
+   "period": "2022-2023",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0383",
+   "family": "departmental-EE",
+   "name": "CSE workforce representation as of June 30, 2022 (EN+FR)",
+   "period": "2022-06-30",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0390",
+   "family": "departmental-EE",
+   "name": "CSIS designated group members by age range, 2017-2018",
+   "period": "2017-2018",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0391",
+   "family": "departmental-EE",
+   "name": "CSIS designated group members by age range, 2018-2019",
+   "period": "2018-2019",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0392",
+   "family": "departmental-EE",
+   "name": "CSIS representation of designated group members by employment equity occupational group, 2017-2018",
+   "period": "2017-2018",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0393",
+   "family": "departmental-EE",
+   "name": "CSIS representation of designated group members by employment equity occupational group, 2015-2016",
+   "period": "2015-2016",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0406",
+   "family": "departmental-EE",
+   "name": "CSPS employment equity representation, 2017-2018 (XLSX)",
+   "period": "2017-2018",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0407",
+   "family": "departmental-EE",
+   "name": "VAC employment equity representation by occupational category and designated group",
+   "period": "2018-12-31 and 2019-03-31",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0409",
+   "family": "departmental-EE",
+   "name": "DND civilian workplace representation, 2019-2022",
+   "period": "2019-2022",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0411",
+   "family": "departmental-EE",
+   "name": "DND civilian employee gender distribution, 2009-2024",
+   "period": "2009-2024",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
    "id": "GC-0416",
    "family": "departmental-EE",
    "name": "SSC employment equity representation vs workforce availability, 2015-2016 to 2025-2026",
    "period": "2015-2016 to 2025-2026",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0422",
+   "family": "pay-equity",
+   "name": "Pay Scale at CSIS, 2019",
+   "period": "2019",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0423",
+   "family": "pay-equity",
+   "name": "CSE annual pay rate in dollars (UNI and UNMA levels)",
+   "period": "unknown (file created 2022-04-12)",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -3399,149 +3542,6 @@
    "departmental": 0
   },
   {
-   "id": "GC-0381",
-   "family": "departmental-EE",
-   "name": "CSE employment equity and first official languages representation, 2024-2025",
-   "period": "2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0382",
-   "family": "departmental-EE",
-   "name": "CSE employment equity and first official languages representation, 2022-2023",
-   "period": "2022-2023",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0383",
-   "family": "departmental-EE",
-   "name": "CSE workforce representation as of June 30, 2022 (EN+FR)",
-   "period": "2022-06-30",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0390",
-   "family": "departmental-EE",
-   "name": "CSIS designated group members by age range, 2017-2018",
-   "period": "2017-2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0391",
-   "family": "departmental-EE",
-   "name": "CSIS designated group members by age range, 2018-2019",
-   "period": "2018-2019",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0392",
-   "family": "departmental-EE",
-   "name": "CSIS representation of designated group members by employment equity occupational group, 2017-2018",
-   "period": "2017-2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0393",
-   "family": "departmental-EE",
-   "name": "CSIS representation of designated group members by employment equity occupational group, 2015-2016",
-   "period": "2015-2016",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0406",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation, 2017-2018 (XLSX)",
-   "period": "2017-2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0407",
-   "family": "departmental-EE",
-   "name": "VAC employment equity representation by occupational category and designated group",
-   "period": "2018-12-31 and 2019-03-31",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0409",
-   "family": "departmental-EE",
-   "name": "DND civilian workplace representation, 2019-2022",
-   "period": "2019-2022",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0411",
-   "family": "departmental-EE",
-   "name": "DND civilian employee gender distribution, 2009-2024",
-   "period": "2009-2024",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0422",
-   "family": "pay-equity",
-   "name": "Pay Scale at CSIS, 2019",
-   "period": "2019",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0423",
-   "family": "pay-equity",
-   "name": "CSE annual pay rate in dollars (UNI and UNMA levels)",
-   "period": "unknown (file created 2022-04-12)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0514",
    "family": "PBO",
    "name": "PBO Federal Employment Tracking Tool public data",
@@ -3636,6 +3636,18 @@
    "departmental": 1
   },
   {
+   "id": "GC-0402",
+   "family": "departmental-EE",
+   "name": "CSPS employment equity representation data dictionary, 2021-present",
+   "period": "2021-present",
+   "class": "documentation",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
    "id": "GC-0180",
    "family": "PSC-surveys",
    "name": "Staffing Support Division Annual Questionnaire Results 2021",
@@ -3665,18 +3677,6 @@
    "name": "Federal public service statistics - Population by department and executive level (FR)",
    "period": "2010 to 2026 (March snapshots)",
    "class": "language-twin",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0402",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation data dictionary, 2021-present",
-   "period": "2021-present",
-   "class": "documentation",
    "missing": [
     "searchable",
     "analysis"
