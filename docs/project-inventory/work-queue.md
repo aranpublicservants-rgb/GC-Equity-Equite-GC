@@ -102,6 +102,8 @@ The historical capability inventory and work records below remain intact for tra
 - `ab654ff8`, `05d9849a`, `df72d428`, `1108cd08`: youth/student resources moved from equity groups to workplace rights/career development in home, companion and directory; directory classification explicitly includes the racialized and Pride hubs under equity groups.
 - `5427523a`: regression assertions for area order, sticky navigation, youth placement, and preserved links. Full browser/CI and Pages deployment pending; do not mark this complete until verified. Department generator W-003 and other consolidation packages remain open.
 
+- First CI: static validation and inventory passed; guided assistant test was targeting a retired redundant link, and directory branch comparison direct link was absent. Updated tests to exercise the actual guided assistant disclosure (same end-to-end assertions); restored the generated bilingual direct branch comparison entry using the explicit index.html path. Fixes `5128a552`, `2c026924`, `40ded703`, `de5c0f7a`, `c817f837`, `c50fa34b`. Fresh CI required.
+
 ## Existing capabilities
 
 | ID | Capability | Existing destination | Verified scope / boundary |
