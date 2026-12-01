@@ -166,3 +166,26 @@ html:not([data-theme=dark]):not([data-theme=contrast]):not([data-contrast=on]):n
 @media(max-width:850px){.gce-reference-layout{display:block}.gce-reference-contents{position:static;max-height:none;overflow:visible;margin-bottom:1rem!important}.gce-reference-contents :is(ul,ol){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr))}}
 }
 @media print{.gce-reference-layout{display:block}.gce-reference-contents{display:none!important}}
+
+/* One visual language for long reference pages, including tools and guide variants.
+   Existing department and home menus retain their own compact navigation controls. */
+@media screen {
+ :is(.gce-reference-layout,.gce-evidence-layout,.systemic-hub-layout){gap:clamp(1rem,2.6vw,2rem);align-items:start;min-width:0;max-width:100%}
+ :is(.gce-reference-content,.gce-evidence-content,.systemic-hub-content){min-width:0;max-width:100%}
+ :is(.gce-reference-contents,.gce-evidence-contents,.systemic-hub-contents){font-family:var(--rec-font);padding:.25rem!important;box-sizing:border-box}
+ :is(.gce-reference-contents,.gce-evidence-contents,.systemic-hub-contents) a[href^="#"]{display:block;box-sizing:border-box;border:1px solid var(--rec-border,currentColor);border-radius:.45rem;padding:.55rem .7rem;min-height:44px;line-height:1.4;font:650 .95rem/1.4 var(--rec-font);text-decoration:none;overflow-wrap:anywhere}
+ :is(.gce-reference-contents,.gce-evidence-contents,.systemic-hub-contents) a[href^="#"]:hover{text-decoration:underline}
+ :is(.gce-reference-content,.gce-evidence-content,.systemic-hub-content)>:first-child{margin-top:0}
+ :is(.gce-reference-content,.gce-evidence-content,.systemic-hub-content) :is(section[id],h2[id],h3[id]){scroll-margin-top:1.2rem}
+ :is(.gce-reference-content,.gce-evidence-content,.systemic-hub-content) :is(.table-scroll,.table-wrap,.tblwrap,.scroll,.audit-scroll){max-width:100%;min-width:0;overflow-x:auto}
+ :is(.gce-reference-content,.gce-evidence-content,.systemic-hub-content) :is(input,select,textarea,fieldset){max-width:100%;min-width:0;box-sizing:border-box}
+ body.recourse-guide .gce-reference-content > section > .wrap{width:100%;max-width:100%;padding-inline:0}
+ @media(max-width:850px){
+  :is(.gce-reference-contents,.gce-evidence-contents,.systemic-hub-contents) :is(ul,ol){gap:.4rem}
+  :is(.gce-reference-layout,.gce-evidence-layout,.systemic-hub-layout){display:block}
+  :is(.gce-reference-content,.gce-evidence-content,.systemic-hub-content) :is(button,a.btn,a.button){max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ }
+ @media(max-width:430px){
+  :is(.gce-reference-contents,.gce-evidence-contents,.systemic-hub-contents) :is(ul,ol){grid-template-columns:minmax(0,1fr)!important}
+ }
+}
