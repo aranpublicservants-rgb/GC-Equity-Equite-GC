@@ -11,7 +11,7 @@ const ORG='Fisheries and Oceans Canada';
  const browser=await chromium.launch();
  async function toOrganizationStep(page,lang){
   await page.goto(base+'?lang='+lang);
-  await page.locator('#gce-supporting-tools > summary').click();await page.locator('#gce-guided-finder > summary').click();
+  if(await page.locator('#gce-home-menu-toggle').isVisible())await page.locator('#gce-home-menu-toggle').click();await page.locator('#gce-home-sidebar a[href="#gce-supporting-tools"]').click();await page.locator('#gce-guided-finder > summary').click();
   await page.locator('#gca-choices [data-answer=org]').click();
   await page.locator('#gca-org-select').waitFor();
  }
