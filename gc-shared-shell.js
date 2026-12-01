@@ -150,3 +150,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* Readable native options and full keyboard/touch question menus, plus consolidated staffing evidence. */
 (()=>{const current=document.currentScript;if(!current?.src)return;for(const file of ['gc-option-descriptions.js','gc-staffing-explorer.js']){if(document.querySelector('script[data-gce-extension="'+file+'"]'))continue;const script=document.createElement('script');script.src=new URL(file+'?v=20261127-1',current.src).href;script.dataset.gceExtension=file;script.defer=true;document.head.append(script);}})();
+
+/* Apply the same local contents layout to the three group hubs that already have a
+   bilingual contents list. Move existing nodes, never rebuild tables or controls. */
+(()=>{const script=document.currentScript;if(!script?.src)return;
+ const root=new URL('./',script.src),relative=location.pathname.slice(root.pathname.length);
+ if(!/^(women-femmes|racialized-racises|pride-fierte)\/(?:index\.html)?$/.test(relative))return;
+ function layout(){
+  const main=document.querySelector('main'),menu=main?.querySelector(':scope > nav.toc');
+  if(!menu||menu.closest('.gce-reference-layout'))return;
+  const content=document.createElement('div'),grid=document.createElement('div');
+  grid.className='gce-reference-layout';content.className='gce-reference-content';
+  const following=[];for(let node=menu.nextSibling;node;node=node.nextSibling)following.push(node);
+  if(!following.some(node=>node.nodeType===1))return;
+  menu.before(grid);menu.classList.add('gce-reference-contents');grid.append(menu,content);content.append(...following);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',layout,{once:true});else layout();
+})();
