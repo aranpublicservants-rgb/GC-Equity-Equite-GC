@@ -192,7 +192,12 @@ const init=()=>{
   if(!node.id){let i=entries.length+1;while(document.getElementById('gce-section-'+i))i++;node.id='gce-section-'+i;}
   seen.add(node);entries.push({node,label});
  };
- if(source)for(const a of source.querySelectorAll('a[href]'))add(target(a),a);
+ if(main.id==='gcw-home'){
+  // The home page has a deliberately small, ordered set of navigation destinations.
+  for(const id of ['department-data','equity-groups','equity-data','related-public-resources','gce-home-help','understand-data']){
+   const n=document.getElementById(id);if(n)add(n,n.querySelector('h2,summary'));
+  }
+ }else if(source)for(const a of source.querySelectorAll('a[href]'))add(target(a),a);
  else {
   const headingFor=n=>n.querySelector('h2,h3')||null;
   for(const n of main.querySelectorAll('section,article,h2')){
