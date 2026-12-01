@@ -287,3 +287,19 @@ Do not treat the queue as a complete list of possible improvements: only add a t
 ### Staffing survey analytical integration (GC-0122–0125, GC-0166–0167)
 
 - **Candidate 2026-11-30:** existing department staffing explorer offers original published response categories for six verified manifest cuts, lazily loaded from exact employer partitions (four 2023 broad-group cuts, two 2025 subgroup cuts). No inferred or aggregated figures, cross-period comparisons, new site or register change. Test exact headers, counts and identity of every partition; browser and bilingual validation pending.
+
+### W-014 — evidence-page local navigation (C-04/C-05, 2026-12-01)
+
+- Existing-site UX session: candidate branch `fix/2026-12-01-evidence-sidebars`. Converts existing section links to a consistent 236px sticky sidebar for Where the data agree, Staffing, and Call to Action, with mobile equivalent. All original HTML IDs and literal link destinations retained; no data, statistical interpretation, legal text, filters or exports changed.
+- Commits `44d6a5e4`, `5e7d1f10`, `387c0db4`, `529d15a3`. Browser assertions cover both languages and widths, unique links and target presence. Full CI and live verification pending. W-004's expert review is not addressed by this layout change.
+- C-10 verification: ten former systemic-change routes were checked directly in the repository; all ten are redirects, none are in the current directory manifest or systemic-change landing page. Keep the original URLs. No duplicate redevelopment needed.
+
+### W-015 — connected accessibility, recourse and historical navigation (C-06/C-07/C-08, 2026-12-01)
+
+- Existing-site UX session; candidate branch `fix/2026-12-01-connected-support-history`. C-06: correct the accommodation guide's accessibility overview destination; carry selected language and precise audit/Q86 section links when switching between evidence and support. C-07: correct the decision library's ARAN link and protect the explicit French static-library link from automatic language rewriting. Preserve all legal guidance, decisions, deadlines and static alternatives; W-004 independent review remains open. C-08: connect the broader history, detailed employee advocacy history and support tracker at their relevant sections; accept the shared language query and preserve the selected section when switching languages, including compatibility with the older #fr link.
+- Code commits `b288eeec`, `8d7ef8b7`, `6439b9cb`, `24ea4752`, `212f5bf8`, `8d637c76`, `4e4c28c1`, `1755eb6a`. Desktop/phone journey assertions in `2a4413d4`. No new site or duplicate analysis, no data deletion. The tracker destination is in the existing directory registry; its full page could not be retrieved through the connector, so its rendered functionality must still be checked. CI and live deployment pending.
+
+
+### Integrated validation — W-013/W-014/W-015
+
+- The three packages are combined in PR #66 for one deployment gate; #67 and #68 retain the original branch records. First CI on #66 passed static site validation, inventory, guided assistant and desktop/mobile smoke. Consolidated navigation identified a stale seven-report assertion after W-012, and language-specific report fragments were incorrect for CRA/NRC/Parks. Updated assertions to verify all seven destinations and fixed French fragments. Narrow viewport fixes target directory, Indigenous tabs, racialized hub and historical layout. Full integrated CI remains required; independent legal/statistical review is unchanged.
