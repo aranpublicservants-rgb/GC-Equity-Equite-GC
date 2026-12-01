@@ -14,6 +14,14 @@ const server=http.createServer((req,res)=>{let f=path.resolve(root,'.'+decodeURI
    const nav=page.locator('[data-gce-page-contents]');
    await nav.waitFor();
    assert.equal(await nav.count(),1);
+   if(!route){
+    const links=await nav.locator('a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+    assert.deepEqual(links.slice(0,3),['#department-data','#equity-groups','#equity-data']);
+    assert.equal(await page.locator('#equity-groups a[href*="youth-and-students"]').count(),0);
+    assert.equal(await page.locator('#related-public-resources a[href*="youth-and-students"]').count(),1);
+    assert.ok(await page.evaluate(()=>document.querySelector('#equity-data').compareDocumentPosition(document.querySelector('#gce-home-help')) & Node.DOCUMENT_POSITION_FOLLOWING));
+    assert.equal(await page.locator('.gce-two-choices').count(),0);
+   }
    const link=nav.locator('a[href="#'+id+'"]');
    await link.click();
    await page.waitForFunction(id=>location.hash==='#'+id,id);
@@ -39,6 +47,8 @@ const server=http.createServer((req,res)=>{let f=path.resolve(root,'.'+decodeURI
   await dept.locator('nav.contents:visible').first().waitFor();
   assert.equal(await dept.locator('nav.contents:visible').count(),1);
   assert.equal(await dept.locator('[data-gce-page-contents]').count(),0,'preserve native department navigation');
+  await dept.waitForFunction(()=>!!document.querySelector('#gce-local-tools'));
+  assert.ok(await dept.evaluate(()=>document.querySelector('nav.contents').compareDocumentPosition(document.querySelector('#gce-local-tools')) & Node.DOCUMENT_POSITION_FOLLOWING));
   await dept.close();
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exit(1);});
