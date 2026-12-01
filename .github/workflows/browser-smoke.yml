@@ -218,9 +218,11 @@ jobs:
                 await page.waitForFunction(()=>document.querySelectorAll('#org-output table').length>=1);
                 if(!/Not in this collection|Not published/.test(await page.locator('#org-output').innerText()))throw Error('Missing-data distinction not shown');
 
+                if(await page.locator('#gce-home-menu-toggle').isVisible())await page.locator('#gce-home-menu-toggle').click();
                 await page.locator('a.gce-primary-choice[href="#equity-data"]').click();
                 await page.waitForFunction(()=>document.querySelector('#org-picker')?.value===''&&document.querySelector('#equity-data')?.hidden===false);
                 if(await page.locator('#org-picker').inputValue())throw Error('Top navigation did not clear department');
+                if(await page.locator('#gce-home-menu-toggle').isVisible())await page.locator('#gce-home-menu-toggle').click();
                 await page.locator('a.gce-primary-choice[href="#equity-data"]').click();
                 await page.waitForFunction(()=>document.querySelector('#equity-data').hidden===false&&document.querySelector('#org-picker').value==='');
                 if(!await page.locator('#equity-data').isVisible())throw Error('Second homepage button should reopen public service-wide tables');
@@ -229,7 +231,7 @@ jobs:
                 if(!/Ministères et organismes/.test(await page.locator('#department-data h2').innerText()))throw Error('French section title absent');
                 if(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+3))throw Error('Main page overflows viewport: '+mode.name);
                 // Default selection opens the full profile on desktop and phone.
-                await page.goto(addr+'index.html?lang=en');
+                await page.goto(addr+'index.html?lang=en#department-data');
                 await page.waitForFunction(()=>document.querySelectorAll('#org-picker option').length===236&&!Array.from(document.querySelectorAll('#org-picker option')).some(o=>o.value==='Youth'),null,{timeout:60000});
                 await page.selectOption('#org-picker','Canada Revenue Agency');
                 await page.waitForURL('**/cra/?lang=en');
