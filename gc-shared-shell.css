@@ -189,3 +189,16 @@ html:not([data-theme=dark]):not([data-theme=contrast]):not([data-contrast=on]):n
   :is(.gce-reference-contents,.gce-evidence-contents,.systemic-hub-contents) :is(ul,ol){grid-template-columns:minmax(0,1fr)!important}
  }
 }
+
+/* The assistant is a shared utility, not a fourth evidence area. */
+@media screen{
+.gce-global-utilities{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem;max-width:100%}
+.gce-global-shell .gce-global-assistant{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem .7rem;font:700 .93rem/1.35 system-ui,sans-serif;border:1px solid var(--gce-line);border-radius:.45rem;color:var(--gce-ink)!important;background:var(--gce-paper);text-decoration:none;overflow-wrap:anywhere}
+.gce-global-shell .gce-global-assistant:hover{text-decoration:underline}
+.gce-assistant-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.65rem}
+.gce-assistant-actions button{min-height:44px;padding:.5rem .8rem;border:1px solid var(--gw-line,currentColor);border-radius:.45rem;color:inherit;background:transparent;font:inherit;font-weight:650;cursor:pointer;text-align:start;white-space:normal}
+.gce-assistant-actions button:disabled{opacity:.65;cursor:wait}
+.gce-local-tools-disclosure{margin:1.2rem auto;padding:.7rem;border:1px solid var(--rec-border,currentColor);border-radius:.5rem;max-width:100%}
+.gce-local-tools-disclosure>summary{min-height:44px;cursor:pointer;font-weight:700}
+@media(max-width:600px){.gce-global-utilities{margin-top:.35rem}.gce-global-shell .gce-global-utilities .gce-global-language{margin:0}.gce-assistant-actions button{flex:1 1 100%}}
+}
