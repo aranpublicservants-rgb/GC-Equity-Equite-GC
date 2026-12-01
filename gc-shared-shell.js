@@ -184,20 +184,16 @@ const init=()=>{
   n.matches('nav.toc,nav.contents,nav.page-toc')||/^(on this page|sur cette page)(?:\s*\/.*)?$/i.test(clean(n.getAttribute('aria-label'))));
  // Keep a functioning sticky menu on any additional template.
  if(nativeMenus.some(n=>{for(let a=n;a&&a!==main;a=a.parentElement)if(['sticky','fixed'].includes(getComputedStyle(a).position))return true;return false;}))return;
- const source=nativeMenus.find(n=>shown(n)&&n.querySelectorAll('a[href^="#"]').length>=2&&[...n.querySelectorAll('a[href]')].every(a=>target(a))&&!n.querySelector('button,input,select'));
+ const home=main.id==='gcw-home';
+ const source=home?main.querySelector('.gce-home-contents'):nativeMenus.find(n=>shown(n)&&n.querySelectorAll('a[href^="#"]').length>=2&&[...n.querySelectorAll('a[href]')].every(a=>target(a))&&!n.querySelector('button,input,select'));
  const entries=[],seen=new Set();
  const add=(node,label)=>{
-  if(!node||seen.has(node)||!shown(node))return;
+  if(!node||seen.has(node)||(!home&&!shown(node)))return;
   if(!title(label))return;
   if(!node.id){let i=entries.length+1;while(document.getElementById('gce-section-'+i))i++;node.id='gce-section-'+i;}
   seen.add(node);entries.push({node,label});
  };
- if(main.id==='gcw-home'){
-  // The home page has a deliberately small, ordered set of navigation destinations.
-  for(const id of ['department-data','equity-groups','equity-data','related-public-resources','gce-home-help','understand-data']){
-   const n=document.getElementById(id);if(n)add(n,n.querySelector('h2,summary'));
-  }
- }else if(source)for(const a of source.querySelectorAll('a[href]'))add(target(a),a);
+ if(source)for(const a of source.querySelectorAll('a[href]'))add(target(a),a);
  else {
   const headingFor=n=>n.querySelector('h2,h3')||null;
   for(const n of main.querySelectorAll('section,article,h2')){
@@ -237,13 +233,13 @@ const init=()=>{
  const placeholder=document.createElement('option');placeholder.value='';select.append(placeholder);
  const ol=document.createElement('ol');nav.append(ol);
  for(const item of entries){
-  const li=document.createElement('li'),a=document.createElement('a'),option=document.createElement('option');
+  const li=document.createElement('li'),a=home&&item.label.matches('a')?item.label:document.createElement('a'),option=document.createElement('option');
   a.href='#'+encodeURIComponent(item.node.id);option.value=item.node.id;
   item.node.classList.add('gce-section-target');li.append(a);ol.append(li);select.append(option);
   item.a=a;item.li=li;item.option=option;
  }
  main.before(layout);layout.append(nav,main);
- if(source){source.classList.add('gce-toc-replaced');source.hidden=true;}
+ if(source){if(home)source.remove();else{source.classList.add('gce-toc-replaced');source.hidden=true;}}
  // The recourse header mixes links to other pages with same-page shortcuts.
  // Keep cross-page links, remove only shortcuts now available in the local menu.
  if(document.body.classList.contains('recourse-guide')){
@@ -255,7 +251,7 @@ const init=()=>{
   const heading=t('On this page','Sur cette page');
   caption.textContent=label.textContent=heading;nav.setAttribute('aria-label',heading);
   placeholder.textContent=t('Choose a section','Choisir une section');
-  for(const e of entries){e.a.textContent=e.option.textContent=title(e.label);const visible=shown(e.node);e.li.hidden=e.option.hidden=!visible;}
+  for(const e of entries){e.a.textContent=e.option.textContent=title(e.label);const visible=home||shown(e.node);e.li.hidden=e.option.hidden=!visible;}
  }
  let active=null,queued=false;
  function update(){
@@ -277,8 +273,8 @@ const init=()=>{
   }
  }
  const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(update);}};
- select.addEventListener('change',()=>{const e=entries.find(x=>x.node.id===select.value);if(!e)return;location.hash=encodeURIComponent(e.node.id);e.node.scrollIntoView({block:'start'});schedule();});
- window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',()=>{refresh();schedule();});window.addEventListener('hashchange',schedule);
+ select.addEventListener('change',()=>{const e=entries.find(x=>x.node.id===select.value);if(!e)return;e.a.click();schedule();});
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',()=>{refresh();schedule();});window.addEventListener('hashchange',schedule);window.addEventListener('popstate',schedule);document.addEventListener('click',e=>{if(e.target.closest?.('[data-gce-page-contents]'))schedule();});
  new MutationObserver(()=>{refresh();schedule();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  // Language switches may update translated text and visibility asynchronously.
  for(const event of ['recourse:language','gcw:language','languagechange'])document.addEventListener(event,()=>requestAnimationFrame(()=>{refresh();schedule();}));
