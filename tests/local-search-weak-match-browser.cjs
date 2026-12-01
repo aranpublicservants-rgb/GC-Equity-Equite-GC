@@ -17,7 +17,7 @@ const CASES={
  try{
   for(const lang of ['en','fr']){
    const page=await browser.newPage({viewport:{width:1100,height:900}});
-   await page.goto(base+'?lang='+lang);await page.locator('#gce-supporting-tools > summary').click();
+   await page.goto(base+'?lang='+lang);if(await page.locator('#gce-home-menu-toggle').isVisible())await page.locator('#gce-home-menu-toggle').click();await page.locator('#gce-home-sidebar a[href="#gce-supporting-tools"]').click();
    const form=page.locator('#gce-local-search form');
    await form.waitFor();
    const status=page.locator('#gce-local-search [role=status]').first();
