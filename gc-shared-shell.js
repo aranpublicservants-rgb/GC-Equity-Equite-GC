@@ -15,7 +15,11 @@ function mount(){
  const nav=el('nav','',inner);
  const items=[['index.html','department-data','Departments and agencies','Ministères et organismes'],['index.html','equity-groups','Equity groups','Groupes visés par l’équité'],['index.html','equity-data','Equity across the public service','Équité dans la fonction publique']];
  const links=items.map(()=>el('a','',nav));
- const language=el('button','',inner);language.type='button';language.className='gce-global-language';language.hidden=true;
+ // For the two directories, adopt the actual local switch instead of duplicating it.
+ const relative=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
+ const adopted=relative==='website-directory/'?document.getElementById('lang'):relative==='companion-sites/'?document.getElementById('lang-switch'):null;
+ const language=adopted||el('button','',inner);if(adopted)inner.append(adopted);
+ language.type='button';language.classList.add('gce-global-language');language.hidden=!adopted;
  function nativeLanguage(){
   const other=fr()?'en':'fr',pair=fr()?['#enLang','#enBtn']:['#frLang','#frBtn'];
   const selectors=[...pair,'[data-lang-btn="'+other+'"]','#gcw-lang','#lang-switch','#language','#switch-language','#language-switch','#langbtn','#switch','#lang','a[hreflang="'+other+'"]'];
@@ -26,7 +30,7 @@ function mount(){
    return candidate;
   }}return null;
  }
- language.addEventListener('click',()=>{const candidate=nativeLanguage();if(candidate)candidate.click();});
+ if(!adopted)language.addEventListener('click',()=>{const candidate=nativeLanguage();if(candidate)candidate.click();});
  const main=document.querySelector('main,[role="main"]');
  const targetId=main?(main.id||(main.id='gce-global-main')):'';
  const existing=[...document.querySelectorAll('a.skip-link,a.gcw-skip,a.gce-global-skip,a.skip,a#skip')].filter(a=>a.getAttribute('href')==='#'+targetId);
@@ -40,7 +44,7 @@ function mount(){
   brand.textContent=L('GC Equity / Équité-GC','Équité-GC / GC Equity');brand.href=route('index.html');brand.setAttribute('aria-label',L('GC Equity / Équité-GC home page','Équité-GC / GC Equity, page d’accueil'));
   nav.setAttribute('aria-label',L('GC Equity site navigation','Navigation du site Équité-GC'));
   for(let i=0;i<items.length;i++){const [path,hash,en,f]=items[i],a=links[i];a.textContent=L(en,f);a.href=route(path,hash);const u=new URL(a.href);const current=location.pathname.replace(/index\.html$/,'');const next=u.pathname.replace(/index\.html$/,'');if(next===current&&hash===location.hash.slice(1))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
-  const target=nativeLanguage();language.hidden=!target;language.textContent=L('Français','English');language.lang=fr()?'en':'fr';language.setAttribute('aria-label',L('Lire cette page en français','Read this page in English'));
+  const target=nativeLanguage();language.hidden=!adopted&&!target;language.textContent=L('Français','English');language.lang=fr()?'en':'fr';language.setAttribute('aria-label',L('Lire cette page en français','Read this page in English'));
   skip.textContent=L('Skip to main content','Passer au contenu principal');
   if(extra)extra.textContent=extraTarget.id==='org-search'?L('Skip to department picker','Passer au choix du ministère ou de l’organisme'):L('Skip to filters','Passer aux filtres');
   note.textContent=L('Independent resource based on published information. Not an official Government of Canada website.','Ressource indépendante fondée sur des renseignements publiés. Ce site n’est pas un site officiel du gouvernement du Canada.');
