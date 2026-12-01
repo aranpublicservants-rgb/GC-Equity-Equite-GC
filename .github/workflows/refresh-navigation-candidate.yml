@@ -1,0 +1,38 @@
+name: Refresh generated files on navigation candidate
+on:
+  push:
+    branches: ['fix/2026-12-01-home-navigation']
+    paths:
+      - 'explorer.html'
+      - 'assets/evidence-review.js'
+      - '.github/workflows/refresh-navigation-candidate.yml'
+permissions:
+  contents: write
+concurrency:
+  group: navigation-candidate-generated
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/fix/2026-12-01-home-navigation
+          fetch-depth: 0
+      - name: Regenerate only derived catalogue and checksums on the candidate branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin fix/2026-12-01-home-navigation
+            git reset --hard origin/fix/2026-12-01-home-navigation
+            python3 scripts/build-assistant-catalogue.py
+            python3 scripts/update-data-checksums.py
+            python3 scripts/build-assistant-catalogue.py --check
+            python3 scripts/update-data-checksums.py --check
+            git add -- assets/assistant-catalogue.json assets/assistant-catalogue.json.gz data/checksums.sha256
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Refresh candidate catalogue and checksums"
+            if git push origin HEAD:refs/heads/fix/2026-12-01-home-navigation; then exit 0; fi
+          done
+          exit 1
