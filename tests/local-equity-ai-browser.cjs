@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
  for(const lang of ['en','fr'])for(const width of [1280,390]){
   const ctx=await browser.newContext({viewport:{width,height:900},locale:lang==='fr'?'fr-CA':'en-CA'});await ctx.addInitScript(()=>{try{Object.defineProperty(window,'Summarizer',{configurable:true,value:undefined});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.__gceTestCopied=text}}})}catch{}});
   const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(30000);
-  await p.goto(base+'?lang='+lang,{waitUntil:'domcontentloaded'});await p.locator('#gce-local-query').waitFor({state:'visible'});
+  await p.goto(base+'?lang='+lang,{waitUntil:'domcontentloaded'});await p.locator('#gce-supporting-tools > summary').click();await p.locator('#gce-local-query').waitFor({state:'visible'});
   await p.locator('#gce-local-query').fill(lang==='fr'?'mon gestionnaire refuse le télétravail':'my boss will not let me work from home');
   await p.locator('#gce-local-search button[type=submit]').click();
   await p.locator('#gce-local-search ol a[href*="duty-to-accommodate"]').first().waitFor({state:'visible'});
@@ -22,8 +22,8 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
   await p.waitForFunction(expected=>document.querySelector('#gce-local-search ol a')?.href.includes(expected),lang==='fr'?'/communities/black/':'/elections-canada/');
   assert.match(await p.locator('#gce-local-search ol a').first().getAttribute('href'),lang==='fr'?/communities\/black\//:/elections-canada\//);
 
-  await p.getByRole('button',{name:lang==='fr'?'Voir les extraits clés':'Show key excerpts',exact:true}).click();
-  assert.ok(await p.locator('#gce-local-tools li').count()>0);
+  await p.locator('#gce-safe-ai > summary').click();await p.getByRole('button',{name:lang==='fr'?'Voir les extraits clés':'Show key excerpts',exact:true}).click();
+  assert.ok(await p.locator('#gce-safe-ai .gce-local-panel li').count()>0);
   await p.goto(base+'isc/?lang='+lang,{waitUntil:'domcontentloaded'});
   const findings=p.locator('#gce-key-findings');await findings.locator('select').waitFor({state:'visible'});
   const choices=await findings.locator('select option').count();assert.ok(choices>1);
