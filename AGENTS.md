@@ -53,3 +53,7 @@ The other AI/session is developing **Racialized Public Servants** and **Pride in
 
 Apply the recourse reference design, one logical page title, one primary site navigation, one local contents menu where needed, and the flow **Select → Explore → Compare → Identify barriers → Take action**. Put key findings, filters and evidence before supporting publications. Prefer shared controls and canonical deep links over repeated menus. Preserve all existing unique analysis, assistants, exports, source links, accessible alternatives and old public addresses. No new paid services. Keep bilingual parity and accessibility checks mandatory; record pending deployment or review separately.
 
+
+## Homepage and departmental entry layout — owner direction, 2026-12-01
+
+The home page must open with its title and immediately proceed to Departments and agencies, Equity groups, and Equity across the public service, in that order. Use the persistent left-hand contents menu, not a second set of introductory navigation cards. Keep search, summaries and assistants secondary and available below the primary data areas. Place comparison and action links after the public-service-wide data. Youth and students belong with age and student employment data, not the equity-group directory. Departmental pages must open directly with the department profile and its existing contents menu; do not insert automatic findings, search or summary panels before the profile or into its sidebar. Retain the underlying findings and tools as secondary content.
