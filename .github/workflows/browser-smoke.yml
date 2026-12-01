@@ -74,6 +74,7 @@ jobs:
                 if(!await page.locator('#public-representation table').count()||!await page.locator('#public-data-library').count())throw Error('Public service-wide tables missing');
                 if(!await page.locator('#public-topic-picker option').count()||!await page.locator('#org-topic-picker option').count())throw Error('Topic selectors missing');
                 if(!await page.locator('#public-organization-comparison table').count())throw Error('Department comparisons must be available on the main page');
+                await page.locator('#gce-supporting-tools > summary').click();
                 await page.locator('#understand-data summary').click();
                 if(!await page.locator('#understand-data table').isVisible())throw Error('The introductory source guide must open without leaving the page');
                 if(!/Staffing and Non-Partisanship Survey/.test(await page.locator('#understand-data').innerText()))throw Error('Survey abbreviations must be explained');
@@ -217,7 +218,7 @@ jobs:
                 await page.waitForFunction(()=>document.querySelectorAll('#org-output table').length>=1);
                 if(!/Not in this collection|Not published/.test(await page.locator('#org-output').innerText()))throw Error('Missing-data distinction not shown');
 
-                await page.locator('#gce-global-shell nav a[href$="#equity-data"]').click();
+                await page.locator('a.gce-primary-choice[href="#equity-data"]').click();
                 await page.waitForFunction(()=>document.querySelector('#org-picker')?.value===''&&document.querySelector('#equity-data')?.hidden===false);
                 if(await page.locator('#org-picker').inputValue())throw Error('Top navigation did not clear department');
                 await page.locator('a.gce-primary-choice[href="#equity-data"]').click();
