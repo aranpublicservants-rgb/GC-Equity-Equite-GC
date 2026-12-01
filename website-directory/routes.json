@@ -1752,12 +1752,6 @@
     "group": "rights"
   },
   {
-    "path": "index.html?orgTopic=branches#department-data",
-    "en": "Compare teams or branches inside a department",
-    "fr": "Comparer les équipes ou directions d’un ministère",
-    "group": "comparisons"
-  },
-  {
     "path": "systemic-change/department-evidence-explorer/?lens=workforce",
     "en": "How people are represented and leave the workforce",
     "fr": "Représentation et départs",
@@ -1792,6 +1786,12 @@
     "en": "Regional opportunities",
     "fr": "Possibilités régionales",
     "group": "views"
+  },
+  {
+    "path": "index.html?orgTopic=branches#department-data",
+    "en": "Compare teams or branches inside a department",
+    "fr": "Comparer les équipes ou directions d’un ministère",
+    "group": "comparisons"
   },
   {
     "path": "branch-equity.html#q65-comparisons",
