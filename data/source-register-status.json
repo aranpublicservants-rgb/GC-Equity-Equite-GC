@@ -8242,6 +8242,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-executive-population.py",
     "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
@@ -8334,6 +8335,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-executive-population.py",
     "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],

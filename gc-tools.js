@@ -210,6 +210,68 @@ function renderEx(){
  }).catch(e=>{host.innerHTML=failed(e);});
 }
 
+/* ------------------------------------------------------------------ executive and non-executive population, 2010 to 2026 */
+// Eight Treasury Board tables, values as published (scripts/build-executive-population.py). "*" stays suppressed.
+const EXPOP_FILE='data/executive-population-2010-2026.json';
+let exPop=null,exPopLoading=null;const exPopState={t:0,year:'',uni:'all',q:''};
+const EXPOP_HEAD_FR={'Year':'Année','Universe':'Population','Executive level':'Niveau de direction','Executive':'Cadres ou non-cadres','Executives':'Cadres ou non-cadres','Number of employees':'Nombre d’employés','Department or agency':'Ministère ou organisme','Sex':'Sexe','Region of work':'Région de travail','Province or territory of work':'Province ou territoire de travail','Age band':'Tranche d’âge','First official language':'Première langue officielle'};
+const EXPOP_VAL_FR={'CPA':'Administration publique centrale','SA':'Organismes distincts','Core public administration':'Administration publique centrale','Separate agencies':'Organismes distincts','Federal public service':'Fonction publique fédérale','Non-EX':'Non-cadres','Executives':'Cadres','Non-Executive':'Non-cadres','Non-executives':'Non-cadres','Subtotal':'Sous-total','Total':'Total','Men':'Hommes','Women':'Femmes','Unknown':'Inconnu','English':'Anglais','French':'Français'};
+const EXPOP_VAL_EN={'CPA':'Core public administration','SA':'Separate agencies','Non-EX':'Non-executives','Non-Executive':'Non-executives'};
+function exPopVal(v){const s=String(v).trim();const lv=s.match(/^ex\s+0?(\d)$/i);if(lv)return 'EX-0'+lv[1];return isFr()?(EXPOP_VAL_FR[s]||s):(EXPOP_VAL_EN[s]||s);}
+function exPopCount(v){const s=String(v).trim();return s==='*'?tr('Suppressed','Supprimé'):isNum(s)?Number(s).toLocaleString(loc()):esc(s);}
+function exPopTrend(t){
+ const yi=t.columns.indexOf('Year'),ui=t.columns.indexOf('Universe'),li=t.columns.indexOf('Executive level'),ni=t.columns.indexOf('Number of employees');
+ const years=[...new Set(t.rows.map(r=>r[yi]))].sort();
+ const series=years.map(y=>[y,t.rows.filter(r=>r[yi]===y&&r[ui]==='CPA'&&/^ex\s/i.test(r[li])&&isNum(r[ni])).reduce((s,r)=>s+Number(r[ni]),0)]);
+ if(series.length<2)return '';
+ const max=Math.max(...series.map(r=>r[1])),W=720,H=230,x=i=>48+i*(W-90)/(series.length-1),y=v=>196-v/max*160;
+ const last=series[series.length-1],prev=series[series.length-2],ch=last[1]-prev[1];
+ const label=tr('Executives in the core public administration, March 31, '+series[0][0]+' to '+last[0]+'. Values are in the table below.','Cadres de l’administration publique centrale, du 31 mars '+series[0][0]+' au 31 mars '+last[0]+'. Les valeurs figurent dans le tableau ci-dessous.');
+ return '<p>'+tr('Executives in the core public administration on March 31, '+last[0]+': ','Cadres de l’administration publique centrale au 31 mars '+last[0]+NB+': ')+'<strong>'+num(last[1])+'</strong> ('+signed(ch,0)+tr(' since '+prev[0],' depuis '+prev[0])+').</p>'+
+  '<figure style="margin:0"><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(label)+'"><line x1="48" y1="196" x2="'+(W-42)+'" y2="196" style="stroke:var(--line)"/>'+
+  '<polyline fill="none" style="stroke:var(--teal)" stroke-width="2.5" points="'+series.map((r,i)=>x(i).toFixed(1)+','+y(r[1]).toFixed(1)).join(' ')+'"/>'+
+  series.map((r,i)=>'<circle cx="'+x(i).toFixed(1)+'" cy="'+y(r[1]).toFixed(1)+'" r="3" style="fill:var(--teal)"><title>'+r[0]+': '+num(r[1])+'</title></circle>'+((i%2===0||i===series.length-1)?'<text x="'+x(i).toFixed(1)+'" y="214" font-size="11" text-anchor="middle" style="fill:var(--ink)">'+r[0]+'</text>':'')).join('')+
+  '<text x="'+x(0).toFixed(1)+'" y="'+(y(series[0][1])-8).toFixed(1)+'" font-size="11" style="fill:var(--ink)">'+num(series[0][1])+'</text><text x="'+x(series.length-1).toFixed(1)+'" y="'+(y(last[1])-8).toFixed(1)+'" font-size="11" text-anchor="end" style="fill:var(--ink)">'+num(last[1])+'</text></svg>'+
+  '<figcaption class="gc-small">'+tr('Each point adds the five published executive levels, EX-01 to EX-05, from the table by executive level.','Chaque point additionne les cinq niveaux de direction publiés, de EX-01 à EX-05, tirés du tableau selon le niveau de direction.')+'</figcaption></figure>';
+}
+function renderExPop(){
+ const host=$('gcExPopCard');if(!host)return;
+ if(!exPop){
+  host.innerHTML='<h3>'+tr('Executive and non-executive population, 2010 to 2026','Effectif des cadres et des non-cadres, de 2010 à 2026')+'</h3><p role="status">'+tr('Loading the published tables…','Chargement des tableaux publiés…')+'</p>';
+  if(!exPopLoading)exPopLoading=fetch(EXPOP_FILE).then(r=>{if(!r.ok)throw new Error(r.status+' '+EXPOP_FILE);return r.json();}).then(d=>{exPop=d;renderExPop();}).catch(e=>{exPopLoading=null;host.innerHTML=failed(e);});
+  return;
+ }
+ const T=exPop.tables,t=T[exPopState.t]||T[0],yi=t.columns.indexOf('Year'),ui=t.columns.indexOf('Universe');
+ const years=[...new Set(t.rows.map(r=>r[yi]))].sort().reverse();
+ if(!years.includes(exPopState.year))exPopState.year=years[0];
+ const unis=ui<0?[]:[...new Set(t.rows.map(r=>r[ui]))];
+ if(exPopState.uni!=='all'&&!unis.includes(exPopState.uni))exPopState.uni='all';
+ const q=exPopState.q.trim().toLowerCase();
+ const shown=t.rows.filter(r=>r[yi]===exPopState.year&&(ui<0||exPopState.uni==='all'||r[ui]===exPopState.uni)&&(!q||r.some((c,i)=>i!==yi&&(String(c).toLowerCase().includes(q)||String(exPopVal(c)).toLowerCase().includes(q)))));
+ const ni=t.columns.indexOf('Number of employees'),cols=t.columns.map((c,i)=>i).filter(i=>i!==yi);
+ const head=cols.map(i=>esc(isFr()?(EXPOP_HEAD_FR[t.columns[i]]||t.columns[i]):t.columns[i]));
+ const body=shown.map(r=>{const tot=cols.some(i=>/^(Subtotal|Total)$/.test(String(r[i]).trim()));return {cells:cols.map(i=>i===ni?exPopCount(r[i]):esc(exPopVal(r[i]))),cls:tot?'gc-total':''};});
+ const ds=isFr()?exPop.dataset.fr:exPop.dataset.en;
+ mount(host,'<h3>'+tr('Executive and non-executive population, 2010 to 2026','Effectif des cadres et des non-cadres, de 2010 à 2026')+'</h3>'+
+  '<p class="howto">'+tr('Treasury Board publishes the number of executives and non-executives on March 31 of each year from 2010 to 2026, in eight tables. Choose a table, a year and a population. These tables count people by executive level, department, region, province, sex, first official language and age. They do not include Indigenous, racialized or disability status.','Le Conseil du Trésor publie le nombre de cadres et de non-cadres au 31 mars de chaque année, de 2010 à 2026, dans huit tableaux. Choisissez un tableau, une année et une population. Ces tableaux dénombrent les personnes selon le niveau de direction, le ministère, la région, la province, le sexe, la première langue officielle et l’âge. Ils ne comprennent pas le statut d’Autochtone, de personne racisée ou de personne en situation de handicap.')+'</p>'+
+  exPopTrend(T[0])+
+  '<div class="controls"><div class="ctl"><label for="gtExPopT">'+tr('Table','Tableau')+'</label><select id="gtExPopT">'+T.map((x,i)=>'<option value="'+i+'"'+(i===exPopState.t?' selected':'')+'>'+esc(isFr()?x.fr:x.en)+'</option>').join('')+'</select></div>'+
+  '<div class="ctl"><label for="gtExPopY">'+tr('Date','Date')+'</label><select id="gtExPopY">'+years.map(v=>'<option value="'+esc(v)+'"'+(v===exPopState.year?' selected':'')+'>'+march31(v)+'</option>').join('')+'</select></div>'+
+  (unis.length?'<div class="ctl"><label for="gtExPopU">'+tr('Population','Population')+'</label><select id="gtExPopU"><option value="all">'+tr('All published populations','Toutes les populations publiées')+'</option>'+unis.map(v=>'<option value="'+esc(v)+'"'+(v===exPopState.uni?' selected':'')+'>'+esc(exPopVal(v))+'</option>').join('')+'</select></div>':'')+
+  '<div class="ctl"><label for="gtExPopQ">'+tr('Filter rows','Filtrer les lignes')+'</label><input id="gtExPopQ" type="search" value="'+esc(exPopState.q)+'" placeholder="'+esc(tr('For example EX-01, Ontario, Women','Par exemple EX-01, Ontario, Femmes'))+'"></div></div>'+
+  '<p class="gc-small" role="status">'+tr(shown.length+' published rows shown.',shown.length+' lignes publiées affichées.')+'</p>'+
+  '<div aria-live="polite">'+tableHtml('gtExPopTable',esc(isFr()?t.fr:t.en)+', '+march31(exPopState.year),head,body,{tall:true,num:false})+'</div>'+
+  '<p class="gc-small">'+tr('Subtotal and total rows are shown as published in bold. Do not add them to the other rows. A suppressed value is not zero. These counts come from a different Treasury Board publication than the employment equity tables on this page and can cover a different population, so compare them only within this table.','Les lignes de sous-total et de total sont présentées en gras, telles que publiées. Ne les additionnez pas aux autres lignes. Une valeur supprimée n’est pas un zéro. Ces dénombrements proviennent d’une autre publication du Conseil du Trésor que les tableaux sur l’équité en matière d’emploi de cette page et peuvent viser une autre population : comparez-les seulement à l’intérieur de ce tableau.')+'</p>'+
+  '<p class="eq-source-foot">'+tr('Source: Treasury Board of Canada Secretariat, ','Source : Secrétariat du Conseil du Trésor du Canada, ')+'<a href="'+esc(ds)+'" target="_blank" rel="noopener">'+tr('Population of the federal public service','Population de la fonction publique fédérale')+'</a>'+tr(', retrieved ',', téléchargé le ')+esc(t.retrieved)+'. '+
+  '<a href="'+esc(t.file)+'" download>'+tr('Download the published table (CSV, gzip)','Télécharger le tableau publié (CSV, gzip)')+'</a> · <a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+tr('Publisher file','Fichier de l’éditeur')+'</a></p>');
+ host.querySelectorAll('#gtExPopTable tbody tr').forEach(tr=>{const td=tr.querySelectorAll('td');td.forEach((c,i)=>{if(i<td.length-1)c.classList.remove('num');});});
+ const keep=id=>setTimeout(()=>{const n=$(id);if(n)n.focus();},0);
+ const sT=$('gtExPopT');if(sT)sT.addEventListener('change',()=>{exPopState.t=Number(sT.value);exPopState.q='';renderExPop();keep('gtExPopT');});
+ const sY=$('gtExPopY');if(sY)sY.addEventListener('change',()=>{exPopState.year=sY.value;renderExPop();keep('gtExPopY');});
+ const sU=$('gtExPopU');if(sU)sU.addEventListener('change',()=>{exPopState.uni=sU.value;renderExPop();keep('gtExPopU');});
+ const sQ=$('gtExPopQ');let qt;if(sQ)sQ.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{exPopState.q=sQ.value;renderExPop();const n=$('gtExPopQ');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}},350);});
+}
+
 /* ------------------------------------------------------------------ employees in each salary range, 2017 to 2025 */
 let salYear=null;
 function parseBand(s){
@@ -823,19 +885,19 @@ function renderAll(){
  try{renderCycle();}catch(e){}
  try{renderAllDeptSummary();}catch(e){}
  try{renderDeckCard();}catch(e){}
- ['gcRepTable','gcExCard','gcSalCountsCard','gcSubOrgCard'].forEach(id=>{const el=$(id);if(el&&el.dataset.gtSeen)lazy[id]();});
+ ['gcRepTable','gcExCard','gcExPopCard','gcSalCountsCard','gcSubOrgCard'].forEach(id=>{const el=$(id);if(el&&el.dataset.gtSeen)lazy[id]();});
  try{groupLink();}catch(e){}
  const b=$('gtOrgLink');if(b)b.textContent=tr('Copy a link to this organization','Copier un lien vers cette organisation');
  const g=$('gtGroupLink');if(g)g.textContent=tr('Copy a link to this group','Copier un lien vers ce groupe');
 }
-const lazy={gcRepTable:renderRepTable,gcExCard:renderEx,gcSalCountsCard:renderSalCounts,gcSubOrgCard:renderSubOrg};
+const lazy={gcRepTable:renderRepTable,gcExCard:renderEx,gcExPopCard:renderExPop,gcSalCountsCard:renderSalCounts,gcSubOrgCard:renderSubOrg};
 function watch(){
  const io=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;if(!e.target.dataset.gtSeen){e.target.dataset.gtSeen='1';lazy[id]();}io.unobserve(e.target);}}),{rootMargin:'900px 0px'}):null;
  Object.keys(lazy).forEach(id=>{const el=$(id);if(!el)return;if(io)io.observe(el);else{el.dataset.gtSeen='1';lazy[id]();}});
  // details elements: render when opened, if not yet seen
  document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{Object.keys(lazy).forEach(id=>{const el=$(id);if(el&&d.contains(el)&&!el.dataset.gtSeen){el.dataset.gtSeen='1';lazy[id]();}});}));
  // The tables are small: draw the rest once the page is idle, so they are ready for search, printing and copying.
- const rest=()=>Object.keys(lazy).forEach(id=>{const el=$(id);if(el&&!el.dataset.gtSeen){el.dataset.gtSeen='1';lazy[id]();}});
+ const rest=()=>Object.keys(lazy).forEach(id=>{const el=$(id);if(el&&!el.dataset.gtSeen&&!el.dataset.gtHeavy){el.dataset.gtSeen='1';lazy[id]();}});
  setTimeout(()=>{if(window.requestIdleCallback)window.requestIdleCallback(rest,{timeout:4000});else rest();},2500);
 }
 function start(){

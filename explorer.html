@@ -1331,6 +1331,16 @@ body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-i
     <div class="tblwrap"><table id="demoPairTable"><caption data-fr="SAFF 2024, ensemble de la fonction publique, deux groupes comparés.">2024 PSES, whole public service, two groups compared.</caption><thead></thead><tbody></tbody></table></div>
   </div>
 
+  <div class="card" id="demoMultiCard">
+    <h3>Compare several groups at once</h3>
+    <p class="howto" data-fr="Cochez autant de groupes que vous voulez pour voir leurs résultats à une même question pour l’ensemble de la fonction publique, classés du résultat le moins favorable au plus favorable. La ligne pointillée indique le résultat de l’ensemble des répondants.">Tick any number of groups to see their results on one question for the whole public service, ranked from the least to the most favourable result. The dashed line shows the result for all respondents.</p>
+    <fieldset class="demo-multi-groups" style="border:0;padding:0;margin:0 0 10px"><legend style="font:600 12px/1.4 inherit;color:var(--ink-soft);margin-bottom:4px" data-fr="Groupes">Groups</legend><div id="demoMultiGroups" style="display:flex;flex-wrap:wrap;gap:6px 16px"></div></fieldset>
+    <div class="controls"><div class="ctl"><label for="demoMultiQ" data-fr="Question">Question</label><select id="demoMultiQ"></select></div></div>
+    <div id="demoMulti" aria-live="polite"></div>
+    <div class="tblwrap"><table id="demoMultiTable"><caption data-fr="SAFF 2024, ensemble de la fonction publique, groupes choisis pour une question.">2024 PSES, whole public service, selected groups on one question.</caption><thead></thead><tbody></tbody></table></div>
+    <p class="signal-note" data-fr="Une personne peut appartenir à plusieurs groupes. Les groupes ne sont pas exclusifs et leurs résultats ne s’additionnent pas. Un groupe n’apparaît que si son résultat est publié pour cette question.">A person can belong to more than one group. The groups overlap and their results do not add up. A group appears only when its result is published for that question.</p>
+  </div>
+
   <div class="card" style="border-left:5px solid var(--rust)">
     <h3>Largest differences between groups, by organization <span class="conf conf-computed">computed</span></h3>
     <p class="howto" data-fr="Pour chaque organisation, groupe désigné et question, ce tableau présente les résultats où le résultat d’un groupe est moins favorable que le résultat du groupe pour la fonction publique, ou que le résultat global de son organisation, d’au moins l’écart minimal choisi. Les résultats sont triés du plus grand écart au plus petit. Utilisez les filtres, puis copiez des lignes dans une note d’information.">For every organization, designated group and question, this table lists the results where a group’s result is less favourable than the group’s public-service result, or than its organization’s overall result, by at least the minimum difference you choose. Results are sorted from the largest difference. Use the filters, then copy rows into a briefing note.</p>
@@ -1374,6 +1384,7 @@ body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-i
     <div class="tblwrap"><table id="exLevelTable"><caption data-fr="Représentation par niveau de cadre, 31 mars 2025. « supp. » = supprimé.">Representation by executive level, March 31, 2025. "supp." = suppressed.</caption><thead><tr><th scope="col">Group</th><th scope="col" class="num">EX-01</th><th scope="col" class="num">EX-02</th><th scope="col" class="num">EX-03</th><th scope="col" class="num">EX-04</th><th scope="col" class="num">EX-05</th><th scope="col" class="num">All EX</th></tr></thead><tbody></tbody></table></div>
   </div>
   <div class="card" id="gcExCard"></div>
+  <div class="card" id="gcExPopCard" data-gt-heavy="1"></div>
   <div class="card">
     <h3>Executive hires, promotions and separations, 2024-25</h3>
     <p class="howto" data-fr="Embauches, promotions et départs dans le groupe de la direction pendant une année, par groupe. Les dénombrements sont petits; les chiffres d’une seule année peuvent donc varier d’une année à l’autre. Lisez-les avec le tableau par niveau ci-dessus.">Hires into, promotions within and separations from the executive group in one year, by group. Counts are small, so single-year figures can vary from year to year. Read them with the table by level above.</p>
@@ -3705,6 +3716,49 @@ _diDispLang();document.addEventListener("langchange",_diDispLang);
   }
   [dA,dB].forEach(s=>s.addEventListener("change",renderPair));
   lazyReg("demo",renderPair);
+  // ---- Tool 4: several groups at once on one question (restored) ----
+  const mg=$("#demoMultiGroups"),mq=$("#demoMultiQ");
+  if(mg&&mq){
+    const mgOn={black:1,ind:1,pwd:1,rac:1,nonrac:1};
+    const fr=()=>typeof isFR==="function"&&isFR();
+    const r1=v=>Math.round(v*10)/10,dnum=v=>fr()?String(r1(v)).replace(".",","):String(r1(v)),pct=v=>dnum(v)+(fr()?"\u00a0%":"%");
+    function buildMultiControls(){
+      const q=mq.value||"Q65";
+      mg.innerHTML=EEG_GROUPS.map(([k,l])=>`<label style="font-size:13px;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" data-g="${k}"${mgOn[k]?" checked":""}> ${glab(k,l)}</label>`).join("");
+      mq.innerHTML=EEG_QORDER.map(c=>`<option value="${c}">${c}: ${qlab(c,EEG_QMETA[c][1])}</option>`).join("");
+      mq.value=q;
+      mg.querySelectorAll("input").forEach(c=>c.addEventListener("change",()=>{if(c.checked)mgOn[c.dataset.g]=1;else delete mgOn[c.dataset.g];renderMulti();}));
+    }
+    function renderMulti(){
+      const q=mq.value,lowerBetter=EEG_QMETA[q][0]==="neg",qtext=qlab(q,EEG_QMETA[q][1]);
+      const vals=EEG_GROUPS.filter(([k])=>mgOn[k]&&PS[k]&&PS[k][q]!=null).map(([k,l])=>[glab(k,l),PS[k][q]]);
+      const head=$("#demoMultiTable thead"),body=$("#demoMultiTable tbody");
+      if(!vals.length){
+        $("#demoMulti").innerHTML=`<p class="muted">${fr()?"Cochez au moins un groupe dont le résultat est publié pour cette question.":"Tick at least one group with a published result for this question."}</p>`;
+        head.innerHTML="";body.innerHTML="";return;
+      }
+      vals.sort((a,b)=>lowerBetter?b[1]-a[1]:a[1]-b[1]);
+      const base=overall[q],scaleMax=Math.max(100,...vals.map(v=>v[1]));
+      const w=720,rh=26,pl=220,pr=56,pt=base!=null?22:6,h=pt+vals.length*rh+6,x=v=>pl+(w-pl-pr)*(v/scaleMax);
+      const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+      let svg=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${esc((fr()?"Groupes choisis, ":"Selected groups, ")+qtext+(fr()?", fonction publique. Valeurs dans le tableau ci-dessous.":", public service. Values are in the table below."))}">`;
+      if(base!=null)svg+=`<line x1="${x(base)}" y1="${pt-4}" x2="${x(base)}" y2="${h-4}" style="stroke:var(--ink)" stroke-dasharray="3 3"/><text x="${x(base)}" y="${pt-9}" font-size="11" text-anchor="middle" style="fill:var(--ink)">${fr()?"Ensemble":"All respondents"} ${pct(base)}</text>`;
+      vals.forEach((v,i)=>{const y=pt+i*rh;
+        svg+=`<text x="${pl-6}" y="${y+rh/2+4}" text-anchor="end" font-size="12" style="fill:var(--ink)">${esc(v[0])}</text>`+
+             `<rect x="${pl}" y="${y+4}" width="${x(v[1])-pl}" height="${rh-9}" rx="2" style="fill:var(--teal)"></rect>`+
+             `<text x="${x(v[1])+5}" y="${y+rh/2+4}" font-size="11.5" style="fill:var(--ink)">${pct(v[1])}</text>`;});
+      svg+="</svg>";
+      const spread=r1(Math.max(...vals.map(v=>v[1]))-Math.min(...vals.map(v=>v[1])));
+      $("#demoMulti").innerHTML=svg+`<p class="muted" style="font-size:12.5px;margin-top:4px">${fr()?`Écart entre le résultat le plus élevé et le plus bas parmi les groupes choisis : ${dnum(spread)} points.`:`Difference between the highest and lowest selected group: ${spread} points.`}</p>`;
+      head.innerHTML=`<tr><th scope="col">${fr()?"Groupe":"Group"}</th><th scope="col" class="num">${esc(q)}</th><th scope="col" class="num">${fr()?"Écart avec l’ensemble":"Difference from all respondents"}</th></tr>`;
+      body.innerHTML=vals.map(v=>`<tr><td>${esc(v[0])}</td><td class="num">${pct(v[1])}</td><td class="num">${base!=null?(v[1]-base>0?"+":v[1]-base<0?"−":"")+dnum(Math.abs(v[1]-base)):(fr()?"Non publié":"Not published")}</td></tr>`).join("")+
+        (base!=null?`<tr><td>${fr()?"Ensemble des répondants":"All respondents"}</td><td class="num">${pct(base)}</td><td class="num"></td></tr>`:"");
+    }
+    buildMultiControls();
+    mq.addEventListener("change",renderMulti);
+    document.addEventListener("langchange",()=>{buildMultiControls();renderMulti();});
+    lazyReg("demo",renderMulti);
+  }
   // ---- Tool 5: Largest differences between groups, by organization (scans all dept x group x question cells) ----
   const DOMAINS={harm:["Q65","Q58"],recourse:["Q42","Q63","Q70","Q72"],advance:["Q45","Q43","Q47","Q12","Q53"],racism:["Q24","Q49","Q52","Q72","Q65"]};
   const sGroup=$("#scanGroup"),sDomain=$("#scanDomain"),sRef=$("#scanRef"),sMin=$("#scanMin");
@@ -5877,7 +5931,7 @@ document.addEventListener("click",function(e){
 </script>
 <script src="gc-ai.js"></script>
 <script src="gc-equity-additions.js"></script>
-<script src="gc-tools.js"></script>
+<script src="gc-tools.js?v=20261201-1"></script>
 <script src="gc-workspace.js?v=20261130-1"></script>
 </body>
 </html>
