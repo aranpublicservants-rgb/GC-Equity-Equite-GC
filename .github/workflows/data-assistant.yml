@@ -4,13 +4,13 @@ on:
     branches: [main, assistant-datasets-20261117]
     paths: ['gc-data-assistant*', 'gc-workspace.js', 'index.html', 'assets/assistant-catalogue*', 'scripts/build-assistant-catalogue.py', 'tests/data-assistant*', '.github/workflows/data-assistant.yml']
   pull_request:
-    paths: ['gc-data-assistant*', 'assets/assistant-catalogue*', 'tests/data-assistant*', 'index.html']
+    paths: ['gc-data-assistant*', 'gc-built-in-ai.js', 'gc-shared-shell.*', 'assets/assistant-catalogue*', 'tests/data-assistant*', 'tests/local-equity-ai-browser.cjs', 'index.html', '.github/workflows/data-assistant.yml']
 permissions:
   contents: read
 jobs:
   assistant:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,3 +26,5 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check desktop and phone journeys in both languages
         run: node tests/data-assistant-browser.cjs
+      - name: Check integrated local AI and cross-site context in both languages
+        run: node tests/local-equity-ai-browser.cjs
