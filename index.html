@@ -67,7 +67,27 @@ body:has(#gce-global-shell) #gcw-header .gcw-nav{margin-inline-start:auto}
 body:has(#gcw-footer) #equity-related-static{display:none}
 }
 </style>
-<style id="public-action-flow">#gc-dashboard #related-public-resources{margin:1rem 0;padding:1rem;border:1px solid var(--gw-line);border-radius:.75rem}#gc-dashboard #related-public-resources h2{font-size:1.25rem;margin:0 0 .5rem}#gc-dashboard #related-public-resources .gce-related-groups{gap:.65rem}#gc-dashboard #related-public-resources details{border:1px solid var(--gw-line);border-radius:.5rem;padding:.75rem;min-width:0}#gc-dashboard #related-public-resources summary{font-weight:700;cursor:pointer;min-height:44px;display:list-item;padding:.4rem 0}#gc-dashboard #related-public-resources ul{margin:.4rem 0 0}#gc-dashboard #related-public-resources .gce-action-intro{margin:.4rem 0 .8rem}</style></head>
+<style id="public-action-flow">#gc-dashboard #related-public-resources{margin:1rem 0;padding:1rem;border:1px solid var(--gw-line);border-radius:.75rem}#gc-dashboard #related-public-resources h2{font-size:1.25rem;margin:0 0 .5rem}#gc-dashboard #related-public-resources .gce-related-groups{gap:.65rem}#gc-dashboard #related-public-resources details{border:1px solid var(--gw-line);border-radius:.5rem;padding:.75rem;min-width:0}#gc-dashboard #related-public-resources summary{font-weight:700;cursor:pointer;min-height:44px;display:list-item;padding:.4rem 0}#gc-dashboard #related-public-resources ul{margin:.4rem 0 0}#gc-dashboard #related-public-resources .gce-action-intro{margin:.4rem 0 .8rem}</style><style id="home-contents-layout">
+/* Use the existing three-area navigation as the single local contents menu. */
+@media screen{
+#gc-dashboard .gce-home-layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:clamp(1rem,2.6vw,2rem);align-items:start}
+#gc-dashboard .gce-home-content{min-width:0}
+#gc-dashboard .gce-home-contents{position:sticky;top:1rem;display:flex;flex-direction:column;gap:.4rem;margin:0;max-height:calc(100vh - 2rem);overflow:auto;padding:.2rem}
+body.gcw-page #gc-dashboard .gce-home-contents .gce-choice{display:block;border:0;border-radius:0;padding:0;background:transparent}
+#gc-dashboard .gce-home-contents .gce-choice>p{display:none}
+body.gcw-page #gc-dashboard .gce-home-contents .gce-primary-choice{background:transparent;color:var(--gw-ink)!important;border:1px solid var(--gw-line);border-radius:.45rem;font-size:1rem;line-height:1.35;min-height:44px;padding:.65rem .75rem;text-align:start}
+body.gcw-page #gc-dashboard .gce-home-contents .gce-primary-choice:is(:hover,[aria-current="location"]){background:var(--gw-soft);color:var(--gw-ink)!important;border-color:currentColor}
+#gc-dashboard .gce-home-content>.gce-major-section:first-of-type{margin-top:0;padding-top:0;border-top:0}
+#gc-dashboard .gce-major-section{scroll-margin-top:1rem}
+@media(max-width:850px){
+#gc-dashboard .gce-home-layout{display:block}
+#gc-dashboard .gce-home-contents{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 1rem}
+}
+@media(max-width:560px){#gc-dashboard .gce-home-contents{grid-template-columns:1fr}}
+}
+@media print{#gc-dashboard .gce-home-layout{display:block}}
+</style>
+</head>
 <body class="gcw-page">
 <main id="gcw-home" class="gcw-frame gcw-landing">
 <div id="gc-dashboard">
@@ -77,20 +97,12 @@ body:has(#gcw-footer) #equity-related-static{display:none}
 <p class="gcw-lede" data-gce-en="Find out who works in the federal public service, what employees report about their workplace, and what organizations have committed to change." data-gce-fr="Découvrez qui travaille dans la fonction publique fédérale, ce que les employés disent de leur milieu de travail et les changements auxquels les organismes se sont engagés.">Find out who works in the federal public service, what employees report about their workplace, and what organizations have committed to change.</p>
 <p class="gce-intro-note" data-gce-en="An independent resource based on published Government of Canada data. Each table identifies its source and reporting period." data-gce-fr="Une ressource indépendante fondée sur des données publiées du gouvernement du Canada. Chaque tableau indique sa source et sa période de référence.">An independent resource based on published Government of Canada data. Each table identifies its source and reporting period.</p>
 
-</header><nav class="gce-two-choices" aria-label="Main data areas" data-gce-aria-en="Main data areas" data-gce-aria-fr="Principaux domaines de données">
+</header><div class="gce-home-layout"><nav class="gce-two-choices gce-home-contents" aria-label="Main data areas" data-gce-aria-en="Main data areas" data-gce-aria-fr="Principaux domaines de données">
 <article class="gce-choice"><a href="#department-data" class="gce-primary-choice" data-gce-en="Departments and agencies" data-gce-fr="Ministères et organismes">Departments and agencies</a><p  data-gce-en="Choose your organization to explore representation, survey results, staffing and teams." data-gce-fr="Choisissez votre organisme pour examiner la représentation, les résultats des sondages, la dotation et les équipes.">Choose your organization to explore representation, survey results, staffing and teams.</p></article>
 <article class="gce-choice"><a href="#equity-groups" class="gce-primary-choice" data-gce-en="Equity groups" data-gce-fr="Groupes visés par l’équité">Equity groups</a><p  data-gce-en="Explore outcomes and barriers affecting specific groups of employees." data-gce-fr="Examinez les résultats et les obstacles touchant des groupes d’employés précis.">Explore outcomes and barriers affecting specific groups of employees.</p></article>
 <article class="gce-choice"><a href="#equity-data" class="gce-primary-choice" data-gce-en="Equity across the public service" data-gce-fr="Équité dans l’ensemble de la fonction publique">Equity across the public service</a><p  data-gce-en="Compare barriers, follow trends and find tools for workplace and systemic change." data-gce-fr="Comparez les obstacles, suivez les tendances et trouvez des outils de changement au travail et à l’échelle du système.">Compare barriers, follow trends and find tools for workplace and systemic change.</p></article>
 </nav>
-<section id="gce-front-door" class="gce-front-door" aria-labelledby="gce-find-title">
-<h2 id="gce-find-title" data-gce-en="What would you like to find?" data-gce-fr="Que souhaitez-vous trouver?">What would you like to find?</h2>
-<form id="gce-quick-search" role="search">
-<label for="gce-query" data-gce-en="Search public data and workplace tools" data-gce-fr="Rechercher des données publiques et des outils de travail">Search public data and workplace tools</label>
-<div class="gce-search-row"><input id="gce-query" type="search" autocomplete="off" maxlength="160" aria-describedby="gce-search-note" data-gce-en="For example: harassment at CRA, Black promotions, medical note" data-gce-fr="Par exemple : harcèlement à l’ARC, promotions des employés noirs, billet médical" placeholder="For example: harassment at CRA, Black promotions, medical note"><button type="submit"><span  data-gce-en="Find" data-gce-fr="Rechercher">Find</span></button></div>
-<p id="gce-search-note" class="gce-footnote" data-gce-en="Search runs on this page. Use general topics only; do not enter names, case details or protected information." data-gce-fr="La recherche se fait sur cette page. Utilisez des sujets généraux seulement; n’entrez pas de noms, de détails de cas ni de renseignements protégés.">Search runs on this page. Use general topics only; do not enter names, case details or protected information.</p>
-</form><div id="gce-quick-status" role="status" aria-live="polite"></div><ul id="gce-quick-results"></ul>
-</section>
-<details id="gce-guided-finder" class="gce-primer"><summary data-gce-en="Help me find the right data: guided assistant" data-gce-fr="Aidez-moi à trouver les bonnes données : assistant guidé">Help me find the right data: guided assistant</summary><section id="data-assistant" aria-labelledby="gca-title"><h2 id="gca-title">GC Equity data assistant / Assistant de données Équité-GC</h2><p>Enable JavaScript to use the guided dataset finder. The data tables below remain available. / Activez JavaScript pour utiliser la recherche guidée. Les tableaux ci-dessous restent disponibles.</p></section></details>
+<div class="gce-home-content">
 <p id="gce-loading" class="gce-loading" role="status" data-gce-en="Loading the published data tables…" data-gce-fr="Chargement des tableaux de données publiées…">Loading the published data tables…</p>
 <section id="department-data" class="gce-major-section" aria-labelledby="org-title">
 <h2 id="org-title" data-gce-en="Departments and agencies" data-gce-fr="Ministères et organismes">Departments and agencies</h2>
@@ -148,40 +160,10 @@ body:has(#gcw-footer) #equity-related-static{display:none}
 <a href="racialized-racises/" data-gce-en="Racialized employees" data-gce-fr="Employés racisés">Racialized employees</a>
 <a href="communities/black/" data-gce-en="Black employees" data-gce-fr="Employés noirs">Black employees</a>
 <a href="pride-fierte/" data-gce-en="2SLGBTQIA+ employees (Pride)" data-gce-fr="Employés 2ELGBTQIA+ (Fierté)">2SLGBTQIA+ employees (Pride)</a>
-<a href="youth-and-students/" data-gce-en="Youth and students" data-gce-fr="Jeunes et étudiants">Youth and students</a>
 </div></section>
 <section id="equity-data" class="gce-major-section" aria-labelledby="equity-title">
 <h2 id="equity-title" data-gce-en="Equity across the public service" data-gce-fr="Équité dans l’ensemble de la fonction publique">Equity across the public service</h2>
 <p class="gce-section-intro" data-gce-en="Published public service-wide figures, employment equity groups, employee surveys, staffing, Call to Action records and source files." data-gce-fr="Chiffres publiés pour l’ensemble de la fonction publique, groupes visés par l’équité, sondages, dotation, dossiers de l’appel à l’action et fichiers sources.">Published public service-wide figures, employment equity groups, employee surveys, staffing, Call to Action records and source files.</p>
-<section id="related-public-resources" class="gce-related-panel" aria-labelledby="resources-title">
-<h2 id="resources-title" data-gce-en="Compare evidence and take action" data-gce-fr="Comparer les données et agir">Compare evidence and take action</h2>
-<p class="gce-action-intro" data-gce-en="Choose a comparison tool below, or use the filters to explore published data." data-gce-fr="Choisissez un outil de comparaison ci-dessous ou utilisez les filtres pour explorer les données publiées.">Choose a comparison tool below, or use the filters to explore published data.</p><div class="gce-related-groups">
-<details id="barrier-start"><summary  data-gce-en="Identify and compare barriers" data-gce-fr="Repérer et comparer les obstacles">Identify and compare barriers</summary><ul class="gce-resource-list">
-<li><a href="#public-group-picker" data-gce-en="Compare employee groups" data-gce-fr="Comparer les groupes d’employés">Compare employee groups</a></li>
-<li><a href="accessibility-inclusion/"  data-gce-en="Accessibility and inclusion" data-gce-fr="Accessibilité et inclusion">Accessibility and inclusion</a></li>
-<li><a href="barrier-comparisons/"  data-gce-en="Compare workplace barriers across organizations" data-gce-fr="Comparer les obstacles au travail entre les organismes">Compare workplace barriers across organizations</a></li>
-<li><a href="explorer.html"  data-gce-en="Explore harassment, discrimination and other survey results" data-gce-fr="Explorer les résultats des sondages sur le harcèlement, la discrimination et d’autres sujets">Explore harassment, discrimination and other survey results</a></li>
-<li><a href="#public-organization-comparison" data-gce-scope="public" data-gce-topic="workforce" data-gce-en="Compare departments and agencies" data-gce-fr="Comparer les ministères et organismes">Compare departments and agencies</a></li>
-<li><a href="staffing.html"  data-gce-en="Detailed hiring and staffing evidence" data-gce-fr="Données détaillées sur l’embauche et la dotation">Detailed hiring and staffing evidence</a></li>
-<li><a href="where-data-agree.html"  data-gce-en="Compare patterns across data sources" data-gce-fr="Comparer les tendances entre les sources de données">Compare patterns across data sources</a></li>
-<li><a href="where-data-agree-guide.html"  data-gce-en="Guide to comparing data sources" data-gce-fr="Guide de comparaison des sources de données">Guide to comparing data sources</a></li>
-<li><a href="call-to-action.html"  data-gce-en="Call to Action commitments and results" data-gce-fr="Appel à l’action : engagements et résultats">Call to Action commitments and results</a></li>
-<li><a href="departmental-plans-2026-27/"  data-gce-en="Compare departmental plans" data-gce-fr="Comparer les plans ministériels">Compare departmental plans</a></li>
-<li><a href="explorer.html#bhome"  data-gce-en="Prepare briefing notes and reports" data-gce-fr="Préparer des notes de breffage et des rapports">Prepare briefing notes and reports</a></li>
-</ul></details>
-<details id="guided-start"><summary id="guided-start-title" data-gce-en="Workplace rights and support" data-gce-fr="Droits et soutien au travail">Workplace rights and support</summary><ul class="gce-resource-list">
-<li><a href="recourse/"  data-gce-en="Employee recourse, complaints and deadlines" data-gce-fr="Recours des employés, plaintes et délais">Employee recourse, complaints and deadlines</a></li>
-<li><a href="duty-to-accommodate/"  data-gce-en="Duty to accommodate" data-gce-fr="Obligation d’adaptation">Duty to accommodate</a></li>
-<li><a href="racism-hazard-prevention/"  data-gce-en="Racism and workplace hazard prevention" data-gce-fr="Racisme et prévention des risques au travail">Racism and workplace hazard prevention</a></li>
-<li><a href="career-development/"  data-gce-en="Career development" data-gce-fr="Perfectionnement professionnel">Career development</a></li>
-<li><a href="systemic-change/"  data-gce-en="Systemic change tools" data-gce-fr="Outils de changement systémique">Systemic change tools</a></li>
-</ul></details>
-<details><summary  data-gce-en="Historical context" data-gce-fr="Contexte historique">Historical context</summary><ul class="gce-resource-list">
-<li><a href="equity-history/"  data-gce-en="History of equity in the public service" data-gce-fr="Histoire de l’équité dans la fonction publique">History of equity in the public service</a></li>
-<li><a href="equity-history/employee-networks/" id="employee-network-history-link" data-gce-en="History of employee advocacy" data-gce-fr="Histoire de la défense des intérêts des employés">History of employee advocacy</a></li>
-<li><a href="equity-history/employee-networks/#governance"  data-gce-en="Changes in network governance" data-gce-fr="Évolution de la gouvernance des réseaux">Changes in network governance</a></li>
-</ul><span id="employee-network-history"></span></details>
-</div></section>
 <div class="gce-controls gce-controls-public"><div class="gce-picker">
 <label for="public-group-picker" data-gce-en="Equity group" data-gce-fr="Groupe visé par l’équité">Equity group</label>
 <select id="public-group-picker" aria-describedby="public-group-note">
@@ -212,11 +194,50 @@ body:has(#gcw-footer) #equity-related-static{display:none}
 <div id="public-section-index" class="gce-section-index"></div>
 <p id="public-topic-status" class="gce-result-status" role="status" aria-live="polite"></p>
 <div id="public-output" class="gce-tables"></div>
+<section id="related-public-resources" class="gce-related-panel" aria-labelledby="resources-title">
+<h2 id="resources-title" data-gce-en="Compare evidence and take action" data-gce-fr="Comparer les données et agir">Compare evidence and take action</h2>
+<p class="gce-action-intro" data-gce-en="Choose a comparison tool below, or use the filters to explore published data." data-gce-fr="Choisissez un outil de comparaison ci-dessous ou utilisez les filtres pour explorer les données publiées.">Choose a comparison tool below, or use the filters to explore published data.</p><div class="gce-related-groups">
+<details id="barrier-start"><summary  data-gce-en="Identify and compare barriers" data-gce-fr="Repérer et comparer les obstacles">Identify and compare barriers</summary><ul class="gce-resource-list">
+<li><a href="#public-group-picker" data-gce-en="Compare employee groups" data-gce-fr="Comparer les groupes d’employés">Compare employee groups</a></li>
+<li><a href="accessibility-inclusion/"  data-gce-en="Accessibility and inclusion" data-gce-fr="Accessibilité et inclusion">Accessibility and inclusion</a></li>
+<li><a href="barrier-comparisons/"  data-gce-en="Compare workplace barriers across organizations" data-gce-fr="Comparer les obstacles au travail entre les organismes">Compare workplace barriers across organizations</a></li>
+<li><a href="explorer.html"  data-gce-en="Explore harassment, discrimination and other survey results" data-gce-fr="Explorer les résultats des sondages sur le harcèlement, la discrimination et d’autres sujets">Explore harassment, discrimination and other survey results</a></li>
+<li><a href="#public-organization-comparison" data-gce-scope="public" data-gce-topic="workforce" data-gce-en="Compare departments and agencies" data-gce-fr="Comparer les ministères et organismes">Compare departments and agencies</a></li>
+<li><a href="staffing.html"  data-gce-en="Detailed hiring and staffing evidence" data-gce-fr="Données détaillées sur l’embauche et la dotation">Detailed hiring and staffing evidence</a></li>
+<li><a href="where-data-agree.html"  data-gce-en="Compare patterns across data sources" data-gce-fr="Comparer les tendances entre les sources de données">Compare patterns across data sources</a></li>
+<li><a href="where-data-agree-guide.html"  data-gce-en="Guide to comparing data sources" data-gce-fr="Guide de comparaison des sources de données">Guide to comparing data sources</a></li>
+<li><a href="call-to-action.html"  data-gce-en="Call to Action commitments and results" data-gce-fr="Appel à l’action : engagements et résultats">Call to Action commitments and results</a></li>
+<li><a href="departmental-plans-2026-27/"  data-gce-en="Compare departmental plans" data-gce-fr="Comparer les plans ministériels">Compare departmental plans</a></li>
+<li><a href="explorer.html#bhome"  data-gce-en="Prepare briefing notes and reports" data-gce-fr="Préparer des notes de breffage et des rapports">Prepare briefing notes and reports</a></li>
+</ul></details>
+<details id="guided-start"><summary id="guided-start-title" data-gce-en="Workplace rights and support" data-gce-fr="Droits et soutien au travail">Workplace rights and support</summary><ul class="gce-resource-list">
+<li><a href="recourse/"  data-gce-en="Employee recourse, complaints and deadlines" data-gce-fr="Recours des employés, plaintes et délais">Employee recourse, complaints and deadlines</a></li>
+<li><a href="duty-to-accommodate/"  data-gce-en="Duty to accommodate" data-gce-fr="Obligation d’adaptation">Duty to accommodate</a></li>
+<li><a href="racism-hazard-prevention/"  data-gce-en="Racism and workplace hazard prevention" data-gce-fr="Racisme et prévention des risques au travail">Racism and workplace hazard prevention</a></li>
+<li><a href="career-development/"  data-gce-en="Career development" data-gce-fr="Perfectionnement professionnel">Career development</a></li>
+<li><a href="youth-and-students/" data-gce-en="Youth and students" data-gce-fr="Jeunes et étudiants">Youth and students</a></li>
+<li><a href="systemic-change/"  data-gce-en="Systemic change tools" data-gce-fr="Outils de changement systémique">Systemic change tools</a></li>
+</ul></details>
+<details><summary  data-gce-en="Historical context" data-gce-fr="Contexte historique">Historical context</summary><ul class="gce-resource-list">
+<li><a href="equity-history/"  data-gce-en="History of equity in the public service" data-gce-fr="Histoire de l’équité dans la fonction publique">History of equity in the public service</a></li>
+<li><a href="equity-history/employee-networks/" id="employee-network-history-link" data-gce-en="History of employee advocacy" data-gce-fr="Histoire de la défense des intérêts des employés">History of employee advocacy</a></li>
+<li><a href="equity-history/employee-networks/#governance"  data-gce-en="Changes in network governance" data-gce-fr="Évolution de la gouvernance des réseaux">Changes in network governance</a></li>
+</ul><span id="employee-network-history"></span></details>
+</div></section>
 <details id="staffing-summary" class="gce-primer"><summary  data-gce-en="2025 staffing survey highlights" data-gce-fr="Faits saillants du sondage sur la dotation de 2025">2025 staffing survey highlights</summary><section id="staffing-headlines" style="padding:1rem;margin:1rem 0;border:1px solid currentColor"><h2 data-gce-en="What employees reported about staffing" data-gce-fr="Ce que les employés ont déclaré au sujet de la dotation">What employees reported about staffing</h2><p data-gce-en="The 2025 Staffing and Non-Partisanship Survey received 82,987 responses (30.9% response rate). Published question-level results: 45% said staffing processes reduce or eliminate biases; 15% reported being disadvantaged; 76% agreed selection is done fairly. The survey reports respondents’ experiences, not a finding about every employee or process." data-gce-fr="Le Sondage sur la dotation et l’impartialité politique de 2025 a reçu 82 987 réponses (taux de réponse de 30,9 %). Résultats publiés : 45 % ont déclaré que les processus réduisent ou éliminent les préjugés; 15 % ont signalé avoir été désavantagés; 76 % estimaient que la sélection est équitable. Le sondage porte sur les réponses, non sur chaque employé ou processus.">The 2025 Staffing and Non-Partisanship Survey received 82,987 responses (30.9% response rate). Published question-level results: 45% said staffing processes reduce or eliminate biases; 15% reported being disadvantaged; 76% agreed selection is done fairly. The survey reports respondents’ experiences, not a finding about every employee or process.</p><p><a href="staffing.html#st-snps" data-gce-en="Source and detailed staffing survey tables – PSC 2025 SNPS report, Table 16" data-gce-fr="Source et tableaux détaillés – rapport 2025 du SDIP de la CFP, tableau 16">Source and detailed staffing survey tables – PSC 2025 SNPS report, Table 16</a></p></section>
 </details>
 
 </section>
 
+<section id="gce-front-door" class="gce-front-door" aria-labelledby="gce-find-title">
+<h2 id="gce-find-title" data-gce-en="What would you like to find?" data-gce-fr="Que souhaitez-vous trouver?">What would you like to find?</h2>
+<form id="gce-quick-search" role="search">
+<label for="gce-query" data-gce-en="Search public data and workplace tools" data-gce-fr="Rechercher des données publiques et des outils de travail">Search public data and workplace tools</label>
+<div class="gce-search-row"><input id="gce-query" type="search" autocomplete="off" maxlength="160" aria-describedby="gce-search-note" data-gce-en="For example: harassment at CRA, Black promotions, medical note" data-gce-fr="Par exemple : harcèlement à l’ARC, promotions des employés noirs, billet médical" placeholder="For example: harassment at CRA, Black promotions, medical note"><button type="submit"><span  data-gce-en="Find" data-gce-fr="Rechercher">Find</span></button></div>
+<p id="gce-search-note" class="gce-footnote" data-gce-en="Search runs on this page. Use general topics only; do not enter names, case details or protected information." data-gce-fr="La recherche se fait sur cette page. Utilisez des sujets généraux seulement; n’entrez pas de noms, de détails de cas ni de renseignements protégés.">Search runs on this page. Use general topics only; do not enter names, case details or protected information.</p>
+</form><div id="gce-quick-status" role="status" aria-live="polite"></div><ul id="gce-quick-results"></ul>
+</section>
+<details id="gce-guided-finder" class="gce-primer"><summary data-gce-en="Help me find the right data: guided assistant" data-gce-fr="Aidez-moi à trouver les bonnes données : assistant guidé">Help me find the right data: guided assistant</summary><section id="data-assistant" aria-labelledby="gca-title"><h2 id="gca-title">GC Equity data assistant / Assistant de données Équité-GC</h2><p>Enable JavaScript to use the guided dataset finder. The data tables below remain available. / Activez JavaScript pour utiliser la recherche guidée. Les tableaux ci-dessous restent disponibles.</p></section></details>
 <details id="understand-data" class="gce-primer">
 <summary data-gce-en="Methodology and glossary: choose the right source" data-gce-fr="Méthodologie et glossaire : choisir la bonne source">Methodology and glossary: choose the right source</summary>
 <div class="gce-primer-body">
@@ -267,7 +288,7 @@ body:has(#gcw-footer) #equity-related-static{display:none}
 
 <li><a href="companion-sites/" id="gce-companion-link" data-gce-en="Browse tools by theme" data-gce-fr="Parcourir les outils par thème">Browse tools by theme</a></li>
 
-</ul><span id="companion-site-directory"></span></div></details></div>
+</ul><span id="companion-site-directory"></span></div></details></div></div></div>
 <noscript><p>JavaScript is required to display the tables for individual organizations. The original source files can be read in <a href="sources.html">Sources and methods</a>. / JavaScript est nécessaire pour afficher les tableaux par organisme. Les fichiers sources se trouvent dans <a href="sources.html">Sources et méthodes</a>.</p></noscript>
 </main><script id="gce-group-language-routing">(()=>{const root=document.getElementById('gc-dashboard');if(!root)return;function sync(){const fr=document.documentElement.lang.startsWith('fr'),base=new URL('./',location.href);for(const a of root.querySelectorAll('#equity-groups a[href],#related-public-resources a[href]')){const raw=a.getAttribute('href');if(!raw||raw.startsWith('#'))continue;const u=new URL(raw,location.href);if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))continue;const relative=u.pathname.slice(base.pathname.length);if(relative==='communities/indigenous/'||relative==='communities/indigenous/fr.html')u.pathname=base.pathname+'communities/indigenous/'+(fr?'fr.html':'');u.searchParams.set('lang',fr?'fr':'en');a.href=u.href;}}sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
 <footer id="equity-related-static" style="max-width:1190px;margin:2rem auto;padding:1rem;border-top:1px solid currentColor"><p><a href="https://aranpublicservants-rgb.github.io/aran-raar/"  data-gce-en="Independent resource created by ARAN" data-gce-fr="Ressource indépendante créée par le RAAR">Independent resource created by ARAN</a></p></footer><script>(()=>{const sync=()=>{document.title=document.documentElement.lang.startsWith('fr')?'Équité-GC | Données sur l’équité dans la fonction publique fédérale':'GC Equity | Federal public service equity data';};new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});sync();})();</script><script id="gce-front-door-script">
@@ -350,5 +371,6 @@ for(const th of table.querySelectorAll('thead th')){const label=normalize(th.tex
 let pending;const schedule=()=>{clearTimeout(pending);pending=setTimeout(enhance,150);};
 new MutationObserver(schedule).observe($('org-output'),{childList:true,subtree:true});new MutationObserver(schedule).observe($('public-output'),{childList:true,subtree:true});new MutationObserver(()=>{prompts();if($('gce-query').value&&$('gce-quick-results').children.length)search();schedule();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});prompts();schedule();
 })();
-</script></body>
+</script><script id="home-contents-current">(()=>{const nav=document.querySelector('.gce-home-contents');if(!nav)return;const links=[...nav.querySelectorAll('a[href^="#"]')];let pending=false;function sync(){pending=false;const visible=links.map(a=>[a,document.getElementById(a.hash.slice(1))]).filter(([,section])=>section&&!section.hidden&&section.getClientRects().length);let active=visible[0]?.[0];for(const [a,section] of visible)if(section.getBoundingClientRect().top<=120)active=a;for(const a of links){if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}}function schedule(){if(!pending){pending=true;requestAnimationFrame(sync)}}window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.addEventListener('hashchange',schedule);window.addEventListener('load',schedule,{once:true});sync();})();</script>
+</body>
 </html>
