@@ -153,3 +153,11 @@ html:not([data-theme=dark]):not([data-theme=contrast]):not([data-contrast=on]):n
  body:has(#route-query) .gce-local-panel form{flex-wrap:wrap}
  body:has(#tabbar) #tabbar button{min-height:32px;padding:.35rem .55rem;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 }
+/* Stable placement for shared analytical controls; keep specialized table actions together. */
+.gcw-legacy-group-header{display:none!important}
+.gce-tool-fold{border:1px solid var(--rec-border,#b9cad8);border-radius:.5rem;margin:.6rem 0;padding:.45rem .75rem;max-width:100%;box-sizing:border-box}
+.gce-tool-fold>summary{cursor:pointer;font-weight:650;padding:.35rem 0;overflow-wrap:anywhere}
+.gce-tool-fold .gce-local-panel{border:0;margin:.35rem 0;padding:.5rem 0;max-width:100%}
+.gce-local-table-actions .gcw-capture{display:inline-flex;flex-wrap:wrap;margin:0;gap:.3rem;vertical-align:middle}
+.gcw-native-footer .gcw-footer{border-top:0;padding:0;margin:0;max-width:100%}
+.gcw-native-footer .gcw-footer p{margin:.35rem 0}
