@@ -19,7 +19,7 @@ function mount(){
  function nativeLanguage(){
   const other=fr()?'en':'fr',pair=fr()?['#enLang','#enBtn']:['#frLang','#frBtn'];
   const selectors=[...pair,'[data-lang-btn="'+other+'"]','#gcw-lang','#lang-switch','#language','#switch-language','#language-switch','#langbtn','#switch','#lang','a[hreflang="'+other+'"]'];
-  for(const sel of selectors){for(const candidate of document.querySelectorAll(sel)){if(bar.contains(candidate)||!candidate.matches('button,a[href]')||candidate.closest('[hidden]')||!candidate.getClientRects().length||candidate.disabled)continue;
+  for(const sel of selectors){for(const candidate of document.querySelectorAll(sel)){if((bar.contains(candidate)&&!candidate.matches('[data-gce-language-proxy]'))||!candidate.matches('button,a[href]')||(!candidate.matches('[data-gce-language-proxy]')&&(candidate.closest('[hidden]')||!candidate.getClientRects().length))||candidate.disabled)continue;
    const declared=candidate.getAttribute('hreflang')||candidate.getAttribute('lang');
    if(declared&&declared.toLowerCase().slice(0,2)!==other)continue;
    if(candidate.tagName==='A'){try{const u=new URL(candidate.href);if(u.origin!==location.origin||!u.pathname.startsWith(base.pathname))continue;}catch{continue;}}
@@ -54,6 +54,7 @@ function mount(){
  document.addEventListener('keydown',activateSkip,true);document.addEventListener('click',activateSkip,true);
  new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  window.addEventListener('hashchange',refresh);
+ window.dispatchEvent(new Event('gce-shell-ready'));refresh();
 }
 // The tracker displays both languages together. Name generic source links by the
 // actual row, reporting context and linked document, without changing destinations.
