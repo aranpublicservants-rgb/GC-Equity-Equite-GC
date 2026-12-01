@@ -31,7 +31,7 @@ function mount(){
  const targetId=main?(main.id||(main.id='gce-global-main')):'';
  const existing=[...document.querySelectorAll('a.skip-link,a.gcw-skip,a.gce-global-skip,a.skip,a#skip')].filter(a=>a.getAttribute('href')==='#'+targetId);
  const skip=existing.find(a=>a.id==='skip')||existing[0]||el('a','');
- skip.classList.add('gce-global-skip');skip.dataset.gcePrimarySkip='1';
+ skip.classList.remove('skip');skip.classList.add('gce-global-skip');skip.dataset.gcePrimarySkip='1';skip.removeAttribute('hidden');skip.tabIndex=0;
  for(const duplicate of existing)if(duplicate!==skip)duplicate.remove();
  let extra=null;const extraTarget=document.getElementById('org-search')||document.getElementById('trk-search');
  if(extraTarget){extra=el('a','');extra.className='gce-global-skip';extra.dataset.gceSkipExtra='1';extra.href='#'+extraTarget.id;}
@@ -47,6 +47,9 @@ function mount(){
  }
  if(main){skip.href='#'+targetId;main.setAttribute('tabindex','-1');main.classList.add('gce-skip-target');}else skip.hidden=true;
  document.body.prepend(bar);if(main){document.body.prepend(skip);if(extra)skip.after(extra);}refresh();
+ // A second page script may prepend a workspace header after this shared shell.
+ // Preserve a single first keyboard stop without a positive tabindex.
+ if(main){const firstSkip=()=>{if(document.body.firstElementChild!==skip)document.body.prepend(skip);};const watcher=new MutationObserver(firstSkip);watcher.observe(document.body,{childList:true});firstSkip();}
  function activateSkip(e){const a=e.target.closest?.('a[data-gce-primary-skip],a[data-gce-skip-extra]');if(!a||e.type==='keydown'&&e.key!=='Enter')return;const target=document.getElementById(a.getAttribute('href').slice(1));if(!target)return;e.preventDefault();e.stopImmediatePropagation();if(a.hasAttribute('data-gce-primary-skip'))target.setAttribute('tabindex','-1');target.scrollIntoView({block:a.hasAttribute('data-gce-primary-skip')?'start':'center',behavior:'instant'});target.focus({preventScroll:true});}
  document.addEventListener('keydown',activateSkip,true);document.addEventListener('click',activateSkip,true);
  new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
