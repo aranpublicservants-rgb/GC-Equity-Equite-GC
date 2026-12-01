@@ -8,7 +8,24 @@ for(const width of [1280,390]){const ctx=await browser.newContext({viewport:{wid
 await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:90000});const shell=page.locator('#gce-global-shell');await shell.waitFor({state:'visible',timeout:30000});assert.equal(await shell.count(),1,route);const links=await shell.locator('nav a').evaluateAll(a=>a.map(x=>new URL(x.href).pathname+new URL(x.href).hash));assert.deepEqual(links,[prefix+'index.html#department-data',prefix+'index.html#equity-groups',prefix+'index.html#equity-data']);assert.equal(await shell.evaluate(e=>e.scrollWidth>e.clientWidth+2),false,'Shared header must reflow: '+route+' '+width);
 if(['index.html','isc/','companion-sites/','duty-to-accommodate/'].includes(route)){const lang=await page.locator('html').getAttribute('lang');await (route==='index.html'?page.locator('#gcw-lang'):shell.locator('.gce-global-language')).click({timeout:30000});await page.waitForFunction(old=>document.documentElement.lang.slice(0,2)!==old.slice(0,2),lang);await page.waitForFunction(()=>document.querySelector('#gce-global-shell nav a')?.href.includes('lang='+document.documentElement.lang.slice(0,2)));}
 const reference=await page.evaluate(()=>({stylesheet:[...document.querySelectorAll('link[rel="stylesheet"]')].some(el=>el.href.includes('gc-shared-shell.css?v=20261130-recourse-2')),ink:getComputedStyle(document.querySelector('#gce-global-shell .gce-global-brand')).backgroundColor}));assert.equal(reference.stylesheet,true,'recourse stylesheet missing or stale: '+route);assert.equal(reference.ink,'rgb(21, 59, 89)','reference identity badge: '+route);
-if(route==='index.html'){const hero=await page.locator('#gc-dashboard>.gce-intro').evaluate(el=>({background:getComputedStyle(el).backgroundImage,font:getComputedStyle(el.querySelector('h1')).fontFamily}));assert.match(hero.background,/linear-gradient/,'GC Equity must have the reference hero');assert.match(hero.font,/system-ui/,'GC Equity must use recourse typography');}
+if(route==='index.html'){
+ const home=page.locator('#gc-dashboard'),menu=page.locator('#gce-home-sidebar'),toggle=page.locator('#gce-home-menu-toggle');
+ assert.equal(await home.getAttribute('data-home-view'),'home');
+ assert.equal(await page.locator('#department-data').isVisible(),false,'no department filters on landing');
+ assert.equal(await page.locator('#equity-groups').isVisible(),false,'no group cards on landing');
+ assert.equal(await page.locator('#equity-data').isVisible(),false,'no public tables on landing');
+ assert.equal(await page.locator('#gce-supporting-tools').isVisible(),false,'no help panels on landing');
+ assert.equal(await shell.locator('nav').isVisible(),false,'no duplicate primary menu');
+ const hero=await page.locator('#gc-dashboard .gce-intro h1').evaluate(el=>getComputedStyle(el).fontFamily);
+ assert.match(hero,/system-ui/,'shared typography');
+ if(width===390){assert.equal(await toggle.isVisible(),true);assert.equal(await menu.isVisible(),false);await toggle.click();assert.equal(await menu.isVisible(),true);assert.equal(await menu.evaluate(e=>Math.abs(e.getBoundingClientRect().left)<2),true,'drawer opens on left');}
+ else {assert.equal(await menu.isVisible(),true);assert.equal(await menu.evaluate(e=>getComputedStyle(e).position),'sticky');assert.equal(await page.evaluate(()=>document.getElementById('gce-home-sidebar').getBoundingClientRect().right<document.querySelector('.gce-home-content').getBoundingClientRect().left),true,'desktop contents are left of the page');}
+ await menu.locator('a[href="#department-data"]').click();await page.locator('#org-picker').waitFor({state:'visible'});
+ assert.equal(await home.getAttribute('data-home-view'),'departments');assert.equal(await page.locator('#equity-data').isVisible(),false);
+ if(width===390){assert.equal(await menu.isVisible(),false);await toggle.click();}
+ await menu.locator('a[href="#equity-groups"]').click();assert.equal(await page.locator('#equity-groups').isVisible(),true);assert.equal(await page.locator('#department-data').isVisible(),false);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3),false);
+}
 console.log('PASS shared header',width,route);
 }
 // French equity-group navigation preserves the language and the canonical French Indigenous route.
