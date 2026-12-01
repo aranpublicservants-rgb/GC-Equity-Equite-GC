@@ -363,7 +363,8 @@ footer{padding:1.6rem 0 2.6rem;color:var(--ink2);font-size:.85rem}
 <section id="networks" aria-labelledby="ne-h">
   <h2 id="ne-h" data-i="ne_h">Employee networks</h2>
   <p class="sec-dek" data-i="ne_dek">Employee networks documented in this record, with their role as recorded in the cited sources.</p>
-  <div class="grid" id="networks-grid"></div>
+  <p><a data-history-route href="employee-networks/"><span lang="en">Detailed history of employee advocacy</span><span lang="fr" hidden>Histoire détaillée de la défense des intérêts des employés</span></a> · <a data-history-route href="employee-networks/support-tracker/"><span lang="en">Employee network support and accountability tracker</span><span lang="fr" hidden>Suivi du soutien aux réseaux d’employés et de la reddition de comptes</span></a></p>
+<div class="grid" id="networks-grid"></div>
 </section>
 
 <section id="people" aria-labelledby="pe-h">
@@ -1488,7 +1489,8 @@ const FOOTER = {
 <script id="siteapp">
 "use strict";
 (function(){
-var LANG = (location.hash.replace('#','').toLowerCase()==='fr') ? 'fr' : 'en';
+var requestedLang=new URLSearchParams(location.search).get('lang');
+var LANG = requestedLang==='fr'||(requestedLang!=='en'&&location.hash.toLowerCase()==='#fr') ? 'fr' : 'en';
 var FS = 1, HC = false;
 var FILT = { q:'', groups:{}, eras:{}, types:{}, keyOnly:false };
 var BB = { groups:{}, depth:'key', sys:true, assess:true, cases:true, status:true, gloss:false, src:true, excluded:{} };
@@ -1516,6 +1518,7 @@ function todayStr(){
 /* ---------- i18n application ---------- */
 function applyI18n(){
   document.documentElement.lang = LANG;
+  document.querySelectorAll('a[data-history-route]').forEach(function(a){var u=new URL(a.href,location.href);u.searchParams.set('lang',LANG);a.href=u.href;a.querySelectorAll('[lang]').forEach(function(x){x.hidden=x.lang!==LANG;});});
   var nodes = document.querySelectorAll('[data-i]');
   for(var i=0;i<nodes.length;i++){ nodes[i].innerHTML = t(nodes[i].getAttribute('data-i')); }
   var ph = document.querySelectorAll('[data-ip]');
@@ -1902,7 +1905,7 @@ function briefText(){
 function bindOnce(){
   el('langbtn').addEventListener('click',function(){
     LANG=(LANG==='en')?'fr':'en';
-    if(LANG==='fr'){ history.replaceState(null,'','#fr'); } else { history.replaceState(null,'',location.pathname+location.search); }
+    var langURL=new URL(location.href);langURL.searchParams.set('lang',LANG);if(langURL.hash==='#fr')langURL.hash='';history.replaceState(null,'',langURL.href);
     renderAll();
   });
   el('hcbtn').addEventListener('click',function(){
