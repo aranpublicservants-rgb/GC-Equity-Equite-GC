@@ -189,6 +189,11 @@ The historical capability inventory and work records below remain intact for tra
 - **Acceptance:** Document reviewed legal authorities, methodology, uncertainties and corrections; preserve deadlines warning.
 - **Avoid duplication:** Do not rebuild recourse or comparison portal.
 
+### W-015 — connected accessibility, recourse and historical navigation (C-06/C-07/C-08, 2026-12-01)
+
+- Existing-site UX session; candidate branch `fix/2026-12-01-connected-support-history`. C-06: correct the accommodation guide's accessibility overview destination; carry selected language and precise audit/Q86 section links when switching between evidence and support. C-07: correct the decision library's ARAN link and protect the explicit French static-library link from automatic language rewriting. Preserve all legal guidance, decisions, deadlines and static alternatives; W-004 independent review remains open. C-08: connect the broader history, detailed employee advocacy history and support tracker at their relevant sections; accept the shared language query and preserve the selected section when switching languages, including compatibility with the older #fr link.
+- Code commits `b288eeec`, `8d7ef8b7`, `6439b9cb`, `24ea4752`, `212f5bf8`, `8d637c76`, `4e4c28c1`, `1755eb6a`. Desktop/phone journey assertions in `2a4413d4`. No new site or duplicate analysis, no data deletion. The tracker destination is in the existing directory registry; its full page could not be retrieved through the connector, so its rendered functionality must still be checked. CI and live deployment pending.
+
 ### W-005 — CAP-033,CAP-035
 
 - **Priority:** high; **owner:** source-recovery session; **status at baseline:** partially verified; current register controls
