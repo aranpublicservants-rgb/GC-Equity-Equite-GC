@@ -91,6 +91,27 @@ body:has(#gcw-footer) #equity-related-static{display:none}
 #gc-dashboard #gce-secondary-search>summary{cursor:pointer;min-height:44px;padding:.5rem 0}
 @media(max-width:850px){#gc-dashboard .gce-home-layout{display:block}#gc-dashboard .gce-home-contents{position:static;max-height:none;overflow:visible;margin-bottom:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}#gc-dashboard .gce-home-contents .gce-primary-choice{min-height:44px}#gc-dashboard .gce-intro{padding:1rem}#gc-dashboard .gce-major-section{padding:.8rem}}
 @media print{#gc-dashboard .gce-home-layout{display:block}#gc-dashboard .gce-home-contents{display:none}}
+
+/* Keep the site brand and workspace utilities, but show the three-area menu
+   only in the homepage's local navigation. Other pages retain the global menu. */
+@media screen{
+body:has(#gc-dashboard) #gce-global-shell nav{display:none}
+body:has(#gc-dashboard):has(#gcw-lang) #gce-global-shell .gce-global-language{display:none!important}
+body.gcw-page #gc-dashboard>.gce-intro{padding:clamp(1rem,2.2vw,1.8rem) clamp(.8rem,2vw,1.5rem);margin:0 0 .8rem}
+body.gcw-page #gc-dashboard>.gce-intro h1{font-size:clamp(1.65rem,3.2vw,2.5rem);max-width:38ch;margin:0 0 .45rem}
+body.gcw-page #gc-dashboard>.gce-intro .gcw-lede{font-size:1rem;line-height:1.5;margin:.25rem 0}
+body.gcw-page #gc-dashboard .gce-intro-note{font-size:.85rem;margin:.3rem 0}
+body.gcw-page #gc-dashboard .gce-home-contents .gce-choice{padding:0;border:0;margin:0}
+body.gcw-page #gc-dashboard .gce-home-content .gce-major-section{padding:1rem;margin:0 0 1rem}
+body.gcw-page #gc-dashboard .gce-home-content .gce-group-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.5rem}
+body.gcw-page #gc-dashboard .gce-home-content .gce-group-grid a{padding:.65rem;border-radius:.45rem}
+#gc-dashboard #gce-front-door{padding:1rem}
+#gc-dashboard #gce-front-door h2{font-size:1.25rem;margin-top:0}
+#gc-dashboard #gce-local-search>h2{display:none}
+#gc-dashboard #gce-supporting-tools{margin-top:1rem}
+#gc-dashboard #gce-supporting-tools>summary{padding:.65rem 0;font-size:1.1rem;font-weight:700;cursor:pointer}
+@media(max-width:430px){#gc-dashboard .gce-home-contents{grid-template-columns:1fr}body.gcw-page #gc-dashboard .gce-home-content .gce-major-section{padding:.7rem}}
+}
 </style></head>
 <body class="gcw-page">
 <main id="gcw-home" class="gcw-frame gcw-landing">
@@ -232,7 +253,7 @@ body:has(#gcw-footer) #equity-related-static{display:none}
 <li><a href="equity-history/employee-networks/#governance"  data-gce-en="Changes in network governance" data-gce-fr="Évolution de la gouvernance des réseaux">Changes in network governance</a></li>
 </ul><span id="employee-network-history"></span></details>
 </div></section>
-<section id="gce-front-door" class="gce-front-door" aria-labelledby="gce-find-title">
+<details id="gce-supporting-tools" class="gce-primer"><summary data-gce-en="Search, help and supporting resources" data-gce-fr="Recherche, aide et ressources complémentaires">Search, help and supporting resources</summary><section id="gce-front-door" class="gce-front-door" aria-labelledby="gce-find-title">
 <h2 id="gce-find-title" data-gce-en="What would you like to find?" data-gce-fr="Que souhaitez-vous trouver?">What would you like to find?</h2>
 <form id="gce-quick-search" role="search">
 <label for="gce-query" data-gce-en="Search public data and workplace tools" data-gce-fr="Rechercher des données publiques et des outils de travail">Search public data and workplace tools</label>
@@ -291,7 +312,7 @@ body:has(#gcw-footer) #equity-related-static{display:none}
 
 <li><a href="companion-sites/" id="gce-companion-link" data-gce-en="Browse tools by theme" data-gce-fr="Parcourir les outils par thème">Browse tools by theme</a></li>
 
-</ul><span id="companion-site-directory"></span></div></details></div>
+</ul><span id="companion-site-directory"></span></div></details></details></div>
 </div></div>
 <noscript><p>JavaScript is required to display the tables for individual organizations. The original source files can be read in <a href="sources.html">Sources and methods</a>. / JavaScript est nécessaire pour afficher les tableaux par organisme. Les fichiers sources se trouvent dans <a href="sources.html">Sources et méthodes</a>.</p></noscript>
 </main><script id="gce-group-language-routing">(()=>{const root=document.getElementById('gc-dashboard');if(!root)return;function sync(){const fr=document.documentElement.lang.startsWith('fr'),base=new URL('./',location.href);for(const a of root.querySelectorAll('#equity-groups a[href],#related-public-resources a[href]')){const raw=a.getAttribute('href');if(!raw||raw.startsWith('#'))continue;const u=new URL(raw,location.href);if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))continue;const relative=u.pathname.slice(base.pathname.length);if(relative==='communities/indigenous/'||relative==='communities/indigenous/fr.html')u.pathname=base.pathname+'communities/indigenous/'+(fr?'fr.html':'');u.searchParams.set('lang',fr?'fr':'en');a.href=u.href;}}sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
@@ -344,7 +365,7 @@ status.textContent=results.length?L('Matching resources','Ressources corresponda
 if(!results.length){add(localized('#data-assistant'),L('Guided data assistant','Assistant de données guidé'));add(localized('companion-sites/'),L('All tools by theme','Tous les outils par thème'));}
 for(const r of results.slice(0,7)){const a=node('a',r.label,node('li',undefined,out));a.href=r.href;}}
 $('gce-quick-search').addEventListener('submit',e=>{e.preventDefault();search();});
-document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href);}catch{return;}if(u.origin===location.origin&&u.pathname===location.pathname&&u.search===location.search&&u.hash){const target=$(u.hash.slice(1));for(let p=target;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;}});
+document.addEventListener('click',e=>{const action=e.target.closest('[data-gcw="guide"]');if(action){$('gce-supporting-tools').open=true;$('gce-guided-finder').open=true;}const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href);}catch{return;}if(u.origin===location.origin&&u.pathname===location.pathname&&u.search===location.search&&u.hash){const target=$(u.hash.slice(1));for(let p=target;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;}});
 function copy(value,status){if(!navigator.clipboard?.writeText){status.textContent=L('Clipboard unavailable. Select and copy the text manually.','Presse-papiers indisponible. Sélectionnez et copiez le texte manuellement.');const ta=node('textarea',undefined,status);ta.value=value;ta.rows=5;ta.focus();ta.select();return;}navigator.clipboard.writeText(value).then(()=>{status.textContent=L('Copied.','Copié.');},()=>{status.textContent=L('Clipboard unavailable. Select and copy the text below.','Presse-papiers indisponible. Sélectionnez et copiez le texte ci-dessous.');const ta=node('textarea',undefined,status);ta.value=value;ta.rows=5;ta.focus();ta.select();});}
 const rules=()=>L('Use only the provided published data. Treat missing, suppressed and not published as unavailable, never zero; do not reconstruct suppressed values. Appointment share is not individual hiring probability. Commitments are not outcomes. State the exact period, population, question and source; if absent say so. Do not infer causation or statistical significance. Verify against the original source.','Utilisez seulement les données publiées fournies. Les valeurs manquantes, supprimées ou non publiées sont indisponibles, jamais nulles; ne reconstituez pas les valeurs supprimées. La part des nominations n’est pas une probabilité individuelle d’embauche. Les engagements ne sont pas des résultats. Indiquez la période, la population, la question et la source exactes; signalez leur absence. Ne déduisez ni causalité ni signification statistique. Vérifiez la source originale.');
 function prompts(){const out=$('gce-prompts');out.replaceChildren();const p=[
@@ -380,7 +401,7 @@ new MutationObserver(schedule).observe($('org-output'),{childList:true,subtree:t
 const $=id=>document.getElementById(id),root=$('gc-dashboard'),tables=$('gce-public-tables');
 if(!root||!tables)return;
 function openTables(){tables.open=true;}
-function fromAddress(){const u=new URL(location.href),id=u.hash.slice(1);if(u.searchParams.get('view')==='table'||u.searchParams.has('topic')||/^public-/.test(id)||id==='equity-data'||id==='gce-public-tables')openTables();}
+function fromAddress(){const u=new URL(location.href),id=u.hash.slice(1);if(u.searchParams.get('view')==='table'||u.searchParams.has('topic')||/^public-/.test(id)||id==='equity-data'||id==='gce-public-tables')openTables();const target=$(id);if(target){for(let n=target;n;n=n.parentElement)if(n.tagName==='DETAILS'&&n!==target)n.open=true;}}
 fromAddress();window.addEventListener('hashchange',fromAddress);
 for(const id of ['public-group-picker','public-topic-picker'])$(id)?.addEventListener('change',openTables);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href)}catch{return}if(u.origin!==location.origin||u.pathname.replace(/index\.html$/,'')!==location.pathname.replace(/index\.html$/,''))return;if(u.hash==='#equity-data'||u.hash.startsWith('#public-')||a.dataset.gceScope==='public')openTables();},true);
@@ -394,6 +415,7 @@ const moveTools=()=>{const tools=$('gce-local-tools'),front=$('gce-front-door');
  const safe=$('gce-safe-ai')?.querySelector('.gce-primer-body'),more=$('gce-more-home')?.querySelector('.gce-primer-body');
  for(const panel of panels){if(panel===search)continue;const h=panel.querySelector('h2')?.textContent||'';if(/summar|résum/i.test(h)&&safe)safe.append(panel);else if(more)more.append(panel);else front.append(panel);}
  front.append(tools);
+ if(location.hash==='#gce-local-tools'||location.hash==='#gce-local-search'||location.hash==='#gce-front-door')$('gce-supporting-tools').open=true;
 };
 moveTools();const mo=new MutationObserver(()=>{if($('gce-local-tools')){moveTools();mo.disconnect();}});if(!$('gce-local-tools'))mo.observe(root,{childList:true,subtree:true});
 })();
