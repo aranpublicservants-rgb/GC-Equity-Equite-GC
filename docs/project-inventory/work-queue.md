@@ -279,3 +279,11 @@ Do not treat the queue as a complete list of possible improvements: only add a t
 ### Staffing survey analytical integration (GC-0122–0125, GC-0166–0167)
 
 - **Candidate 2026-11-30:** existing department staffing explorer offers original published response categories for six verified manifest cuts, lazily loaded from exact employer partitions (four 2023 broad-group cuts, two 2025 subgroup cuts). No inferred or aggregated figures, cross-period comparisons, new site or register change. Test exact headers, counts and identity of every partition; browser and bilingual validation pending.
+
+
+### W-020 — simplify the live homepage first (2026-12-01)
+
+- Owner feedback: homepage remains convoluted. PR #66's extensive changes have not been published; do not use its passing structural audit to claim the live user experience was fixed.
+- Scoped homepage change on main: `66606c91`, `bf8ecb6d`, `945e5a8a`. Exactly three main sections with a single visible desktop left-hand outline and responsive phone navigation; no competing global three-area menu on home; shorter header; six group links; youth under workplace support; detailed public-service tables open on request or deep link; secondary search, guidance, source and AI tools under one expandable support area. All original 63 IDs retained in the first patch; no source data or unique tools deleted. Existing visible interaction paths updated in tests `4d0816dc`, `153bf212`, `32ca54e4`, `81fc66d1`, `21461153`, `4bf33c4c`.
+- **Integration constraint:** reconcile the homepage changes and the test changes on main before merging PR #66. Do not replace the simplified main homepage with its older candidate layout. Preserve its optional AI/context improvements without bringing back duplicate prominent menus. Existing structural, functional and accessibility tests still apply.
+- Verification: committed to main; live deployment and rendered functionality have not yet been independently confirmed. No claim of full publication or visual perfection.
