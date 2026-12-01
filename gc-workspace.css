@@ -140,7 +140,7 @@
 .gcw-breadcrumb{font-size:.86rem;line-height:1.6;display:flex;flex-wrap:wrap;gap:.5rem}
 .gcw-context{display:block;padding-top:13px;padding-bottom:13px}
 .gcw-context .gcw-view-title{margin-top:12px}
-.gcw-integrated-organizations>header:not(#gcw-header),.gcw-integrated-organizations>footer:not(#gcw-footer),.gcw-page>.skip{display:none!important}
+.gcw-integrated-organizations>header:not(#gcw-header):not(#gce-global-shell),.gcw-integrated-organizations>footer:not(#gcw-footer):not(.gcw-native-footer),.gcw-page>.skip{display:none!important}
 .gcw-integrated-organizations{--ink:var(--gw-ink);--muted:var(--gw-muted);--line:var(--gw-line);--bg:var(--gw-paper);--white:var(--gw-card);--accent:var(--gw-teal)}
 .gcw-integrated-organizations :is(.controls,.detail,.notice,table,input,select,button){background:var(--gw-card);color:var(--gw-ink)}
 .gcw-integrated-organizations :is(th,tbody tr:hover){background:var(--gw-soft)}
