@@ -68,7 +68,7 @@
         {
           "title": "Hosted report downloads and source notes",
           "titleFr": "Téléchargements des rapports et notes sur les sources",
-          "url": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?q=CRA",
+          "url": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/cra/#data-library",
           "urlFr": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?lang=fr&q=ARC",
           "source": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html",
           "lang": "en"
@@ -89,8 +89,8 @@
         {
           "title": "Canada School of Public Service employment equity, 2018–2025",
           "titleFr": "Équité en matière d’emploi à l’École de la fonction publique du Canada, 2018-2025",
-          "url": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html#csps-ee-2018-2025-original",
-          "urlFr": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?lang=fr#csps-ee-2018-2025-original",
+          "url": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/canada-school-of-public-service/?lang=en#csps-ee-2018-2025-original",
+          "urlFr": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/canada-school-of-public-service/?lang=fr#csps-ee-2018-2025-original-fr",
           "source": "https://open.canada.ca/data/en/dataset/c57a38fb-62e0-4025-b83d-583f4f880a43",
           "lang": "en"
         }
@@ -494,8 +494,8 @@
         {
           "title": "DND civilian workforce representation source tables, 2019–2022",
           "titleFr": "Tableaux sources sur la représentation du personnel civil de la Défense nationale, 2019-2022",
-          "url": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html#dnd-civilian-representation-original",
-          "urlFr": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?lang=fr#dnd-civilian-representation-original",
+          "url": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/dnd/?lang=en#dnd-civilian-representation-original",
+          "urlFr": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/dnd/?lang=fr#dnd-civilian-representation-original-fr",
           "source": "https://open.canada.ca/data/en/dataset/79ec0e13-2a2c-44a2-9723-bf9c706a72ff",
           "lang": "en"
         }
@@ -580,7 +580,7 @@
         {
           "title": "Hosted report downloads and source notes",
           "titleFr": "Téléchargements des rapports et notes sur les sources",
-          "url": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?q=NRC",
+          "url": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/national-research-council-of-canada/#data-library",
           "urlFr": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?lang=fr&q=CNRC",
           "source": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html",
           "lang": "en"
@@ -765,7 +765,7 @@
         {
           "title": "Hosted report downloads and source notes",
           "titleFr": "Téléchargements des rapports et notes sur les sources",
-          "url": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?q=Parks",
+          "url": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/parks-canada/#data-library",
           "urlFr": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?lang=fr&q=Parcs",
           "source": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html",
           "lang": "en"
@@ -982,8 +982,8 @@
         {
           "title": "Employment equity source tables, 2015-2016 to 2025-2026",
           "titleFr": "Tableaux sources sur l’équité en matière d’emploi, de 2015-2016 à 2025-2026",
-          "url": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html#ssc",
-          "urlFr": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?lang=fr#ssc",
+          "url": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/shared-services-canada/?lang=en#ssc",
+          "urlFr": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/shared-services-canada/?lang=fr#ssc-fr",
           "source": "https://open.canada.ca/data/en/dataset/8ceaa13d-603f-4959-a888-fb31fcd20182",
           "lang": "en"
         },
@@ -1078,8 +1078,8 @@
         {
           "title": "Veterans Affairs employment equity source tables, 2018–2019",
           "titleFr": "Tableaux sources sur l’équité en matière d’emploi d’Anciens Combattants Canada, 2018-2019",
-          "url": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html#vac-ee-historical-original",
-          "urlFr": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/reports.html?lang=fr#vac-ee-historical-original",
+          "url": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/veterans-affairs-canada/?lang=en#vac-ee-historical-original",
+          "urlFr": "https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/veterans-affairs-canada/?lang=fr#vac-ee-historical-original-fr",
           "source": "https://open.canada.ca/data/en/dataset/16f12254-53d0-44e7-8ec0-f597ce6c073e",
           "lang": "en"
         },

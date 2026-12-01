@@ -165,7 +165,9 @@ def keys_for(entry, hosted_paths):
     for path in hosted_paths:
         keys.add(path)
         name = path.split('/')[-1]
-        if len(name) > 12:
+        # A stored web page is always saved as page-snapshot.html.gz, so the bare
+        # name identifies 21 different entries; match it only by its full path.
+        if len(name) > 12 and name != 'page-snapshot.html.gz':
             keys.add(name)
     return keys
 

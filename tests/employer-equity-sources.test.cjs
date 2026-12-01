@@ -7,6 +7,10 @@ const ROOT = path.resolve(__dirname, '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/equity-reports.json'), 'utf8'));
 const html = fs.readFileSync(path.join(ROOT, 'reports.html'), 'utf8');
 const prefix = 'data/employer-equity-sources-2026-11/';
+// Owner rule (2026-12-01): files from one employer are listed in that organization's profile.
+const placement = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/department-employer-files.json'), 'utf8')).fromReportsCatalogue;
+const profiles = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/department-pages.json'), 'utf8')).organizations.map(o => [o.id, o]));
+const profileHtml = id => fs.readFileSync(path.join(ROOT, profiles[placement[id]].path, 'index.html'), 'utf8');
 const supplemental = catalog.datasets.filter(d => d.links.some(l => l.path.startsWith(prefix) && l.path.endsWith('.csv')));
 test('every restored employer CSV has a publisher, an explicit population and a linked published card', () => {
   assert.equal(supplemental.length, 13);
@@ -14,11 +18,15 @@ test('every restored employer CSV has a publisher, an explicit population and a 
   for (const record of supplemental) {
     assert.match(record.source, /^https:\/\/open\.canada\.ca\/data\/en\/dataset\/[a-f0-9-]{36}$/);
     assert.ok(record.title.en && record.title.fr && record.population.en && record.population.fr);
-    assert.ok(html.includes('id="' + record.id + '"'), 'missing public report card: ' + record.id);
+    assert.ok(html.includes('id="' + record.id + '"'), 'missing pointer on the reports page: ' + record.id);
+    assert.ok(placement[record.id], 'employer record not assigned to a department profile: ' + record.id);
+    const page = profileHtml(record.id);
+    assert.ok(page.includes('class="employer-files"') && page.includes('employer-equity-csv-viewer.js'), 'profile lacks employer files block: ' + record.id);
     for (const link of record.links.filter(l => l.path.endsWith('.csv'))) {
       assert.ok(link.path.startsWith(prefix), 'unexpected unrelated source');
       assert.ok(fs.existsSync(path.join(ROOT, link.path)), 'missing original source: ' + link.path);
-      assert.ok(html.includes('href="' + link.path + '"'), 'not linked on reports page: ' + link.path);
+      assert.ok(page.includes('href="../' + link.path + '"'), 'not linked on the department profile: ' + link.path);
+      assert.ok(!html.includes('href="' + link.path + '"'), 'single-employer file still listed on the reports page: ' + link.path);
       const bytes = fs.readFileSync(path.join(ROOT, link.path));
       assert.ok(bytes.length > 0 && bytes.length < 150000, 'preview size limit not respected: ' + link.path);
       assert.ok(!bytes.includes(0), 'a binary source was incorrectly saved as CSV: ' + link.path);
@@ -66,9 +74,10 @@ test('new original employer workbooks are linked and not offered as CSV previews
   let count=0;
   for(const d of records){
     assert.ok(html.includes('id="'+d.id+'"'));
+    const page=profileHtml(d.id);
     for(const l of d.links.filter(l=>l.path.endsWith('.xlsx'))){
       assert.ok(fs.statSync(path.join(ROOT,l.path)).size>0);
-      assert.ok(html.includes('href="'+l.path+'"'));
+      assert.ok(page.includes('href="../'+l.path+'" download'));
       count++;
     }
   }

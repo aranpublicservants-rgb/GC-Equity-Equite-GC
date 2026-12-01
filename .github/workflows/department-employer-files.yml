@@ -1,0 +1,39 @@
+name: Department employer files
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'reports.html'
+      - 'assets/equity-reports.json'
+      - 'assets/equity-reports.js'
+      - 'assets/employer-files.css'
+      - 'assets/employer-equity-csv-viewer.js'
+      - 'data/department-employer-files.json'
+      - 'scripts/build-department-employer-files.py'
+      - 'scripts/build-equity-reports.py'
+      - 'tests/department-employer-files-browser.cjs'
+      - 'tests/employer-equity-sources.test.cjs'
+      - '*/index.html'
+      - '.github/workflows/department-employer-files.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check that each employer's files are placed in its profile
+        run: python3 scripts/build-department-employer-files.py --check
+      - run: node --test tests/employer-equity-sources.test.cjs
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Check employer files in four profiles, English and French, desktop and phone
+        run: node tests/department-employer-files-browser.cjs

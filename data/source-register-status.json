@@ -8,7 +8,7 @@
   "hosted": 383,
   "downloadable": 383,
   "searchable": 205,
-  "departmental": 201,
+  "departmental": 227,
   "analysis": 70,
   "excluded": 155,
   "noEvidence": 0
@@ -8975,7 +8975,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9000,7 +9000,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9026,7 +9026,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9057,7 +9057,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [
     "scripts/build-departmental-ee-series.py"
    ],
@@ -9160,7 +9160,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [
     "scripts/build-departmental-ee-series.py"
    ],
@@ -9187,7 +9187,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null
   },
@@ -9206,7 +9206,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9231,7 +9231,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9256,7 +9256,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9299,7 +9299,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [
     "scripts/build-departmental-ee-series.py"
    ],
@@ -9331,7 +9331,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [
     "scripts/build-departmental-ee-series.py"
    ],
@@ -9363,7 +9363,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [
     "scripts/build-departmental-ee-series.py"
    ],
@@ -9395,7 +9395,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [
     "scripts/build-departmental-ee-series.py"
    ],
@@ -9427,7 +9427,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [
     "scripts/build-departmental-ee-series.py"
    ],
@@ -9459,7 +9459,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [
     "scripts/build-departmental-ee-series.py"
    ],
@@ -9491,7 +9491,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [
     "scripts/build-departmental-ee-series.py"
    ],
@@ -9522,7 +9522,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9598,7 +9598,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9635,7 +9635,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null
   },
@@ -9671,7 +9671,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9698,7 +9698,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9732,7 +9732,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9860,7 +9860,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 3,
+   "departmental": 4,
    "analysis": [],
    "excluded": null
   },
@@ -9896,7 +9896,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null
   },
@@ -9956,7 +9956,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null
   },
@@ -9975,7 +9975,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null
   },
@@ -9994,7 +9994,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [

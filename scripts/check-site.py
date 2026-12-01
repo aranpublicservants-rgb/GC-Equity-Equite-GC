@@ -118,6 +118,7 @@ assert all(set(q)<=set(snps['questions']) and all(isinstance(x,int) and 0<=x<=10
 # Public Service Commission files: each CSV matches the inventory checksum and the derived JSON files are current.
 subprocess.run(['python3','scripts/build-psc-data.py','--check'],cwd=ROOT,check=True,capture_output=True)
 subprocess.run(['python3','scripts/build-executive-population.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/build-department-employer-files.py','--check'],cwd=ROOT,check=True)
 psc=json.loads((ROOT/'data/psc/psc-equity.json').read_text())
 pcat=json.loads((ROOT/'data/psc/catalogue.json').read_text())
 assert len(pcat['files'])==len(list((ROOT/'data/psc').glob('*.csv'))) and all(f['url'].startswith('https://') for f in pcat['files']+pcat['snps'])

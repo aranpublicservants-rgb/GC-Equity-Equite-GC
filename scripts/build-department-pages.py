@@ -382,8 +382,8 @@ def content(s,d,l,sections):
   links=[]
   if d['id'] in employer_tables:
    anchor,en,fr=employer_tables[d['id']]
-   assert 'id="'+anchor+'"' in (R/'reports.html').read_text(),anchor
-   links.append(('../reports.html'+('?lang=fr' if l=='fr' else '')+'#'+anchor,B(en,fr)))
+   # Employer files are listed in this profile's All datasets section (scripts/build-department-employer-files.py).
+   links.append(('#'+anchor+('-fr' if l=='fr' else ''),B(en,fr)))
   if d['plan']:links.append((d['plan']['url'],B('Departmental Plan 2026–27','Plan ministériel de 2026-2027')))
   if d['cta']:
    for k,en,fr in [('letter','Original Call to Action letter, 2021','Lettre originale liée à l’Appel à l’action, 2021'),('self_assessment','Original Call to Action self-assessment, 2024','Autoévaluation originale liée à l’Appel à l’action, 2024')]:

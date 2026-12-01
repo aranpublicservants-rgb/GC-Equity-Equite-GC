@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "rule": "Owner instruction, 2026-12-01: all datasets for a specific department go in that department's section under Departments and agencies. Files and reports published by one employer are shown in that organization's profile, in its All datasets section. reports.html keeps public-service-wide reports and a short pointer list so older links still work.",
+  "fromReportsCatalogue": {
+    "ssc": "shared-services-canada",
+    "caf": "dnd",
+    "dnd-civilian-representation-original": "dnd",
+    "dnd-civilian-gender-original": "dnd",
+    "dnd-civilian-women-2019-2025": "dnd",
+    "dnd-civilian-visible-minorities-2019-2025": "dnd",
+    "dnd-civilian-indigenous-2019-2025": "dnd",
+    "cse-ee-2024-2025-original": "communications-security-establishment",
+    "cse-ee-2022-2023-original": "communications-security-establishment",
+    "cse-workforce-2022-original": "communications-security-establishment",
+    "cse-ee-2020-original": "communications-security-establishment",
+    "cse-ee-2019-original": "communications-security-establishment",
+    "cse-ee-2018-original": "communications-security-establishment",
+    "csis-ee-2020-original": "canadian-security-intelligence-service",
+    "csis-age-2017-2018-original": "canadian-security-intelligence-service",
+    "csis-age-2018-2019-original": "canadian-security-intelligence-service",
+    "vac-ee-historical-original": "veterans-affairs-canada",
+    "csps-ee-2018-2025-original": "canada-school-of-public-service",
+    "cra-2024-2025": "cra",
+    "nrc-2024-2025": "national-research-council-of-canada",
+    "nrc-2023-2024": "national-research-council-of-canada",
+    "nrc-2022-2023": "national-research-council-of-canada",
+    "nrc-2021-2022": "national-research-council-of-canada",
+    "nrc-2020-2021": "national-research-council-of-canada",
+    "nrc-2019-2020": "national-research-council-of-canada",
+    "nrc-2018-2019": "national-research-council-of-canada",
+    "parks-2024-2025": "parks-canada",
+    "parks-2023-2024": "parks-canada",
+    "parks-2022-2023": "parks-canada",
+    "parks-2021-2022": "parks-canada",
+    "parks-2020-2021": "parks-canada",
+    "parks-2019-2020": "parks-canada"
+  },
+  "registerPublishers": {
+    "Communications Security Establishment": "communications-security-establishment",
+    "Canadian Security Intelligence Service": "canadian-security-intelligence-service",
+    "Canada School of Public Service": "canada-school-of-public-service",
+    "Veterans Affairs Canada": "veterans-affairs-canada",
+    "Department of National Defence": "dnd",
+    "Shared Services Canada": "shared-services-canada",
+    "Parks Canada": "parks-canada",
+    "National Research Council Canada": "national-research-council-of-canada",
+    "Canada Energy Regulator": "canada-energy-regulator"
+  },
+  "registerFamilies": ["departmental-EE", "pay-equity"],
+  "registerRecords": {
+    "GC-0390": {
+      "title": {"en": "CSIS designated group members by age range, 2017-2018 (separate publisher record)", "fr": "Membres des groupes désignés du SCRS selon la tranche d’âge, 2017-2018 (fiche distincte de l’éditeur)"},
+      "population": {"en": "CSIS employees. This file comes from a different open data record than the 2017-2018 age table above.", "fr": "Personnel du SCRS. Ce fichier provient d’une autre fiche de données ouvertes que le tableau par âge de 2017-2018 présenté plus haut."}
+    },
+    "GC-0392": {
+      "title": {"en": "CSIS designated group members by employment equity occupational group, 2017-2018", "fr": "Membres des groupes désignés du SCRS selon le groupe professionnel d’équité en matière d’emploi, 2017-2018"},
+      "population": {"en": "CSIS employees by employment equity occupational group.", "fr": "Personnel du SCRS selon le groupe professionnel d’équité en matière d’emploi."}
+    },
+    "GC-0393": {
+      "title": {"en": "CSIS designated group members by employment equity occupational group, 2015-2016", "fr": "Membres des groupes désignés du SCRS selon le groupe professionnel d’équité en matière d’emploi, 2015-2016"},
+      "population": {"en": "CSIS employees by employment equity occupational group.", "fr": "Personnel du SCRS selon le groupe professionnel d’équité en matière d’emploi."}
+    },
+    "GC-0422": {
+      "title": {"en": "Pay scale at CSIS, 2019", "fr": "Échelle salariale au SCRS, 2019"},
+      "population": {"en": "Pay scale published by CSIS. It is not a count of employees.", "fr": "Échelle salariale publiée par le SCRS. Il ne s’agit pas d’un dénombrement d’employés."}
+    },
+    "GC-0406": {
+      "title": {"en": "Canada School of Public Service employment equity representation, 2017-2018", "fr": "Représentation de l’équité en matière d’emploi à l’École de la fonction publique du Canada, 2017-2018"},
+      "population": {"en": "CSPS employees. The workbook was retrieved from a web archive capture of the publisher’s file.", "fr": "Personnel de l’EFPC. Le classeur a été récupéré d’une capture d’archive Web du fichier de l’éditeur."}
+    },
+    "GC-0423": {
+      "title": {"en": "CSE annual pay rate in dollars, UNI and UNMA levels", "fr": "Taux de rémunération annuel en dollars au CST, niveaux UNI et UNMA"},
+      "population": {"en": "Pay rates published by CSE. The publisher does not state the reporting period. It is not a count of employees.", "fr": "Taux de rémunération publiés par le CST. L’éditeur n’indique pas la période de référence. Il ne s’agit pas d’un dénombrement d’employés."}
+    },
+    "GC-0419": {
+      "title": {"en": "Saved copy of the Parks Canada employment equity reports page, 2019-2020 to 2024-2025", "fr": "Copie enregistrée de la page des rapports sur l’équité en matière d’emploi de Parcs Canada, 2019-2020 à 2024-2025"},
+      "population": {"en": "A stored copy of the publisher’s index page. The annual reports are listed above.", "fr": "Copie conservée de la page d’index de l’éditeur. Les rapports annuels figurent plus haut."}
+    },
+    "GC-0420": {
+      "title": {"en": "Saved copies of National Research Council employment equity report pages, 2020-2021 to 2024-2025", "fr": "Copies enregistrées des pages des rapports sur l’équité en matière d’emploi du Conseil national de recherches, 2020-2021 à 2024-2025"},
+      "population": {"en": "Stored copies of the publisher’s report pages. The annual reports are listed above.", "fr": "Copies conservées des pages de rapports de l’éditeur. Les rapports annuels figurent plus haut."}
+    },
+    "GC-0421": {
+      "title": {"en": "Saved copy of the Canada Energy Regulator employment equity reports page, 2019-2020 to 2024-2025", "fr": "Copie enregistrée de la page des rapports sur l’équité en matière d’emploi de la Régie de l’énergie du Canada, 2019-2020 à 2024-2025"},
+      "population": {"en": "A stored copy of the publisher’s index page. Read each report on the publisher’s site for its tables.", "fr": "Copie conservée de la page d’index de l’éditeur. Consultez chaque rapport sur le site de l’éditeur pour ses tableaux."}
+    }
+  }
+}
