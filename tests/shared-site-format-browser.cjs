@@ -11,6 +11,20 @@ const reference=await page.evaluate(()=>({stylesheet:[...document.querySelectorA
 if(route==='index.html'){const hero=await page.locator('#gc-dashboard>.gce-intro').evaluate(el=>({background:getComputedStyle(el).backgroundImage,font:getComputedStyle(el.querySelector('h1')).fontFamily}));assert.match(hero.background,/linear-gradient/,'GC Equity must have the reference hero');assert.match(hero.font,/system-ui/,'GC Equity must use recourse typography');}
 console.log('PASS shared header',width,route);
 }
+// The original section links form a single responsive contents menu on evidence pages.
+for(const route of ['where-data-agree.html','staffing.html','call-to-action.html']) {
+  for(const lang of ['en','fr']) {
+    await page.goto(base+route+'?lang='+lang,{waitUntil:'domcontentloaded',timeout:90000});
+    const menu=page.locator('.gce-evidence-contents');
+    await menu.waitFor({state:'visible'});
+    assert.equal(await menu.count(),1);
+    assert.equal(await menu.evaluate(e=>getComputedStyle(e).position),width>850?'sticky':'static');
+    const targets=await menu.locator('a[href^="#"]').evaluateAll(a=>a.map(x=>({hash:x.hash,exists:!!document.getElementById(x.hash.slice(1))})));
+    assert.ok(targets.length>=5&&targets.every(x=>x.exists),route+' keeps all section links');
+    assert.equal(new Set(targets.map(x=>x.hash)).size,targets.length,route+' has no duplicate section links');
+    assert.equal(await page.locator('.gce-evidence-layout').evaluate(e=>e.scrollWidth>e.clientWidth+3),false,route+' layout reflows');
+  }
+}
 // French equity-group navigation preserves the language and the canonical French Indigenous route.
 await page.goto(base+'index.html?lang=fr#equity-groups',{waitUntil:'domcontentloaded',timeout:90000});
 await page.waitForFunction(()=>document.documentElement.lang.startsWith('fr'));
