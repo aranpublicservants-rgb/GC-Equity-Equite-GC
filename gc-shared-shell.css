@@ -151,3 +151,18 @@ html:not([data-theme=dark]):not([data-theme=contrast]):not([data-contrast=on]):n
 }
 }
 @media print{.gce-evidence-layout{display:block}.gce-evidence-contents{display:none!important}}
+
+/* Reference layout for guides, evidence hubs and resource directories. Reuse existing local links. */
+@media screen {
+.gce-reference-layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:clamp(1rem,2.6vw,2rem);align-items:start}
+.gce-reference-content{min-width:0;max-width:100%}
+.gce-reference-contents{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;min-width:0;box-sizing:border-box;margin:0!important;padding:.2rem!important}
+.gce-reference-contents :is(ul,ol){display:flex!important;flex-direction:column;columns:auto!important;gap:.35rem;list-style:none;padding:0!important;margin:0!important}
+.gce-reference-contents li{margin:0!important;min-width:0}
+.gce-reference-contents a{display:block;box-sizing:border-box;min-height:44px;padding:.55rem .7rem;border:1px solid var(--rec-border,currentColor);border-radius:.45rem;font:650 .95rem/1.4 var(--rec-font);color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.gce-reference-contents a:hover,.gce-reference-contents a:focus-visible{text-decoration:underline}
+.gce-reference-contents h2{font-size:1rem;margin:.25rem .4rem .65rem}
+.gce-reference-content > :first-child{margin-top:0}
+@media(max-width:850px){.gce-reference-layout{display:block}.gce-reference-contents{position:static;max-height:none;overflow:visible;margin-bottom:1rem!important}.gce-reference-contents :is(ul,ol){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr))}}
+}
+@media print{.gce-reference-layout{display:block}.gce-reference-contents{display:none!important}}
