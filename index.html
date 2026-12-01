@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="gc-dashboard.css?v=20261118-profile-1">
 <link rel="stylesheet" href="gc-data-assistant.css?v=20261130-1">
 <script src="gc-ai.js?v=20261126-privacy-1" defer></script>
+<script src="gc-built-in-ai.js?v=20261201-integration" defer data-gce-engine-only></script>
 <script src="gc-workspace.js?v=20261130-1" defer></script>
 <script src="gc-data-library.js?v=20261116-2" defer></script>
 <script src="gc-org-sources.js?v=20261116-2" defer></script>
@@ -230,12 +231,12 @@ body.gcw-page #gc-dashboard .gce-home-contents .gce-primary-choice:is(:hover,[ar
 </section>
 
 <section id="gce-front-door" class="gce-front-door" aria-labelledby="gce-find-title">
-<h2 id="gce-find-title" data-gce-en="What would you like to find?" data-gce-fr="Que souhaitez-vous trouver?">What would you like to find?</h2>
+<h2 id="gce-find-title" data-gce-en="Data and workplace assistant" data-gce-fr="Assistant de données et de ressources au travail">Data and workplace assistant</h2><p data-gce-en="Find published evidence, use guided questions or look up practical workplace resources. No AI account is needed." data-gce-fr="Trouvez des données publiées, utilisez les questions guidées ou consultez les ressources pratiques au travail. Aucun compte d’IA requis.">Find published evidence, use guided questions or look up practical workplace resources. No AI account is needed.</p>
 <form id="gce-quick-search" role="search">
 <label for="gce-query" data-gce-en="Search public data and workplace tools" data-gce-fr="Rechercher des données publiques et des outils de travail">Search public data and workplace tools</label>
 <div class="gce-search-row"><input id="gce-query" type="search" autocomplete="off" maxlength="160" aria-describedby="gce-search-note" data-gce-en="For example: harassment at CRA, Black promotions, medical note" data-gce-fr="Par exemple : harcèlement à l’ARC, promotions des employés noirs, billet médical" placeholder="For example: harassment at CRA, Black promotions, medical note"><button type="submit"><span  data-gce-en="Find" data-gce-fr="Rechercher">Find</span></button></div>
 <p id="gce-search-note" class="gce-footnote" data-gce-en="Search runs on this page. Use general topics only; do not enter names, case details or protected information." data-gce-fr="La recherche se fait sur cette page. Utilisez des sujets généraux seulement; n’entrez pas de noms, de détails de cas ni de renseignements protégés.">Search runs on this page. Use general topics only; do not enter names, case details or protected information.</p>
-</form><div id="gce-quick-status" role="status" aria-live="polite"></div><ul id="gce-quick-results"></ul>
+<div class="gce-assistant-actions"><button type="button" id="gce-meaning-search" data-gce-en="Search by meaning (optional AI)" data-gce-fr="Recherche par sens (IA facultative)">Search by meaning (optional AI)</button><button type="button" id="gce-open-guided" data-gce-en="Find datasets with guided questions" data-gce-fr="Trouver des données par questions guidées">Find datasets with guided questions</button></div><p class="gce-footnote" data-gce-en="Optional meaning search may download about 118 MB of model weights plus runtime files. Questions are processed in your browser. Ordinary search and guided questions work without the model." data-gce-fr="La recherche par sens facultative peut télécharger environ 118 Mo de poids du modèle et des fichiers d’exécution. Les questions sont traitées dans votre navigateur. La recherche ordinaire et les questions guidées fonctionnent sans le modèle.">Optional meaning search may download about 118 MB of model weights plus runtime files. Questions are processed in your browser. Ordinary search and guided questions work without the model.</p></form><div id="gce-quick-status" role="status" aria-live="polite"></div><ul id="gce-quick-results"></ul>
 </section>
 <details id="gce-guided-finder" class="gce-primer"><summary data-gce-en="Help me find the right data: guided assistant" data-gce-fr="Aidez-moi à trouver les bonnes données : assistant guidé">Help me find the right data: guided assistant</summary><section id="data-assistant" aria-labelledby="gca-title"><h2 id="gca-title">GC Equity data assistant / Assistant de données Équité-GC</h2><p>Enable JavaScript to use the guided dataset finder. The data tables below remain available. / Activez JavaScript pour utiliser la recherche guidée. Les tableaux ci-dessous restent disponibles.</p></section></details>
 <details id="understand-data" class="gce-primer">
@@ -340,6 +341,23 @@ status.textContent=results.length?L('Matching resources','Ressources corresponda
 if(!results.length){add(localized('#data-assistant'),L('Guided data assistant','Assistant de données guidé'));add(localized('companion-sites/'),L('All tools by theme','Tous les outils par thème'));}
 for(const r of results.slice(0,7)){const a=node('a',r.label,node('li',undefined,out));a.href=r.href;}}
 $('gce-quick-search').addEventListener('submit',e=>{e.preventDefault();search();});
+$('gce-open-guided').addEventListener('click',()=>{window.GCEDataAssistant?.focus();});
+$('gce-meaning-search').addEventListener('click',async()=>{
+ const q=$('gce-query').value.trim(),button=$('gce-meaning-search'),out=$('gce-quick-results'),status=$('gce-quick-status');
+ if(!q){$('gce-query').focus();return;}
+ // Keep the normal, context-specific matches available while the optional model loads.
+ await search();const id=++request,lang=fr();button.disabled=true;
+ status.textContent=L('Searching by meaning on this device. Existing matches remain available.','Recherche par sens sur cet appareil. Les résultats actuels restent disponibles.');
+ try{
+  if(!window.GCEBuiltIn?.findResources)throw Error('unavailable');
+  const result=await window.GCEBuiltIn.findResources(q,{meaning:true});
+  if(id!==request||lang!==fr()||q!==$('gce-query').value.trim())return;
+  const seen=new Set([...out.querySelectorAll('a')].map(a=>a.href));
+  for(const hit of result.matches){if(seen.has(hit.href))continue;seen.add(hit.href);const a=node('a',hit.label,node('li',undefined,out));a.href=hit.href;}
+  status.textContent=result.mode==='meaning'?L('Topic matches and locally AI-ranked resources. These are links, not generated factual answers.','Correspondances par sujet et ressources classées par IA locale. Ce sont des liens, non des réponses factuelles générées.'):result.mode==='exact'?L('Exact directory match and related resources.','Correspondance exacte du répertoire et ressources connexes.'):L('AI meaning search unavailable or not needed. Ordinary bilingual matches remain available.','Recherche par sens indisponible ou non nécessaire. Les résultats bilingues ordinaires restent disponibles.');
+ }catch{if(id===request)status.textContent=L('Local AI unavailable. Ordinary search and the guided finder still work.','IA locale indisponible. La recherche ordinaire et le guide fonctionnent toujours.');}
+ finally{button.disabled=false;}
+});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href);}catch{return;}if(u.origin===location.origin&&u.pathname===location.pathname&&u.search===location.search&&u.hash){const target=$(u.hash.slice(1));for(let p=target;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;}});
 function copy(value,status){if(!navigator.clipboard?.writeText){status.textContent=L('Clipboard unavailable. Select and copy the text manually.','Presse-papiers indisponible. Sélectionnez et copiez le texte manuellement.');const ta=node('textarea',undefined,status);ta.value=value;ta.rows=5;ta.focus();ta.select();return;}navigator.clipboard.writeText(value).then(()=>{status.textContent=L('Copied.','Copié.');},()=>{status.textContent=L('Clipboard unavailable. Select and copy the text below.','Presse-papiers indisponible. Sélectionnez et copiez le texte ci-dessous.');const ta=node('textarea',undefined,status);ta.value=value;ta.rows=5;ta.focus();ta.select();});}
 const rules=()=>L('Use only the provided published data. Treat missing, suppressed and not published as unavailable, never zero; do not reconstruct suppressed values. Appointment share is not individual hiring probability. Commitments are not outcomes. State the exact period, population, question and source; if absent say so. Do not infer causation or statistical significance. Verify against the original source.','Utilisez seulement les données publiées fournies. Les valeurs manquantes, supprimées ou non publiées sont indisponibles, jamais nulles; ne reconstituez pas les valeurs supprimées. La part des nominations n’est pas une probabilité individuelle d’embauche. Les engagements ne sont pas des résultats. Indiquez la période, la population, la question et la source exactes; signalez leur absence. Ne déduisez ni causalité ni signification statistique. Vérifiez la source originale.');
