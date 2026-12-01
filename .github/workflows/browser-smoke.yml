@@ -220,7 +220,7 @@ jobs:
                 await page.locator('#gce-global-shell nav a[href$="#equity-data"]').click();
                 await page.waitForFunction(()=>document.querySelector('#org-picker')?.value===''&&document.querySelector('#equity-data')?.hidden===false);
                 if(await page.locator('#org-picker').inputValue())throw Error('Top navigation did not clear department');
-                await page.locator('a.gce-primary-choice[href="#equity-data"]').click();
+                if(await page.locator('#gce-page-section').isVisible())await page.locator('#gce-page-section').selectOption('equity-data');else await page.locator('a.gce-primary-choice[href="#equity-data"]').click();
                 await page.waitForFunction(()=>document.querySelector('#equity-data').hidden===false&&document.querySelector('#org-picker').value==='');
                 if(!await page.locator('#equity-data').isVisible())throw Error('Second homepage button should reopen public service-wide tables');
                 await page.click('#gcw-lang');
@@ -312,6 +312,8 @@ jobs:
         run: node tests/where-data-agree-guide-browser.cjs
       - name: Check department pages in English and French, desktop and mobile
         run: node tests/department-audit-browser.cjs
+      - name: Shared page contents navigation on desktop and mobile
+        run: node tests/shared-page-contents-browser.cjs
       - name: Briefing notes on organization pages
         run: node tests/department-briefing-browser.cjs
       - name: Save preview images
