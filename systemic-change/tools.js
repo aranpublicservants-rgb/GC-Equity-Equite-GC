@@ -412,6 +412,18 @@
       else if (sec.type === "text") main += '<section aria-labelledby="' + esc(sec.id) + '-title"><h2 id="' + esc(sec.id) + '-title">' + esc(tr(sec.title)) + "</h2>" + tr(sec.paragraphs).map(p => "<p>" + esc(p) + "</p>").join("") + "</section>";
     }
     app.innerHTML = header() + '<main id="main" tabindex="-1">' + firstVisit() + main + related() + "</main>" + footer();
+    // Reuse the existing section links as the one local contents menu. Keep
+    // the actual tool in the same event-delegation root, including saved inputs.
+    if(slug !== "hub"){
+      const host=$("main"),intro=host.querySelector(':scope > section.notice'),list=intro?.querySelector(':scope > ul');
+      if(list&&list.querySelectorAll('a[href^="#"]').length>1){
+        const grid=document.createElement('div'),menu=document.createElement('nav'),content=document.createElement('div');
+        grid.className='gce-reference-layout';menu.className='gce-reference-contents';content.className='gce-reference-content';
+        menu.setAttribute('aria-label',L("On this page","Sur cette page"));menu.append(list);
+        const following=[...host.childNodes].filter(n=>n!==intro);
+        host.append(grid);grid.append(menu,content);content.append(...following);
+      }
+    }
     for (const sec of P.sections) if (sec.type === "library" && st.query[sec.id]) filter(sec.id);
     if (focusSwitch) $("switch").focus();
   }
