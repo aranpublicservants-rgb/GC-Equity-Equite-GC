@@ -7,7 +7,7 @@
  if(h&&h!=="home")return;
  if(p.get("group")){try{history.replaceState(null,"",location.pathname+location.search+"#overview");}catch(e){}return;}
  var fr=p.get("lang")==="fr";if(!p.get("lang")){try{fr=localStorage.getItem("gcEquityLang")==="fr";}catch(e){}}
- location.replace("index.html"+(fr?"?lang=fr":""));})();</script>
+ location.replace("index.html?lang="+(fr?"fr":"en"));})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Public Service Equity Data Explorer · GC-Equity / Équité-GC</title>
 <meta name="description" content="Uses Government of Canada employment equity data to help identify systemic barriers, workforce gaps, and areas for action. | Utilise les données sur l'équité en matière d'emploi du gouvernement du Canada pour aider à cerner les obstacles systémiques, les écarts dans l'effectif et les pistes d'action.">
