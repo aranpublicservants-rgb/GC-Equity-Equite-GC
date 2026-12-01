@@ -52,6 +52,27 @@ for(const route of ['where-data-agree.html','staffing.html','call-to-action.html
     assert.equal(await page.locator('.gce-evidence-layout').evaluate(e=>e.scrollWidth>e.clientWidth+3),false,route+' layout reflows');
   }
 }
+// Reference layout: real destinations with one local navigation in both languages.
+for(const route of ['companion-sites/','sources.html','accessibility-inclusion/','duty-to-accommodate/','women-femmes/','racialized-racises/','pride-fierte/']){
+ for(const lang of ['en','fr']){
+  await page.goto(base+route+'?lang='+lang,{waitUntil:'domcontentloaded',timeout:90000});
+  const menu=page.locator('.gce-reference-contents');
+  await menu.waitFor({state:'visible',timeout:30000});
+  assert.equal(await menu.count(),1,route);
+  assert.equal(await menu.evaluate(e=>getComputedStyle(e).position),width>850?'sticky':'static',route);
+  const targets=await menu.locator('a[href^="#"]').evaluateAll(a=>a.map(x=>({id:x.hash.slice(1),exists:!!document.getElementById(x.hash.slice(1))})));
+  assert.ok(targets.length>=4&&targets.every(x=>x.exists),route+' menu must link to existing sections');
+  assert.equal(new Set(targets.map(x=>x.id)).size,targets.length,route+' unique local links');
+  assert.equal(await page.locator('.gce-reference-layout').evaluate(e=>e.scrollWidth>e.clientWidth+3),false,route+' layout reflows');
+ }
+}
+for(const route of ['career-development/','career-development/index-fr.html']){
+ await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:90000});
+ assert.equal(await page.locator('main .first-visit').count(),0);
+ assert.equal(await page.locator('main h1').count(),1);
+ assert.ok(await page.locator('.desktop-toc nav a').count()>=10);
+ assert.ok(await page.locator('footer a[href*="../recourse/"]').count()>=1);
+}
 // French equity-group navigation preserves the language and the canonical French Indigenous route.
 await page.goto(base+'index.html?lang=fr#equity-groups',{waitUntil:'domcontentloaded',timeout:90000});
 await page.waitForFunction(()=>document.documentElement.lang.startsWith('fr'));
