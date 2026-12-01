@@ -122,7 +122,7 @@ function setLang(next){
  $('themebar').setAttribute('aria-label',tr('Display','Affichage'));
  q.placeholder=tr('e.g. PSES, staffing, disability','p. ex. SAFF, dotation, handicap');
  $('home').href='index.html'+(lang==='fr'?'?lang=fr':'');
- document.querySelectorAll('#source-navigation a[href]').forEach(a=>{const raw=a.getAttribute('href');if(raw.startsWith('#'))return;const u=new URL(raw,location.href);if(u.origin===location.origin){u.searchParams.set('lang',lang);a.href=u.href;}});
+ document.querySelectorAll('#source-navigation a[href]').forEach(a=>{const raw=a.getAttribute('href');if(raw.startsWith('#'))return;const u=new URL(raw,location.href);if(u.origin===location.origin){u.searchParams.set('lang',lang);const h=u.hash;if(/\/cra\/$/.test(u.pathname)&&['#cra-2024-2025','#cra-2024-2025-fr'].includes(h))u.hash=lang==='fr'?'cra-2024-2025-fr':'cra-2024-2025';if(/\/(national-research-council-of-canada|parks-canada)\/$/.test(u.pathname)&&['#data-library','#bibliotheque'].includes(h))u.hash=lang==='fr'?'bibliotheque':'data-library';a.href=u.href;}});
  $('openExplorer').href='index.html'+(lang==='fr'?'?lang=fr':'');
  // Keep the language in the address so a copied link opens in the same language.
  try{const u=new URL(location.href);if(lang==='fr')u.searchParams.set('lang','fr');else u.searchParams.delete('lang');if(u.href!==location.href)history.replaceState(history.state,'',u.href);}catch(e){}
