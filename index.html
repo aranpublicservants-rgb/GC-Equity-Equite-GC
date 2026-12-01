@@ -339,14 +339,30 @@ if(topic){const t=topic[0]==='branches'?'experience':topic[0]==='plans'?'commitm
 for(const {t} of tools.map(t=>({t,s:score(q,t[3])})).filter(x=>x.s).sort((a,b)=>b.s-a.s).slice(0,4))add(localized(t[0]),L(t[1],t[2]));
 status.textContent=results.length?L('Matching resources','Ressources correspondantes'):L('No close match. Try the guided assistant or browse all tools.','Aucun résultat proche. Essayez l’assistant guidé ou parcourez tous les outils.');
 if(!results.length){add(localized('#data-assistant'),L('Guided data assistant','Assistant de données guidé'));add(localized('companion-sites/'),L('All tools by theme','Tous les outils par thème'));}
-for(const r of results.slice(0,7)){const a=node('a',r.label,node('li',undefined,out));a.href=r.href;}}
+for(const r of results.slice(0,7)){const a=node('a',r.label,node('li',undefined,out));a.href=r.href;}
+ // Consult the same model-free bilingual search index used by the local AI.
+ // Exact reviewed titles take precedence; other matches supplement the context filters.
+ try{
+  const engine=window.GCEBuiltIn;if(!engine?.findResources)return;
+  const found=await engine.findResources(q);
+  if(id!==request)return;
+  const seen=new Set([...out.querySelectorAll('a')].map(a=>a.href));
+  if(found.mode==='exact'&&found.matches[0]){
+   const hit=found.matches[0],existing=[...out.querySelectorAll('a')].find(a=>a.href===hit.href);
+   if(existing)out.prepend(existing.parentElement);else{const li=node('li');const a=node('a',hit.label,li);a.href=hit.href;out.prepend(li);seen.add(hit.href);}
+  }
+  for(const hit of found.matches){if(seen.has(hit.href)||out.children.length>=12)continue;seen.add(hit.href);const a=node('a',hit.label,node('li',undefined,out));a.href=hit.href;}
+  if(found.mode==='exact')status.textContent=L('Exact directory match and related resources.','Correspondance exacte du répertoire et ressources connexes.');
+  else if(found.weak&&!matches.length&&!topic)status.textContent=L('These are possible resource matches, not a verified answer. Try guided questions or another topic.','Il s’agit de ressources possibles, non d’une réponse vérifiée. Essayez les questions guidées ou un autre sujet.');
+ }catch{}
+}
 $('gce-quick-search').addEventListener('submit',e=>{e.preventDefault();search();});
 $('gce-open-guided').addEventListener('click',()=>{window.GCEDataAssistant?.focus();});
 $('gce-meaning-search').addEventListener('click',async()=>{
  const q=$('gce-query').value.trim(),button=$('gce-meaning-search'),out=$('gce-quick-results'),status=$('gce-quick-status');
  if(!q){$('gce-query').focus();return;}
  // Keep the normal, context-specific matches available while the optional model loads.
- await search();const id=++request,lang=fr();button.disabled=true;
+ button.disabled=true;await search();if(q!==$('gce-query').value.trim()){button.disabled=false;return;}const id=++request,lang=fr();
  status.textContent=L('Searching by meaning on this device. Existing matches remain available.','Recherche par sens sur cet appareil. Les résultats actuels restent disponibles.');
  try{
   if(!window.GCEBuiltIn?.findResources)throw Error('unavailable');
