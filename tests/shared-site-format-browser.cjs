@@ -11,6 +11,19 @@ const reference=await page.evaluate(()=>({stylesheet:[...document.querySelectorA
 if(route==='index.html'){const hero=await page.locator('#gc-dashboard>.gce-intro').evaluate(el=>({background:getComputedStyle(el).backgroundImage,font:getComputedStyle(el.querySelector('h1')).fontFamily}));assert.match(hero.background,/linear-gradient/,'GC Equity must have the reference hero');assert.match(hero.font,/system-ui/,'GC Equity must use recourse typography');}
 console.log('PASS shared header',width,route);
 }
+// Main content precedes optional help; the existing local navigation is sticky on desktop.
+await page.goto(base+'index.html?lang=en',{waitUntil:'domcontentloaded',timeout:90000});
+const homeOrder=await page.evaluate(()=>Array.from(document.querySelectorAll('.gce-home-content > [id]')).map(x=>x.id));
+assert.ok(homeOrder.indexOf('department-data')<homeOrder.indexOf('equity-groups')&&homeOrder.indexOf('equity-groups')<homeOrder.indexOf('equity-data')&&homeOrder.indexOf('equity-data')<homeOrder.indexOf('gce-front-door'),'main areas precede optional search');
+assert.equal(await page.locator('.gce-home-contents .gce-primary-choice').count(),3);
+assert.equal(await page.locator('.gce-home-contents').evaluate(e=>getComputedStyle(e).position),width>850?'sticky':'static');
+assert.equal(await page.locator('#equity-groups a[href*="youth-and-students/"]').count(),0);
+assert.equal(await page.locator('#guided-start a[href*="youth-and-students/"]').count(),1);
+assert.equal(await page.locator('#equity-data').evaluate(e=>Boolean(e.querySelector('#public-output').compareDocumentPosition(e.querySelector('#related-public-resources'))&Node.DOCUMENT_POSITION_FOLLOWING)),true);
+await page.goto(base+'companion-sites/?lang=fr',{waitUntil:'domcontentloaded',timeout:90000});
+assert.equal(await page.locator('#rights a[href*="youth-and-students/"]').count(),1);
+const registry=JSON.parse(fs.readFileSync(path.join(root,'website-directory/routes.json'),'utf8'));
+assert.equal(registry.find(r=>r.path==='youth-and-students/').group,'rights');
 // French equity-group navigation preserves the language and the canonical French Indigenous route.
 await page.goto(base+'index.html?lang=fr#equity-groups',{waitUntil:'domcontentloaded',timeout:90000});
 await page.waitForFunction(()=>document.documentElement.lang.startsWith('fr'));
