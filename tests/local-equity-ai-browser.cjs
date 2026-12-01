@@ -12,19 +12,44 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
  for(const lang of ['en','fr'])for(const width of [1280,390]){
   const ctx=await browser.newContext({viewport:{width,height:900},locale:lang==='fr'?'fr-CA':'en-CA'});await ctx.addInitScript(()=>{try{Object.defineProperty(window,'Summarizer',{configurable:true,value:undefined});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.__gceTestCopied=text}}})}catch{}});
   const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(30000);
-  await p.goto(base+'?lang='+lang,{waitUntil:'domcontentloaded'});await p.locator('#gce-local-query').waitFor({state:'visible'});
-  await p.locator('#gce-local-query').fill(lang==='fr'?'mon gestionnaire refuse le télétravail':'my boss will not let me work from home');
-  await p.locator('#gce-local-search button[type=submit]').click();
-  await p.locator('#gce-local-search ol a[href*="duty-to-accommodate"]').first().waitFor({state:'visible'});
-  // A named directory title uses the canonical resource even when generic words score highly elsewhere.
-  await p.locator('#gce-local-query').fill(lang==='fr'?'Employés noirs de la fonction publique fédérale':'Office of the Chief Electoral Officer');
-  await p.locator('#gce-local-search button[type=submit]').click();
-  await p.waitForFunction(expected=>document.querySelector('#gce-local-search ol a')?.href.includes(expected),lang==='fr'?'/communities/black/':'/elections-canada/');
-  assert.match(await p.locator('#gce-local-search ol a').first().getAttribute('href'),lang==='fr'?/communities\/black\//:/elections-canada\//);
-
+  await ctx.route('https://cdn.jsdelivr.net/**',route=>route.abort());
+  await p.goto(base+'?lang='+lang,{waitUntil:'domcontentloaded'});await p.locator('#gce-query').waitFor({state:'visible'});
+  assert.equal(await p.locator('#gce-quick-search').count(),1);
+  assert.equal(await p.locator('#gce-local-search').count(),0,'no duplicate AI search form');
+  await p.locator('#gce-query').fill(lang==='fr'?'mon gestionnaire refuse le télétravail':'my boss will not let me work from home');
+  await p.locator('#gce-quick-search button[type=submit]').click();
+  await p.locator('#gce-quick-results a[href*="duty-to-accommodate"]').first().waitFor({state:'visible'});
+  await p.locator('#gce-meaning-search').click();
+  await p.waitForFunction(()=>document.getElementById('gce-meaning-search').disabled===false);
+  assert.ok(await p.locator('#gce-quick-results a[href*="duty-to-accommodate"]').count(),'fallback retains useful results');
+  assert.match(await p.locator('#gce-quick-status').innerText(),lang==='fr'?/indisponible|non nécessaire/:/unavailable|not needed/);
+  // Exact title and alias navigation remain deterministic.
+  await p.locator('#gce-query').fill(lang==='fr'?'Employés noirs de la fonction publique fédérale':'Office of the Chief Electoral Officer');
+  await p.locator('#gce-quick-search button[type=submit]').click();
+  await p.waitForFunction(expected=>document.querySelector('#gce-quick-results a')?.href.includes(expected),lang==='fr'?'/communities/black/':'/elections-canada/');
+  assert.match(await p.locator('#gce-quick-results a').first().getAttribute('href'),lang==='fr'?/communities\/black\//:/elections-canada\//);
+  // Open a single assistant from a department; carry public route/group, not free text.
+  await p.goto(base+'isc/?lang='+lang+'&group=b&private=DO_NOT_FORWARD',{waitUntil:'domcontentloaded'});
+  const launcher=p.locator('#gce-global-shell .gce-global-assistant');
+  const assistantURL=new URL(await launcher.getAttribute('href'));
+  assert.equal(assistantURL.searchParams.get('assistantFrom'),'isc/');
+  assert.equal(assistantURL.searchParams.get('assistantGroup'),'b');
+  assert.equal(assistantURL.searchParams.has('private'),false);
+  assert.equal(assistantURL.searchParams.get('lang'),lang);
+  await launcher.click();await p.locator('#gce-open-guided').click();
+  const context=p.locator('#gca-context');await context.waitFor({state:'visible'});
+  assert.match(await context.innerText(),lang==='fr'?/Services aux Autochtones Canada/:/Indigenous Services Canada/);
+  assert.equal(await p.locator('#gca-choices [data-answer=org]').count(),1,'context not silently applied');
+  await context.getByRole('button',{name:lang==='fr'?'Utiliser ce contexte':'Use this context',exact:true}).click();
+  await p.locator('#gca-choices [data-answer=experience]').click();
+  await p.locator('#gca-choices [data-answer=discrimination]').waitFor({state:'visible'});
+  await p.locator('#gca-choices [data-answer=discrimination]').click();
+  await p.waitForFunction(()=>document.querySelectorAll('#gca-datasets article').length>0);
+  assert.match(await p.locator('#gca-answer-list').innerText(),lang==='fr'?/Services aux Autochtones Canada/:/Indigenous Services Canada/);
+  await p.goto(base+'isc/?lang='+lang,{waitUntil:'domcontentloaded'});
+  await p.locator('.gce-local-tools-disclosure > summary').click();
   await p.getByRole('button',{name:lang==='fr'?'Voir les extraits clés':'Show key excerpts',exact:true}).click();
   assert.ok(await p.locator('#gce-local-tools li').count()>0);
-  await p.goto(base+'isc/?lang='+lang,{waitUntil:'domcontentloaded'});
   const findings=p.locator('#gce-key-findings');await findings.locator('select').waitFor({state:'visible'});
   const choices=await findings.locator('select option').count();assert.ok(choices>1);
   const rowRef=await findings.locator('.gce-source-row').first().innerText();assert.match(rowRef,/DEPT_E = /);assert.match(rowRef,/DESCRIP_E = /);assert.match(rowRef,/QUESTION = Q\d+/);assert.match(rowRef,/ANSCOUNT/);
