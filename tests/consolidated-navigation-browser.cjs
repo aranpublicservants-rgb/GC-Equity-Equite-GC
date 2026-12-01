@@ -189,6 +189,33 @@ async function cellText(box,rowLocator,label){
  assert.equal(new Set(directoryRows.map(r=>r.path)).size,directoryRows.length,'unique directory paths');
  assert.ok(!directoryRows.some(r=>['equity.html','communities/indigenous/fr.html','career-development/index-fr.html','racism-hazard-prevention/index-fr.html'].includes(r.path)),'legacy and language-specific aliases are not counted separately');
  assert.ok(directoryRows.some(r=>r.path==='sources.html#source-navigation'),'canonical source navigation entry');
+ // Every newly indexed alternate name must resolve to the same canonical profile in both languages.
+ const aliasRows=directoryRows.filter(r=>r.aliases?.length);
+ assert.ok(aliasRows.length>=32,'canonical profiles carry alternate names');
+ for(const row of aliasRows)for(const alias of row.aliases){
+   await page.locator('#route-query').fill(alias);
+   assert.ok(await page.locator('#route-list a').evaluateAll((links,route)=>links.some(a=>new URL(a.href).pathname.endsWith('/'+route)),row.path),alias+' canonical profile');
+ }
+ await page.locator('#route-reset').click();
+ assert.equal(await page.locator('#route-query').inputValue(),'');
+ await page.locator('#route-group').selectOption('groups');
+ for(const target of ['racialized-racises/','pride-fierte/','women-femmes/','communities/black/','communities/indigenous/','accessibility-inclusion/disability-data.html','youth-and-students/']){
+   assert.ok(await page.locator('#route-list a[href*="'+target+'"]').count(),target+' equity-group category');
+ }
+ await page.goto(base+'website-directory/?lang=fr&directoryQuery=Infrastructure%20Canada&directoryCategory=departments',{waitUntil:'domcontentloaded'});
+ await page.locator('#route-list a[href*="housing-infrastructure-and-communities-canada/"]').waitFor();
+ assert.equal(await page.locator('#route-query').inputValue(),'Infrastructure Canada');
+ assert.equal(await page.locator('#route-group').inputValue(),'departments');
+ await page.locator('#route-reset').click();
+ assert.equal(new URL(page.url()).searchParams.has('directoryQuery'),false);
+ assert.equal(new URL(page.url()).searchParams.has('directoryCategory'),false);
+ await page.locator('#route-group').selectOption('rights');
+ assert.ok(await page.locator('#route-list a[href*="recourse/fr/?lang=fr"]').count(),'French recourse directory route');
+ await page.locator('#route-reset').click();
+ await page.locator('#lang').click();
+ assert.equal(await page.locator('html').getAttribute('lang'),'en');
+ console.log('PASS: all registered alternate-name directory routes, seven equity groups, French saved filters and reset');
+
  // Use straight apostrophe against a label containing a curly apostrophe.
  await page.locator('#route-query').fill("appel a l'action");
  assert.ok(await page.locator('#route-list a[href*="call-to-action.html"]').count()>0,'normalized French apostrophe and accents');
