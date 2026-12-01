@@ -2,7 +2,7 @@
 
 Pages that only forward visitors to a new address are left out, so the directory lists
 each destination once. Pages without a curated bilingual label use their own title."""
-import html, json, re, subprocess
+import html, json, re, subprocess, unicodedata
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
@@ -20,8 +20,38 @@ CURATED_HISTORY={
   "equity-history/employee-networks/": "Histoire de la défense des intérêts des employés dans la fonction publique fédérale",
   "equity-history/employee-networks/support-tracker/": "Suivi du soutien aux réseaux d’employés et de la reddition de comptes, 2024 à 2026"
 }
-reg=json.loads((ROOT/'assets/department-pages.json').read_text())['organizations']
+registry=json.loads((ROOT/'assets/department-pages.json').read_text())
+reg=registry['organizations']
 org={r['path']:r for r in reg if r['id']!='youth'}
+by_id={r['id']:r for r in reg}
+redirect_aliases={}
+for old_id,new_id in registry.get('redirects',{}).items():
+    old_org=by_id.get(old_id)
+    if old_org:
+        redirect_aliases.setdefault(new_id,[]).extend([*old_org.get('aliases',[]),old_org['en'],old_org['fr'],old_id])
+GROUP_ROUTES={'racialized-racises/','pride-fierte/','women-femmes/','communities/black/','communities/indigenous/','accessibility-inclusion/disability-data.html','youth-and-students/'}
+def norm(value):
+    text=unicodedata.normalize('NFD',str(value or '').lower())
+    text=re.sub(r'[\u0300-\u036f]','',text)
+    return re.sub(r'[^a-z0-9]+',' ',text).strip()
+def enrich(row):
+    row=dict(row)
+    if row['path'] in GROUP_ROUTES:
+        row['group']='groups'
+    row.pop('aliases',None)
+    r=org.get(row['path'])
+    if r and r['id'] not in registry.get('redirects',{}):
+        existing=norm(' '.join([row['en'],row.get('fr') or '',row['path']]))
+        seen=set()
+        aliases=[]
+        for a in [*r.get('aliases',[]),*redirect_aliases.get(r['id'],[])]:
+            n=norm(a)
+            if n and n not in existing and n not in seen:
+                seen.add(n)
+                aliases.append(a)
+        if aliases:
+            row['aliases']=aliases
+    return row
 paths=subprocess.check_output(['git','ls-files','*.html'],cwd=ROOT,text=True).splitlines()
 class Links(HTMLParser):
     def __init__(self): super().__init__();self.rows=[]
@@ -71,5 +101,6 @@ for r in links.rows:
         target=urlsplit(r['path']).path
         if not target or not (ROOT/target).exists(): continue
         rows.append(r);known.add(r['path'])
+rows=[enrich(r) for r in rows]
 OUT.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
 print(f'{len(rows)} direct links')
