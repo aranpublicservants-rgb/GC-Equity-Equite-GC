@@ -30,6 +30,8 @@ Rules marked **checked** are enforced on every change by `scripts/check-site.py`
 
 - Keep the three-area hierarchy throughout the directories. The main directory is a searchable index; the companion guide explains what individual tools do. Do not duplicate their full navigation on the home page. Supporting sources and archives remain secondary, and bookmarked anchors must remain usable.
 
+- Homepage uses its existing three primary area links as the sticky 236px local contents column on wider screens; on smaller screens those links remain directly visible. The main evidence sections precede optional search and guidance. Youth and student career-stage resources belong under workplace rights/career development, not Equity groups. The Racialized Public Servants and Pride hubs belong under Equity groups in the directory as well as on the homepage.
+
 ## Evidence-first page flow
 
 - Present the page title and purpose first, then the main finding or selection control, followed by comparative evidence, interpretation and practical actions. Keep reports and source catalogues subordinate to analysis.
