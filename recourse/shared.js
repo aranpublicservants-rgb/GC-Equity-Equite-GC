@@ -13,7 +13,7 @@
     history.replaceState(null, '', url);
     for (const a of document.querySelectorAll('a[href]')) {
       const raw = a.getAttribute('href');
-      if (!raw || raw.startsWith('#') || a.hasAttribute('download') || a.hasAttribute('hreflang')) continue;
+      if (!raw || raw.startsWith('#') || a.hasAttribute('download') || (a.hasAttribute('hreflang') || a.hasAttribute('data-recourse-explicit-language'))) continue;
       if(a.hasAttribute('data-recourse-network')){a.href='https://aranpublicservants-rgb.github.io/aran-raar/'+(lang==='fr'?'fr.html':'');continue;}
       const dest = new URL(raw, location.href);
       if (dest.origin !== location.origin || !dest.pathname.includes('/recourse/')) continue;
@@ -33,7 +33,7 @@
   // Guidance adds links after each answer. Carry the language through those too.
   document.addEventListener('click', event => {
     const a = event.target.closest?.('a[href]');
-    if (!a || a.hasAttribute('download') || a.hasAttribute('hreflang') || a.getAttribute('href').startsWith('#')) return;
+    if (!a || a.hasAttribute('download') || (a.hasAttribute('hreflang') || a.hasAttribute('data-recourse-explicit-language')) || a.getAttribute('href').startsWith('#')) return;
     const dest = new URL(a.href, location.href);
     if (dest.origin !== location.origin || !dest.pathname.includes('/recourse/') || /\.(json|csv|txt|pdf|md)$/.test(dest.pathname)) return;
     if (root.lang === 'fr') dest.searchParams.set('lang', 'fr'); else dest.searchParams.delete('lang');
