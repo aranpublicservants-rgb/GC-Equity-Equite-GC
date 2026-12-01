@@ -303,3 +303,11 @@ Do not treat the queue as a complete list of possible improvements: only add a t
 ### Integrated validation — W-013/W-014/W-015
 
 - The three packages are combined in PR #66 for one deployment gate; #67 and #68 retain the original branch records. First CI on #66 passed static site validation, inventory, guided assistant and desktop/mobile smoke. Consolidated navigation identified a stale seven-report assertion after W-012, and language-specific report fragments were incorrect for CRA/NRC/Parks. Updated assertions to verify all seven destinations and fixed French fragments. Narrow viewport fixes target directory, Indigenous tabs, racialized hub and historical layout. Full integrated CI remains required; independent legal/statistical review is unchanged.
+
+
+### W-016 — three substantive visitor journeys (2026-12-01)
+
+- C-03: the searchable organization directory now links to canonical employer profiles using unique registry identities and aliases (ambiguous identities remain unlinked); existing coverage details and CSV export remain. Commit `1c1d6ca9`. No department builder run or profile replacement.
+- C-04: the existing detailed comparison links move to the public evidence selectors and respond to the selected topic. Separate workplace support and historical context below the tables. Remove one redundant link to the immediately preceding group selector; retain unique tools and existing section IDs. Commits `4148b327`, `42bf0d08`.
+- C-05/C-10: restore three existing distinct tools (workforce reductions, impact simulator, international comparisons) missing from the systemic-change hub. Group all ten destinations once, use canonical equity history and one responsive local contents menu. Commits `e26f2188`, `816c7fb1`, `8dc47c9d`. No new sites, new datasets or duplicate calculations.
+- Browser assertions added in `fce2970b` and `277d0088`; configuration parsed successfully and registry identities confirmed statically. Full integrated CI and publication remain pending in PR #66. Keep these changes separate from the other session’s search and department-generation work.
