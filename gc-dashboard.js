@@ -910,7 +910,10 @@ function applyTopics(scope){
   el.hidden=value!=='all'&&!categories.includes(value);
   el.querySelectorAll('[data-gce-topics]').forEach(child=>{child.hidden=value!=='all'&&!child.dataset.gceTopics.split(' ').includes(value);});
  }
- if(scope==='public'){const related=$('related-public-resources');if(related)related.hidden=!!selected;}
+ if(scope==='public'){
+  const related=$('related-public-resources');if(related)related.hidden=!!selected;
+  const tools=$('barrier-start');if(tools){const entries=[...tools.querySelectorAll('[data-gce-tool-topics]')];for(const item of entries)item.hidden=value!=='all'&&!item.dataset.gceToolTopics.split(' ').includes(value);const empty=$('topic-tools-empty');if(empty)empty.hidden=entries.some(item=>!item.hidden);}
+ }
  const status=$(scope+'-topic-status');
  if(status){
   const total=targets.filter(el=>el.querySelector('table')||el.querySelector('h3')||el.id==='org-branches'||el.id==='org-complete-sources').length;
