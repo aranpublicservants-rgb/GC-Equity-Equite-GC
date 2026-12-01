@@ -53,3 +53,30 @@ The other AI/session is developing **Racialized Public Servants** and **Pride in
 
 Apply the recourse reference design, one logical page title, one primary site navigation, one local contents menu where needed, and the flow **Select → Explore → Compare → Identify barriers → Take action**. Put key findings, filters and evidence before supporting publications. Prefer shared controls and canonical deep links over repeated menus. Preserve all existing unique analysis, assistants, exports, source links, accessible alternatives and old public addresses. No new paid services. Keep bilingual parity and accessibility checks mandatory; record pending deployment or review separately.
 
+## November 30 reconciled implementation direction (proposed for review)
+
+The November 30 priority order governs where it conflicts with the earlier November 19 bulk-conversion instruction. Do not regenerate departmental profiles while W-003 remains unresolved; do not merge, change redirects, remove unique capabilities or integrate the two new hubs before applicable review and approval.
+
+1. Repair navigation and accessibility defects.
+2. Consolidate redundant interfaces without removing unique functions.
+3. Standardize the three-category structure.
+4. Bring departmental profiles to a consistent functional standard.
+5. Improve existing equity-group websites.
+6. Integrate the two authorized equity-group websites after owner verification.
+7. Make evidence, barriers and actionable recommendations central.
+8. Consolidate tools, charts and assistants only after overlap checks.
+9. Verify English/French functional equivalence and accessibility.
+10. Complete automated, rendered and independent human verification.
+11. Acquire further data only for a named analytical need.
+
+Before work: (1) inspect current main, (2) check open PRs and unmerged branches, (3) read the shared queue, (4) confirm owner and dependencies, (5) establish a specific visitor problem and current implementation, (6) claim the exact scope and record any required approval.
+
+After work: (1) record commit/PR, (2) update the matching queue entry, (3) describe changes and rationale, (4) record verification results with exact test links, (5) distinguish unverified checks, (6) record risks, dependencies and next owner.
+
+Record a separate outcome and evidence for each of these 14 checks: deployment; navigation and direct links; source-data accuracy; English/French functional parity; desktop/mobile layout; filter/sort behavior; charts and tables; downloads and copying; assistants and failure paths; keyboard operation; accessibility and contrast; missing/suppressed data; preserved functionality; reference-design consistency. A static pass is not a rendered pass. Screen-reader and independent legal/statistical reviews must remain distinct.
+
+For large handoffs, split into approximately 50 MB chunks with headers, reconciled row counts and a manifest of checksums and byte sizes. Never hand off an unsplit file above 256 MiB.
+
+## Current takeover instruction (2026-11-30)
+
+The owner has asked the current implementation session to take over remaining assignments. Check current main and open branches before editing. Racialized and Pride have already been integrated; do not duplicate them or overwrite the prior owner's verified source data. Existing branch work is consolidated for review on fix/group-hubs-and-coordinated-takeover-20261130. The 76-item plan's explicit independent review, scope, removal and publication safeguards still apply. Never count a prepared patch as a verified deployment.

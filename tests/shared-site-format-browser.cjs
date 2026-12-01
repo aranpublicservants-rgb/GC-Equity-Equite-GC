@@ -11,6 +11,72 @@ const reference=await page.evaluate(()=>({stylesheet:[...document.querySelectorA
 if(route==='index.html'){const hero=await page.locator('#gc-dashboard>.gce-intro').evaluate(el=>({background:getComputedStyle(el).backgroundImage,font:getComputedStyle(el.querySelector('h1')).fontFamily}));assert.match(hero.background,/linear-gradient/,'GC Equity must have the reference hero');assert.match(hero.font,/system-ui/,'GC Equity must use recourse typography');}
 console.log('PASS shared header',width,route);
 }
+// Test both newly integrated group hubs with their actual published fixtures, not invented rows.
+for(const hub of ['pride-fierte','racialized-racises']){
+ const survey=JSON.parse(fs.readFileSync(path.join(root,hub,'data/survey-2024.json'),'utf8'));
+ const orgs=JSON.parse(fs.readFileSync(path.join(root,hub,'data/pses-orgs-2024.json'),'utf8')).orgs;
+ const branchIndex=JSON.parse(fs.readFileSync(path.join(root,hub,'data/branches/index.json'),'utf8'));
+ const q=survey.q.find(x=>x.id==='Q65'),group=survey.groups[0],org=orgs.find(x=>x.branch),dept=branchIndex.depts.find(x=>String(x.id)===String(org.id))||branchIndex.depts[0],unit=dept.branches[0];
+ assert.ok(q&&group&&org&&dept&&unit,'published fixture exists: '+hub);
+ const p=new URLSearchParams({lang:'en',qxView:'group',qxGroup:group.id,qxTopic:q.ind_en,qxQuestion:q.id,profileOrg:String(org.id),brDept:String(dept.id),brBranch:String(unit.id),brView:'branch',brMeasure:'Q65'});
+ await page.goto(base+hub+'/?'+p+'#explorer',{waitUntil:'domcontentloaded',timeout:90000});
+ await page.locator('#qxOut table').waitFor({timeout:60000});
+ await page.locator('#profileOut table').first().waitFor({timeout:60000});
+ await page.locator('#brOut table').waitFor({timeout:60000});
+ assert.equal(await page.locator('#qxTheme').inputValue(),q.ind_en,hub+' topic restored');
+ assert.equal(await page.locator('#evidence-actions ul.en a').count(),5,hub+' action pathways');
+ assert.equal(await page.locator('#qxGroup').inputValue(),group.id,hub+' group restored');
+ assert.equal(await page.locator('#qxQuestion').inputValue(),q.id,hub+' question restored');
+ assert.equal(await page.locator('#brDept').inputValue(),String(dept.id),hub+' branch department restored');
+ assert.equal(await page.locator('#brBranch').inputValue(),String(unit.id),hub+' branch restored');
+ assert.equal(new URL(page.url()).searchParams.get('profileOrg'),String(org.id));
+ const groupCount=await page.locator('#qxQuestion optgroup').count();
+ await page.locator('#gce-global-shell .gce-global-language').click();
+ await page.waitForFunction(()=>document.documentElement.lang.startsWith('fr'));
+ assert.equal(await page.locator('#qxTheme').inputValue(),q.ind_en,hub+' topic retained in French');
+ assert.equal(await page.locator('#qxQuestion optgroup').count(),groupCount,hub+' no duplicated groups');
+ assert.equal(await page.locator('#brBranch').inputValue(),String(unit.id));
+ assert.equal(await page.locator('[data-hub-download]:enabled').count(),3);
+ assert.equal(await page.locator('[data-hub-share]:enabled').count(),3);
+ assert.match(await page.locator('[data-hub-download="survey"]').textContent(),/Télécharger/);
+ const [download]=await Promise.all([page.waitForEvent('download'),page.locator('[data-hub-download="survey"]').click()]);
+ assert.match(download.suggestedFilename(),/survey-fr\.csv$/);
+ assert.equal(new URL(page.url()).searchParams.get('lang'),'fr');
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.locator('#brOut table').waitFor({timeout:60000});
+ assert.equal(await page.locator('#brBranch').inputValue(),String(unit.id),hub+' branch survives reload');
+ assert.equal(await page.locator('#qxTheme').inputValue(),q.ind_en);
+ assert.equal(await page.locator('html').getAttribute('lang'),'fr-CA');
+ await page.locator('#gce-global-shell .gce-global-language').click();
+ await page.waitForFunction(()=>document.documentElement.lang.startsWith('en'));
+ assert.equal(await page.locator('#qxQuestion optgroup').count(),groupCount);
+ assert.equal(await page.locator('#qxTheme').inputValue(),q.ind_en);
+ assert.equal(new URL(page.url()).searchParams.get('lang'),'en');
+ console.log('PASS group hub deep links, language, export and reload',width,hub);
+ // A failed optional staffing file must not take down the PSES organization profile.
+ const optional=hub==='pride-fierte'?'snps-orgs.json':'snps-2025-orgs.json';
+ await page.route('**/'+optional,route=>route.abort());
+ await page.goto(base+hub+'/?lang=en&profileOrg='+encodeURIComponent(org.id)+'#departments',{waitUntil:'domcontentloaded'});
+ await page.locator('#profileOut table').first().waitFor({timeout:60000});
+ assert.match(await page.locator('#profileOut').innerText(),/Staffing data could not be loaded/);
+ await page.unroute('**/'+optional);
+ // Force an older branch response to arrive after the newer selection.
+ const d1=branchIndex.depts[0],d2=branchIndex.depts[1];
+ await page.route('**/'+hub+'/data/branches/'+d1.id+'.json',async route=>{await new Promise(r=>setTimeout(r,700));await route.continue();});
+ await page.goto(base+hub+'/?lang=en#branches',{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>document.querySelector('#brDept').options.length>2);
+ await page.locator('input[name="brView"][value="measure"]').check();
+ await page.locator('#brDept').selectOption(String(d1.id));
+ await page.locator('#brDept').selectOption(String(d2.id));
+ await page.locator('#brOut table').waitFor({timeout:60000});
+ await page.waitForTimeout(850);
+ assert.equal(await page.locator('#brDept').inputValue(),String(d2.id));
+ assert.ok((await page.locator('#brOut caption').innerText()).includes(d2.en));
+ assert.equal(new URL(page.url()).searchParams.get('brDept'),String(d2.id));
+ await page.unroute('**/'+hub+'/data/branches/'+d1.id+'.json');
+ console.log('PASS group hub optional data failure and rapid branch switching',width,hub);
+}
+
 // French equity-group navigation preserves the language and the canonical French Indigenous route.
 await page.goto(base+'index.html?lang=fr#equity-groups',{waitUntil:'domcontentloaded',timeout:90000});
 await page.waitForFunction(()=>document.documentElement.lang.startsWith('fr'));
@@ -21,6 +87,35 @@ await page.goto(base+'women-femmes/?lang=en',{waitUntil:'domcontentloaded',timeo
 await page.locator('#gce-global-shell .gce-global-language').click();
 await page.waitForFunction(()=>document.documentElement.lang.startsWith('fr'));
 console.log('PASS equity-group language continuity',width);
+assert.equal(await page.locator('#evidence-actions').isVisible(),true,'women action section available in French');
+assert.equal(await page.locator('#evidence-actions ul.fr a:visible').count(),4);
+assert.equal(await page.locator('a.skip[href="#main"],a.gce-global-skip[href="#main"]').count(),1,'one same-target skip link');
+await page.goto(base+'communities/black/?lang=fr',{waitUntil:'domcontentloaded',timeout:90000});
+await page.locator('#black-evidence-actions').waitFor({state:'visible'});
+assert.equal(await page.locator('#black-evidence-actions a').count(),4);
+assert.ok((await page.locator('#black-evidence-actions a[href*="recourse/fr/"]').getAttribute('href')).includes('lang=fr'));
+assert.equal(await page.locator('a.skip[href="#content"],a.gce-global-skip[href="#content"]').count(),1);
+await page.goto(base+'youth-and-students/?lang=fr',{waitUntil:'domcontentloaded',timeout:90000});
+assert.equal(await page.locator('#youth-action-h').textContent(),'Passer des données à l’action');
+assert.equal(await page.locator('#youth-action-h + ul a').count(),3);
+await page.locator('#lang').click();
+await page.goto(base+'youth-and-students/',{waitUntil:'domcontentloaded',timeout:90000});
+assert.equal(await page.locator('html').getAttribute('lang'),'en','youth preference survives navigation');
+await page.goto(base+'accessibility-inclusion/?lang=fr',{waitUntil:'domcontentloaded',timeout:90000});
+assert.equal(await page.locator('#access-action-fr').isVisible(),true);
+assert.equal(await page.locator('#access-action-fr + ul a').count(),3);
+await page.goto(base+'duty-to-accommodate/?lang=fr',{waitUntil:'domcontentloaded',timeout:90000});
+const accommodationLink=page.locator('main a[data-href-fr*="fr-q86"]');
+assert.equal(new URL(await accommodationLink.getAttribute('href'),page.url()).hash,'#fr-q86');
+assert.equal(new URL(await accommodationLink.getAttribute('href'),page.url()).searchParams.get('lang'),'fr');
+await page.locator('#static-accommodation-table summary').click();
+assert.match(await page.locator('#static-accommodation-table th').nth(1).textContent(),/mesures d’adaptation/);
+assert.equal(await page.locator('#static-accommodation-table [role="region"]').getAttribute('aria-label'),'Tableau statique des mesures d’adaptation par organisme');
+await page.locator('#enLang').click();
+assert.equal(new URL(await accommodationLink.getAttribute('href'),page.url()).hash,'#en-q86');
+console.log('PASS evidence-to-action group pages and localized accommodation links',width);
+
+
 // A focused barrier measure keeps complete published rows and the original exports.
 await page.goto(base+'barrier-comparisons/?lang=en',{waitUntil:'domcontentloaded',timeout:90000});
 await page.locator('#barrier-measure').waitFor({state:'visible'});
@@ -36,6 +131,7 @@ assert.equal(await page.locator('#en-q86 tbody tr:visible').count(),0);
 assert.equal(await page.locator('#en-q86 tbody tr').count(),total);
 await page.locator('.barrier-reset').click();
 assert.equal(await page.locator('#barrier-measure').inputValue(),'all');
+for(const id of ['q72','q86','q87','q88','rep-w','rep-i','rep-d','rep-v']){assert.equal(await page.locator('#en-'+id+' .gce-evidence-next a').count(),1,id+' English action');assert.equal(await page.locator('#fr-'+id+' .gce-evidence-next a').count(),1,id+' French action');}
 assert.equal(await page.locator('#en-q86 tbody tr:visible').count(),total);
 await page.goto(base+'barrier-comparisons/?lang=fr#fr-q87',{waitUntil:'domcontentloaded',timeout:90000});
 assert.equal(await page.locator('#barrier-measure').inputValue(),'q87');

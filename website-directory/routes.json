@@ -3,7 +3,7 @@
     "path": "accessibility-inclusion/disability-data.html",
     "en": "People with Disabilities in the Federal Public Service",
     "fr": "Personnes en situation de handicap dans la fonction publique fédérale",
-    "group": "equity"
+    "group": "groups"
   },
   {
     "path": "accessibility-inclusion/",
@@ -141,7 +141,10 @@
     "path": "canada-economic-development-for-quebec-regions/",
     "en": "Canada Economic Development for Quebec Regions",
     "fr": "Développement économique Canada pour les régions du Québec",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Canada Economic Development Quebec Regions"
+    ]
   },
   {
     "path": "canada-employment-insurance-commission/",
@@ -501,7 +504,11 @@
     "path": "civilian-review-and-complaints-commission-for-the-rcmp/",
     "en": "Civilian Review and Complaints Commission for the RCMP",
     "fr": "Commission civile d'examen et de traitement des plaintes relatives à la GRC",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Civilian Review and Complaints Commission for the Royal Canadian Mounted Police",
+      "Civilian Review and Complaints Commission for the RCMP (Royal Canadian Mounted Police)"
+    ]
   },
   {
     "path": "communications-research-centre-canada/",
@@ -513,19 +520,22 @@
     "path": "communications-security-establishment/",
     "en": "Communications Security Establishment",
     "fr": "Centre de la sécurité des télécommunications Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Communications Security Establishment Canada"
+    ]
   },
   {
     "path": "communities/black/",
     "en": "Black employees in the federal public service",
     "fr": "Employés noirs de la fonction publique fédérale",
-    "group": "equity"
+    "group": "groups"
   },
   {
     "path": "communities/indigenous/",
     "en": "Indigenous Federal Public Servants: Representation and Workplace Experience",
     "fr": "Fonctionnaires autochtones : représentation et expérience au travail",
-    "group": "equity"
+    "group": "groups"
   },
   {
     "path": "companion-sites/",
@@ -555,7 +565,10 @@
     "path": "copyright-board-canada/",
     "en": "Copyright Board Canada",
     "fr": "Commission du droit d'auteur Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Copyright Board of Canada"
+    ]
   },
   {
     "path": "corcan/",
@@ -567,7 +580,10 @@
     "path": "correctional-service-canada/",
     "en": "Correctional Service Canada",
     "fr": "Service correctionnel Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Correctional Service of Canada"
+    ]
   },
   {
     "path": "court-martial-appeal-court-of-canada/",
@@ -627,7 +643,11 @@
     "path": "department-of-finance-canada/",
     "en": "Department of Finance Canada",
     "fr": "Ministère des Finances Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Finance Canada (Department of)",
+      "Finances Canada (Ministère des)"
+    ]
   },
   {
     "path": "department-of-justice-canada/",
@@ -663,7 +683,12 @@
     "path": "dnd/",
     "en": "National Defence",
     "fr": "Défense nationale",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Department of National Defence",
+      "National Defence (Public service employees)",
+      "National Defence and the Canadian Armed Forces"
+    ]
   },
   {
     "path": "duty-to-accommodate/accessibility.html",
@@ -687,7 +712,10 @@
     "path": "elections-canada/",
     "en": "Elections Canada",
     "fr": "Élections Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Office of the Chief Electoral Officer"
+    ]
   },
   {
     "path": "environment-and-climate-change-canada/",
@@ -783,7 +811,10 @@
     "path": "federal-economic-development-agency-for-northern-ontario/",
     "en": "Federal Economic Development Agency for Northern Ontario",
     "fr": "Agence fédérale de développement économique pour le Nord de l'Ontario",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Federal Economic Development Agency of Northern Ontario"
+    ]
   },
   {
     "path": "federal-economic-development-agency-for-southern-ontario/",
@@ -861,7 +892,10 @@
     "path": "housing-infrastructure-and-communities-canada/",
     "en": "Housing, Infrastructure and Communities Canada",
     "fr": "Logement, Infrastructures et Collectivités Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Infrastructure Canada"
+    ]
   },
   {
     "path": "human-rights-tribunal-of-canada/",
@@ -957,13 +991,20 @@
     "path": "international-joint-commission/",
     "en": "International Joint Commission",
     "fr": "Commission mixte internationale",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "International Joint Commission (Canadian section)",
+      "Commission mixte internationale (section canadienne)"
+    ]
   },
   {
     "path": "invest-in-canada/",
     "en": "Invest in Canada",
     "fr": "Investir au Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Invest in Canada Hub"
+    ]
   },
   {
     "path": "isc/equity-explorer/",
@@ -1023,7 +1064,10 @@
     "path": "library-and-archives-canada/",
     "en": "Library and Archives Canada",
     "fr": "Bibliothèque et Archives Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Library and Archives of Canada"
+    ]
   },
   {
     "path": "management-advisory-board-for-the-rcmp-royal-canadian-mounted-police/",
@@ -1089,7 +1133,10 @@
     "path": "national-research-council-of-canada/",
     "en": "National Research Council of Canada",
     "fr": "Conseil national de recherches Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "National Research Council Canada"
+    ]
   },
   {
     "path": "national-security-and-intelligence-review-agency/",
@@ -1113,13 +1160,20 @@
     "path": "natural-sciences-and-engineering-research-council-of-canada/",
     "en": "Natural Sciences and Engineering Research Council of Canada",
     "fr": "Conseil de recherches en sciences naturelles et en génie du Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Natural Sciences and Engineering Research Canada",
+      "Conseil de recherches en sciences et en génie Canada"
+    ]
   },
   {
     "path": "northern-pipeline-agency-canada/",
     "en": "Northern Pipeline Agency Canada",
     "fr": "Administration du pipe-line du Nord",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Administration du pipe-line du Nord Canada"
+    ]
   },
   {
     "path": "occupational-health-and-safety-tribunal-canada/",
@@ -1131,31 +1185,51 @@
     "path": "office-of-the-auditor-general-of-canada/",
     "en": "Office of the Auditor General of Canada",
     "fr": "Bureau du vérificateur général du Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Auditor General of Canada (Office of the)"
+    ]
   },
   {
     "path": "office-of-the-commissioner-for-federal-judicial-affairs-canada/",
     "en": "Office of the Commissioner for Federal Judicial Affairs Canada",
     "fr": "Commissariat à la magistrature fédérale Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Commissioner for Federal Judicial Affairs Canada (Office of the)"
+    ]
   },
   {
     "path": "office-of-the-commissioner-of-lobbying-of-canada/",
     "en": "Office of the Commissioner of Lobbying of Canada",
     "fr": "Commissariat au lobbying du Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Commissioner of Lobbying of Canada (Office of the)"
+    ]
   },
   {
     "path": "office-of-the-commissioner-of-official-languages/",
     "en": "Office of the Commissioner of Official Languages",
     "fr": "Commissariat aux langues officielles",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Commissioner of Official Languages (Office of the)"
+    ]
   },
   {
     "path": "office-of-the-correctional-investigator/",
     "en": "Office of the Correctional Investigator",
     "fr": "L'Enquêteur correctionnel Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Office of the Correctional Investigator Canada",
+      "The Correctional Investigator Canada",
+      "Correctional Investigator Canada (The)",
+      "Enquêteur correctionnel Canada (L')",
+      "Correctional Investigator (Office of the)",
+      "Bureau de l’enquêteur correctionnel"
+    ]
   },
   {
     "path": "office-of-the-foreign-influence-commissioner-of-canada/",
@@ -1167,13 +1241,20 @@
     "path": "office-of-the-information-commissioner-of-canada/",
     "en": "Office of the Information Commissioner of Canada",
     "fr": "Commissariat à l'information du Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Information Commissioner (Office of the)",
+      "Commissariat à l'information au Canada"
+    ]
   },
   {
     "path": "office-of-the-intelligence-commissioner/",
     "en": "Office of the Intelligence Commissioner",
     "fr": "Bureau du commissaire au renseignement",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Intelligence Commissioner (Office of the)"
+    ]
   },
   {
     "path": "office-of-the-national-defence-and-canadian-armed-forces-ombudsman/",
@@ -1185,19 +1266,29 @@
     "path": "office-of-the-privacy-commissioner-of-canada/",
     "en": "Office of the Privacy Commissioner of Canada",
     "fr": "Commissariat à la protection de la vie privée du Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Privacy Commissioner of Canada (Office of the)"
+    ]
   },
   {
     "path": "office-of-the-procurement-ombudsman/",
     "en": "Office of the Procurement Ombudsman",
     "fr": "Bureau de l’Ombudsman de l’approvisionnement",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Procurement Ombud (Office of the)",
+      "Bureau de l'ombud de l'approvisionnement"
+    ]
   },
   {
     "path": "office-of-the-public-sector-integrity-commissioner-of-canada/",
     "en": "Office of the Public Sector Integrity Commissioner of Canada",
     "fr": "Commissariat à l'intégrité du secteur public du Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Public Sector Integrity Commissioner of Canada (Office of the)"
+    ]
   },
   {
     "path": "office-of-the-secretary-to-the-governor-general/",
@@ -1209,7 +1300,11 @@
     "path": "office-of-the-superintendent-of-financial-institutions-canada/",
     "en": "Office of the Superintendent of Financial Institutions Canada",
     "fr": "Bureau du surintendant des institutions financières",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Superintendent of Financial Institutions Canada (Office of the)",
+      "Bureau du surintendant des institutions financières Canada"
+    ]
   },
   {
     "path": "offices-of-the-information-and-privacy-commissioners-of-canada/",
@@ -1239,7 +1334,10 @@
     "path": "pacific-economic-development-agency-of-canada/",
     "en": "Pacific Economic Development Agency of Canada",
     "fr": "Développement économique Canada pour le Pacifique",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Pacific Economic Development Canada"
+    ]
   },
   {
     "path": "pacific-pilotage-authority-canada/",
@@ -1299,7 +1397,7 @@
     "path": "pride-fierte/",
     "en": "Pride: 2SLGBTQIA+ employees in the federal public service",
     "fr": "Fierté : employés 2ELGBTQIA+ dans la fonction publique fédérale",
-    "group": "equity"
+    "group": "groups"
   },
   {
     "path": "prime-minister-of-canada/",
@@ -1365,7 +1463,7 @@
     "path": "racialized-racises/",
     "en": "Racialized employees in the federal public service",
     "fr": "Employés racisés dans la fonction publique fédérale",
-    "group": "equity"
+    "group": "groups"
   },
   {
     "path": "racism-hazard-prevention/",
@@ -1377,7 +1475,11 @@
     "path": "rcmp-external-review-committee/",
     "en": "RCMP External Review Committee",
     "fr": "Comité externe d'examen de la GRC",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Royal Canadian Mounted Police External Review Committee",
+      "Comité externe d'examen de la Gendarmerie royale du Canada"
+    ]
   },
   {
     "path": "rcmp/",
@@ -1419,7 +1521,10 @@
     "path": "registrar-of-the-supreme-court-of-canada/",
     "en": "Registrar of the Supreme Court of Canada",
     "fr": "Bureau du registraire de la Cour suprême du Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Office of the Registrar of the Supreme Court of Canada"
+    ]
   },
   {
     "path": "registry-of-the-competition-tribunal/",
@@ -1491,7 +1596,10 @@
     "path": "social-sciences-and-humanities-research-council/",
     "en": "Social Sciences and Humanities Research Council",
     "fr": "Conseil de recherches en sciences humaines du Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Social Sciences and Humanities Research Council of Canada"
+    ]
   },
   {
     "path": "social-security-tribunal-of-canada/",
@@ -1671,7 +1779,10 @@
     "path": "veterans-affairs-canada/",
     "en": "Veterans Affairs Canada",
     "fr": "Anciens Combattants Canada",
-    "group": "departments"
+    "group": "departments",
+    "aliases": [
+      "Veteran Affairs Canada"
+    ]
   },
   {
     "path": "veterans-ombudsman-office-of-the/",
@@ -1737,7 +1848,7 @@
     "path": "women-femmes/",
     "en": "Women in the federal public service: intersectional barriers",
     "fr": "Femmes dans la fonction publique fédérale : obstacles intersectionnels",
-    "group": "equity"
+    "group": "groups"
   },
   {
     "path": "workbook-browser.html",
@@ -1749,7 +1860,7 @@
     "path": "youth-and-students/",
     "en": "Youth and students",
     "fr": "Jeunes et étudiants",
-    "group": "equity"
+    "group": "groups"
   },
   {
     "path": "systemic-change/department-evidence-explorer/?lens=workforce",
@@ -1786,6 +1897,12 @@
     "en": "Regional opportunities",
     "fr": "Possibilités régionales",
     "group": "views"
+  },
+  {
+    "path": "index.html?orgTopic=branches#department-data",
+    "en": "Compare teams or branches inside a department",
+    "fr": "Comparer les équipes ou directions d’un ministère",
+    "group": "comparisons"
   },
   {
     "path": "branch-equity.html#q65-comparisons",
