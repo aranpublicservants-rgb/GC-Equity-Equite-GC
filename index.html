@@ -401,7 +401,7 @@ new MutationObserver(schedule).observe($('org-output'),{childList:true,subtree:t
 const $=id=>document.getElementById(id),root=$('gc-dashboard'),tables=$('gce-public-tables');
 if(!root||!tables)return;
 function openTables(){tables.open=true;}
-function fromAddress(){const u=new URL(location.href),id=u.hash.slice(1);if(u.searchParams.get('view')==='table'||u.searchParams.has('topic')||/^public-/.test(id)||id==='equity-data'||id==='gce-public-tables')openTables();const target=$(id);if(target){for(let n=target;n;n=n.parentElement)if(n.tagName==='DETAILS'&&n!==target)n.open=true;}}
+function fromAddress(){const u=new URL(location.href),id=u.hash.slice(1);if(u.searchParams.get('view')==='table'||u.searchParams.has('topic')||/^public-/.test(id)||id==='equity-data'||id==='gce-public-tables')openTables();const target=$(id);if(target){for(let n=target;n;n=n.parentElement)if(n.tagName==='DETAILS'&&n!==target)n.open=true;}if(u.searchParams.get('tool')==='guide'){$('gce-supporting-tools').open=true;$('gce-guided-finder').open=true;}}
 fromAddress();window.addEventListener('hashchange',fromAddress);
 for(const id of ['public-group-picker','public-topic-picker'])$(id)?.addEventListener('change',openTables);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href)}catch{return}if(u.origin!==location.origin||u.pathname.replace(/index\.html$/,'')!==location.pathname.replace(/index\.html$/,''))return;if(u.hash==='#equity-data'||u.hash.startsWith('#public-')||a.dataset.gceScope==='public')openTables();},true);
@@ -415,6 +415,9 @@ const moveTools=()=>{const tools=$('gce-local-tools'),front=$('gce-front-door');
  const safe=$('gce-safe-ai')?.querySelector('.gce-primer-body'),more=$('gce-more-home')?.querySelector('.gce-primer-body');
  for(const panel of panels){if(panel===search)continue;const h=panel.querySelector('h2')?.textContent||'';if(/summar|résum/i.test(h)&&safe)safe.append(panel);else if(more)more.append(panel);else front.append(panel);}
  front.append(tools);
+ // Keep direct legacy links to the individual search/results and summary panels functional.
+ const addressed=$(location.hash.slice(1));
+ if(addressed)for(let n=addressed;n;n=n.parentElement)if(n.tagName==='DETAILS'&&n!==addressed)n.open=true;
  if(location.hash==='#gce-local-tools'||location.hash==='#gce-local-search'||location.hash==='#gce-front-door')$('gce-supporting-tools').open=true;
 };
 moveTools();const mo=new MutationObserver(()=>{if($('gce-local-tools')){moveTools();mo.disconnect();}});if(!$('gce-local-tools'))mo.observe(root,{childList:true,subtree:true});
