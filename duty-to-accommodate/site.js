@@ -94,7 +94,14 @@ function setLang(l){
   document.querySelectorAll("[data-en][data-fr]").forEach(e=>{e.textContent=e.getAttribute("data-"+l)});
   el("enLang").setAttribute("aria-pressed",String(l==="en"));
   el("frLang").setAttribute("aria-pressed",String(l==="fr"));
-  document.querySelectorAll("a[data-local]").forEach(a=>{let base=a.getAttribute("data-local");a.href=base+(l==="fr"?"?lang=fr":"")});
+  document.querySelectorAll("a[data-local]").forEach(a=>{
+    const u=new URL(a.dataset.local,location.href);
+    u.searchParams.set("lang",l);
+    const fragment=a.dataset.localFragment;
+    if(fragment==="q86")u.hash=l+"-q86";
+    else if(fragment==="audit")u.hash="oag-audit-"+l;
+    a.href=u.href;
+  });
   let u=new URL(location.href);if(l==="fr")u.searchParams.set("lang","fr");else u.searchParams.delete("lang");
   history.replaceState(null,"",u.pathname+u.search+u.hash);
   letter();render();
