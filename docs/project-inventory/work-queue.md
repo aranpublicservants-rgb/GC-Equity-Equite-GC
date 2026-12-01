@@ -95,6 +95,13 @@ The historical capability inventory and work records below remain intact for tra
 
 - **Implementation commits:** `614708fca195ac97d9ecbb9ddeecc8be01f0caea` (consolidation); `b7aca5e7`, `c98259d0` (language retention); `939fcc28` (visible shared-header smoke selector); `5914c7ec`, `f59c86ed` (new consolidation browser assertions and workflow triggers). Static reread verifies 306 directory entries, five remaining community resource cards, seven specific report links retained in the sources hub and no four removed aliases in the directory. The previous browser failure was the hidden legacy header selector. Latest CI and deployment must still be verified. C-03 through C-11 require separate feature-level review before further retirement.
 
+### W-013 — homepage and group classification (owner instruction 2026-12-01)
+
+- **Owner:** existing-site UX session. **Status:** candidate on `fix/2026-12-01-home-navigation`, not yet deployed. Scope overlaps C-01/C-09, not the department generator or group hub data.
+- `065f05ef9293819248964dfa58f6f2448d7ee74a`: existing three-area navigation becomes the sticky desktop contents column, with a static responsive equivalent on phones. Main evidence areas precede optional search and guided assistance; public data precedes action links. All 63 original HTML IDs retained. No assistant, table, dataset or legacy address deleted.
+- `ab654ff8`, `05d9849a`, `df72d428`, `1108cd08`: youth/student resources moved from equity groups to workplace rights/career development in home, companion and directory; directory classification explicitly includes the racialized and Pride hubs under equity groups.
+- `5427523a`: regression assertions for area order, sticky navigation, youth placement, and preserved links. Full browser/CI and Pages deployment pending; do not mark this complete until verified. Department generator W-003 and other consolidation packages remain open.
+
 ## Existing capabilities
 
 | ID | Capability | Existing destination | Verified scope / boundary |
