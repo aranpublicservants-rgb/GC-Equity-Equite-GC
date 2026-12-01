@@ -206,6 +206,12 @@ async function cellText(box,rowLocator,label){
  await page.locator('#route-list a[href*="housing-infrastructure-and-communities-canada/"]').waitFor();
  assert.equal(await page.locator('#route-query').inputValue(),'Infrastructure Canada');
  assert.equal(await page.locator('#route-group').inputValue(),'departments');
+ for(const row of aliasRows)for(const alias of row.aliases){
+   await page.locator('#route-query').fill(alias);
+   const match=await page.locator('#route-list a').evaluateAll((links,route)=>links.find(a=>new URL(a.href).pathname.endsWith('/'+route))?.href,row.path);
+   assert.ok(match,alias+' French canonical profile');
+   assert.equal(new URL(match).searchParams.get('lang'),'fr');
+ }
  await page.locator('#route-reset').click();
  assert.equal(new URL(page.url()).searchParams.has('directoryQuery'),false);
  assert.equal(new URL(page.url()).searchParams.has('directoryCategory'),false);
