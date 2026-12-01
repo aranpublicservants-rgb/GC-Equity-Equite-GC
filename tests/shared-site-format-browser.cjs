@@ -71,7 +71,8 @@ for(const route of ['career-development/','career-development/index-fr.html']){
  assert.equal(await page.locator('main .first-visit').count(),0);
  assert.equal(await page.locator('main h1').count(),1);
  assert.ok(await page.locator('.desktop-toc nav a').count()>=10);
- assert.ok(await page.locator('footer a[href*="../recourse/"]').count()>=1);
+ const support=await page.locator('footer a[href*="/recourse/"]').evaluateAll(links=>links.map(a=>new URL(a.href).pathname));
+ assert.ok(support.includes(prefix+'recourse/'),'career footer points to canonical GC Equity recourse');
 }
 // French equity-group navigation preserves the language and the canonical French Indigenous route.
 await page.goto(base+'index.html?lang=fr#equity-groups',{waitUntil:'domcontentloaded',timeout:90000});
