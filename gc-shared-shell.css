@@ -193,3 +193,11 @@ html[data-gce-display-theme=contrast] body:not(.gcw-page) main a{color:#000}
  .gce-page-layout>main :is(select,input:not([type=checkbox]):not([type=radio]),textarea,fieldset){min-width:0;max-width:100%;box-sizing:border-box}
  .gce-page-layout>main :is(p,li,dd,a,span[lang],span.fr){overflow-wrap:anywhere}
 }
+
+/* Native section menus share the sidebar without introducing duplicate links. */
+@media screen{
+ .gce-native-section-menu .gce-native-section-nav{display:flex!important;flex-direction:column;align-items:stretch;gap:.3rem;position:static!important;width:100%;max-width:100%;min-width:0;background:none;box-shadow:none;border:0;padding:0!important;margin:.5rem 0 0!important}
+ .gce-native-section-menu .gce-native-section-nav #tabbar{display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:100%;padding:0;gap:.25rem}
+ .gce-native-section-menu .gce-native-section-nav :is(a,button){display:block;box-sizing:border-box;width:100%;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:start;font:600 .92rem/1.45 system-ui,sans-serif;padding:.55rem .65rem;border:1px solid var(--gce-page-line);border-radius:.3rem;background:var(--gce-page-paper);color:var(--gce-page-ink)!important;text-decoration:none}
+ .gce-native-section-menu .gce-native-section-nav :is(a,button):is(:hover,[aria-current=location],[aria-current=true]){background:var(--gce-page-soft);border-left:4px solid var(--gc-equity-blue);text-decoration:underline}
+}

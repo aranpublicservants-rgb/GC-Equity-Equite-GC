@@ -211,7 +211,23 @@ if(!home){
  // A department or a guide with a real sticky contents panel keeps its own
  // functional navigation; other pages receive a directory generated from headings.
  const existing=main.querySelector('.page-grid>.contents,.layout>.contents,.desktop-toc');
- if(!existing){
+ // Reuse established section navigation where it already has the complete
+ // page outline or native behavior. Preserve its original nodes and listeners.
+ const nativeMenu = /\/communities\/indigenous\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('nav.tabs'):
+   /\/equity-history\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('#secnav'):
+   /\/reports\.html$/.test(location.pathname)?main.querySelector('nav.report-nav'):null;
+ if(nativeMenu && nativeMenu.querySelector('a[href],button')){
+  const layout=document.createElement('div');layout.className='gce-page-layout';
+  const menu=document.createElement('aside');menu.className='gce-section-menu gce-native-section-menu';
+  const details=document.createElement('details');details.open=true;
+  const summary=document.createElement('summary');summary.className='gce-section-menu-title';
+  const update=()=>{summary.textContent=t('On this page','Sur cette page');};
+  update();new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['lang']});
+  main.before(layout);layout.append(menu,main);details.append(summary,nativeMenu);menu.append(details);
+  nativeMenu.classList.add('gce-native-section-nav');
+  // The report menu has inline separator text nodes, unnecessary in the sidebar.
+  for(const n of [...nativeMenu.childNodes])if(n.nodeType===3&&/^[\s·|]+$/.test(n.textContent))n.remove();
+ }else if(!existing){
   let menu,details,nav,ul,layout,lastSignature='',timer;
   const used=new Set();
   const visible=h=>!h.closest('[hidden],[aria-hidden="true"],nav,dialog,.gce-section-menu,.gce-replaced-toc')&&h.getClientRects().length>0;
