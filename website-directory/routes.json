@@ -6,12 +6,6 @@
     "group": "equity"
   },
   {
-    "path": "accessibility-inclusion/",
-    "en": "Accessibility and inclusion",
-    "fr": "Accessibilité et inclusion",
-    "group": "equity"
-  },
-  {
     "path": "accessibility-standards-canada/",
     "en": "Accessibility Standards Canada",
     "fr": "Normes d'accessibilité Canada",
@@ -666,12 +660,6 @@
     "group": "departments"
   },
   {
-    "path": "duty-to-accommodate/accessibility.html",
-    "en": "Accessibility and plain-language statement",
-    "fr": "Déclaration sur l’accessibilité et le langage clair",
-    "group": "rights"
-  },
-  {
     "path": "duty-to-accommodate/evidence.html",
     "en": "DTA Evidence Library",
     "fr": "Bibliothèque de données sur les mesures d’adaptation",
@@ -679,8 +667,8 @@
   },
   {
     "path": "duty-to-accommodate/",
-    "en": "Workplace accommodation: evidence and employee guidance",
-    "fr": "Mesures d’adaptation au travail : données et conseils aux employés",
+    "en": "Accessibility and workplace accommodation: evidence and employee guidance",
+    "fr": "Accessibilité et mesures d’adaptation au travail : données et conseils aux employés",
     "group": "rights"
   },
   {
@@ -1785,6 +1773,12 @@
     "path": "systemic-change/department-evidence-explorer/?lens=regions",
     "en": "Regional opportunities",
     "fr": "Possibilités régionales",
+    "group": "views"
+  },
+  {
+    "path": "duty-to-accommodate/#accessibility",
+    "en": "Accessibility audit and plans by employer",
+    "fr": "Audit et plans d’accessibilité par employeur",
     "group": "views"
   },
   {

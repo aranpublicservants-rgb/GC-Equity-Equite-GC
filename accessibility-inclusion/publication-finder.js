@@ -49,7 +49,7 @@ function mount(doc){
    p.status.textContent=t(rows.length+' of '+state.rows.length+' indexed publications.','Publications répertoriées : '+rows.length+' sur '+state.rows.length+'.');
    let last='',list=null;
    for(const x of rows){
-    if(x.org!==last){last=x.org;const group=el('section',null,p.list);const heading=el('h3',l==='fr'?x.orgFr:x.org,group);if(/^[a-z0-9][a-z0-9/-]*\/$/.test(x.profile)){const a=el('a',heading.textContent);a.href='../'+x.profile+'?lang='+l;heading.replaceChildren(a);}list=el('ul',null,group);}
+    if(x.org!==last){last=x.org;const group=el('div',null,p.list);group.className='access-publication-group';const heading=el('h3',l==='fr'?x.orgFr:x.org,group);if(/^[a-z0-9][a-z0-9/-]*\/$/.test(x.profile)){const a=el('a',heading.textContent);a.href='../'+x.profile+'?lang='+l;heading.replaceChildren(a);}list=el('ul',null,group);}
     const li=el('li',null,list),preferred=l==='fr'?(x.urlFr||x.url):(x.url||x.urlFr),sourceLang=l==='fr'&&x.urlFr?'fr':x.url?x.lang:'fr';
     const a=el('a',sourceLang==='fr'?x.titleFr:x.title,li);a.href=preferred;a.lang=sourceLang;a.hreflang=sourceLang;
     if(sourceLang!==l)el('span',t(' (French source)',' (Source en anglais)'),li);

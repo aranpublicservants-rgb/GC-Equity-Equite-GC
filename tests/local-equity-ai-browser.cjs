@@ -51,7 +51,7 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
   await comparisons.locator('#q65-gap-group').selectOption('Racialized');await comparisons.locator('#q65-gap-organization').selectOption('isc');
   const firstLink=comparisons.locator('tbody a').first();await firstLink.waitFor({state:'visible'});const linked=new URL(await firstLink.getAttribute('href'));assert.equal(linked.searchParams.get('brorg'),'isc');assert.equal(linked.searchParams.get('brq'),'Q65');assert.equal(linked.searchParams.get('brpair'),'Racialized');
   assert.ok(await comparisons.locator('tbody tr').count()>0);
-  await p.goto(base+'accessibility-inclusion/?lang='+lang,{waitUntil:'domcontentloaded'});await p.locator('h1').waitFor({state:'visible'});assert.match(await p.locator('h1').innerText(),lang==='fr'?/Accessibilité et inclusion/:/Accessibility and inclusion/);
+  await p.goto(base+'accessibility-inclusion/?lang='+lang,{waitUntil:'domcontentloaded'});await p.waitForURL(u=>u.pathname.endsWith('/duty-to-accommodate/')&&u.hash==='#accessibility');await p.waitForFunction(l=>document.documentElement.lang===l,lang);await p.locator('h1').waitFor({state:'visible'});assert.match(await p.locator('h1').innerText(),lang==='fr'?/Accessibilité et obligation d’adaptation/:/Accessibility and the duty to accommodate/);
   const visible=await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2);assert.ok(visible,'Accessibility landing page horizontally overflows');
   assert.deepEqual(errors,[],lang+' '+width+' JS errors');
   await ctx.close();console.log('Passed browser checks:',lang,width);

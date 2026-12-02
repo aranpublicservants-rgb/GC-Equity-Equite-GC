@@ -90,11 +90,12 @@ function letter(){
 }
 function setLang(l){
   lang=l;document.documentElement.lang=l;
-  document.title=msg("Workplace accommodation: evidence and employee guidance","Adaptation au travail : données et démarches");
+  document.title=msg("Accessibility and workplace accommodation: evidence and employee guidance","Accessibilité et adaptation au travail : données et démarches");
   document.querySelectorAll("[data-en][data-fr]").forEach(e=>{e.textContent=e.getAttribute("data-"+l)});
   el("enLang").setAttribute("aria-pressed",String(l==="en"));
   el("frLang").setAttribute("aria-pressed",String(l==="fr"));
   document.querySelectorAll("a[data-local]").forEach(a=>{
+    if(a.dataset.local==="#"){if(a.dataset.localFragment==="audit")a.setAttribute("href","#oag-audit-"+l);return;}
     const u=new URL(a.dataset.local,location.href);
     u.searchParams.set("lang",l);
     const fragment=a.dataset.localFragment;
