@@ -313,6 +313,19 @@ Do not treat the queue as a complete list of possible improvements: only add a t
 
 - W-008: reuse the existing Indigenous section buttons, equity-history section links, and report section menu as the single shared left-hand sidebar. Move original nodes and listeners rather than duplicating controls or replacing their destinations. No changes to evidence or data. Other contextual navigation and measurement filters remain untouched pending individual review. Fresh browser and all-route tests required.
 
+- W-008: consolidate accommodation jump navigation and employee-history period navigation only when all original fragment destinations are represented in the generated sidebar, including subsection/period heading IDs; do not suppress any form, select, button or external link. Add desktop/phone EN/FR accommodation navigation assertions and log exact axe target selectors without modifying acceptance rules. PR #69 reconciled on 0819cf3c with previous main 611f71c4; chart candidate remains subject to fresh checks.
+
+- W-008 follow-up: desktop/mobile functional smoke 46802355081 passed on deployed 611f71c4. Accessibility run 46802222548 reported zero overflow at standard screen sizes and zero load errors across 298 pages in both modes; two axe rule findings remain, plus 320px Indigenous/history reflow and small tracker start-here links. Apply narrow sidebar sizing and enlarge actual tracker links without changing thresholds. Fresh verification required; do not report complete accessibility compliance.
+
+- W-008 follow-up: full rendered outline run 46803328644 completed 1,240/1,264 clean scenarios (24 outstanding). Fixed organization-directory CSS suppressing the shared header; refreshed the commitments sidebar synchronously after the tool replaces its content; constrained the history era-band graphic on narrow screens. Current candidate chart PR #69 head 0819cf3c passed its full functionality smoke and chart-specific tests, but both axe and keyboard gates remain open. No acceptance criteria relaxed.
+
+- W-008: run 46804154945 improved rendered outline to 1,256/1,264 clean scenarios; run 46804155144 identified two axe findings (Indigenous scan table focus and French history top-link accessible name), with 320px reflow on two pages. Add named keyboard-focusable scan region, narrow-width layout constraints, localized history accessible name and wrapping, and explicit EN redirect from legacy explorer. Preserve evidence and original navigation. Fresh verification required.
+
+- W-008: replace duplicate barrier-comparison section navigation with the original bilingual measure and organization filtering controls in the shared sidebar. Keep the original select, search, reset, counts and downloads unchanged; test the moved controls on desktop and phone. No change to audit acceptance criteria. The bilingual network support tracker remains a mixed-language document; avoid treating a root language attribute as proof of complete French content.
+
+- W-008: the network support tracker contains mixed bilingual evidence and original-language source extracts. Provide explicit English/French interface selection, localized filters and language-preserving local navigation; retain the original evidence and disclose the mixed-language limitation. Verify both modes and full organization count. Catalogue refresh a65cbd82 follows earlier static-page changes; failed stale-catalogue runs on prior heads are not proof of current failure. Fresh CI required.
+
+
 
 
 ### W-021 — simple dataset visualizations (2026-12-01)
@@ -326,3 +339,4 @@ Do not treat the queue as a complete list of possible improvements: only add a t
 
 - The chart-specific browser and numeric suite previously ran only on main or manual dispatch. Add a pull-request trigger for the existing chart assets, employer viewer, and relevant tests, so the candidate can be checked before release. Incorporate main's shared-menu contrast and exact legacy navigation fixes; retain all original checks.
 - Candidate reconciled with main 611f71c4: preserve current catalogue checksum, all navigation and accessibility fixes, and the updated control tests. Full site, chart, smoke and accessibility verification required on the reconciled head.
+- Reconciled PR #69 with main 88f14c94, retaining refreshed source/assistant catalogue checksums, tracker language controls and all recent layout fixes. Candidate has not been released; latest accessibility and full functional checks must pass.

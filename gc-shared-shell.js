@@ -9,6 +9,24 @@ const route=(path,hash='')=>{const u=new URL(path,base);u.searchParams.set('lang
 const el=(tag,txt,parent)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(parent)parent.append(n);return n;};
 function mount(){
  if(!document.body||document.getElementById('gce-global-shell'))return;
+ // The historical tracker is deliberately bilingual, with original-language
+ // source extracts. Localize the interface, not the underlying evidence.
+ const tracker=!!document.getElementById('trk-search')&&/\/equity-history\/employee-networks\/support-tracker\/(?:index\.html)?$/.test(location.pathname);
+ if(tracker){
+  const requested=new URL(location.href).searchParams.get('lang');
+  document.documentElement.lang=requested==='fr'?'fr':'en';
+  const content=document.querySelector('main');content.lang='en';
+  const search=document.getElementById('trk-search'),filter=document.getElementById('trk-filter');
+  search.lang=filter.lang=fr()?'fr':'en';
+  search.placeholder=L('Search an organization','Rechercher une organisation');
+  search.setAttribute('aria-label',L('Search organizations','Rechercher des organismes'));
+  filter.setAttribute('aria-label',L('Filter organizations','Filtrer les organismes'));
+  for(const option of filter.options){const parts=option.textContent.split(' / ');if(parts.length===2)option.textContent=parts[fr()?1:0];}
+  const note=el('p','');note.className='note';note.lang=fr()?'fr':'en';
+  note.textContent=L('This tracker presents evidence in both official languages, including extracts in their original language. The language control changes the interface; some source material is available only in its original language.','Ce suivi présente les données dans les deux langues officielles, y compris des extraits dans leur langue originale. Le choix de langue modifie l’interface; certaines sources sont disponibles uniquement dans leur langue originale.');
+  content.querySelector('.hero')?.append(note);
+  for(const a of content.querySelectorAll(':scope > nav a[href]')){const href=a.getAttribute('href');if(href.startsWith('#'))continue;const u=new URL(a.href);if(u.origin===location.origin){u.searchParams.set('lang',fr()?'fr':'en');a.href=u.href;}}
+ }
  const bar=el('header');bar.id='gce-global-shell';bar.className='gce-global-shell';
  const inner=el('div','',bar);inner.className='gce-global-inner';
  const brand=el('a','',inner);brand.className='gce-global-brand';
@@ -26,7 +44,7 @@ function mount(){
    return candidate;
   }}return null;
  }
- language.addEventListener('click',()=>{const candidate=nativeLanguage();if(candidate)candidate.click();});
+ language.addEventListener('click',()=>{if(tracker){const u=new URL(location.href);u.searchParams.set('lang',fr()?'en':'fr');location.assign(u.href);return;}const candidate=nativeLanguage();if(candidate)candidate.click();});
  const main=document.querySelector('main,[role="main"]');
  const targetId=main?(main.id||(main.id='gce-global-main')):'';
  const existing=[...document.querySelectorAll('a.skip-link,a.gcw-skip,a.gce-global-skip')].filter(a=>a.getAttribute('href')==='#'+targetId);
@@ -40,7 +58,7 @@ function mount(){
   brand.textContent=L('GC Equity / Équité-GC','Équité-GC / GC Equity');brand.href=route('index.html');brand.setAttribute('aria-label',L('GC Equity / Équité-GC home page','Équité-GC / GC Equity, page d’accueil'));
   nav.setAttribute('aria-label',L('GC Equity site navigation','Navigation du site Équité-GC'));
   for(let i=0;i<items.length;i++){const [path,hash,en,f]=items[i],a=links[i];a.textContent=L(en,f);a.href=route(path,hash);const u=new URL(a.href);const current=location.pathname.replace(/index\.html$/,'');const next=u.pathname.replace(/index\.html$/,'');if(next===current&&hash===location.hash.slice(1))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
-  const target=nativeLanguage();language.hidden=!target;language.textContent=L('Français','English');language.lang=fr()?'en':'fr';language.setAttribute('aria-label',L('Lire cette page en français','Read this page in English'));
+  const target=nativeLanguage();language.hidden=!target&&!tracker;language.textContent=L('Français','English');language.lang=fr()?'en':'fr';language.setAttribute('aria-label',tracker?L('Interface en français','English interface'):L('Lire cette page en français','Read this page in English'));
   skip.textContent=L('Skip to main content','Passer au contenu principal');
   if(extra)extra.textContent=extraTarget.id==='org-search'?L('Skip to department picker','Passer au choix du ministère ou de l’organisme'):L('Skip to filters','Passer aux filtres');
   note.textContent=L('Independent resource based on published information. Not an official Government of Canada website.','Ressource indépendante fondée sur des renseignements publiés. Ce site n’est pas un site officiel du gouvernement du Canada.');
@@ -215,7 +233,8 @@ if(!home){
  // page outline or native behavior. Preserve its original nodes and listeners.
  const nativeMenu = /\/communities\/indigenous\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('nav.tabs'):
    /\/equity-history\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('#secnav'):
-   /\/reports\.html$/.test(location.pathname)?main.querySelector('nav.report-nav'):null;
+   /\/reports\.html$/.test(location.pathname)?main.querySelector('nav.report-nav'):
+   /\/barrier-comparisons\/(?:index\.html)?$/.test(location.pathname)?main.querySelector('.barrier-controls'):null;
  if(nativeMenu && nativeMenu.querySelector('a[href],button')){
   const layout=document.createElement('div');layout.className='gce-page-layout';
   const menu=document.createElement('aside');menu.className='gce-section-menu gce-native-section-menu';
@@ -225,6 +244,11 @@ if(!home){
   update();new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['lang']});
   main.before(layout);layout.append(menu,main);details.append(summary,nativeMenu);menu.append(details);
   nativeMenu.classList.add('gce-native-section-nav');
+  if(nativeMenu.matches('.barrier-controls')){
+   menu.classList.add('gce-barrier-filter-menu');
+   const caption=()=>{summary.textContent=t('Choose a measure and filter','Choisir une mesure et filtrer');};
+   caption();new MutationObserver(caption).observe(root,{attributes:true,attributeFilter:['lang']});
+  }
   // The report menu has inline separator text nodes, unnecessary in the sidebar.
   for(const n of [...nativeMenu.childNodes])if(n.nodeType===3&&/^[\s·|]+$/.test(n.textContent))n.remove();
  }else if(!existing){
@@ -233,7 +257,7 @@ if(!home){
   const visible=h=>!h.closest('[hidden],[aria-hidden="true"],nav,dialog,.gce-section-menu,.gce-replaced-toc')&&h.getClientRects().length>0;
   const label=h=>(h.innerText||h.textContent||'').replace(/\s+/g,' ').trim();
   function sectionTarget(h){
-   const section=h.closest('section[id],article[id]');
+   const section=h.closest('section[id],article[id],.subsection[id],.period[id]');
    if(section&&section.querySelector('h2,h3')===h&&!used.has(section.id))return section.id;
    if(h.id)return h.id;
    const slug=label(h).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,65)||'section';
@@ -242,10 +266,18 @@ if(!home){
   }
   function refreshMenu(){
    main.querySelectorAll('h1').forEach(h=>{if(!h.closest('dialog'))h.classList.add('gce-page-title')});
-   const candidates=[...main.querySelectorAll('h2,h3')].filter(h=>visible(h)&&label(h)&&!h.closest('table,figure,.gcw-dialog,.gce-data-assistant')&&(h.tagName==='H2'||h.id||h.parentElement?.matches('section,article')));
+   const candidates=[...main.querySelectorAll('h2,h3')].filter(h=>visible(h)&&label(h)&&!h.closest('table,figure,.gcw-dialog,.gce-data-assistant')&&(h.tagName==='H2'||h.id||h.parentElement?.matches('section,article,.subsection[id],.period[id]')));
    used.clear();const rows=[];
    for(const h of candidates){const id=sectionTarget(h);if(used.has(id))continue;used.add(id);rows.push({id,label:label(h),sub:h.tagName==='H3'})}
    if(!rows.length)return;
+   // Preserve every original jump destination. Only suppress a contextual
+   // menu once every one of its links is present in the shared outline.
+   const redundant=[...main.querySelectorAll('nav.jump,nav.period-nav')].filter(n=>{
+    if(n.querySelector('button,select,input,textarea,form'))return false;
+    const links=[...n.querySelectorAll('a[href]')];
+    return links.length>1&&links.every(a=>a.getAttribute('href').startsWith('#')&&rows.some(row=>row.id===decodeURIComponent(a.hash.slice(1))));
+   });
+   for(const n of redundant)n.classList.add('gce-replaced-toc');
    if(!menu){
     layout=document.createElement('div');layout.className='gce-page-layout';
     menu=document.createElement('aside');menu.className='gce-section-menu';
@@ -265,6 +297,7 @@ if(!home){
   }
   const queue=()=>{clearTimeout(timer);timer=setTimeout(refreshMenu,250)};
   refreshMenu();
+  main.addEventListener('gce:content-rendered',()=>{clearTimeout(timer);refreshMenu();});
   new MutationObserver(queue).observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-hidden']});
   new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['lang']});
   let scrollFrame=0;
