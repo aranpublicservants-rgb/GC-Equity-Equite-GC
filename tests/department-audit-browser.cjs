@@ -94,7 +94,7 @@ const server=http.createServer((req,res)=>{
     await source.click();
     await page.waitForFunction(id=>document.querySelector('#lang-en .dataset-picker')?.value===id&&document.querySelector('#lang-en .data-view h3')!==null,id,{timeout:30000});
    }
-   await page.locator('#language').click();
+   await page.locator('#gce-global-shell .gce-global-language').click();
    await page.waitForFunction(()=>document.documentElement.lang==='fr'&&!document.querySelector('#lang-fr').hidden,{timeout:10000});
    assert.ok(await page.locator('#lang-fr h2').count()>=8,slug+': French sections');
    if(slug==='dfo'){
@@ -110,7 +110,11 @@ const server=http.createServer((req,res)=>{
    const small=await mobile.newPage();
    await small.goto(base+slug+'/?lang=fr',{waitUntil:'domcontentloaded'});
    await small.locator('#lang-fr h2').first().waitFor({timeout:30000});
-   assert.ok(await small.locator('#lang-fr .mobile-jump select').isVisible(),slug+': mobile section selector');
+   const phoneMenu=small.locator('#lang-fr .gce-legacy-mobile-menu');
+   await phoneMenu.locator('summary').waitFor();
+   assert.equal(await phoneMenu.evaluate(details=>details.open),false,slug+': phone section menu starts collapsed');
+   await phoneMenu.locator('summary').click();
+   assert.ok(await small.locator('#lang-fr .mobile-jump select').isVisible(),slug+': mobile section selector opens');
    assert.ok(!await small.locator('#lang-fr .contents').isVisible(),slug+': mobile sticky menu must be hidden');
    await mobile.close();
    console.log('PASS '+slug+': bilingual sections, desktop menu, mobile jump control, navigation links and browser errors');

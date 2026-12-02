@@ -85,7 +85,7 @@ async function common(page, label, lang, errors) {
         await findings.waitFor({ timeout: 60000 });
         await page.click('#dew-build');
         assert.match(await page.locator('#dew-report').textContent(), lang === 'fr' ? /Principaux constats/ : /Main findings/);
-        await page.click('#switch');
+        await page.locator('#gce-global-shell .gce-global-language').click();
         await page.waitForFunction(l => document.documentElement.lang === l, lang === 'fr' ? 'en' : 'fr');
         assert.match(page.url(), new RegExp('lang=' + (lang === 'fr' ? 'en' : 'fr')), 'Language switch must update the address');
 

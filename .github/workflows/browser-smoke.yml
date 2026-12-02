@@ -32,6 +32,8 @@ jobs:
         run: |
           npm install --no-save playwright axe-core
           npx playwright install --with-deps chromium
+      - name: Verify the shared chart palette and export
+        run: node tests/chart-palette-browser.cjs
       - name: Check restored disability data and accessibility navigation
         run: node tests/accessibility-restored-browser.cjs
       - name: Verify public source catalogue and downloads
@@ -239,7 +241,7 @@ jobs:
                 await page.locator('a.gce-primary-choice[href="#equity-data"]').click();
                 await page.waitForFunction(()=>document.querySelector('#equity-data').hidden===false&&document.querySelector('#org-picker').value==='');
                 if(!await page.locator('#equity-data').isVisible())throw Error('Second homepage button should reopen public service-wide tables');
-                await page.click('#gcw-lang');
+                await page.locator('#gce-global-shell #gcw-lang').click();
                 await page.waitForFunction(()=>document.documentElement.lang==='fr'&&/Données sur l’équité/.test(document.querySelector('h1').textContent));
                 if(!/Ministères et organismes/.test(await page.locator('#department-data h2').innerText()))throw Error('French section title absent');
                 if(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+3))throw Error('Main page overflows viewport: '+mode.name);
@@ -271,7 +273,7 @@ jobs:
                 const imageBytes=fs.readFileSync(await chartImage.path());
                 if(imageBytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a')throw Error('Chart PNG download invalid');
                 await visual.getByRole('button',{name:'Both',exact:true}).click();
-                await page.locator('#language').click();
+                await page.locator('#gce-global-shell .gce-global-language').click();
                 if(await page.locator('html').getAttribute('lang')!=='fr')throw Error('Department language switch failed');
                 if(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+3))throw Error('Full profile overflows viewport: '+mode.name);
                 // Source-level audit of dedicated and shared departmental routes.
@@ -291,7 +293,7 @@ jobs:
                   if(await page.locator('#gce-depth-panel tbody tr').count()!==7)throw Error(route+' staffing indicator depth missing');
                   await page.locator('[data-depth-tab="requests"]').click();
                   if(!/applicant|Applicant|candidature/i.test(await page.locator('#gce-depth-request').inputValue()))throw Error(route+' missing actionable staffing evidence request');
-                  await page.locator('#language').click();
+                  await page.locator('#gce-global-shell .gce-global-language').click();
                   if(await page.locator('html').getAttribute('lang')!=='fr')throw Error(route+' French toggle broken');
                   if(!await page.locator('#gce-depth-root').isVisible())throw Error(route+' shared evidence hidden in French');
                   if(!/Vérification/.test(await page.locator('#gce-depth-root h2').innerText()))throw Error(route+' evidence heading not translated');
