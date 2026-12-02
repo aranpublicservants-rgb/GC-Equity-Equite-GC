@@ -226,7 +226,12 @@ async function cellText(box,rowLocator,label){
  await page.goto(base+'sources.html?lang=fr#source-navigation',{waitUntil:'domcontentloaded'});
  const sourceNav=page.locator('#source-navigation');await sourceNav.waitFor({state:'visible'});
  for(const target of ['data-catalogue.html','source-access.html','survey-file-browser.html','source-table.html','workbook-browser.html','reports.html','official-employer-publications/','data-coverage.html','register-copies.html','evidence-review.html','resource-library/']){const a=sourceNav.locator('a[href*="'+target+'"]').first();assert.ok(await a.count(),target+' retained in source navigation');assert.equal(new URL(await a.getAttribute('href'),page.url()).searchParams.get('lang'),'fr',target+' French route');}
- assert.equal(await sourceNav.locator('details li a[href*="reports.html"]').count(),7,'all specific report editions remain linked');
+ const editions=await sourceNav.locator('details li a[href]').evaluateAll(links=>links.map(link=>{const url=new URL(link.href);return [url.pathname,url.hash,url.searchParams.get('lang')];}));
+ assert.deepEqual(editions,[
+  ['/reports.html','#psc-five-year-update-2024','fr'],['/reports.html','#psc-three-year-update-2022','fr'],['/reports.html','#psc-original','fr'],
+  ['/cra/','#cra-2024-2025','fr'],['/national-research-council-of-canada/','#data-library','fr'],['/parks-canada/','#data-library','fr'],
+  ['/reports.html','#external-context','fr']
+ ],'all seven specific report editions or collections remain linked in French');
  await page.goto(base+'resource-library/?lang=fr',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('#resources article').count(),5,'community resources remain distinct from the data directory');
  assert.equal(await page.locator('main a[href*="sources.html"]').count(),1,'one source portal link');
