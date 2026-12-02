@@ -107,8 +107,13 @@ jobs:
                 const counts=await page.locator('#public-plans tbody tr td:nth-child(2)').allTextContents();
                 if(Number(counts[0].replace(/\s/g,''))<Number(counts[1].replace(/\s/g,'')))throw Error('Numeric sorting must put larger counts first');
                 await page.locator('#public-plans [data-gcw="capture-table"]').click();
-                await page.locator('#gcw-header .gcw-tools-menu summary').click();
-                await page.locator('#gcw-header [data-gcw="basket"]').click();
+                // Reloading the page collapses the supporting-tools disclosure. Open it through its visible control before using the existing workspace menu.
+                const supportingTools=page.locator('#gce-supporting-tools');
+                if(!await supportingTools.evaluate(el=>el.open))await supportingTools.locator(':scope > summary').click();
+                const toolsMenu=supportingTools.locator('#gcw-header .gcw-tools-menu');
+                if(!await toolsMenu.isVisible())throw Error('Supporting tools menu is not reachable');
+                await toolsMenu.locator('summary').click();
+                await toolsMenu.locator('[data-gcw="basket"]').click();
                 if(!await page.locator('#gcw-dialog').isVisible())throw Error('Saved evidence must be reachable from the shared menu');
                 if(!/2026/.test(await page.locator('#gcw-dialog').innerText()))throw Error('The saved table must be available for a briefing');
                 await page.locator('#gcw-dialog [data-gcw="close"]').click();
