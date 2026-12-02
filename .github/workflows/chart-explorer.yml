@@ -1,6 +1,8 @@
 name: Consolidated chart explorer verification
 on:
   workflow_dispatch:
+  pull_request:
+    paths: ['assets/data-visuals.js', 'assets/data-visuals.css', 'assets/employer-equity-csv-viewer.js', 'gc-shared-shell.js', 'tests/chart-explorer-browser.cjs', 'scripts/test-data-visuals.cjs', '.github/workflows/chart-explorer.yml']
   push:
     branches: [main]
     paths: ['assets/data-visuals.js', 'assets/data-visuals.css', 'gc-shared-shell.js', 'tests/chart-explorer-browser.cjs', 'scripts/test-data-visuals.cjs', '.github/workflows/chart-explorer.yml']

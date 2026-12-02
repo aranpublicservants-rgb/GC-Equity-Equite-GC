@@ -38,3 +38,7 @@ The stored semantic evaluation artifact from run 46417862579 confirms the spent 
 
 ## W-002: optional model failure on the current homepage
 The regression from PR #61 (head `d856eab061144c27a920931582e4558b5135b624`, five passing checks on the original branch) is reconciled with current main. Both original weak/strong query checks and the injected model-failure checks enter through the visible homepage supporting-resources link. English/French, desktop/mobile, unchanged ordinary result links, failure status and no required download remain asserted. Workflow triggers include the test and homepage. Fresh CI required; successful actual WASM inference and independent semantic quality evaluation remain separate. No production ranking or data changes.
+
+
+## Legacy exact destination continuity (2026-12-01)
+Directory consolidation removed three French variant rows and the equity.html redirect from the visible directory. A read-only replay of the frozen 630 exact-label cases found seven mismatches and one previously ambiguous label that became unique. Preserve the reviewed legacy labels in exact navigation without adding duplicate directory rows; retain the existing ambiguity contract for the shared French career label. Explicit French paths always request French, including from an English search; deduplicate displayed results after language routing. No semantic ranking changes or frozen fixture edits. Fresh regression and browser CI required.
