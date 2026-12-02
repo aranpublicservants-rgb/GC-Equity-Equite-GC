@@ -316,36 +316,76 @@ new MutationObserver(refreshLabels).observe(root,{attributes:true,attributeFilte
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,0),{once:true});else setTimeout(start,0);
 })();
 
-/* One common entry point to the existing, group-filtered federal evidence.
-   Local group pages retain their own source tables; links are not claims that
-   all indicators are published for all groups. */
+/* Common evidence navigation on all equity-group pages. Reuse the existing
+   dashboard, organization/branch explorer and source library; keep local data.
+   Same topics and order for every group. No inferred or fabricated values. */
 (()=>{
  const script=document.currentScript;if(!script?.src)return;
  const base=new URL('./',script.src);
  const relative=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
- const groups={'women-femmes/':'w','communities/indigenous/':'i','accessibility-inclusion/disability-data.html':'d','racialized-racises/':'v','communities/black/':'b','pride-fierte/':'lgbt'};
+ const groups={'women-femmes/':'w','communities/indigenous/':'i','communities/indigenous/fr.html':'i','accessibility-inclusion/disability-data.html':'d','racialized-racises/':'v','communities/black/':'b','pride-fierte/':'lgbt'};
  const group=groups[relative];if(!group)return;
- function mount(){
-  const main=document.querySelector('main,[role="main"]');
-  if(!main||document.getElementById('gce-group-comparison-links'))return;
-  const section=document.createElement('section');section.id='gce-group-comparison-links';
-  section.style.cssText='margin:1.25rem 0;padding:1rem;min-width:0;border:1px solid var(--gce-line,currentColor);border-radius:.6rem;overflow-wrap:anywhere';
+ const topics=[
+ ['all','All available data','Toutes les données disponibles'],
+ ['workforce','Representation, trends and leadership','Représentation, tendances et leadership'],
+ ['experience','Employee surveys and workplace barriers','Sondages auprès des employés et obstacles au travail'],
+ ['staffing','Hiring, promotions, departures and staffing surveys','Embauche, promotions, départs et sondages sur la dotation'],
+ ['pay','Pay and salary distribution','Rémunération et répartition salariale'],
+ ['organizations','Departments and agencies','Ministères et organismes'],
+ ['branches','Teams and branches','Équipes et directions'],
+ ['sources','Source tables and downloads','Tableaux sources et téléchargements']
+ ];
+ function start(){
+  const main=document.querySelector('main,[role="main"]');if(!main)return;
+  const section=document.createElement('section');section.id='gce-group-comparison-links';section.dataset.gceGroup=group;
+  section.style.cssText='margin:1rem 0 1.5rem;padding:1rem;box-sizing:border-box;min-width:0;border:1px solid var(--gce-line,currentColor);border-radius:.6rem;overflow-wrap:anywhere';
   const heading=document.createElement('h2'),note=document.createElement('p'),list=document.createElement('ul');
-  section.append(heading,note,list);main.append(section);
-  const topics=[
-   ['workforce','Workforce representation and employment flows','Représentation et mouvements de l’effectif'],
-   ['experience','Employee experiences: Public Service Employee Survey','Expérience des employés : Sondage auprès des fonctionnaires fédéraux'],
-   ['staffing','Hiring, advancement and staffing experiences','Embauche, avancement et expérience de la dotation'],
-   ['pay','Published salary ranges and separate derived estimates','Tranches salariales publiées et estimations dérivées distinctes']
-  ].filter(([topic])=>topic==='workforce'?group!=='lgbt':topic==='pay'?['i','d','v','b'].includes(group):true);
+  section.append(heading,note,list);
+  list.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.35rem .75rem;list-style:none;padding:0;margin:.65rem 0 0';
+  function mount(){
+   if(main.contains(section))return;
+   const hero=main.querySelector(':scope > .hero'),title=main.querySelector(':scope > h1');
+   if(hero)hero.after(section);else if(title)title.after(section);else main.prepend(section);
+  }
   function refresh(){
    const french=document.documentElement.lang.startsWith('fr');
-   heading.textContent=french?'Autres tableaux fédéraux comparables':'More comparable federal data';
-   note.textContent=french?'Ouvrez les tableaux existants avec ce groupe présélectionné. Certains indicateurs ne sont pas publiés pour tous les groupes. Les résultats des sondages ne sont pas des dénombrements de l’effectif; les valeurs manquantes ne sont pas des zéros. Consultez aussi les sources propres à cette page.':'Open existing tables with this group preselected. Some indicators are not published for every group. Survey results are not workforce counts; missing values are not zero. Also consult the sources specific to this page.';
+   heading.textContent=french?'Explorer les données existantes':'Explore existing data';
+   note.textContent=french?'Les mêmes sujets sont proposés pour chaque groupe. Les tableaux utilisent les sources déjà hébergées dans Équité-GC. Les ventilations non publiées sont signalées; les résultats des sondages ne sont pas des dénombrements de l’effectif. Les données propres au groupe restent sur cette page.':'Every group has the same topics, using the data already hosted in GC Equity. Unpublished breakdowns are identified; survey results are not workforce counts. Group-specific evidence remains on this page.';
    list.replaceChildren();
-   for(const [topic,en,fr] of topics){const li=document.createElement('li'),a=document.createElement('a'),u=new URL('index.html',base);u.searchParams.set('lang',french?'fr':'en');u.searchParams.set('group',group);u.searchParams.set('topic',topic);u.hash='equity-data';a.href=u.href;a.textContent=french?fr:en;a.style.cssText='display:inline-block;padding:.5rem 0;min-height:44px;box-sizing:border-box';li.append(a);list.append(li);}
+   for(const [topic,en,fr] of topics){
+    const li=document.createElement('li'),a=document.createElement('a'),u=new URL('index.html',base);
+    li.dataset.topic=topic;
+    u.searchParams.set('lang',french?'fr':'en');u.searchParams.set('group',group);
+    if(topic==='organizations'||topic==='branches'){
+     u.hash='department-data';u.searchParams.set('orgTopic',topic==='branches'?'branches':'all');
+    }else{
+     u.hash='equity-data';if(topic!=='all')u.searchParams.set('topic',topic);
+    }
+    let href=u.href,extra='';
+    if(topic==='pay'&&group==='w'){
+     const pay=document.getElementById('pay');if(pay)href='#pay';
+    }
+    if(topic==='pay'&&group==='lgbt'){
+     // No group salary series in the common dashboard. Show sources, not an
+     // empty pay view or a different group's figures.
+     u.searchParams.set('topic','sources');href=u.href;
+     extra=french?'Aucune série salariale propre au groupe dans les tableaux communs; consulter les sources.':'No group salary series in the common tables; consult sources.';
+    }
+    if(topic==='workforce'&&group==='lgbt'){
+     extra=french?'Données de sondage et limites des dénombrements de l’effectif.':'Survey evidence and workforce-count limitations.';
+     u.searchParams.set('topic','experience');href=u.href;
+    }
+    if(topic==='sources')extra=french?'Bibliothèque complète; certaines tables couvrent plusieurs groupes.':'Full library; some source tables cover multiple groups.';
+    a.href=href;a.textContent=french?fr:en;a.style.cssText='display:block;padding:.65rem .7rem;min-height:44px;box-sizing:border-box;border:1px solid var(--gce-line,currentColor);border-radius:.35rem;font-weight:650';li.append(a);
+    if(extra){const small=document.createElement('small');small.textContent=extra;small.style.cssText='display:block;margin:.3rem .25rem .5rem';li.append(small);}
+    list.append(li);
+   }
   }
-  refresh();new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  mount();refresh();
+  // The Black page rebuilds its main element when its language or data changes.
+  // Reattach the same node rather than duplicating links or listeners.
+  new MutationObserver(()=>{if(!main.contains(section))mount();}).observe(main,{childList:true});
+  new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
