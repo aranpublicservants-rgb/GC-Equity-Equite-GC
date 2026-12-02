@@ -411,7 +411,28 @@
       else if (sec.type === "record") main += record(sec);
       else if (sec.type === "text") main += '<section aria-labelledby="' + esc(sec.id) + '-title"><h2 id="' + esc(sec.id) + '-title">' + esc(tr(sec.title)) + "</h2>" + tr(sec.paragraphs).map(p => "<p>" + esc(p) + "</p>").join("") + "</section>";
     }
-    app.innerHTML = header() + '<main id="main" tabindex="-1">' + firstVisit() + main + related() + "</main>" + footer();
+    // Keep the main element and shared sidebar alive when an asynchronous
+    // dataset load or a control change re-renders the tool.
+    const currentMain = app.querySelector('main#main');
+    const layout = currentMain?.closest('.gce-page-layout');
+    if (layout) {
+      const headerTemplate = document.createElement('template');
+      headerTemplate.innerHTML = header();
+      const currentHeader = app.querySelector('header.site-header');
+      const newHeader = headerTemplate.content.querySelector('header.site-header');
+      if (currentHeader && newHeader) {
+        if (currentHeader.querySelector('h1.gce-page-title')) newHeader.querySelector('h1')?.classList.add('gce-page-title');
+        currentHeader.replaceWith(newHeader);
+      }
+      currentMain.innerHTML = firstVisit() + main + related();
+      const footerTemplate = document.createElement('template');
+      footerTemplate.innerHTML = footer();
+      const currentFooter = app.querySelector('footer');
+      const newFooter = footerTemplate.content.querySelector('footer');
+      if (currentFooter && newFooter) currentFooter.replaceWith(newFooter);
+    } else {
+      app.innerHTML = header() + '<main id="main" tabindex="-1">' + firstVisit() + main + related() + "</main>" + footer();
+    }
     for (const sec of P.sections) if (sec.type === "library" && st.query[sec.id]) filter(sec.id);
     if (focusSwitch) $("switch").focus();
   }

@@ -71,8 +71,11 @@ assert.equal(await page.locator('#tab-experience').getAttribute('aria-current'),
 assert.equal(await page.locator('#view-intro').isVisible(),true);assert.equal(await page.locator('#view-representation').isVisible(),true);
 await page.locator('#tab-representation').click();
 assert.equal(new URL(page.url()).hash,'#view-representation');
-assert.equal(await page.locator('#tab-representation').getAttribute('aria-selected'),'true');
+assert.equal(await page.locator('#tab-representation').getAttribute('aria-current'),'location');
+assert.equal(await page.locator('#tab-experience').getAttribute('aria-current'),null);
+assert.equal(await page.locator('#view-experience').isVisible(),true);assert.equal(await page.locator('#view-representation').isVisible(),true);
 await page.goBack();await page.locator('#view-experience').waitFor({state:'visible'});
+assert.equal(await page.locator('#tab-experience').getAttribute('aria-current'),'location');
 console.log('PASS Indigenous direct links and continuous evidence',width);
 // Organization and employee group selections carry from one tool to the next.
 await page.goto(base+'where-data-agree.html?lang=en&group=black&org=Fisheries%20and%20Oceans%20Canada',{waitUntil:'domcontentloaded',timeout:90000});

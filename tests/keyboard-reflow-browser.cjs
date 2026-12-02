@@ -158,7 +158,7 @@ async function targets(page) {
     if (kb.trap) findings.push(`${k}: keyboard focus stuck`);
     if (kb.noFocusIndicator) findings.push(`${k}: ${kb.noFocusIndicator} controls with no visible focus, e.g. ${kb.noFocusIndicatorExamples.join('; ')}`);
     if (!kb.skipLinkInFirstFiveStops) findings.push(`${k}: no skip link among the first Tab stops`);
-    if (v.reflow320.sidewaysScroll) findings.push(`${k}: scrolls sideways at 320 px`);
+    if (v.reflow320.sidewaysScroll) findings.push(`${k}: scrolls sideways at 320 px; overflowing elements: ${v.reflow320.widest.join('; ') || 'inspect report'}`);
     if (v.targets.failing) findings.push(`${k}: ${v.targets.failing} small, crowded tap targets, e.g. ${v.targets.examples.join('; ')}`);
     if (st.h1 !== 1 || st.headingSkips.length || !st.main || st.chartsWithoutTextAlternative) findings.push(`${k}: structure ${JSON.stringify(st)}`);
   }
