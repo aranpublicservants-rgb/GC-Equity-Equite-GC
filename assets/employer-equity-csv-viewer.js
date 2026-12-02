@@ -73,7 +73,20 @@
         });
         tbody.appendChild(trNode);
       }
-      table.appendChild(tbody); panel.appendChild(table);
+      table.appendChild(tbody);
+      // The preview is paginated, but eligible charts must use the complete published file.
+      // Keep unrecognized schemas as tables and never infer missing or suppressed values.
+      table._gceVisualData = {
+        headers, rows: values.map(row => headers.map((_, i) => row[i] == null ? '' : row[i])),
+        title: caption.textContent, lang: language(card), scope: 'filtered',
+        sources: [{url: link.href, label: link.textContent.trim()}]
+      };
+      if (values.some(row => row.length !== headers.length)) {
+        delete table._gceVisualData;
+        table.setAttribute('data-no-visual', '');
+      }
+      panel.appendChild(table);
+      window.GCEquityVisuals?.update?.(table);
       status.textContent = tr('Showing ' + Math.min(shown,total) + ' of ' + total + ' source rows.',
                               'Affichage de ' + Math.min(shown,total) + ' des ' + total + ' lignes sources.', card);
       if (shown < total) {
