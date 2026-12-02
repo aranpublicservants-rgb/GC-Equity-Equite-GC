@@ -34,7 +34,7 @@ async function test(){
    try{
     await context.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
     const page=await context.newPage();
-    const label=lang==='fr'?'Guide du site avec IA':'AI site guide';
+    const label=lang==='fr'?'Assistant du site':'Site Assistant';
     const start=new URL('equity-history/employee-networks/',base);
     start.searchParams.set('lang',lang);
     start.searchParams.set('org','Fisheries and Oceans Canada');
@@ -44,6 +44,7 @@ async function test(){
     await guide.waitFor();
     assert.equal(await guide.count(),1);
     assert.equal(await guide.innerText(),label);
+    assert.equal(await guide.locator('svg[aria-hidden="true"] circle').count(),1,'Search icon is present and decorative');
     assert.ok((await guide.boundingBox()).x<width/2);
     assert.equal(await page.locator('#timeSearch').count(),1,'The history filter is a separate tool');
     assert.equal(await page.locator('#gce-global-shell nav a').count(),3);
@@ -57,6 +58,8 @@ async function test(){
     const input=page.locator('#gce-local-query');
     await input.waitFor();
     const ai=page.getByRole('button',{name:lang==='fr'?'Rechercher par sens (IA)':'Search by meaning (AI)',exact:true});
+    assert.equal(await ai.isVisible(),false,'Optional search does not clutter the main form');
+    await page.getByText(lang==='fr'?'Autres options de recherche':'More search options',{exact:true}).click();
     assert.ok(await ai.isVisible(),'The optional local AI action remains available');
     await input.fill(lang==='fr'?'mesures d’adaptation au travail':'workplace accommodation');
     await input.press('Enter');
@@ -75,6 +78,13 @@ async function test(){
     await guide.click();
     assert.equal(new URL(page.url()).hash,'#gce-local-search');
     assert.ok(await page.locator('#gce-local-query').isVisible());
+    await page.waitForFunction(()=>document.activeElement?.id==='gce-local-query');
+    await input.fill('zzzqxxyvvqzzzxx');
+    await input.press('Enter');
+    await page.locator('#gce-local-search a[href*="website-directory"]').waitFor();
+    await page.getByRole('button',{name:lang==='fr'?'Effacer':'Clear',exact:true}).click();
+    assert.equal(await input.inputValue(),'');
+    assert.equal(await page.locator('#gce-local-search a[href*="website-directory"]').count(),0);
     assert.ok(await page.locator('#route-query').isVisible(),'The directory filter is a separate tool');
     console.log('Site guide verified:',lang,width);
    }finally{await context.close()}
