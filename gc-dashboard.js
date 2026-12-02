@@ -717,6 +717,16 @@ function publicTables(){
  [L('Question and response','Question et réponse'),L('All respondents (%)','Tous les répondants (%)'),...(sgKey!=='all'?[groupWord(current)+' (%)']:[])],
  qs.map(q=>[questionName(q),P(all[q]),...(sgKey!=='all'?[P(by[sgKey]?.[q])]:[])]),'public-survey-2024'),
  L('2024 Public Service Employee Survey','Sondage auprès des fonctionnaires fédéraux de 2024'),source.pses);
+ // Compare the same published survey measure across organizations for every
+ // employee group. Include only rows that have an actual published group value.
+ if(sgKey!=='all'){
+  const organizations=Object.entries(m.EEG_DEPT).filter(([name])=>name!=='Public Service').sort((a,b)=>deptName(a[0]).localeCompare(deptName(b[0]),lang()?'fr':'en'));
+  const rows=organizations.flatMap(([name,record])=>qs.filter(q=>number(record[sgKey]?.[q])!==null).map(q=>[deptName(name),questionName(q),P(m.PSES_DEPT[name]?.[q]),P(record[sgKey][q])]));
+  out+=sCard('public-survey-by-organization',L('2024 employee survey: compare organizations for the selected group','SAFF 2024 : comparer les organismes pour le groupe choisi'),
+   L('Published results for the measures in this extract. Search by organization or question code, sort columns, or download the full table. Only published group values appear; a missing result is not zero. All-respondent values are separate benchmarks, not a different employee group.','Résultats publiés pour les mesures de cet extrait. Recherchez un organisme ou un code de question, triez les colonnes ou téléchargez le tableau complet. Seules les valeurs publiées du groupe figurent ici; une valeur manquante ne vaut pas zéro. Les valeurs de l’ensemble des répondants sont des repères distincts, et non un autre groupe.'),
+   table(L('2024 survey results by organization and question','Résultats du SAFF 2024 par organisme et question'),[L('Organization','Organisme'),L('Question and response','Question et réponse'),L('All respondents (%)','Tous les répondants (%)'),groupWord(current)+' (%)'],rows,'public-pses-2024-'+current+'-organizations'),
+   L('2024 Public Service Employee Survey','Sondage auprès des fonctionnaires fédéraux de 2024'),source.pses);
+ }
  const yoy=m.YOY['Public Service']||{};
  out+=sCard('public-survey-change',L('Change in survey results, 2022 to 2024','Évolution des résultats du sondage, 2022 à 2024'),
  L('Comparisons are for all public service respondents, not broken down by the selected group. A positive numerical change is not necessarily a favourable outcome.','Ces comparaisons portent sur tous les répondants de la fonction publique, sans ventilation par le groupe choisi. Une augmentation numérique n’est pas nécessairement un résultat favorable.'),
