@@ -389,3 +389,80 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
+
+/* W-009: additive evidence for Black and Indigenous employees.
+   Read existing hosted source files only; original community evidence remains intact. */
+(()=>{
+ const script=document.currentScript;if(!script?.src)return;
+ const base=new URL('./',script.src),path=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
+ const group=path==='communities/black/'?'black':/^communities\/indigenous\/(?:fr\.html)?$/.test(path)?'ind':null;
+ if(!group)return;
+ const fr=()=>document.documentElement.lang.startsWith('fr'),L=(en,f)=>fr()?f:en;
+ const el=(tag,parent,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(parent)parent.append(n);return n};
+ const number=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))?Number(v):null;
+ const fmt=(v,suffix='')=>number(v)===null?L('Not published','Non publié'):Number(v).toLocaleString(fr()?'fr-CA':'en-CA',{maximumFractionDigits:2})+suffix;
+ const label=()=>group==='black'?L('Black respondents','Répondants noirs'):L('Indigenous respondents','Répondants autochtones');
+ const asset=p=>new URL(p,base).href;
+ const request=(p,type)=>fetch(asset(p)).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return type==='json'?r.json():r.text()});
+ function download(rows,name){
+  const cell=v=>{let s=String(v??'');if(/^[=+@]/.test(s)||/^-(?!\d)/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const blob=new Blob(['\uFEFF'+rows.map(row=>row.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=el('a',document.body);a.href=url;a.download=name;a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }
+ function start(){
+  const main=document.querySelector('main,[role="main"]');if(!main)return;
+  const panel=el('section');panel.id='gce-group-extra-evidence';panel.style.cssText='margin:1rem 0;padding:1rem;border:1px solid var(--gce-line,currentColor);border-radius:.6rem;min-width:0;box-sizing:border-box;overflow-wrap:anywhere';
+  const title=el('h2',panel),intro=el('p',panel);
+  const staffing=el('details',panel),staffSummary=el('summary',staffing),staffBody=el('div',staffing);
+  const salary=el('details',panel),paySummary=el('summary',salary),payBody=el('div',salary);
+  for(const summary of [staffSummary,paySummary])summary.style.cssText='cursor:pointer;font-weight:650;padding:.65rem 0;min-height:44px;box-sizing:border-box';
+  let staffData=null,payData=null,staffPending=false,payPending=false,question='STA_14A',org='';
+  const mount=()=>{if(main.contains(panel))return;const previous=main.querySelector('#gce-group-comparison-links');if(previous)previous.after(panel);else main.prepend(panel)};
+  function heading(){title.textContent=L('Additional data from existing federal datasets','Données supplémentaires tirées des jeux de données fédéraux existants');intro.textContent=L('These tables supplement the evidence on this page. They use the same source files as the main GC Equity explorer.','Ces tableaux complètent les données de cette page. Ils utilisent les mêmes fichiers sources que l’explorateur principal Équité-GC.');staffSummary.textContent=L('2025 staffing survey by organization','Sondage sur la dotation de 2025 par organisme');paySummary.textContent=L('Median salary estimates, 2017–2025','Estimations du salaire médian, 2017-2025');}
+  function source(parent,url,text){const p=el('p',parent),a=el('a',p,text);a.href=url;return a}
+  function table(parent,headers,rows,filename){
+   const wrap=el('div',parent);wrap.style.cssText='overflow:auto;max-width:100%;margin:.75rem 0';wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',headers[0]);
+   const t=el('table',wrap);t.style.cssText='width:100%;border-collapse:collapse;min-width:26rem';const tr=el('tr',el('thead',t));
+   headers.forEach(h=>{const c=el('th',tr,h);c.scope='col';c.style.cssText='padding:.5rem;text-align:start;border-bottom:1px solid currentColor'});
+   const body=el('tbody',t);for(const row of rows){const tr=el('tr',body);row.forEach((v,i)=>{const c=el(i===0?'th':'td',tr,v);if(i===0)c.scope='row';c.style.cssText='padding:.4rem .5rem;text-align:start;border-bottom:1px solid var(--gce-line,currentColor)'})}
+   const button=el('button',parent,L('Download this table (CSV)','Télécharger ce tableau (CSV)'));button.type='button';button.style.minHeight='44px';button.addEventListener('click',()=>download([headers,...rows],filename));
+  }
+  function renderStaff(){
+   if(!staffData)return;staffBody.replaceChildren();const d=staffData;
+   const qLabel=el('label',staffBody,L('Staffing survey question','Question du sondage sur la dotation')+' '),select=el('select',qLabel);
+   select.style.cssText='max-width:100%;display:block;width:100%;min-height:44px;margin:.3rem 0 .8rem';
+   for(const [id,q] of Object.entries(d.questions)){const opt=el('option',select,id+' · '+(fr()?q.fr:q.en));opt.value=id}select.value=question;
+   select.addEventListener('change',()=>{question=select.value;renderStaff()});
+   const orgLabel=el('label',staffBody,L('Organization','Organisme')+' '),picker=el('select',orgLabel);
+   picker.style.cssText='max-width:100%;display:block;width:100%;min-height:44px;margin:.3rem 0 .8rem';
+   const opts=Object.entries(d.orgs).filter(([k,v])=>v[group]&&Object.values(v[group]).some(x=>number(x)!==null)).sort((a,b)=>(fr()?a[1].fr||a[0]:a[0]).localeCompare(fr()?b[1].fr||b[0]:b[0]));
+   const all=el('option',picker,L('All organizations with published group results','Tous les organismes ayant des résultats publiés pour le groupe'));all.value='';
+   for(const [k,v] of opts){const o=el('option',picker,fr()?v.fr||k:k);o.value=k}picker.value=org;
+   picker.addEventListener('change',()=>{org=picker.value;renderStaff()});
+   const q=d.questions[question];el('p',staffBody,L('Respondent population: ','Population de répondants : ')+(fr()?q.base_fr:q.base));
+   el('p',staffBody,L('Percentages are reported survey responses, not workforce counts. Missing results are not zero.','Les pourcentages correspondent aux réponses au sondage, et non à des dénombrements de l’effectif. Les résultats manquants ne valent pas zéro.'));
+   const selected=opts.filter(([k])=>!org||org===k);
+   const rows=selected.map(([k,v])=>[fr()?v.fr||k:k,fmt(v.all?.[question],'%'),fmt(v[group]?.[question],'%')]);
+   table(staffBody,[L('Organization','Organisme'),L('All respondents','Tous les répondants'),label()],rows,group+'-staffing-2025-'+question+'.csv');
+   source(staffBody,d.dataset,L('Public Service Commission: 2025 Staffing and Non-Partisanship Survey','Commission de la fonction publique : Sondage sur la dotation et l’impartialité politique de 2025'));
+   source(staffBody,asset('data/snps-2025-by-organization.json'),L('Download the hosted source extract (JSON)','Télécharger l’extrait source hébergé (JSON)'));
+  }
+  function renderPay(){
+   if(!payData)return;payBody.replaceChildren();el('p',payBody,L('Independent derived estimates, not official Treasury Board median salaries. Differences are descriptive and do not establish unequal pay for equal work.','Estimations dérivées indépendantes, et non salaires médians officiels du Conseil du Trésor. Les écarts sont descriptifs et ne démontrent pas une rémunération inégale pour un travail égal.'));
+   const key=group==='black'?'Black Employees':'Indigenous Employees';
+   const lines=payData.trim().split(/\r?\n/).map(line=>line.split(',').map(v=>v.replace(/^"|"$/g,'').trim()));
+   const heads=lines.shift(),y=heads.indexOf('Year'),a=heads.indexOf('All Employees'),g=heads.indexOf(key);
+   if([y,a,g].some(i=>i<0)){el('p',payBody,L('Source columns unavailable.','Colonnes sources non disponibles.'));return}
+   const rows=lines.map(row=>[row[y],fmt(row[a],' $'),fmt(row[g],' $')]);
+   table(payBody,[L('Year','Année'),L('All employees','Tous les employés'),group==='black'?L('Black employees','Employés noirs'):L('Indigenous employees','Employés autochtones')],rows,group+'-median-salary-2017-2025.csv');
+   source(payBody,asset('data/october-2026/DI_medians_salary_by_group_2017-2025.csv'),L('Download the original hosted analytical CSV','Télécharger le fichier CSV analytique original hébergé'));
+  }
+  async function loadStaff(){if(staffData||staffPending||!staffing.open)return;staffPending=true;staffBody.textContent=L('Loading existing staffing data…','Chargement des données existantes sur la dotation…');try{staffData=await request('data/snps-2025-by-organization.json','json');renderStaff()}catch(e){staffBody.textContent=L('Source unavailable. Close and reopen to retry.','Source indisponible. Fermez et rouvrez pour réessayer.')}finally{staffPending=false}}
+  async function loadPay(){if(payData||payPending||!salary.open)return;payPending=true;payBody.textContent=L('Loading existing salary data…','Chargement des données salariales existantes…');try{payData=await request('data/october-2026/DI_medians_salary_by_group_2017-2025.csv','text');renderPay()}catch(e){payBody.textContent=L('Source unavailable. Close and reopen to retry.','Source indisponible. Fermez et rouvrez pour réessayer.')}finally{payPending=false}}
+  staffing.addEventListener('toggle',loadStaff);salary.addEventListener('toggle',loadPay);
+  heading();mount();
+  new MutationObserver(()=>{if(!main.contains(panel))mount()}).observe(main,{childList:true});
+  new MutationObserver(()=>{heading();renderStaff();renderPay()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
