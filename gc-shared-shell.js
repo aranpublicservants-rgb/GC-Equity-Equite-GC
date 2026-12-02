@@ -232,13 +232,18 @@ if(!home){
  // Reuse established section navigation where it already has the complete
  // page outline or native behavior. Preserve its original nodes and listeners.
  const nativeMenu = /\/communities\/indigenous\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('nav.tabs'):
+   /\/equity-history\/employee-networks\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('#employee-history-section-nav'):
    /\/equity-history\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('#secnav'):
    /\/reports\.html$/.test(location.pathname)?main.querySelector('nav.report-nav'):
    /\/barrier-comparisons\/(?:index\.html)?$/.test(location.pathname)?main.querySelector('.barrier-controls'):null;
  if(nativeMenu && nativeMenu.querySelector('a[href],button')){
   const layout=document.createElement('div');layout.className='gce-page-layout';
   const menu=document.createElement('aside');menu.className='gce-section-menu gce-native-section-menu';
-  const details=document.createElement('details');details.open=true;
+  const details=document.createElement('details');
+  details.open=nativeMenu.id!=='employee-history-section-nav'||!matchMedia('(max-width:850px)').matches;
+  if(nativeMenu.id==='employee-history-section-nav'){
+   nativeMenu.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')&&matchMedia('(max-width:850px)').matches)details.open=false;});
+  }
   const summary=document.createElement('summary');summary.className='gce-section-menu-title';
   const update=()=>{summary.textContent=t('On this page','Sur cette page');};
   update();new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['lang']});
