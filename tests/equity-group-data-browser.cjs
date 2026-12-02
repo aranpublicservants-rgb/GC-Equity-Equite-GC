@@ -34,6 +34,15 @@ const topics=['all','workforce','experience','staffing','pay','organizations','b
    const count=Object.entries(model.EEG_DEPT).filter(([name])=>name!=='Public Service').flatMap(([name,v])=>Object.keys(model.PSES_QMETA).filter(q=>v[sourceGroup]?.[q]!==null&&v[sourceGroup]?.[q]!==undefined&&v[sourceGroup]?.[q]!==''&&Number.isFinite(Number(v[sourceGroup][q])))).length;
    const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('#public-survey-by-organization .gce-download').click()]);
    const csv=fs.readFileSync(await dl.path(),'utf8');assert.equal(csv.trim().split(/\r?\n/).length,count+2,'source rows plus caption and header');
+   await page.goto(base+'index.html?lang='+lang+'&group='+key+'&topic=sources#equity-data',{waitUntil:'domcontentloaded',timeout:90000});
+   const collections=page.locator('#gce-raw-kind');await collections.waitFor({state:'visible',timeout:90000});
+   const categories=await collections.locator('option').evaluateAll(x=>x.map(n=>n.value));
+   for(const category of ['recommended','psc','women','tbs','derived','restored'])assert.ok(categories.includes(category),'keep all source collections '+key+' '+category);
+   assert.equal(await collections.inputValue(),'recommended');
+   const suggested=await page.locator('#gce-raw-file option').evaluateAll(x=>x.map(n=>n.textContent));
+   assert.ok(suggested.length>0,'suggested group sources available');
+   if(key==='lgbt')assert.ok(suggested.some(t=>/sexual orientation/i.test(t))&&suggested.some(t=>/identity/i.test(t)),'retain 2025 identity and orientation sources');
+   await collections.selectOption('restored');assert.ok(await page.locator('#gce-raw-file option').count()>suggested.length||await page.locator('#gce-raw-file option').count()>0);
    await page.goto(base+'index.html?lang='+lang+'&group='+key+'&orgTopic=branches#department-data',{waitUntil:'domcontentloaded',timeout:90000});
    await page.waitForFunction(()=>document.querySelector('#org-picker')?.options.length>10);
    assert.equal(await page.locator('#org-group-picker').inputValue(),key);assert.equal(await page.locator('#org-topic-picker').inputValue(),'branches');
