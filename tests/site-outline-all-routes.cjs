@@ -23,7 +23,8 @@ const extra=tracked.filter(p=>{
  if(/http-equiv=["']?refresh/i.test(html)||html.trimStart().startsWith('<!-- source')||!html.includes('data-gce-shared-shell'))return false;
  return !indexed.has(canonical(p));
 }).map(p=>({path:p,group:'additional-tracked-page'}));
-const allRoutes=[...registry,...extra];
+const homeRoute=registry.some(r=>r.path==='index.html'||r.path==='')?[]:[{path:'index.html',group:'home'}];
+const allRoutes=[...homeRoute,...registry,...extra];
 const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>[1280,390].map(width=>({route:r.path,group:r.group,lang,width}))));
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
