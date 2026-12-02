@@ -22,6 +22,13 @@ const server=http.createServer((req,res)=>{
 });
 const select='#gce-home-ai-guide,#gce-global-shell .gce-global-ai-guide';
 
+async function checkIcon(guide){
+ const icon=guide.locator('.gce-site-assistant-icon[aria-hidden="true"]');
+ assert.equal(await icon.count(),1,'The search icon is decorative');
+ assert.ok((await icon.boundingBox()).width>=16,'The magnifying glass is visible');
+ assert.equal(await guide.locator('svg,button').count(),0,'The launcher is not treated as a chart');
+}
+
 async function test(){
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port+prefix;
@@ -44,7 +51,7 @@ async function test(){
     await guide.waitFor();
     assert.equal(await guide.count(),1);
     assert.equal(await guide.innerText(),label);
-    assert.equal(await guide.locator('svg[aria-hidden="true"] circle').count(),1,'Search icon is present and decorative');
+    await checkIcon(guide);
     assert.ok((await guide.boundingBox()).x<width/2);
     assert.equal(await page.locator('#timeSearch').count(),1,'The history filter is a separate tool');
     assert.equal(await page.locator('#gce-global-shell nav a').count(),3);
@@ -55,6 +62,8 @@ async function test(){
     await page.waitForURL(expected.href);
     assert.equal(await guide.count(),1,'The homepage must not duplicate its pinned launcher');
     assert.equal(await guide.getAttribute('id'),'gce-home-ai-guide');
+    await checkIcon(guide);
+    assert.equal(await guide.getByRole('button').count(),0,'No chart controls inside the homepage launcher');
     const input=page.locator('#gce-local-query');
     await input.waitFor();
     const ai=page.getByRole('button',{name:lang==='fr'?'Rechercher par sens (IA)':'Search by meaning (AI)',exact:true});

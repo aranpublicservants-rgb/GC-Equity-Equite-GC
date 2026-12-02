@@ -33,7 +33,7 @@ function mount(){
  const brand=el('a','',entry);brand.className='gce-global-brand';
  // The homepage already has a pinned entry. Other pages share this same guide.
  const guide=document.querySelector('#gce-home-ai-guide')?null:el('a','',entry);
- if(guide){guide.className='gce-global-ai-guide';guide.dataset.gceSiteGuide='1';guide.innerHTML='<svg class="gce-site-assistant-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg><span></span>';guide.addEventListener('click',event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||guide.getAttribute('href')!=='#gce-local-search')return;requestAnimationFrame(()=>document.getElementById('gce-local-query')?.focus({preventScroll:true}));});}
+ if(guide){guide.className='gce-global-ai-guide';guide.dataset.gceSiteGuide='1';guide.innerHTML='<span class="gce-site-assistant-icon" aria-hidden="true"></span><span></span>';guide.addEventListener('click',event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||guide.getAttribute('href')!=='#gce-local-search')return;requestAnimationFrame(()=>document.getElementById('gce-local-query')?.focus({preventScroll:true}));});}
  const nav=el('nav','',inner);
  const items=[['index.html','department-data','Departments and agencies','Ministères et organismes'],['index.html','equity-groups','Equity groups','Groupes visés par l’équité'],['index.html','equity-data','Equity across the public service','Équité dans la fonction publique']];
  const links=items.map(()=>el('a','',nav));
