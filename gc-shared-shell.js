@@ -225,6 +225,7 @@ if(!home){
    h.id=id;return id;
   }
   function refreshMenu(){
+   main.querySelectorAll('h1').forEach(h=>{if(!h.closest('dialog'))h.classList.add('gce-page-title')});
    const candidates=[...main.querySelectorAll('h2,h3')].filter(h=>visible(h)&&label(h)&&!h.closest('table,figure,.gcw-dialog,.gce-data-assistant')&&(h.tagName==='H2'||h.id||h.parentElement?.matches('section,article')));
    used.clear();const rows=[];
    for(const h of candidates){const id=sectionTarget(h);if(used.has(id))continue;used.add(id);rows.push({id,label:label(h),sub:h.tagName==='H3'})}
