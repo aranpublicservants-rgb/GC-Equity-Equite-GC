@@ -16,3 +16,12 @@
 dl{grid-template-columns:minmax(0,1fr) minmax(0,2.5fr)}
 dl dt,dl dd{overflow-wrap:anywhere;min-width:0}
 @media (max-width:30rem){dl{grid-template-columns:minmax(0,1fr)}}
+
+/* Give each action-plan checkbox its own tap target on phones. */
+@media (max-width: 40rem) {
+  #plan-checklist input[type="checkbox"] {
+    min-inline-size: 24px;
+    min-block-size: 24px;
+    flex: 0 0 24px;
+  }
+}

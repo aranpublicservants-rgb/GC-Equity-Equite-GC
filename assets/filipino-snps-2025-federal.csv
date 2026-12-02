@@ -1,0 +1,845 @@
+﻿dept_f,dept_e,pg_05_f,pg_05_e,question,question_value_f,question_value_e,shr_w_resp,total_w_resp
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,AGG_35,24 ans ou moins,24 years or under,0.032,107
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,AGG_35,25 à 29 ans,25 to 29 years,0.169,570
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,AGG_35,30 à 34 ans,30 to 34 years,0.149,500
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,AGG_35,35 à 39 ans,35 to 39 years,0.131,440
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,AGG_35,40 à 44 ans,40 to 44 years,0.141,475
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,AGG_35,45 à 49 ans,45 to 49 years,0.136,459
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,AGG_35,50 à 54 ans,50 to 54 years,0.108,364
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,AGG_35,55 à 59 ans,55 to 59 years,0.064,215
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,AGG_35,60 ans ou plus,60 years or over,0.069,232
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,AGG_35,Tous les répondants,All respondents,1,3363
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,ALL_D30A,Direction,Executive,0.007,24
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,ALL_D30A,Scientifique et professionnelle,Scientific and Professional,0.147,490
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,ALL_D30A,Administration et service extérieur,Administration and Foreign Services,0.471,1565
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,ALL_D30A,Technique,Technical,0.131,436
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,ALL_D30A,Soutien administratif,Administrative Support,0.151,502
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,ALL_D30A,Exploitation,Operational,0.065,216
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,ALL_D30A,Autre,Other,0.027,89
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,ALL_D30A,Tous les répondants,All respondents,1,3322
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,COM_10A,Oui,Yes,0.107,360
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,COM_10A,Non,No,0.163,548
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,COM_10A,Je ne sais pas,Don't know,0.729,2447
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,COM_10A,Tous les répondants,All respondents,1,3356
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,DDIS_FL,"Oui, a au moins une incapacité","Yes, has at least one disability",0.23,718
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,DDIS_FL,"Non, n’a pas d’incapacité","No, does not have a disability",0.77,2409
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,DDIS_FL,Tous les répondants,All respondents,1,3128
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,DPTSIZE,"Grande (≥ 2,000)","Large (>= 2,000)",0.928,3123
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,DPTSIZE,"Moyenne (500 à 1,900)","Medium (500 to 1,999)",0.045,151
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,DPTSIZE,Petite (100 à 499),Small (100 to 499),0.025,83
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,DPTSIZE,Très petite (< 100),Very small (< 100),0.003,9
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,DPTSIZE,Tous les répondants,All respondents,1,3365
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,ED_01,Niveau inférieur à un diplôme d’études secondaires ou à son équivalent,Less than high school diploma or its equivalent,0.006,21
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,ED_01,Diplôme d’études secondaires ou attestation d’équivalence d’études secondaires,High school diploma or a high school equivalency certificate,0.075,251
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,ED_01,Certificat ou diplôme d’une école de métiers,Trades certificate or diploma,0.036,122
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,ED_01,"Certificat ou diplôme d’un collège, d’un cégep ou d’un autre établissement non universitaire (autre que les ce","College, CEGEP or other non-university certificate or diploma (other than trades certificates or diplomas)",0.188,633
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,ED_01,Certificat ou diplôme universitaire inférieur au baccalauréat,University certificate or diploma below the bachelor's level,0.06,201
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,ED_01,"Baccalauréat Par exemple: B.A., B.Sc., B.Ed., LL.B.","Bachelor's degree (for example: BA, BA (Honours), BSc, BEd, LLB)",0.478,1607
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,ED_01,"Certificat, diplôme ou grade universitaire supérieur au baccalauréat","University certificate, diploma or degree above the bachelor's level",0.157,528
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,ED_01,Tous les répondants,All respondents,1,3363
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,EE,Membre d’un groupe d’EE,Member of an EE group,1,3366
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,EE,Pas membre d’un groupe d’EE,Not a member of an EE group,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,EE,Tous les répondants,All respondents,1,3366
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,FOL_05,Anglais,English,0.965,3247
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,FOL_05,Français,French,0.035,119
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,FOL_05,Tous les répondants,All respondents,1,3366
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_10,Homme,Man,0.413,1309
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_10,Femme,Woman,0.568,1800
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_10,Autre genre,Another gender,0.02,62
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_10,Tous les répondants,All respondents,1,3170
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_1,Non sélectionné,Not selected,0.98,3189
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_1,Sélectionné,Selected,0.02,65
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_1,Tous les répondants,All respondents,1,3255
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_2,Non sélectionné,Not selected,0.941,3064
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_2,Sélectionné,Selected,0.059,191
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_2,Tous les répondants,All respondents,1,3255
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_3,Non sélectionné,Not selected,0.954,3106
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_3,Sélectionné,Selected,0.046,149
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_3,Tous les répondants,All respondents,1,3255
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_4,Non sélectionné,Not selected,0.982,3195
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_4,Sélectionné,Selected,0.018,60
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_4,Tous les répondants,All respondents,1,3255
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_5,Non sélectionné,Not selected,0.975,3174
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_5,Sélectionné,Selected,0.025,81
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_5,Tous les répondants,All respondents,1,3255
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_6,Non sélectionné,Not selected,0.334,1086
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_6,Sélectionné,Selected,0.666,2168
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_6,Tous les répondants,All respondents,1,3255
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_7,Non sélectionné,Not selected,0.963,3136
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_7,Sélectionné,Selected,0.037,119
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_7,Tous les répondants,All respondents,1,3255
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_8,Non sélectionné,Not selected,0.785,2555
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_8,Sélectionné,Selected,0.215,700
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11A_8,Tous les répondants,All respondents,1,3255
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_1,Non sélectionné,Not selected,0.34,929
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_1,Sélectionné,Selected,0.66,1806
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_1,Tous les répondants,All respondents,1,2735
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_2,Non sélectionné,Not selected,0.979,2678
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_2,Sélectionné,Selected,0.021,57
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_2,Tous les répondants,All respondents,1,2735
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_3,Non sélectionné,Not selected,0.977,2672
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_3,Sélectionné,Selected,0.023,63
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_3,Tous les répondants,All respondents,1,2735
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_4,Non sélectionné,Not selected,0.955,2612
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_4,Sélectionné,Selected,0.045,123
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_4,Tous les répondants,All respondents,1,2735
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_5,Non sélectionné,Not selected,0.968,2648
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_5,Sélectionné,Selected,0.032,87
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_5,Tous les répondants,All respondents,1,2735
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_6,Non sélectionné,Not selected,0.98,2681
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_6,Sélectionné,Selected,0.02,54
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_6,Tous les répondants,All respondents,1,2735
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_7,Non sélectionné,Not selected,0.966,2642
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_7,Sélectionné,Selected,0.034,93
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_7,Tous les répondants,All respondents,1,2735
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_8,Non sélectionné,Not selected,0.945,2585
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_8,Sélectionné,Selected,0.055,150
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_8,Tous les répondants,All respondents,1,2735
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_9,Non sélectionné,Not selected,0.725,1984
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_9,Sélectionné,Selected,0.275,751
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GDR_11B_9,Tous les répondants,All respondents,1,2735
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GEN_05,Oui,Yes,0.186,626
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GEN_05,Non,No,0.814,2740
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GEN_05,Tous les répondants,All respondents,1,3366
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GEN_06,Nommé pour une période indéterminée (employé permanent),Indeterminate (permanent),0.814,2710
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GEN_06,Nommé pour une durée déterminée,Term,0.186,618
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GEN_06,Tous les répondants,All respondents,1,3327
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GEN_08,Moins d'un an,Less than a year,0.114,378
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GEN_08,De 1 an à moins de 3 ans,1 year to less than 3 years,0.368,1226
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GEN_08,De 3 ans à moins de 5 ans,3 years to less than 5 years,0.26,866
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GEN_08,De 5 ans à moins de 10 ans,5 years to less than 10 years,0.149,497
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GEN_08,10 ans ou plus,10 years or more,0.108,360
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,GEN_08,Tous les répondants,All respondents,1,3327
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_01,Oui,Yes,0.346,216
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_01,Non,No,0.654,408
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_01,Tous les répondants,All respondents,1,623
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_02,Processus de nomination annoncés,Advertised appointment processes,0.249,54
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_02,Processus de nomination non annoncés,Non-advertised appointment processes,0.33,71
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_02,Processus de nomination annoncés et non annoncés,Both advertised and non-advertised appointment processes,0.422,91
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_02,Tous les répondants,All respondents,1,216
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_1,Non sélectionné,Not selected,0.712,115
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_1,Sélectionné,Selected,0.288,47
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_1,Tous les répondants,All respondents,1,162
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_2,Non sélectionné,Not selected,0.64,104
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_2,Sélectionné,Selected,0.36,58
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_2,Tous les répondants,All respondents,1,162
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_3,Non sélectionné,Not selected,0.494,80
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_3,Sélectionné,Selected,0.506,82
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_3,Tous les répondants,All respondents,1,162
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_4,Non sélectionné,Not selected,0.766,124
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_4,Sélectionné,Selected,0.234,38
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_4,Tous les répondants,All respondents,1,162
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_5,Non sélectionné,Not selected,0.648,105
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_5,Sélectionné,Selected,0.352,57
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_5,Tous les répondants,All respondents,1,162
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_6,Non sélectionné,Not selected,0.547,89
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_6,Sélectionné,Selected,0.453,73
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_03_6,Tous les répondants,All respondents,1,162
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_1,Non sélectionné,Not selected,0.959,197
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_1,Sélectionné,Selected,0.041,8
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_1,Tous les répondants,All respondents,1,206
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_10,Non sélectionné,Not selected,0.449,92
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_10,Sélectionné,Selected,0.551,113
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_10,Tous les répondants,All respondents,1,206
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_2,Non sélectionné,Not selected,1,206
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_2,Sélectionné,Selected,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_2,Tous les répondants,All respondents,1,206
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_3,Non sélectionné,Not selected,0.886,182
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_3,Sélectionné,Selected,0.114,23
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_3,Tous les répondants,All respondents,1,206
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_4,Non sélectionné,Not selected,1,206
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_4,Sélectionné,Selected,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_4,Tous les répondants,All respondents,1,206
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_5,Non sélectionné,Not selected,0.805,166
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_5,Sélectionné,Selected,0.195,40
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_5,Tous les répondants,All respondents,1,206
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_6,Non sélectionné,Not selected,1,206
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_6,Sélectionné,Selected,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_6,Tous les répondants,All respondents,1,206
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_7,Non sélectionné,Not selected,0.779,160
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_7,Sélectionné,Selected,0.221,45
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_7,Tous les répondants,All respondents,1,206
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_8,Non sélectionné,Not selected,0.926,190
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_8,Sélectionné,Selected,0.074,15
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_8,Tous les répondants,All respondents,1,206
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_9,Non sélectionné,Not selected,0.88,181
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_9,Sélectionné,Selected,0.12,25
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_04_9,Tous les répondants,All respondents,1,206
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_1,Non sélectionné,Not selected,0.274,11
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_1,Sélectionné,Selected,0.726,29
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_1,Tous les répondants,All respondents,1,40
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_2,Non sélectionné,Not selected,0.561,23
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_2,Sélectionné,Selected,0.439,18
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_2,Tous les répondants,All respondents,1,40
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_3,Non sélectionné,Not selected,1,40
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_3,Sélectionné,Selected,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_3,Tous les répondants,All respondents,1,40
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_4,Non sélectionné,Not selected,0.753,30
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_4,Sélectionné,Selected,0.247,10
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_4,Tous les répondants,All respondents,1,40
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_5,Non sélectionné,Not selected,0.828,33
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_5,Sélectionné,Selected,0.172,7
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_5,Tous les répondants,All respondents,1,40
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_6,Non sélectionné,Not selected,0.891,36
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_6,Sélectionné,Selected,0.109,4
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_6,Tous les répondants,All respondents,1,40
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_7,Non sélectionné,Not selected,0.937,38
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_7,Sélectionné,Selected,0.063,3
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_7,Tous les répondants,All respondents,1,40
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_8,Non sélectionné,Not selected,0.856,34
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_8,Sélectionné,Selected,0.144,6
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05E_8,Tous les répondants,All respondents,1,40
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_1,Non sélectionné,Not selected,0.677,31
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_1,Sélectionné,Selected,0.323,15
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_1,Tous les répondants,All respondents,1,45
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_2,Non sélectionné,Not selected,0.402,18
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_2,Sélectionné,Selected,0.598,27
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_2,Tous les répondants,All respondents,1,45
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_3,Non sélectionné,Not selected,1,45
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_3,Sélectionné,Selected,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_3,Tous les répondants,All respondents,1,45
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_4,Non sélectionné,Not selected,0.656,30
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_4,Sélectionné,Selected,0.344,16
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_4,Tous les répondants,All respondents,1,45
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_5,Non sélectionné,Not selected,0.73,33
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_5,Sélectionné,Selected,0.27,12
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_5,Tous les répondants,All respondents,1,45
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_6,Non sélectionné,Not selected,0.731,33
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_6,Sélectionné,Selected,0.269,12
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_6,Tous les répondants,All respondents,1,45
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_7,Non sélectionné,Not selected,0.887,40
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_7,Sélectionné,Selected,0.113,5
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_7,Tous les répondants,All respondents,1,45
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_8,Non sélectionné,Not selected,0.947,43
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_8,Sélectionné,Selected,0.053,2
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05G_8,Tous les répondants,All respondents,1,45
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_1,Non sélectionné,Not selected,0.383,35
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_1,Sélectionné,Selected,0.617,57
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_1,Tous les répondants,All respondents,1,92
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_2,Non sélectionné,Not selected,0.391,36
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_2,Sélectionné,Selected,0.609,56
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_2,Tous les répondants,All respondents,1,92
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_3,Non sélectionné,Not selected,0.971,90
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_3,Sélectionné,Selected,0.029,3
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_3,Tous les répondants,All respondents,1,92
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_4,Non sélectionné,Not selected,0.479,44
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_4,Sélectionné,Selected,0.521,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_4,Tous les répondants,All respondents,1,92
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_5,Non sélectionné,Not selected,0.759,70
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_5,Sélectionné,Selected,0.241,22
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_5,Tous les répondants,All respondents,1,92
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_6,Non sélectionné,Not selected,0.804,74
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_6,Sélectionné,Selected,0.196,18
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_6,Tous les répondants,All respondents,1,92
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_7,Non sélectionné,Not selected,0.858,79
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_7,Sélectionné,Selected,0.142,13
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_7,Tous les répondants,All respondents,1,92
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_8,Non sélectionné,Not selected,0.882,81
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_8,Sélectionné,Selected,0.118,11
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_05_8,Tous les répondants,All respondents,1,92
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_06,Oui,Yes,0.077,16
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_06,Non,No,0.923,191
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_06,Tous les répondants,All respondents,1,207
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_08A,Pas du tout,Not at all,0.014,3
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_08A,Dans une faible mesure,To a minimal extent,0.075,15
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_08A,Dans une certaine mesure,To a moderate extent,0.178,36
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_08A,Dans une large mesure,To a great extent,0.733,148
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_08A,Tous les répondants,All respondents,1,201
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_08B,Pas du tout,Not at all,0.792,156
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_08B,Dans une faible mesure,To a minimal extent,0.029,6
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_08B,Dans une certaine mesure,To a moderate extent,0.08,16
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_08B,Dans une large mesure,To a great extent,0.099,19
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_08B,Tous les répondants,All respondents,1,197
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_1,Non sélectionné,Not selected,0.14,6
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_1,Sélectionné,Selected,0.86,35
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_1,Tous les répondants,All respondents,1,41
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_2,Non sélectionné,Not selected,0.783,32
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_2,Sélectionné,Selected,0.217,9
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_2,Tous les répondants,All respondents,1,41
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_3,Non sélectionné,Not selected,0.858,35
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_3,Sélectionné,Selected,0.142,6
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_3,Tous les répondants,All respondents,1,41
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_4,Non sélectionné,Not selected,0.935,38
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_4,Sélectionné,Selected,0.065,3
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_4,Tous les répondants,All respondents,1,41
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_5,Non sélectionné,Not selected,1,41
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_5,Sélectionné,Selected,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_5,Tous les répondants,All respondents,1,41
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_6,Non sélectionné,Not selected,0.903,37
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_6,Sélectionné,Selected,0.097,4
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_6,Tous les répondants,All respondents,1,41
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_7,Non sélectionné,Not selected,1,41
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_7,Sélectionné,Selected,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_7,Tous les répondants,All respondents,1,41
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_8,Non sélectionné,Not selected,1,41
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_8,Sélectionné,Selected,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_09_8,Tous les répondants,All respondents,1,41
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10A,Pas du tout,Not at all,0.074,16
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10A,Dans une faible mesure,To a minimal extent,0.165,36
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10A,Dans une certaine mesure,To a moderate extent,0.367,79
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10A,Dans une large mesure,To a great extent,0.394,85
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10A,Tous les répondants,All respondents,1,216
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_1,Non sélectionné,Not selected,0.45,22
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_1,Sélectionné,Selected,0.55,27
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_1,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_10,Non sélectionné,Not selected,0.662,32
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_10,Sélectionné,Selected,0.338,16
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_10,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_11,Non sélectionné,Not selected,0.801,39
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_11,Sélectionné,Selected,0.199,10
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_11,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_12,Non sélectionné,Not selected,0.745,36
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_12,Sélectionné,Selected,0.255,12
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_12,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_13,Non sélectionné,Not selected,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_13,Sélectionné,Selected,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_13,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_14,Non sélectionné,Not selected,0.908,44
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_14,Sélectionné,Selected,0.092,4
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_14,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_15,Non sélectionné,Not selected,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_15,Sélectionné,Selected,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_15,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_16,Non sélectionné,Not selected,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_16,Sélectionné,Selected,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_16,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_17,Non sélectionné,Not selected,0.696,34
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_17,Sélectionné,Selected,0.304,15
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_17,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_18,Non sélectionné,Not selected,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_18,Sélectionné,Selected,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_18,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_19,Non sélectionné,Not selected,0.942,46
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_19,Sélectionné,Selected,0.058,3
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_19,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_2,Non sélectionné,Not selected,0.875,42
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_2,Sélectionné,Selected,0.125,6
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_2,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_20,Non sélectionné,Not selected,0.707,34
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_20,Sélectionné,Selected,0.293,14
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_20,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_3,Non sélectionné,Not selected,0.957,46
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_3,Sélectionné,Selected,0.043,2
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_3,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_4,Non sélectionné,Not selected,0.957,46
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_4,Sélectionné,Selected,0.043,2
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_4,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_5,Non sélectionné,Not selected,0.957,46
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_5,Sélectionné,Selected,0.043,2
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_5,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_6,Non sélectionné,Not selected,0.927,45
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_6,Sélectionné,Selected,0.073,4
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_6,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_7,Non sélectionné,Not selected,0.716,35
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_7,Sélectionné,Selected,0.284,14
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_7,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_8,Non sélectionné,Not selected,0.471,23
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_8,Sélectionné,Selected,0.529,26
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_8,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_9,Non sélectionné,Not selected,0.465,22
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_9,Sélectionné,Selected,0.535,26
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10B_9,Tous les répondants,All respondents,1,48
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10C,Pas du tout,Not at all,0.096,20
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10C,Dans une faible mesure,To a minimal extent,0.251,53
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10C,Dans une certaine mesure,To a moderate extent,0.39,83
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10C,Dans une large mesure,To a great extent,0.263,56
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,HMN_10C,Tous les répondants,All respondents,1,213
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,IIDFLAG,Identité autochtone,Indigenous identity,0.033,106
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,IIDFLAG,Identité non autochtone,Non-Indigenous identity,0.967,3089
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,IIDFLAG,Tous les répondants,All respondents,1,3195
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,LAB_01,Région de la capitale nationale (RCN),National Capital Region (NCR),0.312,1049
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,LAB_01,Ontario (à l’exception de la RCN),Ontario (excluding the NCR),0.173,582
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,LAB_01,Québec (à l’exception de la RCN),Quebec (excluding the NCR),0.023,78
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,LAB_01,Terre-Neuve-et-Labrador,Newfoundland and Labrador,0.005,18
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,LAB_01,Île-du-Prince-Édouard,Prince Edward Island,0.006,20
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,LAB_01,Nouvelle-Écosse,Nova Scotia,0.017,56
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,LAB_01,Nouveau-Brunswick,New Brunswick,0.018,60
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,LAB_01,Manitoba,Manitoba,0.138,463
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,LAB_01,Saskatchewan,Saskatchewan,0.032,107
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,LAB_01,Alberta,Alberta,0.123,413
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,LAB_01,Colombie-Britannique,British Columbia,0.142,476
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,LAB_01,Yukon,Yukon,0.003,11
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,LAB_01,Territoires du Nord-Ouest,Northwest Territories,0.001,4
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,LAB_01,Nunavut,Nunavut,0.004,14
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,LAB_01,À l'extérieur du Canada,Outside of Canada,0.003,10
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,LAB_01,Tous les répondants,All respondents,1,3358
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_01,Pas du tout,Not at all,0.223,113
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_01,Dans une faible mesure,To a minimal extent,0.186,94
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_01,Dans une certaine mesure,To a moderate extent,0.327,166
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_01,Dans une large mesure,To a great extent,0.264,134
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_01,Tous les répondants,All respondents,1,507
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02A,Pas du tout,Not at all,0.171,95
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02A,Dans une faible mesure,To a minimal extent,0.273,150
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02A,Dans une certaine mesure,To a moderate extent,0.387,213
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02A,Dans une large mesure,To a great extent,0.169,93
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02A,Tous les répondants,All respondents,1,551
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02B,Pas du tout,Not at all,0.064,35
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02B,Dans une faible mesure,To a minimal extent,0.228,124
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02B,Dans une certaine mesure,To a moderate extent,0.354,193
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02B,Dans une large mesure,To a great extent,0.355,194
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02B,Tous les répondants,All respondents,1,546
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02C,Pas du tout,Not at all,0.285,141
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02C,Dans une faible mesure,To a minimal extent,0.295,146
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02C,Dans une certaine mesure,To a moderate extent,0.321,159
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02C,Dans une large mesure,To a great extent,0.098,49
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02C,Tous les répondants,All respondents,1,494
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02D,Pas du tout,Not at all,0.227,110
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02D,Dans une faible mesure,To a minimal extent,0.337,164
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02D,Dans une certaine mesure,To a moderate extent,0.33,161
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02D,Dans une large mesure,To a great extent,0.106,52
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02D,Tous les répondants,All respondents,1,486
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02E,Pas du tout,Not at all,0.083,42
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02E,Dans une faible mesure,To a minimal extent,0.206,103
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02E,Dans une certaine mesure,To a moderate extent,0.281,141
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02E,Dans une large mesure,To a great extent,0.43,215
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_02E,Tous les répondants,All respondents,1,501
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_03,Pas du tout,Not at all,0.141,73
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_03,Dans une faible mesure,To a minimal extent,0.228,117
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_03,Dans une certaine mesure,To a moderate extent,0.413,213
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_03,Dans une large mesure,To a great extent,0.218,112
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_03,Tous les répondants,All respondents,1,515
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04A_1,Non sélectionné,Not selected,0.825,514
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04A_1,Sélectionné,Selected,0.175,109
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04A_1,Tous les répondants,All respondents,1,623
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04A_2,Non sélectionné,Not selected,0.84,523
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04A_2,Sélectionné,Selected,0.16,100
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04A_2,Tous les répondants,All respondents,1,623
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04A_3,Non sélectionné,Not selected,0.947,590
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04A_3,Sélectionné,Selected,0.053,33
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04A_3,Tous les répondants,All respondents,1,623
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04A_4,Non sélectionné,Not selected,0.233,145
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04A_4,Sélectionné,Selected,0.767,478
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04A_4,Tous les répondants,All respondents,1,623
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_1,Non sélectionné,Not selected,0.993,472
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_1,Sélectionné,Selected,0.007,3
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_1,Tous les répondants,All respondents,1,475
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_2,Non sélectionné,Not selected,0.983,467
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_2,Sélectionné,Selected,0.017,8
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_2,Tous les répondants,All respondents,1,475
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_3,Non sélectionné,Not selected,0.989,470
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_3,Sélectionné,Selected,0.011,5
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_3,Tous les répondants,All respondents,1,475
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_4,Non sélectionné,Not selected,0.993,472
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_4,Sélectionné,Selected,0.007,3
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_4,Tous les répondants,All respondents,1,475
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_5,Non sélectionné,Not selected,0.962,457
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_5,Sélectionné,Selected,0.038,18
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_5,Tous les répondants,All respondents,1,475
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_6,Non sélectionné,Not selected,0.965,459
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_6,Sélectionné,Selected,0.035,16
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_6,Tous les répondants,All respondents,1,475
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_7,Non sélectionné,Not selected,0.792,376
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_7,Sélectionné,Selected,0.208,99
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_7,Tous les répondants,All respondents,1,475
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_8,Non sélectionné,Not selected,0.29,138
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_8,Sélectionné,Selected,0.71,337
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_8,Tous les répondants,All respondents,1,475
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_9,Non sélectionné,Not selected,0.933,444
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_9,Sélectionné,Selected,0.067,32
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_04B_9,Tous les répondants,All respondents,1,475
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_05A,Pas du tout,Not at all,0.059,32
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_05A,Dans une faible mesure,To a minimal extent,0.151,81
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_05A,Dans une certaine mesure,To a moderate extent,0.325,174
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_05A,Dans une large mesure,To a great extent,0.199,107
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_05A,Je ne sais pas,Don't know,0.266,143
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_05A,Tous les répondants,All respondents,1,537
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_05B,Pas du tout,Not at all,0.046,24
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_05B,Dans une faible mesure,To a minimal extent,0.131,68
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_05B,Dans une certaine mesure,To a moderate extent,0.26,135
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_05B,Dans une large mesure,To a great extent,0.115,59
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_05B,Je ne sais pas,Don't know,0.448,233
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_05B,Tous les répondants,All respondents,1,519
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_1,Non sélectionné,Not selected,0.595,67
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_1,Sélectionné,Selected,0.405,46
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_1,Tous les répondants,All respondents,1,113
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_2,Non sélectionné,Not selected,0.588,66
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_2,Sélectionné,Selected,0.412,46
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_2,Tous les répondants,All respondents,1,113
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_3,Non sélectionné,Not selected,0.903,102
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_3,Sélectionné,Selected,0.097,11
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_3,Tous les répondants,All respondents,1,113
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_4,Non sélectionné,Not selected,0.799,90
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_4,Sélectionné,Selected,0.201,23
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_4,Tous les répondants,All respondents,1,113
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_5,Non sélectionné,Not selected,0.515,58
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_5,Sélectionné,Selected,0.485,55
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_5,Tous les répondants,All respondents,1,113
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_6,Non sélectionné,Not selected,0.73,82
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_6,Sélectionné,Selected,0.27,30
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,MAN_06A_6,Tous les répondants,All respondents,1,113
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_06,Marié,Married,0.504,1524
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_06,Conjoint de fait,Living common-law,0.139,420
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_06,"Séparé, mais toujours légalement marié","Separated, but still legally married",0.013,38
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_06,Divorcé,Divorced,0.026,80
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_06,"Célibataire, jamais marié","Single, never married",0.31,937
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_06,Veuf,Widowed,0.009,26
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_06,Tous les répondants,All respondents,1,3025
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_07,Oui (veuillez préciser le nombre de personnes à charge):,Yes (please enter number of dependants):,0.446,1355
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_07,Non,No,0.554,1686
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_07,Tous les répondants,All respondents,1,3041
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_08,Sans religion,No religion,0.196,552
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_08,Islam,Islam,0.005,13
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_08,Hindouisme,Hinduism,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_08,Bouddhisme,Buddhism,0.005,14
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_08,Sikhisme,Sikhism,0.001,2
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_08,Judaïsme,Judaism,0.002,6
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_08,Spiritualité traditionnelle (Autochtone d’Amérique du Nord),Traditional (North American Indigenous) spirituality,0.001,4
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_08,Christianisme,Christianity,0.72,2031
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_08,Autre religion et traditions spirituelles,Other religion and spiritual traditions,0.071,200
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,PG_08,Tous les répondants,All respondents,1,2822
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01A,Pas du tout,Not at all,0.038,125
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01A,Dans une faible mesure,To a minimal extent,0.212,690
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01A,Dans une certaine mesure,To a moderate extent,0.426,1388
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01A,Dans une large mesure,To a great extent,0.324,1055
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01A,Tous les répondants,All respondents,1,3257
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01B,Pas du tout,Not at all,0.122,384
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01B,Dans une faible mesure,To a minimal extent,0.252,791
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01B,Dans une certaine mesure,To a moderate extent,0.359,1126
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01B,Dans une large mesure,To a great extent,0.267,838
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01B,Tous les répondants,All respondents,1,3138
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01C,Pas du tout,Not at all,0.088,282
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01C,Dans une faible mesure,To a minimal extent,0.255,811
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01C,Dans une certaine mesure,To a moderate extent,0.39,1242
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01C,Dans une large mesure,To a great extent,0.267,852
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01C,Tous les répondants,All respondents,1,3187
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01D,Pas du tout,Not at all,0.03,98
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01D,Dans une faible mesure,To a minimal extent,0.1,324
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01D,Dans une certaine mesure,To a moderate extent,0.297,964
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01D,Dans une large mesure,To a great extent,0.573,1859
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01D,Tous les répondants,All respondents,1,3245
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01E,Pas du tout,Not at all,0.053,168
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01E,Dans une faible mesure,To a minimal extent,0.167,524
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01E,Dans une certaine mesure,To a moderate extent,0.4,1260
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01E,Dans une large mesure,To a great extent,0.38,1197
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01E,Tous les répondants,All respondents,1,3149
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01F,Pas du tout,Not at all,0.034,99
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01F,Dans une faible mesure,To a minimal extent,0.089,257
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01F,Dans une certaine mesure,To a moderate extent,0.31,894
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01F,Dans une large mesure,To a great extent,0.567,1635
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01F,Tous les répondants,All respondents,1,2885
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01G,Pas du tout,Not at all,0.023,73
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01G,Dans une faible mesure,To a minimal extent,0.067,216
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01G,Dans une certaine mesure,To a moderate extent,0.256,826
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01G,Dans une large mesure,To a great extent,0.654,2106
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_01G,Tous les répondants,All respondents,1,3222
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_02,Oui,Yes,0.094,311
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_02,Non,No,0.906,3011
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,POL_02,Tous les répondants,All respondents,1,3322
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,REL_FL,A une religion,Has a religion,0.804,2270
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,REL_FL,N’a pas de religion,Does not have a religion,0.196,552
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,REL_FL,Tous les répondants,All respondents,1,2822
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,Region1,Atlantique,Atlantic,0.046,153
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,Region1,Québec (à l’exception de la région de la capitale nationale),Quebec (excluding the National Capital Region),0.023,78
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,Region1,Ontario (à l’exception de la région de la capitale nationale),Ontario (excluding the National Capital Region),0.173,582
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,Region1,"Prairies, Nunavut, Territoires du Nord-Ouest","Prairies, Nunavut and Northwest Territories",0.298,999
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,Region1,"Colombie-Britannique, Yukon",British Columbia and Yukon,0.145,487
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,Region1,Région de la capitale nationale,National Capital Region,0.312,1049
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,Region1,À l’extérieur du Canada,Outside of Canada,0.003,10
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,Region1,Tous les répondants,All respondents,1,3358
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01A,Pas du tout,Not at all,0.1,308
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01A,Dans une faible mesure,To a minimal extent,0.186,572
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01A,Dans une certaine mesure,To a moderate extent,0.367,1128
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01A,Dans une large mesure,To a great extent,0.346,1063
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01A,Tous les répondants,All respondents,1,3072
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01B,Pas du tout,Not at all,0.049,155
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01B,Dans une faible mesure,To a minimal extent,0.129,409
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01B,Dans une certaine mesure,To a moderate extent,0.384,1218
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01B,Dans une large mesure,To a great extent,0.438,1391
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01B,Tous les répondants,All respondents,1,3173
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01C,Pas du tout,Not at all,0.087,277
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01C,Dans une faible mesure,To a minimal extent,0.189,600
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01C,Dans une certaine mesure,To a moderate extent,0.304,964
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01C,Dans une large mesure,To a great extent,0.419,1328
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01C,Tous les répondants,All respondents,1,3169
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01D,Pas du tout,Not at all,0.057,160
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01D,Dans une faible mesure,To a minimal extent,0.118,335
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01D,Dans une certaine mesure,To a moderate extent,0.376,1065
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01D,Dans une large mesure,To a great extent,0.449,1272
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01D,Tous les répondants,All respondents,1,2831
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01E,Pas du tout,Not at all,0.104,279
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01E,Dans une faible mesure,To a minimal extent,0.12,323
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01E,Dans une certaine mesure,To a moderate extent,0.355,951
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01E,Dans une large mesure,To a great extent,0.421,1128
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01E,Tous les répondants,All respondents,1,2681
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01F,Pas du tout,Not at all,0.128,286
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01F,Dans une faible mesure,To a minimal extent,0.157,349
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01F,Dans une certaine mesure,To a moderate extent,0.345,770
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01F,Dans une large mesure,To a great extent,0.37,827
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_01F,Tous les répondants,All respondents,1,2233
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_1,Non sélectionné,Not selected,0.657,416
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_1,Sélectionné,Selected,0.343,217
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_1,Tous les répondants,All respondents,1,632
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_2,Non sélectionné,Not selected,0.326,206
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_2,Sélectionné,Selected,0.674,426
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_2,Tous les répondants,All respondents,1,632
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_3,Non sélectionné,Not selected,0.282,178
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_3,Sélectionné,Selected,0.718,454
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_3,Tous les répondants,All respondents,1,632
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_4,Non sélectionné,Not selected,0.6,379
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_4,Sélectionné,Selected,0.4,253
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_4,Tous les répondants,All respondents,1,632
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_5,Non sélectionné,Not selected,0.643,407
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_5,Sélectionné,Selected,0.357,225
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_5,Tous les répondants,All respondents,1,632
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_6,Non sélectionné,Not selected,0.894,565
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_6,Sélectionné,Selected,0.106,67
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_03_6,Tous les répondants,All respondents,1,632
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_04,Oui,Yes,0.259,856
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_04,"Non, je n’ai pas eu l'occasion d’occuper un poste par intérim","No, I did not have any opportunity to act",0.695,2298
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_04,"Non, j’ai eu l’occasion d'occuper un poste par intérim, mais j’ai refusé l’offre","No, I had the opportunity but decided not to act",0.046,152
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_04,Tous les répondants,All respondents,1,3306
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_05,Oui,Yes,0.284,942
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_05,Non,No,0.716,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_05,Tous les répondants,All respondents,1,3315
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_1,Non sélectionné,Not selected,0.439,1041
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_1,Sélectionné,Selected,0.561,1332
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_1,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_10,Non sélectionné,Not selected,0.945,2242
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_10,Sélectionné,Selected,0.055,131
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_10,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_11,Non sélectionné,Not selected,0.906,2150
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_11,Sélectionné,Selected,0.094,223
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_11,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_12,Non sélectionné,Not selected,0.938,2226
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_12,Sélectionné,Selected,0.062,147
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_12,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_13,Non sélectionné,Not selected,0.872,2068
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_13,Sélectionné,Selected,0.128,305
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_13,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_14,Non sélectionné,Not selected,0.903,2142
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_14,Sélectionné,Selected,0.097,231
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_14,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_15,Non sélectionné,Not selected,0.968,2296
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_15,Sélectionné,Selected,0.032,77
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_15,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_16,Non sélectionné,Not selected,0.843,2001
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_16,Sélectionné,Selected,0.157,372
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_16,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_17,Non sélectionné,Not selected,0.862,2046
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_17,Sélectionné,Selected,0.138,327
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_17,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_18,Non sélectionné,Not selected,0.991,2350
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_18,Sélectionné,Selected,0.009,22
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_18,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_19,Non sélectionné,Not selected,0.975,2313
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_19,Sélectionné,Selected,0.025,60
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_19,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_2,Non sélectionné,Not selected,0.913,2165
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_2,Sélectionné,Selected,0.087,208
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_2,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_20,Non sélectionné,Not selected,0.882,2092
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_20,Sélectionné,Selected,0.118,280
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_20,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_3,Non sélectionné,Not selected,0.884,2097
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_3,Sélectionné,Selected,0.116,276
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_3,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_4,Non sélectionné,Not selected,0.718,1703
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_4,Sélectionné,Selected,0.282,670
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_4,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_5,Non sélectionné,Not selected,0.972,2307
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_5,Sélectionné,Selected,0.028,66
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_5,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_6,Non sélectionné,Not selected,0.894,2122
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_6,Sélectionné,Selected,0.106,250
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_6,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_7,Non sélectionné,Not selected,0.945,2241
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_7,Sélectionné,Selected,0.055,132
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_7,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_8,Non sélectionné,Not selected,0.867,2056
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_8,Sélectionné,Selected,0.133,317
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_8,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_9,Non sélectionné,Not selected,0.887,2104
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_9,Sélectionné,Selected,0.113,269
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_06_9,Tous les répondants,All respondents,1,2373
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_07,Oui,Yes,0.28,929
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_07,Non,No,0.72,2393
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_07,Tous les répondants,All respondents,1,3322
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_08,Oui,Yes,0.049,64
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_08,Non,No,0.951,1233
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_08,Tous les répondants,All respondents,1,1296
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_09A,Oui,Yes,0.552,696
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_09A,Non,No,0.285,359
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_09A,Le processus est toujours en cours,The process is still ongoing,0.163,206
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_09A,Tous les répondants,All respondents,1,1261
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_09B,Oui,Yes,0.535,679
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_09B,Non,No,0.305,387
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_09B,Le processus est toujours en cours,The process is still ongoing,0.16,203
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_09B,Tous les répondants,All respondents,1,1269
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_09C,Oui,Yes,0.22,273
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_09C,Non,No,0.558,691
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_09C,Le processus est toujours en cours,The process is still ongoing,0.222,276
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_09C,Tous les répondants,All respondents,1,1239
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_10,Oui,Yes,0.051,63
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_10,Non,No,0.949,1173
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_10,Tous les répondants,All respondents,1,1235
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_1,Non sélectionné,Not selected,0.716,45
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_1,Sélectionné,Selected,0.284,18
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_1,Tous les répondants,All respondents,1,63
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_2,Non sélectionné,Not selected,0.422,26
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_2,Sélectionné,Selected,0.578,36
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_2,Tous les répondants,All respondents,1,63
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_3,Non sélectionné,Not selected,0.719,45
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_3,Sélectionné,Selected,0.281,18
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_3,Tous les répondants,All respondents,1,63
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_4,Non sélectionné,Not selected,1,63
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_4,Sélectionné,Selected,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_4,Tous les répondants,All respondents,1,63
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_5,Non sélectionné,Not selected,0.423,26
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_5,Sélectionné,Selected,0.577,36
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_5,Tous les répondants,All respondents,1,63
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_6,Non sélectionné,Not selected,1,63
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_6,Sélectionné,Selected,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_6,Tous les répondants,All respondents,1,63
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_7,Non sélectionné,Not selected,0.915,57
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_7,Sélectionné,Selected,0.085,5
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_11_7,Tous les répondants,All respondents,1,63
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_12A,Oui,Yes,0.023,30
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_12A,Non,No,0.977,1267
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_12A,Tous les répondants,All respondents,1,1296
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_12E,Oui,Yes,0.015,19
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_12E,Non,No,0.985,1213
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_12E,Tous les répondants,All respondents,1,1232
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_13,Oui,Yes,0.485,1610
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_13,Non,No,0.159,527
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_13,Je ne sais pas,Don't know,0.357,1186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_13,Tous les répondants,All respondents,1,3322
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14A,Oui,Yes,0.143,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14A,Non,No,0.548,709
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14A,Je ne sais pas,Don't know,0.309,399
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14A,Tous les répondants,All respondents,1,1294
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_1,Non sélectionné,Not selected,0.579,107
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_1,Sélectionné,Selected,0.421,78
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_1,Tous les répondants,All respondents,1,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_10,Non sélectionné,Not selected,0.916,170
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_10,Sélectionné,Selected,0.084,16
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_10,Tous les répondants,All respondents,1,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_11,Non sélectionné,Not selected,0.989,184
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_11,Sélectionné,Selected,0.011,2
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_11,Tous les répondants,All respondents,1,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_12,Non sélectionné,Not selected,0.861,160
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_12,Sélectionné,Selected,0.139,26
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_12,Tous les répondants,All respondents,1,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_13,Non sélectionné,Not selected,1,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_13,Sélectionné,Selected,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_13,Tous les répondants,All respondents,1,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_2,Non sélectionné,Not selected,0.641,119
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_2,Sélectionné,Selected,0.359,67
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_2,Tous les répondants,All respondents,1,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_3,Non sélectionné,Not selected,0.787,146
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_3,Sélectionné,Selected,0.213,40
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_3,Tous les répondants,All respondents,1,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_4,Non sélectionné,Not selected,1,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_4,Sélectionné,Selected,0,0
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_4,Tous les répondants,All respondents,1,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_5,Non sélectionné,Not selected,0.723,134
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_5,Sélectionné,Selected,0.277,51
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_5,Tous les répondants,All respondents,1,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_6,Non sélectionné,Not selected,0.757,141
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_6,Sélectionné,Selected,0.243,45
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_6,Tous les répondants,All respondents,1,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_7,Non sélectionné,Not selected,0.9,167
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_7,Sélectionné,Selected,0.1,19
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_7,Tous les répondants,All respondents,1,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_8,Non sélectionné,Not selected,0.922,171
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_8,Sélectionné,Selected,0.078,14
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_8,Tous les répondants,All respondents,1,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_9,Non sélectionné,Not selected,0.915,170
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_9,Sélectionné,Selected,0.085,16
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_9,Tous les répondants,All respondents,1,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_99,Non sélectionné,Not selected,0.819,152
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_99,Sélectionné,Selected,0.181,34
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14B_99,Tous les répondants,All respondents,1,186
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_1,Non sélectionné,Not selected,0.578,105
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_1,Sélectionné,Selected,0.422,77
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_1,Tous les répondants,All respondents,1,182
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_2,Non sélectionné,Not selected,0.687,125
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_2,Sélectionné,Selected,0.313,57
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_2,Tous les répondants,All respondents,1,182
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_3,Non sélectionné,Not selected,0.623,114
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_3,Sélectionné,Selected,0.377,69
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_3,Tous les répondants,All respondents,1,182
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_4,Non sélectionné,Not selected,0.864,158
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_4,Sélectionné,Selected,0.136,25
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_4,Tous les répondants,All respondents,1,182
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_5,Non sélectionné,Not selected,0.621,113
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_5,Sélectionné,Selected,0.379,69
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_5,Tous les répondants,All respondents,1,182
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_6,Non sélectionné,Not selected,0.93,170
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_6,Sélectionné,Selected,0.07,13
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_6,Tous les répondants,All respondents,1,182
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_7,Non sélectionné,Not selected,0.668,122
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_7,Sélectionné,Selected,0.332,61
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_7,Tous les répondants,All respondents,1,182
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_8,Non sélectionné,Not selected,0.85,155
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_8,Sélectionné,Selected,0.15,27
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_8,Tous les répondants,All respondents,1,182
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_9,Non sélectionné,Not selected,0.988,180
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_9,Sélectionné,Selected,0.012,2
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_14C_9,Tous les répondants,All respondents,1,182
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_15A,Pas du tout,Not at all,0.463,1525
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_15A,Dans une faible mesure,To a minimal extent,0.29,955
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_15A,Dans une certaine mesure,To a moderate extent,0.192,631
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_15A,Dans une large mesure,To a great extent,0.056,183
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_15A,Tous les répondants,All respondents,1,3293
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_15B,Pas du tout,Not at all,0.534,1759
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_15B,Dans une faible mesure,To a minimal extent,0.281,924
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_15B,Dans une certaine mesure,To a moderate extent,0.146,481
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_15B,Dans une large mesure,To a great extent,0.039,128
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_15B,Tous les répondants,All respondents,1,3291
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_15C,Pas du tout,Not at all,0.496,1629
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_15C,Dans une faible mesure,To a minimal extent,0.295,968
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_15C,Dans une certaine mesure,To a moderate extent,0.159,520
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_15C,Dans une large mesure,To a great extent,0.051,166
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_15C,Tous les répondants,All respondents,1,3283
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16A,Oui,Yes,0.701,2319
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16A,Non,No,0.299,990
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16A,Tous les répondants,All respondents,1,3309
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_1,Non sélectionné,Not selected,0.424,412
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_1,Sélectionné,Selected,0.576,559
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_1,Tous les répondants,All respondents,1,971
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_2,Non sélectionné,Not selected,0.452,439
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_2,Sélectionné,Selected,0.548,533
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_2,Tous les répondants,All respondents,1,971
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_3,Non sélectionné,Not selected,0.421,409
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_3,Sélectionné,Selected,0.579,562
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_3,Tous les répondants,All respondents,1,971
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_4,Non sélectionné,Not selected,0.671,652
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_4,Sélectionné,Selected,0.329,319
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_4,Tous les répondants,All respondents,1,971
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_5,Non sélectionné,Not selected,0.284,275
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_5,Sélectionné,Selected,0.716,696
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_5,Tous les répondants,All respondents,1,971
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_6,Non sélectionné,Not selected,0.895,869
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_6,Sélectionné,Selected,0.105,102
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_16B_6,Tous les répondants,All respondents,1,971
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_17,Pas du tout,Not at all,0.069,229
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_17,Dans une faible mesure,To a minimal extent,0.254,843
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_17,Dans une certaine mesure,To a moderate extent,0.398,1320
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_17,Dans une large mesure,To a great extent,0.279,924
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,STA_17,Tous les répondants,All respondents,1,3315
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,VISMIN_FL,Minorité visible,Visible minority,0.969,3260
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,VISMIN_FL,Pas une minorité visible,Not a visible minority,0.031,106
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,VISMIN_FL,Tous les répondants,All respondents,1,3366
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_01,Moins d'un an,Less than a year,0.039,130
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_01,De 1 an à moins de 3 ans,1 year to less than 3 years,0.274,921
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_01,De 3 ans à moins de 5 ans,3 years to less than 5 years,0.242,813
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_01,De 5 ans à moins de 10 ans,5 years to less than 10 years,0.216,727
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_01,10 ans ou plus,10 years or more,0.229,772
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_01,Tous les répondants,All respondents,1,3363
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_02,Moins d'un an,Less than a year,0.016,54
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_02,De 1 an à moins de 3 ans,1 year to less than 3 years,0.195,647
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_02,De 3 ans à moins de 10 ans,3 years to less than 10 years,0.46,1524
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_02,De 10 ans à moins de 20 ans,10 years to less than 20 years,0.199,659
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_02,De 20 ans à moins de 30 ans,20 years to less than 30 years,0.111,366
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_02,30 ans ou plus,30 years or more,0.019,62
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_02,Tous les répondants,All respondents,1,3312
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_03,Moins d'un an,Less than a year,0.229,142
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_03,De 1 an à moins de 5 ans,1 year to less than 5 years,0.375,232
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_03,De 5 ans à moins de 10 ans,5 years to less than 10 years,0.221,137
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_03,10 ans ou plus,10 years or more,0.176,109
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_03,Tous les répondants,All respondents,1,620
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_04,Moins d'un an,Less than a year,0.032,2
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_04,De 1 an à moins de 5 ans,1 year to less than 5 years,0.61,30
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_04,De 5 ans à moins de 10 ans,5 years to less than 10 years,0.304,15
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_04,10 ans ou plus,10 years or more,0.054,3
+Fonction Publique fédérale,Federal Public Service,Philippin,Filipino,YRS_04,Tous les répondants,All respondents,1,49

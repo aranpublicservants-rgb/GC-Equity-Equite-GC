@@ -94,6 +94,12 @@ The historical capability inventory and work records below remain intact for tra
 - The homepage uses light-blue heading bands, white content panels and thin red outlines. The cloud banner and three entry cards remain. Topic lists stay open on desktop and start folded on phones. All links remain. The pinned bilingual AI site guide opens the existing browser search, including its optional semantic mode.
 - The outline audit covers the public directory and additional tracked pages. The chart browser test checks labels, series markers, suppression, dark and contrast settings, and SVG export. Verify GitHub Pages after merging.
 
+### Evidence coverage and one site guide
+
+- Use the [December 2 page audit](evidence-search-audit-2026-12-02.md) to track evidence coverage by route and preserve data scope. Static coverage flags are candidates for review, not confirmation that a dataset or breakdown is usable.
+- Coordinate group source changes with PR #72. Validate current language, page controls, visible evidence, original sources and preserved suppression before closing a group or department.
+- Keep one shared way to start a site-wide search. Leave table, department and chronology filters in the page where they apply.
+
 ### W-010 — route and capability consolidation
 
 - **Status:** static audit recorded; claim candidate C-01 to C-12 before editing. [Consolidation plan](route-consolidation-plan.md), [static route inventory](route-consolidation-inventory-2026-11-30.json), snapshot `7787ca149f83bb0f556045c8e2c0a4740626c987`.
