@@ -11,7 +11,7 @@ const server=http.createServer((req,res)=>{
  try{if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');res.writeHead(200,{'content-type':mime[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);}catch{res.writeHead(404);res.end();}
 });
 const langVariants={'communities/indigenous/':'communities/indigenous/fr.html','career-development/':'career-development/index-fr.html','racism-hazard-prevention/':'racism-hazard-prevention/index-fr.html'};
-const localSelectors=['.gce-section-menu','.gce-reference-contents','.gce-home-contents','.gce-evidence-contents','.systemic-hub-contents','.contents','.desktop-toc','nav.toc','nav.jump','nav.tabs','nav#secnav','nav[aria-label="On this page"]','nav[aria-label="Dans cette page"]','nav[aria-label="Sur cette page"]','.mobile-jump select','#section-jump','#barrier-measure','nav.report-nav','nav.period-nav','nav#tabbar'];
+const localSelectors=['.gce-section-menu','.gce-legacy-mobile-menu','.gce-reference-contents','.gce-home-contents','.gce-evidence-contents','.systemic-hub-contents','.contents','.desktop-toc','nav.toc','nav.jump','nav.tabs','nav#secnav','nav[aria-label="On this page"]','nav[aria-label="Dans cette page"]','nav[aria-label="Sur cette page"]','.mobile-jump select','#section-jump','#barrier-measure','nav.report-nav','nav.period-nav','nav#tabbar'];
 const pageRoutes=registry.map(r=>r.path);
 const tracked=require('node:child_process').execFileSync('git',['ls-files','-z','--','*.html'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean);
 const canonical=r=>r.split(/[?#]/)[0].replace(/^\.\//,'').replace(/(^|\/)index\.html$/,'$1');
@@ -64,6 +64,10 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>[1280,390].map(width=
       if(!theme||!visible(theme)||!size||!visible(size)||theme.options.length!==3||size.options.length!==4)findings.push('display-controls');
       const landing=document.querySelector('#gc-dashboard[data-home-view="home"]');
       if(landing){const cards=[...landing.querySelectorAll('#gce-home-hub .gce-hub-card')],palette=["rgb(36, 94, 148)","rgb(45, 107, 158)","rgb(53, 117, 167)"];if(cards.length!==3||cards.some((c,i)=>!visible(c)||getComputedStyle(c).backgroundColor!==palette[i]))findings.push('homepage-cards');const hero=landing.querySelector('.gce-intro'),sidebar=landing.querySelector('#gce-home-sidebar'),toggle=landing.querySelector('#gce-home-menu-toggle');if(!hero||getComputedStyle(hero).backgroundColor!=='rgb(234, 243, 251)'||!getComputedStyle(hero).backgroundImage.includes('radial-gradient'))findings.push('homepage-sky');if(t.width===1280&&(!sidebar||!visible(sidebar)||sidebar.getBoundingClientRect().right>hero?.getBoundingClientRect().left))findings.push('homepage-sidebar');if(t.width===390&&(!toggle||!visible(toggle)))findings.push('homepage-mobile-menu');}
+      if(landing){
+       const guide=landing.querySelector('#gce-home-ai-guide'), actions=guide?.closest('.gce-home-actions');
+       if(!guide||!visible(guide)||guide.getAttribute('href')!=='#gce-front-door'||!actions||getComputedStyle(actions).position!=='sticky')findings.push('home-ai-guide');
+      }
       const content=mains[0];
       if(content&&t.width===1280&&!landing){const leftMenus=menus.filter(m=>m.tagName!=='SELECT'&&m.matches('.gce-section-menu,.gce-reference-contents,.gce-home-contents,.gce-evidence-contents,.systemic-hub-contents,.contents,.desktop-toc'));
        if([...content.querySelectorAll('h2')].filter(visible).length>=5&&!leftMenus.length)findings.push('missing-desktop-left-menu');
@@ -77,6 +81,11 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>[1280,390].map(width=
       if([...targets,...secondary].some(a=>!a.exists))findings.push('missing-local-target');
       if(href&&!document.getElementById(href))findings.push('route-fragment-needs-review');
       if(menus.length>1)findings.push('multiple-local-menus');
+      const managedMenus=menus.filter(m=>m.matches('.gce-section-menu,.gce-legacy-mobile-menu,.layout>.contents:has(>details)'));
+      for(const menu of managedMenus){
+       const disclosure=menu.matches('details')?menu:menu.querySelector(':scope > details');
+       if(!disclosure||!disclosure.querySelector(':scope > summary')||disclosure.open!==(t.width>850))findings.push('section-menu-default');
+      }
       // Complex evidence pages should have an identifiable local navigation.
       if(!landing&&mains[0]&&[...mains[0].querySelectorAll('h2')].filter(visible).length>=5&&!menus.length)findings.push('long-page-no-local-menu');
       return {title:document.title,finalPath:location.pathname+location.search+location.hash,heading:h1.map(h=>h.innerText.slice(0,200)),language:document.documentElement.lang,menus:menus.map(m=>({className:String(m.className),links:m.querySelectorAll('a[href^="#"]').length,position:getComputedStyle(m).position})),targets,findings};

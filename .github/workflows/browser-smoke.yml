@@ -32,6 +32,8 @@ jobs:
         run: |
           npm install --no-save playwright axe-core
           npx playwright install --with-deps chromium
+      - name: Verify the shared chart palette and export
+        run: node tests/chart-palette-browser.cjs
       - name: Check restored disability data and accessibility navigation
         run: node tests/accessibility-restored-browser.cjs
       - name: Verify public source catalogue and downloads

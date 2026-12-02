@@ -67,7 +67,8 @@ function urlFor(k,m,item){
 }
 function renderLang(){
  document.documentElement.lang=lang;
- localStorage.setItem('gcEquityLang',lang);
+ try{localStorage.setItem('gcEquityLang',lang);}catch{}
+ const url=new URL(location.href);url.searchParams.set('lang',lang);if(url.href!==location.href)history.replaceState(history.state,'',url);
  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
  $('lang').textContent=lang==='fr'?'English':'Français';
  $('official').href=lang==='fr'?'https://www.canada.ca/fr/gouvernement/min.html':'https://www.canada.ca/en/government/dept.html';
@@ -132,9 +133,10 @@ async function init(){
   document.querySelector('#rows').addEventListener('click',e=>{const b=e.target.closest('[data-org]');if(b){const rec=byKey.get(getKey(b.dataset.org));if(rec)detail(rec);}});
   $('q').addEventListener('input',render);$('category').addEventListener('change',render);$('download').addEventListener('click',csv);
   $('filters').addEventListener('submit',e=>e.preventDefault());
-  $('lang').addEventListener('click',()=>{lang=lang==='fr'?'en':'fr';renderLang();});
   if(urlQ){let r=byKey.get(getKey(urlQ));if(!r&&['cse','cstc'].includes(getKey(urlQ)))r=byKey.get(getKey('Communications Security Establishment Canada'));if(r)detail(r);}
  }catch(err){$('count').textContent=(lang==='fr'?'Impossible de charger les fichiers du répertoire. ':'Could not load the directory files. ')+err.message;}
 }
+$('lang').addEventListener('click',()=>{lang=lang==='fr'?'en':'fr';renderLang();});
+renderLang();
 init();
 })();

@@ -87,6 +87,13 @@ The historical capability inventory and work records below remain intact for tra
 - Where the data agree: align the section order with the existing navigation, show comparison before single-organization analysis, and place the complete source note in Sources. Existing sources, findings and controls retained.
 - Verify both languages, saved filter URLs, keyboard access, download completeness and desktop/mobile reflow; see Actions. Do not change W-009 routes or W-003 builder work.
 
+### Dec. 2 shared history format and homepage guide (W-008)
+
+- The shared shell retains a desktop contents sidebar and collapses its mobile counterpart. Native department selectors and the specialized barrier controls remain available. The employee advocacy period links are part of the same sidebar.
+- The federal blue palette applies to common page accents and chart components. Data values, suppression and sources are unchanged. Original publisher files and externally hosted charts are not restyled.
+- The homepage pins the bilingual AI site guide to the top left. It opens the existing browser search. The free optional semantic mode remains inside that search.
+- The outline audit covers the public directory and additional tracked pages. The chart browser test checks labels, series markers, suppression, dark and contrast settings, and SVG export. Verify GitHub Pages after merging.
+
 ### W-010 — route and capability consolidation
 
 - **Status:** static audit recorded; claim candidate C-01 to C-12 before editing. [Consolidation plan](route-consolidation-plan.md), [static route inventory](route-consolidation-inventory-2026-11-30.json), snapshot `7787ca149f83bb0f556045c8e2c0a4740626c987`.
