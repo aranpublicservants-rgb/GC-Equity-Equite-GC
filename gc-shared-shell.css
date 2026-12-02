@@ -229,3 +229,11 @@ html[data-gce-display-theme=contrast] body:not(.gcw-page) main a{color:#000}
  body:has(#tabbar) :is(main,header.site) :is(p,h1,h2,h3,li,a,.gbar .lab,.gbar .vals){overflow-wrap:anywhere;min-width:0}
  body:has(#tabbar) :is(.tblwrap,.table-wrap,.table-scroll,[role=region]:has(>table)){max-width:100%;min-width:0;overflow-x:auto}
 }
+
+/* Reuse the verified narrow-screen fixes from the coordinated group-hub work. */
+@media screen and (max-width:600px){
+ .gce-page-title{overflow-wrap:anywhere}
+ body:has(#tabbar) .scroll{max-width:100%;min-width:0;overflow-x:auto}
+ body:has(#tabbar) .istat-row{flex-direction:column}
+ body:has(#tabbar) :is(.istat-num,.istat-lab){overflow-wrap:anywhere}
+}
