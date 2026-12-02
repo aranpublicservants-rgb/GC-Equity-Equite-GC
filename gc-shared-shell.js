@@ -315,3 +315,37 @@ new MutationObserver(refreshLabels).observe(root,{attributes:true,attributeFilte
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,0),{once:true});else setTimeout(start,0);
 })();
+
+/* One common entry point to the existing, group-filtered federal evidence.
+   Local group pages retain their own source tables; links are not claims that
+   all indicators are published for all groups. */
+(()=>{
+ const script=document.currentScript;if(!script?.src)return;
+ const base=new URL('./',script.src);
+ const relative=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
+ const groups={'women-femmes/':'w','communities/indigenous/':'i','accessibility-inclusion/disability-data.html':'d','racialized-racises/':'v','communities/black/':'b','pride-fierte/':'lgbt'};
+ const group=groups[relative];if(!group)return;
+ function mount(){
+  const main=document.querySelector('main,[role="main"]');
+  if(!main||document.getElementById('gce-group-comparison-links'))return;
+  const section=document.createElement('section');section.id='gce-group-comparison-links';
+  section.style.cssText='margin:1.25rem 0;padding:1rem;min-width:0;border:1px solid var(--gce-line,currentColor);border-radius:.6rem;overflow-wrap:anywhere';
+  const heading=document.createElement('h2'),note=document.createElement('p'),list=document.createElement('ul');
+  section.append(heading,note,list);main.append(section);
+  const topics=[
+   ['workforce','Workforce representation and employment flows','Représentation et mouvements de l’effectif'],
+   ['experience','Employee experiences: Public Service Employee Survey','Expérience des employés : Sondage auprès des fonctionnaires fédéraux'],
+   ['staffing','Hiring, advancement and staffing experiences','Embauche, avancement et expérience de la dotation'],
+   ['pay','Published salary ranges and separate derived estimates','Tranches salariales publiées et estimations dérivées distinctes']
+  ].filter(([topic])=>topic==='workforce'?group!=='lgbt':topic==='pay'?['i','d','v','b'].includes(group):true);
+  function refresh(){
+   const french=document.documentElement.lang.startsWith('fr');
+   heading.textContent=french?'Autres tableaux fédéraux comparables':'More comparable federal data';
+   note.textContent=french?'Ouvrez les tableaux existants avec ce groupe présélectionné. Certains indicateurs ne sont pas publiés pour tous les groupes. Les résultats des sondages ne sont pas des dénombrements de l’effectif; les valeurs manquantes ne sont pas des zéros. Consultez aussi les sources propres à cette page.':'Open existing tables with this group preselected. Some indicators are not published for every group. Survey results are not workforce counts; missing values are not zero. Also consult the sources specific to this page.';
+   list.replaceChildren();
+   for(const [topic,en,fr] of topics){const li=document.createElement('li'),a=document.createElement('a'),u=new URL('index.html',base);u.searchParams.set('lang',french?'fr':'en');u.searchParams.set('group',group);u.searchParams.set('topic',topic);u.hash='equity-data';a.href=u.href;a.textContent=french?fr:en;a.style.cssText='display:inline-block;padding:.5rem 0;min-height:44px;box-sizing:border-box';li.append(a);list.append(li);}
+  }
+  refresh();new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
