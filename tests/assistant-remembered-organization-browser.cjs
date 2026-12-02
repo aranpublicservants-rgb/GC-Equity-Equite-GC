@@ -11,7 +11,7 @@ const ORG='Fisheries and Oceans Canada';
  const browser=await chromium.launch();
  async function toOrganizationStep(page,lang){
   await page.goto(base+'?lang='+lang);
-  if(await page.locator('#gce-home-menu-toggle').isVisible())await page.locator('#gce-home-menu-toggle').click();await page.locator('#gce-home-sidebar a[href="#gce-supporting-tools"]').click();await page.locator('#gce-guided-finder > summary').click();
+  await page.locator('#gce-home-hub a[href="#gce-supporting-tools"]').click();await page.locator('#gce-guided-finder > summary').click();
   await page.locator('#gca-choices [data-answer=org]').click();
   await page.locator('#gca-org-select').waitFor();
  }
@@ -32,11 +32,11 @@ const ORG='Fisheries and Oceans Canada';
   // The new element must be accessible in every theme.
   await page.addScriptTag({path:require.resolve('axe-core')});
   for(const theme of ['light','dark','contrast']){
-   await page.locator('#gcw-theme').selectOption(theme);
+   await page.locator('#gce-display-theme').selectOption(theme);
    const violations=await page.evaluate(async()=>(await axe.run('#data-assistant',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}})).violations.map(v=>v.id+':'+v.nodes.length));
    assert.deepEqual(violations,[],'Accessibility violations in the remembered-department offer ('+lang+', '+theme+')');
   }
-  await page.locator('#gcw-theme').selectOption('light');
+  await page.locator('#gce-display-theme').selectOption('light');
   const use=page.locator('.gca-remembered button').first();
   assert.ok(/Fisheries|Pêches/.test(await use.textContent()),'The offer names the department ('+lang+')');
   await use.click();
