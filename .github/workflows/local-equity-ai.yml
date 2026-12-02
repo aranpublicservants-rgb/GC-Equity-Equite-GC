@@ -11,6 +11,8 @@ on:
       - 'assets/department-profile-index.json'
       - 'data/department-profiles/**'
       - 'scripts/build-local-equity-ai.mjs'
+      - 'scripts/search-page-text.mjs'
+      - 'website-directory/routes.json'
       - 'scripts/equity-findings-core.js'
       - '.github/workflows/local-equity-ai.yml'
 permissions:
@@ -33,9 +35,12 @@ jobs:
             scripts/update-data-checksums.py
             sitemap.xml
             *.html
+            *.js
             data/department-profiles
             scripts/build-local-equity-ai.mjs
+            scripts/search-page-text.mjs
             scripts/equity-findings-core.js
+            website-directory/routes.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
@@ -68,7 +73,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/update-data-checksums.py --assets-only
-          git add assets/local-search-pages.json data/checksums.sha256
+          git add assets/local-search-pages.json assets/search-index.json assets/workspace-manifest.json data/checksums.sha256
           if ! git diff --cached --quiet; then
             git commit -m "Refresh public page search index"
             git pull --rebase origin main
@@ -90,6 +95,7 @@ jobs:
             data/checksums.sha256
             scripts/update-data-checksums.py
             scripts/build-local-equity-ai.mjs
+            scripts/search-page-text.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:

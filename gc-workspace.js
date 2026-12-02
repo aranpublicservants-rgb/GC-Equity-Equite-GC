@@ -79,13 +79,15 @@ function searchable(d){
 }
 function searchDocs(index,q,site='',kind=''){
  const ts=terms(q),phrase=norm(q),has=(text,term)=>term.length<=3?(' '+text+' ').includes(' '+term+' '):text.includes(term);
+ const seen=new Set(),distinct=d=>{const u=new URL(d.url,BASE);u.searchParams.delete('lang');u.pathname=u.pathname.replace(/index\.html$/,'');if(seen.has(u.href))return false;seen.add(u.href);return true;};
  if(!ts.length)return [];
  const identity=[[/indigenous|autochtone|first nations|premieres nations/,/indigenous|autochtone|first nations|premieres nations/],[/disabil|handicap/,/disabil|handicap/],[/racial|racis|visible minorit/,/racial|racis|visible minorit/],[/\bblack|\bnoir/,/\bblack|\bnoir/],[/\bwomen|\bwoman|\bfemme/,/\bwomen|\bwoman|\bfemme/],[/filipin|philippin/,/filipin|philippin/]].filter(([test])=>test.test(phrase));
- return index.docs.filter(d=>searchable(d)&&(!site||d.site===site)&&(!kind||searchType(d)===kind)).map(d=>{const title=norm(d.en+' '+d.fr),body=norm((d.text||'')+' '+(d.textFr||'')+' '+d.site),hits=ts.filter(t=>has(title,t)||has(body,t)).length;let score=ts.reduce((s,t)=>s+(has(title,t)?9:has(body,t)?2:0),0)+(title.includes(phrase)?35:0);if(d.kind==='organization'&&title.includes(phrase))score+=20;if(identity.length&&!identity.some(([,test])=>test.test(title+' '+body)))score-=60;return {d,score,hits};}).filter(x=>x.score>0&&x.hits>=Math.min(2,ts.length)).sort((a,b)=>b.score-a.score).map(x=>x.d);
+ return index.docs.filter(d=>searchable(d)&&(!site||d.site===site)&&(!kind||searchType(d)===kind)).map(d=>{const title=norm(d.en+' '+d.fr),body=norm((d.text||'')+' '+(d.textFr||'')+' '+d.site),hits=ts.filter(t=>has(title,t)||has(body,t)).length;let score=ts.reduce((s,t)=>s+(has(title,t)?9:has(body,t)?2:0),0)+(title.includes(phrase)?35:0);if(d.kind==='organization'&&title.includes(phrase))score+=20;if(identity.length&&!identity.some(([,test])=>test.test(title+' '+body)))score-=60;return {d,score,hits};}).filter(x=>x.score>0&&x.hits>=Math.min(2,ts.length)).sort((a,b)=>b.score-a.score).map(x=>x.d).filter(distinct);
 }
 function excerpt(d,q){const s=fr()?(d.textFr||d.text):d.text||d.textFr||'',n=norm(s),ts=terms(q);const pos=Math.min(...ts.map(t=>n.indexOf(t)).filter(x=>x>=0));const start=Number.isFinite(pos)?Math.max(0,pos-70):0;return (start?'… ':'')+s.slice(start,start+300)+(start+300<s.length?'…':'');}
 /* Search uses the existing bilingual published-resource index. No third-party service or visitor account is needed. */
 const kindOptions=()=>[['',tr('All content','Tout le contenu')],['organizations',tr('Organizations and plans','Organismes et plans')],['data',tr('Data, questions and sources','Données, questions et sources')],['pages',tr('Guides and topic pages','Guides et pages thématiques')]];
+function searchSiteLabel(site){const french={'Accessibility and inclusion':'Accessibilité et inclusion','ARAN / RAAR':'RAAR / ARAN','Black public servants':'Fonctionnaires noirs','Departmental plans':'Plans ministériels','Equity history':'Histoire de l’équité','GC Equity':'Équité-GC','Indigenous public servants':'Fonctionnaires autochtones','PSES branches':'SAFF par direction','Women / Femmes':'Femmes'};return fr()?french[site]||site:site;}
 function kindName(d){const category=searchType(d);return category==='organizations'?tr('Organization or plan','Organisme ou plan'):category==='data'?tr('Data or source','Données ou source'):tr('Page or guide','Page ou guide');}
 function searchLink(q,site='',kind=''){const u=new URL('index.html',BASE);u.searchParams.set('tool','search');if(fr())u.searchParams.set('lang','fr');if(q)u.searchParams.set('q',q.slice(0,160));if(site)u.searchParams.set('site',site);if(kind)u.searchParams.set('kind',kind);return u.href;}
 function quickLinks(){
@@ -116,11 +118,11 @@ async function showSearch(q=''){
  try{
   const index=await searchIndex();if(activePanel!=='search')return;
   const params=new URL(location.href).searchParams;
-  const sites=[...new Set(index.docs.filter(searchable).map(d=>d.site))].sort((a,b)=>a.localeCompare(b,fr()?'fr':'en'));
+  const sites=[...new Set(index.docs.filter(searchable).map(d=>d.site))].sort((a,b)=>searchSiteLabel(a).localeCompare(searchSiteLabel(b),fr()?'fr':'en'));
   const chosenSite=sites.includes(params.get('site'))?params.get('site'):'';
   const chosenKind=kindOptions().some(o=>o[0]===params.get('kind'))?params.get('kind'):'';
   $('gcw-search-filters').innerHTML=
-   field('gcw-search-site',tr('Site or collection','Site ou collection'),select('gcw-search-site',[['',tr('All sites','Tous les sites')],...sites.map(s=>[s,s])],chosenSite))+
+   field('gcw-search-site',tr('Site or collection','Site ou collection'),select('gcw-search-site',[['',tr('All sites','Tous les sites')],...sites.map(s=>[s,searchSiteLabel(s)])],chosenSite))+
    field('gcw-search-kind',tr('Type of information','Type de contenu'),select('gcw-search-kind',kindOptions(),chosenKind));
   runSearch();
   setTimeout(()=>$('gcw-query')?.focus(),0);
@@ -139,7 +141,7 @@ async function runSearch(){
     const title=fr()?d.fr||d.en:d.en;
     const f={title,text:excerpt(d,q),url:d.url,source:d.source||d.url,sourceTitle:d.site,period:tr('Check the original source','Vérifier la source originale'),kind:'search excerpt',limitation:tr('This is a search pointer, not an independent finding. Review the published source before citing.','Il s’agit d’un repère de recherche, non d’une conclusion indépendante. Vérifiez la source publiée avant de citer.')};
     const id=registerFact(f);
-    return '<article class="gcw-result"><div class="gcw-result-meta">'+esc(d.site)+' · '+esc(kindName(d))+'</div><h3>'+link(localized(d.url),title)+'</h3><p>'+esc(excerpt(d,q))+'</p><div class="gcw-result-actions">'+button('save-fact',tr('Save reference','Retenir la référence'),'gcw-btn-small','data-fact="'+id+'"')+'</div></article>';
+     return '<article class="gcw-result"><div class="gcw-result-meta">'+esc(searchSiteLabel(d.site))+' · '+esc(kindName(d))+'</div><h3>'+link(localized(d.url),title)+'</h3><p>'+esc(excerpt(d,q))+'</p><div class="gcw-result-actions">'+button('save-fact',tr('Save reference','Retenir la référence'),'gcw-btn-small','data-fact="'+id+'"')+'</div></article>';
    }).join('')||'<p class="gcw-empty">'+esc(tr('No match. Try fewer words or a different collection.','Aucun résultat. Essayez moins de mots ou une autre collection.'))+'</p>')+
    (results.length>searchShown?'<div class="gcw-actions">'+button('search-more',tr('Show more results','Afficher plus de résultats'))+'</div>':'')+
    '<div class="gcw-actions">'+button('copy-search',tr('Copy link to this search','Copier le lien vers cette recherche'),'gcw-btn-small')+'</div>';

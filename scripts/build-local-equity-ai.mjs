@@ -2,6 +2,9 @@
 import fs from 'node:fs/promises';
 import {gunzipSync} from 'node:zlib';
 import {runInNewContext} from 'node:vm';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {pageReader} from './search-page-text.mjs';
 const read=async p=>JSON.parse(await fs.readFile(p,'utf8'));
 const write=async(p,x)=>fs.writeFile(p,JSON.stringify(x)+'\n');
 const clean=x=>String(x??'').replace(/\s+/g,' ').trim();
@@ -36,25 +39,52 @@ if(mode==='--all'||mode==='--pages-only'){
 const {load}=await import('cheerio');
 publicPages=[];
 const sitemap=await fs.readFile('sitemap.xml','utf8');
-for(const [,location] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)){
+const directory=await read('website-directory/routes.json');
+const canonical=p=>p.split(/[?#]/)[0].replace(/index\.html$/,'')||'./';
+const directoryByPath=new Map(directory.map(d=>[canonical(d.path),d]));
+const locations=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
+for(const d of directory)if(!/[?#]/.test(d.path))locations.add(new URL(d.path,base).href);
+const root=process.cwd(),readers=new Map();
+async function reader(file){if(!readers.has(file)){let html;try{html=await fs.readFile(file,'utf8')}catch{return null}readers.set(file,pageReader(load,html,path.resolve(file),root));}return readers.get(file);}
+for(const location of locations){
  let u;try{u=new URL(location)}catch{continue}
  if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||/\/(?:racialized-executives|communities\/filipino|youth)(?:\/|$)/i.test(u.pathname))continue;
  const relative=decodeURIComponent(u.pathname.slice(base.pathname.length));
  if(relative.includes('..')||relative.startsWith('/'))continue;
  const file=relative.endsWith('/')||!relative?relative+'index.html':relative;
- if(registry.organizations.some(o=>o.path===relative))continue;
+ if(registry.organizations.some(o=>canonical(o.path)===canonical(relative)))continue;
  if(!file.endsWith('.html'))continue;
- let html;try{html=await fs.readFile(file,'utf8')}catch{continue}
- const $=load(html);if($('meta[http-equiv="refresh" i]').length)continue;
- $('script,style,nav,footer,template,noscript').remove();
- const title=clean($('title').first().text()||$('h1').first().text());if(!title)continue;
- const first=clean($('main').first().text()||$('body').text()).slice(0,1500);
- const en=clean($('h1[data-en]').first().attr('data-en')||$('h1[data-gce-en]').first().attr('data-gce-en')||$('h1[data-label-en]').first().attr('data-label-en')||title);
- const fr=clean($('h1[data-fr]').first().attr('data-fr')||$('h1[data-gce-fr]').first().attr('data-gce-fr')||$('h1[data-label-fr]').first().attr('data-label-fr')||title);
- const desc=clean($('meta[name="description"]').attr('content')||'');
- publicPages.push({id:'page-local-'+file,url:relative||'./',en,fr,text:desc+' '+first,textFr:clean($('main [lang="fr"],main #lang-fr').text()).slice(0,1200)});
+ const page=await reader(file);if(!page||page.$('meta[http-equiv="refresh" i]').length)continue;
+ const listed=directoryByPath.get(canonical(relative));
+ const frenchRoute={'communities/indigenous/':'communities/indigenous/fr.html','career-development/':'career-development/index-fr.html','racism-hazard-prevention/':'racism-hazard-prevention/index-fr.html','recourse/':'recourse/fr/index.html'}[canonical(relative)];
+ const french=frenchRoute?await reader(frenchRoute)||page:page;
+ const en=listed?.en||page.title('en')||clean(page.$('title').first().text());
+ const fr=listed?.fr||french.title('fr')||en;if(!en)continue;
+ const body=p=>p.$('main').first()[0]||p.$('body')[0];
+ publicPages.push({id:'page-local-'+file,url:relative||'./',en,fr,text:page.excerpt(body(page),'en')||en,textFr:french.excerpt(body(french),'fr')||fr});
 }
 await write('assets/local-search-pages.json',{schema:1,docs:publicPages});
+// Keep every existing question/source record and its ID. Refresh local section
+// translations and add the same discoverable pages to the workspace search.
+for(const d of index.docs.filter(d=>d.kind==='section')){
+ let u;try{u=new URL(d.url,base)}catch{continue}
+ if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||!u.hash)continue;
+ const rel=decodeURIComponent(u.pathname.slice(base.pathname.length)),file=rel.endsWith('/')||!rel?rel+'index.html':rel;
+ const page=await reader(file);if(!page)continue;
+ const id=decodeURIComponent(u.hash.slice(1)),node=page.$('[id]').toArray().find(n=>n.attribs.id===id||n.attribs.id==='view-'+id);
+ if(!node)continue;
+ const heading=page.$(node).find('h1,h2,h3,h4').first()[0];if(!heading)continue;
+ const en=page.excerpt(heading,'en'),fr=page.excerpt(heading,'fr');
+ if(en)d.en=en;if(fr)d.fr=fr;
+ const french=page.excerpt(node,'fr');if(french)d.textFr=french.slice(0,1100);
+}
+index.docs=[...index.docs.filter(d=>!d.id.startsWith('page-local-')),...publicPages.map(d=>({...d,site:'GC Equity',kind:'page'}))];
+await write('assets/search-index.json',index);
+const workspaceManifest=await read('assets/workspace-manifest.json');
+const bytes=await fs.readFile('assets/search-index.json'),entry=workspaceManifest.files.find(f=>f.file==='assets/search-index.json');
+if(entry)Object.assign(entry,{bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
+await fs.writeFile('assets/workspace-manifest.json',JSON.stringify(workspaceManifest,null,2)+'\n');
+console.log('Indexed',publicPages.length,'public pages in English and French; preserved existing source records.');
 
 if(mode==='--pages-only')process.exit(0);
 }else{publicPages=(await read('assets/local-search-pages.json')).docs;}

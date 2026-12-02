@@ -23,6 +23,7 @@ on:
       - 'scripts/equity-findings-core.js'
       - 'tests/local-equity-ai*'
       - 'tests/local-search-weak-match-browser.cjs'
+      - 'tests/workspace-search-browser.cjs'
       - 'index.html'
       - '.github/workflows/local-equity-ai-tests.yml'
   pull_request:
@@ -31,6 +32,7 @@ on:
       - 'assets/department-*.js'
       - 'tests/local-equity-ai*'
       - 'tests/local-search-weak-match-browser.cjs'
+      - 'tests/workspace-search-browser.cjs'
       - 'index.html'
 permissions:
   contents: read
@@ -56,3 +58,4 @@ jobs:
         run: |
           node tests/local-equity-ai-browser.cjs
           node tests/local-search-weak-match-browser.cjs
+          node tests/workspace-search-browser.cjs

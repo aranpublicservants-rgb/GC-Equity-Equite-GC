@@ -30,6 +30,19 @@ assert.equal(t.safeCSV('=HYPERLINK("https://example.org")').startsWith('"\'='),t
 assert.equal(t.sanitizeFact({title:'Example',url:'javascript:alert(1)'}),null);
 assert.equal(t.searchDocs(index,'Indigenous Services Canada')[0].kind,'organization');
 assert(t.searchDocs(index,'harcèlement').length>0);
+for(const q of ['Pride','Fierté','2SLGBTQIA+'])assert(t.searchDocs(index,q).some(d=>d.url==='pride-fierte/'),'Pride hub missing for '+q);
+assert(t.searchDocs(index,'employés racisés').some(d=>d.url==='racialized-racises/'),'Racialized hub missing');
+const destinations=t.searchDocs(index,'dotation').map(d=>new URL(d.url,'https://example.org/').href);
+assert.equal(destinations.length,new Set(destinations).size,'Search must show a shared destination once');
+assert.equal(index.docs.find(d=>d.id==='s27').fr,'Méthodologie et piste de vérification');
+const publicPages=JSON.parse(fs.readFileSync('assets/local-search-pages.json','utf8')).docs;
+assert.match(publicPages.find(d=>d.url==='staffing.html').fr,/Données sur l’embauche et la dotation/);
+assert.match(publicPages.find(d=>d.url==='staffing.html').textFr,/La Commission de la fonction publique/);
+for(const route of ['pride-fierte/','racialized-racises/']){
+ const d=publicPages.find(d=>d.url===route);assert(d?.textFr&&d.fr!==d.en,route+' published French text');
+ assert(index.docs.some(r=>r.id===d.id&&r.textFr===d.textFr),'Workspace and local search page parity');
+ assert(fs.readFileSync('sitemap.xml','utf8').includes('/'+route+'</loc>'),'Hub sitemap coverage');
+}
 assert(t.searchDocs(index,'2026 departmental plan','', 'organizations').every(d=>d.kind==='plan'||d.kind==='organization'));
 assert(t.searchDocs(index,'disability','', 'data').every(d=>['question','source','group'].includes(d.kind)));
 assert(!t.searchDocs(index,'accessibility').some(d=>/isc-sac-equity-equite|nadia-ferrara|racialized-executives|Filipino-Public-Servants/i.test(d.url)));
