@@ -1,5 +1,10 @@
 # Work on this repository
 
+## Current owner instruction — December 1, 2026
+
+Use GC Design System Blue-650 (`#24568F`) for the homepage title panel, three navigation cards, shared page title panels, identity badge, and section-menu accent. Use white text on this blue and retain the red divider (`#B23844`). GC Equity is an independent resource: no Government of Canada signature, wordmark, flag logo or suggestion of official status. Maintain one global accessibility control group with light/dark/high contrast and text size, and a left-hand section menu on substantive pages. The landing page retains its three centered cards; detailed views have section navigation. Expose relevant evidence by default; explicit topic and organization filters remain available. Do not conflate a source-inventory reconciliation with a verified per-page evidence audit. Preserve unique tools, original source scope, suppression, language variants and old URLs when consolidating. Rebase overlapping navigation pull requests on the latest main and preserve this palette before merging.
+
+
 ## Current delivery priority — 2026-11-30 (owner instruction)
 
 **Temporary sequencing change, not a change to accessibility standards.** Prioritize a coherent, useful, interconnected product before dedicating further implementation batches to detailed accessibility, keyboard navigation, contrast, or screen-reader refinement. This instruction supersedes earlier delivery priorities wherever they conflict. Keep existing accessibility features, essential controls, bilingual content, data safeguards and tests intact. Do not disable checks, alter acceptance baselines to hide failures, or claim accessibility compliance without evidence. Address defects that prevent normal use of a tool; schedule the comprehensive accessibility pass once layouts, navigation and workflows are stable.
