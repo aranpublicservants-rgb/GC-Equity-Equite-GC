@@ -1,5 +1,5 @@
 /* The keyword search is honest when it is not confident.
-   Weak best match (no topic rule matched): the status says the results may not fit and points to the meaning search.
+   Weak best match (no topic rule matched): the status says the results may not fit and points to more search options.
    Strong best match: the status is the ordinary "Topic and keyword matches." Ranking is not changed by this.
    Run in the built-in equity tools workflow, including optional model failure. */
 const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
@@ -29,8 +29,9 @@ const CASES={
    }
    for(const q of CASES[lang].weak){
     const r=await search(q);
+    if(r.results===0){assert.match(r.text,/No results found|Aucun résultat trouvé/);continue;}
     assert.match(r.text,CASES[lang].hint,'Weak query should carry the hint ('+lang+'): '+q+' -> '+r.text);
-    assert.ok(/Search by meaning|Rechercher par sens/.test(r.text),'The hint names the meaning search ('+lang+')');
+    assert.ok(/more search options|autres options de recherche/.test(r.text),'The hint points to optional search ('+lang+')');
    }
    for(const q of CASES[lang].strong){
     const r=await search(q);
@@ -55,6 +56,7 @@ const CASES={
      const links=()=>panel.locator('ol a').evaluateAll(aa=>aa.map(a=>a.href));
      const ordinary=await links();assert.ok(ordinary.length>0);
      assert.equal(requested,0,'Ordinary search must not download the model');
+     await panel.locator('details summary').click();
      await smart.click();
      await state.filter({hasText:lang==='en'?'Loading local AI':'Chargement de l’IA locale'}).waitFor();
      assert.deepEqual(await links(),ordinary,'Ordinary links remain visible while the optional model loads');
