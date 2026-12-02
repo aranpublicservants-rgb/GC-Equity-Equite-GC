@@ -450,7 +450,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function renderPay(){
    if(!payData)return;payBody.replaceChildren();el('p',payBody,L('Independent derived estimates, not official Treasury Board median salaries. Differences are descriptive and do not establish unequal pay for equal work.','Estimations dérivées indépendantes, et non salaires médians officiels du Conseil du Trésor. Les écarts sont descriptifs et ne démontrent pas une rémunération inégale pour un travail égal.'));
    const key=group==='black'?'Black Employees':'Indigenous Employees';
-   const lines=payData.trim().split(/\r?\n/).map(line=>line.split(',').map(v=>v.replace(/^"|"$/g,'').trim()));
+   const lines=payData.replace(/^\uFEFF/,'').trim().split(/\r?\n/).map(line=>line.split(',').map(v=>v.replace(/^"|"$/g,'').trim()));
    const heads=lines.shift(),y=heads.indexOf('Year'),a=heads.indexOf('All Employees'),g=heads.indexOf(key);
    if([y,a,g].some(i=>i<0)){el('p',payBody,L('Source columns unavailable.','Colonnes sources non disponibles.'));return}
    const rows=lines.map(row=>[row[y],fmt(row[a],' $'),fmt(row[g],' $')]);
@@ -458,8 +458,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    source(payBody,asset('data/october-2026/DI_medians_salary_by_group_2017-2025.csv'),L('Download the original hosted analytical CSV','Télécharger le fichier CSV analytique original hébergé'));
   }
   async function loadStaff(){if(staffData||staffPending||!staffing.open)return;staffPending=true;staffBody.textContent=L('Loading existing staffing data…','Chargement des données existantes sur la dotation…');try{staffData=await request('data/snps-2025-by-organization.json','json');renderStaff()}catch(e){staffBody.textContent=L('Source unavailable. Close and reopen to retry.','Source indisponible. Fermez et rouvrez pour réessayer.')}finally{staffPending=false}}
-  async function loadPay(){if(payData||payPending||!salary.open)return;payPending=true;payBody.textContent=L('Loading existing salary data…','Chargement des données salariales existantes…');try{payData=await request('data/october-2026/DI_medians_salary_by_group_2017-2025.csv','text');renderPay()}catch(e){payBody.textContent=L('Source unavailable. Close and reopen to retry.','Source indisponible. Fermez et rouvrez pour réessayer.')}finally{payPending=false}}
+  async function loadPay(){if(payData||payPending||!salary.open)return;payPending=true;payBody.textContent=L('Loading existing salary data…','Chargement des données salariales existantes…');try{payData=await request('data/october-2026/DI_medians_salary_by_group_2017-2025.csv','text');renderPay()}catch(e){payData=null;payBody.textContent=L('Source unavailable. Close and reopen to retry.','Source indisponible. Fermez et rouvrez pour réessayer.')}finally{payPending=false}}
   staffing.addEventListener('toggle',loadStaff);salary.addEventListener('toggle',loadPay);
+  // Also load on explicit activation, after the native disclosure changes state.
+  staffSummary.addEventListener('click',()=>setTimeout(loadStaff,0));
+  paySummary.addEventListener('click',()=>setTimeout(loadPay,0));
   heading();mount();
   new MutationObserver(()=>{if(!main.contains(panel))mount()}).observe(main,{childList:true});
   new MutationObserver(()=>{heading();renderStaff();renderPay()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
