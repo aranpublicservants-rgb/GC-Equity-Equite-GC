@@ -176,3 +176,12 @@ html[data-gce-display-theme=contrast] body:not(.gcw-page) main a{color:#000}
 @media(max-width:850px){.gce-page-layout{display:block;width:min(100% - 1rem,1450px)}.gce-section-menu{position:static;max-height:40vh;margin:0 0 1rem}.gce-display-controls{margin-block:.3rem}.gce-display-controls label{flex:1 1 auto}}
 }
 @media print{.gce-section-menu,.gce-display-controls{display:none!important}.gce-page-layout{display:block;width:100%;margin:0}.gce-page-layout>main{width:100%!important}}
+
+/* Narrow-screen fixes for controls identified in the keyboard/reflow audit. */
+@media screen and (max-width:600px){
+  #route-group{max-width:100%;min-width:0;box-sizing:border-box}
+  #tabbar>button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:.45rem .65rem}
+  body:has(#tabbar) :is(.grid2,.grid3,.entry-grid){grid-template-columns:minmax(0,1fr)}
+  body:has(#tabbar) :is(.card,.tblwrap,.grid2>*,.grid3>*,.entry-grid>*){min-width:0;max-width:100%;box-sizing:border-box}
+  aside.notice:has(#t-warning) a[href="#deadlines"]{display:inline-flex;align-items:center;min-height:44px;max-width:100%;white-space:normal}
+}
