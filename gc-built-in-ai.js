@@ -38,7 +38,10 @@ function exactNavigationMap(reg,rows){
   ['career-development/index-fr.html','Career development (French page)','Perfectionnement professionnel dans la fonction publique'],
   ['communities/indigenous/fr.html','Indigenous public servants: data and barriers (French page)','Fonctionnaires autochtones : données et obstacles'],
   ['racism-hazard-prevention/index-fr.html','Racism and discrimination as workplace hazards (French page)','Le racisme et la discrimination comme risques professionnels'],
-  ['equity.html','Equity across the public service','Équité dans l’ensemble de la fonction publique']
+  ['equity.html','Equity across the public service','Équité dans l’ensemble de la fonction publique'],
+  ['duty-to-accommodate/','Workplace accommodation: evidence and employee guidance','Mesures d’adaptation au travail : données et conseils aux employés'],
+  ['accessibility-inclusion/','Accessibility and inclusion','Accessibilité et inclusion'],
+  ['duty-to-accommodate/accessibility.html','Accessibility and plain-language statement','Déclaration sur l’accessibilité et le langage clair']
  ]){const d={id:'legacy-exact-'+path,url:path,en,fr:frLabel,guide:true};add(en,d);add(frLabel,d)}
  const unique=new Map;for(const [k,m] of matches)if(m.size===1)unique.set(k,m.values().next().value);return unique;
 }
