@@ -215,7 +215,8 @@ if(!home){
  // page outline or native behavior. Preserve its original nodes and listeners.
  const nativeMenu = /\/communities\/indigenous\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('nav.tabs'):
    /\/equity-history\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('#secnav'):
-   /\/reports\.html$/.test(location.pathname)?main.querySelector('nav.report-nav'):null;
+   /\/reports\.html$/.test(location.pathname)?main.querySelector('nav.report-nav'):
+   /\/barrier-comparisons\/(?:index\.html)?$/.test(location.pathname)?main.querySelector('.barrier-controls'):null;
  if(nativeMenu && nativeMenu.querySelector('a[href],button')){
   const layout=document.createElement('div');layout.className='gce-page-layout';
   const menu=document.createElement('aside');menu.className='gce-section-menu gce-native-section-menu';
@@ -225,6 +226,11 @@ if(!home){
   update();new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['lang']});
   main.before(layout);layout.append(menu,main);details.append(summary,nativeMenu);menu.append(details);
   nativeMenu.classList.add('gce-native-section-nav');
+  if(nativeMenu.matches('.barrier-controls')){
+   menu.classList.add('gce-barrier-filter-menu');
+   const caption=()=>{summary.textContent=t('Choose a measure and filter','Choisir une mesure et filtrer');};
+   caption();new MutationObserver(caption).observe(root,{attributes:true,attributeFilter:['lang']});
+  }
   // The report menu has inline separator text nodes, unnecessary in the sidebar.
   for(const n of [...nativeMenu.childNodes])if(n.nodeType===3&&/^[\s·|]+$/.test(n.textContent))n.remove();
  }else if(!existing){

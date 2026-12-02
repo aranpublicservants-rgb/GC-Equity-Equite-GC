@@ -210,3 +210,9 @@ html[data-gce-display-theme=contrast] body:not(.gcw-page) main a{color:#000}
  body:has(#tabbar) .gce-page-layout>main{padding-inline:clamp(6px,2vw,14px)}
  body:has(#tabbar) :is(.tblwrap,.table-wrap,.table-scroll){max-width:100%;min-width:0;overflow-x:auto}
 }
+
+/* Reuse the barrier measure and organization filters as the single section sidebar. */
+.gce-barrier-filter-menu .barrier-controls{border:0;padding:0!important;margin:0!important}
+.gce-barrier-filter-menu .barrier-filter-row{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem}
+.gce-barrier-filter-menu .barrier-filter-row>*{min-width:0;max-width:100%}
+@media(max-width:850px){.gce-barrier-filter-menu{max-height:none}}
