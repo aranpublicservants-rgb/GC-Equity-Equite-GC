@@ -205,8 +205,9 @@ const main=document.querySelector('main,[role="main"]');
 if(!main)return;
 const home=main.id==='gcw-home';
 if(!home){
- const h1=main.querySelector('h1')||[...document.querySelectorAll('header h1,.page-heading h1')].find(h=>!bar.contains(h));
- if(h1)h1.classList.add('gce-page-title');
+ const titles=[...main.querySelectorAll('h1')].filter(h=>!h.closest('dialog'));
+ if(!titles.length){const title=[...document.querySelectorAll('header h1,.page-heading h1')].find(h=>!bar.contains(h));if(title)titles.push(title)}
+ titles.forEach(h=>h.classList.add('gce-page-title'));
  // A department or a guide with a real sticky contents panel keeps its own
  // functional navigation; other pages receive a directory generated from headings.
  const existing=main.querySelector('.page-grid>.contents,.layout>.contents,.desktop-toc');
@@ -243,13 +244,21 @@ if(!home){
    const fragment=document.createDocumentFragment();
    for(const row of rows){const li=document.createElement('li'),a=document.createElement('a');if(row.sub)li.className='gce-subheading';a.href='#'+encodeURIComponent(row.id);a.textContent=row.label;li.append(a);fragment.append(li)}
    ul.replaceChildren(fragment);
-   nav.querySelectorAll('a').forEach(a=>{if(decodeURIComponent(a.hash.slice(1))===decodeURIComponent(location.hash.slice(1)))a.setAttribute('aria-current','location')});
+   nav.querySelectorAll('a').forEach(a=>{if(a.hash===location.hash)a.setAttribute('aria-current','location')});
   }
   const queue=()=>{clearTimeout(timer);timer=setTimeout(refreshMenu,250)};
   refreshMenu();
   new MutationObserver(queue).observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-hidden']});
   new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['lang']});
-  window.addEventListener('hashchange',()=>{nav?.querySelectorAll('a').forEach(a=>{if(a.hash===location.hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})});
+  let scrollFrame=0;
+  const currentSection=()=>{
+   scrollFrame=0;if(!nav)return;
+   const links=[...nav.querySelectorAll('a')];let active=links[0];
+   for(const a of links){let target;try{target=document.getElementById(decodeURIComponent(a.hash.slice(1)))}catch{continue}if(target&&target.getBoundingClientRect().top<=110)active=a;else if(target)break;}
+   for(const a of links){if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
+  };
+  const scheduleCurrent=()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(currentSection)};
+  window.addEventListener('scroll',scheduleCurrent,{passive:true});window.addEventListener('hashchange',scheduleCurrent);scheduleCurrent();
  }
 }
 new MutationObserver(refreshLabels).observe(root,{attributes:true,attributeFilter:['lang']});
