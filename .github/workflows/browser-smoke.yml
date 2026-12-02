@@ -107,8 +107,13 @@ jobs:
                 const counts=await page.locator('#public-plans tbody tr td:nth-child(2)').allTextContents();
                 if(Number(counts[0].replace(/\s/g,''))<Number(counts[1].replace(/\s/g,'')))throw Error('Numeric sorting must put larger counts first');
                 await page.locator('#public-plans [data-gcw="capture-table"]').click();
-                await page.locator('#gcw-header .gcw-tools-menu summary').click();
-                await page.locator('#gcw-header [data-gcw="basket"]').click();
+                // Reloading the page collapses the supporting-tools disclosure. Open it through its visible control before using the existing workspace menu.
+                const supportingTools=page.locator('#gce-supporting-tools');
+                if(!await supportingTools.evaluate(el=>el.open))await supportingTools.locator(':scope > summary').click();
+                const toolsMenu=supportingTools.locator('#gcw-header .gcw-tools-menu');
+                if(!await toolsMenu.isVisible())throw Error('Supporting tools menu is not reachable');
+                await toolsMenu.locator('summary').click();
+                await toolsMenu.locator('[data-gcw="basket"]').click();
                 if(!await page.locator('#gcw-dialog').isVisible())throw Error('Saved evidence must be reachable from the shared menu');
                 if(!/2026/.test(await page.locator('#gcw-dialog').innerText()))throw Error('The saved table must be available for a briefing');
                 await page.locator('#gcw-dialog [data-gcw="close"]').click();
@@ -127,8 +132,16 @@ jobs:
                 if(await page.locator('#gce-raw-file option').count()!==5)throw Error('Official 2026 source CSVs missing');
                 await page.selectOption('#gce-raw-kind','derived');
                 if(await page.locator('#gce-raw-file option').count()!==5)throw Error('Independent derived source tables missing');
-                await page.locator('a[data-gce-scope="public"][data-gce-topic="sources"]').click();
-                if(await page.locator('#public-topic-picker').inputValue()!=='sources')throw Error('One-click topic navigation failed');
+                // The redundant source shortcut was retired; the existing topic selector still exposes the complete source browser.
+                await page.selectOption('#public-topic-picker','sources');
+                if(await page.locator('#public-topic-picker').inputValue()!=='sources'||!await page.locator('#public-data-library').isVisible())throw Error('Source topic navigation failed');
+                await page.selectOption('#public-topic-picker','all');
+                // Retain a real one-click topic-navigation check via the source guide's surviving staffing link.
+                if(!await supportingTools.evaluate(el=>el.open))await supportingTools.locator(':scope > summary').click();
+                const sourceGuide=page.locator('#understand-data');
+                if(!await sourceGuide.evaluate(el=>el.open))await sourceGuide.locator(':scope > summary').click();
+                await sourceGuide.locator('a[data-gce-scope="public"][data-gce-topic="staffing"]').click();
+                if(await page.locator('#public-topic-picker').inputValue()!=='staffing')throw Error('One-click topic navigation failed');
                 await page.selectOption('#public-topic-picker','all');
 
                 await page.selectOption('#public-group-picker','i');
