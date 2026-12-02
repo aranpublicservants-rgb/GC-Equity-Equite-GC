@@ -91,7 +91,7 @@ The historical capability inventory and work records below remain intact for tra
 
 - The shared shell retains a desktop contents sidebar and collapses its mobile counterpart. Native department selectors and the specialized barrier controls remain available. The employee advocacy period links are part of the same sidebar.
 - The federal blue palette applies to common page accents and chart components. Data values, suppression and sources are unchanged. Original publisher files and externally hosted charts are not restyled.
-- The homepage pins the bilingual AI site guide to the top left. It opens the existing browser search. The free optional semantic mode remains inside that search.
+- The homepage has one cloud banner and three blue entry cards. Topic lists stay open on desktop and start folded on phones. All links remain. The pinned bilingual AI site guide opens the existing browser search, including its optional semantic mode.
 - The outline audit covers the public directory and additional tracked pages. The chart browser test checks labels, series markers, suppression, dark and contrast settings, and SVG export. Verify GitHub Pages after merging.
 
 ### W-010 — route and capability consolidation

@@ -67,6 +67,9 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>[1280,390].map(width=
       if(landing){
        const guide=landing.querySelector('#gce-home-ai-guide'), actions=guide?.closest('.gce-home-actions');
        if(!guide||!visible(guide)||guide.getAttribute('href')!=='#gce-front-door'||!actions||getComputedStyle(actions).position!=='sticky')findings.push('home-ai-guide');
+       const topics=[...landing.querySelectorAll('#gce-home-hub details.gce-hub-links')];
+       if(topics.length!==3||topics.some(panel=>panel.open!==(t.width>720)||!panel.querySelector('a[href]')))findings.push('home-topic-panels');
+
       }
       const content=mains[0];
       if(content&&t.width===1280&&!landing){const leftMenus=menus.filter(m=>m.tagName!=='SELECT'&&m.matches('.gce-section-menu,.gce-reference-contents,.gce-home-contents,.gce-evidence-contents,.systemic-hub-contents,.contents,.desktop-toc'));
