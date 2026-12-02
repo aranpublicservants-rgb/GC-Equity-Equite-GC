@@ -64,6 +64,17 @@ assert.equal(await page.locator('#barrier-measure').inputValue(),'q87');
 assert.equal(await page.locator('#fr-q87').isVisible(),true);
 assert.equal(await page.locator('#fr-q72').isVisible(),false);
 console.log('PASS barrier measure and organization filters',width);
+await page.goto(base+'duty-to-accommodate/?lang=en',{waitUntil:'domcontentloaded',timeout:90000});
+await page.locator('.gce-section-menu').waitFor({state:'visible'});
+const jump=page.locator('nav.jump');
+const jumpTargets=await jump.locator('a[href^="#"]').evaluateAll(links=>links.map(a=>a.hash));
+assert.ok(jumpTargets.length>=6);
+assert.equal(await jump.isVisible(),false,'redundant accommodation jump list hidden only after all links are available');
+for(const hash of jumpTargets)assert.equal(await page.locator('.gce-section-menu a[href="'+hash+'"]').count(),1,'preserve '+hash);
+await page.locator('#gce-global-shell .gce-global-language').click();
+await page.waitForFunction(()=>document.documentElement.lang==='fr');
+for(const hash of jumpTargets)assert.equal(await page.locator('.gce-section-menu a[href="'+hash+'"]').count(),1,'French navigation retains '+hash);
+console.log('PASS consolidated accommodation section navigation',width);
 // Indigenous analytical sections support direct links and keyboard navigation.
 await page.goto(base+'communities/indigenous/#view-experience',{waitUntil:'domcontentloaded',timeout:90000});
 await page.locator('#view-experience').waitFor({state:'visible'});

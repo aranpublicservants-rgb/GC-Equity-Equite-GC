@@ -233,7 +233,7 @@ if(!home){
   const visible=h=>!h.closest('[hidden],[aria-hidden="true"],nav,dialog,.gce-section-menu,.gce-replaced-toc')&&h.getClientRects().length>0;
   const label=h=>(h.innerText||h.textContent||'').replace(/\s+/g,' ').trim();
   function sectionTarget(h){
-   const section=h.closest('section[id],article[id]');
+   const section=h.closest('section[id],article[id],.subsection[id],.period[id]');
    if(section&&section.querySelector('h2,h3')===h&&!used.has(section.id))return section.id;
    if(h.id)return h.id;
    const slug=label(h).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,65)||'section';
@@ -242,10 +242,18 @@ if(!home){
   }
   function refreshMenu(){
    main.querySelectorAll('h1').forEach(h=>{if(!h.closest('dialog'))h.classList.add('gce-page-title')});
-   const candidates=[...main.querySelectorAll('h2,h3')].filter(h=>visible(h)&&label(h)&&!h.closest('table,figure,.gcw-dialog,.gce-data-assistant')&&(h.tagName==='H2'||h.id||h.parentElement?.matches('section,article')));
+   const candidates=[...main.querySelectorAll('h2,h3')].filter(h=>visible(h)&&label(h)&&!h.closest('table,figure,.gcw-dialog,.gce-data-assistant')&&(h.tagName==='H2'||h.id||h.parentElement?.matches('section,article,.subsection[id],.period[id]')));
    used.clear();const rows=[];
    for(const h of candidates){const id=sectionTarget(h);if(used.has(id))continue;used.add(id);rows.push({id,label:label(h),sub:h.tagName==='H3'})}
    if(!rows.length)return;
+   // Preserve every original jump destination. Only suppress a contextual
+   // menu once every one of its links is present in the shared outline.
+   const redundant=[...main.querySelectorAll('nav.jump,nav.period-nav')].filter(n=>{
+    if(n.querySelector('button,select,input,textarea,form'))return false;
+    const links=[...n.querySelectorAll('a[href]')];
+    return links.length>1&&links.every(a=>a.getAttribute('href').startsWith('#')&&rows.some(row=>row.id===decodeURIComponent(a.hash.slice(1))));
+   });
+   for(const n of redundant)n.classList.add('gce-replaced-toc');
    if(!menu){
     layout=document.createElement('div');layout.className='gce-page-layout';
     menu=document.createElement('aside');menu.className='gce-section-menu';

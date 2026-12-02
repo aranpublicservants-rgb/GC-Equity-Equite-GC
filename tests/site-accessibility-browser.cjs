@@ -24,6 +24,7 @@ const axeSource=fs.readFileSync(require.resolve('axe-core'),'utf8');
  const rules={};for(const r of Object.values(report))for(const v of r.violations||[])rules[v.id]=(rules[v.id]||0)+1;
  const overflow=Object.entries(report).filter(([,r])=>r.overflow).map(([k])=>k),errors=Object.entries(report).filter(([,r])=>r.error).map(([k])=>k);
  console.log('PAGES',pages.length,'x 2 modes; rules',JSON.stringify(rules),'overflow',overflow.length,'load errors',errors.length);
+ for(const [page,result] of Object.entries(report))for(const violation of result.violations||[])console.log('ACCESSIBILITY FINDING',page,violation.id,violation.target||'',violation.nodes);
  const baseline=process.argv[3]?JSON.parse(fs.readFileSync(process.argv[3],'utf8')):{rules:[],overflow:[]};
  const newRules=Object.keys(rules).filter(r=>!baseline.rules.includes(r)),newOverflow=overflow.filter(k=>!baseline.overflow.includes(k));
  if(newRules.length||newOverflow.length||errors.length){console.log('NEW PROBLEMS',JSON.stringify({newRules,newOverflow,errors}));process.exit(1);}
