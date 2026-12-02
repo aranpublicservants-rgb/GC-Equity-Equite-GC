@@ -717,6 +717,16 @@ function publicTables(){
  [L('Question and response','Question et réponse'),L('All respondents (%)','Tous les répondants (%)'),...(sgKey!=='all'?[groupWord(current)+' (%)']:[])],
  qs.map(q=>[questionName(q),P(all[q]),...(sgKey!=='all'?[P(by[sgKey]?.[q])]:[])]),'public-survey-2024'),
  L('2024 Public Service Employee Survey','Sondage auprès des fonctionnaires fédéraux de 2024'),source.pses);
+ // Compare the same published survey measure across organizations for every
+ // employee group. Include only rows that have an actual published group value.
+ if(sgKey!=='all'){
+  const organizations=Object.entries(m.EEG_DEPT).filter(([name])=>name!=='Public Service').sort((a,b)=>deptName(a[0]).localeCompare(deptName(b[0]),lang()?'fr':'en'));
+  const rows=organizations.flatMap(([name,record])=>qs.filter(q=>number(record[sgKey]?.[q])!==null).map(q=>[deptName(name),questionName(q),P(m.PSES_DEPT[name]?.[q]),P(record[sgKey][q])]));
+  out+=sCard('public-survey-by-organization',L('2024 employee survey: compare organizations for the selected group','SAFF 2024 : comparer les organismes pour le groupe choisi'),
+   L('Published results for the measures in this extract. Search by organization or question code, sort columns, or download the full table. Only published group values appear; a missing result is not zero. All-respondent values are separate benchmarks, not a different employee group.','Résultats publiés pour les mesures de cet extrait. Recherchez un organisme ou un code de question, triez les colonnes ou téléchargez le tableau complet. Seules les valeurs publiées du groupe figurent ici; une valeur manquante ne vaut pas zéro. Les valeurs de l’ensemble des répondants sont des repères distincts, et non un autre groupe.'),
+   table(L('2024 survey results by organization and question','Résultats du SAFF 2024 par organisme et question'),[L('Organization','Organisme'),L('Question and response','Question et réponse'),L('All respondents (%)','Tous les répondants (%)'),groupWord(current)+' (%)'],rows,'public-pses-2024-'+current+'-organizations'),
+   L('2024 Public Service Employee Survey','Sondage auprès des fonctionnaires fédéraux de 2024'),source.pses);
+ }
  const yoy=m.YOY['Public Service']||{};
  out+=sCard('public-survey-change',L('Change in survey results, 2022 to 2024','Évolution des résultats du sondage, 2022 à 2024'),
  L('Comparisons are for all public service respondents, not broken down by the selected group. A positive numerical change is not necessarily a favourable outcome.','Ces comparaisons portent sur tous les répondants de la fonction publique, sans ventilation par le groupe choisi. Une augmentation numérique n’est pas nécessairement un résultat favorable.'),
@@ -732,6 +742,12 @@ function publicTables(){
  [L('Question and measured response','Question et réponse mesurée'),L('All respondents (%)','Tous les répondants (%)'),...(sgKey!=='all'?[groupWord(current)+' (%)']:[])],
  Object.keys(questions).map(id=>[id+' · '+L(questions[id].en,questions[id].fr),P(staff.all?.[id]),...(sgKey!=='all'?[P(staff[sgKey]?.[id])]:[])]),'public-staffing-2025'),
  L('Public Service Commission, 2025 survey','Commission de la fonction publique, sondage de 2025'),D.snps.dataset);
+ // Reuse the same hosted staffing-survey organization extract across groups.
+ if(sgKey!=='all'){
+  const entries=Object.entries(D.snps.orgs).filter(([name])=>!['Federal Public Service','Public Service'].includes(name)).sort((a,b)=>deptName(a[0]).localeCompare(deptName(b[0]),lang()?'fr':'en'));
+  const rows=entries.flatMap(([name,v])=>Object.keys(questions).filter(q=>number(v[sgKey]?.[q])!==null).map(q=>[lang()?v.fr||deptName(name):name,q+' · '+L(questions[q].en,questions[q].fr),L(questions[q].base,questions[q].base_fr),P(v.all?.[q]),P(v[sgKey][q])]));
+  out+=sCard('public-staffing-survey-by-organization',L('2025 staffing survey by organization','Sondage sur la dotation de 2025 par organisme'),L('Published group results only. Question populations differ. Missing results are not zero. When the group is absent in this extract, consult its specialized page and the original survey tables.','Résultats publiés du groupe seulement. Les populations varient selon la question. Les résultats manquants ne valent pas zéro. Si le groupe est absent de cet extrait, consultez sa page spécialisée et les tableaux originaux du sondage.'),table(L('Staffing survey by organization and question','Sondage sur la dotation par organisme et question'),[L('Organization','Organisme'),L('Question','Question'),L('Respondent population','Population de répondants'),L('All respondents (%)','Tous les répondants (%)'),groupWord(current)+' (%)'],rows,'public-snps-2025-'+current+'-organizations'),L('2025 Staffing and Non-Partisanship Survey','Sondage sur la dotation et l’impartialité politique de 2025'),lang()?D.snps.dataset_fr||D.snps.dataset:D.snps.dataset);
+ }
  // Public Service Commission employment equity funnel, 2013–2023; don't mix with 2024–25 annual TBS flow.
  const ps=D.psc,years=Object.keys(ps.appointments).filter(y=>ps.applicants[y]).sort();
  const eeKeys=['w','i','d','v'],picked=eeKeys.includes(current)?[current]:current==='all'?eeKeys:[];
@@ -906,7 +922,7 @@ function applyTopics(scope){
  for(const el of targets){
   if(!el.id||el.classList.contains('gce-summary'))continue;
   if(el.dataset.gceAlways==='true'){el.hidden=false;continue;}
-  const categories=el.dataset.gceTopics?el.dataset.gceTopics.split(' '):el.id==='org-profile-action'?['workforce','experience','staffing','commitments','plans','sources']:el.id==='public-added-sources'?['workforce','experience','staffing','sources']:el.id==='org-added-sources'?['workforce','sources']:el.id==='org-additional-psc'?['workforce','staffing']:el.id==='org-branches'?['experience','branches']:el.id==='org-staffing'?['experience','staffing']:el.id==='public-staffing-survey'?['experience','staffing']:el.id==='public-workforce-flow'?['workforce','staffing']:tableCategory(el.id,scope)==='sources'?['sources']: [tableCategory(el.id,scope)];
+  const categories=el.dataset.gceTopics?el.dataset.gceTopics.split(' '):el.id==='org-profile-action'?['workforce','experience','staffing','commitments','plans','sources']:el.id==='public-added-sources'?['workforce','experience','staffing','sources']:el.id==='org-added-sources'?['workforce','sources']:el.id==='org-additional-psc'?['workforce','staffing']:el.id==='org-branches'?['experience','branches']:el.id==='org-staffing'?['experience','staffing']:['public-staffing-survey','public-staffing-survey-by-organization'].includes(el.id)?['experience','staffing']:el.id==='public-workforce-flow'?['workforce','staffing']:tableCategory(el.id,scope)==='sources'?['sources']: [tableCategory(el.id,scope)];
   el.hidden=value!=='all'&&!categories.includes(value);
   el.querySelectorAll('[data-gce-topics]').forEach(child=>{child.hidden=value!=='all'&&!child.dataset.gceTopics.split(' ').includes(value);});
  }
@@ -940,6 +956,11 @@ function restoreSelectionURL(){
  const p=new URL(location.href).searchParams,scope=selected?'org':'public';
  const orgTopic=p.get('orgTopic'),orgPicker=$('org-topic-picker');
  if(orgTopic&&orgPicker&&[...orgPicker.options].some(o=>o.value===orgTopic))orgPicker.value=orgTopic;
+ // Preserve a shared equity-group selection before an organization is chosen.
+ // This lets every group page open the same department or branch explorer.
+ const requestedGroup=p.get('group')||'all',groupAliases={black:'b',indigenous:'i',ind:'i',racialized:'v',rac:'v',women:'w',woman:'w',disability:'d',pwd:'d',men:'man'};
+ const groupValue=groupAliases[requestedGroup]||requestedGroup;
+ for(const area of ['org','public']){const picker=$(area+'-group-picker');if(picker&&[...picker.options].some(o=>o.value===groupValue))picker.value=groupValue;}
  for(const [suffix,key] of [['group-picker','group'],['topic-picker','topic']]){const el=$(scope+'-'+suffix),raw=p.get(key)||'all',aliases={black:'b',indigenous:'i',ind:'i',racialized:'v',rac:'v',women:'w',woman:'w',disability:'d',pwd:'d',men:'man'},v=key==='group'?(aliases[raw]||raw):raw;if(el&&[...el.options].some(o=>o.value===v))el.value=v;}
 }
 function revealAnchor(target){if(!target)return;for(let node=target;node;node=node.parentElement){if(node.tagName==='DETAILS')node.open=true;}}
