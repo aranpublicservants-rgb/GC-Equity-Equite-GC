@@ -80,7 +80,7 @@ const server = http.createServer((req, res) => {
         const download = page.waitForEvent('download');
         await page.locator('#exCsv' + suffix).click();
         assert.match((await download).suggestedFilename(), /\.csv$/i);
-        await page.locator(lang === 'fr' ? '#enBtn' : '#frBtn').click();
+        await page.locator('#gce-global-shell .gce-global-language').click();
         const other = lang === 'fr' ? 'en' : 'fr';
         await page.waitForFunction(l => document.documentElement.lang.startsWith(l), other);
         assert.equal(new URL(page.url()).searchParams.get('lang'), other);
@@ -102,7 +102,7 @@ const server = http.createServer((req, res) => {
         assert.equal(await overview.count(),1);
         await assertURL(comparison,'barrier-comparisons/',lang,'#'+lang+'-q86');
         assert.equal(await audit.getAttribute('href'),'#oag-audit-'+lang);
-        await page.locator(lang==='fr'?'#enLang':'#frLang').evaluate(el=>el.click());
+        await page.locator('#gce-global-shell .gce-global-language').click();
         await page.waitForFunction(l=>document.documentElement.lang===l,other);
         await assertURL(comparison,'barrier-comparisons/',other,'#'+other+'-q86');
         assert.equal(await audit.getAttribute('href'),'#oag-audit-'+other);
@@ -127,7 +127,7 @@ const server = http.createServer((req, res) => {
         await page.waitForFunction(l=>document.documentElement.lang===l,lang);
         await assertURL(page.locator('a[data-history-route]').first(),'equity-history/employee-networks/',lang);
         await assertURL(page.locator('a[data-history-route]').nth(1),'equity-history/employee-networks/support-tracker/',lang);
-        await page.locator('#langbtn').evaluate(el=>el.click());
+        await page.locator('#gce-global-shell .gce-global-language').click();
         await page.waitForFunction(l=>document.documentElement.lang===l,other);
         assert.equal(new URL(page.url()).hash,'#networks');
         await assertURL(page.locator('a[data-history-route]').first(),'equity-history/employee-networks/',other);
