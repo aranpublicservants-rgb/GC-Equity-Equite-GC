@@ -132,8 +132,16 @@ jobs:
                 if(await page.locator('#gce-raw-file option').count()!==5)throw Error('Official 2026 source CSVs missing');
                 await page.selectOption('#gce-raw-kind','derived');
                 if(await page.locator('#gce-raw-file option').count()!==5)throw Error('Independent derived source tables missing');
-                await page.locator('a[data-gce-scope="public"][data-gce-topic="sources"]').click();
-                if(await page.locator('#public-topic-picker').inputValue()!=='sources')throw Error('One-click topic navigation failed');
+                // The redundant source shortcut was retired; the existing topic selector still exposes the complete source browser.
+                await page.selectOption('#public-topic-picker','sources');
+                if(await page.locator('#public-topic-picker').inputValue()!=='sources'||!await page.locator('#public-data-library').isVisible())throw Error('Source topic navigation failed');
+                await page.selectOption('#public-topic-picker','all');
+                // Retain a real one-click topic-navigation check via the source guide's surviving staffing link.
+                if(!await supportingTools.evaluate(el=>el.open))await supportingTools.locator(':scope > summary').click();
+                const sourceGuide=page.locator('#understand-data');
+                if(!await sourceGuide.evaluate(el=>el.open))await sourceGuide.locator(':scope > summary').click();
+                await sourceGuide.locator('a[data-gce-scope="public"][data-gce-topic="staffing"]').click();
+                if(await page.locator('#public-topic-picker').inputValue()!=='staffing')throw Error('One-click topic navigation failed');
                 await page.selectOption('#public-topic-picker','all');
 
                 await page.selectOption('#public-group-picker','i');
