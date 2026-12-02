@@ -108,12 +108,16 @@ async function download(page, click, what) {
       await page.selectOption('#wda-link-group', 'all'); await page.selectOption('#wda-link-show', 'clear');
       assert.match(await page.locator('#wda-link-status').innerText(), /more are possible links/, 'possible links are pointed out');
 
-      // Theme: each choice sets the theme on the page.
+      // Theme: exercise the single visible shared display control, not the hidden legacy selector.
+      const theme = page.locator('#gce-display-theme');
+      assert.equal(await theme.isVisible(), true);
+      assert.equal(await page.locator('#gcw-theme').isVisible(), false);
       for (const [value, expect] of [['dark', 'dark'], ['contrast', 'contrast']]) {
-        await page.selectOption('.gcw-theme, #gcw-theme, select[id*=theme]', value);
+        await theme.selectOption(value);
         assert.equal(await page.locator('html').getAttribute('data-theme'), expect, mode.name + ' theme ' + value);
       }
-      await page.selectOption('.gcw-theme, #gcw-theme, select[id*=theme]', 'light');
+      await theme.selectOption('light');
+      assert.ok([null, 'light'].includes(await page.locator('html').getAttribute('data-theme')), 'light theme restored');
       ok(mode.name + ': theme choices');
 
       // Save table and Table sources open something and do not raise errors.
@@ -142,6 +146,9 @@ async function download(page, click, what) {
       {
         await chartBtn.click();
         await widget.locator('svg.dv-svg').first().waitFor();
+        // The simplified chart candidate places optional comparisons inside a disclosure.
+        const advanced = widget.locator('.dv-advanced');
+        if (await advanced.count() && !await advanced.evaluate(e => e.open)) await advanced.locator(':scope > summary').click();
         const compare = widget.getByLabel('Compare with');
         await compare.waitFor({ state: 'attached', timeout: 5000 });
         {
