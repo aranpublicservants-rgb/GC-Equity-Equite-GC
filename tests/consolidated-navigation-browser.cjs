@@ -196,7 +196,7 @@ async function cellText(box,rowLocator,label){
  await page.locator('#route-query').fill('');
  await page.locator('#route-group').selectOption('comparisons');
  assert.ok(await page.locator('#route-list a').count()>0,'comparison category');
- await page.locator('#lang').click();
+ await page.locator('#gce-global-shell .gce-global-language').click();
  assert.equal(await page.locator('html').getAttribute('lang'),'fr');
  // French links open the actual French files, not merely an English URL with lang=fr.
  await page.locator('#route-group').selectOption('');
@@ -213,7 +213,7 @@ async function cellText(box,rowLocator,label){
  await page.waitForFunction(()=>document.querySelector('#org-picker').options.length>1);
  assert.equal(await page.locator('#org-topic-picker').inputValue(),'branches');
  await Promise.all([page.waitForURL(u=>u.pathname==='/isc/'&&u.hash==='#unites'),page.locator('#org-picker').selectOption('Indigenous Services Canada')]);
- await page.goto(base+'youth-and-students/?lang=fr',{waitUntil:'domcontentloaded'});const studentLink=page.locator('main a[href*="fswep-browser.html"]');assert.equal(await studentLink.count(),1);assert.equal(new URL(await studentLink.getAttribute('href'),page.url()).searchParams.get('lang'),'fr','student browser retains French');await page.locator('#lang').click();assert.equal(new URL(await studentLink.getAttribute('href'),page.url()).searchParams.get('lang'),'en','student browser retains English');
+ await page.goto(base+'youth-and-students/?lang=fr',{waitUntil:'domcontentloaded'});const studentLink=page.locator('main a[href*="fswep-browser.html"]');assert.equal(await studentLink.count(),1);assert.equal(new URL(await studentLink.getAttribute('href'),page.url()).searchParams.get('lang'),'fr','student browser retains French');await page.locator('#gce-global-shell .gce-global-language').click();assert.equal(new URL(await studentLink.getAttribute('href'),page.url()).searchParams.get('lang'),'en','student browser retains English');
  await page.goto(base+'sources.html?lang=fr#source-navigation',{waitUntil:'domcontentloaded'});
  const sourceNav=page.locator('#source-navigation');await sourceNav.waitFor({state:'visible'});
  for(const target of ['data-catalogue.html','source-access.html','survey-file-browser.html','source-table.html','workbook-browser.html','reports.html','official-employer-publications/','data-coverage.html','register-copies.html','evidence-review.html','resource-library/']){const a=sourceNav.locator('a[href*="'+target+'"]').first();assert.ok(await a.count(),target+' retained in source navigation');assert.equal(new URL(await a.getAttribute('href'),page.url()).searchParams.get('lang'),'fr',target+' French route');}
