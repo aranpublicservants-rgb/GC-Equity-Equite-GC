@@ -189,6 +189,15 @@ html[data-theme=contrast] #gce-home-hub .gce-hub-number{color:inherit}
 @media(max-width:820px){#gce-home-hub .gce-hub-grid{grid-template-columns:1fr;gap:1.4rem}#gce-home-hub .gce-hub-column{grid-template-rows:auto auto;grid-row:auto;gap:.5rem}#gce-home-hub .gce-hub-card{min-height:0;padding:1.25rem}#gce-home-hub .gce-hub-links{padding:.9rem 1.15rem}#gce-home-hub .gce-hub-card h2{font-size:1.45rem}}
 @supports not (grid-template-rows:subgrid){#gce-home-hub .gce-hub-column{grid-template-rows:auto 1fr;grid-row:auto}}
 }
+
+#gc-dashboard #gce-home-data-nav{border-top:1px solid var(--gw-line);margin-top:.65rem;padding-top:.65rem;min-width:0}
+#gc-dashboard #gce-home-data-nav:empty{display:none}
+#gc-dashboard #gce-home-data-nav .gce-section-index{margin:0;min-width:0}
+#gc-dashboard #gce-home-data-nav .gce-section-index details{border:0;background:transparent;padding:0}
+#gc-dashboard #gce-home-data-nav .gce-section-index nav ul{list-style:none;display:block;padding:0;margin:.35rem 0}
+#gc-dashboard #gce-home-data-nav .gce-section-index a{display:block;padding:.5rem .45rem;overflow-wrap:anywhere;line-height:1.4;font-size:.88rem;border-radius:.3rem;color:var(--gw-ink)}
+#gc-dashboard #gce-home-data-nav .gce-section-index a:hover,#gc-dashboard #gce-home-data-nav .gce-section-index a[aria-current=location]{background:var(--gw-soft);border-left:3px solid var(--gc-equity-blue)}
+#gc-dashboard[data-home-view=departments] #gce-home-data-nav #public-section-index,#gc-dashboard[data-home-view=public] #gce-home-data-nav #org-section-index,#gc-dashboard[data-home-view=groups] #gce-home-data-nav,#gc-dashboard[data-home-view=help] #gce-home-data-nav{display:none!important}
 </style></head>
 <body class="gcw-page">
 <main id="gcw-home" class="gcw-frame gcw-landing">
@@ -197,7 +206,7 @@ html[data-theme=contrast] #gce-home-hub .gce-hub-number{color:inherit}
 <article class="gce-choice"><a href="#department-data" class="gce-primary-choice" data-gce-en="Departments and agencies" data-gce-fr="Ministères et organismes">Departments and agencies</a></article>
 <article class="gce-choice"><a href="#equity-groups" class="gce-primary-choice" data-gce-en="Equity groups" data-gce-fr="Groupes visés par l’équité">Equity groups</a></article>
 <article class="gce-choice"><a href="#equity-data" class="gce-primary-choice" data-gce-en="Equity across the public service" data-gce-fr="Équité dans l’ensemble de la fonction publique">Equity across the public service</a></article>
-<a class="gce-home-secondary" href="#gce-supporting-tools" data-gce-en="Search, help and resources" data-gce-fr="Recherche, aide et ressources">Search, help and resources</a><button type="button" id="gce-home-menu-close" hidden data-gce-en="Close menu" data-gce-fr="Fermer le menu">Close menu</button></nav><div class="gce-home-content"><header class="gce-intro">
+<a class="gce-home-secondary" href="#gce-supporting-tools" data-gce-en="Search, help and resources" data-gce-fr="Recherche, aide et ressources">Search, help and resources</a><div id="gce-home-data-nav"></div><button type="button" id="gce-home-menu-close" hidden data-gce-en="Close menu" data-gce-fr="Fermer le menu">Close menu</button></nav><div class="gce-home-content"><header class="gce-intro">
 
 <h1 data-gce-en="Equity data in the federal public service" data-gce-fr="Données sur l’équité dans la fonction publique fédérale">Equity data in the federal public service</h1>
 <p class="gcw-lede" data-gce-en="Explore published equity data by organization, employee group or across the federal public service." data-gce-fr="Explorez les données publiées sur l’équité par organisme, groupe d’employés ou dans l’ensemble de la fonction publique fédérale.">Explore published equity data by organization, employee group or across the federal public service.</p>
@@ -479,6 +488,14 @@ const $=id=>document.getElementById(id),root=$('gc-dashboard'),sidebar=$('gce-ho
 if(!root||!sidebar||!toggle)return;
 const mobile=matchMedia('(max-width:720px)');
 const links=[...sidebar.querySelectorAll('a[href^="#"]')];
+const dataNav=$('gce-home-data-nav');
+if(dataNav){for(const id of ['org-section-index','public-section-index']){const node=$(id);if(node)dataNav.append(node)}
+ const expand=()=>{for(const el of dataNav.querySelectorAll('details'))if(!el.open)el.open=true;};
+ new MutationObserver(expand).observe(dataNav,{childList:true,subtree:true});expand();
+ let raf=0;const activeSection=()=>{raf=0;const links=[...dataNav.querySelectorAll('a[href^="#"]')].filter(a=>a.getClientRects().length);let active=null;for(const a of links){const node=$(a.hash.slice(1));if(node&&node.getClientRects().length&&node.getBoundingClientRect().top<=140)active=a;else if(active)break}for(const a of links){if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}};
+ window.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(activeSection)},{passive:true});
+}
+
 function menu(open,restore=false){
  const active=!!open&&mobile.matches;
  root.dataset.homeMenu=active?'open':'closed';toggle.setAttribute('aria-expanded',String(active));backdrop.hidden=!active;close.hidden=!active;
