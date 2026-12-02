@@ -24,7 +24,9 @@ if(route==='index.html'){
  const approvedColors=["rgb(36, 94, 148)","rgb(45, 107, 158)","rgb(53, 117, 167)"];for(let i=0;i<3;i++){const card=cards.nth(i);assert.ok(await card.isVisible());assert.equal(await card.evaluate(e=>getComputedStyle(e).backgroundColor),approvedColors[i]);assert.equal(await card.locator('svg[aria-hidden=true]').count(),1);}
  assert.equal(await page.locator('.gce-intro').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(234, 243, 251)');
  assert.match(await page.locator('.gce-intro').evaluate(e=>getComputedStyle(e).backgroundImage),/radial-gradient/,'clouds rendered with local CSS');
- assert.equal(await page.locator('.gce-hub-description:visible').count(),3);
+ const menus=page.locator('#gce-home-hub details.gce-hub-links');assert.equal(await menus.count(),3);
+ if(width===390){assert.equal(await page.locator('#gce-home-hub details.gce-hub-links[open]').count(),0);assert.equal(await page.locator('.gce-hub-description:visible').count(),3);for(let i=0;i<3;i++){await menus.nth(i).locator('summary').click();assert.ok(await menus.nth(i).locator('ul').isVisible());await menus.nth(i).locator('summary').click();}}else{assert.equal(await page.locator('.gce-hub-description:visible').count(),3);}
+ assert.equal(await page.locator('.gce-hub-public .gce-hub-links li a').count(),5,'five consolidated public service entries');
  assert.equal(await page.locator('#gce-home-hub').evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(178, 56, 68)','red divider between title panel and three cards');
  assert.equal(await page.locator('#gce-home-hub').evaluate(e=>parseFloat(getComputedStyle(e).borderTopWidth)),3,'visible divider');
  await page.locator('#gce-display-theme').waitFor({state:'visible'});await page.locator('#gce-display-size').waitFor({state:'visible'});
