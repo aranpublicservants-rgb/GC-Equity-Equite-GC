@@ -241,7 +241,7 @@ jobs:
                 await page.locator('a.gce-primary-choice[href="#equity-data"]').click();
                 await page.waitForFunction(()=>document.querySelector('#equity-data').hidden===false&&document.querySelector('#org-picker').value==='');
                 if(!await page.locator('#equity-data').isVisible())throw Error('Second homepage button should reopen public service-wide tables');
-                await page.locator('#gce-global-shell .gce-global-language').click();
+                await page.locator('#gce-global-shell #gcw-lang').click();
                 await page.waitForFunction(()=>document.documentElement.lang==='fr'&&/Données sur l’équité/.test(document.querySelector('h1').textContent));
                 if(!/Ministères et organismes/.test(await page.locator('#department-data h2').innerText()))throw Error('French section title absent');
                 if(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+3))throw Error('Main page overflows viewport: '+mode.name);
