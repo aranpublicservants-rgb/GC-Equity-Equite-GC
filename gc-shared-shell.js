@@ -273,6 +273,7 @@ if(!home){
   }
   const queue=()=>{clearTimeout(timer);timer=setTimeout(refreshMenu,250)};
   refreshMenu();
+  main.addEventListener('gce:content-rendered',()=>{clearTimeout(timer);refreshMenu();});
   new MutationObserver(queue).observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-hidden']});
   new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['lang']});
   let scrollFrame=0;

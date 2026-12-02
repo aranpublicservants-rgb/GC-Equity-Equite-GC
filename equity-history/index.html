@@ -104,7 +104,9 @@ h3{font-size:1.08rem;margin:1.4rem 0 .5rem}
 
 /* ============ ERA BAND ============ */
 .band{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:.8rem .8rem .4rem;margin-bottom:1.6rem;overflow-x:auto}
+.band{box-sizing:border-box;max-width:100%;min-width:0}
 .band svg{display:block;min-width:640px;width:100%;height:auto}
+@media(max-width:850px){.band svg{min-width:0;max-width:100%}}
 .band text{font-family:ui-monospace,Menlo,Consolas,monospace}
 .band rect[data-era]{cursor:pointer}
 .era-blurb{color:var(--ink2);margin:.1rem 0 .9rem;font-size:.93rem;max-width:70ch}

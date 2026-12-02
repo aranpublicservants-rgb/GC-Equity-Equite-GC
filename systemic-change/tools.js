@@ -425,6 +425,7 @@
         currentHeader.replaceWith(newHeader);
       }
       currentMain.innerHTML = firstVisit() + main + related();
+      currentMain.dispatchEvent(new Event('gce:content-rendered'));
       const footerTemplate = document.createElement('template');
       footerTemplate.innerHTML = footer();
       const currentFooter = app.querySelector('footer');
