@@ -288,7 +288,9 @@ if(!home){
    const periods=main.querySelector('nav.period-nav');
    const periodLabel=periods&&document.getElementById(periods.getAttribute('aria-labelledby'));
    if(periods&&periodLabel){
-    details.append(periodLabel,periods);
+    const caption=document.createElement('p');caption.id=periodLabel.id;
+    caption.append(...periodLabel.childNodes);periodLabel.remove();
+    details.append(caption,periods);
     periods.classList.add('gce-native-section-nav');
    }
   }
