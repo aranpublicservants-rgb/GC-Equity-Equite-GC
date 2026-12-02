@@ -81,6 +81,43 @@ const server = http.createServer((req, res) => {
         assert.equal(await page.locator('a[href*="pses-2024-branch.html"]').count(), 0);
         assert.deepEqual(errors, []);
         console.log('PASS disability data: entry route, ' + lang + ', dataset selection, CSV and language persistence');
+        await page.goto(base+'duty-to-accommodate/?lang='+lang);
+        const overview=page.locator('a[data-local="../accessibility-inclusion/"]:not([data-local-fragment])');
+        const comparison=page.locator('a[data-local-fragment="q86"]');
+        const audit=page.locator('a[data-local-fragment="audit"]');
+        const assertURL=async(locator,pathname,locale,hash='')=>{
+          const url=new URL(await locator.getAttribute('href'),page.url());
+          assert.equal(url.pathname,prefix+pathname);assert.equal(url.searchParams.get('lang'),locale);assert.equal(url.hash,hash);
+        };
+        await assertURL(overview.first(),'accessibility-inclusion/',lang);
+        await assertURL(overview.last(),'accessibility-inclusion/',lang);
+        await assertURL(comparison,'barrier-comparisons/',lang,'#'+lang+'-q86');
+        await assertURL(audit,'accessibility-inclusion/',lang,'#oag-audit-'+lang);
+        await page.locator(lang==='fr'?'#enLang':'#frLang').evaluate(el=>el.click());
+        await page.waitForFunction(l=>document.documentElement.lang===l,other);
+        await assertURL(comparison,'barrier-comparisons/',other,'#'+other+'-q86');
+        console.log('PASS connected accommodation evidence routes: '+lang);
+        await page.goto(base+'recourse/cases/?lang='+lang);
+        const explicit=page.locator('a[data-recourse-explicit-language="fr"]');
+        await explicit.waitFor({state:'visible'});
+        await assertURL(explicit,'recourse/cases/static.html','fr');
+        const network=page.locator('a[data-recourse-network]');
+        assert.match(await network.getAttribute('href'),/https:\/\/aranpublicservants-rgb\.github\.io\/aran-raar\//);
+        console.log('PASS decision library language and network destinations: '+lang);
+        await page.goto(base+'equity-history/?lang='+lang+'#networks');
+        await page.waitForFunction(l=>document.documentElement.lang===l,lang);
+        await assertURL(page.locator('a[data-history-route]').first(),'equity-history/employee-networks/',lang);
+        await assertURL(page.locator('a[data-history-route]').nth(1),'equity-history/employee-networks/support-tracker/',lang);
+        await page.locator('#langbtn').evaluate(el=>el.click());
+        await page.waitForFunction(l=>document.documentElement.lang===l,other);
+        assert.equal(new URL(page.url()).hash,'#networks');
+        await assertURL(page.locator('a[data-history-route]').first(),'equity-history/employee-networks/',other);
+        await page.goto(base+'equity-history/employee-networks/?lang='+lang+'#networks');
+        await page.waitForFunction(l=>document.documentElement.lang===l,lang);
+        await assertURL(page.locator('a[data-history-route]').first(),'equity-history/',lang,'#networks');
+        await assertURL(page.locator('a[data-history-route]').nth(1),'equity-history/employee-networks/support-tracker/',lang);
+        console.log('PASS history and tracker language continuity: '+lang);
+
       } finally { await context.close(); }
     }
   } finally { await browser.close(); server.close(); }
