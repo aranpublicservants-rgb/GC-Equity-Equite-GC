@@ -150,3 +150,109 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* Readable native options and full keyboard/touch question menus, plus consolidated staffing evidence. */
 (()=>{const current=document.currentScript;if(!current?.src)return;for(const file of ['gc-option-descriptions.js','gc-staffing-explorer.js']){if(document.querySelector('script[data-gce-extension="'+file+'"]'))continue;const script=document.createElement('script');script.src=new URL(file+'?v=20261127-1',current.src).href;script.dataset.gceExtension=file;script.defer=true;document.head.append(script);}})();
+
+/* Common display preferences and page section directory. */
+(()=>{
+'use strict';
+const start=()=>{
+const root=document.documentElement,bar=document.getElementById('gce-global-shell');
+if(!bar||bar.querySelector('.gce-display-controls'))return;
+const read=(k,f)=>{try{return localStorage.getItem(k)||f}catch{return f}};
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const french=()=>root.lang.toLowerCase().startsWith('fr');
+const t=(en,fr)=>french()?fr:en;
+const controls=document.createElement('div');controls.className='gce-display-controls';
+const makeSelect=(name,choices)=>{
+ const label=document.createElement('label'),caption=document.createElement('span'),select=document.createElement('select');
+ label.append(caption,select);controls.append(label);select.id='gce-display-'+name;
+ for(const [value,en,fr] of choices){const option=document.createElement('option');option.value=value;option.dataset.en=en;option.dataset.fr=fr;select.append(option)}
+ return {caption,select};
+};
+const theme=makeSelect('theme',[['light','Light','Clair'],['dark','Dark','Sombre'],['contrast','High contrast','Contraste élevé']]);
+const size=makeSelect('size',[['standard','Standard','Normal'],['large','Large','Grand'],['larger','Larger','Plus grand'],['largest','Largest','Très grand']]);
+bar.querySelector('.gce-global-inner').append(controls);
+const validTheme=x=>['light','dark','contrast'].includes(x)?x:'light';
+const validSize=x=>['standard','large','larger','largest'].includes(x)?x:'standard';
+function setTheme(value){
+ value=validTheme(value);
+ const native=document.querySelector('#gcw-theme');
+ if(native){if(native.value!==value){native.value=value;native.dispatchEvent(new Event('change',{bubbles:true}))}}
+ else{
+  const button=document.querySelector('[data-theme-btn="'+value+'"],[data-theme-set="'+value+'"],#th-'+value);
+  if(button&&button.getAttribute('aria-pressed')!=='true')button.click();
+ }
+ if(value==='light'){delete root.dataset.theme;delete root.dataset.gceDisplayTheme}
+ else {root.dataset.theme=value;root.dataset.gceDisplayTheme=value}
+ theme.select.value=value;save('gcEquityTheme',value);
+}
+function setSize(value){
+ value=validSize(value);const n=['standard','large','larger','largest'].indexOf(value);
+ const button=document.querySelector('[data-size-btn="'+n+'"],#fs-'+n);
+ if(button&&button.getAttribute('aria-pressed')!=='true')button.click();
+ root.dataset.gceTextSize=value;size.select.value=value;save('gcEquityTextSize',value);
+}
+theme.select.addEventListener('change',()=>setTheme(theme.select.value));
+size.select.addEventListener('change',()=>setSize(size.select.value));
+setTheme(read('gcEquityTheme',root.dataset.theme||'light'));
+setSize(read('gcEquityTextSize','standard'));
+function refreshLabels(){
+ controls.setAttribute('role','group');controls.setAttribute('aria-label',t('Accessibility options','Options d’accessibilité'));
+ theme.caption.textContent=t('Display','Affichage');size.caption.textContent=t('Text size','Taille du texte');
+ controls.querySelectorAll('option').forEach(o=>o.textContent=french()?o.dataset.fr:o.dataset.en);
+}
+refreshLabels();
+const main=document.querySelector('main,[role="main"]');
+if(!main)return;
+const home=main.id==='gcw-home';
+if(!home){
+ const h1=main.querySelector('h1')||[...document.querySelectorAll('header h1,.page-heading h1')].find(h=>!bar.contains(h));
+ if(h1)h1.classList.add('gce-page-title');
+ // A department or a guide with a real sticky contents panel keeps its own
+ // functional navigation; other pages receive a directory generated from headings.
+ const existing=main.querySelector('.page-grid>.contents,.layout>.contents,.desktop-toc');
+ if(!existing){
+  let menu,details,nav,ul,layout,lastSignature='',timer;
+  const used=new Set();
+  const visible=h=>!h.closest('[hidden],[aria-hidden="true"],nav,dialog,.gce-section-menu,.gce-replaced-toc')&&h.getClientRects().length>0;
+  const label=h=>(h.innerText||h.textContent||'').replace(/\s+/g,' ').trim();
+  function sectionTarget(h){
+   if(h.id)return h.id;
+   const section=h.closest('section[id],article[id]');
+   if(section&&section.querySelector('h2,h3')===h&&!used.has(section.id))return section.id;
+   const slug=label(h).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,65)||'section';
+   let id='gce-section-'+slug,i=2;while(document.getElementById(id))id='gce-section-'+slug+'-'+i++;
+   h.id=id;return id;
+  }
+  function refreshMenu(){
+   const candidates=[...main.querySelectorAll('h2,h3')].filter(h=>visible(h)&&label(h)&&!h.closest('table,figure,.gcw-dialog,.gce-data-assistant')&&(h.tagName==='H2'||h.id||h.parentElement?.matches('section,article')));
+   used.clear();const rows=[];
+   for(const h of candidates){const id=sectionTarget(h);if(used.has(id))continue;used.add(id);rows.push({id,label:label(h),sub:h.tagName==='H3'})}
+   if(!rows.length)return;
+   if(!menu){
+    layout=document.createElement('div');layout.className='gce-page-layout';
+    menu=document.createElement('aside');menu.className='gce-section-menu';
+    details=document.createElement('details');details.open=true;
+    const summary=document.createElement('summary');summary.className='gce-section-menu-title';
+    nav=document.createElement('nav');ul=document.createElement('ul');nav.append(ul);details.append(summary,nav);menu.append(details);
+    main.before(layout);layout.append(menu,main);
+    // The old inline table of contents remains available without JavaScript.
+    for(const old of main.querySelectorAll('nav.toc'))if(old.querySelectorAll('a[href^="#"]').length>2)old.classList.add('gce-replaced-toc');
+   }
+   const heading=t('On this page','Sur cette page');details.querySelector('summary').textContent=heading;nav.setAttribute('aria-label',heading);
+   const signature=JSON.stringify(rows);if(signature===lastSignature)return;lastSignature=signature;
+   const fragment=document.createDocumentFragment();
+   for(const row of rows){const li=document.createElement('li'),a=document.createElement('a');if(row.sub)li.className='gce-subheading';a.href='#'+encodeURIComponent(row.id);a.textContent=row.label;li.append(a);fragment.append(li)}
+   ul.replaceChildren(fragment);
+   nav.querySelectorAll('a').forEach(a=>{if(decodeURIComponent(a.hash.slice(1))===decodeURIComponent(location.hash.slice(1)))a.setAttribute('aria-current','location')});
+  }
+  const queue=()=>{clearTimeout(timer);timer=setTimeout(refreshMenu,250)};
+  refreshMenu();
+  new MutationObserver(queue).observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-hidden']});
+  new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['lang']});
+  window.addEventListener('hashchange',()=>{nav?.querySelectorAll('a').forEach(a=>{if(a.hash===location.hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})});
+ }
+}
+new MutationObserver(refreshLabels).observe(root,{attributes:true,attributeFilter:['lang']});
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,0),{once:true});else setTimeout(start,0);
+})();
