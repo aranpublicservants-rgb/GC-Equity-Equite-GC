@@ -66,10 +66,18 @@ data.history=[
 ];
 const docs=[];
 function add(d){d.id='s'+docs.length;docs.push(d);}
+const explorerTranslations=literal(explorer,'DICT');
+function headingText(html,lang){
+ const attr=html.match(new RegExp('data-(?:gce-|label-)?'+lang+'="([^"]+)"'));
+ if(attr)return strip(attr[1]);
+ const spans=[...html.matchAll(/<span\b([^>]*)>([\s\S]*?)<\/span>/g)].filter(m=>new RegExp('lang="'+lang+'(?:-[^"]+)?"|class="'+lang+'"').test(m[1]));
+ if(spans.length)return spans.map(m=>strip(m[2])).join(' ');
+ const text=strip(html);return lang==='fr'?explorerTranslations[text]||text:text;
+}
 const sections=[...explorer.matchAll(/<section\b[^>]*id="view-([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
-for(const [,id,html] of sections){const heading=html.match(/<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/);if(!heading)continue;const translated=heading[0].match(/data-fr="([^"]+)"/);add({site:'GC Equity',kind:'section',en:strip(heading[1]),fr:strip(translated?.[1]||heading[1]),text:strip(html).slice(0,1100),textFr:[...html.matchAll(/data-fr="([^"]+)"/g)].map(m=>strip(m[1])).join(' ').slice(0,1100),url:'explorer.html#'+id});}
+for(const [,id,html] of sections){const heading=html.match(/<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/);if(!heading)continue;add({site:'GC Equity',kind:'section',en:headingText(heading[0],'en'),fr:headingText(heading[0],'fr'),text:strip(html).slice(0,1100),textFr:[...html.matchAll(/data-fr="([^"]+)"/g)].map(m=>strip(m[1])).join(' ').slice(0,1100),url:'explorer.html#'+id});}
 const women=read('women-femmes/index.html');
-for(const [,id,html] of women.matchAll(/<section\b[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)){const title=html.match(/<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/);if(title)add({site:'Women / Femmes',kind:'section',en:strip(title[1]),fr:strip(title[1]),text:strip(html).slice(0,1300),url:'women-femmes/index.html#'+id});}
+for(const [,id,html] of women.matchAll(/<section\b[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)){const title=html.match(/<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/);if(title)add({site:'Women / Femmes',kind:'section',en:headingText(title[0],'en'),fr:headingText(title[0],'fr'),text:strip(html).slice(0,1300),url:'women-femmes/index.html#'+id});}
 const branchMeta=JSON.parse(explorer.match(/<script type="application\/json" id="eq-branch-meta">([\s\S]*?)<\/script>/)[1]);
 for(const q of branchMeta.questions||[]){add({site:'GC Equity',kind:'question',en:q.id+' · '+(q.en||q.label||''),fr:q.id+' · '+(q.fr||q.en||q.label||''),text:'PSES 2024 branch organizational unit '+(q.en||''),textFr:'SAFF 2024 direction unité organisationnelle '+(q.fr||''),url:'explorer.html#depts'});}
 for(const r of data.DEPTS){add({site:'GC Equity',kind:'organization',en:r[0],fr:data.DEPT_FR[r[0]]||r[0],text:`Workforce representation, March 31, 2025: women ${r[2]}%; Indigenous Peoples ${r[3]}%; persons with disabilities ${r[4]}%; racialized employees ${r[5]}%. Explore this organization’s data and 2024 employee survey results on harassment, discrimination and career opportunities.`,textFr:`Représentation au 31 mars 2025 : femmes ${r[2]} %; peuples autochtones ${r[3]} %; personnes en situation de handicap ${r[4]} %; employés racisés ${r[5]} %. Consultez les données de cet organisme et les résultats du SAFF de 2024 sur le harcèlement, la discrimination et les perspectives de carrière.`,url:'explorer.html?org='+encodeURIComponent(r[0])+'#orgprofile'});}
@@ -90,6 +98,8 @@ for(const [repo,label] of repos){const dir=path.join(relatedRoot,repo);if(!fs.ex
 }
 // Pages built from their own data files. They are added last so the identifiers of earlier entries do not change.
 for(const d of pageDocs())add(d);
+// The independent page refresh supplies published bilingual text and stable page IDs.
+if(fs.existsSync(path.join(root,'assets/local-search-pages.json'))){for(const d of JSON.parse(read('assets/local-search-pages.json')).docs)docs.push({...d,site:'GC Equity',kind:'page'});}
 function pageDocs(){
  const findings=literal(read('call-to-action.js'),'FINDINGS'),catalogue=JSON.parse(read('data/psc/catalogue.json'));
  const out=[{site:'GC Equity',kind:'section',en:'Call to Action: what the data point to',fr:'Appel à l’action : ce que les données indiquent',text:findings.map(f=>f.t[0]).join('. ')+'.',textFr:findings.map(f=>f.t[1]).join('. ')+'.',url:'call-to-action.html#findings'},
