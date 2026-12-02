@@ -135,7 +135,7 @@ html:not([data-theme=dark]):not([data-theme=contrast]):not([data-contrast=on]):n
 }
 
 /* GC Equity shared page standard: one palette, display controls and section navigation. */
-:root{--gc-equity-blue:#3c76a5;--gc-equity-red:#b23844;--gce-page-paper:#fff;--gce-page-ink:#173044;--gce-page-line:#b9cad8;--gce-page-soft:#eaf3fb}
+:root{--gc-equity-blue:#24568f;--gc-equity-red:#b23844;--gce-page-paper:#fff;--gce-page-ink:#173044;--gce-page-line:#b9cad8;--gce-page-soft:#eaf3fb}
 html[data-theme=dark],html[data-gce-display-theme=dark]{--gce-page-paper:#152635;--gce-page-ink:#eef5fa;--gce-page-line:#627d90;--gce-page-soft:#203c53;color-scheme:dark}
 html[data-theme=contrast],html[data-gce-display-theme=contrast]{--gce-page-paper:#fff;--gce-page-ink:#000;--gce-page-line:#000;--gce-page-soft:#fff}
 html[data-gce-text-size="large"]{font-size:112.5%!important}
