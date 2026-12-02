@@ -365,6 +365,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(topic==='pay'&&group==='w'){
      const pay=document.getElementById('pay');if(pay)href='#pay';
     }
+    if(topic==='staffing'&&group==='lgbt'){
+     // Existing Pride tables cover published identity-specific 2025/2023 survey
+     // results. Do not substitute the all-respondent organization extract.
+     if(document.getElementById('staffing'))href='#staffing';
+     extra=french?'Résultats publiés selon l’orientation sexuelle et l’identité; cet extrait commun ne contient pas de ventilation par organisme pour ce groupe.':'Published sexual-orientation and identity results; the common extract does not include this group by organization.';
+    }
     if(topic==='pay'&&group==='lgbt'){
      // No group salary series in the common dashboard. Show sources, not an
      // empty pay view or a different group's figures.
