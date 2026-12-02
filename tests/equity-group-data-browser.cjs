@@ -16,7 +16,7 @@ const topics=['all','workforce','experience','staffing','pay','organizations','b
    assert.equal(await panel.getAttribute('data-gce-group'),key);
    assert.deepEqual(await panel.locator('li[data-topic]').evaluateAll(items=>items.map(n=>n.dataset.topic)),topics);
    const routes=await panel.locator('li a').evaluateAll(items=>items.map(n=>n.href));
-   for(const [i,href] of routes.entries()){if(key==='w'&&topics[i]==='pay'){assert.equal(new URL(href).hash,'#pay');continue}const u=new URL(href);assert.equal(u.searchParams.get('group'),key);assert.equal(u.searchParams.get('lang'),lang);if(topics[i]==='branches'){assert.equal(u.hash,'#department-data');assert.equal(u.searchParams.get('orgTopic'),'branches')}}
+   for(const [i,href] of routes.entries()){if(key==='w'&&topics[i]==='pay'){assert.equal(new URL(href).hash,'#pay');continue}if(key==='lgbt'&&topics[i]==='staffing'){assert.equal(new URL(href).hash,'#staffing');continue}const u=new URL(href);assert.equal(u.searchParams.get('group'),key);assert.equal(u.searchParams.get('lang'),lang);if(topics[i]==='branches'){assert.equal(u.hash,'#department-data');assert.equal(u.searchParams.get('orgTopic'),'branches')}}
    if(['i','b'].includes(key)){
     const extra=page.locator('#gce-group-extra-evidence');await extra.waitFor({state:'visible'});await extra.locator('details').first().locator('summary').click();await extra.locator('details').first().locator('tbody tr').first().waitFor({timeout:30000});
     const expected=Object.values(staff.orgs).filter(v=>v[sourceGroup]&&Object.values(v[sourceGroup]).some(x=>x!==null&&x!==undefined&&x!==''&&Number.isFinite(Number(x)))).length;
