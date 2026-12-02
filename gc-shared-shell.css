@@ -216,3 +216,16 @@ html[data-gce-display-theme=contrast] body:not(.gcw-page) main a{color:#000}
 .gce-barrier-filter-menu .barrier-filter-row{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem}
 .gce-barrier-filter-menu .barrier-filter-row>*{min-width:0;max-width:100%}
 @media(max-width:850px){.gce-barrier-filter-menu{max-height:none}}
+
+/* Indigenous dashboard: constrain intrinsic chart, selector and text sizing
+   on narrow screens while retaining horizontal scrolling inside tables. */
+@media screen and (max-width:600px){
+ body:has(#tabbar) :is(header.site,.hero-bars,main.wrap,section.view,.card,.entry-card,.gce-group-comparison-links,#gce-group-comparison-links,#gce-group-extra-evidence){width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+ body:has(#tabbar) :is(.grid2,.grid3,.entry-grid,.kpis,#gce-group-comparison-links ul){grid-template-columns:minmax(0,1fr)!important;min-width:0;max-width:100%}
+ body:has(#tabbar) :is(.grid2,.grid3,.entry-grid,.kpis,#gce-group-comparison-links ul)>*{min-width:0;max-width:100%}
+ body:has(#tabbar) :is(.gce-global-inner,.gce-global-shell,.gce-display-controls,.gce-display-controls label,.controls,.ctl,.scopebar,.istat-row,.profile-strip){min-width:0;max-width:100%;box-sizing:border-box}
+ body:has(#tabbar) .gce-display-controls select{min-width:0;max-width:100%;width:auto}
+ body:has(#tabbar) :is(main,header.site) :is(svg,canvas,img){max-width:100%;height:auto}
+ body:has(#tabbar) :is(main,header.site) :is(p,h1,h2,h3,li,a,.gbar .lab,.gbar .vals){overflow-wrap:anywhere;min-width:0}
+ body:has(#tabbar) :is(.tblwrap,.table-wrap,.table-scroll,[role=region]:has(>table)){max-width:100%;min-width:0;overflow-x:auto}
+}
