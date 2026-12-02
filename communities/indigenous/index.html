@@ -224,6 +224,16 @@ header.site .tag{color:#cdd6e4;margin:0;font-size:14px}
 .istat-num.below{color:#9C0006}
 .istat-lab{font-size:12.6px;color:var(--ink-soft);margin-top:6px;line-height:1.45}
 .ctl input[type=text]{font:14px/1.3 inherit;padding:8px 12px;border:1.5px solid var(--line);border-radius:7px}
+@media(max-width:600px){
+ .wrap,.card,.view,.hero-bars,.istat-row,.istat-row .istat,.profile-strip,.profile-strip>div,.entry-card,.gbar,.gbar .lab,.gbar .vals,.controls,.ctl,.tbltools,.scopebar{min-width:0;max-width:100%;box-sizing:border-box}
+ .entry-grid,.grid2,.grid3,.kpis{grid-template-columns:minmax(0,1fr)}
+ .tbltools{flex-wrap:wrap}
+ .ctl input,.ctl select{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+ .gbar .lab{flex-wrap:wrap}
+ .gbar .tick::after{white-space:normal;max-width:85px;overflow-wrap:anywhere}
+ .gbar .track{margin-inline:18px}
+ .navpanel{position:static;min-width:0;max-width:100%}
+}
 
 </style>
 <link rel="canonical" href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/">
@@ -404,7 +414,7 @@ header.site .tag{color:#cdd6e4;margin:0;font-size:14px}
       <div class="ctl"><label for="scanMin">Minimum gap</label><select id="scanMin"><option value="10">10+</option><option value="7">7+</option><option value="5" selected>5+</option><option value="3">3+</option></select></div>
     </div>
     <div id="scanSummary" style="font-size:13.5px;margin:8px 0"></div>
-    <div class="tblwrap" style="max-height:460px;overflow:auto"><table id="scanTable"><caption>Largest gaps for Indigenous employees across the 2024 PSES, ranked. Source: Employment Equity derived-variable file.</caption><thead></thead><tbody></tbody></table></div>
+    <div class="tblwrap" style="max-height:460px;overflow:auto" tabindex="0" role="region" aria-label="2024 Indigenous employee survey gaps table"><table id="scanTable"><caption>Largest gaps for Indigenous employees across the 2024 PSES, ranked. Source: Employment Equity derived-variable file.</caption><thead></thead><tbody></tbody></table></div>
     <div class="actionbar" style="margin-top:10px"><span class="muted" id="scanCount"></span><button type="button" id="scanCopy">Copy these rows</button><button type="button" id="scanCsv">Download CSV</button></div>
   </div>
 </section>
