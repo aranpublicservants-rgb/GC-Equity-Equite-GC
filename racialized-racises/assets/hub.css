@@ -9,3 +9,15 @@
 .keyfig .big{display:block;font-size:1.6rem;font-weight:700;line-height:1.2}
 .keyfig .what{display:block;font-size:.95rem;color:var(--muted)}
 td.np{color:var(--muted)}
+
+/* Keep long bilingual labels and form controls inside a phone viewport. */
+@media screen and (max-width:850px){
+ .mast-in,.bar-ctrl,.ctrlgrp,.tool,.tool .row,.tool .row>*,.tool fieldset,.tool label,.filters,.kv,.kv>div,.chartfig,.tblwrap{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+ .tool :is(select,input,textarea),.filters :is(input,select){min-width:0;max-width:100%;box-sizing:border-box}
+ .tool fieldset{min-inline-size:0}
+ .kv{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+ .radio,.chk{max-width:100%;margin-inline-end:.4rem}
+ .radio input,.chk input{flex:none}
+ .tblwrap{overflow-x:auto}
+ .actions a,.btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}

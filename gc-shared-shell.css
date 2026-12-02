@@ -185,3 +185,11 @@ html[data-gce-display-theme=contrast] body:not(.gcw-page) main a{color:#000}
   body:has(#tabbar) :is(.card,.tblwrap,.grid2>*,.grid3>*,.entry-grid>*){min-width:0;max-width:100%;box-sizing:border-box}
   aside.notice:has(#t-warning) a[href="#deadlines"]{display:inline-flex;align-items:center;min-height:44px;max-width:100%;white-space:normal}
 }
+
+/* Keep native selections and long bilingual labels within narrow content columns. */
+@media screen and (max-width:850px){
+ body:has(#tabbar) :is(#subQ,#cmpQ,#orgSel,select){max-width:100%;min-width:0;box-sizing:border-box}
+ body:has(#tabbar) :is(.controls,.filters,.card,.scopebar,.tool,.grid2,.grid3)>*{min-width:0;max-width:100%}
+ .gce-page-layout>main :is(select,input:not([type=checkbox]):not([type=radio]),textarea,fieldset){min-width:0;max-width:100%;box-sizing:border-box}
+ .gce-page-layout>main :is(p,li,dd,a,span[lang],span.fr){overflow-wrap:anywhere}
+}

@@ -217,9 +217,9 @@ if(!home){
   const visible=h=>!h.closest('[hidden],[aria-hidden="true"],nav,dialog,.gce-section-menu,.gce-replaced-toc')&&h.getClientRects().length>0;
   const label=h=>(h.innerText||h.textContent||'').replace(/\s+/g,' ').trim();
   function sectionTarget(h){
-   if(h.id)return h.id;
    const section=h.closest('section[id],article[id]');
    if(section&&section.querySelector('h2,h3')===h&&!used.has(section.id))return section.id;
+   if(h.id)return h.id;
    const slug=label(h).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,65)||'section';
    let id='gce-section-'+slug,i=2;while(document.getElementById(id))id='gce-section-'+slug+'-'+i++;
    h.id=id;return id;
