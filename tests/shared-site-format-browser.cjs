@@ -18,11 +18,13 @@ if(route==='index.html'){
  assert.equal(await shell.locator('nav').isVisible(),false,'no duplicate primary menu');
  const hero=await page.locator('#gc-dashboard .gce-intro h1').evaluate(el=>getComputedStyle(el).fontFamily);
  assert.match(hero,/system-ui/,'shared typography');
- assert.equal(await menu.isVisible(),false,'no redundant landing sidebar');
- assert.equal(await toggle.isVisible(),false,'landing uses the three primary cards');
+ if(width===390){assert.equal(await menu.isVisible(),false,'mobile menu closed initially');assert.equal(await toggle.isVisible(),true,'mobile navigation available');await toggle.click();assert.equal(await menu.isVisible(),true);await page.keyboard.press('Escape');assert.equal(await menu.isVisible(),false);}else{assert.equal(await menu.isVisible(),true,'approved desktop landing sidebar');assert.equal(await toggle.isVisible(),false);assert.ok(await page.evaluate(()=>document.getElementById('gce-home-sidebar').getBoundingClientRect().right<document.querySelector('.gce-home-content').getBoundingClientRect().left));}
+ assert.equal(await menu.locator('#gce-home-back').getAttribute('aria-current'),'page');
  const cards=page.locator('#gce-home-hub .gce-hub-card');assert.equal(await cards.count(),3);
- for(const card of await cards.all()){assert.ok(await card.isVisible());assert.equal(await card.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(45, 96, 153)');}
- assert.equal(await page.locator('.gce-intro').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(45, 96, 153)');
+ const approvedColors=["rgb(36, 94, 148)","rgb(45, 107, 158)","rgb(53, 117, 167)"];for(let i=0;i<3;i++){const card=cards.nth(i);assert.ok(await card.isVisible());assert.equal(await card.evaluate(e=>getComputedStyle(e).backgroundColor),approvedColors[i]);assert.equal(await card.locator('svg[aria-hidden=true]').count(),1);}
+ assert.equal(await page.locator('.gce-intro').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(234, 243, 251)');
+ assert.match(await page.locator('.gce-intro').evaluate(e=>getComputedStyle(e).backgroundImage),/radial-gradient/,'clouds rendered with local CSS');
+ assert.equal(await page.locator('.gce-hub-description:visible').count(),3);
  assert.equal(await page.locator('#gce-home-hub').evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(178, 56, 68)','red divider between title panel and three cards');
  assert.equal(await page.locator('#gce-home-hub').evaluate(e=>parseFloat(getComputedStyle(e).borderTopWidth)),3,'visible divider');
  await page.locator('#gce-display-theme').waitFor({state:'visible'});await page.locator('#gce-display-size').waitFor({state:'visible'});
