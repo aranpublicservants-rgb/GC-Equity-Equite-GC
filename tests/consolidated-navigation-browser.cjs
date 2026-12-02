@@ -207,8 +207,15 @@ async function cellText(box,rowLocator,label){
    assert.ok(await link.count()>0,target+' directory French route');
    assert.equal(new URL(await link.getAttribute('href')).searchParams.get('lang'),'fr');
  }
- await page.locator('#route-group').selectOption('comparisons');
- const branchEntry=page.locator('a[href*="orgTopic=branches"]').first();
+ await page.locator('#route-group').selectOption('views');
+ const directoryBranch=page.locator('#route-list a[href*="branch-equity.html"][href$="#q65-comparisons"]').first();
+ assert.equal(new URL(await directoryBranch.getAttribute('href')).searchParams.get('lang'),'fr');
+ await directoryBranch.click();
+ await page.waitForURL(u=>u.pathname.endsWith('/branch-equity.html')&&u.hash==='#q65-comparisons');
+ await page.goto(base+'?lang=fr',{waitUntil:'domcontentloaded'});
+ const topics=page.locator('#gce-home-hub .gce-hub-departments details');
+ if(!await topics.evaluate(el=>el.open))await topics.locator('summary').click();
+ const branchEntry=topics.locator('a[href*="orgTopic=branches"]');
  assert.equal(new URL(await branchEntry.getAttribute('href')).searchParams.get('lang'),'fr');
  await branchEntry.click();
  await page.waitForURL(u=>u.searchParams.get('orgTopic')==='branches');
