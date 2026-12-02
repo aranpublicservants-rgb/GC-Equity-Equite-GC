@@ -9,6 +9,24 @@ const route=(path,hash='')=>{const u=new URL(path,base);u.searchParams.set('lang
 const el=(tag,txt,parent)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(parent)parent.append(n);return n;};
 function mount(){
  if(!document.body||document.getElementById('gce-global-shell'))return;
+ // The historical tracker is deliberately bilingual, with original-language
+ // source extracts. Localize the interface, not the underlying evidence.
+ const tracker=!!document.getElementById('trk-search')&&/\/equity-history\/employee-networks\/support-tracker\/(?:index\.html)?$/.test(location.pathname);
+ if(tracker){
+  const requested=new URL(location.href).searchParams.get('lang');
+  document.documentElement.lang=requested==='fr'?'fr':'en';
+  const content=document.querySelector('main');content.lang='en';
+  const search=document.getElementById('trk-search'),filter=document.getElementById('trk-filter');
+  search.lang=filter.lang=fr()?'fr':'en';
+  search.placeholder=L('Search an organization','Rechercher une organisation');
+  search.setAttribute('aria-label',L('Search organizations','Rechercher des organismes'));
+  filter.setAttribute('aria-label',L('Filter organizations','Filtrer les organismes'));
+  for(const option of filter.options){const parts=option.textContent.split(' / ');if(parts.length===2)option.textContent=parts[fr()?1:0];}
+  const note=el('p','');note.className='note';note.lang=fr()?'fr':'en';
+  note.textContent=L('This tracker presents evidence in both official languages, including extracts in their original language. The language control changes the interface; some source material is available only in its original language.','Ce suivi présente les données dans les deux langues officielles, y compris des extraits dans leur langue originale. Le choix de langue modifie l’interface; certaines sources sont disponibles uniquement dans leur langue originale.');
+  content.querySelector('.hero')?.append(note);
+  for(const a of content.querySelectorAll(':scope > nav a[href]')){const href=a.getAttribute('href');if(href.startsWith('#'))continue;const u=new URL(a.href);if(u.origin===location.origin){u.searchParams.set('lang',fr()?'fr':'en');a.href=u.href;}}
+ }
  const bar=el('header');bar.id='gce-global-shell';bar.className='gce-global-shell';
  const inner=el('div','',bar);inner.className='gce-global-inner';
  const brand=el('a','',inner);brand.className='gce-global-brand';
@@ -26,7 +44,7 @@ function mount(){
    return candidate;
   }}return null;
  }
- language.addEventListener('click',()=>{const candidate=nativeLanguage();if(candidate)candidate.click();});
+ language.addEventListener('click',()=>{if(tracker){const u=new URL(location.href);u.searchParams.set('lang',fr()?'en':'fr');location.assign(u.href);return;}const candidate=nativeLanguage();if(candidate)candidate.click();});
  const main=document.querySelector('main,[role="main"]');
  const targetId=main?(main.id||(main.id='gce-global-main')):'';
  const existing=[...document.querySelectorAll('a.skip-link,a.gcw-skip,a.gce-global-skip')].filter(a=>a.getAttribute('href')==='#'+targetId);
@@ -40,7 +58,7 @@ function mount(){
   brand.textContent=L('GC Equity / Équité-GC','Équité-GC / GC Equity');brand.href=route('index.html');brand.setAttribute('aria-label',L('GC Equity / Équité-GC home page','Équité-GC / GC Equity, page d’accueil'));
   nav.setAttribute('aria-label',L('GC Equity site navigation','Navigation du site Équité-GC'));
   for(let i=0;i<items.length;i++){const [path,hash,en,f]=items[i],a=links[i];a.textContent=L(en,f);a.href=route(path,hash);const u=new URL(a.href);const current=location.pathname.replace(/index\.html$/,'');const next=u.pathname.replace(/index\.html$/,'');if(next===current&&hash===location.hash.slice(1))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
-  const target=nativeLanguage();language.hidden=!target;language.textContent=L('Français','English');language.lang=fr()?'en':'fr';language.setAttribute('aria-label',L('Lire cette page en français','Read this page in English'));
+  const target=nativeLanguage();language.hidden=!target&&!tracker;language.textContent=L('Français','English');language.lang=fr()?'en':'fr';language.setAttribute('aria-label',tracker?L('Interface en français','English interface'):L('Lire cette page en français','Read this page in English'));
   skip.textContent=L('Skip to main content','Passer au contenu principal');
   if(extra)extra.textContent=extraTarget.id==='org-search'?L('Skip to department picker','Passer au choix du ministère ou de l’organisme'):L('Skip to filters','Passer aux filtres');
   note.textContent=L('Independent resource based on published information. Not an official Government of Canada website.','Ressource indépendante fondée sur des renseignements publiés. Ce site n’est pas un site officiel du gouvernement du Canada.');
