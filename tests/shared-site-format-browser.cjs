@@ -7,7 +7,7 @@ const pages=['index.html','website-directory/','companion-sites/','isc/','dfo/',
 for(const width of [1280,390]){const ctx=await browser.newContext({viewport:{width,height:900}});const page=await ctx.newPage();for(const route of pages){
 await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:90000});const shell=page.locator('#gce-global-shell');await shell.waitFor({state:'visible',timeout:30000});assert.equal(await shell.count(),1,route);const links=await shell.locator('nav a').evaluateAll(a=>a.map(x=>new URL(x.href).pathname+new URL(x.href).hash));assert.deepEqual(links,[prefix+'index.html#department-data',prefix+'index.html#equity-groups',prefix+'index.html#equity-data']);assert.equal(await shell.evaluate(e=>e.scrollWidth>e.clientWidth+2),false,'Shared header must reflow: '+route+' '+width);
 if(['index.html','isc/','companion-sites/','duty-to-accommodate/'].includes(route)){const lang=await page.locator('html').getAttribute('lang');await (route==='index.html'?page.locator('#gcw-lang'):shell.locator('.gce-global-language')).click({timeout:30000});await page.waitForFunction(old=>document.documentElement.lang.slice(0,2)!==old.slice(0,2),lang);await page.waitForFunction(()=>document.querySelector('#gce-global-shell nav a')?.href.includes('lang='+document.documentElement.lang.slice(0,2)));}
-const reference=await page.evaluate(()=>({stylesheet:[...document.querySelectorAll('link[rel="stylesheet"]')].some(el=>el.href.includes('gc-shared-shell.css?v=20261130-recourse-2')),ink:getComputedStyle(document.querySelector('#gce-global-shell .gce-global-brand')).backgroundColor}));assert.equal(reference.stylesheet,true,'recourse stylesheet missing or stale: '+route);assert.equal(reference.ink,'rgb(36, 86, 143)','reference identity badge: '+route);
+const reference=await page.evaluate(()=>({stylesheet:[...document.querySelectorAll('link[rel="stylesheet"]')].some(el=>el.href.includes('gc-shared-shell.css?v=20261130-recourse-2')),ink:getComputedStyle(document.querySelector('#gce-global-shell .gce-global-brand')).backgroundColor}));assert.equal(reference.stylesheet,true,'recourse stylesheet missing or stale: '+route);assert.equal(reference.ink,'rgb(45, 96, 153)','reference identity badge: '+route);
 if(route==='index.html'){
  const home=page.locator('#gc-dashboard'),menu=page.locator('#gce-home-sidebar'),toggle=page.locator('#gce-home-menu-toggle');
  assert.equal(await home.getAttribute('data-home-view'),'home');
@@ -21,8 +21,10 @@ if(route==='index.html'){
  assert.equal(await menu.isVisible(),false,'no redundant landing sidebar');
  assert.equal(await toggle.isVisible(),false,'landing uses the three primary cards');
  const cards=page.locator('#gce-home-hub .gce-hub-card');assert.equal(await cards.count(),3);
- for(const card of await cards.all()){assert.ok(await card.isVisible());assert.equal(await card.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(36, 86, 143)');}
- assert.equal(await page.locator('.gce-intro').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(36, 86, 143)');
+ for(const card of await cards.all()){assert.ok(await card.isVisible());assert.equal(await card.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(45, 96, 153)');}
+ assert.equal(await page.locator('.gce-intro').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(45, 96, 153)');
+ assert.equal(await page.locator('#gce-home-hub').evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(178, 56, 68)','red divider between title panel and three cards');
+ assert.equal(await page.locator('#gce-home-hub').evaluate(e=>parseFloat(getComputedStyle(e).borderTopWidth)),3,'visible divider');
  await page.locator('#gce-display-theme').waitFor({state:'visible'});await page.locator('#gce-display-size').waitFor({state:'visible'});
  await cards.first().click();await page.locator('#org-picker').waitFor({state:'visible'});
  assert.equal(await home.getAttribute('data-home-view'),'departments');assert.equal(await page.locator('#equity-data').isVisible(),false);

@@ -2,7 +2,7 @@
 
 ## Current owner instruction — December 1, 2026
 
-Use GC Design System Blue-650 (`#24568F`) for the homepage title panel, three navigation cards, shared page title panels, identity badge, and section-menu accent. Use white text on this blue and retain the red divider (`#B23844`). GC Equity is an independent resource: no Government of Canada signature, wordmark, flag logo or suggestion of official status. Maintain one global accessibility control group with light/dark/high contrast and text size, and a left-hand section menu on substantive pages. The landing page retains its three centered cards; detailed views have section navigation. Expose relevant evidence by default; explicit topic and organization filters remain available. Do not conflate a source-inventory reconciliation with a verified per-page evidence audit. Preserve unique tools, original source scope, suppression, language variants and old URLs when consolidating. Rebase overlapping navigation pull requests on the latest main and preserve this palette before merging.
+Use the shared GC Equity blue (`#2D6099`, slightly lighter than Blue-650) for the homepage title panel, three navigation cards, shared page title panels, identity badge, and section-menu accent. Use white text on this blue and retain the red divider (`#B23844`). GC Equity is an independent resource: no Government of Canada signature, wordmark, flag logo or suggestion of official status. Maintain one global accessibility control group with light/dark/high contrast and text size, and a left-hand section menu on substantive pages. The landing page retains its three centered cards; detailed views have section navigation. Expose relevant evidence by default; explicit topic and organization filters remain available. Do not conflate a source-inventory reconciliation with a verified per-page evidence audit. Preserve unique tools, original source scope, suppression, language variants and old URLs when consolidating. Rebase overlapping navigation pull requests on the latest main and preserve this palette before merging.
 
 
 ## Current delivery priority — 2026-11-30 (owner instruction)
@@ -53,7 +53,7 @@ Rules marked **checked** are enforced on every change by `scripts/check-site.py`
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
 | Ink | `#173044` (recourse reference) | `#edf3fa` | Body text |
-| Identity | `#24568F` (Blue-650), `#B23844` (divider) | `#24568F` | Shared title panels, three homepage cards, brand and section menu |
+| Identity | `#2D6099` (shared GC Equity blue), `#B23844` (divider) | `#2D6099` | Shared title panels, three homepage cards, brand and section menu |
 | Link and action accent | `#0a5795` | `#71d9ce` | Link and action states; chart encodings remain distinct |
 | Line | `#b9cad8` | `#4c6172` | Table and card borders |
 | Focus | `#ba7900` or `#a94c04` | `#ffba69` | 3px focus outline, 2 to 3px offset |
