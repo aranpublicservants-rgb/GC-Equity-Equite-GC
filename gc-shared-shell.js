@@ -338,7 +338,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function start(){
   const main=document.querySelector('main,[role="main"]');if(!main)return;
   const section=document.createElement('section');section.id='gce-group-comparison-links';section.dataset.gceGroup=group;
-  section.style.cssText='margin:1rem 0 1.5rem;padding:1rem;box-sizing:border-box;min-width:0;border:1px solid var(--gce-line,currentColor);border-radius:.6rem;overflow-wrap:anywhere';
+  section.style.cssText='margin:1rem 0 1.5rem;padding:1rem;box-sizing:border-box;min-width:0;max-width:100%;border:1px solid var(--gce-line,currentColor);border-radius:.6rem;overflow-wrap:anywhere';
   const heading=document.createElement('h2'),note=document.createElement('p'),list=document.createElement('ul');
   section.append(heading,note,list);
   list.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.35rem .75rem;list-style:none;padding:0;margin:.65rem 0 0';
@@ -411,7 +411,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  }
  function start(){
   const main=document.querySelector('main,[role="main"]');if(!main)return;
-  const panel=el('section');panel.id='gce-group-extra-evidence';panel.style.cssText='margin:1rem 0;padding:1rem;border:1px solid var(--gce-line,currentColor);border-radius:.6rem;min-width:0;box-sizing:border-box;overflow-wrap:anywhere';
+  const panel=el('section');panel.id='gce-group-extra-evidence';panel.style.cssText='margin:1rem 0;padding:1rem;border:1px solid var(--gce-line,currentColor);border-radius:.6rem;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere';
   const title=el('h2',panel),intro=el('p',panel);
   const staffing=el('details',panel),staffSummary=el('summary',staffing),staffBody=el('div',staffing);
   const salary=el('details',panel),paySummary=el('summary',salary),payBody=el('div',salary);
@@ -421,7 +421,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function heading(){title.textContent=L('Additional data from existing federal datasets','Données supplémentaires tirées des jeux de données fédéraux existants');intro.textContent=L('These tables supplement the evidence on this page. They use the same source files as the main GC Equity explorer.','Ces tableaux complètent les données de cette page. Ils utilisent les mêmes fichiers sources que l’explorateur principal Équité-GC.');staffSummary.textContent=L('2025 staffing survey by organization','Sondage sur la dotation de 2025 par organisme');paySummary.textContent=L('Median salary estimates, 2017–2025','Estimations du salaire médian, 2017-2025');}
   function source(parent,url,text){const p=el('p',parent),a=el('a',p,text);a.href=url;return a}
   function table(parent,headers,rows,filename){
-   const wrap=el('div',parent);wrap.style.cssText='overflow:auto;max-width:100%;margin:.75rem 0';wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',headers[0]);
+   const wrap=el('div',parent);wrap.style.cssText='overflow:auto;min-width:0;max-width:100%;margin:.75rem 0';wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',headers[0]);
    const t=el('table',wrap);t.style.cssText='width:100%;border-collapse:collapse;min-width:26rem';const tr=el('tr',el('thead',t));
    headers.forEach(h=>{const c=el('th',tr,h);c.scope='col';c.style.cssText='padding:.5rem;text-align:start;border-bottom:1px solid currentColor'});
    const body=el('tbody',t);for(const row of rows){const tr=el('tr',body);row.forEach((v,i)=>{const c=el(i===0?'th':'td',tr,v);if(i===0)c.scope='row';c.style.cssText='padding:.4rem .5rem;text-align:start;border-bottom:1px solid var(--gce-line,currentColor)'})}
@@ -436,7 +436,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    const orgLabel=el('label',staffBody,L('Organization','Organisme')+' '),picker=el('select',orgLabel);
    picker.style.cssText='max-width:100%;display:block;width:100%;min-height:44px;margin:.3rem 0 .8rem';
    const opts=Object.entries(d.orgs).filter(([k,v])=>v[group]&&Object.values(v[group]).some(x=>number(x)!==null)).sort((a,b)=>(fr()?a[1].fr||a[0]:a[0]).localeCompare(fr()?b[1].fr||b[0]:b[0]));
-   const all=el('option',picker,L('All organizations with published group results','Tous les organismes ayant des résultats publiés pour le groupe'));all.value='';
+   const all=el('option',picker,L('Federal total and organizations with published group results','Total fédéral et organismes ayant des résultats publiés pour le groupe'));all.value='';
    for(const [k,v] of opts){const o=el('option',picker,fr()?v.fr||k:k);o.value=k}picker.value=org;
    picker.addEventListener('change',()=>{org=picker.value;renderStaff()});
    const q=d.questions[question];el('p',staffBody,L('Respondent population: ','Population de répondants : ')+(fr()?q.base_fr:q.base));
@@ -444,7 +444,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    const selected=opts.filter(([k])=>!org||org===k);
    const rows=selected.map(([k,v])=>[fr()?v.fr||k:k,fmt(v.all?.[question],'%'),fmt(v[group]?.[question],'%')]);
    table(staffBody,[L('Organization','Organisme'),L('All respondents','Tous les répondants'),label()],rows,group+'-staffing-2025-'+question+'.csv');
-   source(staffBody,d.dataset,L('Public Service Commission: 2025 Staffing and Non-Partisanship Survey','Commission de la fonction publique : Sondage sur la dotation et l’impartialité politique de 2025'));
+   source(staffBody,fr()?d.dataset_fr||d.dataset:d.dataset,L('Public Service Commission: 2025 Staffing and Non-Partisanship Survey','Commission de la fonction publique : Sondage sur la dotation et l’impartialité politique de 2025'));
    source(staffBody,asset('data/snps-2025-by-organization.json'),L('Download the hosted source extract (JSON)','Télécharger l’extrait source hébergé (JSON)'));
   }
   function renderPay(){
