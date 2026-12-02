@@ -29,7 +29,11 @@ function mount(){
  }
  const bar=el('header');bar.id='gce-global-shell';bar.className='gce-global-shell';
  const inner=el('div','',bar);inner.className='gce-global-inner';
- const brand=el('a','',inner);brand.className='gce-global-brand';
+ const entry=el('div','',inner);entry.className='gce-global-entry';
+ const brand=el('a','',entry);brand.className='gce-global-brand';
+ // The homepage already has a pinned entry. Other pages share this same guide.
+ const guide=document.querySelector('#gce-home-ai-guide')?null:el('a','',entry);
+ if(guide){guide.className='gce-global-ai-guide';guide.dataset.gceSiteGuide='1';}
  const nav=el('nav','',inner);
  const items=[['index.html','department-data','Departments and agencies','Ministères et organismes'],['index.html','equity-groups','Equity groups','Groupes visés par l’équité'],['index.html','equity-data','Equity across the public service','Équité dans la fonction publique']];
  const links=items.map(()=>el('a','',nav));
@@ -56,6 +60,11 @@ function mount(){
  const note=el('p','',bar);note.className='gce-global-note';
  function refresh(){
   brand.textContent=L('GC Equity / Équité-GC','Équité-GC / GC Equity');brand.href=route('index.html');brand.setAttribute('aria-label',L('GC Equity / Équité-GC home page','Équité-GC / GC Equity, page d’accueil'));
+  if(guide){
+   guide.textContent=L('AI site guide','Guide du site avec IA');
+   const directory=location.pathname.replace(/index\.html$/,'')===new URL('website-directory/',base).pathname;
+   guide.href=directory&&document.getElementById('gce-local-search')?'#gce-local-search':route('index.html','gce-front-door');
+  }
   nav.setAttribute('aria-label',L('GC Equity site navigation','Navigation du site Équité-GC'));
   for(let i=0;i<items.length;i++){const [path,hash,en,f]=items[i],a=links[i];a.textContent=L(en,f);a.href=route(path,hash);const u=new URL(a.href);const current=location.pathname.replace(/index\.html$/,'');const next=u.pathname.replace(/index\.html$/,'');if(next===current&&hash===location.hash.slice(1))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   const target=nativeLanguage();
@@ -151,7 +160,7 @@ document.addEventListener('click',e=>localizeFooterLink(e.target.closest?.('foot
 // Carry the chosen organization and employee group to the tools that accept them.
 const CARRY=/(?:^|\/)(?:index\.html|where-data-agree\.html)?$/;
 function carry(event){
- const a=event.target.closest&&event.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download'))return;
+ const a=event.target.closest&&event.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download')||a.hasAttribute('data-gce-site-guide'))return;
  const here=new URL(location.href),org=here.searchParams.get('org')||here.searchParams.get('dept'),group=here.searchParams.get('group');
  if(!org&&!group)return;
  let u;try{u=new URL(a.href);}catch{return;}
