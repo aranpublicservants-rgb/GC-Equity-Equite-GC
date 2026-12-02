@@ -421,6 +421,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const title=el('h2',panel),intro=el('p',panel);
   const staffing=el('details',panel),staffSummary=el('summary',staffing),staffBody=el('div',staffing);
   const salary=el('details',panel),paySummary=el('summary',salary),payBody=el('div',salary);
+  staffing.id='gce-group-staffing-table';salary.id='gce-group-salary-table';
   for(const summary of [staffSummary,paySummary])summary.style.cssText='cursor:pointer;font-weight:650;padding:.65rem 0;min-height:44px;box-sizing:border-box';
   let staffData=null,payData=null,staffPending=false,payPending=false,question='STA_14A',org='';
   const mount=()=>{if(main.contains(panel))return;const previous=main.querySelector('#gce-group-comparison-links');if(previous)previous.after(panel);else main.prepend(panel)};
@@ -431,7 +432,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    const t=el('table',wrap);t.style.cssText='width:100%;border-collapse:collapse;min-width:26rem';const tr=el('tr',el('thead',t));
    headers.forEach(h=>{const c=el('th',tr,h);c.scope='col';c.style.cssText='padding:.5rem;text-align:start;border-bottom:1px solid currentColor'});
    const body=el('tbody',t);for(const row of rows){const tr=el('tr',body);row.forEach((v,i)=>{const c=el(i===0?'th':'td',tr,v);if(i===0)c.scope='row';c.style.cssText='padding:.4rem .5rem;text-align:start;border-bottom:1px solid var(--gce-line,currentColor)'})}
-   const button=el('button',parent,L('Download this table (CSV)','Télécharger ce tableau (CSV)'));button.type='button';button.style.minHeight='44px';button.addEventListener('click',()=>download([headers,...rows],filename));
+   const button=el('button',parent,L('Download this table (CSV)','Télécharger ce tableau (CSV)'));button.type='button';button.className='gce-group-csv-download';button.style.minHeight='44px';button.addEventListener('click',()=>download([headers,...rows],filename));
   }
   function renderStaff(){
    if(!staffData)return;staffBody.replaceChildren();const d=staffData;
