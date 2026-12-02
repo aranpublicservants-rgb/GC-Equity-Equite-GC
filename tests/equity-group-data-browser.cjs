@@ -18,14 +18,14 @@ const topics=['all','workforce','experience','staffing','pay','organizations','b
    const routes=await panel.locator('li a').evaluateAll(items=>items.map(n=>n.href));
    for(const [i,href] of routes.entries()){if(key==='w'&&topics[i]==='pay'){assert.equal(new URL(href).hash,'#pay');continue}if(key==='lgbt'&&topics[i]==='staffing'){assert.equal(new URL(href).hash,'#staffing');continue}const u=new URL(href);assert.equal(u.searchParams.get('group'),key);assert.equal(u.searchParams.get('lang'),lang);if(topics[i]==='branches'){assert.equal(u.hash,'#department-data');assert.equal(u.searchParams.get('orgTopic'),'branches')}}
    if(['i','b'].includes(key)){
-    const extra=page.locator('#gce-group-extra-evidence');await extra.waitFor({state:'visible'});await extra.locator('details').first().locator('summary').click();await extra.locator('details').first().locator('tbody tr').first().waitFor({timeout:30000});
+    const extra=page.locator('#gce-group-extra-evidence');await extra.waitFor({state:'visible'});await extra.locator('#gce-group-staffing-table > summary').click();await extra.locator('#gce-group-staffing-table').locator('tbody tr').first().waitFor({timeout:30000});
     const expected=Object.values(staff.orgs).filter(v=>v[sourceGroup]&&Object.values(v[sourceGroup]).some(x=>x!==null&&x!==undefined&&x!==''&&Number.isFinite(Number(x)))).length;
-    assert.equal(await extra.locator('details').first().locator('tbody tr').count(),expected);
-    await extra.locator('details').first().locator('select').first().selectOption('STA_13');
-    await extra.locator('details').first().locator('select').nth(1).selectOption('Federal Public Service');
-    const row=await extra.locator('details').first().locator('tbody tr').innerText();assert.match(row,new RegExp(String(staff.orgs['Federal Public Service'][sourceGroup].STA_13)+'%'));
-    await extra.locator('details').nth(1).locator('summary').click();await extra.locator('details').nth(1).locator('tbody tr').first().waitFor({timeout:30000}).catch(async e=>{throw Error('Salary table: '+await extra.locator('details').nth(1).innerText()+'; '+e.message)});assert.equal(await extra.locator('details').nth(1).locator('tbody tr').count(),9);
-    const [dl]=await Promise.all([page.waitForEvent('download'),extra.locator('details').nth(1).locator('button').first().click()]);
+    assert.equal(await extra.locator('#gce-group-staffing-table').locator('tbody tr').count(),expected);
+    await extra.locator('#gce-group-staffing-table').locator('select').first().selectOption('STA_13');
+    await extra.locator('#gce-group-staffing-table').locator('select').nth(1).selectOption('Federal Public Service');
+    const row=await extra.locator('#gce-group-staffing-table').locator('tbody tr').innerText();assert.match(row,new RegExp(String(staff.orgs['Federal Public Service'][sourceGroup].STA_13)+'%'));
+    await extra.locator('#gce-group-salary-table > summary').click();await extra.locator('#gce-group-salary-table').locator('tbody tr').first().waitFor({timeout:30000}).catch(async e=>{throw Error('Salary table: '+await extra.locator('#gce-group-salary-table').innerText()+'; '+e.message)});assert.equal(await extra.locator('#gce-group-salary-table').locator('tbody tr').count(),9);
+    const [dl]=await Promise.all([page.waitForEvent('download'),extra.locator('#gce-group-salary-table .gce-group-csv-download').click()]);
     const csv=fs.readFileSync(await dl.path(),'utf8');assert.match(csv,/2025/);assert.match(csv,/2017/);
    }
    await panel.locator('li[data-topic=experience] a').click();
