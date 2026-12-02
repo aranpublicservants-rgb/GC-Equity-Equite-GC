@@ -294,7 +294,7 @@ html[data-theme=contrast] #gce-home-hub .gce-hub-number{color:inherit}
  #gc-dashboard #gce-home-hub .gce-hub-links[open]{padding-bottom:.5rem}
  @container (max-width:650px){#gc-dashboard #gce-home-hub :is(.gce-hub-card,.gce-hub-card-heading){min-height:0}}
  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]){
-  --home-heading:#eaf3fb;--home-outline:#b23844;--home-text:#173044
+  --home-heading:#eaf3fb;--home-cloud-heading:#e2eff9;--home-outline:#b23844;--home-text:#173044
  }
  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) :is(.gce-global-shell .gce-global-brand,#gc-dashboard #gce-home-back){
   background:var(--home-heading);color:var(--home-text)!important;border:1px solid var(--home-outline)
@@ -309,8 +309,8 @@ html[data-theme=contrast] #gce-home-hub .gce-hub-number{color:inherit}
   padding:0;background:#fff;color:var(--home-text);border:1px solid var(--home-outline);box-shadow:none;overflow:hidden
  }
  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-headline{
-  padding:clamp(1.1rem,4vw,2.75rem);background-color:var(--home-heading);
-  background-image:radial-gradient(ellipse 23% 14% at 88% 28%,rgba(255,255,255,.92),transparent 100%),radial-gradient(ellipse 18% 14% at 97% 36%,rgba(255,255,255,.82),transparent 100%),radial-gradient(ellipse 25% 13% at 93% 72%,rgba(255,255,255,.85),transparent 100%),linear-gradient(108deg,#eaf3fb 54%,#c5e2f3)
+  padding:clamp(1.1rem,4vw,2.75rem);background-color:var(--home-cloud-heading);
+  background-image:radial-gradient(ellipse 23% 14% at 88% 28%,rgba(255,255,255,.92),transparent 100%),radial-gradient(ellipse 18% 14% at 97% 36%,rgba(255,255,255,.82),transparent 100%),radial-gradient(ellipse 25% 13% at 93% 72%,rgba(255,255,255,.85),transparent 100%),linear-gradient(108deg,#e2eff9 54%,#bedff2)
  }
  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro .gcw-lede{
   max-width:none;padding:.85rem clamp(1.1rem,4vw,2.75rem);border-top:1px solid var(--home-outline);background:#fff
