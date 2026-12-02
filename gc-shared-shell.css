@@ -201,3 +201,12 @@ html[data-gce-display-theme=contrast] body:not(.gcw-page) main a{color:#000}
  .gce-native-section-menu .gce-native-section-nav :is(a,button){display:block;box-sizing:border-box;width:100%;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:start;font:600 .92rem/1.45 system-ui,sans-serif;padding:.55rem .65rem;border:1px solid var(--gce-page-line);border-radius:.3rem;background:var(--gce-page-paper);color:var(--gce-page-ink)!important;text-decoration:none}
  .gce-native-section-menu .gce-native-section-nav :is(a,button):is(:hover,[aria-current=location],[aria-current=true]){background:var(--gce-page-soft);border-left:4px solid var(--gc-equity-blue);text-decoration:underline}
 }
+
+/* Prevent inherited horizontal header-nav sizing from widening a narrow sidebar. */
+@media screen and (max-width:850px){
+ .gce-section-menu,.gce-section-menu details,.gce-section-menu nav,.gce-section-menu ul,.gce-section-menu li,.gce-section-menu a{max-width:100%;min-width:0;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
+ .gce-section-menu .gce-native-section-nav{overflow:visible}
+ .gce-section-menu summary{min-height:44px;box-sizing:border-box}
+ body:has(#tabbar) .gce-page-layout>main{padding-inline:clamp(6px,2vw,14px)}
+ body:has(#tabbar) :is(.tblwrap,.table-wrap,.table-scroll){max-width:100%;min-width:0;overflow-x:auto}
+}
