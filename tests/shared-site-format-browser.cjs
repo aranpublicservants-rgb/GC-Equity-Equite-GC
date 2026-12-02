@@ -7,7 +7,7 @@ const pages=['index.html','website-directory/','companion-sites/','isc/','dfo/',
 for(const width of [1280,390]){const ctx=await browser.newContext({viewport:{width,height:900}});const page=await ctx.newPage();for(const route of pages){
 await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:90000});const shell=page.locator('#gce-global-shell');await shell.waitFor({state:'visible',timeout:30000});assert.equal(await shell.count(),1,route);const links=await shell.locator('nav a').evaluateAll(a=>a.map(x=>new URL(x.href).pathname+new URL(x.href).hash));assert.deepEqual(links,[prefix+'index.html#department-data',prefix+'index.html#equity-groups',prefix+'index.html#equity-data']);assert.equal(await shell.evaluate(e=>e.scrollWidth>e.clientWidth+2),false,'Shared header must reflow: '+route+' '+width);
 if(['index.html','isc/','companion-sites/','duty-to-accommodate/'].includes(route)){const lang=await page.locator('html').getAttribute('lang');await (route==='index.html'?page.locator('#gcw-lang'):shell.locator('.gce-global-language')).click({timeout:30000});await page.waitForFunction(old=>document.documentElement.lang.slice(0,2)!==old.slice(0,2),lang);await page.waitForFunction(()=>document.querySelector('#gce-global-shell nav a')?.href.includes('lang='+document.documentElement.lang.slice(0,2)));}
-const reference=await page.evaluate(()=>({stylesheet:[...document.querySelectorAll('link[rel="stylesheet"]')].some(el=>el.href.includes('gc-shared-shell.css?v=20261130-recourse-2')),ink:getComputedStyle(document.querySelector('#gce-global-shell .gce-global-brand')).backgroundColor}));assert.equal(reference.stylesheet,true,'recourse stylesheet missing or stale: '+route);assert.equal(reference.ink,'rgb(21, 59, 89)','reference identity badge: '+route);
+const reference=await page.evaluate(()=>({stylesheet:[...document.querySelectorAll('link[rel="stylesheet"]')].some(el=>el.href.includes('gc-shared-shell.css?v=20261130-recourse-2')),ink:getComputedStyle(document.querySelector('#gce-global-shell .gce-global-brand')).backgroundColor}));assert.equal(reference.stylesheet,true,'recourse stylesheet missing or stale: '+route);assert.equal(reference.ink,'rgb(36, 86, 143)','reference identity badge: '+route);
 if(route==='index.html'){
  const home=page.locator('#gc-dashboard'),menu=page.locator('#gce-home-sidebar'),toggle=page.locator('#gce-home-menu-toggle');
  assert.equal(await home.getAttribute('data-home-view'),'home');
@@ -18,11 +18,16 @@ if(route==='index.html'){
  assert.equal(await shell.locator('nav').isVisible(),false,'no duplicate primary menu');
  const hero=await page.locator('#gc-dashboard .gce-intro h1').evaluate(el=>getComputedStyle(el).fontFamily);
  assert.match(hero,/system-ui/,'shared typography');
- if(width===390){assert.equal(await toggle.isVisible(),true);assert.equal(await menu.isVisible(),false);await toggle.click();assert.equal(await menu.isVisible(),true);assert.equal(await menu.evaluate(e=>Math.abs(e.getBoundingClientRect().left)<2),true,'drawer opens on left');}
- else {assert.equal(await menu.isVisible(),true);assert.equal(await menu.evaluate(e=>getComputedStyle(e).position),'sticky');assert.equal(await page.evaluate(()=>document.getElementById('gce-home-sidebar').getBoundingClientRect().right<document.querySelector('.gce-home-content').getBoundingClientRect().left),true,'desktop contents are left of the page');}
- await menu.locator('a[href="#department-data"]').click();await page.locator('#org-picker').waitFor({state:'visible'});
+ assert.equal(await menu.isVisible(),false,'no redundant landing sidebar');
+ assert.equal(await toggle.isVisible(),false,'landing uses the three primary cards');
+ const cards=page.locator('#gce-home-hub .gce-hub-card');assert.equal(await cards.count(),3);
+ for(const card of await cards.all()){assert.ok(await card.isVisible());assert.equal(await card.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(36, 86, 143)');}
+ assert.equal(await page.locator('.gce-intro').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(36, 86, 143)');
+ await page.locator('#gce-display-theme').waitFor({state:'visible'});await page.locator('#gce-display-size').waitFor({state:'visible'});
+ await cards.first().click();await page.locator('#org-picker').waitFor({state:'visible'});
  assert.equal(await home.getAttribute('data-home-view'),'departments');assert.equal(await page.locator('#equity-data').isVisible(),false);
- if(width===390){assert.equal(await menu.isVisible(),false);await toggle.click();}
+ if(width===390){assert.equal(await menu.isVisible(),false);await toggle.click();assert.equal(await menu.isVisible(),true);assert.ok(await menu.evaluate(e=>Math.abs(e.getBoundingClientRect().left)<2));}
+ else{assert.equal(await menu.isVisible(),true);assert.equal(await menu.evaluate(e=>getComputedStyle(e).position),'sticky');assert.ok(await page.evaluate(()=>document.getElementById('gce-home-sidebar').getBoundingClientRect().right<document.querySelector('.gce-home-content').getBoundingClientRect().left));}
  await menu.locator('a[href="#equity-groups"]').click();assert.equal(await page.locator('#equity-groups').isVisible(),true);assert.equal(await page.locator('#department-data').isVisible(),false);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3),false);
 }
@@ -41,8 +46,8 @@ console.log('PASS equity-group language continuity',width);
 // A focused barrier measure keeps complete published rows and the original exports.
 await page.goto(base+'barrier-comparisons/?lang=en',{waitUntil:'domcontentloaded',timeout:90000});
 await page.locator('#barrier-measure').waitFor({state:'visible'});
-assert.equal(await page.locator('#barrier-measure').inputValue(),'q72');
-assert.equal(await page.locator('#en-q86').isVisible(),false);
+assert.equal(await page.locator('#barrier-measure').inputValue(),'all');
+assert.equal(await page.locator('#en-q86').isVisible(),true);
 await page.locator('#barrier-measure').selectOption('q86');
 assert.equal(await page.locator('#en-q86').isVisible(),true);
 await page.locator('#barrier-organization').fill('Canada');
@@ -62,13 +67,13 @@ console.log('PASS barrier measure and organization filters',width);
 // Indigenous analytical sections support direct links and keyboard navigation.
 await page.goto(base+'communities/indigenous/#view-experience',{waitUntil:'domcontentloaded',timeout:90000});
 await page.locator('#view-experience').waitFor({state:'visible'});
-assert.equal(await page.locator('#tab-experience').getAttribute('aria-selected'),'true');
-assert.equal(await page.locator('#view-intro').isVisible(),false);
+assert.equal(await page.locator('#tab-experience').getAttribute('aria-current'),'location');
+assert.equal(await page.locator('#view-intro').isVisible(),true);assert.equal(await page.locator('#view-representation').isVisible(),true);
 await page.locator('#tab-representation').click();
 assert.equal(new URL(page.url()).hash,'#view-representation');
 assert.equal(await page.locator('#tab-representation').getAttribute('aria-selected'),'true');
 await page.goBack();await page.locator('#view-experience').waitFor({state:'visible'});
-console.log('PASS Indigenous direct links and tab navigation',width);
+console.log('PASS Indigenous direct links and continuous evidence',width);
 // Organization and employee group selections carry from one tool to the next.
 await page.goto(base+'where-data-agree.html?lang=en&group=black&org=Fisheries%20and%20Oceans%20Canada',{waitUntil:'domcontentloaded',timeout:90000});
 await page.locator('#gce-global-shell nav a').first().click();
