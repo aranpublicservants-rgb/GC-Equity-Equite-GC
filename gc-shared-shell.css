@@ -278,3 +278,39 @@ body:has(.gce-global-language:not([hidden])) [data-gce-native-language]{
 .gce-global-shell .gce-global-ai-guide:hover{background:#083c6b;color:#fff!important;text-decoration:underline;text-underline-offset:.2em}
  html:is([data-theme=contrast],[data-gce-display-theme=contrast],.high-contrast,.hc) .gce-global-shell .gce-global-ai-guide,body.high-contrast .gce-global-shell .gce-global-ai-guide{background:#000;color:#fff!important;border-color:#000}
 }
+
+/* Site-wide reading and navigation refinements, December 2, 2026.
+   Keep data widgets and page-specific layouts intact. */
+@media screen{
+ .gce-section-menu .gce-reused-toc.gce-native-section-nav{display:block!important}
+ .gce-section-menu .gce-reused-toc :is(ol,ul){list-style:none;margin:.3rem 0;padding:0}
+ .gce-section-menu .gce-reused-toc li{padding:0;margin:.25rem 0;list-style:none}
+ .gce-section-menu .gce-reused-toc .gce-toc-original-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
+ .gce-section-menu .gce-section-finder,.contents .gce-section-finder,.desktop-toc .gce-section-finder{margin:.4rem 0 .65rem;min-width:0}
+ .gce-section-finder label{display:block;max-width:100%}
+ .gce-section-finder input{box-sizing:border-box;display:block;width:100%;min-width:0;max-width:100%;min-height:44px;border:1px solid var(--gce-page-line);border-radius:.4rem;padding:.5rem .65rem;font:inherit;color:var(--gce-page-ink);background:var(--gce-page-paper)}
+ .gce-section-finder-status{font-size:.82rem;margin:.25rem 0 0;line-height:1.4}
+ .gce-section-finder-status:empty{display:none}
+ :is(.gce-section-menu,.contents,.desktop-toc) li[hidden]{display:none!important}
+ .gce-section-menu :is(a,summary){overflow-wrap:anywhere}
+ .gce-return-to-start{margin:2rem 0 1rem;padding-top:.85rem;border-top:1px solid var(--gce-page-line);font-weight:650}
+ .gce-return-to-start a{color:var(--gce-page-ink);text-decoration:underline;text-underline-offset:.2em}
+ body:has(.gce-global-shell) main :is(.table-wrap,.table-scroll,.tblwrap,.table-wrapper,.table-responsive){max-inline-size:100%;min-inline-size:0;overflow-x:auto;overscroll-behavior-inline:contain}
+ body:has(.gce-global-shell) main :is(.table-wrap,.table-scroll,.tblwrap,.table-wrapper,.table-responsive):focus-visible{outline:3px solid #b26900;outline-offset:2px}
+ body:has(.gce-global-shell) main :is(p,dd,figcaption){overflow-wrap:break-word}
+ body:has(.gce-global-shell) main :is(h2,h3,h4){text-wrap:pretty;overflow-wrap:break-word}
+ body:has(.gce-global-shell) main :is(.controls,.filters,.filter-row,.filterbar)>*{min-inline-size:0;max-inline-size:100%}
+ body:has(.gce-global-shell) main :is(.controls,.filters,.filter-row,.filterbar) :is(select,input:not([type=checkbox]):not([type=radio]),textarea){max-inline-size:100%;box-sizing:border-box}
+ html:not([data-theme=dark]):not([data-theme=contrast]):not(.dark):not(.hc) body:has(.gce-global-shell):not(.dark):not(.hc):not(.recourse-guide) main :is(section,article) > h2{color:#2d6099}
+}
+@media screen and (max-width:850px){
+ .gce-page-layout{max-inline-size:calc(100% - 1rem)}
+ .gce-page-layout>main{padding-inline:clamp(.25rem,2vw,1rem)}
+ .gce-section-menu{max-height:none}
+ .gce-section-menu>details[open] nav{max-height:52vh;overflow:auto}
+ .gce-section-menu>details>summary{display:list-item;line-height:1.4}
+ .gce-section-menu .gce-section-finder input{font-size:1rem}
+ body:has(.gce-global-shell) main :is(.table-wrap,.table-scroll,.tblwrap,.table-wrapper,.table-responsive){scrollbar-width:auto}
+ body:has(.gce-global-shell) main :is(.controls,.filters,.filter-row,.filterbar) :is(select,input:not([type=checkbox]):not([type=radio]),textarea){min-inline-size:0}
+}
+@media print{.gce-section-finder,.gce-return-to-start{display:none!important}}
