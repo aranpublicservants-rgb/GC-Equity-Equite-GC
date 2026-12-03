@@ -257,6 +257,73 @@ refreshLabels();
 const main=document.querySelector('main,[role="main"]');
 if(!main)return;
 const home=main.id==='gcw-home';
+/* Department profiles: one predictable topic menu for both rich and sparse profiles.
+   Existing sections, links, tables and their event listeners remain intact. */
+const departmentProfiles=[...main.querySelectorAll('#lang-en,#lang-fr')].filter(p=>p.querySelector('.page-heading h1')&&p.querySelector('.page-grid > nav.contents > ol')&&p.querySelector('.page-grid > article'));
+const isDepartment=departmentProfiles.length===2;
+const departmentTopics=[
+ ['overview','Start here','Commencer ici',['at-a-glance','data-guide']],
+ ['workforce','Workforce and careers','Effectif et carrière',['who-works','identities','hiring','branches']],
+ ['experience','Workplace experience','Expérience au travail',['experience','harassment','accommodation','recourse']],
+ ['accountability','Commitments and accountability','Engagements et responsabilisation',['promised','planned','accessibility-plan','caf','conduct','coast-guard']],
+ ['sources','Data, sources and action','Données, sources et action',['missing','data-library','publications','requests','actions','sources']]
+];
+const departmentAliases={apercu:'at-a-glance','guide-donnees':'data-guide','qui-travaille':'who-works','effectif-civil':'who-works',identites:'identities','experience-fr':'experience',harcelement:'harassment','mesures-adaptation':'accommodation',embauche:'hiring',unites:'branches',secteurs:'branches',promesses:'promised',engagements:'promised',plans:'planned','plan-accessibilite':'accessibility-plan',recours:'recourse',fac:'caf',conduite:'conduct','garde-cotiere':'coast-guard',lacunes:'missing',manquant:'missing','donnees-manquantes':'missing',bibliotheque:'data-library','publications-fr':'publications',demandes:'requests',agir:'actions','sources-fr':'sources'};
+const departmentLabels={
+ 'data-guide':['Find data by topic','Trouver des données par sujet'],
+ 'branches':['Teams and branches','Équipes et directions'],
+ 'recourse':['Workplace complaints and decisions','Plaintes au travail et décisions'],
+ 'missing':['What data are missing','Quelles données manquent'],
+ 'data-library':['All datasets','Tous les jeux de données'],
+ 'actions':['Use data to improve the workplace','Utiliser les données pour améliorer le milieu de travail']
+};
+function setupDepartmentProfiles(){
+ if(!isDepartment)return false;
+ const prepared=departmentProfiles.map(profile=>{
+  const nav=profile.querySelector('.page-grid > nav.contents'),list=nav.querySelector(':scope > ol'),items=[...list.children];
+  if(!items.length||items.some(li=>!li.matches('li')||!li.querySelector(':scope > a[href^="#"]')))return null;
+  const fr=profile.lang==='fr';
+  const rows=items.map(li=>{const a=li.querySelector('a');const id=a.hash.slice(1);const key=departmentAliases[id]||id;return {li,a,id,key}});
+  if(rows.some(row=>!document.getElementById(row.id)))return null;
+  return {profile,nav,list,rows,fr};
+ });
+ if(prepared.some(x=>!x))return false;
+ for(const {profile,nav,list,rows,fr} of prepared){
+  const T=(en,f)=>fr?f:en;
+  const disclosure=document.createElement('details');disclosure.className='gce-dept-menu-disclosure';
+  const summary=document.createElement('summary');summary.textContent=T('Explore this department','Explorer cet organisme');
+  const directory=document.createElement('a');directory.className='gce-dept-switch';const url=new URL('organizations.html',bar.querySelector('.gce-global-brand').href);url.searchParams.set('lang',fr?'fr':'en');url.hash='static-org-directory';directory.href=url.href;directory.textContent=T('Choose another department or agency','Choisir un autre ministère ou organisme');
+  const originalTitle=nav.querySelector(':scope > p');if(originalTitle)originalTitle.classList.add('gce-dept-original-title');
+  list.classList.add('gce-dept-topic-list');list.before(disclosure);disclosure.append(summary,list);
+  const bucket=new Map(departmentTopics.map(([key,en,f,ids])=>[key,{label:T(en,f),ids,rows:[]}]));
+  bucket.set('other',{label:T('Additional department-specific topics','Autres sujets propres à cet organisme'),ids:[],rows:[]});
+  for(const row of rows){
+   const group=[...bucket.values()].find(x=>x.ids.includes(row.key))||bucket.get('other');group.rows.push(row);
+   const label=departmentLabels[row.key];if(label&&!row.a.querySelector('span'))row.a.textContent=label[fr?1:0];
+  }
+  for(const [key,group] of bucket){
+   if(!group.rows.length)continue;
+   const li=document.createElement('li');li.className='gce-dept-topic';const heading=document.createElement('p');heading.className='gce-dept-topic-title';heading.textContent=group.label;
+   const sub=document.createElement('ol');for(const row of group.rows)sub.append(row.li);li.append(heading,sub);list.append(li);
+  }
+  disclosure.after(directory);
+  wireSectionMenu(disclosure);
+  const openCurrent=()=>{if(smallSectionMenu.matches)return;const a=rows.find(row=>row.a.hash===location.hash);if(a)disclosure.open=true;};
+  window.addEventListener('hashchange',openCurrent);
+  const hero=profile.querySelector('.page-heading .container');if(hero)hero.classList.add('gce-dept-hero-inner');
+  // Remove no content: empty metric grids are only decorative placeholders.
+  for(const grid of profile.querySelectorAll('.stat-grid'))if(!grid.children.length)grid.classList.add('gce-dept-empty-grid');
+  const fallback=rows.find(row=>row.key==='missing');
+  if(fallback){
+   const p=document.createElement('p');p.className='gce-dept-coverage-hint';
+   p.textContent=T('Sections reflect available evidence. For missing or unpublished figures, see ','Les sections reflètent les données disponibles. Pour les données manquantes ou non publiées, voir ');
+   const a=document.createElement('a');a.href=fallback.a.getAttribute('href');a.textContent=T('what data are missing.','les données manquantes.');p.append(a);disclosure.append(p);
+  }
+ }
+ document.body.classList.add('gce-department-standard');
+ return true;
+}
+
 const smallSectionMenu=matchMedia('(max-width:850px)');
 function wireSectionMenu(details,{mobileOnly=false}={}){
  const toggleForWidth=()=>{details.open=!mobileOnly&&!smallSectionMenu.matches;};
@@ -286,7 +353,8 @@ if(!home){
  // A department or a guide with a real sticky contents panel keeps its own
  // functional navigation; other pages receive a directory generated from headings.
  const existing=main.querySelector('.page-grid>.contents,.layout>.contents,.desktop-toc');
- if(existing){
+ const departmentReady=setupDepartmentProfiles();
+ if(existing&&!departmentReady){
   for(const disclosure of main.querySelectorAll('.layout>.contents>details'))wireSectionMenu(disclosure);
   for(const control of document.querySelectorAll('.mobile-jump:has(select),.mobile-toc:has(#section-jump)')){
    wrapLegacyPhoneMenu(control);
