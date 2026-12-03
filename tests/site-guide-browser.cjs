@@ -87,7 +87,7 @@ async function test(){
     assert.equal(await langButton.evaluate(e=>e.tabIndex),0,'The language switch is reachable by keyboard');
     const input=page.locator('#gce-local-query');
     await input.waitFor();
-    const ai=page.getByRole('button',{name:lang==='fr'?'Rechercher par sens (IA)':'Search by meaning (AI)',exact:true});
+    const ai=page.getByRole('button',{name:lang==='fr'?'Rechercher par sens':'Search by meaning',exact:true});
     assert.equal(await ai.isVisible(),false,'Optional search does not clutter the main form');
     await page.getByText(lang==='fr'?'Autres options de recherche':'More search options',{exact:true}).click();
     assert.ok(await ai.isVisible(),'The optional local AI action remains available');

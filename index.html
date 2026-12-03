@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="gc-dashboard.css?v=20261118-profile-1">
 <link rel="stylesheet" href="gc-data-assistant.css?v=20261203-choices">
 <script src="gc-ai.js?v=20261126-privacy-1" defer></script>
-<script src="gc-workspace.js?v=20261203-topics" defer></script>
+<script src="gc-workspace.js?v=20261203-search-label" defer></script>
 <script src="gc-data-library.js?v=20261116-2" defer></script>
 <script src="gc-org-sources.js?v=20261116-2" defer></script>
 <script src="gc-restored-sources.js?v=20261116-2" defer></script>
@@ -565,12 +565,7 @@ html[data-theme=contrast] #gce-home-hub .gce-hub-number{color:inherit}
 <p><a href="sources.html" data-gce-en="Read the source inventory and methods" data-gce-fr="Consulter le répertoire des sources et les méthodes">Read the source inventory and methods</a></p>
 </div></details>
 <p class="gce-intro-note" id="evidence-review-entry"><a href="evidence-review.html" data-gce-en="Use the 50-point evidence quality review" data-gce-fr="Utiliser les 50 vérifications de qualité des données">Use the 50-point evidence quality review</a> <span data-gce-en="to check a source’s population, period, definitions, comparability and reported outcomes before relying on a finding." data-gce-fr="pour examiner la population, la période, les définitions, la comparabilité et les résultats déclarés d’une source avant de s’appuyer sur un constat.">to check a source’s population, period, definitions, comparability and reported outcomes before relying on a finding.</span></p>
-<details id="gce-safe-ai" class="gce-primer"><summary data-gce-en="Use public data with AI safely" data-gce-fr="Utiliser les données publiques avec l’IA en toute sécurité">Use public data with AI safely</summary><div class="gce-primer-body">
-<p  data-gce-en="Follow your organization's approved tools and security rules. Public data may be suitable for an authorized AI tool, but no tool guarantees accuracy or privacy. Check every number against the original source." data-gce-fr="Respectez les outils autorisés et les règles de sécurité de votre organisme. Les données publiques peuvent convenir à un outil d’IA autorisé, mais aucun outil ne garantit l’exactitude ni la confidentialité. Vérifiez chaque chiffre dans la source originale.">Follow your organization's approved tools and security rules. Public data may be suitable for an authorized AI tool, but no tool guarantees accuracy or privacy. Check every number against the original source.</p>
-<p  data-gce-en="Use: published tables and policies. Never enter personal record identifiers, names linked to workplace cases, medical notes, internal correspondence, or protected/classified information in public AI tools." data-gce-fr="Utilisez : les tableaux et politiques publiés. N’entrez jamais de codes d’identification de dossier personnel, de noms liés à des dossiers de travail, de notes médicales, de correspondance interne ni de renseignements protégés ou classifiés dans des outils d’IA publics.">Use: published tables and policies. Never enter personal record identifiers, names linked to workplace cases, medical notes, internal correspondence, or protected/classified information in public AI tools.</p>
-<p><a href="https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/generative-ai/guide-use-generative-ai.html" data-gce-en="Government of Canada: Guide on the use of generative artificial intelligence" data-gce-fr="Gouvernement du Canada : Guide sur l’utilisation de l’intelligence artificielle générative">Government of Canada: Guide on the use of generative artificial intelligence</a></p><h3  data-gce-en="Ready-to-copy prompts" data-gce-fr="Instructions à copier">Ready-to-copy prompts</h3>
-<div id="gce-prompts"></div><p  data-gce-en="These prompts are optional and work without sending anything to an AI service from this site." data-gce-fr="Ces instructions sont facultatives. Ce site ne transmet rien à un service d’IA.">These prompts are optional and work without sending anything to an AI service from this site.</p>
-</div></details><details id="gce-more-home" class="gce-primer"><summary  data-gce-en="Sources, methods and supporting resources" data-gce-fr="Sources, méthodes et ressources complémentaires">Sources, methods and supporting resources</summary>
+<details id="gce-more-home" class="gce-primer"><summary  data-gce-en="Sources, methods and supporting resources" data-gce-fr="Sources, méthodes et ressources complémentaires">Sources, methods and supporting resources</summary>
 <div class="gce-primer-body"><ul class="gce-resource-list">
 <li><a href="sources.html#source-navigation"  data-gce-en="Sources, methods and downloads" data-gce-fr="Sources, méthodes et téléchargements">Sources, methods and downloads</a></li>
 
@@ -581,7 +576,7 @@ html[data-theme=contrast] #gce-home-hub .gce-hub-number{color:inherit}
 
 <li><a href="companion-sites/" id="gce-companion-link" data-gce-en="Browse tools by theme" data-gce-fr="Parcourir les outils par thème">Browse tools by theme</a></li>
 
-</ul><span id="companion-site-directory"></span></div></details></details></div>
+</ul><span id="companion-site-directory"></span><span id="gce-safe-ai"></span><div id="gce-prompts"></div></div></details></details></div>
 </div></div>
 <noscript><p>JavaScript is required to display the tables for individual organizations. The original source files can be read in <a href="sources.html">Sources and methods</a>. / JavaScript est nécessaire pour afficher les tableaux par organisme. Les fichiers sources se trouvent dans <a href="sources.html">Sources et méthodes</a>.</p></noscript>
 </main><script id="gce-group-language-routing">(()=>{const root=document.getElementById('gc-dashboard');if(!root)return;function sync(){const fr=document.documentElement.lang.startsWith('fr'),base=new URL('./',location.href);for(const a of root.querySelectorAll('#equity-groups a[href],#related-public-resources a[href],#gce-home-hub a[href],#gce-home-back')){const raw=a.getAttribute('href');if(!raw||raw.startsWith('#'))continue;const u=new URL(raw,location.href);if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))continue;const relative=u.pathname.slice(base.pathname.length);if(relative==='communities/indigenous/'||relative==='communities/indigenous/fr.html')u.pathname=base.pathname+'communities/indigenous/'+(fr?'fr.html':'');u.searchParams.set('lang',fr?'fr':'en');a.href=u.href;}}sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
@@ -608,7 +603,6 @@ const tools=[
  ['companion-sites/','All tools by theme','Tous les outils par thème','tools guide resources sites outils ressources guide'],
  ['#data-assistant','Guided data assistant','Assistant de données guidé','assistant help search find aide recherche'],
  ['#understand-data','Methodology and glossary','Méthodologie et glossaire','method methodology glossary definition comparability suppressed methode methodologie glossaire definition comparabilite supprime'],
- ['#gce-safe-ai','Using public data with AI safely','Utiliser les données publiques avec l’IA en toute sécurité','ai artificial intelligence prompt privacy ia intelligence artificielle confidentialite'],
  ['accessibility-inclusion/','Accessibility and inclusion','Accessibilité et inclusion','accessibility inclusion accessible accessibilite inclusion'],
  ['racism-hazard-prevention/','Workplace hazard prevention','Prévention des risques au travail','hazard hazards prevention racism risk risque risques prevention racisme'],
  ['data-catalogue.html','Data catalogue','Catalogue de données','catalogue catalog data dataset donnees'],
@@ -825,8 +819,8 @@ const moveTools=()=>{const tools=$('gce-local-tools'),front=$('gce-front-door');
  if(search){const secondary=document.createElement('details');secondary.id='gce-secondary-search';const sum=document.createElement('summary');const label=()=>{sum.textContent=document.documentElement.lang.startsWith('fr')?'Recherche ciblée par ministère ou groupe':'Targeted department or group search'};label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});secondary.append(sum,$('gce-quick-search'),$('gce-quick-status'),$('gce-quick-results'));$('gce-assistant-question').append(search);front.append(secondary);}
  // Existing action links and source-excerpt functions are retained in the
  // relevant supporting areas. No duplicate prominent introductory panels.
- const safe=$('gce-safe-ai')?.querySelector('.gce-primer-body'),more=$('gce-more-home')?.querySelector('.gce-primer-body');
- for(const panel of panels){if(panel===search)continue;const h=panel.querySelector('h2')?.textContent||'';if(/summar|résum/i.test(h)&&safe)safe.append(panel);else if(more)more.append(panel);else front.append(panel);}
+ const more=$('gce-more-home')?.querySelector('.gce-primer-body');
+ for(const panel of panels){if(panel!==search)(more||front).append(panel);}
  front.append(tools);
  // Keep direct legacy links to the individual search/results and summary panels functional.
  const addressed=$(location.hash.slice(1));
