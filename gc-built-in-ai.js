@@ -167,7 +167,30 @@ function keyFindings(parent,slug){const section=el('section',null,parent);sectio
 }
 
 function start(){const root=document.querySelector('main')||document.body;const style=el('style',null,document.head);style.textContent='.gce-selected-print{display:none}@media print{body.gce-print-one-table>*:not(#gce-selected-print){display:none!important}body.gce-print-one-table #gce-selected-print{display:block!important;color:#111;background:#fff;font:11pt/1.4 system-ui,sans-serif}#gce-selected-print table{width:100%;border-collapse:collapse;font-size:9pt}#gce-selected-print th,#gce-selected-print td{border:1px solid #777;padding:4px;vertical-align:top;overflow-wrap:anywhere}#gce-selected-print tr{break-inside:avoid}#gce-selected-print li{overflow-wrap:anywhere}}.gce-local-panel{border:1px solid currentColor;border-radius:.6rem;padding:1rem;margin:1rem 0;line-height:1.5;max-width:76rem}.gce-local-panel label{display:block;font-weight:650}.gce-local-panel input,.gce-local-panel button,.gce-local-table-tools button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.3rem;padding:.55rem;margin:.25rem;min-height:44px}.gce-local-panel input{width:min(calc(100% - .5rem),40rem)}#gce-local-search{scroll-margin-top:5rem}#gce-local-search summary{min-height:44px;cursor:pointer;padding:.5rem 0}#gce-local-search button[hidden],#gce-local-search h2[hidden]{display:none!important}.gce-local-panel button:focus-visible,.gce-local-table-tools button:focus-visible{outline:3px solid currentColor;outline-offset:3px} .gce-local-table-tools{margin:.35rem 0}.gce-local-table-tools [hidden]{display:none!important}.gce-local-table-toggle{cursor:pointer;text-align:start}.gce-local-table-toggle[aria-expanded=false]::before{content:"▸ ";}.gce-local-table-toggle[aria-expanded=true]::before{content:"▾ ";}.gce-local-copy{display:block;width:95%;font:inherit;color:inherit;background:transparent}.gce-local-panel [hidden]{display:none!important}';
-const tools=el('div',null);tools.id='gce-local-tools';const anchor=root.querySelector('h1');const home=location.pathname===base.pathname||location.pathname===base.pathname+'index.html';if(home&&anchor?.closest('header'))anchor.closest('header').after(tools);else root.prepend(tools);
+const tools=el('div',null);tools.id='gce-local-tools';const anchor=root.querySelector('h1');const home=location.pathname===base.pathname||location.pathname===base.pathname+'index.html';const directory=location.pathname.includes('/website-directory/');
+if(home&&anchor?.closest('header'))anchor.closest('header').after(tools);
+else if(home||directory)root.prepend(tools);
+else {
+ root.append(tools);
+ root.addEventListener('gce:content-rendered',()=>{if(!tools.isConnected)root.append(tools);});
+}
+if(location.pathname.startsWith(new URL('racism-hazard-prevention/',base).pathname)){
+ const earlier=document.querySelector('nav.topnav');
+ if(earlier){
+  const destinations=[...earlier.querySelectorAll('a[href^="#"]')].map(a=>a.hash);
+  const covered=()=>{const newer=new Set([...document.querySelectorAll('.gce-section-menu a[href^="#"],.layout>.contents a[href^="#"]')].map(a=>a.hash));
+   if(destinations.length&&destinations.every(hash=>newer.has(hash))){earlier.hidden=true;earlier.style.display='none';return true;}return false;};
+  if(!covered()){const observer=new MutationObserver(()=>{if(covered())observer.disconnect();});observer.observe(document.body,{childList:true,subtree:true});}
+ }
+}
+if(home){
+ // Keep optional chart controls after the dashboard content, not ahead of its main heading.
+ const chartHome=document.querySelector('#gc-dashboard .gce-home-content');
+ if(chartHome){
+  const move=()=>{const panel=document.getElementById('gce-chart-explorer');if(!panel)return false;if(!chartHome.contains(panel))chartHome.append(panel);return true;};
+  if(!move()){const observer=new MutationObserver(()=>{if(move())observer.disconnect();});observer.observe(document.body,{childList:true});}
+ }
+}
 const refresh=[];if(location.pathname===base.pathname||location.pathname===base.pathname+'index.html'||location.pathname.includes('/website-directory/')){refresh.push(searchPanel(tools,home),actionPanel(tools))}const slug=location.pathname.slice(base.pathname.length).replace(/\/index\.html$|\/$/g,'');if(document.querySelector('#gce-depth-root')||document.querySelector('script[src*="department-depth.js"]'))refresh.push(keyFindings(tools,slug));refresh.push(summaryPanel(tools,root));addTableTools(root);let timer;new MutationObserver(m=>{if(m.every(x=>x.target.closest?.('.gce-local-panel,.gce-local-table-tools')))return;clearTimeout(timer);timer=setTimeout(()=>addTableTools(root),180)}).observe(root,{childList:true,subtree:true});new MutationObserver(()=>{refresh.forEach(f=>f());document.querySelectorAll('[data-local-label]').forEach(b=>{b.textContent=b.dataset.localLabel==='brief'?t('Create briefing prompt','Créer une invite de note'):b.dataset.localLabel==='action'?t('Turn evidence into action','Passer des données à l’action'):b.dataset.localLabel==='print'?t('Print / save displayed table','Imprimer / enregistrer le tableau affiché'):t('Explain this statistic','Expliquer cette statistique')});document.querySelectorAll('.gce-local-table-tools').forEach(bar=>{if(bar._gceTable)labelTableTools(bar,bar._gceTable)})}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
 window.GCEBuiltIn={snapshot,prompt,copyPanel,route,embedText};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
