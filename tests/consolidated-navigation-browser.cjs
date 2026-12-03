@@ -229,9 +229,10 @@ async function cellText(box,rowLocator,label){
  const editions=await sourceNav.locator('details li a[href]').evaluateAll(links=>links.map(link=>{const url=new URL(link.href);return [url.pathname,url.hash,url.searchParams.get('lang')];}));
  assert.deepEqual(editions,[
   ['/reports.html','#psc-five-year-update-2024','fr'],['/reports.html','#psc-three-year-update-2022','fr'],['/reports.html','#psc-original','fr'],
-  ['/cra/','#cra-2024-2025','fr'],['/national-research-council-of-canada/','#data-library','fr'],['/parks-canada/','#data-library','fr'],
-  ['/reports.html','#external-context','fr']
- ],'all seven specific report editions or collections remain linked in French');
+  ['/cra/','#cra-2024-2025','fr'],['/national-research-council-of-canada/','#data-library','fr'],['/parks-canada/','#data-library','fr']
+ ],'all six specific report editions or collections remain linked in French');
+ // The former seventh link (private-sector Employment Equity Act reports, reports.html#external-context) was removed on
+ // 2026-12-03 (W-023): the target did not exist and federally regulated private-sector sources are outside the site's scope.
  await page.goto(base+'resource-library/?lang=fr',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('#resources article').count(),5,'community resources remain distinct from the data directory');
  assert.equal(await page.locator('main a[href*="sources.html"]').count(),1,'one source portal link');
