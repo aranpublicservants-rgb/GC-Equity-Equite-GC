@@ -1,14 +1,14 @@
 /* The keyword search is honest when it is not confident.
    Weak best match (no topic rule matched): the status says the results may not fit and points to more search options.
-   Strong best match: the status is the ordinary "Topic and keyword matches." Ranking is not changed by this.
+   Strong best match: the status is a direct recommendation when the intent is known.
    Run in the built-in equity tools workflow, including optional model failure. */
 const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.json':'application/json','.gz':'application/gzip','.csv':'text/csv; charset=utf-8'};
 const server=http.createServer((req,res)=>{let file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!file.startsWith(root+path.sep)&&file!==root){res.writeHead(403);return res.end();}try{if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream'});res.end(fs.readFileSync(file));}catch{res.writeHead(404);res.end();}});
 const CASES={
- en:{weak:['I never get picked for acting roles','My boss humiliated me in a meeting'],strong:['harassment at CRA','My manager denied my accommodation'],hint:/may not fit/,ok:'Topic and keyword matches.'},
- fr:{weak:['billet médical'],strong:['harcèlement à l’ARC'],hint:/peuvent ne pas convenir/,ok:'Résultats par sujet et mot-clé.'}
+ en:{weak:['My boss humiliated me in a meeting','xyzzyxqq'],strong:['harassment at CRA','My manager denied my accommodation','I never get picked for acting roles'],hint:/may not fit/,ok:'Start here. These links match the topic and any organization or group named in your question.'},
+ fr:{weak:['typiquement demain si jamais','zzqxzquux'],strong:['harcèlement à l’ARC'],hint:/peuvent ne pas convenir/,ok:'Commencez ici. Ces liens correspondent au sujet ainsi qu’à tout organisme ou groupe nommé dans votre question.'}
 };
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -56,7 +56,7 @@ const CASES={
      const links=()=>panel.locator('ol a').evaluateAll(aa=>aa.map(a=>a.href));
      const ordinary=await links();assert.ok(ordinary.length>0);
      assert.equal(requested,0,'Ordinary search must not download the model');
-     await panel.locator('details summary').click();
+     await panel.locator('details.gce-assistant-options summary').click();
      await smart.click();
      await state.filter({hasText:lang==='en'?'Loading local AI':'Chargement de l’IA locale'}).waitFor();
      assert.deepEqual(await links(),ordinary,'Ordinary links remain visible while the optional model loads');
