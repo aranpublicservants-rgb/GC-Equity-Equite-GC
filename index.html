@@ -23,7 +23,7 @@
 <script src="gc-department-profile.js?v=20261118-profile-1" defer></script>
 <script src="gc-dashboard.js?v=20261130-flow-2" defer></script>
 <script src="gc-data-assistant-flow.js?v=20261117-1" defer></script>
-<script src="gc-data-assistant.js?v=20261203-choices" defer></script>
+<script src="gc-data-assistant.js?v=20261203-dataset-links" defer></script>
 
 <style>
 .gce-companion-directory{border:2px solid #39739b;border-radius:14px;padding:clamp(1rem,2.3vw,1.55rem);margin:1.6rem 0;display:flex;align-items:center;justify-content:space-between;gap:1.1rem;background:var(--gw-card,#fff);flex-wrap:wrap}
@@ -688,7 +688,7 @@ function integrate(){
  pending=false;const workspace=$('gcw-header'),global=$('gce-global-shell')?.querySelector('.gce-global-inner'),support=$('gce-supporting-tools');
  if(!workspace||!global||!support)return;
  const native=workspace.querySelector('#gcw-lang');
- if(native){const prior=global.querySelector('#gcw-lang'),focused=prior===document.activeElement;if(prior)prior.remove();global.append(native);if(focused)native.focus({preventScroll:true});}
+ if(native){const prior=global.querySelector('#gcw-lang'),focused=prior===document.activeElement;if(prior)prior.remove();global.append(native);native.removeAttribute('aria-hidden');native.removeAttribute('data-gce-native-language');native.tabIndex=0;if(focused)native.focus({preventScroll:true});}
  if(workspace.parentElement!==support)support.insertBefore(workspace,support.querySelector('summary').nextSibling);
 }
 function schedule(){if(!pending){pending=true;requestAnimationFrame(integrate);}}
