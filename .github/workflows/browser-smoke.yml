@@ -39,6 +39,7 @@ jobs:
           node tests/site-guide-browser.cjs
           node tests/contextual-workplace-evidence-browser.cjs
           python tests/filipino-staffing-source.py
+          python tests/youth-staffing-evidence.py
           node tests/snps-2025-context-cuts-browser.cjs
       - name: Check restored disability data and accessibility navigation
         run: node tests/accessibility-restored-browser.cjs

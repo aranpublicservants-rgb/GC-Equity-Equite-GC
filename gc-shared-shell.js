@@ -80,6 +80,24 @@ function mount(){
  }
  if(main){skip.href='#'+targetId;main.setAttribute('tabindex','-1');main.classList.add('gce-skip-target');}else skip.hidden=true;
  document.body.prepend(bar);if(main){document.body.prepend(skip);if(extra)skip.after(extra);}refresh();
+ // Departments reuse the Site Assistant without making readers choose the employer twice.
+ if(main&&document.querySelector('script[src*="department-depth.js"]')){
+  const slug=location.pathname.slice(base.pathname.length).replace(/\/?index\.html$|\/$/g,'');
+  fetch(new URL('assets/department-pages.json',base)).then(r=>r.ok?r.json():null).then(reg=>{
+   const org=reg?.organizations?.find(o=>o.id===slug||o.path?.replace(/\/$/,'')===slug);
+   if(!org)return;
+   const paragraph=el('p'),a=el('a','',paragraph);a.id='gce-department-datasets';
+   const label=()=>{
+    a.textContent=L('Browse datasets for this department','Parcourir les jeux de données de cet organisme');
+    a.setAttribute('aria-label',L('Browse datasets for '+org.en,'Parcourir les jeux de données de '+org.fr));
+    const u=new URL(route('index.html','data-assistant'));u.searchParams.set('gcaScope','org');u.searchParams.set('gcaOrg',org.en);a.href=u.href;
+   };
+   label();
+   const title=main.querySelector(':scope > h1,:scope > header:has(h1)');
+   if(title)title.after(paragraph);else main.prepend(paragraph);
+   new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  }).catch(()=>{});
+ }
  function activateSkip(e){const a=e.target.closest?.('a[data-gce-primary-skip],a[data-gce-skip-extra]');if(!a||e.type==='keydown'&&e.key!=='Enter')return;const target=document.getElementById(a.getAttribute('href').slice(1));if(!target)return;e.preventDefault();e.stopImmediatePropagation();if(target.id==='org-search'&&!target.getClientRects().length){document.querySelector('#gce-home-sidebar a[href="#department-data"]')?.click();}if(a.hasAttribute('data-gce-primary-skip'))target.setAttribute('tabindex','-1');target.scrollIntoView({block:a.hasAttribute('data-gce-primary-skip')?'start':'center',behavior:'instant'});target.focus({preventScroll:true});}
  document.addEventListener('keydown',activateSkip,true);document.addEventListener('click',activateSkip,true);
  new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

@@ -78,6 +78,9 @@ async function test(){
     await option('harassment').click();
     await page.locator('#gca-datasets article').first().waitFor();
     await page.locator('.gce-keyword-jump a').click();
+    const langButton=page.locator('#gce-global-shell #gcw-lang');
+    assert.equal(await langButton.getAttribute('aria-hidden'),null,'The visible homepage language control is exposed');
+    assert.equal(await langButton.evaluate(e=>e.tabIndex),0,'The language switch is reachable by keyboard');
     const input=page.locator('#gce-local-query');
     await input.waitFor();
     const ai=page.getByRole('button',{name:lang==='fr'?'Rechercher par sens (IA)':'Search by meaning (AI)',exact:true});
@@ -111,6 +114,12 @@ async function test(){
     await page.getByRole('button',{name:lang==='fr'?'Effacer':'Clear',exact:true}).click();
     assert.equal(await input.inputValue(),'');
     assert.equal(await page.locator('#gce-local-search a[href*="website-directory"]').count(),0);
+    await page.goto(new URL('dfo/?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
+    const departmentEntry=page.locator('#gce-department-datasets');await departmentEntry.waitFor();
+    const departmentUrl=new URL(await departmentEntry.getAttribute('href'));
+    assert.equal(departmentUrl.hash,'#data-assistant');assert.equal(departmentUrl.searchParams.get('gcaOrg'),'Fisheries and Oceans Canada');
+    await departmentEntry.click();await page.locator('#gca-results article').first().waitFor();
+    assert.match(await page.locator('#gca-answer-list').textContent(),/Fisheries|Pêches/);
     console.log('Site guide verified:',lang,width);
    }finally{await context.close()}
   }
