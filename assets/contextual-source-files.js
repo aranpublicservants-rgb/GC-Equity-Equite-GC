@@ -76,6 +76,42 @@ function makeCsv(headers,rows){
  return '\uFEFF'+[headers,...rows].map(row=>row.map(quote).join(',')).join('\r\n');
 }
 async function read(path){const response=await fetch(new URL(path,base));if(!response.ok)throw Error('Source unavailable');if(!path.endsWith('.gz'))return response.text();const bytes=await response.arrayBuffer();const a=new Uint8Array(bytes);if(a[0]!==31||a[1]!==139)return new TextDecoder().decode(a);if(typeof DecompressionStream==='undefined')throw Error('Compressed file reader unavailable');return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+// Only compare source-published shares from a single question, answer and exact
+// organization/partition. Never combine categories, counts or suppressed cells.
+function comparableShares(headers,rows,category,question,answer){
+ const c=headers.indexOf(category),q=headers.indexOf('question'),a=headers.indexOf('question_value_e'),v=headers.indexOf('shr_w_resp'),n=headers.indexOf('total_w_resp');
+ if([c,q,a,v,n].some(i=>i<0))return [];
+ const selected=rows.filter(row=>row[q]===question&&row[a]===answer&&row[c]);
+ const counts=new Map();for(const row of selected)counts.set(row[c],(counts.get(row[c])||0)+1);
+ return selected.filter(row=>counts.get(row[c])===1).map(row=>{
+  const raw=String(row[v]??'').trim(),total=String(row[n]??'').trim();
+  const valid=/^(?:0(?:\.\d+)?|1(?:\.0+)?)$/.test(raw)&&/^\d+(?:\.\d+)?$/.test(total)&&Number(total)>=10;
+  return {category:row[c],share:valid?Number(raw):null,total:valid?total:null};
+ });
+}
+function shareComparison(headers,data,fr){
+ const category=group?.fields.find(h=>headers.includes(h))||['gdr_10_e','iidflag_e','abm_01_e','ddis_fl_e','dis_01_e','vismin_fl_e','pg_05_e','gdrplus_fl_e','gdr_11A_e','gdr_11B_e','agg_35_e','occlevel_e','region1_e','fol_05_e'].find(h=>headers.includes(h));
+ if(!category||!['question','question_value_e','shr_w_resp','total_w_resp'].every(h=>headers.includes(h)))return null;
+ const q=headers.indexOf('question'),a=headers.indexOf('question_value_e');
+ const af=headers.indexOf('question_value_f'),c=headers.indexOf(category),cf=headers.indexOf(category.replace(/_e$/,'_f'));
+ const box=el('details');box.className='gce-source-compare';box.append(el('summary',L(fr,'Compare published survey answers by category','Comparer les réponses publiées au sondage par catégorie')));
+ const info=el('p',L(fr,'Choose one question and one answer. The chart uses the published weighted share for each category, without calculating new totals. Duplicate or unpublished cells are not charted. Weighted totals are not employee headcounts.','Choisissez une question et une réponse. Le graphique utilise la part pondérée publiée pour chaque catégorie, sans calculer de nouveaux totaux. Les cellules en double ou non publiées ne figurent pas au graphique. Les totaux pondérés ne sont pas des effectifs.'));box.append(info);
+ const label=el('label',L(fr,'Question code (see publisher questionnaire)','Code de question (voir le questionnaire de l’éditeur)')),question=el('select');label.append(question);
+ const answerLabel=el('label',L(fr,'Published answer','Réponse publiée')),answer=el('select');answerLabel.append(answer);const chart=el('div');chart.className='gce-source-share-chart';
+ const qValues=[...new Set(data.map(row=>row[q]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));for(const v of qValues){const opt=el('option',v);opt.value=v;question.append(opt)}
+ box.append(label,answerLabel,chart);if(!qValues.length)return null;
+ function fillAnswers(){const pairs=new Map();for(const row of data){if(row[q]===question.value&&row[a])pairs.set(row[a],fr&&af>=0?row[af]||row[a]:row[a])}answer.replaceChildren(...[...pairs].map(([v,t])=>{const opt=el('option',t);opt.value=v;return opt}));draw()}
+ function draw(){
+  chart.replaceChildren();const selected=comparableShares(headers,data,category,question.value,answer.value);
+  const translations=new Map();if(fr&&cf>=0)for(const row of data)if(row[q]===question.value&&row[a]===answer.value)translations.set(row[c],row[cf]||row[c]);
+  if(!selected.length){chart.append(el('p',L(fr,'No unique comparable published rows for this choice.','Aucune ligne publiée comparable et unique pour ce choix.')));return}
+  const table=el('table'),caption=el('caption',question.value+' · '+answer.selectedOptions[0]?.textContent),head=el('thead'),hrow=el('tr'),body=el('tbody');
+  for(const name of [L(fr,'Published category','Catégorie publiée'),L(fr,'Weighted share','Part pondérée'),L(fr,'Published weighted total','Total pondéré publié')]){const th=el('th',name);th.scope='col';hrow.append(th)}head.append(hrow);
+  for(const row of selected){const tr=el('tr'),th=el('th',translations.get(row.category)||row.category);th.scope='row';const td=el('td',row.share===null?L(fr,'Not charted','Non représenté'):(row.share*100).toLocaleString(fr?'fr-CA':'en-CA',{maximumFractionDigits:2})+' %');if(row.share!==null){const meter=el('progress');meter.max=1;meter.value=row.share;meter.setAttribute('aria-label',th.textContent+' '+td.textContent);td.append(meter)}tr.append(th,td,el('td',row.total??L(fr,'Not charted','Non représenté')));body.append(tr)}
+  table.append(caption,head,body);const wrap=el('div');wrap.className='table-scroll';wrap.append(table);chart.append(wrap);
+ }
+ question.addEventListener('change',fillAnswers);answer.addEventListener('change',draw);fillAnswers();return box;
+}
 function install(target,fr,orgId){
  if(!target||target.querySelector(':scope > .gce-context-files'))return;
  const details=el('details');details.className='gce-context-files';const summary=el('summary',L(fr,'Original data files relevant to this page','Fichiers de données originales pertinents pour cette page'));details.append(summary);
@@ -88,7 +124,7 @@ function install(target,fr,orgId){
    if(orgId&&!org)throw Error('Unknown organization');
    let rows=makeRows(reg,rest,hosted,psc,scopes,org);body.replaceChildren();
    body.append(el('p',org?L(fr,'Only exact organization matches are shown here. A source may cover an earlier reporting population or period. Row counts are not employee counts.','Seuls les appariements exacts d’organisme sont affichés. Une source peut couvrir une population ou une période antérieure. Les nombres de lignes ne sont pas des effectifs.'):L(fr,'These original tables contain relevant group or intersectional breakdowns. Some include other groups too; check the published category and denominator.','Ces tableaux originaux contiennent des ventilations pertinentes par groupe ou intersection. Certains comprennent d’autres groupes; vérifiez la catégorie publiée et le dénominateur.')));
-   const catalogue=el('a',L(fr,'Browse the complete source catalogue','Parcourir le catalogue complet des sources'));catalogue.href=new URL('data-catalogue.html?lang='+(fr?'fr':'en'),base).href;body.append(catalogue);
+   const catalogue=el('a',L(fr,'Browse the complete source catalogue','Parcourir le catalogue complet des sources'));const catalogueURL=new URL('data-catalogue.html?lang='+(fr?'fr':'en'),base);if(group){catalogueURL.searchParams.set('group',group.key);catalogue.textContent=L(fr,'Find other sources related to this equity group','Trouver d’autres sources liées à ce groupe visé par l’équité')}catalogue.href=catalogueURL.href;body.append(catalogue);
    const related=el('p');related.className='gce-context-catalogue-links';
    const families=org?[['departmental-EE','Employer equity reports','Rapports sur l’équité des employeurs'],['PSES','Employee survey source files','Fichiers sources des sondages auprès des fonctionnaires'],['PSC-staffing','Staffing source files','Fichiers sources sur la dotation']]:[['TBS-EE-reports','Employment equity reports','Rapports sur l’équité en matière d’emploi'],['PSES','Employee survey source files','Fichiers sources des sondages auprès des fonctionnaires'],['PSC-surveys','Staffing survey source files','Fichiers sources des sondages sur la dotation']];
    for(const [family,en,f] of families){const a=el('a',L(fr,en,f));a.href=new URL('data-catalogue.html?lang='+(fr?'fr':'en')+'&family='+encodeURIComponent(family),base).href;if(related.childNodes.length)related.append(document.createTextNode(' · '));related.append(a)}body.append(related);
@@ -137,7 +173,7 @@ function install(target,fr,orgId){
      const exactFilter=el('select'),filterLabel=el('label',L(fr,'Filter by published category','Filtrer par catégorie publiée'));filterLabel.append(exactFilter);
      const fieldIndex=group?headers.findIndex(h=>group.fields.includes(h)||designation.has(h)):-1;
      if(fieldIndex>=0){const a=el('option',L(fr,'All published categories','Toutes les catégories publiées'));a.value='';exactFilter.append(a);for(const v of [...new Set(data.map(row=>row[fieldIndex]).filter(x=>x!=null&&x!==''))].sort((a,b)=>a.localeCompare(b))){const option=el('option',v);option.value=v;exactFilter.append(option)}view.append(filterLabel)}
-     view.append(searchLabel,status,wrap,paging);
+     const comparePanel=shareComparison(headers,data,fr);if(comparePanel)view.append(comparePanel);view.append(searchLabel,status,wrap,paging);
      let page=0,filtered=data;const size=20;function draw(){const q=norm(search.value);filtered=data.filter(row=>(!q||norm(row.join(' ')).includes(q))&&(fieldIndex<0||!exactFilter.value||row[fieldIndex]===exactFilter.value));page=Math.max(0,Math.min(page,Math.ceil(filtered.length/size)-1));tbody.replaceChildren(...filtered.slice(page*size,(page+1)*size).map(row=>{const tr=el('tr');for(let i=0;i<headers.length;i++)tr.append(el('td',row[i]??''));return tr}));status.textContent=filtered.length.toLocaleString(fr?'fr-CA':'en-CA')+L(fr,' matching rows',' lignes correspondantes')+' · '+L(fr,'Page ','Page ')+(page+1)+' / '+Math.max(1,Math.ceil(filtered.length/size));prev.disabled=page===0;next.disabled=(page+1)*size>=filtered.length}
      search.addEventListener('input',()=>{page=0;draw()});exactFilter.addEventListener('change',()=>{page=0;draw()});prev.addEventListener('click',()=>{page--;draw()});next.addEventListener('click',()=>{page++;draw()});
      exportButton.addEventListener('click',()=>{const csvText=makeCsv(headers,filtered);const url=URL.createObjectURL(new Blob([csvText],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='gc-equity-selected-source-rows.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});draw();
