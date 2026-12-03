@@ -592,7 +592,7 @@ window.GCEHomeIntent=async input=>{
  const add=(href,en,f,text,textFr)=>routes.push({id:'question-'+routes.length,url:href,en,fr:f,text,textFr,guide:true});
  const leave=/\b(file|submit|deadline|appeal|complaint|grievance|refused|denied|contester|deposer|plainte|grief|delai|refus|refuse|refusee|refuses|rejected)\b/;
  const help=/\b(what can i do|what are my options|what can we do|my rights|que faire|quels sont mes recours)\b/;
- const accommodation=/\b(accommodation|adaptation|medical note|billet medical|certificat medical|medical documentation|workplace adjustment|religious accommodation)\b/;
+ const accommodation=/\b(accommodation|adaptation|medical note|billet medical|certificat medical|medical documentation|workplace adjustment|religious accommodation|telework|teletravail|remote work|work from home|travail a distance)\b/;
  if(accommodation.test(q)&&(leave.test(q)||help.test(q)||/medical|workplace adjustment/.test(q)||!/\b(rate|statistics|data|compare|survey|saff|pses|taux|donnees|sondage|resultats|comparer)\b/.test(q))){
    add('duty-to-accommodate/','Start with workplace accommodation','Commencer par les mesures d’adaptation','Find what to discuss with your employer, what documentation can be relevant, and where to find support.','Voyez les points à discuter avec votre employeur, les documents qui peuvent être utiles et les options de soutien.');
  }else if(leave.test(q)||help.test(q)&&/harass|discrimination|racism|harcel|racisme/.test(q)){
