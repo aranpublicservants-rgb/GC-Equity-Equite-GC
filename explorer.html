@@ -83,6 +83,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 header.site{background:var(--ink);color:#fff;padding:34px 0 26px;border-bottom:6px solid var(--teal)}
 header.site .eyebrow{font:600 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#9FC6C5;margin-bottom:12px}
 header.site h1{font-size:clamp(26px,4vw,40px);font-weight:700;max-width:840px}
+main>h1.explorer-title{font-size:clamp(24px,3.4vw,34px);font-weight:700;line-height:1.2;margin:0 0 14px;max-width:900px}
 header.site p.sub{margin-top:12px;max-width:760px;color:#C9D2DD;font-size:15px}
 header.site p.sub strong{color:#fff}
 nav.tabs{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:50;box-shadow:0 1px 4px rgba(27,42,65,.06)}
@@ -799,7 +800,6 @@ body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-i
 <header class="site">
   <div class="wrap">
     <div class="eyebrow" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span data-en="Canadian federal public service &middot; workforce 2025 &middot; PSES 2024" data-fr="Fonction publique fédérale canadienne &middot; effectifs 2025 &middot; SAFF 2024">Canadian federal public service &middot; workforce 2025 &middot; PSES 2024</span><span style="display:inline-flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="themebar" role="group" aria-label="Langue / Language"><button type="button" data-lang-set="en" aria-pressed="true">EN</button><button type="button" data-lang-set="fr" aria-pressed="false">FR</button></span><span class="themebar" role="group" aria-label="Colour theme"><button type="button" data-theme-set="light" aria-pressed="true">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button><button type="button" data-theme-set="contrast" aria-pressed="false">High contrast</button></span></span></div>
-    <h1 data-en="Public Service Equity Data Explorer" data-fr="Explorateur des données sur l'équité dans la fonction publique">Public Service Equity Data Explorer</h1>
 
     <div class="independent-notice" role="note" data-fr="&lt;strong&gt;Ressource indépendante.&lt;/strong&gt; Cet outil analytique utilise des données publiées du gouvernement du Canada. Il ne s’agit pas d’un site Web, d’un tableau de bord, d’une constatation ni d’une décision officielle du gouvernement du Canada."><strong>Independent resource.</strong> This analytical tool uses published Government of Canada data. It is not an official Government of Canada website, dashboard, finding or determination.</div>
   </div>
@@ -856,7 +856,7 @@ body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-i
   <div class="wrap" id="tabbar"></div>
 </nav>
 
-<main id="main" class="wrap"><div id="eqTopicTrail" class="eq-topic-trail" hidden><button type="button" data-go="data" data-fr="Tous les jeux de données de la fonction publique">All public-service datasets</button><span aria-hidden="true">›</span><strong class="eq-trail-current"></strong></div>
+<main id="main" class="wrap"><h1 class="explorer-title" data-en="Public Service Equity Data Explorer" data-fr="Explorateur des données sur l'équité dans la fonction publique">Public Service Equity Data Explorer</h1><div id="eqTopicTrail" class="eq-topic-trail" hidden><button type="button" data-go="data" data-fr="Tous les jeux de données de la fonction publique">All public-service datasets</button><span aria-hidden="true">›</span><strong class="eq-trail-current"></strong></div>
 <section class="view eq-public-landing" id="view-publicintro">
 <p class="eq-kicker" data-fr="ENSEMBLE DE LA FONCTION PUBLIQUE">WHOLE PUBLIC SERVICE</p>
 <h2 data-fr="Données sur les groupes visés par l’équité dans la fonction publique">Data for equity groups across the public service</h2>

@@ -220,6 +220,7 @@ footer{padding:1.6rem 0 2.6rem;color:var(--ink2);font-size:.85rem}
 }
 </style>
 <link rel="canonical" href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/equity-history/">
+<style id="history-title-reflow">.hero h1{overflow-wrap:anywhere}</style>
 <style id="first-visit-style">.first-visit{max-width:1100px;margin:1rem auto;padding:1rem;border:1px solid currentColor;border-radius:.55rem;box-sizing:border-box;line-height:1.55}.first-visit h2{font-size:1.2em;margin:0 0 .45rem}.first-visit p{margin:.4rem 0}.first-visit ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.4rem .8rem;list-style:none;margin:.65rem 0 0;padding:0}.first-visit a{display:block;padding:.55rem .7rem;border:1px solid currentColor;border-radius:.3rem;text-decoration:underline;overflow-wrap:anywhere}.first-visit a:focus-visible{outline:3px solid currentColor;outline-offset:3px}.first-visit [lang="fr"]{display:none}html[lang^="fr"] .first-visit [lang="en"]{display:none}html[lang^="fr"] .first-visit [lang="fr"]{display:revert}</style><script defer data-gce-built-in="true" src="../gc-built-in-ai.js?v=20261130-1"></script><link rel="stylesheet" href="../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><style id="history-narrow-layout">@media screen and (max-width:600px){main .wrap{padding-inline:12px;min-width:0}.filterbar,.filterbar .frow,.builder,.builder>*,.grid,.grid>*,.vals,.vals>*{min-width:0;max-width:100%;overflow-wrap:anywhere}.search{min-width:0;max-width:100%;width:100%}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.guide,.vals{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}.filterbar select,.filterbar input,.chip,.entry summary,.brf-doc{max-width:100%;min-width:0;overflow-wrap:anywhere}.chip{white-space:normal}.brf-doc{padding:1rem}.nav{min-width:0;max-width:100%}}</style></head>
 <body>
 <noscript><p class="noscript" lang="en">This site requires JavaScript to display the timeline and the briefing builder. The historical record is contained in this single page.</p><p class="noscript" lang="fr">Ce site nécessite JavaScript pour afficher la chronologie et le générateur de notes. Le dossier historique est contenu dans cette seule page.</p></noscript>
@@ -236,8 +237,8 @@ footer{padding:1.6rem 0 2.6rem;color:var(--ink2);font-size:.85rem}
       </div>
     </div>
     <nav class="nav" id="secnav" aria-label="Sections">
-      <a href="#timeline" data-i="nav_tl">Timeline</a>
       <a href="#builder" data-i="nav_bb">Briefing builder</a>
+      <a href="#timeline" data-i="nav_tl">Timeline</a>
       <a href="#cases" data-i="nav_ca">Key cases</a>
       <a href="#networks" data-i="nav_ne">Networks</a>
       <a href="#people" data-i="nav_pe">People</a>
@@ -268,43 +269,6 @@ footer{padding:1.6rem 0 2.6rem;color:var(--ink2);font-size:.85rem}
     <div class="g"><b data-i="g3b">Check the outcome notes.</b><span data-i="g3t">Green notes record documented results that followed each measure. Red notes record documented gaps or items still outstanding. Both are traceable to the cited sources.</span></div>
     <div class="g"><b data-i="g4b">Print or copy.</b><span data-i="g4t">Briefings print clean (or save as PDF) with sources attached, ready to adapt for your network, class or team.</span></div>
   </div>
-</section>
-
-<section id="timeline" aria-labelledby="tl-h">
-  <h2 id="tl-h" data-i="tl_h">Explore the timeline</h2>
-  <p class="sec-dek" data-i="tl_dek">Laws, commissions, audits, cases, programs, data milestones and employee organizing, 1867 to July 2026. Entries marked with a heavy left edge are key milestones.</p>
-
-  <div class="filterbar" id="filterbar" role="search" aria-label="Timeline filters">
-    <div class="frow">
-      <span class="flabel" data-i="f_search">Search</span>
-      <input type="search" class="search" id="q" data-ip="f_ph" placeholder="Try: pay equity, NCARR, accessibility, ombuds...">
-    </div>
-    <div class="frow">
-      <span class="flabel" data-i="f_groups">Communities</span>
-      <span id="groupchips"></span>
-    </div>
-    <div class="frow">
-      <span class="flabel" data-i="f_eras">Eras</span>
-      <span id="erachips"></span>
-    </div>
-    <div class="frow">
-      <span class="flabel" data-i="f_types">Type</span>
-      <span id="typechips"></span>
-    </div>
-    <div class="frow">
-      <span class="flabel" data-i="f_more">Show</span>
-      <button class="chip" id="keyonly" aria-pressed="false" data-i="f_key">Key milestones only</button>
-      <span class="count" id="count" aria-live="polite"></span>
-      <button class="minor" id="expandall" data-i="f_exp">Expand all</button>
-      <button class="minor" id="collapseall" data-i="f_col">Collapse all</button>
-      <button class="minor" id="clearf" data-i="f_clear">Clear filters</button>
-    </div>
-  </div>
-
-  <div class="band" id="band" aria-hidden="true"></div>
-  <p class="count" id="bandlegend" style="margin:-0.9rem 0 1.4rem"></p>
-  <div class="stats" id="stats"></div>
-  <div id="entries"></div><section id="static-history" style="max-width:70rem;margin:1rem auto;padding:1rem"><h2>Historical timeline: first era / Chronologie : première période</h2><p>80 documented timeline entries. The first era is readable here without JavaScript. / 80 entrées documentées. La première période demeure accessible sans JavaScript.</p><details open><summary>1867–1944</summary><ol><li><h3>1867 — Confederation creates a patronage public service</h3><p>The Constitution Act, 1867 establishes the federal government and its workforce. Jobs flow through political patronage, and nothing in law or practice contemplates hiring women, Indigenous people, or Black and racialized Canadians into that workforce on equal terms.</p><p><a href="https://laws-lois.justice.gc.ca/eng/const/">Constitution Act, 1867 (Justice Laws)</a></p><h3 lang="fr">1867 — La Confédération crée une fonction publique de favoritisme</h3><p lang="fr">La Loi constitutionnelle de 1867 établit le gouvernement fédéral et son effectif. Les emplois passent par le favoritisme politique, et rien, ni en droit ni en pratique, ne prévoit l&#39;embauche à part égale des femmes, des Autochtones ou des Canadiens noirs et racisés.</p><p lang="fr"><a href="https://laws-lois.justice.gc.ca/fra/const/">Loi constitutionnelle de 1867 (Lois sur la justice)</a></p></li><li><h3>1876 — The Indian Act consolidates federal control</h3><p>Parliament consolidates earlier colonial laws into the Indian Act. For decades its enfranchisement rules forced a choice on status First Nations people: pursuing higher education or certain professions could mean losing legal status. Advancement inside Canadian institutions could therefore entail loss of legal status. The Act also built the very departments that would later employ Indigenous people to administer it.</p><p><a href="https://laws-lois.justice.gc.ca/eng/acts/i-5/">Indian Act (Justice Laws)</a></p><h3 lang="fr">1876 — La Loi sur les Indiens consolide le contrôle fédéral</h3><p lang="fr">Le Parlement regroupe les lois coloniales antérieures dans la Loi sur les Indiens. Pendant des décennies, ses règles d&#39;émancipation imposent un choix aux membres des Premières Nations inscrits : poursuivre des études supérieures ou certaines professions pouvait signifier la perte du statut. L&#39;avancement au sein des institutions canadiennes pouvait donc entraîner la perte du statut légal. La Loi a aussi créé les ministères mêmes qui emploieraient plus tard des Autochtones pour l&#39;administrer.</p><p lang="fr"><a href="https://laws-lois.justice.gc.ca/fra/lois/i-5/">Loi sur les Indiens (Lois sur la justice)</a></p></li><li><h3>1885 — Exclusion by head tax and franchise law</h3><p>The Chinese Immigration Act imposes a head tax, and federal franchise law strips or withholds the vote from Chinese, Japanese and South Asian Canadians into the late 1940s. A civil service organized around British-subject preference and political connection was, in practice, closed to people excluded from the franchise.</p><p><a href="">Chinese Immigration Act, 1885, and successor franchise laws (cited by title; predate the web)</a></p><h3 lang="fr">1885 — L&#39;exclusion par la taxe d&#39;entrée et le droit de vote</h3><p lang="fr">La Loi de l&#39;immigration chinoise impose une taxe d&#39;entrée, et les lois électorales fédérales retirent ou refusent le droit de vote aux Canadiens d&#39;origine chinoise, japonaise et sud-asiatique jusqu&#39;à la fin des années 1940. Une fonction publique organisée autour de la préférence aux sujets britanniques et des liens politiques était, dans les faits, fermée aux personnes exclues du droit de vote.</p><p lang="fr"><a href="">Loi de l&#39;immigration chinoise de 1885 et lois électorales subséquentes (citées par titre; antérieures au Web)</a></p></li><li><h3>1918 — The Civil Service Act: merit with statutory exceptions</h3><p>Building on 1908 reforms, the Civil Service Act of 1918 creates a Civil Service Commission and competitive examinations, taking most hiring out of ministers&#39; hands. The same law entrenches preference for veterans and allows competitions to be restricted by sex, a power used routinely against women.</p><p><a href="">Civil Service Act, 1918 (cited by title; predates the web)</a></p><h3 lang="fr">1918 — La Loi du service civil : le mérite assorti d&#39;exceptions légales</h3><p lang="fr">S&#39;appuyant sur les réformes de 1908, la Loi du service civil de 1918 crée une Commission du service civil et des concours, retirant l&#39;essentiel de l&#39;embauche des mains des ministres. La même loi enchâsse la préférence aux anciens combattants et permet de restreindre les concours selon le sexe, un pouvoir utilisé couramment contre les femmes.</p><p lang="fr"><a href="">Loi du service civil de 1918 (citée par titre; antérieure au Web)</a></p></li><li><h3>1921 — Married women barred from permanent positions</h3><p>Federal rules bar married women from permanent civil service employment. Women who married while employed were expected to resign. The bar stood, with wartime exceptions, until 1955.</p><p><a href="">Civil service regulations of the period; Public Service Commission centennial histories (cited by title)</a></p><h3 lang="fr">1921 — Les femmes mariées exclues des postes permanents</h3><p lang="fr">Des règles fédérales interdisent aux femmes mariées les emplois permanents du service civil. Les femmes qui se mariaient en cours d&#39;emploi devaient démissionner. L&#39;interdiction a tenu, sauf exceptions en temps de guerre, jusqu&#39;en 1955.</p><p lang="fr"><a href="">Règlements du service civil de l&#39;époque; ouvrages du centenaire de la Commission de la fonction publique (cités par titre)</a></p></li><li><h3>1939 — Women hired for war, released after</h3><p>Wartime expansion brings tens of thousands of women into federal work. When the war ends, veterans preference and the marriage bar push most back out.</p><p><a href="">Historical record; Public Service Commission histories (cited by title)</a></p><h3 lang="fr">1939 — Des femmes embauchées pour la guerre, remerciées après</h3><p lang="fr">L&#39;expansion du temps de guerre amène des dizaines de milliers de femmes dans l&#39;administration fédérale. La guerre finie, la préférence aux anciens combattants et l&#39;interdiction visant les femmes mariées en repoussent la plupart dehors.</p><p lang="fr"><a href="">Dossier historique; ouvrages de la Commission de la fonction publique (cités par titre)</a></p></li><li><h3>1942 — Japanese Canadians uprooted and shut out</h3><p>The federal government uproots and interns Japanese Canadians and disposes of their property. Denied the federal vote until 1948, they were also shut out of the public service that administered these measures. Canada formally apologized and made redress in 1988.</p><p><a href="">Historical record; 1988 federal apology and redress agreement (cited by title)</a></p><h3 lang="fr">1942 — Les Canadiens d&#39;origine japonaise déracinés et exclus</h3><p lang="fr">Le gouvernement fédéral déracine et interne les Canadiens d&#39;origine japonaise et dispose de leurs biens. Privés du vote fédéral jusqu&#39;en 1948, ils étaient aussi exclus de la fonction publique qui administrait ces mesures. Le Canada a présenté des excuses officielles et une réparation en 1988.</p><p lang="fr"><a href="">Dossier historique; excuses fédérales et entente de réparation de 1988 (citées par titre)</a></p></li></ol></details><p>For historical context on current barriers, compare the <a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/">current equity evidence</a>.</p></section>
 </section>
 
 <section id="builder" aria-labelledby="bb-h">
@@ -355,6 +319,43 @@ footer{padding:1.6rem 0 2.6rem;color:var(--ink2);font-size:.85rem}
       </div>
     </div>
   </div>
+</section>
+
+<section id="timeline" aria-labelledby="tl-h">
+  <h2 id="tl-h" data-i="tl_h">Explore the timeline</h2>
+  <p class="sec-dek" data-i="tl_dek">Laws, commissions, audits, cases, programs, data milestones and employee organizing, 1867 to July 2026. Entries marked with a heavy left edge are key milestones.</p>
+
+  <div class="filterbar" id="filterbar" role="search" aria-label="Timeline filters">
+    <div class="frow">
+      <span class="flabel" data-i="f_search">Search</span>
+      <input type="search" class="search" id="q" data-ip="f_ph" placeholder="Try: pay equity, NCARR, accessibility, ombuds...">
+    </div>
+    <div class="frow">
+      <span class="flabel" data-i="f_groups">Communities</span>
+      <span id="groupchips"></span>
+    </div>
+    <div class="frow">
+      <span class="flabel" data-i="f_eras">Eras</span>
+      <span id="erachips"></span>
+    </div>
+    <div class="frow">
+      <span class="flabel" data-i="f_types">Type</span>
+      <span id="typechips"></span>
+    </div>
+    <div class="frow">
+      <span class="flabel" data-i="f_more">Show</span>
+      <button class="chip" id="keyonly" aria-pressed="false" data-i="f_key">Key milestones only</button>
+      <span class="count" id="count" aria-live="polite"></span>
+      <button class="minor" id="expandall" data-i="f_exp">Expand all</button>
+      <button class="minor" id="collapseall" data-i="f_col">Collapse all</button>
+      <button class="minor" id="clearf" data-i="f_clear">Clear filters</button>
+    </div>
+  </div>
+
+  <div class="band" id="band" aria-hidden="true"></div>
+  <p class="count" id="bandlegend" style="margin:-0.9rem 0 1.4rem"></p>
+  <div class="stats" id="stats"></div>
+  <div id="entries"></div><section id="static-history" style="max-width:70rem;margin:1rem auto;padding:1rem"><h2>Historical timeline: first era / Chronologie : première période</h2><p>80 documented timeline entries. The first era is readable here without JavaScript. / 80 entrées documentées. La première période demeure accessible sans JavaScript.</p><details open><summary>1867–1944</summary><ol><li><h3>1867 — Confederation creates a patronage public service</h3><p>The Constitution Act, 1867 establishes the federal government and its workforce. Jobs flow through political patronage, and nothing in law or practice contemplates hiring women, Indigenous people, or Black and racialized Canadians into that workforce on equal terms.</p><p><a href="https://laws-lois.justice.gc.ca/eng/const/">Constitution Act, 1867 (Justice Laws)</a></p><h3 lang="fr">1867 — La Confédération crée une fonction publique de favoritisme</h3><p lang="fr">La Loi constitutionnelle de 1867 établit le gouvernement fédéral et son effectif. Les emplois passent par le favoritisme politique, et rien, ni en droit ni en pratique, ne prévoit l&#39;embauche à part égale des femmes, des Autochtones ou des Canadiens noirs et racisés.</p><p lang="fr"><a href="https://laws-lois.justice.gc.ca/fra/const/">Loi constitutionnelle de 1867 (Lois sur la justice)</a></p></li><li><h3>1876 — The Indian Act consolidates federal control</h3><p>Parliament consolidates earlier colonial laws into the Indian Act. For decades its enfranchisement rules forced a choice on status First Nations people: pursuing higher education or certain professions could mean losing legal status. Advancement inside Canadian institutions could therefore entail loss of legal status. The Act also built the very departments that would later employ Indigenous people to administer it.</p><p><a href="https://laws-lois.justice.gc.ca/eng/acts/i-5/">Indian Act (Justice Laws)</a></p><h3 lang="fr">1876 — La Loi sur les Indiens consolide le contrôle fédéral</h3><p lang="fr">Le Parlement regroupe les lois coloniales antérieures dans la Loi sur les Indiens. Pendant des décennies, ses règles d&#39;émancipation imposent un choix aux membres des Premières Nations inscrits : poursuivre des études supérieures ou certaines professions pouvait signifier la perte du statut. L&#39;avancement au sein des institutions canadiennes pouvait donc entraîner la perte du statut légal. La Loi a aussi créé les ministères mêmes qui emploieraient plus tard des Autochtones pour l&#39;administrer.</p><p lang="fr"><a href="https://laws-lois.justice.gc.ca/fra/lois/i-5/">Loi sur les Indiens (Lois sur la justice)</a></p></li><li><h3>1885 — Exclusion by head tax and franchise law</h3><p>The Chinese Immigration Act imposes a head tax, and federal franchise law strips or withholds the vote from Chinese, Japanese and South Asian Canadians into the late 1940s. A civil service organized around British-subject preference and political connection was, in practice, closed to people excluded from the franchise.</p><p>Chinese Immigration Act, 1885, and successor franchise laws (cited by title; predate the web)</p><h3 lang="fr">1885 — L&#39;exclusion par la taxe d&#39;entrée et le droit de vote</h3><p lang="fr">La Loi de l&#39;immigration chinoise impose une taxe d&#39;entrée, et les lois électorales fédérales retirent ou refusent le droit de vote aux Canadiens d&#39;origine chinoise, japonaise et sud-asiatique jusqu&#39;à la fin des années 1940. Une fonction publique organisée autour de la préférence aux sujets britanniques et des liens politiques était, dans les faits, fermée aux personnes exclues du droit de vote.</p><p lang="fr">Loi de l&#39;immigration chinoise de 1885 et lois électorales subséquentes (citées par titre; antérieures au Web)</p></li><li><h3>1918 — The Civil Service Act: merit with statutory exceptions</h3><p>Building on 1908 reforms, the Civil Service Act of 1918 creates a Civil Service Commission and competitive examinations, taking most hiring out of ministers&#39; hands. The same law entrenches preference for veterans and allows competitions to be restricted by sex, a power used routinely against women.</p><p>Civil Service Act, 1918 (cited by title; predates the web)</p><h3 lang="fr">1918 — La Loi du service civil : le mérite assorti d&#39;exceptions légales</h3><p lang="fr">S&#39;appuyant sur les réformes de 1908, la Loi du service civil de 1918 crée une Commission du service civil et des concours, retirant l&#39;essentiel de l&#39;embauche des mains des ministres. La même loi enchâsse la préférence aux anciens combattants et permet de restreindre les concours selon le sexe, un pouvoir utilisé couramment contre les femmes.</p><p lang="fr">Loi du service civil de 1918 (citée par titre; antérieure au Web)</p></li><li><h3>1921 — Married women barred from permanent positions</h3><p>Federal rules bar married women from permanent civil service employment. Women who married while employed were expected to resign. The bar stood, with wartime exceptions, until 1955.</p><p>Civil service regulations of the period; Public Service Commission centennial histories (cited by title)</p><h3 lang="fr">1921 — Les femmes mariées exclues des postes permanents</h3><p lang="fr">Des règles fédérales interdisent aux femmes mariées les emplois permanents du service civil. Les femmes qui se mariaient en cours d&#39;emploi devaient démissionner. L&#39;interdiction a tenu, sauf exceptions en temps de guerre, jusqu&#39;en 1955.</p><p lang="fr">Règlements du service civil de l&#39;époque; ouvrages du centenaire de la Commission de la fonction publique (cités par titre)</p></li><li><h3>1939 — Women hired for war, released after</h3><p>Wartime expansion brings tens of thousands of women into federal work. When the war ends, veterans preference and the marriage bar push most back out.</p><p>Historical record; Public Service Commission histories (cited by title)</p><h3 lang="fr">1939 — Des femmes embauchées pour la guerre, remerciées après</h3><p lang="fr">L&#39;expansion du temps de guerre amène des dizaines de milliers de femmes dans l&#39;administration fédérale. La guerre finie, la préférence aux anciens combattants et l&#39;interdiction visant les femmes mariées en repoussent la plupart dehors.</p><p lang="fr">Dossier historique; ouvrages de la Commission de la fonction publique (cités par titre)</p></li><li><h3>1942 — Japanese Canadians uprooted and shut out</h3><p>The federal government uproots and interns Japanese Canadians and disposes of their property. Denied the federal vote until 1948, they were also shut out of the public service that administered these measures. Canada formally apologized and made redress in 1988.</p><p>Historical record; 1988 federal apology and redress agreement (cited by title)</p><h3 lang="fr">1942 — Les Canadiens d&#39;origine japonaise déracinés et exclus</h3><p lang="fr">Le gouvernement fédéral déracine et interne les Canadiens d&#39;origine japonaise et dispose de leurs biens. Privés du vote fédéral jusqu&#39;en 1948, ils étaient aussi exclus de la fonction publique qui administrait ces mesures. Le Canada a présenté des excuses officielles et une réparation en 1988.</p><p lang="fr">Dossier historique; excuses fédérales et entente de réparation de 1988 (citées par titre)</p></li></ol></details><p>For historical context on current barriers, compare the <a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/">current equity evidence</a>.</p></section>
 </section>
 
 <section id="cases" aria-labelledby="ca-h">
@@ -1030,7 +1031,7 @@ const ENTRIES = [
     fr:"Les constats d'un comité parlementaire figurent au dossier public, avec des recommandations nommées auxquelles les gouvernements doivent répondre."},
  f:{en:"As of July 2026, no Black Equity Commissioner had been established; the independent commissioner recommended in 2017 had also not been created.",
     fr:"En juillet 2026, aucun commissaire à l'équité pour les Noirs n'avait été créé; le commissaire indépendant recommandé en 2017 ne l'avait pas été non plus."},
- src:{en:"Standing Senate Committee on Human Rights, report page", fr:"Comité sénatorial permanent des droits de la personne, page du rapport", url:"https://sencanada.ca/en/newsroom/ridr-senate-report-on-anti-black-racism-in-canadas-human-rights-watchdog-calls-for-workplace-review-black-equity-commissioner/"}},
+ src:{en:"Standing Senate Committee on Human Rights, report page", fr:"Comité sénatorial permanent des droits de la personne, page du rapport", url:"https://sencanada.ca/en/info-page/parl-44-1/ridr-anti-black-racism/"}},
 
 {id:"commit2023", y:"2023", sort:2023.9, era:5, key:false, groups:["wom","ind","dis","rac","black","lgbt"], type:"program",
  t:{en:"Government commits to modernize the Act", fr:"Le gouvernement s'engage à moderniser la Loi"},
@@ -1663,6 +1664,7 @@ function renderEntries(){
   }
   el('count').textContent = fmt(t('count'), {n:shown, t:ENTRIES.length});
   renderBand();
+  if(host.querySelector('details.entry')) el('static-history').hidden=true;
 }
 
 /* ---------- era band ---------- */
@@ -1891,7 +1893,7 @@ function briefText(){
   var clone=doc.cloneNode(true);
   var links=clone.querySelectorAll('a');
   for(var i=0;i<links.length;i++){ links[i].textContent=links[i].textContent+' ('+links[i].getAttribute('href')+')'; }
-  var blocks=clone.querySelectorAll('h1,h2,h3,p,li,dt,dd');
+  var blocks=clone.querySelectorAll('h1,h2,h3,p,li,dt,dd,.brf-meta > span');
   var lines=[];
   for(var j=0;j<blocks.length;j++){
     var n=blocks[j], txt=n.textContent.replace(/\s+/g,' ').trim();
@@ -1999,6 +2001,22 @@ function renderStats(){
 function renderAll(){
   applyI18n(); renderChips(); renderStats(); renderEntries(); renderCards(); renderBBGroups(); buildBrief();
 }
+(function(){
+  var nav=el('secnav');
+  var narrow=matchMedia('(max-width:850px)');
+  var observer=new MutationObserver(setup);
+  function setup(){
+    var disclosure=nav.closest('.gce-native-section-menu details');
+    if(!disclosure) return;
+    observer.disconnect();
+    if(narrow.matches) disclosure.open=false;
+    nav.addEventListener('click',function(event){
+      if(narrow.matches && event.target.closest('a[href^="#"]')) disclosure.open=false;
+    });
+  }
+  observer.observe(document.body,{childList:true,subtree:true});
+  setup();
+})();
 bindOnce();
 renderAll();
 openEntryHash();
