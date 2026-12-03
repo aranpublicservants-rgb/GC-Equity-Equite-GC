@@ -26,6 +26,13 @@ test('every published sitemap URL resolves to an actual HTML file',()=>{
  console.log('Sitemap entries checked:',urls.length);
 });
 test('CSV parser preserves quoting, newlines, zero and suppression',()=>{
- const parser=source.slice(source.indexOf('function csv('),source.indexOf('async function read('));const csv=new Function(parser+';return csv')();
+ const parser=source.slice(source.indexOf('function csv('),source.indexOf('function makeCsv('));const csv=new Function(parser+';return csv')();
  assert.deepEqual(csv('\uFEFFGroup,Value,Note\r\n"A, B",0,"line 1\nline 2"\r\nC,X,"a""b"'),[['Group','Value','Note'],['A, B','0','line 1\nline 2'],['C','X','a"b']]);
+});
+
+test('filtered CSV export preserves numeric cells and guards spreadsheet formulas',()=>{
+ const code=source.slice(source.indexOf('function makeCsv('),source.indexOf('async function read('));
+ const makeCsv=new Function(code+';return makeCsv')();
+ const csv=makeCsv(['Group','Value'],[['A, B','0'],['C','-2.3'],['D','=2+2'],['E',' +SUM(A1:A2)'],['F','X'],['G','a"b']]);
+ assert.equal(csv,'\uFEFF"Group","Value"\r\n"A, B","0"\r\n"C","-2.3"\r\n"D","\'=2+2"\r\n"E","\' +SUM(A1:A2)"\r\n"F","X"\r\n"G","a""b"');
 });
