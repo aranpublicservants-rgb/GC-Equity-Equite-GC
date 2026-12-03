@@ -87,6 +87,17 @@ function install(target,fr,orgId){
    const related=el('p');related.className='gce-context-catalogue-links';
    const families=org?[['departmental-EE','Employer equity reports','Rapports sur l’équité des employeurs'],['PSES','Employee survey source files','Fichiers sources des sondages auprès des fonctionnaires'],['PSC-staffing','Staffing source files','Fichiers sources sur la dotation']]:[['TBS-EE-reports','Employment equity reports','Rapports sur l’équité en matière d’emploi'],['PSES','Employee survey source files','Fichiers sources des sondages auprès des fonctionnaires'],['PSC-surveys','Staffing survey source files','Fichiers sources des sondages sur la dotation']];
    for(const [family,en,f] of families){const a=el('a',L(fr,en,f));a.href=new URL('data-catalogue.html?lang='+(fr?'fr':'en')+'&family='+encodeURIComponent(family),base).href;if(related.childNodes.length)related.append(document.createTextNode(' · '));related.append(a)}body.append(related);
+   const compare=el('p');compare.className='gce-context-catalogue-links';
+   const appendRoute=(path,en,f)=>{const a=el('a',L(fr,en,f));const url=new URL(path,base);url.searchParams.set('lang',fr?'fr':'en');a.href=url.href;if(compare.childNodes.length)compare.append(document.createTextNode(' · '));compare.append(a)};
+   if(org){
+    const url=new URL('where-data-agree.html',base);url.searchParams.set('ca',org.en);url.hash='compare-title';appendRoute(url.href,'Compare this organization with another','Comparer cet organisme avec un autre');
+   }else if(group){
+    const code={women:'woman',indigenous:'ind',disability:'pwd',racialized:'rac',black:'black'}[group.key];
+    const groupCode={women:'w',indigenous:'i',disability:'d',racialized:'v',black:'b',lgbt:'lgbt'}[group.key];
+    if(code){const url=new URL('where-data-agree.html',base);url.searchParams.set('group',code);url.searchParams.set('both',code);appendRoute(url.href,'Compare patterns across data sources','Comparer les tendances entre les sources')}
+    const url=new URL('index.html',base);url.searchParams.set('topic','experience');url.searchParams.set('group',groupCode);url.hash='equity-data';appendRoute(url.href,'Compare published employee experience results','Comparer les résultats publiés sur l’expérience des employés');
+   }
+   if(compare.childNodes.length)body.append(compare);
    const resultBody=el('div');let selectedOrg=null;
    if(group&&!org){
     const match=matchRegistry(reg),eligible=new Set();
