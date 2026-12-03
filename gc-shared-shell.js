@@ -89,7 +89,7 @@ function mount(){
    const paragraph=el('p'),a=el('a','',paragraph);a.id='gce-department-datasets';
    const label=()=>{
     a.textContent=L('Browse datasets for this department','Parcourir les jeux de données de cet organisme');
-    a.setAttribute('aria-label',L('Browse datasets for '+org.en,'Parcourir les jeux de données de '+org.fr));
+    a.setAttribute('aria-label',a.textContent+': '+L(org.en,org.fr));
     const u=new URL(route('index.html','data-assistant'));u.searchParams.set('gcaScope','org');u.searchParams.set('gcaOrg',org.en);a.href=u.href;
    };
    label();
