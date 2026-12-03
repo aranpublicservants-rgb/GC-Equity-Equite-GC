@@ -157,3 +157,28 @@
 
 /* Tap targets (WCAG 2.2 2.5.8): breadcrumb links at least 24 px tall. */
 .gcw-breadcrumb a{display:inline-block;min-height:24px;line-height:24px}
+
+/* Match the landing reference on the dashboard’s other views. */
+@media screen {
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gcw-page #gc-dashboard[data-home-view]:not([data-home-view=home]) #gce-home-ai-guide,
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gcw-page #gc-dashboard[data-home-view]:not([data-home-view=home]) #gce-home-menu-toggle {
+  background:#fff!important;color:#173044!important;border:1px solid #b7858b;
+ }
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gcw-page #gc-dashboard[data-home-view]:not([data-home-view=home]) #gce-home-sidebar {
+  background:#fff;border:1px solid #b7858b;border-radius:.75rem;
+ }
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gcw-page #gc-dashboard[data-home-view]:not([data-home-view=home]) #gce-home-sidebar .gce-primary-choice {
+  background:#fff!important;color:#173044!important;border:1px solid transparent;
+ }
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gcw-page #gc-dashboard[data-home-view]:not([data-home-view=home]) #gce-home-sidebar a:is(:hover,[aria-current=location],[aria-current=page]) {
+  background:#eaf3fb!important;color:#173044!important;border:1px solid #b23844;
+ }
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gcw-page #gc-dashboard[data-home-view]:not([data-home-view=home]) .gce-home-content>.gce-intro {
+  background:#e2eff9;color:#173044;border:1px solid #b7858b;border-bottom:3px solid #b23844;border-radius:.75rem;
+  padding:clamp(.8rem,2vw,1.2rem);margin:0 0 1rem;box-sizing:border-box;
+ }
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gcw-page #gc-dashboard[data-home-view]:not([data-home-view=home]) .gce-home-content>.gce-intro h1{margin:0;color:#173044!important}
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gcw-page #gc-dashboard[data-home-view]:not([data-home-view=home]) :is(#department-data,#equity-groups,#equity-data)>h2{
+  background:#eaf3fb;color:#173044!important;border-bottom:1px solid #b7858b;border-radius:.5rem .5rem 0 0;padding:.5rem .7rem;
+ }
+}
