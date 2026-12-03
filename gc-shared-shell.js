@@ -500,3 +500,6 @@ new MutationObserver(refreshLabels).observe(root,{attributes:true,attributeFilte
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,0),{once:true});else setTimeout(start,0);
 })();
+
+/* Load context-specific original data only on department profiles and group hubs. */
+(()=>{const current=document.currentScript;if(!current?.src)return;const base=new URL('./',current.src);const relative=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');const group=/^(women-femmes\/|communities\/(?:indigenous|black)\/|racialized-racises\/|pride-fierte\/|accessibility-inclusion\/disability-data\.html)(?:fr\.html|index-fr\.html)?$/.test(relative);const dept=!!document.querySelector('#lang-en .page-grid>nav.contents')&&!!document.querySelector('#lang-fr .page-grid>nav.contents');if(!group&&!dept)return;if(document.querySelector('script[data-gce-context-files]'))return;const script=document.createElement('script');script.src=new URL('assets/contextual-source-files.js?v=20261203-context',base).href;script.dataset.gceContextFiles='1';script.defer=true;document.head.append(script)})();
