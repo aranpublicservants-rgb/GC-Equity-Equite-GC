@@ -207,6 +207,7 @@ function methodHTML(){
 }
 function renderStatic(){
  document.querySelectorAll('[data-i18n]').forEach(el=>{const t=TEXT[el.dataset.i18n];if(t)el.textContent=tr(t[0],t[1]);});
+ document.querySelectorAll('#static-staffing-table [data-en][data-fr]').forEach(el=>{el.textContent=tr(el.dataset.en,el.dataset.fr);});
  document.title=tr('Hiring and staffing data from the Public Service Commission | GC Equity','Données sur l’embauche et la dotation de la Commission de la fonction publique | Équité-GC');
  const A=years(D.applicants),P=years(D.appointments),H=years(...Object.values(D.hiring).map(o=>o.years));
  $('st-meta').textContent=tr('Applicants: '+range(A[0],A[A.length-1])+'. Appointments by group: '+range(P[0],P[P.length-1])+'. Appointments by organization: '+range(H[0],H[H.length-1])+'. Files retrieved '+longDate(D.retrieved)+'.',
@@ -282,6 +283,8 @@ async function load(){
  if(org&&D.hiring[org])state.org=org;
  if(ORDER.includes(g)){state.group=g;state.stgroup=g;if(g!=='w')state.sgroup=g;}
  $('st-loading').hidden=true;
+ // The static tables serve visitors without scripts. Keep the applicant table as a disclosure in its section.
+ const det=$('static-staffing-table'),stat=$('st-static');if(det)$('st-funnel').after(det);if(stat)stat.hidden=true;
  document.querySelectorAll('.st-after').forEach(el=>{el.hidden=false;});
  render();bind();installRecruitmentPicker();
  if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),60);}

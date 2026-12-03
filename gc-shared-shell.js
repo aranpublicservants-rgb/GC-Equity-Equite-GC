@@ -503,3 +503,49 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* Load context-specific original data only on department profiles and group hubs. */
 (()=>{const current=document.currentScript;if(!current?.src)return;const base=new URL('./',current.src);const relative=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');const group=/^(women-femmes\/|communities\/(?:indigenous|black)\/|racialized-racises\/|pride-fierte\/|accessibility-inclusion\/disability-data\.html)(?:fr\.html|index-fr\.html)?$/.test(relative);const dept=!!document.querySelector('#lang-en .page-grid>nav.contents')&&!!document.querySelector('#lang-fr .page-grid>nav.contents');if(!group&&!dept)return;if(document.querySelector('script[data-gce-context-files]'))return;const script=document.createElement('script');script.src=new URL('assets/contextual-source-files.js?v=20261203-context',base).href;script.dataset.gceContextFiles='1';script.defer=true;document.head.append(script)})();
+/* Department profiles: one header and one display entry.
+   Department pages carry an older header with a second brand, a second language button and an
+   Accessibility button. The extra display options (text spacing, reduced motion, tables instead of
+   charts) are unique, so the button moves into the shared display group. The page links move to the
+   top of the page. The old language button stays rendered but hidden, because the shared language
+   button operates it. Per-section "Back to top" links are removed when the shared end-of-page return
+   link is present. */
+(()=>{
+'use strict';
+const french=()=>document.documentElement.lang.toLowerCase().startsWith('fr');
+function merge(){
+ const bar=document.getElementById('gce-global-shell'),controls=bar&&bar.querySelector('.gce-display-controls');
+ const legacy=document.querySelector('header.site-header'),toggle=document.getElementById('accessibility-toggle');
+ if(!controls||!legacy||!toggle||legacy.dataset.gceMerged)return !!(legacy&&legacy.dataset.gceMerged);
+ legacy.dataset.gceMerged='1';
+ toggle.dataset.labelEn='More display options';toggle.dataset.labelFr='Autres options d’affichage';
+ toggle.textContent=french()?toggle.dataset.labelFr:toggle.dataset.labelEn;
+ toggle.classList.add('gce-more-display');controls.append(toggle);
+ const panel=document.getElementById('accessibility-panel');if(panel)bar.after(panel);
+ const actions=legacy.querySelector('.header-actions'),main=document.querySelector('main,[role="main"]');
+ if(actions&&main){
+  const row=legacy.querySelector('.header-row')||legacy;
+  for(const a of [...actions.querySelectorAll(':scope > a[href]')]){if(a.dataset.labelEn==='All organizations'||['../','./','../index.html','../../'].includes(a.getAttribute('href')))row.append(a);}
+  const language=actions.querySelector('#language');if(language)row.append(language);
+  actions.classList.add('gce-profile-actions');
+  const label=()=>actions.setAttribute('aria-label',french()?'Actions pour ce ministère ou organisme':'Actions for this department or agency');
+  label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  actions.setAttribute('role','navigation');main.prepend(actions);
+ }
+ legacy.classList.add('gce-merged-legacy-header');legacy.setAttribute('aria-hidden','true');
+ for(const el of legacy.querySelectorAll('a,button'))el.tabIndex=-1;
+ return true;
+}
+function trimReturnLinks(){
+ if(!document.querySelector('.gce-return-to-start'))return;
+ for(const a of document.querySelectorAll('.section-tools > a[href^="#"]')){
+  if(/^\s*(Back to top|Haut de la page|Retour en haut)\s*$/i.test(a.textContent))a.remove();
+ }
+}
+function run(){
+ let tries=0;
+ const step=()=>{const done=merge();trimReturnLinks();if(!done&&document.querySelector('header.site-header')&&++tries<20)setTimeout(step,150);};
+ setTimeout(step,0);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
+})();
