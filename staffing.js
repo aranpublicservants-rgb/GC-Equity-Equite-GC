@@ -27,7 +27,7 @@ const TEXT={
  lede:['The Public Service Commission publishes data on applications, appointments and staffing in organizations subject to the Public Service Employment Act. This page shows the tables that report on employment equity groups, and lists every Commission data file on this site with a link to its official source.',
   'La Commission de la fonction publique publie des données sur les candidatures, les nominations et la dotation dans les organisations assujetties à la Loi sur l’emploi dans la fonction publique. Cette page présente les tableaux qui portent sur les groupes visés par l’équité en matière d’emploi et énumère chaque fichier de données de la Commission offert sur ce site, avec un lien vers sa source officielle.'],
  jumpFunnel:['Applicants and appointments','Postulants et nominations'], jumpDetail:['By sex and region','Selon le sexe et la région'],
- jumpStudents:['Students','Étudiants'], jumpOrg:['By organization','Par organisation'], jumpFiles:['All data files','Tous les fichiers de données'], jumpMethod:['How to read these tables','Comment lire ces tableaux'],
+ jumpStudents:['Students','Étudiants'], jumpOrg:['By organization','Par organisation'], jumpSnps:['Staffing survey by group','Sondage sur la dotation par groupe'], jumpFiles:['All data files','Tous les fichiers de données'], jumpMethod:['How to read these tables','Comment lire ces tableaux'],
  loading:['Loading the Commission’s data…','Chargement des données de la Commission…'],
  funnelTitle:['Applicants and appointments by employment equity group','Postulants et nominations selon le groupe visé par l’équité en matière d’emploi'],
  funnelIntro:['For each fiscal year, the group’s share of applicants to advertised processes, beside its share of appointments to the public service (indeterminate positions and terms of three months or more). A ratio below 1.00 means the group made up a smaller share of appointments than of applicants.',
@@ -47,6 +47,8 @@ const TEXT={
  filesIntro:['Each file is a copy of the Commission’s published file. Each copy was checked against the SHA-256 checksum recorded in the site’s source inventory. The Staffing and Non-Partisanship Survey files are too large to copy here, so they are linked to their official source. The 2025 survey results used on this site are summarized in a separate file.',
   'Chaque fichier est une copie du fichier publié par la Commission. Chaque copie a été vérifiée à l’aide de la somme de contrôle SHA-256 inscrite dans l’inventaire des sources du site. Les fichiers du Sondage sur la dotation et l’impartialité politique sont trop volumineux pour être copiés ici; ils sont donc liés à leur source officielle. Les résultats du sondage de 2025 utilisés sur ce site sont résumés dans un fichier distinct.'],
  filterLabel:['Find a file','Trouver un fichier'],
+ snpsTitle:['Staffing survey results by group, whole public service','Résultats du sondage sur la dotation par groupe, ensemble de la fonction publique'],
+ snpsIntro:['Results for the federal public service as a whole from the Staffing and Non-Partisanship Survey: 2023 results by employment equity group (women, persons with disabilities, visible minorities, Indigenous peoples) and 2025 results by Indigenous subgroup and by type of disability. Choose a breakdown and a question. Each row is a response category exactly as the Commission published it.','Résultats pour l’ensemble de la fonction publique fédérale tirés du Sondage sur la dotation et l’impartialité politique : résultats de 2023 selon le groupe visé par l’équité en matière d’emploi (femmes, personnes en situation de handicap, minorités visibles, Autochtones) et résultats de 2025 selon le sous-groupe autochtone et le type de handicap. Choisissez une ventilation et une question. Chaque ligne est une catégorie de réponse telle que la Commission l’a publiée.'],
  methodTitle:['How to read these tables','Comment lire ces tableaux'],
  download:['Download this table (CSV)','Télécharger ce tableau (CSV)'],
 };
@@ -273,7 +275,19 @@ function bind(){
  $('st-dl-funnel').addEventListener('click',()=>download('st-funnel-t','psc-applicants-appointments-'+state.group+'.csv'));
  $('st-dl-org').addEventListener('click',()=>download('st-org-t','psc-appointments-self-identification.csv'));
 }
-window._applyLang=function(){if(D)render();};
+// Whole public service results from the six published staffing survey breakdowns, read by the shared
+// staffing explorer module (exact publisher partitions; no pooling, no inferred values).
+const PS_ORG={en:'Federal public service',fr:'Fonction publique fédérale',aliases:['Federal Public Service','Fonction Publique fédérale']};
+let surveyMounted=false;
+function showSurveyLanguage(){const en=$('snps-groups-en'),f=$('snps-groups-fr');if(en&&f){en.hidden=fr();f.hidden=!fr();}}
+function mountSurveyGroups(){
+ const api=window.gcStaffingExplorer;if(surveyMounted||!api||!api.attachPublishedCuts)return;surveyMounted=true;
+ const base=new URL('./',location.href),get=async p=>{const r=await fetch(new URL(p,base));if(!r.ok)throw Error('Source unavailable');return r.json();};
+ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+ for(const l of ['en','fr']){const host=$('snps-groups-'+l);api.attachPublishedCuts(window,host,l,async()=>PS_ORG,base,el,get);const box=host.querySelector('details');if(box&&l===(fr()?'fr':'en'))box.open=true;}
+ showSurveyLanguage();
+}
+window._applyLang=function(){if(D){render();showSurveyLanguage();const box=document.querySelector('#snps-groups-'+(fr()?'fr':'en')+' details');if(box&&!box.open)box.open=true;}};
 async function load(){
  const get=p=>fetch(new URL(p,location.href)).then(r=>{if(!r.ok)throw Error(p+' '+r.status);return r.json();});
  try{[D,C]=await Promise.all([get('data/psc/psc-equity.json'),get('data/psc/catalogue.json')]);}
@@ -287,6 +301,7 @@ async function load(){
  const det=$('static-staffing-table'),stat=$('st-static');if(det)$('st-funnel').after(det);if(stat)stat.hidden=true;
  document.querySelectorAll('.st-after').forEach(el=>{el.hidden=false;});
  render();bind();installRecruitmentPicker();
+ mountSurveyGroups();
  if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),60);}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();
