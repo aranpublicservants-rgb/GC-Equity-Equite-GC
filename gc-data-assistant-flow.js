@@ -16,6 +16,73 @@ function match(e,a,key=normalize){const coverage=resolve(e,a,key);if(!coverage)r
 function results(c,a,key=normalize){const rank=m=>(m.entry.kind==='summary'?-20:0)+(m.group==='included'?-10:0)+(m.coverage.coverageUnconfirmed?5:0);return c.datasets.map(e=>match(e,a,key)).filter(Boolean).sort((a,b)=>rank(a)-rank(b));}
 function parseCSV(s){const rows=[];let row=[],v='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'&&s[i+1]==='"'){v+='"';i++;}else if(c==='"')q=false;else v+=c;}else if(c==='"')q=true;else if(c===','){row.push(v);v='';}else if(c==='\r'||c==='\n'){if(c==='\r'&&s[i+1]==='\n')i++;row.push(v);if(row.some(x=>x!==''))rows.push(row);row=[];v='';}else v+=c;}if(row.length||v){row.push(v);rows.push(row);}let head=rows.shift()||[];if(head.filter(Boolean).length<2&&rows[0]?.length>1)head=rows.shift();return {head:head.map(x=>x.replace(/^\ufeff/,'').trim()),rows};}
 function organizationRows(data,c,key=normalize){if(!c.organization||!c.field)return data.rows;const i=data.head.indexOf(c.field);if(i<0)throw Error('Published organization field missing');const k=s=>key(String(s).replace(/ Total$/,''));return data.rows.filter(r=>k(r[i])===k(c.organization));}
+// The publisher's archived PSES extracts use Windows-1252, not UTF-8.
+const legacyPsesFiles=new Set([
+ 'pses-2018/2018_PSES_SAFF_Subset-1_Sous-ensemble-1.csv.gz',
+ 'pses-2019/2019_PSES_SAFF_-20subset-1_Sous-ensemble-1.csv.gz',
+ 'pses-2020/subset-1-sous-ensemble-1.csv.gz',
+ 'pses-2022-2023/subset-1-2022_2023-pses-open-dataset-with-labels_sous-ensemble-1-ensemble-de-donnees-ouvertes-du.csv.gz',
+ 'pses-2024/subset-1-sous-ensemble-1.csv.gz',
+ 'pses-2024/HRINFO.csv.gz'
+]);
+const archiveEncoding=path=>legacyPsesFiles.has(path.replace(/^data\/open-canada-2026-11\//,''))?'windows-1252':'utf-8';
+// Read a bounded view of a large published CSV without holding the whole archive in memory.
+async function previewCSV(stream,c,{key=normalize,query='',limit=2000,encoding='utf-8'}={}){
+ const reader=stream.getReader(),rows=[],decoder=new TextDecoder(encoding,{fatal:true}),orgKey=v=>key(String(v).replace(/ Total$/,'')),target=c.organization&&c.field?orgKey(c.organization):null,needle=normalize(query),code=/^[a-z][a-z0-9_]*[0-9][a-z]?$/i.test(query),cache=new Map();
+ let head=null,field=-1,row=[],value='',quoted=false,afterQuote=false,skipLF=false,recordSize=0,kept=0,readBytes=0,done=false,truncated=false;
+ function commit(){
+  row.push(value);const cells=row;row=[];value='';recordSize=0;
+  if(!cells.some(Boolean))return;
+  if(!head){
+   if(cells.length===1)return; // Publisher title or metadata preceding a tabular header.
+   head=cells.map(x=>x.replace(/^\ufeff/,'').trim());
+   if(target!==null){field=head.indexOf(c.field);if(field<0)throw Error('Published organization field missing');}
+   return;
+  }
+  if(field>=0){
+   const name=cells[field]||'';
+   let k=cache.get(name);
+   if(k===undefined){k=orgKey(name);if(cache.size<1024)cache.set(name,k);}
+   if(k!==target)return;
+  }
+  if(needle&&!(code?cells.some(cell=>normalize(cell)===needle):normalize(cells.join(' ')).includes(needle)))return;
+  const size=cells.reduce((n,cell)=>n+cell.length+8,0);
+  if(rows.length>=limit||kept+size>4000000){truncated=true;return;}
+  kept+=size;rows.push(cells);
+ }
+ function consume(text){
+  for(let i=0;i<text.length&&!truncated;i++){
+   const ch=text[i];
+   if(skipLF){skipLF=false;if(ch==='\n')continue;}
+   if(++recordSize>512000)throw Error('CSV record too large');
+   if(quoted){
+    if(!afterQuote){if(ch==='"')afterQuote=true;else value+=ch;continue;}
+    afterQuote=false;
+    if(ch==='"'){value+='"';continue;}
+    quoted=false;
+   }
+   if(ch==='"'&&!value){quoted=true;}
+   else if(ch===','){row.push(value);value='';}
+   else if(ch==='\r'||ch==='\n'){skipLF=ch==='\r';commit();}
+   else value+=ch;
+  }
+ }
+ try{
+  while(!truncated){
+   const part=await reader.read();
+   if(part.done){done=true;consume(decoder.decode());break;}
+   readBytes+=part.value.byteLength;
+   if(readBytes>175000000)throw Error('CSV source exceeds streaming limit');
+   consume(decoder.decode(part.value,{stream:true}));
+  }
+  if(!truncated&&(row.length||value||quoted)){if(quoted&&!afterQuote)throw Error('Incomplete CSV record');commit();}
+  if(!head)throw Error('Published table header missing');
+  return {head,rows,truncated};
+ }finally{
+  if(!done)await reader.cancel().catch(()=>{});
+  reader.releaseLock();
+ }
+}
 const csvCell=s=>'"'+String(s??'').replace(/^\s*([=+@]|-(?!\d+(?:[.,]\d+)?$))/,m=>"'"+m).replace(/"/g,'""')+'"';
-return {schema,topics,groups,detailOptions,questions,next,set,normalize,national,resolve,match,results,parseCSV,organizationRows,csvCell};
+return {schema,topics,groups,detailOptions,questions,next,set,normalize,national,resolve,match,results,parseCSV,organizationRows,archiveEncoding,previewCSV,csvCell};
 });

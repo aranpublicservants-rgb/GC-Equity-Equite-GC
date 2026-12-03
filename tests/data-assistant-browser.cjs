@@ -13,6 +13,27 @@ const server=http.createServer((req,res)=>{let file=path.resolve(root,'.'+decode
  await directPage.locator('[data-dataset="'+women.id+'"] button').click();await directPage.waitForFunction(()=>document.querySelectorAll('#gca-viewer tbody tr').length===1);assert.match(await directPage.locator('#gca-viewer tbody').innerText(),/Fisheries and Oceans Canada/);await directPage.close();
  const [source]=await Promise.all([page.waitForEvent('download'),page.locator('#gca-viewer button').filter({hasText:lang==='fr'?'Télécharger toutes les lignes':'Download all matching rows'}).click()]);const rows=F.parseCSV(fs.readFileSync(await source.path(),'utf8'));assert.equal(rows.rows.length,1);assert.equal(rows.rows[0][0],'Fisheries and Oceans Canada');
  await page.locator('#gcw-lang').click();assert.equal(await page.locator('html').getAttribute('lang'),lang==='fr'?'en':'fr');assert.equal(await page.locator('#gca-viewer tbody tr').count(),1);await page.locator('#gcw-lang').click();
+ const archive=catalogue.datasets.find(e=>e.path==='data/open-canada-2026-11/pses-2024/subset-1-sous-ensemble-1.csv.gz');
+ const archivedPage=await ctx.newPage(), archiveUrl=new URL(direct);
+ archiveUrl.searchParams.set('gcaDataset',archive.id);
+ const publicArchive=new URL(archiveUrl);publicArchive.searchParams.set('gcaScope','public');publicArchive.searchParams.delete('gcaOrg');
+ await archivedPage.goto(publicArchive.href);
+ await archivedPage.locator('#gca-datasets [data-dataset="'+archive.id+'"] button').click();
+ const viewer=archivedPage.locator('#gca-viewer');
+ const input=viewer.locator('#gca-table-search');await input.waitFor();
+ assert.match(await viewer.innerText(),lang==='fr'?/D’autres lignes correspondent/:/More rows match/);
+ const exportPreview=viewer.getByRole('button',{name:lang==='fr'?'Télécharger les lignes de l’aperçu (CSV)':'Download preview rows (CSV)',exact:true});
+ await exportPreview.waitFor();
+ assert.equal(await viewer.locator('a.gca-hosted-download').count(),1);
+ await archivedPage.goto(archiveUrl.href);
+ await archivedPage.locator('#gca-datasets [data-dataset="'+archive.id+'"] button').click();
+ await input.fill('Q65');await input.press('Enter');
+ const downloadRows=viewer.getByRole('button',{name:lang==='fr'?'Télécharger toutes les lignes correspondantes (CSV)':'Download all matching rows (CSV)',exact:true});
+ const [archiveExport]=await Promise.all([archivedPage.waitForEvent('download'),downloadRows.click()]);
+ const scoped=F.parseCSV(fs.readFileSync(await archiveExport.path(),'utf8'));
+ assert.ok(scoped.rows.length>0);assert.ok(scoped.rows.every(row=>row[scoped.head.indexOf('QUESTION')]==='Q65'&&row[scoped.head.indexOf('DEPT_E')]==='Fisheries and Oceans Canada'));
+ assert.ok(scoped.rows.some(row=>row[scoped.head.indexOf('TITLE_F')].includes('é')),'French source accents must survive decoding');
+ await archivedPage.close();
  await page.addScriptTag({path:require.resolve('axe-core')});
  for(const theme of ['light','dark','contrast']){await page.locator('#gce-display-theme').selectOption(theme);const violations=await page.evaluate(async()=> (await axe.run(document.querySelector('#data-assistant'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));assert.deepEqual(violations,[],'Accessibility '+mode.name+' '+lang+' '+theme);}
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+2),false,'Page must reflow');
