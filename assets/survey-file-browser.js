@@ -61,7 +61,7 @@ function catalogueSources(status,gaps,review,archive,added){
   for(const p of r.hosted){
    if(!cataloguePath(p))continue;
    const h=reviewed.get(p),a=archived.get(p),k=known.get(p);
-   add({file:p,localPath:p,rows:h?.dataRows??a?.rows??k?.rows,bytes:a?.bytes??k?.bytes,encoding:h?.encoding||a?.encoding||k?.encoding||'utf-8',columnLabelRow:h?.columnLabelRow||a?.headerRows||1});
+   add({file:p,localPath:p,rows:h?.dataRows??a?.rows??k?.rows,bytes:a?.bytes??k?.bytes,encoding:((h?.encoding||a?.encoding||k?.encoding)==='mac-roman (as published)'?'macintosh':(h?.encoding||a?.encoding||k?.encoding||'utf-8')),columnLabelRow:h?.columnLabelRow||a?.headerRows||1});
   }
   for(const f of gapMap.get(r.id)?.files||[]){
    if(!f.stored||f.branch!=='pses-data'||!r.hosted.includes('pses-data:'+f.directory)||!/^register-gaps\/[A-Za-z0-9._-]+$/.test(f.directory))continue;
