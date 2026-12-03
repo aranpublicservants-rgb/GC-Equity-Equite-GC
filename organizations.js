@@ -78,6 +78,14 @@ function renderLang(){
 window.gcSetLang=next=>{lang=next==='fr'?'fr':'en';renderLang();};
 const label=r=>lang==='fr'&&r.fr?r.fr:r.name;
 const any=r=>Object.values(r.flags).some(Boolean);
+// Resolve only already-authored profile links; never guess a route from a name.
+const profileRoutes=new Map(),ambiguousProfiles=new Set();
+for(const a of document.querySelectorAll('#static-org-directory details li > a[href]')){
+ const names=[a.firstChild?.textContent?.replace(/\s*\/\s*$/,'').trim(),a.querySelector('[lang="fr"]')?.textContent?.trim()];
+ for(const name of names.filter(Boolean)){const key=getKey(name),path=a.getAttribute('href');if(profileRoutes.has(key)&&profileRoutes.get(key)!==path)ambiguousProfiles.add(key);else profileRoutes.set(key,path)}
+}
+function profileHref(r){for(const name of [r.name,r.fr].filter(Boolean)){const key=getKey(name);if(ambiguousProfiles.has(key)||!profileRoutes.has(key))continue;const u=new URL(profileRoutes.get(key),location.href);u.searchParams.set('lang',lang);return u.href}return ''}
+const pageSize=25;let page=0,lastFilter='';
 function render(){
  if(!rows.length)return;
  const q=norm($('q').value),cat=$('category').value;
@@ -86,8 +94,15 @@ function render(){
  visible=rows.filter(hits).sort((a,b)=>label(a).localeCompare(label(b),lang));
  const extended=extras.filter(r=>!r.official&&hits(r)).sort((a,b)=>label(a).localeCompare(label(b),lang));
  $('count').textContent=visible.length+' '+t('results')+' ('+rows.length+' '+(lang==='fr'?'au répertoire':'in the directory')+').';
- const show=(r)=>'<tr><th scope="row">'+h(label(r))+(r.fr&&lang==='en'?'':'')+'</th><td>'+(Object.keys(r.flags).length?Object.keys(r.flags).map(k=>'<span class="pill">'+h(sourceNames[k]?.[lang==='fr'?1:0]||k)+'</span>').join(''):'<span class="small">'+h(t('none'))+'</span>')+'</td><td><button type="button" data-org="'+h(r.name)+'">'+h(t('view'))+'</button></td></tr>';
- $('rows').innerHTML=visible.map(show).join('')+(extended.length?'<tr><th colspan="3">'+h(t('extra'))+'</th></tr>'+extended.map(show).join(''):'');
+ const show=(r)=>{const url=profileHref(r),name=h(label(r)),profile=url?'<a class="org-profile-link" href="'+h(url)+'">'+name+'</a>':name;return '<tr><th scope="row">'+profile+'</th><td>'+(Object.keys(r.flags).length?Object.keys(r.flags).map(k=>'<span class="pill">'+h(sourceNames[k]?.[lang==='fr'?1:0]||k)+'</span>').join(''):'<span class="small">'+h(t('none'))+'</span>')+'</td><td><button type="button" data-org="'+h(r.name)+'">'+h(t('view'))+'</button></td></tr>'};
+ const filterKey=q+'|'+cat+'|'+lang;if(filterKey!==lastFilter){page=0;lastFilter=filterKey}
+ const all=[...visible,...extended],pages=Math.max(1,Math.ceil(all.length/pageSize));page=Math.min(page,pages-1);
+ $('rows').innerHTML=all.slice(page*pageSize,(page+1)*pageSize).map(show).join('');
+ let pager=$('org-directory-pager');if(!pager){pager=document.createElement('div');pager.id='org-directory-pager';pager.className='org-directory-pager';$('rows').closest('.table-wrap').after(pager)}
+ const fr=lang==='fr';pager.replaceChildren();
+ const button=(text,delta,disabled)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.disabled=disabled;b.addEventListener('click',()=>{page+=delta;render();$('count').scrollIntoView({block:'start'})});return b};
+ const status=document.createElement('span');status.textContent=(fr?'Page ':'Page ')+(page+1)+' / '+pages+' · '+all.length+(fr?' résultats':' results');
+ pager.append(button(fr?'Précédente':'Previous',-1,page===0),status,button(fr?'Suivante':'Next',1,page>=pages-1));pager.hidden=pages<=1;
  if(!visible.length&&!extended.length)$('rows').innerHTML='<tr><td colspan="3">'+(lang==='fr'?'Aucun résultat.':'No matches.')+'</td></tr>';
  if(selected){const rec=byKey.get(getKey(selected));if(rec)detail(rec);}
 }
@@ -102,7 +117,7 @@ function detail(r){
   extra+='<p><a href="https://www.cse-cst.gc.ca/en/accountability/transparency/reports/communications-security-establishment-canada-annual-report-2025-2026" target="_blank" rel="noopener noreferrer">'+h(t('annual'))+'</a></p>';
  }
  d.innerHTML='<div class="actions" style="justify-content:space-between;align-items:center"><h2>'+h(label(r))+'</h2><button type="button" id="close">'+h(t('close'))+'</button></div>'+
- '<p class="small">'+h(r.official?t('directory'):t('sourceonly'))+'</p>'+extra+
+ '<p class="small">'+h(r.official?t('directory'):t('sourceonly'))+'</p>'+(profileHref(r)?'<p><a class="button primary" href="'+h(profileHref(r))+'">'+h(lang==='fr'?'Ouvrir le profil complet':'Open full organization profile')+'</a></p>':'')+extra+
  (links?'<h3>'+h(t('coverage'))+'</h3><ul>'+links+'</ul>':'<p>'+h(t('none'))+'</p>')+
  '<p class="small">'+h(t('scope'))+'</p>';
  $('close').addEventListener('click',()=>{d.innerHTML='';selected=null;});
