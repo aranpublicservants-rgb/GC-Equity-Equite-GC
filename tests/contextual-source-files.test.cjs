@@ -36,3 +36,12 @@ test('filtered CSV export preserves numeric cells and guards spreadsheet formula
  const csv=makeCsv(['Group','Value'],[['A, B','0'],['C','-2.3'],['D','=2+2'],['E',' +SUM(A1:A2)'],['F','X'],['G','a"b']]);
  assert.equal(csv,'\uFEFF"Group","Value"\r\n"A, B","0"\r\n"C","-2.3"\r\n"D","\'=2+2"\r\n"E","\' +SUM(A1:A2)"\r\n"F","X"\r\n"G","a""b"');
 });
+
+test('same-question comparisons retain exact categories and published zeros, never aggregate or chart suppressed values',()=>{
+ const code=source.slice(source.indexOf('function comparableShares('),source.indexOf('function shareComparison('));
+ const compare=new Function(code+';return comparableShares')(),headers=['category','question','question_value_e','shr_w_resp','total_w_resp'];
+ const rows=[['A','Q1','Yes','0.5','12'],['B','Q1','Yes','X','20'],['C','Q1','Yes','0','0'],['D','Q1','Yes','0.4','9999'],['E','Q1','Yes','0.1','20'],['E','Q1','Yes','0.2','20'],['A','Q1','No','0.5','12'],['A','Q2','Yes','1','24']];
+ assert.deepEqual(compare(headers,rows,'category','Q1','Yes'),[{category:'A',share:0.5,total:'12'},{category:'B',share:null,total:null},{category:'C',share:0,total:'0'},{category:'D',share:0.4,total:'9999'}]);
+ assert.deepEqual(compare(headers,rows,'category','Q2','Yes'),[{category:'A',share:1,total:'24'}]);
+ assert.deepEqual(compare(headers,rows,'missing','Q1','Yes'),[]);
+});
