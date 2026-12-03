@@ -13,19 +13,19 @@ const ORG='Fisheries and Oceans Canada';
   await page.goto(base+'?lang='+lang);
   await page.locator('#gce-home-hub a[href="#gce-supporting-tools"]').click();await page.locator('#gce-guided-finder > summary').click();
   await page.locator('#gca-choices [data-answer=org]').click();
-  await page.locator('#gca-org-select').waitFor();
+  await page.locator('#gca-choices button[data-organization]').first().waitFor();
  }
  for(const lang of ['en','fr']){
   const context=await browser.newContext({viewport:{width:1100,height:900}});
   const page=await context.newPage();
   await toOrganizationStep(page,lang);
   assert.equal(await page.locator('.gca-remembered').count(),0,'Nothing is offered on a fresh visit ('+lang+')');
-  await page.locator('#gca-org-select').selectOption(ORG);
+  await page.locator('#gca-choices button[data-organization="'+ORG+'"]').click();
   assert.ok((await page.locator('#gca-answer-list').textContent()).includes('Pêches')||(await page.locator('#gca-answer-list').textContent()).includes('Fisheries'),'The explicit choice is applied ('+lang+')');
   // Same tab, reload: the choice is offered back but never applied on its own.
   await toOrganizationStep(page,lang);
   assert.equal(await page.locator('.gca-remembered').count(),1,'The earlier department is offered after a reload in the same tab ('+lang+')');
-  assert.equal(await page.locator('#gca-org-select').inputValue(),'','The offer must not preselect the department ('+lang+')');
+  assert.equal(await page.locator('#gca-answer-list').getByText(/Fisheries|Pêches/).count(),0,'The offer must not preselect the department ('+lang+')');
   const stored=await page.evaluate(()=>sessionStorage.getItem('gcEquityAssistantOrganization'));
   assert.equal(stored,ORG);
   assert.equal(await page.evaluate(()=>localStorage.getItem('gcEquityAssistantOrganization')),null,'Never written to localStorage');
@@ -55,7 +55,7 @@ const ORG='Fisheries and Oceans Canada';
  // Storage that throws must not break the assistant.
  const blocked=await browser.newContext();const pb=await blocked.newPage();
  await pb.addInitScript(()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new Error('blocked');}});});
- await toOrganizationStep(pb,'en');await pb.locator('#gca-org-select').selectOption(ORG);
+ await toOrganizationStep(pb,'en');await pb.locator('#gca-choices button[data-organization="'+ORG+'"]').click();
  assert.ok((await pb.locator('#gca-answer-list').textContent()).includes('Fisheries'),'The assistant still works when storage is blocked');
  await blocked.close();
  await browser.close();server.close();
