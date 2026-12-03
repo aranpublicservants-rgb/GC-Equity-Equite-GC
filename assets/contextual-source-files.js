@@ -30,7 +30,7 @@ function matchRegistry(reg){
 }
 const designation=new Set(['emp_equity_designated_group_e','ee_e','Employment Equity Group',"Groupe d'équité en matière d'emplois"]);
 const totals=new Set(['federal public service']);
-function makeRows(reg,rest,hosted,psc,scopes,org){
+function makeRows(reg,rest,hosted,psc,scopes,org,groupOrg=null){
  const rows=[],matches=matchRegistry(reg);
  const sourceInfo=new Map((hosted.hostedAdditional?.psc||[]).map(f=>[f.name,f]));
  const fixed=(scopes.scopeOverrides||[]);
@@ -47,11 +47,11 @@ function makeRows(reg,rest,hosted,psc,scopes,org){
    const explicit=group.fields.some(h=>headers.includes(h)),designated=['women','indigenous','disability','racialized'].includes(group.key)&&headers.some(h=>designation.has(h));
    if(!explicit&&!designated)continue;
    for(const [name,part] of Object.entries(f.partitions||{})){
-    if(!totals.has(norm(name))||!safePath(part.path))continue;
+    if(!(groupOrg?matches(name)===groupOrg.id:totals.has(norm(name)))||!safePath(part.path))continue;
     rows.push({title:f.title,dataset:f.dataset,path:part.path,rows:part.rows,scope:name,source:f.publisherUrl,type:'group-breakdown'});
    }
    // Unpartitioned group tables are included only where their field actually identifies a group.
-   if(!f.partitions&&safePath(f.path)&&!headers.some(h=>/^(dept_[ef]|department_[ef]|organization_[ef]|Department or agency|Ministère ou organisme)$/.test(h)))rows.push({title:f.title,dataset:f.dataset,path:f.path,rows:f.rows,scope:'',source:f.publisherUrl,type:'group-breakdown'});
+   if(!groupOrg&&!f.partitions&&safePath(f.path)&&!headers.some(h=>/^(dept_[ef]|department_[ef]|organization_[ef]|Department or agency|Ministère ou organisme)$/.test(h)))rows.push({title:f.title,dataset:f.dataset,path:f.path,rows:f.rows,scope:'',source:f.publisherUrl,type:'group-breakdown'});
   }
  }
  if(org){
@@ -59,7 +59,7 @@ function makeRows(reg,rest,hosted,psc,scopes,org){
    for(const [name,n] of Object.entries(f.organizations||{}))if(matches(name)===org.id)rows.push({title:entry.titleEn||f.file,titleFr:entry.titleFr||f.file,dataset:'Public Service Commission staffing data',path:entry.path,rows:n,scope:name,field:f.field,type:'filtered'});
   }
   for(const f of scopes.files||[])if(matches(f.organizationScope)===org.id&&safePath(f.path))rows.push({title:f.title,dataset:f.dataset,path:f.path,rows:f.rows,scope:f.organizationScope,source:f.publisherUrl,type:'employer'});
- }else{
+ }else if(!groupOrg){
   for(const f of hosted.hostedAdditional?.women||[]){
    const name=f.name.toLowerCase();
    const match=group.key==='women'?true:group.names.some(n=>name.includes(n));
@@ -81,19 +81,32 @@ function install(target,fr,orgId){
   try{
    const [reg,rest,hosted,psc,scopes]=await load(),org=orgId?reg.organizations.find(o=>o.id===orgId):null;
    if(orgId&&!org)throw Error('Unknown organization');
-   const rows=makeRows(reg,rest,hosted,psc,scopes,org);body.replaceChildren();
+   let rows=makeRows(reg,rest,hosted,psc,scopes,org);body.replaceChildren();
    body.append(el('p',org?L(fr,'Only exact organization matches are shown here. A source may cover an earlier reporting population or period. Row counts are not employee counts.','Seuls les appariements exacts d’organisme sont affichés. Une source peut couvrir une population ou une période antérieure. Les nombres de lignes ne sont pas des effectifs.'):L(fr,'These original tables contain relevant group or intersectional breakdowns. Some include other groups too; check the published category and denominator.','Ces tableaux originaux contiennent des ventilations pertinentes par groupe ou intersection. Certains comprennent d’autres groupes; vérifiez la catégorie publiée et le dénominateur.')));
    const catalogue=el('a',L(fr,'Browse the complete source catalogue','Parcourir le catalogue complet des sources'));catalogue.href=new URL('data-catalogue.html?lang='+(fr?'fr':'en'),base).href;body.append(catalogue);
    const related=el('p');related.className='gce-context-catalogue-links';
    const families=org?[['departmental-EE','Employer equity reports','Rapports sur l’équité des employeurs'],['PSES','Employee survey source files','Fichiers sources des sondages auprès des fonctionnaires'],['PSC-staffing','Staffing source files','Fichiers sources sur la dotation']]:[['TBS-EE-reports','Employment equity reports','Rapports sur l’équité en matière d’emploi'],['PSES','Employee survey source files','Fichiers sources des sondages auprès des fonctionnaires'],['PSC-surveys','Staffing survey source files','Fichiers sources des sondages sur la dotation']];
    for(const [family,en,f] of families){const a=el('a',L(fr,en,f));a.href=new URL('data-catalogue.html?lang='+(fr?'fr':'en')+'&family='+encodeURIComponent(family),base).href;if(related.childNodes.length)related.append(document.createTextNode(' · '));related.append(a)}body.append(related);
-   if(!rows.length){body.append(el('p',L(fr,'No additional exact file matches were found in these indexes. Use the existing tables and source links on this page.','Aucun fichier additionnel apparié exactement n’a été trouvé dans ces index. Consultez les tableaux et sources de cette page.')));return}
+   const resultBody=el('div');let selectedOrg=null;
+   if(group&&!org){
+    const match=matchRegistry(reg),eligible=new Set();
+    for(const f of rest.files){if(!group.fields.some(h=>(f.headers||[]).includes(h)))continue;for(const name of Object.keys(f.partitions||{})){const id=match(name);if(id)eligible.add(id)}}
+    const orgLabel=el('label',L(fr,'Organization for this group breakdown','Organisme pour cette ventilation par groupe')),orgSelect=el('select');orgLabel.append(orgSelect);
+    const all=el('option',L(fr,'Federal public service / source-wide tables','Fonction publique fédérale / tableaux globaux'));all.value='';orgSelect.append(all);
+    for(const o of reg.organizations.filter(x=>eligible.has(x.id)).sort((a,b)=>a[fr?'fr':'en'].localeCompare(b[fr?'fr':'en'],fr?'fr':'en'))){const option=el('option',o[fr?'fr':'en']);option.value=o.id;orgSelect.append(option)}
+    body.append(orgLabel);
+    orgSelect.addEventListener('change',()=>{request++;selectedOrg=reg.organizations.find(o=>o.id===orgSelect.value)||null;rows=makeRows(reg,rest,hosted,psc,scopes,null,selectedOrg);showRows()});
+   }
+   body.append(resultBody);
+   function showRows(){
+   resultBody.replaceChildren();
+   if(!rows.length){resultBody.append(el('p',L(fr,'No additional exact file matches were found in these indexes. Use the existing tables and source links on this page.','Aucun fichier additionnel apparié exactement n’a été trouvé dans ces index. Consultez les tableaux et sources de cette page.')));return}
    const label=el('label',L(fr,'Choose an original table','Choisir un tableau original')),select=el('select');label.append(select);
    const options=new Map();
    for(const row of rows){const category=row.dataset;if(!options.has(category)){const optgroup=el('optgroup');optgroup.label=category;select.append(optgroup);options.set(category,optgroup)}const option=el('option',(fr&&row.titleFr?row.titleFr:row.title)+(row.scope?' — '+row.scope:''));option.value=String(rows.indexOf(row));options.get(category).append(option)}
-   body.append(el('p',rows.length+L(fr,' matching source-file choices',' choix de fichiers sources correspondants')),label);
-   const context=el('p'),actions=el('div');actions.className='gce-context-file-actions';const open=el('button',L(fr,'Read original rows','Lire les lignes originales'));open.type='button';const download=el('a',L(fr,'Download source file','Télécharger le fichier source'));download.download='';const publisher=el('a',L(fr,'Original publisher','Éditeur d’origine'));actions.append(open,download,publisher);body.append(context,actions);
-   const view=el('div');view.className='gce-context-preview';body.append(view);
+   resultBody.append(el('p',rows.length+L(fr,' matching source-file choices',' choix de fichiers sources correspondants')),label);
+   const context=el('p'),actions=el('div');actions.className='gce-context-file-actions';const open=el('button',L(fr,'Read original rows','Lire les lignes originales'));open.type='button';const download=el('a',L(fr,'Download source file','Télécharger le fichier source'));download.download='';const publisher=el('a',L(fr,'Original publisher','Éditeur d’origine'));actions.append(open,download,publisher);resultBody.append(context,actions);
+   const view=el('div');view.className='gce-context-preview';resultBody.append(view);
    function selected(){return rows[Number(select.value)]}
    function reset(){request++;const r=selected();view.replaceChildren();open.disabled=false;download.href=new URL(r.path,base).href;download.textContent=r.field?L(fr,'Download complete multi-organization file','Télécharger le fichier complet multi-organismes'):L(fr,'Download source file','Télécharger le fichier source');publisher.hidden=!/^https:\/\//.test(r.source||'');if(!publisher.hidden)publisher.href=r.source;context.textContent=[r.scope,r.rows!=null?r.rows.toLocaleString(fr?'fr-CA':'en-CA')+L(fr,' published rows',' lignes publiées'):'',r.field?L(fr,'Preview restricted to the exact published organization label.','Aperçu limité au libellé exact publié de l’organisme.'):L(fr,'Original source values; no aggregation.','Valeurs originales; aucune agrégation.')].filter(Boolean).join(' · ')}
    select.addEventListener('change',reset);reset();
@@ -104,12 +117,19 @@ function install(target,fr,orgId){
      let data=parsed;if(r.field){const idx=headers.indexOf(r.field);if(idx<0)throw Error('Organization field unavailable');data=data.filter(row=>norm(row[idx])===norm(r.scope));if(data.length!==r.rows)throw Error('Published row count does not match organization index')}
      view.replaceChildren();const searchLabel=el('label',L(fr,'Search these original rows','Rechercher dans ces lignes originales')),search=el('input');search.type='search';searchLabel.append(search);const status=el('p');status.setAttribute('role','status');const wrap=el('div');wrap.className='table-scroll';wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',L(fr,'Original data rows','Lignes de données originales'));
      const table=el('table'),caption=el('caption',fr&&r.titleFr?r.titleFr:r.title),thead=el('thead'),tr=el('tr');for(const header of headers){const th=el('th',header);th.scope='col';tr.append(th)}thead.append(tr);const tbody=el('tbody');table.append(caption,thead,tbody);wrap.append(table);
-     const paging=el('div'),prev=el('button',L(fr,'Previous','Précédent')),next=el('button',L(fr,'Next','Suivant'));prev.type=next.type='button';paging.className='gce-context-file-actions';paging.append(prev,next);view.append(searchLabel,status,wrap,paging);
-     let page=0;const size=20;function draw(){const q=norm(search.value),filtered=q?data.filter(row=>norm(row.join(' ')).includes(q)):data;page=Math.max(0,Math.min(page,Math.ceil(filtered.length/size)-1));tbody.replaceChildren(...filtered.slice(page*size,(page+1)*size).map(row=>{const tr=el('tr');for(let i=0;i<headers.length;i++)tr.append(el('td',row[i]??''));return tr}));status.textContent=filtered.length.toLocaleString(fr?'fr-CA':'en-CA')+L(fr,' matching rows',' lignes correspondantes')+' · '+L(fr,'Page ','Page ')+(page+1)+' / '+Math.max(1,Math.ceil(filtered.length/size));prev.disabled=page===0;next.disabled=(page+1)*size>=filtered.length}
-     search.addEventListener('input',()=>{page=0;draw()});prev.addEventListener('click',()=>{page--;draw()});next.addEventListener('click',()=>{page++;draw()});draw();
+     const paging=el('div'),prev=el('button',L(fr,'Previous','Précédent')),next=el('button',L(fr,'Next','Suivant')),exportButton=el('button',L(fr,'Download selected rows (CSV)','Télécharger les lignes sélectionnées (CSV)'));prev.type=next.type=exportButton.type='button';paging.className='gce-context-file-actions';paging.append(prev,next,exportButton);
+     const exactFilter=el('select'),filterLabel=el('label',L(fr,'Filter by published category','Filtrer par catégorie publiée'));filterLabel.append(exactFilter);
+     const fieldIndex=group?headers.findIndex(h=>group.fields.includes(h)||designation.has(h)):-1;
+     if(fieldIndex>=0){const a=el('option',L(fr,'All published categories','Toutes les catégories publiées'));a.value='';exactFilter.append(a);for(const v of [...new Set(data.map(row=>row[fieldIndex]).filter(x=>x!=null&&x!==''))].sort((a,b)=>a.localeCompare(b))){const option=el('option',v);option.value=v;exactFilter.append(option)}view.append(filterLabel)}
+     view.append(searchLabel,status,wrap,paging);
+     let page=0,filtered=data;const size=20;function draw(){const q=norm(search.value);filtered=data.filter(row=>(!q||norm(row.join(' ')).includes(q))&&(fieldIndex<0||!exactFilter.value||row[fieldIndex]===exactFilter.value));page=Math.max(0,Math.min(page,Math.ceil(filtered.length/size)-1));tbody.replaceChildren(...filtered.slice(page*size,(page+1)*size).map(row=>{const tr=el('tr');for(let i=0;i<headers.length;i++)tr.append(el('td',row[i]??''));return tr}));status.textContent=filtered.length.toLocaleString(fr?'fr-CA':'en-CA')+L(fr,' matching rows',' lignes correspondantes')+' · '+L(fr,'Page ','Page ')+(page+1)+' / '+Math.max(1,Math.ceil(filtered.length/size));prev.disabled=page===0;next.disabled=(page+1)*size>=filtered.length}
+     search.addEventListener('input',()=>{page=0;draw()});exactFilter.addEventListener('change',()=>{page=0;draw()});prev.addEventListener('click',()=>{page--;draw()});next.addEventListener('click',()=>{page++;draw()});
+     exportButton.addEventListener('click',()=>{const quote=value=>'"'+String(value??'').replace(/^[=+@\t\r]/,"'search.addEventListener('input',()=>{page=0;draw()});prev.addEventListener('click',()=>{page--;draw()});next.addEventListener('click',()=>{page++;draw()});draw();").replace(/^-([^0-9.])/,"'-$1").replace(/"/g,'""')+'"';const csvText=[headers,...filtered].map(row=>row.map(quote).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\uFEFF',csvText],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='gc-equity-selected-source-rows.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});draw();
     }catch(e){if(token===request)view.textContent=L(fr,'This source could not be previewed safely. Use the original download or publisher link.','Impossible de prévisualiser cette source en toute sécurité. Utilisez le téléchargement original ou le lien vers l’éditeur.')}
     finally{if(token===request)open.disabled=false}
    });
+   }
+   showRows();
   }catch(e){body.textContent=L(fr,'Source index unavailable. Existing data and links remain accessible.','Index de sources indisponible. Les données et liens existants restent accessibles.');started=false}
  }
  details.addEventListener('toggle',()=>{if(details.open)mount()});
