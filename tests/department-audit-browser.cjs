@@ -110,12 +110,22 @@ const server=http.createServer((req,res)=>{
    const small=await mobile.newPage();
    await small.goto(base+slug+'/?lang=fr',{waitUntil:'domcontentloaded'});
    await small.locator('#lang-fr h2').first().waitFor({timeout:30000});
-   const phoneMenu=small.locator('#lang-fr .gce-legacy-mobile-menu');
+   // The shared department menu replaces the duplicate legacy jump selector
+   // on mobile. Verify actual navigation, collapsed state and exact section order.
+   const phoneMenu=small.locator('#lang-fr .gce-dept-menu-disclosure');
    await phoneMenu.locator('summary').waitFor();
    assert.equal(await phoneMenu.evaluate(details=>details.open),false,slug+': phone section menu starts collapsed');
    await phoneMenu.locator('summary').click();
-   assert.ok(await small.locator('#lang-fr .mobile-jump select').isVisible(),slug+': mobile section selector opens');
-   assert.ok(!await small.locator('#lang-fr .contents').isVisible(),slug+': mobile sticky menu must be hidden');
+   const anchors=phoneMenu.locator('a[href^="#"]');
+   assert.ok(await anchors.first().isVisible(),slug+': mobile section links open');
+   const frIds=await small.locator('#lang-fr h2[id]').evaluateAll(els=>els.map(e=>e.id));
+   const frNav=await anchors.evaluateAll(els=>els.map(e=>e.getAttribute('href').slice(1)));
+   assert.deepEqual(frNav,frIds,slug+': French menu follows exact heading order without duplicates');
+   const destination=await anchors.first().getAttribute('href');
+   await anchors.first().click();
+   assert.equal(await phoneMenu.evaluate(details=>details.open),false,slug+': mobile menu closes after navigation');
+   assert.equal(await small.evaluate(()=>location.hash),destination,slug+': mobile section link works');
+   assert.ok(!await small.locator('#lang-fr .mobile-jump').isVisible(),slug+': duplicate legacy selector stays hidden');
    await mobile.close();
    console.log('PASS '+slug+': bilingual sections, desktop menu, mobile jump control, navigation links and browser errors');
   }
