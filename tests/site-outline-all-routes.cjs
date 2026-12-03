@@ -29,7 +29,7 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>[1280,390].map(width=
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const base='http://127.0.0.1:'+server.address().port+prefix;
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,...(process.env.GCE_CHROMIUM_EXECUTABLE?{executablePath:process.env.GCE_CHROMIUM_EXECUTABLE}:{})});
  const results=[];let next=0;
  async function worker(){
   const ctx=await browser.newContext({viewport:{width:1280,height:850}});
@@ -65,7 +65,7 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>[1280,390].map(width=
 
       const brand=shell?.querySelector('.gce-global-brand'),theme=shell?.querySelector('#gce-display-theme'),size=shell?.querySelector('#gce-display-size');
       const landing=document.querySelector('#gc-dashboard[data-home-view="home"]');
-      if(!brand||getComputedStyle(brand).backgroundColor!==(landing?'rgb(234, 243, 251)':'rgb(45, 96, 153)')||(landing&&getComputedStyle(brand).borderTopColor!=='rgb(178, 56, 68)'))findings.push('identity-blue');
+      if(!brand||getComputedStyle(brand).backgroundColor!=='rgb(234, 243, 251)'||(landing&&getComputedStyle(brand).borderTopColor!=='rgb(178, 56, 68)'))findings.push('identity-blue');
       if(!theme||!visible(theme)||!size||!visible(size)||theme.options.length!==3||size.options.length!==4)findings.push('display-controls');
       if(landing){const cards=[...landing.querySelectorAll('#gce-home-hub .gce-hub-card')],blue="rgb(234, 243, 251)",red="rgb(178, 56, 68)";if(cards.length!==3||cards.some(c=>!visible(c)||getComputedStyle(c).backgroundColor!=="rgb(255, 255, 255)"||getComputedStyle(c).borderTopColor!==red||!c.querySelector(".gce-hub-card-heading")||getComputedStyle(c.querySelector(".gce-hub-card-heading")).backgroundColor!==blue))findings.push('homepage-cards');const hero=landing.querySelector('.gce-home-headline'),sidebar=landing.querySelector('#gce-home-sidebar'),toggle=landing.querySelector('#gce-home-menu-toggle');if(!hero||getComputedStyle(hero).backgroundColor!=='rgb(226, 239, 249)'||!getComputedStyle(hero).backgroundImage.includes('radial-gradient'))findings.push('homepage-sky');if(t.width===1280&&(!sidebar||!visible(sidebar)||sidebar.getBoundingClientRect().right>hero?.getBoundingClientRect().left))findings.push('homepage-sidebar');if(t.width===390&&(!toggle||!visible(toggle)))findings.push('homepage-mobile-menu');}
       if(landing){
@@ -76,8 +76,14 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>[1280,390].map(width=
 
       }
       const content=mains[0];
+      if(!document.querySelector('#gc-dashboard')&&h1.length===1){
+       const title=getComputedStyle(h1[0]),assistant=getComputedStyle(guides[0]||brand||shell);
+       if(title.backgroundColor!=='rgb(226, 239, 249)'||title.borderBottomColor!=='rgb(178, 56, 68)'||title.color!=='rgb(23, 48, 68)')findings.push('interior-title-palette');
+       if(assistant.backgroundColor!=='rgb(255, 255, 255)'||assistant.borderTopColor!=='rgb(183, 133, 139)')findings.push('interior-assistant-palette');
+       if(getComputedStyle(document.body).backgroundColor!=='rgb(255, 255, 255)')findings.push('interior-paper');
+      }
       if(content&&t.width===1280&&!landing){const leftMenus=menus.filter(m=>m.tagName!=='SELECT'&&m.matches('.gce-section-menu,.gce-reference-contents,.gce-home-contents,.gce-evidence-contents,.systemic-hub-contents,.contents,.desktop-toc'));
-       if([...content.querySelectorAll('h2')].filter(visible).length>=5&&!leftMenus.length)findings.push('missing-desktop-left-menu');
+       if(!document.querySelector('#gc-dashboard')&&!leftMenus.length)findings.push('missing-desktop-left-menu');
        for(const menu of leftMenus){const r=menu.getBoundingClientRect();if(r.left>innerWidth/2)findings.push('right-side-menu');}
       }
       if(JSON.stringify(nav)!==JSON.stringify(['department-data','equity-groups','equity-data'].map(h=>prefix+'index.html#'+h)))findings.push('primary-navigation');
