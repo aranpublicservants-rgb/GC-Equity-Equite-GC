@@ -94,7 +94,7 @@ function render(){
  visible=rows.filter(hits).sort((a,b)=>label(a).localeCompare(label(b),lang));
  const extended=extras.filter(r=>!r.official&&hits(r)).sort((a,b)=>label(a).localeCompare(label(b),lang));
  $('count').textContent=visible.length+' '+t('results')+' ('+rows.length+' '+(lang==='fr'?'au répertoire':'in the directory')+').';
- const show=(r)=>{const url=profileHref(r),name=h(label(r)),profile=url?'<a class="org-profile-link" href="'+h(url)+'">'+name+'</a>':name;return '<tr><th scope="row">'+profile+'</th><td>'+(Object.keys(r.flags).length?Object.keys(r.flags).map(k=>'<span class="pill">'+h(sourceNames[k]?.[lang==='fr'?1:0]||k)+'</span>').join(''):'<span class="small">'+h(t('none'))+'</span>')+'</td><td><button type="button" data-org="'+h(r.name)+'">'+h(t('view'))+'</button></td></tr>'};
+ const show=(r)=>{const url=profileHref(r),name=h(label(r)),profile=url?'<a class="org-profile-link" href="'+h(url)+'">'+name+'</a>':name;return '<tr><th scope="row">'+profile+(!r.official?'<div class="small">'+h(t('sourceonly'))+'</div>':'')+'</th><td>'+(Object.keys(r.flags).length?Object.keys(r.flags).map(k=>'<span class="pill">'+h(sourceNames[k]?.[lang==='fr'?1:0]||k)+'</span>').join(''):'<span class="small">'+h(t('none'))+'</span>')+'</td><td><button type="button" data-org="'+h(r.name)+'">'+h(t('view'))+'</button></td></tr>'};
  const filterKey=q+'|'+cat+'|'+lang;if(filterKey!==lastFilter){page=0;lastFilter=filterKey}
  const all=[...visible,...extended],pages=Math.max(1,Math.ceil(all.length/pageSize));page=Math.min(page,pages-1);
  $('rows').innerHTML=all.slice(page*pageSize,(page+1)*pageSize).map(show).join('');
