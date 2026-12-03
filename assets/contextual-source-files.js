@@ -70,6 +70,11 @@ function makeRows(reg,rest,hosted,psc,scopes,org,groupOrg=null){
 }
 // RFC-style CSV reading: quoted delimiters, escaped quotes, BOM and embedded newlines.
 function csv(text){const result=[];let row=[],value='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){value+='"';i++}else if(c==='"')quoted=false;else value+=c}else if(c==='"')quoted=true;else if(c===','){row.push(value);value=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(value);if(row.some(x=>x!==''))result.push(row);row=[];value=''}else value+=c}if(row.length||value){row.push(value);result.push(row)}if(result[0]?.length)result[0][0]=result[0][0].replace(/^\uFEFF/,'');return result}
+function makeCsv(headers,rows){
+ // Protect spreadsheet users from formula execution without changing ordinary numbers.
+ const quote=value=>{let v=String(value??'');if(/^[\t\r\n]/.test(v)||(/^\s*[=+@-]/.test(v)&&!/^[-+]?\d+(?:\.\d+)?$/.test(v)))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ return '\uFEFF'+[headers,...rows].map(row=>row.map(quote).join(',')).join('\r\n');
+}
 async function read(path){const response=await fetch(new URL(path,base));if(!response.ok)throw Error('Source unavailable');if(!path.endsWith('.gz'))return response.text();const bytes=await response.arrayBuffer();const a=new Uint8Array(bytes);if(a[0]!==31||a[1]!==139)return new TextDecoder().decode(a);if(typeof DecompressionStream==='undefined')throw Error('Compressed file reader unavailable');return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
 function install(target,fr,orgId){
  if(!target||target.querySelector(':scope > .gce-context-files'))return;
@@ -135,7 +140,7 @@ function install(target,fr,orgId){
      view.append(searchLabel,status,wrap,paging);
      let page=0,filtered=data;const size=20;function draw(){const q=norm(search.value);filtered=data.filter(row=>(!q||norm(row.join(' ')).includes(q))&&(fieldIndex<0||!exactFilter.value||row[fieldIndex]===exactFilter.value));page=Math.max(0,Math.min(page,Math.ceil(filtered.length/size)-1));tbody.replaceChildren(...filtered.slice(page*size,(page+1)*size).map(row=>{const tr=el('tr');for(let i=0;i<headers.length;i++)tr.append(el('td',row[i]??''));return tr}));status.textContent=filtered.length.toLocaleString(fr?'fr-CA':'en-CA')+L(fr,' matching rows',' lignes correspondantes')+' · '+L(fr,'Page ','Page ')+(page+1)+' / '+Math.max(1,Math.ceil(filtered.length/size));prev.disabled=page===0;next.disabled=(page+1)*size>=filtered.length}
      search.addEventListener('input',()=>{page=0;draw()});exactFilter.addEventListener('change',()=>{page=0;draw()});prev.addEventListener('click',()=>{page--;draw()});next.addEventListener('click',()=>{page++;draw()});
-     exportButton.addEventListener('click',()=>{const quote=value=>'"'+String(value??'').replace(/^[=+@\t\r]/,"'search.addEventListener('input',()=>{page=0;draw()});prev.addEventListener('click',()=>{page--;draw()});next.addEventListener('click',()=>{page++;draw()});draw();").replace(/^-([^0-9.])/,"'-$1").replace(/"/g,'""')+'"';const csvText=[headers,...filtered].map(row=>row.map(quote).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\uFEFF',csvText],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='gc-equity-selected-source-rows.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});draw();
+     exportButton.addEventListener('click',()=>{const csvText=makeCsv(headers,filtered);const url=URL.createObjectURL(new Blob([csvText],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='gc-equity-selected-source-rows.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});draw();
     }catch(e){if(token===request)view.textContent=L(fr,'This source could not be previewed safely. Use the original download or publisher link.','Impossible de prévisualiser cette source en toute sécurité. Utilisez le téléchargement original ou le lien vers l’éditeur.')}
     finally{if(token===request)open.disabled=false}
    });
@@ -150,7 +155,7 @@ if(dept){
  for(const [l,id] of [['en','data-library'],['fr','bibliotheque']]){const profile=main.querySelector('#lang-'+l),h=profile?.querySelector('#'+id);install(h?.closest('section'),l==='fr',orgId)}
 }else if(group){
  // Keep a single panel beside the source section, not another global menu.
- const add=()=>{const fr=document.documentElement.lang.startsWith('fr'),id=fr?'fr':'en';let target=[...main.querySelectorAll('section')].find(s=>s.querySelector(':scope > h2#sources,:scope > h2#sources-fr')||s.id==='sources'&&s.getClientRects().length)||main;const old=main.querySelector('.gce-context-files');if(old?.dataset.lang===id)return;if(old)old.remove();install(target,fr,null);const panel=target.querySelector(':scope > .gce-context-files');if(panel)panel.dataset.lang=id};
+ const add=()=>{const fr=document.documentElement.lang.startsWith('fr'),id=fr?'fr':'en';let target=[...main.querySelectorAll('section')].find(s=>s.getClientRects().length&&(s.matches('#sources,#sources-fr')||s.querySelector(':scope > h2#sources,:scope > h2#sources-fr')||/^(sources and method|sources, method|sources et méthode|sources, méthode)/i.test(s.querySelector(':scope > h2')?.textContent.trim()||'')))||main;const old=main.querySelector('.gce-context-files');if(old?.dataset.lang===id)return;if(old)old.remove();install(target,fr,null);const panel=target.querySelector(':scope > .gce-context-files');if(panel)panel.dataset.lang=id};
  add();new MutationObserver(add).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 }
 })();
