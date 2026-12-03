@@ -281,7 +281,8 @@ if(!home){
    /\/equity-history\/employee-networks\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('#employee-history-section-nav'):
    /\/equity-history\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('#secnav'):
    /\/reports\.html$/.test(location.pathname)?main.querySelector('nav.report-nav'):
-   /\/barrier-comparisons\/(?:index\.html)?$/.test(location.pathname)?main.querySelector('.barrier-controls'):null;
+   /\/barrier-comparisons\/(?:index\.html)?$/.test(location.pathname)?main.querySelector('.barrier-controls'):
+   !existing?[...main.querySelectorAll('nav.toc')].find(n=>{const links=[...n.querySelectorAll('a[href]')];return links.length>2&&!n.querySelector('button,select,input,textarea,form')&&links.every(a=>a.getAttribute('href').startsWith('#')&&document.getElementById(a.hash.slice(1)));}):null;
  if(nativeMenu && nativeMenu.querySelector('a[href],button')){
   const layout=document.createElement('div');layout.className='gce-page-layout';
   const menu=document.createElement('aside');menu.className='gce-section-menu gce-native-section-menu';
@@ -292,15 +293,11 @@ if(!home){
   update();new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['lang']});
   main.before(layout);layout.append(menu,main);details.append(summary,nativeMenu);menu.append(details);
   nativeMenu.classList.add('gce-native-section-nav');
-  if(nativeMenu.id==='employee-history-section-nav'){
-   const periods=main.querySelector('nav.period-nav');
-   const periodLabel=periods&&document.getElementById(periods.getAttribute('aria-labelledby'));
-   if(periods&&periodLabel){
-    const caption=document.createElement('p');caption.id=periodLabel.id;
-    caption.append(...periodLabel.childNodes);periodLabel.remove();
-    details.append(caption,periods);
-    periods.classList.add('gce-native-section-nav');
-   }
+  // Keep the descriptive period cards in the article, where readers can see them.
+  if(nativeMenu.matches('nav.toc')){
+   nativeMenu.classList.add('gce-reused-toc');
+   const heading=nativeMenu.querySelector(':scope > h2,:scope > h3');
+   if(heading)heading.classList.add('gce-toc-original-title');
   }
   if(nativeMenu.matches('.barrier-controls')){
    menu.classList.add('gce-barrier-filter-menu');
@@ -324,18 +321,18 @@ if(!home){
   }
   function refreshMenu(){
    main.querySelectorAll('h1').forEach(h=>{if(!h.closest('dialog'))h.classList.add('gce-page-title')});
-   const candidates=[...main.querySelectorAll('h2,h3')].filter(h=>visible(h)&&label(h)&&!h.closest('table,figure,.gcw-dialog,.gce-data-assistant')&&(h.tagName==='H2'||h.id||h.parentElement?.matches('section,article,.subsection[id],.period[id]')));
+   const candidates=[...main.querySelectorAll('h2,h3')].filter(h=>visible(h)&&label(h)&&!h.closest('table,figure,.gcw-dialog,.gce-data-assistant,aside')&&(h.tagName==='H2'||h.id||h.parentElement?.matches('section,article,.subsection[id],.period[id]')));
    used.clear();const rows=[];
    for(const h of candidates){const id=sectionTarget(h);if(used.has(id))continue;used.add(id);rows.push({id,label:label(h),sub:h.tagName==='H3'})}
    if(!rows.length)return;
    // Preserve every original jump destination. Only suppress a contextual
    // menu once every one of its links is present in the shared outline.
-   const redundant=[...main.querySelectorAll('nav.jump,nav.period-nav')].filter(n=>{
+   const redundant=[...main.querySelectorAll('nav.jump,nav.period-nav,nav.toc')].filter(n=>{
     if(n.querySelector('button,select,input,textarea,form'))return false;
     const links=[...n.querySelectorAll('a[href]')];
     return links.length>1&&links.every(a=>a.getAttribute('href').startsWith('#')&&rows.some(row=>row.id===decodeURIComponent(a.hash.slice(1))));
    });
-   for(const n of redundant)n.classList.add('gce-replaced-toc');
+   for(const n of main.querySelectorAll('nav.jump,nav.period-nav,nav.toc'))n.classList.toggle('gce-replaced-toc',redundant.includes(n));
    if(!menu){
     layout=document.createElement('div');layout.className='gce-page-layout';
     menu=document.createElement('aside');menu.className='gce-section-menu';
@@ -343,14 +340,14 @@ if(!home){
     const summary=document.createElement('summary');summary.className='gce-section-menu-title';
     nav=document.createElement('nav');ul=document.createElement('ul');nav.append(ul);details.append(summary,nav);menu.append(details);
     main.before(layout);layout.append(menu,main);
-    // The old inline table of contents remains available without JavaScript.
-    for(const old of main.querySelectorAll('nav.toc'))if(old.querySelectorAll('a[href^="#"]').length>2)old.classList.add('gce-replaced-toc');
+    // A contextual menu is hidden only if all its destinations remain reachable.
    }
    const heading=t('On this page','Sur cette page');details.querySelector('summary').textContent=heading;nav.setAttribute('aria-label',heading);
    const signature=JSON.stringify(rows);if(signature===lastSignature)return;lastSignature=signature;
    const fragment=document.createDocumentFragment();
    for(const row of rows){const li=document.createElement('li'),a=document.createElement('a');if(row.sub)li.className='gce-subheading';a.href='#'+encodeURIComponent(row.id);a.textContent=row.label;li.append(a);fragment.append(li)}
    ul.replaceChildren(fragment);
+   nav.dispatchEvent(new Event('gce:menu-updated'));
    nav.querySelectorAll('a').forEach(a=>{if(a.hash===location.hash)a.setAttribute('aria-current','location')});
   }
   const queue=()=>{clearTimeout(timer);timer=setTimeout(refreshMenu,250)};
@@ -367,6 +364,36 @@ if(!home){
   };
   const scheduleCurrent=()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(currentSection)};
   window.addEventListener('scroll',scheduleCurrent,{passive:true});window.addEventListener('hashchange',scheduleCurrent);scheduleCurrent();
+ }
+}
+// Add a small local section finder only to long, flat section lists. It never
+// filters the page contents or changes any source/data table.
+function enhanceSectionFinder(nav){
+ if(!nav||nav.dataset.gceSectionFinder||nav.querySelector('details,select,button,input,form'))return;
+ const links=()=>[...nav.querySelectorAll('a[href^="#"]')];
+ if(links().length<12)return;
+ const entries=links().map(a=>a.closest('li')).filter(Boolean);
+ if(entries.length!==links().length||new Set(entries).size!==entries.length||entries.some(li=>li.querySelector('ul,ol')))return;
+ nav.dataset.gceSectionFinder='1';
+ const wrap=document.createElement('div');wrap.className='gce-section-finder';
+ const label=document.createElement('label'),input=document.createElement('input'),status=document.createElement('p');
+ input.type='search';input.autocomplete='off';status.className='gce-section-finder-status';status.setAttribute('role','status');
+ label.append(input);wrap.append(label,status);nav.before(wrap);
+ const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const filter=()=>{const q=normalize(input.value.trim());let count=0;for(const a of links()){const li=a.closest('li');if(!li)continue;const match=normalize(a.textContent).includes(q);li.hidden=!match;if(match)count++}status.textContent=q?(count?t(count+' matching sections',count+' sections correspondantes'):t('No matching sections','Aucune section correspondante')):''};
+ const localize=()=>{input.placeholder=t('Find a section','Trouver une section');input.setAttribute('aria-label',input.placeholder);filter()};
+ input.addEventListener('input',filter);nav.addEventListener('gce:menu-updated',filter);new MutationObserver(localize).observe(root,{attributes:true,attributeFilter:['lang']});localize();
+}
+if(!home){
+ const scan=()=>{for(const nav of document.querySelectorAll('.gce-section-menu nav,.page-grid>.contents, .desktop-toc nav'))enhanceSectionFinder(nav)};
+ scan();let finderTimer;new MutationObserver(()=>{clearTimeout(finderTimer);finderTimer=setTimeout(scan,200)}).observe(main,{childList:true,subtree:true});
+ // A simple end-of-page return link; leave existing navigation and footer alone.
+ if(!main.querySelector('.gce-return-to-start')){
+  const p=document.createElement('p');p.className='gce-return-to-start';
+  const a=document.createElement('a');a.href='#gce-global-shell';p.append(a);
+  const localize=()=>a.textContent=t('↑ Back to top','↑ Retour en haut');
+  localize();new MutationObserver(localize).observe(root,{attributes:true,attributeFilter:['lang']});
+  const footer=main.querySelector(':scope > footer');if(footer)footer.before(p);else main.append(p);
  }
 }
 new MutationObserver(refreshLabels).observe(root,{attributes:true,attributeFilter:['lang']});
