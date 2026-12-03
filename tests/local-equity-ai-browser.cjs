@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
  for(const lang of ['en','fr'])for(const width of [1280,390]){
   const ctx=await browser.newContext({viewport:{width,height:900},locale:lang==='fr'?'fr-CA':'en-CA'});await ctx.addInitScript(()=>{try{Object.defineProperty(window,'Summarizer',{configurable:true,value:undefined});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.__gceTestCopied=text}}})}catch{}});
   const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(30000);
-  await p.goto(base+'?lang='+lang,{waitUntil:'domcontentloaded'});await p.locator('#gce-home-hub a[href="#gce-supporting-tools"]').click();await p.locator('#gce-local-query').waitFor({state:'visible'});
+  await p.goto(base+'?lang='+lang,{waitUntil:'domcontentloaded'});await p.locator('#gce-home-hub a[href="#gce-supporting-tools"]').click();await p.locator('#gce-assistant-question > summary').click();await p.locator('#gce-local-query').waitFor({state:'visible'});
   await p.locator('#gce-local-query').fill(lang==='fr'?'mon gestionnaire refuse le télétravail':'my boss will not let me work from home');
   await p.locator('#gce-local-search button[type=submit]').click();
   await p.locator('#gce-local-search ol a[href*="duty-to-accommodate"]').first().waitFor({state:'visible'});

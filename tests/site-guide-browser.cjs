@@ -64,8 +64,9 @@ async function test(){
     assert.equal(await guide.getAttribute('id'),'gce-home-ai-guide');
     await checkIcon(guide);
     assert.equal(await guide.getByRole('button').count(),0,'No chart controls inside the homepage launcher');
-    await page.locator('#gce-local-query').waitFor();
-    assert.equal(await page.locator('#gce-guided-finder').evaluate(el=>el.open),false,'Asking a question is the default');
+    await page.locator('#gce-topic-browser [data-topic-picker] button').first().waitFor();
+    assert.equal(await page.locator('#gce-assistant-question').evaluate(el=>el.open),false,'Browsing is the default');
+    assert.equal(await page.locator('#gce-guided-finder').evaluate(el=>el.open),false,'The dataset filter is optional');
     await page.locator('#gce-guided-finder > summary').click();
     const option=id=>page.locator('#gca-choices [data-answer="'+id+'"]');
     await option('public').waitFor();
@@ -106,7 +107,7 @@ async function test(){
     assert.ok(await page.locator('#route-query').isVisible(),'The directory filter is a separate tool');
     assert.equal(await guide.getAttribute('href'),expected.href);
     await guide.click();await page.waitForURL(expected.href);
-    await input.waitFor();
+    await page.locator('#gce-topic-heading').waitFor();
     await page.locator('#gce-guided-finder > summary').click();
     await option('org').click();
     await page.locator('#gca-org-search').fill('Fisheries');

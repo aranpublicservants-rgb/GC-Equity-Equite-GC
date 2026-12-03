@@ -29,4 +29,5 @@ jobs:
           node tests/data-assistant-browser.cjs
           node tests/data-assistant-specialty-browser.cjs
           node tests/data-assistant-question-browser.cjs
+          node tests/data-assistant-topic-browser.cjs
           node tests/data-assistant-context-browser.cjs
