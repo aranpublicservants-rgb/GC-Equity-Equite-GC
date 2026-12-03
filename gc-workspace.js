@@ -378,4 +378,4 @@ function init(){document.body.classList.add('gcw-page');const file=location.path
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 
-;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-built-in]'))return;const s=document.createElement('script');s.dataset.gceBuiltIn='true';s.src=new URL('gc-built-in-ai.js?v=20261130-2',here.src).href;s.defer=true;document.head.append(s)})();
+;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-built-in]'))return;const s=document.createElement('script');s.dataset.gceBuiltIn='true';s.src=new URL('gc-built-in-ai.js?v=20261203-assistant',here.src).href;s.defer=true;document.head.append(s)})();
