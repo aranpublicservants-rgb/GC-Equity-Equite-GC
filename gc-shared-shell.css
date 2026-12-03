@@ -446,3 +446,13 @@ body:has(.gce-global-language:not([hidden])) [data-gce-native-language]{
  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],.dark,.hc,.high-contrast) .gce-context-files>summary{color:#245e94}
 }
 @media print{.gce-context-files{display:none!important}}
+
+/* Same-question comparisons use original published shares, never combined categories. */
+@media screen{
+ .gce-source-compare{margin:.8rem 0;padding:.65rem;border:1px solid var(--gce-page-line,#b9cad8);border-radius:.4rem;min-width:0;max-width:100%}
+ .gce-source-compare>summary{font-weight:650;cursor:pointer;padding:.5rem 0;line-height:1.5}
+ .gce-source-share-chart{max-width:100%;min-width:0}
+ .gce-source-share-chart progress{display:block;width:100%;max-width:14rem;height:.8rem;margin:.35rem 0;accent-color:#528cc4}
+ .gce-source-share-chart progress::-webkit-progress-value{background:#528cc4}
+ .gce-source-share-chart progress::-moz-progress-bar{background:#528cc4}
+}
