@@ -13,7 +13,7 @@
 <script>(function(){try{var theme=localStorage.getItem('gcEquityTheme');if(theme==='dark'||theme==='contrast')document.documentElement.dataset.theme=theme;var p=new URLSearchParams(location.search).get('lang');document.documentElement.lang=p==='fr'||p==='en'?p:(localStorage.getItem('gcEquityLang')==='fr'?'fr':'en');}catch(e){}})();</script>
 <link rel="stylesheet" href="gc-workspace.css?v=20261116-2">
 <link rel="stylesheet" href="gc-dashboard.css?v=20261118-profile-1">
-<link rel="stylesheet" href="gc-data-assistant.css?v=20261130-1">
+<link rel="stylesheet" href="gc-data-assistant.css?v=20261203-choices">
 <script src="gc-ai.js?v=20261126-privacy-1" defer></script>
 <script src="gc-workspace.js?v=20261202-nav-icons-1" defer></script>
 <script src="gc-data-library.js?v=20261116-2" defer></script>
@@ -23,7 +23,7 @@
 <script src="gc-department-profile.js?v=20261118-profile-1" defer></script>
 <script src="gc-dashboard.js?v=20261130-flow-2" defer></script>
 <script src="gc-data-assistant-flow.js?v=20261117-1" defer></script>
-<script src="gc-data-assistant.js?v=20261130-1" defer></script>
+<script src="gc-data-assistant.js?v=20261203-choices" defer></script>
 
 <style>
 .gce-companion-directory{border:2px solid #39739b;border-radius:14px;padding:clamp(1rem,2.3vw,1.55rem);margin:1.6rem 0;display:flex;align-items:center;justify-content:space-between;gap:1.1rem;background:var(--gw-card,#fff);flex-wrap:wrap}
@@ -334,7 +334,7 @@ html[data-theme=contrast] #gce-home-hub .gce-hub-number{color:inherit}
 <main id="gcw-home" class="gcw-frame gcw-landing">
 <div id="gc-dashboard">
 <div class="gce-home-actions">
-<a id="gce-home-ai-guide" href="#gce-front-door"><span class="gce-site-assistant-icon" aria-hidden="true"></span><span data-gce-en="Site Assistant" data-gce-fr="Assistant du site">Site Assistant</span></a><button type="button" id="gce-home-menu-toggle" aria-controls="gce-home-sidebar" aria-expanded="false" hidden><span aria-hidden="true">☰</span> <span data-gce-en="Menu" data-gce-fr="Menu">Menu</span></button></div>
+<a id="gce-home-ai-guide" href="#data-assistant"><span class="gce-site-assistant-icon" aria-hidden="true"></span><span data-gce-en="Site Assistant" data-gce-fr="Assistant du site">Site Assistant</span></a><button type="button" id="gce-home-menu-toggle" aria-controls="gce-home-sidebar" aria-expanded="false" hidden><span aria-hidden="true">☰</span> <span data-gce-en="Menu" data-gce-fr="Menu">Menu</span></button></div>
 <div class="gce-home-layout"><button type="button" id="gce-home-menu-backdrop" aria-label="Close menu / Fermer le menu" hidden></button><nav id="gce-home-sidebar" class="gce-two-choices gce-home-contents" aria-label="Main data areas" data-gce-aria-en="Main data areas" data-gce-aria-fr="Principaux domaines de données"><p class="gce-sidebar-title" data-gce-en="Explore GC Equity" data-gce-fr="Explorer Équité-GC">Explore GC Equity</p><a id="gce-home-back" class="gce-home-back" href="./" data-gce-en="Home" data-gce-fr="Accueil">Home</a>
 <article class="gce-choice"><a href="#department-data" class="gce-primary-choice" data-gce-en="Departments and agencies" data-gce-fr="Ministères et organismes">Departments and agencies</a></article>
 <article class="gce-choice"><a href="#equity-groups" class="gce-primary-choice" data-gce-en="Equity groups" data-gce-fr="Groupes visés par l’équité">Equity groups</a></article>
@@ -472,15 +472,16 @@ html[data-theme=contrast] #gce-home-hub .gce-hub-number{color:inherit}
 <li><a href="equity-history/employee-networks/#governance"  data-gce-en="Changes in network governance" data-gce-fr="Évolution de la gouvernance des réseaux">Changes in network governance</a></li>
 </ul><span id="employee-network-history"></span></details>
 </div></section>
-<details id="gce-supporting-tools" class="gce-primer"><summary data-gce-en="Search, help and supporting resources" data-gce-fr="Recherche, aide et ressources complémentaires">Search, help and supporting resources</summary><section id="gce-front-door" class="gce-front-door" aria-labelledby="gce-find-title">
-<h2 id="gce-find-title" data-gce-en="Site Assistant" data-gce-fr="Assistant du site">Site Assistant</h2>
+<details id="gce-supporting-tools" class="gce-primer"><summary data-gce-en="Search, help and supporting resources" data-gce-fr="Recherche, aide et ressources complémentaires">Search, help and supporting resources</summary><details id="gce-guided-finder" class="gce-primer"><summary data-gce-en="Help me find the right data: guided assistant" data-gce-fr="Aidez-moi à trouver les bonnes données : assistant guidé">Help me find the right data: guided assistant</summary><section id="data-assistant" aria-labelledby="gca-title" tabindex="-1"><h2 id="gca-title">GC Equity data assistant / Assistant de données Équité-GC</h2><p>Enable JavaScript to use the guided dataset finder. The data tables below remain available. / Activez JavaScript pour utiliser la recherche guidée. Les tableaux ci-dessous restent disponibles.</p></section></details><p class="gce-keyword-jump"><a href="#gce-front-door" data-gce-en="Search the site by keyword instead" data-gce-fr="Rechercher plutôt par mot-clé sur le site">Search the site by keyword instead</a></p>
+<section id="gce-front-door" class="gce-front-door" aria-labelledby="gce-find-title">
+<h2 id="gce-find-title" data-gce-en="Search by keyword" data-gce-fr="Rechercher par mot-clé">Search by keyword</h2>
 <form id="gce-quick-search" role="search">
 <label for="gce-query" data-gce-en="Search public data and workplace tools" data-gce-fr="Rechercher des données publiques et des outils de travail">Search public data and workplace tools</label>
 <div class="gce-search-row"><input id="gce-query" type="search" autocomplete="off" maxlength="160" aria-describedby="gce-search-note" data-gce-en="For example: harassment at CRA, Black promotions, medical note" data-gce-fr="Par exemple : harcèlement à l’ARC, promotions des employés noirs, billet médical" placeholder="For example: harassment at CRA, Black promotions, medical note"><button type="submit"><span  data-gce-en="Find" data-gce-fr="Rechercher">Find</span></button></div>
 <p id="gce-search-note" class="gce-footnote" data-gce-en="Search runs on this page. Use general topics only; do not enter names, case details or protected information." data-gce-fr="La recherche se fait sur cette page. Utilisez des sujets généraux seulement; n’entrez pas de noms, de détails de cas ni de renseignements protégés.">Search runs on this page. Use general topics only; do not enter names, case details or protected information.</p>
 </form><div id="gce-quick-status" role="status" aria-live="polite"></div><ul id="gce-quick-results"></ul>
 </section>
-<details id="gce-guided-finder" class="gce-primer"><summary data-gce-en="Help me find the right data: guided assistant" data-gce-fr="Aidez-moi à trouver les bonnes données : assistant guidé">Help me find the right data: guided assistant</summary><section id="data-assistant" aria-labelledby="gca-title"><h2 id="gca-title">GC Equity data assistant / Assistant de données Équité-GC</h2><p>Enable JavaScript to use the guided dataset finder. The data tables below remain available. / Activez JavaScript pour utiliser la recherche guidée. Les tableaux ci-dessous restent disponibles.</p></section></details>
+
 <details id="understand-data" class="gce-primer">
 <summary data-gce-en="Methodology and glossary: choose the right source" data-gce-fr="Méthodologie et glossaire : choisir la bonne source">Methodology and glossary: choose the right source</summary>
 <div class="gce-primer-body">
@@ -668,10 +669,11 @@ function setHomeTopicPanels(){
 }
 setHomeTopicPanels();
 homeTopicsNarrow.addEventListener('change',setHomeTopicPanels);
-// Use the existing help route, then give keyboard users a visible search entry.
+// Open the guided categories and focus the first question without opening a phone keyboard.
 $('gce-home-ai-guide')?.addEventListener('click',event=>{
  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
- requestAnimationFrame(()=>{const input=$('gce-local-query')||$('gce-query');if(input?.getClientRects().length)input.focus({preventScroll:true});});
+ $('gce-guided-finder').open=true;
+ requestAnimationFrame(()=>($('gca-question')||$('data-assistant'))?.focus({preventScroll:true}));
 });
 document.addEventListener('click',e=>{
  const action=e.target.closest('[data-gcw="guide"]');if(action){if(new URL(location.href).searchParams.get('view')!=='table')show('help');$('gce-supporting-tools').open=true;$('gce-guided-finder').open=true;}

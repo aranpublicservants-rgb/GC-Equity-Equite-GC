@@ -57,13 +57,27 @@ async function test(){
     assert.equal(await page.locator('#gce-global-shell nav a').count(),3);
     const expected=new URL('index.html',base);
     expected.searchParams.set('lang',lang);
-    expected.hash='gce-front-door';
+    expected.hash='data-assistant';
     await guide.press('Enter');
     await page.waitForURL(expected.href);
     assert.equal(await guide.count(),1,'The homepage must not duplicate its pinned launcher');
     assert.equal(await guide.getAttribute('id'),'gce-home-ai-guide');
     await checkIcon(guide);
     assert.equal(await guide.getByRole('button').count(),0,'No chart controls inside the homepage launcher');
+    const option=id=>page.locator('#gca-choices [data-answer="'+id+'"]');
+    await option('public').waitFor();
+    assert.equal(await option('org').isVisible(),true);
+    const box=await option('public').boundingBox();
+    assert.ok(box.height>=44&&box.x+box.width<=width+1,'The category is easy to tap and fits the screen');
+    assert.notEqual(await page.evaluate(()=>document.activeElement?.id),'gce-local-query','Guided entry does not open a phone keyboard');
+    await option('public').click();
+    await option('experience').click();
+    await option('i').click();
+    await option('harassment').waitFor();
+    assert.equal(await option('discrimination').isVisible(),true);
+    await option('harassment').click();
+    await page.locator('#gca-datasets article').first().waitFor();
+    await page.locator('.gce-keyword-jump a').click();
     const input=page.locator('#gce-local-query');
     await input.waitFor();
     const ai=page.getByRole('button',{name:lang==='fr'?'Rechercher par sens (IA)':'Search by meaning (AI)',exact:true});
@@ -80,21 +94,23 @@ async function test(){
     await result.click();
     await page.waitForURL(u=>u.pathname.endsWith('/duty-to-accommodate/'));
 
-    // On the directory, reveal the equivalent local search without a round trip home.
+    // The directory has its own filter, but the Site Assistant opens the same guided choices.
     await page.goto(new URL('website-directory/?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
     await guide.waitFor();
-    assert.equal(await guide.getAttribute('href'),'#gce-local-search');
-    await guide.click();
-    assert.equal(new URL(page.url()).hash,'#gce-local-search');
-    assert.ok(await page.locator('#gce-local-query').isVisible());
-    await page.waitForFunction(()=>document.activeElement?.id==='gce-local-query');
+    assert.ok(await page.locator('#route-query').isVisible(),'The directory filter is a separate tool');
+    assert.equal(await guide.getAttribute('href'),expected.href);
+    await guide.click();await page.waitForURL(expected.href);
+    await option('org').click();
+    await page.locator('#gca-org-search').fill('Fisheries');
+    const matchingOrg=page.locator('#gca-choices button[data-organization="Fisheries and Oceans Canada"]');
+    await matchingOrg.click();await option('staffing').waitFor();
+    await page.locator('.gce-keyword-jump a').click();
     await input.fill('zzzqxxyvvqzzzxx');
     await input.press('Enter');
     await page.locator('#gce-local-search a[href*="website-directory"]').waitFor();
     await page.getByRole('button',{name:lang==='fr'?'Effacer':'Clear',exact:true}).click();
     assert.equal(await input.inputValue(),'');
     assert.equal(await page.locator('#gce-local-search a[href*="website-directory"]').count(),0);
-    assert.ok(await page.locator('#route-query').isVisible(),'The directory filter is a separate tool');
     console.log('Site guide verified:',lang,width);
    }finally{await context.close()}
   }
