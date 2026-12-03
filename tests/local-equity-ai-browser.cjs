@@ -22,8 +22,9 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
   await p.waitForFunction(expected=>document.querySelector('#gce-local-search ol a')?.href.includes(expected),lang==='fr'?'/communities/black/':'/elections-canada/');
   assert.match(await p.locator('#gce-local-search ol a').first().getAttribute('href'),lang==='fr'?/communities\/black\//:/elections-canada\//);
 
-  await p.locator('#gce-safe-ai > summary').click();await p.getByRole('button',{name:lang==='fr'?'Voir les extraits clés':'Show key excerpts',exact:true}).click();
-  assert.ok(await p.locator('#gce-safe-ai .gce-local-panel li').count()>0);
+  assert.equal(await p.locator('details#gce-safe-ai').count(),0);
+  await p.locator('#gce-more-home > summary').click();await p.getByRole('button',{name:lang==='fr'?'Voir les extraits clés':'Show key excerpts',exact:true}).click();
+  assert.ok(await p.locator('#gce-more-home .gce-local-panel li').count()>0);
   await p.goto(base+'isc/?lang='+lang,{waitUntil:'domcontentloaded'});
   const findings=p.locator('#gce-key-findings');await findings.locator('select').waitFor({state:'visible'});
   const choices=await findings.locator('select option').count();assert.ok(choices>1);

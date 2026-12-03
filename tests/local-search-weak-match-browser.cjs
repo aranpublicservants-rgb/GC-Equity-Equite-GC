@@ -50,7 +50,7 @@ const CASES={
      let requested=0,release;const barrier=new Promise(resolve=>{release=resolve});
      await testPage.route('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1',async route=>{requested++;await barrier;await route.abort('failed')});
      await testPage.goto(base+'?lang='+lang);await testPage.locator('#gce-home-hub a[href="#gce-supporting-tools"]').click();await testPage.locator('#gce-assistant-question > summary').click();
-     const panel=testPage.locator('#gce-local-search'),input=panel.locator('input[type=search]'),submit=panel.locator('button[type=submit]'),smart=panel.getByRole('button',{name:lang==='en'?'Search by meaning (AI)':'Rechercher par sens (IA)',exact:true}),state=panel.locator('[role=status]').first();
+     const panel=testPage.locator('#gce-local-search'),input=panel.locator('input[type=search]'),submit=panel.locator('button[type=submit]'),smart=panel.getByRole('button',{name:lang==='en'?'Search by meaning':'Rechercher par sens',exact:true}),state=panel.locator('[role=status]').first();
      await input.waitFor();await input.fill(CASES[lang].strong[0]);await submit.click();
      await state.filter({hasText:CASES[lang].ok}).waitFor();
      const links=()=>panel.locator('ol a').evaluateAll(aa=>aa.map(a=>a.href));
@@ -58,12 +58,12 @@ const CASES={
      assert.equal(requested,0,'Ordinary search must not download the model');
      await panel.locator('details.gce-assistant-options summary').click();
      await smart.click();
-     await state.filter({hasText:lang==='en'?'Loading local AI':'Chargement de l’IA locale'}).waitFor();
+     await state.filter({hasText:lang==='en'?'Loading meaning search':'Chargement de la recherche par sens'}).waitFor();
      assert.deepEqual(await links(),ordinary,'Ordinary links remain visible while the optional model loads');
      assert.equal(await smart.isEnabled(),false);
      assert.equal(await submit.isEnabled(),true);
      release();
-     await state.filter({hasText:lang==='en'?'AI model unavailable':'Modèle d’IA indisponible'}).waitFor();
+     await state.filter({hasText:lang==='en'?'Search by meaning is unavailable':'La recherche par sens n’est pas disponible'}).waitFor();
      assert.deepEqual(await links(),ordinary,'Model failure preserves ordinary search results');
      assert.equal(await smart.isEnabled(),true);
      assert.equal(requested,1,'Optional model request intercepted');

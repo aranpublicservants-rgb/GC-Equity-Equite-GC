@@ -28,6 +28,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(await buttons.count(),11);
    assert.equal(await p.locator('#gce-assistant-question').evaluate(el=>el.open),false);
    assert.equal(await panel.isVisible(),false);
+   assert.equal(await p.locator('details#gce-safe-ai').count(),0);
    assert.equal(await p.locator('#gce-topic-heading').innerText(),lang==='fr'?'Parcourir par sujet':'Browse by topic');
    for(const btn of await buttons.all()){
     const box=await btn.boundingBox(); assert(box.height>=44&&box.x>=0&&box.x+box.width<=width+1);
