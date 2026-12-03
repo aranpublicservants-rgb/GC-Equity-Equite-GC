@@ -378,7 +378,7 @@ function enhanceSectionFinder(nav){
  const wrap=document.createElement('div');wrap.className='gce-section-finder';
  const label=document.createElement('label'),input=document.createElement('input'),status=document.createElement('p');
  input.type='search';input.autocomplete='off';status.className='gce-section-finder-status';status.setAttribute('role','status');
- label.append(input);wrap.append(label,status);nav.before(wrap);
+ label.append(input);wrap.append(label,status);if(nav.matches('.contents')){const list=nav.querySelector(':scope > ol,:scope > ul');if(list)list.before(wrap);else nav.prepend(wrap)}else nav.before(wrap);
  const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const filter=()=>{const q=normalize(input.value.trim());let count=0;for(const a of links()){const li=a.closest('li');if(!li)continue;const match=normalize(a.textContent).includes(q);li.hidden=!match;if(match)count++}status.textContent=q?(count?t(count+' matching sections',count+' sections correspondantes'):t('No matching sections','Aucune section correspondante')):''};
  const localize=()=>{input.placeholder=t('Find a section','Trouver une section');input.setAttribute('aria-label',input.placeholder);filter()};
