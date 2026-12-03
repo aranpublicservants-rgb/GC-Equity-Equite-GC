@@ -314,3 +314,67 @@ body:has(.gce-global-language:not([hidden])) [data-gce-native-language]{
  body:has(.gce-global-shell) main :is(.controls,.filters,.filter-row,.filterbar) :is(select,input:not([type=checkbox]):not([type=radio]),textarea){min-inline-size:0}
 }
 @media print{.gce-section-finder,.gce-return-to-start{display:none!important}}
+
+/* The light display uses the homepage palette on every content template.
+   Dark and high-contrast controls keep their existing color choices. */
+@media screen {
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast)
+ body:has(.gce-global-shell):not(.dark,.hc,.high-contrast,[data-theme=dark],[data-theme=contrast]){
+  --gce-reference-title:#e2eff9;
+  --gce-reference-heading:#eaf3fb;
+  --gce-reference-border:#b23844;
+  --gce-reference-outline:#b7858b;
+  --gce-reference-ink:#173044;
+  background:#fff;
+ }
+ body:has(.gce-global-shell) .gce-global-entry:has(.gce-global-ai-guide){align-items:flex-start;flex-direction:column}
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast)
+ body:has(.gce-global-shell):not(.dark,.hc,.high-contrast,[data-theme=dark],[data-theme=contrast]) {
+  & .gce-global-shell{background:#fff;border-top-color:var(--gce-reference-border)}
+  & .gce-global-shell .gce-global-brand{
+   background:var(--gce-reference-heading)!important;color:var(--gce-reference-ink)!important;
+   border:1px solid var(--gce-reference-outline);border-radius:.65rem;
+  }
+  & .gce-global-shell :is(.gce-global-ai-guide,.gce-global-language,.gce-display-controls select){
+   background:#fff!important;border-color:var(--gce-reference-outline);color:var(--gce-reference-ink)!important;
+  }
+  & .gce-global-shell :is(.gce-global-brand,.gce-global-ai-guide,nav a):is(:hover,[aria-current=page]){
+   background:var(--gce-reference-heading)!important;border-color:var(--gce-reference-border);color:var(--gce-reference-ink)!important;
+  }
+  & :is(.hero,.gce-intro,.masthead,.site-hero,.page-hero,.page-heading):has(.gce-page-title){
+   background:#fff;
+   border-block-end-color:var(--gce-reference-outline);
+   color:var(--gce-reference-ink);
+  }
+  & .gce-page-title{
+   background:var(--gce-reference-title)!important;
+   color:var(--gce-reference-ink)!important;
+   border:1px solid var(--gce-reference-outline);
+   border-bottom:3px solid var(--gce-reference-border);
+   text-align:start;
+   box-sizing:border-box;
+   text-wrap:balance;
+   overflow-wrap:anywhere;
+  }
+  & :is(.gce-section-menu,.page-grid>.contents,.layout>.contents,.desktop-toc,.gce-legacy-mobile-menu){
+   box-sizing:border-box;
+   border:1px solid var(--gce-reference-outline);
+   border-radius:.75rem;
+   background:#fff;
+   color:var(--gce-reference-ink);
+  }
+  & :is(.gce-section-menu,.page-grid>.contents,.layout>.contents,.desktop-toc) :is(a,button):is(:hover,[aria-current=location],[aria-current=true]){
+   background:var(--gce-reference-heading);
+   border-inline-start-color:var(--gce-reference-border);
+   color:var(--gce-reference-ink)!important;
+  }
+  & :is(main,[role=main]):not(#gcw-home) :is(section,article)>h2:not(.gce-toc-original-title){
+   background:var(--gce-reference-heading);
+   color:var(--gce-reference-ink);
+   border-block-end:1px solid var(--gce-reference-outline);
+   border-radius:.5rem .5rem 0 0;
+   padding:.55rem .7rem;
+   box-sizing:border-box;
+  }
+ }
+}

@@ -293,6 +293,16 @@ if(!home){
   update();new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['lang']});
   main.before(layout);layout.append(menu,main);details.append(summary,nativeMenu);menu.append(details);
   nativeMenu.classList.add('gce-native-section-nav');
+   // Keep the history’s period links in its single sidebar, not a second menu.
+   if(nativeMenu.id==='employee-history-section-nav'){
+    const periods=main.querySelector('nav.period-nav[aria-labelledby="history-period-picker"]');
+    const heading=main.querySelector('#history-period-picker');
+    if(periods&&heading){
+     const label=document.createElement('p');label.id=heading.id;
+     label.append(...heading.childNodes);heading.remove();
+     periods.classList.add('gce-native-section-nav');details.append(label,periods);
+    }
+   }
   // Keep the descriptive period cards in the article, where readers can see them.
   if(nativeMenu.matches('nav.toc')){
    nativeMenu.classList.add('gce-reused-toc');
@@ -324,7 +334,11 @@ if(!home){
    const candidates=[...main.querySelectorAll('h2,h3')].filter(h=>visible(h)&&label(h)&&!h.closest('table,figure,.gcw-dialog,.gce-data-assistant,aside')&&(h.tagName==='H2'||h.id||h.parentElement?.matches('section,article,.subsection[id],.period[id]')));
    used.clear();const rows=[];
    for(const h of candidates){const id=sectionTarget(h);if(used.has(id))continue;used.add(id);rows.push({id,label:label(h),sub:h.tagName==='H3'})}
-   if(!rows.length)return;
+   if(!rows.length){
+    const title=[...document.querySelectorAll('h1.gce-page-title')].find(h=>visible(h)&&label(h));
+    if(!title)return;
+    rows.push({id:sectionTarget(title),label:t('Overview','Aperçu'),sub:false});
+   }
    // Preserve every original jump destination. Only suppress a contextual
    // menu once every one of its links is present in the shared outline.
    const redundant=[...main.querySelectorAll('nav.jump,nav.period-nav,nav.toc')].filter(n=>{
