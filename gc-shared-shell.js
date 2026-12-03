@@ -263,9 +263,10 @@ const departmentProfiles=[...main.querySelectorAll('#lang-en,#lang-fr')].filter(
 const isDepartment=departmentProfiles.length===2;
 const departmentTopics=[
  ['overview','Start here','Commencer ici',['at-a-glance','data-guide']],
- ['workforce','Workforce and careers','Effectif et carrière',['who-works','identities','hiring','branches']],
- ['experience','Workplace experience','Expérience au travail',['experience','harassment','accommodation','recourse']],
- ['accountability','Commitments and accountability','Engagements et responsabilisation',['promised','planned','accessibility-plan','caf','conduct','coast-guard']],
+ ['workforce','Workforce and representation','Effectif et représentation',['who-works','identities']],
+ ['experience','Workplace experience','Expérience au travail',['experience','harassment','accommodation']],
+ ['careers','Hiring, careers and teams','Embauche, carrière et équipes',['hiring','branches']],
+ ['accountability','Commitments, accountability and recourse','Engagements, responsabilisation et recours',['caf','conduct','promised','planned','accessibility-plan','recourse','coast-guard']],
  ['sources','Data, sources and action','Données, sources et action',['missing','data-library','publications','requests','actions','sources']]
 ];
 const departmentAliases={apercu:'at-a-glance','guide-donnees':'data-guide','qui-travaille':'who-works','effectif-civil':'who-works',identites:'identities','experience-fr':'experience',harcelement:'harassment','mesures-adaptation':'accommodation',embauche:'hiring',unites:'branches',secteurs:'branches',promesses:'promised',engagements:'promised',plans:'planned','plan-accessibilite':'accessibility-plan',recours:'recourse',fac:'caf',conduite:'conduct','garde-cotiere':'coast-guard',lacunes:'missing',manquant:'missing','donnees-manquantes':'missing',bibliotheque:'data-library','publications-fr':'publications',demandes:'requests',agir:'actions','sources-fr':'sources'};
@@ -295,16 +296,17 @@ function setupDepartmentProfiles(){
   const directory=document.createElement('a');directory.className='gce-dept-switch';const url=new URL('organizations.html',bar.querySelector('.gce-global-brand').href);url.searchParams.set('lang',fr?'fr':'en');url.hash='filters';directory.href=url.href;directory.textContent=T('Choose another department or agency','Choisir un autre ministère ou organisme');
   const originalTitle=nav.querySelector(':scope > p');if(originalTitle)originalTitle.classList.add('gce-dept-original-title');
   list.classList.add('gce-dept-topic-list');list.before(disclosure);disclosure.append(summary,list);
-  const bucket=new Map(departmentTopics.map(([key,en,f,ids])=>[key,{label:T(en,f),ids,rows:[]}]));
-  bucket.set('other',{label:T('Additional department-specific topics','Autres sujets propres à cet organisme'),ids:[],rows:[]});
+  // Group consecutive sections, retaining the exact order in the article.
+  // The sidebar is a table of contents, not a second independently sorted outline.
+  let prior=null,sub=null;
   for(const row of rows){
-   const group=[...bucket.values()].find(x=>x.ids.includes(row.key))||bucket.get('other');group.rows.push(row);
+   const group=departmentTopics.find(x=>x[3].includes(row.key))||['other','Department-specific topics','Sujets propres à cet organisme',[]];
+   if(group[0]!==prior){
+    const li=document.createElement('li');li.className='gce-dept-topic';const heading=document.createElement('p');heading.className='gce-dept-topic-title';heading.textContent=T(group[1],group[2]);
+    sub=document.createElement('ol');li.append(heading,sub);list.append(li);prior=group[0];
+   }
+   sub.append(row.li);
    const label=departmentLabels[row.key];if(label&&!row.a.querySelector('span'))row.a.textContent=label[fr?1:0];
-  }
-  for(const [key,group] of bucket){
-   if(!group.rows.length)continue;
-   const li=document.createElement('li');li.className='gce-dept-topic';const heading=document.createElement('p');heading.className='gce-dept-topic-title';heading.textContent=group.label;
-   const sub=document.createElement('ol');for(const row of group.rows)sub.append(row.li);li.append(heading,sub);list.append(li);
   }
   disclosure.after(directory);
   wireSectionMenu(disclosure);
@@ -313,11 +315,9 @@ function setupDepartmentProfiles(){
   const hero=profile.querySelector('.page-heading .container');if(hero)hero.classList.add('gce-dept-hero-inner');
   // Remove no content: empty metric grids are only decorative placeholders.
   for(const grid of profile.querySelectorAll('.stat-grid'))if(!grid.children.length)grid.classList.add('gce-dept-empty-grid');
-  const fallback=rows.find(row=>row.key==='missing');
-  if(fallback){
+  if(rows.some(row=>row.key==='missing')){
    const p=document.createElement('p');p.className='gce-dept-coverage-hint';
-   p.textContent=T('Sections reflect available evidence. For missing or unpublished figures, see ','Les sections reflètent les données disponibles. Pour les données manquantes ou non publiées, voir ');
-   const a=document.createElement('a');a.href=fallback.a.getAttribute('href');a.textContent=T('what data are missing.','les données manquantes.');p.append(a);disclosure.append(p);
+   p.textContent=T('Sections reflect available evidence. Missing or unpublished figures are identified in the data section.','Les sections reflètent les données disponibles. Les valeurs manquantes ou non publiées sont indiquées dans la section des données.');disclosure.append(p);
   }
  }
  document.body.classList.add('gce-department-standard');
