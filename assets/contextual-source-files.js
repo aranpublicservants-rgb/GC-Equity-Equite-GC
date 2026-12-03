@@ -11,7 +11,7 @@ const groups={
  'communities/black/':{key:'black',en:'Black employees',fr:'Employés noirs',fields:['pg_05_e'],names:[]},
  'pride-fierte/':{key:'lgbt',en:'2SLGBTQIA+ employees',fr:'Employés 2ELGBTQIA+',fields:['gdrplus_fl_e','gdr_11A_e','gdr_11B_e'],names:[]}
 };
-const group=groups[relative]||groups[relative.replace(/(?:fr\.html|index-fr\.html)$/,'')];
+const group=groups[relative]||groups[relative.replace(/(?:index-fr\.html|fr\.html)$/,'')];
 const main=document.querySelector('main,[role=main]');if(!main)return;
 const dept=!!main.querySelector('#lang-en .page-grid>nav.contents')&&!!main.querySelector('#lang-fr .page-grid>nav.contents');
 if(!dept&&!group)return;
@@ -84,6 +84,9 @@ function install(target,fr,orgId){
    const rows=makeRows(reg,rest,hosted,psc,scopes,org);body.replaceChildren();
    body.append(el('p',org?L(fr,'Only exact organization matches are shown here. A source may cover an earlier reporting population or period. Row counts are not employee counts.','Seuls les appariements exacts d’organisme sont affichés. Une source peut couvrir une population ou une période antérieure. Les nombres de lignes ne sont pas des effectifs.'):L(fr,'These original tables contain relevant group or intersectional breakdowns. Some include other groups too; check the published category and denominator.','Ces tableaux originaux contiennent des ventilations pertinentes par groupe ou intersection. Certains comprennent d’autres groupes; vérifiez la catégorie publiée et le dénominateur.')));
    const catalogue=el('a',L(fr,'Browse the complete source catalogue','Parcourir le catalogue complet des sources'));catalogue.href=new URL('data-catalogue.html?lang='+(fr?'fr':'en'),base).href;body.append(catalogue);
+   const related=el('p');related.className='gce-context-catalogue-links';
+   const families=org?[['departmental-EE','Employer equity reports','Rapports sur l’équité des employeurs'],['PSES','Employee survey source files','Fichiers sources des sondages auprès des fonctionnaires'],['PSC-staffing','Staffing source files','Fichiers sources sur la dotation']]:[['TBS-EE-reports','Employment equity reports','Rapports sur l’équité en matière d’emploi'],['PSES','Employee survey source files','Fichiers sources des sondages auprès des fonctionnaires'],['PSC-surveys','Staffing survey source files','Fichiers sources des sondages sur la dotation']];
+   for(const [family,en,f] of families){const a=el('a',L(fr,en,f));a.href=new URL('data-catalogue.html?lang='+(fr?'fr':'en')+'&family='+encodeURIComponent(family),base).href;if(related.childNodes.length)related.append(document.createTextNode(' · '));related.append(a)}body.append(related);
    if(!rows.length){body.append(el('p',L(fr,'No additional exact file matches were found in these indexes. Use the existing tables and source links on this page.','Aucun fichier additionnel apparié exactement n’a été trouvé dans ces index. Consultez les tableaux et sources de cette page.')));return}
    const label=el('label',L(fr,'Choose an original table','Choisir un tableau original')),select=el('select');label.append(select);
    const options=new Map();
