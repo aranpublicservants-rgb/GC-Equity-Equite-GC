@@ -427,3 +427,22 @@ body:has(.gce-global-language:not([hidden])) [data-gce-native-language]{
  body.gce-department-standard .page-grid>article .stat-grid{grid-template-columns:minmax(0,1fr)}
  body.gce-department-standard .page-grid>article .section-tools a{margin-inline-start:0}
 }
+
+/* Original data files: compact, accessible source preview on the relevant page. */
+@media screen{
+ .gce-context-files{border:1px solid var(--gce-page-line,#b9cad8);border-radius:.55rem;margin:1rem 0;padding:.65rem .85rem;max-width:100%;min-width:0;background:var(--gce-page-paper,#fff);color:var(--gce-page-ink,#173044)}
+ .gce-context-files>summary{font-weight:700;cursor:pointer;min-height:44px;padding:.55rem .15rem;line-height:1.4;box-sizing:border-box}
+ .gce-context-files-body{min-width:0;max-width:100%;padding:.35rem 0 .55rem}
+ .gce-context-files-body label{display:block;font-weight:650;margin:.65rem 0;min-width:0}
+ .gce-context-files-body :is(select,input){display:block;width:100%;max-width:100%;min-width:0;min-height:44px;box-sizing:border-box;font:inherit;color:var(--gce-page-ink);background:var(--gce-page-paper);border:1px solid var(--gce-page-line);border-radius:.3rem;padding:.45rem}
+ .gce-context-file-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+ .gce-context-file-actions :is(a,button){max-width:100%;min-height:44px;box-sizing:border-box;overflow-wrap:anywhere}
+ .gce-context-file-actions a{display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.2em}
+ .gce-context-file-actions a[hidden]{display:none!important}
+ .gce-context-preview{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .gce-context-preview .table-scroll{overflow-x:auto;max-width:100%;min-width:0}
+ .gce-context-preview table{width:max-content;min-width:100%;border-collapse:collapse}
+ .gce-context-preview :is(th,td){padding:.5rem;border:1px solid var(--gce-page-line);text-align:start;vertical-align:top;min-width:5rem;max-width:26rem}
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],.dark,.hc,.high-contrast) .gce-context-files>summary{color:#245e94}
+}
+@media print{.gce-context-files{display:none!important}}
