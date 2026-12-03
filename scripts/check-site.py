@@ -256,3 +256,6 @@ subprocess.run(["python3","scripts/check-2008-republished.py"],cwd=ROOT,check=Tr
 # Accessibility publication search: bilingual filtering, safe links and source boundaries.
 subprocess.run(["node","--check","accessibility-inclusion/publication-finder.js"],cwd=ROOT,check=True)
 subprocess.run(["node","--test","tests/accessibility-publication-finder.test.cjs"],cwd=ROOT,check=True)
+
+# Verify contextual data routes, published identities, and every sitemap target.
+subprocess.run(['node','--test','tests/contextual-source-files.test.cjs'],cwd=ROOT,check=True)
