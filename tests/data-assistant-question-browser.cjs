@@ -12,6 +12,7 @@ try{for(const [lang,width] of [['en',1280],['en',390],['fr',1280],['fr',390]]){
  let attemptedModel=0;await p.route('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1',r=>{attemptedModel++;return r.abort();});
  await p.goto(base+'?lang='+lang);
  await p.locator('#gce-home-ai-guide').click();
+ await p.locator('#gce-assistant-question > summary').click();
  const panel=p.locator('#gce-local-search'),input=panel.locator('input[type=search]'),submit=panel.locator('button[type=submit]'),guided=p.locator('#gce-guided-finder');
  await input.waitFor();assert.equal(await guided.evaluate(el=>el.open),false);
  for(const [q,route,org,topic,group] of queries[lang]){

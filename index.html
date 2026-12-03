@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="gc-dashboard.css?v=20261118-profile-1">
 <link rel="stylesheet" href="gc-data-assistant.css?v=20261203-choices">
 <script src="gc-ai.js?v=20261126-privacy-1" defer></script>
-<script src="gc-workspace.js?v=20261202-nav-icons-1" defer></script>
+<script src="gc-workspace.js?v=20261203-topics" defer></script>
 <script src="gc-data-library.js?v=20261116-2" defer></script>
 <script src="gc-org-sources.js?v=20261116-2" defer></script>
 <script src="gc-restored-sources.js?v=20261116-2" defer></script>
@@ -337,7 +337,31 @@ html[data-theme=contrast] #gce-home-hub .gce-hub-number{color:inherit}
  html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard[data-home-view="home"] .gce-hub-card:hover h2{text-decoration:underline;text-underline-offset:.16em}
  html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard[data-home-view="home"] .gce-hub-links summary+:is(ul,h3){border-top:0}
 }
-</style></head>
+</style><style id="gce-topic-browser-style">
+#gc-dashboard #gce-topic-browser{margin:.7rem 0 1rem;padding:clamp(.65rem,2vw,1.2rem);border:1px solid var(--gc-equity-border,#b23844);border-radius:.7rem;background:var(--gw-card,#fff);min-width:0}
+#gc-dashboard #gce-topic-browser h2{font-size:clamp(1.25rem,2.5vw,1.65rem);margin:0 0 .5rem}
+#gc-dashboard #gce-topic-browser [data-topic-picker]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.45rem;}
+#gc-dashboard #gce-topic-browser button{min-height:44px;padding:.5rem .65rem;border:1px solid var(--gw-line,currentColor);border-radius:.45rem;background:var(--gw-card,#fff);color:var(--gw-ink,#18324e);text-align:start;line-height:1.25;font:inherit;cursor:pointer;overflow-wrap:anywhere}
+#gc-dashboard #gce-topic-browser [data-topic-picker] button{font-weight:700}
+#gc-dashboard #gce-topic-browser button:hover{text-decoration:underline;text-underline-offset:.17em}
+#gc-dashboard #gce-topic-browser button[aria-pressed=true]{border:2px solid currentColor;padding:calc(.5rem - 1px) calc(.65rem - 1px);font-weight:700;text-decoration:underline;text-underline-offset:.19em}
+#gc-dashboard #gce-topic-browser button:focus-visible,#gc-dashboard #gce-topic-browser h3:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#gc-dashboard #gce-topic-browser [data-topic-panel]:not([hidden]){margin-top:1rem;border-top:1px solid var(--gc-equity-border,#b23844);padding-top:.8rem}
+#gc-dashboard #gce-topic-browser h3{scroll-margin-top:5.5rem;margin:0 0 .5rem}
+#gc-dashboard #gce-topic-browser [data-topic-back]{margin:0 0 .5rem}
+#gc-dashboard #gce-topic-browser [data-topic-facets]{display:flex;gap:.4rem;flex-wrap:wrap}
+#gc-dashboard #gce-topic-browser [data-topic-results]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.6rem}
+#gc-dashboard #gce-topic-browser [data-topic-results]>div{min-width:0;border:1px solid var(--gw-line,currentColor);padding:.65rem;border-radius:.45rem}
+#gc-dashboard #gce-topic-browser h4{margin:.15rem 0 .3rem;font-size:1rem}
+#gc-dashboard #gce-topic-browser ul{margin:.25rem 0;padding-inline-start:1.3rem}
+#gc-dashboard #gce-topic-browser li{margin:.35rem 0}
+#gc-dashboard #gce-assistant-question{margin:1rem 0}
+#gc-dashboard #gce-assistant-question>summary{min-height:44px;padding:.65rem;cursor:pointer;font-weight:700}
+@media(max-width:560px){#gc-dashboard #gce-topic-browser [data-topic-picker]{grid-template-columns:repeat(2,minmax(0,1fr));}#gc-dashboard #gce-topic-browser [data-topic-picker] button{font-size:.92em}}
+@media(max-width:315px){#gc-dashboard #gce-topic-browser [data-topic-picker]{grid-template-columns:minmax(0,1fr);}}
+</style>
+<script src="gc-site-topics.js?v=20261203-topics" defer></script>
+</head>
 <body class="gcw-page">
 <main id="gcw-home" class="gcw-frame gcw-landing">
 <div id="gc-dashboard">
@@ -480,12 +504,29 @@ html[data-theme=contrast] #gce-home-hub .gce-hub-number{color:inherit}
 <li><a href="equity-history/employee-networks/#governance"  data-gce-en="Changes in network governance" data-gce-fr="Évolution de la gouvernance des réseaux">Changes in network governance</a></li>
 </ul><span id="employee-network-history"></span></details>
 </div></section>
-<details id="gce-supporting-tools" class="gce-primer"><summary data-gce-en="Search, help and supporting resources" data-gce-fr="Recherche, aide et ressources complémentaires">Search, help and supporting resources</summary><details id="gce-guided-finder" class="gce-primer"><summary data-gce-en="Browse data by category" data-gce-fr="Parcourir les données par catégorie">Browse data by category</summary><section id="data-assistant" aria-labelledby="gca-title" tabindex="-1"><h2 id="gca-title">GC Equity data assistant / Assistant de données Équité-GC</h2><p>Enable JavaScript to use the guided dataset finder. The data tables below remain available. / Activez JavaScript pour utiliser la recherche guidée. Les tableaux ci-dessous restent disponibles.</p></section></details><p class="gce-keyword-jump"><a href="#gce-local-search" data-gce-en="Ask a question instead" data-gce-fr="Poser plutôt une question">Ask a question instead</a></p>
+<details id="gce-supporting-tools" class="gce-primer"><summary data-gce-en="Search, help and supporting resources" data-gce-fr="Recherche, aide et ressources complémentaires">Search, help and supporting resources</summary>
+<section id="gce-topic-browser" aria-labelledby="gce-topic-heading">
+<h2 id="gce-topic-heading" tabindex="-1" data-gce-en="Browse by topic" data-gce-fr="Parcourir par sujet">Browse by topic</h2>
+<p data-gce-en="Choose a topic to see its data, tools and guidance. See everything in the topic or choose a subcategory." data-gce-fr="Choisissez un sujet pour voir les données, les outils et les conseils. Consultez tout le sujet ou choisissez une sous-catégorie.">Choose a topic to see its data, tools and guidance. See everything in the topic or choose a subcategory.</p>
+<div data-topic-picker role="group" aria-label="Site topics" data-gce-aria-en="Site topics" data-gce-aria-fr="Sujets du site"></div>
+<p data-topic-fallback><a href="website-directory/" data-gce-en="Browse the site directory" data-gce-fr="Parcourir le répertoire du site">Browse the site directory</a></p>
+<section data-topic-panel hidden aria-labelledby="gce-topic-results-title">
+<h3 id="gce-topic-results-title" tabindex="-1"></h3>
+<button data-topic-back type="button" data-gce-en="Back to topic choices" data-gce-fr="Retour aux choix de sujets">Back to topic choices</button>
+<div data-topic-facets role="group" aria-label="Refine by subcategory" data-gce-aria-en="Refine by subcategory" data-gce-aria-fr="Préciser par sous-catégorie"></div>
+<p role="status" aria-live="polite"></p>
+<div data-topic-results></div>
+</section>
+</section>
+<details id="gce-assistant-question" class="gce-primer">
+<summary data-gce-en="Ask a question or search the whole site" data-gce-fr="Poser une question ou chercher dans tout le site">Ask a question or search the whole site</summary>
+</details>
+<details id="gce-guided-finder" class="gce-primer"><summary data-gce-en="Filter datasets by organization, group or survey" data-gce-fr="Filtrer les jeux de données par organisation, groupe ou sondage">Filter datasets by organization, group or survey</summary><section id="data-assistant" aria-labelledby="gca-title" tabindex="-1"><h2 id="gca-title">GC Equity data assistant / Assistant de données Équité-GC</h2><p>Enable JavaScript to use the guided dataset finder. The data tables below remain available. / Activez JavaScript pour utiliser la recherche guidée. Les tableaux ci-dessous restent disponibles.</p></section></details><p class="gce-keyword-jump"><a href="#gce-local-search" data-gce-en="Ask a question instead" data-gce-fr="Poser plutôt une question">Ask a question instead</a></p>
 <section id="gce-front-door" class="gce-front-door" aria-labelledby="gce-find-title">
 <h2 id="gce-find-title" data-gce-en="Search by keyword" data-gce-fr="Rechercher par mot-clé">Search by keyword</h2>
 <form id="gce-quick-search" role="search">
 <label for="gce-query" data-gce-en="Search public data and workplace tools" data-gce-fr="Rechercher des données publiques et des outils de travail">Search public data and workplace tools</label>
-<div class="gce-search-row"><input id="gce-query" type="search" autocomplete="off" maxlength="160" aria-describedby="gce-search-note" data-gce-en="For example: harassment at CRA, Black promotions, medical note" data-gce-fr="Par exemple : harcèlement à l’ARC, promotions des employés noirs, billet médical" placeholder="For example: harassment at CRA, Black promotions, medical note"><button type="submit"><span  data-gce-en="Find" data-gce-fr="Rechercher">Find</span></button></div>
+<div class="gce-search-row"><input id="gce-query" type="search" autocomplete="off" maxlength="160" aria-describedby="gce-search-note" data-gce-en="Enter a topic, organization or equity group" data-gce-fr="Entrez un sujet, une organisation ou un groupe visé par l’équité" placeholder="Enter a topic, organization or equity group"><button type="submit"><span  data-gce-en="Find" data-gce-fr="Rechercher">Find</span></button></div>
 <p id="gce-search-note" class="gce-footnote" data-gce-en="Search runs on this page. Use general topics only; do not enter names, case details or protected information." data-gce-fr="La recherche se fait sur cette page. Utilisez des sujets généraux seulement; n’entrez pas de noms, de détails de cas ni de renseignements protégés.">Search runs on this page. Use general topics only; do not enter names, case details or protected information.</p>
 </form><div id="gce-quick-status" role="status" aria-live="polite"></div><ul id="gce-quick-results"></ul>
 </section>
@@ -742,7 +783,7 @@ homeTopicsNarrow.addEventListener('change',setHomeTopicPanels);
 $('gce-home-ai-guide')?.addEventListener('click',event=>{
  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
  $('gce-supporting-tools').open=true;
- requestAnimationFrame(()=>{const label=$('gce-local-search')?.querySelector('h2');if(label){label.tabIndex=-1;label.focus({preventScroll:true});}});
+ requestAnimationFrame(()=>{const label=$('gce-topic-heading');if(label)label.focus({preventScroll:true});});
 });
 document.addEventListener('click',e=>{
  const action=e.target.closest('[data-gcw="guide"]');if(action){if(new URL(location.href).searchParams.get('view')!=='table')show('help');$('gce-supporting-tools').open=true;$('gce-guided-finder').open=true;}
@@ -770,13 +811,18 @@ if(!root||!tables)return;
 function openTables(){tables.open=true;}
 function fromAddress(){const u=new URL(location.href),id=u.hash.slice(1);if(u.searchParams.get('view')==='table'||u.searchParams.has('topic')||/^public-/.test(id)||id==='equity-data'||id==='gce-public-tables')openTables();const target=$(id);if(target){for(let n=target;n;n=n.parentElement)if(n.tagName==='DETAILS'&&n!==target)n.open=true;}if(u.searchParams.get('tool')==='guide'){$('gce-supporting-tools').open=true;$('gce-guided-finder').open=true;}}
 fromAddress();window.addEventListener('hashchange',fromAddress);
+function revealQuestion(id){if(/^gce-(?:local-search|local-query|local-tools)$/.test(id))$('gce-assistant-question').open=true;}
+revealQuestion(location.hash.slice(1));
+window.addEventListener('hashchange',()=>revealQuestion(location.hash.slice(1)));
+document.addEventListener('click',event=>{const a=event.target.closest('.gce-keyword-jump a, a[href="#gce-local-search"], a[href="#gce-local-query"]');if(a)revealQuestion('gce-local-search');},true);
+
 for(const id of ['public-group-picker','public-topic-picker'])$(id)?.addEventListener('change',openTables);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href)}catch{return}if(u.origin!==location.origin||u.pathname.replace(/index\.html$/,'')!==location.pathname.replace(/index\.html$/,''))return;if(u.hash==='#equity-data'||u.hash.startsWith('#public-')||a.dataset.gceScope==='public')openTables();},true);
 // The local evidence features are injected by the existing workspace. Keep them
 // with the related search and guidance instead of interrupting the landing page.
 const moveTools=()=>{const tools=$('gce-local-tools'),front=$('gce-front-door');if(!tools||!front||front.contains(tools))return;
  const panels=[...tools.querySelectorAll(':scope > .gce-local-panel')],search=$('gce-local-search');
- if(search){const secondary=document.createElement('details');secondary.id='gce-secondary-search';const sum=document.createElement('summary');const label=()=>{sum.textContent=document.documentElement.lang.startsWith('fr')?'Recherche ciblée par ministère ou groupe':'Targeted department or group search'};label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});secondary.append(sum,$('gce-quick-search'),$('gce-quick-status'),$('gce-quick-results'));$('gce-guided-finder').before(search);front.append(secondary);}
+ if(search){const secondary=document.createElement('details');secondary.id='gce-secondary-search';const sum=document.createElement('summary');const label=()=>{sum.textContent=document.documentElement.lang.startsWith('fr')?'Recherche ciblée par ministère ou groupe':'Targeted department or group search'};label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});secondary.append(sum,$('gce-quick-search'),$('gce-quick-status'),$('gce-quick-results'));$('gce-assistant-question').append(search);front.append(secondary);}
  // Existing action links and source-excerpt functions are retained in the
  // relevant supporting areas. No duplicate prominent introductory panels.
  const safe=$('gce-safe-ai')?.querySelector('.gce-primer-body'),more=$('gce-more-home')?.querySelector('.gce-primer-body');
