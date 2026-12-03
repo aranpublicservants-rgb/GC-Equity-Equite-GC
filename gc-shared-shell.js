@@ -292,7 +292,7 @@ function setupDepartmentProfiles(){
   const T=(en,f)=>fr?f:en;
   const disclosure=document.createElement('details');disclosure.className='gce-dept-menu-disclosure';
   const summary=document.createElement('summary');summary.textContent=T('Explore this department','Explorer cet organisme');
-  const directory=document.createElement('a');directory.className='gce-dept-switch';const url=new URL('organizations.html',bar.querySelector('.gce-global-brand').href);url.searchParams.set('lang',fr?'fr':'en');url.hash='static-org-directory';directory.href=url.href;directory.textContent=T('Choose another department or agency','Choisir un autre ministère ou organisme');
+  const directory=document.createElement('a');directory.className='gce-dept-switch';const url=new URL('organizations.html',bar.querySelector('.gce-global-brand').href);url.searchParams.set('lang',fr?'fr':'en');url.hash='filters';directory.href=url.href;directory.textContent=T('Choose another department or agency','Choisir un autre ministère ou organisme');
   const originalTitle=nav.querySelector(':scope > p');if(originalTitle)originalTitle.classList.add('gce-dept-original-title');
   list.classList.add('gce-dept-topic-list');list.before(disclosure);disclosure.append(summary,list);
   const bucket=new Map(departmentTopics.map(([key,en,f,ids])=>[key,{label:T(en,f),ids,rows:[]}]));
