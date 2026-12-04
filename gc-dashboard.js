@@ -960,7 +960,8 @@ function restoreSelectionURL(){
  // This lets every group page open the same department or branch explorer.
  const requestedGroup=p.get('group')||'all',groupAliases={black:'b',indigenous:'i',ind:'i',racialized:'v',rac:'v',women:'w',woman:'w',disability:'d',pwd:'d',men:'man'};
  const groupValue=groupAliases[requestedGroup]||requestedGroup;
- for(const area of ['org','public']){const picker=$(area+'-group-picker');if(picker&&[...picker.options].some(o=>o.value===groupValue))picker.value=groupValue;}
+ // A department-specific saved selection must not overwrite the independent public-service filter.
+ if(!selected)for(const area of ['org','public']){const picker=$(area+'-group-picker');if(picker&&[...picker.options].some(o=>o.value===groupValue))picker.value=groupValue;}
  for(const [suffix,key] of [['group-picker','group'],['topic-picker','topic']]){const el=$(scope+'-'+suffix),raw=p.get(key)||'all',aliases={black:'b',indigenous:'i',ind:'i',racialized:'v',rac:'v',women:'w',woman:'w',disability:'d',pwd:'d',men:'man'},v=key==='group'?(aliases[raw]||raw):raw;if(el&&[...el.options].some(o=>o.value===v))el.value=v;}
 }
 function revealAnchor(target){if(!target)return;for(let node=target;node;node=node.parentElement){if(node.tagName==='DETAILS')node.open=true;}}
