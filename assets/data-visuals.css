@@ -127,3 +127,8 @@ html:not([data-theme=contrast]) figure svg[role=img] [stroke="var(--rust)"]{stro
 .dv-department-simple .dv-extra-grid>.dv-toolbar{grid-column:1/-1}
 @media(max-width:600px){.dv-department-simple .dv-controls{grid-template-columns:1fr}.dv-department-simple .dv-download-extra{width:100%}}
 @media print{.dv-department-simple .dv-view-menu{display:none!important}}
+
+/* Visible department charts are separated by the approved red section rule. */
+.dv-department-simple{border-block-start:3px solid #B23844;margin-block:1.5rem 1rem}
+.dv-department-simple .dv-local-options>summary{font-weight:600;font-size:.9rem}
+.dv-department-simple .dv-figure figcaption{font-size:1.12rem;line-height:1.4}
