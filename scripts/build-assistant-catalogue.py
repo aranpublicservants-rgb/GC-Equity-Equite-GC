@@ -14,6 +14,7 @@ reviewed_names={
  'Department of Justice Canada':('Ministère de la Justice Canada',['Justice Canada (Department of)','Justice Canada','Department of Justice','Ministère de la Justice']),
  'Department of Finance Canada':('Ministère des Finances Canada',['Finance Canada','Department of Finance','Ministère des Finances']),
  'National Research Council of Canada':('Conseil national de recherches Canada',['National Research Council Canada']),
+ 'Agriculture and Agri-Food Canada':('Agriculture et Agroalimentaire Canada',['Department of Agriculture and Agri-Food']),
 }
 reviewed_lookup={norm(v):n for n,(fr,names) in reviewed_names.items() for v in [n,fr,*names]}
 def org(n,fr=''):
@@ -219,8 +220,30 @@ native=J('data/tbs-women-departmental-2025.json')
 e=add('data/tbs-women-departmental-2025.json','Women: published departmental counts, representation and availability, 2025','Femmes : effectifs, représentation et disponibilité ministériels publiés, 2025',source=native['source'],period='2025',topics=['representation','workforce'],details=['availability'],groups=['w'],view='org-representation',kind='summary',scan=False)
 e['scopes']=['org'];e['organizations']=list(native['orgs']);e['preview']='dashboard'
 for n in native['orgs']:org(n)
+# Register copies kept under data/register-gaps-2026-11 are sometimes the same publisher file as one already
+# searchable here (for example a staffing survey file kept as partitions). Record a copy only when its decoded
+# bytes match: the restored original's archived SHA-256, or the bytes of the catalogued file.
+def _digest(path):
+ b=(R/path).read_bytes()
+ if path.endswith('.gz'):b=gzip.decompress(b)
+ return hashlib.sha256(b).hexdigest()
+_copies={}
+for _p in sorted((R/'data/register-gaps-2026-11').glob('*/*.csv*')):
+ _rel=_p.relative_to(R).as_posix()
+ if _rel in {e.get('path') for e in entries}:continue
+ _copies.setdefault(_digest(_rel),[]).append(_rel)
+_archived={f.get('originalName'):f.get('archivedSha256') for f in rest['files']+sc.get('files',[]) if f.get('archivedSha256')}
+for e in entries:
+ path=e.get('path','');h=None
+ if path.startswith('partitioned:'):h=_archived.get(path.split(':',1)[1])
+ elif path and (R/path).is_file() and re.search(r'\.csv(\.gz)?$',path):h=_digest(path)
+ if h and h in _copies:e['sameFileCopies']=_copies[h]
 result={'schema':1,'generated':'2026-11-17','organizations':sorted(orgs.values(),key=lambda o:o['en']),'aliases':[{'en':n,'names':sorted(v)} for n,v in sorted(aliases.items())],'datasets':entries}
 out=json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n';target=R/'assets/assistant-catalogue.json';compressed=R/'assets/assistant-catalogue.json.gz'
 if '--check' in sys.argv:assert target.read_text()==out and gzip.decompress(compressed.read_bytes()).decode()==out,'Assistant catalogue is stale'
-else:target.write_text(out);compressed.write_bytes(gzip.compress(out.encode(),mtime=0))
+else:
+ target.write_text(out)
+ # Different zlib builds compress the same text to different bytes. Keep the existing file when it already holds
+ # this exact text, so the shared-format job on GitHub does not open a pull request for a byte-only change.
+ if not(compressed.is_file() and gzip.decompress(compressed.read_bytes()).decode()==out):compressed.write_bytes(gzip.compress(out.encode(),mtime=0))
 print(f'Assistant catalogue: {len(entries)} datasets; {len(orgs)} organization names; {compressed.stat().st_size} compressed bytes')

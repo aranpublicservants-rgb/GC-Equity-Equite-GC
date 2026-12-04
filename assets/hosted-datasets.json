@@ -1268,6 +1268,66 @@
     "kind": "source",
     "status": "hosted",
     "registerId": "GC-0423"
+   },
+   {
+    "name": "2008_results-resultats.csv.gz",
+    "path": "data/register-gaps-2026-11/u-60de0d1d997e7577/2008_results-resultats.csv.gz",
+    "bytes": 6530860,
+    "titleEn": "Public Service Employee Survey 2008: results file",
+    "titleFr": "Sondage auprès des fonctionnaires fédéraux 2008 : fichier des résultats",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0002"
+   },
+   {
+    "name": "2017_PSES_SAFF_Subset-1_Sous-ensemble-1.csv.gz",
+    "path": "data/register-gaps-2026-11/u-dda73ba98ab67f4d/2017_PSES_SAFF_Subset-1_Sous-ensemble-1.csv.gz",
+    "bytes": 1209056,
+    "titleEn": "Public Service Employee Survey 2017: subset 1",
+    "titleFr": "Sondage auprès des fonctionnaires fédéraux 2017 : sous-ensemble 1",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0018"
+   },
+   {
+    "name": "CFPPSC_SNPS01.csv.gz",
+    "path": "data/register-gaps-2026-11/u-6eed70996b087a2d/CFPPSC_SNPS01.csv.gz",
+    "bytes": 363536,
+    "titleEn": "Staffing and Non-Partisanship Survey 2018: By department (including all departments)",
+    "titleFr": "Sondage sur la dotation et l’impartialité politique 2018 : par ministère (tous les ministères)",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0084"
+   },
+   {
+    "name": "priority.csv.gz",
+    "path": "data/register-gaps-2026-11/u-febcb0d9da7d25b2/priority.csv.gz",
+    "bytes": 1049,
+    "titleEn": "Public Service Commission's Staffing Dashboard: priority administration",
+    "titleFr": "Tableau de bord de la dotation de la Commission de la fonction publique : administration des priorités",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0242"
+   },
+   {
+    "name": "population-of-the-federal-public-service-by-department-and-executive-level-march-2026-en.csv",
+    "path": "data/public-source-archive-2026-11-24/population-of-the-federal-public-service-by-department-and-executive-level-march-2026-en.csv",
+    "bytes": 366950,
+    "titleEn": "Population of the federal public service by department and executive level, March 2026 (English file)",
+    "titleFr": "Effectif de la fonction publique fédérale par ministère et niveau de cadres supérieurs, mars 2026 (fichier anglais)",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0295"
+   },
+   {
+    "name": "population-of-the-federal-public-service-by-department-and-executive-level-march-2026-fr.csv",
+    "path": "data/public-source-archive-2026-11-24/population-of-the-federal-public-service-by-department-and-executive-level-march-2026-fr.csv",
+    "bytes": 405055,
+    "titleEn": "Population of the federal public service by department and executive level, March 2026 (French file)",
+    "titleFr": "Effectif de la fonction publique fédérale par ministère et niveau de cadres supérieurs, mars 2026 (fichier français)",
+    "kind": "source",
+    "status": "hosted",
+    "registerId": "GC-0296"
    }
   ],
   "departmentalDerived": [
