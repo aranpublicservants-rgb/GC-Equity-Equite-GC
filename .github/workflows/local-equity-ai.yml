@@ -15,6 +15,7 @@ on:
       - '.github/workflows/local-equity-ai.yml'
 permissions:
   contents: write
+  pull-requests: write
   pages: write
 concurrency:
   group: gc-equity-local-ai
@@ -23,20 +24,14 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    outputs:
+      findings_pending: ${{ steps.findings.outputs.findings_pending }}
+      search_pending: ${{ steps.page_search.outputs.search_pending }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-          sparse-checkout: |
-            assets
-            data/checksums.sha256
-            scripts/update-data-checksums.py
-            sitemap.xml
-            *.html
-            data/department-profiles
-            scripts/build-local-equity-ai.mjs
-            scripts/equity-findings-core.js
-          sparse-checkout-cone-mode: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -46,6 +41,7 @@ jobs:
           node --check scripts/equity-findings-core.js
           node scripts/build-local-equity-ai.mjs --findings-only
       - name: Publish verified findings before optional AI work
+        id: findings
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -55,15 +51,20 @@ jobs:
           git add assets/department-key-findings.json assets/department-key-findings/ data/checksums.sha256
           if ! git diff --cached --quiet; then
             git commit -m "Refresh verified departmental findings"
-            git pull --rebase origin main
-            git push origin HEAD:main
-            gh api -X POST repos/${{ github.repository }}/pages/builds || true
+            bash scripts/submit-verified-automation.sh findings tests/data-assistant-browser.cjs
+            echo 'Findings candidate must merge before dependent search indexes are generated.'
+            echo 'findings_pending=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Refresh page search independently
+        if: steps.findings.outputs.findings_pending != 'true'
         run: |
+          git fetch origin main
+          git reset --hard origin/main
           npm install --no-save --no-package-lock cheerio@1.0.0
           node scripts/build-local-equity-ai.mjs --pages-only
       - name: Publish ordinary page search
+        id: page_search
+        if: steps.findings.outputs.findings_pending != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -71,12 +72,12 @@ jobs:
           git add assets/local-search-pages.json data/checksums.sha256
           if ! git diff --cached --quiet; then
             git commit -m "Refresh public page search index"
-            git pull --rebase origin main
-            git push origin HEAD:main
-            gh api -X POST repos/${{ github.repository }}/pages/builds || true
+            bash scripts/submit-verified-automation.sh page-search tests/local-equity-ai-browser.cjs
+            echo 'search_pending=true' >> "$GITHUB_OUTPUT"
           fi
   neural:
     needs: build
+    if: needs.build.outputs.findings_pending != 'true' && needs.build.outputs.search_pending != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -85,12 +86,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          sparse-checkout: |
-            assets
-            data/checksums.sha256
-            scripts/update-data-checksums.py
-            scripts/build-local-equity-ai.mjs
-          sparse-checkout-cone-mode: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -114,7 +110,5 @@ jobs:
           git add assets/semantic-vectors.json data/checksums.sha256
           if ! git diff --cached --quiet; then
             git commit -m "Refresh optional multilingual neural search vectors"
-            git pull --rebase origin main
-            git push origin HEAD:main
-            gh api -X POST repos/${{ github.repository }}/pages/builds || true
+            bash scripts/submit-verified-automation.sh neural-search tests/local-equity-ai-browser.cjs
           fi

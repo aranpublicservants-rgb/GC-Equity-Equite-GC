@@ -5,6 +5,12 @@
 The owner has confirmed no independent expert is available. Do not require owner approval or expert sign-off merely to correct clear errors supported by current primary legislation, official guidance, published statistical methods or independently reproducible calculations. Research and document the sources, test the exact change, state limitations, preserve suppression, and use the approved tested-PR release process. Do not claim professional certification, infer unsupported conclusions, or give definitive individualized legal advice. When evidence cannot resolve a material question, flag that specific limitation instead of requesting generic expert approval. This clarification supersedes earlier blanket independent legal/statistical sign-off requirements.
 
 
+
+## Owner-approved release policy — 2026-12-03
+
+Automated updates must be submitted as pull requests and pass verification before merge. Routine verified changes may merge without individual owner approval. Never bypass branch protections, force-push main, publish an untested candidate, or suppress failing checks. A changed base, failed test, missing permission, or independent legal/statistical review requirement blocks automatic publication. Regenerate or reconcile against current main and retest. Preserve source data, bilingual functionality and existing routes. Record the exact candidate and checks in the pull request; verify deployment separately. Repository settings enforcement and conversion of all legacy publication workflows remain separate implementation checks.
+
+
 ## Owner-approved direct downloads and chart clarity — 2026-12-03
 
 Every eligible data view must provide downloads beside the relevant table, chart or comparison, without requiring visitors to navigate to the central library. Preserve existing exporters; offer filtered results, full matching rows when available, and explicitly label displayed-only exports. Include meaningful source, population, department, branch and measure labels; explain codes only using verified source definitions. Distinguish published zero, suppression, unavailable and not-applicable values without imputation or guessing. Chart images and underlying rows must remain downloadable where supported. Verify bilingual controls, exact exported values, filters and mobile/desktop behavior in tested PRs. The library remains an additional discovery and original-file option.
