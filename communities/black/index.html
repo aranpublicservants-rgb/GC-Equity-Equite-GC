@@ -77,7 +77,7 @@
   .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media print{.black-table-download{display:none!important}}</style>
 <link rel="canonical" href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/">
-<style>.first-visit{border:1px solid currentColor;border-radius:.5rem;padding:1rem;margin:1rem 0}.first-visit ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.5rem;padding:0;list-style:none}.first-visit a{display:block;padding:.5rem;border:1px solid currentColor;border-radius:.3rem}.first-visit a:focus-visible{outline:3px solid currentColor;outline-offset:3px}</style><link rel="stylesheet" href="../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
+<style>.black-evidence-addition{border-top:2px solid #b23844;margin-block:1.5rem;padding-block-start:.5rem}.black-evidence-addition select{max-inline-size:100%}.black-evidence-addition tr[hidden]{display:none}.first-visit{border:1px solid currentColor;border-radius:.5rem;padding:1rem;margin:1rem 0}.first-visit ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.5rem;padding:0;list-style:none}.first-visit a{display:block;padding:.5rem;border:1px solid currentColor;border-radius:.3rem}.first-visit a:focus-visible{outline:3px solid currentColor;outline-offset:3px}</style><link rel="stylesheet" href="../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
 <body>
 <a href="#content" class="skip" id="skip">Skip to content</a>
 <header class="site">
@@ -386,8 +386,8 @@ function addLocalTableDownloads(scope){
     btn.textContent=L("Download displayed table (CSV)","Télécharger le tableau affiché (CSV)");
     btn.style.cssText="display:block;max-width:100%;margin:.65rem 0;padding:.55rem .8rem;white-space:normal;font:inherit;cursor:pointer";
     btn.addEventListener("click",function(){
-      var quote=function(value){var s=String(value).trim();if(/^\s*[=+@]/.test(s)||/^\s*-(?!\d+(?:[.,]\d+)?$)/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
-      var current=Array.from(table.tBodies).flatMap(function(b){return Array.from(b.rows);});
+      var quote=function(value){var s=String(value).trim();if(/^\s*[=+@]/.test(s)||/^\s*-(?!\d+(?:[.,]\d+)?(?:\s*%)?$)/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+      var current=Array.from(table.tBodies).flatMap(function(b){return Array.from(b.rows).filter(function(row){return !row.hidden;});});
       var lines=[headers].concat(current.map(function(row){return Array.from(row.cells);}));
       var csv="\ufeff"+lines.map(function(row){return row.map(function(cell){return quote(cell.textContent);}).join(",");}).join("\r\n");
       var url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;
@@ -400,6 +400,52 @@ function addLocalTableDownloads(scope){
 
 function dataTable(caption, head, rows){
   return '<div class="tblwrap" role="region" tabindex="0" aria-label="'+caption+'"><table><caption>'+caption+'</caption><thead><tr>'+head+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+
+
+/* Published Black employee results, presented with their original comparison populations. */
+var blackAccom = [["Q84","Requested accommodation in the past two years","A demandé une mesure d’adaptation dans les deux dernières années",19,19],["Q85","Request was related to a disability (among requesters)","Demande liée à un handicap (parmi les personnes qui en ont fait la demande)",46,63],["Q86","An accommodation measure was implemented (among requesters)","Une mesure d’adaptation a été mise en place (parmi les personnes qui en ont fait la demande)",69,72],["Q87","Satisfied with the measures implemented (among those whose measures were implemented)","Satisfait des mesures mises en place (parmi les personnes qui en ont bénéficié)",82,77],["Q88","Comfortable asking an immediate supervisor for accommodation","À l’aise de demander une mesure d’adaptation à son supérieur immédiat",82,80],["Q44e","Accommodation issues adversely affected career progress","Des problèmes d’adaptation ont nui à la progression de carrière",31,30],["Q73p","Accommodation issues were a source of work stress","Les problèmes d’adaptation étaient une source de stress au travail",34,34]];
+var blackStaff = [["STA_56","Staffing processes reduce or eliminate biases and barriers","Les processus de dotation réduisent ou éliminent les préjugés et les obstacles",50.2,53.4],["STA_57","Experienced a bias or barrier in a staffing process","A subi un préjugé ou rencontré un obstacle dans un processus de dotation",22.4,16.2]];
+var blackRates = [[-4.8,1],[-4.2,1],[-3.1,5],[-1.1,0],[2.4,5],[5.0,1],[2.0,0],[9.9,1]];
+function blackEvidenceTable(caption,cols,rows){
+  var head=cols.map(function(x){return '<th scope="col">'+x+'</th>';}).join('');
+  var body=rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(function(x){return '<td>'+x+'</td>';}).join('')+'</tr>';}).join('');
+  return dataTable(caption,head,body);
+}
+function blackSurveyRows(data){
+  return data.map(function(r){return [L(r[1],r[2])+' ('+r[0]+')',pct(r[3]),pct(r[4])];});
+}
+function blackEvidenceArea(id,title,table,note){
+  return '<section class="black-evidence-addition" id="'+id+'"><h3>'+title+'</h3>'+table+'<p class="note">'+note+'</p></section>';
+}
+function blackStaffEvidence(){
+  return blackEvidenceArea('black-staffing-2023',L('Bias and barriers in staffing','Préjugés et obstacles en dotation'),
+    blackEvidenceTable(L('2023 Staffing and Non-Partisanship Survey: Black respondents who answered yes','Sondage sur la dotation et l’impartialité politique de 2023 : répondants noirs ayant répondu oui'),
+      [L('Survey question','Question du sondage'),L('Federal public service','Fonction publique fédérale'),L('Fisheries and Oceans Canada only','Pêches et Océans Canada seulement')],blackSurveyRows(blackStaff)),
+    L('Published weighted percentages. The department column is not the public-service figure. The questions may have different groups of eligible respondents. Source: <a href="https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/1c3e883f-b5c4-4ac8-96f0-f9757139bd13">Public Service Commission subgroup data</a>.',
+      'Pourcentages pondérés publiés. La colonne du ministère ne représente pas toute la fonction publique. Les questions peuvent viser des populations admissibles différentes. Source : <a href="https://open.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/1c3e883f-b5c4-4ac8-96f0-f9757139bd13">Données par sous-groupe de la Commission de la fonction publique</a>.'));
+}
+function blackPromotionEvidence(){
+  var controls='<label for="black-promotion-filter">'+L('Show promotion results for','Afficher les résultats de promotion pour')+'</label> <select id="black-promotion-filter"><option value="all">'+L('All comparisons','Toutes les comparaisons')+'</option><option value="overall">'+L('Black employees overall','Ensemble des employés noirs')+'</option><option value="sex">'+L('Black women and Black men','Femmes noires et hommes noirs')+'</option></select>';
+  var rows=blackRates.map(function(r,i){
+    var overall=i<6, women=i===6;
+    var who=overall?L('Black employees','Employés noirs'):women?L('Black women','Femmes noires'):L('Black men','Hommes noirs');
+    var ref=overall?L('Employees not in a visible minority group','Employés non membres d’un groupe de minorités visibles'):women?L('Women not in a visible minority group','Femmes non membres d’un groupe de minorités visibles'):L('Men not in a visible minority group','Hommes non membres d’un groupe de minorités visibles');
+    var period=(2005+Math.min(i,5))+L(' to ',' à ')+(2018+Math.min(i,5));
+    return [period,who,ref,(r[0]>0?'+':'')+pct(r[0]),r[1]?L('Significant at ','Significatif au seuil de ')+pct(r[1]):L('Not statistically significant','Non significatif sur le plan statistique')];
+  });
+  return blackEvidenceArea('black-relative-promotion',L('Relative promotion rates','Taux de promotion relatifs'),
+    controls+blackEvidenceTable(L('PSC promotion-rate study: comparisons over overlapping 13-year periods','Étude de la CFP sur les taux de promotion : comparaisons sur des périodes de 13 ans qui se chevauchent'),
+      [L('Period','Période'),L('Group','Groupe'),L('Reference group','Groupe de référence'),L('Relative difference (%)','Écart relatif (%)'),L('Statistical significance','Signification statistique')],rows),
+    L('These are relative differences estimated by the study, not percentage-point gaps or the share of promotions going to each group. The periods overlap and are not annual rates. Source: <a href="https://www.canada.ca/en/public-service-commission/services/publications/open-info/employment-equity-promotion-rate-study-five-year-update-2024.html">PSC Five-Year Update, table 1 and appendix E, table 12a</a>.',
+      'Ce sont des écarts relatifs estimés par l’étude, et non des écarts en points de pourcentage ni la part des promotions attribuées à chaque groupe. Les périodes se chevauchent; il ne s’agit pas de taux annuels. Source : <a href="https://www.canada.ca/fr/commission-fonction-publique/services/publications/open-info/etude-taux-promotion-groupes-vises-equite-matiere-emploi-mise-a-jour-quinquennale-2024.html">Mise à jour quinquennale de la CFP, tableau 1 et annexe E, tableau 12a</a>.'));
+}
+function blackAccommodationEvidence(){
+  return blackEvidenceArea('black-accommodation-2024',L('Workplace accommodation','Mesures d’adaptation en milieu de travail'),
+    blackEvidenceTable(L('2024 Public Service Employee Survey: accommodation responses','Sondage auprès des fonctionnaires fédéraux de 2024 : réponses sur les mesures d’adaptation'),
+      [L('Survey measure','Mesure du sondage'),L('Black respondents','Répondants noirs'),L('Respondents who are not Black','Répondants non noirs')],blackSurveyRows(blackAccom)),
+    L('Both columns use the same employment-equity data extract, not the all-respondent benchmark above. The questions use different eligible populations. Sources: <a href="https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv">Treasury Board employment equity results (CSV)</a> and <a href="../../duty-to-accommodate/dta-racialized-black-by-department.csv">GC Equity accommodation extract (CSV)</a>.',
+      'Les deux colonnes utilisent le même extrait sur l’équité en matière d’emploi, et non le repère de l’ensemble des répondants ci-dessus. Les populations admissibles varient selon la question. Sources : <a href="https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv">Résultats du Conseil du Trésor sur l’équité en matière d’emploi (CSV)</a> et <a href="../../duty-to-accommodate/dta-racialized-black-by-department.csv">Extrait d’Équité-GC sur les mesures d’adaptation (CSV)</a>.'));
 }
 
 function regionTable(){
@@ -760,6 +806,7 @@ function render(){
     "The funnel is an audit sample of staffing processes that closed in 2016-17, published in 2021. It is the most recent stage-by-stage federal funnel of its kind, and is older than the other figures here. The Canadian Human Rights Commission's 2024 horizontal audit found that racialized employees, particularly in management, continue to face barriers across recruitment, selection, hiring decisions, career development, and workplace culture.",
     "L'entonnoir est un \u00e9chantillon de v\u00e9rification de processus de dotation clos en 2016-2017, publi\u00e9 en 2021. C'est l'entonnoir f\u00e9d\u00e9ral \u00e9tape par \u00e9tape le plus r\u00e9cent du genre, et il est plus ancien que les autres chiffres pr\u00e9sent\u00e9s ici. La v\u00e9rification horizontale de 2024 de la Commission canadienne des droits de la personne a constat\u00e9 que les employ\u00e9s racis\u00e9s, en particulier dans la gestion, continuent de faire face \u00e0 des obstacles en mati\u00e8re de recrutement, de s\u00e9lection, de d\u00e9cisions d'embauche, de perfectionnement professionnel et de culture en milieu de travail."
   )+'</p>');
+  H.push(blackStaffEvidence());
   H.push('<h3>'+L("Hiring, promotion and separation","Embauche, promotion et d\u00e9part")+'</h3>');
   H.push('<figure>'+svgFunnel()+'<figcaption>'+L("2024-25. Black employees as a share of hires, the workforce, promotions, and executives.","2024-2025. Les employ\u00e9s noirs en proportion des embauches, de l'effectif, des promotions et des cadres.")+'</figcaption></figure>');
   H.push('<p>'+L(
@@ -774,6 +821,7 @@ function render(){
       aria:L("Black share of hires, promotions and separations across nine fiscal years.","Part noire des embauches, promotions et d\u00e9parts sur neuf exercices.") })
     + '<figcaption>'+L("Black share of hires, promotions, and separations, fiscal years 2016-17 to 2024-25. The dashed line is the current workforce share.","Part noire des embauches, promotions et d\u00e9parts, exercices 2016-2017 \u00e0 2024-2025. La ligne pointill\u00e9e est la part actuelle de l'effectif.")+'</figcaption></figure>');
   H.push(srTable(L("Black share of hires, promotions and separations by fiscal year","Part noire des embauches, promotions et d\u00e9parts par exercice"), [L("Fiscal year","Exercice"), L("Hires","Embauches"), L("Promotions","Promotions"), L("Separations","D\u00e9parts")], DATA.flows.fy.map(function(y, i){ return [y, pct(DATA.flows.hires[i]), pct(DATA.flows.promos[i]), pct(DATA.flows.seps[i])]; })));
+  H.push(blackPromotionEvidence());
   H.push('<h3>'+L("Representation in the executive ranks","Repr\u00e9sentation dans les rangs de cadres")+'</h3>');
   H.push(exLevelTable());
   H.push('<p>'+L(
@@ -795,6 +843,8 @@ function render(){
   )+'</p>');
   H.push('<h3>'+L("Across the salary range","Sur l'ensemble de l'\u00e9chelle salariale")+'</h3>');
   H.push(salaryBandTable());
+  H.push('<p class="note">'+L('Calculated from the two lowest published bands: '+pct(DATA.sal6.black[0]+DATA.sal6.black[1])+' of Black employees earned under $75,000, compared with '+pct(DATA.sal6.all[0]+DATA.sal6.all[1])+' of all employees.',
+    'Calcul à partir des deux tranches publiées les plus basses : '+pct(DATA.sal6.black[0]+DATA.sal6.black[1])+' des employés noirs gagnaient moins de 75 000 $, contre '+pct(DATA.sal6.all[0]+DATA.sal6.all[1])+' de l’ensemble des employés.')+'</p>');
   H.push('<p>'+L(
     "Black employees are concentrated in the $50,000 to $74,999 band ("+pct(DATA.sal6.black[1])+", against "+pct(DATA.sal6.all[1])+" of all employees) and under-represented in every band above $100,000. Taking the top three bands together, "+pct(28.5)+" of Black employees earn $100,000 or more, against "+pct(41.5)+" of all employees.",
     "Les employ\u00e9s noirs sont concentr\u00e9s dans la tranche de 50 000 $ \u00e0 74 999 $ ("+pct(DATA.sal6.black[1])+", contre "+pct(DATA.sal6.all[1])+" de l'ensemble) et sous-repr\u00e9sent\u00e9s dans chaque tranche au-dessus de 100 000 $. En prenant ensemble les trois tranches sup\u00e9rieures, "+pct(28.5)+" des employ\u00e9s noirs gagnent 100 000 $ ou plus, contre "+pct(41.5)+" de l'ensemble des employ\u00e9s."
@@ -819,8 +869,8 @@ function render(){
     + kpi(pct(DATA.lang.blackFr), L("French first official language","fran\u00e7ais comme premi\u00e8re langue officielle"))
     + '</div>');
   H.push('<p>'+L(
-    pct(DATA.comp.women)+" of Black employees are women, "+pct(DATA.comp.pwd)+" are persons with disabilities, and "+pct(DATA.comp.ind)+" are Indigenous, so figures for Black employees also reflect other equity dimensions. "+pct(DATA.lang.blackFr)+" report French as their first official language, well above the "+pct(DATA.lang.allFr)+" public-service average. Among those in bilingual positions, "+pct(DATA.bil.black)+" of Black employees meet the language requirements, the highest rate of any group. The second-language-training barrier that some report therefore concerns access to training, not the ability to meet the standard once trained.",
-    pct(DATA.comp.women)+" des employ\u00e9s noirs sont des femmes, "+pct(DATA.comp.pwd)+" sont en situation de handicap et "+pct(DATA.comp.ind)+" sont autochtones; les chiffres sur les employ\u00e9s noirs refl\u00e8tent donc aussi d'autres dimensions de l'\u00e9quit\u00e9. "+pct(DATA.lang.blackFr)+" d\u00e9clarent le fran\u00e7ais comme premi\u00e8re langue officielle, bien au-dessus de la moyenne de "+pct(DATA.lang.allFr)+" de la fonction publique. Parmi les titulaires de postes bilingues, "+pct(DATA.bil.black)+" des employ\u00e9s noirs satisfont aux exigences linguistiques, le taux le plus \u00e9lev\u00e9 de tous les groupes. L'obstacle de la formation en langue seconde que certains signalent concerne donc l'acc\u00e8s \u00e0 la formation, et non l'atteinte de la norme une fois form\u00e9s."
+    pct(DATA.comp.women)+" of Black employees are women ("+pct(56.8)+" of all employees are women), "+pct(DATA.comp.pwd)+" are persons with disabilities, and "+pct(DATA.comp.ind)+" are Indigenous, so figures for Black employees also reflect other equity dimensions. "+pct(DATA.lang.blackFr)+" report French as their first official language, well above the "+pct(DATA.lang.allFr)+" public-service average. Among those in bilingual positions, "+pct(DATA.bil.black)+" of Black employees meet the language requirements, the highest rate of any group. The second-language-training barrier that some report therefore concerns access to training, not the ability to meet the standard once trained.",
+    pct(DATA.comp.women)+" des employ\u00e9s noirs sont des femmes ("+pct(56.8)+" de l’ensemble des employés sont des femmes), "+pct(DATA.comp.pwd)+" sont en situation de handicap et "+pct(DATA.comp.ind)+" sont autochtones; les chiffres sur les employ\u00e9s noirs refl\u00e8tent donc aussi d'autres dimensions de l'\u00e9quit\u00e9. "+pct(DATA.lang.blackFr)+" d\u00e9clarent le fran\u00e7ais comme premi\u00e8re langue officielle, bien au-dessus de la moyenne de "+pct(DATA.lang.allFr)+" de la fonction publique. Parmi les titulaires de postes bilingues, "+pct(DATA.bil.black)+" des employ\u00e9s noirs satisfont aux exigences linguistiques, le taux le plus \u00e9lev\u00e9 de tous les groupes. L'obstacle de la formation en langue seconde que certains signalent concerne donc l'acc\u00e8s \u00e0 la formation, et non l'atteinte de la norme une fois form\u00e9s."
   )+'</p>');
   H.push('<p>'+L(
     "The age profile is younger than the workforce as a whole: "+pct(DATA.age.black[0])+" are aged 20 to 29 (against "+pct(DATA.age.all[0])+") and "+pct(DATA.age.black[1])+" are aged 50 to 69 (against "+pct(DATA.age.all[1])+"). This is consistent with a group that is still growing through hiring rather than declining through retirement.",
@@ -847,6 +897,7 @@ function render(){
     "Two career-barrier questions sharpen the discrimination finding. "+DATA.q44.disc.black+"% of Black employees say discrimination has held back their career, against "+DATA.q44.disc.all+"% of all employees, the widest of these gaps. "+DATA.q44.slt.black+"% point to a lack of access to second-language training, against "+DATA.q44.slt.all+"%; given that nearly half of Black employees report French as their first official language, access to second-language training is directly relevant to their advancement.",
     "Deux questions sur les obstacles \u00e0 la carri\u00e8re pr\u00e9cisent le constat sur la discrimination. "+DATA.q44.disc.black+" % des employ\u00e9s noirs affirment que la discrimination a nui \u00e0 leur carri\u00e8re, contre "+DATA.q44.disc.all+" % de l'ensemble, le plus grand de ces \u00e9carts. "+DATA.q44.slt.black+" % \u00e9voquent un manque d'acc\u00e8s \u00e0 la formation en langue seconde, contre "+DATA.q44.slt.all+" %; comme pr\u00e8s de la moiti\u00e9 des employ\u00e9s noirs d\u00e9clarent le fran\u00e7ais comme premi\u00e8re langue officielle, l'acc\u00e8s \u00e0 la formation en langue seconde est directement pertinent pour leur avancement."
   )+'</p>');
+  H.push(blackAccommodationEvidence());
   H.push('<h3>'+L("Change since the 2022 survey","\u00c9volution depuis le sondage de 2022")+'</h3>');
   H.push(L("<p><a data-gce-survey-source=\"ds-6946d84d8d25\" href=\"../../workbook-browser.html?dataset=ds-6946d84d8d25&amp;lang=en&amp;sheet=Black_Noir\">Open the full 2022–2023 survey table for Black employees</a></p>","<p><a data-gce-survey-source=\"ds-6946d84d8d25\" href=\"../../workbook-browser.html?dataset=ds-6946d84d8d25&amp;lang=fr&amp;sheet=Black_Noir\">Consulter le tableau complet du SAFF 2022-2023 pour les employés noirs</a></p>"));
   H.push(changeTable());
@@ -911,8 +962,8 @@ function render(){
       "Aucun entonnoir de recrutement courant : l'entonnoir \u00e9tape par \u00e9tape est un \u00e9chantillon de v\u00e9rification de processus de 2016-2017, et non une s\u00e9rie annuelle par groupe."),
     L("Limited Black time series: the survey comparison covers the 2022 and 2024 cycles, representation is tracked from 2018, and salary medians from 2017; there is no longer Black history before those years.",
       "S\u00e9rie chronologique noire limit\u00e9e : la comparaison de sondage couvre les cycles de 2022 et de 2024, la repr\u00e9sentation est suivie depuis 2018 et les salaires m\u00e9dians depuis 2017; il n'existe pas d'historique noir ant\u00e9rieur \u00e0 ces ann\u00e9es."),
-    L("No intersectional lines for Black women or Black persons with disabilities, beyond the composition shares above.",
-      "Aucune ligne intersectionnelle pour les femmes noires ou les personnes noires en situation de handicap, au-del\u00e0 des parts de composition ci-dessus."),
+    L("The promotion study reports a result for Black women, but these sources do not provide separate salary or executive figures for Black women or Black persons with disabilities.",
+      "L’étude sur les promotions présente un résultat pour les femmes noires, mais ces sources ne fournissent pas de chiffres distincts sur la rémunération ou les cadres pour les femmes noires ou les personnes noires en situation de handicap."),
     L("Suppressed small counts: Black survey data is suppressed in "+(DATA.deptDist.total - DATA.deptDist.withBlack)+" of "+DATA.deptDist.total+" organizations, executive levels EX-04 and EX-05 are suppressed, and the Black count is suppressed in "+DATA.occSuppressed+" occupational categories and in two territories.",
       "Petits d\u00e9nombrements supprim\u00e9s : les donn\u00e9es de sondage pour les employ\u00e9s noirs sont supprim\u00e9es dans "+(DATA.deptDist.total - DATA.deptDist.withBlack)+" des "+DATA.deptDist.total+" organisations, les niveaux EX-04 et EX-05 sont supprim\u00e9s, et le d\u00e9nombrement noir est supprim\u00e9 dans "+DATA.occSuppressed+" cat\u00e9gories professionnelles et dans deux territoires.")
   ].map(function(x){ return "<li>"+x+"</li>"; }).join("");
@@ -962,6 +1013,12 @@ function render(){
     + '<p class="src">Black employees \u00b7 '+L("standalone page","page autonome")+' \u00b7 Build 2026-06-29d</p>';
   wireBuilders();
   addLocalTableDownloads(document.getElementById("content"));
+  document.getElementById("black-promotion-filter").addEventListener("change",function(){
+    var choice=this.value;
+    document.querySelectorAll("#black-relative-promotion tbody tr").forEach(function(row,i){
+      row.hidden=choice!=="all"&&(choice==="overall"?i>=6:i<6);
+    });
+  });
 }
 
 /* ---- accessibility controls ---- */
