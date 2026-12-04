@@ -1,0 +1,5 @@
+# CAP-009: Women’s survey sources and navigation
+
+December 4, 2026. Added direct links from Workplace experience to the 2024 comparisons, the 2024 disability results, the 2022 combined results and the branch tool. The 2024 comparison now identifies its CSV sources and separates the group workbook, which uses all other respondents, from the all-respondent column. The comparison including Black and 2SLGBTQIA+ respondents is labelled “selected equity groups,” not “designated groups.”
+
+Verified all 39 cells in the national women/men/all-respondent table against the publisher's 2024 Public Service aggregate: Woman and Man from EEINFODV, all respondents from Subset 1 with no demographic filter. Used the share answering yes for Q58 and Q65 and the published positive share for the other measures. No displayed values or downloads changed. The browser test passed in English and French at 390 px and 1280 px, including navigation to the table, source labels and page width. This check does not certify the other tables or organization and branch figures.
