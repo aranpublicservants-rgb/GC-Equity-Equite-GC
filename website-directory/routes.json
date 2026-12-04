@@ -900,12 +900,6 @@
     "group": "departments"
   },
   {
-    "path": "indian-residential-schools-truth-and-reconciliation-commission-secretariat/",
-    "en": "Indian Residential Schools Truth and Reconciliation Commission Secretariat",
-    "fr": "Secrétariat de la Commission de vérité et de réconciliation relative aux pensionnats indiens",
-    "group": "departments"
-  },
-  {
     "path": "indian-residential-schools-truth-and-reconciliation-commission/",
     "en": "Indian Residential Schools Truth and Reconciliation Commission",
     "fr": "Commission de vérité et de réconciliation relative aux pensionnats indiens",
@@ -1689,12 +1683,6 @@
     "path": "western-economic-diversification-canada-incl-pacifican-and-prairiescan/",
     "en": "Western Economic Diversification Canada (incl. PacifiCan and PrairiesCan)",
     "fr": "Diversification de l'économie de l'Ouest Canada (y compris PacifiCan et PrairiesCan)",
-    "group": "departments"
-  },
-  {
-    "path": "western-economic-diversification-canada/",
-    "en": "Western Economic Diversification Canada",
-    "fr": "Diversification de l'économie de l'Ouest Canada",
     "group": "departments"
   },
   {
