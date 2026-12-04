@@ -196,7 +196,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 /* Common chart explorer on every page with the shared site shell. */
-(()=>{const current=document.currentScript;if(!current?.src||document.querySelector('script[data-gce-visuals]')||window.GCEquityVisuals)return;const script=document.createElement('script');script.src=new URL('assets/data-visuals.js?v=20261204-simple-department',current.src).href;script.dataset.gceVisuals='true';script.defer=true;document.head.append(script);})();
+(()=>{const current=document.currentScript;if(!current?.src||document.querySelector('script[data-gce-visuals]')||window.GCEquityVisuals)return;const script=document.createElement('script');script.src=new URL('assets/data-visuals.js?v=20261204-department-visible',current.src).href;script.dataset.gceVisuals='true';script.defer=true;document.head.append(script);})();
 
 /* Lazy department-specific employee survey explorer. Original evidence sections remain intact. */
 (()=>{const current=document.currentScript;if(!current?.src)return;const init=()=>{if(!document.querySelector('#experience,#experience-fr')||document.querySelector('script[data-gce-pses-explorer]'))return;const script=document.createElement('script');script.src=new URL('assets/pses-explorer.js?v=20261127-1',current.src).href;script.dataset.gcePsesExplorer='1';script.defer=true;document.head.append(script);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
@@ -564,3 +564,6 @@ function oneBanner(){const g=document.getElementById('gce-global-shell');if(!g)r
  document.querySelectorAll('header:not([role]),[role=banner]').forEach(h=>{if(h===g||h.contains(g)||g.contains(h)||h.closest(inside))return;h.setAttribute('role','none');h.dataset.gceBannerMerged='1'});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',oneBanner,{once:true});else oneBanner();
 new MutationObserver(m=>{if(m.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('header,[role=banner]')||n.querySelector&&n.querySelector('header,[role=banner]')))))oneBanner()}).observe(document.documentElement,{childList:true,subtree:true});})();
+
+/* Auto-load the compact three-source view on registered department profiles. */
+(()=>{const current=document.currentScript;if(!current?.src||!document.querySelector('script[src*="department-page.js"],script[src*="department-depth.js"]')||document.querySelector('script[data-gce-department-overview]'))return;const script=document.createElement('script');script.src=new URL('assets/department-overview.js?v=20261204-1',current.src).href;script.dataset.gceDepartmentOverview='true';script.defer=true;document.head.append(script);})();
