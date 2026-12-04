@@ -10,8 +10,8 @@ const server=http.createServer((req,res)=>{try{const url=new URL(req.url,'http:/
  for(const [lang,width] of [['en',1280],['fr',1280],['en',390],['fr',390]]){
   const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'dfo/?lang='+lang,{waitUntil:'domcontentloaded'});
-  const panel=page.locator('#staff-explorer-'+lang);await panel.locator(':scope > summary').click();
-  const cuts=panel.locator('.psx-source-cuts');await cuts.locator(':scope > summary').click();
+  const panel=page.locator('#staff-explorer-'+lang);const cuts=panel.locator('.psx-source-cuts');
+  await page.waitForFunction(lang=>{const p=document.getElementById('staff-explorer-'+lang);return p&&p.open&&p.querySelector('.psx-source-cuts')?.open},lang);
   const source=cuts.locator('select').nth(0),question=cuts.locator('select').nth(1);
   await source.waitFor({state:'visible'});assert.equal(await source.locator('option').count(),6);
   for(let i=0;i<api.cuts.length;i++){
@@ -30,6 +30,6 @@ const server=http.createServer((req,res)=>{try{const url=new URL(req.url,'http:/
    if(codes.length>1){const next=codes.at(-1);await question.selectOption(next);assert.equal(await cuts.locator('tbody tr').count(),rows.filter(r=>r.question===next).length);}
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+3),false);
   }
-  assert.deepEqual(errors,[]);await page.close();console.log('PASS: DFO '+lang+' '+width+' six staffing source cuts, exact visible cells and question changes');
+  assert.deepEqual(errors,[]);await page.close();console.log('PASS: DFO '+lang+' '+width+' open by default, six staffing source cuts, exact visible cells and question changes');
  }
 }finally{await browser?.close();if(server.listening)server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
