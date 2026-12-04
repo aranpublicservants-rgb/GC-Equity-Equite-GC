@@ -202,7 +202,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (()=>{const current=document.currentScript;if(!current?.src)return;const init=()=>{if(!document.querySelector('#experience,#experience-fr')||document.querySelector('script[data-gce-pses-explorer]'))return;const script=document.createElement('script');script.src=new URL('assets/pses-explorer.js?v=20261127-1',current.src).href;script.dataset.gcePsesExplorer='1';script.defer=true;document.head.append(script);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
 
 /* Readable native options and full keyboard/touch question menus, plus consolidated staffing evidence. */
-(()=>{const current=document.currentScript;if(!current?.src)return;for(const file of ['gc-option-descriptions.js','gc-staffing-explorer.js']){if(document.querySelector('script[data-gce-extension="'+file+'"]'))continue;const script=document.createElement('script');script.src=new URL(file+'?v=20261203-1',current.src).href;script.dataset.gceExtension=file;script.defer=true;document.head.append(script);}})();
+(()=>{const current=document.currentScript;if(!current?.src)return;for(const file of ['gc-option-descriptions.js','gc-staffing-explorer.js']){if(document.querySelector('script[data-gce-extension="'+file+'"]'))continue;const script=document.createElement('script');script.src=new URL(file+'?v=20261203-3',current.src).href;script.dataset.gceExtension=file;script.defer=true;document.head.append(script);}})();
 
 /* Common display preferences and page section directory. */
 (()=>{
@@ -549,3 +549,6 @@ function run(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
 })();
+
+/* Shared group-level comparison entry points, without duplicating the source-file browser. */
+(()=>{const current=document.currentScript;if(!current?.src)return;const base=new URL('./',current.src),relative=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');if(!/^(women-femmes\/|communities\/(?:indigenous|black)\/|racialized-racises\/|pride-fierte\/|accessibility-inclusion\/disability-data\.html)(?:fr\.html|index-fr\.html)?$/.test(relative))return;if(document.querySelector('script[data-gce-group-links]'))return;const script=document.createElement('script');script.src=new URL('assets/group-comparison-links.js?v=20261203-1',base).href;script.dataset.gceGroupLinks='1';script.defer=true;document.head.append(script)})();
