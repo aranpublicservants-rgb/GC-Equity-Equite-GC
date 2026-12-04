@@ -29,6 +29,25 @@ class Preservation(unittest.TestCase):
         valid=MOD.candidate(PATH,FIXTURE)
         with patch.object(MOD.SHELL,'apply',return_value=valid.replace('<title>Department','<title>Other')):
             with self.assertRaises(ValueError): MOD.candidate(PATH,FIXTURE)
+    def test_reject_marked_unrelated_script(self):
+        valid=MOD.candidate(PATH,FIXTURE)
+        with patch.object(MOD.SHELL,'apply',return_value=valid.replace('gc-shared-shell.js','other.js')):
+            with self.assertRaises(ValueError): MOD.candidate(PATH,FIXTURE)
+    def test_reject_extra_attributes_and_inline_script(self):
+        valid=MOD.candidate(PATH,FIXTURE)
+        for modified in (valid.replace('data-gce-shared-shell="js"','data-gce-shared-shell="js" onload="bad()"'),
+                         valid.replace('</script></head>','bad()</script></head>',1)):
+            with patch.object(MOD.SHELL,'apply',return_value=modified):
+                with self.assertRaises(ValueError): MOD.candidate(PATH,FIXTURE)
+    def test_inventory_is_structural_and_bilingual(self):
+        report=MOD.inventory()
+        by={p['id']:p for p in report['profiles']}
+        for id in ('dfo','dnd','isc','accessibility-standards-canada'):
+            self.assertIn(id,by)
+            self.assertTrue(by[id]['bilingual_panel_ids']['en'])
+            self.assertTrue(by[id]['bilingual_panel_ids']['fr'])
+        self.assertIn('coast-guard',by['dfo']['registered_sections'])
+        self.assertIn('caf',by['dnd']['registered_sections'])
     def test_real_profiles_read_only(self):
         changes,profiles,skipped=MOD.plan()
         self.assertTrue(profiles)
