@@ -1,5 +1,5 @@
 /* Shared graphical views use the same published cells as the tables. */
-(()=>{const current=document.currentScript;if(current?.src&&typeof document.querySelector==='function'&&!document.querySelector('script[data-gce-visuals]')){const script=document.createElement('script');script.src=new URL('../assets/data-visuals.js',current.src).href;script.dataset.gceVisuals='true';script.defer=true;document.head.append(script);}})();
+(()=>{const current=document.currentScript;if(current?.src&&typeof document.querySelector==='function'&&!document.querySelector('script[data-gce-visuals]')){const script=document.createElement('script');script.src=new URL('../assets/data-visuals.js?v=20261204-department-reading',current.src).href;script.dataset.gceVisuals='true';script.defer=true;document.head.append(script);}})();
 /* DFO evidence: direct published records, with source-specific populations. */
 (()=>{'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
