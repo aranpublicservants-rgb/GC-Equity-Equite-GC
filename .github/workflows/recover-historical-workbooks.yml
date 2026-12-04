@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pull-requests: write
 concurrency:
   group: recover-historical-workbooks
   cancel-in-progress: false
@@ -21,15 +22,18 @@ jobs:
           fetch-depth: 0
       - name: Recover original workbooks and validate every byte
         run: |
+          git fetch origin main
+          git checkout -B main origin/main
           git fetch origin historical-workbook-transfer
           python3 scripts/recover-historical-workbooks.py
           python3 scripts/update-data-checksums.py
-      - name: Publish verified files and checksums
+      - name: Submit verified source changes through a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/open-canada-2026-11/pses-supporting-documentation data/checksums.sha256
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Restore four original historical PSES supporting workbooks"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          bash scripts/submit-verified-automation.sh historical-workbooks

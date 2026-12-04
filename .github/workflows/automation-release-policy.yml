@@ -1,7 +1,7 @@
 name: Automated release policy checks
 on:
   pull_request:
-    paths: ['.github/workflows/local-equity-ai.yml','.github/workflows/refresh-website-directory.yml','.github/workflows/shared-site-format.yml','.github/workflows/update-source-checksums.yml','.github/workflows/refresh-profile-publications.yml','scripts/submit-verified-automation.sh','.github/workflows/automation-release-policy.yml']
+    paths: ['.github/workflows/local-equity-ai.yml','.github/workflows/refresh-website-directory.yml','.github/workflows/shared-site-format.yml','.github/workflows/update-source-checksums.yml','.github/workflows/refresh-profile-publications.yml','.github/workflows/refresh-fswep-2026-11.yml','.github/workflows/recover-remaining-publisher-sources.yml','.github/workflows/recover-october-sources.yml','.github/workflows/recover-historical-workbooks.yml','scripts/submit-verified-automation.sh','.github/workflows/automation-release-policy.yml']
 permissions:
   contents: read
 jobs:
@@ -14,12 +14,12 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import re
-          for name in ['local-equity-ai','refresh-website-directory','shared-site-format','update-source-checksums','refresh-profile-publications']:
+          for name in ['local-equity-ai','refresh-website-directory','shared-site-format','update-source-checksums','recover-historical-workbooks','recover-october-sources','recover-remaining-publisher-sources','refresh-fswep-2026-11','refresh-profile-publications']:
               text=Path('.github/workflows/'+name+'.yml').read_text()
               assert 'pull-requests: write' in text,name
               assert 'submit-verified-automation.sh' in text,name
               assert not re.search(r'git push.*(?:HEAD:main|origin main)',text),name
               for test in re.findall(r'tests/[A-Za-z0-9._-]+\.cjs',text):
                   assert Path(test).is_file(),test
-          print('All five recurring workflows use the PR gate and reference existing tests.')
+          print('All nine publication workflows use the PR gate and reference existing tests.')
           PY
