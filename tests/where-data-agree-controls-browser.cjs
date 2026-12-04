@@ -45,7 +45,7 @@ async function download(page, click, what) {
       assert.equal(await page.inputValue('#wda-link-show'), 'clear', mode.name + ' start: clear links');
       assert.ok(await page.evaluate(() => document.activeElement && document.activeElement.id === 'links-title'), 'focus moves to the section heading');
       const linkText = await page.locator('#wda-link-status').innerText();
-      assert.ok(/Most certain link/.test(linkText), 'link summary names the most certain link');
+      assert.ok(/First link in the current ranking/.test(linkText), 'link summary identifies ranking without claiming certainty');
       ok(mode.name + ': Start here');
 
       // One organization: every organization in the data renders, and names in tables open it.

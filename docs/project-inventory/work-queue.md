@@ -459,3 +459,13 @@ Automated updates must be submitted as pull requests and pass verification befor
 - Reconciled against 9537b9d after the direct download and department consolidation merges; preserved both records and owner instructions. Fresh workflow policy and site checks required before merge. Repository permissions and end-to-end generated candidate publication still need verification.
 
 - Proposed next W-025 increment: migrate `refresh-profile-publications.yml` to the existing exact-candidate PR gate, with a current-main checkout, unchanged route allowlist, regeneration/idempotence checks, department validation and `tests/department-audit-browser.cjs`. Extend the release-policy regression check to cover this fifth workflow. No visitor or source data changes. Candidate verification and deployment are pending; legacy workflow migration and repository permission enforcement remain outstanding. See this scoped PR for exact commit and check links.
+
+### W-004 follow-up — owner clarification (2026-12-03)
+
+No independent expert is available. Source-grounded corrections and reproducible technical verification may proceed without generic expert sign-off, subject to tests. This scoped candidate fixes contradictory embedded recourse deadlines for four issue categories, section 190 timing, and misleading statistical interpretation in the guide and runtime. The existing visible recourse section already correctly described section 62. No numerical calculations or published datasets changed. Sources and unresolved limitations are recorded in `docs/evidence-verification-2026-12-03.md`. PRs #24/#51 remain historical review candidates; reconcile their remaining changes instead of merging them wholesale. Fresh CI and deployment pending.
+
+- Reconciled against main 9537b9d; prior source-grounded content changes retained without altering the numerical data or later owner instructions. Fresh source regression and browser/site checks required.
+
+- Reconciled with merged PR #102 at 80a0e4d; retain the tested release policy. Fresh source regression and site/browser verification required.
+
+- Reconciled against 3d1c44bd1c3c46923d1ba151e3f1eb038349f7b4; six checks passed on previous candidate a572bcda53da063acdb88578d6d2a24e4e3db12a. All source-grounded changes retained. Fresh CI and deployment required; no expert certification claimed.
