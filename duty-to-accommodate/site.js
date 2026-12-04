@@ -99,7 +99,7 @@ function setLang(l){
     const u=new URL(a.dataset.local,location.href);
     u.searchParams.set("lang",l);
     const fragment=a.dataset.localFragment;
-    if(fragment==="q86")u.hash=l+"-q86";
+    if(/^q\d+$/.test(fragment||""))u.hash=l+"-"+fragment;
     else if(fragment==="audit")u.hash="oag-audit-"+l;
     a.href=u.href;
   });

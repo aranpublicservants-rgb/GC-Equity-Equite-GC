@@ -126,8 +126,8 @@ def read_text_files():
         slug = org.get('slug') or org.get('id') or ''
         if slug:
             org_dirs.add(slug.strip('/').split('/')[0])
-    org_dirs |= {p.parent.name for p in ROOT.glob('*/index.html')
-                 if (p.parent / 'index.html').read_text(encoding='utf-8', errors='ignore').count('dept-') > 0}
+    # Only registered organization profiles count as departmental pages.
+    # Group and history pages can also have department filters and dept-* IDs.
     for p in ROOT.rglob('*'):
         if not p.is_file() or SKIP_DIRS & set(p.parts) or p.name in SELF:
             continue
