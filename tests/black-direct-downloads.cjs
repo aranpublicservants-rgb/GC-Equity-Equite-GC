@@ -3,8 +3,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),http
 const root=path.resolve(__dirname,'..'),prefix='/GC-Equity-Equite-GC/';
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost');if(!u.pathname.startsWith(prefix)){res.writeHead(404);return res.end()}let f=path.resolve(root,decodeURIComponent(u.pathname.slice(prefix.length)));if(f!==root&&!f.startsWith(root+path.sep)){res.writeHead(403);return res.end()}try{if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json'};res.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res)}catch{res.writeHead(404);res.end()}});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch();try{
-for(const [width,lang] of [[1280,'en'],[390,'fr']]){
-const ctx=await browser.newContext({viewport:{width,height:900},acceptDownloads:true}),page=await ctx.newPage();
+for(const [width,lang] of [[1280,'en'],[390,'en'],[1280,'fr'],[390,'fr']]){
+const ctx=await browser.newContext({viewport:{width,height:900},acceptDownloads:true}),page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto('http://127.0.0.1:'+server.address().port+prefix+'communities/black/?lang='+lang);
 await page.waitForSelector('#deptCmpOut .black-table-download');await page.locator('#dcmp1').selectOption({index:1});
 const out=page.locator('#deptCmpOut'),button=out.locator('.black-table-download');
@@ -14,7 +14,29 @@ const expected=await out.locator('table').evaluate(t=>[Array.from(t.tHead.rows[t
 const [dl]=await Promise.all([page.waitForEvent('download'),button.click()]);
 assert.equal(dl.suggestedFilename(),'gc-equity-black-department-comparison-'+lang+'.csv');
 assert.equal(fs.readFileSync(await dl.path(),'utf8'),'\ufeff'+expected);
-assert.ok(await page.locator('#content .black-table-download').count()>1);await ctx.close();
+const inline=['black-recruitment-stages','black-staffing-chart','black-pay-chart','black-survey-chart','black-accommodation-chart'];
+for(const id of inline){
+ const fig=page.locator('#'+id);
+ assert.ok(await fig.isVisible(),id+' must not need a click');
+ assert.equal(await fig.evaluate(x=>getComputedStyle(x).borderTopColor),'rgb(178, 56, 68)');
+ assert.ok(await fig.locator('.black-reading-value').count()>1);
+}
+assert.match(await page.locator('#black-recruitment-stages .black-reading-value').first().innerText(),/10[.,]3\s*%/);
+assert.match(await page.locator('#black-recruitment-stages .black-reading-value').last().innerText(),/6[.,]6\s*%/);
+assert.match(await page.locator('#black-staffing-chart .black-reading-rows li').last().innerText(),/22[.,]4\s*%[\s\S]*16[.,]2\s*%/);
+assert.match(await page.locator('#black-accommodation-chart .black-reading-rows li').last().innerText(),/82\s*%[\s\S]*77\s*%/);
+const summary=page.locator('.black-chart-summary').first();
+assert.equal(await summary.evaluate(x=>getComputedStyle(x).maxWidth),'none');
+assert.ok(await summary.evaluate(x=>x.clientWidth>=x.parentElement.clientWidth-45));
+assert.ok(await page.locator('#content table').count()>=15);
+assert.equal(await page.locator('#content .black-exact-data').count(),3);
+const exact=page.locator('.black-exact-data').first();
+await exact.locator('summary').click();
+const [exactCsv]=await Promise.all([page.waitForEvent('download'),exact.locator('.black-table-download').click()]);
+assert.match(fs.readFileSync(await exactCsv.path(),'utf8'),/2025/);
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+assert.deepEqual(errors,[]);
+await ctx.close();
 }
 console.log('PASS bilingual direct Black employee table and selected-comparison exports');
 }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1;server.close()});
