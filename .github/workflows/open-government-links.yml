@@ -1,0 +1,38 @@
+name: Open Government Portal links
+# Checks every open.canada.ca and ouvert.canada.ca dataset, information page and resource linked from
+# visitor pages against the portal's public catalogue. Runs weekly and when the checker changes.
+# It never changes the site. Uses free GitHub Actions only.
+on:
+  schedule:
+    - cron: '23 10 * * 3'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/check-open-government-links.py
+      - .github/workflows/open-government-links.yml
+permissions:
+  contents: read
+  issues: write
+jobs:
+  portal-links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Open Government Portal links
+        id: check
+        run: |
+          set +e
+          python3 scripts/check-open-government-links.py portal-links.md
+          code=$?
+          cat portal-links.md >> "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit $code
+      - name: Open or update the report issue
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Open Government Portal links to update"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number -q '.[0].number')
+          if [ -n "$number" ]; then gh issue edit "$number" --body-file portal-links.md; else gh issue create --title "$title" --body-file portal-links.md; fi
