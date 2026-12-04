@@ -1,5 +1,24 @@
 # Work on this repository
 
+## Owner-approved release policy — 2026-12-03
+
+Automated updates must be submitted as pull requests and pass verification before merge. Routine verified changes may merge without individual owner approval. Never bypass branch protections, force-push main, publish an untested candidate, or suppress failing checks. A changed base, failed test, missing permission, or independent legal/statistical review requirement blocks automatic publication. Regenerate or reconcile against current main and retest. Preserve source data, bilingual functionality and existing routes. Record the exact candidate and checks in the pull request; verify deployment separately. Repository settings enforcement and conversion of all legacy publication workflows remain separate implementation checks.
+
+
+## Owner-approved direct downloads and chart clarity — 2026-12-03
+
+Every eligible data view must provide downloads beside the relevant table, chart or comparison, without requiring visitors to navigate to the central library. Preserve existing exporters; offer filtered results, full matching rows when available, and explicitly label displayed-only exports. Include meaningful source, population, department, branch and measure labels; explain codes only using verified source definitions. Distinguish published zero, suppression, unavailable and not-applicable values without imputation or guessing. Chart images and underlying rows must remain downloadable where supported. Verify bilingual controls, exact exported values, filters and mobile/desktop behavior in tested PRs. The library remains an additional discovery and original-file option.
+
+## Owner-approved department maintenance direction — 2026-12-03
+
+Replace the unsafe whole-page generator with a preservation-first updater using existing department profiles as the authoritative content baseline. Use the strongest reviewed profiles and shared shell as the visual standard; never copy their department-specific data into other profiles. Existing unique sections, embedded values, sources, scripts, links, controls and both languages must survive layout-only changes. Do not remove redirect routes. Start with scoped shared-format updates and add further common layout improvements only with exact before/after preservation tests. Coordinate W-003 changes with its existing owner. Keep the legacy builder's isolation guard until a complete replacement is verified. Review the candidate against current main and run all relevant source and browser checks before publishing via a pull request.
+
+
+## Current owner instruction — December 1, 2026
+
+Use the owner-approved sky-and-cloud homepage design (December 2, 2026): light blue hero (`#EAF3FB`) with soft cloud gradients and dark text, no trees, greenery, maple leaves, flag or external photography. Use `#E2EFF9` for the slightly deeper cloud hero base. The homepage uses solid light-blue heading bands without clouds (`#EAF3FB`), white content and link panels, and thin red outlines (`#B23844`). Keep dark and high-contrast modes. This homepage palette does not change the coordinated federal-blue chart scheme. Retain the red divider (`#B23844`), desktop left navigation and mobile menu. The shared identity, substantive page titles and section-menu accents remain `#2D6099`. GC Equity is an independent resource: no Government of Canada signature, wordmark, flag logo or suggestion of official status. Maintain one global accessibility control group with light/dark/high contrast and text size, and a left-hand section menu on substantive pages. The landing page retains exactly three primary cards and the existing desktop left navigation; detailed views retain section navigation. Expose relevant evidence by default; explicit topic and organization filters remain available. Do not conflate a source-inventory reconciliation with a verified per-page evidence audit. Preserve unique tools, original source scope, suppression, language variants and old URLs when consolidating. Rebase overlapping navigation pull requests on the latest main and preserve this palette before merging.
+
+
 ## Current delivery priority — 2026-11-30 (owner instruction)
 
 **Temporary sequencing change, not a change to accessibility standards.** Prioritize a coherent, useful, interconnected product before dedicating further implementation batches to detailed accessibility, keyboard navigation, contrast, or screen-reader refinement. This instruction supersedes earlier delivery priorities wherever they conflict. Keep existing accessibility features, essential controls, bilingual content, data safeguards and tests intact. Do not disable checks, alter acceptance baselines to hide failures, or claim accessibility compliance without evidence. Address defects that prevent normal use of a tool; schedule the comprehensive accessibility pass once layouts, navigation and workflows are stable.

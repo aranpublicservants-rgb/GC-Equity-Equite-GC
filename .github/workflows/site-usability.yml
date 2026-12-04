@@ -1,0 +1,33 @@
+name: Full-site desktop and mobile usability
+on:
+  push:
+    branches: [main]
+    paths: ['gc-shared-shell.js', 'gc-shared-shell.css', 'assets/contextual-source-files.js', 'data-catalogue.html', 'tests/site-usability-browser.cjs', '.github/workflows/site-usability.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: full-site-usability
+  cancel-in-progress: true
+jobs:
+  rendered-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Review every substantive page and group source workflow
+        run: node tests/site-usability-browser.cjs site-usability-report.json
+      - name: Preserve page-by-page findings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-usability-report
+          path: site-usability-report.json
+          if-no-files-found: warn

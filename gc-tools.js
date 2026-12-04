@@ -229,8 +229,8 @@ function exPopTrend(t){
  const label=tr('Executives in the core public administration, March 31, '+series[0][0]+' to '+last[0]+'. Values are in the table below.','Cadres de l’administration publique centrale, du 31 mars '+series[0][0]+' au 31 mars '+last[0]+'. Les valeurs figurent dans le tableau ci-dessous.');
  return '<p>'+tr('Executives in the core public administration on March 31, '+last[0]+': ','Cadres de l’administration publique centrale au 31 mars '+last[0]+NB+': ')+'<strong>'+num(last[1])+'</strong> ('+signed(ch,0)+tr(' since '+prev[0],' depuis '+prev[0])+').</p>'+
   '<figure style="margin:0"><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(label)+'"><line x1="48" y1="196" x2="'+(W-42)+'" y2="196" style="stroke:var(--line)"/>'+
-  '<polyline fill="none" style="stroke:var(--teal)" stroke-width="2.5" points="'+series.map((r,i)=>x(i).toFixed(1)+','+y(r[1]).toFixed(1)).join(' ')+'"/>'+
-  series.map((r,i)=>'<circle cx="'+x(i).toFixed(1)+'" cy="'+y(r[1]).toFixed(1)+'" r="3" style="fill:var(--teal)"><title>'+r[0]+': '+num(r[1])+'</title></circle>'+((i%2===0||i===series.length-1)?'<text x="'+x(i).toFixed(1)+'" y="214" font-size="11" text-anchor="middle" style="fill:var(--ink)">'+r[0]+'</text>':'')).join('')+
+  '<polyline fill="none" style="stroke:var(--gce-chart-primary,#2D6099)" stroke-width="2.5" points="'+series.map((r,i)=>x(i).toFixed(1)+','+y(r[1]).toFixed(1)).join(' ')+'"/>'+
+  series.map((r,i)=>'<circle cx="'+x(i).toFixed(1)+'" cy="'+y(r[1]).toFixed(1)+'" r="3" style="fill:var(--gce-chart-primary,#2D6099)"><title>'+r[0]+': '+num(r[1])+'</title></circle>'+((i%2===0||i===series.length-1)?'<text x="'+x(i).toFixed(1)+'" y="214" font-size="11" text-anchor="middle" style="fill:var(--ink)">'+r[0]+'</text>':'')).join('')+
   '<text x="'+x(0).toFixed(1)+'" y="'+(y(series[0][1])-8).toFixed(1)+'" font-size="11" style="fill:var(--ink)">'+num(series[0][1])+'</text><text x="'+x(series.length-1).toFixed(1)+'" y="'+(y(last[1])-8).toFixed(1)+'" font-size="11" text-anchor="end" style="fill:var(--ink)">'+num(last[1])+'</text></svg>'+
   '<figcaption class="gc-small">'+tr('Each point adds the five published executive levels, EX-01 to EX-05, from the table by executive level.','Chaque point additionne les cinq niveaux de direction publiés, de EX-01 à EX-05, tirés du tableau selon le niveau de direction.')+'</figcaption></figure>';
 }
@@ -531,7 +531,7 @@ function renderDeckCard(){
  });
 }
 // colours: dark text, teal for results, gold for benchmarks, dark red for marked results (with a symbol as well)
-const C_INK='1B2A41',C_TEAL='0E7C7B',C_GOLD='A88A2A',C_RED='9C0006',C_GREY='5B6B7F';
+const C_INK='1B2A41',C_BLUE='2D6099',C_COMPARE='507DA9',C_RED='9C0006',C_GREY='5B6B7F';
 function buildDeck(s){
  const fr=isFr(),lang=fr?'fr-CA':'en-CA';
  const pptx=new window.PptxGenJS();pptx.layout='LAYOUT_WIDE';
@@ -548,7 +548,7 @@ function buildDeck(s){
  function slide(head,source,notes){
   const sl=pptx.addSlide();n++;
   sl.background={color:'FFFFFF'};
-  sl.addShape(pptx.ShapeType.rect,{x:0,y:0,w:13.333,h:0.12,fill:{color:C_TEAL},line:{color:C_TEAL}});
+  sl.addShape(pptx.ShapeType.rect,{x:0,y:0,w:13.333,h:0.12,fill:{color:C_BLUE},line:{color:C_BLUE}});
   if(head)sl.addText(head,Object.assign({},T,{x:0.6,y:0.35,w:12.1,h:0.9,fontSize:26,bold:true,valign:'top',fit:'shrink'}));
   if(source)sl.addText(source,Object.assign({},T,{x:0.6,y:6.85,w:11.2,h:0.45,fontSize:10,color:C_GREY,valign:'bottom'}));
   sl.addText(String(n),Object.assign({},T,{x:12.2,y:6.95,w:0.6,h:0.35,fontSize:10,color:C_GREY,align:'right'}));
@@ -582,7 +582,7 @@ function buildDeck(s){
    tr('The bars show each group’s share of employees on March 31, 2025, next to workforce availability, the share of qualified people available in the labour market. Treasury Board describes availability as a starting point. Representation below availability shows where to look more closely; it does not show the cause.','Les barres montrent la part de chaque groupe dans l’effectif au 31 mars 2025, à côté de la disponibilité au sein de la population active, soit la part des personnes qualifiées disponibles sur le marché du travail. Le Conseil du Trésor décrit la disponibilité comme un point de départ. Une représentation inférieure à la disponibilité indique où regarder de plus près; elle n’en indique pas la cause.'));
   if(labels.length){
    sl.addChart(pptx.ChartType.bar,[{name:tr('Representation','Représentation'),labels,values:repV.filter((v,i)=>okIdx[i])},{name:tr('Workforce availability','Disponibilité'),labels,values:benV.filter((v,i)=>okIdx[i])}],
-    {x:0.6,y:1.35,w:7.4,h:5.3,barDir:'bar',barGrouping:'clustered',chartColors:[C_TEAL,C_GOLD],showValue:true,dataLabelFormatCode:'0.0',dataLabelFontSize:11,catAxisLabelFontSize:12,valAxisLabelFontSize:10,valAxisMinVal:0,showLegend:true,legendPos:'b',legendFontSize:12,catAxisOrientation:'maxMin',
+    {x:0.6,y:1.35,w:7.4,h:5.3,barDir:'bar',barGrouping:'clustered',chartColors:[C_BLUE,C_COMPARE],showValue:true,dataLabelFormatCode:'0.0',dataLabelFontSize:11,catAxisLabelFontSize:12,valAxisLabelFontSize:10,valAxisMinVal:0,showLegend:true,legendPos:'b',legendFontSize:12,catAxisOrientation:'maxMin',
      altText:tr('Bar chart. ','Graphique à barres. ')+keys.filter((k,i)=>okIdx[i]).map((k)=>{const i=keys.indexOf(k);return gLabel(k)+': '+P(repV[i])+tr(', availability ',', disponibilité ')+P(benV[i]);}).join('; ')});
   }
   const side=[];
@@ -652,10 +652,10 @@ function buildDeck(s){
   const sl=slide(tr('Executives and pay','Cadres et rémunération'),tr('Source: Treasury Board of Canada Secretariat, Employment Equity Demographic Snapshot 2024-2025, March 31, 2025.','Source : Secrétariat du Conseil du Trésor du Canada, Aperçu démographique de l’équité en matière d’emploi 2024-2025, 31 mars 2025.'),
    tr('Left: each group’s share of executives next to its share of all employees. Right: the share of each group earning $100,000 or more, next to all employees ('+P(H.all)+'). For women, that share is the sum of the three published salary bands of $100,000 and over.','À gauche : la part de chaque groupe parmi les cadres, à côté de sa part de l’effectif. À droite : la part de chaque groupe gagnant 100 000 $ ou plus, à côté de l’ensemble des employés ('+P(H.all)+'). Pour les femmes, cette part est la somme des trois tranches salariales publiées de 100 000 $ et plus.'));
   sl.addChart(pptx.ChartType.bar,[{name:tr('Share of executives','Part des cadres'),labels,values:ks.map(k=>E[k])},{name:tr('Share of employees','Part de l’effectif'),labels,values:ks.map(k=>C[k])}],
-   {x:0.5,y:1.35,w:6.2,h:5.3,barDir:'bar',barGrouping:'clustered',chartColors:[C_TEAL,C_GOLD],showValue:true,dataLabelFormatCode:'0.0',dataLabelFontSize:10,catAxisLabelFontSize:11,valAxisLabelFontSize:9,valAxisMinVal:0,showLegend:true,legendPos:'b',legendFontSize:11,catAxisOrientation:'maxMin',
+   {x:0.5,y:1.35,w:6.2,h:5.3,barDir:'bar',barGrouping:'clustered',chartColors:[C_BLUE,C_COMPARE],showValue:true,dataLabelFormatCode:'0.0',dataLabelFontSize:10,catAxisLabelFontSize:11,valAxisLabelFontSize:9,valAxisMinVal:0,showLegend:true,legendPos:'b',legendFontSize:11,catAxisOrientation:'maxMin',
     altText:tr('Bar chart. Share of executives and share of employees. ','Graphique à barres. Part des cadres et part de l’effectif. ')+ks.map(k=>gLabel(k)+': '+P(E[k])+', '+P(C[k])).join('; ')});
   sl.addChart(pptx.ChartType.bar,[{name:tr('Earning $100,000 or more','Gagnant 100 000 $ ou plus'),labels:[tr('All employees','Ensemble des employés')].concat(labels),values:[H.all].concat(ks.map(k=>H[k]))}],
-   {x:6.9,y:1.35,w:6.0,h:5.3,barDir:'bar',chartColors:[C_TEAL],showValue:true,dataLabelFormatCode:'0.0',dataLabelFontSize:10,catAxisLabelFontSize:11,valAxisLabelFontSize:9,valAxisMinVal:0,showLegend:true,legendPos:'b',legendFontSize:11,catAxisOrientation:'maxMin',
+   {x:6.9,y:1.35,w:6.0,h:5.3,barDir:'bar',chartColors:[C_BLUE],showValue:true,dataLabelFormatCode:'0.0',dataLabelFontSize:10,catAxisLabelFontSize:11,valAxisLabelFontSize:9,valAxisMinVal:0,showLegend:true,legendPos:'b',legendFontSize:11,catAxisOrientation:'maxMin',
     altText:tr('Bar chart. Share earning $100,000 or more; all employees ','Graphique à barres. Part gagnant 100 000 $ ou plus; ensemble des employés ')+P(H.all)+'. '+ks.map(k=>gLabel(k)+': '+P(H[k])).join('; ')});
  }
 

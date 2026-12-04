@@ -160,6 +160,14 @@ def main():
                                                           'DDIS_FL': ('Persons with a disability', 'Personnes en situation de handicap'), 'GDR_10': ('Women', 'Femmes')}.items()},
         'ps': ps,
     }
+    # Two-Spirit respondents by Indigenous identity flag, as published (weighted counts and the Commission's own shares)
+    ts = {}
+    for r in rows(F25['ident']):
+        if r['dept_e'].strip() == PS25 and r['gdr_11B_e'] == 'Two-Spirit' and r['question'] == 'IIDFLAG':
+            key = {'Indigenous identity': 'ind', 'Non-Indigenous identity': 'notind', 'All respondents': 'all'}.get(r['question_value_e'])
+            if key:
+                ts[key] = {'pct': float((100 * num(r['shr_w_resp'])).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)), 'n': int(num(r['total_w_resp']))}
+    out['y2025']['twospirit_iid'] = ts
     # organizations: the seven questions for each orientation and identity group
     orgs = {}
     for src, frn in ((orient, fr_o), (ident, fr_i)):

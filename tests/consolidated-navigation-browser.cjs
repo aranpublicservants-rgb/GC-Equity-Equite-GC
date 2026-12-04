@@ -89,6 +89,8 @@ async function cellText(box,rowLocator,label){
  ]){
   const context=await browser.newContext({viewport:{width,height:850}}),page=await context.newPage();
   await page.goto(base+'?lang='+language,{waitUntil:'domcontentloaded'});
+  await page.locator('#gce-home-hub .gce-hub-card[href="#department-data"]').click();
+  await page.locator('#org-topic-picker').waitFor({state:'visible'});
   await page.waitForFunction(name=>Array.from(document.querySelector('#org-picker').options).some(o=>o.value===name),name,{timeout:60000});
   await page.locator('#org-topic-picker').selectOption(topic);
   if(slug==='isc')await page.locator('#org-group-picker').selectOption('b');
@@ -196,7 +198,7 @@ async function cellText(box,rowLocator,label){
  await page.locator('#route-query').fill('');
  await page.locator('#route-group').selectOption('comparisons');
  assert.ok(await page.locator('#route-list a').count()>0,'comparison category');
- await page.locator('#lang').click();
+ await page.locator('#gce-global-shell .gce-global-language').click();
  assert.equal(await page.locator('html').getAttribute('lang'),'fr');
  // French links open the actual French files, not merely an English URL with lang=fr.
  await page.locator('#route-group').selectOption('');
@@ -205,19 +207,32 @@ async function cellText(box,rowLocator,label){
    assert.ok(await link.count()>0,target+' directory French route');
    assert.equal(new URL(await link.getAttribute('href')).searchParams.get('lang'),'fr');
  }
- await page.locator('#route-group').selectOption('comparisons');
- const branchEntry=page.locator('a[href*="orgTopic=branches"]').first();
+ await page.locator('#route-group').selectOption('views');
+ const directoryBranch=page.locator('#route-list a[href*="branch-equity.html"][href$="#q65-comparisons"]').first();
+ assert.equal(new URL(await directoryBranch.getAttribute('href')).searchParams.get('lang'),'fr');
+ await directoryBranch.click();
+ await page.waitForURL(u=>u.pathname.endsWith('/branch-equity.html')&&u.hash==='#q65-comparisons');
+ await page.goto(base+'?lang=fr',{waitUntil:'domcontentloaded'});
+ const topics=page.locator('#gce-home-hub .gce-hub-departments details');
+ if(!await topics.evaluate(el=>el.open))await topics.locator('summary').click();
+ const branchEntry=topics.locator('a[href*="orgTopic=branches"]');
  assert.equal(new URL(await branchEntry.getAttribute('href')).searchParams.get('lang'),'fr');
  await branchEntry.click();
  await page.waitForURL(u=>u.searchParams.get('orgTopic')==='branches');
  await page.waitForFunction(()=>document.querySelector('#org-picker').options.length>1);
  assert.equal(await page.locator('#org-topic-picker').inputValue(),'branches');
  await Promise.all([page.waitForURL(u=>u.pathname==='/isc/'&&u.hash==='#unites'),page.locator('#org-picker').selectOption('Indigenous Services Canada')]);
- await page.goto(base+'youth-and-students/?lang=fr',{waitUntil:'domcontentloaded'});const studentLink=page.locator('main a[href*="fswep-browser.html"]');assert.equal(await studentLink.count(),1);assert.equal(new URL(await studentLink.getAttribute('href'),page.url()).searchParams.get('lang'),'fr','student browser retains French');await page.locator('#lang').click();assert.equal(new URL(await studentLink.getAttribute('href'),page.url()).searchParams.get('lang'),'en','student browser retains English');
+ await page.goto(base+'youth-and-students/?lang=fr',{waitUntil:'domcontentloaded'});const studentLink=page.locator('main a[href*="fswep-browser.html"]');assert.equal(await studentLink.count(),1);assert.equal(new URL(await studentLink.getAttribute('href'),page.url()).searchParams.get('lang'),'fr','student browser retains French');await page.locator('#gce-global-shell .gce-global-language').click();assert.equal(new URL(await studentLink.getAttribute('href'),page.url()).searchParams.get('lang'),'en','student browser retains English');
  await page.goto(base+'sources.html?lang=fr#source-navigation',{waitUntil:'domcontentloaded'});
  const sourceNav=page.locator('#source-navigation');await sourceNav.waitFor({state:'visible'});
  for(const target of ['data-catalogue.html','source-access.html','survey-file-browser.html','source-table.html','workbook-browser.html','reports.html','official-employer-publications/','data-coverage.html','register-copies.html','evidence-review.html','resource-library/']){const a=sourceNav.locator('a[href*="'+target+'"]').first();assert.ok(await a.count(),target+' retained in source navigation');assert.equal(new URL(await a.getAttribute('href'),page.url()).searchParams.get('lang'),'fr',target+' French route');}
- assert.equal(await sourceNav.locator('details li a[href*="reports.html"]').count(),7,'all specific report editions remain linked');
+ const editions=await sourceNav.locator('details li a[href]').evaluateAll(links=>links.map(link=>{const url=new URL(link.href);return [url.pathname,url.hash,url.searchParams.get('lang')];}));
+ assert.deepEqual(editions,[
+  ['/reports.html','#psc-five-year-update-2024','fr'],['/reports.html','#psc-three-year-update-2022','fr'],['/reports.html','#psc-original','fr'],
+  ['/cra/','#cra-2024-2025','fr'],['/national-research-council-of-canada/','#data-library','fr'],['/parks-canada/','#data-library','fr']
+ ],'all six specific report editions or collections remain linked in French');
+ // The former seventh link (private-sector Employment Equity Act reports, reports.html#external-context) was removed on
+ // 2026-12-03 (W-023): the target did not exist and federally regulated private-sector sources are outside the site's scope.
  await page.goto(base+'resource-library/?lang=fr',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('#resources article').count(),5,'community resources remain distinct from the data directory');
  assert.equal(await page.locator('main a[href*="sources.html"]').count(),1,'one source portal link');

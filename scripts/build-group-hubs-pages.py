@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 from group_hub_lib import (ROOT, NB, S, P, UL, OL, esc, pe, pf, ne, nf, dec, pts, Tables, td_pct, td_num, td_pts, td_text, th_row,
                            dir_note, compare, srcline, section, h3, details, line_chart, src, source_article, page_shell, hero, toc,
-                           tool_select)
+                           tool_select, related_evidence)
 
 MODIFIED = '2026-11-30'
 SNPS = json.load(open(ROOT / 'data/psc/snps-2025-report-tables.json', encoding='utf-8'))
@@ -22,21 +22,13 @@ def load(hub, name):
     return json.load(open(ROOT / hub / 'data' / name, encoding='utf-8'))
 
 
-def copy_assets(hub, ai_site_en, ai_site_fr, ai_desc_en, ai_desc_fr, prefix):
+def copy_assets(hub, prefix):
     a = ROOT / hub / 'assets'
     a.mkdir(parents=True, exist_ok=True)
     for f in ('site.css', 'icon.svg'):
         shutil.copy(ROOT / 'women-femmes/assets' / f, a / f)
     early = (ROOT / 'women-femmes/assets/early.js').read_text().replace("'wph-'", f"'{prefix}'")
     (a / 'early.js').write_text(early)
-    ai = (ROOT / 'women-femmes/assets/gc-ai.js').read_text()
-    ai = ai.replace('Women public servants data hub: ask an AI chatbot', f'{ai_site_en}: ask an AI chatbot')
-    ai = ai.replace('« Les femmes dans la fonction publique fédérale : obstacles intersectionnels »', f'« {ai_site_fr} »')
-    ai = ai.replace('“Women in the federal public service: intersectional barriers”', f'“{ai_site_en}”')
-    ai = ai.replace('un site indépendant qui présente des données publiées du gouvernement du Canada sur les femmes dans la fonction publique fédérale, y compris les femmes qui appartiennent aussi à un autre groupe visé par l’équité.', ai_desc_fr)
-    ai = ai.replace('an independent website that presents published Government of Canada data on women in the federal public service, including women who also belong to another equity group.', ai_desc_en)
-    assert ai_site_en in ai and ai_desc_en in ai and ai_desc_fr in ai
-    (a / 'gc-ai.js').write_text(ai)
     if hub != 'pride-fierte':
         shutil.copy(ROOT / 'pride-fierte/assets/hub.js', a / 'hub.js')
     (a / 'hub.css').write_text(HUB_CSS)
@@ -67,8 +59,6 @@ HOWTO = (
      'Les données de sondage décrivent les répondants des organisations participantes. Ce ne sont pas des nombres d’employés.',
      'La plupart des lignes de sondage présentent la part de réponses positives. Les lignes marquées « un résultat plus bas est préférable » présentent la part qui signale un problème, comme le harcèlement.',
      'Les chiffres marqués « calculé » ont été établis sur ce site à partir de chiffres publiés. Tous les autres chiffres sont repris tels qu’ils ont été publiés.'])
-
-AI_SECTION = ('<div id="aiBox" class="tool"><noscript>' + P('This tool needs JavaScript.', 'Cet outil nécessite JavaScript.') + '</noscript></div>')
 
 
 def v(r, q, g):
@@ -289,8 +279,9 @@ def build_pride():
     better = [q for q in keyq if q['dir'] != 'neutral' and vv(q['id']) is not None and vv(q['id'], O) is not None and ((vv(q['id']) > vv(q['id'], O)) if q['dir'] == 'higher' else (vv(q['id']) < vv(q['id'], O)))]
     nd = len([q for q in keyq if q['dir'] != 'neutral'])
     gaps4 = sorted(worse, key=lambda q: -abs(vv(q['id']) - vv(q['id'], O)))[:4]
+    survey_paths = '<ul id="survey-paths"><li><a href="#explorer"><span class="en" lang="en-CA">Explore a survey question</span><span class="fr" lang="fr-CA">Explorer une question du sondage</span></a></li><li><a href="#identities"><span class="en" lang="en-CA">Compare results by identity</span><span class="fr" lang="fr-CA">Comparer les résultats selon l’identité</span></a></li><li><a href="#what"><span class="en" lang="en-CA">See results on harassment and discrimination</span><span class="fr" lang="fr-CA">Consulter les résultats sur le harcèlement et la discrimination</span></a></li><li><a href="#branches"><span class="en" lang="en-CA">Find results by branch</span><span class="fr" lang="fr-CA">Trouver des résultats par direction générale</span></a></li></ul><p id="survey-data-notes" class="tnote"><span class="en" lang="en-CA">The <a href="https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv">employment equity CSV</a> supplies the first two result columns. “Not 2SLGBTQIA+” means respondents who answered no to the identity question. The all-respondent column comes from <a href="https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-1-sous-ensemble-1.csv">Subset 1</a>. The separate workbook compares with all other respondents and can show different values.</span><span class="fr" lang="fr-CA">Le <a href="https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv">fichier CSV sur l’équité en matière d’emploi</a> fournit les deux premières colonnes de résultats. « Non 2ELGBTQIA+ » désigne les personnes qui ont répondu non à la question sur l’identité. La colonne « Ensemble des répondants » provient du <a href="https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-1-sous-ensemble-1.csv">sous-ensemble 1</a>. Le classeur distinct utilise les autres répondants comme groupe de comparaison et peut présenter des valeurs différentes.</span></p>'
     experience = section('experience', 'Workplace experience, 2024 survey', 'Expérience au travail, sondage de 2024',
-                         exp_t + P(f'2SLGBTQIA+ respondents had less favourable results than other respondents on {len(worse)} of the {nd} measures in this table, and more favourable results on {len(better)} (counts calculated). The largest gaps were on these measures: ' + '; '.join(f'{x["en"].lower() if not x["en"].startswith("Call") else x["en"]} ({pe(vv(x["id"]))} compared with {pe(vv(x["id"], O))})' for x in gaps4) + '.',
+                         survey_paths + exp_t + P(f'2SLGBTQIA+ respondents had less favourable results than other respondents on {len(worse)} of the {nd} measures in this table, and more favourable results on {len(better)} (counts calculated). The largest gaps were on these measures: ' + '; '.join(f'{x["en"].lower() if not x["en"].startswith("Call") else x["en"]} ({pe(vv(x["id"]))} compared with {pe(vv(x["id"], O))})' for x in gaps4) + '.',
                                    f'Les répondants 2ELGBTQIA+ ont obtenu des résultats moins favorables que les autres répondants pour {len(worse)} des {nd} mesures de ce tableau, et plus favorables pour {len(better)} (décomptes calculés). Les écarts les plus grands touchent ces mesures : ' + '; '.join(f'{x["fr"][0].lower() + x["fr"][1:]} ({pf(vv(x["id"]))} comparativement à {pf(vv(x["id"], O))})' for x in gaps4) + '.')
                          + srcline('src-pses24ee', '2024 PSES, results by employment equity group (EEINFODV)', 'SAFF 2024, résultats par groupe visé par l’équité (EEINFODV)'),
                          lede=('The Public Service Employee Survey (PSES) asks about harassment, discrimination, career support, mental health and confidence in leadership. The 2024 survey ran from October 28 to December 31, 2024. These are public service results for all participating organizations.',
@@ -416,8 +407,8 @@ def build_pride():
 
     # ----------------------------------------------------------- explorer
     explorer = section('explorer', 'Explore every survey question', 'Explorer toutes les questions du sondage',
-                       tool_explorer(P(f'Choose a question to compare every identity group, or choose a group to see all {len(s24["q"])} questions of the 2024 survey. The comparison is with all respondents.',
-                                       f'Choisissez une question pour comparer tous les groupes d’identité, ou un groupe pour voir les {len(s24["q"])} questions du sondage de 2024. La comparaison se fait avec l’ensemble des répondants.'))
+                       tool_explorer(P(f'Choose a question to compare every identity group, or choose a group to see all {len(s24["q"])} questions of the 2024 survey. In the question view, each group is compared with all respondents. In the group view, the difference is calculated against respondents who answered no to the 2SLGBTQIA+ question; all respondents are shown for context.',
+                                       f'Choisissez une question pour comparer tous les groupes d’identité, ou un groupe pour voir les {len(s24["q"])} questions du sondage de 2024. Dans la vue par question, chaque groupe est comparé à l’ensemble des répondants. Dans la vue par groupe, l’écart est calculé par rapport aux personnes qui ont répondu non à la question 2ELGBTQIA+; l’ensemble des répondants est présenté à titre de contexte.'))
                        + '<p class="dl"><a href="data/csv/pses2024-all-questions-by-group.csv" download>' + S('Download every question for every group (CSV)', 'Télécharger toutes les questions pour tous les groupes (CSV)') + '</a></p>'
                        + srcline('src-pses24ee', '2024 PSES, results by employment equity group (EEINFODV)', 'SAFF 2024, résultats par groupe visé par l’équité (EEINFODV)'))
 
@@ -512,15 +503,17 @@ def build_pride():
     law = section('law', 'Laws and commitments', 'Lois et engagements', LAW_PRIDE + srcline('src-laws', 'Justice Laws Website and linked Government of Canada pages', 'Site Web de la législation (Justice) et pages du gouvernement du Canada indiquées'),
                   lede=('These are the main federal laws and commitments that apply. Commitments are not results; the data above shows results.',
                         'Voici les principales lois et les principaux engagements fédéraux applicables. Les engagements ne sont pas des résultats; les données ci-dessus présentent les résultats.'))
-    ask = section('ask', 'Ask an AI chatbot', 'Poser une question à un agent conversationnel', AI_SECTION,
-                  lede=('Type a question about the data and choose a chatbot. Your question is copied, and the chatbot opens in a new tab. Nothing is sent until you choose one.',
-                        'Tapez une question sur les données et choisissez un agent conversationnel. Votre question est copiée, et l’agent s’ouvre dans un nouvel onglet. Rien n’est envoyé avant que vous en choisissiez un.'))
+    ask = related_evidence([
+        ('what', 'See the harassment and discrimination results', 'Voir les résultats sur le harcèlement et la discrimination'),
+        ('explorer', 'Compare survey answers', 'Comparer les réponses au sondage'),
+        ('sources', 'Check the original sources and methods', 'Consulter les sources originales et la méthode'),
+    ])
     sources = section('sources', 'Sources and methods', 'Sources et méthode', '<div class="srclist">' + SOURCES_COMMON() + SRC_PRIDE + SP['sources'] + INX['source'] + '</div>' + METHOD_NOTE('pride-fierte'),
                       lede=('Each figure on this site comes from one of these sources. Open data from the Government of Canada is used under the Open Government Licence – Canada.',
                             'Chaque chiffre de ce site provient de l’une de ces sources. Les données ouvertes du gouvernement du Canada sont utilisées en vertu de la Licence du gouvernement ouvert – Canada.'))
 
     body = (hero(('Federal public service data', 'Données sur la fonction publique fédérale'),
-                 ('Pride in the public service: 2SLGBTQIA+ employees', 'Fierté dans la fonction publique : employés 2ELGBTQIA+'),
+                 ('2SLGBTQIA+ employees in the federal public service', 'Employés 2ELGBTQIA+ dans la fonction publique fédérale'),
                  ('2SLGBTQIA+ public servants answer the same employee surveys as everyone else, but they are not counted in federal workforce statistics. This site brings together every published Government of Canada result on their experience at work: harassment and discrimination, careers, mental health, staffing, and results by organization and branch. It also shows where the published data stops.',
                   'Les fonctionnaires 2ELGBTQIA+ répondent aux mêmes sondages que tous les autres employés, mais ils ne sont pas dénombrés dans les statistiques fédérales sur l’effectif. Ce site rassemble tous les résultats publiés par le gouvernement du Canada sur leur expérience au travail : harcèlement et discrimination, carrière, santé mentale, dotation, et résultats par organisation et par direction générale. Il montre aussi où s’arrêtent les données publiées.'),
                  ('Employee survey results from 2022 and 2024. Staffing survey results from 2023 and 2025.', 'Résultats des sondages auprès des fonctionnaires de 2022 et de 2024. Résultats des sondages sur la dotation de 2023 et de 2025.'),
@@ -529,24 +522,22 @@ def build_pride():
                    ('identities', 'Results by identity', 'Résultats selon l’identité'), ('intersections', 'Racialized and Indigenous 2SLGBTQIA+ employees', 'Employés 2ELGBTQIA+ racisés et autochtones'), ('what', 'Harassment and discrimination', 'Harcèlement et discrimination'), ('trend', 'Change since 2022', 'Évolution depuis 2022'),
                    ('explorer', 'Explore every question', 'Explorer toutes les questions'), ('staffing', 'Hiring and staffing', 'Embauche et dotation'), ('departments', 'Departments and agencies', 'Ministères et organismes'),
                    ('branches', 'Results by branch', 'Résultats par direction générale'), ('gaps', 'What the data does not show', 'Ce que les données ne montrent pas'), ('law', 'Laws and commitments', 'Lois et engagements'),
-                   ('ask', 'Ask an AI chatbot', 'Poser une question à un agent conversationnel'), ('sources', 'Sources and methods', 'Sources et méthode')])
+                   ('ask', 'Find related evidence', 'Trouver des données connexes'), ('sources', 'Sources and methods', 'Sources et méthode')])
             + findings + who + experience + identities + SP['inter'] + what + trend + explorer + staffing + departments + branches + gaps + law + ask + sources)
 
     ps_g = {q['id']: R.get(q['id'], {}).get(G) for q in keyq}
     cfg = {'dir': hub, 'modified': MODIFIED,
-           'title': {'en': 'Pride in the public service: 2SLGBTQIA+ employees | GC Equity', 'fr': 'Fierté dans la fonction publique : employés 2ELGBTQIA+ | Équité GC'},
-           'mast': {'en': 'Pride in the public service data hub', 'fr': 'Carrefour de données Fierté dans la fonction publique'},
+           'title': {'en': '2SLGBTQIA+ employees in the federal public service | GC Equity', 'fr': 'Employés 2ELGBTQIA+ dans la fonction publique fédérale | Équité GC'},
+           'mast': {'en': '2SLGBTQIA+ employee data', 'fr': 'Données sur les employés 2ELGBTQIA+'},
            'description': 'Published Government of Canada survey data on 2SLGBTQIA+ federal public servants: harassment, discrimination, careers, mental health, staffing, and results by organization and branch.',
-           'js': {'prefix': 'pride-', 'title': {'en': 'Pride in the public service: 2SLGBTQIA+ employees | GC Equity', 'fr': 'Fierté dans la fonction publique : employés 2ELGBTQIA+ | Équité GC'},
+           'js': {'prefix': 'pride-', 'title': {'en': '2SLGBTQIA+ employees in the federal public service | GC Equity', 'fr': 'Employés 2ELGBTQIA+ dans la fonction publique fédérale | Équité GC'},
                   'surveyFile': 'data/survey-2024.json', 'orgFile': 'data/pses-orgs-2024.json', 'branchDir': 'data/branches/',
                   'snpsFile': 'data/snps-orgs.json', 'snpsSets': SP['snpsSets'],
                   'groupLabel': {'en': '2SLGBTQIA+', 'fr': '2ELGBTQIA+'}, 'otherLabel': {'en': 'Not 2SLGBTQIA+', 'fr': 'Non 2ELGBTQIA+'},
                   'explorerComparator': O, 'explorerDefaultQ': 'Q65', 'ps': ps_g,
                   'aiQuestion': {'en': 'What do published Government of Canada data show about harassment and discrimination experienced by 2SLGBTQIA+ employees in the federal public service?', 'fr': 'Que montrent les données publiées du gouvernement du Canada sur le harcèlement et la discrimination subis par les employés 2ELGBTQIA+ de la fonction publique fédérale?'},
                   'aiAbout': {'en': '2SLGBTQIA+ employees in the federal public service', 'fr': 'les employés 2ELGBTQIA+ de la fonction publique fédérale'}}}
-    copy_assets(hub, 'Pride in the public service: 2SLGBTQIA+ employees', 'Fierté dans la fonction publique : employés 2ELGBTQIA+',
-                'an independent website that presents published Government of Canada data on 2SLGBTQIA+ employees in the federal public service.',
-                'un site indépendant qui présente des données publiées du gouvernement du Canada sur les employés 2ELGBTQIA+ de la fonction publique fédérale.', 'pride-')
+    copy_assets(hub, 'pride-')
     (HD / 'index.html').write_text(page_shell(cfg, body), encoding='utf-8')
     claims = {'worse': len(worse), 'better': len(better), 'nd': nd}
     print('pride built', claims, 'tables', T.n)

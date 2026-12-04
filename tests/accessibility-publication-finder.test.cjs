@@ -26,11 +26,11 @@ test('employer directory adds only missing links to the exact organization',()=>
  assert.deepEqual(F.directoryAdditions(x,'another-department',[]),[]);
 });
 
-test('2026 accessibility audit: published bilingual tables match the downloadable extract',()=>{
+test('2026 accessibility audit: published bilingual tables on the accommodation page match the downloadable extract',()=>{
  const fs=require('node:fs'),path=require('node:path'),dir=path.join(__dirname,'../accessibility-inclusion');
  const [header,...rows]=fs.readFileSync(path.join(dir,'oag-accessibility-2026.csv'),'utf8').trim().split(/\r?\n/).map(s=>s.split(','));
  assert.equal(rows.length,7);assert.equal(new Set(rows.map(r=>r[0])).size,7);assert.ok(rows.every(r=>r.length===header.length));
- const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+ const html=fs.readFileSync(path.join(__dirname,'../duty-to-accommodate/index.html'),'utf8');
  const num=(v,l)=>Number(v.replace(/[\s\u00a0\u202f%]/g,'').replaceAll(',',l==='fr'?'.':''));
  for(const l of ['en','fr']){
   const section=html.slice(html.indexOf('<section id="oag-audit-'+l+'"'),html.indexOf('<details id="access-publications-'+l+'"'));

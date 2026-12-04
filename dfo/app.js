@@ -75,7 +75,7 @@ function dimensions(headers,rows,l){
 }
 
 $$('.library').forEach(lib=>{
- const l=lib.dataset.lang,topic=$('.topic-filter',lib),search=$('.file-search',lib),picker=$('.dataset-picker',lib),box=$('.data-view',lib);let files=[],active=null,sequence=0;
+ const l=lib.dataset.lang,linked=new URL(location.href).searchParams.get('dataset'),libraryHash=l==='fr'?'#bibliotheque':'#data-library',topic=$('.topic-filter',lib),search=$('.file-search',lib),picker=$('.dataset-picker',lib),box=$('.data-view',lib);let files=[],active=null,sequence=0;
  function fileList(preferredId,initialFilters={}){if(typeof preferredId!=='string')preferredId='';const q=norm(search.value);const choices=files.filter(f=>(topic.value==='all'||f.topic===topic.value)&&(!q||matches(f.en+' '+f.fr+' '+f.sourceFile,q)));const previous=picker.value;picker.innerHTML=choices.map(f=>'<option value="'+esc(f.id)+'">'+esc(f[l]+' ('+f.rows.toLocaleString(l)+' '+L('rows','lignes',l)+')')+'</option>').join('');if(preferredId&&choices.some(f=>f.id===preferredId))picker.value=preferredId;else if(choices.some(f=>f.id===previous))picker.value=previous;else if(!q&&topic.value==='all'){const official=choices.find(f=>f.sourceFile==='official/EEINFODV-dfo.csv');if(official)picker.value=official.id;}if(!choices.length){box.innerHTML='<p role="status">'+L('No files match. Clear the search or change the topic.','Aucun fichier correspondant. Effacez la recherche ou changez de sujet.',l)+'</p>';return;}return show(initialFilters);}
  async function show(initialFilters={}){
   const file=files.find(f=>f.id===picker.value);if(!file)return;const token=++sequence;active=file;box.innerHTML='<p role="status">'+L('Loading DFO records…','Chargement des données du MPO…',l)+'</p>';box.setAttribute('aria-busy','true');
@@ -102,9 +102,10 @@ $$('.library').forEach(lib=>{
   finally{if(token===sequence)box.removeAttribute('aria-busy');}
  }
  topic.addEventListener('change',fileList);let debounce;search.addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(fileList,180);});picker.addEventListener('change',show);
- let started=false;async function start(){if(started)return;started=true;try{files=(await catalogue()).files;fileList();}catch(e){box.innerHTML='<p role="alert">'+L('The source register could not be loaded. The evidence sections and source links remain available.','Impossible de charger le registre. Les sections de données et les liens sources restent disponibles.',l)+'</p>';}}
+ let started=false;async function start(){if(started)return;started=true;try{files=(await catalogue()).files;fileList(location.hash===libraryHash?linked:'');}catch(e){box.innerHTML='<p role="alert">'+L('The source register could not be loaded. The evidence sections and source links remain available.','Impossible de charger le registre. Les sections de données et les liens sources restent disponibles.',l)+'</p>';}}
  document.addEventListener('dfo:open-dataset',async e=>{const request=e.detail;if(request?.language!==l||!request.id)return;started=true;try{files=(await catalogue()).files;if(!files.some(f=>f.id===request.id))throw Error('Unknown source');topic.value='all';search.value='';clearTimeout(debounce);await fileList(request.id,request.filters||{});const h=$('h3',box);if(h){h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({block:'start',behavior:'auto'});}else lib.scrollIntoView({block:'start'});}catch(error){box.innerHTML='<p role="alert">'+L('The requested source could not be opened. Choose it from the source list.','La source demandée n’a pas pu être ouverte. Choisissez-la dans la liste des sources.',l)+'</p>';}});
- if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){start();io.disconnect();}},{rootMargin:'400px'});io.observe(lib);}else start();
+ if(linked)document.addEventListener('dfo:languagechange',e=>{if(e.detail?.language!==l||location.hash!==libraryHash)return;if(!started)start();});
+ if(l===lang&&location.hash===libraryHash&&linked){start();}else if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){start();io.disconnect();}},{rootMargin:'400px'});io.observe(lib);}else start();
 });
 
 let opened=[];

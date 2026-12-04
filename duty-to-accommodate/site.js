@@ -57,7 +57,7 @@ function render(){
   calculate();
   const key=el("metricSelect").value,def=metricNames[key];
   el("metricTh").textContent=def[lang==="fr"?1:0]+" (%)";
-  el("resultsCount").textContent=msg(filtered.length+" of "+data.length+" organizations",filtered.length+" organisations sur "+data.length);
+  el("resultsCount").textContent=msg(filtered.length+" of "+data.length+" organizations",filtered.length+(filtered.length>1?" organisations":" organisation")+" sur "+data.length);
   el("metricExplain").textContent=msg("Selected: "+def[0]+". Survey samples vary. High percentages are not always good outcomes.",
     "Indicateur : "+def[1]+". Les échantillons varient. Les pourcentages élevés ne sont pas toujours favorables.");
   el("orgTbody").innerHTML=filtered.slice(0,shown).map(r=>{
@@ -90,11 +90,19 @@ function letter(){
 }
 function setLang(l){
   lang=l;document.documentElement.lang=l;
-  document.title=msg("Workplace accommodation: evidence and employee guidance","Adaptation au travail : données et démarches");
+  document.title=msg("Accessibility and workplace accommodation: evidence and employee guidance","Accessibilité et adaptation au travail : données et démarches");
   document.querySelectorAll("[data-en][data-fr]").forEach(e=>{e.textContent=e.getAttribute("data-"+l)});
   el("enLang").setAttribute("aria-pressed",String(l==="en"));
   el("frLang").setAttribute("aria-pressed",String(l==="fr"));
-  document.querySelectorAll("a[data-local]").forEach(a=>{let base=a.getAttribute("data-local");a.href=base+(l==="fr"?"?lang=fr":"")});
+  document.querySelectorAll("a[data-local]").forEach(a=>{
+    if(a.dataset.local==="#"){if(a.dataset.localFragment==="audit")a.setAttribute("href","#oag-audit-"+l);return;}
+    const u=new URL(a.dataset.local,location.href);
+    u.searchParams.set("lang",l);
+    const fragment=a.dataset.localFragment;
+    if(/^q\d+$/.test(fragment||""))u.hash=l+"-"+fragment;
+    else if(fragment==="audit")u.hash="oag-audit-"+l;
+    a.href=u.href;
+  });
   let u=new URL(location.href);if(l==="fr")u.searchParams.set("lang","fr");else u.searchParams.delete("lang");
   history.replaceState(null,"",u.pathname+u.search+u.hash);
   letter();render();
