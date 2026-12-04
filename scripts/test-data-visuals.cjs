@@ -120,3 +120,15 @@ test('representation gaps only use compatible explicit source-row workforce benc
  const f=V.profile(['Groupe','Part de l’effectif (%)','Disponibilité (%)'],[['A','5,1 %','7,3 %']],{lang:'fr',sources:'https://example.org/rep'});
  assert.equal(V.representationGap(f).rows[0][3],'-2,2');
 });
+
+
+test('barrier cue identifies only comparable source-backed representation shortfalls',()=>{
+ const rows=[['A','0%','3%'],['B','X','4%'],['C','5%','4%']];
+ const p=V.profile(['Group','Representation (%)','Availability (%)'],rows,{sources:'https://example.org/rep'});
+ assert.deepEqual(V.barrierSignal(p,V.points(p,{measure:1})),{comparable:2,below:1,missing:1,largest:{label:'A',gap:-3}});
+ const mixed=V.profile(['Group','Representation, 2025 (%)','Availability, 2024 (%)'],rows,{sources:'https://example.org/rep'});
+ assert.equal(V.barrierSignal(mixed,V.points(mixed,{measure:1})),null);
+ const duplicate=V.profile(p.headers,[...rows,rows[0]],{sources:p.sources});
+ assert.equal(V.barrierSignal(duplicate,V.points(duplicate,{measure:1})),null);
+ const noSource=V.profile(p.headers,rows);assert.equal(V.barrierSignal(noSource,V.points(noSource,{measure:1})),null);
+});

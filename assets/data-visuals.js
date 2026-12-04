@@ -152,9 +152,23 @@
   }
   return out;
  }
- const api={numeric,missingLabel,metricKind,profile,points,defaultDimension,trendAllowed,completeResponses,pivot,csvText,chartFamily,families,periodColumns,periodProfile,publicChartSettings,representationGap};
+ // Only explicit, source-linked representation/availability pairs support this cue.
+ function barrierSignal(p,pts){
+  const gap=representationGap(p);if(!gap||!pts.uniqueCategories)return null;
+  const rep=p.metrics.find(m=>/^(?:representation|workforce (?:share|representation)|share of (?:the )?workforce|part de l.effectif|representation de l.effectif|representation au sein de l.effectif)(?:\s*,\s*20\d{2})?(?:\s*\(%\))?$/.test(norm(m.label)));
+  const avail=p.metrics.find(m=>/^(?:(?:departmental )?workforce availability|availability|disponibilite(?: de la main-d.oeuvre)?)(?:\s*,\s*20\d{2})?(?:\s*\(%\))?$/.test(norm(m.label)));
+  if(!rep||!avail)return null;
+  const year=m=>m.label.match(/\b20\d{2}\b/)?.[0]||'';
+  if(year(rep)!==year(avail))return null;
+  const relevant=pts.metrics.some(m=>m.index===rep.index||m.index===avail.index||/^(?:calculated gap|ecart calcule)/.test(norm(m.label)));
+  if(!relevant)return null;
+  const rows=pts.rows.map(r=>{const a=numeric(r.raw[rep.index],p.lang),b=numeric(r.raw[avail.index],p.lang);return {label:r.label,gap:a===null||b===null||a<0||a>100||b<0||b>100?null:Math.round((a-b)*10000)/10000};});
+  const comparable=rows.filter(r=>r.gap!==null),below=comparable.filter(r=>r.gap<0).sort((a,b)=>a.gap-b.gap);
+  return {comparable:comparable.length,below:below.length,missing:rows.length-comparable.length,largest:below[0]||null};
+ }
+ const api={barrierSignal,numeric,missingLabel,metricKind,profile,points,defaultDimension,trendAllowed,completeResponses,pivot,csvText,chartFamily,families,periodColumns,periodProfile,publicChartSettings,representationGap};
  function start(win){
-  const doc=win.document,ownScript=doc.currentScript,assetURL=new URL('data-visuals.css?v=20261202-history-blue',ownScript?.src||new URL('assets/',doc.baseURI));
+  const doc=win.document,ownScript=doc.currentScript,assetURL=new URL('data-visuals.css?v=20261204-department-visible',ownScript?.src||new URL('assets/',doc.baseURI));
   if(!doc.getElementById('gce-visual-style')){const link=doc.createElement('link');link.id='gce-visual-style';link.rel='stylesheet';link.href=assetURL.href;doc.head.append(link);}
   if(doc.documentElement.dataset.gceVisualEngine)return;doc.documentElement.dataset.gceVisualEngine='1';
   const widgets=new WeakMap(),active=new Set(),pending=new Set(),observed=new WeakSet();let sequence=0,timer,lazy,explorer=null;
@@ -227,9 +241,10 @@
   function save(name,blob){const url=URL.createObjectURL(blob),a=doc.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}
   /* A table may ask for a starting chart (type, categories, heatmap columns, measure, row limit). Only values that fit this table are used. */
   function preferred(state,p){const c=p.chart;if(!c)return;const dim=i=>Number.isInteger(i)&&p.dimensions.some(d=>d.index===i);if(['bars','dots','heatmap'].includes(c.kind))state.kind=c.kind;if(dim(c.x))state.x=c.x;if(dim(c.column)&&c.column!==state.x)state.column=c.column;if(Number.isInteger(c.measure)&&p.metrics.some(m=>m.index===c.measure)){state.measure=c.measure;state.compare='';}if([20,40,100,250].includes(Number(c.limit)))state.limit=Number(c.limit);}
+  function departmentPage(){return !!doc.querySelector('script[src*="department-page.js"],script[src*="department-depth.js"]')||doc.body.classList.contains('gce-department-standard');}
   function makeState(p){
    const primary=p.metrics.find(m=>/representation/.test(norm(m.label)))||p.metrics.find(m=>m.kind==='percent'&&/published result|resultat publie|positive|agree/.test(norm(m.label)))||p.metrics[0];const benchmark=p.metrics.find(m=>m.kind===primary.kind&&m.index!==primary.index&&/availability|disponibilite|\bwfa\b|\bdpa\b|all respondents in this|tous les repondants de/.test(norm(m.label)));
-   const state={view:'table',kind:'bars',measure:primary.index,compare:benchmark?.index??'',x:defaultDimension(p),column:'',search:'',limit:40,sort:'source',filters:{}};
+   const state={view:departmentPage()?'both':'table',kind:'bars',measure:primary.index,compare:benchmark?.index??'',x:defaultDimension(p),column:'',search:'',limit:40,sort:'source',filters:{}};
    try{/* Tables remain visible until a chart is explicitly requested. */}catch(e){}
    if(doc.getElementById('prefer-tables')?.checked||doc.body.classList.contains('dp-tables-only')||doc.body.classList.contains('prefer-tables'))state.view='table';preferred(state,p);
    return state;
@@ -240,7 +255,7 @@
    const w={table,host,wrapper,state,p,signature:'',controls:null,dirty:false,optionsOpen:false};host._gceSourceTable=table;widgets.set(table,w);active.add(w);if(lazy)lazy.observe(host);build(w);return w;
   }
   function build(w){
-   const {host,state,p}=w,l=p.lang;host.replaceChildren();const id='dv-'+(++sequence),toolbar=node('div','dv-toolbar'),group=node('div','dv-views');group.setAttribute('role','group');group.setAttribute('aria-label',L(l,'View this dataset','Afficher ce jeu de données'));
+   const {host,state,p}=w,l=p.lang,simple=departmentPage();host.classList.toggle('dv-department-simple',simple);host.replaceChildren();const id='dv-'+(++sequence),toolbar=node('div','dv-toolbar'),group=node('div','dv-views');group.setAttribute('role','group');group.setAttribute('aria-label',L(l,'View this dataset','Afficher ce jeu de données'));
    const views={};for(const mode of ['table','chart','both']){const b=node('button','',L(l,{table:'Table',chart:'Chart',both:'Both'}[mode],{table:'Tableau',chart:'Graphique',both:'Les deux'}[mode]));b.type='button';b.setAttribute('aria-pressed',String(state.view===mode));b.addEventListener('click',()=>{state.view=mode;if(mode!=='table')closeOtherPlots(w);display(w);});group.append(b);views[mode]=b;}
    toolbar.append(group);
    if(!w.central){const open=node('button','dv-open-explorer',L(l,'Open in chart explorer','Ouvrir dans l’explorateur de graphiques'));open.type='button';open.addEventListener('click',()=>{mountExplorer();if(explorer){w.state.view='table';display(w);explorer.panel.open=true;refreshExplorer(w.table);explorer.panel.scrollIntoView({block:'start'});explorer.dataset.focus();}});toolbar.append(open);}
@@ -264,29 +279,51 @@
    const filterPanel=node('details','dv-filters'),summary=node('summary','',L(l,'Filter chart rows','Filtrer les lignes du graphique')),filterBox=node('div','dv-filter-grid');filterPanel.append(summary,filterBox);controls.append(filterPanel);
    for(const d of p.dimensions.filter(d=>d.index!==Number(state.x))){if(/\(french\)|\(francais\)|_f$|_fr$/.test(norm(d.label))&&!l.startsWith('fr')||/\(english\)|\(anglais\)|_e$|_en$/.test(norm(d.label))&&l.startsWith('fr'))continue;const unique=new Set();for(const row of p.rows){const v=String(row[d.index]??'');if(v)unique.add(v);if(unique.size>300)break;}if(unique.size<2||unique.size>300)continue;const values=[...unique].sort((a,b)=>a.localeCompare(b,l,{numeric:true}));const lab=node('label','',d.label),s=node('select');s.append(new Option(L(l,'All source rows','Toutes les lignes sources'),''));values.forEach(v=>s.append(new Option(v,v)));s.value=state.filters[d.index]||'';s.addEventListener('change',()=>{state.filters[d.index]=s.value;render(w);});lab.append(s);filterBox.append(lab);}
    filterPanel.hidden=!filterBox.children.length;
-   const advanced=node('details','dv-advanced'),advancedTitle=node('summary','',L(l,'More chart options','Autres options du graphique')),advancedBox=node('div','dv-extra-grid');advanced.append(advancedTitle,advancedBox);for(const field of [...controls.children])if(field===searchLabel||field===filterPanel||field.querySelector('select[id$=\"-sort\"],select[id$=\"-limit\"]'))advancedBox.append(field);controls.append(advanced);
+   const advanced=node('details','dv-advanced'),advancedTitle=node('summary','',L(l,'More chart options','Autres options du graphique')),advancedBox=node('div','dv-extra-grid');advanced.append(advancedTitle,advancedBox);for(const field of [...controls.children])if(field===searchLabel||field===filterPanel||field.querySelector('select[id$=\"-sort\"],select[id$=\"-limit\"]'))advancedBox.append(field);if(simple){
+    // Leave the measure and compatible comparison in the primary menu. Keep
+    // every other control, including view switching, in one disclosure.
+    for(const field of [...controls.children])if(field!==measures.closest('label')&&field!==compare.closest('label')&&field!==advanced)advancedBox.append(field);
+    if(p.metrics.length===1)advancedBox.prepend(measures.closest('label'));
+    if(compare.options.length<2)advancedBox.append(compare.closest('label'));
+    if(w.central){const viewMenu=node('details','dv-view-menu');viewMenu.append(node('summary','',L(l,'Table or chart view','Vue tableau ou graphique')),toolbar);host.prepend(viewMenu);}else advancedBox.prepend(toolbar);
+    advanced.open=!!w.advancedOpen;
+    advanced.addEventListener('toggle',()=>{w.advancedOpen=advanced.open;});
+   }
+   controls.append(advanced);
+   const cue=node('p','dv-barrier-cue');cue.hidden=true;host.append(cue);
    const note=node('p','dv-note'),figure=node('figure','dv-figure'),caption=node('figcaption','',p.title),frame=node('div','dv-frame'),details=node('output','dv-details',L(l,'Select a mark or focus it with the keyboard for its exact value and source-row details.','Sélectionnez un point ou utilisez le clavier pour consulter sa valeur exacte et sa ligne source.'));details.setAttribute('aria-live','polite');figure.append(caption,frame,details);
    const source=node('p','dv-source');p.sources.forEach((s,i)=>{const u=typeof s==='string'?s:s.url;try{const url=new URL(u,doc.baseURI);if(!['https:','http:'].includes(url.protocol))return;const a=node('a','',s.label&&s.label!==u?s.label:L(l,'Source '+(i+1),'Source '+(i+1)));a.href=url.href;source.append(i?' · ':'',a);}catch(e){}});figure.append(source);host.append(note,figure);
    const downloads=node('div','dv-downloads');for(const type of ['svg','png']){const b=node('button','',L(l,'Download chart ('+type.toUpperCase()+')','Télécharger le graphique ('+type.toUpperCase()+')'));b.type='button';b.addEventListener('click',async()=>{const svg=frame.querySelector('svg');if(!svg)return;const copy=doc.createElementNS('http://www.w3.org/2000/svg','svg'),totalHeight=svg.viewBox.baseVal.height+150;copy.setAttribute('xmlns','http://www.w3.org/2000/svg');copy.setAttribute('viewBox','0 0 1100 '+totalHeight);copy.setAttribute('width','1100');copy.setAttribute('height',totalHeight);copy.innerHTML='<rect width=\"1100\" height=\"'+totalHeight+'\" fill=\"white\"/>';const g=doc.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('transform','translate(0,70)');for(const child of svg.children)g.append(child.cloneNode(true));copy.append(g);for(const [text,y]of [[p.title.slice(0,130),30],[L(l,'Source data and definitions: ','Données sources et définitions : ')+location.href,svg.viewBox.baseVal.height+112]]){const t=doc.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x','8');t.setAttribute('y',y);t.setAttribute('font-size','18');t.setAttribute('fill','#142C46');t.textContent=text;copy.append(t);}const blob=new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'});if(type==='svg'){save('gc-equity-chart.svg',blob);return;}const url=URL.createObjectURL(blob),image=new Image();try{await new Promise((yes,no)=>{image.onload=yes;image.onerror=no;image.src=url;});const canvas=doc.createElement('canvas');canvas.width=1100;canvas.height=totalHeight;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(png)save('gc-equity-chart.png',png);}catch(e){details.textContent=L(l,'Use the SVG download or print this page.','Utilisez le téléchargement SVG ou imprimez cette page.');}finally{URL.revokeObjectURL(url);}});downloads.append(b);}
    const records=node('button','',L(l,'Download chart rows (CSV)','Télécharger les lignes du graphique (CSV)'));records.type='button';records.addEventListener('click',()=>{const pts=points(w.p,state);save('gc-equity-chart-rows.csv',new Blob([csvText(w.p.headers,pts.rows.map(r=>r.raw))],{type:'text/csv;charset=utf-8'}));});downloads.append(records);host.append(downloads);
-   if(w.central){const copy=node('button','',L(l,'Copy selected evidence','Copier les données sélectionnées')),feedback=node('span','dv-copy-status');copy.type='button';feedback.setAttribute('role','status');copy.addEventListener('click',async()=>{const pts=points(w.p,state),data=[w.p.title,...w.p.sources.map(x=>x.label+' '+x.url),csvText(w.p.headers,pts.rows.map(r=>r.raw)),L(l,'Missing and suppressed values are not zero.','Les valeurs absentes ou supprimées ne sont pas des zéros.')].join('\n');try{await win.navigator.clipboard.writeText(data);feedback.textContent=L(l,'Evidence copied.','Données copiées.');}catch{feedback.textContent=L(l,'Clipboard unavailable. Download the chart rows instead.','Presse-papiers indisponible. Téléchargez plutôt les lignes du graphique.');}});downloads.append(copy,feedback);}
+   if(simple){const extra=node('details','dv-download-extra'),s=node('summary','',L(l,'Other download formats','Autres formats de téléchargement'));extra.append(s);for(const b of [...downloads.children])if(b!==records)extra.append(b);downloads.append(extra);}
+   if(w.central){const copy=node('button','',L(l,'Copy selected evidence','Copier les données sélectionnées')),feedback=node('span','dv-copy-status');copy.type='button';feedback.setAttribute('role','status');copy.addEventListener('click',async()=>{const pts=points(w.p,state),data=[w.p.title,...w.p.sources.map(x=>x.label+' '+x.url),csvText(w.p.headers,pts.rows.map(r=>r.raw)),L(l,'Missing and suppressed values are not zero.','Les valeurs absentes ou supprimées ne sont pas des zéros.')].join('\n');try{await win.navigator.clipboard.writeText(data);feedback.textContent=L(l,'Evidence copied.','Données copiées.');}catch{feedback.textContent=L(l,'Clipboard unavailable. Download the chart rows instead.','Presse-papiers indisponible. Téléchargez plutôt les lignes du graphique.');}});(downloads.querySelector('.dv-download-extra')||downloads).append(copy,feedback);}
    const method=node('p','dv-method',L(l,'Each mark uses a published source row. Groups may overlap; rows are never added or averaged. Question wording, response bases, reporting periods and populations can differ. A higher value is not always better. Missing and suppressed values are not zero.','Chaque point représente une ligne source publiée. Les groupes peuvent se chevaucher; aucune somme ni moyenne des lignes n’est calculée. Les questions, bases, périodes et populations peuvent différer. Une valeur élevée n’est pas toujours préférable. Les valeurs absentes ou supprimées ne sont pas des zéros.'));host.append(method);
-   w.controls={views,controls,note,figure,frame,details,downloads,method,compare,col,chart,localOptions,localSummary};display(w);
+   w.controls={views,controls,note,figure,frame,details,downloads,method,compare,col,chart,localOptions,localSummary,cue,simple};display(w);
   }
   function closeOtherPlots(w){
+   if(departmentPage())return; // A visitor can scroll through every chart without opening it.
    for(const x of active)if(x!==w&&x.state.view!=='table'){x.state.view='table';display(x);if(x.controls?.localOptions){x.optionsOpen=false;x.controls.localOptions.open=false;}}
    if(!w.central&&explorer?.current&&explorer.current.state.view!=='table'){explorer.current.state.view='table';display(explorer.current);}
   }
-  function display(w){const {state,controls:c,wrapper}=w,show=state.view!=='table';if(c.localOptions){const returnFocus=!show&&c.localOptions.contains(doc.activeElement)&&doc.activeElement!==c.localSummary;c.localOptions.open=show;c.localSummary.textContent=show?L(w.p.lang,'Hide chart','Masquer le graphique'):L(w.p.lang,'View chart','Afficher le graphique');if(returnFocus)c.localSummary.focus();}for(const [view,b]of Object.entries(c.views))b.setAttribute('aria-pressed',String(state.view===view));wrapper.toggleAttribute('data-dv-hidden',state.view==='chart');for(const n of [c.controls,c.note,c.figure,c.downloads,c.method])n.hidden=!show;if(show)render(w);}
+  function display(w){const {state,controls:c,wrapper}=w,show=state.view!=='table';if(c.localOptions){const returnFocus=!show&&c.localOptions.contains(doc.activeElement)&&doc.activeElement!==c.localSummary;c.localOptions.open=show;c.localSummary.textContent=show?L(w.p.lang,'Hide chart','Masquer le graphique'):L(w.p.lang,'View chart','Afficher le graphique');if(returnFocus)c.localSummary.focus();}for(const [view,b]of Object.entries(c.views))b.setAttribute('aria-pressed',String(state.view===view));wrapper.toggleAttribute('data-dv-hidden',state.view==='chart');for(const n of [c.controls,c.note,c.figure,c.downloads,c.method])n.hidden=!show;c.cue.hidden=true;if(show)render(w);}
   function render(w){
-   const {p,state,controls:c}=w,l=p.lang,pts=points(p,state);c.frame.replaceChildren();c.col.closest('label').hidden=state.kind!=='heatmap';c.compare.closest('label').hidden=state.kind==='stacked'||state.kind==='heatmap';
+   const {p,state,controls:c}=w,l=p.lang,pts=points(p,state);c.frame.replaceChildren();c.cue.hidden=true;
+   if(c.simple){
+    const signal=barrierSignal(p,pts);
+    if(signal&&signal.comparable){
+     const count=signal.below,top=signal.largest;
+     c.cue.textContent=L(l,count+' of '+signal.comparable+' plotted rows are below published workforce availability.',count+' des '+signal.comparable+' lignes affichées sont sous la disponibilité publiée de la main-d’œuvre.')+(top?' '+L(l,'Largest shortfall: ','Écart négatif le plus important : ')+top.label+' ('+formatted(Math.abs(top.gap),'points',l)+').':'')+' '+L(l,'This is a representation gap to investigate, not proof of discrimination.','Cet écart de représentation mérite un examen; il ne prouve pas une discrimination.')+(signal.missing?' '+L(l,signal.missing+' rows lack comparable published values.',signal.missing+' lignes sans valeurs publiées comparables.'):'');
+     c.cue.hidden=false;
+    }
+   }
+   c.col.closest('label').hidden=state.kind!=='heatmap';c.compare.closest('label').hidden=state.kind==='stacked'||state.kind==='heatmap'||(c.simple&&c.compare.options.length<2);
    const trend=trendAllowed(p,pts);c.chart.querySelector('option[value="trend"]').disabled=!trend;
    let reason='';if(!pts.uniqueCategories&&['bars','dots','stacked'].includes(state.kind))reason=L(l,'Several source rows share this category. Use the table filters or More chart options to select one question, group, period or population per category. No totals or averages are calculated.','Plusieurs lignes partagent cette catégorie. Utilisez les filtres du tableau ou Autres options du graphique pour choisir une question, un groupe, une période ou une population par catégorie. Aucune somme ni moyenne n’est calculée.');if(state.kind==='trend'&&!trend)reason=L(l,'Choose a year or period column with one source row per period. Use the filters to separate groups, questions or populations.','Choisissez une colonne de période avec une ligne par période. Filtrez les groupes, questions ou populations.');
    if(state.kind==='heatmap'&&state.column!==''&&!pivot(p,pts,state.column))reason=L(l,'This selection has repeated cells or too many categories. Filter to one row per category pair; no sum or average is calculated.','Cette sélection contient des cellules répétées ou trop de catégories. Filtrez pour obtenir une ligne par paire; aucune somme ni moyenne n’est calculée.');
    if(state.kind==='heatmap'&&state.column===''&&p.metrics.filter(m=>m.kind===pts.metrics[0]?.kind).length<2)reason=L(l,'Choose a second category for the heatmap columns, or use bars or dots.','Choisissez une deuxième catégorie pour les colonnes, ou utilisez des barres ou des points.');
    if(!pts.rows.length||!pts.rows.some(r=>r.values.some(finite)))reason=L(l,'No published numeric values match these chart filters. Missing or suppressed cells are not plotted as zero.','Aucune valeur numérique publiée ne correspond aux filtres. Les cellules absentes ou supprimées ne sont pas représentées par zéro.');
    c.note.textContent=(p.scope==='displayed'?L(l,'This chart uses the currently displayed table rows. ','Ce graphique utilise les lignes affichées du tableau. '):L(l,'This chart uses matching source rows, including rows beyond the table’s current page. ','Ce graphique utilise les lignes correspondantes, y compris celles au-delà de la page du tableau. '))+L(l,'Plotting ','Affichage de ')+Math.min(pts.rows.length,pts.total).toLocaleString(l)+' / '+pts.total.toLocaleString(l)+L(l,' rows. Refine the filters or change the row limit.',' lignes. Précisez les filtres ou modifiez la limite.');
-   if(reason){c.frame.append(node('p','dv-empty',reason));c.downloads.querySelectorAll('button').forEach(b=>b.disabled=true);return;}
+   if(reason){c.cue.hidden=true;c.frame.append(node('p','dv-empty',reason));c.downloads.querySelectorAll('button').forEach(b=>b.disabled=true);return;}
    c.downloads.querySelectorAll('button').forEach(b=>b.disabled=false);c.frame.append(svgPlot(p,pts,state,c.details));
   }
   function inView(table){
@@ -335,7 +372,7 @@
    explorer={panel,summary,desc,familyText,datasetText,family,dataset,refresh,status,slot,original,share,shareStatus,records:[],current:null,selected:null,requested:new URL(win.location.href).searchParams.get('chart'),periodByTable:new WeakMap(),settingsByTable:new WeakMap(),gapByTable:new WeakMap()};
    family.addEventListener('change',()=>{explorer.requested=null;fillDatasets();});dataset.addEventListener('change',()=>{explorer.requested=null;selectDataset();});
    refresh.addEventListener('click',()=>refreshExplorer(explorer.selected));
-   original.addEventListener('click',()=>{const t=explorer.selected;if(!t?.isConnected)return;const wrap=t.closest('.table-scroll,.gce-table-wrap,.gcw-table-wrap,.tblwrap,.eq-table-scroll,.eq-native-table-wrap,.scroll')||t;wrap.removeAttribute('data-dv-hidden');const w=widgets.get(t);if(w){w.state.view='table';display(w);}if(!wrap.hasAttribute('tabindex'))wrap.tabIndex=-1;wrap.focus({preventScroll:true});wrap.scrollIntoView({block:'start'});});
+   original.addEventListener('click',()=>{const t=explorer.selected;if(!t?.isConnected)return;const wrap=t.closest('.table-scroll,.gce-table-wrap,.gcw-table-wrap,.tblwrap,.eq-table-scroll,.eq-native-table-wrap,.scroll')||t;wrap.removeAttribute('data-dv-hidden');const w=widgets.get(t);if(w&&!departmentPage()){w.state.view='table';display(w);}if(!wrap.hasAttribute('tabindex'))wrap.tabIndex=-1;wrap.focus({preventScroll:true});wrap.scrollIntoView({block:'start'});});
    share.addEventListener('click',async()=>{const e=explorer,r=e.records.find(x=>x.table===e.selected);if(!r)return;const current=new URL(win.location.href),u=new URL(current.pathname,current.origin);
     // Keep only public selectors; never share arbitrary search text or unrelated parameters.
     for(const k of ['lang','org','dept','group','topic','view','question','branch','peer'])if(current.searchParams.has(k))u.searchParams.set(k,current.searchParams.get(k));
@@ -357,7 +394,7 @@
   }
   function refreshExplorer(preferred=null){
    if(!explorer?.panel.open)return;const e=explorer,l=doc.documentElement.lang||'en';translateExplorer();
-   for(const x of active)if(x.state.view!=='table'){x.state.view='table';display(x);}
+   if(!departmentPage())for(const x of active)if(x.state.view!=='table'){x.state.view='table';display(x);}
    const records=[];
    for(const t of doc.querySelectorAll('main table,article table')){
     if(!inView(t))continue;
