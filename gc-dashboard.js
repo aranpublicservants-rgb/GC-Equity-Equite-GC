@@ -453,9 +453,9 @@ function branchRow(r,meta,dept){
  return {branch:branchLabel(branch),group:branchLabel(demo),question:branchLabel(q),code:q?.id||'',values:r.slice(3)};
 }
 function branchCsv(rows,meta,dept){
- const cols=[L('Branch or second-level unit','Direction ou unité de deuxième niveau'),L('Respondent group','Groupe de répondants'),L('Survey question','Question du sondage'),...meta.schema.map(x=>x)];
+ const cols=[L('Department or agency','Ministère ou organisme'),L('Branch or second-level unit','Direction ou unité de deuxième niveau'),L('Respondent group','Groupe de répondants'),L('Survey question','Question du sondage'),...meta.schema.map(x=>x)];
  const lines=[cols];
- rows.forEach(r=>{const a=branchRow(r,meta,dept);lines.push([a.branch,a.group,a.question,...a.values.map(branchValue)]);});
+ rows.forEach(r=>{const a=branchRow(r,meta,dept);lines.push([branchLabel(dept),a.branch,a.group,a.question,...a.values.map(branchValue)]);});
  const quoted=v=>{let x=String(v===null?'':v);if(/^\s*[=+@]/.test(x)||/^\s*-(?!\d+(?:[.,]\d+)?\s*$)/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"';};
  const blob=new Blob(['\ufeff'+lines.map(row=>row.map(quoted).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
  const href=URL.createObjectURL(blob),el=document.createElement('a');
@@ -484,6 +484,7 @@ function branchFullTable(host,rows,meta,dept,request){
  '<div><label for="gce-branch-question">'+escape(L('Survey question','Question du sondage'))+'</label><select id="gce-branch-question"><option value="key">'+escape(L('Workplace experience questions','Questions sur l’expérience au travail'))+'</option><option value="all">'+escape(L('All questions (207 in source)','Toutes les questions (207 dans la source)'))+'</option>'+metaQs.map(([v,n])=>'<option value="'+escape(v)+'">'+escape(n)+'</option>').join('')+'</select></div>'+
  '</div>'+
  '<p class="gce-explain">'+escape(L('Choose a unit, group or question to narrow the results. Only 18 rows appear at once. “Response option” codes depend on the question and are not interchangeable. Suppressed and unpublished values are never treated as zero.','Choisissez une unité, un groupe ou une question pour préciser les résultats. Seulement 18 lignes sont affichées à la fois. Les codes des options de réponse dépendent de la question et ne sont pas interchangeables. Les valeurs supprimées ou non publiées ne sont jamais considérées comme des zéros.'))+'</p>'+
+ '<p id="gce-branch-context" class="gce-explain" aria-live="polite"></p>'+
  '<div class="gce-table-actions"><button type="button" id="gce-branch-download" class="gce-download">'+escape(L('Download filtered results (CSV)','Télécharger les résultats filtrés (CSV)'))+'</button></div>'+
  '<div class="gce-table-wrap" role="region" tabindex="0" aria-label="'+escape(L('2024 branch survey results','Résultats du sondage de 2024 par direction'))+'">'+
  '<table id="gce-branch-complete" data-gcw-ready="yes"><caption>'+escape(L('2024 Public Service Employee Survey by second-level unit, question and respondent group','Sondage auprès des fonctionnaires fédéraux de 2024 selon la direction, la question et le groupe de répondants'))+'</caption><thead><tr>'+
@@ -512,7 +513,7 @@ function branchFullTable(host,rows,meta,dept,request){
     ['MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'].map(k=>'<td>'+escape(branchValue(r[indices[k]]))+'</td>').join('')+'</tr>';
   }).join('');
   status.textContent=current.length?pageText(page,current.length):L('No published rows match these selections.','Aucune ligne publiée ne correspond à ces choix.');
-  const vt=tbody.closest('table');vt._gceVisualData={headers:[L('Branch','Unité'),L('Employee group','Groupe'),L('Question','Question'),'MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'],rows:current.map(r=>{const a=branchRow(r,meta,dept);return [a.branch,a.group,a.question,...['MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'].map(k=>branchValue(r[indices[k]]))];}),title:vt.caption?.textContent||L('Organizational units','Unités organisationnelles'),scope:'filtered',lang:lang()?'fr':'en'};window.GCEquityVisuals?.update(vt);
+  const vt=tbody.closest('table');const context=[branchLabel(dept),unit.selectedOptions[0]?.textContent,group.selectedOptions[0]?.textContent,question.selectedOptions[0]?.textContent].filter(Boolean).join(' · ');$('gce-branch-context').textContent=context;vt.caption.textContent=L('2024 Public Service Employee Survey','Sondage auprès des fonctionnaires fédéraux de 2024')+' · '+context;vt._gceVisualData={headers:[L('Branch or unit','Direction ou unité'),L('Respondent group','Groupe de répondants'),L('Survey question','Question du sondage'),...['MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'].map(k=>labels[k][0])],rawHeaders:['Branch','Respondent group','Survey question','MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'],rows:current.map(r=>{const a=branchRow(r,meta,dept);return [a.branch,a.group,a.question,...['MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'].map(k=>branchValue(r[indices[k]]))];}),title:vt.caption?.textContent||L('Organizational units','Unités organisationnelles'),scope:'filtered',lang:lang()?'fr':'en'};window.GCEquityVisuals?.update(vt);
   $('gce-branch-prev').disabled=page===0;
   $('gce-branch-next').disabled=(page+1)*PAGE_ROWS>=current.length;
  }
