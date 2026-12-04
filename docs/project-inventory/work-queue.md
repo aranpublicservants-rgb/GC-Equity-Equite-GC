@@ -405,3 +405,8 @@ Do not treat the queue as a complete list of possible improvements: only add a t
 ### W-003 follow-up — owner approved preservation-first department updater (2026-12-03)
 
 Owner selected option A: fix the tool, make department layouts consistent, retain all existing information and features, test before publication. This first implementation adds a registered-profile-only shared-format updater that uses committed pages rather than reconstructing their content from a stale template. It rejects any change outside the narrowly permitted shared-shell tags, skips redirect routes, validates all candidates before writing any, and defaults to an audit without changing pages. The existing legacy generator remains isolated. Further shared layout and functional parity work remains required; no profile data or live page changed by this PR. Coordinate with W-003 owner. Fresh CI and browser verification required before release.
+
+
+### Mobile comparison filters and source-menu regression (2026-12-04)
+
+The main shared-format check reproduced a hidden comparison filter at 390 px (run 47271083627); full-site usability recorded 12 functional failures because a newly added comparison-links panel shares the original source panel's style class (run 47271083636). Keep the measure/organization filters open initially at mobile widths, with their existing disclosure available, and test original source downloads by their exact bilingual summary rather than by shared styling. Enable the full-site rendered and functional audit on relevant pull requests before publication. No evidence, filters or routes removed. New exact-head checks and deployment pending.

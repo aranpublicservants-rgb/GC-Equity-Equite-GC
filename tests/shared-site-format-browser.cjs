@@ -56,6 +56,7 @@ console.log('PASS equity-group language continuity',width);
 // A focused barrier measure keeps complete published rows and the original exports.
 await page.goto(base+'barrier-comparisons/?lang=en',{waitUntil:'domcontentloaded',timeout:90000});
 await page.locator('#barrier-measure').waitFor({state:'visible'});
+assert.equal(await page.locator('.gce-barrier-filter-menu>details').evaluate(e=>e.open),true,'comparison filters are visible without an extra tap');
 await page.locator('.gce-barrier-filter-menu #barrier-measure').waitFor({state:'visible'});
 assert.equal(await page.locator('.gce-section-menu').count(),1,'barrier comparison has one section sidebar');
 assert.equal(await page.locator('.gce-barrier-filter-menu #barrier-organization').count(),1,'original organization filter stays available');
