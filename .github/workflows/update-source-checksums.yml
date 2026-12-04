@@ -25,6 +25,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: gc-equity-source-checksums
@@ -54,31 +55,16 @@ jobs:
           python scripts/update-data-checksums.py
           python scripts/reconcile-source-register.py --check
           python scripts/build-data-coverage.py --check
-      - name: Commit generated indexes and register only when changed
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Submit and validate generated source indexes through a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- assets/assistant-catalogue.json assets/assistant-catalogue.json.gz data/checksums.sha256 data/source-register-status.json data-coverage.html register-copies.html data/register-gap-triage.json docs/register-gap-triage.md; then
-            echo "No generated index or checksum updates needed"
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/assistant-catalogue.json assets/assistant-catalogue.json.gz data/checksums.sha256 data/source-register-status.json data-coverage.html register-copies.html data/register-gap-triage.json docs/register-gap-triage.md
+          if git diff --cached --quiet; then exit 0; fi
           git commit -m "Synchronize generated source catalogue and hosted checksums"
-          for attempt in 1 2 3; do
-            if git push origin HEAD:main; then exit 0; fi
-            git fetch origin main
-            git reset --hard origin/main
-            python scripts/build-assistant-catalogue.py
-            python scripts/build-register-copies.py
-            python scripts/reconcile-source-register.py
-            python scripts/classify-register-gaps.py
-            python scripts/build-data-coverage.py
-            python scripts/update-data-checksums.py
-            python scripts/reconcile-source-register.py --check
-            python scripts/build-data-coverage.py --check
-            git add assets/assistant-catalogue.json assets/assistant-catalogue.json.gz data/checksums.sha256 data/source-register-status.json data-coverage.html register-copies.html data/register-gap-triage.json docs/register-gap-triage.md
-            if git diff --cached --quiet; then exit 0; fi
-            git commit -m "Synchronize generated source catalogue and hosted checksums"
-          done
-          echo "Unable to publish checksums after three attempts"
-          exit 1
+          bash scripts/submit-verified-automation.sh source-checksums tests/source-register-catalogue-browser.cjs
