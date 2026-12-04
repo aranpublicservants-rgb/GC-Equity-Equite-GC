@@ -201,6 +201,21 @@ def section(sid, h_en, h_fr, body, lede=None):
     return out + body + totop() + '</section>\n'
 
 
+def related_evidence(links):
+    """Keep legacy #ask bookmarks, but use the site's shared assistant."""
+    items = '<ul>' + ''.join(
+        f'<li><a href="#{esc(target)}">{S(esc(en), esc(fr))}</a></li>'
+        for target, en, fr in links
+    ) + '</ul>'
+    assistant = P(
+        '<a href="../index.html?lang=en#gce-supporting-tools">Open Site Assistant</a>',
+        '<a href="../index.html?lang=fr#gce-supporting-tools">Ouvrir l’assistant du site</a>',
+    )
+    return section('ask', 'Find related evidence', 'Trouver des données connexes', items + assistant,
+                   lede=('Start with the results below, or use Site Assistant to browse topics and search all of GC Equity.',
+                         'Consultez les résultats ci-dessous ou utilisez l’assistant du site pour parcourir les sujets et chercher dans tout Équité-GC.'))
+
+
 def h3(hid, en, fr):
     return f'<h3 id="{hid}">' + S(en, fr) + '</h3>'
 
@@ -308,7 +323,6 @@ def page_shell(cfg, main_html):
 {P(f'Date modified: {cfg["modified"]}. <a href="https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/tree/main/{hub}">Source files on GitHub</a>.', f'Date de modification : {cfg["modified"]}. <a href="https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/tree/main/{hub}">Fichiers sources sur GitHub</a>.')}
 {totop()}
 </div></footer>
-<script src="assets/gc-ai.js"></script>
 <script src="assets/hub.js"></script>
 <script src="../gc-workspace.js?v=20261130-2"></script>
 </body>

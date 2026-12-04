@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 from group_hub_lib import (ROOT, NB, S, P, UL, OL, esc, pe, pf, ne, nf, dec, pts, Tables, td_pct, td_num, td_pts, td_text, th_row,
                            dir_note, compare, srcline, section, h3, details, line_chart, src, source_article, page_shell, hero, toc,
-                           tool_select)
+                           tool_select, related_evidence)
 
 MODIFIED = '2026-11-30'
 SNPS = json.load(open(ROOT / 'data/psc/snps-2025-report-tables.json', encoding='utf-8'))
@@ -22,21 +22,13 @@ def load(hub, name):
     return json.load(open(ROOT / hub / 'data' / name, encoding='utf-8'))
 
 
-def copy_assets(hub, ai_site_en, ai_site_fr, ai_desc_en, ai_desc_fr, prefix):
+def copy_assets(hub, prefix):
     a = ROOT / hub / 'assets'
     a.mkdir(parents=True, exist_ok=True)
     for f in ('site.css', 'icon.svg'):
         shutil.copy(ROOT / 'women-femmes/assets' / f, a / f)
     early = (ROOT / 'women-femmes/assets/early.js').read_text().replace("'wph-'", f"'{prefix}'")
     (a / 'early.js').write_text(early)
-    ai = (ROOT / 'women-femmes/assets/gc-ai.js').read_text()
-    ai = ai.replace('Women public servants data hub: ask an AI chatbot', f'{ai_site_en}: ask an AI chatbot')
-    ai = ai.replace('« Les femmes dans la fonction publique fédérale : obstacles intersectionnels »', f'« {ai_site_fr} »')
-    ai = ai.replace('“Women in the federal public service: intersectional barriers”', f'“{ai_site_en}”')
-    ai = ai.replace('un site indépendant qui présente des données publiées du gouvernement du Canada sur les femmes dans la fonction publique fédérale, y compris les femmes qui appartiennent aussi à un autre groupe visé par l’équité.', ai_desc_fr)
-    ai = ai.replace('an independent website that presents published Government of Canada data on women in the federal public service, including women who also belong to another equity group.', ai_desc_en)
-    assert ai_site_en in ai and ai_desc_en in ai and ai_desc_fr in ai
-    (a / 'gc-ai.js').write_text(ai)
     if hub != 'pride-fierte':
         shutil.copy(ROOT / 'pride-fierte/assets/hub.js', a / 'hub.js')
     (a / 'hub.css').write_text(HUB_CSS)
@@ -67,8 +59,6 @@ HOWTO = (
      'Les données de sondage décrivent les répondants des organisations participantes. Ce ne sont pas des nombres d’employés.',
      'La plupart des lignes de sondage présentent la part de réponses positives. Les lignes marquées « un résultat plus bas est préférable » présentent la part qui signale un problème, comme le harcèlement.',
      'Les chiffres marqués « calculé » ont été établis sur ce site à partir de chiffres publiés. Tous les autres chiffres sont repris tels qu’ils ont été publiés.'])
-
-AI_SECTION = ('<div id="aiBox" class="tool"><noscript>' + P('This tool needs JavaScript.', 'Cet outil nécessite JavaScript.') + '</noscript></div>')
 
 
 def v(r, q, g):
@@ -513,9 +503,11 @@ def build_pride():
     law = section('law', 'Laws and commitments', 'Lois et engagements', LAW_PRIDE + srcline('src-laws', 'Justice Laws Website and linked Government of Canada pages', 'Site Web de la législation (Justice) et pages du gouvernement du Canada indiquées'),
                   lede=('These are the main federal laws and commitments that apply. Commitments are not results; the data above shows results.',
                         'Voici les principales lois et les principaux engagements fédéraux applicables. Les engagements ne sont pas des résultats; les données ci-dessus présentent les résultats.'))
-    ask = section('ask', 'Ask an AI chatbot', 'Poser une question à un agent conversationnel', AI_SECTION,
-                  lede=('Type a question about the data and choose a chatbot. Your question is copied, and the chatbot opens in a new tab. Nothing is sent until you choose one.',
-                        'Tapez une question sur les données et choisissez un agent conversationnel. Votre question est copiée, et l’agent s’ouvre dans un nouvel onglet. Rien n’est envoyé avant que vous en choisissiez un.'))
+    ask = related_evidence([
+        ('what', 'See the harassment and discrimination results', 'Voir les résultats sur le harcèlement et la discrimination'),
+        ('explorer', 'Compare survey answers', 'Comparer les réponses au sondage'),
+        ('sources', 'Check the original sources and methods', 'Consulter les sources originales et la méthode'),
+    ])
     sources = section('sources', 'Sources and methods', 'Sources et méthode', '<div class="srclist">' + SOURCES_COMMON() + SRC_PRIDE + SP['sources'] + INX['source'] + '</div>' + METHOD_NOTE('pride-fierte'),
                       lede=('Each figure on this site comes from one of these sources. Open data from the Government of Canada is used under the Open Government Licence – Canada.',
                             'Chaque chiffre de ce site provient de l’une de ces sources. Les données ouvertes du gouvernement du Canada sont utilisées en vertu de la Licence du gouvernement ouvert – Canada.'))
@@ -530,7 +522,7 @@ def build_pride():
                    ('identities', 'Results by identity', 'Résultats selon l’identité'), ('intersections', 'Racialized and Indigenous 2SLGBTQIA+ employees', 'Employés 2ELGBTQIA+ racisés et autochtones'), ('what', 'Harassment and discrimination', 'Harcèlement et discrimination'), ('trend', 'Change since 2022', 'Évolution depuis 2022'),
                    ('explorer', 'Explore every question', 'Explorer toutes les questions'), ('staffing', 'Hiring and staffing', 'Embauche et dotation'), ('departments', 'Departments and agencies', 'Ministères et organismes'),
                    ('branches', 'Results by branch', 'Résultats par direction générale'), ('gaps', 'What the data does not show', 'Ce que les données ne montrent pas'), ('law', 'Laws and commitments', 'Lois et engagements'),
-                   ('ask', 'Ask an AI chatbot', 'Poser une question à un agent conversationnel'), ('sources', 'Sources and methods', 'Sources et méthode')])
+                   ('ask', 'Find related evidence', 'Trouver des données connexes'), ('sources', 'Sources and methods', 'Sources et méthode')])
             + findings + who + experience + identities + SP['inter'] + what + trend + explorer + staffing + departments + branches + gaps + law + ask + sources)
 
     ps_g = {q['id']: R.get(q['id'], {}).get(G) for q in keyq}
@@ -545,9 +537,7 @@ def build_pride():
                   'explorerComparator': O, 'explorerDefaultQ': 'Q65', 'ps': ps_g,
                   'aiQuestion': {'en': 'What do published Government of Canada data show about harassment and discrimination experienced by 2SLGBTQIA+ employees in the federal public service?', 'fr': 'Que montrent les données publiées du gouvernement du Canada sur le harcèlement et la discrimination subis par les employés 2ELGBTQIA+ de la fonction publique fédérale?'},
                   'aiAbout': {'en': '2SLGBTQIA+ employees in the federal public service', 'fr': 'les employés 2ELGBTQIA+ de la fonction publique fédérale'}}}
-    copy_assets(hub, '2SLGBTQIA+ employees in the federal public service', 'Employés 2ELGBTQIA+ dans la fonction publique fédérale',
-                'an independent website that presents published Government of Canada data on 2SLGBTQIA+ employees in the federal public service.',
-                'un site indépendant qui présente des données publiées du gouvernement du Canada sur les employés 2ELGBTQIA+ de la fonction publique fédérale.', 'pride-')
+    copy_assets(hub, 'pride-')
     (HD / 'index.html').write_text(page_shell(cfg, body), encoding='utf-8')
     claims = {'worse': len(worse), 'better': len(better), 'nd': nd}
     print('pride built', claims, 'tables', T.n)
