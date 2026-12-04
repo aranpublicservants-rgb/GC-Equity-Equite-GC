@@ -35,7 +35,7 @@ class Page(HTMLParser):
         if tag=='script' and self.in_script:
             self.scripts.append(''.join(self.script));self.in_script=False
 
-for name in ['index.html','equity.html','branch-equity.html','explorer.html','sources.html','reports.html','source-access.html','fswep-browser.html','call-to-action.html','where-data-agree.html','where-data-agree-guide.html','staffing.html','departmental-plans-2026-27/index.html','women-femmes/index.html']:
+for name in ['index.html','equity.html','branch-equity.html','explorer.html','sources.html','reports.html','source-access.html','fswep-browser.html','call-to-action.html','where-data-agree.html','where-data-agree-guide.html','staffing.html','departmental-plans-2026-27/index.html','women-femmes/index.html','pride-fierte/index.html','racialized-racises/index.html']:
     p=ROOT/name;html=p.read_text();page=Page();page.feed(html)
     assert len(page.ids)==len(set(page.ids)),f'duplicate static IDs: {name}'
     assert 'gc-workspace.js' in html and 'gc-workspace.css' in html,f'shared tools missing: {name}'
@@ -45,7 +45,7 @@ for name in ['index.html','equity.html','branch-equity.html','explorer.html','so
         with tempfile.NamedTemporaryFile(suffix='.js',mode='w') as f:
             f.write(script);f.flush();subprocess.run(['node','--check',f.name],check=True,capture_output=True)
     assert p.stat().st_size<2_500_000,f'page too large: {name}'
-# Two homepage links lead to the two sections of the same page.
+# Three homepage choices lead to the three sections of the same page.
 home_html=(ROOT/'index.html').read_text()
 assert 'href="#department-data"' in home_html, 'department anchor missing'
 assert 'href="#equity-data"' in home_html, 'public service-wide anchor missing'
@@ -56,11 +56,11 @@ assert 'gc-dashboard.js' in home_html and 'gc-dashboard.css' in home_html, 'dash
 assert 'gc-org-sources.js' in home_html, 'department-only PSC source integration missing'
 assert 'gc-data-library.js' in home_html, 'public service-wide dataset browser missing'
 assert 'id="org-topic-picker"' in home_html and 'id="public-topic-picker"' in home_html, 'topic controls missing'
-assert 'href="#department-data"' in home_html and 'href="#equity-data"' in home_html, 'homepage two-area navigation broken'
+assert all(f'href="#{area}"' in home_html and f'id="{area}"' in home_html for area in ('department-data','equity-groups','equity-data')), 'homepage three-area navigation broken'
 assert 'Browse below' not in home_html and 'Open the second page' not in home_html, 'navigation instructions leaked onto visitor page'
 assert home_html.count('href="systemic-change/"')==1, 'the home page keeps one link to the systemic change tools'
 
-for name in ['gc-workspace.js','gc-dashboard.js','gc-org-sources.js','gc-added-sources.js','gc-data-library.js','gc-ai.js','gc-equity-additions.js','gc-tools.js','assets/fswep-browser.js','call-to-action.js','where-data-agree.js','staffing.js','women-femmes/assets/site.js','lib/pptxgen.bundle.js']:
+for name in ['gc-workspace.js','gc-dashboard.js','gc-org-sources.js','gc-added-sources.js','gc-data-library.js','gc-ai.js','gc-equity-additions.js','gc-tools.js','assets/fswep-browser.js','call-to-action.js','where-data-agree.js','staffing.js','women-femmes/assets/site.js','pride-fierte/assets/hub.js','racialized-racises/assets/hub.js','lib/pptxgen.bundle.js']:
     subprocess.run(['node','--check',str(ROOT/name)],check=True,capture_output=True)
 for line in (ROOT/'data/checksums.sha256').read_text().splitlines():
     if line.strip():
@@ -117,6 +117,10 @@ for org,rec in series['orgs'].items():
 assert all(set(q)<=set(snps['questions']) and all(isinstance(x,int) and 0<=x<=100 for x in q.values()) for rec in snps['orgs'].values() for g,q in rec.items() if g!='fr')
 # Public Service Commission files: each CSV matches the inventory checksum and the derived JSON files are current.
 subprocess.run(['python3','scripts/build-psc-data.py','--check'],cwd=ROOT,check=True,capture_output=True)
+subprocess.run(['python3','scripts/build-staffing-static.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/build-sources-static.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/build-executive-population.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/build-department-employer-files.py','--check'],cwd=ROOT,check=True)
 psc=json.loads((ROOT/'data/psc/psc-equity.json').read_text())
 pcat=json.loads((ROOT/'data/psc/catalogue.json').read_text())
 assert len(pcat['files'])==len(list((ROOT/'data/psc').glob('*.csv'))) and all(f['url'].startswith('https://') for f in pcat['files']+pcat['snps'])
@@ -254,3 +258,6 @@ subprocess.run(["python3","scripts/check-2008-republished.py"],cwd=ROOT,check=Tr
 # Accessibility publication search: bilingual filtering, safe links and source boundaries.
 subprocess.run(["node","--check","accessibility-inclusion/publication-finder.js"],cwd=ROOT,check=True)
 subprocess.run(["node","--test","tests/accessibility-publication-finder.test.cjs"],cwd=ROOT,check=True)
+
+# Verify contextual data routes, published identities, and every sitemap target.
+subprocess.run(['node','--test','tests/contextual-source-files.test.cjs'],cwd=ROOT,check=True)

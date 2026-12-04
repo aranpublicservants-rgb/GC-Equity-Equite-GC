@@ -25,4 +25,9 @@ jobs:
           npm install --no-save playwright axe-core
           npx playwright install --with-deps chromium
       - name: Check desktop and phone journeys in both languages
-        run: node tests/data-assistant-browser.cjs
+        run: |
+          node tests/data-assistant-browser.cjs
+          node tests/data-assistant-specialty-browser.cjs
+          node tests/data-assistant-question-browser.cjs
+          node tests/data-assistant-topic-browser.cjs
+          node tests/data-assistant-context-browser.cjs

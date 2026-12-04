@@ -4,13 +4,13 @@
   "files": [
     {
       "file": "assets/workspace-data.json",
-      "bytes": 283071,
-      "sha256": "69107f5e387d31f98433f8238f94fcd058d81fc74f8bb25a7d60e190202b0757"
+      "bytes": 283073,
+      "sha256": "d401a8b85c040b4a888e8bea9777223977fa90db1c94ee2db42497ff717780f6"
     },
     {
       "file": "assets/search-index.json",
-      "bytes": 620246,
-      "sha256": "7779220af755ead4ee5cb898de1b1714d6d639f457f1372d8866682892811b54"
+      "bytes": 621394,
+      "sha256": "94f0c17b961fd83b05716f96bfee2d40ed890e0687b517fa264335a1640b1a58"
     }
   ],
   "related": [

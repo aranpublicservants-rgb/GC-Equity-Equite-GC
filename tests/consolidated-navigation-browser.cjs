@@ -33,6 +33,52 @@ async function cellText(box,rowLocator,label){
  return cells.length===headers.length?cells[col]:cells[col-1];
 }
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';const browser=await chromium.launch({headless:true,args:['--no-sandbox']});try{
+ // W-008: verify first/second keyboard stops, skip landing and the collapsed table action group.
+ for(const [route,lang,width,target,extra] of [['','en',1366,'gcw-home','org-search'],['','fr',390,'gcw-home','org-search'],['dfo/','en',1366,'main',null],['equity-history/employee-networks/support-tracker/','en',1366,'gce-global-main','trk-search'],['equity-history/employee-networks/support-tracker/','fr',390,'gce-global-main','trk-search']]){
+  const context=await browser.newContext({viewport:{width,height:850}}),page=await context.newPage();
+  await page.goto(base+route+'?lang='+lang,{waitUntil:'domcontentloaded'});
+  await page.locator('a[data-gce-primary-skip]').waitFor({state:'attached'});
+  assert.equal(await page.locator('a[data-gce-primary-skip]').count(),1,route+' one main skip');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute('data-gce-primary-skip')),'1',route+' first tab');
+  if(extra){await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute('href')),'#'+extra);await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement?.id),extra);}
+  await page.locator('a[data-gce-primary-skip]').focus();await page.keyboard.press('Enter');
+  await page.waitForFunction(id=>document.activeElement?.id===id,target,{timeout:10000});
+  if(route==='dfo/'){
+   const details=page.locator('.gce-local-table-tools:visible').first();await details.waitFor();
+   assert.equal(await details.locator('button[data-local-label]').count(),4);
+   assert.equal(await details.locator('button[data-local-label]:visible').count(),0);
+   await details.locator('.gce-local-table-toggle').click();assert.equal(await details.locator('button[data-local-label]:visible').count(),4);
+   assert.ok((await details.locator('button[data-local-label]').first().getAttribute('aria-label')).includes(':'));
+  }
+  if(extra==='trk-search'){
+   const labels=await page.locator('main a[aria-label^="Source:"],main a[aria-label^="Sources:"]').evaluateAll(a=>a.map(x=>x.getAttribute('aria-label')));
+   assert.ok(labels.length>0);assert.equal(new Set(labels).size,labels.length);
+   assert.equal(await page.locator('#trk-count').getAttribute('role'),'status');
+   await page.locator('#trk-search').fill('gc-equity-no-matching-organization-492783');
+   assert.equal(await page.locator('#trk-count').innerText(),'0 organizations shown / 0 organisation affichée');
+   const two=await page.evaluate(()=>{const texts=[...document.querySelectorAll('.org')].map(x=>x.textContent.toLowerCase());const terms=[...new Set([...document.querySelectorAll('.org h2')].flatMap(h=>h.textContent.toLowerCase().match(/[a-z]{4,}/g)||[]))];return terms.find(q=>texts.filter(t=>t.includes(q)).length===2)});
+   assert.ok(two,'two-result test query');await page.locator('#trk-search').fill(two);
+   assert.equal(await page.locator('#trk-count').innerText(),'2 organizations shown / 2 organisations affichées');
+   await page.locator('#trk-search').fill('Fisheries');
+   assert.equal(await page.locator('#trk-count').innerText(),'1 organization shown / 1 organisation affichée');
+   await page.locator('#trk-search').fill('');
+   assert.match(await page.locator('#trk-count').innerText(),/100 organizations shown \/ 100 organisations affichées/);
+   const mismatches=await page.locator('main a[aria-label^="Source:"]').evaluateAll(links=>links.filter(a=>a.innerText.replace(/\s+/g,' ').trim()!=='Source'||!a.getAttribute('aria-label').startsWith('Source: ')).length);
+   assert.equal(mismatches,0,'shared bilingual visible source label matches accessible name');
+   const generic=await page.locator('main a[href]').evaluateAll(aa=>aa.filter(a=>/^(source|sources)$/i.test(a.textContent.trim())).filter(a=>!a.getAttribute('aria-label')?.startsWith(a.textContent.trim()+': ')).length);assert.equal(generic,0,'all singular/plural generic source links named');
+  }
+  if(route===''&&lang==='fr'){
+   const foot=page.locator('footer a[href]').filter({hasText:/D’où viennent les données/}).first();await foot.waitFor();assert.equal(new URL(await foot.getAttribute('href'),page.url()).searchParams.get('lang'),'fr');
+   const aran=page.locator('footer a[href*="/aran-raar/"]').first();if(await aran.count())assert.match(await aran.getAttribute('href'),/\/aran-raar\/fr\.html/);
+  }
+  await context.close();
+ }
+ // Reviewed legacy paths: preserve language, query and anchor without creating a second profile.
+ for(const [alias,target] of [['dfo','dfo'],['fisheries-and-oceans-canada','dfo'],['dnd','dnd'],['national-defence','dnd']]){
+  const page=await browser.newPage();await page.goto(base+'departments/'+alias+'/?lang=fr&group=b#'+(target==='dfo'?'harcelement':'harcelement'),{waitUntil:'domcontentloaded'});await page.waitForURL(u=>u.pathname==='/'+target+'/');
+  const actual=new URL(page.url());assert.equal(actual.searchParams.get('lang'),'fr',alias);assert.equal(actual.searchParams.get('group'),'b',alias);assert.equal(actual.hash,'#harcelement',alias);await page.close();
+ }
  // Selecting a topic before a department must open the requested section in the current language.
  for(const [name,slug,language,topic,anchor,width] of [
   ['Indigenous Services Canada','isc','en','branches','branches',1366],
@@ -43,6 +89,8 @@ async function cellText(box,rowLocator,label){
  ]){
   const context=await browser.newContext({viewport:{width,height:850}}),page=await context.newPage();
   await page.goto(base+'?lang='+language,{waitUntil:'domcontentloaded'});
+  await page.locator('#gce-home-hub .gce-hub-card[href="#department-data"]').click();
+  await page.locator('#org-topic-picker').waitFor({state:'visible'});
   await page.waitForFunction(name=>Array.from(document.querySelector('#org-picker').options).some(o=>o.value===name),name,{timeout:60000});
   await page.locator('#org-topic-picker').selectOption(topic);
   if(slug==='isc')await page.locator('#org-group-picker').selectOption('b');
@@ -141,6 +189,8 @@ async function cellText(box,rowLocator,label){
  assert.ok(directoryRows.every(r=>r.fr&&r.en),'every directory route has both language labels');
  assert.ok(!directoryRows.some(r=>['youth/','equity-history/employee-networks/historical-research/'].includes(r.path)),'retired addresses excluded from directory');
  assert.equal(new Set(directoryRows.map(r=>r.path)).size,directoryRows.length,'unique directory paths');
+ assert.ok(!directoryRows.some(r=>['equity.html','communities/indigenous/fr.html','career-development/index-fr.html','racism-hazard-prevention/index-fr.html'].includes(r.path)),'legacy and language-specific aliases are not counted separately');
+ assert.ok(directoryRows.some(r=>r.path==='sources.html#source-navigation'),'canonical source navigation entry');
  // Use straight apostrophe against a label containing a curly apostrophe.
  await page.locator('#route-query').fill("appel a l'action");
  assert.ok(await page.locator('#route-list a[href*="call-to-action.html"]').count()>0,'normalized French apostrophe and accents');
@@ -148,7 +198,7 @@ async function cellText(box,rowLocator,label){
  await page.locator('#route-query').fill('');
  await page.locator('#route-group').selectOption('comparisons');
  assert.ok(await page.locator('#route-list a').count()>0,'comparison category');
- await page.locator('#lang').click();
+ await page.locator('#gce-global-shell .gce-global-language').click();
  assert.equal(await page.locator('html').getAttribute('lang'),'fr');
  // French links open the actual French files, not merely an English URL with lang=fr.
  await page.locator('#route-group').selectOption('');
@@ -157,14 +207,34 @@ async function cellText(box,rowLocator,label){
    assert.ok(await link.count()>0,target+' directory French route');
    assert.equal(new URL(await link.getAttribute('href')).searchParams.get('lang'),'fr');
  }
- await page.locator('#route-group').selectOption('comparisons');
- const branchEntry=page.locator('a[href*="orgTopic=branches"]').first();
+ await page.locator('#route-group').selectOption('views');
+ const directoryBranch=page.locator('#route-list a[href*="branch-equity.html"][href$="#q65-comparisons"]').first();
+ assert.equal(new URL(await directoryBranch.getAttribute('href')).searchParams.get('lang'),'fr');
+ await directoryBranch.click();
+ await page.waitForURL(u=>u.pathname.endsWith('/branch-equity.html')&&u.hash==='#q65-comparisons');
+ await page.goto(base+'?lang=fr',{waitUntil:'domcontentloaded'});
+ const topics=page.locator('#gce-home-hub .gce-hub-departments details');
+ if(!await topics.evaluate(el=>el.open))await topics.locator('summary').click();
+ const branchEntry=topics.locator('a[href*="orgTopic=branches"]');
  assert.equal(new URL(await branchEntry.getAttribute('href')).searchParams.get('lang'),'fr');
  await branchEntry.click();
  await page.waitForURL(u=>u.searchParams.get('orgTopic')==='branches');
  await page.waitForFunction(()=>document.querySelector('#org-picker').options.length>1);
  assert.equal(await page.locator('#org-topic-picker').inputValue(),'branches');
  await Promise.all([page.waitForURL(u=>u.pathname==='/isc/'&&u.hash==='#unites'),page.locator('#org-picker').selectOption('Indigenous Services Canada')]);
- await page.goto(base+'youth-and-students/?lang=fr',{waitUntil:'domcontentloaded'});const studentLink=page.locator('main a[href*="fswep-browser.html"]');assert.equal(await studentLink.count(),1);assert.equal(new URL(await studentLink.getAttribute('href'),page.url()).searchParams.get('lang'),'fr','student browser retains French');await page.locator('#lang').click();assert.equal(new URL(await studentLink.getAttribute('href'),page.url()).searchParams.get('lang'),'en','student browser retains English');
+ await page.goto(base+'youth-and-students/?lang=fr',{waitUntil:'domcontentloaded'});const studentLink=page.locator('main a[href*="fswep-browser.html"]');assert.equal(await studentLink.count(),1);assert.equal(new URL(await studentLink.getAttribute('href'),page.url()).searchParams.get('lang'),'fr','student browser retains French');await page.locator('#gce-global-shell .gce-global-language').click();assert.equal(new URL(await studentLink.getAttribute('href'),page.url()).searchParams.get('lang'),'en','student browser retains English');
+ await page.goto(base+'sources.html?lang=fr#source-navigation',{waitUntil:'domcontentloaded'});
+ const sourceNav=page.locator('#source-navigation');await sourceNav.waitFor({state:'visible'});
+ for(const target of ['data-catalogue.html','source-access.html','survey-file-browser.html','source-table.html','workbook-browser.html','reports.html','official-employer-publications/','data-coverage.html','register-copies.html','evidence-review.html','resource-library/']){const a=sourceNav.locator('a[href*="'+target+'"]').first();assert.ok(await a.count(),target+' retained in source navigation');assert.equal(new URL(await a.getAttribute('href'),page.url()).searchParams.get('lang'),'fr',target+' French route');}
+ const editions=await sourceNav.locator('details li a[href]').evaluateAll(links=>links.map(link=>{const url=new URL(link.href);return [url.pathname,url.hash,url.searchParams.get('lang')];}));
+ assert.deepEqual(editions,[
+  ['/reports.html','#psc-five-year-update-2024','fr'],['/reports.html','#psc-three-year-update-2022','fr'],['/reports.html','#psc-original','fr'],
+  ['/cra/','#cra-2024-2025','fr'],['/national-research-council-of-canada/','#data-library','fr'],['/parks-canada/','#data-library','fr']
+ ],'all six specific report editions or collections remain linked in French');
+ // The former seventh link (private-sector Employment Equity Act reports, reports.html#external-context) was removed on
+ // 2026-12-03 (W-023): the target did not exist and federally regulated private-sector sources are outside the site's scope.
+ await page.goto(base+'resource-library/?lang=fr',{waitUntil:'domcontentloaded'});
+ assert.equal(await page.locator('#resources article').count(),5,'community resources remain distinct from the data directory');
+ assert.equal(await page.locator('main a[href*="sources.html"]').count(),1,'one source portal link');
  await context.close();console.log('PASS: 66 source partitions, default comparison on open, heatmap chart on open, exact views brought into view, Q65 minimum-response and higher-group filters, exact and suppressed branch cells in three departments, English/French, desktop/mobile, missing coverage, directory and youth links');
  }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exit(1)});

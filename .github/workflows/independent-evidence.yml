@@ -10,7 +10,6 @@ on:
       - 'data/october-2026/TBS_*subgroups*.csv'
       - 'data/nrc-ee-*.csv'
       - 'docs/nrc-selected-table-source-audit-2026-11-29.json'
-      - 'recourse/index.html'
   push:
     branches: [main]
     paths:
@@ -22,7 +21,6 @@ on:
       - 'data/october-2026/TBS_*subgroups*.csv'
       - 'data/nrc-ee-*.csv'
       - 'docs/nrc-selected-table-source-audit-2026-11-29.json'
-      - 'recourse/index.html'
   workflow_dispatch:
 permissions:
   contents: read

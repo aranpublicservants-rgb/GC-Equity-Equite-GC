@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
  for(const lang of ['en','fr'])for(const width of [1280,390]){
   const ctx=await browser.newContext({viewport:{width,height:900},locale:lang==='fr'?'fr-CA':'en-CA'});await ctx.addInitScript(()=>{try{Object.defineProperty(window,'Summarizer',{configurable:true,value:undefined});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.__gceTestCopied=text}}})}catch{}});
   const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(30000);
-  await p.goto(base+'?lang='+lang,{waitUntil:'domcontentloaded'});await p.locator('#gce-local-query').waitFor({state:'visible'});
+  await p.goto(base+'?lang='+lang,{waitUntil:'domcontentloaded'});await p.locator('#gce-home-hub a[href="#gce-supporting-tools"]').click();await p.locator('#gce-assistant-question > summary').click();await p.locator('#gce-local-query').waitFor({state:'visible'});
   await p.locator('#gce-local-query').fill(lang==='fr'?'mon gestionnaire refuse le télétravail':'my boss will not let me work from home');
   await p.locator('#gce-local-search button[type=submit]').click();
   await p.locator('#gce-local-search ol a[href*="duty-to-accommodate"]').first().waitFor({state:'visible'});
@@ -22,8 +22,9 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
   await p.waitForFunction(expected=>document.querySelector('#gce-local-search ol a')?.href.includes(expected),lang==='fr'?'/communities/black/':'/elections-canada/');
   assert.match(await p.locator('#gce-local-search ol a').first().getAttribute('href'),lang==='fr'?/communities\/black\//:/elections-canada\//);
 
-  await p.getByRole('button',{name:lang==='fr'?'Voir les extraits clés':'Show key excerpts',exact:true}).click();
-  assert.ok(await p.locator('#gce-local-tools li').count()>0);
+  assert.equal(await p.locator('details#gce-safe-ai').count(),0);
+  await p.locator('#gce-more-home > summary').click();await p.getByRole('button',{name:lang==='fr'?'Voir les extraits clés':'Show key excerpts',exact:true}).click();
+  assert.ok(await p.locator('#gce-more-home .gce-local-panel li').count()>0);
   await p.goto(base+'isc/?lang='+lang,{waitUntil:'domcontentloaded'});
   const findings=p.locator('#gce-key-findings');await findings.locator('select').waitFor({state:'visible'});
   const choices=await findings.locator('select option').count();assert.ok(choices>1);
@@ -32,7 +33,7 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
   await findings.getByRole('button',{name:lang==='fr'?'Créer une invite de note':'Create briefing prompt',exact:true}).click();
   const prompt=await findings.locator('textarea').inputValue();assert.match(prompt,/2024/);assert.match(prompt,/canada\.ca/);
   const branch=p.locator('#branch-results');await branch.scrollIntoViewIfNeeded();await branch.locator('table').waitFor({state:'visible',timeout:60000});
-  const btn=branch.getByRole('button',{name:lang==='fr'?'Créer une invite de note':'Create briefing prompt',exact:true}).first();await btn.click();const branchPrompt=await branch.locator('.gce-local-copy').first().inputValue();assert.match(branchPrompt,/2024/);assert.match(branchPrompt,/canada\.ca/);
+  const tools=branch.locator('.gce-local-table-tools').first();await tools.locator('.gce-local-table-toggle').click();const btn=tools.locator('button[data-local-label="brief"]');await btn.click();assert.ok((await btn.getAttribute('aria-label')).includes(':'));const branchPrompt=await branch.locator('.gce-local-copy').first().inputValue();assert.match(branchPrompt,/2024/);assert.match(branchPrompt,/canada\.ca/);
   await branch.locator('#gce-branch-group').selectOption('Black');
   await branch.locator('#gce-branch-unit').selectOption('203');
   await branch.locator('#gce-branch-view').selectOption('heatmap');
@@ -51,7 +52,7 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
   await comparisons.locator('#q65-gap-group').selectOption('Racialized');await comparisons.locator('#q65-gap-organization').selectOption('isc');
   const firstLink=comparisons.locator('tbody a').first();await firstLink.waitFor({state:'visible'});const linked=new URL(await firstLink.getAttribute('href'));assert.equal(linked.searchParams.get('brorg'),'isc');assert.equal(linked.searchParams.get('brq'),'Q65');assert.equal(linked.searchParams.get('brpair'),'Racialized');
   assert.ok(await comparisons.locator('tbody tr').count()>0);
-  await p.goto(base+'accessibility-inclusion/?lang='+lang,{waitUntil:'domcontentloaded'});await p.locator('h1').waitFor({state:'visible'});assert.match(await p.locator('h1').innerText(),lang==='fr'?/Accessibilité et inclusion/:/Accessibility and inclusion/);
+  await p.goto(base+'accessibility-inclusion/?lang='+lang,{waitUntil:'domcontentloaded'});await p.waitForURL(u=>u.pathname.endsWith('/duty-to-accommodate/')&&u.hash==='#accessibility');await p.waitForFunction(l=>document.documentElement.lang===l,lang);await p.locator('h1').waitFor({state:'visible'});assert.match(await p.locator('h1').innerText(),lang==='fr'?/Accessibilité et obligation d’adaptation/:/Accessibility and the duty to accommodate/);
   const visible=await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2);assert.ok(visible,'Accessibility landing page horizontally overflows');
   assert.deepEqual(errors,[],lang+' '+width+' JS errors');
   await ctx.close();console.log('Passed browser checks:',lang,width);

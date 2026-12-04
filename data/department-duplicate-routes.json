@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewed": "2026-11-22",
+  "reviewed": "2026-12-04",
   "purpose": "Older directory labels whose full profile is retained elsewhere. Do not combine distinct predecessor or mixed populations.",
   "routes": {
     "correctional-investigator-canada-the": "office-of-the-correctional-investigator",
@@ -13,6 +13,8 @@
     "superintendent-of-financial-institutions-canada-office-of-the": "office-of-the-superintendent-of-financial-institutions-canada",
     "intelligence-commissioner-office-of-the": "office-of-the-intelligence-commissioner",
     "procurement-ombud-office-of-the": "office-of-the-procurement-ombudsman",
-    "national-battlefields-commission": "the-national-battlefields-commission"
+    "national-battlefields-commission": "the-national-battlefields-commission",
+    "western-economic-diversification-canada": "western-economic-diversification-canada-incl-pacifican-and-prairiescan",
+    "indian-residential-schools-truth-and-reconciliation-commission-secretariat": "indian-residential-schools-truth-and-reconciliation-commission"
   }
 }

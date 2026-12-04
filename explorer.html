@@ -7,7 +7,7 @@
  if(h&&h!=="home")return;
  if(p.get("group")){try{history.replaceState(null,"",location.pathname+location.search+"#overview");}catch(e){}return;}
  var fr=p.get("lang")==="fr";if(!p.get("lang")){try{fr=localStorage.getItem("gcEquityLang")==="fr";}catch(e){}}
- location.replace("index.html"+(fr?"?lang=fr":""));})();</script>
+ location.replace("index.html?lang="+(fr?"fr":"en"));})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Public Service Equity Data Explorer · GC-Equity / Équité-GC</title>
 <meta name="description" content="Uses Government of Canada employment equity data to help identify systemic barriers, workforce gaps, and areas for action. | Utilise les données sur l'équité en matière d'emploi du gouvernement du Canada pour aider à cerner les obstacles systémiques, les écarts dans l'effectif et les pistes d'action.">
@@ -83,6 +83,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 header.site{background:var(--ink);color:#fff;padding:34px 0 26px;border-bottom:6px solid var(--teal)}
 header.site .eyebrow{font:600 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#9FC6C5;margin-bottom:12px}
 header.site h1{font-size:clamp(26px,4vw,40px);font-weight:700;max-width:840px}
+main>h1.explorer-title{font-size:clamp(24px,3.4vw,34px);font-weight:700;line-height:1.2;margin:0 0 14px;max-width:900px}
 header.site p.sub{margin-top:12px;max-width:760px;color:#C9D2DD;font-size:15px}
 header.site p.sub strong{color:#fff}
 nav.tabs{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:50;box-shadow:0 1px 4px rgba(27,42,65,.06)}
@@ -780,7 +781,7 @@ body[data-gc-group] #view-publicintro{order:-3!important}
 body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-indigenous,body[data-gc-group="first_nations"] #view-indigenous,body[data-gc-group="metis"] #view-indigenous,body[data-gc-group="inuit"] #view-indigenous,body[data-gc-group="pwd"] #view-intersect{order:-2!important}
 </style>
 <link rel="stylesheet" href="gc-workspace.css?v=20261116-2">
-<link rel="stylesheet" href="./gc-shared-shell.css?v=20261127-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
+<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
 <body>
 
 <noscript>
@@ -799,7 +800,6 @@ body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-i
 <header class="site">
   <div class="wrap">
     <div class="eyebrow" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span data-en="Canadian federal public service &middot; workforce 2025 &middot; PSES 2024" data-fr="Fonction publique fédérale canadienne &middot; effectifs 2025 &middot; SAFF 2024">Canadian federal public service &middot; workforce 2025 &middot; PSES 2024</span><span style="display:inline-flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="themebar" role="group" aria-label="Langue / Language"><button type="button" data-lang-set="en" aria-pressed="true">EN</button><button type="button" data-lang-set="fr" aria-pressed="false">FR</button></span><span class="themebar" role="group" aria-label="Colour theme"><button type="button" data-theme-set="light" aria-pressed="true">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button><button type="button" data-theme-set="contrast" aria-pressed="false">High contrast</button></span></span></div>
-    <h1 data-en="Public Service Equity Data Explorer" data-fr="Explorateur des données sur l'équité dans la fonction publique">Public Service Equity Data Explorer</h1>
 
     <div class="independent-notice" role="note" data-fr="&lt;strong&gt;Ressource indépendante.&lt;/strong&gt; Cet outil analytique utilise des données publiées du gouvernement du Canada. Il ne s’agit pas d’un site Web, d’un tableau de bord, d’une constatation ni d’une décision officielle du gouvernement du Canada."><strong>Independent resource.</strong> This analytical tool uses published Government of Canada data. It is not an official Government of Canada website, dashboard, finding or determination.</div>
   </div>
@@ -856,7 +856,7 @@ body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-i
   <div class="wrap" id="tabbar"></div>
 </nav>
 
-<main id="main" class="wrap"><div id="eqTopicTrail" class="eq-topic-trail" hidden><button type="button" data-go="data" data-fr="Tous les jeux de données de la fonction publique">All public-service datasets</button><span aria-hidden="true">›</span><strong class="eq-trail-current"></strong></div>
+<main id="main" class="wrap"><h1 class="explorer-title" data-en="Public Service Equity Data Explorer" data-fr="Explorateur des données sur l'équité dans la fonction publique">Public Service Equity Data Explorer</h1><div id="eqTopicTrail" class="eq-topic-trail" hidden><button type="button" data-go="data" data-fr="Tous les jeux de données de la fonction publique">All public-service datasets</button><span aria-hidden="true">›</span><strong class="eq-trail-current"></strong></div>
 <section class="view eq-public-landing" id="view-publicintro">
 <p class="eq-kicker" data-fr="ENSEMBLE DE LA FONCTION PUBLIQUE">WHOLE PUBLIC SERVICE</p>
 <h2 data-fr="Données sur les groupes visés par l’équité dans la fonction publique">Data for equity groups across the public service</h2>
@@ -1284,7 +1284,7 @@ body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-i
   <h2>Employee survey (PSES 2024)</h2>
   <p class="lede" data-fr="Ce que 186 635 fonctionnaires ont déclaré au sujet de la discrimination, du harcèlement, du racisme, de l’avancement et du bien-être dans le Sondage auprès des fonctionnaires fédéraux de 2024. Il s’agit des résultats de l’ensemble de la fonction publique pour les questions liées à l’équité, tirés des tableaux de résultats publiés, avec les résultats de 2019 à 2024.">What 186,635 public servants reported about discrimination, harassment, racism, advancement and well-being in the 2024 Public Service Employee Survey. These are the public-service-wide results for the equity-related questions, taken from the published results tables, with results from 2019 to 2024.</p>
   <div class="interp"><div class="interp-grid"><div class="interp-col"><h4 data-fr="Comment lire ceci">How to read this</h4><ul><li data-fr="La barre montre le résultat réel.">The bar shows the actual result.</li><li data-fr="Le repère montre le point de comparaison.">The tick or benchmark shows the comparison point.</li><li data-fr="Un écart est la différence entre un résultat et son repère.">A gap is the difference between a result and its benchmark.</li><li data-fr="Une donnée supprimée signifie que le dénombrement est trop petit pour être publié. Cela ne veut pas dire zéro.">Suppressed data means the count is too small to publish. It does not mean zero.</li><li data-fr="Lisez ceci avec les données connexes avant de tirer des conclusions.">Read this with related data before drawing conclusions.</li></ul></div><div class="interp-col"><h4 data-fr="Contexte">Context</h4><p data-fr="Les résultats du sondage décrivent ce que les employés ont déclaré au sujet de leur milieu de travail. Les chiffres de représentation ne contiennent pas ces renseignements.">Survey results describe what employees reported about their workplace. Representation figures do not include this information.</p></div></div><div class="interp-col"><h4 data-fr="À vérifier ensuite">Check next</h4><p><a href="#" data-go="demo" data-fr="Écarts démographiques">Demographic gaps</a> &middot; <a href="#" data-go="yoy" data-fr="Ce qui a changé">What changed</a> &middot; <a href="#" data-go="ombuds" data-fr="Services de soutien">Support services</a> &middot; <a href="#" data-go="brief" data-usefind="1" class="usefind" data-fr="Utiliser ces chiffres dans une note d’information ou une demande &amp;rarr;">Use these figures in a briefing note or request &rarr;</a></p></div></div>
-  <p class="howto" data-fr="Les résultats aux mêmes questions sont publiés pour chacune des 93 organisations participantes et pour des groupes démographiques, dont les employés racisés, noirs et autochtones et les personnes en situation de handicap. Pour les résultats par organisation, consultez les &lt;a href=&quot;https://www.tbs-sct.canada.ca/pses-saff/2024/results-resultats/en/bq-pq/index&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;résultats de 2024 par question, index des organisations&lt;/a&gt;. Pour les résultats par groupe démographique, consultez l’&lt;a href=&quot;https://hrdatahub-centrededonneesrh.tbs-sct.gc.ca/PSES/Home/Index?GoCTemplateCulture=en-CA&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;outil d’analytique des données du SAFF&lt;/a&gt; et les &lt;a href=&quot;https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;jeux de données ouverts&lt;/a&gt;.">Results for the same questions are published for each of the 93 participating organizations and for demographic groups, including racialized, Black and Indigenous employees and persons with disabilities. For results by organization, see the <a href="https://www.tbs-sct.canada.ca/pses-saff/2024/results-resultats/en/bq-pq/index" target="_blank" rel="noopener">2024 results by question, organization index</a>. For results by demographic group, see the <a href="https://hrdatahub-centrededonneesrh.tbs-sct.gc.ca/PSES/Home/Index?GoCTemplateCulture=en-CA" target="_blank" rel="noopener">PSES Data Analytics tool</a> and the <a href="https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f" target="_blank" rel="noopener">open datasets</a>.</p>
+  <p class="howto" data-fr="Les résultats aux mêmes questions sont publiés pour chacune des 93 organisations participantes et pour des groupes démographiques, dont les employés racisés, noirs et autochtones et les personnes en situation de handicap. Pour les résultats par organisation, consultez les &lt;a href=&quot;https://www.tbs-sct.canada.ca/pses-saff/2024/results-resultats/en/bq-pq/index&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;résultats de 2024 par question, index des organisations&lt;/a&gt;. Pour les résultats par groupe démographique, consultez l’&lt;a href=&quot;https://hrdatahub-centrededonneesrh.tbs-sct.gc.ca/PSES/Home/Index?GoCTemplateCulture=fr-CA&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;outil d’analytique des données du SAFF&lt;/a&gt; et les &lt;a href=&quot;https://ouvert.canada.ca/data/fr/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;jeux de données ouverts&lt;/a&gt;.">Results for the same questions are published for each of the 93 participating organizations and for demographic groups, including racialized, Black and Indigenous employees and persons with disabilities. For results by organization, see the <a href="https://www.tbs-sct.canada.ca/pses-saff/2024/results-resultats/en/bq-pq/index" target="_blank" rel="noopener">2024 results by question, organization index</a>. For results by demographic group, see the <a href="https://hrdatahub-centrededonneesrh.tbs-sct.gc.ca/PSES/Home/Index?GoCTemplateCulture=en-CA" target="_blank" rel="noopener">PSES Data Analytics tool</a> and the <a href="https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f" target="_blank" rel="noopener">open datasets</a>.</p>
   <div class="kpis">
     <div class="kpi"><div class="v">9%</div><div class="l" data-fr="ont été victimes de discrimination au cours des 12 derniers mois, le résultat le plus élevé des sondages de 2019, 2020, 2022 et 2024">were a victim of discrimination in the past 12 months, the highest result of the 2019, 2020, 2022 and 2024 surveys</div></div>
     <div class="kpi"><div class="v">33%</div><div class="l" data-fr="d’entre elles ont cité la race comme type, comparativement à 27 % en 2022">of those cited race as a type, up from 27% in 2022</div></div>
@@ -1331,6 +1331,16 @@ body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-i
     <div class="tblwrap"><table id="demoPairTable"><caption data-fr="SAFF 2024, ensemble de la fonction publique, deux groupes comparés.">2024 PSES, whole public service, two groups compared.</caption><thead></thead><tbody></tbody></table></div>
   </div>
 
+  <div class="card" id="demoMultiCard">
+    <h3>Compare several groups at once</h3>
+    <p class="howto" data-fr="Cochez autant de groupes que vous voulez pour voir leurs résultats à une même question pour l’ensemble de la fonction publique, classés du résultat le moins favorable au plus favorable. La ligne pointillée indique le résultat de l’ensemble des répondants.">Tick any number of groups to see their results on one question for the whole public service, ranked from the least to the most favourable result. The dashed line shows the result for all respondents.</p>
+    <fieldset class="demo-multi-groups" style="border:0;padding:0;margin:0 0 10px"><legend style="font:600 12px/1.4 inherit;color:var(--ink-soft);margin-bottom:4px" data-fr="Groupes">Groups</legend><div id="demoMultiGroups" style="display:flex;flex-wrap:wrap;gap:6px 16px"></div></fieldset>
+    <div class="controls"><div class="ctl"><label for="demoMultiQ" data-fr="Question">Question</label><select id="demoMultiQ"></select></div></div>
+    <div id="demoMulti" aria-live="polite"></div>
+    <div class="tblwrap"><table id="demoMultiTable"><caption data-fr="SAFF 2024, ensemble de la fonction publique, groupes choisis pour une question.">2024 PSES, whole public service, selected groups on one question.</caption><thead></thead><tbody></tbody></table></div>
+    <p class="signal-note" data-fr="Une personne peut appartenir à plusieurs groupes. Les groupes ne sont pas exclusifs et leurs résultats ne s’additionnent pas. Un groupe n’apparaît que si son résultat est publié pour cette question.">A person can belong to more than one group. The groups overlap and their results do not add up. A group appears only when its result is published for that question.</p>
+  </div>
+
   <div class="card" style="border-left:5px solid var(--rust)">
     <h3>Largest differences between groups, by organization <span class="conf conf-computed">computed</span></h3>
     <p class="howto" data-fr="Pour chaque organisation, groupe désigné et question, ce tableau présente les résultats où le résultat d’un groupe est moins favorable que le résultat du groupe pour la fonction publique, ou que le résultat global de son organisation, d’au moins l’écart minimal choisi. Les résultats sont triés du plus grand écart au plus petit. Utilisez les filtres, puis copiez des lignes dans une note d’information.">For every organization, designated group and question, this table lists the results where a group’s result is less favourable than the group’s public-service result, or than its organization’s overall result, by at least the minimum difference you choose. Results are sorted from the largest difference. Use the filters, then copy rows into a briefing note.</p>
@@ -1374,6 +1384,7 @@ body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-i
     <div class="tblwrap"><table id="exLevelTable"><caption data-fr="Représentation par niveau de cadre, 31 mars 2025. « supp. » = supprimé.">Representation by executive level, March 31, 2025. "supp." = suppressed.</caption><thead><tr><th scope="col">Group</th><th scope="col" class="num">EX-01</th><th scope="col" class="num">EX-02</th><th scope="col" class="num">EX-03</th><th scope="col" class="num">EX-04</th><th scope="col" class="num">EX-05</th><th scope="col" class="num">All EX</th></tr></thead><tbody></tbody></table></div>
   </div>
   <div class="card" id="gcExCard"></div>
+  <div class="card" id="gcExPopCard" data-gt-heavy="1"></div>
   <div class="card">
     <h3>Executive hires, promotions and separations, 2024-25</h3>
     <p class="howto" data-fr="Embauches, promotions et départs dans le groupe de la direction pendant une année, par groupe. Les dénombrements sont petits; les chiffres d’une seule année peuvent donc varier d’une année à l’autre. Lisez-les avec le tableau par niveau ci-dessus.">Hires into, promotions within and separations from the executive group in one year, by group. Counts are small, so single-year figures can vary from year to year. Read them with the table by level above.</p>
@@ -3705,6 +3716,49 @@ _diDispLang();document.addEventListener("langchange",_diDispLang);
   }
   [dA,dB].forEach(s=>s.addEventListener("change",renderPair));
   lazyReg("demo",renderPair);
+  // ---- Tool 4: several groups at once on one question (restored) ----
+  const mg=$("#demoMultiGroups"),mq=$("#demoMultiQ");
+  if(mg&&mq){
+    const mgOn={black:1,ind:1,pwd:1,rac:1,nonrac:1};
+    const fr=()=>typeof isFR==="function"&&isFR();
+    const r1=v=>Math.round(v*10)/10,dnum=v=>fr()?String(r1(v)).replace(".",","):String(r1(v)),pct=v=>dnum(v)+(fr()?"\u00a0%":"%");
+    function buildMultiControls(){
+      const q=mq.value||"Q65";
+      mg.innerHTML=EEG_GROUPS.map(([k,l])=>`<label style="font-size:13px;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" data-g="${k}"${mgOn[k]?" checked":""}> ${glab(k,l)}</label>`).join("");
+      mq.innerHTML=EEG_QORDER.map(c=>`<option value="${c}">${c}: ${qlab(c,EEG_QMETA[c][1])}</option>`).join("");
+      mq.value=q;
+      mg.querySelectorAll("input").forEach(c=>c.addEventListener("change",()=>{if(c.checked)mgOn[c.dataset.g]=1;else delete mgOn[c.dataset.g];renderMulti();}));
+    }
+    function renderMulti(){
+      const q=mq.value,lowerBetter=EEG_QMETA[q][0]==="neg",qtext=qlab(q,EEG_QMETA[q][1]);
+      const vals=EEG_GROUPS.filter(([k])=>mgOn[k]&&PS[k]&&PS[k][q]!=null).map(([k,l])=>[glab(k,l),PS[k][q]]);
+      const head=$("#demoMultiTable thead"),body=$("#demoMultiTable tbody");
+      if(!vals.length){
+        $("#demoMulti").innerHTML=`<p class="muted">${fr()?"Cochez au moins un groupe dont le résultat est publié pour cette question.":"Tick at least one group with a published result for this question."}</p>`;
+        head.innerHTML="";body.innerHTML="";return;
+      }
+      vals.sort((a,b)=>lowerBetter?b[1]-a[1]:a[1]-b[1]);
+      const base=overall[q],scaleMax=Math.max(100,...vals.map(v=>v[1]));
+      const w=720,rh=26,pl=220,pr=56,pt=base!=null?22:6,h=pt+vals.length*rh+6,x=v=>pl+(w-pl-pr)*(v/scaleMax);
+      const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+      let svg=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${esc((fr()?"Groupes choisis, ":"Selected groups, ")+qtext+(fr()?", fonction publique. Valeurs dans le tableau ci-dessous.":", public service. Values are in the table below."))}">`;
+      if(base!=null)svg+=`<line x1="${x(base)}" y1="${pt-4}" x2="${x(base)}" y2="${h-4}" style="stroke:var(--ink)" stroke-dasharray="3 3"/><text x="${x(base)}" y="${pt-9}" font-size="11" text-anchor="middle" style="fill:var(--ink)">${fr()?"Ensemble":"All respondents"} ${pct(base)}</text>`;
+      vals.forEach((v,i)=>{const y=pt+i*rh;
+        svg+=`<text x="${pl-6}" y="${y+rh/2+4}" text-anchor="end" font-size="12" style="fill:var(--ink)">${esc(v[0])}</text>`+
+             `<rect x="${pl}" y="${y+4}" width="${x(v[1])-pl}" height="${rh-9}" rx="2" style="fill:var(--teal)"></rect>`+
+             `<text x="${x(v[1])+5}" y="${y+rh/2+4}" font-size="11.5" style="fill:var(--ink)">${pct(v[1])}</text>`;});
+      svg+="</svg>";
+      const spread=r1(Math.max(...vals.map(v=>v[1]))-Math.min(...vals.map(v=>v[1])));
+      $("#demoMulti").innerHTML=svg+`<p class="muted" style="font-size:12.5px;margin-top:4px">${fr()?`Écart entre le résultat le plus élevé et le plus bas parmi les groupes choisis : ${dnum(spread)} points.`:`Difference between the highest and lowest selected group: ${spread} points.`}</p>`;
+      head.innerHTML=`<tr><th scope="col">${fr()?"Groupe":"Group"}</th><th scope="col" class="num">${esc(q)}</th><th scope="col" class="num">${fr()?"Écart avec l’ensemble":"Difference from all respondents"}</th></tr>`;
+      body.innerHTML=vals.map(v=>`<tr><td>${esc(v[0])}</td><td class="num">${pct(v[1])}</td><td class="num">${base!=null?(v[1]-base>0?"+":v[1]-base<0?"−":"")+dnum(Math.abs(v[1]-base)):(fr()?"Non publié":"Not published")}</td></tr>`).join("")+
+        (base!=null?`<tr><td>${fr()?"Ensemble des répondants":"All respondents"}</td><td class="num">${pct(base)}</td><td class="num"></td></tr>`:"");
+    }
+    buildMultiControls();
+    mq.addEventListener("change",renderMulti);
+    document.addEventListener("langchange",()=>{buildMultiControls();renderMulti();});
+    lazyReg("demo",renderMulti);
+  }
   // ---- Tool 5: Largest differences between groups, by organization (scans all dept x group x question cells) ----
   const DOMAINS={harm:["Q65","Q58"],recourse:["Q42","Q63","Q70","Q72"],advance:["Q45","Q43","Q47","Q12","Q53"],racism:["Q24","Q49","Q52","Q72","Q65"]};
   const sGroup=$("#scanGroup"),sDomain=$("#scanDomain"),sRef=$("#scanRef"),sMin=$("#scanMin");
@@ -5877,7 +5931,7 @@ document.addEventListener("click",function(e){
 </script>
 <script src="gc-ai.js"></script>
 <script src="gc-equity-additions.js"></script>
-<script src="gc-tools.js"></script>
+<script src="gc-tools.js?v=20261201-1"></script>
 <script src="gc-workspace.js?v=20261130-1"></script>
 </body>
 </html>

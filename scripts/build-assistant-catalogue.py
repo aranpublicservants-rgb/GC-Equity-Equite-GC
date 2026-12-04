@@ -33,20 +33,23 @@ for o in added['organizations'].values():
 for n in J('assets/federal-organizations-2026-10-15.json')['organizations']:
  if isinstance(n,str):org(n)
 fields=['organization_e','department_e','dept_e','Department or agency','Ministère ou organisme','Organization','Organisation','organization','Department','DEPARTMENT_EN','DEPT_EN','DEPT_E','DEPT_NAME_E','DEPARTMENT','Organization name','Department Name','department_name_en']
-def inspect(path):
+def inspect(path, full_coverage=False):
  p=R/path
  if not p.is_file() or not re.search(r'\.csv(?:\.gz)?$',path,re.I):return {},[],''
  try:
-  with (gzip.open if path.endswith('.gz') else open)(p,'rt',encoding='utf-8-sig',errors='replace',newline='') as f:
+  # These original PSES releases use Windows-1252; keep their French labels intact.
+  encoding='cp1252' if full_coverage and '/pses-' in path else 'utf-8-sig'
+  size=p.stat().st_size
+  with (gzip.open if path.endswith('.gz') else open)(p,'rt',encoding=encoding,errors='replace',newline='') as f:
    reader=csv.reader(f);head=next(reader,[])
    if len([v for v in head if v])<2:head=next(reader,[])
-   head=[v.strip() for v in head];field=next((x for x in fields if x in head),None);values={};sample=[]
+   head=[v.strip() for v in head];field=next((x for x in fields if x in head),None);values={};sample=[];column=head.index(field) if field else None
    for i,row in enumerate(reader):
     if i<50:sample.extend(str(v) for v in row)
-    if field and len(row)>head.index(field):
-     n=row[head.index(field)].strip()
-     if n:values[n]=True;org(n)
-    if i>=20000 or (i>=100 and p.stat().st_size>2000000):break
+    if column is not None and len(row)>column:
+     n=row[column].strip()
+     if n and n not in values:values[n]=True;org(n)
+    if (not full_coverage or column is None) and (i>=20000 or (i>=100 and size>2000000)):break
    return values,head,' '.join(sample)[:6000]
  except (OSError,csv.Error,StopIteration):return {},[],''
 def tags(title,path,head,sample):
@@ -70,7 +73,8 @@ def french(title):
 def add(path,en,fr='',source='sources.html',period=None,publisher=None,field=None,coverage=None,partitions=None,scope=None,topics=None,details=None,groups=None,view=None,kind='source',scan=True,originalBytes=0):
  if any(part in path for part in ('/esdc-wfa-benchmarks/', '/harassment-violence-occurrences/', '/esdc-federally-regulated-ee-annual-report-')):return None
  if path in seen:return seen[path]
- vals,head,sample=inspect(path) if scan else ({},[],'');field=field or next((x for x in fields if x in head),None);ts,ds,gs=tags(en,path,head,sample);covered=list(coverage or vals)
+ full_coverage=originalBytes>16000000 and re.match(r'data/open-canada-2026-11/(?:pses-|snps-)',path) and path.endswith('.csv.gz')
+ vals,head,sample=inspect(path,full_coverage) if scan else ({},[],'');field=field or next((x for x in fields if x in head),None);ts,ds,gs=tags(en,path,head,sample);covered=list(coverage or vals)
  for n in covered:org(n)
  e={'id':'ds-'+hashlib.sha256(path.encode()).hexdigest()[:12],'path':path,'en':en,'fr':fr or french(en),'source':source,'period':period or ['See source','Voir la source'],'publisher':publisher or ['Published source','Source publiée'],'topics':topics or ts,'details':details if details is not None else ds,'groups':groups if groups is not None else gs,'kind':kind,'view':view,'bytes':(R/path).stat().st_size if (R/path).is_file() else 0,'originalBytes':originalBytes}
  if field:e['orgField']=field

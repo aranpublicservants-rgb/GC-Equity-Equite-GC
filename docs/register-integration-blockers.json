@@ -2,11 +2,11 @@
  "summary": {
   "asOf": "2026-11-29",
   "eligible": 383,
-  "notSearchable": 177,
-  "notAnalysis": 298,
+  "notSearchable": 178,
+  "notAnalysis": 316,
   "notSearchableByBestHostedCopy": {
    "page-snapshot": 19,
-   "csv": 55,
+   "csv": 56,
    "branch-partitions": 58,
    "spreadsheet": 10,
    "document": 32,
@@ -15,23 +15,20 @@
   "readyToCatalogueByFamily": {
    "InfoBase": 8,
    "PSC-staffing": 9,
-   "PSC-surveys": 36,
+   "PSC-surveys": 37,
    "PSES": 2
   },
   "notAnalysisByTriageClass": {
-   "substantive": 283,
-   "documentation": 8,
-   "language-twin": 6,
+   "substantive": 291,
+   "documentation": 9,
+   "language-twin": 15,
    "interactive": 1
   },
   "withoutFullVerification": [
-   "GC-0129",
    "GC-0342",
    "GC-0343"
   ],
-  "noHostedCopy": [
-   "GC-0129"
-  ]
+  "noHostedCopy": []
  },
  "entries": [
   {
@@ -664,98 +661,10 @@
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
-   "id": "GC-0219",
-   "family": "PSC-staffing",
-   "name": "AR2 - PSEA workforce by tenure (ar2a.csv)",
-   "period": "2007-03-31 to 2025-03-31",
-   "bestHostedCopy": "csv",
-   "notSearchable": false,
-   "notAnalysis": true,
-   "triageClass": "substantive",
-   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
-  },
-  {
    "id": "GC-0220",
    "family": "PSC-staffing",
    "name": "AR2 - Indeterminate employees under 35 share by year (ar2b.csv)",
    "period": "1996-03-31 to 2025-03-31",
-   "bestHostedCopy": "csv",
-   "notSearchable": false,
-   "notAnalysis": true,
-   "triageClass": "substantive",
-   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
-  },
-  {
-   "id": "GC-0221",
-   "family": "PSC-staffing",
-   "name": "AR2 - PSEA workforce by organization (CFPPSC_AR2C.csv)",
-   "period": "Valid until March 2018",
-   "bestHostedCopy": "csv",
-   "notSearchable": false,
-   "notAnalysis": true,
-   "triageClass": "substantive",
-   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
-  },
-  {
-   "id": "GC-0222",
-   "family": "PSC-staffing",
-   "name": "AR2 - PSEA workforce by organization and region (ar2d.csv)",
-   "period": "2015-03-31 to 2025-03-31",
-   "bestHostedCopy": "csv",
-   "notSearchable": false,
-   "notAnalysis": true,
-   "triageClass": "substantive",
-   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
-  },
-  {
-   "id": "GC-0223",
-   "family": "PSC-staffing",
-   "name": "AR4 - Applicants by employment equity group (%) (ar4a.csv)",
-   "period": "To 2024-25 (per-file start year not verified)",
-   "bestHostedCopy": "csv",
-   "notSearchable": false,
-   "notAnalysis": true,
-   "triageClass": "substantive",
-   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
-  },
-  {
-   "id": "GC-0224",
-   "family": "PSC-staffing",
-   "name": "AR4 - Student applicants and hires by equity group (%) (ar4b.csv)",
-   "period": "To 2024-25 (per-file start year not verified)",
-   "bestHostedCopy": "csv",
-   "notSearchable": false,
-   "notAnalysis": true,
-   "triageClass": "substantive",
-   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
-  },
-  {
-   "id": "GC-0225",
-   "family": "PSC-staffing",
-   "name": "AR4 - Appointments by employment equity group (%) (ar4c.csv)",
-   "period": "To 2024-25 (per-file start year not verified)",
-   "bestHostedCopy": "csv",
-   "notSearchable": false,
-   "notAnalysis": true,
-   "triageClass": "substantive",
-   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
-  },
-  {
-   "id": "GC-0226",
-   "family": "PSC-staffing",
-   "name": "AR4 - Appointments by equity group and sex (%) (ar4d.csv)",
-   "period": "To 2024-25 (per-file start year not verified)",
-   "bestHostedCopy": "csv",
-   "notSearchable": false,
-   "notAnalysis": true,
-   "triageClass": "substantive",
-   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
-  },
-  {
-   "id": "GC-0227",
-   "family": "PSC-staffing",
-   "name": "AR4 - Appointments by equity group and region (%) (ar4e.csv)",
-   "period": "To 2024-25 (per-file start year not verified)",
    "bestHostedCopy": "csv",
    "notSearchable": false,
    "notAnalysis": true,
@@ -788,28 +697,6 @@
    "id": "GC-0230",
    "family": "PSC-staffing",
    "name": "PSC Staffing Dashboard - Hiring by age group (demo_age.csv)",
-   "period": "2011-2012 to 2026-2027",
-   "bestHostedCopy": "csv",
-   "notSearchable": false,
-   "notAnalysis": true,
-   "triageClass": "substantive",
-   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
-  },
-  {
-   "id": "GC-0231",
-   "family": "PSC-staffing",
-   "name": "PSC Staffing Dashboard - Hiring by pooled equity self-identification (demo_ee.csv)",
-   "period": "2011-2012 to 2024-2025",
-   "bestHostedCopy": "csv",
-   "notSearchable": false,
-   "notAnalysis": true,
-   "triageClass": "substantive",
-   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
-  },
-  {
-   "id": "GC-0232",
-   "family": "PSC-staffing",
-   "name": "PSC Staffing Dashboard - Hiring by first official language (demo_fol.csv)",
    "period": "2011-2012 to 2026-2027",
    "bestHostedCopy": "csv",
    "notSearchable": false,
@@ -854,17 +741,6 @@
    "id": "GC-0236",
    "family": "PSC-staffing",
    "name": "PSC Staffing Dashboard - Departures from the public service (outflow.csv)",
-   "period": "2011-2012 to 2026-2027",
-   "bestHostedCopy": "csv",
-   "notSearchable": false,
-   "notAnalysis": true,
-   "triageClass": "substantive",
-   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
-  },
-  {
-   "id": "GC-0237",
-   "family": "PSC-staffing",
-   "name": "PSC Staffing Dashboard - Internal mobility (internal_mob.csv)",
    "period": "2011-2012 to 2026-2027",
    "bestHostedCopy": "csv",
    "notSearchable": false,
@@ -1051,17 +927,6 @@
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
-   "id": "GC-0254",
-   "family": "PSC-staffing",
-   "name": "FSWEP Requests for Referrals - snapshot 2026-11-04",
-   "period": "2017-03-01 to 2026-11-04",
-   "bestHostedCopy": "csv",
-   "notSearchable": false,
-   "notAnalysis": true,
-   "triageClass": "substantive",
-   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
-  },
-  {
    "id": "GC-0255",
    "family": "PSC-staffing",
    "name": "Priority Entitlements - Priority entitlements (public service total)",
@@ -1200,10 +1065,11 @@
    "period": "March 2010 to March 2026",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": false,
+   "notAnalysis": true,
    "triageClass": "substantive",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0268",
@@ -1216,6 +1082,39 @@
    "triageClass": "language-twin",
    "searchableBlocker": "csv",
    "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
+  },
+  {
+   "id": "GC-0270",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department or agency (FR)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "language-twin",
+   "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
+  },
+  {
+   "id": "GC-0272",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and tenure (FR)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "language-twin",
+   "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
+  },
+  {
+   "id": "GC-0274",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and province or territory of work (FR)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "language-twin",
    "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
   },
   {
@@ -1245,17 +1144,49 @@
    "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
   },
   {
+   "id": "GC-0277",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and average age (EN)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0278",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and average age (FR)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "language-twin",
+   "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
+  },
+  {
    "id": "GC-0280",
    "family": "PSC-staffing",
    "name": "Federal public service statistics - Population by department and first official language (FR)",
    "period": "March 2010 to March 2026",
    "bestHostedCopy": "csv",
    "notSearchable": true,
-   "notAnalysis": true,
+   "notAnalysis": false,
    "triageClass": "language-twin",
    "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
-   "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
+  },
+  {
+   "id": "GC-0281",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and sex (EN)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0282",
@@ -1268,6 +1199,138 @@
    "triageClass": "language-twin",
    "searchableBlocker": "csv",
    "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
+  },
+  {
+   "id": "GC-0283",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by province or territory of work and tenure (EN)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0284",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by province or territory of work and tenure (FR)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "language-twin",
+   "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
+  },
+  {
+   "id": "GC-0285",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by province or territory of work (EN)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0286",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by province or territory of work (FR)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "language-twin",
+   "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
+  },
+  {
+   "id": "GC-0287",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population in the National Capital Region (EN)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0288",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population in the National Capital Region (FR)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "language-twin",
+   "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
+  },
+  {
+   "id": "GC-0289",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by tenure (EN)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0290",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by tenure (FR)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "language-twin",
+   "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
+  },
+  {
+   "id": "GC-0291",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by first official language (EN)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0292",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by first official language (FR)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "language-twin",
+   "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
+  },
+  {
+   "id": "GC-0293",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by age band (EN)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0294",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by age band (FR)",
+   "period": "March 2010 to March 2026",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "language-twin",
    "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
   },
   {
@@ -1635,6 +1698,19 @@
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
+   "id": "GC-0084",
+   "family": "PSC-surveys",
+   "name": "SNPS 2018 - By department (including all departments)",
+   "period": "2018 (published 2019-02-20)",
+   "bestHostedCopy": "csv",
+   "notSearchable": true,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "searchableBlocker": "csv",
+   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
    "id": "GC-0089",
    "family": "PSC-surveys",
    "name": "SNPS 2018 - By department and by First Official Language",
@@ -1811,6 +1887,138 @@
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
+   "id": "GC-0105",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - By department (including all departments)",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0110",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - By department and by First Official Language",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0111",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - By department and by Region",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0112",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - By department and by Occupational group",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0113",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - By department and by Age group",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0114",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - By department and by Years of Service",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0115",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - By department and by Tenure",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0116",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - Data Visualization Dataset",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0117",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - Response profile data",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0118",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - List of questions",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "documentation",
+   "analysisNote": "Documentation (dictionary, questions, methodology): usually needs no analysis; confirm and mark it as supporting material."
+  },
+  {
+   "id": "GC-0119",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - List of departments",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
+   "id": "GC-0120",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - By department and by diploma",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "bestHostedCopy": "csv",
+   "notSearchable": false,
+   "notAnalysis": true,
+   "triageClass": "substantive",
+   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
+  },
+  {
    "id": "GC-0121",
    "family": "PSC-surveys",
    "name": "SNPS 2023 - By department (including all departments)",
@@ -1919,7 +2127,7 @@
    "family": "PSC-surveys",
    "name": "SNPS 2023 - By department and by Age group",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "bestHostedCopy": "none",
+   "bestHostedCopy": "csv",
    "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
@@ -3289,17 +3497,6 @@
    "triageClass": "substantive",
    "searchableBlocker": "branch-partitions",
    "searchableAction": "Large file stored as partitions on the pses-data branch; the catalogue builder reads files in the main tree only. Needs a decision on how a partitioned source should be searchable."
-  },
-  {
-   "id": "GC-0078",
-   "family": "PSES",
-   "name": "PSES 2024",
-   "period": "2024",
-   "bestHostedCopy": "branch-partitions",
-   "notSearchable": false,
-   "notAnalysis": true,
-   "triageClass": "substantive",
-   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
    "id": "GC-0080",

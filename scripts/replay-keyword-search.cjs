@@ -36,14 +36,20 @@ function rank(q,lang,candidate){
 const sets0=new Function(probe.slice(probe.indexOf('const A='),probe.indexOf('const idx='))+'return [Q,Q2];')();
 const sets=[['development-1',sets0[0]],['development-2',sets0[1]],['illustrative',json('scripts/keyword-search-illustrative-2026-11-30.json').queries],['spent-fresh',json('scripts/keyword-search-fresh-2026-11-30.json').queries]];
 let ext=null;
-if(process.argv[2]){ext=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));if(!Array.isArray(ext.queries))throw Error('External fixture requires queries array');sets.push(['external',ext.queries]);}
+const preflight=process.argv[2]==='--preflight';
+const fixturePath=process.argv[preflight?3:2];
+if(preflight&&!fixturePath)throw Error('Usage: node scripts/replay-keyword-search.cjs --preflight /path/to/frozen-questions.json');
+if(fixturePath)ext=JSON.parse(fs.readFileSync(fixturePath,'utf8'));
 function coverage(rows,lang){return rows.filter(x=>x[0]===lang).length}
 function fixtureIssues(f){
- const issues=[],qs=f.queries||[],cs=f.negativeControls||[],meta=f.metadata||[];
+ const issues=[];
+ if(!f||typeof f!=='object'||!Array.isArray(f.queries)||!Array.isArray(f.negativeControls)||!Array.isArray(f.metadata))return ['Require queries, negativeControls and metadata arrays in the frozen gate format.'];
+ const qs=f.queries,cs=f.negativeControls,meta=f.metadata;
+ if([...qs,...cs].some(x=>!Array.isArray(x)||x.length!==3||!['en','fr'].includes(x[0])||typeof x[1]!=='string'||!x[1].trim()||!Array.isArray(x[2])||!x[2].length||x[2].some(y=>typeof y!=='string'||!y.trim())))return ['Every question/control requires a valid language, nonempty query and nonempty destination strings.'];
  if(coverage(qs,'en')<50||coverage(qs,'fr')<50||coverage(qs,'en')!==coverage(qs,'fr'))issues.push('Require at least 50 scored questions per language, balanced.');
  if(coverage(cs,'en')<10||coverage(cs,'fr')<10)issues.push('Require at least 10 separate negative controls per language.');
  if(!/^[a-f0-9]{40}$/i.test(f.rulesCommit||'')||!f.frozenAt||f.scoringDefinition!=='top-3 destination hit')issues.push('Record frozen rules commit, date and scoring definition.');
- if(meta.length!==qs.length+cs.length||meta.some(m=>!m.author||!m.date||!m.source||!m.destinationReviewer||m.author===m.destinationReviewer||!m.topic))issues.push('Require provenance and separate destination reviewer for every question/control.');
+ if(meta.length!==qs.length+cs.length||meta.some(m=>!m||typeof m!=='object'||!m.author||!m.date||!m.source||!m.destinationReviewer||m.author===m.destinationReviewer||!m.topic))issues.push('Require provenance and separate destination reviewer for every question/control.');
  const known=new Set(sets.filter(([n])=>n!=='external').flatMap(([,rows])=>rows.map(x=>norm(x[1]))));const seen=new Set;
  for(const x of [...qs,...cs]){const k=norm(x[1]);if(!k||known.has(k)||seen.has(k))issues.push('Duplicate or previously inspected question: '+x[1]);seen.add(k);}
  const topics=['duty-to-accommodate','recourse','career-development','racism-hazard-prevention','departmental-plans','systemic-change','equity-history','explorer','barrier-comparisons'];
@@ -54,6 +60,16 @@ function fixtureIssues(f){
   if([...counts.values()].some(n=>n>coverage(qs,l)*.2))issues.push(l+' has an overrepresented topic');
  }
  return issues;
+}
+// Validate before any ranking, so an invalid independent fixture is not spent
+// merely by checking its structure or topic coverage.
+if(fixturePath){
+ const issues=fixtureIssues(ext);
+ if(preflight||issues.length){
+  console.log(JSON.stringify({mode:'fixture-preflight',eligibleForScoring:!issues.length,fixtureIssues:issues,scored:false,releaseApproved:false,note:'No queries were ranked. Human independence and destination review still require confirmation.'},null,2));
+  process.exit(issues.length?1:0);
+ }
+ sets.push(['external',ext.queries]);
 }
 function evaluate(qs){
  let before=0,after=0,improvements=0,regressions=0;const changes=[],outcomes=[];

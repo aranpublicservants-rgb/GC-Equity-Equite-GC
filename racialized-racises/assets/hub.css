@@ -1,0 +1,23 @@
+/* Additions for the group hubs; the base styles are the women's hub site.css. */
+.qmeta{margin:.3rem 0 .6rem;color:var(--muted)}
+.tool .row{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:flex-end;margin:.4rem 0}
+.tool select{max-width:100%}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:.7rem 1rem;margin:1rem 0;border-radius:.2rem}
+.callout p{margin:.3rem 0}
+.keyfig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.7rem;margin:1rem 0;padding:0;list-style:none}
+.keyfig li{border:1px solid var(--line);border-radius:.4rem;padding:.7rem .8rem;background:var(--card)}
+.keyfig .big{display:block;font-size:1.6rem;font-weight:700;line-height:1.2}
+.keyfig .what{display:block;font-size:.95rem;color:var(--muted)}
+td.np{color:var(--muted)}
+
+/* Keep long bilingual labels and form controls inside a phone viewport. */
+@media screen and (max-width:850px){
+ .mast-in,.bar-ctrl,.ctrlgrp,.tool,.tool .row,.tool .row>*,.tool fieldset,.tool label,.filters,.kv,.kv>div,.chartfig,.tblwrap{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+ .tool :is(select,input,textarea),.filters :is(input,select){min-width:0;max-width:100%;box-sizing:border-box}
+ .tool fieldset{min-inline-size:0}
+ .kv{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+ .radio,.chk{max-width:100%;margin-inline-end:.4rem}
+ .radio input,.chk input{flex:none}
+ .tblwrap{overflow-x:auto}
+ .actions a,.btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}

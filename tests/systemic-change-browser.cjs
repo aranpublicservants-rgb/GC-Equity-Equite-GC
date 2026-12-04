@@ -85,7 +85,7 @@ async function common(page, label, lang, errors) {
         await findings.waitFor({ timeout: 60000 });
         await page.click('#dew-build');
         assert.match(await page.locator('#dew-report').textContent(), lang === 'fr' ? /Principaux constats/ : /Main findings/);
-        await page.click('#switch');
+        await page.locator('#gce-global-shell .gce-global-language').click();
         await page.waitForFunction(l => document.documentElement.lang === l, lang === 'fr' ? 'en' : 'fr');
         assert.match(page.url(), new RegExp('lang=' + (lang === 'fr' ? 'en' : 'fr')), 'Language switch must update the address');
 
@@ -185,6 +185,11 @@ async function common(page, label, lang, errors) {
             await page.locator('#cta-org option[value="indigenous-services-canada"]').waitFor({ state: 'attached', timeout: 60000 });
             await page.selectOption('#cta-org', 'indigenous-services-canada');
             await page.locator('#department ol li').first().waitFor();
+            const menu = page.locator('.gce-section-menu');
+            await menu.waitFor({state:'visible', timeout:15000});
+            assert.equal(await menu.count(),1,'Tracker retains one shared section menu after loading data');
+            assert.ok(await menu.locator('a[href="#practices"]').count(),'Tracker menu links to practices');
+            assert.ok(await menu.locator('a[href="#responses"]').count(),'Tracker menu links to responses');
           }
           await page.click('#rec-build');
           assert.ok(await page.locator('#rec-out').isVisible(), 'Record missing on ' + t);

@@ -12,6 +12,8 @@ old=json.loads(OUT.read_text())
 previous={r['path']:r for r in old}
 CURATED_LABELS={
   'accessibility-inclusion/disability-data.html': ('People with Disabilities in the Federal Public Service', 'Personnes en situation de handicap dans la fonction publique fédérale', 'equity'),
+  'racialized-racises/': ('Racialized employees in the federal public service', 'Employés racisés dans la fonction publique fédérale', 'equity'),
+  'pride-fierte/': ('Pride: 2SLGBTQIA+ employees in the federal public service', 'Fierté : employés 2ELGBTQIA+ dans la fonction publique fédérale', 'equity'),
 }
 CURATED_HISTORY={
   "equity-history/employee-networks/historical-research/": "Histoire de la défense des intérêts des employés",
@@ -55,13 +57,15 @@ def entry(p):
 # Pages kept at their old addresses but no longer part of GC Equity navigation.
 NOT_LISTED=('communities/filipino/','racialized-executives/')
 # These old URLs remain reachable for saved bookmarks, not as separate directory entries.
-RETIRED_FILES={'youth/index.html','equity-history/employee-networks/historical-research/index.html'}
-RETIRED_ROUTES={'youth/','equity-history/employee-networks/historical-research/'}
-rows=[entry(p) for p in sorted(paths) if p!='404.html' and p not in RETIRED_FILES and not redirect_only(p) and not p.startswith(NOT_LISTED)]
+RETIRED_FILES={'youth/index.html','equity-history/employee-networks/historical-research/index.html','equity.html'}
+# Language variants are reached from one bilingual logical directory entry.
+LANGUAGE_VARIANTS={'communities/indigenous/fr.html','career-development/index-fr.html','racism-hazard-prevention/index-fr.html'}
+RETIRED_ROUTES={'youth/','equity-history/employee-networks/historical-research/','equity.html'}
+rows=[entry(p) for p in sorted(paths) if p!='404.html' and p not in RETIRED_FILES and p not in LANGUAGE_VARIANTS and not redirect_only(p) and not p.startswith(NOT_LISTED)]
 links=Links();links.feed((ROOT/'companion-sites/index.html').read_text())
 known={r['path'] for r in rows}
 for r in links.rows:
-    if r['path'] not in known and urlsplit(r['path']).path not in RETIRED_ROUTES:
+    if r['path'] not in known and urlsplit(r['path']).path not in RETIRED_ROUTES and urlsplit(r['path']).path not in LANGUAGE_VARIANTS:
         target=urlsplit(r['path']).path
         if not target or not (ROOT/target).exists(): continue
         rows.append(r);known.add(r['path'])

@@ -16,6 +16,7 @@ function filter(){
 window._applyLang=lang=>{
  document.documentElement.lang=lang;
  document.querySelectorAll('[data-en][data-fr]').forEach(el=>{el.textContent=el.dataset[lang];});
+ document.querySelectorAll('a[data-href-en][data-href-fr]').forEach(a=>{a.href=a.dataset[lang==='fr'?'hrefFr':'hrefEn'];});
  document.title=lang==='fr'?'Rapports sur l’équité en matière d’emploi | Équité-GC':'Employment equity reports | GC Equity';
  document.querySelector('.report-nav').setAttribute('aria-label',lang==='fr'?'Sections des rapports':'Report sections');
  filter();

@@ -32,6 +32,15 @@ jobs:
         run: |
           npm install --no-save playwright axe-core
           npx playwright install --with-deps chromium
+      - name: Verify the shared chart palette and export
+        run: node tests/chart-palette-browser.cjs
+      - name: Verify shared finder and contextual workplace evidence
+        run: |
+          node tests/site-guide-browser.cjs
+          node tests/contextual-workplace-evidence-browser.cjs
+          python tests/filipino-staffing-source.py
+          python tests/youth-staffing-evidence.py
+          node tests/snps-2025-context-cuts-browser.cjs
       - name: Check restored disability data and accessibility navigation
         run: node tests/accessibility-restored-browser.cjs
       - name: Verify public source catalogue and downloads
@@ -63,7 +72,7 @@ jobs:
                 page.on('pageerror',e=>errors.push(e.message));
                 await page.goto(addr+'index.html?lang=en&view=table');
                 const choices=await page.$$eval('.gce-primary-choice',els=>els.map(a=>a.getAttribute('href')));
-                if(JSON.stringify(choices)!==JSON.stringify(['#department-data','#equity-data']))throw Error('The two choices must stay on this page: '+choices);
+                if(JSON.stringify(choices)!==JSON.stringify(['#department-data','#equity-groups','#equity-data']))throw Error('The three choices must stay on this page: '+choices);
                 await page.waitForFunction(()=>document.querySelectorAll('#public-output table').length>=10,null,{timeout:120000});
                 await page.waitForFunction(()=>document.querySelectorAll('#org-picker option').length>150,null,{timeout:30000});
                 const namedOptions=await page.locator('#org-picker option').allTextContents();
@@ -74,6 +83,7 @@ jobs:
                 if(!await page.locator('#public-representation table').count()||!await page.locator('#public-data-library').count())throw Error('Public service-wide tables missing');
                 if(!await page.locator('#public-topic-picker option').count()||!await page.locator('#org-topic-picker option').count())throw Error('Topic selectors missing');
                 if(!await page.locator('#public-organization-comparison table').count())throw Error('Department comparisons must be available on the main page');
+                await page.locator('#gce-supporting-tools > summary').click();
                 await page.locator('#understand-data summary').click();
                 if(!await page.locator('#understand-data table').isVisible())throw Error('The introductory source guide must open without leaving the page');
                 if(!/Staffing and Non-Partisanship Survey/.test(await page.locator('#understand-data').innerText()))throw Error('Survey abbreviations must be explained');
@@ -106,8 +116,13 @@ jobs:
                 const counts=await page.locator('#public-plans tbody tr td:nth-child(2)').allTextContents();
                 if(Number(counts[0].replace(/\s/g,''))<Number(counts[1].replace(/\s/g,'')))throw Error('Numeric sorting must put larger counts first');
                 await page.locator('#public-plans [data-gcw="capture-table"]').click();
-                await page.locator('#gcw-header .gcw-tools-menu summary').click();
-                await page.locator('#gcw-header [data-gcw="basket"]').click();
+                // Reloading the page collapses the supporting-tools disclosure. Open it through its visible control before using the existing workspace menu.
+                const supportingTools=page.locator('#gce-supporting-tools');
+                if(!await supportingTools.evaluate(el=>el.open))await supportingTools.locator(':scope > summary').click();
+                const toolsMenu=supportingTools.locator('#gcw-header .gcw-tools-menu');
+                if(!await toolsMenu.isVisible())throw Error('Supporting tools menu is not reachable');
+                await toolsMenu.locator('summary').click();
+                await toolsMenu.locator('[data-gcw="basket"]').click();
                 if(!await page.locator('#gcw-dialog').isVisible())throw Error('Saved evidence must be reachable from the shared menu');
                 if(!/2026/.test(await page.locator('#gcw-dialog').innerText()))throw Error('The saved table must be available for a briefing');
                 await page.locator('#gcw-dialog [data-gcw="close"]').click();
@@ -126,8 +141,16 @@ jobs:
                 if(await page.locator('#gce-raw-file option').count()!==5)throw Error('Official 2026 source CSVs missing');
                 await page.selectOption('#gce-raw-kind','derived');
                 if(await page.locator('#gce-raw-file option').count()!==5)throw Error('Independent derived source tables missing');
-                await page.locator('a[data-gce-scope="public"][data-gce-topic="sources"]').click();
-                if(await page.locator('#public-topic-picker').inputValue()!=='sources')throw Error('One-click topic navigation failed');
+                // The redundant source shortcut was retired; the existing topic selector still exposes the complete source browser.
+                await page.selectOption('#public-topic-picker','sources');
+                if(await page.locator('#public-topic-picker').inputValue()!=='sources'||!await page.locator('#public-data-library').isVisible())throw Error('Source topic navigation failed');
+                await page.selectOption('#public-topic-picker','all');
+                // Retain a real one-click topic-navigation check via the source guide's surviving staffing link.
+                if(!await supportingTools.evaluate(el=>el.open))await supportingTools.locator(':scope > summary').click();
+                const sourceGuide=page.locator('#understand-data');
+                if(!await sourceGuide.evaluate(el=>el.open))await sourceGuide.locator(':scope > summary').click();
+                await sourceGuide.locator('a[data-gce-scope="public"][data-gce-topic="staffing"]').click();
+                if(await page.locator('#public-topic-picker').inputValue()!=='staffing')throw Error('One-click topic navigation failed');
                 await page.selectOption('#public-topic-picker','all');
 
                 await page.selectOption('#public-group-picker','i');
@@ -217,18 +240,21 @@ jobs:
                 await page.waitForFunction(()=>document.querySelectorAll('#org-output table').length>=1);
                 if(!/Not in this collection|Not published/.test(await page.locator('#org-output').innerText()))throw Error('Missing-data distinction not shown');
 
-                await page.locator('#gcw-header a[href$="#equity-data"]').click();
+                if(await page.locator('#gce-home-menu-toggle').isVisible())await page.locator('#gce-home-menu-toggle').click();
+                await page.locator('a.gce-primary-choice[href="#equity-data"]').click();
+                await page.waitForFunction(()=>document.querySelector('#org-picker')?.value===''&&document.querySelector('#equity-data')?.hidden===false);
                 if(await page.locator('#org-picker').inputValue())throw Error('Top navigation did not clear department');
+                if(await page.locator('#gce-home-menu-toggle').isVisible())await page.locator('#gce-home-menu-toggle').click();
                 await page.locator('a.gce-primary-choice[href="#equity-data"]').click();
                 await page.waitForFunction(()=>document.querySelector('#equity-data').hidden===false&&document.querySelector('#org-picker').value==='');
                 if(!await page.locator('#equity-data').isVisible())throw Error('Second homepage button should reopen public service-wide tables');
-                await page.click('#gcw-lang');
+                await page.locator('#gce-global-shell #gcw-lang').click();
                 await page.waitForFunction(()=>document.documentElement.lang==='fr'&&/Données sur l’équité/.test(document.querySelector('h1').textContent));
                 if(!/Ministères et organismes/.test(await page.locator('#department-data h2').innerText()))throw Error('French section title absent');
                 if(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+3))throw Error('Main page overflows viewport: '+mode.name);
                 // Default selection opens the full profile on desktop and phone.
-                await page.goto(addr+'index.html?lang=en');
-                await page.waitForFunction(()=>document.querySelectorAll('#org-picker option').length===236&&!Array.from(document.querySelectorAll('#org-picker option')).some(o=>o.value==='Youth'),null,{timeout:60000});
+                await page.goto(addr+'index.html?lang=en#department-data');
+                await page.waitForFunction(()=>document.querySelectorAll('#org-picker option').length===234&&!Array.from(document.querySelectorAll('#org-picker option')).some(o=>o.value==='Youth'),null,{timeout:60000});
                 await page.selectOption('#org-picker','Canada Revenue Agency');
                 await page.waitForURL('**/cra/?lang=en');
                 await page.waitForFunction(()=>document.querySelectorAll('#lang-en .dp-group option').length>100,null,{timeout:30000});
@@ -254,7 +280,7 @@ jobs:
                 const imageBytes=fs.readFileSync(await chartImage.path());
                 if(imageBytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a')throw Error('Chart PNG download invalid');
                 await visual.getByRole('button',{name:'Both',exact:true}).click();
-                await page.locator('#language').click();
+                await page.locator('#gce-global-shell .gce-global-language').click();
                 if(await page.locator('html').getAttribute('lang')!=='fr')throw Error('Department language switch failed');
                 if(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+3))throw Error('Full profile overflows viewport: '+mode.name);
                 // Source-level audit of dedicated and shared departmental routes.
@@ -274,7 +300,7 @@ jobs:
                   if(await page.locator('#gce-depth-panel tbody tr').count()!==7)throw Error(route+' staffing indicator depth missing');
                   await page.locator('[data-depth-tab="requests"]').click();
                   if(!/applicant|Applicant|candidature/i.test(await page.locator('#gce-depth-request').inputValue()))throw Error(route+' missing actionable staffing evidence request');
-                  await page.locator('#language').click();
+                  await page.locator('#gce-global-shell .gce-global-language').click();
                   if(await page.locator('html').getAttribute('lang')!=='fr')throw Error(route+' French toggle broken');
                   if(!await page.locator('#gce-depth-root').isVisible())throw Error(route+' shared evidence hidden in French');
                   if(!/Vérification/.test(await page.locator('#gce-depth-root h2').innerText()))throw Error(route+' evidence heading not translated');
@@ -309,6 +335,8 @@ jobs:
         run: node tests/where-data-agree-controls-browser.cjs
       - name: Check the where-the-data-agree guide page
         run: node tests/where-data-agree-guide-browser.cjs
+      - name: Check the restored executive population and several-groups views in the explorer
+        run: node tests/restored-explorer-views-browser.cjs
       - name: Check department pages in English and French, desktop and mobile
         run: node tests/department-audit-browser.cjs
       - name: Briefing notes on organization pages

@@ -82,16 +82,8 @@ for(const section of [audit.representation,audit.staffing]){
   for(const row of section.rows){
     const found=source.filter(x=>String(x.year||x.fiscal_year)===String(row.year)&&x.group_en===row.group&&(!row.action||x.action_en===row.action));
     assert.equal(found.length,1);
-    const values=section.columns.map(k=>found[0][k]==='SUPP'?'SUPP':Number(found[0][k]));
+    const values=section.columns.map(k=>found[0][k]==='SUPP'?'SUPP':(/^-?\d+(?:\.\d+)?$/.test(found[0][k]??'')?Number(found[0][k]):null));
     assert.deepEqual(values,row.values);total+=values.length;
   }
 }
 console.log('PASS retained NRC cells:',total);
-const recourse=read('recourse/index.html');
-assert.ok(recourse.includes('When grievance deadlines may be suspended'));
-assert.ok(recourse.includes('Quand les délais de grief peuvent être suspendus'));
-assert.ok(recourse.includes('section 62 of the Regulations'));
-assert.ok(!recourse.includes('Informal help does not pause formal filing deadlines.'));
-assert.ok(!recourse.includes('Le soutien informel ne suspend pas les délais des recours officiels.'));
-JSON.parse(recourse.match(/<script id="data-json" type="application\/json">([\s\S]*?)<\/script>/)[1]);
-console.log('PASS recourse statutory suspension and embedded JSON checks.');

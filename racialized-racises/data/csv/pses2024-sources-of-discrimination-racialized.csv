@@ -1,0 +1,8 @@
+﻿Question,Answer,Réponse,Racialized (%),Non-racialized (%),Black (%),South Asian (%),East Asian (%),Arab (%),West Asian (%),Latin American (%)
+Q66a,Co-workers,Collègues,35,29,35,33,38,38,28,32
+Q66b,Individuals with authority over me,Supérieur(e)s,74,75,76,78,67,74,78,71
+Q66c,Individuals working for me,Employé(e)s relevant de moi,5,3,7,5,6,6,5,4
+Q66d,"Individuals for whom I have a custodial responsibility (e.g., inmates, offenders, patients, detainees)","Personnes envers lesquelles j'ai une responsabilité de garde (p. ex. détenu(e)s, contrevenant(e)s, patient(e)s, personnes sous garde)",3,3,3,5,4,,,
+Q66e,Individuals from other departments or agencies,Personnes provenant d'autres ministères ou organismes,9,10,8,10,13,10,13,10
+Q66f,Members of the public (individuals or organizations),Membres du public (personnes ou organisations),12,7,12,13,16,9,14,9
+Q66g,Other,Autre,11,14,12,8,14,11,7,9

@@ -45,6 +45,10 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
       - run: node tests/keyboard-reflow-browser.cjs keyboard-reflow-report.json
+      - name: Keyboard-only journeys in English and French
+        run: node tests/keyboard-journeys-browser.cjs
+      - name: Accessibility tree that screen readers receive
+        run: node tests/screen-reader-tree-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

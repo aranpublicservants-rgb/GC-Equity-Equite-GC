@@ -1,0 +1,17 @@
+/* Reports and original files published by one employer, shown in that organization's profile. */
+.employer-files{margin:2rem 0 1rem;padding-top:1rem;border-top:1px solid #879eaa}
+.employer-files>h3{margin-top:0}
+.employer-files .dataset-card{border:1px solid #879eaa;border-radius:.6rem;padding:1.1rem 1.3rem;margin:1rem 0;scroll-margin-top:10rem}
+.employer-files .dataset-card h4{margin:0 0 .4rem;font-size:1.1rem;line-height:1.4}
+.employer-files .employer-files-period{font-weight:650;margin:.2rem 0}
+.employer-files .employer-files-provenance{font-size:.95rem;border-left:3px solid #517c80;padding-left:1rem;max-width:90ch}
+.employer-files .report-links{padding-left:1.2rem}
+.employer-files .report-links li{margin:.35rem 0;overflow-wrap:anywhere}
+.employer-files .csv-preview-toggle,.employer-files .csv-preview-next{display:inline-block;margin:.4rem .65rem .4rem .5rem;padding:.35rem .65rem;border:1px solid currentColor;border-radius:.25rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.employer-files .csv-preview-toggle:focus-visible,.employer-files .csv-preview-next:focus-visible{outline:3px solid #0065b3;outline-offset:2px}
+.employer-files .csv-preview-panel{max-width:100%;overflow-x:auto;margin:.75rem 0 1.2rem}
+.employer-files .csv-preview-table{width:max-content;max-width:none;border-collapse:collapse;font-size:.95em}
+.employer-files .csv-preview-table th,.employer-files .csv-preview-table td{padding:.4rem .6rem;text-align:left;border:1px solid #888;vertical-align:top}
+.employer-files .csv-preview-table caption{text-align:left;font-weight:700;padding:.5rem 0}
+@media(max-width:700px){.employer-files .dataset-card{padding:1rem}}
+@media print{.employer-files .csv-preview-toggle,.employer-files .csv-preview-next{display:none}.employer-files .dataset-card{break-inside:avoid}}

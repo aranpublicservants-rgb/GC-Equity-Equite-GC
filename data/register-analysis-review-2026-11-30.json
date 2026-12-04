@@ -1,8 +1,15 @@
 {
- "about": "Reviewed decisions on the source register's \"used in analysis\" flag, 2026-11-30 (shared work queue W-007). The automatic flag matches any mention of an entry's URL or file name, so a link to a shared dataset page counts as use. Each entry here was checked by reading the code. scripts/reconcile-source-register.py applies these decisions; delete an entry to return to the automatic flag.",
+ "about": "Reviewed decisions on the source register's \"used in analysis\" flag, 2026-11-30 (shared work queue W-007). The automatic flag matches any mention of an entry's URL or file name, so a link to a shared dataset page counts as use. Each entry here was checked by reading the code. scripts/reconcile-source-register.py applies these decisions; delete an entry to return to the automatic flag. Second pass (same day): GC-0084 and GC-0267 corrected after the register stopped attaching a whole dataset's files to one entry; GC-0085 to GC-0088 added. Third pass: the 52 entries left after counting only direct file references (13 flagged not used but read; 39 flagged used without a reader) were checked by reading the code.",
  "reviewedBy": "Claude Code (source-recovery session)",
  "reviewedOn": "2026-11-30",
  "entries": {
+  "GC-0026": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-department-survey-trends.py"
+   ],
+   "evidence": "build-department-survey-trends.py names the 2018 subset-1 file in its year list and builds assets/department-survey-trends/ from it."
+  },
   "GC-0027": {
    "verdict": "used",
    "analysis": [
@@ -10,12 +17,26 @@
    ],
    "evidence": "build-department-group-trends.py names this collection and folder on the pses-data branch and reads its partitions."
   },
+  "GC-0033": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-department-survey-trends.py"
+   ],
+   "evidence": "build-department-survey-trends.py names the 2019 subset-1 file in its year list and builds assets/department-survey-trends/ from it."
+  },
   "GC-0034": {
    "verdict": "used",
    "analysis": [
     "scripts/build-department-group-trends.py"
    ],
    "evidence": "build-department-group-trends.py names this collection and folder on the pses-data branch and reads its partitions."
+  },
+  "GC-0041": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-department-survey-trends.py"
+   ],
+   "evidence": "build-department-survey-trends.py names the 2020 subset-1 file in its year list and builds assets/department-survey-trends/ from it."
   },
   "GC-0042": {
    "verdict": "not used",
@@ -43,6 +64,13 @@
    "verdict": "not used",
    "analysis": [],
    "evidence": "Credited only because department-evidence.js names the same folder names for pses-2024; no script reads these 2020 folders."
+  },
+  "GC-0052": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-department-survey-trends.py"
+   ],
+   "evidence": "build-department-survey-trends.py names the 2022-23 subset-1 file in its year list and builds assets/department-survey-trends/ from it."
   },
   "GC-0055": {
    "verdict": "used",
@@ -108,6 +136,13 @@
    ],
    "evidence": "Both read pses-2024/EEINFODV partitions."
   },
+  "GC-0078": {
+   "verdict": "used",
+   "analysis": [
+    "assets/department-page.js"
+   ],
+   "evidence": "Department pages load data/pses-2024-branches/<id>.json.gz, branch extracts derived from EELEVEL2ID and labelled with it as their source (assets/department-page.js)."
+  },
   "GC-0079": {
    "verdict": "used",
    "analysis": [
@@ -118,11 +153,125 @@
    "evidence": "These read data/open-canada-2026-11/pses-2024/subset-1-sous-ensemble-1.csv.gz, another copy of the same file."
   },
   "GC-0084": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Corrected: GC-0084 is the 2018 all-departments table (CFPPSC_SNPS01). build-where-data-agree.py S18_FILES reads CFPPSC_SNPS02 to 05 (GC-0085 to GC-0088), not SNPS01. The first review relied on a dataset-level hosted list that held all 22 files."
+  },
+  "GC-0085": {
    "verdict": "used",
    "analysis": [
     "scripts/build-where-data-agree.py"
    ],
-   "evidence": "build-where-data-agree.py reads the 2018 files from data/open-canada-2026-11/snps-2018/ (S18_FILES), another copy of the same files."
+   "evidence": "build-where-data-agree.py S18_FILES reads the 2018 file for women from data/open-canada-2026-11/snps-2018/."
+  },
+  "GC-0086": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-where-data-agree.py"
+   ],
+   "evidence": "build-where-data-agree.py S18_FILES reads the 2018 file for persons with disabilities from data/open-canada-2026-11/snps-2018/."
+  },
+  "GC-0087": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-where-data-agree.py"
+   ],
+   "evidence": "build-where-data-agree.py S18_FILES reads the 2018 file for visible minorities from data/open-canada-2026-11/snps-2018/."
+  },
+  "GC-0088": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-where-data-agree.py"
+   ],
+   "evidence": "build-where-data-agree.py S18_FILES reads the 2018 file for Indigenous Peoples from data/open-canada-2026-11/snps-2018/."
+  },
+  "GC-0105": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "2021 staffing survey file that no page or analysis script reads: build-where-data-agree.py reads only files 02-05 (GC-0106 to GC-0109). It is listed for download by gc-historical-staffing.js (survey file browser)."
+  },
+  "GC-0106": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-where-data-agree.py"
+   ],
+   "evidence": "build-where-data-agree.py S21_FILES reads the 2021 file for women from data/open-canada-2026-11/snps-2021/."
+  },
+  "GC-0107": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-where-data-agree.py"
+   ],
+   "evidence": "build-where-data-agree.py S21_FILES reads the 2021 file for persons with disabilities from data/open-canada-2026-11/snps-2021/."
+  },
+  "GC-0108": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-where-data-agree.py"
+   ],
+   "evidence": "build-where-data-agree.py S21_FILES reads the 2021 file for visible minorities from data/open-canada-2026-11/snps-2021/."
+  },
+  "GC-0109": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-where-data-agree.py"
+   ],
+   "evidence": "build-where-data-agree.py S21_FILES reads the 2021 file for Indigenous Peoples from data/open-canada-2026-11/snps-2021/."
+  },
+  "GC-0110": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "2021 staffing survey file that no page or analysis script reads: build-where-data-agree.py reads only files 02-05 (GC-0106 to GC-0109). It is listed for download by gc-historical-staffing.js (survey file browser)."
+  },
+  "GC-0111": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "2021 staffing survey file that no page or analysis script reads: build-where-data-agree.py reads only files 02-05 (GC-0106 to GC-0109). It is listed for download by gc-historical-staffing.js (survey file browser)."
+  },
+  "GC-0112": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "2021 staffing survey file that no page or analysis script reads: build-where-data-agree.py reads only files 02-05 (GC-0106 to GC-0109). It is listed for download by gc-historical-staffing.js (survey file browser)."
+  },
+  "GC-0113": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "2021 staffing survey file that no page or analysis script reads: build-where-data-agree.py reads only files 02-05 (GC-0106 to GC-0109). It is listed for download by gc-historical-staffing.js (survey file browser)."
+  },
+  "GC-0114": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "2021 staffing survey file that no page or analysis script reads: build-where-data-agree.py reads only files 02-05 (GC-0106 to GC-0109). It is listed for download by gc-historical-staffing.js (survey file browser)."
+  },
+  "GC-0115": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "2021 staffing survey file that no page or analysis script reads: build-where-data-agree.py reads only files 02-05 (GC-0106 to GC-0109). It is listed for download by gc-historical-staffing.js (survey file browser)."
+  },
+  "GC-0116": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "2021 staffing survey file that no page or analysis script reads: build-where-data-agree.py reads only files 02-05 (GC-0106 to GC-0109). It is listed for download by gc-historical-staffing.js (survey file browser)."
+  },
+  "GC-0117": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "2021 staffing survey file that no page or analysis script reads: build-where-data-agree.py reads only files 02-05 (GC-0106 to GC-0109). It is listed for download by gc-historical-staffing.js (survey file browser)."
+  },
+  "GC-0118": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "2021 staffing survey file that no page or analysis script reads: build-where-data-agree.py reads only files 02-05 (GC-0106 to GC-0109). It is listed for download by gc-historical-staffing.js (survey file browser)."
+  },
+  "GC-0119": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "2021 staffing survey file that no page or analysis script reads: build-where-data-agree.py reads only files 02-05 (GC-0106 to GC-0109). It is listed for download by gc-historical-staffing.js (survey file browser)."
+  },
+  "GC-0120": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "2021 staffing survey file that no page or analysis script reads: build-where-data-agree.py reads only files 02-05 (GC-0106 to GC-0109). It is listed for download by gc-historical-staffing.js (survey file browser)."
   },
   "GC-0148": {
    "verdict": "not used",
@@ -221,17 +370,129 @@
    "analysis": [],
    "evidence": "Credited only because code links to the shared dataset page; build-call-to-action-data.py SNPS_FILES reads six other files (snps01-1, 02-1, 03-2, 04-1, 05-1, 22)."
   },
-  "GC-0267": {
+  "GC-0219": {
    "verdict": "used",
    "analysis": [
-    "systemic-change/department-evidence.js"
+    "gc-dashboard.js"
    ],
-   "evidence": "department-evidence.js reads data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-or-agency-march-2026-en.csv."
+   "evidence": "gc-dashboard.js loads data/psc/ar2a.csv and shows it (home-page and organization dashboard). The automatic flag misses it because site scripts outside systemic-change/ are not in its analysis group."
+  },
+  "GC-0221": {
+   "verdict": "used",
+   "analysis": [
+    "gc-dashboard.js"
+   ],
+   "evidence": "gc-dashboard.js loads data/psc/CFPPSC_AR2C.csv and shows it (home-page and organization dashboard). The automatic flag misses it because site scripts outside systemic-change/ are not in its analysis group."
+  },
+  "GC-0222": {
+   "verdict": "used",
+   "analysis": [
+    "gc-dashboard.js"
+   ],
+   "evidence": "gc-dashboard.js loads data/psc/ar2d.csv and shows it (home-page and organization dashboard). The automatic flag misses it because site scripts outside systemic-change/ are not in its analysis group."
+  },
+  "GC-0223": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-psc-data.py"
+   ],
+   "evidence": "build-psc-data.py reads data/psc/ar4a.csv into data/psc/psc-equity.json, which staffing.html shows. Missed automatically because the file name is shorter than the 12-character match key."
+  },
+  "GC-0224": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-psc-data.py"
+   ],
+   "evidence": "build-psc-data.py reads data/psc/ar4b.csv into data/psc/psc-equity.json, which staffing.html shows. Missed automatically because the file name is shorter than the 12-character match key."
+  },
+  "GC-0225": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-psc-data.py"
+   ],
+   "evidence": "build-psc-data.py reads data/psc/ar4c.csv into data/psc/psc-equity.json, which staffing.html shows. Missed automatically because the file name is shorter than the 12-character match key."
+  },
+  "GC-0226": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-psc-data.py"
+   ],
+   "evidence": "build-psc-data.py reads data/psc/ar4d.csv into data/psc/psc-equity.json, which staffing.html shows. Missed automatically because the file name is shorter than the 12-character match key."
+  },
+  "GC-0227": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-psc-data.py"
+   ],
+   "evidence": "build-psc-data.py reads data/psc/ar4e.csv into data/psc/psc-equity.json, which staffing.html shows. Missed automatically because the file name is shorter than the 12-character match key."
+  },
+  "GC-0231": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-psc-data.py"
+   ],
+   "evidence": "build-psc-data.py reads data/psc/demo_ee.csv into data/psc/psc-equity.json, which staffing.html shows. Missed automatically because the file name is shorter than the 12-character match key."
+  },
+  "GC-0232": {
+   "verdict": "used",
+   "analysis": [
+    "gc-dashboard.js"
+   ],
+   "evidence": "gc-dashboard.js loads data/psc/demo_fol.csv and shows it (home-page and organization dashboard). The automatic flag misses it because site scripts outside systemic-change/ are not in its analysis group."
+  },
+  "GC-0237": {
+   "verdict": "used",
+   "analysis": [
+    "gc-dashboard.js"
+   ],
+   "evidence": "gc-dashboard.js loads data/psc/internal_mob.csv and shows it (home-page and organization dashboard). The automatic flag misses it because site scripts outside systemic-change/ are not in its analysis group."
+  },
+  "GC-0254": {
+   "verdict": "used",
+   "analysis": [
+    "assets/fswep-browser.js"
+   ],
+   "evidence": "assets/fswep-browser.js loads data/open-canada-2026-11/psc-fswep-referrals/fswep_depts_ads_referrals... and fswep-browser.html displays it."
+  },
+  "GC-0267": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "Corrected: GC-0267 is the total-population table (579 bytes, 34 rows: population-of-the-federal-public-service-march-2026). No page or script reads it. department-evidence.js reads the by-department table, which is GC-0269. The first review relied on a dataset-level hosted list."
   },
   "GC-0268": {
    "verdict": "not used",
    "analysis": [],
    "evidence": "French twin of GC-0267. Its hosted list holds the English by-department file and the French first-official-language file, not the French by-department file (attribution to correct)."
+  },
+  "GC-0270": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "French twin: the site reads only the English file of this table (-en.csv in department-evidence.js and austerity-enhancements.js)."
+  },
+  "GC-0271": {
+   "verdict": "used",
+   "analysis": [
+    "systemic-change/department-evidence.js"
+   ],
+   "evidence": "department-evidence.js reads population-of-the-federal-public-service-by-department-and-tenure-march-2026-en.csv."
+  },
+  "GC-0272": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "French twin: the site reads only the English file of this table (-en.csv in department-evidence.js and austerity-enhancements.js)."
+  },
+  "GC-0273": {
+   "verdict": "used",
+   "analysis": [
+    "systemic-change/department-evidence.js",
+    "systemic-change/austerity-enhancements.js"
+   ],
+   "evidence": "department-evidence.js and austerity-enhancements.js read the English by-department-and-province table."
+  },
+  "GC-0274": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "French twin: the site reads only the English file of this table (-en.csv in department-evidence.js and austerity-enhancements.js)."
   },
   "GC-0275": {
    "verdict": "not used",
@@ -243,15 +504,100 @@
    "analysis": [],
    "evidence": "Credited only because code links to the shared dataset page as a source note; no script reads this file."
   },
-  "GC-0280": {
+  "GC-0277": {
    "verdict": "not used",
    "analysis": [],
-   "evidence": "French twin; the English file (GC-0279) is the one department-evidence.js reads."
+   "evidence": "No page or script reads this population table; it was credited because department-evidence.js links to the shared dataset page as a source note."
+  },
+  "GC-0278": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "No page or script reads this population table; it was credited because department-evidence.js links to the shared dataset page as a source note."
+  },
+  "GC-0279": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-harmonized-population.py",
+    "systemic-change/department-evidence.js"
+   ],
+   "evidence": "build-harmonized-population.py aligns suppression between the English and French first-official-language tables; department-evidence.js reads the aligned English copy."
+  },
+  "GC-0280": {
+   "verdict": "used",
+   "analysis": [
+    "scripts/build-harmonized-population.py"
+   ],
+   "evidence": "Corrected: the French first-official-language table is read by build-harmonized-population.py to align suppression with the English table, and the aligned copy is what department-evidence.js reads."
+  },
+  "GC-0281": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "build-harmonized-population.py writes a suppression-aligned copy of this table, but no page or script reads that copy."
   },
   "GC-0282": {
    "verdict": "not used",
    "analysis": [],
    "evidence": "French population by sex: its hosted list holds the by-department and first-official-language files, not a sex file (attribution to correct)."
+  },
+  "GC-0283": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "No page or script reads this population table; it was credited because department-evidence.js links to the shared dataset page as a source note."
+  },
+  "GC-0284": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "No page or script reads this population table; it was credited because department-evidence.js links to the shared dataset page as a source note."
+  },
+  "GC-0285": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "No page or script reads this population table; it was credited because department-evidence.js links to the shared dataset page as a source note."
+  },
+  "GC-0286": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "No page or script reads this population table; it was credited because department-evidence.js links to the shared dataset page as a source note."
+  },
+  "GC-0287": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "No page or script reads this population table; it was credited because department-evidence.js links to the shared dataset page as a source note."
+  },
+  "GC-0288": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "No page or script reads this population table; it was credited because department-evidence.js links to the shared dataset page as a source note."
+  },
+  "GC-0289": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "No page or script reads this population table; it was credited because department-evidence.js links to the shared dataset page as a source note."
+  },
+  "GC-0290": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "No page or script reads this population table; it was credited because department-evidence.js links to the shared dataset page as a source note."
+  },
+  "GC-0291": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "No page or script reads this population table; it was credited because department-evidence.js links to the shared dataset page as a source note."
+  },
+  "GC-0292": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "No page or script reads this population table; it was credited because department-evidence.js links to the shared dataset page as a source note."
+  },
+  "GC-0293": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "No page or script reads this population table; it was credited because department-evidence.js links to the shared dataset page as a source note."
+  },
+  "GC-0294": {
+   "verdict": "not used",
+   "analysis": [],
+   "evidence": "No page or script reads this population table; it was credited because department-evidence.js links to the shared dataset page as a source note."
   },
   "GC-0346": {
    "verdict": "used",

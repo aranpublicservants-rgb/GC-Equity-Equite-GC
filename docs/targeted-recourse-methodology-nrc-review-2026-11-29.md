@@ -1,5 +1,7 @@
 # Targeted independent content review, 2026-11-29
 
+Historical review of PR #24, preserved for provenance. This reconciliation carries forward the numerical reproducibility and selected NRC cell checks only. The visitor-facing legal and statistical wording corrections are separately tracked in PR #103. The notes below describe the earlier candidate, not confirmation that all wording is deployed. No new professional or publisher-byte certification is implied.
+
 Scope: legal-information wording in the recourse portal, statistical interpretation in Where the data agree, and the selected NRC tables for GC-0420. This is an AI-assisted source and implementation review, not legal advice, statistical certification or human approval. The historical partition, register classification, departmental-template, homepage, assistant and youth work is assigned to a separate branch and was not changed here.
 
 ## Recourse: review record

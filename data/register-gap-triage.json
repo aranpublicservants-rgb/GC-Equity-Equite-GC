@@ -1,11 +1,11 @@
 {
  "asOf": "2026-11-29",
  "eligible": 383,
- "gapEntries": 317,
+ "gapEntries": 334,
  "byClass": {
-  "substantive": 302,
-  "documentation": 8,
-  "language-twin": 6,
+  "substantive": 308,
+  "documentation": 9,
+  "language-twin": 16,
   "interactive": 1
  },
  "byFamilyClass": {
@@ -13,12 +13,12 @@
   "InfoBase|documentation": 1,
   "InfoBase|substantive": 14,
   "PBO|substantive": 3,
-  "PSC-staffing|language-twin": 5,
-  "PSC-staffing|substantive": 112,
-  "PSC-surveys|documentation": 5,
+  "PSC-staffing|language-twin": 15,
+  "PSC-staffing|substantive": 108,
+  "PSC-surveys|documentation": 6,
   "PSC-surveys|language-twin": 1,
-  "PSC-surveys|substantive": 63,
-  "PSES|substantive": 67,
+  "PSC-surveys|substantive": 75,
+  "PSES|substantive": 65,
   "TBS-EE-reports|interactive": 1,
   "TBS-EE-reports|substantive": 20,
   "accessibility|documentation": 1,
@@ -39,7 +39,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0149",
@@ -51,7 +51,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0150",
@@ -63,7 +63,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0152",
@@ -75,7 +75,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0153",
@@ -87,7 +87,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0154",
@@ -99,7 +99,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0155",
@@ -111,7 +111,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0156",
@@ -123,7 +123,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0158",
@@ -135,7 +135,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0159",
@@ -147,7 +147,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0160",
@@ -159,7 +159,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0161",
@@ -171,7 +171,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0162",
@@ -183,7 +183,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0163",
@@ -195,7 +195,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0164",
@@ -207,7 +207,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0166",
@@ -219,7 +219,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0167",
@@ -231,7 +231,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0121",
@@ -414,18 +414,6 @@
    "departmental": 4
   },
   {
-   "id": "GC-0138",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by 2SLGBTQIA+ identity",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
    "id": "GC-0139",
    "family": "PSC-surveys",
    "name": "SNPS 2023 - By department and by religion",
@@ -450,9 +438,9 @@
    "departmental": 4
   },
   {
-   "id": "GC-0141",
+   "id": "GC-0142",
    "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by Indigenous subgroup",
+   "name": "SNPS 2023 - By department and by type of disability",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
    "class": "substantive",
    "missing": [
@@ -462,10 +450,10 @@
    "departmental": 4
   },
   {
-   "id": "GC-0142",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by type of disability",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "id": "GC-0267",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population of the federal public service (EN)",
+   "period": "March 2010 to March 2026",
    "class": "substantive",
    "missing": [
     "searchable",
@@ -486,6 +474,18 @@
    "departmental": 4
   },
   {
+   "id": "GC-0084",
+   "family": "PSC-surveys",
+   "name": "SNPS 2018 - By department (including all departments)",
+   "period": "2018 (published 2019-02-20)",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 3
+  },
+  {
    "id": "GC-0242",
    "family": "PSC-staffing",
    "name": "PSC Staffing Dashboard - Priority administration (priority.csv)",
@@ -496,6 +496,42 @@
     "analysis"
    ],
    "departmental": 2
+  },
+  {
+   "id": "GC-0410",
+   "family": "departmental-EE",
+   "name": "DND civilian self-identification as visible minority, woman, Indigenous Person, 2019-2025",
+   "period": "2019-2025",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0419",
+   "family": "departmental-EE",
+   "name": "Parks Canada employment equity reports, 2019-2020 to 2024-2025",
+   "period": "2019-2020 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0421",
+   "family": "departmental-EE",
+   "name": "Canada Energy Regulator employment equity reports, 2019-2020 to 2024-2025",
+   "period": "2019-2020 to 2024-2025",
+   "class": "substantive",
+   "missing": [
+    "searchable",
+    "analysis"
+   ],
+   "departmental": 1
   },
   {
    "id": "GC-0462",
@@ -1686,42 +1722,6 @@
    "departmental": 0
   },
   {
-   "id": "GC-0410",
-   "family": "departmental-EE",
-   "name": "DND civilian self-identification as visible minority, woman, Indigenous Person, 2019-2025",
-   "period": "2019-2025",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0419",
-   "family": "departmental-EE",
-   "name": "Parks Canada employment equity reports, 2019-2020 to 2024-2025",
-   "period": "2019-2020 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0421",
-   "family": "departmental-EE",
-   "name": "Canada Energy Regulator employment equity reports, 2019-2020 to 2024-2025",
-   "period": "2019-2020 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0459",
    "family": "harassment-violence",
    "name": "OAG Respect in the Workplace (2019 Fall Report, Report 1)",
@@ -1790,7 +1790,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0144",
@@ -1801,7 +1801,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0145",
@@ -1812,7 +1812,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0146",
@@ -1823,7 +1823,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0147",
@@ -1834,7 +1834,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0165",
@@ -1845,7 +1845,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0354",
@@ -1856,18 +1856,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 237
-  },
-  {
-   "id": "GC-0078",
-   "family": "PSES",
-   "name": "PSES 2024",
-   "period": "2024",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 74
+   "departmental": 234
   },
   {
    "id": "GC-0355",
@@ -1878,7 +1867,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 8
+   "departmental": 7
   },
   {
    "id": "GC-0089",
@@ -1936,10 +1925,87 @@
    "departmental": 5
   },
   {
-   "id": "GC-0237",
-   "family": "PSC-staffing",
-   "name": "PSC Staffing Dashboard - Internal mobility (internal_mob.csv)",
-   "period": "2011-2012 to 2026-2027",
+   "id": "GC-0110",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - By department and by First Official Language",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0111",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - By department and by Region",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0112",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - By department and by Occupational group",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0113",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - By department and by Age group",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0114",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - By department and by Years of Service",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0115",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - By department and by Tenure",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0129",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by Age group",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0151",
+   "family": "PSC-surveys",
+   "name": "SNPS 2025 - By department and by Age group",
+   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -2046,10 +2112,10 @@
    "departmental": 4
   },
   {
-   "id": "GC-0129",
+   "id": "GC-0105",
    "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by Age group",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "name": "SNPS 2021 - By department (including all departments)",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -2057,13 +2123,68 @@
    "departmental": 4
   },
   {
-   "id": "GC-0151",
+   "id": "GC-0116",
    "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by Age group",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
+   "name": "SNPS 2021 - Data Visualization Dataset",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
    "class": "substantive",
    "missing": [
     "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0117",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - Response profile data",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0119",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - List of departments",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0120",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - By department and by diploma",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0138",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by 2SLGBTQIA+ identity",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0141",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by Indigenous subgroup",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "searchable"
    ],
    "departmental": 4
   },
@@ -2083,17 +2204,6 @@
    "family": "PSC-staffing",
    "name": "AR1 - Staffing by organization, region and appointment type (ar1gg.csv)",
    "period": "2015-2016 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0222",
-   "family": "PSC-staffing",
-   "name": "AR2 - PSEA workforce by organization and region (ar2d.csv)",
-   "period": "2015-03-31 to 2025-03-31",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -2126,28 +2236,6 @@
    "id": "GC-0230",
    "family": "PSC-staffing",
    "name": "PSC Staffing Dashboard - Hiring by age group (demo_age.csv)",
-   "period": "2011-2012 to 2026-2027",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0231",
-   "family": "PSC-staffing",
-   "name": "PSC Staffing Dashboard - Hiring by pooled equity self-identification (demo_ee.csv)",
-   "period": "2011-2012 to 2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0232",
-   "family": "PSC-staffing",
-   "name": "PSC Staffing Dashboard - Hiring by first official language (demo_fol.csv)",
    "period": "2011-2012 to 2026-2027",
    "class": "substantive",
    "missing": [
@@ -2299,13 +2387,101 @@
    "departmental": 4
   },
   {
-   "id": "GC-0267",
+   "id": "GC-0277",
    "family": "PSC-staffing",
-   "name": "Federal public service statistics - Population of the federal public service (EN)",
+   "name": "Federal public service statistics - Population by department and average age (EN)",
    "period": "March 2010 to March 2026",
    "class": "substantive",
    "missing": [
-    "searchable"
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0281",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and sex (EN)",
+   "period": "March 2010 to March 2026",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0283",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by province or territory of work and tenure (EN)",
+   "period": "March 2010 to March 2026",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0285",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by province or territory of work (EN)",
+   "period": "March 2010 to March 2026",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0287",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population in the National Capital Region (EN)",
+   "period": "March 2010 to March 2026",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0289",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by tenure (EN)",
+   "period": "March 2010 to March 2026",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0291",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by first official language (EN)",
+   "period": "March 2010 to March 2026",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0293",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by age band (EN)",
+   "period": "March 2010 to March 2026",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0417",
+   "family": "departmental-EE",
+   "name": "Canadian Armed Forces employment equity statistics, January 2021 to September 2022",
+   "period": "January 2021 to September 2022",
+   "class": "substantive",
+   "missing": [
+    "analysis"
    ],
    "departmental": 4
   },
@@ -2365,32 +2541,10 @@
    "departmental": 3
   },
   {
-   "id": "GC-0221",
-   "family": "PSC-staffing",
-   "name": "AR2 - PSEA workforce by organization (CFPPSC_AR2C.csv)",
-   "period": "Valid until March 2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 3
-  },
-  {
    "id": "GC-0253",
    "family": "PSC-staffing",
    "name": "FSWEP Requests for Referrals - snapshot 2026-10-02",
    "period": "2017-03-01 to 2026-10-02",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 3
-  },
-  {
-   "id": "GC-0417",
-   "family": "departmental-EE",
-   "name": "Canadian Armed Forces employment equity statistics, January 2021 to September 2022",
-   "period": "January 2021 to September 2022",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -2431,10 +2585,153 @@
    "departmental": 1
   },
   {
+   "id": "GC-0381",
+   "family": "departmental-EE",
+   "name": "CSE employment equity and first official languages representation, 2024-2025",
+   "period": "2024-2025",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0382",
+   "family": "departmental-EE",
+   "name": "CSE employment equity and first official languages representation, 2022-2023",
+   "period": "2022-2023",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0383",
+   "family": "departmental-EE",
+   "name": "CSE workforce representation as of June 30, 2022 (EN+FR)",
+   "period": "2022-06-30",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0390",
+   "family": "departmental-EE",
+   "name": "CSIS designated group members by age range, 2017-2018",
+   "period": "2017-2018",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0391",
+   "family": "departmental-EE",
+   "name": "CSIS designated group members by age range, 2018-2019",
+   "period": "2018-2019",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0392",
+   "family": "departmental-EE",
+   "name": "CSIS representation of designated group members by employment equity occupational group, 2017-2018",
+   "period": "2017-2018",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0393",
+   "family": "departmental-EE",
+   "name": "CSIS representation of designated group members by employment equity occupational group, 2015-2016",
+   "period": "2015-2016",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0406",
+   "family": "departmental-EE",
+   "name": "CSPS employment equity representation, 2017-2018 (XLSX)",
+   "period": "2017-2018",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0407",
+   "family": "departmental-EE",
+   "name": "VAC employment equity representation by occupational category and designated group",
+   "period": "2018-12-31 and 2019-03-31",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0409",
+   "family": "departmental-EE",
+   "name": "DND civilian workplace representation, 2019-2022",
+   "period": "2019-2022",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0411",
+   "family": "departmental-EE",
+   "name": "DND civilian employee gender distribution, 2009-2024",
+   "period": "2009-2024",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
    "id": "GC-0416",
    "family": "departmental-EE",
    "name": "SSC employment equity representation vs workforce availability, 2015-2016 to 2025-2026",
    "period": "2015-2016 to 2025-2026",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0422",
+   "family": "pay-equity",
+   "name": "Pay Scale at CSIS, 2019",
+   "period": "2019",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0423",
+   "family": "pay-equity",
+   "name": "CSE annual pay rate in dollars (UNI and UNMA levels)",
+   "period": "unknown (file created 2022-04-12)",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -2548,17 +2845,6 @@
    "class": "substantive",
    "missing": [
     "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0064",
-   "family": "PSES",
-   "name": "PSES 2022-23",
-   "period": "2022-23",
-   "class": "substantive",
-   "missing": [
-    "analysis"
    ],
    "departmental": 0
   },
@@ -3003,17 +3289,6 @@
    "departmental": 0
   },
   {
-   "id": "GC-0219",
-   "family": "PSC-staffing",
-   "name": "AR2 - PSEA workforce by tenure (ar2a.csv)",
-   "period": "2007-03-31 to 2025-03-31",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0220",
    "family": "PSC-staffing",
    "name": "AR2 - Indeterminate employees under 35 share by year (ar2b.csv)",
@@ -3025,76 +3300,10 @@
    "departmental": 0
   },
   {
-   "id": "GC-0223",
-   "family": "PSC-staffing",
-   "name": "AR4 - Applicants by employment equity group (%) (ar4a.csv)",
-   "period": "To 2024-25 (per-file start year not verified)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0224",
-   "family": "PSC-staffing",
-   "name": "AR4 - Student applicants and hires by equity group (%) (ar4b.csv)",
-   "period": "To 2024-25 (per-file start year not verified)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0225",
-   "family": "PSC-staffing",
-   "name": "AR4 - Appointments by employment equity group (%) (ar4c.csv)",
-   "period": "To 2024-25 (per-file start year not verified)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0226",
-   "family": "PSC-staffing",
-   "name": "AR4 - Appointments by equity group and sex (%) (ar4d.csv)",
-   "period": "To 2024-25 (per-file start year not verified)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0227",
-   "family": "PSC-staffing",
-   "name": "AR4 - Appointments by equity group and region (%) (ar4e.csv)",
-   "period": "To 2024-25 (per-file start year not verified)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0240",
    "family": "PSC-staffing",
    "name": "PSC Staffing Dashboard - Veterans hiring: appointment types (vha_2.csv)",
    "period": "2015-2016 to 2026-2027",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0254",
-   "family": "PSC-staffing",
-   "name": "FSWEP Requests for Referrals - snapshot 2026-11-04",
-   "period": "2017-03-01 to 2026-11-04",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -3333,149 +3542,6 @@
    "departmental": 0
   },
   {
-   "id": "GC-0381",
-   "family": "departmental-EE",
-   "name": "CSE employment equity and first official languages representation, 2024-2025",
-   "period": "2024-2025",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0382",
-   "family": "departmental-EE",
-   "name": "CSE employment equity and first official languages representation, 2022-2023",
-   "period": "2022-2023",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0383",
-   "family": "departmental-EE",
-   "name": "CSE workforce representation as of June 30, 2022 (EN+FR)",
-   "period": "2022-06-30",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0390",
-   "family": "departmental-EE",
-   "name": "CSIS designated group members by age range, 2017-2018",
-   "period": "2017-2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0391",
-   "family": "departmental-EE",
-   "name": "CSIS designated group members by age range, 2018-2019",
-   "period": "2018-2019",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0392",
-   "family": "departmental-EE",
-   "name": "CSIS representation of designated group members by employment equity occupational group, 2017-2018",
-   "period": "2017-2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0393",
-   "family": "departmental-EE",
-   "name": "CSIS representation of designated group members by employment equity occupational group, 2015-2016",
-   "period": "2015-2016",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0406",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation, 2017-2018 (XLSX)",
-   "period": "2017-2018",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0407",
-   "family": "departmental-EE",
-   "name": "VAC employment equity representation by occupational category and designated group",
-   "period": "2018-12-31 and 2019-03-31",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0409",
-   "family": "departmental-EE",
-   "name": "DND civilian workplace representation, 2019-2022",
-   "period": "2019-2022",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0411",
-   "family": "departmental-EE",
-   "name": "DND civilian employee gender distribution, 2009-2024",
-   "period": "2009-2024",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0422",
-   "family": "pay-equity",
-   "name": "Pay Scale at CSIS, 2019",
-   "period": "2019",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0423",
-   "family": "pay-equity",
-   "name": "CSE annual pay rate in dollars (UNI and UNMA levels)",
-   "period": "unknown (file created 2022-04-12)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0514",
    "family": "PBO",
    "name": "PBO Federal Employment Tracking Tool public data",
@@ -3507,7 +3573,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 246
+   "departmental": 244
   },
   {
    "id": "GC-0134",
@@ -3546,18 +3612,6 @@
    "departmental": 4
   },
   {
-   "id": "GC-0280",
-   "family": "PSC-staffing",
-   "name": "Federal public service statistics - Population by department and first official language (FR)",
-   "period": "March 2010 to March 2026",
-   "class": "language-twin",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
    "id": "GC-0282",
    "family": "PSC-staffing",
    "name": "Federal public service statistics - Population by department and sex (FR)",
@@ -3570,11 +3624,11 @@
    "departmental": 4
   },
   {
-   "id": "GC-0357",
-   "family": "TBS-EE-reports",
-   "name": "TBS HR Data Hub (interactive data visualization)",
-   "period": "unknown",
-   "class": "interactive",
+   "id": "GC-0402",
+   "family": "departmental-EE",
+   "name": "CSPS employment equity representation data dictionary, 2021-present",
+   "period": "2021-present",
+   "class": "documentation",
    "missing": [
     "searchable",
     "analysis"
@@ -3618,11 +3672,11 @@
    "departmental": 0
   },
   {
-   "id": "GC-0402",
-   "family": "departmental-EE",
-   "name": "CSPS employment equity representation data dictionary, 2021-present",
-   "period": "2021-present",
-   "class": "documentation",
+   "id": "GC-0357",
+   "family": "TBS-EE-reports",
+   "name": "TBS HR Data Hub (interactive data visualization)",
+   "period": "unknown",
+   "class": "interactive",
    "missing": [
     "searchable",
     "analysis"
@@ -3646,6 +3700,138 @@
    "family": "PSC-surveys",
    "name": "SNPS 2018 - By department, by First Official Language and region (FR)",
    "period": "2018 (published 2019-02-20)",
+   "class": "language-twin",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0118",
+   "family": "PSC-surveys",
+   "name": "SNPS 2021 - List of questions",
+   "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
+   "class": "documentation",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0270",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department or agency (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0272",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and tenure (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0274",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and province or territory of work (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0278",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and average age (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0280",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department and first official language (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0284",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by province or territory of work and tenure (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0286",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by province or territory of work (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0288",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population in the National Capital Region (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0290",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by tenure (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0292",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by first official language (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 4
+  },
+  {
+   "id": "GC-0294",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by age band (FR)",
+   "period": "March 2010 to March 2026",
    "class": "language-twin",
    "missing": [
     "analysis"

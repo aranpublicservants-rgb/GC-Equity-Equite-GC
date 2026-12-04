@@ -18,7 +18,8 @@ OUT_MD = ROOT / "docs/project-inventory/data-usage.md"
 # Pages and scripts whose job is to list or offer files for download (catalogues, source tables, register copies).
 # A file used only by these is "offered for download only", not analysed or displayed.
 LISTING_PAGES = {"register-copies.html", "data-catalogue.html", "sources.html", "source-table.html", "source-access.html",
-                 "workbook-browser.html", "survey-file-browser.html", "fswep-browser.html", "data-coverage.html", "website-directory/index.html"}
+                 "workbook-browser.html", "survey-file-browser.html", "fswep-browser.html", "data-coverage.html", "website-directory/index.html",
+                 "reports.html"}
 LISTING_SCRIPTS = {"gc-data-library.js"}
 DATA_EXT = r"json|csv|gz|xlsx?|xls|pdf|docx?|txt|b64|sha256|tsv|geojson"
 TOKEN = re.compile(r"[A-Za-z0-9_./%%-]+\.(?:%s)\b" % DATA_EXT)
@@ -116,19 +117,20 @@ def main(check=False):
                         if parts: parts.pop()
                     elif q != ".": parts.append(q)
                 site_dirs.add("/".join(parts))
-    listed = set()
+    listed, listed_by = set(), {}
     for d in sorted({k for k, v in used_by_page.items() if v - LISTING_PAGES} | shared_refs):
         if d.endswith(".json") and d in fileset and (ROOT / d).stat().st_size < 5_000_000:
             base = str(pathlib.PurePosixPath(d).parent)
             for t in set(re.findall(r'"([^"\\]{1,200})"', text(d))):
                 for cand in (t, pathlib.PurePosixPath(t).name):
                     r = resolve(base, cand, fileset)
-                    if r: listed.add(r)
+                    if r: listed.add(r); listed_by.setdefault(r, d)
 
     # Build scripts that turn source files into what pages show (not fetchers, checkers or listings).  They often
     # name a source by its published file name only, with the folder passed on the command line.
     UTILITY = re.compile(r"scripts/(fetch|archive|update-data-checksums|check|verify|classify|reconcile|build-register|"
-                         r"build-data-coverage|report-data-usage|scan-project-inventory|inventory|recover|partition|import|restore|add-register|probe)")
+                         r"build-data-coverage|report-data-usage|scan-project-inventory|inventory|recover|partition|import|restore|add-register|probe|"
+                         r"audit|build-added-sources|build-assistant-catalogue|update-|apply-)")
     build_scripts = [s for s in scripts if not UTILITY.match(s)]
     build_text = {s: text(s) for s in build_scripts}
     names = collections.Counter(re.sub(r"\.gz$", "", pathlib.PurePosixPath(d).name) for d in data_files)
@@ -142,13 +144,20 @@ def main(check=False):
         direct = {s for s in used_by_script.get(d, ()) if s in build_text} | {s for s in via_dir if s in build_text}
         by_name = {s for s, t in build_text.items() if f"'{bare}'" in t or f'"{bare}"' in t} if len(bare) >= 8 else set()
         ambiguous = bool(by_name - direct) and names[bare] > 1   # another copy (another year) has the same file name
-        feeds = sorted(direct | (by_name if names[bare] == 1 else set()))
-        state = ("used by the site" if analysis_pages or d in shared_refs or d in listed or parent in site_dirs else
+        direct_files = {s for s in used_by_script.get(d, ()) if s in build_text}
+        folder_only = sorted({s for s in via_dir if s in build_text} - direct_files)
+        feeds = sorted(direct_files | (by_name if names[bare] == 1 else set()))
+        state = ("used by the site" if analysis_pages or d in shared_refs else
                  "feeds a build script" if feeds else
+                 "in a catalogue or folder the site reads" if d in listed or parent in site_dirs else
+                 "in a folder a build script reads" if folder_only else
                  "unclear: a build script names a file of the same name" if ambiguous else
                  "offered for download only" if used_by_page.get(d) else
                  "held for fetching or checks" if used_by_script.get(d) or via_dir else "not referenced anywhere")
-        data_recs.append({"path": d, "state": state, "pages": sorted(used_by_page.get(d, ()))[:20],
+        how = ([f"page:{p}" for p in sorted(analysis_pages)][:3] + (["site script names the file"] if d in shared_refs else []) +
+               ([f"listed in {listed_by[d]}"] if d in listed else []) + (["in a folder a site script loads by name"] if parent in site_dirs else []) +
+               ([f"build script: {f}" for f in feeds][:3]) + ([f"folder read by {f}" for f in folder_only][:2]))
+        data_recs.append({"path": d, "state": state, "how": how, "pages": sorted(used_by_page.get(d, ()))[:20],
                           "pageCount": len(used_by_page.get(d, ())), "buildScripts": feeds[:10],
                           "otherScripts": sorted(set(used_by_script.get(d, ())) | set(via_dir) - set(feeds))[:5],
                           **({"sameNameReadBy": sorted(by_name)} if ambiguous else {})})
@@ -168,9 +177,11 @@ def main(check=False):
 
     partition_readers = {s: text(s) for s in build_scripts + site_js if "pses-20" in text(s)}
     # Register entries: what the site actually does with each entry's hosted files, against the register's flags.
-    RANK = ["used by the site", "feeds a build script", "unclear: a build script names a file of the same name",
+    RANK = ["used by the site", "feeds a build script", "in a catalogue or folder the site reads", "in a folder a build script reads",
+            "unclear: a build script names a file of the same name",
             "offered for download only", "held for fetching or checks", "not referenced anywhere", "not a tracked data file"]
     by_path = {d["path"]: d["state"] for d in data_recs}
+    how_by_path = {d["path"]: d["how"] for d in data_recs}
     reg_recs = []
     for r in rows:
         states = []
@@ -185,7 +196,8 @@ def main(check=False):
             else:
                 states.append(by_path.get(h, "not a tracked data file"))
         best = min(states, key=lambda x: RANK.index(x) if x in RANK else len(RANK)) if states else "no hosted copy"
-        reg_recs.append({"id": r["id"], "name": r.get("name", ""), "registerAnalysis": bool(r.get("analysis")),
+        hows = sorted({h for p in r.get("hosted", []) for h in how_by_path.get(p, [])})
+        reg_recs.append({"id": r["id"], "name": r.get("name", ""), "registerAnalysis": bool(r.get("analysis")), "how": hows[:6],
                          "registerSearchable": bool(r.get("searchable")), "site": best,
                          **({"registerAnalysisBy": r.get("analysis")} if r.get("analysis") else {}),
                          **({"reviewed": r["analysisReview"]} if r.get("analysisReview") else {})})

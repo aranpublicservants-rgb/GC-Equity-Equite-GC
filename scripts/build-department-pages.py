@@ -382,8 +382,8 @@ def content(s,d,l,sections):
   links=[]
   if d['id'] in employer_tables:
    anchor,en,fr=employer_tables[d['id']]
-   assert 'id="'+anchor+'"' in (R/'reports.html').read_text(),anchor
-   links.append(('../reports.html'+('?lang=fr' if l=='fr' else '')+'#'+anchor,B(en,fr)))
+   # Employer files are listed in this profile's All datasets section (scripts/build-department-employer-files.py).
+   links.append(('#'+anchor+('-fr' if l=='fr' else ''),B(en,fr)))
   if d['plan']:links.append((d['plan']['url'],B('Departmental Plan 2026–27','Plan ministériel de 2026-2027')))
   if d['cta']:
    for k,en,fr in [('letter','Original Call to Action letter, 2021','Lettre originale liée à l’Appel à l’action, 2021'),('self_assessment','Original Call to Action self-assessment, 2024','Autoévaluation originale liée à l’Appel à l’action, 2024')]:
@@ -466,6 +466,16 @@ for rec in cross['organizations']:
   body+='</article></div></div></div>'
  body+='</main><footer class="site-footer"><div class="container"><p data-label-en="Independent ARAN resource using published sources. Not a Government of Canada publication." data-label-fr="Ressource indépendante du RAAR utilisant des sources publiées. Il ne s’agit pas d’une publication du gouvernement du Canada.">Independent ARAN resource using published sources. Not a Government of Canada publication.</p></div></footer><div id="notice" class="visually-hidden" role="status"></div><script id="dp-data" type="application/json">'+json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script></body></html>\n'
  assert '\u2014' not in body,(name,'em dash in visitor content')
+ # The NRC separate-employer sections were independently refined after the
+ # legacy generator was written. Preserve the exact reviewed section markup
+ # (including sources, caveats and signed published differences) in candidates.
+ if slug=='national-research-council-of-canada':
+  reviewed=(folder/'index.html').read_text()
+  for key in ('who-works','qui-travaille','hiring','embauche'):
+   pattern=r'<section aria-labelledby="'+re.escape(key)+r'">[\s\S]*?</section>'
+   original=re.findall(pattern,reviewed)
+   assert len(original)==1 and len(re.findall(pattern,body))==1,(slug,key,'reviewed section missing or ambiguous')
+   body=re.sub(pattern,lambda _:original[0],body,count=1)
  (folder/'index.html').write_text(body)
 registry={'schema':1,'generated':'2026-11-19','redirects':redirects,'selectorLabels':cross.get('selectorLabels',[]),'identityAliases':cross.get('identityAliases',[]),'organizations':registry,'coverage':counts,'method':'All organizations in the existing selector have a dedicated bilingual route. Source-specific labels and combined populations are preserved. Missing sources are described in Evidence gaps.'}
 (R/'assets/department-pages.json').write_text(json.dumps(registry,ensure_ascii=False,indent=2)+'\n')

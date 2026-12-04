@@ -6,12 +6,6 @@
     "group": "equity"
   },
   {
-    "path": "accessibility-inclusion/",
-    "en": "Accessibility and inclusion",
-    "fr": "Accessibilité et inclusion",
-    "group": "equity"
-  },
-  {
     "path": "accessibility-standards-canada/",
     "en": "Accessibility Standards Canada",
     "fr": "Normes d'accessibilité Canada",
@@ -468,12 +462,6 @@
     "group": "departments"
   },
   {
-    "path": "career-development/index-fr.html",
-    "en": "Career development (French page)",
-    "fr": "Perfectionnement professionnel dans la fonction publique",
-    "group": "rights"
-  },
-  {
     "path": "career-development/",
     "en": "Career Development in the Public Service",
     "fr": "Perfectionnement professionnel dans la fonction publique",
@@ -525,12 +513,6 @@
     "path": "communities/black/",
     "en": "Black employees in the federal public service",
     "fr": "Employés noirs de la fonction publique fédérale",
-    "group": "equity"
-  },
-  {
-    "path": "communities/indigenous/fr.html",
-    "en": "Indigenous public servants: data and barriers (French page)",
-    "fr": "Fonctionnaires autochtones : données et obstacles",
     "group": "equity"
   },
   {
@@ -678,12 +660,6 @@
     "group": "departments"
   },
   {
-    "path": "duty-to-accommodate/accessibility.html",
-    "en": "Accessibility and plain-language statement",
-    "fr": "Déclaration sur l’accessibilité et le langage clair",
-    "group": "rights"
-  },
-  {
     "path": "duty-to-accommodate/evidence.html",
     "en": "DTA Evidence Library",
     "fr": "Bibliothèque de données sur les mesures d’adaptation",
@@ -691,8 +667,8 @@
   },
   {
     "path": "duty-to-accommodate/",
-    "en": "Workplace accommodation: evidence and employee guidance",
-    "fr": "Mesures d’adaptation au travail : données et conseils aux employés",
+    "en": "Accessibility and workplace accommodation: evidence and employee guidance",
+    "fr": "Accessibilité et mesures d’adaptation au travail : données et conseils aux employés",
     "group": "rights"
   },
   {
@@ -735,12 +711,6 @@
     "path": "equity-history/",
     "en": "From Exclusion to Accountability",
     "fr": "Histoire de l’équité : de l’exclusion à la responsabilisation",
-    "group": "equity"
-  },
-  {
-    "path": "equity.html",
-    "en": "Equity across the public service",
-    "fr": "Équité dans l’ensemble de la fonction publique",
     "group": "equity"
   },
   {
@@ -927,12 +897,6 @@
     "path": "indian-oil-and-gas-canada/",
     "en": "Indian Oil and Gas Canada",
     "fr": "Pétrole et gaz des Indiens du Canada",
-    "group": "departments"
-  },
-  {
-    "path": "indian-residential-schools-truth-and-reconciliation-commission-secretariat/",
-    "en": "Indian Residential Schools Truth and Reconciliation Commission Secretariat",
-    "fr": "Secrétariat de la Commission de vérité et de réconciliation relative aux pensionnats indiens",
     "group": "departments"
   },
   {
@@ -1314,6 +1278,12 @@
     "group": "departments"
   },
   {
+    "path": "pride-fierte/",
+    "en": "Pride: 2SLGBTQIA+ employees in the federal public service",
+    "fr": "Fierté : employés 2ELGBTQIA+ dans la fonction publique fédérale",
+    "group": "equity"
+  },
+  {
     "path": "prime-minister-of-canada/",
     "en": "Prime Minister of Canada",
     "fr": "Premier ministre du Canada",
@@ -1374,10 +1344,10 @@
     "group": "departments"
   },
   {
-    "path": "racism-hazard-prevention/index-fr.html",
-    "en": "Racism and discrimination as workplace hazards (French page)",
-    "fr": "Le racisme et la discrimination comme risques professionnels",
-    "group": "rights"
+    "path": "racialized-racises/",
+    "en": "Racialized employees in the federal public service",
+    "fr": "Employés racisés dans la fonction publique fédérale",
+    "group": "equity"
   },
   {
     "path": "racism-hazard-prevention/",
@@ -1716,12 +1686,6 @@
     "group": "departments"
   },
   {
-    "path": "western-economic-diversification-canada/",
-    "en": "Western Economic Diversification Canada",
-    "fr": "Diversification de l'économie de l'Ouest Canada",
-    "group": "departments"
-  },
-  {
     "path": "where-data-agree-guide.html",
     "en": "How to use Where the data agree",
     "fr": "Guide de l’outil Là où les données concordent",
@@ -1764,12 +1728,6 @@
     "group": "equity"
   },
   {
-    "path": "branch-equity.html#q65-comparisons",
-    "en": "Compare reported discrimination across departments and branches",
-    "fr": "Comparer la discrimination déclarée entre ministères et directions",
-    "group": "views"
-  },
-  {
     "path": "systemic-change/department-evidence-explorer/?lens=workforce",
     "en": "How people are represented and leave the workforce",
     "fr": "Représentation et départs",
@@ -1803,6 +1761,18 @@
     "path": "systemic-change/department-evidence-explorer/?lens=regions",
     "en": "Regional opportunities",
     "fr": "Possibilités régionales",
+    "group": "views"
+  },
+  {
+    "path": "duty-to-accommodate/#accessibility",
+    "en": "Accessibility audit and plans by employer",
+    "fr": "Audit et plans d’accessibilité par employeur",
+    "group": "views"
+  },
+  {
+    "path": "branch-equity.html#q65-comparisons",
+    "en": "Compare reported discrimination across departments and branches",
+    "fr": "Comparer la discrimination déclarée entre ministères et directions",
     "group": "views"
   },
   {
@@ -1845,6 +1815,18 @@
     "path": "systemic-change/decision-equity-check/#system",
     "en": "Review an existing system",
     "fr": "Examiner un système existant",
+    "group": "views"
+  },
+  {
+    "path": "sources.html#source-navigation",
+    "en": "Sources, methods and downloads",
+    "fr": "Sources, méthodes et téléchargements",
+    "group": "views"
+  },
+  {
+    "path": "website-directory/#all-links",
+    "en": "Search all individual pages",
+    "fr": "Rechercher dans toutes les pages",
     "group": "views"
   }
 ]

@@ -36,7 +36,7 @@ const server=http.createServer((req,res)=>{
    await state.selectOption('followup');
    await note.fill('=1+2');
    assert.match(await page.locator('#review-count').innerText(),/1/);
-   await page.locator('#language-switch').click();
+   await page.locator('#gce-global-shell .gce-global-language').click();
    assert.equal(await page.locator('#state-01').inputValue(),'followup','language switch must not erase selections');
    assert.equal(await page.locator('#note-01').inputValue(),'=1+2','language switch must not erase notes');
    assert.equal(await page.locator('html').getAttribute('lang'),mode.lang==='en'?'fr':'en');

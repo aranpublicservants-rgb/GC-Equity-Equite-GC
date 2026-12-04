@@ -89,7 +89,7 @@ page = f'''<!doctype html>
 <title>Copies of public source register entries | GC Equity</title>
 <meta name="description" content="Files downloaded from their publishers for public source register entries that had no copy on this site, with checksums and retrieval dates.">
 <style>body{{margin:0;font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#173848;background:#fff}}main{{max-width:76rem;margin:auto;padding:1rem}}.cov-table{{overflow:auto;max-width:100%;border:1px solid #c2d0d5;margin:.5rem 0 1.5rem}}table{{border-collapse:collapse;min-width:100%}}th,td{{padding:.45rem .6rem;border:1px solid #c2d0d5;text-align:start;vertical-align:top}}thead th{{background:#eef4f5}}tbody th{{font-weight:600;max-width:28rem}}.small{{font-size:.88rem;font-weight:400}}code{{font-size:.85em}}a{{color:#0b5c8c}}a:focus-visible,.cov-table:focus-visible{{outline:3px solid #ba7900;outline-offset:2px}}</style>
-<link rel="stylesheet" href="./gc-shared-shell.css?v=20261127-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
+<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
 <body><main id="main">
 <p><a id="lang-switch" href="?lang=fr" hreflang="fr" lang="fr">Français</a></p>
 {block("en")}

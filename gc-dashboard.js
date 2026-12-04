@@ -453,9 +453,9 @@ function branchRow(r,meta,dept){
  return {branch:branchLabel(branch),group:branchLabel(demo),question:branchLabel(q),code:q?.id||'',values:r.slice(3)};
 }
 function branchCsv(rows,meta,dept){
- const cols=[L('Branch or second-level unit','Direction ou unité de deuxième niveau'),L('Respondent group','Groupe de répondants'),L('Survey question','Question du sondage'),...meta.schema.map(x=>x)];
+ const cols=[L('Department or agency','Ministère ou organisme'),L('Branch or second-level unit','Direction ou unité de deuxième niveau'),L('Respondent group','Groupe de répondants'),L('Survey question','Question du sondage'),...meta.schema.map(x=>x)];
  const lines=[cols];
- rows.forEach(r=>{const a=branchRow(r,meta,dept);lines.push([a.branch,a.group,a.question,...a.values.map(branchValue)]);});
+ rows.forEach(r=>{const a=branchRow(r,meta,dept);lines.push([branchLabel(dept),a.branch,a.group,a.question,...a.values.map(branchValue)]);});
  const quoted=v=>{let x=String(v===null?'':v);if(/^\s*[=+@]/.test(x)||/^\s*-(?!\d+(?:[.,]\d+)?\s*$)/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"';};
  const blob=new Blob(['\ufeff'+lines.map(row=>row.map(quoted).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
  const href=URL.createObjectURL(blob),el=document.createElement('a');
@@ -484,6 +484,7 @@ function branchFullTable(host,rows,meta,dept,request){
  '<div><label for="gce-branch-question">'+escape(L('Survey question','Question du sondage'))+'</label><select id="gce-branch-question"><option value="key">'+escape(L('Workplace experience questions','Questions sur l’expérience au travail'))+'</option><option value="all">'+escape(L('All questions (207 in source)','Toutes les questions (207 dans la source)'))+'</option>'+metaQs.map(([v,n])=>'<option value="'+escape(v)+'">'+escape(n)+'</option>').join('')+'</select></div>'+
  '</div>'+
  '<p class="gce-explain">'+escape(L('Choose a unit, group or question to narrow the results. Only 18 rows appear at once. “Response option” codes depend on the question and are not interchangeable. Suppressed and unpublished values are never treated as zero.','Choisissez une unité, un groupe ou une question pour préciser les résultats. Seulement 18 lignes sont affichées à la fois. Les codes des options de réponse dépendent de la question et ne sont pas interchangeables. Les valeurs supprimées ou non publiées ne sont jamais considérées comme des zéros.'))+'</p>'+
+ '<p id="gce-branch-context" class="gce-explain" aria-live="polite"></p>'+
  '<div class="gce-table-actions"><button type="button" id="gce-branch-download" class="gce-download">'+escape(L('Download filtered results (CSV)','Télécharger les résultats filtrés (CSV)'))+'</button></div>'+
  '<div class="gce-table-wrap" role="region" tabindex="0" aria-label="'+escape(L('2024 branch survey results','Résultats du sondage de 2024 par direction'))+'">'+
  '<table id="gce-branch-complete" data-gcw-ready="yes"><caption>'+escape(L('2024 Public Service Employee Survey by second-level unit, question and respondent group','Sondage auprès des fonctionnaires fédéraux de 2024 selon la direction, la question et le groupe de répondants'))+'</caption><thead><tr>'+
@@ -512,7 +513,7 @@ function branchFullTable(host,rows,meta,dept,request){
     ['MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'].map(k=>'<td>'+escape(branchValue(r[indices[k]]))+'</td>').join('')+'</tr>';
   }).join('');
   status.textContent=current.length?pageText(page,current.length):L('No published rows match these selections.','Aucune ligne publiée ne correspond à ces choix.');
-  const vt=tbody.closest('table');vt._gceVisualData={headers:[L('Branch','Unité'),L('Employee group','Groupe'),L('Question','Question'),'MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'],rows:current.map(r=>{const a=branchRow(r,meta,dept);return [a.branch,a.group,a.question,...['MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'].map(k=>branchValue(r[indices[k]]))];}),title:vt.caption?.textContent||L('Organizational units','Unités organisationnelles'),scope:'filtered',lang:lang()?'fr':'en'};window.GCEquityVisuals?.update(vt);
+  const vt=tbody.closest('table');const context=[branchLabel(dept),unit.selectedOptions[0]?.textContent,group.selectedOptions[0]?.textContent,question.selectedOptions[0]?.textContent].filter(Boolean).join(' · ');$('gce-branch-context').textContent=context;vt.caption.textContent=L('2024 Public Service Employee Survey','Sondage auprès des fonctionnaires fédéraux de 2024')+' · '+context;vt._gceVisualData={headers:[L('Branch or unit','Direction ou unité'),L('Respondent group','Groupe de répondants'),L('Survey question','Question du sondage'),...['MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'].map(k=>labels[k][0])],rawHeaders:['Branch','Respondent group','Survey question','MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'],rows:current.map(r=>{const a=branchRow(r,meta,dept);return [a.branch,a.group,a.question,...['MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'].map(k=>branchValue(r[indices[k]]))];}),title:vt.caption?.textContent||L('Organizational units','Unités organisationnelles'),scope:'filtered',lang:lang()?'fr':'en'};window.GCEquityVisuals?.update(vt);
   $('gce-branch-prev').disabled=page===0;
   $('gce-branch-next').disabled=(page+1)*PAGE_ROWS>=current.length;
  }
@@ -717,6 +718,16 @@ function publicTables(){
  [L('Question and response','Question et réponse'),L('All respondents (%)','Tous les répondants (%)'),...(sgKey!=='all'?[groupWord(current)+' (%)']:[])],
  qs.map(q=>[questionName(q),P(all[q]),...(sgKey!=='all'?[P(by[sgKey]?.[q])]:[])]),'public-survey-2024'),
  L('2024 Public Service Employee Survey','Sondage auprès des fonctionnaires fédéraux de 2024'),source.pses);
+ // Compare the same published survey measure across organizations for every
+ // employee group. Include only rows that have an actual published group value.
+ if(sgKey!=='all'){
+  const organizations=Object.entries(m.EEG_DEPT).filter(([name])=>name!=='Public Service').sort((a,b)=>deptName(a[0]).localeCompare(deptName(b[0]),lang()?'fr':'en'));
+  const rows=organizations.flatMap(([name,record])=>qs.filter(q=>number(record[sgKey]?.[q])!==null).map(q=>[deptName(name),questionName(q),P(m.PSES_DEPT[name]?.[q]),P(record[sgKey][q])]));
+  out+=sCard('public-survey-by-organization',L('2024 employee survey: compare organizations for the selected group','SAFF 2024 : comparer les organismes pour le groupe choisi'),
+   L('Published results for the measures in this extract. Search by organization or question code, sort columns, or download the full table. Only published group values appear; a missing result is not zero. All-respondent values are separate benchmarks, not a different employee group.','Résultats publiés pour les mesures de cet extrait. Recherchez un organisme ou un code de question, triez les colonnes ou téléchargez le tableau complet. Seules les valeurs publiées du groupe figurent ici; une valeur manquante ne vaut pas zéro. Les valeurs de l’ensemble des répondants sont des repères distincts, et non un autre groupe.'),
+   table(L('2024 survey results by organization and question','Résultats du SAFF 2024 par organisme et question'),[L('Organization','Organisme'),L('Question and response','Question et réponse'),L('All respondents (%)','Tous les répondants (%)'),groupWord(current)+' (%)'],rows,'public-pses-2024-'+current+'-organizations'),
+   L('2024 Public Service Employee Survey','Sondage auprès des fonctionnaires fédéraux de 2024'),source.pses);
+ }
  const yoy=m.YOY['Public Service']||{};
  out+=sCard('public-survey-change',L('Change in survey results, 2022 to 2024','Évolution des résultats du sondage, 2022 à 2024'),
  L('Comparisons are for all public service respondents, not broken down by the selected group. A positive numerical change is not necessarily a favourable outcome.','Ces comparaisons portent sur tous les répondants de la fonction publique, sans ventilation par le groupe choisi. Une augmentation numérique n’est pas nécessairement un résultat favorable.'),
@@ -732,6 +743,13 @@ function publicTables(){
  [L('Question and measured response','Question et réponse mesurée'),L('All respondents (%)','Tous les répondants (%)'),...(sgKey!=='all'?[groupWord(current)+' (%)']:[])],
  Object.keys(questions).map(id=>[id+' · '+L(questions[id].en,questions[id].fr),P(staff.all?.[id]),...(sgKey!=='all'?[P(staff[sgKey]?.[id])]:[])]),'public-staffing-2025'),
  L('Public Service Commission, 2025 survey','Commission de la fonction publique, sondage de 2025'),D.snps.dataset);
+ // Reuse the same hosted staffing-survey organization extract across groups.
+ if(sgKey!=='all'){
+  const entries=Object.entries(D.snps.orgs).filter(([name])=>!['Federal Public Service','Public Service'].includes(name)).sort((a,b)=>deptName(a[0]).localeCompare(deptName(b[0]),lang()?'fr':'en'));
+  const rows=entries.flatMap(([name,v])=>Object.keys(questions).filter(q=>number(v[sgKey]?.[q])!==null).map(q=>[lang()?v.fr||deptName(name):name,q+' · '+L(questions[q].en,questions[q].fr),L(questions[q].base,questions[q].base_fr),P(v.all?.[q]),P(v[sgKey][q])]));
+  const identityLink=current==='lgbt'&&!rows.length?'<p><a href="pride-fierte/?lang='+(lang()?'fr':'en')+'#staffing">'+L('See staffing survey results by 2SLGBTQIA+ identity','Consulter les résultats sur la dotation selon l’identité 2ELGBTQIA+')+'</a></p>':'';
+  out+=sCard('public-staffing-survey-by-organization',L('2025 staffing survey by organization','Sondage sur la dotation de 2025 par organisme'),L('Published group results only. Question populations differ. Missing results are not zero. When the group is absent in this extract, consult its specialized page and the original survey tables.','Résultats publiés du groupe seulement. Les populations varient selon la question. Les résultats manquants ne valent pas zéro. Si le groupe est absent de cet extrait, consultez sa page spécialisée et les tableaux originaux du sondage.'),table(L('Staffing survey by organization and question','Sondage sur la dotation par organisme et question'),[L('Organization','Organisme'),L('Question','Question'),L('Respondent population','Population de répondants'),L('All respondents (%)','Tous les répondants (%)'),groupWord(current)+' (%)'],rows,'public-snps-2025-'+current+'-organizations')+identityLink,L('2025 Staffing and Non-Partisanship Survey','Sondage sur la dotation et l’impartialité politique de 2025'),lang()?D.snps.dataset_fr||D.snps.dataset:D.snps.dataset);
+ }
  // Public Service Commission employment equity funnel, 2013–2023; don't mix with 2024–25 annual TBS flow.
  const ps=D.psc,years=Object.keys(ps.appointments).filter(y=>ps.applicants[y]).sort();
  const eeKeys=['w','i','d','v'],picked=eeKeys.includes(current)?[current]:current==='all'?eeKeys:[];
@@ -906,11 +924,11 @@ function applyTopics(scope){
  for(const el of targets){
   if(!el.id||el.classList.contains('gce-summary'))continue;
   if(el.dataset.gceAlways==='true'){el.hidden=false;continue;}
-  const categories=el.dataset.gceTopics?el.dataset.gceTopics.split(' '):el.id==='org-profile-action'?['workforce','experience','staffing','commitments','plans','sources']:el.id==='public-added-sources'?['workforce','experience','staffing','sources']:el.id==='org-added-sources'?['workforce','sources']:el.id==='org-additional-psc'?['workforce','staffing']:el.id==='org-branches'?['experience','branches']:el.id==='org-staffing'?['experience','staffing']:el.id==='public-staffing-survey'?['experience','staffing']:el.id==='public-workforce-flow'?['workforce','staffing']:tableCategory(el.id,scope)==='sources'?['sources']: [tableCategory(el.id,scope)];
+  const categories=el.dataset.gceTopics?el.dataset.gceTopics.split(' '):el.id==='org-profile-action'?['workforce','experience','staffing','commitments','plans','sources']:el.id==='public-added-sources'?['workforce','experience','staffing','sources']:el.id==='org-added-sources'?['workforce','sources']:el.id==='org-additional-psc'?['workforce','staffing']:el.id==='org-branches'?['experience','branches']:el.id==='org-staffing'?['experience','staffing']:['public-staffing-survey','public-staffing-survey-by-organization'].includes(el.id)?['experience','staffing']:el.id==='public-workforce-flow'?['workforce','staffing']:tableCategory(el.id,scope)==='sources'?['sources']: [tableCategory(el.id,scope)];
   el.hidden=value!=='all'&&!categories.includes(value);
   el.querySelectorAll('[data-gce-topics]').forEach(child=>{child.hidden=value!=='all'&&!child.dataset.gceTopics.split(' ').includes(value);});
  }
- if(scope==='public'){const related=$('related-public-resources');if(related)related.hidden=!!selected||(value!=='all'&&value!=='sources');}
+ if(scope==='public'){const related=$('related-public-resources');if(related)related.hidden=!!selected;}
  const status=$(scope+'-topic-status');
  if(status){
   const total=targets.filter(el=>el.querySelector('table')||el.querySelector('h3')||el.id==='org-branches'||el.id==='org-complete-sources').length;
@@ -926,7 +944,7 @@ function updateSectionIndex(scope,targets){
  const sections=targets.filter(el=>!el.hidden&&el.id&&el.querySelector('h3')&&!el.classList.contains('gce-profile-hero'));
  const signature=(lang()?'fr':'en')+'|'+sections.map(el=>el.id+'|'+el.querySelector('h3').textContent).join('|');
  if(host.dataset.signature===signature)return;
- const opened=host.querySelector('details')?.open??(scope!=='org');
+ const opened=host.querySelector('details')?.open??false;
  host.dataset.signature=signature;host.hidden=!sections.length;
  host.innerHTML=sections.length?'<details'+(opened?' open':'')+'><summary>'+escape(scope==='org'?L('Detailed table index','Index détaillé des tableaux'):L('On this page','Sur cette page'))+'</summary><nav aria-label="'+escape(L('Data sections','Sections de données'))+'"><ul>'+sections.map(el=>'<li><a href="#'+el.id+'">'+escape(el.querySelector('h3').textContent)+'</a></li>').join('')+'</ul></nav></details>':'';
 }
@@ -940,15 +958,22 @@ function restoreSelectionURL(){
  const p=new URL(location.href).searchParams,scope=selected?'org':'public';
  const orgTopic=p.get('orgTopic'),orgPicker=$('org-topic-picker');
  if(orgTopic&&orgPicker&&[...orgPicker.options].some(o=>o.value===orgTopic))orgPicker.value=orgTopic;
+ // Preserve a shared equity-group selection before an organization is chosen.
+ // This lets every group page open the same department or branch explorer.
+ const requestedGroup=p.get('group')||'all',groupAliases={black:'b',indigenous:'i',ind:'i',racialized:'v',rac:'v',women:'w',woman:'w',disability:'d',pwd:'d',men:'man'};
+ const groupValue=groupAliases[requestedGroup]||requestedGroup;
+ // A department-specific saved selection must not overwrite the independent public-service filter.
+ if(!selected)for(const area of ['org','public']){const picker=$(area+'-group-picker');if(picker&&[...picker.options].some(o=>o.value===groupValue))picker.value=groupValue;}
  for(const [suffix,key] of [['group-picker','group'],['topic-picker','topic']]){const el=$(scope+'-'+suffix),raw=p.get(key)||'all',aliases={black:'b',indigenous:'i',ind:'i',racialized:'v',rac:'v',women:'w',woman:'w',disability:'d',pwd:'d',men:'man'},v=key==='group'?(aliases[raw]||raw):raw;if(el&&[...el.options].some(o=>o.value===v))el.value=v;}
 }
+function revealAnchor(target){if(!target)return;for(let node=target;node;node=node.parentElement){if(node.tagName==='DETAILS')node.open=true;}}
 function restoreNavigation(){
  if(!D)return;
  const url=new URL(location.href),requested=url.searchParams.get('org')||url.searchParams.get('dept')||'',page=D.departmentPages?.organizations.find(o=>o.id===departmentLinkID(requested)),name=organizationNames.find(n=>norm(n)===norm(page?.en||requested))||'';
  $('org-search').value='';filterOrganizations();$('org-picker').value=name;selected=name;
  restoreSelectionURL();renderOrg();if(!selected)publicTables();
  const target=$(url.hash.slice(1));
- if(target){if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({block:'start'});}
+ if(target){revealAnchor(target);target.scrollIntoView({block:'start'});}
 }
 function updateStatic(){
  document.querySelectorAll('[data-gce-en]').forEach(el=>{const value=lang()?el.dataset.gceFr:el.dataset.gceEn;if(el.tagName==='INPUT')el.placeholder=value;else el.textContent=value;});
@@ -972,8 +997,8 @@ document.addEventListener('click',e=>{
  if(!same)return;
  const hash=next.hash;
  if(!hash)return;
- if(a.classList.contains('gce-primary-choice')){const area=hash==='#department-data'?'org':'public';$(area+'-topic-picker').value='all';applyTopics(area);}
- if(selected&&/^#(?:equity-data|public-|related-public-resources)/.test(hash)){
+ if(a.classList.contains('gce-primary-choice')&&['#department-data','#equity-data'].includes(hash)){const area=hash==='#department-data'?'org':'public';$(area+'-topic-picker').value='all';applyTopics(area);}
+ if(selected&&/^#(?:equity-data|public-|related-public-resources|barrier-start|guided-start|staffing-summary|staffing-headlines|employee-network-history)/.test(hash)){
   const picker=$('org-picker');if(picker){picker.value='';renderOrg();}
   if(!$('public-output').children.length)publicTables();
  }
@@ -983,7 +1008,7 @@ document.addEventListener('click',e=>{
   if(picker){picker.value=topic;applyTopics(scope);}
  }
  const target=document.getElementById(hash.slice(1));
- if(target){e.preventDefault();if(target.tagName==='DETAILS')target.open=true;const url=new URL(location.href);url.hash=hash;history.pushState(null,'',url.pathname+url.search+url.hash);target.scrollIntoView({block:'start'});const focus=target.querySelector('h2,h3')||target;focus.setAttribute('tabindex','-1');focus.focus({preventScroll:true});}
+ if(target){e.preventDefault();revealAnchor(target);const url=new URL(location.href);url.hash=hash;history.pushState(null,'',url.pathname+url.search+url.hash);target.scrollIntoView({block:'start'});const focus=target.querySelector('h2,h3')||target;focus.setAttribute('tabindex','-1');focus.focus({preventScroll:true});}
 });
 window.addEventListener('popstate',restoreNavigation);
 $('org-picker')?.addEventListener('change',()=>renderOrg());
@@ -998,6 +1023,6 @@ new MutationObserver(()=>{clearTimeout(rerenderTimer);rerenderTimer=setTimeout(u
  updateStatic();D=await load();updateGroupLabels();populatePicker();restoreSelectionURL();renderOrg();$('gce-loading').hidden=true;
  let indexTimer;
  new MutationObserver(()=>{clearTimeout(indexTimer);indexTimer=setTimeout(()=>{applyTopics(selected?'org':'public');},90);}).observe(root,{childList:true,subtree:true});
- const hash=location.hash.slice(1),target=$(hash);if(target?.tagName==='DETAILS'){target.open=true;target.scrollIntoView({block:'start'});}else if(target&&/^public-/.test(hash)){$('public-topic-picker').value=tableCategory(hash,'public');applyTopics('public');target.scrollIntoView({block:'start'});}
+ const hash=location.hash.slice(1),target=$(hash);if(target&&(target.tagName==='DETAILS'||target.closest('details'))){revealAnchor(target);target.scrollIntoView({block:'start'});}else if(target&&/^public-/.test(hash)){$('public-topic-picker').value=tableCategory(hash,'public');applyTopics('public');target.scrollIntoView({block:'start'});}
 }catch(e){const status=$('gce-loading');if(status)status.textContent=L('The published data could not be loaded. Please reload the page.','Impossible de charger les données publiées. Veuillez recharger la page.');console.error('GC Equity data tables:',e);}})();
 })();

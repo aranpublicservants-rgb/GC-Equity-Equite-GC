@@ -1,0 +1,33 @@
+name: Verify restored copies against the publisher
+# Streams each original listed in assets/restored-datasets.json from open.canada.ca and compares its SHA-256,
+# size and every row with the per-organization partitions kept on the site (scripts/verify-restored-publisher-copies.py).
+on:
+  schedule:
+    - cron: '41 10 5 * *'   # monthly
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/verify-restored-publisher-copies.py', '.github/workflows/restored-publisher-copies.yml', 'assets/restored-datasets.json']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ['1/3', '2/3', '3/3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare bytes and rows with the publisher's originals
+        run: python scripts/verify-restored-publisher-copies.py --shard "${{ matrix.shard }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: restored-publisher-copies-${{ strategy.job-index }}
+          path: restored-publisher-copies-*.json
+          retention-days: 30

@@ -45,6 +45,18 @@ SELF = {OUT.name, REGISTER.name, PRIOR.name, 'source-reconciliation-2026-11-24.j
 RULE_EXCLUDED = {'GC-0460': 'site content rule: no vaccination data'}
 # Reviewed "used in analysis" decisions (data/register-analysis-review-*.json). Text matching credits an entry whenever
 # its dataset page is linked; these entries were checked by reading the code.
+# Restored originals kept as per-organization partitions (assets/restored-datasets.json) and the result of the publisher
+# check (docs/project-inventory/restored-publisher-copies.json): an entry whose source is that resource is hosted as the
+# partitions, and verified when the check found the same bytes and the same rows.
+_rest = ROOT / 'assets/restored-datasets.json'
+_chk = ROOT / 'docs/project-inventory/restored-publisher-copies.json'
+RESTORED = {}
+_checks = json.loads(_chk.read_text(encoding='utf-8'))['files'] if _chk.exists() else {}
+for _f in (json.loads(_rest.read_text(encoding='utf-8'))['files'] if _rest.exists() else []):
+    _m = re.search(r'/resource/([0-9a-f-]{36})', _f.get('publisherUrl') or '')
+    if _m and _f.get('partitions'):
+        RESTORED[_m.group(1)] = {'paths': sorted(p['path'] for p in _f['partitions'].values()),
+                                 'match': _checks.get(_f['originalName'], {}).get('status') == 'match'}
 ANALYSIS_REVIEW = {}
 for _f in sorted((ROOT / 'data').glob('register-analysis-review-*.json')):
     for _id, _r in json.loads(_f.read_text(encoding='utf-8'))['entries'].items():
@@ -114,8 +126,8 @@ def read_text_files():
         slug = org.get('slug') or org.get('id') or ''
         if slug:
             org_dirs.add(slug.strip('/').split('/')[0])
-    org_dirs |= {p.parent.name for p in ROOT.glob('*/index.html')
-                 if (p.parent / 'index.html').read_text(encoding='utf-8', errors='ignore').count('dept-') > 0}
+    # Only registered organization profiles count as departmental pages.
+    # Group and history pages can also have department filters and dept-* IDs.
     for p in ROOT.rglob('*'):
         if not p.is_file() or SKIP_DIRS & set(p.parts) or p.name in SELF:
             continue
@@ -153,7 +165,9 @@ def keys_for(entry, hosted_paths):
     for path in hosted_paths:
         keys.add(path)
         name = path.split('/')[-1]
-        if len(name) > 12:
+        # A stored web page is always saved as page-snapshot.html.gz, so the bare
+        # name identifies 21 different entries; match it only by its full path.
+        if len(name) > 12 and name != 'page-snapshot.html.gz':
             keys.add(name)
     return keys
 
@@ -323,6 +337,11 @@ def main():
                 verified = 'sha256'
             elif expected and p.suffix == '.gz' and hashlib.sha256(gzip.decompress(p.read_bytes())).hexdigest() == expected:
                 verified = 'sha256-of-decompressed-original'
+        _rm = re.search(r'/resource/([0-9a-f-]{36})', url)
+        if _rm and _rm.group(1) in RESTORED and not hosted:
+            hosted = RESTORED[_rm.group(1)]['paths']
+            if RESTORED[_rm.group(1)]['match']:
+                verified = 'publisher-check-sha256-and-rows'
         size = None if e['id'] in REVIEWED_RESOURCE_URLS else e.get('bytes')
         same = sizes.get(size, []) if size and size > 400 else []
         if hosted and not verified and any(p in hosted for p, _ in same):
@@ -332,7 +351,20 @@ def main():
             path, how = same[0]
             hosted = [path]
             verified = 'exact-size-' + how
-        for f in gaps.get(e['id'], []):
+        gap_files = gaps.get(e['id'], [])
+        # A dataset-level download stores every file on the shared dataset page. When some of them have exactly the
+        # register's recorded size for this entry, those are this entry's file (for example the French table only);
+        # the others belong to sibling entries and are not this entry's copy.
+        exact = [f for f in gap_files if e.get('bytes') and f.get('bytes') == e.get('bytes')]
+        if exact and len(exact) < len(gap_files):
+            gap_files = exact
+        # English and French tables can have the same size: an entry named "(EN)" or "(FR)" keeps its own language.
+        lang = re.search(r'\((EN|FR)\)\s*$', e.get('name', ''))
+        if lang and len(gap_files) > 1:
+            french = lambda f: bool(re.search(r'(effectif|statistiques|-mars-|[-_]fr(a)?[._-]|francais)', (f.get('url') or f.get('path') or '').lower()))
+            same_lang = [f for f in gap_files if french(f) == (lang.group(1) == 'FR')]
+            if same_lang: gap_files = same_lang
+        for f in gap_files:
             if e['id'] in REVIEWED_RESOURCE_URLS and f.get('url') != url:
                 continue
             # Copies made by scripts/fetch-register-gaps.py: check the stored bytes again.

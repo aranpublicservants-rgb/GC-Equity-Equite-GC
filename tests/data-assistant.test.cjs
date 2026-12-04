@@ -66,3 +66,45 @@ test('reviewed legal names resolve to one selector choice and preserve published
  assert.notEqual(key('National Defence'),key('Canadian Armed Forces'));
  assert.notEqual(key('Indigenous Services Canada'),key('Crown-Indigenous Relations and Northern Affairs Canada'));
 });
+
+test('large CSV preview handles chunk boundaries, accents, quotes and organization scope',async()=>{
+ const csv='\ufeffDepartment,Question,Value,Note\r\nHealth Canada,Q1,99,Published\r\nFisheries and Oceans Canada,Q65,x,"Libellé ""français"", line\r\nwrapped"\r\nPêches et Océans Canada,Q26,7,Published\r\nFederal Public Service,Q65,55,National\r\nFisheries and Oceans Canada Total,Q65,8,Published';
+ const bytes=new TextEncoder().encode(csv);
+ const stream=()=>new ReadableStream({start(c){for(const b of bytes)c.enqueue(Uint8Array.of(b));c.close();}});
+ const coverage={organization:'Fisheries and Oceans Canada',field:'Department'},key=n=>F.normalize(n)==='pechesetoceanscanada'?'fisheriesandoceanscanada':F.normalize(n);
+ const baseline=F.organizationRows(F.parseCSV(csv),coverage,key);
+ assert.deepEqual(await F.previewCSV(stream(),coverage,{key}),{head:['Department','Question','Value','Note'],rows:baseline,truncated:false});
+ const preview=await F.previewCSV(stream(),coverage,{key,limit:1});assert.equal(preview.truncated,true);assert.deepEqual(preview.rows,baseline.slice(0,1));
+ assert.deepEqual((await F.previewCSV(stream(),coverage,{key,query:'Libellé français'})).rows,baseline.slice(0,1));
+ assert.deepEqual((await F.previewCSV(stream(),coverage,{key,query:'Q26'})).rows,baseline.slice(1,2));
+ assert.equal((await F.previewCSV(stream(),coverage,{key,query:'Q404'})).truncated,false);
+ await assert.rejects(F.previewCSV(stream(),{...coverage,field:'Missing'},{key}),/organization field missing/);
+});
+
+test('large CSV preview stops reading when it hits the result budget',async()=>{
+ let cancelled=false,i=0;
+ const byte=s=>new TextEncoder().encode(s);
+ const stream=new ReadableStream({
+  pull(c){if(i++>4)throw Error('reader failed to stop');c.enqueue(byte(i===1?'Question,Value\n':'Q1,2\n'));},
+  cancel(){cancelled=true;}
+ });
+ assert.deepEqual(await F.previewCSV(stream,{}, {limit:1}),{head:['Question','Value'],rows:[['Q1','2']],truncated:true});
+ assert.ok(cancelled);
+});
+
+test('known archived PSES files retain Windows-1252 punctuation and accented text',async()=>{
+ const source='data/open-canada-2026-11/pses-2018/2018_PSES_SAFF_Subset-1_Sous-ensemble-1.csv.gz';
+ assert.equal(F.archiveEncoding(source),'windows-1252');
+ assert.equal(F.archiveEncoding('data/open-canada-2026-11/other.csv.gz'),'utf-8');
+ const stream=new ReadableStream({start(c){c.enqueue(Uint8Array.from(Buffer.from('Question,Value\nDid you?,\xe9\x92','latin1')));c.close();}});
+ assert.deepEqual((await F.previewCSV(stream,{}, {encoding:F.archiveEncoding(source)})).rows,[['Did you?','é’']]);
+});
+
+test('large archive indexes include employers beyond the sampled first rows',()=>{
+ const org='Fisheries and Oceans Canada',find=p=>data.datasets.find(e=>e.path===p);
+ for(const suffix of ['pses-2024/subset-1-sous-ensemble-1.csv.gz','snps-2018/CFPPSC_SNPS08.csv.gz','snps-2021/CFPPSC_SNPS08.csv.gz']){
+  const e=find('data/open-canada-2026-11/'+suffix);
+  assert.ok(F.resolve(e,{scope:'org',organization:org}),suffix);
+  assert.equal(F.resolve(e,{scope:'org',organization:'Fictitious employer for regression tests'}),null);
+ }
+});

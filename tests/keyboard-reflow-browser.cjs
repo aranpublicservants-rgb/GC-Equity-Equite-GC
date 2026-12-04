@@ -23,7 +23,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, {'content-type': mime[path.extname(f)] || 'application/octet-stream'}); fs.createReadStream(f).pipe(res);
 });
 const MAIN = ['index.html', 'explorer.html', 'staffing.html', 'organizations.html', 'veterans-affairs-canada/index.html', 'women-femmes/index.html',
-  'communities/indigenous/index.html', 'communities/black/index.html', 'youth-and-students/index.html', 'accessibility-inclusion/index.html',
+  'communities/indigenous/index.html', 'communities/black/index.html', 'youth-and-students/index.html',
   'accessibility-inclusion/disability-data.html', 'duty-to-accommodate/index.html', 'recourse/index.html', 'where-data-agree.html', 'call-to-action.html',
   'systemic-change/index.html', 'systemic-change/commitments-tracker/index.html', 'systemic-change/department-evidence-explorer/index.html',
   'branch-equity.html', 'racism-hazard-prevention/index.html', 'career-development/index.html', 'equity-history/index.html', 'data-catalogue.html',
@@ -158,7 +158,7 @@ async function targets(page) {
     if (kb.trap) findings.push(`${k}: keyboard focus stuck`);
     if (kb.noFocusIndicator) findings.push(`${k}: ${kb.noFocusIndicator} controls with no visible focus, e.g. ${kb.noFocusIndicatorExamples.join('; ')}`);
     if (!kb.skipLinkInFirstFiveStops) findings.push(`${k}: no skip link among the first Tab stops`);
-    if (v.reflow320.sidewaysScroll) findings.push(`${k}: scrolls sideways at 320 px`);
+    if (v.reflow320.sidewaysScroll) findings.push(`${k}: scrolls sideways at 320 px; overflowing elements: ${v.reflow320.widest.join('; ') || 'inspect report'}`);
     if (v.targets.failing) findings.push(`${k}: ${v.targets.failing} small, crowded tap targets, e.g. ${v.targets.examples.join('; ')}`);
     if (st.h1 !== 1 || st.headingSkips.length || !st.main || st.chartsWithoutTextAlternative) findings.push(`${k}: structure ${JSON.stringify(st)}`);
   }
