@@ -116,3 +116,35 @@ html:not([data-theme=contrast]) figure svg[role=img] [stroke="var(--rust)"]{stro
 #band svg circle[fill="#1A1F1D"]{fill:#143759}
 #band svg circle[fill="#4C5652"]{fill:#2D6099}
 #band svg circle[fill="#D2D7D1"]{fill:#9EB5CE}
+
+/* A red rule marks each graph, not every individual item or source link. */
+.gce-department-standard :is(.dv-reading,.evidence-chart,.dp-bars,.isc-bars,.gce-profile-chart):not([hidden]){
+ border-block-start:2px solid var(--gce-page-rule,#B33C48);
+ margin-block-start:1.65rem;
+ padding-block-start:.9rem;
+}
+.gce-department-standard .dv-reading{
+ border-inline:0;border-block-end:0;border-radius:0;padding-inline:0;
+ background:transparent;color:inherit;
+}
+.dv-reading .dv-figure{margin-block-start:.2rem}
+.dv-reading-options,.dv-reading-formats{margin-block:.5rem;padding:.25rem 0}
+.dv-reading-options>summary,.dv-reading-formats>summary{cursor:pointer;font-weight:650}
+.dv-reading-options .dv-toolbar{margin-block:.6rem}
+.dv-reading-options .dv-controls{margin-block:0}
+.dv-reading .dv-details,.dv-reading .dv-method,.dv-reading .dv-note{font-size:.88rem}
+.dv-reading-bars{display:none}
+@media(max-width:650px){
+ .dv-responsive-bars>.dv-svg{display:none}
+ .dv-responsive-bars>.dv-reading-bars{display:grid;gap:.75rem;list-style:none;margin:0;padding:.65rem}
+ .dv-responsive-bars+.dv-details{display:none}
+ .dv-reading-bars>li{display:grid;gap:.28rem;min-width:0;color:#142C46}
+ .dv-reading-line{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
+ .dv-reading-measure{width:100%;font-size:.88rem}
+ .dv-reading-track{flex:1;min-width:2rem;height:.65rem;background:var(--gce-chart-pale);border-radius:.2rem;overflow:hidden}
+ .dv-reading-track>span{display:block;height:100%;background:var(--gce-chart-primary)}
+ .dv-reading-comparison .dv-reading-track>span{background:var(--gce-chart-comparison)}
+ .dv-reading .dv-downloads{align-items:start}
+}
+[data-theme=dark] .dv-reading .dv-frame.dv-responsive-bars{background:#152537}
+[data-theme=dark] .dv-reading-bars>li{color:#EDF4FB}
