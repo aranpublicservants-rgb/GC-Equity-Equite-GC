@@ -128,11 +128,12 @@ html:not([data-theme=contrast]) figure svg[role=img] [stroke="var(--rust)"]{stro
  background:transparent;color:inherit;
 }
 .dv-reading .dv-figure{margin-block-start:.2rem}
-.dv-reading-options,.dv-reading-formats{margin-block:.5rem;padding:.25rem 0}
-.dv-reading-options>summary,.dv-reading-formats>summary{cursor:pointer;font-weight:650}
+.dv-reading-options,.dv-reading-formats{margin-block:.5rem;padding:.25rem 0}.dv-reading-formats{display:flex;gap:.5rem;flex-wrap:wrap}
+.dv-reading-options>summary{cursor:pointer;font-weight:650}
 .dv-reading-options .dv-toolbar{margin-block:.6rem}
 .dv-reading-options .dv-controls{margin-block:0}
 .dv-reading .dv-details,.dv-reading .dv-method,.dv-reading .dv-note{font-size:.88rem}
+.dv-reading .dv-details:not(.dv-point-selected){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 .dv-reading-bars{display:none}
 @media(max-width:650px){
  .dv-responsive-bars>.dv-svg{display:none}

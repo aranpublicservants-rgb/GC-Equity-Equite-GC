@@ -278,7 +278,6 @@ jobs:
                 if(await visual.locator('..').locator('table').isVisible())throw Error('Chart-only choice did not hide its table');
                 await visual.getByRole('combobox',{name:'Chart type',exact:true}).selectOption('heatmap');
                 if(!await visual.locator('svg [data-point]').count())throw Error('Heatmap cells missing');
-                if(await visual.locator('.dv-reading-formats').count())await visual.locator('.dv-reading-formats > summary').click();
                 const [chartImage]=await Promise.all([page.waitForEvent('download'),visual.getByRole('button',{name:'Download chart (PNG)',exact:true}).click()]);
                 const imageBytes=fs.readFileSync(await chartImage.path());
                 if(imageBytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a')throw Error('Chart PNG download invalid');
