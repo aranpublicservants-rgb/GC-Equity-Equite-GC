@@ -55,6 +55,9 @@
 #snps-groups .psx-controls[hidden]{display:none}
 #snps-groups .psx-controls label{display:grid;gap:.25rem;min-width:0}
 #snps-groups .psx-controls select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#staffing-volumes{border-top:2px solid #b23844;padding-top:1rem;scroll-margin-top:5rem}
+#staffing-volumes .ar1-sort{color:inherit;background:none;border:0;font:inherit;font-weight:inherit;text-align:start;cursor:pointer}
+#staffing-volumes .ar1-controls input{box-sizing:border-box;max-width:100%}
 </style>
 <link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><link rel="stylesheet" href="./assets/pses-explorer.css"><script defer data-gce-extension="gc-staffing-explorer.js" src="./gc-staffing-explorer.js?v=20261203-1"></script><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
 <body class="gcw-page">
@@ -69,6 +72,7 @@
 <li><a href="#students" data-i18n="jumpStudents">Students</a></li>
 <li><a href="#organizations" data-i18n="jumpOrg">By organization</a></li>
 <li><a href="#snps-groups" data-i18n="jumpSnps">Staffing survey by group</a></li>
+<li><a href="#staffing-volumes" data-ar1-en="Hiring and tenure" data-ar1-fr="Embauche et durée d’emploi">Hiring and tenure</a></li>
 <li><a href="#files" data-i18n="jumpFiles">All data files</a></li>
 <li><a href="#method" data-i18n="jumpMethod">How to read these tables</a></li>
 </ul>
@@ -136,6 +140,35 @@
 <div id="snps-groups-fr" lang="fr" hidden></div>
 </section>
 
+<section class="cta-section" id="staffing-volumes" aria-labelledby="staffing-volumes-title">
+<h2 id="staffing-volumes-title" data-ar1-en="Hiring and staffing by tenure" data-ar1-fr="Embauche et dotation selon la durée d’emploi">Hiring and staffing by tenure</h2>
+<p data-ar1-en="Browse Public Service Commission counts and shares from 1996–97 to 2024–25. The years available depend on the measure. These figures are not broken down by equity group." data-ar1-fr="Explorez les nombres et les proportions de la Commission de la fonction publique de 1996-1997 à 2024-2025. Les années disponibles varient selon la mesure. Ces chiffres ne sont pas ventilés par groupe d’équité.">Browse Public Service Commission counts and shares from 1996–97 to 2024–25. The years available depend on the measure. These figures are not broken down by equity group.</p>
+<div id="ar1-tool"></div>
+<noscript><p>The interactive table needs JavaScript. See the publisher files below. / Le tableau interactif nécessite JavaScript. Consultez les fichiers de la source ci-dessous.</p></noscript>
+<details lang="en" data-ar1-notes>
+<summary>How to read this table</summary>
+<ul>
+<li>Counts are reported hiring or staffing activities, not a workforce headcount. Percentages are shares of appointments. “Not published” is not zero. The staffing-by-source rows from AR1H cover new indeterminate executives only.</li>
+<li>New indeterminate employees include both new hires and term conversions. Do not add those categories again. The total hiring rows sum the four published tenure categories.</li>
+<li>Tenure transitions join legacy results through 2017–18 with regional sums from the current file starting in 2018–19. Overlapping results agree. Some transition categories first appear in 2022–23.</li>
+<li>Older internal-activity counts differ from the current file. For example, the older files report 13,496 promotions in 2015–16, compared with 11,805 in the current series. The reason is not documented in those files. The table uses the maintained series, without mixing in the conflicting figures.</li>
+<li>Identical overlap is displayed once. Separate occupational-group detail is not included here. Recruitment mechanism rates are rounded to two decimal places on screen; the CSV keeps the supplied precision.</li>
+</ul>
+<p><a href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db">Public Service Commission: hiring and staffing source series</a></p>
+</details>
+<details lang="fr" data-ar1-notes hidden>
+<summary>Comment lire ce tableau</summary>
+<ul>
+<li>Les nombres décrivent des activités d’embauche ou de dotation, et non l’effectif. Les pourcentages sont des parts de nominations. « Non publié » ne veut pas dire zéro. Le fichier AR1H porte uniquement sur les nouveaux cadres nommés pour une durée indéterminée.</li>
+<li>Les nouveaux employés nommés pour une durée indéterminée comprennent les nouvelles embauches et les conversions de nominations de durée déterminée. Ne les additionnez pas à nouveau. Les lignes du total des embauches additionnent les quatre catégories publiées.</li>
+<li>Pour les transitions, les résultats de l’ancien fichier vont jusqu’à 2017-2018, puis les totaux régionaux du fichier actuel prennent le relais en 2018-2019. Les résultats communs concordent. Certaines catégories de transition apparaissent à partir de 2022-2023.</li>
+<li>Les anciens chiffres de dotation interne diffèrent de ceux du fichier actuel. Par exemple, les anciens fichiers indiquent 13 496 promotions en 2015-2016, contre 11 805 dans la série actuelle. Les fichiers n’expliquent pas cet écart. Le tableau utilise la série actuelle sans y mélanger les chiffres divergents.</li>
+<li>Les résultats identiques ne sont présentés qu’une fois. La ventilation par groupe professionnel n’est pas incluse. Les parts par mécanisme de recrutement sont arrondies à deux décimales à l’écran; le CSV conserve la précision fournie.</li>
+</ul>
+<p><a href="https://open.canada.ca/data/fr/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db">Commission de la fonction publique : données sources sur l’embauche et la dotation</a></p>
+</details>
+</section>
+
 <section id="files" class="cta-section st-after" aria-labelledby="files-title" hidden>
 <h2 id="files-title" data-i18n="filesTitle">All Public Service Commission data files on this site</h2>
 <p data-i18n="filesIntro"></p>
@@ -152,6 +185,7 @@
 </section>
 </main>
 <script src="staffing.js?v=20261203-2"></script>
+<script src="gc-ar1-staffing.js" defer></script>
 <script src="gc-workspace.js?v=20261130-1"></script>
 </body>
 </html>
