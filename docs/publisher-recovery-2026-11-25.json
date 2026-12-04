@@ -4,14 +4,8 @@
   "results": [
     {
       "id": "GC-0080",
-      "status": "archived-publisher-source",
-      "path": "data/open-canada-2026-11/pses-2024/HRINFO.csv.gz",
-      "bytes": 54352081,
-      "rows": 90045,
-      "sha256": "571941638b6f76e8281f23010c858c68f8873ba59bedb09175c8a8901716a52a",
-      "publisherUrl": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/HRINFO.csv",
-      "encoding": "windows-1252",
-      "note": "Publisher response compressed losslessly. Earlier Drive original not independently compared."
+      "status": "not-acquired",
+      "reason": "The read operation timed out"
     },
     {
       "id": "GC-0516",
