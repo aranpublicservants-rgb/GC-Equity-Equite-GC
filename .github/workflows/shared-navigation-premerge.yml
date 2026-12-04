@@ -1,0 +1,21 @@
+name: Shared navigation pre-merge verification
+on:
+  pull_request:
+    paths: ['**/*.html', '*.html', 'gc-shared-shell.*', 'scripts/apply-shared-shell.py', 'tests/shared-site-format-browser.cjs', '.github/workflows/shared-navigation-premerge.yml']
+permissions:
+  contents: read
+concurrency:
+  group: shared-navigation-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check gc-shared-shell.js
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/shared-site-format-browser.cjs

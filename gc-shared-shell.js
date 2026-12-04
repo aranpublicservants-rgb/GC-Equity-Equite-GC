@@ -325,8 +325,8 @@ function setupDepartmentProfiles(){
 }
 
 const smallSectionMenu=matchMedia('(max-width:850px)');
-function wireSectionMenu(details,{mobileOnly=false}={}){
- const toggleForWidth=()=>{details.open=!mobileOnly&&!smallSectionMenu.matches;};
+function wireSectionMenu(details,{mobileOnly=false,showFilters=false}={}){
+ const toggleForWidth=()=>{details.open=showFilters||(!mobileOnly&&!smallSectionMenu.matches);};
  toggleForWidth();smallSectionMenu.addEventListener('change',toggleForWidth);
  details.addEventListener('click',e=>{
   if(!smallSectionMenu.matches||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -373,7 +373,8 @@ if(!home){
   const layout=document.createElement('div');layout.className='gce-page-layout';
   const menu=document.createElement('aside');menu.className='gce-section-menu gce-native-section-menu';
   const details=document.createElement('details');
-  wireSectionMenu(details);
+  // Filters are the primary task on this page, including on phones.
+  wireSectionMenu(details,{showFilters:nativeMenu.matches('.barrier-controls')});
   const summary=document.createElement('summary');summary.className='gce-section-menu-title';
   const update=()=>{summary.textContent=t('On this page','Sur cette page');};
   update();new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['lang']});

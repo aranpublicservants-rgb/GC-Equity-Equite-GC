@@ -459,3 +459,13 @@ Automated updates must be submitted as pull requests and pass verification befor
 - Reconciled against 9537b9d after the direct download and department consolidation merges; preserved both records and owner instructions. Fresh workflow policy and site checks required before merge. Repository permissions and end-to-end generated candidate publication still need verification.
 
 - Proposed next W-025 increment: migrate `refresh-profile-publications.yml` to the existing exact-candidate PR gate, with a current-main checkout, unchanged route allowlist, regeneration/idempotence checks, department validation and `tests/department-audit-browser.cjs`. Extend the release-policy regression check to cover this fifth workflow. No visitor or source data changes. Candidate verification and deployment are pending; legacy workflow migration and repository permission enforcement remain outstanding. See this scoped PR for exact commit and check links.
+
+### W-008 — PR #106 source-preview verification follow-up (2026-12-04)
+
+The failed full-site run 47281518855 recorded 590 rendered checks and 18 functional checks, with twelve group source-preview timeouts. Its logs showed original rows loaded, but the first broad table locator selected the hidden optional comparison table. The candidate now explicitly requires a visible row from the direct original-data table and separately exercises the optional Black comparison. Reconcile with main 9537b9d, retain the mobile filter and isolated source-preview changes and current checksum, and run all browser checks again. No source cells changed. Do not claim completion before fresh CI and deployment verification.
+
+- Run 47288219792: 586 rendered checks, 18 functional checks, two failures (Black comparison in both languages). The strict-mode error identifies two nested summary elements; restrict the comparison to its own direct summary and require a visible row in its comparison table. Keep the separate original-row export assertion. Reconciled against the merged release policy at 80a0e4d; rerun all checks before release.
+
+- All ten checks passed on e6435b29, including full-site usability, outline, smoke and accessibility. Main advanced only through PR #109's recorded TRC owner decision. Reconcile that record without changing any tested production code and rerun current-base verification.
+
+- Reconciled PR #106 against main 3d1c44bd1c3c46923d1ba151e3f1eb038349f7b4; previous ten checks passed on 5569b4a9ef8550d10f2d73926d45a04a9a20af57. All production changes retained; checksums and concurrent work records preserved. Fresh candidate CI required.
