@@ -549,3 +549,6 @@ function run(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
 })();
+
+/* Shared group-level comparison entry points, without duplicating the source-file browser. */
+(()=>{const current=document.currentScript;if(!current?.src)return;const base=new URL('./',current.src),relative=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');if(!/^(women-femmes\/|communities\/(?:indigenous|black)\/|racialized-racises\/|pride-fierte\/|accessibility-inclusion\/disability-data\.html)(?:fr\.html|index-fr\.html)?$/.test(relative))return;if(document.querySelector('script[data-gce-group-links]'))return;const script=document.createElement('script');script.src=new URL('assets/group-comparison-links.js?v=20261203-1',base).href;script.dataset.gceGroupLinks='1';script.defer=true;document.head.append(script)})();

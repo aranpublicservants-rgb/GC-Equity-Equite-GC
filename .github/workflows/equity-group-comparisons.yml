@@ -1,10 +1,10 @@
 name: Equity group comparison and source parity
 on:
   pull_request:
-    paths: ['gc-dashboard.js', 'gc-data-library.js', 'index.html', 'tests/equity-group-comparisons-browser.cjs', '.github/workflows/equity-group-comparisons.yml']
+    paths: ['gc-dashboard.js', 'gc-data-library.js', 'gc-shared-shell.js', 'assets/group-comparison-links.js', 'index.html', 'tests/equity-group-comparisons-browser.cjs', '.github/workflows/equity-group-comparisons.yml']
   push:
     branches: [main]
-    paths: ['gc-dashboard.js', 'gc-data-library.js', 'index.html', 'tests/equity-group-comparisons-browser.cjs', '.github/workflows/equity-group-comparisons.yml']
+    paths: ['gc-dashboard.js', 'gc-data-library.js', 'gc-shared-shell.js', 'assets/group-comparison-links.js', 'index.html', 'tests/equity-group-comparisons-browser.cjs', '.github/workflows/equity-group-comparisons.yml']
   workflow_dispatch:
 permissions:
   contents: read

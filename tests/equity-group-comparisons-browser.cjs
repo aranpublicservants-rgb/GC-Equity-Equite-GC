@@ -11,6 +11,19 @@ const has=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
  for(const [width,lang] of [[1280,'en'],[390,'fr']]){
   const ctx=await browser.newContext({viewport:{width,height:900},acceptDownloads:true});const page=await ctx.newPage();
   for(const [key,group] of groups){
+   const groupRoute={w:'women-femmes/',i:lang==='fr'?'communities/indigenous/fr.html':'communities/indigenous/',d:'accessibility-inclusion/disability-data.html',v:'racialized-racises/',b:'communities/black/',lgbt:'pride-fierte/'}[key];
+   await page.goto(base+groupRoute+'?lang='+lang,{waitUntil:'domcontentloaded',timeout:90000});
+   const groupPanel=page.locator('#gce-group-comparison-links');
+   await groupPanel.waitFor({state:'visible',timeout:30000});
+   assert.equal(await groupPanel.count(),1);assert.equal(await groupPanel.getAttribute('data-gce-group'),key);
+   assert.equal(await groupPanel.getAttribute('lang'),lang);
+   await groupPanel.locator('summary').click();
+   const groupLinks=await groupPanel.locator('li a').evaluateAll(xs=>xs.map(a=>a.href));
+   assert.equal(groupLinks.length,4);
+   const branch=new URL(groupLinks[3]);assert.equal(branch.searchParams.get('group'),key);assert.equal(branch.searchParams.get('lang'),lang);assert.equal(branch.searchParams.get('orgTopic'),'branches');assert.equal(branch.hash,'#department-data');
+   assert.equal(new URL(groupLinks[0]).searchParams.get('topic'),'experience');
+   assert.equal(await groupPanel.evaluate(e=>e.scrollWidth<=e.clientWidth+2),true);
+
    await page.goto(base+'index.html?lang='+lang+'&group='+key+'&topic=experience#equity-data',{waitUntil:'domcontentloaded',timeout:90000});
    const survey=page.locator('#public-survey-by-organization');await survey.waitFor({state:'visible',timeout:90000});
    assert.equal(await page.locator('#public-group-picker').inputValue(),key);
