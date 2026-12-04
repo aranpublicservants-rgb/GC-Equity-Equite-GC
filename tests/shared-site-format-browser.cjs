@@ -107,6 +107,8 @@ await page.goto(base+'communities/indigenous/#view-experience',{waitUntil:'domco
 await page.locator('#view-experience').waitFor({state:'visible'});
 assert.equal(await page.locator('#tab-experience').getAttribute('aria-current'),'location');
 assert.equal(await page.locator('#view-intro').isVisible(),true);assert.equal(await page.locator('#view-representation').isVisible(),true);
+const indigenousMenu=page.locator('.gce-native-section-menu>details');
+if(!await page.locator('#tab-representation').isVisible())await indigenousMenu.locator('summary').click();
 await page.locator('#tab-representation').click();
 assert.equal(new URL(page.url()).hash,'#view-representation');
 assert.equal(await page.locator('#tab-representation').getAttribute('aria-current'),'location');
