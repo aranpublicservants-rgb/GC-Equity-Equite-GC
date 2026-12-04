@@ -461,3 +461,43 @@ Automated updates must be submitted as pull requests and pass verification befor
 - Proposed next W-025 increment: migrate `refresh-profile-publications.yml` to the existing exact-candidate PR gate, with a current-main checkout, unchanged route allowlist, regeneration/idempotence checks, department validation and `tests/department-audit-browser.cjs`. Extend the release-policy regression check to cover this fifth workflow. No visitor or source data changes. Candidate verification and deployment are pending; legacy workflow migration and repository permission enforcement remain outstanding. See this scoped PR for exact commit and check links.
 
 - W-025 follow-up: migrate historical-workbook, October archive, approved publisher recovery and November FSWEP refresh workflows to the exact-candidate PR gate. Preserve existing verified source checks, move October completeness verification before submission, pin current main and fail closed if main changes. No data or visitor content modified. This is a scoped workflow-only candidate; fresh policy CI required before merge and actual source recovery remains separately verified. Existing large-file/partition and multi-branch recovery workflows need additional review.
+
+### W-008 — PR #106 source-preview verification follow-up (2026-12-04)
+
+The failed full-site run 47281518855 recorded 590 rendered checks and 18 functional checks, with twelve group source-preview timeouts. Its logs showed original rows loaded, but the first broad table locator selected the hidden optional comparison table. The candidate now explicitly requires a visible row from the direct original-data table and separately exercises the optional Black comparison. Reconcile with main 9537b9d, retain the mobile filter and isolated source-preview changes and current checksum, and run all browser checks again. No source cells changed. Do not claim completion before fresh CI and deployment verification.
+
+- Run 47288219792: 586 rendered checks, 18 functional checks, two failures (Black comparison in both languages). The strict-mode error identifies two nested summary elements; restrict the comparison to its own direct summary and require a visible row in its comparison table. Keep the separate original-row export assertion. Reconciled against the merged release policy at 80a0e4d; rerun all checks before release.
+
+- All ten checks passed on e6435b29, including full-site usability, outline, smoke and accessibility. Main advanced only through PR #109's recorded TRC owner decision. Reconcile that record without changing any tested production code and rerun current-base verification.
+
+- Reconciled PR #106 against main 3d1c44bd1c3c46923d1ba151e3f1eb038349f7b4; previous ten checks passed on 5569b4a9ef8550d10f2d73926d45a04a9a20af57. All production changes retained; checksums and concurrent work records preserved. Fresh candidate CI required.
+
+### W-004 follow-up — owner clarification (2026-12-03)
+
+No independent expert is available. Source-grounded corrections and reproducible technical verification may proceed without generic expert sign-off, subject to tests. This scoped candidate fixes contradictory embedded recourse deadlines for four issue categories, section 190 timing, and misleading statistical interpretation in the guide and runtime. The existing visible recourse section already correctly described section 62. No numerical calculations or published datasets changed. Sources and unresolved limitations are recorded in `docs/evidence-verification-2026-12-03.md`. PRs #24/#51 remain historical review candidates; reconcile their remaining changes instead of merging them wholesale. Fresh CI and deployment pending.
+
+- Reconciled against main 9537b9d; prior source-grounded content changes retained without altering the numerical data or later owner instructions. Fresh source regression and browser/site checks required.
+
+- Reconciled with merged PR #102 at 80a0e4d; retain the tested release policy. Fresh source regression and site/browser verification required.
+
+- Reconciled against 3d1c44bd1c3c46923d1ba151e3f1eb038349f7b4; six checks passed on previous candidate a572bcda53da063acdb88578d6d2a24e4e3db12a. All source-grounded changes retained. Fresh CI and deployment required; no expert certification claimed.
+
+### W-003/W-025 — Preserve language in generated employer publication links (2026-12-04)
+
+- Refresh run 47349093147 generated six profile changes and validated source cells, then correctly stopped at repository PR-creation permissions. Inspection found the generated same-profile links could reopen English from French; do not merge that automation branch. This candidate normalizes same-profile hosted links to existing language-local fragment IDs, including the French library and report cards, without changing external publisher links or content outside the generated publication block. Update affected profiles; add pre-merge idempotence and department validation. Candidate tests and deployment pending. Repository permission remains separate.
+
+### W-004 — numerical reproducibility and NRC selected-table audit (2026-12-04)
+
+Reconcile PR #51 with main c8780e7 without restoring stale visitor pages. Preserve the November 29 review and selected NRC transcription for provenance. Run the independent numerical implementation against current committed inputs and retained NRC rows; require explicit numeric text, not empty strings coerced to zero. The source-grounded legal and interpretation checks remain in PR #103 rather than introducing contradictory assertions in this candidate. No published data values changed. Actual source HTML acquisition, French table review and independent human certification remain separate limitations. Fresh CI required.
+
+- Reconciled against 3d1c44bd1c3c46923d1ba151e3f1eb038349f7b4; the earlier exact candidate de5616bcf47fb4c65b489324691c6d773f8d060a passed all three checks including numerical reproducibility run 47290633008. Fresh CI required. No new publisher or human review claimed.
+
+### W-014 — evidence-page local navigation reconciliation (2026-12-04)
+
+PR #67 reconciled with main 80a0e4d: use the existing generated shared section menu, not an additional static sidebar or a stale page replacement. Hide the original jump list on Where the data agree, Staffing, and Call to Action only when every available original destination is in the shared outline. Keep staffing's current recruitment picker and hidden legacy links intact. New browser checks cover three pages in both languages and at desktop/phone widths; preserve all source cells, data controls and original IDs. Fresh CI and deployment verification required.
+
+- Reconciled #67 against 3d1c44bd1c3c46923d1ba151e3f1eb038349f7b4; preserve all concurrent work records. Fresh browser checks and deployment required.
+
+### Integrated release candidate — 2026-12-04
+
+- Reconciles PRs #106, #103, #114, #51 and #67 in one current-main candidate after merging #113. All five individual change sets retained. Only two files overlap: the shared shell (non-overlapping mobile-filter and evidence-menu edits) and this queue (appended each original record). No source values altered. Require fresh combined site, browser, accessibility, source guidance, independent numerical and publication route checks before release. Earlier separate PR checks are not substitutes for combined testing. Do not merge the older candidates independently while this release is pending; preserve their history. No claim of completion or live publication until verified.

@@ -325,8 +325,8 @@ function setupDepartmentProfiles(){
 }
 
 const smallSectionMenu=matchMedia('(max-width:850px)');
-function wireSectionMenu(details,{mobileOnly=false}={}){
- const toggleForWidth=()=>{details.open=!mobileOnly&&!smallSectionMenu.matches;};
+function wireSectionMenu(details,{mobileOnly=false,showFilters=false}={}){
+ const toggleForWidth=()=>{details.open=showFilters||(!mobileOnly&&!smallSectionMenu.matches);};
  toggleForWidth();smallSectionMenu.addEventListener('change',toggleForWidth);
  details.addEventListener('click',e=>{
   if(!smallSectionMenu.matches||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -373,7 +373,8 @@ if(!home){
   const layout=document.createElement('div');layout.className='gce-page-layout';
   const menu=document.createElement('aside');menu.className='gce-section-menu gce-native-section-menu';
   const details=document.createElement('details');
-  wireSectionMenu(details);
+  // Filters are the primary task on this page, including on phones.
+  wireSectionMenu(details,{showFilters:nativeMenu.matches('.barrier-controls')});
   const summary=document.createElement('summary');summary.className='gce-section-menu-title';
   const update=()=>{summary.textContent=t('On this page','Sur cette page');};
   update();new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['lang']});
@@ -427,12 +428,15 @@ if(!home){
    }
    // Preserve every original jump destination. Only suppress a contextual
    // menu once every one of its links is present in the shared outline.
-   const redundant=[...main.querySelectorAll('nav.jump,nav.period-nav,nav.toc')].filter(n=>{
+   const contextualMenus='nav.jump,nav.period-nav,nav.toc,ul.wda-jump,ul.cta-jump';
+   const redundant=[...main.querySelectorAll(contextualMenus)].filter(n=>{
     if(n.querySelector('button,select,input,textarea,form'))return false;
-    const links=[...n.querySelectorAll('a[href]')];
+    // Staffing deliberately hides legacy links handled by its recruitment picker.
+    // Do not confuse those hidden links with currently available destinations.
+    const links=[...n.querySelectorAll('a[href]')].filter(a=>!n.matches('ul.wda-jump,ul.cta-jump')||!a.closest('[hidden],[aria-hidden="true"]'));
     return links.length>1&&links.every(a=>a.getAttribute('href').startsWith('#')&&rows.some(row=>row.id===decodeURIComponent(a.hash.slice(1))));
    });
-   for(const n of main.querySelectorAll('nav.jump,nav.period-nav,nav.toc'))n.classList.toggle('gce-replaced-toc',redundant.includes(n));
+   for(const n of main.querySelectorAll(contextualMenus))n.classList.toggle('gce-replaced-toc',redundant.includes(n));
    if(!menu){
     layout=document.createElement('div');layout.className='gce-page-layout';
     menu=document.createElement('aside');menu.className='gce-section-menu';

@@ -1,0 +1,13 @@
+name: Profile publication language and source routes
+on:
+  pull_request:
+    paths: ['scripts/refresh-profile-publications.py', 'official-employer-publications/index.html', '*/index.html', '.github/workflows/profile-publication-language.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/refresh-profile-publications.py --check
+      - run: python scripts/check-all-department-pages.py
