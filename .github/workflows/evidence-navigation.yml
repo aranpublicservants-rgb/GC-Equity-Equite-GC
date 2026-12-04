@@ -1,0 +1,22 @@
+name: Evidence page navigation verification
+on:
+  pull_request:
+    paths: ['gc-shared-shell.js','gc-shared-shell.css','where-data-agree.html','staffing.html','call-to-action.html','staffing.js','tests/evidence-navigation-browser.cjs','.github/workflows/evidence-navigation.yml']
+  push:
+    branches: [main]
+    paths: ['gc-shared-shell.js','gc-shared-shell.css','where-data-agree.html','staffing.html','call-to-action.html','staffing.js','tests/evidence-navigation-browser.cjs','.github/workflows/evidence-navigation.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check gc-shared-shell.js
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/evidence-navigation-browser.cjs

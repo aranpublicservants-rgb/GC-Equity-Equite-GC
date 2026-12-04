@@ -102,7 +102,7 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>[1280,390].map(width=
       const managedMenus=menus.filter(m=>m.matches('.gce-section-menu,.gce-legacy-mobile-menu,.layout>.contents:has(>details)'));
       for(const menu of managedMenus){
        const disclosure=menu.matches('details')?menu:menu.querySelector(':scope > details');
-       if(!disclosure||!disclosure.querySelector(':scope > summary')||disclosure.open!==(t.width>850))findings.push('section-menu-default');
+       if(!disclosure||!disclosure.querySelector(':scope > summary')||disclosure.open!==(t.width>850||menu.matches('.gce-barrier-filter-menu')))findings.push('section-menu-default');
       }
       // Complex evidence pages should have an identifiable local navigation.
       if(!landing&&mains[0]&&[...mains[0].querySelectorAll('h2')].filter(visible).length>=5&&!menus.length)findings.push('long-page-no-local-menu');

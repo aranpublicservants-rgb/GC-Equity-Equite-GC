@@ -2,12 +2,14 @@ name: Full-site desktop and mobile usability
 on:
   push:
     branches: [main]
-    paths: ['gc-shared-shell.js', 'gc-shared-shell.css', 'assets/contextual-source-files.js', 'data-catalogue.html', 'tests/site-usability-browser.cjs', '.github/workflows/site-usability.yml']
+    paths: ['gc-shared-shell.js', 'gc-shared-shell.css', 'assets/contextual-source-files.js', 'assets/group-comparison-links.js', 'data-catalogue.html', 'tests/site-usability-browser.cjs', '.github/workflows/site-usability.yml']
+  pull_request:
+    paths: ['gc-shared-shell.js', 'gc-shared-shell.css', 'assets/contextual-source-files.js', 'assets/group-comparison-links.js', 'data-catalogue.html', 'tests/site-usability-browser.cjs', '.github/workflows/site-usability.yml']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: full-site-usability
+  group: full-site-usability-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   rendered-review:

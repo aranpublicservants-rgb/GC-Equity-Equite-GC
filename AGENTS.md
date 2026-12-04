@@ -1,5 +1,11 @@
 # Work on this repository
 
+## Owner clarification — 2026-12-03: evidence review
+
+The owner has confirmed no independent expert is available. Do not require owner approval or expert sign-off merely to correct clear errors supported by current primary legislation, official guidance, published statistical methods or independently reproducible calculations. Research and document the sources, test the exact change, state limitations, preserve suppression, and use the approved tested-PR release process. Do not claim professional certification, infer unsupported conclusions, or give definitive individualized legal advice. When evidence cannot resolve a material question, flag that specific limitation instead of requesting generic expert approval. This clarification supersedes earlier blanket independent legal/statistical sign-off requirements.
+
+
+
 ## Owner-approved release policy — 2026-12-03
 
 Automated updates must be submitted as pull requests and pass verification before merge. Routine verified changes may merge without individual owner approval. Never bypass branch protections, force-push main, publish an untested candidate, or suppress failing checks. A changed base, failed test, missing permission, or independent legal/statistical review requirement blocks automatic publication. Regenerate or reconcile against current main and retest. Preserve source data, bilingual functionality and existing routes. Record the exact candidate and checks in the pull request; verify deployment separately. Repository settings enforcement and conversion of all legacy publication workflows remain separate implementation checks.
