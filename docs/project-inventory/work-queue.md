@@ -501,3 +501,9 @@ PR #67 reconciled with main 80a0e4d: use the existing generated shared section m
 ### Integrated release candidate — 2026-12-04
 
 - Reconciles PRs #106, #103, #114, #51 and #67 in one current-main candidate after merging #113. All five individual change sets retained. Only two files overlap: the shared shell (non-overlapping mobile-filter and evidence-menu edits) and this queue (appended each original record). No source values altered. Require fresh combined site, browser, accessibility, source guidance, independent numerical and publication route checks before release. Earlier separate PR checks are not substitutes for combined testing. Do not merge the older candidates independently while this release is pending; preserve their history. No claim of completion or live publication until verified.
+
+### W-030 — Clear branch comparisons (owner screenshot, 2026-12-04)
+
+- ISC Teams and branches displayed separate group rows and multiple overlapping percentages, making comparison difficult. Shared widget now defaults to a compact one-row-per-branch view with one labeled measure, published answer counts, signed two-group gap, sorting, fixed column headings within the scrolling region and filtered CSV. Q65 uses the published AGREE measure for reported discrimination. Missing/suppressed remain unavailable; detailed source rows, chart/heatmap, original exports and old shared links remain available. Same shared widget applies to all covered departments. Fresh bilingual desktop/phone browser checks, source fidelity and checksum verification required before merge; no published source values changed.
+
+- Reconciled W-030 against merged integrated release #115 at 5e006ce00a9f6d26fca8db1804618b7ba2f2c98c; retain all other checksum and work records. Fresh combined-base tests required.
