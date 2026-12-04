@@ -5,6 +5,7 @@ import json
 import re
 from collections import OrderedDict
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit, unquote
 
 R=Path(__file__).resolve().parents[1]
 E=lambda x:html.escape(str(x),quote=True)
@@ -37,14 +38,34 @@ for rec in REG['organizations']:
         pub='publications-fr' if fr else 'publications'
         gap='lacunes' if fr else 'missing'
         guide='guide-donnees' if fr else 'data-guide'
-        # Existing French IDs are read from the actual page when different.
+        # Keep hosted same-profile links in the visitor's current language.
+        start=original.index('id="lang-'+lang+'"')
+        end=original.index('id="lang-fr"') if not fr else len(original)
+        ids=set(re.findall(r'\bid="([^"]+)"',original[start:end]))
+        own='https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/'+rec['path'].rstrip('/')+'/'
+        def local_source(u,t):
+            parsed=urlsplit(urljoin(own,html.unescape(u)))
+            here=urlsplit(own)
+            if (parsed.scheme,parsed.netloc,parsed.path)==(here.scheme,here.netloc,here.path) and parsed.fragment:
+                anchor=unquote(parsed.fragment)
+                localized=('bibliotheque' if anchor=='data-library' else anchor if anchor.endswith('-fr') else anchor+'-fr') if fr else anchor
+                if localized in ids:
+                    u='#'+localized
+                    if fr and t=='Hosted report downloads and source notes':
+                        t='Téléchargements des rapports et notes sur les sources'
+                elif anchor in ids:
+                    u='#'+anchor
+                else:
+                    raise ValueError((slug,lang,'missing same-profile target',anchor))
+            return u,t
+        localized_sources=[local_source(u,t) for u,t in sources]
         def enrich(match):
             section=match.group(0)
             section=re.sub(r'<!-- profile-publications:start -->[\s\S]*?<!-- profile-publications:end -->','',section)
             href='../official-employer-publications/?lang='+lang+'#'+slug
             label='Consulter les publications officielles de cet organisme' if fr else 'Find official publications for this organization'
             block='<div class="profile-publications"><p><strong><a href="'+E(href)+'">'+label+'</a></strong></p>'
-            new=[(u,t) for u,t in sources if ('href="'+u+'"') not in section]
+            new=[(u,t) for u,t in localized_sources if ('href="'+u+'"') not in section]
             if new:
                 block+='<ul>'+''.join('<li><a href="'+u+'">'+t.replace('\u2014','–')+'</a></li>' for u,t in new)+'</ul>'
             if parent:
