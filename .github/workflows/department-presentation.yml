@@ -14,7 +14,13 @@ jobs:
         with:
           node-version: '22'
       - run: python tests/department-presentation-preservation.py
-      - run: python scripts/update-department-presentation.py
+      - run: python scripts/update-department-presentation.py --report /tmp/department-presentation-coverage.json
       - run: python scripts/check-all-department-pages.py
       - run: python scripts/check-dedicated-departments.py
       - run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: department-presentation-coverage
+          path: /tmp/department-presentation-coverage.json
+          if-no-files-found: warn
