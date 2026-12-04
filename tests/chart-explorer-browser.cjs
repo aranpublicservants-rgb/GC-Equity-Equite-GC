@@ -18,7 +18,7 @@ for(const [width,lang] of [[1280,'en'],[390,'fr']]){
  await page.addInitScript(()=>document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('gce-department-standard'),{once:true}));
  await page.goto(base+'fixture.html?lang='+lang);
  const local=page.locator('#workforce .dv-widget'),summary=local.locator('.dv-local-options>summary');
- await summary.waitFor();await summary.click();
+ await summary.waitFor();
  await local.locator('svg').waitFor();
  assert.ok(await local.evaluate(el=>el.classList.contains('dv-department-simple')));
  assert.equal(await local.locator('.dv-advanced').evaluate(el=>el.open),false);
@@ -29,6 +29,7 @@ for(const [width,lang] of [[1280,'en'],[390,'fr']]){
  await local.getByRole('button',{name:lang==='fr'?'Graphique':'Chart',exact:true}).click();
  assert.equal(await page.locator('#workforce table').isVisible(),false);
  await summary.click();assert.ok(await page.locator('#workforce table').isVisible());
+ const other=page.locator('#accommodation .dv-widget');await other.scrollIntoViewIfNeeded();await other.locator('svg').waitFor();assert.ok(await other.locator('svg').isVisible());
  await page.close();
 }
 for(const [route,lang] of [['cra/','en'],['isc/','fr']]){const page=await browser.newPage({viewport:{width:1280,height:900}});await page.goto(base+route+'?lang='+lang,{waitUntil:'domcontentloaded'});const explorer=page.locator('#gce-chart-explorer');await explorer.waitFor({timeout:60000});await explorer.locator('.dv-explorer-summary').click();await page.waitForFunction(()=>document.querySelectorAll('#gce-chart-dataset option').length>0,{},{timeout:60000});assert.equal(await explorer.count(),1);assert.equal(await explorer.locator('.dv-explorer-slot>.dv-widget').count(),1);await page.close();}
