@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 read = lambda rel: (ROOT / rel).read_text(encoding='utf-8')
 redirects = json.loads(read('data/department-duplicate-routes.json'))['routes']
-assert len(redirects) == 11 and len(set(redirects.values())) >= 8
+assert len(redirects) == 13 and len(set(redirects.values())) >= 8
 sitemap = read('sitemap.xml')
 for old, target in redirects.items():
     html = read(f'{old}/index.html')
@@ -110,4 +110,4 @@ assert "recourse_additions(d,l)" in generator
 assert "redirects':redirects" in generator
 assert 'redirects?.[o.id]' in dashboard
 assert 'canonicalName' in dashboard
-print('PASS: 11 canonical routes, 5 scope-specific thin pages, 6 accommodation measures, 7 recourse cross-references, 2 small-base cautions, detailed DFO findings, original weighted staffing cells and rebuild protections')
+print('PASS: 13 canonical routes, 5 scope-specific thin pages, 6 accommodation measures, 7 recourse cross-references, 2 small-base cautions, detailed DFO findings, original weighted staffing cells and rebuild protections')
