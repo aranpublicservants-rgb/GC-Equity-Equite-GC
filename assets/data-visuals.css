@@ -116,3 +116,14 @@ html:not([data-theme=contrast]) figure svg[role=img] [stroke="var(--rust)"]{stro
 #band svg circle[fill="#1A1F1D"]{fill:#143759}
 #band svg circle[fill="#4C5652"]{fill:#2D6099}
 #band svg circle[fill="#D2D7D1"]{fill:#9EB5CE}
+
+/* Department charts: a short primary menu, optional settings and direct CSV. */
+.dv-department-simple .dv-controls{gap:.65rem;margin-top:.65rem}
+.dv-department-simple :is(.dv-view-menu,.dv-download-extra){min-width:0}
+.dv-department-simple :is(.dv-view-menu,.dv-download-extra)>summary{cursor:pointer;font-weight:650;min-height:44px;padding:.6rem .2rem}
+.dv-department-simple .dv-download-extra[open]{display:flex;gap:.4rem;flex-wrap:wrap}
+.dv-department-simple .dv-download-extra[open]>summary{flex-basis:100%}
+.dv-department-simple .dv-barrier-cue{border-inline-start:3px solid #B23844;padding:.65rem .85rem;margin:.8rem 0;font-size:1rem;line-height:1.5;background:transparent}
+.dv-department-simple .dv-extra-grid>.dv-toolbar{grid-column:1/-1}
+@media(max-width:600px){.dv-department-simple .dv-controls{grid-template-columns:1fr}.dv-department-simple .dv-download-extra{width:100%}}
+@media print{.dv-department-simple .dv-view-menu{display:none!important}}
