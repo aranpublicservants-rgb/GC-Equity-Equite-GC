@@ -459,3 +459,9 @@ Automated updates must be submitted as pull requests and pass verification befor
 - Reconciled against 9537b9d after the direct download and department consolidation merges; preserved both records and owner instructions. Fresh workflow policy and site checks required before merge. Repository permissions and end-to-end generated candidate publication still need verification.
 
 - Proposed next W-025 increment: migrate `refresh-profile-publications.yml` to the existing exact-candidate PR gate, with a current-main checkout, unchanged route allowlist, regeneration/idempotence checks, department validation and `tests/department-audit-browser.cjs`. Extend the release-policy regression check to cover this fifth workflow. No visitor or source data changes. Candidate verification and deployment are pending; legacy workflow migration and repository permission enforcement remain outstanding. See this scoped PR for exact commit and check links.
+
+### W-004 — numerical reproducibility and NRC selected-table audit (2026-12-04)
+
+Reconcile PR #51 with main c8780e7 without restoring stale visitor pages. Preserve the November 29 review and selected NRC transcription for provenance. Run the independent numerical implementation against current committed inputs and retained NRC rows; require explicit numeric text, not empty strings coerced to zero. The source-grounded legal and interpretation checks remain in PR #103 rather than introducing contradictory assertions in this candidate. No published data values changed. Actual source HTML acquisition, French table review and independent human certification remain separate limitations. Fresh CI required.
+
+- Reconciled against 3d1c44bd1c3c46923d1ba151e3f1eb038349f7b4; the earlier exact candidate de5616bcf47fb4c65b489324691c6d773f8d060a passed all three checks including numerical reproducibility run 47290633008. Fresh CI required. No new publisher or human review claimed.
