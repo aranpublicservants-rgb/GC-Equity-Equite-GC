@@ -24,6 +24,9 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    outputs:
+      findings_pending: ${{ steps.findings.outputs.findings_pending }}
+      search_pending: ${{ steps.page_search.outputs.search_pending }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,6 +41,7 @@ jobs:
           node --check scripts/equity-findings-core.js
           node scripts/build-local-equity-ai.mjs --findings-only
       - name: Publish verified findings before optional AI work
+        id: findings
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -48,14 +52,19 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Refresh verified departmental findings"
             bash scripts/submit-verified-automation.sh findings tests/data-assistant-browser.cjs
+            echo 'Findings candidate must merge before dependent search indexes are generated.'
+            echo 'findings_pending=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Refresh page search independently
+        if: steps.findings.outputs.findings_pending != 'true'
         run: |
           git fetch origin main
           git reset --hard origin/main
           npm install --no-save --no-package-lock cheerio@1.0.0
           node scripts/build-local-equity-ai.mjs --pages-only
       - name: Publish ordinary page search
+        id: page_search
+        if: steps.findings.outputs.findings_pending != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -64,9 +73,11 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Refresh public page search index"
             bash scripts/submit-verified-automation.sh page-search tests/local-equity-ai-browser.cjs
+            echo 'search_pending=true' >> "$GITHUB_OUTPUT"
           fi
   neural:
     needs: build
+    if: needs.build.outputs.findings_pending != 'true' && needs.build.outputs.search_pending != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:

@@ -38,6 +38,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -u -- '*.html' assets/assistant-catalogue.json assets/assistant-catalogue.json.gz data/checksums.sha256
-          if git diff --cached --quiet; then exit 0; fi
+          if git diff --cached --quiet; then
+            npm install --no-save --no-package-lock playwright
+            npx playwright install --with-deps chromium
+            node tests/shared-site-format-browser.cjs
+            exit 0
+          fi
           git commit -m "Apply common bilingual GC Equity website shell"
           bash scripts/submit-verified-automation.sh shared-format tests/shared-site-format-browser.cjs

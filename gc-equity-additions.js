@@ -3,7 +3,7 @@
  * chosen organization; the organization is carried into the other organization lists on the page.
  * Group page: a group chooser, then a short summary of where differences appear for that group, followed by the
  * detailed tables with the group shaded.
- * Every page: a link to the main page, and the AI chatbot box (gc-ai.js).
+ * Research links reuse the bilingual Site Assistant; no question is sent to another service.
  * Figures come from the published files in data/october-2026/. Nothing is estimated or filled in here.
  */
 (function(){
@@ -195,20 +195,15 @@ function orgSectionHtml(name){
  h+='<p class="eq-source-foot">'+tr('Source: ','Source : ')+tbsLink()+'. '+tr('Download the tables: ','Télécharger les tableaux : ')+fileLink('ind',tr('Indigenous subgroups (CSV)','Sous-groupes autochtones (CSV)'))+' · '+fileLink('pwd',tr('Types of disability (CSV)','Types de handicap (CSV)'))+'</p>';
  return h;
 }
-function drawOrgAI(name){
- const card=$('opCard');if(!card||!window.GCAI)return;
+function drawOrgResearch(name){
+ const card=$('opCard');if(!card)return;
  let sec=$('gc-d-ai');
  const key=name+'|'+(isFr()?'fr':'en');
  if(sec&&sec.dataset.key===key&&card.contains(sec))return;
  if(!sec){sec=document.createElement('section');sec.id='gc-d-ai';sec.className='eq-dept-dataset gc-extra';}
  sec.dataset.key=key;
- sec.innerHTML='<div class="eq-section-head"><h3>'+tr('Ask an AI chatbot about this organization','Poser une question à un agent conversationnel sur cet organisme')+'</h3></div><div class="gc-ai-host"></div>';
+ sec.innerHTML='<div class="eq-section-head"><h3>'+tr('Find more data for this organization','Trouver d’autres données pour cet organisme')+'</h3></div><p>'+siteAssistantLink('Browse datasets for this organization','Parcourir les jeux de données de cet organisme',name)+'</p>';
  if(sec.parentNode!==card)card.appendChild(sec);
- const display=()=>orgDisplay(name);
- window.GCAI.render(sec.querySelector('.gc-ai-host'),{
-  question:()=>tr('What do published data show about employment equity at '+display()+'? Where are the largest gaps between employee groups?','Que montrent les données publiées sur l’équité en matière d’emploi pour cet organisme : '+display()+'? Où se trouvent les plus grands écarts entre les groupes d’employés?'),
-  about:display
- });
 }
 function syncOrgLists(name){
  const norm=s=>orgKey(s).replace(/[^a-z0-9]/g,'');
@@ -227,14 +222,14 @@ function renderOrgExtra(){
  let sec=$('gc-d-subgroups');
  if(!name){if(sec)sec.remove();const a=$('gc-d-ai');if(a)a.remove();return;}
  const key=name+'|'+(isFr()?'fr':'en');
- if(sec&&sec.dataset.key===key&&card.contains(sec)){drawOrgAI(name);return;}
+ if(sec&&sec.dataset.key===key&&card.contains(sec)){drawOrgResearch(name);return;}
  if(!sec){sec=document.createElement('section');sec.id='gc-d-subgroups';sec.className='eq-dept-dataset gc-extra';}
  sec.dataset.key=key;
  const anchor=$('eq-d-representation');
  if(anchor&&anchor.parentNode===card){if(anchor.nextElementSibling!==sec)anchor.insertAdjacentElement('afterend',sec);}
  else if(sec.parentNode!==card)card.appendChild(sec);
  sec.innerHTML='<p>'+tr('Loading…','Chargement…')+'</p>';
- drawOrgAI(name);
+ drawOrgResearch(name);
  syncOrgLists(name);
  load().then(()=>{if(sel.value===name&&sec.dataset.key===key)sec.innerHTML=orgSectionHtml(name);}).catch(e=>{sec.innerHTML=loadError(e);});
 }
@@ -401,14 +396,10 @@ function renderGroup(){
   const parts=[{id:'gc-g-glance',title,html:sectionWrap('gc-g-glance',title,glance(g))}];
   const details=detailLinks(g);
   const toc='<nav class="gc-toc" aria-labelledby="gcTocTitle"><h4 id="gcTocTitle">'+tr('On this page','Sur cette page')+'</h4><div class="gc-toc-cols">'+
-   '<div><p class="gc-toc-h" id="gcTocSum">'+tr('Summary','Résumé')+'</p><ul aria-labelledby="gcTocSum">'+parts.map(p=>'<li><a href="#'+p.id+'" data-gc-scroll="'+p.id+'">'+p.title+'</a></li>').join('')+'<li><a href="#gc-g-ai" data-gc-scroll="gc-g-ai">'+tr('Ask an AI chatbot','Poser une question à un agent conversationnel')+'</a></li></ul></div>'+
+   '<div><p class="gc-toc-h" id="gcTocSum">'+tr('Summary','Résumé')+'</p><ul aria-labelledby="gcTocSum">'+parts.map(p=>'<li><a href="#'+p.id+'" data-gc-scroll="'+p.id+'">'+p.title+'</a></li>').join('')+'<li><a href="#gc-g-ai" data-gc-scroll="gc-g-ai">'+tr('Find more evidence','Trouver d’autres données')+'</a></li></ul></div>'+
    (details.length?'<div><p class="gc-toc-h" id="gcTocDet">'+tr('Detailed results','Résultats détaillés')+'</p><ul aria-labelledby="gcTocDet">'+details.map(d=>'<li><a href="#'+d.id+'" data-gc-go="'+d.id+'">'+esc(d.title)+'</a></li>').join('')+'</ul></div>':'')+'</div></nav>';
   out.innerHTML='<h3 id="gcGroupTitle">'+esc(label(g))+'</h3>'+toc+parts.map(p=>p.html).join('')+
-   sectionWrap('gc-g-ai',tr('Ask an AI chatbot about this group','Poser une question à un agent conversationnel sur ce groupe'),'<div class="gc-ai-host"></div>');
-  if(window.GCAI)window.GCAI.render(out.querySelector('.gc-ai-host'),{
-   question:()=>tr('What do published data show about '+g.s_en+' in the federal public service? Where are the largest gaps?','Que montrent les données publiées sur '+g.s_fr+' dans la fonction publique fédérale? Où se trouvent les plus grands écarts?'),
-   about:()=>label(g)
-  });
+   sectionWrap('gc-g-ai',tr('Find more evidence','Trouver d’autres données'),'<p>'+siteAssistantLink('Browse topics in the Site Assistant','Parcourir les sujets dans l’assistant du site')+'</p>');
   if(status)status.textContent=tr('Showing results for: ','Résultats affichés pour : ')+label(g);
   setDemo(g);
   scheduleHighlight();
@@ -444,6 +435,13 @@ function buildGroupPicker(){
 
 /* ============================================ main page, builder and start */
 function mainHref(){return 'index.html'+(isFr()?'?lang=fr':'');}
+function siteAssistantLink(en,fr,org){
+ const u=new URL('index.html',location.href);
+ u.searchParams.set('lang',isFr()?'fr':'en');
+ u.hash=org?'data-assistant':'gce-supporting-tools';
+ if(org){u.searchParams.set('gcaScope','org');u.searchParams.set('gcaOrg',org);}
+ return '<a data-gce-site-guide href="'+esc(u.href)+'">'+tr(en,fr)+'</a>';
+}
 function labelMainLink(){
  document.querySelectorAll('a.gc-mainlink').forEach(a=>{a.href=mainHref();const t=a.querySelector('.gc-mainlink-t');if(t)t.textContent=tr('Main page','Page principale');});
 }
@@ -496,17 +494,11 @@ function wrapNavigation(){
  const home=$('view-home');
  if(home&&home.classList.contains('active'))location.replace(mainHref());
 }
-function addBuilderAI(){
- const v=$('view-bhome');if(!v||$('gc-b-ai')||!window.GCAI)return;
- const box=document.createElement('div');box.id='gc-b-ai';box.className='card gc-extra';
- box.innerHTML='<h3 id="gcBuilderAiTitle"></h3><div class="gc-ai-host"></div>';
- v.appendChild(box);
- const title=()=>{$('gcBuilderAiTitle').textContent=tr('Ask an AI chatbot for help','Demander de l’aide à un agent conversationnel');};
- title();document.addEventListener('langchange',()=>setTimeout(title,0));
- window.GCAI.render(box.querySelector('.gc-ai-host'),{
-  question:()=>tr('Help me outline a short briefing note on employment equity in the federal public service. Use published data and say what is not published.','Aidez-moi à préparer le plan d’une courte note d’information sur l’équité en matière d’emploi dans la fonction publique fédérale. Utilisez les données publiées et indiquez ce qui n’est pas publié.'),
-  about:()=>tr('briefing notes and presentations','notes d’information et présentations')
- });
+function drawBuilderResearch(){
+ const v=$('view-bhome');if(!v)return;
+ let box=$('gc-b-ai');
+ if(!box){box=document.createElement('div');box.id='gc-b-ai';box.className='card gc-extra';v.appendChild(box);}
+ box.innerHTML='<h3>'+tr('Find sources for your briefing','Trouver des sources pour votre note d’information')+'</h3><p>'+siteAssistantLink('Find evidence in the Site Assistant','Trouver des données dans l’assistant du site')+'</p>';
 }
 // A card link written around block content is split by the browser into an empty extra link;
 // remove those so keyboard and screen reader users do not land on a link with no name.
@@ -526,13 +518,13 @@ function init(){
   if(sel.value)later();
  }
  buildGroupPicker();
- addBuilderAI();
+ drawBuilderResearch();
  const main=$('main');
  if(main)new MutationObserver(m=>{
   if(!current)return;
   if(m.some(x=>[...x.addedNodes].some(n=>n.nodeType===1&&!(n.closest&&n.closest('#gcGroupPicker')))))scheduleHighlight();
  }).observe(main,{childList:true,subtree:true});
- document.addEventListener('langchange',()=>setTimeout(()=>{labelMainLink();labelGroupPicker();shadeNote();if(current)renderGroup();renderOrgExtra();},0));
+ document.addEventListener('langchange',()=>setTimeout(()=>{labelMainLink();labelGroupPicker();shadeNote();if(current)renderGroup();renderOrgExtra();drawBuilderResearch();},0));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

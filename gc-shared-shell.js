@@ -98,7 +98,7 @@ function mount(){
    new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   }).catch(()=>{});
  }
- function activateSkip(e){const a=e.target.closest?.('a[data-gce-primary-skip],a[data-gce-skip-extra]');if(!a||e.type==='keydown'&&e.key!=='Enter')return;const target=document.getElementById(a.getAttribute('href').slice(1));if(!target)return;e.preventDefault();e.stopImmediatePropagation();if(target.id==='org-search'&&!target.getClientRects().length){document.querySelector('#gce-home-sidebar a[href="#department-data"]')?.click();}if(a.hasAttribute('data-gce-primary-skip'))target.setAttribute('tabindex','-1');target.scrollIntoView({block:a.hasAttribute('data-gce-primary-skip')?'start':'center',behavior:'instant'});target.focus({preventScroll:true});}
+ function activateSkip(e){const a=e.target.closest?.('a[data-gce-primary-skip],a[data-gce-skip-extra]');if(!a||e.type==='keydown'&&e.key!=='Enter')return;const target=document.getElementById(a.getAttribute('href').slice(1));if(!target)return;e.preventDefault();e.stopImmediatePropagation();if(target.id==='org-search'&&!target.getClientRects().length){([...document.querySelectorAll('a[href="#department-data"]')].find(x=>x.getClientRects().length&&!x.closest('#gce-global-shell'))||document.querySelector('#gce-home-sidebar a[href="#department-data"]'))?.click();}if(a.hasAttribute('data-gce-primary-skip'))target.setAttribute('tabindex','-1');target.scrollIntoView({block:a.hasAttribute('data-gce-primary-skip')?'start':'center',behavior:'instant'});target.focus({preventScroll:true});}
  document.addEventListener('keydown',activateSkip,true);document.addEventListener('click',activateSkip,true);
  new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  const workspaceHeader=document.getElementById('gcw-header');
@@ -196,7 +196,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 /* Common chart explorer on every page with the shared site shell. */
-(()=>{const current=document.currentScript;if(!current?.src||document.querySelector('script[data-gce-visuals]')||window.GCEquityVisuals)return;const script=document.createElement('script');script.src=new URL('assets/data-visuals.js?v=20261202-history-blue',current.src).href;script.dataset.gceVisuals='true';script.defer=true;document.head.append(script);})();
+(()=>{const current=document.currentScript;if(!current?.src||document.querySelector('script[data-gce-visuals]')||window.GCEquityVisuals)return;const script=document.createElement('script');script.src=new URL('assets/data-visuals.js?v=20261203-one-click',current.src).href;script.dataset.gceVisuals='true';script.defer=true;document.head.append(script);})();
 
 /* Lazy department-specific employee survey explorer. Original evidence sections remain intact. */
 (()=>{const current=document.currentScript;if(!current?.src)return;const init=()=>{if(!document.querySelector('#experience,#experience-fr')||document.querySelector('script[data-gce-pses-explorer]'))return;const script=document.createElement('script');script.src=new URL('assets/pses-explorer.js?v=20261127-1',current.src).href;script.dataset.gcePsesExplorer='1';script.defer=true;document.head.append(script);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
@@ -549,3 +549,14 @@ function run(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
 })();
+
+/* Shared group-level comparison entry points, without duplicating the source-file browser. */
+(()=>{const current=document.currentScript;if(!current?.src)return;const base=new URL('./',current.src),relative=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');if(!/^(women-femmes\/|communities\/(?:indigenous|black)\/|racialized-racises\/|pride-fierte\/|accessibility-inclusion\/disability-data\.html)(?:fr\.html|index-fr\.html)?$/.test(relative))return;if(document.querySelector('script[data-gce-group-links]'))return;const script=document.createElement('script');script.src=new URL('assets/group-comparison-links.js?v=20261203-1',base).href;script.dataset.gceGroupLinks='1';script.defer=true;document.head.append(script)})();
+
+// One banner landmark: screen readers list every page-level header as a "banner". Older page headers kept for
+// their controls stay visible and usable but are no longer announced as a second or third site banner.
+(()=>{const inside='article,aside,main,nav,section,[role=main],[role=region],[role=navigation],[role=complementary],[role=article]';
+function oneBanner(){const g=document.getElementById('gce-global-shell');if(!g)return;
+ document.querySelectorAll('header:not([role]),[role=banner]').forEach(h=>{if(h===g||h.contains(g)||g.contains(h)||h.closest(inside))return;h.setAttribute('role','none');h.dataset.gceBannerMerged='1'});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',oneBanner,{once:true});else oneBanner();
+new MutationObserver(m=>{if(m.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('header,[role=banner]')||n.querySelector&&n.querySelector('header,[role=banner]')))))oneBanner()}).observe(document.documentElement,{childList:true,subtree:true});})();

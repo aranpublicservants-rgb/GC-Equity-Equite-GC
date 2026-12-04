@@ -57,7 +57,7 @@ function render(){
   calculate();
   const key=el("metricSelect").value,def=metricNames[key];
   el("metricTh").textContent=def[lang==="fr"?1:0]+" (%)";
-  el("resultsCount").textContent=msg(filtered.length+" of "+data.length+" organizations",filtered.length+" organisations sur "+data.length);
+  el("resultsCount").textContent=msg(filtered.length+" of "+data.length+" organizations",filtered.length+(filtered.length>1?" organisations":" organisation")+" sur "+data.length);
   el("metricExplain").textContent=msg("Selected: "+def[0]+". Survey samples vary. High percentages are not always good outcomes.",
     "Indicateur : "+def[1]+". Les échantillons varient. Les pourcentages élevés ne sont pas toujours favorables.");
   el("orgTbody").innerHTML=filtered.slice(0,shown).map(r=>{

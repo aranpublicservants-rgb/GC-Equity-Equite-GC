@@ -42,5 +42,8 @@ if [[ "$(git rev-parse origin/main)" != "$base" ]]; then
 fi
 gh pr comment "$pr" --repo "$GITHUB_REPOSITORY" --body "Exact candidate $candidate passed the validation steps in the linked workflow. Merge only if the base is still $base."
 # No --admin and no direct push fallback. Repository protections are respected.
-gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --merge --match-head-commit "$candidate"
-gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo 'Pages build request unavailable; verify deployment separately.'
+# Without enforced up-to-date required checks, a concurrent main update can race an immediate merge.
+# Leave the tested candidate open for normal verified merging instead of bypassing that protection.
+gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json url,headRefOid,baseRefOid,mergeStateStatus
+echo "Candidate tested; use the standard verified pull-request merge process."
+
