@@ -1399,6 +1399,7 @@
     "data/pses-trend-2019-2024.json",
     "scripts/build-department-profiles.py",
     "scripts/build-department-survey-trends.py",
+    "scripts/build-group-hubs-pages.py",
     "scripts/build-pses-level1-map.py",
     "scripts/build-pses-trend.py"
    ],
