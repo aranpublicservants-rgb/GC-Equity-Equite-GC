@@ -402,6 +402,11 @@ Do not treat the queue as a complete list of possible improvements: only add a t
 - **Remaining:** live Pages check after deployment; items 12 and 13 still need the owner's exact addresses if they referred to other pages.
 
 
+### W-003 follow-up — owner approved preservation-first department updater (2026-12-03)
+
+Owner selected option A: fix the tool, make department layouts consistent, retain all existing information and features, test before publication. This first implementation adds a registered-profile-only shared-format updater that uses committed pages rather than reconstructing their content from a stale template. It rejects any change outside the narrowly permitted shared-shell tags, skips redirect routes, validates all candidates before writing any, and defaults to an audit without changing pages. The existing legacy generator remains isolated. Further shared layout and functional parity work remains required; no profile data or live page changed by this PR. Coordinate with W-003 owner. Fresh CI and browser verification required before release.
+
+
 ### W-004 follow-up — owner clarification (2026-12-03)
 
 No independent expert is available. Source-grounded corrections and reproducible technical verification may proceed without generic expert sign-off, subject to tests. This scoped candidate fixes contradictory embedded recourse deadlines for four issue categories, section 190 timing, and misleading statistical interpretation in the guide and runtime. The existing visible recourse section already correctly described section 62. No numerical calculations or published datasets changed. Sources and unresolved limitations are recorded in `docs/evidence-verification-2026-12-03.md`. PRs #24/#51 remain historical review candidates; reconcile their remaining changes instead of merging them wholesale. Fresh CI and deployment pending.

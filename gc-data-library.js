@@ -136,11 +136,33 @@ async function loadEntry(e){
  try{return await promise;}catch(error){cache.delete(e.path);throw error;}
 }
 function setState(message){const el=$('gce-raw-status');if(el)el.textContent=message;}
+/* Prioritize applicable existing source tables without hiding any collection.
+   Metadata matches are navigation aids, not claims of a published group value. */
+function recommendedFor(entry,group){
+ const name=String(entry.name||'').toLowerCase(),title=String(entry.titleEn||'').toLowerCase();
+ const text=name+' '+title;
+ const four=['w','i','d','v'].includes(group);
+ if(four&&(/^ar4[a-e]\.csv$/.test(name)||/employment equity designated group|tbs_ee_(executives|representation)/.test(text)))return true;
+ if(['i','d','v','b'].includes(group)&&entry.category==='derived')return true;
+ if(['w','i','d','v','b'].includes(group)&&/salary-distribution-by-group|share-women-by-group|pses2024-groups|snps2025-biases-barriers|psc-audit-recruitment-stages/.test(name))return true;
+ if(['w','i','d','v','b','lgbt'].includes(group)&&/staffing and non-partisanship survey.*data visualization dataset/.test(title))return true;
+ switch(group){
+  case 'w':return entry.category==='women'||/employment equity group: women|by sex and executive level/.test(title);
+  case 'i':return /indigenous peoples|indigenous subgroup|indigenous-women|tbs_indigenous_subgroups/.test(text);
+  case 'd':return /persons with disabilities|type of disability|women-with-disabilit|tbs_disability_subgroups/.test(text);
+  case 'v':return /visible minorit|racialized-women/.test(text);
+  case 'b':return /visible minority subgroup/.test(title);
+  case 'lgbt':return /2slgbtqia\+ identity|by identity|sexual orientation/.test(title);
+  default:return false;
+ }
+}
 function mount(){
  const host=$('public-data-library');if(!host)return;
  if(!coverage||!pscIndex)return;
  request++;active=null;
- const data=entries();
+ const data=entries(),group=$('public-group-picker')?.value||new URL(location.href).searchParams.get('group')||'all';
+ const recommended=data.filter(x=>recommendedFor(x,group));
+ const choicesFor=category=>category==='recommended'?recommended:data.filter(x=>x.category===category);
  const cats=[
  ['psc',T('Public Service Commission data across the public service','Données de la Commission de la fonction publique pour l’ensemble de la fonction publique')],
  ['women',T('Women and intersectional data','Données sur les femmes et l’intersectionnalité')],
@@ -148,9 +170,10 @@ function mount(){
  ['derived',T('Independent salary estimates','Estimations salariales indépendantes')],
  ['restored',T('Additional complete workforce and staffing tables','Autres tableaux complets sur l’effectif et la dotation')]
  ];
- const options=cats.map(([v,label])=>'<option value="'+v+'">'+E(label)+' ('+data.filter(x=>x.category===v).length+')</option>').join('');
+ if(recommended.length)cats.unshift(['recommended',T('Suggested source tables for the selected group','Tableaux sources suggérés pour le groupe choisi')]);
+ const options=cats.map(([v,label])=>'<option value="'+v+'">'+E(label)+' ('+choicesFor(v).length+')</option>').join('');
  host.innerHTML='<h3>'+E(T('Explore a complete published data table','Explorer un tableau de données publiées complet'))+'</h3>'+
- '<p class="gce-explain">'+E(T('Choose a dataset without leaving this page. Only 18 rows and up to eight columns are shown at once. View more columns if needed, search within the source, or download the full filtered table. Data categories have different reporting populations and should not be added together.','Choisissez un jeu de données sans quitter cette page. Seulement 18 lignes et au plus huit colonnes sont affichées à la fois. Vous pouvez afficher plus de colonnes, rechercher dans la source ou télécharger toutes les lignes filtrées. Les catégories n’ont pas les mêmes populations de référence et ne doivent pas être additionnées.'))+'</p>'+
+ '<p class="gce-explain">'+E(T('Choose a dataset without leaving this page. Suggested sources match the group by their published metadata, but the rows are not automatically restricted to that group. All source collections remain available. Only 18 rows and up to eight columns are shown at once. View more columns if needed, search within the source, or download the full filtered table. Data categories have different reporting populations and should not be added together.','Choisissez un jeu de données sans quitter cette page. Les sources suggérées correspondent au groupe selon leurs métadonnées publiées, mais les lignes ne sont pas automatiquement limitées à ce groupe. Toutes les collections demeurent disponibles. Seulement 18 lignes et au plus huit colonnes sont affichées à la fois. Vous pouvez afficher plus de colonnes, rechercher dans la source ou télécharger toutes les lignes filtrées. Les catégories n’ont pas les mêmes populations de référence et ne doivent pas être additionnées.'))+'</p>'+
  '<div class="gce-filter-panel"><div><label for="gce-raw-kind">'+E(T('Data collection','Collection de données'))+'</label><select id="gce-raw-kind">'+options+'</select></div>'+
  '<div><label for="gce-raw-file">'+E(T('Dataset','Jeu de données'))+'</label><select id="gce-raw-file"></select></div>'+
  '<div><label for="gce-raw-search">'+E(T('Find values in this dataset','Rechercher dans ces données'))+'</label><input type="search" id="gce-raw-search" placeholder="'+E(T('Search a term or value','Rechercher un terme ou une valeur'))+'"></div></div>'+
@@ -164,9 +187,10 @@ function mount(){
  let started=false;
  const requested=new URL(location.href).searchParams.get('dataset');
  const saved=data.find(x=>x.path===(requested||selection.file));
- kind.value=saved?.category||selection.kind;
+ kind.value=requested&&saved?saved.category:selection.file&&saved?saved.category:recommended.length?'recommended':selection.kind;
+ if(!kind.value)kind.value=cats[0][0];
  function setFiles(){
-  const choices=data.filter(x=>x.category===kind.value).sort((a,b)=>heading(a).localeCompare(heading(b),fr()?'fr':'en'));
+  const choices=choicesFor(kind.value).slice().sort((a,b)=>heading(a).localeCompare(heading(b),fr()?'fr':'en'));
   file.innerHTML=choices.map(x=>'<option value="'+E(x.path)+'">'+E(heading(x))+'</option>').join('');
   if(choices.some(x=>x.path===(requested||selection.file)))file.value=requested||selection.file;
   if(started)setEntry();

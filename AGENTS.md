@@ -4,6 +4,10 @@
 
 The owner has confirmed no independent expert is available. Do not require owner approval or expert sign-off merely to correct clear errors supported by current primary legislation, official guidance, published statistical methods or independently reproducible calculations. Research and document the sources, test the exact change, state limitations, preserve suppression, and use the approved tested-PR release process. Do not claim professional certification, infer unsupported conclusions, or give definitive individualized legal advice. When evidence cannot resolve a material question, flag that specific limitation instead of requesting generic expert approval. This clarification supersedes earlier blanket independent legal/statistical sign-off requirements.
 
+## Owner-approved department maintenance direction — 2026-12-03
+
+Replace the unsafe whole-page generator with a preservation-first updater using existing department profiles as the authoritative content baseline. Use the strongest reviewed profiles and shared shell as the visual standard; never copy their department-specific data into other profiles. Existing unique sections, embedded values, sources, scripts, links, controls and both languages must survive layout-only changes. Do not remove redirect routes. Start with scoped shared-format updates and add further common layout improvements only with exact before/after preservation tests. Coordinate W-003 changes with its existing owner. Keep the legacy builder's isolation guard until a complete replacement is verified. Review the candidate against current main and run all relevant source and browser checks before publishing via a pull request.
+
 
 ## Current owner instruction — December 1, 2026
 

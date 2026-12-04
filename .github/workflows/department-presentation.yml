@@ -1,0 +1,20 @@
+name: Preservation-first department presentation
+on:
+  pull_request:
+    paths: ['scripts/update-department-presentation.py','scripts/apply-shared-shell.py','tests/department-presentation-preservation.py','assets/department-pages.json','gc-shared-shell.*','.github/workflows/department-presentation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  department-preservation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tests/department-presentation-preservation.py
+      - run: python scripts/update-department-presentation.py
+      - run: python scripts/check-all-department-pages.py
+      - run: python scripts/check-dedicated-departments.py
+      - run: git diff --exit-code
