@@ -77,7 +77,9 @@
   .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media print{.black-table-download{display:none!important}}</style>
 <style>
-#content .black-chart-summary,#content .black-chart-context{max-width:none}
+/* Match the width of the data the paragraphs explain, including the profile metrics. */
+#content > p:not(.lede),#content .black-evidence-addition > p,
+#content .black-chart-summary,#content .black-chart-context{max-width:none;max-inline-size:none}
 .black-read-chart,#content>figure:not(.black-read-chart){border-block-start:2px solid #b23844}
 .black-read-chart{min-width:0;margin-block:1rem;padding:.8rem 1rem;background:var(--bg)}
 .black-read-chart figcaption{font-size:1rem;font-weight:700;color:var(--ink);margin:0 0 .6rem}
@@ -94,7 +96,7 @@
 .black-reading-fill{height:100%;display:block;background:var(--gce-chart-primary,#2D6099)}
 .black-reading-measure:nth-child(2) .black-reading-fill{background:var(--gce-chart-comparison,#507DA9)}
 .black-reading-value{font-variant-numeric:tabular-nums;text-align:end}
-.black-chart-block>.dv-widget{display:none}
+.black-chart-block>.dv-widget,.black-staffing-exact>.dv-widget{display:none}
 .black-chart-block>figure{margin-block-end:.75rem}
 .black-chart-block .black-chart-context{margin-block:.5rem 1rem}
 .black-exact-data{margin-block:.5rem 1rem}
@@ -436,7 +438,9 @@ function addLocalTableDownloads(scope){
     var headers=Array.from(table.tHead.rows[table.tHead.rows.length-1].cells);
     var rows=Array.from(table.tBodies).flatMap(function(b){return Array.from(b.rows);});
     if(headers.some(function(c){return c.colSpan!==1||c.rowSpan!==1;}) || rows.some(function(r){return r.cells.length!==headers.length || Array.from(r.cells).some(function(c){return c.colSpan!==1||c.rowSpan!==1;});})) return;
-    if(wrap.previousElementSibling && wrap.previousElementSibling.matches(".black-table-download")) return;
+    if(wrap.dataset.blackDownloadReady) return;
+    wrap.dataset.blackDownloadReady='1';
+    var staffing=wrap.closest('.black-staffing-exact');
     var btn=document.createElement("button");btn.type="button";btn.className="black-table-download";
     btn.textContent=L("Download displayed table (CSV)","Télécharger le tableau affiché (CSV)");
     btn.style.cssText="display:block;max-width:100%;margin:.65rem 0;padding:.55rem .8rem;white-space:normal;font:inherit;cursor:pointer";
@@ -446,10 +450,10 @@ function addLocalTableDownloads(scope){
       var lines=[headers].concat(current.map(function(row){return Array.from(row.cells);}));
       var csv="\ufeff"+lines.map(function(row){return row.map(function(cell){return quote(cell.textContent);}).join(",");}).join("\r\n");
       var url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;
-      a.download="gc-equity-black-"+(wrap.closest("#deptCmpOut")?"department-comparison":"table-"+Array.from(document.querySelectorAll("#content .tblwrap")).indexOf(wrap))+"-"+lang+".csv";
+      a.download="gc-equity-black-"+(staffing?"staffing-2023":wrap.closest("#deptCmpOut")?"department-comparison":"table-"+Array.from(document.querySelectorAll("#content .tblwrap")).indexOf(wrap))+"-"+lang+".csv";
       document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},3000);
     });
-    wrap.before(btn);
+    (staffing||wrap).before(btn);
   });
 }
 
@@ -460,7 +464,57 @@ function dataTable(caption, head, rows){
 
 /* Published Black employee results, presented with their original comparison populations. */
 var blackAccom = [["Q84","Requested accommodation in the past two years","A demandé une mesure d’adaptation dans les deux dernières années",19,19],["Q85","Request was related to a disability (among requesters)","Demande liée à un handicap (parmi les personnes qui en ont fait la demande)",46,63],["Q86","An accommodation measure was implemented (among requesters)","Une mesure d’adaptation a été mise en place (parmi les personnes qui en ont fait la demande)",69,72],["Q87","Satisfied with the measures implemented (among those whose measures were implemented)","Satisfait des mesures mises en place (parmi les personnes qui en ont bénéficié)",82,77],["Q88","Comfortable asking an immediate supervisor for accommodation","À l’aise de demander une mesure d’adaptation à son supérieur immédiat",82,80],["Q44e","Accommodation issues adversely affected career progress","Des problèmes d’adaptation ont nui à la progression de carrière",31,30],["Q73p","Accommodation issues were a source of work stress","Les problèmes d’adaptation étaient une source de stress au travail",34,34]];
-var blackStaff = [["STA_56","Staffing processes reduce or eliminate biases and barriers","Les processus de dotation réduisent ou éliminent les préjugés et les obstacles",50.2,53.4],["STA_57","Experienced a bias or barrier in a staffing process","A subi un préjugé ou rencontré un obstacle dans un processus de dotation",22.4,16.2]];
+var blackStaffQuestions = [
+  ["Staffing processes reduce or eliminate biases and barriers (STA_56)","Les processus de dotation réduisent ou éliminent les préjugés et les obstacles (STA_56)"],
+  ["Experienced a bias or barrier in a staffing process (STA_57)","A subi un préjugé ou rencontré un obstacle dans un processus de dotation (STA_57)"]
+];
+// PSC 2023 SNPS subgroup CSV (GC-0140): Black subgroup, Yes responses, weighted share.
+var blackStaffOrgs = [
+  ["Federal public service", "Fonction publique fédérale", 50.2, 22.4],
+  ["Administrative Tribunals Support Service of Canada", "Service canadien d'appui aux tribunaux administratifs", 53.8, 31.9],
+  ["Agriculture and Agri-Food Canada", "Agriculture et Agroalimentaire Canada", 48.9, 26.3],
+  ["Canada Border Services Agency", "Agence des services frontaliers du Canada", 41.1, 24.4],
+  ["Canada Economic Development for Quebec Regions", "Développement économique Canada pour les régions du Québec", 43.7, null],
+  ["Canada School of Public Service", "École de la fonction publique du Canada", 63.1, null],
+  ["Canadian Heritage", "Patrimoine canadien", 56.4, 10.7],
+  ["Canadian Human Rights Commission", "Commission canadienne des droits de la personne", 66.4, null],
+  ["Canadian Radio-television and Telecommunications Commission", "Conseil de la radiodiffusion et des télécommunications canadiennes", 56.0, null],
+  ["Correctional Service Canada", "Service correctionnel Canada", 42.6, 29.7],
+  ["Courts Administration Service", "Service administratif des tribunaux judiciaires", 64.0, 39.1],
+  ["Crown-Indigenous Relations and Northern Affairs Canada", "Relations Couronne-Autochtones et Affaires du Nord Canada", 45.0, 30.6],
+  ["Department of Finance Canada", "Ministère des Finances Canada", 53.8, null],
+  ["Department of Justice Canada", "Ministère de la Justice Canada", 45.6, 12.7],
+  ["Employment and Social Development Canada", "Emploi et Développement social Canada", 53.3, 20.2],
+  ["Environment and Climate Change Canada", "Environnement et Changement climatique Canada", 44.0, 22.1],
+  ["Fisheries and Oceans Canada", "Pêches et Océans Canada", 53.4, 16.2],
+  ["Global Affairs Canada", "Affaires mondiales Canada", 43.6, 25.2],
+  ["Health Canada", "Santé Canada", 43.9, 26.8],
+  ["Immigration and Refugee Board of Canada", "Commission de l'immigration et du statut de réfugié du Canada", 53.6, 17.2],
+  ["Immigration, Refugees and Citizenship Canada", "Immigration, Réfugiés et Citoyenneté Canada", 51.3, 19.2],
+  ["Impact Assessment Agency of Canada", "Agence d'évaluation d'impact du Canada", 49.2, null],
+  ["Indigenous Services Canada", "Services aux Autochtones Canada", 48.8, 30.3],
+  ["Infrastructure Canada", "Infrastructure Canada", 66.5, 27.5],
+  ["Innovation, Science and Economic Development Canada", "Innovation, Sciences et Développement économique Canada", 53.5, 22.1],
+  ["National Defence", "Défense nationale", 47.4, 23.8],
+  ["Natural Resources Canada", "Ressources naturelles Canada", 60.4, 30.2],
+  ["Office of the Chief Electoral Officer", "Bureau du Directeur général des élections", 55.9, 19.0],
+  ["Office of the Superintendent of Financial Institutions", "Bureau du surintendant des institutions financières", 64.5, 12.9],
+  ["Parole Board of Canada", "Commission des libérations conditionnelles du Canada", 61.6, null],
+  ["Privy Council Office", "Bureau du Conseil privé", 46.8, 10.1],
+  ["Public Health Agency of Canada", "Agence de la santé publique du Canada", 50.6, 15.9],
+  ["Public Prosecution Service of Canada", "Service des poursuites pénales du Canada", 33.1, null],
+  ["Public Safety Canada", "Sécurité publique Canada", 47.9, 9.9],
+  ["Public Service Commission of Canada", "Commission de la fonction publique du Canada", 57.2, null],
+  ["Public Services and Procurement Canada", "Services publics et Approvisionnement Canada", 55.1, 23.5],
+  ["Royal Canadian Mounted Police", "Gendarmerie royale du Canada", 40.3, 32.6],
+  ["Shared Services Canada", "Services partagés Canada", 54.3, 25.6],
+  ["Statistics Canada", "Statistique Canada", 45.9, 27.0],
+  ["Transport Canada", "Transports Canada", 54.6, 27.3],
+  ["Treasury Board of Canada Secretariat", "Secrétariat du Conseil du Trésor du Canada", 38.3, 19.7],
+  ["Veteran Affairs Canada", "Anciens Combattants Canada", 42.3, 16.2],
+  ["Women and Gender Equality Canada", "Femmes et Égalité des genres Canada", 39.9, null]
+];
+var blackStaffSelection="Indigenous Services Canada";
 var blackRates = [[-4.8,1],[-4.2,1],[-3.1,5],[-1.1,0],[2.4,5],[5.0,1],[2.0,0],[9.9,1]];
 function blackEvidenceTable(caption,cols,rows){
   var head=cols.map(function(x){return '<th scope="col">'+x+'</th>';}).join('');
@@ -473,15 +527,24 @@ function blackSurveyRows(data){
 function blackEvidenceArea(id,title,table,note){
   return '<section class="black-evidence-addition" id="'+id+'"><h3>'+title+'</h3>'+table+'<p class="note">'+note+'</p></section>';
 }
+function blackStaffingReading(){
+  var baseline=blackStaffOrgs[0], org=blackStaffOrgs.find(function(r){return r[0]===blackStaffSelection;});
+  var labels=org?[L(baseline[0],baseline[1]),L(org[0],org[1])]:[L(baseline[0],baseline[1])];
+  return blackReadingChart("black-staffing-chart",L("Black respondents who answered yes (2023 staffing survey)","Répondants noirs ayant répondu oui (sondage sur la dotation de 2023)"),labels,
+    blackStaffQuestions.map(function(q,i){return [L(q[0],q[1]),baseline[i+2]].concat(org?[org[i+2]]:[]);}),100);
+}
 function blackStaffEvidence(){
-  var chart=blackReadingChart("black-staffing-chart",L("Black respondents in the federal public service and at DFO (2023)","Répondants noirs dans la fonction publique fédérale et au MPO (2023)"),
-    [L("Federal public service","Fonction publique fédérale"),L("Fisheries and Oceans Canada","Pêches et Océans Canada")],
-    blackStaff.map(function(r){return [L(r[1],r[2]),r[3],r[4]];}),100);
+  var names=blackStaffOrgs.slice(1).sort(function(a,b){return L(a[0],a[1]).localeCompare(L(b[0],b[1]),lang);});
+  var controls='<p class="black-chart-summary">'+L('Compare a department or agency with the federal public service. The table includes all 42 organizations with at least one published figure.','Comparez un ministère ou un organisme à la fonction publique fédérale. Le tableau comprend les 42 organismes pour lesquels au moins un résultat a été publié.')+'</p>'
+    +'<label class="fld" for="black-staffing-org">'+L('Department or agency to compare','Ministère ou organisme à comparer')+'</label> <select id="black-staffing-org" aria-controls="black-staffing-plot"><option value="">'+L('Federal public service only','Fonction publique fédérale seulement')+'</option>'
+    +names.map(function(r){return '<option value="'+escAttr(r[0])+'"'+(r[0]===blackStaffSelection?' selected':'')+'>'+escHtml(L(r[0],r[1]))+'</option>';}).join('')+'</select>';
+  var rows=[blackStaffOrgs[0]].concat(names).map(function(r){return [escHtml(L(r[0],r[1])),r[2]==null?L('Not published','Non publié'):pct(r[2]),r[3]==null?L('Not published','Non publié'):pct(r[3])];});
+  var table=blackEvidenceTable(L('2023 Staffing and Non-Partisanship Survey: Black respondents who answered yes','Sondage sur la dotation et l’impartialité politique de 2023 : répondants noirs ayant répondu oui'),
+    [L('Organization','Organisme'),L(blackStaffQuestions[0][0],blackStaffQuestions[0][1]),L(blackStaffQuestions[1][0],blackStaffQuestions[1][1])],rows);
   return blackEvidenceArea('black-staffing-2023',L('Bias and barriers in staffing','Préjugés et obstacles en dotation'),
-    blackWithChart(chart,blackEvidenceTable(L('2023 Staffing and Non-Partisanship Survey: Black respondents who answered yes','Sondage sur la dotation et l’impartialité politique de 2023 : répondants noirs ayant répondu oui'),
-      [L('Survey question','Question du sondage'),L('Federal public service','Fonction publique fédérale'),L('Fisheries and Oceans Canada only','Pêches et Océans Canada seulement')],blackSurveyRows(blackStaff))),
-    L('Published weighted percentages. The department column is not the public-service figure. The questions may have different groups of eligible respondents. Source: <a href="https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/1c3e883f-b5c4-4ac8-96f0-f9757139bd13">Public Service Commission subgroup data</a>.',
-      'Pourcentages pondérés publiés. La colonne du ministère ne représente pas toute la fonction publique. Les questions peuvent viser des populations admissibles différentes. Source : <a href="https://open.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/1c3e883f-b5c4-4ac8-96f0-f9757139bd13">Données par sous-groupe de la Commission de la fonction publique</a>.'));
+    controls+'<div id="black-staffing-plot" aria-live="polite">'+blackStaffingReading()+'</div><details class="black-staffing-exact"><summary>'+L('See all published department and agency results','Voir tous les résultats publiés par ministère et organisme')+'</summary>'+table+'</details>',
+    L('Published weighted percentages, not headcounts. The questions can have different eligible respondents. “Not published” does not mean zero; organizations without a result for either question are not shown. Source: <a href="https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/1c3e883f-b5c4-4ac8-96f0-f9757139bd13">Public Service Commission subgroup data</a>.',
+      'Pourcentages pondérés publiés, et non des effectifs. Les populations admissibles peuvent différer selon la question. « Non publié » ne signifie pas zéro; les organismes sans résultat pour les deux questions ne sont pas affichés. Source : <a href="https://open.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/1c3e883f-b5c4-4ac8-96f0-f9757139bd13">Données par sous-groupe de la Commission de la fonction publique</a>.'));
 }
 function blackPromotionEvidence(){
   var controls='<label for="black-promotion-filter">'+L('Show promotion results for','Afficher les résultats de promotion pour')+'</label> <select id="black-promotion-filter"><option value="all">'+L('All comparisons','Toutes les comparaisons')+'</option><option value="overall">'+L('Black employees overall','Ensemble des employés noirs')+'</option><option value="sex">'+L('Black women and Black men','Femmes noires et hommes noirs')+'</option></select>';
@@ -1077,6 +1140,10 @@ function render(){
     + '<p class="src">Black employees \u00b7 '+L("standalone page","page autonome")+' \u00b7 Build 2026-06-29d</p>';
   wireBuilders();
   addLocalTableDownloads(document.getElementById("content"));
+  document.getElementById("black-staffing-org").addEventListener("change",function(){
+    blackStaffSelection=this.value;
+    document.getElementById("black-staffing-plot").innerHTML=blackStaffingReading();
+  });
   document.getElementById("black-promotion-filter").addEventListener("change",function(){
     var choice=this.value;
     document.querySelectorAll("#black-relative-promotion tbody tr").forEach(function(row,i){
