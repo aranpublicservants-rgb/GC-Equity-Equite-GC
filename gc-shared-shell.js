@@ -81,7 +81,7 @@ function mount(){
  if(main){skip.href='#'+targetId;main.setAttribute('tabindex','-1');main.classList.add('gce-skip-target');}else skip.hidden=true;
  document.body.prepend(bar);if(main){document.body.prepend(skip);if(extra)skip.after(extra);}refresh();
  // Departments reuse the Site Assistant without making readers choose the employer twice.
- if(main&&document.querySelector('script[src*="department-depth.js"]')){
+ if(main&&document.querySelector('script[src*="department-depth.js"],script[src*="department-page.js"]')){
   const slug=location.pathname.slice(base.pathname.length).replace(/\/?index\.html$|\/$/g,'');
   fetch(new URL('assets/department-pages.json',base)).then(r=>r.ok?r.json():null).then(reg=>{
    const org=reg?.organizations?.find(o=>o.id===slug||o.path?.replace(/\/$/,'')===slug);

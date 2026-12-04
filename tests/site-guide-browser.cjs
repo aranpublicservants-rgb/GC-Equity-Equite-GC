@@ -126,6 +126,16 @@ async function test(){
     assert.equal(departmentUrl.hash,'#data-assistant');assert.equal(departmentUrl.searchParams.get('gcaOrg'),'Fisheries and Oceans Canada');
     await departmentEntry.click();await page.locator('#gca-results article').first().waitFor();
     assert.match(await page.locator('#gca-answer-list').textContent(),/Fisheries|Pêches/);
+    // The shared department entry must work on standard profiles as well as DFO.
+    await page.goto(new URL('accessibility-standards-canada/?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
+    const genericEntry=page.locator('#gce-department-datasets');
+    await genericEntry.waitFor();
+    assert.equal(await genericEntry.count(),1);
+    const genericUrl=new URL(await genericEntry.getAttribute('href'));
+    assert.equal(genericUrl.hash,'#data-assistant');
+    assert.equal(genericUrl.searchParams.get('gcaOrg'),'Accessibility Standards Canada');
+    assert.equal(genericUrl.searchParams.get('gcaScope'),'org');
+    assert.match(await genericEntry.textContent(),lang==='fr'?/Parcourir les jeux de données/:/Browse datasets/);
     console.log('Site guide verified:',lang,width);
    }finally{await context.close()}
   }
