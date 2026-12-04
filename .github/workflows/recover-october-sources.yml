@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pull-requests: write
 concurrency:
   group: recover-october-sources
   cancel-in-progress: false
@@ -15,19 +16,26 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Pin current main for source recovery
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
       - run: python scripts/recover-october-sources.py
-      - name: Publish original sources and verification results
+      - name: Verify every requested source was stored
+        run: python -c "import json; x=json.load(open('data/october-source-recovery/manifest.json')); assert all(r['stored'] for r in x['sources']), 'Some publisher downloads failed; see manifest'"
+      - name: Submit verified source changes through a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/october-source-recovery
           if ! git diff --cached --quiet; then
             git commit -m "Archive October public source documents and checksums"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            bash scripts/submit-verified-automation.sh october-sources
           fi
-      - name: Verify every requested source was stored
-        run: python -c "import json; x=json.load(open('data/october-source-recovery/manifest.json')); assert all(r['stored'] for r in x['sources']), 'Some publisher downloads failed; see manifest'"
