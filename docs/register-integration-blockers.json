@@ -2,11 +2,11 @@
  "summary": {
   "asOf": "2026-11-29",
   "eligible": 383,
-  "notSearchable": 178,
-  "notAnalysis": 316,
+  "notSearchable": 140,
+  "notAnalysis": 313,
   "notSearchableByBestHostedCopy": {
    "page-snapshot": 19,
-   "csv": 56,
+   "csv": 18,
    "branch-partitions": 58,
    "spreadsheet": 10,
    "document": 32,
@@ -14,12 +14,11 @@
   },
   "readyToCatalogueByFamily": {
    "InfoBase": 8,
-   "PSC-staffing": 9,
-   "PSC-surveys": 37,
-   "PSES": 2
+   "PSC-staffing": 4,
+   "PSC-surveys": 6
   },
   "notAnalysisByTriageClass": {
-   "substantive": 291,
+   "substantive": 288,
    "documentation": 9,
    "language-twin": 15,
    "interactive": 1
@@ -798,11 +797,9 @@
    "name": "PSC Staffing Dashboard - Priority administration (priority.csv)",
    "period": "To 2026-2027",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -1064,11 +1061,9 @@
    "name": "Federal public service statistics - Population of the federal public service (EN)",
    "period": "March 2010 to March 2026",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -1077,11 +1072,9 @@
    "name": "Federal public service statistics - Population of the federal public service (FR)",
    "period": "March 2010 to March 2026",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "language-twin",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
   },
   {
@@ -1339,11 +1332,9 @@
    "name": "Federal public service statistics - Population by department and executive level (EN)",
    "period": "2010 to 2026 (March snapshots)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -1352,11 +1343,9 @@
    "name": "Federal public service statistics - Population by department and executive level (FR)",
    "period": "2010 to 2026 (March snapshots)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "language-twin",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "French or English counterpart of an entry that is covered: should be handled with its pair."
   },
   {
@@ -1703,11 +1692,9 @@
    "name": "SNPS 2018 - By department (including all departments)",
    "period": "2018 (published 2019-02-20)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2024,11 +2011,9 @@
    "name": "SNPS 2023 - By department (including all departments)",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2037,11 +2022,9 @@
    "name": "SNPS 2023 - By department and by Employment Equity Group: Women",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2050,11 +2033,9 @@
    "name": "SNPS 2023 - By department and by Employment Equity Group: Persons with disabilities",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2063,11 +2044,9 @@
    "name": "SNPS 2023 - By department and by Employment Equity Group: Visible minorities",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2076,11 +2055,9 @@
    "name": "SNPS 2023 - By department and by Employment Equity Group: Indigenous Peoples",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2089,11 +2066,9 @@
    "name": "SNPS 2023 - By department and by First Official Language",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2115,11 +2090,9 @@
    "name": "SNPS 2023 - By department and by Occupational group",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2139,11 +2112,9 @@
    "name": "SNPS 2023 - By department and by Years of Service",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2152,11 +2123,9 @@
    "name": "SNPS 2023 - By department and by Tenure",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2165,11 +2134,9 @@
    "name": "SNPS 2023 - Data Visualization Dataset",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2238,19 +2205,6 @@
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
-   "id": "GC-0138",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by 2SLGBTQIA+ identity",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "bestHostedCopy": "csv",
-   "notSearchable": true,
-   "notAnalysis": true,
-   "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
-   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
-  },
-  {
    "id": "GC-0139",
    "family": "PSC-surveys",
    "name": "SNPS 2023 - By department and by religion",
@@ -2277,19 +2231,6 @@
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
-   "id": "GC-0141",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by Indigenous subgroup",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "bestHostedCopy": "csv",
-   "notSearchable": true,
-   "notAnalysis": true,
-   "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
-   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
-  },
-  {
    "id": "GC-0142",
    "family": "PSC-surveys",
    "name": "SNPS 2023 - By department and by type of disability",
@@ -2303,76 +2244,14 @@
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
-   "id": "GC-0143",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department (including all departments)",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "bestHostedCopy": "csv",
-   "notSearchable": true,
-   "notAnalysis": false,
-   "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
-  },
-  {
-   "id": "GC-0144",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by Employment Equity Group: Women",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "bestHostedCopy": "csv",
-   "notSearchable": true,
-   "notAnalysis": false,
-   "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
-  },
-  {
-   "id": "GC-0145",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by Employment Equity Group: Persons with disabilities",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "bestHostedCopy": "csv",
-   "notSearchable": true,
-   "notAnalysis": false,
-   "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
-  },
-  {
-   "id": "GC-0146",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by Employment Equity Group: Visible minorities",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "bestHostedCopy": "csv",
-   "notSearchable": true,
-   "notAnalysis": false,
-   "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
-  },
-  {
-   "id": "GC-0147",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by Employment Equity Group: Indigenous Peoples",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "bestHostedCopy": "csv",
-   "notSearchable": true,
-   "notAnalysis": false,
-   "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
-  },
-  {
    "id": "GC-0148",
    "family": "PSC-surveys",
    "name": "SNPS 2025 - By department and by First Official Language",
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2381,11 +2260,9 @@
    "name": "SNPS 2025 - By department and by Region",
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2418,11 +2295,9 @@
    "name": "SNPS 2025 - By department and by Years of Service",
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2431,11 +2306,9 @@
    "name": "SNPS 2025 - By department and by Tenure",
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2509,11 +2382,9 @@
    "name": "SNPS 2025 - By department and by diploma",
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2522,11 +2393,9 @@
    "name": "SNPS 2025 - By department and by marital status",
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2535,11 +2404,9 @@
    "name": "SNPS 2025 - By department and by sexual orientation",
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2548,11 +2415,9 @@
    "name": "SNPS 2025 - By department and by identity",
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2561,11 +2426,9 @@
    "name": "SNPS 2025 - By department and by family status",
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2574,24 +2437,10 @@
    "name": "SNPS 2025 - By department and by religion",
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
-  },
-  {
-   "id": "GC-0165",
-   "family": "PSC-surveys",
-   "name": "SNPS 2025 - By department and by visible minority subgroup",
-   "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
-   "bestHostedCopy": "csv",
-   "notSearchable": true,
-   "notAnalysis": false,
-   "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests."
   },
   {
    "id": "GC-0166",
@@ -2599,11 +2448,9 @@
    "name": "SNPS 2025 - By department and by Indigenous subgroup",
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2612,11 +2459,9 @@
    "name": "SNPS 2025 - By department and by type of disability",
    "period": "Data collection Jun 5 to Aug 14 2025 (published 2026-04-13)",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2714,11 +2559,9 @@
    "name": "PSES 2008",
    "period": "2008",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -2838,11 +2681,9 @@
    "name": "PSES 2017",
    "period": "2017/2014/2011/2008",
    "bestHostedCopy": "csv",
-   "notSearchable": true,
+   "notSearchable": false,
    "notAnalysis": true,
    "triageClass": "substantive",
-   "searchableBlocker": "csv",
-   "searchableAction": "Indexable CSV copy exists but is not in the assistant catalogue: candidate for cataloguing. Check organization names against the reviewed alias table first, then run the assistant browser tests.",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
@@ -3366,17 +3207,6 @@
    "triageClass": "substantive",
    "searchableBlocker": "spreadsheet",
    "searchableAction": "Only a spreadsheet is hosted: needs a reviewed CSV transcription before it can be catalogued.",
-   "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
-  },
-  {
-   "id": "GC-0064",
-   "family": "PSES",
-   "name": "PSES 2022-23",
-   "period": "2022-23",
-   "bestHostedCopy": "spreadsheet",
-   "notSearchable": false,
-   "notAnalysis": true,
-   "triageClass": "substantive",
    "analysisNote": "Substantive data that no build script reads yet: needs an analysis or interface decision."
   },
   {
