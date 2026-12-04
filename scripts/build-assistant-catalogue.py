@@ -241,5 +241,9 @@ for e in entries:
 result={'schema':1,'generated':'2026-11-17','organizations':sorted(orgs.values(),key=lambda o:o['en']),'aliases':[{'en':n,'names':sorted(v)} for n,v in sorted(aliases.items())],'datasets':entries}
 out=json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n';target=R/'assets/assistant-catalogue.json';compressed=R/'assets/assistant-catalogue.json.gz'
 if '--check' in sys.argv:assert target.read_text()==out and gzip.decompress(compressed.read_bytes()).decode()==out,'Assistant catalogue is stale'
-else:target.write_text(out);compressed.write_bytes(gzip.compress(out.encode(),mtime=0))
+else:
+ target.write_text(out)
+ # Different zlib builds compress the same text to different bytes. Keep the existing file when it already holds
+ # this exact text, so the shared-format job on GitHub does not open a pull request for a byte-only change.
+ if not(compressed.is_file() and gzip.decompress(compressed.read_bytes()).decode()==out):compressed.write_bytes(gzip.compress(out.encode(),mtime=0))
 print(f'Assistant catalogue: {len(entries)} datasets; {len(orgs)} organization names; {compressed.stat().st_size} compressed bytes')
