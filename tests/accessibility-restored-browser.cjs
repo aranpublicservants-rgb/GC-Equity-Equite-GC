@@ -93,7 +93,7 @@ const server = http.createServer((req, res) => {
         await page.goto(base+'duty-to-accommodate/?lang='+lang);
         assert.equal(await page.locator('a[href*="accessibility-inclusion/"]:not([href*="disability-data"]):not([href*=".csv"])').count(),0,'no links to the retired overview');
         const overview=page.locator('header a[href="#accessibility"]');
-        const comparison=page.locator('a[data-local-fragment="q86"]');
+        const comparison=page.locator('a[data-local-fragment="q86"]').first();
         const audit=page.locator('a[data-local-fragment="audit"]');
         const assertURL=async(locator,pathname,locale,hash='')=>{
           const url=new URL(await locator.getAttribute('href'),page.url());
