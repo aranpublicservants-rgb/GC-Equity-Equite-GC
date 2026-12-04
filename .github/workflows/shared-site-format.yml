@@ -6,6 +6,7 @@ on:
     paths: ['**/*.html', '*.html', 'gc-shared-shell.*', 'scripts/apply-shared-shell.py', 'tests/shared-site-format-browser.cjs', '.github/workflows/shared-site-format.yml']
 permissions:
   contents: write
+  pull-requests: write
   pages: write
 concurrency:
   group: gc-equity-shared-format
@@ -27,35 +28,21 @@ jobs:
           python3 scripts/update-data-checksums.py
           python3 scripts/build-assistant-catalogue.py --check
           python3 scripts/update-data-checksums.py --check
-      - name: Publish shared format without replacing existing content
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Submit and validate shared format through a pull request
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for attempt in 1 2 3; do
-            git add -u -- '*.html' assets/assistant-catalogue.json assets/assistant-catalogue.json.gz data/checksums.sha256
-            if git diff --cached --quiet; then exit 0; fi
-            git commit -m "Apply common bilingual GC Equity website shell"
-            if git push origin HEAD:main; then
-              gh api -X POST repos/${{ github.repository }}/pages/builds || true
-              exit 0
-            fi
-            git fetch origin main
-            git reset --hard origin/main
-            python3 scripts/apply-shared-shell.py
-            python3 scripts/apply-shared-shell.py --check
-            python3 scripts/build-assistant-catalogue.py
-            python3 scripts/update-data-checksums.py
-            python3 scripts/build-assistant-catalogue.py --check
-            python3 scripts/update-data-checksums.py --check
-          done
-          exit 1
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Verify shared navigation on desktop and mobile
-        run: |
-          npm install --no-save --no-package-lock playwright
-          npx playwright install --with-deps chromium
-          node tests/shared-site-format-browser.cjs
+          git add -u -- '*.html' assets/assistant-catalogue.json assets/assistant-catalogue.json.gz data/checksums.sha256
+          if git diff --cached --quiet; then
+            npm install --no-save --no-package-lock playwright
+            npx playwright install --with-deps chromium
+            node tests/shared-site-format-browser.cjs
+            exit 0
+          fi
+          git commit -m "Apply common bilingual GC Equity website shell"
+          bash scripts/submit-verified-automation.sh shared-format tests/shared-site-format-browser.cjs
