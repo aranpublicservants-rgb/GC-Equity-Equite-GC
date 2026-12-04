@@ -696,9 +696,11 @@ def build_racialized():
                                'L’Appel à l’action demande aux dirigeants de toute la fonction publique de prendre des mesures concrètes contre le racisme et en faveur de l’équité et de l’inclusion. Il s’agit d’un engagement, et non d’une mesure des résultats. Le sondage de 2024 demandait s’il avait eu une incidence positive (question 52).'))
     law = ghp.section('law', 'Laws and commitments', 'Lois et engagements', law_html + srcline('src-laws', 'Justice Laws Website and linked Government of Canada pages', 'Site Web de la législation (Justice) et pages du gouvernement du Canada indiquées'),
                       lede=('These are the main federal laws and commitments that apply. Commitments are not results; the data above shows results.', 'Voici les principales lois et les principaux engagements fédéraux applicables. Les engagements ne sont pas des résultats; les données ci-dessus présentent les résultats.'))
-    ask = ghp.section('ask', 'Ask an AI chatbot', 'Poser une question à un agent conversationnel', ghp.AI_SECTION,
-                      lede=('Type a question about the data and choose a chatbot. Your question is copied, and the chatbot opens in a new tab. Nothing is sent until you choose one.',
-                            'Tapez une question sur les données et choisissez un agent conversationnel. Votre question est copiée, et l’agent s’ouvre dans un nouvel onglet. Rien n’est envoyé avant que vous en choisissiez un.'))
+    ask = ghp.related_evidence([
+        ('what', 'See the harassment and discrimination results', 'Voir les résultats sur le harcèlement et la discrimination'),
+        ('careers', 'See the career progression results', 'Voir les résultats sur la progression de carrière'),
+        ('sources', 'Check the original sources and methods', 'Consulter les sources originales et la méthode'),
+    ])
     sources = ghp.section('sources', 'Sources and methods', 'Sources et méthode', '<div class="srclist">' + ghp.SOURCES_COMMON() + SRC_RAC + '</div>' + ghp.METHOD_NOTE(HUB),
                           lede=('Each figure on this site comes from one of these sources. Open data from the Government of Canada is used under the Open Government Licence – Canada.',
                                 'Chaque chiffre de ce site provient de l’une de ces sources. Les données ouvertes du gouvernement du Canada sont utilisées en vertu de la Licence du gouvernement ouvert – Canada.'))
@@ -714,7 +716,7 @@ def build_racialized():
                    ('trend', 'Change since 2022', 'Évolution depuis 2022'), ('explorer', 'Explore every question', 'Explorer toutes les questions'), ('staffing', 'Hiring and staffing', 'Embauche et dotation'),
                    ('careers', 'Careers and leadership', 'Carrière et leadership'), ('pay', 'Pay and occupations', 'Rémunération et professions'), ('departments', 'Departments and agencies', 'Ministères et organismes'),
                    ('branches', 'Results by branch', 'Résultats par direction générale'), ('audit', 'Auditor General findings', 'Constatations de la vérificatrice générale'), ('gaps', 'What the data does not show', 'Ce que les données ne montrent pas'),
-                   ('law', 'Laws and commitments', 'Lois et engagements'), ('ask', 'Ask an AI chatbot', 'Poser une question à un agent conversationnel'), ('sources', 'Sources and methods', 'Sources et méthode')])
+                   ('law', 'Laws and commitments', 'Lois et engagements'), ('ask', 'Find related evidence', 'Trouver des données connexes'), ('sources', 'Sources and methods', 'Sources et méthode')])
             + findings + representation + experience + groups + intersections + what + trend + explorer + staffing + careers + pay + departments + branches + audit_s + gaps + law + ask + sources)
 
     ps_g = {q['id']: R.get(q['id'], {}).get(G) for q in keyq}
@@ -733,9 +735,7 @@ def build_racialized():
                   'snpsNote': {'en': 'Weighted results from the PSC open data, as compiled on the GC Equity site. Results the PSC did not publish (fewer than 10 respondents) are shown as “Not published”.', 'fr': 'Résultats pondérés tirés des données ouvertes de la CFP, tels que compilés sur le site Équité GC. Les résultats non publiés par la CFP (moins de 10 répondants) sont présentés comme « Non publié ».'},
                   'aiQuestion': {'en': 'What do published Government of Canada data show about discrimination and career barriers faced by racialized employees in the federal public service?', 'fr': 'Que montrent les données publiées du gouvernement du Canada sur la discrimination et les obstacles à la carrière que rencontrent les employés racisés de la fonction publique fédérale?'},
                   'aiAbout': {'en': 'racialized employees in the federal public service, by racial group', 'fr': 'les employés racisés de la fonction publique fédérale, selon le groupe racial'}}}
-    ghp.copy_assets(HUB, 'Racialized employees in the federal public service', 'Employés racisés dans la fonction publique fédérale',
-                    'an independent website that presents published Government of Canada data on racialized employees in the federal public service.',
-                    'un site indépendant qui présente des données publiées du gouvernement du Canada sur les employés racisés de la fonction publique fédérale.', 'rac-')
+    ghp.copy_assets(HUB, 'rac-')
     (HD / 'index.html').write_text(page_shell(cfg, body), encoding='utf-8')
     print('racialized built; tables', T.n, 'below', len(below), 'of', len(withwfa), 'dworse', len(dworse), 'of', len(dpub))
 
