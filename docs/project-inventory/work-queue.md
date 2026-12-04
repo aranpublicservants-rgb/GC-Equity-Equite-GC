@@ -459,3 +459,9 @@ Automated updates must be submitted as pull requests and pass verification befor
 - Reconciled against 9537b9d after the direct download and department consolidation merges; preserved both records and owner instructions. Fresh workflow policy and site checks required before merge. Repository permissions and end-to-end generated candidate publication still need verification.
 
 - Proposed next W-025 increment: migrate `refresh-profile-publications.yml` to the existing exact-candidate PR gate, with a current-main checkout, unchanged route allowlist, regeneration/idempotence checks, department validation and `tests/department-audit-browser.cjs`. Extend the release-policy regression check to cover this fifth workflow. No visitor or source data changes. Candidate verification and deployment are pending; legacy workflow migration and repository permission enforcement remain outstanding. See this scoped PR for exact commit and check links.
+
+### W-014 — evidence-page local navigation reconciliation (2026-12-04)
+
+PR #67 reconciled with main 80a0e4d: use the existing generated shared section menu, not an additional static sidebar or a stale page replacement. Hide the original jump list on Where the data agree, Staffing, and Call to Action only when every available original destination is in the shared outline. Keep staffing's current recruitment picker and hidden legacy links intact. New browser checks cover three pages in both languages and at desktop/phone widths; preserve all source cells, data controls and original IDs. Fresh CI and deployment verification required.
+
+- Reconciled #67 against 3d1c44bd1c3c46923d1ba151e3f1eb038349f7b4; preserve all concurrent work records. Fresh browser checks and deployment required.
