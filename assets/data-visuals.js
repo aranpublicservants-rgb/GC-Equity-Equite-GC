@@ -168,7 +168,7 @@
  }
  const api={barrierSignal,numeric,missingLabel,metricKind,profile,points,defaultDimension,trendAllowed,completeResponses,pivot,csvText,chartFamily,families,periodColumns,periodProfile,publicChartSettings,representationGap};
  function start(win){
-  const doc=win.document,ownScript=doc.currentScript,assetURL=new URL('data-visuals.css?v=20261204-simple-department',ownScript?.src||new URL('assets/',doc.baseURI));
+  const doc=win.document,ownScript=doc.currentScript,assetURL=new URL('data-visuals.css?v=20261204-department-visible',ownScript?.src||new URL('assets/',doc.baseURI));
   if(!doc.getElementById('gce-visual-style')){const link=doc.createElement('link');link.id='gce-visual-style';link.rel='stylesheet';link.href=assetURL.href;doc.head.append(link);}
   if(doc.documentElement.dataset.gceVisualEngine)return;doc.documentElement.dataset.gceVisualEngine='1';
   const widgets=new WeakMap(),active=new Set(),pending=new Set(),observed=new WeakSet();let sequence=0,timer,lazy,explorer=null;
@@ -241,9 +241,10 @@
   function save(name,blob){const url=URL.createObjectURL(blob),a=doc.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}
   /* A table may ask for a starting chart (type, categories, heatmap columns, measure, row limit). Only values that fit this table are used. */
   function preferred(state,p){const c=p.chart;if(!c)return;const dim=i=>Number.isInteger(i)&&p.dimensions.some(d=>d.index===i);if(['bars','dots','heatmap'].includes(c.kind))state.kind=c.kind;if(dim(c.x))state.x=c.x;if(dim(c.column)&&c.column!==state.x)state.column=c.column;if(Number.isInteger(c.measure)&&p.metrics.some(m=>m.index===c.measure)){state.measure=c.measure;state.compare='';}if([20,40,100,250].includes(Number(c.limit)))state.limit=Number(c.limit);}
+  function departmentPage(){return !!doc.querySelector('script[src*="department-page.js"],script[src*="department-depth.js"]')||doc.body.classList.contains('gce-department-standard');}
   function makeState(p){
    const primary=p.metrics.find(m=>/representation/.test(norm(m.label)))||p.metrics.find(m=>m.kind==='percent'&&/published result|resultat publie|positive|agree/.test(norm(m.label)))||p.metrics[0];const benchmark=p.metrics.find(m=>m.kind===primary.kind&&m.index!==primary.index&&/availability|disponibilite|\bwfa\b|\bdpa\b|all respondents in this|tous les repondants de/.test(norm(m.label)));
-   const state={view:'table',kind:'bars',measure:primary.index,compare:benchmark?.index??'',x:defaultDimension(p),column:'',search:'',limit:40,sort:'source',filters:{}};
+   const state={view:departmentPage()?'both':'table',kind:'bars',measure:primary.index,compare:benchmark?.index??'',x:defaultDimension(p),column:'',search:'',limit:40,sort:'source',filters:{}};
    try{/* Tables remain visible until a chart is explicitly requested. */}catch(e){}
    if(doc.getElementById('prefer-tables')?.checked||doc.body.classList.contains('dp-tables-only')||doc.body.classList.contains('prefer-tables'))state.view='table';preferred(state,p);
    return state;
@@ -254,7 +255,7 @@
    const w={table,host,wrapper,state,p,signature:'',controls:null,dirty:false,optionsOpen:false};host._gceSourceTable=table;widgets.set(table,w);active.add(w);if(lazy)lazy.observe(host);build(w);return w;
   }
   function build(w){
-   const {host,state,p}=w,l=p.lang,simple=!!doc.querySelector('script[src*="department-page.js"],script[src*="department-depth.js"]')||doc.body.classList.contains('gce-department-standard');host.classList.toggle('dv-department-simple',simple);host.replaceChildren();const id='dv-'+(++sequence),toolbar=node('div','dv-toolbar'),group=node('div','dv-views');group.setAttribute('role','group');group.setAttribute('aria-label',L(l,'View this dataset','Afficher ce jeu de données'));
+   const {host,state,p}=w,l=p.lang,simple=departmentPage();host.classList.toggle('dv-department-simple',simple);host.replaceChildren();const id='dv-'+(++sequence),toolbar=node('div','dv-toolbar'),group=node('div','dv-views');group.setAttribute('role','group');group.setAttribute('aria-label',L(l,'View this dataset','Afficher ce jeu de données'));
    const views={};for(const mode of ['table','chart','both']){const b=node('button','',L(l,{table:'Table',chart:'Chart',both:'Both'}[mode],{table:'Tableau',chart:'Graphique',both:'Les deux'}[mode]));b.type='button';b.setAttribute('aria-pressed',String(state.view===mode));b.addEventListener('click',()=>{state.view=mode;if(mode!=='table')closeOtherPlots(w);display(w);});group.append(b);views[mode]=b;}
    toolbar.append(group);
    if(!w.central){const open=node('button','dv-open-explorer',L(l,'Open in chart explorer','Ouvrir dans l’explorateur de graphiques'));open.type='button';open.addEventListener('click',()=>{mountExplorer();if(explorer){w.state.view='table';display(w);explorer.panel.open=true;refreshExplorer(w.table);explorer.panel.scrollIntoView({block:'start'});explorer.dataset.focus();}});toolbar.append(open);}
@@ -300,6 +301,7 @@
    w.controls={views,controls,note,figure,frame,details,downloads,method,compare,col,chart,localOptions,localSummary,cue,simple};display(w);
   }
   function closeOtherPlots(w){
+   if(departmentPage())return; // A visitor can scroll through every chart without opening it.
    for(const x of active)if(x!==w&&x.state.view!=='table'){x.state.view='table';display(x);if(x.controls?.localOptions){x.optionsOpen=false;x.controls.localOptions.open=false;}}
    if(!w.central&&explorer?.current&&explorer.current.state.view!=='table'){explorer.current.state.view='table';display(explorer.current);}
   }
@@ -370,7 +372,7 @@
    explorer={panel,summary,desc,familyText,datasetText,family,dataset,refresh,status,slot,original,share,shareStatus,records:[],current:null,selected:null,requested:new URL(win.location.href).searchParams.get('chart'),periodByTable:new WeakMap(),settingsByTable:new WeakMap(),gapByTable:new WeakMap()};
    family.addEventListener('change',()=>{explorer.requested=null;fillDatasets();});dataset.addEventListener('change',()=>{explorer.requested=null;selectDataset();});
    refresh.addEventListener('click',()=>refreshExplorer(explorer.selected));
-   original.addEventListener('click',()=>{const t=explorer.selected;if(!t?.isConnected)return;const wrap=t.closest('.table-scroll,.gce-table-wrap,.gcw-table-wrap,.tblwrap,.eq-table-scroll,.eq-native-table-wrap,.scroll')||t;wrap.removeAttribute('data-dv-hidden');const w=widgets.get(t);if(w){w.state.view='table';display(w);}if(!wrap.hasAttribute('tabindex'))wrap.tabIndex=-1;wrap.focus({preventScroll:true});wrap.scrollIntoView({block:'start'});});
+   original.addEventListener('click',()=>{const t=explorer.selected;if(!t?.isConnected)return;const wrap=t.closest('.table-scroll,.gce-table-wrap,.gcw-table-wrap,.tblwrap,.eq-table-scroll,.eq-native-table-wrap,.scroll')||t;wrap.removeAttribute('data-dv-hidden');const w=widgets.get(t);if(w&&!departmentPage()){w.state.view='table';display(w);}if(!wrap.hasAttribute('tabindex'))wrap.tabIndex=-1;wrap.focus({preventScroll:true});wrap.scrollIntoView({block:'start'});});
    share.addEventListener('click',async()=>{const e=explorer,r=e.records.find(x=>x.table===e.selected);if(!r)return;const current=new URL(win.location.href),u=new URL(current.pathname,current.origin);
     // Keep only public selectors; never share arbitrary search text or unrelated parameters.
     for(const k of ['lang','org','dept','group','topic','view','question','branch','peer'])if(current.searchParams.has(k))u.searchParams.set(k,current.searchParams.get(k));
@@ -392,7 +394,7 @@
   }
   function refreshExplorer(preferred=null){
    if(!explorer?.panel.open)return;const e=explorer,l=doc.documentElement.lang||'en';translateExplorer();
-   for(const x of active)if(x.state.view!=='table'){x.state.view='table';display(x);}
+   if(!departmentPage())for(const x of active)if(x.state.view!=='table'){x.state.view='table';display(x);}
    const records=[];
    for(const t of doc.querySelectorAll('main table,article table')){
     if(!inView(t))continue;
