@@ -1,0 +1,37 @@
+name: Visual change report
+# Screenshots the main pages from the main branch and from the pull request, and reports how much of each
+# first screen changed (tests/visual-changes-browser.cjs). A report for reviewers: intended changes are expected,
+# so it does not fail a pull request for a picture difference. Free GitHub Actions only.
+on:
+  pull_request:
+    paths: ['**.html', '**.css', '**.js', 'assets/**', '.github/workflows/visual-changes.yml', 'tests/visual-changes-browser.cjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || 'main' }}
+          path: base
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright pngjs pixelmatch@5
+          npx playwright install --with-deps chromium
+      - run: node candidate/tests/visual-changes-browser.cjs base candidate visual-report
+      - if: always()
+        run: cat visual-report/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-change-report
+          path: visual-report
+          retention-days: 14

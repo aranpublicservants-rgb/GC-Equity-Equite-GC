@@ -1,0 +1,25 @@
+name: Group hubs recomputed from source files
+# Recomputes every published value on the Racialized and Pride hubs from the raw 2024 PSES EEINFODV parts
+# (pses-data branch), the Treasury Board files and the staffing survey files (scripts/verify-group-hubs.py).
+# It does not import the builders. Free GitHub Actions only.
+on:
+  pull_request:
+    paths: ['racialized-racises/**', 'pride-fierte/**', 'scripts/group_hub*.py', 'scripts/build-group-hubs-*.py', 'scripts/build-pride-snps-data.py', 'scripts/verify-group-hubs.py', '.github/workflows/group-hubs-verify.yml']
+  schedule:
+    - cron: '37 9 * * 4'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the 2024 PSES EEINFODV parts
+        run: |
+          git fetch -q --depth=1 --filter=blob:none origin pses-data:refs/remotes/origin/pses-data
+          mkdir -p /tmp/pses/ee24
+          for f in $(git ls-tree -r --name-only origin/pses-data -- pses/pses-2024/EEINFODV); do git show "origin/pses-data:$f" > "/tmp/pses/ee24/$(basename "$f")"; done
+          ls /tmp/pses/ee24 | wc -l
+      - run: python3 scripts/verify-group-hubs.py --pses-cache /tmp/pses
