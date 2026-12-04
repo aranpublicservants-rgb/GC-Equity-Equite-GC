@@ -199,3 +199,4 @@ def main():
     if run['exit']!=0:raise SystemExit(run['exit'])
     if shell['exit']!=0 or gaps['exit']!=0:raise SystemExit('Candidate shell or evidence-gap patch failed; inspect report.')
 if __name__=='__main__':main()
+# December 4 read-only audit trigger; no executable changes.

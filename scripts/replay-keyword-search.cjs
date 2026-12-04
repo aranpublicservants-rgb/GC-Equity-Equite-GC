@@ -95,3 +95,4 @@ if(external){
  report.externalGate={meetsNumericalThreshold:numeric,otherSetsNoNetRegression:other,fixtureIssues:issues,negativeControls:controls,negativeControlsPass:controls.length>=20&&controls.every(x=>!x.candidateOvermatch),eligibleForHumanReview:!issues.length&&numeric&&other&&controls.length>=20&&controls.every(x=>!x.candidateOvermatch),releaseApproved:false,note:'Independent authorship, frozen commit and destination judgments must be independently confirmed. Browser warning behavior and bilingual usability still require review.'};
 }else report.externalGate={meetsNumericalThreshold:false,releaseApproved:false,note:'No independent external fixture supplied.'};
 console.log(JSON.stringify(report,null,2));
+// December 4 read-only audit trigger; no executable changes.
