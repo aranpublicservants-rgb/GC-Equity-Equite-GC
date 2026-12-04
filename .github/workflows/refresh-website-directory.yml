@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pull-requests: write
 concurrency:
   group: gc-equity-directory
   cancel-in-progress: false
@@ -16,17 +17,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Update direct links without replacing other work
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Submit and validate directory through a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git reset --hard origin/main
-            python scripts/build-website-directory.py
-            git add website-directory/routes.json
-            if git diff --cached --quiet; then exit 0; fi
-            git commit -m 'Refresh complete website directory'
-            if git push origin HEAD:main; then exit 0; fi
-          done
-          exit 1
+          git fetch origin main
+          git reset --hard origin/main
+          python scripts/build-website-directory.py
+          git add website-directory/routes.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Refresh complete website directory'
+          bash scripts/submit-verified-automation.sh directory tests/consolidated-navigation-browser.cjs
