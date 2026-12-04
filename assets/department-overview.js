@@ -17,7 +17,8 @@ const groups=[
  ['woman','w','Woman','Women','Femmes']
 ];
 const root=el('section','gce-department-overview');root.id='gce-department-overview';root.setAttribute('aria-labelledby','gce-overview-title');root.dataset.noVisual='true';
-main.prepend(root);
+function position(){const lang=document.documentElement.lang.startsWith('fr')?'fr':'en',panel=main.querySelector('#lang-'+lang),heading=panel?.querySelector('.page-heading');if(heading){if(heading.nextElementSibling!==root)heading.after(root);}else if(!root.isConnected)main.prepend(root);}
+position();
 let org,embedded,model,profile,staff,rep,selected='rac',failed=false;
 function sourceLink(url,label){const a=el('a','',label);a.href=url;return a;}
 function groupLabel(g){return L(g[3],g[4]);}
@@ -59,7 +60,7 @@ function render(){
  download.onclick=()=>{const rows=[['Organization','Group','Source','Period','Measure','Selected group (%)','Comparison (%)','Gap (points)'],...[[repRow,'TBS','2025'],...surveyRows.map(r=>[r,'PSES','2024']),...staffingRows.map(r=>[r,'PSC SNPS','2025'])].map(([row,source,period])=>[org.en,g[3],source,period,row.label,valid(row.a)?row.a:'',valid(row.b)?row.b:'',valid(row.a)&&valid(row.b)?Math.round((Number(row.a)-Number(row.b))*100)/100:''])];const csv=rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');const u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=u;a.download=slug+'-evidence-overview.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);};root.append(download);
 }
 render();
-new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+new MutationObserver(()=>{position();render();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 (async()=>{
  try{
   const registry=await fetchJSON('assets/department-pages.json');
