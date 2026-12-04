@@ -75,7 +75,7 @@
   footer{max-width:940px;margin:0 auto;padding:16px 20px 44px;border-top:1px solid var(--line)}
   .src{font-size:.81rem;color:var(--ink-soft);margin:6px 0}
   .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-</style>
+@media print{.black-table-download{display:none!important}}</style>
 <link rel="canonical" href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/">
 <style>.first-visit{border:1px solid currentColor;border-radius:.5rem;padding:1rem;margin:1rem 0}.first-visit ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.5rem;padding:0;list-style:none}.first-visit a{display:block;padding:.5rem;border:1px solid currentColor;border-radius:.3rem}.first-visit a:focus-visible{outline:3px solid currentColor;outline-offset:3px}</style><link rel="stylesheet" href="../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
 <body>
@@ -373,6 +373,31 @@ function svgFunnel(){
   return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="auto" role="img" aria-label="'+L("Black employees as a share of hires, the workforce, promotions, and executives.","Les employ\u00e9s noirs en proportion des embauches, de l'effectif, des promotions et des cadres.")+'">'+rows+'</svg>';
 }
 
+// Export the exact displayed table; no reconstructed values or hidden source rows.
+function addLocalTableDownloads(scope){
+  scope.querySelectorAll(".tblwrap").forEach(function(wrap){
+    var table=wrap.querySelector("table");
+    if(!table || !table.tHead || !table.tHead.rows.length || !table.tBodies.length || !table.tBodies[0].rows.length) return;
+    var headers=Array.from(table.tHead.rows[table.tHead.rows.length-1].cells);
+    var rows=Array.from(table.tBodies).flatMap(function(b){return Array.from(b.rows);});
+    if(headers.some(function(c){return c.colSpan!==1||c.rowSpan!==1;}) || rows.some(function(r){return r.cells.length!==headers.length || Array.from(r.cells).some(function(c){return c.colSpan!==1||c.rowSpan!==1;});})) return;
+    if(wrap.previousElementSibling && wrap.previousElementSibling.matches(".black-table-download")) return;
+    var btn=document.createElement("button");btn.type="button";btn.className="black-table-download";
+    btn.textContent=L("Download displayed table (CSV)","Télécharger le tableau affiché (CSV)");
+    btn.style.cssText="display:block;max-width:100%;margin:.65rem 0;padding:.55rem .8rem;white-space:normal;font:inherit;cursor:pointer";
+    btn.addEventListener("click",function(){
+      var quote=function(value){var s=String(value).trim();if(/^\s*[=+@]/.test(s)||/^\s*-(?!\d+(?:[.,]\d+)?$)/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+      var current=Array.from(table.tBodies).flatMap(function(b){return Array.from(b.rows);});
+      var lines=[headers].concat(current.map(function(row){return Array.from(row.cells);}));
+      var csv="\ufeff"+lines.map(function(row){return row.map(function(cell){return quote(cell.textContent);}).join(",");}).join("\r\n");
+      var url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;
+      a.download="gc-equity-black-"+(wrap.closest("#deptCmpOut")?"department-comparison":"table-"+Array.from(document.querySelectorAll("#content .tblwrap")).indexOf(wrap))+"-"+lang+".csv";
+      document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},3000);
+    });
+    wrap.before(btn);
+  });
+}
+
 function dataTable(caption, head, rows){
   return '<div class="tblwrap" role="region" tabindex="0" aria-label="'+caption+'"><table><caption>'+caption+'</caption><thead><tr>'+head+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
@@ -655,6 +680,7 @@ function buildDeptCompare(){
   var lead = depts.length ? "" : '<p class="note">'+L("Select at least one department above to compare.","S\u00e9lectionnez au moins un minist\u00e8re ci-dessus pour comparer.")+'</p>';
   out.innerHTML = lead + '<div class="tblwrap" role="region" tabindex="0" aria-label="'+cap+'"><table><caption>'+cap+'</caption><thead><tr>'+head+'</tr></thead><tbody>'+bodyRows+'</tbody></table></div>'
     + '<p class="note">'+L("Per-department Black counts are small, so differences between departments may not be reliable; a dash means the result is suppressed for that department. The public-service-wide figures are the most reliable.","Les d\u00e9nombrements noirs par minist\u00e8re sont faibles; les diff\u00e9rences entre minist\u00e8res peuvent ne pas \u00eatre fiables; un tiret signifie que le r\u00e9sultat est supprim\u00e9 pour ce minist\u00e8re. Les chiffres \u00e0 l'\u00e9chelle de la fonction publique sont les plus fiables.")+'</p>';
+  addLocalTableDownloads(out);
 }
 
 function render(){
@@ -935,6 +961,7 @@ function render(){
       )+'</p>'
     + '<p class="src">Black employees \u00b7 '+L("standalone page","page autonome")+' \u00b7 Build 2026-06-29d</p>';
   wireBuilders();
+  addLocalTableDownloads(document.getElementById("content"));
 }
 
 /* ---- accessibility controls ---- */
