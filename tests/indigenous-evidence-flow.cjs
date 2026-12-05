@@ -1,0 +1,61 @@
+'use strict';
+const {chromium}=require('playwright'), A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const root=path.resolve(__dirname,'..'),live=process.env.GCE_TEST_LIVE_BASE, route='communities/indigenous/';
+const server=http.createServer((req,res)=>{
+ let f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+ if(f!==root&&!f.startsWith(root+path.sep)){res.writeHead(403);return res.end();}
+ try{if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');
+ res.writeHead(200,{'content-type':({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.json':'application/json'})[path.extname(f)]||'application/octet-stream'});
+ fs.createReadStream(f).pipe(res);}
+ catch{res.writeHead(404);res.end();}
+});
+const en=['experience','representation','staffing','leadership','subgroups','compare','organization','linkages','scan','request','intro','sources'];
+const fr=['experience','representation','staff','subgroups','orgs','scan','request','sources'];
+(async()=>{
+ if(!live)await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const base=live||'http://127.0.0.1:'+server.address().port+'/';
+ const b=await chromium.launch({executablePath:process.env.GCE_TEST_CHROMIUM,...(live&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});
+ try{
+  for(const width of [390,1280]){
+   const p=await b.newPage({ignoreHTTPSErrors:!!live,viewport:{width,height:844},acceptDownloads:true});
+   try{
+    await p.goto(base+route+'?lang=en',{waitUntil:'domcontentloaded'});
+    const nav=p.locator('nav.tabs #tabbar');
+    A.deepEqual(await nav.locator('button[data-tab]').evaluateAll(n=>n.map(e=>e.dataset.tab)),en);
+    A.equal(await nav.locator('button[aria-current=location]').getAttribute('data-tab'),'experience');
+    A.deepEqual(await p.locator('#main>section.view').evaluateAll(n=>n.map(e=>e.id.slice(5))),en);
+    A.ok(await p.locator('#view-experience #pillarBlocks table').count()>0,'existing pillar tables still populate');
+    A.equal(await p.locator('#view-experience #static-indigenous-data').count(),1);
+    const choice=nav.locator('[data-tab=representation]');
+    if(!await choice.isVisible()){
+     const disclosure=p.locator('details:has(nav.tabs)').first();
+     await disclosure.locator(':scope>summary').click();
+    }
+    await choice.click();
+    A.equal(new URL(p.url()).hash,'#view-representation');
+    await p.locator('#repChart svg[role=img]').waitFor();
+    A.ok(await p.locator('#subChart svg[role=img]').isVisible(),'other charts stay open');
+    const before=await p.locator('#repSummary').textContent();
+    A.match(before,/organizations shown are below/);
+    await p.locator('#repTier').selectOption('s');
+    A.equal(await p.locator('#repTier').inputValue(),'s');
+    const after=await p.locator('#repSummary').textContent();
+    A.match(after,/organizations shown are below/);
+    A.notEqual(after,before,'Small size filter changes the representation chart summary');
+    const d=p.waitForEvent('download');
+    await p.locator('#repCsv').click();
+    A.equal((await d).suggestedFilename(),'indigenous-representation.csv');
+    await p.goto(base+route+'?lang=fr#snps-2025-staffing-barriers',{waitUntil:'domcontentloaded'});
+    await p.waitForURL(u=>u.pathname.endsWith('/fr.html'));
+    A.equal(new URL(p.url()).hash,'#snps-2025-staffing-barriers');
+    A.match(await p.locator('html').getAttribute('lang'),/^fr/);
+    A.deepEqual(await p.locator('main>section[id]').evaluateAll(n=>n.map(e=>e.id)),fr);
+    A.deepEqual(await p.locator('nav.toc[aria-label="Sur cette page"]>a').evaluateAll(n=>n.map(e=>e.hash.slice(1))),fr);
+    await p.locator('#staff #snps-2025-staffing-barriers').waitFor();
+    A.ok(await p.locator('#representation table').count()>0);
+    A.ok(await p.locator('#orgs table').count()>0);
+    console.log('PASS Indigenous evidence first EN/FR',width);
+   }finally{await p.close()}
+  }
+ }finally{await b.close();server.close()}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1});

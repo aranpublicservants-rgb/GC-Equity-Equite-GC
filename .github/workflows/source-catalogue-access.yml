@@ -1,5 +1,7 @@
 name: Source catalogue access tests
 on:
+  pull_request:
+    paths: ['data-catalogue.html','tests/source-register-catalogue-browser.cjs','.github/workflows/source-catalogue-access.yml']
   push:
     branches: [main]
     paths: ['data-catalogue.html','tests/source-register-catalogue-browser.cjs','.github/workflows/source-catalogue-access.yml']
@@ -18,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'main' }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
