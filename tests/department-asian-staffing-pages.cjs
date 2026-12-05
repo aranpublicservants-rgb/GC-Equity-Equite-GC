@@ -6,15 +6,22 @@ const csvRel='racialized-racises/asian/staffing-barriers-organizations.csv';
 const pilot=[
  ['esdc','Employment and Social Development Canada',7],
  ['immigration-refugees-and-citizenship-canada','Immigration, Refugees and Citizenship Canada',6],
- ['public-services-and-procurement-canada','Public Services and Procurement Canada',5]
+ ['public-services-and-procurement-canada','Public Services and Procurement Canada',5],
+ ['canada-border-services-agency','Canada Border Services Agency',6],
+ ['environment-and-climate-change-canada','Environment and Climate Change Canada',5],
+ ['global-affairs-canada','Global Affairs Canada',4],
+ ['health-canada','Health Canada',4],
+ ['shared-services-canada','Shared Services Canada',5],
+ ['statistics-canada','Statistics Canada',3]
 ];
+const selected=process.env.GCE_ASIAN_STAFFING_WAVE==='2'?pilot.slice(3):pilot;
 const parse=text=>text.replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/).map(line=>Array.from(line.matchAll(/"((?:""|[^"])*)"(?:,|$)|([^,]+)(?:,|$)/g),m=>(m[1]??m[2]).replaceAll('""','"')));
 const rowCount=async section=>section.locator('table').evaluateAll(ts=>ts.filter(x=>!x.closest('[data-gce-asian-staffing-view]')).length);
 (async()=>{
  const source=parse(await fs.readFile(path.join(__dirname,'..',csvRel),'utf8'));
  const b=await chromium.launch({executablePath:process.env.GCE_TEST_CHROMIUM||undefined});
  try{
-  for(const [slug,org,count] of pilot)for(const width of [390,1280]){
+  for(const [slug,org,count] of selected)for(const width of [390,1280]){
    const context=await b.newContext({viewport:{width,height:850},acceptDownloads:true});
    const page=await context.newPage();
    for(const lang of ['en','fr']){
