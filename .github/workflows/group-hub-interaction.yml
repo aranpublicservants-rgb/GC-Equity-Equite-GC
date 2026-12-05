@@ -1,0 +1,18 @@
+name: Group hub results and downloads
+on:
+  pull_request:
+    paths: ['pride-fierte/**','racialized-racises/**','tests/group-hub-results-browser.cjs','.github/workflows/group-hub-interaction.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/group-hub-results-browser.cjs
