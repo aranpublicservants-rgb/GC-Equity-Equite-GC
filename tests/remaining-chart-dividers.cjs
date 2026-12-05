@@ -22,6 +22,34 @@ async function check(page, checks) {
     assert.ok(style[3] > 30, id+' must remain open');
   }
 }
+async function checkExecutive(browser,lang,width) {
+  const page=await browser.newPage({viewport:{width,height:850},ignoreHTTPSErrors:true});
+  const dataEvents=[];
+  const isData=url=>url.includes('/data/executive-population-2010-2026.json');
+  page.on('response',r=>{if(isData(r.url()))dataEvents.push(r.status());});
+  page.on('requestfailed',r=>{if(isData(r.url()))dataEvents.push(r.failure()?.errorText);});
+  const card=page.locator('#gcExPopCard');
+  try {
+    await page.goto(new URL('explorer.html?lang='+lang+'#ex',origin).href,{waitUntil:'load'});
+    await page.waitForFunction(lang=>document.documentElement.lang.startsWith(lang) &&
+      document.querySelector('#view-ex.active #gcExPopCard')?.getBoundingClientRect().width>0,lang);
+    await page.waitForFunction(()=>{
+      const host=document.querySelector('#view-ex.active #gcExPopCard');
+      if(!host || !host.getBoundingClientRect().width)return false;
+      if(host.dataset.gtSeen==='1')return true;
+      // Initial anchor and mobile layout changes can move the card after one scroll.
+      const rect=host.getBoundingClientRect();
+      if(rect.top<0 || rect.top>=innerHeight)host.scrollIntoView({block:'center',behavior:'instant'});
+      return false;
+    },null,{timeout:20000,polling:100});
+    await card.locator('figure>svg[role="img"]').waitFor({state:'visible',timeout:30000});
+    await check(page,[['#gcExPopCard>figure','>svg[role="img"]']]);
+    console.log('Executive headcount trend separator',lang,width);
+  } catch (error) {
+    const state=await card.evaluate(host=>({seen:host.dataset.gtSeen, text:host.textContent.slice(0,140)})).catch(()=>null);
+    throw new Error('Executive headcount trend '+lang+' '+width+' '+JSON.stringify({state,dataEvents}),{cause:error});
+  } finally {await page.close();}
+}
 (async()=>{
   const browser=await chromium.launch({...prefix&&{executablePath:prefix},
     ...live&&process.env.HTTPS_PROXY&&{proxy:{server:process.env.HTTPS_PROXY}}});
@@ -42,5 +70,7 @@ async function check(page, checks) {
       }
       await page.close();
     })));
+    // Run the lazy executive figure on fresh pages, without another view's scroll state.
+    for (const lang of ['en','fr']) for (const width of [390,1280]) await checkExecutive(browser,lang,width);
   } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

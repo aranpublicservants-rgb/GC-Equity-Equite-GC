@@ -485,6 +485,7 @@ figure:has(>svg.yap-chart[role="img"]),
 :is(#psc-chart,#branch-chart,#snps-chart):has(>.compare),
 :is(#histChart,#langTrainChart,#langDiscChart):has(>svg[role="img"]),
 :is(#salBars,#langBars):has(>.gbar),
+#gcExPopCard>figure:has(>svg[role="img"]),
 #diBars:has(>div>div>span>span){
   border-block-start:2px solid var(--gc-equity-red,#b23844);
   margin-block-start:1rem;
