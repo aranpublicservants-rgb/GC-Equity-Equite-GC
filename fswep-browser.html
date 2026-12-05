@@ -28,7 +28,7 @@ td{overflow-wrap:anywhere}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media print{.controls{display:none}#fswep-table-wrap{overflow:visible}table{font-size:8pt}}
 </style>
-<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
+<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><script src="./gc-fswep-snapshot-summary.js?v=1" defer></script></head>
 <body>
 <main id="main">
 <nav aria-label="Page navigation"><a href="source-access.html" data-en="Full public dataset sources" data-fr="Sources intégrales des données publiques">Full public dataset sources</a> · <a href="reports.html" data-en="Employment equity reports" data-fr="Rapports sur l’équité en matière d’emploi">Employment equity reports</a></nav>
@@ -37,7 +37,7 @@ td{overflow-wrap:anywhere}
 <div class="warning" role="note"><strong data-en="Interpretation limit" data-fr="Limite d’interprétation">Interpretation limit</strong><p data-en="These are departmental requests for referrals to the Federal Student Work Experience Program. They are not counts of hires, offers, unique applicants or employment-equity representation. Do not infer suppressed counts or combine them with employee survey results." data-fr="Il s’agit des demandes ministérielles de présentation au Programme fédéral d’expérience de travail étudiant. Ce ne sont pas des nombres d’embauches, d’offres, de personnes candidates uniques ni de représentation des groupes d’équité en matière d’emploi. Ne déduisez pas de chiffres supprimés et ne les combinez pas aux résultats des sondages auprès du personnel.">These are departmental requests for referrals to the Federal Student Work Experience Program. They are not counts of hires, offers, unique applicants or employment-equity representation. Do not infer suppressed counts or combine them with employee survey results.</p></div>
 <p><a href="https://open.canada.ca/data/en/dataset/3fe41e48-850e-4df2-81db-9df16d3c56a5" target="_blank" rel="noopener noreferrer" data-en="Read the official dataset and documentation" data-fr="Consulter le jeu de données et la documentation officiels">Read the official dataset and documentation</a> · <a download href="data/open-canada-2026-11/psc-fswep-referrals/fswep_depts_ads_referrals_opengov-as-of-november-5-2026-single-tab.csv.gz" data-en="Download the complete archived CSV (GZIP)" data-fr="Télécharger le fichier CSV intégral archivé (GZIP)">Download the complete archived CSV (GZIP)</a></p>
 <div class="controls">
-<button type="button" id="fswep-load" data-en="Load public records" data-fr="Charger les données publiques">Load public records</button>
+<section id="fswep-snapshot-comparison" data-fswep-snapshots style="border-top:2px solid #b23844;margin:1.2rem 0;padding-top:.8rem"></section><button type="button" id="fswep-load" data-en="Load public records" data-fr="Charger les données publiques">Load public records</button>
 <div><label for="fswep-search" data-en="Search all source columns" data-fr="Rechercher dans toutes les colonnes">Search all source columns</label><input id="fswep-search" type="search" autocomplete="off" disabled></div>
 <button id="fswep-clear" type="button" disabled data-en="Clear filter" data-fr="Effacer le filtre">Clear filter</button>
 </div>
