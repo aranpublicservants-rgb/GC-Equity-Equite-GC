@@ -7,16 +7,16 @@
 <style>
   :root{
     --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --ink-soft:#54514c; --line:#e4e1dc;
-    --rust:#8f3c1e; --accent:#176a73; --black:#1B2A41;
+    --rust:#8f3c1e; --accent:#176a73; --black:#1B2A41; --black-chart-compare:var(--gce-chart-comparison,#507DA9);
     --worse:#8c2626; --worse-bg:#fbe9e7; --hl:rgba(143,60,30,.10); --on-accent:#ffffff; --ctl-border:#8d8a85;
   }
   :root[data-theme="dark"]{
     --bg:#15171a; --card:#1d2024; --ink:#eceae6; --ink-soft:#aeaba5; --line:#2e3338;
-    --rust:#e89368; --accent:#62bcc6; --black:#9bb4d4; --worse:#f3938f; --worse-bg:#2a1a1a; --hl:rgba(232,147,104,.16); --on-accent:#0c1a1e; --ctl-border:#6b726f;
+    --rust:#e89368; --accent:#62bcc6; --black:#9bb4d4; --black-chart-compare:var(--gce-chart-comparison,#5F87AE); --worse:#f3938f; --worse-bg:#2a1a1a; --hl:rgba(232,147,104,.16); --on-accent:#0c1a1e; --ctl-border:#6b726f;
   }
   :root[data-theme="contrast"]{
     --bg:#ffffff; --card:#ffffff; --ink:#000000; --ink-soft:#1a1a1a; --line:#000000;
-    --rust:#8a2e10; --accent:#00565e; --black:#000000; --worse:#9a0000; --worse-bg:#ffe3e0; --hl:#fff0c8; --on-accent:#ffffff; --ctl-border:#000000;
+    --rust:#8a2e10; --accent:#00565e; --black:#000000; --black-chart-compare:#154E87; --worse:#9a0000; --worse-bg:#ffe3e0; --hl:#fff0c8; --on-accent:#ffffff; --ctl-border:#000000;
   }
   html{font-size:100%}
   *{box-sizing:border-box}
@@ -941,7 +941,7 @@ function render(){
   )+'</p>');
   H.push('<figure>'+svgLines(
     [ {label:L("Hires","Embauches"), color:"var(--black)", values:DATA.flows.hires},
-      {label:L("Promotions","Promotions"), color:"var(--accent)", values:DATA.flows.promos},
+      {label:L("Promotions","Promotions"), color:"var(--black-chart-compare)", values:DATA.flows.promos},
       {label:L("Separations","D\u00e9parts"), color:"var(--rust)", values:DATA.flows.seps} ],
     DATA.flows.fy, { min:0, max:8, yfmt:function(v){return Math.round(v)+"%";}, refLine:R.pct, refLabel:L("workforce "+pct(R.pct),"effectif "+pct(R.pct)),
       aria:L("Black share of hires, promotions and separations across nine fiscal years.","Part noire des embauches, promotions et d\u00e9parts sur neuf exercices.") })
@@ -958,7 +958,7 @@ function render(){
   /* 4. Pay */
   H.push('<h2 id="first-pay">'+L("Pay","R\u00e9mun\u00e9ration")+'</h2>');
   H.push('<figure>'+svgLines(
-    [ {label:L("All","Tous"), color:"var(--accent)", values:M.all},
+    [ {label:L("All","Tous"), color:"var(--black-chart-compare)", values:M.all},
       {label:L("Black","Noirs"), color:"var(--black)", values:M.black} ],
     M.yrs.map(String), { yfmt:moneyK, aria:L("Median salary, Black employees compared with all employees, 2017 to 2024.","Salaire m\u00e9dian, employ\u00e9s noirs compar\u00e9s \u00e0 l'ensemble des employ\u00e9s, 2017 \u00e0 2024.") })
     + '<figcaption>'+L("Median salary by year, 2017 to 2024.","Salaire m\u00e9dian par ann\u00e9e, 2017 \u00e0 2024.")+'</figcaption></figure>');
