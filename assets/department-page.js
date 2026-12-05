@@ -130,7 +130,8 @@ function pilotFlow(){
  const reviewed=[
   'health-canada','canadian-heritage','canada-school-of-public-service',
   'canada-border-services-agency','environment-and-climate-change-canada','transport-canada',
-  'atlantic-canada-opportunities-agency','canada-economic-development-for-quebec-regions','federal-economic-development-agency-for-southern-ontario'
+  'atlantic-canada-opportunities-agency','canada-economic-development-for-quebec-regions','federal-economic-development-agency-for-southern-ontario',
+  'accessibility-standards-canada','administrative-tribunals-support-service-of-canada','agriculture-and-agri-food-canada'
  ];
  if(!reviewed.includes(profile.id)||!profile.psesEntry||!profile.psesOrganization||
     !(Object.keys(profile.representation||{}).length||profile.women||Object.keys(profile.workforce||{}).length))return null;
