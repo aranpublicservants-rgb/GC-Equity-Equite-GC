@@ -464,3 +464,13 @@ header.site-header.gce-merged-legacy-header{position:absolute!important;width:1p
 :root[data-theme=contrast] .gce-display-controls .gce-more-display{background:#fff;color:#000;border:2px solid #000}
 main .header-actions.gce-profile-actions{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.35rem 1.25rem;align-items:center;margin:.6rem auto .2rem;max-width:var(--gce-content-width,1190px);padding:0 1rem}
 main .header-actions.gce-profile-actions a{min-height:24px;display:inline-flex;align-items:center}
+
+/* Open charts get one thin rule. Match chart blocks, not legends, icons or tables. */
+:is(#repChart,#subChart,#cmpChart):has(>svg[role="img"]),
+.chartfig:has(svg.chart[role="img"]),
+.trend-panel:has(svg[role="img"]),
+.dv-widget:not(.dv-reading):has(.dv-figure:not([hidden]) .dv-svg){
+  border-block-start:2px solid var(--gc-equity-red,#b23844);
+  margin-block-start:1rem;
+  padding-block-start:.85rem;
+}
