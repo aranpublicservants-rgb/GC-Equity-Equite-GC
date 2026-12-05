@@ -2595,7 +2595,7 @@ document.addEventListener("click",function(e){
   if(dg!=null&&dg!==""){e.preventDefault();go(dg);return;}
   var href=a.getAttribute("href")||"";
   if(href===""||href==="#"){e.preventDefault();return;}                 // dead anchor: never navigate
-  if(/^https?:\/\//i.test(href)){e.preventDefault();try{window.open(href,"_blank","noopener");}catch(_){}return;} // external: new tab, never replace the app
+  if(/^https?:\/\//i.test(href)&&a.origin!==location.origin){e.preventDefault();try{window.open(href,"_blank","noopener");}catch(_){}return;} // external: new tab, never replace the app
   // in-page anchors (e.g. #main skip link) keep default behaviour
 });
 

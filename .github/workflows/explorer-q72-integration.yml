@@ -5,6 +5,7 @@ on:
       - 'explorer.html'
       - 'gc-explorer-mobile-menu.js'
       - 'tests/explorer-mobile-section-menu.cjs'
+      - 'tests/explorer-assistant-same-tab.cjs'
       - 'assets/q72-organization-comparison.js'
       - 'tests/q72-organization-comparison.cjs'
       - 'tests/explorer-q72-integration.cjs'
@@ -28,3 +29,4 @@ jobs:
           node tests/explorer-q72-integration.cjs
           node tests/explorer-q72-mobile-first-viewport.cjs
           node tests/explorer-mobile-section-menu.cjs
+          node tests/explorer-assistant-same-tab.cjs
