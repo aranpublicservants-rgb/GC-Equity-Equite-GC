@@ -1,0 +1,25 @@
+name: Racialized subgroup table keeps published data and downloads
+on:
+  pull_request:
+    paths:
+      - racialized-racises/index.html
+      - racialized-racises/assets/racialized-subgroups-2025.js
+      - racialized-racises/data/csv/visible-minority-subgroups-by-department-2025.csv
+      - tests/racialized-subgroups-2025.cjs
+      - .github/workflows/racialized-subgroups-2025.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  subgroup-table:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify local bilingual selection, publication gaps, and original download
+        run: node tests/racialized-subgroups-2025.cjs
