@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {chromium}=require('playwright');
 const BASE=process.env.GCE_TEST_BASE_URL||'http://127.0.0.1:8381/';
-const profiles=['health-canada','canadian-heritage','canada-school-of-public-service'];
+const profiles=['health-canada','canadian-heritage','canada-school-of-public-service','canada-border-services-agency','environment-and-climate-change-canada','transport-canada'];
 const maps={
  en:{work:'who-works',guide:'data-guide',library:'data-library',survey:'experience'},
  fr:{work:'qui-travaille',guide:'guide-donnees',library:'bibliotheque',survey:'experience-fr'}
@@ -29,6 +29,10 @@ try{
     await p.goto(href,{waitUntil:'domcontentloaded'});
     await p.locator('#lang-'+lang+' .dp-org-search').waitFor({state:'attached',timeout:20000});
     await p.locator('#lang-'+lang+' nav.contents .gce-dept-topic').first().waitFor({state:'attached'});
+   }
+   for(const p of [page,original].filter(Boolean)){
+    await p.locator('#lang-'+lang+' section[aria-labelledby="'+key.survey+'"] .dp-bars .dp-bar').first().waitFor({state:'attached',timeout:30000});
+    await p.waitForLoadState('load');
    }
    const root=page.locator('#lang-'+lang),article=root.locator('article');
    const target=article.locator('#'+key.work).locator('..');
@@ -71,8 +75,14 @@ try{
   await context.close();
  }
  // Unselected / bespoke profiles are not silently pulled into the pilot.
- const p=await browser.newPage();await p.goto(new URL('shared-services-canada/',BASE).href);
- assert.notEqual(await p.locator('main').getAttribute('data-reader-first'),'pilot');
+ const p=await browser.newPage();
+ for(const slug of ['shared-services-canada','canadian-nuclear-safety-commission']){
+  await p.goto(new URL(slug+'/',BASE).href);
+  await p.locator('#lang-en .gce-department-first-visit').waitFor({state:'attached'});
+  assert.notEqual(await p.locator('main').getAttribute('data-reader-first'),'pilot');
+  assert.equal(await p.locator('.gce-department-topic-finder').count(),0);
+  console.log('PASS untouched',slug);
+ }
  await p.close();
 }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

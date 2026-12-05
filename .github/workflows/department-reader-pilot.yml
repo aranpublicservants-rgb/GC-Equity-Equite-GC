@@ -7,6 +7,16 @@ on:
       - health-canada/index.html
       - canadian-heritage/index.html
       - canada-school-of-public-service/index.html
+      - canada-border-services-agency/index.html
+      - environment-and-climate-change-canada/index.html
+      - transport-canada/index.html
+      - shared-services-canada/index.html
+      - canada-energy-regulator/index.html
+      - parks-canada/index.html
+      - office-of-the-correctional-investigator/index.html
+      - canadian-nuclear-safety-commission/index.html
+      - national-research-council-canada/index.html
+      - tests/department-survey-first.cjs
       - tests/department-reader-pilot.cjs
       - .github/workflows/department-reader-pilot.yml
 permissions:
@@ -36,3 +46,4 @@ jobs:
             sleep 1
           done
           node tests/department-reader-pilot.cjs
+          GCE_TEST_BASE_URL=http://127.0.0.1:8381/ node tests/department-survey-first.cjs
