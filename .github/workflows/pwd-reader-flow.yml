@@ -1,0 +1,21 @@
+name: Disability evidence-first reading flow
+on:
+  pull_request:
+    paths:
+      - 'accessibility-inclusion/disability-data.html'
+      - 'tests/pwd-reader-flow.cjs'
+      - '.github/workflows/pwd-reader-flow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/pwd-reader-flow.cjs
