@@ -40,6 +40,12 @@ async function check(page, checks) {
         await check(page,charts);
         console.log('Explorer chart separators',view,lang,width,charts.length);
       }
+      await page.goto(new URL('explorer.html?lang='+lang+'#ex',origin).href,{waitUntil:'domcontentloaded'});
+      await page.waitForFunction(lang=>document.documentElement.lang.startsWith(lang),lang);
+      // The executive trend is filled only once this card enters the viewport.
+      await page.locator('#gcExPopCard').scrollIntoViewIfNeeded({timeout:20000});
+      await check(page,[['#gcExPopCard>figure','>svg[role="img"]']]);
+      console.log('Executive headcount trend separator',lang,width);
       await page.close();
     })));
   } finally {await browser.close();}
