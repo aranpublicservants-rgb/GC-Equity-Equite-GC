@@ -172,3 +172,12 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once: true});
   else start();
 })();
+
+/* Topic sites use their own local view of the same published survey cells. */
+(()=>{
+ const script=document.currentScript;
+ if(!script?.src)return;
+ const root=new URL('../',script.src),page=location.pathname.slice(root.pathname.length).replace(/index\.html$/,'');
+ if(!['duty-to-accommodate/','recourse/'].includes(page))return;
+ const local=document.createElement('script');local.src=new URL('workplace-compare.js?v=1',script.src).href;document.head.append(local);
+})();
