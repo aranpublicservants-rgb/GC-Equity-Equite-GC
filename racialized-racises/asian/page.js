@@ -25,15 +25,27 @@
     return node;
   }
   function filtered() { return records.filter(r => r[0] === picker.value); }
-  function draw() {
-    if (alternate) {
-      const target = new URL(alternate);
-      if (picker.value) {
-        target.searchParams.set('organization', picker.value);
-        target.hash = '#department-results';
+  function syncLanguageLink() {
+    if (!alternate) return;
+    const target = new URL(alternate);
+    if (picker.value) {
+      target.searchParams.set('organization', picker.value);
+      target.hash = '#department-results';
+    } else {
+      const currentHash = location.hash;
+      if (currentHash) {
+        try {
+          // The English and French pages use the same section IDs.
+          if (document.getElementById(decodeURIComponent(currentHash.slice(1)))) {
+            target.hash = currentHash;
+          }
+        } catch { /* A malformed fragment is not a section target. */ }
       }
-      languageLink.href = target.href;
     }
+    languageLink.href = target.href;
+  }
+  function draw() {
+    syncLanguageLink();
     output.replaceChildren();
     const current = filtered();
     button.hidden = !current.length;
@@ -76,6 +88,9 @@
   if (organizations.some(([id]) => id === requested)) {
     picker.value = requested;
     draw();
+  } else {
+    syncLanguageLink();
   }
+  window.addEventListener('hashchange', syncLanguageLink);
   root.hidden = false;
 })();
