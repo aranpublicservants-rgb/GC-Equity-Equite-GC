@@ -1,0 +1,41 @@
+name: Exact Black staffing comparisons on six department profiles
+on:
+  pull_request:
+    paths:
+      - 'immigration-refugees-and-citizenship-canada/index.html'
+      - 'public-services-and-procurement-canada/index.html'
+      - 'global-affairs-canada/index.html'
+      - 'correctional-service-canada/index.html'
+      - 'shared-services-canada/index.html'
+      - 'health-canada/index.html'
+      - 'assets/department-black-staffing-2025/correctional-service-canada-black-staffing-2025.csv'
+      - 'assets/department-black-staffing-2025/global-affairs-canada-black-staffing-2025.csv'
+      - 'assets/department-black-staffing-2025/health-canada-black-staffing-2025.csv'
+      - 'assets/department-black-staffing-2025/immigration-refugees-and-citizenship-canada-black-staffing-2025.csv'
+      - 'assets/department-black-staffing-2025/public-services-and-procurement-canada-black-staffing-2025.csv'
+      - 'assets/department-black-staffing-2025/shared-services-canada-black-staffing-2025.csv'
+      - 'tests/department-black-staffing-wave2*'
+      - '.github/workflows/department-black-staffing-wave2.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: python3 tests/department-black-staffing-wave2-source.py
+      - name: Check visible data, source scope, and scoped downloads on mobile and desktop
+        run: |
+          python3 -m http.server 8394 --bind 127.0.0.1 >/tmp/gce-black-staffing-wave2.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8394/health-canada/ >/dev/null && break
+            sleep 1
+          done
+          node tests/department-black-staffing-wave2.cjs
