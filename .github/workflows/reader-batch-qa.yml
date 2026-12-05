@@ -1,0 +1,50 @@
+name: Bilingual reader-first evidence checks
+on:
+  pull_request:
+    paths:
+      - barrier-comparisons/**
+      - communities/filipino/**
+      - systemic-change/index.html
+      - youth-and-students/**
+      - gc-shared-shell.*
+      - tests/barrier-comparisons-flow.cjs
+      - tests/filipino-chart-presentation.cjs
+      - tests/systemic-hub-flow.cjs
+      - tests/youth-student-reading-flow.cjs
+      - .github/workflows/reader-batch-qa.yml
+permissions:
+  contents: read
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        area: [barrier, filipino, systemic, youth]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Run the bilingual phone and desktop cases
+        env:
+          AREA: ${{ matrix.area }}
+        run: |
+          case "$AREA" in
+            barrier) node tests/barrier-comparisons-flow.cjs ;;
+            youth) node tests/youth-student-reading-flow.cjs ;;
+            systemic) node tests/systemic-hub-flow.cjs ;;
+            filipino)
+              python -m http.server 8395 --bind 127.0.0.1 >/tmp/filipino-flow.log 2>&1 &
+              server=$!
+              trap 'kill "$server"' EXIT
+              for i in $(seq 1 15); do
+                curl -fsS http://127.0.0.1:8395/communities/filipino/ >/dev/null && break
+                sleep 1
+              done
+              node tests/filipino-chart-presentation.cjs ;;
+          esac
