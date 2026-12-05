@@ -192,6 +192,13 @@ def widget(l, kind):
  options=''.join('<option value="'+E(n)+'"'+(' selected' if n=='Person with a disability' else '')+'>'+E(g[l])+'</option>' for n,g in summary['groups'].items())
  return '<div class="survey-widget" data-kind="'+kind+'" data-lang="'+l+'"><label>'+pick(l,'Employee group','Groupe d’employés')+'<select>'+options+'</select></label><p class="small">'+pick(l,'Groups overlap. Response counts are rounded; suppressed and not-applicable values stay distinct.','Les groupes se chevauchent. Les effectifs sont arrondis; les valeurs supprimées et sans objet restent distinctes.')+'</p><div class="survey-result"></div></div>'+source(l,'pses')
 
+def branch_overview(l):
+ def B(en,fr): return pick(l,en,fr)
+ links=[('racialized-employees/'+B('','?lang=fr')+'#branches',B('Racialized employees','Personnel racisé')),
+        ('black-employees/'+B('','fr.html')+'#branches',B('Black employees','Personnel noir')),
+        ('employees-with-disabilities/'+B('','?lang=fr')+'#branches',B('Employees with disabilities','Personnel en situation de handicap'))]
+ return '<p>'+B('Compare survey results across branches:','Comparez les résultats du sondage par direction :')+'</p><ul>'+''.join('<li>'+link(url,label)+'</li>' for url,label in links)+'</ul>'
+
 def employee_group_links(l):
  fr=l=='fr'; lab='group-profiles-fr' if fr else 'group-profiles'
  title=pick(l,'Explore ISC data by employee group','Données par groupe d’employés')
@@ -235,7 +242,7 @@ def content(l, section):
   out+='<p>'+B('In its 2024 self-assessment, ISC identifies retention and official-language requirements for management and executive positions as challenges. It describes second-official-language training for Indigenous employees. This is the department’s account, not a measured causal explanation of the survey differences.','Dans son autoévaluation de 2024, SAC décrit la rétention et les exigences linguistiques des postes de gestion et de direction comme des difficultés. Le document décrit une formation en langue seconde pour les employés autochtones. Il s’agit du constat du ministère, et non d’une explication causale mesurée des écarts du sondage.')+'</p>'+source(l,'assessment')
   return out
  if section=='branches':
-  return '<p>'+B('Read results within the organizational units published for the 2024 survey. Unit names reflect the source period and may differ from the current structure. Branch results are not combined to reconstruct department or suppressed group results.','Consultez les unités organisationnelles publiées pour le sondage de 2024. Leurs noms correspondent à la période de la source et peuvent différer de la structure actuelle. Les résultats des unités ne sont pas combinés pour reconstituer les résultats ministériels ou les cellules supprimées.')+'</p>'+table(l,B('ISC organizational units in the retained branch file','Unités de SAC dans le fichier conservé'),[B('Published unit ID','Identifiant publié'),B('Published unit name','Nom publié')],[[E(x['id']),E(x[l])] for x in branch_dept['branches']],'pses')+'<p>'+link('#'+B('data-library','bibliotheque'),B('Open the branch dataset and choose a unit, question and employee group','Ouvrir le jeu de données des unités et choisir une unité, une question et un groupe'))+'</p>'
+  return '<p>'+B('Read results within the organizational units published for the 2024 survey. Unit names reflect the source period and may differ from the current structure. Branch results are not combined to reconstruct department or suppressed group results.','Consultez les unités organisationnelles publiées pour le sondage de 2024. Leurs noms correspondent à la période de la source et peuvent différer de la structure actuelle. Les résultats des unités ne sont pas combinés pour reconstituer les résultats ministériels ou les cellules supprimées.')+'</p>'+branch_overview(l)+table(l,B('ISC organizational units in the retained branch file','Unités de SAC dans le fichier conservé'),[B('Published unit ID','Identifiant publié'),B('Published unit name','Nom publié')],[[E(x['id']),E(x[l])] for x in branch_dept['branches']],'pses')+'<p>'+link('#'+B('data-library','bibliotheque'),B('Open the branch dataset and choose a unit, question and employee group','Ouvrir le jeu de données des unités et choisir une unité, une question et un groupe'))+'</p>'
  if section=='promised':
   return table(l,B('Published commitments and reporting mechanisms','Engagements et mécanismes de rapport publiés'),[B('Source and period','Source et période'),B('What it describes','Description'),B('Evidence to request','Données à demander')],[
    [link(sources['letter'],B('2021 Call to Action letter','Lettre de 2021 liée à l’Appel à l’action')),B('Employee-network task force, leadership reporting, mentorship and Indigenous employee advancement measures.','Groupe de travail des réseaux, rapports à la direction, mentorat et avancement des employés autochtones.'),B('Dated decisions, measures and results.','Décisions, mesures et résultats datés.')],
@@ -292,6 +299,7 @@ header=header.replace('<script src="guide-model.js" defer></script><script src="
 header=header.replace('<script src="../assets/department-requests.js" defer></script>', '').replace('<link rel="stylesheet" href="site.css">','<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="extra.css">')
 header=header.replace('Equity at DFO | Équité au MPO','Equity at ISC | Équité à SAC').replace('Independent bilingual DFO equity evidence','Independent bilingual ISC equity evidence')
 header=header.replace('content="#123443"','content="#123443"')
+header=header.replace('</head>', '<link rel="stylesheet" href="branch-comparison.css"><script src="branch-comparison.js" defer></script></head>')
 body=header+'<main id="main" tabindex="-1">'
 for l in ['en','fr']:
  fr=l=='fr'; menus=''.join('<li>'+link('#'+s[1 if fr else 0],s[3 if fr else 2])+'</li>' for s in SECTIONS)

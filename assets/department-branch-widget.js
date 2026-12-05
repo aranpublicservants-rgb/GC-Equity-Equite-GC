@@ -120,6 +120,36 @@ function heatmap(p,chosen,lookup,columns,names,q){
   for(const m of p.members){const row=lookup.get(id+"|"+m),v=row?.[i],ok=valid(v,true),td=el("td",ok?format(v,true)+(percent?t("%"," %"):" / 100"):t("Unavailable","Indisponible"));td.style.cssText="text-align:center;padding:.6rem;min-width:7rem";if(ok){const colors=[["#EAF3FB","#142C46"],["#BCD2E8","#142C46"],["#88ACD0","#142C46"],["#2D6099","#fff"],["#143759","#fff"]],bin=Math.min(4,Math.floor(Number(v)/20));td.style.backgroundColor=colors[bin][0];td.style.color=colors[bin][1];const small=el("div",valid(row[n],false)?t("Responses: ","Réponses : ")+format(row[n],false):t("Count unavailable","Nombre indisponible"));small.style.fontSize=".82em";td.append(small)}tr.append(td)}body.append(tr)}
  table.append(body);wrap.append(table);box.append(wrap);return box
 }
+/* ISC uses the same open branch visual as its three employee-group pages.
+   Other department pages keep their existing visualization and controls. */
+function showISCBranchChart(out,p,chosen,lookup,columns,names,q){
+ if(typeof window.iscBranchComparison!=="function")return;
+ const key=q.id==="Q65"&&columns.some(c=>c[0]==="AGREE")?"AGREE":mainMeasure(columns);
+ const col=columns.find(c=>c[0]===key);if(!col)return;
+ const heading=q.id==="Q65"&&key==="AGREE"
+  ?t("Reported discrimination in the past 12 months (Yes)","Discrimination déclarée au cours des 12 derniers mois (Oui)")
+  :t(col[1],col[2]);
+ const series=p.members.map(m=>t(meta.demographics[m].en,meta.demographics[m].fr).trim());
+ const index=field(key);
+ const data=chosen.map(id=>[names.get(id)||id,...p.members.map(m=>{
+  const value=lookup.get(id+"|"+m)?.[index];
+  return valid(value,col[3])&&Number(value)<=100?Number(value):null;
+ })]);
+ window.iscBranchComparison(out,{fr:fr(),title:heading,series,rows:data,percent:col[3]});
+}
+function iscBranchDownload(out,headers,rows,q){
+ if(typeof window.iscBranchComparison!=="function")return;
+ const label=t("Download this comparison (CSV)","Télécharger cette comparaison (CSV)");
+ const b=el("button",label);b.type="button";
+ b.onclick=()=>{
+  const cell=v=>'"'+String(v??"").replaceAll('"','""')+'"';
+  const csv="\uFEFF"+[headers,...rows].map(row=>row.map(cell).join(",")).join("\r\n");
+  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const a=el("a");a.href=url;a.download="isc-branches-"+q.id+"-"+(fr()?"fr":"en")+".csv";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+ };
+ out.append(b);
+}
 function results(){
  const out=document.getElementById("gce-branch-output"),status=document.getElementById("gce-branch-status");if(!out||!status)return;out.replaceChildren();
  const p=pairs.find(x=>x.key===pair)||pairs[0],q=meta.questions[Number(question)];if(!p||!q)return;
@@ -158,7 +188,7 @@ function results(){
  }
  /* Charts read these complete rows, because the branch name spans both rows of each branch. Unavailable cells stay text and are never plotted. */
  table._gceVisualData={headers:[t("Branch","Direction"),t("Employee group","Groupe d’employés"),...columns.map(c=>t(c[1],c[2]))],rows:visual,title:table.caption.textContent,lang:fr()?"fr":"en",scope:"filtered",chart:{kind:"heatmap",x:0,column:1,measure:2+Math.max(0,columns.findIndex(c=>c[0]===mainMeasure(columns))),limit:100}};
- const wrap=el("div");wrap.className="table-scroll";wrap.style.cssText="overflow-x:auto;max-width:100%";wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label",t("Branch survey results table","Tableau des résultats par direction"));wrap.append(table);out.append(questionText,groupText,findings(p,chosen,lookup,columns,names));if(view==="heatmap"){out.append(heatmap(p,chosen,lookup,columns,names,q));const detail=el("details");detail.append(el("summary",t("View detailed source table","Voir le tableau source détaillé")),wrap);out.append(detail)}else out.append(wrap);window.GCEquityVisuals?.update(table);
+ const wrap=el("div");wrap.className="table-scroll";wrap.style.cssText="overflow-x:auto;max-width:100%";wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label",t("Branch survey results table","Tableau des résultats par direction"));wrap.append(table);out.append(questionText,groupText);if(view==="table")showISCBranchChart(out,p,chosen,lookup,columns,names,q);out.append(findings(p,chosen,lookup,columns,names));if(view==="heatmap"){out.append(heatmap(p,chosen,lookup,columns,names,q));const detail=el("details");detail.append(el("summary",t("View detailed source table","Voir le tableau source détaillé")),wrap);out.append(detail)}else out.append(wrap);iscBranchDownload(out,table._gceVisualData.headers,visual,q);window.GCEquityVisuals?.update(table);
  const n=chosen.length,total=n*p.members.length;
  status.textContent=count?t(n+(n===1?" branch shown. ":" branches shown. ")+count+" of "+total+" group results are published.",n+(n===1?" direction affichée. ":" directions affichées. ")+count+" résultats de groupe publiés sur "+total+"."):t("No published values for this selection. Suppressed or missing results are shown as unavailable, not zero.","Aucune valeur publiée pour cette sélection. Les résultats supprimés ou manquants sont indiqués comme indisponibles, et non comme zéro.");
 }
