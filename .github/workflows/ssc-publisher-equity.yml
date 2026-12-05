@@ -1,0 +1,29 @@
+name: Separate Shared Services Canada publisher representation series
+on:
+  pull_request:
+    paths:
+      - 'shared-services-canada/index.html'
+      - 'tests/ssc-publisher-equity.cjs'
+      - '.github/workflows/ssc-publisher-equity.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify direct source rows independently of the Treasury Board snapshot
+        run: |
+          python3 -m http.server 8378 --bind 127.0.0.1 >/tmp/gce-ssc-equity.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8378/shared-services-canada/ >/dev/null && break
+            sleep 1
+          done
+          node tests/ssc-publisher-equity.cjs
