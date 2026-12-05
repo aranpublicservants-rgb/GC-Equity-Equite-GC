@@ -478,3 +478,15 @@ figure:has(>svg.yap-chart[role="img"]),
   margin-block-start:1rem;
   padding-block-start:.85rem;
 }
+
+/* Older ISC and Explorer chart blocks. Guard empty and table-only wrappers. */
+#rep-chart:has(>.barchart),
+#sub-chart:has(>.subrow),
+:is(#psc-chart,#branch-chart,#snps-chart):has(>.compare),
+:is(#histChart,#langTrainChart,#langDiscChart):has(>svg[role="img"]),
+:is(#salBars,#langBars):has(>.gbar),
+#diBars:has(>div>div>span>span){
+  border-block-start:2px solid var(--gc-equity-red,#b23844);
+  margin-block-start:1rem;
+  padding-block-start:.85rem;
+}

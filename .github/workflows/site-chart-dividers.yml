@@ -8,6 +8,8 @@ on:
       - 'women-femmes/index.html'
       - 'racialized-executives/index.html'
       - 'dfo/index.html'
+      - 'isc/racialized-employees/index.html'
+      - 'tests/remaining-chart-dividers.cjs'
       - 'tests/site-chart-dividers.cjs'
       - 'tests/chart-dividers-explorer.cjs'
       - 'explorer.html'
@@ -37,3 +39,4 @@ jobs:
           done
           node tests/site-chart-dividers.cjs
           node tests/chart-dividers-explorer.cjs
+          node tests/remaining-chart-dividers.cjs
