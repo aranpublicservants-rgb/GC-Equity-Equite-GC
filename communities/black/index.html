@@ -539,7 +539,7 @@ function blackStaff2025Chart(){
   var baseline=blackStaff2025Rows[0], org=blackStaff2025Rows.find(function(r){return r[0]===blackStaff2025Selection;});
   var rows=(org?[baseline,org]:[baseline]).map(function(r){return [L(r[0],r[1]),Number(r[2])];});
   return blackReadingChart("black-staffing-2025-chart",
-    L("Reported facing bias or barriers in their most recent advertised process","Ont déclaré avoir subi des préjugés ou rencontré des obstacles lors de leur plus récent processus annoncé"),
+    L("Reported facing bias or barriers in an advertised staffing process","Ont déclaré avoir subi des préjugés ou rencontré des obstacles lors d’un processus de dotation annoncé"),
     [L("Yes","Oui")],rows,100);
 }
 function blackStaff2025Evidence(){
@@ -552,8 +552,8 @@ function blackStaff2025Evidence(){
     [blackStaff2025Rows[0]].concat(names).map(function(r){return [escHtml(L(r[0],r[1])),dot(r[2]),dot(r[3]),dot(r[4]),intc(Number(r[5]))];}));
   return '<section class="black-evidence-addition" id="black-staffing-2025" aria-labelledby="black-staffing-2025-title"><h3 id="black-staffing-2025-title">'
     +L("Bias and barriers in staffing: 2025 survey","Préjugés et obstacles en dotation : sondage de 2025")+'</h3><p>'
-    +L("Black respondents who took part in an advertised staffing process from April 1, 2024 to March 31, 2025. Question STA_14A asked whether they faced bias or barriers that disadvantaged them in their most recent process.",
-      "Répondants noirs ayant participé à un processus de dotation annoncé du 1ᵉʳ avril 2024 au 31 mars 2025. La question STA_14A leur demandait si des préjugés ou des obstacles les avaient désavantagés lors de leur plus récent processus.")
+    +L("Black respondents who took part in an advertised staffing process from April 1, 2024 to March 31, 2025. Question STA_14A asked whether they faced bias or barriers that disadvantaged them in the process.",
+      "Répondants noirs ayant participé à un processus de dotation annoncé du 1ᵉʳ avril 2024 au 31 mars 2025. La question STA_14A leur demandait si des préjugés ou des obstacles les avaient désavantagés lors du processus.")
     +'</p>'+controls+'<div id="black-staffing-2025-plot" aria-live="polite">'+blackStaff2025Chart()+'</div>'
     +'<div class="black-chart-block"><p><a href="../../assets/black-staffing-2025-organizations.csv" download>'+L("Download all published 2025 results shown here (bilingual CSV)","Télécharger tous les résultats publiés de 2025 présentés ici (CSV bilingue)")+'</a></p>'+table+'</div><p class="note">'
     +L("The weighted base is not a headcount. A published zero is not the same as missing data. Organizations are not shown if there is no published distribution. Treat differences from small bases with caution. The National Defence and RCMP results can include eligible members who supervise public servants; the source does not separate these responses. The 2023 results below use different questions and are not a trend comparison.",
