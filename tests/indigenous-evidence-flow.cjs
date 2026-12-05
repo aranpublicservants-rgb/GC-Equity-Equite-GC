@@ -35,7 +35,13 @@ const fr=['experience','representation','staff','subgroups','orgs','scan','reque
     A.equal(new URL(p.url()).hash,'#view-representation');
     await p.locator('#repChart svg[role=img]').waitFor();
     A.ok(await p.locator('#subChart svg[role=img]').isVisible(),'other charts stay open');
-    await p.locator('#repTier').selectOption('small');
+    const before=await p.locator('#repSummary').textContent();
+    A.match(before,/organizations shown are below/);
+    await p.locator('#repTier').selectOption('s');
+    A.equal(await p.locator('#repTier').inputValue(),'s');
+    const after=await p.locator('#repSummary').textContent();
+    A.match(after,/organizations shown are below/);
+    A.notEqual(after,before,'Small size filter changes the representation chart summary');
     const d=p.waitForEvent('download');
     await p.locator('#repCsv').click();
     A.equal((await d).suggestedFilename(),'indigenous-representation.csv');
