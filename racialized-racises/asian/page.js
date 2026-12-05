@@ -9,6 +9,8 @@
   const picker = document.getElementById('department-select');
   const output = document.getElementById('department-output');
   const button = document.getElementById('download-current');
+  const languageLink = document.querySelector('.asian-language');
+  const alternate = languageLink?.href;
   const headers = [
     t('Group','Groupe'),t('Yes (%)','Oui (%)'),t('No (%)','Non (%)'),
     t('Don’t know (%)','Ne sait pas (%)'),t('Weighted base','Base pondérée')
@@ -24,6 +26,14 @@
   }
   function filtered() { return records.filter(r => r[0] === picker.value); }
   function draw() {
+    if (alternate) {
+      const target = new URL(alternate);
+      if (picker.value) {
+        target.searchParams.set('organization', picker.value);
+        target.hash = '#department-results';
+      }
+      languageLink.href = target.href;
+    }
     output.replaceChildren();
     const current = filtered();
     button.hidden = !current.length;
@@ -62,5 +72,10 @@
     setTimeout(() => URL.revokeObjectURL(url),1000);
   });
   picker.addEventListener('change',draw);
+  const requested = new URL(location.href).searchParams.get('organization');
+  if (organizations.some(([id]) => id === requested)) {
+    picker.value = requested;
+    draw();
+  }
   root.hidden = false;
 })();

@@ -22,17 +22,21 @@ const pilot=[
  ['public-health-agency-of-canada','Public Health Agency of Canada',2],
  ['public-safety-canada','Public Safety Canada',1],
  ['transport-canada','Transport Canada',2],
- ['treasury-board-of-canada-secretariat','Treasury Board of Canada Secretariat',1]
+ ['treasury-board-of-canada-secretariat','Treasury Board of Canada Secretariat',1],
+ ['dfo','Fisheries and Oceans Canada',2],
+ ['isc','Indigenous Services Canada',4],
+ ['office-of-the-superintendent-of-financial-institutions-canada','Office of the Superintendent of Financial Institutions',2,'Office of the Superintendent of Financial Institutions Canada'],
+ ['veterans-affairs-canada','Veteran Affairs Canada',1,'Veterans Affairs Canada']
 ];
 const wave=process.env.GCE_ASIAN_STAFFING_WAVE;
-const selected=wave==='2'?pilot.slice(3,9):wave==='3a'?pilot.slice(9,14):wave==='3b'?pilot.slice(14):pilot;
+const selected=wave==='2'?pilot.slice(3,9):wave==='3a'?pilot.slice(9,14):wave==='3b'?pilot.slice(14,19):wave==='4'?pilot.slice(19):pilot;
 const parse=text=>text.replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/).map(line=>Array.from(line.matchAll(/"((?:""|[^"])*)"(?:,|$)|([^,]+)(?:,|$)/g),m=>(m[1]??m[2]).replaceAll('""','"')));
 const rowCount=async section=>section.locator('table').evaluateAll(ts=>ts.filter(x=>!x.closest('[data-gce-asian-staffing-view]')).length);
 (async()=>{
  const source=parse(await fs.readFile(path.join(__dirname,'..',csvRel),'utf8'));
  const b=await chromium.launch({executablePath:process.env.GCE_TEST_CHROMIUM||undefined});
  try{
-  for(const [slug,org,count] of selected)for(const width of [390,1280]){
+  for(const [slug,org,count,profileName=org] of selected)for(const width of [390,1280]){
    const context=await b.newContext({viewport:{width,height:850},acceptDownloads:true});
    const page=await context.newPage();
    for(const lang of ['en','fr']){
@@ -44,13 +48,16 @@ const rowCount=async section=>section.locator('table').evaluateAll(ts=>ts.filter
     const view=section.locator('[data-gce-asian-staffing-view]');
     await view.locator('table').waitFor();
     A.equal(await page.locator('[data-gce-asian-staffing-view]').count(),2);
-    A.match(await group.locator('h1').innerText(),fr?/Canada/:new RegExp(org.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&')));
+    const heading=await group.locator('h1').innerText();
+    if(fr && profileName!==org) A.equal(heading,source.find(r=>r[0]===org)[1]);
+    else A.match(heading,fr?/Canada/:new RegExp(profileName.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&')));
     A.match(await view.locator('caption').innerText(),/2025.*STA_14A/);
     A.match(await view.locator('p').first().innerText(),fr?/processus de dotation annoncé du 1er avril 2024 au 31 mars 2025/:/advertised staffing process from April 1, 2024 to March 31, 2025/);
     A.ok(await rowCount(section)>0,'original staffing evidence stays with the new comparison');
     const data=source.filter(row=>row[0]===org);
     const actual=await view.locator('tbody tr').evaluateAll(rows=>rows.map(tr=>[...tr.cells].map(x=>x.textContent.trim())));
     A.equal(actual.length,count);
+    if(profileName!==org) A.ok(await view.getByText(fr?'Nom de l’organisme dans la source : '+data[0][1]:'Organization name in the source: '+org,{exact:true}).isVisible());
     A.deepEqual(actual.map(row=>[row[0],...row.slice(1,4).map(v=>v.replace(',','.')),row[4].replace(/\D/g,'')]).sort(),
      data.map(row=>[row[fr?3:2],...row.slice(4)]).sort());
     const [download]=await Promise.all([page.waitForEvent('download'),view.getByRole('button',{name:fr?'Télécharger ces résultats (CSV)':'Download these rows (CSV)',exact:true}).click()]);
@@ -68,7 +75,7 @@ const rowCount=async section=>section.locator('table').evaluateAll(ts=>ts.filter
    }
    await context.close();
   }
-  for(const slug of ['rcmp','canada-energy-regulator']){
+  for(const slug of ['rcmp','canada-energy-regulator','dnd']){
    const page=await b.newPage();const fetched=[];
    page.on('request',r=>{if(new URL(r.url()).pathname.endsWith(csvRel))fetched.push(r.url());});
    const res=await page.goto(new URL(slug+'/',base).href);A.equal(res.status(),200);

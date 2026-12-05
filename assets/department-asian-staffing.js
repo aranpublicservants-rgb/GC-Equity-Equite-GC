@@ -3,7 +3,7 @@
   'use strict';
   const script = document.currentScript;
   const profile = document.querySelector('#dp-data');
-  if (!script?.hasAttribute('data-gce-asian-staffing') || !profile) return;
+  if (!script?.hasAttribute('data-gce-asian-staffing')) return;
   const pilot = new Map([
     ['esdc', 'Employment and Social Development Canada'],
     ['immigration-refugees-and-citizenship-canada', 'Immigration, Refugees and Citizenship Canada'],
@@ -25,9 +25,37 @@
     ['transport-canada', 'Transport Canada'],
     ['treasury-board-of-canada-secretariat', 'Treasury Board of Canada Secretariat']
   ]);
-  let org;
-  try { org = JSON.parse(profile.textContent); } catch { return; }
-  if (!pilot.has(org.id) || pilot.get(org.id) !== org.en) return;
+  // Reviewed English publisher variants; require the exact bilingual identity.
+  const publisherNames = new Map([
+    ['office-of-the-superintendent-of-financial-institutions-canada', {
+      profile: 'Office of the Superintendent of Financial Institutions Canada',
+      source: 'Office of the Superintendent of Financial Institutions',
+      fr: 'Bureau du surintendant des institutions financières'
+    }],
+    ['veterans-affairs-canada', {
+      profile: 'Veterans Affairs Canada',
+      source: 'Veteran Affairs Canada',
+      fr: 'Anciens Combattants Canada'
+    }]
+  ]);
+  let org, publisher;
+  if (profile) {
+    try { org = JSON.parse(profile.textContent); } catch { return; }
+    publisher = publisherNames.get(org.id);
+    if (publisher) {
+      if (org.en !== publisher.profile || org.fr !== publisher.fr) return;
+    } else if (!pilot.has(org.id) || pilot.get(org.id) !== org.en) return;
+  } else {
+    // These two reviewed bespoke pages have no generated department-profile JSON.
+    const departments = new Map([
+      ['dfo', 'Fisheries and Oceans Canada'],
+      ['isc', 'Indigenous Services Canada']
+    ]);
+    const id = script.getAttribute('data-gce-asian-staffing');
+    const en = departments.get(id);
+    if (!en || document.querySelector('#lang-en h1')?.textContent.trim() !== 'Equity at ' + en) return;
+    org = {id, en};
+  }
   const site = new URL('../', script.src);
   const here = new URL(location.href);
   const path = new URL(org.id + '/', site).pathname;
@@ -81,7 +109,8 @@
   function pick(text) {
     const [head, ...records] = readCsv(text.replace(/^\uFEFF/, ''));
     if (JSON.stringify(head) !== JSON.stringify(fields)) throw Error('Unknown source columns');
-    const rows = records.filter(row => row[0] === org.en);
+    const rows = records.filter(row => row[0] === (publisher?.source || org.en));
+    if (publisher && rows.some(row => row[1] !== publisher.fr)) throw Error('Unverifiable bilingual source label');
     const pct = v => /^\d{1,3}\.\d$/.test(v) && +v <= 100;
     if (new Set(rows.map(r => r[2])).size !== rows.length || rows.some(r =>
       r.length !== fields.length || !r[1] || !r[3] || !ranks.has(r[2])
@@ -112,6 +141,7 @@
     const cols = [t('Subgroup', 'Sous-groupe'), t('Yes (%)', 'Oui (%)'), t('No (%)', 'Non (%)'),
       t('Don’t know (%)', 'Ne sait pas (%)'), t('Weighted base', 'Base pondérée')];
     const aside = el('div', mount);
+    if (!profile) mount.querySelector(':scope > .section-tools')?.before(aside);
     aside.dataset.gceAsianStaffingView = lang;
     el('h3', aside, title);
     if (unavailable || !rows.length) {
@@ -152,6 +182,9 @@
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
+    }
+    if (publisher && rows.length && !unavailable) {
+      el('p', aside, t('Organization name in the source: ', 'Nom de l’organisme dans la source : ') + (fr ? publisher.fr : publisher.source));
     }
     const links = el('ul', aside);
     el('a', el('li', links), t('Public Service Commission: original subgroup data', 'Commission de la fonction publique : données originales par sous-groupe'))

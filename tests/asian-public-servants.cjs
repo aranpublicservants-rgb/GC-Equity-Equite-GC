@@ -31,6 +31,17 @@ const base=process.env.GCE_TEST_LIVE_BASE || 'http://127.0.0.1:8392/';
    const picker=p.locator('#department-select');
    await picker.waitFor();
    assert.equal(await picker.locator('option').count(),26);
+   const scope=p.locator('#staffing-comparison-scope');
+   assert.ok(await scope.isVisible());
+   assert.match(await scope.innerText(),fr?/ne distinguent pas le personnel civil et les membres/:/do not show separate results for civilians and members/);
+   const methodology=new URL(await scope.locator('a').getAttribute('href'));
+   assert.equal(methodology.hostname,'www.canada.ca');
+   assert.ok(methodology.pathname.startsWith(fr?'/fr/':'/en/'));
+   for (const [agency, count] of [['National Defence',5],['Royal Canadian Mounted Police',4]]) {
+    await picker.selectOption(agency);
+    assert.equal(await p.locator('#department-output tbody tr').count(),count);
+   }
+   await picker.selectOption('');
    assert.equal(await p.locator('#download-current').isVisible(),false);
    await picker.selectOption('Public Services and Procurement Canada');
    const output=p.locator('#department-output');
@@ -54,6 +65,22 @@ const base=process.env.GCE_TEST_LIVE_BASE || 'http://127.0.0.1:8392/';
    await p.waitForURL(u=>u.pathname===new URL(route,base).pathname&&u.hash==='#staffing');
    await p.locator('#gce-global-shell').waitFor();
    assert.equal(await p.locator('html').getAttribute('lang'),lang+'-CA');
+   for (const [slug, agency, count] of [['dnd','National Defence',5],['rcmp','Royal Canadian Mounted Police',4]]) {
+    const from=new URL(slug+'/?lang='+lang+'#'+(fr?'embauche':'hiring'),base);
+    assert.equal((await p.goto(from.href,{waitUntil:'domcontentloaded'})).status(),200);
+    const notice=p.locator('#lang-'+lang+' [data-asian-staffing-scope-link]');
+    await notice.waitFor();
+    assert.match(await notice.innerText(),fr?/distincts des chiffres/:/separate from the/);
+    await notice.locator('a').click();
+    await p.waitForURL(u=>u.pathname===new URL(route,base).pathname&&u.hash==='#department-results');
+    assert.equal(await picker.inputValue(),agency);
+    assert.equal(await p.locator('#department-output tbody tr').count(),count);
+    assert.equal(await p.locator('#staffing-comparison-scope').isVisible(),true);
+    await p.locator('.asian-language').click();
+    await p.waitForURL(u=>u.hash==='#department-results'&&u.searchParams.get('organization')===agency);
+    assert.equal(await picker.inputValue(),agency);
+    assert.equal(await p.locator('html').getAttribute('lang'),fr?'en-CA':'fr-CA');
+   }
    console.log('PASS',lang,width);
    await p.close();
   }
