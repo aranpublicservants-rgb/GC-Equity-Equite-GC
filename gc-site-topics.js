@@ -18,6 +18,7 @@
     indigenous: ['Indigenous public servants','Fonctionnaires autochtones','communities/indigenous/','communities/indigenous/fr.html'],
     black: ['Black public servants','Fonctionnaires noirs','communities/black/'],
     racialized: ['Racialized public servants','Fonctionnaires racisés','racialized-racises/'],
+    asian: ['Asian public servants','Fonctionnaires asiatiques','racialized-racises/asian/','racialized-racises/asian/fr.html'],
     disability: ['Public servants with disabilities','Fonctionnaires en situation de handicap','accessibility-inclusion/disability-data.html'],
     twoSpirit: ['2SLGBTQIA+ public servants','Fonctionnaires 2ELGBTQIA+','pride-fierte/'],
     intersection: ['Compare intersecting identities','Comparer les identités croisées','systemic-change/intersectionality-without-guesswork/'],
@@ -85,6 +86,7 @@
       ['women','Women','Femmes',['women']],
       ['indigenous','Indigenous employees','Employés autochtones',['indigenous']],
       ['racialized','Racialized and Black employees','Employés racisés et noirs',['racialized','black']],
+      ['asian','Asian public servants','Fonctionnaires asiatiques',['asian','racialized']],
       ['disability','Employees with disabilities','Employés en situation de handicap',['disability']],
       ['two-spirit','2SLGBTQIA+ employees','Employés 2ELGBTQIA+',['twoSpirit']],
       ['intersection','Intersecting identities','Identités croisées',['intersection']]

@@ -1,0 +1,32 @@
+name: Asian public servants page
+on:
+  pull_request:
+    paths:
+      - racialized-racises/asian/**
+      - racialized-racises/index.html
+      - gc-shared-shell.*
+      - gc-site-topics.js
+      - tests/asian-public-servants.cjs
+      - .github/workflows/asian-public-servants.yml
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Validate language, charts, filtering and download parity
+        run: |
+          python -m http.server 8392 --bind 127.0.0.1 >/tmp/asia-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8392/racialized-racises/asian/ >/dev/null && break
+            sleep 1
+          done
+          node tests/asian-public-servants.cjs
