@@ -149,7 +149,10 @@
         const raw=data.get(branch.id+'|'+sel.value);
         return [branch[lang], raw?.[3+i], raw?.[15]];
       });
-      plot(host,t('Published branch results: ','Résultats publiés par secteur : ')+answer,rows.map(([branch,value])=>[branch,value]));
+      window.iscBranchComparison(host,{
+        fr,title:t('2024 PSES: ','SAFF 2024 : ')+q[lang],series:[answer],
+        rows:rows.map(([branch,value])=>[branch,value])
+      });
       table(host,q[lang],[t('Branch','Secteur'),answer+' (%)',t('Rounded responses to this question','Réponses arrondies à cette question')],
         rows.map(([name,pct,base])=>[name,fmt(pct),fmt(base,'count')]),'branches-'+q.id+'-'+(i+1));
       links(host,d,['pses-branches','pses-options']);

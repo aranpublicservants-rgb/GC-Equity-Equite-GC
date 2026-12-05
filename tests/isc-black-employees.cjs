@@ -20,6 +20,7 @@ const server=http.createServer(async(req,res)=>{
       if(!['','index.html','fr.html','page.css','page.js'].includes(tail))throw Error('Unknown');
       f=path.join(root,current,tail||'index.html');
     }else if(name==='isc/racialized-employees/data.json')f=localData;
+    else if(['isc/branch-comparison.css','isc/branch-comparison.js'].includes(name))f=path.join(root,name);
     else if(['gc-shared-shell.js','gc-shared-shell.css','gc-option-descriptions.css','gc-option-descriptions.js'].includes(name))f=path.join(localShared,name);
     else throw Error('Unknown');
     res.writeHead(200,{'Content-Type':ext[path.extname(f)]});
@@ -60,7 +61,7 @@ try{
    assert.match(await pses.locator('tbody tr').first().innerText(),/(Yes|Oui)\s+48/);
    assert.equal(await p.locator('#branches tbody tr').count(),11,'all ISC branch labels');
    assert.match(await p.locator('#branches tbody tr').filter({hasText:fr?'Secrétariat du ministère':'Corporate Secretariat'}).innerText(),/Not published|Non publié/);
-   assert.equal(await p.locator('#branches figure .bar').count(),3,'suppressed branch cells are not plotted as values');
+   assert.equal(await p.locator('#branches figure .isc-branch-bar').count(),3,'suppressed branch cells are not plotted as values');
    assert.equal(await p.locator('#snps-year').inputValue(),'2025');
    assert.equal(await p.locator('#snps-question').inputValue(),'STA_14A');
    assert.match(await p.locator('#staffing-survey tbody tr').first().innerText(),/(Yes|Oui)\s+25[.,]7\s+45/);

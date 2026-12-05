@@ -23,11 +23,24 @@ function localize(){
 button.addEventListener('click',()=>{
  lang=lang==='fr'?'en':'fr';
  const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(history.state,'',url.href);
- localize();
+ localize();showBranches();
 });
 function showBranches(){
  active=panels.find(p=>p.dataset.branchQuestion===choice.value)||panels[0];
  for(const p of panels)p.hidden=p!==active;
+ const chart=document.getElementById('isc-disability-branch-chart');
+ chart.replaceChildren();
+ const table=active.querySelector('table');
+ // Read only the published percentage before the response count; no value is inferred.
+ const percent=cell=>{
+  const match=cell.textContent.trim().match(/^(\d+(?:[.,]\d+)?)\s*%/u);
+  return match?Number(match[1].replace(',','.')):null;
+ };
+ window.iscBranchComparison(chart,{
+  fr:lang==='fr',title:(lang==='fr'?'SAFF 2024 : ':'2024 PSES: ')+table.caption.textContent.trim(),
+  series:lang==='fr'?['Avec handicap','Sans handicap']:['With disabilities','Without disabilities'],
+  rows:[...table.tBodies[0].rows].map(row=>[row.cells[0].textContent.trim(),...Array.from(row.cells).slice(1,3).map(percent)])
+ });
 }
 choice.addEventListener('change',showBranches);
 exportButton.addEventListener('click',()=>{

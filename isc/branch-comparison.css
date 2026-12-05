@@ -1,0 +1,40 @@
+/* Scoped ISC branch charts. These rules do not change the source tables. */
+figure.isc-branch-compare {
+  --isc-branch-dark:#255481;--isc-branch-light:#7ba3c9;--isc-branch-grid:#b9d0e8;
+  margin:1rem 0 1.25rem;padding:1rem;color:#172f46;background:#fff;
+  border:1px solid #c3d7eb;border-top:2px solid #b32d39;border-radius:.4rem;box-sizing:border-box;
+}
+.isc-branch-compare .isc-branch-title {font-size:1.08rem;font-weight:750;color:#173c62}
+.isc-branch-compare .isc-branch-hint {font-size:.875rem;margin:.35rem 0 .65rem}
+.isc-branch-compare .isc-branch-legend,.isc-branch-compare .isc-branch-rows {list-style:none;margin:0;padding:0}
+.isc-branch-compare .isc-branch-legend {display:flex;gap:.35rem 1rem;flex-wrap:wrap;font-size:.875rem;margin-block-end:.8rem}
+.isc-branch-compare .isc-branch-legend li {display:flex;align-items:center;gap:.4rem}
+.isc-branch-compare .isc-branch-swatch {inline-size:.95rem;block-size:.7rem;border:1px solid #37678d;border-radius:2px;flex:none}
+.isc-branch-compare .isc-branch-tone-0 {background:var(--isc-branch-dark)}
+.isc-branch-compare .isc-branch-tone-1 {background:repeating-linear-gradient(135deg,var(--isc-branch-light) 0 3px,#d7e7f6 3px 5px)}
+.isc-branch-compare .isc-branch-axis,.isc-branch-compare .isc-branch-line {display:grid;grid-template-columns:minmax(0,1fr) 6.75rem;gap:.55rem;align-items:center}
+.isc-branch-compare .isc-branch-ticks {grid-column:1;display:flex;justify-content:space-between;font-size:.69rem;font-variant-numeric:tabular-nums}
+.isc-branch-compare .isc-branch-rows > li {border-top:1px solid #d6e3ef;padding:.45rem 0 .5rem;min-width:0}
+.isc-branch-compare .isc-branch-name {font-size:.9rem;line-height:1.25;display:block;margin-block-end:.2rem;overflow-wrap:anywhere}
+.isc-branch-compare .isc-branch-line {margin-block:.14rem;font-size:.8rem}
+.isc-branch-compare .isc-branch-track {display:block;height:.63rem;border-radius:2px;background:repeating-linear-gradient(to right,#f0f5fa 0,#f0f5fa calc(25% - 1px),var(--isc-branch-grid) calc(25% - 1px),var(--isc-branch-grid) 25%);overflow:hidden}
+.isc-branch-compare .isc-branch-no-track {background:none}
+.isc-branch-compare .isc-branch-bar {display:block;height:100%;border-radius:2px}
+.isc-branch-compare .isc-branch-number {font-weight:650;line-height:1.2;font-variant-numeric:tabular-nums}
+.isc-branch-compare .isc-branch-sr {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media (max-width:480px) {
+  figure.isc-branch-compare {padding:.65rem}
+  .isc-branch-compare .isc-branch-axis,.isc-branch-compare .isc-branch-line {grid-template-columns:minmax(0,1fr) 5.35rem;gap:.4rem}
+}
+@media (min-width:720px) {
+  .isc-branch-compare .isc-branch-rows > li {display:grid;grid-template-columns:minmax(10rem,32%) minmax(0,1fr);column-gap:.75rem}
+  .isc-branch-compare .isc-branch-name {grid-column:1;grid-row:1 / span 2;align-self:center;margin:0}
+  .isc-branch-compare .isc-branch-line {grid-column:2}
+  .isc-branch-compare .isc-branch-axis {margin-inline-start:calc(32% + .75rem)}
+}
+.isc-branch-pickers {display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;margin:.7rem 0}
+.isc-branch-pickers label {flex:1 1 13rem;min-width:0}
+.isc-branch-pickers select {display:block;width:100%;max-width:100%;margin-top:.25rem}
+@media (forced-colors: active) {
+  .isc-branch-compare .isc-branch-swatch,.isc-branch-compare .isc-branch-bar {forced-color-adjust:none}
+}

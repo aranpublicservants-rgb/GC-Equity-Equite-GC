@@ -4,7 +4,7 @@ const origin = process.env.GCE_TEST_LIVE_BASE || 'http://127.0.0.1:8362/';
 const prefix = process.env.GCE_TEST_CHROMIUM;
 const live = Boolean(process.env.GCE_TEST_LIVE_BASE);
 const isc = [['#rep-chart','>.barchart'],['#sub-chart','>.subrow'],
-  ['#psc-chart','>.compare'],['#branch-chart','>.compare'],['#snps-chart','>.compare']];
+  ['#psc-chart','>.compare'],['#branch-chart>figure.isc-branch-compare','>.isc-branch-rows','rgb(179, 45, 57)'],['#snps-chart','>.compare']];
 const views = {
   overview: [['#histChart','>svg[role="img"]']],
   salary: [['#salBars','>.gbar']],
@@ -13,12 +13,12 @@ const views = {
   di: [['#diBars','>div>div>span>span']]
 };
 async function check(page, checks) {
-  for(const [id, content] of checks) {
+  for(const [id, content, dividerColor='rgb(178, 56, 68)'] of checks) {
     const chart = page.locator(id);
     await chart.waitFor({timeout:20000});
     await chart.locator(':scope '+content).first().waitFor({state:'attached',timeout:12000});
     const style = await chart.evaluate(el => { const st=getComputedStyle(el);return [st.borderTopWidth, st.borderTopStyle, st.borderTopColor, el.getBoundingClientRect().height]; });
-    assert.deepEqual(style.slice(0,3), ['2px','solid','rgb(178, 56, 68)'], id);
+    assert.deepEqual(style.slice(0,3), ['2px','solid',dividerColor], id);
     assert.ok(style[3] > 30, id+' must remain open');
   }
 }
