@@ -7,7 +7,7 @@
   "verified": 380,
   "hosted": 382,
   "downloadable": 382,
-  "searchable": 242,
+  "searchable": 243,
   "departmental": 188,
   "analysis": 70,
   "excluded": 156,
@@ -11608,7 +11608,7 @@
     "data/public-source-archive-2026-11-24/fett-monthly-20260915.xlsx"
    ],
    "downloadable": true,
-   "searchable": false,
+   "searchable": true,
    "departmental": 0,
    "analysis": [],
    "excluded": null
