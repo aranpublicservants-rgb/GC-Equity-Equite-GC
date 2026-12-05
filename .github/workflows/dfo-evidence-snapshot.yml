@@ -1,0 +1,24 @@
+name: Department evidence charts and reading flow
+on:
+  pull_request:
+    paths:
+      - 'dfo/index.html'
+      - 'canadian-radio-television-and-telecommunications-commission/index.html'
+      - 'tests/crtc-evidence-flow.cjs'
+      - 'tests/dfo-evidence-snapshot.cjs'
+      - '.github/workflows/dfo-evidence-snapshot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/dfo-evidence-snapshot.cjs
+      - run: node tests/crtc-evidence-flow.cjs
