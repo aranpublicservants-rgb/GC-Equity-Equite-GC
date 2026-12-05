@@ -1662,7 +1662,7 @@ body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-i
   <h2 id="eqOrgExtrasTitle" data-fr="Comparer les organisations : résultats du sondage auprès des employés">Compare organizations: employee survey results</h2>
   <p><a id="eqQ72SearchJump" href="#orgextras" data-en="Find an organization in the racism complaint resolution results" data-fr="Trouver un organisme dans les résultats sur le règlement des plaintes de racisme">Find an organization in the racism complaint resolution results / <span lang="fr">Trouver un organisme dans les résultats sur le règlement des plaintes de racisme</span></a></p>
   <p class="lede" data-fr="Comparez les organismes : évolution depuis 2022, écarts entre les groupes d’employés et résultats non publiés.">Compare organizations: changes since 2022, gaps between employee groups, and results not published.</p>
-  <span id="orgextras" aria-hidden="true"></span>
+  <noscript><span id="orgextras" aria-hidden="true"></span></noscript>
   <div id="q72-organizations" data-gce-q72-comparison data-no-visual>
     <div data-gce-q72-fallback>
       <h3>Racism complaint resolution (Q72) / <span lang="fr">Règlement des plaintes de racisme (Q72)</span></h3>
@@ -5283,7 +5283,7 @@ const DEPT_WFA_SOURCES={"w":"https://www.canada.ca/en/treasury-board-secretariat
     updateTitle(id);
     try{
       const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if(isPublic&&id!=="publicintro") document.getElementById("view-"+id)?.scrollIntoView({block:"start",behavior:reduced?"auto":"smooth"});
+      if((isPublic&&id!=="publicintro")||id==="orgextras") document.getElementById("view-"+id)?.scrollIntoView({block:"start",behavior:reduced?"auto":"smooth"});
       else window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
     }catch(e){window.scrollTo(0,0);}
     try{if(!preserveAddress&&location.hash!=="#"+id)location.hash=id;}catch(e){}
@@ -5459,9 +5459,19 @@ const DEPT_WFA_SOURCES={"w":"https://www.canada.ca/en/treasury-board-secretariat
      On first load, scroll to the linked section again while it is out of view, unless the visitor has started scrolling. */
   (function(){try{const t=parse().tab;if(!t||!known(t))return;const el=document.getElementById("view-"+t);if(!el)return;let moved=false;const stop=function(){moved=true;};
    ["wheel","touchstart","keydown","mousedown"].forEach(function(ev){window.addEventListener(ev,stop,{once:true,passive:true});});
-   const fix=function(){if(moved||parse().tab!==t)return;const top=el.getBoundingClientRect().top;if(top>Math.min(window.innerHeight*0.6,480)||top<-48){try{el.scrollIntoView({block:"start",behavior:"instant"});}catch(e){try{el.scrollIntoView(true);}catch(e2){}}}};
+   const shortcut=t==="orgextras"?document.getElementById("eqQ72SearchJump"):null;
+   const fix=function(){if(moved||parse().tab!==t)return;const top=el.getBoundingClientRect().top;
+     const displacedShortcut=shortcut&&top>0&&shortcut.getBoundingClientRect().bottom>window.innerHeight;
+     if(displacedShortcut||top>Math.min(window.innerHeight*0.6,480)||top<-48){try{el.scrollIntoView({block:"start",behavior:"instant"});}catch(e){try{el.scrollIntoView(true);}catch(e2){}}}};
    let ro=null;if(window.ResizeObserver){ro=new ResizeObserver(fix);ro.observe(document.body);}
-   [500,1300,2600].forEach(function(ms){setTimeout(fix,ms);});setTimeout(function(){if(ro)ro.disconnect();},5000);}catch(e){}})();
+   const stopObserving=function(){if(ro)ro.disconnect();};
+   [500,1300,2600].forEach(function(ms){setTimeout(fix,ms);});
+   if(shortcut){
+     // Slow initial shell rendering can shift this shortcut after the parse-time checks.
+     const afterLoad=function(){requestAnimationFrame(function(){requestAnimationFrame(fix);});setTimeout(fix,500);setTimeout(stopObserving,5000);};
+     if(document.readyState==="complete")afterLoad();else window.addEventListener("load",afterLoad,{once:true});
+   }else{setTimeout(stopObserving,5000);}
+  }catch(e){}})();
   window.addEventListener("hashchange",function(){apply(false);});
 })();
 

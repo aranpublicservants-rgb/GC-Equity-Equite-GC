@@ -98,7 +98,7 @@
       [data-gce-q72-content] :focus-visible {outline: 2px solid currentColor; outline-offset: 2px}
       .q72-controls {display:flex;flex-wrap:wrap;align-items:end;gap:.65rem;min-inline-size:0}
       .q72-controls[hidden] {display:none}
-      .q72-controls label {display:grid;gap:.2rem;max-inline-size:100%;min-inline-size:0}
+      .q72-controls label {display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem;max-inline-size:100%;min-inline-size:0}
       [data-gce-q72-content] :is(button,input,select) {box-sizing:border-box;max-inline-size:100%;min-block-size:44px;font:inherit}
       [data-gce-q72-content] button {padding:.3rem .65rem;white-space:normal}
       [data-gce-q72-content] .q72-downloads {display:flex;flex-wrap:wrap;gap:.5rem}
@@ -151,7 +151,10 @@
         sort.value = order;
         const status = el(content, 'p', t.loading);
         status.setAttribute('role', 'status');
-        const scroll = el(content, 'div');
+        // Shared tools attach beside the scroll wrapper. Hide them with unavailable results.
+        const results = el(content, 'div');
+        results.hidden = true;
+        const scroll = el(results, 'div');
         scroll.className = 'tblwrap table-scroll q72-table';
         scroll.id = tableId;
         scroll.dataset.q72Control = 'table';
@@ -199,7 +202,7 @@
               el(tr, 'td', fmt.format(Number(r.responses)));
             });
             status.textContent = t.count(visible.length, rows.length, suppressed) + (visible.length ? '' : ' ' + t.empty);
-            scroll.hidden = filtered.disabled = !visible.length;
+            results.hidden = scroll.hidden = filtered.disabled = !visible.length;
             clear.disabled = !filter;
           };
           const readSearch = () => { filter = search.value; draw(); };

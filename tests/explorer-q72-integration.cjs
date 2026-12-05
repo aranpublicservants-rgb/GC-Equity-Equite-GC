@@ -57,6 +57,11 @@ async function download(p,link){const [file]=await Promise.all([p.waitForEvent('
     assert.equal(seen.length,44);
     for(const [name,pct,base] of seen)assert.deepEqual([numbers(pct),numbers(base)],expected.get(name),name);
     const h2=section.getByRole('heading',{level:2}).first();
+    // Measure after the same fonts and two paint frames as the strict first-viewport test.
+    await p.evaluate(async()=>{
+     await document.fonts.ready;
+     await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+    });
     const pos=await h2.boundingBox();
     assert.ok(pos.y>=-40&&pos.y<740,'direct route scrolls to the labelled section: '+pos.y);
     assert.equal(new URL(p.url()).hash,'#orgextras');
@@ -85,6 +90,10 @@ async function download(p,link){const [file]=await Promise.all([p.waitForEvent('
     const full=parse(await download(p,q.locator('[data-q72-control=full]')));
     assert.equal(full.length,45);
     assert.deepEqual(await download(p,q.locator('[data-q72-control=source]')),raw);
+    await field.fill('No match anywhere 9999');
+    assert.equal(await t.isVisible(),false);
+    assert.equal(await q.locator('.gcw-capture:visible,.gce-local-table-tools:visible').count(),0);
+    assert.ok(await q.locator('[data-q72-control=source]').isVisible());
     const destination=q.locator('[data-q72-control=official]');
     assert.match(await destination.getAttribute('href'),/^https:\/\/www\.canada\.ca\/.*subset-1-sous-ensemble-1\.csv$/);
     // Existing group-based table remains independently usable; it is not this all-respondents table.
@@ -106,6 +115,39 @@ async function download(p,link){const [file]=await Promise.all([p.waitForEvent('
     assert.equal(new URL(p.url()).hash,'#orgextras');
     console.log('PASS',lang,width,'Explorer direct section, all 44 values/bases, scoped and raw CSVs, and standalone bookmark');
    }finally{await context.close();}
+  }
+  if (!process.env.GCE_Q72_TEST_ONLY_STATIC) {
+   for (const lang of ['en','fr']) for (const malformed of [false,true]) {
+    const ctx=await b.newContext({viewport:{width:320,height:740},reducedMotion:'reduce'});
+    try {
+     await ctx.route('**/*', route=>{
+      const request=route.request();
+      if(new URL(request.url()).origin!==new URL(root).origin)return route.abort();
+      if(request.resourceType()==='fetch' && request.url()===root+csvPath){
+       return route.fulfill(malformed
+        ? {status:200,contentType:'text/csv',body:'organization,truncated\nExample,0'}
+        : {status:503,body:'Unavailable'});
+      }
+      return route.continue();
+     });
+     const p=await ctx.newPage();
+     await p.goto(root+'explorer.html?lang='+lang+'#orgextras',{waitUntil:'domcontentloaded'});
+     const comparison=p.locator('#q72-organizations [data-gce-q72-content]');
+     await p.waitForFunction(()=>/could not be loaded|Impossible de charger/.test(document.querySelector('#q72-organizations [role=status]')?.textContent||''));
+     assert.match(await comparison.getByRole('status').innerText(),lang==='fr'?/Impossible de charger/:/could not be loaded/);
+     assert.equal(await comparison.getByRole('table').isVisible(),false);
+     assert.equal(await comparison.locator('.gcw-capture:visible,.gce-local-table-tools:visible').count(),0);
+     const jump=p.locator('#eqQ72SearchJump');
+     await jump.focus(); await p.keyboard.press('Enter');
+     assert.equal(await comparison.getByRole('heading').evaluate(e=>e===document.activeElement),true);
+     await p.keyboard.press('Tab');
+     const source=comparison.locator('[data-q72-control=source]');
+     assert.equal(await source.evaluate(e=>e===document.activeElement),true);
+     assert.deepEqual(await (await ctx.request.get(await source.getAttribute('href'))).body(),raw);
+     assert.match(await comparison.locator('[data-q72-control=official]').getAttribute('href'),/^https:\/\/www\.canada\.ca\//);
+     console.log('PASS',lang,malformed?'malformed CSV':'HTTP 503','unavailable results leave only the source links');
+    } finally {await ctx.close();}
+   }
   }
   const context=await b.newContext({javaScriptEnabled:false,acceptDownloads:true,reducedMotion:'reduce',viewport:{width:320,height:844}});
   try{

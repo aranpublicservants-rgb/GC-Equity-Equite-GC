@@ -48,7 +48,7 @@ if (process.env.GCE_Q72_AUDIT_EXPLORER) {
  assert.equal(named.length-omissions.length,35);
  console.log('PASS legacy Explorer has all 44 raw percentages but its representation join includes 35');
 }
-const payload = '<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Q72 fixture</title><style>body{font:1rem system-ui;margin:1rem}table{width:100%}th,td{padding:.3rem}input,select,button{max-width:100%;font:inherit}</style><script defer src="/assets/q72-organization-comparison.js"></script></head><body><main><h1>Organization comparison</h1><section aria-label="Survey comparison"><h2>Survey data</h2><div id="q72" data-gce-q72-comparison><p data-gce-q72-fallback><a href="/barrier-comparisons/pses-2024-organization-source-cells.csv">Full source CSV / Fichier source complet</a></p></div></section></main></body></html>';
+const payload = '<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Q72 fixture</title><style>body{font:1rem system-ui;margin:1rem}table{width:100%}th,td{padding:.3rem}input,select,button{max-width:100%;font:inherit}h1{overflow-wrap:anywhere}@media(max-width:320px){html{font-size:125%}}</style><script defer src="/assets/q72-organization-comparison.js"></script></head><body><main><h1>Organization comparison</h1><section aria-label="Survey comparison"><h2>Survey data</h2><div id="q72" data-gce-q72-comparison><p data-gce-q72-fallback><a href="/barrier-comparisons/pses-2024-organization-source-cells.csv">Full source CSV / Fichier source complet</a></p></div></section></main></body></html>';
 const shellHead = '<link rel="stylesheet" href="/gc-shared-shell.css" data-gce-shared-shell="css"><script defer src="/gc-shared-shell.js" data-gce-shared-shell="js"></script>';
 const nativeLangFixture = '<button id="gcw-lang" type="button">Language</button><script>document.getElementById("gcw-lang").addEventListener("click",()=>{document.documentElement.lang=document.documentElement.lang==="en"?"fr":"en"});</script>';
 const server = http.createServer((req,res)=>{
@@ -81,7 +81,7 @@ async function download(p,button){
  const url='http://127.0.0.1:'+server.address().port+'/fixture.html';
  const b=await chromium.launch({executablePath:process.env.GCE_TEST_CHROMIUM||undefined});
  try{
-  for(const lang of ['en','fr'])for(const width of [390,1280]){
+  for(const lang of ['en','fr'])for(const width of [320,390,1280]){
    const p=await b.newPage({acceptDownloads:true,viewport:{width,height:850}});
    const errors=[];
    p.on('pageerror',e=>errors.push(e.message));
@@ -129,7 +129,14 @@ async function download(p,button){
    assert.equal(await count(table),1);
    assert.match(await region.getByRole('heading').innerText(),lang==='en'?/Règlement/:/Racism complaint/);
    assert.deepEqual(await table.locator('tbody td').allTextContents(),['0','10']);
-   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
+   const sizes=await p.evaluate(()=>({document:document.documentElement.scrollWidth, viewport:innerWidth}));
+   assert.ok(sizes.document<=sizes.viewport+2, `Language switch must not widen the page (${lang}, ${width}px): ${JSON.stringify(sizes)}`);
+   if (width===320){
+    const fits=await region.getByRole('combobox').evaluate(e=>e.getBoundingClientRect().right<=e.parentElement.getBoundingClientRect().right+1);
+    assert.ok(fits,'The sort control must fit its label at 125% text size');
+    const localScroll=await table.evaluate(e=>e.parentElement.scrollWidth>e.parentElement.clientWidth);
+    assert.ok(localScroll,'A wide table remains locally scrollable');
+   }
    assert.deepEqual(errors,[]);
    console.log('PASS Q72 exact 44/92, two zeros, conditional counts, bilingual CSV and controls',lang,width);
    await p.close();

@@ -37,9 +37,16 @@ function inside(box, width, label, minHeight=1){
  const origin='http://127.0.0.1:'+server.address().port, root=origin+'/project/';
  const b=await chromium.launch({executablePath:process.env.GCE_TEST_CHROMIUM||undefined});
  try{
-  for(const width of [320,390])for(const lang of ['en','fr']){
+  const cases=[[320,'en',false],[320,'fr',false],[390,'en',false],[390,'fr',false],[390,'fr',true]];
+  for(const [width,lang,slowShell] of cases){
    const ctx=await b.newContext({viewport:{width,height:740},reducedMotion:'reduce'});
    await ctx.route('**/*', r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+   // Reproduce late real shell layout, after the former five-second observer ended.
+   if(slowShell)await ctx.route('**/gc-shared-shell.js?*',async r=>{
+    if(new URL(r.request().url()).origin!==origin)return r.abort();
+    await new Promise(done=>setTimeout(done,5500));
+    return r.continue();
+   });
    try{
     const p=await ctx.newPage();
     const base=root+'explorer.html?lang='+lang;
@@ -47,7 +54,7 @@ function inside(box, width, label, minHeight=1){
     const heading=p.locator('#q72-organizations [data-gce-q72-content] h3');
     const search=p.locator('#q72-organizations [data-q72-control=search]');
     const jump=region.locator('#eqQ72SearchJump');
-    for(const via of ['direct','home']){
+    for(const via of slowShell?['direct']:['direct','home']){
      await p.goto(base+(via==='direct'?'#orgextras':''),{waitUntil:'domcontentloaded'});
      if(via==='home')await p.locator('#view-home a[href="#orgextras"]').click();
      await heading.waitFor();
@@ -65,7 +72,7 @@ function inside(box, width, label, minHeight=1){
      await p.keyboard.press('Tab');
      assert.equal(await p.evaluate(()=>document.activeElement.dataset.q72Control),'sort');
      assert.equal(new URL(p.url()).hash,'#orgextras');
-     console.log('PASS',lang,width,via,'Q72 heading',h.y.toFixed(2),(h.y+h.height).toFixed(2),'keyboard shortcut and Tab to sort');
+     console.log('PASS',lang,width,via,slowShell?'with delayed shell':'','Q72 heading',h.y.toFixed(2),(h.y+h.height).toFixed(2),'keyboard shortcut and Tab to sort');
     }
    }finally{await ctx.close();}
   }
