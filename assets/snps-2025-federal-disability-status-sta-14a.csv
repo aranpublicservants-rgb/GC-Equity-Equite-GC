@@ -1,0 +1,17 @@
+﻿dept_f,dept_e,ddis_fl_f,ddis_fl_e,question,question_value_f,question_value_e,shr_w_resp,total_w_resp
+Fonction Publique Fédérale,Federal Public Service,"Oui, a au moins une incapacité","Yes, has at least one disability",STA_14A,Oui,Yes,0.224,6303
+Fonction Publique Fédérale,Federal Public Service,"Oui, a au moins une incapacité","Yes, has at least one disability",STA_14A,Non,No,0.5,14033
+Fonction Publique Fédérale,Federal Public Service,"Oui, a au moins une incapacité","Yes, has at least one disability",STA_14A,Je ne sais pas,Don't know,0.276,7751
+Fonction Publique Fédérale,Federal Public Service,"Oui, a au moins une incapacité","Yes, has at least one disability",STA_14A,Tous les répondants,All respondents,1,28088
+Fonction Publique Fédérale,Federal Public Service,"Non, n’a pas d’incapacité","No, does not have a disability",STA_14A,Oui,Yes,0.107,6406
+Fonction Publique Fédérale,Federal Public Service,"Non, n’a pas d’incapacité","No, does not have a disability",STA_14A,Non,No,0.66,39541
+Fonction Publique Fédérale,Federal Public Service,"Non, n’a pas d’incapacité","No, does not have a disability",STA_14A,Je ne sais pas,Don't know,0.233,13938
+Fonction Publique Fédérale,Federal Public Service,"Non, n’a pas d’incapacité","No, does not have a disability",STA_14A,Tous les répondants,All respondents,1,59885
+Fonction Publique Fédérale,Federal Public Service,Préfère ne pas répondre,Prefer not to say,STA_14A,Oui,Yes,0.179,919
+Fonction Publique Fédérale,Federal Public Service,Préfère ne pas répondre,Prefer not to say,STA_14A,Non,No,0.418,2144
+Fonction Publique Fédérale,Federal Public Service,Préfère ne pas répondre,Prefer not to say,STA_14A,Je ne sais pas,Don't know,0.402,2060
+Fonction Publique Fédérale,Federal Public Service,Préfère ne pas répondre,Prefer not to say,STA_14A,Tous les répondants,All respondents,1,5123
+Fonction Publique Fédérale,Federal Public Service,Tous les répondants,All respondents,STA_14A,Oui,Yes,0.147,13855
+Fonction Publique Fédérale,Federal Public Service,Tous les répondants,All respondents,STA_14A,Non,No,0.597,56281
+Fonction Publique Fédérale,Federal Public Service,Tous les répondants,All respondents,STA_14A,Je ne sais pas,Don't know,0.256,24102
+Fonction Publique Fédérale,Federal Public Service,Tous les répondants,All respondents,STA_14A,Tous les répondants,All respondents,1,94238
