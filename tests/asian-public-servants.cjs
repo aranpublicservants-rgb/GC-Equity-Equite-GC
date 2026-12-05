@@ -58,8 +58,28 @@ const base=process.env.GCE_TEST_LIVE_BASE || 'http://127.0.0.1:8392/';
    const all=await p.request.get(new URL(route.replace(/fr\.html$/,'')+'staffing-barriers-organizations.csv',base).href);
    assert.equal(all.status(),200);
    assert.equal((await all.text()).trim().split(/\r?\n/).length,85);
-   await p.locator('.asian-language').click();
-   assert.equal(new URL(p.url()).pathname,new URL('racialized-racises/asian/'+(fr?'':'fr.html'),base).pathname);
+   const languageLink=p.locator('.asian-language');
+   await languageLink.click();
+   const otherRoute='racialized-racises/asian/'+(fr?'':'fr.html');
+   assert.equal(new URL(p.url()).pathname,new URL(otherRoute,base).pathname);
+   // With no organization, take the reader to the same section in the other language.
+   for (const section of ['#leadership','#department-results','#representation']) {
+    const original=new URL(route+section,base);
+    await p.goto(original.href,{waitUntil:'domcontentloaded'});
+    await p.waitForFunction(section=>new URL(document.querySelector('.asian-language').href).hash===section,section);
+    await languageLink.click();
+    await p.waitForURL(u=>u.pathname===new URL(otherRoute,base).pathname&&u.hash===section&&!u.searchParams.has('organization'));
+    assert.equal(await p.locator('html').getAttribute('lang'),fr?'en-CA':'fr-CA');
+    assert.equal(await p.locator(section).count(),1);
+    await p.goBack({waitUntil:'domcontentloaded'});
+    await p.waitForURL(u=>u.pathname===original.pathname&&u.hash===section);
+    assert.equal(await p.locator('html').getAttribute('lang'),lang+'-CA');
+   }
+   // Moving within the page after initialization must update the native link, too.
+   await p.evaluate(()=>{location.hash='#experience'});
+   await p.waitForFunction(()=>new URL(document.querySelector('.asian-language').href).hash==='#experience');
+   await p.goBack();
+   await p.waitForFunction(()=>new URL(document.querySelector('.asian-language').href).hash==='#representation');
    const mismatched=new URL('racialized-racises/asian/'+(fr?'index.html':'fr.html')+'?lang='+lang+'#staffing',base);
    await p.goto(mismatched.href,{waitUntil:'domcontentloaded'});
    await p.waitForURL(u=>u.pathname===new URL(route,base).pathname&&u.hash==='#staffing');
