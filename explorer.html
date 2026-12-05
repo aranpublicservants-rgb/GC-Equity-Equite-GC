@@ -2,12 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>/* The main page (index.html) is the start screen: open it when no section is named in the address. */
-(function(){var h=(location.hash||"").replace(/^#/,""),p;try{p=new URLSearchParams(location.search);}catch(e){return;}
- if(h&&h!=="home")return;
- if(p.get("group")){try{history.replaceState(null,"",location.pathname+location.search+"#overview");}catch(e){}return;}
- var fr=p.get("lang")==="fr";if(!p.get("lang")){try{fr=localStorage.getItem("gcEquityLang")==="fr";}catch(e){}}
- location.replace("index.html?lang="+(fr?"fr":"en"));})();</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Public Service Equity Data Explorer · GC-Equity / Équité-GC</title>
 <meta name="description" content="Uses Government of Canada employment equity data to help identify systemic barriers, workforce gaps, and areas for action. | Utilise les données sur l'équité en matière d'emploi du gouvernement du Canada pour aider à cerner les obstacles systémiques, les écarts dans l'effectif et les pistes d'action.">
@@ -683,9 +678,11 @@ body.eq-public-all #main>section.view.active h2{margin-top:12px;margin-bottom:12
 #eq-d-groups tr[hidden]{display:none!important}
 @media(max-width:700px){.eq-compare-filters{grid-template-columns:1fr}.eq-table-scroll{overflow-x:auto!important;scrollbar-gutter:stable}.eq-scope-table{min-width:480px}.eq-dept-jumps{display:flex!important;flex-wrap:wrap!important}.eq-dept-jumps button{min-height:38px}}
 
+/* This Explorer provides its own localized h1. Keep the shared breadcrumb, not its fallback title. */
+#gcw-context>.gcw-view-title{display:none}
 /* Consolidated data-site navigation and true responsive tables. No rows are hidden on a phone. */
 body.eq-department-all #main>section.view.active{margin-block:24px 38px;padding-bottom:26px;border-bottom:1px solid var(--line);scroll-margin-top:100px}
-body.eq-department-all:not(.eq-has-organization) #view-orgextras,body.eq-department-all:not(.eq-has-organization) #view-depts,body.eq-department-all:not(.eq-has-organization) #view-compare,body.eq-department-all:not(.eq-has-organization) #view-linkages{display:none!important}
+
 body.eq-department-all #view-orgprofile{order:0!important}
 body.eq-department-all #view-depts{order:1!important}
 body.eq-department-all #view-orgextras{order:2!important}
@@ -923,6 +920,8 @@ body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-i
       <p data-fr="Consultez la représentation du personnel, les résultats du sondage et les différences entre groupes d'employés.">See where results differ between employee groups, what has changed, and which department-level evidence is available.</p>
       <label for="eqStartOrg" data-fr="Choisir un ministère ou organisme">Choose a department or agency</label>
       <select id="eqStartOrg"><option value="" data-fr="Choisissez une organisation">Choose an organization…</option></select>
+      <p><a href="#depts" data-fr="Comparer la représentation entre organismes">Compare representation across organizations</a></p>
+      <p><a href="#orgextras" data-fr="Comparer les réponses au sondage entre organismes">Compare survey results across organizations</a></p>
     </article>
     <article class="eq-choice">
       <span class="eq-step" data-fr="OPTION 2">OPTION 2</span>
@@ -2739,7 +2738,8 @@ function renderAllDepts(){
   $("#allDeptTable thead").querySelectorAll("th").forEach(th=>th.addEventListener("click",()=>{
     const c=+th.dataset.c; if(sortCol===c)sortDir*=-1;else{sortCol=c;sortDir=c===0?1:-1;} renderAllDepts();}));
   const wfaIdx={2:"w",3:"i",4:"d",5:"v"};
-  const q=(($("#allDeptFilter")||{}).value||"").trim().toLowerCase();
+  const normalizeName=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
+  const q=normalizeName($("#allDeptFilter")?.value);
   const tier=(($("#allDeptTier")||{}).value)||"all";
   const tierTest={all:()=>true,xl:n=>n>=10000,l:n=>n>=5000&&n<10000,m:n=>n>=1000&&n<5000,s:n=>n>=250&&n<1000,xs:n=>n<250};
   let rows=[...DEPTS].sort((a,b)=>{
@@ -2747,9 +2747,9 @@ function renderAllDepts(){
     if(av==null&&bv==null)return 0; if(av==null)return 1; if(bv==null)return -1;
     return (av<bv?-1:av>bv?1:0)*(sortCol===0?1:sortDir)*(sortCol===0&&sortDir<0?-1:1);
   });
-  if(q)rows=rows.filter(d=>d[0].toLowerCase().includes(q));
+  if(q)rows=rows.filter(d=>normalizeName(d[0]).includes(q)||normalizeName(DEPT_FR[d[0]]).includes(q));
   rows=rows.filter(d=>(tierTest[tier]||tierTest.all)(d[1]));
-  const emptyMsg=q?'No organizations match "'+q+'"'+(tier!=="all"?" in this size range":"")+'.':'No organizations in this size range.';
+  const emptyMsg=isFR()?"Aucun organisme ne correspond aux filtres sélectionnés.":"No organizations match the selected filters.";
   $("#allDeptTable tbody").innerHTML=(rows.length?rows.map(d=>"<tr><td>"+d[0]+"</td><td class='num'>"+fmt(d[1])+"</td>"+
     [2,3,4,5].map(c=>{
       const v=d[c]; if(v==null)return "<td class='num supp'>supp.</td>";
@@ -5233,7 +5233,7 @@ const DEPT_WFA_SOURCES={"w":"https://www.canada.ca/en/treasury-board-secretariat
 /* ===================== Focused application shell and task journeys ===================== */
 (function(){
   const J=[
- {en:"Department or agency data",fr:"Données par ministère ou organisme",descEn:"All published results for one selected organization, on one page.",descFr:"Résultats publiés d'un organisme dans une seule page.",items:[["orgprofile","Choose a department","Choisir un ministère"]]},
+ {en:"Department or agency data",fr:"Données par ministère ou organisme",descEn:"All published results for one selected organization, on one page.",descFr:"Résultats publiés d'un organisme dans une seule page.",items:[["orgprofile","Choose one organization","Choisir un organisme"],["depts","Compare workforce representation","Comparer la représentation"],["orgextras","Compare employee survey results","Comparer les résultats du sondage"],["compare","Compare across data sources","Comparer les sources de données"],["linkages","Explore linked results","Explorer les résultats reliés"]]},
  {en:"Whole public service",fr:"Ensemble de la fonction publique",descEn:"Workforce, pay, staffing, leadership, employee experiences and cross-dataset evidence.",descFr:"Effectifs, salaire, dotation, direction, expériences et données reliées.",items:[["data","All public-service datasets","Toutes les données de la fonction publique"],["flows","Hiring and promotion","Embauche et promotion"],["salary","Salary and pay","Rémunération"],["pses","Employee survey","Sondage des employés"],["groups","Equity groups","Groupes d'équité"]]},
  {en:"Briefings and presentations",fr:"Notes et présentations",descEn:"Turn evidence into a briefing, slide outline or information request.",descFr:"Transformer les données en note, plan de présentation ou demande.",items:[["bhome","Presentations and briefing notes","Présentations et notes d’information"],["brief","Briefing note","Note d'information"],["action","Information request","Demande de renseignements"]]},
  {en:"Sources, methods and help",fr:"Sources, méthodes et aide",descEn:"Find original sources, coverage, definitions and limitations.",descFr:"Sources, couverture, définitions et limites.",items:[["sources","Data sources","Sources"],["files","Dataset inventory","Inventaire"],["method","Methodology","Méthodologie"],["definitions","Definitions","Définitions"]]}
@@ -5247,7 +5247,7 @@ const DEPT_WFA_SOURCES={"w":"https://www.canada.ca/en/treasury-board-secretariat
   function updateTitle(id){const n=document.getElementById("currentSectionTitle");if(n)n.textContent=label(id);document.title=label(id)+" · GC-Equity / Équité-GC";}
 
   // One selected department, one public-service topic, or one tool at a time.
-  go=function(id){
+  go=function(id,preserveAddress){
     if(id==="departments")id="orgprofile";
     if(id==="data")id="publicintro";
     if(id==="info")id="sources";
@@ -5261,7 +5261,7 @@ const DEPT_WFA_SOURCES={"w":"https://www.canada.ca/en/treasury-board-secretariat
     document.body.classList.toggle('eq-department-all',isDepartment);
     document.querySelectorAll("section.view").forEach(sec=>{
       const sid=sec.id.replace("view-","");
-      sec.classList.toggle("active",isDepartment?PAGES.departments.includes(sid):(isPublic?DATA_ORDER.includes(sid):sid===id));
+      sec.classList.toggle("active",isPublic?DATA_ORDER.includes(sid):sid===id);
     });
     if(typeof jumpBar!=="undefined"&&jumpBar)jumpBar.style.display="none";
     const trail=document.getElementById("eqTopicTrail");
@@ -5271,10 +5271,10 @@ const DEPT_WFA_SOURCES={"w":"https://www.canada.ca/en/treasury-board-secretariat
     updateTitle(id);
     try{
       const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if((isPublic&&id!=="publicintro")||(isDepartment&&id!=="orgprofile")) document.getElementById("view-"+id)?.scrollIntoView({block:"start",behavior:reduced?"auto":"smooth"});
+      if(isPublic&&id!=="publicintro") document.getElementById("view-"+id)?.scrollIntoView({block:"start",behavior:reduced?"auto":"smooth"});
       else window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
     }catch(e){window.scrollTo(0,0);}
-    try{const cur=(location.hash||"").slice(1).split(/[?&]/)[0];if(cur!==id){_suppressHash=true;location.hash=id;setTimeout(function(){_suppressHash=false;},40);}}catch(e){}
+    try{if(!preserveAddress&&location.hash!=="#"+id)location.hash=id;}catch(e){}
     announce((fr()?"Section ouverte : ":"Opened section: ")+label(id));
   };
 
@@ -5421,31 +5421,31 @@ const DEPT_WFA_SOURCES={"w":"https://www.canada.ca/en/treasury-board-secretariat
 
 /* init route + shareable links (#tab, #org=Name, #department=Name&group=G, #briefing-note?org=X&audience=Y) */
 (function(){
-  const KNOWN=/^(publicintro|departments|data|info|black|home|bhome|guide|overview|depts|orgprofile|groups|salary|flows|pses|yoy|demo|intersect|ex|profile|di|language|ombuds|hidden|compare|progress|brief|indigenous|linkages|files|action|method|sources|about|definitions|limitations)$/;
+  const known=tab=>Boolean(document.getElementById("view-"+tab)?.classList.contains("view"))||["departments","data","info","builder","briefing-note"].includes(tab);
   function acronym(s){return (s||"").split(/\s+/).filter(w=>/^[A-Za-z]/.test(w)&&!/^(of|and|the|for|to|in|on|de|et|la|le|du|des)$/i.test(w)).map(w=>w[0]).join("").toUpperCase();}
   function matchOrg(q){if(!q)return null;const list=(typeof DEPTS!=="undefined"?DEPTS.map(d=>d[0]):[]);const dash=function(x){return x.replace(/[^A-Za-z0-9]+/g,"-").toLowerCase();};const nq=dash(q),aq=q.toUpperCase();
     return list.find(n=>dash(n)===nq)||list.find(n=>n.toLowerCase()===q.toLowerCase())||list.find(n=>acronym(n)===aq)||list.find(n=>n.toLowerCase().indexOf(q.toLowerCase())>=0)||null;}
   function parse(){let raw="";try{raw=(location.hash||"").slice(1);}catch(e){}
-    if(!raw)return {tab:"home"};
+    if(!raw)return {tab:new URLSearchParams(location.search).get("group")?"overview":"home"};
     let tab=raw,params={};
     const qpos=raw.search(/[?&]/);
     if(qpos>=0){tab=raw.slice(0,qpos);}
-    raw.replace(/([^=?&]+)=([^?&]*)/g,function(m,k,v){params[k.toLowerCase()]=decodeURIComponent((v||"").replace(/\+/g," "));return m;});
+    raw.replace(/([^=?&]+)=([^?&]*)/g,function(m,k,v){try{params[k.toLowerCase()]=decodeURIComponent((v||"").replace(/\+/g," "));}catch(e){}return m;});
     if(tab.indexOf("=")>=0)tab="";
     return {tab:tab,params:params};
   }
   function apply(initial){
     if(_suppressHash&&!initial)return;
     const p=parse();const pr=p.params||{};
-    if((pr.org||pr.department)&&p.tab!=="briefing-note"&&p.tab!=="brief"){const raw=pr.org||pr.department;const name=matchOrg(raw)||raw;go("orgprofile");if(name&&window._opRender)window._opRender(name);return;}
-    if(p.tab==="briefing-note"||p.tab==="brief"){go("brief");const sel=document.getElementById("briefOrg");if(sel&&pr.org){const m=matchOrg(pr.org);if(m){sel.value=m;}}const a=document.getElementById("briefAudience");if(a&&pr.audience&&/^(dm|adm|hr|smc|eec|network|ombuds|union|general)$/.test(pr.audience))a.value=pr.audience;if(sel){try{sel.dispatchEvent(new Event("change"));}catch(e){}}return;}
-    if(p.tab&&KNOWN.test(p.tab)){go(p.tab);return;}
-    if(initial)go("home");
+    if((pr.org||pr.department)&&p.tab!=="briefing-note"&&p.tab!=="brief"){const raw=pr.org||pr.department;const name=matchOrg(raw)||raw;go("orgprofile",true);if(name&&window._opRender)window._opRender(name);return;}
+    if(p.tab==="briefing-note"||p.tab==="brief"){go("brief",true);const sel=document.getElementById("briefOrg");if(sel&&pr.org){const m=matchOrg(pr.org);if(m){sel.value=m;}}const a=document.getElementById("briefAudience");if(a&&pr.audience&&/^(dm|adm|hr|smc|eec|network|ombuds|union|general)$/.test(pr.audience))a.value=pr.audience;if(sel){try{sel.dispatchEvent(new Event("change"));}catch(e){}}return;}
+    if(p.tab&&known(p.tab)){go(p.tab,true);return;}
+    go("home",true);
   }
   apply(true);
   /* Sections above the target can finish drawing after the first scroll and push it down the page.
      On first load, scroll to the linked section again while it is out of view, unless the visitor has started scrolling. */
-  (function(){try{const t=parse().tab;if(!t||!KNOWN.test(t))return;const el=document.getElementById("view-"+t);if(!el)return;let moved=false;const stop=function(){moved=true;};
+  (function(){try{const t=parse().tab;if(!t||!known(t))return;const el=document.getElementById("view-"+t);if(!el)return;let moved=false;const stop=function(){moved=true;};
    ["wheel","touchstart","keydown","mousedown"].forEach(function(ev){window.addEventListener(ev,stop,{once:true,passive:true});});
    const fix=function(){if(moved||parse().tab!==t)return;const top=el.getBoundingClientRect().top;if(top>Math.min(window.innerHeight*0.6,480)||top<-48){try{el.scrollIntoView({block:"start",behavior:"instant"});}catch(e){try{el.scrollIntoView(true);}catch(e2){}}}};
    let ro=null;if(window.ResizeObserver){ro=new ResizeObserver(fix);ro.observe(document.body);}
@@ -5930,7 +5930,7 @@ document.addEventListener("click",function(e){
 })();
 </script>
 <script src="gc-ai.js"></script>
-<script src="gc-equity-additions.js"></script>
+<script src="gc-equity-additions.js?v=20261205-explorer-routes" data-gce-explorer-landing></script>
 <script src="gc-tools.js?v=20261201-1"></script>
 <script src="gc-workspace.js?v=20261130-1"></script>
 </body>

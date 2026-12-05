@@ -1,0 +1,30 @@
+name: Direct Explorer routes and comparison navigation
+on:
+  pull_request:
+    paths:
+      - 'explorer.html'
+      - 'gc-equity-additions.js'
+      - 'tests/explorer-direct-routes.cjs'
+      - '.github/workflows/explorer-direct-routes.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Check bilingual cold loads, Back, existing bookmarks, and scoped downloads
+        run: |
+          python3 -m http.server 8388 --bind 127.0.0.1 >/tmp/gce-explorer-direct.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8388/explorer.html >/dev/null && break
+            sleep 1
+          done
+          node tests/explorer-direct-routes.cjs

@@ -8,6 +8,7 @@
  */
 (function(){
 'use strict';
+const keepsExplorerLanding=document.currentScript?.hasAttribute('data-gce-explorer-landing')===true;
 const DIR='data/october-2026/';
 const FILES={
  ind:'TBS_Indigenous_subgroups_by_department_2025.csv',
@@ -482,7 +483,7 @@ function wrapNavigation(){
  if(typeof window.go==='function'&&!window.go.__gcMain){
   const original=window.go;
   const wrapped=function(id){
-   if(id==='home'){location.href=mainHref();return;}
+   if(id==='home'&&!keepsExplorerLanding){location.href=mainHref();return;}
    const page=(typeof PAGE_OF!=='undefined'&&PAGE_OF)?PAGE_OF[id]:'';
    if(page==='data'&&id!=='publicintro'&&!choice&&$('gcGroup'))setChoice('all');
    const r=original.apply(this,arguments);
@@ -492,7 +493,7 @@ function wrapNavigation(){
   wrapped.__gcMain=true;window.go=wrapped;
  }
  const home=$('view-home');
- if(home&&home.classList.contains('active'))location.replace(mainHref());
+ if(!keepsExplorerLanding&&home&&home.classList.contains('active'))location.replace(mainHref());
 }
 function drawBuilderResearch(){
  const v=$('view-bhome');if(!v)return;
