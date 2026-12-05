@@ -23,13 +23,13 @@ def expected(name):
  return [name,data['Yes']['dept_f'],'2025','STA_14A',
   *[format(Decimal(data[k]['shr_w_resp'])*100,'.1f') for k in answer],data['All respondents']['total_w_resp']]
 for path,name in scopes.items():
- with (ROOT/path/'black-staffing-barriers-2025.csv').open(encoding='utf-8-sig',newline='') as s:
+ with (ROOT/'assets/department-black-staffing-2025'/f'{path}-black-staffing-2025.csv').open(encoding='utf-8-sig',newline='') as s:
   _,*down=csv.reader(s)
  assert down==[expected(name),expected(benchmark)]
  html=(ROOT/path/'index.html').read_text()
  profile=json.loads(re.search(r'<script[^>]+id="dp-data"[^>]*>(.*?)</script>',html,re.S)[1])
  assert [profile['en'],profile['fr']]==down[0][:2]
  assert profile['staffing']['black']['STA_14A'] is not None
- assert html.count('black-staffing-barriers-2025.csv" download')==2
+ assert html.count(f'{path}-black-staffing-2025.csv" download')==2
 assert expected(scopes['privy-council-office'])[4]=='0.0'
 print('PASS original source, organization identity and two-scope CSVs for all three sites')

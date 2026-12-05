@@ -5,8 +5,8 @@ const {chromium}=require('playwright');
 const live=process.env.GCE_TEST_LIVE_BASE;
 const base=live||'http://127.0.0.1:8395/';
 const slugs=['esdc','canada-border-services-agency','privy-council-office'];
-const file='black-staffing-barriers-2025.csv';
 async function check(b,slug,lang,width){
+ const file=slug+'-black-staffing-2025.csv';
  const p=await b.newPage({viewport:{width,height:844},acceptDownloads:true});
  try{
   const ru=(relative)=>new URL(relative,base).href;
@@ -17,7 +17,7 @@ async function check(b,slug,lang,width){
   assert.equal(await p.locator('.dp-black-staffing-comparison:visible').count(),1);
   assert.equal(await table.locator('xpath=ancestor::details').count(),0);
   assert.equal(await region.evaluate(n=>n.closest('section').querySelector('h2').id),lang==='en'?'hiring':'embauche');
-  const exact=await fs.readFile(path.join(__dirname,'..',slug,file));
+  const exact=await fs.readFile(path.join(__dirname,'..','assets/department-black-staffing-2025',file));
   const values=exact.toString('utf8').trim().split(/\r?\n/).slice(1).map(s=>s.slice(1,-1).split('","'));
   const shown=await table.locator('tbody tr').evaluateAll(es=>es.map(row=>Array.from(row.cells,c=>c.textContent)));
   assert.deepEqual(shown.map(([name,...cells])=>[name,...cells.slice(0,3).map(k=>k.replace(',','.')),cells[3].replace(/[\s,]/g,'')]),values.map(r=>[r[lang==='en'?0:1],...r.slice(4)]));

@@ -5,7 +5,9 @@ on:
       - 'esdc/index.html'
       - 'canada-border-services-agency/index.html'
       - 'privy-council-office/index.html'
-      - '*/black-staffing-barriers-2025.csv'
+      - 'assets/department-black-staffing-2025/canada-border-services-agency-black-staffing-2025.csv'
+      - 'assets/department-black-staffing-2025/esdc-black-staffing-2025.csv'
+      - 'assets/department-black-staffing-2025/privy-council-office-black-staffing-2025.csv'
       - 'tests/department-black-staffing-wave1*'
       - '.github/workflows/department-black-staffing-wave1.yml'
 permissions:
