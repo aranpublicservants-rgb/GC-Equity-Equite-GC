@@ -1,0 +1,32 @@
+name: Black and Indigenous chart palette
+on:
+  pull_request:
+    paths:
+      - communities/black/index.html
+      - communities/indigenous/index.html
+      - gc-shared-shell.css
+      - assets/data-visuals.css
+      - tests/equity-hub-palette.cjs
+      - .github/workflows/equity-hub-palette.yml
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Check shared blues and semantic red on phone and desktop
+        run: |
+          python -m http.server 8397 --bind 127.0.0.1 >/tmp/equity-palette-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8397/communities/indigenous/ >/dev/null && break
+            sleep 1
+          done
+          GCE_TEST_BASE=http://127.0.0.1:8397/ GCE_PALETTE_VERIFY_FALLBACK=1 node tests/equity-hub-palette.cjs
