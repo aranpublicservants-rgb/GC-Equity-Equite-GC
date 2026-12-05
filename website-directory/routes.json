@@ -1344,6 +1344,18 @@
     "group": "departments"
   },
   {
+    "path": "racialized-racises/asian/fr.html",
+    "en": "Fonctionnaires asiatiques",
+    "fr": null,
+    "group": "other"
+  },
+  {
+    "path": "racialized-racises/asian/",
+    "en": "Asian public servants",
+    "fr": null,
+    "group": "other"
+  },
+  {
     "path": "racialized-racises/",
     "en": "Racialized employees in the federal public service",
     "fr": "Employés racisés dans la fonction publique fédérale",
