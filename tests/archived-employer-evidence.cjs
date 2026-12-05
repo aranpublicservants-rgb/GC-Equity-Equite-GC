@@ -23,7 +23,9 @@ const server=http.createServer(async(req,res)=>{try{
     }else{
      A.match(raw,/120[\s,]*469/);A.match(raw,/158[\s,]*120/);A.match(await table.locator('p').first().innerText(),lang==='fr'?/sans date d’entrée/:/without an effective date/);
     }
-    const src=table.locator('a[download]');const url=await src.evaluate(a=>a.href);const got=await page.request.get(url);A.ok(got.ok());
+    const src=table.locator('p.source a[download]');
+    const archiveHref=await src.getAttribute('href');
+    A.ok(await page.locator('#lang-'+lang+' .employer-files a').evaluateAll((links,href)=>links.some(a=>a.getAttribute('href')===href),archiveHref));const url=await src.evaluate(a=>a.href);const got=await page.request.get(url);A.ok(got.ok());
     A.ok(await table.evaluate(x=>x.getBoundingClientRect().width<=innerWidth+2));
     console.log('PASS',slug,width,lang);
    }finally{await page.close();}

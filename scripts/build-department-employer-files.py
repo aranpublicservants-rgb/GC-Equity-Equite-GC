@@ -21,6 +21,7 @@ from pathlib import Path
 R = Path(__file__).resolve().parents[1]
 SITE = 'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/'
 START, END = '<!-- employer-files:start -->', '<!-- employer-files:end -->'
+INLINE_START, INLINE_END = '<!-- inline-employer-evidence:start -->', '<!-- inline-employer-evidence:end -->'
 HEAD = ('<link rel="stylesheet" href="../assets/employer-files.css?v=20261201" data-employer-files="css">'
         '<script src="../assets/employer-equity-csv-viewer.js?v=20261201" defer data-employer-files="js"></script>')
 E = lambda v: html.escape(str(v), quote=True)
@@ -79,6 +80,8 @@ def collect():
         if not pid or row['family'] not in cfg['registerFamilies'] or row.get('excluded'):
             continue
         page = strip_block(profile_html(pid))
+        # Inline evidence has its own download, but must not displace the original archive card.
+        page = re.sub(re.escape(INLINE_START) + '.*?' + re.escape(INLINE_END), '', page, flags=re.S)
         left = [h for h in row['hosted'] if (R / h).is_file() and h not in covered[pid] and h not in page]
         if not left:
             continue
