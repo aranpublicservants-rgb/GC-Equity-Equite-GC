@@ -1,0 +1,38 @@
+name: Department evidence-first reader pilot
+on:
+  pull_request:
+    paths:
+      - assets/department-page.js
+      - gc-shared-shell.js
+      - health-canada/index.html
+      - canadian-heritage/index.html
+      - canada-school-of-public-service/index.html
+      - tests/department-reader-pilot.cjs
+      - .github/workflows/department-reader-pilot.yml
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Run bilingual evidence and preservation cases
+        shell: bash
+        run: |
+          git show "${{ github.event.pull_request.base.sha }}:assets/department-page.js" >/tmp/gce-baseline-department.js
+          export GCE_DEPT_BASELINE_JS=/tmp/gce-baseline-department.js
+          python -m http.server 8381 --bind 127.0.0.1 >/tmp/gce-reader-pilot-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8381/ >/dev/null && break
+            sleep 1
+          done
+          node tests/department-reader-pilot.cjs
