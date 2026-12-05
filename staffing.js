@@ -153,7 +153,15 @@ function renderFiles(){
  const match=f=>!q||[f.file,f.en,f.fr].some(s=>String(s||'').toLowerCase().includes(q));
  const ds=id=>{const d=id&&C.datasets[id];return d?typo(fr()?d.fr:d.en):tr('Public Service Commission annual report tables','Tableaux du rapport annuel de la Commission de la fonction publique');};
  const files=C.files.filter(match).sort((a,b)=>(b.equity-a.equity)||a.file.localeCompare(b.file));
- $('st-files').innerHTML=table('st-files-t',tr('Commission data files copied to this site','Fichiers de données de la Commission copiés sur ce site'),
+ const annual='data/open-canada-2026-11/psc-advertisements-by-year/psc-advertisements-2026-2027.csv';
+ const annualSource='https://open.canada.ca/data/'+(fr()?'fr':'en')+'/dataset/e61c8587-2cc9-4775-b34e-f1041ad00410';
+ const annualNote='<div id="st-annual-advertisements"><h3>'+esc(tr('2026–27 job advertisements file','Fichier des annonces d’emploi de 2026–2027'))+'</h3><p>'+
+  esc(tr('The published fiscal-year file contains 2,429 distinct advertisement IDs. October 30, 2026 is the latest opening date in the file, not a formal reporting cutoff. A complete applications total is unavailable: some counts are suppressed and some advertisements are still open.',
+    'Le fichier publié pour l’exercice contient 2 429 identifiants d’annonces distincts. Le 30 octobre 2026 est la date d’ouverture la plus récente dans le fichier, et non une date limite officielle. Le total des candidatures n’est pas disponible : certains nombres sont supprimés et certaines annonces sont toujours ouvertes.'))+'</p><p>'+
+  '<a href="'+annual+'" download>'+esc(tr('Download the 2026–27 advertisements CSV','Télécharger le CSV des annonces de 2026–2027'))+'</a> · <a href="'+annualSource+'">'+esc(tr('Original source','Source originale'))+'</a></p><p>'+
+  esc(tr('The Staffing Dashboard files below report separately. Do not add dashboard snapshot counts to this file or use them as annual or quarterly totals. The dashboard did not collect internal advertisements before 2015–16.',
+    'Les fichiers du Tableau de bord de la dotation ci-dessous sont distincts. N’ajoutez pas les chiffres ponctuels du tableau de bord à ce fichier et ne les utilisez pas comme totaux annuels ou trimestriels. Le tableau de bord ne recueillait pas les données sur les annonces internes avant 2015–2016.'))+'</p></div>';
+ $('st-files').innerHTML=annualNote+table('st-files-t',tr('Commission data files copied to this site','Fichiers de données de la Commission copiés sur ce site'),
   [tr('File','Fichier'),tr('Contents','Contenu'),tr('Period','Période'),tr('Rows','Lignes'),tr('Size','Taille'),tr('Links','Liens')],
   files.map(f=>['<code>'+esc(f.file)+'</code>',esc(typo(fr()?f.fr:f.en))+(f.equity?' <span class="cta-pill">'+esc(tr('Employment equity','Équité en matière d’emploi'))+'</span>':'')+'<br><span class="cta-small">'+esc(ds(f.dataset))+'</span>',
    f.years?esc(range(f.years[0],f.years[1])):'',esc(num(f.rows,0)),esc(size(f.bytes)),
