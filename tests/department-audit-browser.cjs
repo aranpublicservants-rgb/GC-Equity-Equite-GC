@@ -24,6 +24,10 @@ const server=http.createServer((req,res)=>{
    const ctx=await browser.newContext({viewport:{width,height:850}});const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto(base+'data-catalogue.html?lang=en',{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>!document.getElementById('access').disabled&&document.getElementById('records').rows.length>0);
+   const moreFilters=page.locator('#catalogue-advanced');
+   assert.equal(await page.locator('#access').isVisible(),false,'additional filters start closed');
+   await moreFilters.locator('summary').click();
+   assert.equal(await moreFilters.evaluate(details=>details.open),true,'more filters opens by user action');
    await page.locator('#access').selectOption('local');
    await page.locator('#q').fill('PSES 2024');
    await page.waitForFunction(()=>document.querySelector('#records a[href*="survey-file-browser.html"]'));
