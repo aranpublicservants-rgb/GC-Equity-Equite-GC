@@ -32,8 +32,15 @@ async function verify(browser,lang,width){
     await page.goto(direct.href,{waitUntil:'domcontentloaded'});
     await second.locator('li a').first().waitFor();
     assert.equal(await second.evaluate(x=>x.open),true);
-    assert.equal(await first.evaluate(x=>x.open),false);
-    assert.equal(new URL(page.url()).searchParams.get('lang'),lang);
+    assert.equal(await first.evaluate(x=>x.open),true,'moving to another hash preserves other open groups');
+    const fresh=await browser.newPage({viewport:{width,height:850}});
+    try {
+      await fresh.goto(direct.href,{waitUntil:'domcontentloaded'});
+      await fresh.locator('#org-alpha-C li a').first().waitFor();
+      assert.equal(await fresh.locator('#org-alpha-C').evaluate(x=>x.open),true);
+      assert.equal(await fresh.locator('#org-alpha-A').evaluate(x=>x.open),false,'on a fresh visit only the bookmarked group opens');
+      assert.equal(new URL(fresh.url()).searchParams.get('lang'),lang);
+    } finally {await fresh.close();}
     assert.equal(await page.locator('.org-alpha-index a').count(),21);
     assert.equal(await page.locator('#static-org-directory details li a').count(),247);
     console.log('Homepage to directory, first activation and direct link passed:',lang,width);
