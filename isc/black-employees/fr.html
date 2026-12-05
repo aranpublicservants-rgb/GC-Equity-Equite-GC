@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  const url = new URL(location.href), lang = url.searchParams.get('lang');
+  if (!['en','fr'].includes(lang) || lang === document.documentElement.lang.slice(0,2)) return;
+  const target = new URL(lang === 'fr' ? 'fr.html' : './', url);
+  target.search=url.search; target.hash=url.hash; location.replace(target.href);
+})();
+</script>
+<title>Personnel noir à Services aux Autochtones Canada | Équité-GC</title>
+<link rel="canonical" href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/black-employees/fr.html">
+<link rel="alternate" hreflang="en-CA" href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/black-employees/">
+<link rel="alternate" hreflang="fr-CA" href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/black-employees/fr.html">
+<link rel="stylesheet" href="../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css">
+<link rel="stylesheet" href="page.css">
+<script src="../../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script>
+<script src="page.js" defer></script>
+</head>
+<body class="isc-black-evidence">
+<a class="skip-link" href="#main">Passer au contenu principal</a>
+<main id="main">
+<div class="page-heading">
+<p><a href="../?lang=fr">Services aux Autochtones Canada</a> <span aria-hidden="true">›</span> Personnel noir · <a hreflang="en" lang="en" data-language-sibling href="./">English</a></p>
+<h1>Personnel noir à Services aux Autochtones Canada</h1>
+<p>Explorez les résultats publiés sur le personnel noir et les répondants noirs à SAC. Cette page ne remplace pas les résultats manquants de SAC par ceux de l’ensemble de la fonction publique fédérale.</p>
+</div>
+<nav class="toc" aria-label="Sur cette page"><ul><li><a href="#representation">Représentation dans l’effectif</a></li><li><a href="#experience">Expérience au travail</a></li><li><a href="#branches">Résultats par secteur</a></li><li><a href="#staffing-survey">Sondage sur la dotation</a></li><li><a href="#appointments">Embauche et promotions</a></li><li><a href="#sources">Sources et portée</a></li></ul></nav>
+<noscript><p>Les filtres et graphiques nécessitent JavaScript. Les liens vers les sources et les chiffres sur l’effectif restent accessibles ci-dessous.</p></noscript>
+<section id="representation" aria-labelledby="representation-title">
+<h2 id="representation-title">Représentation dans l’effectif</h2>
+<p>Au 31 mars 2025, 380 des 8 389 membres du personnel de SAC se sont identifiés comme personnes noires (4,5 %). La source ne publie pas d’estimation de la disponibilité du personnel noir pour SAC.</p>
+<div data-content="representation"></div>
+</section>
+<section id="experience" aria-labelledby="experience-title">
+<h2 id="experience-title">Expérience au travail</h2>
+<p>Sondage auprès des fonctionnaires fédéraux de 2024. Les pourcentages portent sur les répondants noirs de SAC, et non sur tout le personnel noir. Certaines questions sont réservées aux répondants ayant donné une réponse précise. Les nombres de réponses sont arrondis. Pour les questions qui permettent plusieurs réponses, le total des pourcentages peut dépasser 100 %.</p>
+<div data-controls="experience" hidden><label for="pses-question">Question du sondage</label><select id="pses-question"></select></div>
+<div data-content="experience"></div>
+</section>
+<section id="branches" aria-labelledby="branches-title">
+<h2 id="branches-title">Résultats par secteur</h2>
+<p>Voici les unités de deuxième niveau nommées dans le sondage de 2024. Certains résultats ne sont pas publiés, notamment lorsqu’il y a trop peu de réponses. Un résultat manquant ne signifie pas zéro. Évitez de classer les secteurs à partir de petits nombres de réponses.</p>
+<div data-controls="branches" hidden>
+<label for="branch-question">Question du sondage</label><select id="branch-question"></select>
+<label for="branch-answer">Réponse à comparer</label><select id="branch-answer"></select>
+</div>
+<div data-content="branches"></div>
+</section>
+<section id="staffing-survey" aria-labelledby="staffing-survey-title">
+<h2 id="staffing-survey-title">Sondage sur la dotation</h2>
+<p>Les résultats du Sondage sur la dotation et l’impartialité politique de 2023 et de 2025 proviennent de cycles distincts. Les questions ou les populations admissibles peuvent différer. Les nombres pondérés sont des estimations du sondage, et non des effectifs.</p>
+<div data-controls="staffing-survey" hidden>
+<label for="snps-year">Cycle du sondage</label><select id="snps-year"><option value="2025">2025</option><option value="2023">2023</option></select>
+<label for="snps-question">Question du sondage</label><select id="snps-question"></select>
+</div>
+<div data-content="staffing-survey"></div>
+</section>
+<section id="appointments" aria-labelledby="appointments-title">
+<h2 id="appointments-title">Embauche et promotions</h2>
+<p>Ces nombres proviennent de la Commission de la fonction publique. Les candidatures, les embauches, les nominations intérimaires et les promotions constituent des populations distinctes et peuvent compter des activités plutôt que des personnes distinctes. Ces nombres ne sont pas des taux d’embauche ou de promotion. Les effectifs de cette source peuvent différer de ceux du Conseil du Trésor présentés ci-dessus.</p>
+<div data-content="appointments"></div>
+</section>
+<section id="sources" aria-labelledby="sources-title">
+<h2 id="sources-title">Sources et portée</h2>
+<p>Les vues interactives réutilisent les extraits publiés déjà maintenus sur la page du personnel racisé à SAC. Les extraits complets contiennent aussi d’autres groupes ou comparaisons, identifiés dans chaque fichier.</p>
+<ul>
+<li><a href="../racialized-employees/?lang=fr">Personnel racisé de SAC et fichiers sources</a></li>
+<li><a href="../racialized-employees/isc-racialized-subgroups.csv">Extrait de l’effectif du SCT (CSV, sous-groupes racisés publiés à SAC)</a></li>
+<li><a href="../racialized-employees/isc-pses-2024.csv">Extrait du sondage auprès des fonctionnaires de 2024 (CSV, SAC et comparaison fédérale)</a></li>
+<li><a href="../racialized-employees/isc-pses-branches-2024.csv">Extrait du sondage par secteur de 2024 (CSV, SAC)</a></li>
+<li><a href="../racialized-employees/isc-psc-survey-2023-2025.csv">Extrait du sondage sur la dotation (CSV, SAC, 2023 et 2025)</a></li>
+<li><a href="../racialized-employees/isc-psc-staffing.csv">Extrait des activités de dotation (CSV, SAC)</a></li>
+<li><a href="../../communities/black/?lang=fr">Fonctionnaires noirs dans l’ensemble de la fonction publique fédérale (portée distincte)</a></li>
+</ul>
+</section>
+</main>
+</body>
+</html>

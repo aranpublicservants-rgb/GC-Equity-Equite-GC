@@ -39,7 +39,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0154",
@@ -51,7 +51,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0155",
@@ -63,7 +63,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0156",
@@ -75,7 +75,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0158",
@@ -87,7 +87,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0127",
@@ -99,7 +99,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 4
+   "departmental": 5
   },
   {
    "id": "GC-0133",
@@ -111,7 +111,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 4
+   "departmental": 5
   },
   {
    "id": "GC-0135",
@@ -123,7 +123,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 4
+   "departmental": 5
   },
   {
    "id": "GC-0136",
@@ -135,7 +135,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 4
+   "departmental": 5
   },
   {
    "id": "GC-0137",
@@ -147,7 +147,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 4
+   "departmental": 5
   },
   {
    "id": "GC-0139",
@@ -159,7 +159,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 4
+   "departmental": 5
   },
   {
    "id": "GC-0140",
@@ -171,7 +171,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 4
+   "departmental": 5
   },
   {
    "id": "GC-0142",
@@ -183,7 +183,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 4
+   "departmental": 5
   },
   {
    "id": "GC-0275",
@@ -1454,7 +1454,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0149",
@@ -1465,7 +1465,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0152",
@@ -1476,7 +1476,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0153",
@@ -1487,7 +1487,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0159",
@@ -1498,7 +1498,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0160",
@@ -1509,7 +1509,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0161",
@@ -1520,7 +1520,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0162",
@@ -1531,7 +1531,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0163",
@@ -1542,7 +1542,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0164",
@@ -1553,7 +1553,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0166",
@@ -1564,7 +1564,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0167",
@@ -1575,7 +1575,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0354",
@@ -1721,9 +1721,119 @@
    "departmental": 5
   },
   {
+   "id": "GC-0121",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department (including all departments)",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0122",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by Employment Equity Group: Women",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0123",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by Employment Equity Group: Persons with disabilities",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0124",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by Employment Equity Group: Visible minorities",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0125",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by Employment Equity Group: Indigenous Peoples",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0126",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by First Official Language",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0128",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by Occupational group",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
    "id": "GC-0129",
    "family": "PSC-surveys",
    "name": "SNPS 2023 - By department and by Age group",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0130",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by Years of Service",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0131",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by Tenure",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 5
+  },
+  {
+   "id": "GC-0132",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - Data Visualization Dataset",
    "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
    "class": "substantive",
    "missing": [
@@ -1890,116 +2000,6 @@
    "family": "PSC-surveys",
    "name": "SNPS 2021 - By department and by diploma",
    "period": "Survey Mar 2020 to Mar 2021 (published 2022-03-01)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0121",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department (including all departments)",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0122",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by Employment Equity Group: Women",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0123",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by Employment Equity Group: Persons with disabilities",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0124",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by Employment Equity Group: Visible minorities",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0125",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by Employment Equity Group: Indigenous Peoples",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0126",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by First Official Language",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0128",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by Occupational group",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0130",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by Years of Service",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0131",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by Tenure",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0132",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - Data Visualization Dataset",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -3457,7 +3457,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 244
+   "departmental": 245
   },
   {
    "id": "GC-0134",
@@ -3469,7 +3469,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 4
+   "departmental": 5
   },
   {
    "id": "GC-0276",

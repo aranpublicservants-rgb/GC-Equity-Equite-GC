@@ -1,0 +1,53 @@
+.isc-disability{margin:0;color:#142b3d;background:#fff;font:1rem/1.58 system-ui,sans-serif}
+.isc-disability main{max-width:78rem;margin:0 auto;padding:0 clamp(.85rem,3vw,2rem) 3rem}
+.isc-disability h1,.isc-disability h2,.isc-disability h3{line-height:1.22}
+.isc-disability h1{font-size:clamp(1.9rem,5vw,3rem);margin:0 0 .55rem}
+.isc-disability h2{font-size:clamp(1.25rem,3vw,1.75rem);margin:0 0 .65rem;padding:.55rem .75rem;background:#e7f3fc;color:#173a57;border-radius:.35rem}
+.isd-hero{padding:clamp(1rem,4vw,2rem);background:#deeffa;color:#18394d;border-bottom:2px solid var(--gc-equity-red,#b23844);border-radius:.5rem}
+.isd-hero p{max-width:72ch;margin:.6rem 0 0}
+.isd-parent{line-height:1.5;font-size:.94em}
+.isd-language{display:inline-block;margin-inline-start:.7rem}
+.isc-disability section{margin:2rem 0}
+.isc-disability a{color:#214f77;text-underline-offset:.16em}
+.isc-disability :focus-visible{outline:3px solid #a02a36;outline-offset:3px}
+.isd-chart{border-top:2px solid var(--gc-equity-red,#b23844);margin:1rem 0 1.25rem;padding-top:.75rem}
+.isd-chart figcaption,.isc-disability caption{font-weight:700;text-align:start;margin-bottom:.45rem}
+.isd-chart dl{max-width:55rem;margin:.45rem 0}
+.isd-chart dl>div{display:grid;grid-template-columns:minmax(8rem,2fr) minmax(6.5rem,3fr);gap:.65rem;align-items:center;padding:.25rem 0}
+.isd-chart dt{overflow-wrap:anywhere}
+.isd-chart dd{margin:0;display:grid;grid-template-columns:minmax(.75rem,1fr) 3.7em;align-items:center;gap:.4rem}
+.isd-chart dd>span{height:.82em;background:#e6f0f7;border-radius:.2rem;overflow:hidden}
+.isd-chart dd>span i{display:block;width:var(--bar);height:100%;background:#346397;border-radius:.2rem}
+.isd-chart dd b{font-variant-numeric:tabular-nums;text-align:end}
+.isd-scroll{max-width:100%;overflow:auto;padding-bottom:.2rem}
+.isd-scroll table{border-collapse:collapse;width:100%;font-size:.94em}
+.isd-scroll :is(th,td){padding:.44rem .55rem;border-bottom:1px solid #cadbe6;text-align:start;vertical-align:top}
+.isd-scroll thead th{background:#eaf4fa;color:#173a57}
+.isd-scroll td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.isd-scroll tbody th{min-width:9rem}
+.isd-actions{display:flex;gap:.45rem 1.2rem;flex-wrap:wrap;align-items:baseline}
+.isd-actions a[download],.isd-org button{font:inherit;border:1px solid #ad3541;border-radius:.32rem;background:#fff;color:#173a57;padding:.42rem .62rem}
+.isd-org button{cursor:pointer}
+.isd-org{border-top:2px solid var(--gc-equity-red,#b23844);padding-top:.6rem;margin-top:1.25rem}
+.isd-org label{display:block;font-weight:700;margin-bottom:.3rem}
+.isd-org select{font:inherit;max-width:100%;min-height:2.7rem;padding:.3rem .5rem}
+.isd-note{font-size:.94em}
+@media(max-width:475px){.isd-chart dl>div{grid-template-columns:1.12fr 1fr}.isd-chart dd{grid-template-columns:minmax(.5rem,1fr) 3.55em}.isd-actions{align-items:start}}
+html[data-theme="dark"] .isc-disability{background:#16232d;color:#f4f7f9}
+html[data-theme="dark"] .isc-disability :is(h2,thead th,.isd-hero){background:#264660;color:#f4f7f9}
+html[data-theme="dark"] .isc-disability a{color:#b6d9f5}
+html[data-theme="dark"] .isc-disability :is(a[download],button){background:#233a4b;color:#e7f3fc}
+html[data-theme="contrast"] .isc-disability{background:#000;color:#fff}
+html[data-theme="contrast"] .isc-disability :is(h2,thead th,.isd-hero){background:#000;color:#fff}
+html[data-theme="contrast"] .isc-disability a{color:#ff0}
+html[data-theme="contrast"] .isd-chart dd>span i{background:#003f89}
+.isd-interactive{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+.isd-interactive :is(select,button),.isd-parent button{font:inherit;color:inherit;min-height:44px;padding:.3rem .5rem;max-width:100%}
+.isd-interactive select{min-width:0}
+.isc-disability [hidden]{display:none!important}
+.isd-scroll thead th{min-width:9.2rem}
+.isd-scroll tbody th{min-width:10rem}
+.isc-disability .gce-section-menu{margin-block:1rem}
+.isd-chart dd>span{height:.9rem}
+html[data-theme="dark"] .isc-disability :is(select,button){background:#263a4f;color:#fff}
+html[data-theme="contrast"] .isc-disability :is(select,button){background:#000;color:#fff}

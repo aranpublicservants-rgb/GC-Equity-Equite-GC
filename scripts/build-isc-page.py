@@ -192,6 +192,16 @@ def widget(l, kind):
  options=''.join('<option value="'+E(n)+'"'+(' selected' if n=='Person with a disability' else '')+'>'+E(g[l])+'</option>' for n,g in summary['groups'].items())
  return '<div class="survey-widget" data-kind="'+kind+'" data-lang="'+l+'"><label>'+pick(l,'Employee group','Groupe d’employés')+'<select>'+options+'</select></label><p class="small">'+pick(l,'Groups overlap. Response counts are rounded; suppressed and not-applicable values stay distinct.','Les groupes se chevauchent. Les effectifs sont arrondis; les valeurs supprimées et sans objet restent distinctes.')+'</p><div class="survey-result"></div></div>'+source(l,'pses')
 
+def employee_group_links(l):
+ fr=l=='fr'; lab='group-profiles-fr' if fr else 'group-profiles'
+ title=pick(l,'Explore ISC data by employee group','Données par groupe d’employés')
+ base='https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/'
+ groups=(('racialized-employees/','Racialized employees at ISC','Employés racisés à SAC'),
+         ('black-employees/','Black employees at ISC','Employés noirs à SAC'),
+         ('employees-with-disabilities/','Employees with disabilities at ISC','Employés en situation de handicap à SAC'))
+ links=''.join('<a class="stat-card" href="'+base+slug+('?lang=fr' if fr else '')+'">'+E(pick(l,en,ft))+'</a>' for slug,en,ft in groups)
+ return '<nav class="isc-group-profiles" aria-labelledby="'+lab+'"><p class="nav-title" id="'+lab+'"><strong>'+title+'</strong></p><div class="stat-grid">'+links+'</div></nav>'
+
 def content(l, section):
  fr=l=='fr'; B=lambda a,b:pick(l,a,b)
  if section=='at-a-glance':
@@ -286,7 +296,7 @@ body=header+'<main id="main" tabindex="-1">'
 for l in ['en','fr']:
  fr=l=='fr'; menus=''.join('<li>'+link('#'+s[1 if fr else 0],s[3 if fr else 2])+'</li>' for s in SECTIONS)
  opts=''.join('<option value="'+s[1 if fr else 0]+'">'+E(s[3 if fr else 2])+'</option>' for s in SECTIONS)
- body+='<div id="lang-'+l+'" lang="'+l+'"'+(' hidden' if fr else '')+'><div class="page-heading"><div class="container"><p class="eyebrow">GC Equity · '+pick(l,'Department profile','Profil ministériel')+'</p><h1>'+pick(l,'Equity at Indigenous Services Canada','L’équité à Services aux Autochtones Canada')+'</h1><p>'+pick(l,'Evidence reviewed November 19, 2026','Données examinées le 19 novembre 2026')+'</p>'+link('../index.html?org='+quote(NAME)+'&amp;view=table&amp;lang='+l,pick(l,'Back to the ISC organization view','Retour à la vue de SAC'))+'</div></div><div class="container"><label class="mobile-jump">'+pick(l,'Jump to a section','Aller à une section')+'<select>'+opts+'</select></label><div class="page-grid"><nav class="contents" aria-label="'+pick(l,'On this page','Sur cette page')+'"><p class="nav-title">'+pick(l,'On this page','Sur cette page')+'</p><ol>'+menus+'</ol></nav><article>'
+ body+='<div id="lang-'+l+'" lang="'+l+'"'+(' hidden' if fr else '')+'><div class="page-heading"><div class="container"><p class="eyebrow">GC Equity · '+pick(l,'Department profile','Profil ministériel')+'</p><h1>'+pick(l,'Equity at Indigenous Services Canada','L’équité à Services aux Autochtones Canada')+'</h1><p>'+pick(l,'Evidence reviewed November 19, 2026','Données examinées le 19 novembre 2026')+'</p>'+link('../index.html?org='+quote(NAME)+'&amp;view=table&amp;lang='+l,pick(l,'Back to the ISC organization view','Retour à la vue de SAC'))+employee_group_links(l)+'</div></div><div class="container"><label class="mobile-jump">'+pick(l,'Jump to a section','Aller à une section')+'<select>'+opts+'</select></label><div class="page-grid"><nav class="contents" aria-label="'+pick(l,'On this page','Sur cette page')+'"><p class="nav-title">'+pick(l,'On this page','Sur cette page')+'</p><ol>'+menus+'</ol></nav><article>'
  for s in SECTIONS:
   ident=s[1 if fr else 0]
   body+='<section aria-labelledby="'+ident+'"><h2 id="'+ident+'">'+s[3 if fr else 2]+'</h2>'+content(l,s[0])+'<div class="section-tools"><button type="button" class="print-section">'+pick(l,'Print this section','Imprimer cette section')+'</button>'+link('#'+('apercu' if fr else 'at-a-glance'),pick(l,'Back to top','Haut de la page'))+'</div></section>\n'

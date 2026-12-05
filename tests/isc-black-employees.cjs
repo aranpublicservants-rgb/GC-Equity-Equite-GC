@@ -1,0 +1,96 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const path=require('node:path');
+const http=require('node:http');
+const {chromium}=require('playwright');
+const root=path.resolve(__dirname,'..');
+const pathPrefix='/GC-Equity-Equite-GC/';
+const localData=process.env.GCE_ISC_DATA_FILE || path.join(root,'isc/racialized-employees/data.json');
+const localShared=process.env.GCE_ISC_SHARED_ROOT || root;
+const current='isc/black-employees/';
+const ext={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json'};
+(async()=>{
+const server=http.createServer(async(req,res)=>{
+  try {
+    const url=new URL(req.url,'http://localhost');
+    const name=decodeURIComponent(url.pathname.slice(pathPrefix.length));let f;
+    if(url.pathname.startsWith(pathPrefix+current)){
+      const tail=name.slice(current.length);
+      if(!['','index.html','fr.html','page.css','page.js'].includes(tail))throw Error('Unknown');
+      f=path.join(root,current,tail||'index.html');
+    }else if(name==='isc/racialized-employees/data.json')f=localData;
+    else if(['gc-shared-shell.js','gc-shared-shell.css','gc-option-descriptions.css','gc-option-descriptions.js'].includes(name))f=path.join(localShared,name);
+    else throw Error('Unknown');
+    res.writeHead(200,{'Content-Type':ext[path.extname(f)]});
+    res.end(await fs.readFile(f));
+  }catch{if(!res.headersSent)res.writeHead(404);res.end();}
+});
+const serve=!process.env.GCE_ISC_BLACK_TEST_BASE;
+if(serve)await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const base=process.env.GCE_ISC_BLACK_TEST_BASE || `http://127.0.0.1:${server.address().port}${pathPrefix}`;
+let b;
+try{
+ b=await chromium.launch({headless:true,executablePath:process.env.GCE_TEST_CHROMIUM||undefined});
+ for(const lang of ['en','fr'])for(const width of [390,1280]){
+  const ctx=await b.newContext({viewport:{width,height:840},acceptDownloads:true});
+  try{
+   const p=await ctx.newPage();
+   const fr=lang==='fr';
+   const url=new URL(current+(fr?'?lang=fr':''),base).href;
+   await p.goto(url);
+   await p.waitForURL(u=>u.pathname.endsWith(current+(fr?'fr.html':'')));
+   await p.locator('#appointments table').waitFor();
+   assert.equal(await p.locator('html').getAttribute('lang'),lang+'-CA');
+   assert.equal(await p.locator('main h1').count(),1);
+   assert.equal(await p.locator('#gce-global-shell [data-gce-site-guide]').count(),1);
+   assert.equal(await p.locator('#representation tbody tr').count(),5);
+   assert.match(await p.locator('#representation tbody tr').last().innerText(),/2025\s+380\s+8[\s,\u202F]*389\s+4[.,]5/);
+   assert.equal(await p.locator('#pses-question option').count(),207);
+   assert.equal(await p.locator('#branch-question option').count(),207);
+   const pses=p.locator('#experience table');
+   assert.match(await pses.locator('caption').innerText(),/Question 65/);
+   assert.match(await pses.locator('tbody tr').first().innerText(),/(Yes|Oui)\s+15\s+155/);
+   assert.ok(!(await pses.innerText()).includes('9,475'),'different federal scope never appears');
+   const psel=p.locator('#pses-question');
+   const mobility=await psel.locator('option').evaluateAll(opts=>opts.find(o=>o.textContent.startsWith('Question 57_1.'))?.value);
+   assert.ok(mobility);
+   await psel.selectOption(mobility);
+   assert.match(await pses.locator('caption').innerText(),/Question 57_1/);
+   assert.match(await pses.locator('tbody tr').first().innerText(),/(Yes|Oui)\s+48/);
+   assert.equal(await p.locator('#branches tbody tr').count(),11,'all ISC branch labels');
+   assert.match(await p.locator('#branches tbody tr').filter({hasText:fr?'Secrétariat du ministère':'Corporate Secretariat'}).innerText(),/Not published|Non publié/);
+   assert.equal(await p.locator('#branches figure .bar').count(),3,'suppressed branch cells are not plotted as values');
+   assert.equal(await p.locator('#snps-year').inputValue(),'2025');
+   assert.equal(await p.locator('#snps-question').inputValue(),'STA_14A');
+   assert.match(await p.locator('#staffing-survey tbody tr').first().innerText(),/(Yes|Oui)\s+25[.,]7\s+45/);
+   assert.match(await p.locator('#staffing-survey [data-content] p').allTextContents().then(x=>x.join(' ')),/174/);
+   await p.locator('#snps-year').selectOption('2023');
+   assert.equal(await p.locator('#snps-question').inputValue(),'STA_57');
+   assert.match(await p.locator('#staffing-survey tbody tr').first().innerText(),/(Yes|Oui)\s+30[.,]3\s+40/);
+   assert.match(await p.locator('#appointments tbody tr').last().innerText(),/2025-2026\s+1[\s,\u202F]*194\s+(Not published|Non publié)/);
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'no horizontal viewport overflow');
+   for(const fig of await p.locator('figure.isc-black-plot').all()){
+    assert.ok(await fig.isVisible());
+    assert.equal(await fig.evaluate(n=>getComputedStyle(n).borderTopWidth),'2px');
+   }
+   const [down]=await Promise.all([p.waitForEvent('download'),p.locator('#branches button').click()]);
+   assert.equal(down.suggestedFilename(),'isc-black-branches-Q65-1-'+lang+'.csv');
+   const lines=(await fs.readFile(await down.path(),'utf8')).trim().split(/\r?\n/);
+   assert.equal(lines.length,12);
+   assert.ok(lines.some(line=>line.endsWith(',"21","25"')));
+   await p.evaluate(()=>{location.hash='#branches';});
+   await p.locator('[data-language-sibling]').click();
+   await p.waitForURL(u=>u.pathname.endsWith(current+(fr?'':'fr.html'))&&u.hash==='#branches');
+  }finally{await ctx.close();}
+  const off=await b.newContext({viewport:{width,height:840},javaScriptEnabled:false});
+  try{
+   const p=await off.newPage();
+   assert.equal((await p.goto(new URL(current+(lang==='fr'?'fr.html':''),base).href)).status(),200);
+   assert.equal(await p.locator('#sources a').count(),7);
+   assert.match(await p.locator('#representation').innerText(),/380/);
+  }finally{await off.close();}
+  console.log('PASS ISC Black employees',lang,width,'scope, selectors, download, no-JS sources and alternate route');
+ }
+}finally{if(b)await b.close();if(serve)await new Promise(r=>server.close(r));}
+})().catch(e=>{console.error(e);process.exitCode=1;});
