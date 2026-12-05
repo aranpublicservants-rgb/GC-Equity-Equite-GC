@@ -8,9 +8,15 @@ on:
       - 'women-femmes/index.html'
       - 'racialized-executives/index.html'
       - 'dfo/index.html'
+      - 'dfo/explore.js'
+      - 'dnd/index.html'
+      - 'dnd/explore.js'
+      - 'isc/equity-explorer/index.html'
+      - 'isc/equity-explorer/explore.js'
       - 'isc/racialized-employees/index.html'
       - 'tests/remaining-chart-dividers.cjs'
       - 'tests/site-chart-dividers.cjs'
+      - 'tests/native-department-chart-dividers.cjs'
       - 'tests/chart-dividers-explorer.cjs'
       - 'explorer.html'
       - 'youth-and-students/index.html'
@@ -40,3 +46,4 @@ jobs:
           node tests/site-chart-dividers.cjs
           node tests/chart-dividers-explorer.cjs
           node tests/remaining-chart-dividers.cjs
+          node tests/native-department-chart-dividers.cjs
