@@ -77,5 +77,37 @@ async function inView(loc,label){
     assert.equal(await menu.count(),1);assert.equal(await jump.count(),0);
    }finally{await ctx.close();}
   }
+  // A slow shared-shell response used to move this direct phone deep link
+  // after the original route retries had expired. Keep the real shell and
+  // first view; delay only its response, without scrolling from the test.
+  const late=await b.newContext({viewport:{width:320,height:740},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
+  try{
+   await late.route('**/*',async r=>{
+    const url=new URL(r.request().url());
+    if(url.origin!==origin)return r.abort();
+    if(url.pathname.endsWith('/gc-shared-shell.js'))await new Promise(resolve=>setTimeout(resolve,5500));
+    return r.continue();
+   });
+   const page=await late.newPage();
+   await page.goto(root+'explorer.html?lang=fr#pses',{waitUntil:'load'});
+   const jump=page.locator('[data-gce-explorer-section-jump]');
+   await page.waitForFunction(()=>{
+    const heading=document.querySelector('#view-pses > h2')?.getBoundingClientRect();
+    const shortcut=document.querySelector('#view-pses > [data-gce-explorer-section-jump]')?.getBoundingClientRect();
+    return heading&&heading.top>=0&&heading.top<325&&shortcut&&shortcut.bottom<=innerHeight;
+   },undefined,{timeout:4500});
+   await inView(jump,'FR320 delayed shell section jump');
+   assert.equal(new URL(page.url()).hash,'#pses');
+   // Subsequent reader input cancels both the deferred load correction and
+   // the resize correction; they must not snap the reader to the bookmark.
+   await page.evaluate(()=>{
+    window.dispatchEvent(new WheelEvent('wheel'));
+    window.scrollTo({top:0,behavior:'instant'});
+    document.body.style.paddingBottom='150px';
+   });
+   await page.waitForTimeout(850);
+   assert.ok(await page.evaluate(()=>scrollY<250),'reader scroll is not interrupted by initial alignment');
+   console.log('PASS fr 320 delayed shell and cancellation after reader scroll');
+  }finally{await late.close();}
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>s.close());

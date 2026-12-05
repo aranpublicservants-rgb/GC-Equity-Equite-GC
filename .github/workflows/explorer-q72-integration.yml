@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - 'explorer.html'
-      - 'gc-shared-shell.js'
+      - 'gc-explorer-mobile-menu.js'
       - 'tests/explorer-mobile-section-menu.cjs'
       - 'assets/q72-organization-comparison.js'
       - 'tests/q72-organization-comparison.cjs'
