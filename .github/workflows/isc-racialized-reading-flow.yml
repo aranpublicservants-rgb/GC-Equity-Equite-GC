@@ -1,0 +1,35 @@
+name: ISC racialized employees reading flow
+on:
+  pull_request:
+    paths:
+      - isc/racialized-employees/**
+      - isc/branch-comparison.*
+      - gc-shared-shell.*
+      - tests/isc-racialized-reading-flow.cjs
+      - .github/workflows/isc-racialized-reading-flow.yml
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify the first screen, section menu, and original CSV content
+        run: |
+          git show "${{ github.event.pull_request.base.sha }}:isc/racialized-employees/index.html" >/tmp/isc-racialized-baseline.html
+          export GCE_ISC_RACIALIZED_BASELINE=/tmp/isc-racialized-baseline.html
+          python -m http.server 8375 --bind 127.0.0.1 >/tmp/isc-racialized-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8375/isc/racialized-employees/ >/dev/null && break
+            sleep 1
+          done
+          node tests/isc-racialized-reading-flow.cjs
