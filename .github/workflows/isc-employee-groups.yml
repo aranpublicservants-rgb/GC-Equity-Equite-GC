@@ -1,0 +1,37 @@
+name: ISC employee-group evidence and navigation
+on:
+  pull_request:
+    paths:
+      - isc/index.html
+      - isc/black-employees/**
+      - isc/employees-with-disabilities/**
+      - isc/racialized-employees/**
+      - scripts/build-isc-page.py
+      - tests/isc-employee-group-links.cjs
+      - tests/isc-black-employees.cjs
+      - tests/isc-disability-evidence.cjs
+      - .github/workflows/isc-employee-groups.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify all pages, group filters and downloads
+        run: |
+          python -m http.server 8398 --bind 127.0.0.1 >/tmp/isc-groups-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8398/isc/ >/dev/null && break
+            sleep 1
+          done
+          node tests/isc-employee-group-links.cjs
+          node tests/isc-black-employees.cjs
+          node tests/isc-disability-evidence.cjs

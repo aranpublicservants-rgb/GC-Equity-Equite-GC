@@ -1,0 +1,27 @@
+.isc-black-evidence{margin:0;color:#172f42;background:#fff;font:1rem/1.55 system-ui,sans-serif}
+.isc-black-evidence main{max-width:78rem;margin:0 auto;padding:clamp(.8rem,3vw,1.8rem)}
+.isc-black-evidence .page-heading{background:#e0f0fb;color:#163b57;border-bottom:2px solid var(--gc-equity-red,#b23844);border-radius:.4rem;padding:clamp(.8rem,3vw,1.5rem)}
+.isc-black-evidence h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.25;margin:.5rem 0}
+.isc-black-evidence h2{line-height:1.25;padding:.55rem .75rem;background:#e9f5fc;color:#163b57;border-radius:.35rem}
+.isc-black-evidence section{margin-block:1.5rem}
+.isc-black-evidence a{color:#23567c;text-underline-offset:.15em;overflow-wrap:anywhere}
+.isc-black-evidence select,.isc-black-evidence button{font:inherit;min-height:2.75rem;padding:.3rem .55rem;max-width:100%}
+.isc-black-evidence button{color:#182f43;border:1px solid #ac343f;background:#fff;border-radius:.3rem;cursor:pointer;margin-top:.8rem}
+.isc-black-evidence label{display:block;font-weight:650;margin:.45rem 0 .3rem}
+.isc-black-evidence figure{border-top:2px solid var(--gc-equity-red,#b23844);padding-top:.7rem;margin:1rem 0}
+.isc-black-evidence figcaption,.isc-black-evidence caption{font-weight:680;text-align:left}
+.isc-black-evidence figure p{margin:.35rem 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 3.7rem;gap:.45rem;align-items:center}
+.isc-black-evidence .value{font-variant-numeric:tabular-nums;text-align:right}
+.isc-black-evidence .scale{height:.75rem;background:#e6eef6;border-radius:.2rem}
+.isc-black-evidence .bar{display:block;height:100%;background:#346397;border-radius:.2rem}
+.isc-black-evidence .scroll-table{overflow:auto;max-width:100%}
+.isc-black-evidence table{width:100%;border-collapse:collapse}
+.isc-black-evidence :is(td,th){text-align:left;padding:.45rem .55rem;border-bottom:1px solid #bbcad6;vertical-align:top}
+.isc-black-evidence thead th{background:#edf6fb;color:#173950}
+.isc-black-evidence [data-controls]{margin-block:.85rem}
+html[data-theme="dark"] .isc-black-evidence{color:#f2f6fa;background:#172631}
+html[data-theme="dark"] .isc-black-evidence :is(.page-heading,h2,thead th,button){color:#f2f6fa;background:#244964}
+html[data-theme="dark"] .isc-black-evidence a{color:#b5dcff}
+html[data-theme="contrast"] .isc-black-evidence{color:#fff;background:#000}
+html[data-theme="contrast"] .isc-black-evidence :is(.page-heading,h2,thead th,button){color:#fff;background:#000}
+html[data-theme="contrast"] .isc-black-evidence a{color:#ff0}

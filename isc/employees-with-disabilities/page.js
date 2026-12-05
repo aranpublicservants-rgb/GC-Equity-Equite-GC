@@ -1,0 +1,64 @@
+(()=>{
+'use strict';
+const root=document.documentElement,main=document.getElementById('main'),button=document.getElementById('lang');
+const choice=document.getElementById('branch-question'),exportButton=document.getElementById('branch-filtered');
+const panels=[...document.querySelectorAll('[data-branch-question]')];
+const language=u=>u.searchParams.get('lang')==='fr'?'fr':'en';
+let lang=language(new URL(location.href)),active;
+function localize(){
+ root.lang=lang==='fr'?'fr-CA':'en-CA';
+ document.title=lang==='fr'?'Personnel en situation de handicap à Services aux Autochtones Canada | Équité-GC':'Employees with disabilities at Indigenous Services Canada | GC Equity';
+ for(const node of document.querySelectorAll('[data-en][data-fr]'))node.textContent=node.dataset[lang];
+ for(const node of document.querySelectorAll('[data-aria-en][data-aria-fr]'))node.setAttribute('aria-label',node.dataset[lang==='fr'?'ariaFr':'ariaEn']);
+ for(const node of main.querySelectorAll('a[href]')){
+  const u=new URL(node.getAttribute('href'),location.href);
+  if(u.origin===location.origin && !node.hasAttribute('download') && !node.getAttribute('href').startsWith('#')){u.searchParams.set('lang',lang);node.href=u.href;}
+  if(node.dataset.hrefFr&&node.dataset.hrefEn)node.href=node.dataset[lang==='fr'?'hrefFr':'hrefEn'];
+ }
+ button.textContent=lang==='fr'?'English':'Français';
+ button.lang=lang==='fr'?'en':'fr';
+ button.setAttribute('aria-label',lang==='fr'?'Read this page in English':'Lire cette page en français');
+ button.hidden=false;
+}
+button.addEventListener('click',()=>{
+ lang=lang==='fr'?'en':'fr';
+ const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(history.state,'',url.href);
+ localize();
+});
+function showBranches(){
+ active=panels.find(p=>p.dataset.branchQuestion===choice.value)||panels[0];
+ for(const p of panels)p.hidden=p!==active;
+}
+choice.addEventListener('change',showBranches);
+exportButton.addEventListener('click',()=>{
+ const q=v=>'"'+String(v).replaceAll('"','""')+'"';
+ const csv=[...active.querySelector('table').rows].map(r=>[...r.cells].map(c=>q(c.textContent.trim())).join(',')).join('\r\n');
+ const link=document.createElement('a');
+ link.download='isc-disability-branches-'+active.dataset.branchQuestion+'-'+lang+'.csv';
+ const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));link.href=url;
+ link.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+});
+document.querySelector('.isd-interactive').hidden=false;
+localize();showBranches();
+// Reuse the shared section menu, after the title on a narrow screen.
+const phone=matchMedia('(max-width:850px)'),intro=main.querySelector('.isd-hero');
+let menu;
+function placeMenu(){
+ const layout=main.parentElement;
+ if(!layout.matches('.gce-page-layout'))return false;
+ menu??=layout.querySelector(':scope > .gce-section-menu');
+ if(!menu)return false;
+ const move=phone.matches?menu.parentElement!==main:menu.parentElement!==layout;
+ if(move){
+  const focus=menu.contains(document.activeElement)?document.activeElement:null;
+  if(phone.matches)intro.after(menu);else main.before(menu);
+  focus?.focus({preventScroll:true});
+ }
+ return true;
+}
+if(!placeMenu()){
+ const observer=new MutationObserver(()=>{if(placeMenu())observer.disconnect();});
+ observer.observe(document.body,{childList:true,subtree:true});
+}
+phone.addEventListener('change',placeMenu);
+})();
