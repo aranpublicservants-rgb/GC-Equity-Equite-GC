@@ -77,9 +77,9 @@ const pages = [
         const body = survey.locator('.body:visible');
         assert.equal(await body.count(),1,'bilingual summaries must not display at the same time');
         assert.equal(await body.getAttribute('lang'),lang+'-CA');
-        assert.equal(await body.locator('tbody tr').count(),7);
+        assert.equal(await body.locator(':scope > .wrap table tbody tr').count(),7,'preserves the original federal summary');
         assert.equal(await body.locator('tr[data-source-question="STA_14A"] td.num').first().innerText(),lang==='fr'?'14,3 %':'14.3%');
-        const csv = new URL(await body.locator('a[download]').getAttribute('href'),fil);
+        const csv = new URL(await body.locator('a[download][href$="filipino-snps-2025-federal.csv"]').getAttribute('href'),fil);
         assert.ok(csv.href.startsWith(base));
         const csvResponse = await context.request.get(csv.href);
         assert.equal(csvResponse.status(),200);

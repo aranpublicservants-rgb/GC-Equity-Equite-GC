@@ -32,7 +32,7 @@ const init=async(p,l)=>{
  await p.locator('#branch-table tbody tr').first().waitFor();
  return errors;
 };
-(async()=>{const b=await chromium.launch({executablePath:process.env.GCE_TEST_CHROMIUM||'/tmp/chromium'});
+(async()=>{const b=await chromium.launch({executablePath:process.env.GCE_TEST_CHROMIUM||undefined});
  try{
   for(const w of [390,1280])for(const l of ['en','fr']){
    const c=await b.newContext({viewport:{width:w,height:850},acceptDownloads:true});
