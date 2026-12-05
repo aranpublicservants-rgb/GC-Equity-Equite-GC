@@ -40,6 +40,20 @@ const route='youth-and-students/';
    }
    A.equal(await p.locator('main > section').first().getAttribute('id'),'fswep-snapshot-comparison');
    A.equal(await student.locator('tbody tr').count(),5);
+   const hires=p.locator('#student-hiring-activity');
+   A.equal(await hires.locator('h2').innerText(),fr?'Activités d’embauche d’étudiants':'Student hiring activity');
+   A.match(await hires.innerText(),fr?/PFETE.*Coop.*PAR.*autre programme étudiant/s:/FSWEP.*COOP.*RAP.*Other student program/s);
+   A.match(await hires.innerText(),fr?/résultat non disponible, et non un zéro/:/result is unavailable, not zero/);
+   A.equal(await p.locator('main > section').nth(1).getAttribute('id'),'student-hiring-activity');
+   A.equal(await menu.locator('a[href="#student-hiring-activity"]').count(),1);
+   A.equal(new URL(await hires.locator('a[download]').getAttribute('href'),p.url()).pathname,new URL('../data/psc/ar1ff.csv',p.url()).pathname);
+   A.equal(await hires.locator('a:not([download])').getAttribute('href'),'https://open.canada.ca/data/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/4ae8e18c-3bfe-4386-ac13-c270a1067513/download/ar1ff.csv');
+   const hiringDownload=p.waitForEvent('download');
+   await hires.locator('a[download]').click();
+   const hiringFile=await hiringDownload;
+   A.equal(hiringFile.suggestedFilename(),'ar1ff.csv');
+   A.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(await hiringFile.path())).digest('hex'),'cb41e49032cdec90d5899f4fbe4b0b64443d13a88ed7f99ac2de491bd1a666c2');
+
    const sourceHrefs=await student.locator('a[href*=".csv.gz"]').evaluateAll(as=>as.map(a=>new URL(a.href).pathname));
    A.equal(sourceHrefs.length,2);
    A.ok(sourceHrefs[0].endsWith('october-2-2026-single-tab.csv.gz')&&sourceHrefs[1].endsWith('november-5-2026-single-tab.csv.gz'));
@@ -67,6 +81,7 @@ const route='youth-and-students/';
   await p.locator('.youth-first-results a').click();
   await p.waitForURL(u=>u.hash==='#fswep-snapshot-comparison');
   A.equal(await p.locator('#fswep-snapshot-comparison a[href$=".csv.gz"]').count(),2);
+  A.equal(await p.locator('#student-hiring-activity a[download]').getAttribute('href'),'../data/psc/ar1ff.csv');
   A.ok(await p.locator('main [data-lang="en"] table').first().isVisible());
   await p.close();
  }finally{await browser.close();}
