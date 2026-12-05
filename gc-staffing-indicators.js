@@ -20,7 +20,7 @@ function mount(){
   for(const [key,id,file,title,note,heads,detailHeads,detail] of kinds){
    if(root.dataset.drf==='youth'&&key!=='i9')continue;
    const article=e('article');article.dataset.source=id;
-   article.append(e('h4',txt(title)),e('p',txt(note)));
+   article.append(e(root.closest('#view-flows')?'h4':'h3',txt(title)),e('p',txt(note)));
    const link=e('a',L('Original source (CSV)','Source originale (CSV)'));link.href=new URL('data/open-canada-2026-11/psc-drf-indicators/'+file,asset).href;
    article.append(link);
    table(article,heads,data[key+'-annual'],false);
