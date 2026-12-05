@@ -1708,7 +1708,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 7,
+   "departmental": 8,
    "analysis": [
     "scripts/build-department-profiles.py",
     "scripts/build-pses-level1-map.py",
