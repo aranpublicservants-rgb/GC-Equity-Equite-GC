@@ -65,6 +65,23 @@ const route='barrier-comparisons/';
    await measure.selectOption('rep');
    A.equal(await page.locator('article:not([hidden]) section[id*="-rep-"]:not([hidden])').count(),4);
    await measure.selectOption('q72'); await search.fill('statistics');
+   const broader=page.locator('#'+lang+' .barrier-explorer-js a');
+   A.equal(await broader.count(),1);
+   A.equal(await broader.getAttribute('href'),'../explorer.html?lang='+lang+'#pses');
+   A.ok(await broader.evaluate(a=>{const p=a.closest('p');return p.previousElementSibling?.tagName==='P'&&p.closest('article').querySelector('h1').nextElementSibling===p.previousElementSibling;}),'scope follows the title before the topic index');
+   await broader.click();
+   await page.waitForURL(u=>u.pathname.endsWith('/explorer.html')&&u.searchParams.get('lang')===lang&&u.hash==='#pses');
+   const employeeSurvey=page.locator('#view-pses.active');
+   await employeeSurvey.waitFor({state:'visible'});
+   A.match(await employeeSurvey.locator('h2').first().innerText(),lang==='en'?/Employee survey/i:/Sondage.*SAFF/i);
+   await page.goBack({waitUntil:'domcontentloaded'});
+   await page.waitForURL(u=>u.pathname.endsWith('/barrier-comparisons/')&&u.searchParams.get('lang')===lang&&u.searchParams.get('orgSearch')==='statistics');
+   await menu.waitFor();
+   A.equal(await measure.inputValue(),'q72');
+   A.equal(await search.inputValue(),'statistics');
+   A.equal(await q72.locator('tbody tr:not([hidden])').count(),1);
+   const backCsv=await download('[data-download-filtered]',lang+'-q72-filtered.csv');
+   A.deepEqual(backCsv,filtered,'Back preserves the same visible rows and scoped export');
    const alternate=lang==='en'?'fr':'en';
    await page.locator('header a[hreflang="'+alternate+'"]').first().evaluate(a=>a.click());
    await page.waitForURL(u=>u.searchParams.get('lang')===alternate);
@@ -78,6 +95,19 @@ const route='barrier-comparisons/';
     return width===390?a?.parentElement.classList.contains('gce-page-layout'):a?.parentElement.id===alternate;
    },{alternate,width});
    A.equal(await search.inputValue(),'statistics','reparenting does not reset filter state');
+   if(!live){
+    const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width,height:850}});
+    try{
+     await nojs.goto(new URL(route+'?lang='+lang,base).href);
+     const native=nojs.locator('#'+lang+' p a[href$="#view-pses"]:visible');
+     A.equal(await native.count(),1);
+     A.equal(await nojs.locator('#'+lang+' .barrier-explorer-js a:visible').count(),0);
+     await native.click();
+     await nojs.waitForURL(u=>u.pathname.endsWith('/explorer.html')&&u.searchParams.get('lang')===lang&&u.hash==='#view-pses');
+     A.equal(await nojs.evaluate(()=>document.querySelector(':target')?.id),'view-pses');
+     await nojs.locator('#view-pses').waitFor({state:'visible'});
+    }finally{await nojs.close();}
+   }
    await page.close();
    console.log('PASS Barrier Comparisons',lang,width);
   }
