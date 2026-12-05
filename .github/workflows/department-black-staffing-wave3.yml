@@ -1,0 +1,45 @@
+name: Exact Black staffing comparisons on eight department profiles
+on:
+  pull_request:
+    paths:
+      - 'statistics-canada/index.html'
+      - 'assets/department-black-staffing-2025/statistics-canada-black-staffing-2025.csv'
+      - 'innovation-science-and-economic-development-canada/index.html'
+      - 'assets/department-black-staffing-2025/innovation-science-and-economic-development-canada-black-staffing-2025.csv'
+      - 'environment-and-climate-change-canada/index.html'
+      - 'assets/department-black-staffing-2025/environment-and-climate-change-canada-black-staffing-2025.csv'
+      - 'natural-resources-canada/index.html'
+      - 'assets/department-black-staffing-2025/natural-resources-canada-black-staffing-2025.csv'
+      - 'immigration-and-refugee-board-of-canada/index.html'
+      - 'assets/department-black-staffing-2025/immigration-and-refugee-board-of-canada-black-staffing-2025.csv'
+      - 'transport-canada/index.html'
+      - 'assets/department-black-staffing-2025/transport-canada-black-staffing-2025.csv'
+      - 'department-of-justice-canada/index.html'
+      - 'assets/department-black-staffing-2025/department-of-justice-canada-black-staffing-2025.csv'
+      - 'treasury-board-of-canada-secretariat/index.html'
+      - 'assets/department-black-staffing-2025/treasury-board-of-canada-secretariat-black-staffing-2025.csv'
+      - 'tests/department-black-staffing-wave3*'
+      - '.github/workflows/department-black-staffing-wave3.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: python3 tests/department-black-staffing-wave3-source.py
+      - name: Check visible data, source scope, and scoped downloads on mobile and desktop
+        run: |
+          python3 -m http.server 8392 --bind 127.0.0.1 >/tmp/gce-black-staffing-wave3.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8392/statistics-canada/ >/dev/null && break
+            sleep 1
+          done
+          node tests/department-black-staffing-wave3.cjs
