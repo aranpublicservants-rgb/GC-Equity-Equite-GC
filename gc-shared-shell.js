@@ -40,8 +40,10 @@ function mount(){
  const language=el('button','',inner);language.type='button';language.className='gce-global-language';language.hidden=true;
  function nativeLanguage(){
   const other=fr()?'en':'fr',pair=fr()?['#enLang','#enBtn','button#en[aria-pressed]']:['#frLang','#frBtn','button#fr[aria-pressed]'];
-  const selectors=[...pair,'#gcw-lang','#lang-switch','#language','#switch-language','#language-switch','#langbtn','#switch','#lang','a[hreflang="'+other+'"]'];
-  for(const sel of selectors){for(const candidate of document.querySelectorAll(sel)){if(bar.contains(candidate)||!candidate.matches('button,a[href]')||candidate.closest('[hidden]')||(!candidate.getClientRects().length&&!candidate.matches('#gcw-lang'))||candidate.disabled)continue;
+  const readerHub=document.querySelector('main[data-gce-reader-hub="racialized"]');
+  const hubLanguage=readerHub?'button[data-lang-btn="'+other+'"]':null;
+  const selectors=[...(hubLanguage?[hubLanguage]:[]),...pair,'#gcw-lang','#lang-switch','#language','#switch-language','#language-switch','#langbtn','#switch','#lang','a[hreflang="'+other+'"]'];
+  for(const sel of selectors){for(const candidate of document.querySelectorAll(sel)){if(bar.contains(candidate)||!candidate.matches('button,a[href]')||candidate.closest('[hidden]')||(!candidate.getClientRects().length&&!candidate.matches('#gcw-lang')&&!(hubLanguage&&candidate.matches(hubLanguage)))||candidate.disabled)continue;
    const declared=candidate.getAttribute('hreflang')||candidate.getAttribute('lang');
    if(declared&&declared.toLowerCase().slice(0,2)!==other)continue;
    if(candidate.tagName==='A'){try{const u=new URL(candidate.href);if(u.origin!==location.origin||!u.pathname.startsWith(base.pathname))continue;}catch{continue;}}
@@ -410,6 +412,11 @@ if(!home){
   const update=()=>{summary.textContent=t('On this page','Sur cette page');};
   update();new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['lang']});
   main.before(layout);layout.append(menu,main);details.append(summary,nativeMenu);menu.append(details);
+  const readerHero=main.matches('[data-gce-reader-hub="racialized"]')&&main.querySelector(':scope > .hero');
+  if(readerHero){
+   const place=()=>{if(smallSectionMenu.matches)readerHero.after(menu);else layout.prepend(menu);};
+   place();smallSectionMenu.addEventListener('change',place);
+  }
   nativeMenu.classList.add('gce-native-section-nav');
    // Keep the history’s period links in its single sidebar, not a second menu.
    if(nativeMenu.id==='employee-history-section-nav'){
