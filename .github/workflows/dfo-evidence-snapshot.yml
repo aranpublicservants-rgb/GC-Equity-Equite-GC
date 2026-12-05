@@ -4,7 +4,9 @@ on:
     paths:
       - 'dfo/index.html'
       - 'canadian-radio-television-and-telecommunications-commission/index.html'
+      - 'canadian-radio-television-and-telecommunications-commission/branch-source-reading.js'
       - 'tests/crtc-evidence-flow.cjs'
+      - 'tests/crtc-branch-reading.cjs'
       - 'tests/dfo-evidence-snapshot.cjs'
       - 'dfo/data/black-staffing-barriers-2025.csv'
       - 'isc/black-employees/index.html'
@@ -27,6 +29,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/dfo-evidence-snapshot.cjs
       - run: node tests/crtc-evidence-flow.cjs
+      - run: node tests/crtc-branch-reading.cjs
       - run: python3 tests/department-black-staffing-2025-source.py
       - name: Check Black staffing results in the correct departmental scope
         run: |
