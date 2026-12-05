@@ -564,3 +564,12 @@ function oneBanner(){const g=document.getElementById('gce-global-shell');if(!g)r
  document.querySelectorAll('header:not([role]),[role=banner]').forEach(h=>{if(h===g||h.contains(g)||g.contains(h)||h.closest(inside))return;h.setAttribute('role','none');h.dataset.gceBannerMerged='1'});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',oneBanner,{once:true});else oneBanner();
 new MutationObserver(m=>{if(m.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('header,[role=banner]')||n.querySelector&&n.querySelector('header,[role=banner]')))))oneBanner()}).observe(document.documentElement,{childList:true,subtree:true});})();
+
+/* The public-service careers view reuses the staffing indicators, not another data copy. */
+(()=>{
+ const careers=document.getElementById('view-flows'),script=document.currentScript;
+ if(!careers||!script?.src||careers.querySelector('.gce-drf'))return;
+ const mount=document.createElement('section');mount.id='staffing-performance';mount.className='gce-drf';mount.dataset.drf='all';
+ careers.append(mount);
+ const loader=document.createElement('script');loader.src=new URL('gc-staffing-indicators.js?v=1',script.src).href;document.head.append(loader);
+})();

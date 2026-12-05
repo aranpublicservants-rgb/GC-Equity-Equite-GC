@@ -32,6 +32,8 @@ jobs:
         run: |
           npm install --no-save playwright axe-core
           npx playwright install --with-deps chromium
+      - name: Verify staffing indicators in all three relevant views
+        run: node tests/staffing-indicators-browser.cjs
       - name: Verify the shared chart palette and export
         run: node tests/chart-palette-browser.cjs
       - name: Keep department charts open and readable on phones
