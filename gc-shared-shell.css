@@ -491,3 +491,10 @@ figure:has(>svg.yap-chart[role="img"]),
   margin-block-start:1rem;
   padding-block-start:.85rem;
 }
+
+/* Native department charts: preserve the card and leave table-only view alone. */
+@media screen{
+  body.gce-department-standard .evidence-chart[data-chart][data-lang]:has(.chart-plot:not([hidden]) :is(svg[role="img"],.bar-line)){
+    border-block-start:2px solid var(--gc-equity-red,#b23844);
+  }
+}
