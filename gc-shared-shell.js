@@ -482,6 +482,52 @@ if(!home){
     const summary=document.createElement('summary');summary.className='gce-section-menu-title';
     nav=document.createElement('nav');ul=document.createElement('ul');nav.append(ul);details.append(summary,nav);menu.append(details);
     main.before(layout);layout.append(menu,main);
+    if(/\/explorer\.html$/.test(location.pathname)&&main.id==='main'){
+     // A direct Explorer bookmark may start below the only section menu.
+     // Bring its existing disclosure into reach without creating another menu.
+     details.id='gce-explorer-section-disclosure';
+     const jump=document.createElement('button');
+     jump.type='button';jump.dataset.gceExplorerSectionJump='1';
+     jump.setAttribute('aria-controls',details.id);
+     jump.style.minHeight='44px';jump.style.maxWidth='100%';jump.style.whiteSpace='normal';
+     jump.addEventListener('click',()=>{
+      details.open=true;summary.focus({preventScroll:true});
+      summary.scrollIntoView({block:'center',behavior:'instant'});
+     });
+     // Explorer treats arbitrary hash changes as routes. Keep ordinary in-page
+     // targets in the visible view, and use the canonical route for view headings.
+     nav.addEventListener('click',e=>{
+      if(!smallSectionMenu.matches||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      const link=e.target.closest('a[href^="#"]');if(!link)return;
+      const target=document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      const view=target?.matches('section.view')?target:null;
+      if(!target?.getClientRects().length)return;
+      e.preventDefault();details.open=false;
+      if(view&&typeof window.go==='function')window.go(view.id.slice(5));
+      const heading=view?.querySelector('h2')||target;
+      heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});
+      if(!view)heading.scrollIntoView({block:'start',behavior:'instant'});
+     });
+     let frame=0;
+     const placeJump=()=>{
+      frame=0;
+      const route=location.hash.slice(1).split(/[?&]/,1)[0];
+      const active=main.querySelectorAll(':scope > section.view.active');
+      const linked=document.getElementById('view-'+route);
+      const target=linked?.classList.contains('active')?linked:(active.length===1?active[0]:null);
+      const heading=target?.querySelector(':scope > h2');
+      if(!smallSectionMenu.matches||!heading||target.id==='view-home'){jump.remove();return;}
+      jump.textContent=t('Jump to a section','Aller à une section');
+      if(heading.nextElementSibling!==jump)heading.after(jump);
+     };
+     const scheduleJump=()=>{if(!frame)frame=requestAnimationFrame(placeJump);};
+     window.addEventListener('hashchange',scheduleJump);
+     smallSectionMenu.addEventListener('change',scheduleJump);
+     const viewChanges=new MutationObserver(scheduleJump);
+     main.querySelectorAll(':scope > section.view').forEach(view=>viewChanges.observe(view,{attributes:true,attributeFilter:['class']}));
+     viewChanges.observe(root,{attributes:true,attributeFilter:['lang']});
+     placeJump();
+    }
     // A contextual menu is hidden only if all its destinations remain reachable.
    }
    const heading=t('On this page','Sur cette page');details.querySelector('summary').textContent=heading;nav.setAttribute('aria-label',heading);
