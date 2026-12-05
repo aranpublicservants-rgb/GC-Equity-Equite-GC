@@ -1,0 +1,43 @@
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+
+const langs={
+  en:{cards:['Departments and agencies','Equity groups','Equity across the public service'],sections:['Browse topics for departments and agencies','Browse topics for equity groups'],assistant:'Site Assistant',accommodation:'Duty to Accommodate'},
+  fr:{cards:['Ministères et organismes','Groupes visés par l’équité','Équité dans l’ensemble de la fonction publique'],sections:['Parcourir les sujets pour les ministères et organismes','Parcourir les sujets pour les groupes visés par l’équité'],assistant:'Assistant du site',accommodation:'Obligation d’adaptation'}
+};
+const base=process.env.GCE_TEST_BASE_URL||'http://127.0.0.1:8371/';
+async function verify(browser,lang,width){
+  const page=await browser.newPage({viewport:{width,height:850}});
+  try {
+    await page.goto(new URL('?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(({lang,first})=>document.documentElement.lang.startsWith(lang)&&document.querySelector('#gce-home-hub .gce-hub-card h2')?.textContent===first,{lang,first:langs[lang].cards[0]});
+    const cards=page.locator('#gce-home-hub .gce-hub-card');
+    assert.deepEqual(await cards.locator('h2').allTextContents(),langs[lang].cards);
+    assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(x=>new URL(x.href).hash)),['#department-data','#equity-groups','#equity-data']);
+    for(const [i,name] of ['departments','groups'].entries()){
+      const summary=page.locator('.gce-hub-'+name+' .gce-hub-links>summary');
+      await summary.waitFor();
+      await page.waitForFunction(({name,label})=>document.querySelector('.gce-hub-'+name+' .gce-hub-links>summary')?.getAttribute('aria-label')===label,{name,label:langs[lang].sections[i]});
+    }
+    const publicTopics=page.locator('.gce-hub-public .gce-hub-links');
+    if(await publicTopics.evaluate(x=>!x.open))await publicTopics.locator(':scope>summary').click();
+    const support=publicTopics.locator('.gce-public-topic').nth(2);
+    if(await support.evaluate(x=>!x.open))await support.locator(':scope>summary').click();
+    const accommodation=page.locator('.gce-hub-public a').filter({hasText:langs[lang].accommodation});
+    assert.equal(await accommodation.count(),1);
+    assert.equal(await accommodation.evaluate(x=>new URL(x.href).pathname.endsWith('/duty-to-accommodate/')),true);
+    assert.equal(await accommodation.isVisible(),true);
+    assert.equal(await page.locator('.gce-public-start a').evaluateAll(xs=>xs.filter(x=>new URL(x.href).pathname.endsWith('/recourse/')).length),1);
+    const assistant=page.locator('#gce-home-ai-guide');
+    assert.equal((await assistant.textContent()).trim(),langs[lang].assistant);
+    await assistant.click();
+    await page.locator('#gce-topic-heading').waitFor();
+    assert.equal(await page.locator('#gce-supporting-tools').evaluate(x=>x.open),true);
+    console.log('Homepage choices, accommodation and Site Assistant passed:',lang,width);
+  } finally {await page.close();}
+}
+(async()=>{
+  const b=await chromium.launch();
+  try {for(const lang of Object.keys(langs))for(const width of [390,1280])await verify(b,lang,width);}
+  finally {await b.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
