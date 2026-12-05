@@ -26,7 +26,12 @@ const fr=['experience','representation','staff','subgroups','orgs','scan','reque
     A.deepEqual(await p.locator('#main>section.view').evaluateAll(n=>n.map(e=>e.id.slice(5))),en);
     A.ok(await p.locator('#view-experience #pillarBlocks table').count()>0,'existing pillar tables still populate');
     A.equal(await p.locator('#view-experience #static-indigenous-data').count(),1);
-    await nav.locator('[data-tab=representation]').click();
+    const choice=nav.locator('[data-tab=representation]');
+    if(!await choice.isVisible()){
+     const disclosure=p.locator('details:has(nav.tabs)').first();
+     await disclosure.locator(':scope>summary').click();
+    }
+    await choice.click();
     A.equal(new URL(p.url()).hash,'#view-representation');
     await p.locator('#repChart svg[role=img]').waitFor();
     A.ok(await p.locator('#subChart svg[role=img]').isVisible(),'other charts stay open');
@@ -39,7 +44,7 @@ const fr=['experience','representation','staff','subgroups','orgs','scan','reque
     A.equal(new URL(p.url()).hash,'#snps-2025-staffing-barriers');
     A.match(await p.locator('html').getAttribute('lang'),/^fr/);
     A.deepEqual(await p.locator('main>section[id]').evaluateAll(n=>n.map(e=>e.id)),fr);
-    A.deepEqual(await p.locator('main>nav[aria-label="Sur cette page"]>a').evaluateAll(n=>n.map(e=>e.hash.slice(1))),fr);
+    A.deepEqual(await p.locator('nav.toc[aria-label="Sur cette page"]>a').evaluateAll(n=>n.map(e=>e.hash.slice(1))),fr);
     await p.locator('#staff #snps-2025-staffing-barriers').waitFor();
     A.ok(await p.locator('#representation table').count()>0);
     A.ok(await p.locator('#orgs table').count()>0);
