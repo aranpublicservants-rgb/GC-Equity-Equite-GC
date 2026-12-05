@@ -6,6 +6,7 @@ on:
       - 'tests/chart-toolbar-focus-browser.cjs'
       - 'tests/chart-options-followon.cjs'
       - 'tests/advanced-options-reproduction.cjs'
+      - 'tests/chart-categorical-focus-browser.cjs'
       - '.github/workflows/chart-toolbar-focus.yml'
 permissions:
   contents: read
@@ -24,3 +25,4 @@ jobs:
           node tests/chart-toolbar-focus-browser.cjs
           node tests/chart-options-followon.cjs
           node tests/advanced-options-reproduction.cjs
+          node tests/chart-categorical-focus-browser.cjs
