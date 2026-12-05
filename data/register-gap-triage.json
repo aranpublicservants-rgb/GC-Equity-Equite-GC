@@ -1,9 +1,9 @@
 {
  "asOf": "2026-11-29",
- "eligible": 383,
- "gapEntries": 326,
+ "eligible": 382,
+ "gapEntries": 325,
  "byClass": {
-  "substantive": 300,
+  "substantive": 299,
   "documentation": 9,
   "language-twin": 16,
   "interactive": 1
@@ -12,7 +12,7 @@
   "CHRC|substantive": 2,
   "InfoBase|documentation": 1,
   "InfoBase|substantive": 14,
-  "PBO|substantive": 3,
+  "PBO|substantive": 2,
   "PSC-staffing|language-twin": 15,
   "PSC-staffing|substantive": 108,
   "PSC-surveys|documentation": 6,
@@ -3430,17 +3430,6 @@
    "family": "PBO",
    "name": "PBO Federal Employment Tracking Tool public data",
    "period": "2015Q2-",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0515",
-   "family": "PBO",
-   "name": "PBO Personnel Expenditure Analysis Tool database",
-   "period": "FY2006-07 to FY2024-25",
    "class": "substantive",
    "missing": [
     "analysis"

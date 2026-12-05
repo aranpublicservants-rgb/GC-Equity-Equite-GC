@@ -1,10 +1,10 @@
 name: Source catalogue access tests
 on:
   pull_request:
-    paths: ['data-catalogue.html','tests/source-register-catalogue-browser.cjs','.github/workflows/source-catalogue-access.yml']
+    paths: ['data-catalogue.html','workbook-browser.html','_config.yml','data/source-register-status.json','tests/personnel-scope-guard.cjs','tests/source-register-catalogue-browser.cjs','.github/workflows/source-catalogue-access.yml']
   push:
     branches: [main]
-    paths: ['data-catalogue.html','tests/source-register-catalogue-browser.cjs','.github/workflows/source-catalogue-access.yml']
+    paths: ['data-catalogue.html','workbook-browser.html','_config.yml','data/source-register-status.json','tests/personnel-scope-guard.cjs','tests/source-register-catalogue-browser.cjs','.github/workflows/source-catalogue-access.yml']
   workflow_run:
     workflows: ["Refresh hosted source checksums"]
     types: [completed]
@@ -27,3 +27,4 @@ jobs:
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: node tests/source-register-catalogue-browser.cjs
+      - run: node tests/personnel-scope-guard.cjs
