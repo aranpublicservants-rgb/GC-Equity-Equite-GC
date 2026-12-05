@@ -121,7 +121,12 @@
   const panel = host.querySelector('[data-topic-panel]');
   const heading = panel.querySelector('h3');
   const back = panel.querySelector('[data-topic-back]');
-  back.addEventListener('click', () => picker.querySelector('[aria-pressed=true]')?.focus());
+  back.addEventListener('click', () => {
+    const topic = picker.querySelector('[aria-pressed=true]');
+    if (!topic) return;
+    topic.focus({preventScroll:true});
+    topic.scrollIntoView({block:'center'});
+  });
   const facets = panel.querySelector('[data-topic-facets]');
   const results = panel.querySelector('[data-topic-results]');
   const status = panel.querySelector('[role=status]');
@@ -180,7 +185,10 @@
     })));
     panel.hidden = false;
     renderResults();
-    if (focus) heading.focus();
+    if (focus) {
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:'start'});
+    }
   }
   function render() {
     picker.replaceChildren(...topics.map(([id, en, fr]) => button(say(en, fr), id, id === selected, () => {

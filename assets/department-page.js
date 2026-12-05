@@ -122,7 +122,7 @@ tableExports();setLanguage(lang,false);anchor();
 
 /* First-visit shortcuts shared by full bilingual department profiles. Links appear only when the corresponding section exists. */
 (()=>{'use strict';
- if(!document.getElementById('dp-data'))return;
+ if(!document.getElementById('dp-data')||document.querySelector('main[data-reader-first]'))return;
  const groups={en:{title:'Start with your question',description:'Employee counts tell you who works here. Survey results tell you what respondents report. A commitment is a promise, not proof that a problem has been resolved.',links:[['who-works','Who works here?'],['experience','What do employees say about their workplace?'],['harassment','What about discrimination or harassment?'],['hiring','How do people move ahead in their careers?'],['accommodation','What about workplace adjustments?'],['recourse','How can I get help?']]},fr:{title:'Commencez par votre question',description:'Les effectifs indiquent qui travaille ici. Les sondages présentent les réponses des participants. Un engagement est une promesse, non la preuve qu’un problème est réglé.',links:[['qui-travaille','Qui travaille ici?'],['experience-fr','Que disent les employés de leur milieu de travail?'],['harcelement','Qu’en est-il de la discrimination ou du harcèlement?'],['embauche','Comment les employés progressent-ils dans leur carrière?'],['mesures-adaptation','Qu’en est-il des mesures d’adaptation au travail?'],['recours','Comment obtenir de l’aide?']]}};
  for(const [lang,info] of Object.entries(groups)){
   const root=document.getElementById('lang-'+lang),article=root?.querySelector('article');

@@ -72,7 +72,14 @@ for o in registry['organizations']:
  heads=[h for h in page.headings if h!='accessibility-title'];count=len(o['sections'])
  assert heads[:count]==o['sections'],(o['en'],'wrong English headings')
  assert page.navs==heads,(o['en'],'contents links do not match bilingual sections')
- assert [k for k in template if k in o['sections']]==o['sections'],(o['en'],'wrong template order')
+ expected=[k for k in template if k in o['sections']]
+ reader_first=o.get('readerFirst', False)
+ assert reader_first==('data-reader-first="true"' in text),(o['en'],'unmatched evidence-first layout')
+ if reader_first:
+  # Evidence-first profiles group the optional search guide with data sources.
+  expected.remove('data-guide')
+  expected.insert(expected.index('data-library')+1,'data-guide')
+ assert expected==o['sections'],(o['en'],'wrong template order')
  for asset in page.assets:assert (p.parent/unquote(urlsplit(asset).path)).is_file(),(o['en'],asset)
  data=json.loads(re.search(r'<script id="dp-data" type="application/json">(.*?)</script>',text,re.S)[1]);seen[o['en']]=data
  assert data['en']==o['en'] and data['fr']==o['fr'] and data['path']==o['path']
