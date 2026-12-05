@@ -5462,7 +5462,8 @@ const DEPT_WFA_SOURCES={"w":"https://www.canada.ca/en/treasury-board-secretariat
    const shortcut=t==="orgextras"?document.getElementById("eqQ72SearchJump"):null;
    const fix=function(){if(moved||parse().tab!==t)return;const top=el.getBoundingClientRect().top;
      const displacedShortcut=shortcut&&top>0&&shortcut.getBoundingClientRect().bottom>window.innerHeight;
-     if(displacedShortcut||top>Math.min(window.innerHeight*0.6,480)||top<-48){try{el.scrollIntoView({block:"start",behavior:"instant"});}catch(e){try{el.scrollIntoView(true);}catch(e2){}}}};
+     const topLimit=shortcut?140:Math.min(window.innerHeight*0.6,480);
+     if(displacedShortcut||top>topLimit||top<-48){try{el.scrollIntoView({block:"start",behavior:"instant"});}catch(e){try{el.scrollIntoView(true);}catch(e2){}}}};
    let ro=null;if(window.ResizeObserver){ro=new ResizeObserver(fix);ro.observe(document.body);}
    const stopObserving=function(){if(ro)ro.disconnect();};
    [500,1300,2600].forEach(function(ms){setTimeout(fix,ms);});
