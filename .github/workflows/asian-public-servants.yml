@@ -4,6 +4,8 @@ on:
     paths:
       - racialized-racises/asian/**
       - racialized-racises/index.html
+      - dnd/index.html
+      - rcmp/index.html
       - gc-shared-shell.*
       - gc-site-topics.js
       - tests/asian-public-servants.cjs
