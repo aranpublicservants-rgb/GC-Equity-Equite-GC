@@ -7,7 +7,13 @@
   const pilot = new Map([
     ['esdc', 'Employment and Social Development Canada'],
     ['immigration-refugees-and-citizenship-canada', 'Immigration, Refugees and Citizenship Canada'],
-    ['public-services-and-procurement-canada', 'Public Services and Procurement Canada']
+    ['public-services-and-procurement-canada', 'Public Services and Procurement Canada'],
+    ['canada-border-services-agency', 'Canada Border Services Agency'],
+    ['environment-and-climate-change-canada', 'Environment and Climate Change Canada'],
+    ['global-affairs-canada', 'Global Affairs Canada'],
+    ['health-canada', 'Health Canada'],
+    ['shared-services-canada', 'Shared Services Canada'],
+    ['statistics-canada', 'Statistics Canada']
   ]);
   let org;
   try { org = JSON.parse(profile.textContent); } catch { return; }
