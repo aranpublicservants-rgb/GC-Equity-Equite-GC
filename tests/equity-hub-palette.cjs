@@ -105,14 +105,23 @@ async function indigenous(page, base, lang, fixed, fallback) {
 
 async function black(page, base, lang, fixed, fallback) {
   await open(page, base, 'black/', lang, fallback);
-  const figures = page.locator('#content figure:visible');
+  // Preserve the nine prior figures independently of the separately audited 2025 chart.
+  const figures = page.locator('#content figure:visible:not(#black-staffing-2025 figure)');
   await figures.first().waitFor({ state: 'visible' });
   assert.equal(await figures.count(), 9);
   assert.deepEqual(await figures.evaluateAll(es => es.map(e => {
     const s = getComputedStyle(e);
     return [s.borderBlockStartWidth, s.borderBlockStartColor];
   })), Array.from({ length: 9 }, () => ['2px', divider]));
-  const grouped = page.locator('#content figure:visible svg').filter({has:page.locator('polyline')});
+  const additional = page.locator('#black-staffing-2025-chart');
+  if (await additional.count()) {
+    assert.ok(await additional.isVisible(), 'the 2025 chart is open with the other charts');
+    assert.deepEqual(await additional.evaluate(e => {
+      const s = getComputedStyle(e);
+      return [s.borderBlockStartWidth, s.borderBlockStartColor];
+    }), ['2px', divider]);
+  }
+  const grouped = figures.locator('svg').filter({has:page.locator('polyline')});
   assert.equal(await grouped.count(), 2);
   const read = () => grouped.evaluateAll(es => es.map(svg=>[...svg.querySelectorAll('polyline')].map(l=>getComputedStyle(l).stroke)));
   assert.deepEqual(await read(), fallback
@@ -133,7 +142,7 @@ async function black(page, base, lang, fixed, fallback) {
       else e.removeAttribute('data-theme');
     }, initial);
   }
-  const links = await page.locator('#content a[href]').evaluateAll(es => es.map(e => {
+  const links = await page.locator('#content a[href]:not(#black-staffing-2025 a)').evaluateAll(es => es.map(e => {
     const href = e.getAttribute('href');
     return href.startsWith(location.origin+'/') ? href.slice(location.origin.length) : href;
   }));
@@ -142,7 +151,7 @@ async function black(page, base, lang, fixed, fallback) {
     downloads.push(await csv(button));
   }
   assert.ok(downloads.length > 0);
-  return { links, tables: await tables(page, '#content table'), plots: await geometry(page.locator('#content figure svg')), downloads };
+  return { links, tables: await tables(page, '#content table:not(#black-staffing-2025 table)'), plots: await geometry(page.locator('#content figure:not(#black-staffing-2025 figure) svg')), downloads };
 }
 
 (async () => {

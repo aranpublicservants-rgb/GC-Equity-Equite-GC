@@ -6,6 +6,9 @@ on:
       - 'gc-shared-shell.js'
       - 'gc-shared-shell.css'
       - 'tests/black-evidence-flow.cjs'
+      - 'tests/black-staffing-2025-source.py'
+      - 'tests/black-staffing-2025-browser.cjs'
+      - 'assets/black-staffing-2025-organizations.csv'
       - '.github/workflows/black-evidence-flow.yml'
   workflow_dispatch:
 permissions:
@@ -29,4 +32,6 @@ jobs:
             curl -fsS http://127.0.0.1:8362/ >/dev/null && break
             sleep 1
           done
+          python3 tests/black-staffing-2025-source.py
+          node tests/black-staffing-2025-browser.cjs
           node tests/black-evidence-flow.cjs
