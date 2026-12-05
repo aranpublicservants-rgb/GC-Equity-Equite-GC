@@ -1,0 +1,47 @@
+name: Exact Black staffing comparisons on nine department profiles
+on:
+  pull_request:
+    paths:
+      - 'public-health-agency-of-canada/index.html'
+      - 'assets/department-black-staffing-2025/public-health-agency-of-canada-black-staffing-2025.csv'
+      - 'agriculture-and-agri-food-canada/index.html'
+      - 'assets/department-black-staffing-2025/agriculture-and-agri-food-canada-black-staffing-2025.csv'
+      - 'public-safety-canada/index.html'
+      - 'assets/department-black-staffing-2025/public-safety-canada-black-staffing-2025.csv'
+      - 'canadian-heritage/index.html'
+      - 'assets/department-black-staffing-2025/canadian-heritage-black-staffing-2025.csv'
+      - 'housing-infrastructure-and-communities-canada/index.html'
+      - 'assets/department-black-staffing-2025/housing-infrastructure-and-communities-canada-black-staffing-2025.csv'
+      - 'canadian-space-agency/index.html'
+      - 'assets/department-black-staffing-2025/canadian-space-agency-black-staffing-2025.csv'
+      - 'public-service-commission-of-canada/index.html'
+      - 'assets/department-black-staffing-2025/public-service-commission-of-canada-black-staffing-2025.csv'
+      - 'veterans-affairs-canada/index.html'
+      - 'assets/department-black-staffing-2025/veterans-affairs-canada-black-staffing-2025.csv'
+      - 'elections-canada/index.html'
+      - 'assets/department-black-staffing-2025/elections-canada-black-staffing-2025.csv'
+      - 'tests/department-black-staffing-wave4*'
+      - '.github/workflows/department-black-staffing-wave4.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: python3 tests/department-black-staffing-wave4-source.py
+      - name: Check visible data, source scope, and scoped downloads on mobile and desktop
+        run: |
+          python3 -m http.server 8390 --bind 127.0.0.1 >/tmp/gce-black-staffing-wave4.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8390/veterans-affairs-canada/ >/dev/null && break
+            sleep 1
+          done
+          node tests/department-black-staffing-wave4.cjs
