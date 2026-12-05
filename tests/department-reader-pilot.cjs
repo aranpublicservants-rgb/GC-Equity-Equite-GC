@@ -11,7 +11,12 @@ async function snapshot(page,lang){
   const root=document.getElementById('lang-'+l),article=root.querySelector('article');
   const section=document.querySelector('#lang-'+l+' .page-grid > article');
   const ids=[...section.children].map(e=>e.getAttribute('aria-labelledby')).filter(Boolean);
-  const tables=[...article.querySelectorAll('table')].map(e=>e.outerHTML.replace(/\s+/g,' ')).sort();
+  const tables=[...article.querySelectorAll('table')].map(e=>{
+   // This flag is attached asynchronously by the shared table enhancer.
+   // Compare all authored table markup, but not the enhancer's transient marker.
+   const copy=e.cloneNode(true);copy.removeAttribute('data-gce-local');
+   return copy.outerHTML.replace(/\s+/g,' ');
+  }).sort();
   const hrefs=[...article.querySelectorAll('a[href]')].map(e=>e.getAttribute('href')).sort();
   return {ids,tables,hrefs};
  },lang);
