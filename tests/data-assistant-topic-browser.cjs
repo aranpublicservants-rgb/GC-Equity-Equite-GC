@@ -16,7 +16,7 @@ const server=http.createServer((req,res)=>{
  const paths=new Set();
  try{
   for(const [lang,width] of [['en',1280],['en',390],['fr',1280],['fr',390]]){
-   const p=await browser.newPage({ignoreHTTPSErrors:!!live,viewport:{width,height:900}});
+   const p=await browser.newPage({ignoreHTTPSErrors:!!live,viewport:{width,height:844}});
    p.setDefaultTimeout(12000);
    let model=0;
    p.on('request',r=>{if(/huggingface|transformers@/.test(r.url()))model++;});
@@ -34,6 +34,9 @@ const server=http.createServer((req,res)=>{
     const box=await btn.boundingBox(); assert(box.height>=44&&box.x>=0&&box.x+box.width<=width+1);
     await btn.click();
     assert.equal(await btn.getAttribute('aria-pressed'),'true');
+    const [headingBox, firstFacetBox] = await Promise.all([panel.locator('h3').boundingBox(), facets.first().boundingBox()]);
+    assert(headingBox && headingBox.y >= 0 && headingBox.y < 440, 'topic heading is in the top half of the viewport');
+    assert(firstFacetBox && firstFacetBox.y + firstFacetBox.height <= 844, 'first refinement is visible without manually scrolling');
     const all=await results.locator('a').evaluateAll(aa=>aa.map(a=>a.href));
     assert(all.length>=3);
     assert.equal(await facets.first().getAttribute('aria-pressed'),'true');
