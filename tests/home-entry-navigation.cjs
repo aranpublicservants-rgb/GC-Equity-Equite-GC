@@ -34,10 +34,33 @@ async function verify(browser,lang,width){
     await page.locator('#gce-topic-heading').waitFor();
     assert.equal(await page.locator('#gce-supporting-tools').evaluate(x=>x.open),true);
     console.log('Homepage choices, accommodation and Site Assistant passed:',lang,width);
+
+    // Check the A–Z link inside the opened Departments panel, not its shortcut on the home card.
+    await page.goto(new URL('?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(({lang,first})=>document.documentElement.lang===lang&&document.querySelector('#gce-home-hub .gce-hub-card h2')?.textContent===first,{lang,first:langs[lang].cards[0]});
+    await cards.first().click();
+    const directory=page.locator('#department-data a[href*="organizations.html"][href$="#static-org-directory"]');
+    assert.equal(await directory.count(),1);
+    await directory.click();
+    await page.waitForURL(url=>url.pathname.endsWith('/organizations.html')&&url.searchParams.get('lang')===lang&&url.hash==='#static-org-directory');
+    await page.waitForFunction(lang=>document.documentElement.lang===lang,lang);
+    await page.goBack({waitUntil:'domcontentloaded'});
+    await directory.waitFor({state:'visible'});
+    assert.deepEqual(await page.evaluate(()=>[document.documentElement.lang,location.hash,document.getElementById('gc-dashboard').dataset.homeView]),[lang,'#department-data','departments']);
+    console.log('Departments panel directory locale, anchor and Back passed:',lang,width);
+  } finally {await page.close();}
+}
+
+async function verifyNoJavaScript(browser){
+  const page=await browser.newPage({javaScriptEnabled:false});
+  try {
+    await page.goto(new URL('?lang=fr',base).href,{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('#department-data a[href*="organizations.html"][href$="#static-org-directory"]').getAttribute('href'),'organizations.html#static-org-directory');
+    console.log('Departments panel directory keeps the original link with JavaScript off');
   } finally {await page.close();}
 }
 (async()=>{
   const b=await chromium.launch();
-  try {for(const lang of Object.keys(langs))for(const width of [390,1280])await verify(b,lang,width);}
+  try {for(const lang of Object.keys(langs))for(const width of [390,1280])await verify(b,lang,width);await verifyNoJavaScript(b);}
   finally {await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
