@@ -123,11 +123,16 @@ tableExports();setLanguage(lang,false);anchor();
 /* First-visit shortcuts shared by full bilingual department profiles. Links appear only when the corresponding section exists. */
 (()=>{'use strict';
  if(!document.getElementById('dp-data')||document.querySelector('main[data-reader-first]'))return;
- /* Reader-first pilot for three standard profiles. Move existing elements and
+ /* Reader-first flow for reviewed standard profiles. Move existing elements and
    browser listeners, not the underlying content or source data. */
 function pilotFlow(){
- const id=JSON.parse(document.getElementById('dp-data').textContent).id;
- if(!['health-canada','canadian-heritage','canada-school-of-public-service'].includes(id))return null;
+ const profile=JSON.parse(document.getElementById('dp-data').textContent);
+ const reviewed=[
+  'health-canada','canadian-heritage','canada-school-of-public-service',
+  'canada-border-services-agency','environment-and-climate-change-canada','transport-canada'
+ ];
+ if(!reviewed.includes(profile.id)||!profile.psesEntry||!profile.psesOrganization||
+    !(Object.keys(profile.representation||{}).length||profile.women||Object.keys(profile.workforce||{}).length))return null;
  const sections=[['en','who-works','data-guide','data-library','experience'],['fr','qui-travaille','guide-donnees','bibliotheque','experience-fr']];
  const byLang=Object.fromEntries(sections.map(([lang,first,guide,library,experience])=>{
   const root=document.getElementById('lang-'+lang),article=root?.querySelector('.page-grid > article');
@@ -158,7 +163,64 @@ function pilotFlow(){
  document.querySelector('main').dataset.readerFirst='pilot';
  return byLang;
 }
-const pilot=pilotFlow();
+/* Lead with matched employee experience when the workforce evidence is an executive series only. */
+function thinSurveyFlow(){
+ const p=JSON.parse(document.getElementById('dp-data').textContent);
+ const reviewed=['canada-energy-regulator','parks-canada','office-of-the-correctional-investigator'];
+ const published=v=>Array.isArray(v)&&v[0]!=null&&String(v[0]).trim()!==''&&Number(v[0])>=0&&Number(v[0])<=100&&Number(v[1])>0;
+ if(!reviewed.includes(p.id)||!p.psesEntry?.path||!p.psesOrganization||!Object.values(p.overall||{}).some(published)||
+    Object.keys(p.representation||{}).length||p.women||Object.keys(p.workforce||{}).length)return null;
+ const locales=[
+  ['en','who-works','experience','accommodation','data-guide','data-library','Published executive population by year','No matching published cells in the retained collection.'],
+  ['fr','qui-travaille','experience-fr','mesures-adaptation','guide-donnees','bibliotheque','Population publiée des cadres par année','Aucune cellule publiée correspondante dans la collection conservée.']
+ ];
+ const byLang=Object.fromEntries(locales.map(([lang,work,experience,accommodation,guide,library,caption,gap])=>{
+  const root=document.getElementById('lang-'+lang),article=root?.querySelector('.page-grid > article');
+  const list=root?.querySelector('.page-grid > nav.contents > ol'),jump=root?.querySelector('.mobile-jump select');
+  const section=id=>article?.querySelector(':scope > section[aria-labelledby="'+id+'"]');
+  const item=id=>[...(list?.children||[])].find(li=>li.querySelector(':scope > a')?.hash==='#'+id);
+  const option=id=>[...(jump?.options||[])].find(o=>o.value===id);
+  const workforce=section(work),guideSection=section(guide),librarySection=section(library);
+  const experienceSection=section(experience),accommodationSection=section(accommodation);
+  const filters=root?.querySelector('.dp-selectors'),heading=guideSection?.querySelector(':scope > h2[id]');
+  const experienceHeading=experienceSection?.querySelector(':scope > h2[id]');
+  const workHeading=workforce?.querySelector(':scope > h2[id]'),note=workforce?.querySelector(':scope > p');
+  const executiveOnly=workforce?.querySelectorAll('table').length===1&&
+   workforce.querySelector('caption')?.textContent.trim()===caption&&
+   !!workforce.querySelector('tbody tr')&&
+   !!workforce.querySelector('a[href="../data/restored/16c75ddc-475b-4e62-b883-d5517181c9cf.csv"]')&&note?.textContent.trim()===gap;
+  return [lang,{workforce,guideSection,librarySection,experienceSection,accommodationSection,filters,heading,experienceHeading,workHeading,note,executiveOnly,jump,
+   workItem:item(work),accommodationItem:item(accommodation),guideItem:item(guide),libraryItem:item(library),
+   workOption:option(work),accommodationOption:option(accommodation),guideOption:option(guide),libraryOption:option(library)}];
+ }));
+ if(Object.values(byLang).some(entry=>Object.values(entry).some(v=>!v)))return null;
+ for(const [lang,e] of Object.entries(byLang)){
+  const fr=lang==='fr',choice=e.jump.value;
+  e.experienceSection.before(e.filters);
+  e.accommodationSection.after(e.workforce);e.accommodationItem.after(e.workItem);e.accommodationOption.after(e.workOption);
+  const label=fr?'Effectif des cadres':'Executive headcounts';
+  e.workHeading.textContent=label;e.workItem.querySelector('a').textContent=label;e.workOption.textContent=label;
+  e.note.textContent=fr
+   ?'Cette collection ne contient pas de chiffres comparables pour la représentation dans l’ensemble de l’effectif de cet organisme. Le tableau présente les effectifs publiés des cadres seulement.'
+   :'This collection has no comparable representation figures for this organization’s entire workforce. The table shows published executive headcounts only.';
+  if(p.psesEntry.groupCells===0){
+   const note=document.createElement('p');note.className='dp-survey-coverage-note';
+   note.textContent=fr
+    ?'Le sondage présente les résultats pour l’ensemble des répondants de cet organisme, sans ventilation par groupe. Le filtre peut servir pour d’autres données si elles sont publiées par groupe.'
+    :'The survey provides results for all respondents at this organization, without a breakdown by group. The filter can still apply to other evidence published by group.';
+   e.experienceHeading.after(note);
+  }
+  const finder=document.createElement('details'),summary=document.createElement('summary');
+  finder.className='gce-department-topic-finder';summary.append(e.heading);
+  finder.append(summary,...e.guideSection.children);e.guideSection.append(finder);
+  e.librarySection.after(e.guideSection);e.libraryItem.after(e.guideItem);e.libraryOption.after(e.guideOption);e.jump.value=choice;
+  const open=()=>{if(location.hash==='#'+e.heading.id)finder.open=true;};
+  window.addEventListener('hashchange',open);open();
+ }
+ document.querySelector('main').dataset.readerFirst='survey';
+ return byLang;
+}
+const pilot=pilotFlow()||thinSurveyFlow();
  const groups={en:{title:'Start with your question',description:'Employee counts tell you who works here. Survey results tell you what respondents report. A commitment is a promise, not proof that a problem has been resolved.',links:[['who-works','Who works here?'],['experience','What do employees say about their workplace?'],['harassment','What about discrimination or harassment?'],['hiring','How do people move ahead in their careers?'],['accommodation','What about workplace adjustments?'],['recourse','How can I get help?']]},fr:{title:'Commencez par votre question',description:'Les effectifs indiquent qui travaille ici. Les sondages présentent les réponses des participants. Un engagement est une promesse, non la preuve qu’un problème est réglé.',links:[['qui-travaille','Qui travaille ici?'],['experience-fr','Que disent les employés de leur milieu de travail?'],['harcelement','Qu’en est-il de la discrimination ou du harcèlement?'],['embauche','Comment les employés progressent-ils dans leur carrière?'],['mesures-adaptation','Qu’en est-il des mesures d’adaptation au travail?'],['recours','Comment obtenir de l’aide?']]}};
  for(const [lang,info] of Object.entries(groups)){
   const root=document.getElementById('lang-'+lang),article=root?.querySelector('article');
