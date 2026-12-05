@@ -42,9 +42,25 @@ const fr=['experience','representation','staff','subgroups','orgs','scan','reque
     const after=await p.locator('#repSummary').textContent();
     A.match(after,/organizations shown are below/);
     A.notEqual(after,before,'Small size filter changes the representation chart summary');
-    const d=p.waitForEvent('download');
-    await p.locator('#repCsv').click();
-    A.equal((await d).suggestedFilename(),'indigenous-representation.csv');
+    const download=async(id,name)=>{
+     const [d]=await Promise.all([p.waitForEvent('download'),p.locator('#'+id).click()]);
+     A.equal(d.suggestedFilename(),name);
+     return fs.readFileSync(await d.path(),'utf8').split('\n');
+    };
+    await p.locator('#repSort').selectOption('name');
+    const filtered=await download('repFilteredCsv','indigenous-representation-current-results.csv');
+    const all=await download('repCsv','indigenous-representation.csv');
+    A.equal(filtered.length,26);
+    A.equal(all.length,57);
+    A.equal(filtered[0],all[0]);
+    A.ok(filtered.slice(1).every(line=>all.includes(line)&&Number(line.split(',').at(-2))<1000));
+    const chartNames=await p.locator('#repChart svg rect title').allTextContents();
+    const csvNames=filtered.slice(1).map(line=>line.match(/^(?:"((?:""|[^"])*)"|([^,]*)),/).slice(1).find(v=>v!==undefined).replace(/""/g,'"'));
+    A.deepEqual(csvNames,chartNames.map(title=>title.replace(/: [\d.]+% \(availability 4\.0%\)$/,'')),'filtered download order matches chart order');
+    await p.locator('#repTier').selectOption('all');
+    const allCurrent=await download('repFilteredCsv','indigenous-representation-current-results.csv');
+    A.equal(allCurrent.length,57,'current results include matching rows beyond the 45 plotted');
+    A.deepEqual(await download('repCsv','indigenous-representation.csv'),all,'the all-organizations CSV stays identical when using filters');
     await p.goto(base+route+'?lang=fr#snps-2025-staffing-barriers',{waitUntil:'domcontentloaded'});
     await p.waitForURL(u=>u.pathname.endsWith('/fr.html'));
     A.equal(new URL(p.url()).hash,'#snps-2025-staffing-barriers');

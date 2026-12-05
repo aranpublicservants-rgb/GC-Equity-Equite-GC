@@ -271,7 +271,7 @@ header.site .tag{color:#cdd6e4;margin:0;font-size:14px}
     </div>
     <div id="repChart"></div>
     <div id="repSummary" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
-    <div class="actionbar" style="margin-top:10px"><button type="button" id="repCsv">Download CSV</button></div>
+    <div class="actionbar" style="margin-top:10px"><button type="button" id="repFilteredCsv">Download current results (CSV)</button> <button type="button" id="repCsv">Download all organizations (CSV)</button></div>
   </div>
 </section>
 
@@ -523,8 +523,12 @@ window.addEventListener("hashchange",()=>go(tabFromHash()));window.addEventListe
 /* ---------- representation ---------- */
 (function(){
   const rows0=Object.keys(REP).map(o=>({name:o,rep:REP[o].rep,n:REP[o].n}));
-  function render(){const tier=$("#repTier").value,sort=$("#repSort").value;let rows=rows0.filter(o=>tier==="all"||band(o.n)===tier).slice();
-    if(sort==="gap")rows.sort((a,b)=>(a.rep-WFA_I)-(b.rep-WFA_I));else if(sort==="rep")rows.sort((a,b)=>b.rep-a.rep);else rows.sort((a,b)=>a.name.localeCompare(b.name));
+  const sortByGap=(a,b)=>(a.rep-WFA_I)-(b.rep-WFA_I);
+  function currentRows(){const tier=$("#repTier").value,sort=$("#repSort").value;
+    const rows=rows0.filter(o=>tier==="all"||band(o.n)===tier);
+    return rows.sort(sort==="gap"?sortByGap:sort==="rep"?(a,b)=>b.rep-a.rep:(a,b)=>a.name.localeCompare(b.name));
+  }
+  function render(){const rows=currentRows();
     const show=rows.slice(0,45),scaleMax=Math.max(8,...show.map(o=>o.rep))*1.05;
     const W=720,rh=20,pl=250,pr=44,pt=18,h=pt+show.length*rh+6,bx=WFA_I/scaleMax*(W-pl-pr)+pl;
     let svg=`<svg viewBox="0 0 ${W} ${h}" width="100%" role="img" aria-label="Indigenous representation by organization against 4.0% workforce availability.">`;
@@ -538,7 +542,11 @@ window.addEventListener("hashchange",()=>go(tabFromHash()));window.addEventListe
     const below=rows.filter(o=>o.rep<WFA_I).length;$("#repSummary").textContent=`${below} of ${rows.length} organizations shown are below the 4.0% Indigenous workforce-availability benchmark.`;
   }
   ["repTier","repSort"].forEach(id=>$("#"+id).addEventListener("change",render));
-  $("#repCsv").addEventListener("click",()=>{const rows=[["Organization","Indigenous representation %","Employees","Gap vs 4.0% availability"]].concat(rows0.slice().sort((a,b)=>(a.rep-WFA_I)-(b.rep-WFA_I)).map(o=>[o.name,o.rep,o.n,(o.rep-WFA_I).toFixed(1)]));download("indigenous-representation.csv",csvEsc(rows));});
+  function exportRepresentation(name,rows){const columns=["Organization","Indigenous representation %","Employees","Gap vs 4.0% availability"];
+    download(name,csvEsc([columns,...rows.map(o=>[o.name,o.rep,o.n,(o.rep-WFA_I).toFixed(1)])]));
+  }
+  $("#repFilteredCsv").addEventListener("click",()=>exportRepresentation("indigenous-representation-current-results.csv",currentRows()));
+  $("#repCsv").addEventListener("click",()=>exportRepresentation("indigenous-representation.csv",rows0.slice().sort(sortByGap)));
   render();
 })();
 
