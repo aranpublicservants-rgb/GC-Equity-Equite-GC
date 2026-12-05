@@ -1,0 +1,34 @@
+name: Directory alphabetical navigation on phone and desktop
+
+on:
+  pull_request:
+    paths:
+      - 'organizations.html'
+      - 'organizations.js'
+      - 'index.html'
+      - 'tests/organization-alphabet-navigation.cjs'
+      - '.github/workflows/organization-alphabet-navigation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  organization-directory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Check first-click and deep-link alphabet navigation
+        run: |
+          python3 -m http.server 8373 --bind 127.0.0.1 > /tmp/gce-org-nav-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8373/organizations.html > /dev/null && break
+            sleep 1
+          done
+          node tests/organization-alphabet-navigation.cjs

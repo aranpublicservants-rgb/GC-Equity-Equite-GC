@@ -1,0 +1,32 @@
+name: Homepage routes and accessible topic choices
+
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'tests/home-entry-navigation.cjs'
+      - '.github/workflows/home-entry-navigation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  homepage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Check the four homepage language and viewport combinations
+        run: |
+          python3 -m http.server 8371 --bind 127.0.0.1 > /tmp/gce-home-nav-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8371/index.html > /dev/null && break
+            sleep 1
+          done
+          node tests/home-entry-navigation.cjs

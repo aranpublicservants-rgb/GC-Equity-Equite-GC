@@ -141,7 +141,7 @@ def main():
     check = '--check' in sys.argv
     text = PAGE.read_text(encoding='utf-8')
     D = json.loads(DATA.read_text(encoding='utf-8'))
-    det_re = re.compile(r'<details id="static-staffing-table">.*?</details>', re.S)
+    det_re = re.compile(r'<details id="static-staffing-table"(?: open)?>.*?</details>', re.S)
     m = det_re.search(text)
     if not m:
         sys.exit('staffing.html: static applicant table not found')

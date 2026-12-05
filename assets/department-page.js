@@ -123,6 +123,42 @@ tableExports();setLanguage(lang,false);anchor();
 /* First-visit shortcuts shared by full bilingual department profiles. Links appear only when the corresponding section exists. */
 (()=>{'use strict';
  if(!document.getElementById('dp-data')||document.querySelector('main[data-reader-first]'))return;
+ /* Reader-first pilot for three standard profiles. Move existing elements and
+   browser listeners, not the underlying content or source data. */
+function pilotFlow(){
+ const id=JSON.parse(document.getElementById('dp-data').textContent).id;
+ if(!['health-canada','canadian-heritage','canada-school-of-public-service'].includes(id))return null;
+ const sections=[['en','who-works','data-guide','data-library','experience'],['fr','qui-travaille','guide-donnees','bibliotheque','experience-fr']];
+ const byLang=Object.fromEntries(sections.map(([lang,first,guide,library,experience])=>{
+  const root=document.getElementById('lang-'+lang),article=root?.querySelector('.page-grid > article');
+  const list=root?.querySelector('.page-grid > nav.contents > ol'),jump=root?.querySelector('.mobile-jump select');
+  const item=(id)=>[...(list?.children||[])].find(li=>li.querySelector(':scope > a')?.hash==='#'+id);
+  const option=(id)=>[...(jump?.options||[])].find(x=>x.value===id);
+  const locate=(id)=>[...(article?.children||[])].find(el=>el.matches('section')&&el.getAttribute('aria-labelledby')===id);
+  const guideSection=locate(guide),librarySection=locate(library),experienceSection=locate(experience),firstSection=locate(first);
+  const filters=root?.querySelector('.dp-selectors'),heading=guideSection?.querySelector(':scope > h2[id]');
+  return [lang, {guideSection,librarySection,experienceSection,firstSection,filters,heading,guideItem:item(guide),libraryItem:item(library),guideOption:option(guide),libraryOption:option(library),jump}];
+ }));
+ // If either locale has unexpected markup, leave both versions untouched.
+ if(Object.values(byLang).some(v=>Object.values(v).some(x=>!x)))return null;
+ for(const entry of Object.values(byLang)){
+  const {guideSection,librarySection,experienceSection,filters,heading,guideItem,libraryItem,guideOption,libraryOption,jump}=entry;
+  const open=()=>{if(location.hash==='#'+heading.id)finder.open=true;};
+  const choice=jump.value,finder=document.createElement('details'),summary=document.createElement('summary');
+  finder.className='gce-department-topic-finder';
+  summary.append(heading);
+  finder.append(summary,...guideSection.children);
+  guideSection.append(finder);
+  librarySection.after(guideSection);
+  libraryItem.after(guideItem);libraryOption.after(guideOption);jump.value=choice;
+  experienceSection.before(filters);
+  window.addEventListener('hashchange',open);
+  open();
+ }
+ document.querySelector('main').dataset.readerFirst='pilot';
+ return byLang;
+}
+const pilot=pilotFlow();
  const groups={en:{title:'Start with your question',description:'Employee counts tell you who works here. Survey results tell you what respondents report. A commitment is a promise, not proof that a problem has been resolved.',links:[['who-works','Who works here?'],['experience','What do employees say about their workplace?'],['harassment','What about discrimination or harassment?'],['hiring','How do people move ahead in their careers?'],['accommodation','What about workplace adjustments?'],['recourse','How can I get help?']]},fr:{title:'Commencez par votre question',description:'Les effectifs indiquent qui travaille ici. Les sondages présentent les réponses des participants. Un engagement est une promesse, non la preuve qu’un problème est réglé.',links:[['qui-travaille','Qui travaille ici?'],['experience-fr','Que disent les employés de leur milieu de travail?'],['harcelement','Qu’en est-il de la discrimination ou du harcèlement?'],['embauche','Comment les employés progressent-ils dans leur carrière?'],['mesures-adaptation','Qu’en est-il des mesures d’adaptation au travail?'],['recours','Comment obtenir de l’aide?']]}};
  for(const [lang,info] of Object.entries(groups)){
   const root=document.getElementById('lang-'+lang),article=root?.querySelector('article');
@@ -132,7 +168,8 @@ tableExports();setLanguage(lang,false);anchor();
   const box=document.createElement('section');box.className='gce-department-first-visit';box.setAttribute('aria-label',info.title);
   const title=document.createElement('h2');title.textContent=info.title;const p=document.createElement('p');p.textContent=info.description;const ul=document.createElement('ul');
   for(const [id,label] of choices){const li=document.createElement('li'),a=document.createElement('a');a.href='#'+id;a.textContent=label;li.append(a);ul.append(li);}
-  box.append(title,p,ul);article.prepend(box);
+  box.append(title,p,ul);
+  if(pilot)pilot[lang].guideSection.querySelector('details').append(box);else article.prepend(box);
  }
  if(!document.querySelector('.gce-department-first-visit'))return;
  const style=document.createElement('style');style.textContent='.gce-department-first-visit{border:1px solid currentColor;border-radius:.5rem;padding:1rem;margin:0 0 1rem}.gce-department-first-visit h2{margin-top:0;font-size:1.2em}.gce-department-first-visit ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:.4rem;padding:0;list-style:none}.gce-department-first-visit a{display:block;padding:.5rem;border:1px solid currentColor;border-radius:.3rem}.gce-department-first-visit a:focus-visible{outline:3px solid currentColor;outline-offset:3px}';document.head.append(style);
