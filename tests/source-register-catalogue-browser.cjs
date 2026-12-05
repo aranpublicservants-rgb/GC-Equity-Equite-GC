@@ -8,11 +8,33 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';const browser=await chromium.launch({headless:true});try{for(const [lang,options] of [['en',{viewport:{width:1366,height:900}}],['fr',{...devices['Pixel 5']}]]){
  const ctx=await browser.newContext(options),page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'data-catalogue.html?lang='+lang);
  await page.waitForFunction(n=>document.querySelector('#count').textContent.includes(String(n)),included.length,{timeout:30000});
+ const more=page.locator('#catalogue-advanced'),firstArchive=page.locator('#additional-source-downloads');
+ assert.equal(await more.evaluate(el=>el.open),false,'narrower filters do not occupy the first view by default');
+ assert.equal(await page.locator('#q').isVisible(),true);assert.equal(await page.locator('#family').isVisible(),true);
+ assert.equal(await page.locator('#kind').isVisible(),false);
+ assert.equal(await page.locator('#records').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#summary'))&Node.DOCUMENT_POSITION_FOLLOWING)),true);
+ assert.equal(await firstArchive.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#records'))&Node.DOCUMENT_POSITION_PRECEDING)),true);
+ if(lang==='fr') assert.equal(await page.locator('.tablebox th').nth(2).innerText(),'Personnes ou sujets visés');
+ await more.locator('summary').click();await page.locator('#kind').selectOption('file');
+ assert.match(await page.locator('#catalogue-filter-count').innerText(),lang==='fr'?/1 filtre actif/:/1 active/);
+ await more.locator('summary').click();assert.equal(await more.evaluate(el=>el.open),false);
+ assert.match(await page.locator('#catalogue-filter-count').innerText(),/1/);
+ await page.locator('#reset').click();assert.equal(await page.locator('#catalogue-filter-count').textContent(),'');
+ await page.goto(base+'data-catalogue.html?lang='+lang+'&group=women&use=pending#additional-source-downloads');
+ await page.waitForFunction(()=>!document.querySelector('#download').disabled);
+ assert.equal(await more.evaluate(el=>el.open),true);assert.equal(await page.locator('#group').inputValue(),'women');
+ assert.equal(await page.locator('#use').inputValue(),'pending');
+ assert.equal(await firstArchive.evaluate(el=>el.open),true);
+ assert.ok(await firstArchive.locator('a[href]').count()>0);
+ await page.locator('#reset').click();
  for(const id of ['GC-0342','GC-0343','GC-0420','GC-0392','GC-0003','GC-0067']){
   await page.locator('#q').fill(id);await page.waitForFunction(()=>document.querySelectorAll('#records tr').length===1);const row=page.locator('#records tr');assert.ok(await row.locator('details a').count()>0,id+' stored links');
   const wanted=included.find(x=>x.id===id);const hrefs=await row.locator('a[href]').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
   for(const h of wanted.hosted)assert.ok(hrefs.includes(h.startsWith('pses-data:')?'https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/tree/pses-data/'+h.slice(10):h),id+' '+h);
  }
+ await page.locator('#q').fill('GC-0342');
+ const [csv]=await Promise.all([page.waitForEvent('download'),page.locator('#download').click()]);assert.equal(csv.suggestedFilename(),'gc-equity-sources.csv');
+ const lines=fs.readFileSync(await csv.path(),'utf8').split('\r\n');assert.equal(lines.length,2);assert.match(lines[1],/GC-0342/);
  await page.locator('#q').fill('GC-0460');assert.equal(await page.locator('#records tr').count(),0,'excluded vaccination source is absent');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+3),'no page-level overflow');assert.deepEqual(errors,[]);await ctx.close();
  }console.log('PASS: source register catalogue, archived copies, branch partitions, excluded sources, English and French desktop/mobile');}finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exit(1)});
