@@ -1,0 +1,22 @@
+name: Indigenous evidence-first page flow
+on:
+  pull_request:
+    paths:
+      - 'communities/indigenous/index.html'
+      - 'communities/indigenous/fr.html'
+      - 'tests/indigenous-evidence-flow.cjs'
+      - '.github/workflows/indigenous-evidence-flow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/indigenous-evidence-flow.cjs
