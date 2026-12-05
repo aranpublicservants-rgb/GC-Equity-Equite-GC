@@ -19,7 +19,8 @@ const route='racialized-racises/';
   A.equal(new URL(await links.first().evaluate(a=>a.href)).pathname,new URL(route+'asian/'+(lang==='fr'?'fr.html':''),base).pathname);
   A.equal(new URL(await links.last().evaluate(a=>a.href)).pathname,new URL('communities/filipino/',base).pathname);
   A.equal(await links.last().evaluate(a=>new URL(a.href).searchParams.get('lang')),lang);
-  A.ok((await links.last().boundingBox()).y<650);
+  const lastLink=await links.last().boundingBox();
+  A.ok(lastLink.y+lastLink.height<=840,"both community links fit in the first viewport");
   if(width===390){
    A.ok(await menu.evaluate(x=>x.parentElement.tagName==='MAIN'));
    A.ok((await h.boundingBox()).y<(await menu.boundingBox()).y,'mobile title before menu');

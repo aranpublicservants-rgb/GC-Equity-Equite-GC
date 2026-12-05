@@ -17,7 +17,7 @@ const CASES={
  try{
   for(const lang of ['en','fr']){
    const page=await browser.newPage({viewport:{width:1100,height:900}});
-   await page.goto(base+'?lang='+lang);await page.locator('#gce-home-hub a[href="#gce-supporting-tools"]').click();await page.locator('#gce-assistant-question > summary').click();
+   await page.goto(base+'?lang='+lang);await page.locator('#gce-home-ai-guide[href="#gce-supporting-tools"]').click();await page.locator('#gce-assistant-question > summary').click();
    const form=page.locator('#gce-local-search form');
    await form.waitFor();
    const status=page.locator('#gce-local-search [role=status]').first();
@@ -49,7 +49,7 @@ const CASES={
     try{
      let requested=0,release;const barrier=new Promise(resolve=>{release=resolve});
      await testPage.route('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1',async route=>{requested++;await barrier;await route.abort('failed')});
-     await testPage.goto(base+'?lang='+lang);await testPage.locator('#gce-home-hub a[href="#gce-supporting-tools"]').click();await testPage.locator('#gce-assistant-question > summary').click();
+     await testPage.goto(base+'?lang='+lang);await testPage.locator('#gce-home-ai-guide[href="#gce-supporting-tools"]').click();await testPage.locator('#gce-assistant-question > summary').click();
      const panel=testPage.locator('#gce-local-search'),input=panel.locator('input[type=search]'),submit=panel.locator('button[type=submit]'),smart=panel.getByRole('button',{name:lang==='en'?'Search by meaning':'Rechercher par sens',exact:true}),state=panel.locator('[role=status]').first();
      await input.waitFor();await input.fill(CASES[lang].strong[0]);await submit.click();
      await state.filter({hasText:CASES[lang].ok}).waitFor();
