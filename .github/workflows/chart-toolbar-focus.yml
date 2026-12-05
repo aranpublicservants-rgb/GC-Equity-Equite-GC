@@ -1,0 +1,26 @@
+name: Chart toolbar focus after source refresh
+on:
+  pull_request:
+    paths:
+      - 'assets/data-visuals.js'
+      - 'tests/chart-toolbar-focus-browser.cjs'
+      - 'tests/chart-options-followon.cjs'
+      - 'tests/advanced-options-reproduction.cjs'
+      - '.github/workflows/chart-toolbar-focus.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify focus restoration, valid downloads, and outside-focus isolation
+        run: |
+          node tests/chart-toolbar-focus-browser.cjs
+          node tests/chart-options-followon.cjs
+          node tests/advanced-options-reproduction.cjs
