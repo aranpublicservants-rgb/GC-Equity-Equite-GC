@@ -57,6 +57,26 @@ const server=http.createServer((req,res)=>{
     assert.equal(await table.locator('tbody tr').count(),13);
     const source=await table.locator('p.source a[download]').evaluate(a=>a.href);
     assert((await page.request.get(source)).ok());
+    const cardId=fr?'csis-age-2018-2019-original-fr':'csis-age-2018-2019-original';
+    const card=profile.locator('#'+cardId), gapHeader=fr?'lacunes':'missing';
+    const note=card.locator('p').nth(1);
+    assert(await note.isVisible());
+    assert.match(await note.innerText(),fr?/90,00\s*%.*55 ans.*Aucun correctif.*tendance/:/90\.00%.*aged 55.*No correction.*trend/);
+    const firstGap=profile.locator('section[aria-labelledby="'+gapHeader+'"] tbody tr').first();
+    assert.match(await firstGap.innerText(),fr?/effectif.*SAFF.*données historiques/s:/workforce.*PSES.*Historical workforce/s);
+    assert.equal(await card.locator('a[href*="479112da-a42a-4bf7-91bc-f40f810050a9"]').count(),1);
+    const csv=await card.locator('a[href$=".csv"]').evaluate(a=>a.href);
+    const csvRes=await page.request.get(csv);
+    assert(csvRes.ok());
+    assert.match(await csvRes.text(),/55 and over,41\.10%,90\.00%,5\.80%,17\.30%/);
+    const viewer=card.getByRole('button',{name:fr?'Afficher le tableau':'View table',exact:true});
+    assert.equal(await viewer.getAttribute('aria-expanded'),'false');
+    assert.equal(await card.locator('table').count(),0);
+    await viewer.click();
+    const csvTable=card.locator('table');
+    await csvTable.waitFor();
+    assert.equal(await csvTable.count(),1);
+    assert.equal(await csvTable.locator('tbody tr').filter({hasText:'55 and over'}).locator('td').nth(2).innerText(),'90.00%');
     console.log('PASS CSIS profile',lang,width);
    } finally {await page.close()}
   })));
