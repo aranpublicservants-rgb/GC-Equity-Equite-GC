@@ -573,3 +573,6 @@ new MutationObserver(m=>{if(m.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&
  careers.append(mount);
  const loader=document.createElement('script');loader.src=new URL('gc-staffing-indicators.js?v=1',script.src).href;document.head.append(loader);
 })();
+
+/* Source-specific evidence at a glance; retain the department's existing section menu. */
+(()=>{const current=document.currentScript;if(!current?.src||!document.querySelector('script[src*="department-page.js"],script[src*="department-depth.js"]')||document.querySelector('script[data-gce-department-overview]'))return;const s=document.createElement('script');s.src=new URL('assets/department-overview.js?v=20261204-2',current.src).href;s.dataset.gceDepartmentOverview='true';s.defer=true;document.head.append(s);})();
