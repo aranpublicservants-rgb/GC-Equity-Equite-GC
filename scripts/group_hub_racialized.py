@@ -705,13 +705,10 @@ def build_racialized():
                           lede=('Each figure on this site comes from one of these sources. Open data from the Government of Canada is used under the Open Government Licence – Canada.',
                                 'Chaque chiffre de ce site provient de l’une de ces sources. Les données ouvertes du gouvernement du Canada sont utilisées en vertu de la Licence du gouvernement ouvert – Canada.'))
 
-    body = (hero(('Federal public service data', 'Données sur la fonction publique fédérale'),
-                 ('Racialized employees in the federal public service', 'Employés racisés dans la fonction publique fédérale'),
-                 ('Members of visible minorities are almost one in four employees of the core public administration. This site brings together published Government of Canada data on their representation, workplace experience, staffing, careers, leadership and pay, for each racial group where the data allows, with results by organization and branch. It also shows where the published data stops.',
-                  'Les membres des minorités visibles représentent près d’un employé sur quatre dans l’administration publique centrale. Ce site rassemble les données publiées du gouvernement du Canada sur leur représentation, leur expérience au travail, la dotation, leur carrière, le leadership et la rémunération, pour chaque groupe racial lorsque les données le permettent, avec des résultats par organisation et par direction générale. Il montre aussi où s’arrêtent les données publiées.'),
-                 ('Workforce data as of March 31, 2025. Employee survey results from 2022 and 2024. Staffing survey results from 2025. Promotions from 2005 to 2023.', 'Données sur l’effectif au 31 mars 2025. Résultats des sondages auprès des fonctionnaires de 2022 et de 2024. Résultats du sondage sur la dotation de 2025. Promotions de 2005 à 2023.'),
-                 ('Read the main findings', 'Lire les principaux constats')).removesuffix('</div>\n')
-            + '<p class="related-community"><a class="en" lang="en-CA" href="asian/">Asian public servants: representation, workplace experience and staffing</a><a class="fr" lang="fr-CA" href="asian/fr.html">Fonctionnaires asiatiques : représentation, expérience au travail et dotation</a></p></div>\n'
+    reader_hero = '<div class="hero"><p class="eyebrow"><span class="en" lang="en-CA">Federal public service data</span><span class="fr" lang="fr-CA">Données sur la fonction publique fédérale</span></p><h1><span class="en" lang="en-CA">Racialized</span><span class="fr" lang="fr-CA">Personnes racisées</span></h1><p class="en lead" lang="en-CA">Federal public service data on workforce representation, workplace experience and staffing.</p><p class="fr lead" lang="fr-CA">Données fédérales sur la représentation, l’expérience au travail et la dotation.</p><div class="related-community" role="group" aria-labelledby="community-links-label"><p id="community-links-label"><span class="en" lang="en-CA">Explore community data</span><span class="fr" lang="fr-CA">Explorer les données par communauté</span></p><ul><li><a class="en" lang="en-CA" href="asian/">Asian public servants</a><a class="fr" lang="fr-CA" href="asian/fr.html">Fonctionnaires asiatiques</a></li><li><a class="en" lang="en-CA" href="../communities/filipino/?lang=en">Filipino public servants</a><a class="fr" lang="fr-CA" href="../communities/filipino/?lang=fr">Fonctionnaires philippins</a></li></ul></div></div>'
+    reader_intro = '<p class="badge"><span class="en" lang="en-CA">Workforce data as of March 31, 2025. Employee survey results from 2022 and 2024. Staffing survey results from 2025. Promotions from 2005 to 2023.</span><span class="fr" lang="fr-CA">Données sur l’effectif au 31 mars 2025. Résultats des sondages auprès des fonctionnaires de 2022 et de 2024. Résultats du sondage sur la dotation de 2025. Promotions de 2005 à 2023.</span></p><div data-gce-chart-explorer-anchor></div>'
+    sources = sources.replace('<div class="srclist">', reader_intro + '<div class="srclist">', 1)
+    body = (reader_hero + '\n'
             + toc([('findings', 'Main findings', 'Principaux constats'), ('representation', 'Representation', 'Représentation'), ('experience', 'Workplace experience', 'Expérience au travail'),
                    ('groups', 'Results by racial group', 'Résultats selon le groupe racial'), ('intersections', 'Women and executives', 'Femmes et cadres'), ('what', 'Discrimination', 'Discrimination'),
                    ('trend', 'Change since 2022', 'Évolution depuis 2022'), ('explorer', 'Explore every question', 'Explorer toutes les questions'), ('staffing', 'Hiring and staffing', 'Embauche et dotation'),
@@ -724,10 +721,10 @@ def build_racialized():
     sub = [{'id': g, 'en': gl[g]['en'], 'fr': gl[g]['fr']} for g in ['black', 'eastasian', 'seasian', 'southasian', 'arab', 'westasian', 'latin', 'otherrace', 'white']]
     snq = json.load(open(ROOT / 'data/snps-2025-by-organization.json', encoding='utf-8'))['questions']
     cfg = {'dir': HUB, 'modified': ghp.MODIFIED,
-           'title': {'en': 'Racialized employees in the federal public service | GC Equity', 'fr': 'Employés racisés dans la fonction publique fédérale | Équité GC'},
+           'title': {'en': 'Racialized | GC Equity', 'fr': 'Personnes racisées | Équité-GC'},
            'mast': {'en': 'Racialized public servants data hub', 'fr': 'Carrefour de données sur les fonctionnaires racisés'},
            'description': 'Published Government of Canada data on racialized federal public servants: representation, workplace experience by racial group, staffing, promotions, executives, pay, and results by organization and branch.',
-           'js': {'prefix': 'rac-', 'title': {'en': 'Racialized employees in the federal public service | GC Equity', 'fr': 'Employés racisés dans la fonction publique fédérale | Équité GC'},
+           'js': {'prefix': 'rac-', 'title': {'en': 'Racialized | GC Equity', 'fr': 'Personnes racisées | Équité-GC'},
                   'surveyFile': 'data/survey-2024.json', 'orgFile': 'data/pses-orgs-2024.json', 'branchDir': 'data/branches/', 'tbsFile': 'data/tbs-orgs-2025.json', 'snpsFile': 'data/snps-2025-orgs.json',
                   'groupLabel': {'en': 'Racialized', 'fr': 'Racisés'}, 'otherLabel': {'en': 'Non-racialized', 'fr': 'Non racisés'},
                   'explorerComparator': O, 'explorerDefaultQ': 'Q24', 'ps': ps_g, 'subgroups': sub, 'subgroupQs': ['Q65', 'Q58', 'Q44c', 'Q24', 'Q51', 'Q12', 'Q45'],
@@ -737,7 +734,12 @@ def build_racialized():
                   'aiQuestion': {'en': 'What do published Government of Canada data show about discrimination and career barriers faced by racialized employees in the federal public service?', 'fr': 'Que montrent les données publiées du gouvernement du Canada sur la discrimination et les obstacles à la carrière que rencontrent les employés racisés de la fonction publique fédérale?'},
                   'aiAbout': {'en': 'racialized employees in the federal public service, by racial group', 'fr': 'les employés racisés de la fonction publique fédérale, selon le groupe racial'}}}
     ghp.copy_assets(HUB, 'rac-')
-    (HD / 'index.html').write_text(page_shell(cfg, body), encoding='utf-8')
+    page = page_shell(cfg, body).replace('<main id="main" tabindex="-1">', '<main id="main" tabindex="-1" data-gce-reader-hub="racialized">', 1)
+    page = page.replace('<link rel="stylesheet" href="assets/hub.css">', '<link rel="stylesheet" href="assets/hub.css">\n<link rel="stylesheet" href="reader.css">', 1)
+    page = page.replace('<script src="../gc-workspace.js?v=20261130-2"></script>', '<script src="../gc-workspace.js?v=20261130-2"></script>\n<script src="reader.js"></script>', 1)
+    page = page.replace('gc-shared-shell.js?v=20261127-2', 'gc-shared-shell.js?v=20261205-racialized-reader', 1)
+    page = page.replace('data-gce-shared-shell="js"></script>', 'data-gce-shared-shell="js"></script>\n<script src="../assets/data-visuals.js?v=20261205-racialized-reader" defer data-gce-visuals="1"></script>', 1)
+    (HD / 'index.html').write_text(page, encoding='utf-8')
     print('racialized built; tables', T.n, 'below', len(below), 'of', len(withwfa), 'dworse', len(dworse), 'of', len(dpub))
 
 

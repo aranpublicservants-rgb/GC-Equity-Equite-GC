@@ -163,17 +163,35 @@
   const L=(l,en,fr)=>l.startsWith('fr')?fr:en;
   const strip=s=>{const t=doc.createElement('template');t.innerHTML=String(s??'');return t.content.textContent.trim();};
   const language=table=>table.closest('[lang]')?.lang||doc.documentElement.lang||'en';
+  const racializedTable=table=>!!table.closest('main[data-gce-reader-hub="racialized"]');
+  const rawText=n=>n?.textContent.trim()||'';
+  function localText(n,table){
+   if(!n||!racializedTable(table)||!n.querySelector('.en[lang],.fr[lang]'))return rawText(n);
+   const copy=n.cloneNode(true),other=language(table).startsWith('fr')?'en':'fr';
+   copy.querySelectorAll('.'+other+'[lang]').forEach(part=>part.remove());
+   return rawText(copy);
+  }
+  function headerCells(table){return [...(table.tHead?.rows[table.tHead.rows.length-1]?.cells||table.rows[0]?.cells||[])];}
+  const surveyPercentMatrix=table=>racializedTable(table)&&['t4','t5'].includes(table.id);
+  function visualRows(table,columnCount){
+   return [...table.tBodies].flatMap(body=>[...body.rows].filter(row=>{
+    if(row.cells.length!==columnCount)return false;
+    // A respondent base is a count, not a percentage series. It stays in the original table.
+    return !(surveyPercentMatrix(table)&&row.classList.contains('grp')&&
+     row.cells[0]?.querySelector('.en[lang]')?.textContent.trim()==='Respondents (Question 1)');
+   }));
+  }
   function sourceLinks(table){
    const wrap=table.closest('.table-scroll,.gce-table-wrap,.gcw-table-wrap,.tblwrap,.eq-table-scroll,.eq-native-table-wrap,.scroll')||table;let n=wrap.nextElementSibling,out=[];
-   for(let i=0;n&&i<7;i++,n=n.nextElementSibling){if(n.matches('h2,h3,h4,table,.table-scroll,.gce-table-wrap'))break;if(n.matches('.source,.gce-source')||n.querySelector('.source,.gce-source'))for(const a of n.querySelectorAll('a[href]'))if(/^https?:/.test(a.href))out.push({url:a.href,label:a.textContent.trim()});}
+   for(let i=0;n&&i<7;i++,n=n.nextElementSibling){if(n.matches('h2,h3,h4,table,.table-scroll,.gce-table-wrap'))break;if(n.matches('.source,.gce-source')||n.querySelector('.source,.gce-source'))for(const a of n.querySelectorAll('a[href]'))if(/^https?:/.test(a.href))out.push({url:a.href,label:localText(a,table)});}
    return out;
   }
   function dataFor(table){
    const supplied=table._gceVisualData||win.GCEChartTableData?.(table);
-   const heads=supplied?.headers||[...(table.tHead?.rows[table.tHead.rows.length-1]?.cells||table.rows[0]?.cells||[])].map(c=>c.textContent.trim());
+   const heads=supplied?.headers||headerCells(table).map(c=>localText(c,table));
    if(!heads.length)return null;
-   const rows=supplied?.rows||[...table.tBodies].flatMap(b=>[...b.rows].filter(r=>r.cells.length===heads.length).map(r=>[...r.cells].map(c=>c.textContent.trim())));
-   const title=supplied?.title||table.caption?.textContent.trim()||table.closest('[aria-label]')?.getAttribute('aria-label')||chartContext(table)||L(language(table),'Published data','Données publiées');
+   const rows=supplied?.rows||visualRows(table,heads.length).map(r=>[...r.cells].map(c=>localText(c,table)));
+   const title=supplied?.title||localText(table.caption,table)||table.closest('[aria-label]')?.getAttribute('aria-label')||chartContext(table)||L(language(table),'Published data','Données publiées');
    const pager=table.closest('.dp-data-view,.gce-data-block,.gce-org-source,.gce-added-body,.library,.gce-restored-section,.branch-explorer')?.querySelector('.pager,.gce-pager');
    return profile(heads.map(strip),rows,{...supplied,lang:supplied?.lang||language(table),title,allowNumericFallback:!supplied,scope:supplied?.scope||(pager?'displayed':'table'),sources:supplied?.sources||sourceLinks(table)});
   }
@@ -341,13 +359,18 @@
    if(lang.slice(0,2)!==doc.documentElement.lang.slice(0,2))return false;
    return !!table.getClientRects().length;
   }
-  function chartContext(table){
+  function chartContext(table,raw=false){
    const section=table.closest('.evidence-chart,section[id],section:has(> h2),section:has(> h3),.gce-data-block,.dp-trend');
-   return section?.querySelector(':scope > h2,:scope > h3,:scope > h4')?.textContent.trim()||'';
+   const heading=section?.querySelector(':scope > h2,:scope > h3,:scope > h4');
+   return raw?rawText(heading):localText(heading,table);
   }
   function chartKey(table,p){
    const section=table.closest('.evidence-chart,section[id],.gce-data-block,.dp-trend');
-   const text=[section?.id||'',table.id||'',chartContext(table),p.title,...p.headers].join('|');
+   // Keep existing shared chart links stable even though the visible labels are translated.
+   const localized=racializedTable(table),supplied=localized&&(table._gceVisualData||win.GCEChartTableData?.(table));
+   const rawTitle=localized&&!supplied?(rawText(table.caption)||table.closest('[aria-label]')?.getAttribute('aria-label')||chartContext(table,true)||p.title):p.title;
+   const rawHeaders=localized&&!supplied?headerCells(table).map(c=>strip(rawText(c))):p.headers;
+   const text=[section?.id||'',table.id||'',chartContext(table,localized),rawTitle,...rawHeaders].join('|');
    let hash=2166136261;for(let i=0;i<text.length;i++)hash=Math.imul(hash^text.charCodeAt(i),16777619);
    return (hash>>>0).toString(36);
   }
@@ -355,7 +378,8 @@
    const box=node('div','dv-explorer-context');
    const section=table.closest('.evidence-chart,.gce-data-block,section[id],.dp-trend');
    const context=section?.querySelector(':scope > .chart-context,:scope > .gce-explain,:scope > .dp-trend-note');
-   if(context?.textContent.trim())box.append(node('p','dv-note',context.textContent.trim()));
+   if(localText(context,table))box.append(node('p','dv-note',localText(context,table)));
+   if(surveyPercentMatrix(table))box.append(node('p','dv-note',L(p.lang,'This chart uses percentages. The response counts are in the original table.','Ce graphique utilise des pourcentages. Les nombres de réponses figurent dans le tableau original.')));
    if(p.sources.length){const line=node('p','dv-source',L(p.lang,'Original source: ','Source originale : '));for(const [i,source] of p.sources.entries()){try{const u=new URL(source.url,doc.baseURI);if(!['https:','http:'].includes(u.protocol))continue;const a=node('a','',source.label&&source.label!==source.url?source.label:u.hostname);a.href=u.href;line.append(i?' · ':'',a);}catch{}}box.append(line);}
    return box;
   }
@@ -368,7 +392,8 @@
   }
   function mountExplorer(){
    if(explorer||!doc.body)return;
-   const anchor=doc.querySelector('#gce-global-shell')||doc.querySelector('main,article');
+   const hubAnchor=doc.querySelector('main[data-gce-reader-hub="racialized"] [data-gce-chart-explorer-anchor]');
+   const anchor=hubAnchor||doc.querySelector('#gce-global-shell')||doc.querySelector('main,article');
    if(!anchor)return;
    const panel=node('details','dv-explorer');panel.id='gce-chart-explorer';
    const summary=node('summary','dv-explorer-summary'),body=node('div','dv-explorer-body'),desc=node('p','dv-explorer-desc');
@@ -412,7 +437,11 @@
     const baseKey=chartKey(t,p),ordinal=records.filter(x=>x.id.split('.')[0]===baseKey).length;records.push({table:t,p,key,id:baseKey+'.'+ordinal,label:[context&&context!==p.title?context:'',p.title].filter(Boolean).join(' · ')});
    }
    e.records=records;
-   const requested=e.requested&&records.find(r=>r.id===e.requested);if(requested)preferred=requested.table;const old=records.find(r=>r.table===preferred),selectedFamily=old?.key||e.family.value;
+   const legacyTables={'1o92za6.0':'t4','fqvtd5.0':'t5'};
+   const requested=e.requested&&(records.find(r=>racializedTable(r.table)&&legacyTables[e.requested]===r.table.id)||records.find(r=>r.id===e.requested));
+   if(requested)preferred=requested.table;
+   else if(!preferred&&e.selected&&racializedTable(e.selected))preferred=e.selected;
+   const old=records.find(r=>r.table===preferred),selectedFamily=old?.key||e.family.value;
    e.family.replaceChildren();for(const [id,en,fr] of families)if(records.some(r=>r.key===id))e.family.append(new Option(L(l,en,fr),id));
    if([...e.family.options].some(o=>o.value===selectedFamily))e.family.value=selectedFamily;
    e.family.disabled=!records.length;
@@ -454,7 +483,11 @@
     p.rows.forEach((row,i)=>{if(periodProfile(p,i))select.append(new Option(L(p.lang,'Trend: ','Évolution : ')+row[0],String(i)));});
     if(select.options.length>1){e.slot.append(choice);select.addEventListener('change',()=>{sharedConfig=null;const selected=select.value==='all'?null:periodProfile(p,Number(select.value));e.periodByTable.set(r.table,selected?String(p.rows[Number(select.value)][0]):null);show(selected||p,!!selected);});}
    }
-   e.slot.append(host,preview);const c=e.slot.querySelector('#gce-chart-period-series');let chosen=null;if(c){const label=shared?.get('chartSeries')??e.periodByTable.get(r.table),i=label!=null?p.rows.findIndex(row=>String(row[0])===label):-1;const v=i>=0?String(i):shared?.get('chartPeriod');if(v!=null&&[...c.options].some(o=>o.value===v)){c.value=v;chosen=v==='all'?null:periodProfile(p,Number(v));if(chosen)e.periodByTable.set(r.table,String(p.rows[Number(v)][0]));}}const useGap=gap&&e.slot.querySelector('#gce-chart-gap-view')?.value==='gap';show(useGap?gap:chosen||p,!!chosen&&!useGap,!!useGap);if(shared)e.requested=null;
+   e.slot.append(host,preview);const c=e.slot.querySelector('#gce-chart-period-series');let chosen=null;if(c){const label=shared?.get('chartSeries')??e.periodByTable.get(r.table);let i=label!=null?p.rows.findIndex(row=>String(row[0])===label):-1;
+   if(i<0&&label!=null&&racializedTable(r.table)&&!(r.table._gceVisualData||win.GCEChartTableData?.(r.table))){
+    const rawRows=visualRows(r.table,p.headers.length);
+    i=rawRows.findIndex(row=>rawText(row.cells[0])===label);
+   }const v=i>=0?String(i):shared?.get('chartPeriod');if(v!=null&&[...c.options].some(o=>o.value===v)){c.value=v;chosen=v==='all'?null:periodProfile(p,Number(v));if(chosen)e.periodByTable.set(r.table,String(p.rows[Number(v)][0]));}}const useGap=gap&&e.slot.querySelector('#gce-chart-gap-view')?.value==='gap';show(useGap?gap:chosen||p,!!chosen&&!useGap,!!useGap);if(shared)e.requested=null;
   }
   function enhance(table){
    if(!table.isConnected||table.closest('.dv-widget,.dv-explorer,.gcw-dialog,.evidence-chart,[data-no-visual]'))return;
