@@ -1,0 +1,35 @@
+name: Visible chart dividers on shared and legacy layouts
+on:
+  pull_request:
+    paths:
+      - 'gc-shared-shell.css'
+      - 'assets/data-visuals.css'
+      - 'communities/indigenous/index.html'
+      - 'women-femmes/index.html'
+      - 'racialized-executives/index.html'
+      - 'dfo/index.html'
+      - 'tests/site-chart-dividers.cjs'
+      - '.github/workflows/site-chart-dividers.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Check open charts in English and French
+        run: |
+          python3 -m http.server 8362 --bind 127.0.0.1 >/tmp/gce-chart-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8362/ >/dev/null && break
+            sleep 1
+          done
+          node tests/site-chart-dividers.cjs
