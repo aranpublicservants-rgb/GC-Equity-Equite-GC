@@ -9,6 +9,9 @@ on:
       - 'racialized-executives/index.html'
       - 'dfo/index.html'
       - 'tests/site-chart-dividers.cjs'
+      - 'tests/chart-dividers-explorer.cjs'
+      - 'explorer.html'
+      - 'youth-and-students/index.html'
       - '.github/workflows/site-chart-dividers.yml'
   workflow_dispatch:
 permissions:
@@ -33,3 +36,4 @@ jobs:
             sleep 1
           done
           node tests/site-chart-dividers.cjs
+          node tests/chart-dividers-explorer.cjs
