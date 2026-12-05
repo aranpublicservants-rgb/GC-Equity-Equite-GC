@@ -1,0 +1,23 @@
+name: Career guide reading flow
+on:
+  pull_request:
+    paths:
+      - 'career-development/**'
+      - 'tests/career.test.cjs'
+      - 'tests/career-reading-flow-browser.cjs'
+      - '.github/workflows/career-reading-flow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/career.test.cjs
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/career-reading-flow-browser.cjs

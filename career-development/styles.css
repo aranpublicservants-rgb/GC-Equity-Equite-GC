@@ -11,3 +11,11 @@
 .utility #lang{display:inline-flex;align-items:center;font-weight:600;font-size:.875rem;min-height:44px;text-decoration:none}.content-section{scroll-margin-top:var(--section-offset,150px)}html{scroll-padding-top:var(--section-offset,150px)}.no-js button,.no-js input,.no-js select,.no-js textarea,.no-js .utility-controls button,.no-js .comparison-tools,.no-js .resource-tools,.no-js .saved-filter{display:none!important}.no-js #guide,.no-js #templates,.no-js #plan,.no-js .toc-plan,.no-js .reading-progress,.no-js a[data-nav=guide],.no-js a[data-nav=templates],.no-js a[data-nav=plan],.no-js .header-actions .primary,.no-js .hero .actions{display:none!important}
 
 .brand>span:last-child{min-width:0;overflow-wrap:anywhere}.hero h1{overflow-wrap:anywhere;hyphens:auto}@media(max-width:420px){.brand-icon{display:none}.brand{max-width:53%}.header-actions .button{max-width:132px}}@media(max-height:500px){.site-header,.desktop-toc,.draft-panel{position:static}.desktop-toc{max-height:none}}
+
+
+/* Lead with identity and actions; keep supplementary planning advice in its own section. */
+.hero-inner{display:block;padding-block:clamp(1.5rem,3.3vw,2.6rem)}
+#main-content .first-visit{margin-block:1rem;padding:.75rem 1rem}
+#main-content .first-visit ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.25rem .75rem}
+#main-content .first-visit a{min-height:44px;display:flex;align-items:center;padding:.25rem 0;border:0;border-radius:0}
+#connections .hero-roadmap{margin-block:1.25rem 0;max-width:36rem}
