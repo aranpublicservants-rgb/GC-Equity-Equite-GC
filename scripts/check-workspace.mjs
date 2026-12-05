@@ -35,6 +35,10 @@ assert(t.searchDocs(index,'disability','', 'data').every(d=>['question','source'
 assert(!t.searchDocs(index,'accessibility').some(d=>/isc-sac-equity-equite|nadia-ferrara|racialized-executives|Filipino-Public-Servants/i.test(d.url)));
 assert(!t.searchDocs(index,'racialized executives').some(d=>/racialized executives/i.test(d.en)));
 assert(t.searchDocs(index,'representation','Indigenous public servants').every(d=>d.site==='Indigenous public servants'));
+assert(t.searchDocs(index,'2SLGBTQIA+','','pages').some(d=>d.url==='pride-fierte/'));
+assert(t.searchDocs(index,'employés racisés','','pages').some(d=>d.url==='racialized-racises/'));
+const duplicated={docs:[{id:'a',site:'GC Equity',kind:'page',url:'sample/',en:'Unique topic',fr:'Sujet unique'},{id:'b',site:'GC Equity',kind:'page',url:'sample/index.html?lang=fr',en:'Unique topic',fr:'Sujet unique'},{id:'c',site:'GC Equity',kind:'page',url:'sample/#sources',en:'Unique topic sources',fr:'Sources du sujet unique'}]};
+assert.equal(t.searchDocs(duplicated,'Unique topic','','pages').length,2,'page aliases are deduplicated, distinct sections remain');
 stub.documentElement.lang='fr';
 assert.equal(t.pct(8.9),'8,9 %');assert.match(t.repFact(m,disability,'Indigenous Services Canada').title,/handicap/);
 console.log('PASS: source scope, reporting years, null values, benchmark arithmetic, survey measures, bilingual search, CSV and URL handling');
