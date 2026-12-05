@@ -12,7 +12,14 @@ const server=http.createServer(async(req,res)=>{try{
   await Promise.all([390,1280].flatMap(width=>['en','fr'].map(async lang=>{
    const p=await b.newPage({viewport:{width,height:900}});try{
     await p.goto(base+''+slug+'/?lang='+lang,{waitUntil:'domcontentloaded'});
-    const c=p.locator('#compare-workplace-results');await c.locator('meter').first().waitFor({timeout:16000});
+    const c=p.locator('#compare-workplace-results');
+    const jump=slug==='recourse'?p.locator('#start a[href="#compare-workplace-results"]'):p.locator('.first-visit [lang="'+lang+'"] a[href="#compare-workplace-results"]');
+    A.match(await jump.innerText(),lang==='fr'?/^Comparer /:/^Compare /);
+    await jump.click();
+    A.equal(new URL(p.url()).hash,'#compare-workplace-results');
+    A.equal(new URL(p.url()).pathname,'/'+slug+'/');
+    await c.locator('meter').first().waitFor({timeout:16000});
+    await p.waitForFunction(()=>{const y=document.querySelector('#compare-workplace-results h3').getBoundingClientRect().top;return y>=0&&y<innerHeight;},{},{timeout:5000});
     A.deepEqual(await c.locator('meter').evaluateAll(es=>es.map(x=>x.value)),slug==='recourse'?[11,11]:[64,67]);
     const choices=c.locator('select');A.equal(await choices.count(),slug==='recourse'?2:3);
     if(slug!=='recourse'){await choices.first().selectOption('Q87');A.deepEqual(await c.locator('meter').evaluateAll(es=>es.map(x=>x.value)),[70,77]);}
@@ -23,6 +30,18 @@ const server=http.createServer(async(req,res)=>{try{
     console.log('PASS',slug,width,lang);
    }finally{await p.close();}
   })));
+  const fallback=await b.newPage({viewport:{width:390,height:900}});
+  try{
+   await fallback.route('**/pses-2024-organization-source-cells.csv',route=>route.abort());
+   await fallback.goto(base+slug+'/?lang=fr#compare-workplace-results',{waitUntil:'load'});
+   const panel=fallback.locator('#compare-workplace-results');
+   A.equal(await panel.count(),1);
+   const backup=panel.getByRole('link',{name:/Consulter les tableaux comparatifs publiés/});
+   A.ok(await backup.isVisible());
+   A.match(await backup.getAttribute('href'),new RegExp('lang=fr#fr-'+(slug==='recourse'?'q72':'q86')+'$'));
+   A.equal(await panel.locator('select').count(),0);
+   console.log('PASS deep link and French table fallback',slug);
+  }finally{await fallback.close();}
  }
  await Promise.all([390,1280].map(async width=>{const p=await b.newPage({viewport:{width,height:900}});try{
   await p.goto(base+'index.html?lang=en',{waitUntil:'domcontentloaded'});
