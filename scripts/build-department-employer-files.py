@@ -73,7 +73,15 @@ def collect():
         if not pid:
             continue
         files = [dict(path=f['path'], lang=f['lang'], kind='dataset') for f in d['links'] if (R / f['path']).is_file()]
-        recs[pid].append(dict(id=d['id'], title=d['title'], population=d['population'], sources=[(d['source'], 'record')], files=files))
+        note = None
+        if (pid == 'canadian-security-intelligence-service'
+                and d['id'] == 'csis-age-2018-2019-original'):
+            note = {
+                'en': "The published file reports 90.00% in the Indigenous peoples column for employees aged 55 and over. This unusually high value is shown as published. No correction has been confirmed, and this figure alone cannot establish a trend.",
+                'fr': "Le fichier publié indique 90,00 % dans la colonne « Autochtones » pour le personnel de 55 ans et plus. Cette valeur inhabituellement élevée est présentée telle qu’elle a été publiée. Aucun correctif n’a été confirmé, et ce chiffre ne permet pas à lui seul d’établir une tendance.",
+            }
+        recs[pid].append(dict(id=d['id'], title=d['title'], population=d['population'],
+                              note=note, sources=[(d['source'], 'record')], files=files))
         covered[pid] |= {f['path'] for f in files}
     for row in rows:
         pid = cfg['registerPublishers'].get(row['publisher'])
