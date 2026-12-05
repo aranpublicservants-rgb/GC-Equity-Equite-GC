@@ -6,6 +6,7 @@ on:
       - 'tests/staffing-source-cuts.cjs'
       - 'tests/staffing-source-cuts-browser.cjs'
       - 'tests/staffing-public-service-cuts-browser.cjs'
+      - 'tests/staffing-reader-flow.cjs'
       - 'staffing.html'
       - 'staffing.js'
       - '.github/workflows/staffing-source-cuts.yml'
@@ -25,3 +26,4 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/staffing-source-cuts-browser.cjs
       - run: node tests/staffing-public-service-cuts-browser.cjs
+      - run: node tests/staffing-reader-flow.cjs
