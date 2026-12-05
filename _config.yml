@@ -18,3 +18,4 @@ exclude:
   - data/open-canada-2026-11/harassment-violence-occurrences
   - data/ee-reports/esdc-federally-regulated-ee-annual-report-2025-en.pdf
   - data/ee-reports/esdc-federally-regulated-ee-annual-report-2024-en.pdf
+  - data/public-source-archive-2026-11-24/pbo-personnel-expenditure-db.xlsx

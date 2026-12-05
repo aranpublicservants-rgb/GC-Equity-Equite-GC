@@ -42,7 +42,10 @@ SELF = {OUT.name, REGISTER.name, PRIOR.name, 'source-reconciliation-2026-11-24.j
 
 
 # Entries excluded by standing site content rules, in addition to the register's own statuses.
-RULE_EXCLUDED = {'GC-0460': 'site content rule: no vaccination data'}
+RULE_EXCLUDED = {
+    'GC-0460': 'site content rule: no vaccination data',
+    'GC-0515': 'site content rule: no personnel spending tables',
+}
 # Reviewed "used in analysis" decisions (data/register-analysis-review-*.json). Text matching credits an entry whenever
 # its dataset page is linked; these entries were checked by reading the code.
 # Restored originals kept as per-organization partitions (assets/restored-datasets.json) and the result of the publisher
