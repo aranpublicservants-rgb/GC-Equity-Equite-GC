@@ -39,6 +39,8 @@ const server=http.createServer((req,res)=>{
     const titleBox=await profile.locator('h1').boundingBox();
     const before=await page.locator('#gce-global-shell').boundingBox();
     assert(titleBox.y<450,`profile title near the top: ${lang} ${width}px, title y=${titleBox.y}, header height=${before.height}`);
+    const overviewBox=await profile.locator('#'+overview).boundingBox();
+    assert(overviewBox.y < 844, `overview is visible at ${width}px in ${lang}`);
     assert.equal(await page.locator('.gce-profile-display-menu').evaluate(x=>x.open),false);
     const filters=profile.locator('.csis-profile-filters');
     assert.equal(await filters.evaluate(x=>x.open),false);

@@ -336,7 +336,10 @@ function setupDepartmentProfiles(){
    if(!refreshed.length)return;
    rows.splice(0,rows.length,...refreshed);groupRows();
   });
-  disclosure.after(directory);
+  if(main.hasAttribute('data-reader-first')){
+   const placeDirectory=()=>{if(smallSectionMenu.matches)disclosure.append(directory);else disclosure.after(directory);};
+   placeDirectory();smallSectionMenu.addEventListener('change',placeDirectory);
+  }else disclosure.after(directory);
   wireSectionMenu(disclosure);
   const openCurrent=()=>{if(smallSectionMenu.matches)return;const a=rows.find(row=>row.a.hash===location.hash);if(a)disclosure.open=true;};
   window.addEventListener('hashchange',openCurrent);
