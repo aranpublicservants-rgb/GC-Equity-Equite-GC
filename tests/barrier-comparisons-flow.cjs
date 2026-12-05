@@ -1,0 +1,85 @@
+const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const {chromium}=require('playwright');
+const live=process.env.GCE_TEST_LIVE_BASE;
+const root=process.env.GCE_TEST_REPO_ROOT||path.resolve(__dirname,'..');
+const local=http.createServer((req,res)=>{
+ const r=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://local.test').pathname));
+ if(r!==root&&!r.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
+ try{
+  const f=fs.statSync(r).isDirectory()?path.join(r,'index.html'):r,ext=path.extname(f);
+  res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=UTF-8','.css':'text/css','.js':'application/javascript','.csv':'text/csv'})[ext]||'application/octet-stream'});
+  fs.createReadStream(f).pipe(res);
+ }catch{res.writeHead(404);res.end();}
+});
+const csvLines=file=>fs.readFileSync(file,'utf8').replace(/^\ufeff/,'').trimEnd().split(/\r?\n/);
+const route='barrier-comparisons/';
+(async()=>{
+ if(!live)await new Promise(resolve=>local.listen(0,'127.0.0.1',resolve));
+ const base=live||'http://127.0.0.1:'+local.address().port+'/';
+ const browser=await chromium.launch({
+  executablePath:process.env.GCE_TEST_CHROMIUM,
+  ...(live&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})
+ });
+ try{
+  for(const lang of ['en','fr'])for(const width of [390,1280]){
+   const page=await browser.newPage({viewport:{width,height:850},acceptDownloads:true,ignoreHTTPSErrors:!!live});
+   if(live)page.on('response',r=>{if(r.status()===429&&new URL(r.url()).host===new URL(base).host){console.error('HTTP 429',r.url(),r.headers()['retry-after']);process.exit(29);}});
+   const response=await page.goto(new URL(route+'?lang='+lang+'&measure=q72',base).href,{waitUntil:'load'});
+   A.equal(response.status(),200);
+   const menu=page.locator('.gce-barrier-filter-menu');
+   await menu.waitFor();
+   A.equal(await menu.count(),1);
+   A.equal(await page.locator('#barrier-measure').count(),1);
+   A.equal(await menu.evaluate((node,l)=>node.parentElement.id===l,lang),width===390);
+   if(width===390){
+    const h1=await page.locator('article:not([hidden]) h1').boundingBox(),box=await menu.boundingBox();
+    A.ok(h1.y<box.y && h1.y<850,'phone title comes first and fits initial viewport');
+   }
+   else A.equal(await menu.evaluate(n=>n.parentElement.classList.contains('gce-page-layout')),true);
+   const search=page.locator('#barrier-organization'),measure=page.locator('#barrier-measure');
+   const q72=page.locator('#'+lang+'-q72'),rows=q72.locator('tbody tr');
+   const download=async(selector,filename,section=q72)=>{
+    const event=page.waitForEvent('download');
+    await section.locator(selector).click();const d=await event;
+    A.equal(d.suggestedFilename(),filename);return csvLines(await d.path());
+   };
+   A.equal(await rows.count(),44);
+   await search.fill('statistics');
+   A.equal(await q72.locator('tbody tr:not([hidden])').count(),1);
+   const filtered=await download('[data-download-filtered]',lang+'-q72-filtered.csv');
+   A.equal(filtered.length,2);
+   A.match(filtered[1],lang==='en'?/Statistics Canada/:/Statistique Canada/);
+   A.doesNotMatch(filtered[1],/Canada Revenue Agency|Agence du revenu du Canada/);
+   const full=await download('[data-download]',lang+'-q72.csv');
+   A.equal(full.length,45);
+   A.ok(full.includes(filtered[1]));
+   await search.fill('zzz-no-published-organization-zzz');
+   A.equal(await q72.locator('tbody tr:not([hidden])').count(),0);
+   A.equal(await q72.locator('[data-download-filtered]').isDisabled(),true);
+   A.equal(await q72.locator('[data-download]').isEnabled(),true);
+   await search.fill('');
+   await q72.locator('[data-sort]').first().click();
+   const expected=await rows.evaluateAll(rs=>rs.map(r=>Array.from(r.cells,c=>'"'+c.textContent.trim().replace(/"/g,'""')+'"').join(',')));
+   const sorted=await download('[data-download-filtered]',lang+'-q72-filtered.csv');
+   A.deepEqual(sorted.slice(1),expected,'filtered export follows the displayed sort');
+   await measure.selectOption('rep');
+   A.equal(await page.locator('article:not([hidden]) section[id*="-rep-"]:not([hidden])').count(),4);
+   await measure.selectOption('q72'); await search.fill('statistics');
+   const alternate=lang==='en'?'fr':'en';
+   await page.locator('header a[hreflang="'+alternate+'"]').first().evaluate(a=>a.click());
+   await page.waitForURL(u=>u.searchParams.get('lang')===alternate);
+   await menu.waitFor();
+   A.equal(await measure.inputValue(),'q72');
+   A.equal(await search.inputValue(),'statistics');
+   A.equal(await page.locator('#'+alternate+'-q72 tbody tr:not([hidden])').count(),1);
+   await page.setViewportSize({width:width===390?1280:390,height:850});
+   await page.waitForFunction(({alternate,width})=>{
+    const a=document.querySelector('.gce-barrier-filter-menu');
+    return width===390?a?.parentElement.classList.contains('gce-page-layout'):a?.parentElement.id===alternate;
+   },{alternate,width});
+   A.equal(await search.inputValue(),'statistics','reparenting does not reset filter state');
+   await page.close();
+   console.log('PASS Barrier Comparisons',lang,width);
+  }
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>{if(local.listening)local.close();});

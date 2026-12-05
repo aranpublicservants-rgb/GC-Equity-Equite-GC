@@ -1,0 +1,73 @@
+const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const {chromium}=require('playwright');
+const live=process.env.GCE_TEST_LIVE_BASE;
+const root=process.env.GCE_TEST_REPO_ROOT||path.resolve(__dirname,'..');
+const local=http.createServer((req,res)=>{
+ const r=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://local.test').pathname));
+ if(r!==root&&!r.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
+ try{
+  const f=fs.statSync(r).isDirectory()?path.join(r,'index.html'):r,ext=path.extname(f);
+  res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=UTF-8','.css':'text/css','.js':'application/javascript','.csv':'text/csv'})[ext]||'application/octet-stream'});
+  fs.createReadStream(f).pipe(res);
+ }catch{res.writeHead(404);res.end();}
+});
+const csvLines=file=>fs.readFileSync(file,'utf8').replace(/^\ufeff/,'').trimEnd().split(/\r?\n/);
+const route='youth-and-students/';
+(async()=>{
+ if(!live)await new Promise(resolve=>local.listen(0,'127.0.0.1',resolve));
+ const base=live||'http://127.0.0.1:'+local.address().port+'/';
+ const browser=await chromium.launch({
+  executablePath:process.env.GCE_TEST_CHROMIUM,
+  ...(live&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})
+ });
+ try{
+  for(const lang of ['en','fr'])for(const width of [390,1280]){
+   const fr=lang==='fr',p=await browser.newPage({viewport:{width,height:850},acceptDownloads:true,ignoreHTTPSErrors:!!live});
+   if(live)p.on('response',r=>{if(r.status()===429&&new URL(r.url()).host===new URL(base).host){console.error('HTTP 429',r.url(),r.headers()['retry-after']);process.exit(29);}});
+   const r=await p.goto(new URL(route+'?lang='+lang,base).href,{waitUntil:'load'}); A.equal(r.status(),200);
+   const title=p.locator('main h1'),jump=p.locator('.youth-first-results a'),menu=p.locator('.gce-section-menu');
+   const student=p.locator('#fswep-snapshot-comparison'),staff=p.locator('#youth-staffing-indicators');
+   await student.locator('table').waitFor();
+   await menu.waitFor();
+   A.equal(await menu.count(),1);
+   A.equal(await title.innerText(),fr?'Jeunes et étudiants dans la fonction publique fédérale':'Youth and students in the federal public service');
+   A.match(await jump.innerText(),fr?/résultats sur les présentations d’étudiants/:/student referral results/);
+   A.match(await student.locator('h2').innerText(),fr?/Demandes de présentation d’étudiants/:/Student referral requests/);
+   A.equal(await menu.evaluate(n=>n.parentElement.matches('main')),width===390);
+   if(width===390){
+    const t=await title.boundingBox(),j=await jump.boundingBox(),m=await menu.boundingBox();
+    A.ok(t.y<j.y&&j.y<m.y&&t.y<850,'phone shows title then student jump before menu');
+   }
+   A.equal(await p.locator('main > section').first().getAttribute('id'),'fswep-snapshot-comparison');
+   A.equal(await student.locator('tbody tr').count(),5);
+   const sourceHrefs=await student.locator('a[href*=".csv.gz"]').evaluateAll(as=>as.map(a=>new URL(a.href).pathname));
+   A.equal(sourceHrefs.length,2);
+   A.ok(sourceHrefs[0].endsWith('october-2-2026-single-tab.csv.gz')&&sourceHrefs[1].endsWith('november-5-2026-single-tab.csv.gz'));
+   await jump.click();await p.waitForURL(u=>u.hash==='#fswep-snapshot-comparison');
+   A.equal(await student.isVisible(),true);
+   const dl=p.waitForEvent('download');await student.getByRole('button',{name:fr?'Télécharger le sommaire (CSV)':'Download summary (CSV)'}).click();
+   const d=await dl;A.equal(d.suggestedFilename(),'fswep-referrals-snapshot-comparison-2026-'+lang+'.csv');
+   const csv=csvLines(await d.path());A.equal(csv.length,6);A.match(csv[1],/68628.*GC-0253/);A.match(csv[2],/72822.*GC-0254/);
+   A.ok(await staff.locator('table').first().isVisible());
+   A.equal(await staff.locator(':scope > article[data-source] > details').count(),1);
+   A.equal(await p.locator('main [data-lang="'+lang+'"] a[href*="youth-age-profile-2010-2026.csv"]').isVisible(),true);
+   A.equal(await p.locator('#staffing-experiences [data-lang="'+lang+'"] tbody tr').count(),4);
+   A.equal(await p.locator('#staffing-experiences a[href*="restored=GC-"]').count(),2);
+   await p.setViewportSize({width:width===390?1280:390,height:850});
+   await p.waitForFunction(w=>{
+    const n=document.querySelector('.gce-section-menu');
+    return n?.parentElement.matches('main')===(w!==390);
+   },width);
+   A.equal(await menu.count(),1);
+   await p.close();
+   console.log('PASS Youth and Students student-first flow',lang,width);
+  }
+  const p=await browser.newPage({javaScriptEnabled:false,ignoreHTTPSErrors:!!live});
+  A.equal((await p.goto(new URL(route,base).href)).status(),200);
+  await p.locator('.youth-first-results a').click();
+  await p.waitForURL(u=>u.hash==='#fswep-snapshot-comparison');
+  A.equal(await p.locator('#fswep-snapshot-comparison a[href$=".csv.gz"]').count(),2);
+  A.ok(await p.locator('main [data-lang="en"] table').first().isVisible());
+  await p.close();
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>{if(local.listening)local.close();});

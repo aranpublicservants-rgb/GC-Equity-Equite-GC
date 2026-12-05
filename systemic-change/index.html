@@ -11,10 +11,65 @@
 <script defer data-gce-built-in="true" src="../gc-built-in-ai.js?v=20261130-1"></script><link rel="stylesheet" href="../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><script src="../assets/workplace-support-nav.js?v=20261202-1" defer data-gce-support-nav></script></head>
 <body>
 <div id="app">
-<header class="site-header"><p><a href="../">GC Equity / Équité-GC</a></p><h1>Systemic change tools</h1><p class="intro">Outils de changement systémique</p></header>
-<main id="main"><noscript><p>This tool needs JavaScript to run. Cet outil a besoin de JavaScript pour fonctionner.</p></noscript><p>Tools for finding barriers in published data, reviewing HR processes and decisions, and following commitments in the federal public service.</p></main>
+<a class="skip" href="#main">Skip to main content / <span lang="fr">Passer au contenu principal</span></a>
+<header class="site-header">
+<p><a href="../">GC Equity / <span lang="fr">Équité-GC</span></a></p>
+<h1>Systemic change tools <span lang="fr">/ Outils de changement systémique</span></h1>
+</header>
+<main id="main" tabindex="-1">
+<section id="systemic-start-en" lang="en" aria-labelledby="systemic-start-title-en">
+<h2 id="systemic-start-title-en">Choose a task</h2>
+<p>Use these tools to find barriers, review workplace decisions and follow up on commitments. Some tools need JavaScript to work.</p>
+<ul>
+<li><a href="department-evidence-explorer/?lang=en">Explore data about your department</a></li>
+<li><a href="hr-process-toolkit/?lang=en">Make hiring and workplace processes fairer</a></li>
+<li><a href="decision-equity-check/?lang=en">Check whether a decision is fair</a></li>
+<li><a href="commitments-tracker/?lang=en">Track action on commitments</a></li>
+</ul>
+<p><a href="../companion-sites/?lang=en">See all websites and what they do</a></p>
+</section>
+<section id="systemic-start-fr" lang="fr" aria-labelledby="systemic-start-title-fr">
+<h2 id="systemic-start-title-fr">Choisir une tâche</h2>
+<p>Utilisez ces outils pour repérer les obstacles, examiner les décisions en milieu de travail et suivre les engagements. Certains outils nécessitent JavaScript.</p>
+<ul>
+<li><a href="department-evidence-explorer/?lang=fr">Explorer les données de votre ministère</a></li>
+<li><a href="hr-process-toolkit/?lang=fr">Rendre les processus d’embauche et de travail plus équitables</a></li>
+<li><a href="decision-equity-check/?lang=fr">Vérifier si une décision est équitable</a></li>
+<li><a href="commitments-tracker/?lang=fr">Suivre les mesures prises à la suite des engagements</a></li>
+</ul>
+<p><a href="../companion-sites/?lang=fr">Voir tous les sites et leur utilité</a></p>
+</section>
+</main>
 </div>
 <script src="tools-content.js?v=20261122-5"></script>
 <script src="tools.js?v=20261124-dedup-1"></script>
+<script>
+(() => {
+  'use strict';
+  const app = document.getElementById('app');
+  const directoryPath = new URL('../companion-sites/', location.href).pathname;
+  function prioritizeTasks() {
+    const main = app.querySelector('#main');
+    const cards = main && [...main.querySelectorAll(':scope > .cards')];
+    if (!cards?.length) return;
+    const directory = [...main.querySelectorAll(':scope > section.notice')].find(section =>
+      [...section.querySelectorAll('a[href]')].some(a => a.origin === location.origin && a.pathname === directoryPath)
+    );
+    if (!directory) return;
+    const context = main.querySelector(':scope > p.notice');
+    const last = cards[cards.length - 1];
+    if (context && context.nextElementSibling === directory && last.nextElementSibling === context) return;
+    if (!context && last.nextElementSibling === directory) return;
+    // Move existing notices without rebuilding the live tool links or discarding the selected department.
+    if (context) last.after(context, directory);
+    else last.after(directory);
+  }
+  prioritizeTasks();
+  // The builder keeps the main element and dispatches this event after refreshing its contents.
+  app.addEventListener('gce:content-rendered', prioritizeTasks, true);
+  // Before the shared layout mounts, the builder can instead replace the app's direct children.
+  new MutationObserver(prioritizeTasks).observe(app, {childList: true});
+})();
+</script>
 </body>
 </html>
