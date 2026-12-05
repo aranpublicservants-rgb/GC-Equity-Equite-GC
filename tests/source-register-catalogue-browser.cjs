@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),status=JSON.parse(fs.readFileSync(path.j
 const included=status.rows.filter(x=>!x.excluded);
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.json':'application/json'};
 const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!file.startsWith(root+path.sep)){res.writeHead(403);return res.end()}fs.readFile(file,(e,b)=>{if(e){res.writeHead(404);return res.end()}res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream'});res.end(b)})});
-(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';const browser=await chromium.launch({headless:true});try{for(const [lang,options] of [['en',{viewport:{width:1366,height:900}}],['fr',{...devices['Pixel 5']}]]){
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';const browser=await chromium.launch({headless:true});try{for(const lang of ['en','fr'])for(const options of [{viewport:{width:1366,height:900}},{...devices['Pixel 5']}]){
  const ctx=await browser.newContext(options),page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'data-catalogue.html?lang='+lang);
  await page.waitForFunction(n=>document.querySelector('#count').textContent.includes(String(n)),included.length,{timeout:30000});
  const more=page.locator('#catalogue-advanced'),firstArchive=page.locator('#additional-source-downloads');
@@ -36,5 +36,5 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
  const [csv]=await Promise.all([page.waitForEvent('download'),page.locator('#download').click()]);assert.equal(csv.suggestedFilename(),'gc-equity-sources.csv');
  const lines=fs.readFileSync(await csv.path(),'utf8').split('\r\n');assert.equal(lines.length,2);assert.match(lines[1],/GC-0342/);
  await page.locator('#q').fill('GC-0460');assert.equal(await page.locator('#records tr').count(),0,'excluded vaccination source is absent');
- assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+3),'no page-level overflow');assert.deepEqual(errors,[]);await ctx.close();
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+3),'no page-level overflow');assert.deepEqual(errors,[]);console.log('PASS catalogue '+lang+' '+options.viewport.width);await ctx.close();
  }console.log('PASS: source register catalogue, archived copies, branch partitions, excluded sources, English and French desktop/mobile');}finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exit(1)});
