@@ -5,12 +5,27 @@
 @media(max-width:380px){.wrap{width:calc(100% - 24px)}.brandname{max-width:185px}.brand{gap:9px}.monogram{width:37px;height:37px;font-size:.72rem}.kpi .value{font-size:1.9rem}.kpi{padding:14px}.control,.control.wide{min-width:100%}.downloadgrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 @media print{body{background:#fff;font-size:10pt}.wrap{width:100%}.utility,.navigation,.topactions,.herofooter,.toolbar,.pager,.btn,.downloadgrid,.skip,.related,#downloads,.footer{display:none!important}.brandinner{min-height:60px}.hero{padding:25px 0 0}.hero h1{font-size:26pt}.section{padding-top:26px}.panel{box-shadow:none;break-inside:avoid}.kpis{gap:8px}.kpi{min-height:130px;padding:14px}.kpi .value{font-size:25pt}.grid2{gap:12px}.sectionhead{margin-bottom:14px}.tablewrap{overflow:visible;border:0}.tablewrap table{font-size:8pt}thead{display:table-header-group}tr{break-inside:avoid}h2,h3{break-after:avoid}.sources{grid-template-columns:1fr}.tablemeta{font-size:8pt}.notice{font-size:9pt}.helpdetails[open]{display:block}}
+/* Keep the standalone controls for the downloadable offline page. Their
+   hosted equivalent is already provided by the shared GC Equity shell. */
+body.isc-racialized-profile:has(>#gce-global-shell)>:is(.utility,.navigation){display:none}
+body.isc-racialized-profile:has(>#gce-global-shell)>.brandrow{
+ position:absolute;width:1px;height:1px;overflow:hidden;visibility:hidden;clip-path:inset(50%)
+}
+.isc-racialized-profile #isc-parent-link{display:inline-block;margin-bottom:.85rem;font-weight:600}
+.isc-racialized-profile:has(>#gce-global-shell) .hero{padding-top:1rem}
+html:not([data-theme="dark"]):not([data-theme="contrast"]) .isc-racialized-profile{
+ --teal:#255985;--teal-light:#edf5ff;--cream:#fff
+}
+html:not([data-theme="dark"]):not([data-theme="contrast"]) .isc-racialized-profile .sectionhead h2{
+ background:#e5f1fb;border-radius:.35rem;padding:.25rem .5rem
+}
+@media print{.isc-racialized-profile #isc-parent-link{display:none}}
 </style><link rel="stylesheet" href="../branch-comparison.css"><link rel="stylesheet" href="../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
-<body><a class="skip" href="#main"><span data-fr="Passer au contenu principal" >Skip to main content</span></a>
+<body class="isc-racialized-profile"><a class="skip skip-link" href="#main"><span data-fr="Passer au contenu principal" >Skip to main content</span></a>
 <div class="utility"><div class="wrap"><span data-fr="Une ressource indépendante du RAAR. Ce site n’est pas un site du gouvernement du Canada." >An independent ARAN resource. Not a Government of Canada website.</span><span class="right">Indigenous Services Canada / Services aux Autochtones Canada</span></div></div>
 <header class="brandrow"><div class="wrap brandinner"><a class="brand" href="#overview"><span class="monogram" aria-hidden="true">ARAN</span><span class="brandname"><span data-fr="Réseau des ambassadeurs anti-racisme" >Anti-Racism Ambassadors Network</span><small data-fr="Ressource de données sur SAC" >ISC data resource</small></span></a><div class="topactions"><a class="textlink" href="https://aranpublicservants-rgb.github.io/aran-raar/"><span data-fr="Site du RAAR" >ARAN website</span></a><button class="language" id="language" lang="fr" type="button">Français</button></div></div></header>
 <nav class="navigation" aria-label="Main navigation" data-label-fr="Navigation principale"><div class="wrap navinner"><div class="navlinks"><a href="#overview" aria-current="location"><span data-fr="Aperçu" >Overview</span></a><a href="#representation"><span data-fr="Représentation" >Representation</span></a><a href="#staffing"><span data-fr="Dotation" >Staffing</span></a><a href="#pses"><span data-fr="Sondage du personnel" >Employee survey</span></a><a href="#branches"><span data-fr="Secteurs de SAC" >ISC branches</span></a><a href="#snps"><span data-fr="Sondage sur la dotation" >Staffing survey</span></a><a href="#sources"><span data-fr="Sources" >Sources</span></a></div><span class="verified"><span data-fr="Mise à jour : 6 nov. 2026" >Updated 6 Nov. 2026</span></span></div></nav>
-<main id="main" tabindex="-1"><div class="wrap"><section class="hero" id="overview" aria-labelledby="page-title"><p class="eyebrow"><span data-fr="Équité en matière d’emploi à SAC" >Employment equity at ISC</span></p><h1 data-fr="Les employés racisés à SAC" id="page-title">Racialized employees at ISC</h1><p data-fr="Explorez la représentation, l’accès aux possibilités de dotation et l’expérience du personnel à Services aux Autochtones Canada. Chaque vue précise sa source, sa période de référence et sa population." class="intro">Explore representation, access to staffing opportunities, and workplace experiences at Indigenous Services Canada. Each view identifies its source, reporting period, and population.</p><div class="herofooter"><a class="btn" href="#pses"><span data-fr="Explorer le sondage du personnel" >Explore the employee survey</span></a><a class="btn secondary" href="#downloads"><span data-fr="Télécharger les données" >Download the data</span></a><span class="date"><span data-fr="Sources examinées le 6 novembre 2026" >Sources reviewed 6 November 2026</span></span></div>
+<main id="main" tabindex="-1"><div class="wrap"><section class="hero" id="overview" aria-labelledby="page-title"><a id="isc-parent-link" href="../?lang=en" data-fr="Retour à Services aux Autochtones Canada">Back to Indigenous Services Canada</a><p class="eyebrow"><span data-fr="Équité en matière d’emploi à SAC" >Employment equity at ISC</span></p><h1 data-fr="Les employés racisés à SAC" id="page-title">Racialized employees at ISC</h1><p data-fr="Explorez la représentation, l’accès aux possibilités de dotation et l’expérience du personnel à Services aux Autochtones Canada. Chaque vue précise sa source, sa période de référence et sa population." class="intro">Explore representation, access to staffing opportunities, and workplace experiences at Indigenous Services Canada. Each view identifies its source, reporting period, and population.</p><div class="herofooter"><a class="btn" href="#pses"><span data-fr="Explorer le sondage du personnel" >Explore the employee survey</span></a><a class="btn secondary" href="#downloads"><span data-fr="Télécharger les données" >Download the data</span></a><span class="date"><span data-fr="Sources examinées le 6 novembre 2026" >Sources reviewed 6 November 2026</span></span></div>
 <div class="kpis"><article class="kpi"><p class="klabel"><span data-fr="Représentation des employés racisés" >Racialized representation</span></p><p class="value"><span data-fr="21,0 %" >21.0%</span></p><p class="desc"><span data-fr="1 759 des 8 389 employés de SAC" >1,759 of 8,389 ISC employees</span></p><p class="smallnote"><span data-fr="Population d’EE du SCT, 31 mars 2025" >TBS employment equity population, 31 March 2025</span></p><a class="smallsource" href="#source-tbs-representation"><span data-fr="Source et portée" >Source and scope</span></a></article>
 <article class="kpi accent"><p class="klabel"><span data-fr="Sous la disponibilité ministérielle" >Below departmental availability</span></p><p class="value"><span data-fr="160" >160</span></p><p class="desc"><span data-fr="Employés de moins que le nombre de référence publié" >Fewer employees than the published benchmark</span></p><p class="smallnote"><span data-fr="DPA de SAC : 22,9 %. Écart : 1,9 point de pourcentage." >ISC availability: 22.9%. Difference: 1.9 percentage points.</span></p><a class="smallsource" href="#representation"><span data-fr="Voir la comparaison" >View the comparison</span></a></article>
 <article class="kpi"><p class="klabel"><span data-fr="Parler du racisme sans crainte" >Safe to speak about racism</span></p><p class="value"><span data-fr="62 %" >62%</span></p><p class="desc"><span data-fr="Des répondants racisés sont d’accord" >Racialized respondents agreed</span></p><p class="smallnote"><span data-fr="76 % des répondants non racisés. SAFF 2024, Q24." >76% of non-racialized respondents. PSES 2024, Q24.</span></p><a class="smallsource" href="#pses"><span data-fr="Voir les résultats du sondage" >View the survey results</span></a></article>
@@ -54,7 +69,7 @@ function csv(rows){return '\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replac
 function save(text,name,type='text/csv;charset=utf-8'){const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);$('announcement').textContent=L('Download prepared.','Téléchargement préparé.');}
 const OUT={};function exportView(name){const x=OUT[name];if(x)save(csv([x.headers,...x.rows]),'ARAN-ISC-'+name+'-'+lang+'.csv');}
 const staticNodes=[...document.querySelectorAll('[data-fr]')];for(const n of staticNodes)n.dataset.en=n.textContent;
-function translate(){document.documentElement.lang=lang==='fr'?'fr-CA':'en-CA';document.title=L('Racialized employees at ISC | ARAN','Les employés racisés à SAC | RAAR');for(const n of staticNodes)n.textContent=n.dataset[lang];for(const n of document.querySelectorAll('[data-label-fr]')){if(!n.dataset.labelEn)n.dataset.labelEn=n.getAttribute('aria-label');n.setAttribute('aria-label',lang==='fr'?n.dataset.labelFr:n.dataset.labelEn);}for(const n of document.querySelectorAll('[data-placeholder-fr]')){if(!n.dataset.placeholderEn)n.dataset.placeholderEn=n.placeholder;n.placeholder=lang==='fr'?n.dataset.placeholderFr:n.dataset.placeholderEn;}$('language').textContent=L('Français','English');$('language').lang=L('fr','en');$('language').setAttribute('aria-label',L('Afficher ce site en français','View this website in English'));document.querySelector('.monogram').textContent=L('ARAN','RAAR');}
+function translate(){document.documentElement.lang=lang==='fr'?'fr-CA':'en-CA';document.title=L('Racialized employees at ISC | ARAN','Les employés racisés à SAC | RAAR');for(const n of staticNodes)n.textContent=n.dataset[lang];for(const n of document.querySelectorAll('[data-label-fr]')){if(!n.dataset.labelEn)n.dataset.labelEn=n.getAttribute('aria-label');n.setAttribute('aria-label',lang==='fr'?n.dataset.labelFr:n.dataset.labelEn);}for(const n of document.querySelectorAll('[data-placeholder-fr]')){if(!n.dataset.placeholderEn)n.dataset.placeholderEn=n.placeholder;n.placeholder=lang==='fr'?n.dataset.placeholderFr:n.dataset.placeholderEn;}$('language').textContent=L('Français','English');$('language').lang=L('fr','en');$('language').setAttribute('aria-label',L('Afficher ce site en français','View this website in English'));document.querySelector('.monogram').textContent=L('ARAN','RAAR');$('isc-parent-link').setAttribute('href','../?lang='+lang);}
 function repRender(){
  const r=D.representation,head=[L('31 March','31 mars'),L('ISC employees in scope','Effectif de SAC visé'),L('Racialized employees','Employés racisés'),L('Representation','Représentation'),L('ISC availability','DPA de SAC'),L('Expected count','Nombre attendu'),L('Count gap','Écart en nombre'),L('Gap (pp)','Écart (points)')];
  table('rep-table',head,r.slice().reverse().map(x=>[x.year,nf(x.total),nf(x.count),pct(x.share,1),pct(x.wfa,1),nf(x.expected),nf(x.gap),points(x.share,x.wfa,1)]),L('ISC employment equity population, representation and departmental availability. TBS, 2021–2025.','Population d’EE de SAC, représentation et DPA ministérielle. SCT, 2021–2025.'),['','n','n','n','n','n','n','n']);
@@ -139,6 +154,29 @@ $('s-year').addEventListener('change',()=>{ $('s-question').innerHTML='';snpsGro
 for(const [id,key]of [['rep-csv','rep'],['sub-csv','sub'],['psc-csv','psc'],['pses-csv','pses'],['branch-csv','branch'],['snps-csv','snps'],['raw-csv','raw']])$(id).addEventListener('click',()=>exportView(key));
 for(const a of document.querySelectorAll('[data-download]'))a.addEventListener('click',e=>{e.preventDefault();allDownload(a.dataset.download);});$('print').addEventListener('click',()=>window.print());
 for(const a of document.querySelectorAll('.navlinks a'))a.addEventListener('click',()=>{for(const b of document.querySelectorAll('.navlinks a'))b.removeAttribute('aria-current');a.setAttribute('aria-current','location');});
+// On phones, read the title and scope before opening the section list.
+const narrow = matchMedia('(max-width:850px)');
+const main = $('main');
+const hero = $('overview');
+function placeSectionMenu() {
+  const layout = main.parentElement;
+  if (!layout.classList.contains('gce-page-layout')) return false;
+  const menu = layout.querySelector('.gce-section-menu');
+  if (!menu) return false;
+  const placed = narrow.matches ? hero.nextElementSibling === menu : main.previousElementSibling === menu;
+  if (!placed) {
+    const keepFocus = menu.contains(document.activeElement) ? document.activeElement : null;
+    if (narrow.matches) hero.after(menu);
+    else main.before(menu);
+    keepFocus?.focus({preventScroll:true});
+  }
+  return true;
+}
+if (!placeSectionMenu()) {
+  const observer = new MutationObserver(() => { if (placeSectionMenu()) observer.disconnect(); });
+  observer.observe(document.body, {childList:true,subtree:true});
+}
+narrow.addEventListener('change',placeSectionMenu);
 render();
 })();
 </script></body></html>

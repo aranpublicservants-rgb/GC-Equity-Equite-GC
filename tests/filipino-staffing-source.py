@@ -29,7 +29,16 @@ assert len(extract) == 844 and len({r['question'] for r in extract}) == 237
 assert extract == source, 'Every published cell, including zeros, must exactly match the source.'
 
 page = (ROOT / 'communities/filipino/index.html').read_text(encoding='utf-8')
-section = page.split('<section id="staffing-survey"', 1)[1].split('</section>', 1)[0]
+# The survey contains nested organization sections; stop at the outer close.
+survey = page.split('<section id="staffing-survey"', 1)[1]
+depth = 1
+for tag in re.finditer(r'</?section\b[^>]*>', survey):
+    depth += -1 if tag[0].startswith('</') else 1
+    if depth == 0:
+        section = survey[:tag.start()]
+        break
+else:
+    raise AssertionError('Missing end of the Filipino staffing survey section')
 codes = {'STA_14A', 'STA_13', 'STA_01E', 'STA_01F', 'STA_01A', 'STA_09C', 'STA_04'}
 for lang in ('en', 'fr'):
     body = section.split(f'<div class="body {lang}"', 1)[1]

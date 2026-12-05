@@ -1,0 +1,32 @@
+name: Filipino published staffing results by organization
+on:
+  pull_request:
+    paths:
+      - 'communities/filipino/index.html'
+      - 'communities/filipino/staffing-barriers-organizations.csv'
+      - 'racialized-racises/asian/page.js'
+      - 'racialized-racises/asian/staffing-barriers-organizations.csv'
+      - 'tests/filipino-staffing-by-organization.cjs'
+      - '.github/workflows/filipino-staffing-by-organization.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify exact published organization rows, scoped CSV, and scope-safe links
+        run: |
+          python -m http.server 8391 --bind 127.0.0.1 >/tmp/filipino-staffing-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8391/communities/filipino/ >/dev/null && break
+            sleep 1
+          done
+          node tests/filipino-staffing-by-organization.cjs
