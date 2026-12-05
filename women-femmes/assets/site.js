@@ -238,7 +238,7 @@
     var out = document.getElementById('brOut'), st = document.getElementById('brStatus');
     var bwrap = document.getElementById('brBranchWrap'), mwrap = document.getElementById('brMeasureWrap');
     if (!dsel || !out) return;
-    var IDX = null, DEPT = null, DEPTMETA = null;
+    var IDX = null, DEPT = null, DEPTMETA = null, deptRequest = 0;
     function view() { var r = document.querySelector('input[name="brView"]:checked'); return r ? r.value : 'branch'; }
     function nm(o) { return isFr() ? o.fr : o.en; }
     function fillDepts() {
@@ -323,12 +323,20 @@
       }
     }
     function loadDept(id) {
+      // Branch IDs are scoped to an organization, so an earlier response must not replace the current one.
+      var request = ++deptRequest;
+      function current() { return request === deptRequest && dsel.value === id; }
       DEPT = null; DEPTMETA = null; out.innerHTML = ''; fillBranches();
       if (!id) { st.textContent = ''; return; }
       DEPTMETA = IDX.depts.filter(function (d) { return d.id === id; })[0];
       st.textContent = tr('Loading branch results…', 'Chargement des résultats par direction générale…');
-      getJSON('data/branches/' + id + '.json').then(function (d) { DEPT = d; fillBranches(); render(); })
-        .catch(function () { st.textContent = tr('The branch data could not be loaded. Try reloading the page.', 'Les données par direction générale n’ont pas pu être chargées. Essayez de recharger la page.'); });
+      getJSON('data/branches/' + id + '.json').then(function (d) {
+        if (!current()) return;
+        DEPT = d; fillBranches(); render();
+      }).catch(function () {
+        if (!current()) return;
+        st.textContent = tr('The branch data could not be loaded. Try reloading the page.', 'Les données par direction générale n’ont pas pu être chargées. Essayez de recharger la page.');
+      });
     }
     dsel.addEventListener('change', function () { bsel.value = ''; loadDept(dsel.value); });
     bsel.addEventListener('change', render);

@@ -1,0 +1,27 @@
+name: Women branch selector keeps the selected organization
+on:
+  pull_request:
+    paths:
+      - women-femmes/index.html
+      - women-femmes/assets/site.js
+      - women-femmes/data/branches/index.json
+      - women-femmes/data/branches/9.json
+      - women-femmes/data/branches/91.json
+      - tests/women-branch-response-guard.cjs
+      - .github/workflows/women-branch-response-guard.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  branch-response-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify current branch data after delayed responses
+        run: node tests/women-branch-response-guard.cjs
