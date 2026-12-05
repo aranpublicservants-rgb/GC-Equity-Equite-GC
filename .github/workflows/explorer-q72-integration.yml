@@ -1,0 +1,27 @@
+name: Exact racism complaint resolution comparison in Explorer
+on:
+  pull_request:
+    paths:
+      - 'explorer.html'
+      - 'assets/q72-organization-comparison.js'
+      - 'tests/q72-organization-comparison.cjs'
+      - 'tests/explorer-q72-integration.cjs'
+      - 'tests/explorer-q72-mobile-first-viewport.cjs'
+      - '.github/workflows/explorer-q72-integration.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify conditional bases, coverage, keyboard access and legacy links
+        run: |
+          node tests/q72-organization-comparison.cjs
+          node tests/explorer-q72-integration.cjs
+          node tests/explorer-q72-mobile-first-viewport.cjs
