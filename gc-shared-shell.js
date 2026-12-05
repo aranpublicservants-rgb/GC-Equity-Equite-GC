@@ -94,7 +94,8 @@ function mount(){
    };
    label();
    const title=main.querySelector(':scope > h1,:scope > header:has(h1)');
-   if(title)title.after(paragraph);else main.prepend(paragraph);
+   const tools=main.querySelector('[data-gce-profile-tools]');
+   if(tools)tools.append(paragraph);else if(title)title.after(paragraph);else main.prepend(paragraph);
    new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   }).catch(()=>{});
  }
@@ -224,6 +225,19 @@ const makeSelect=(name,choices)=>{
 const theme=makeSelect('theme',[['light','Light','Clair'],['dark','Dark','Sombre'],['contrast','High contrast','Contraste élevé']]);
 const size=makeSelect('size',[['standard','Standard','Normal'],['large','Large','Grand'],['larger','Larger','Plus grand'],['largest','Largest','Très grand']]);
 bar.querySelector('.gce-global-inner').append(controls);
+const profileTools=document.querySelector('main[data-reader-first] [data-gce-profile-tools]');
+let displaySummary;
+if(profileTools){
+ const displayMenu=document.createElement('details');displayMenu.className='gce-profile-display-menu';
+ displaySummary=document.createElement('summary');
+ controls.before(displayMenu);displayMenu.append(displaySummary,controls);
+ // Reuse the one explorer without making it the first task on a department profile.
+ const placeExplorer=()=>{const explorer=document.getElementById('gce-chart-explorer');if(!explorer)return false;profileTools.prepend(explorer);return true;};
+ if(!placeExplorer()){
+  const observer=new MutationObserver(()=>{if(placeExplorer())observer.disconnect();});
+  observer.observe(document.body,{childList:true});
+ }
+}
 const validTheme=x=>['light','dark','contrast'].includes(x)?x:'light';
 const validSize=x=>['standard','large','larger','largest'].includes(x)?x:'standard';
 function setTheme(value){
@@ -249,6 +263,7 @@ size.select.addEventListener('change',()=>setSize(size.select.value));
 setTheme(read('gcEquityTheme',root.dataset.theme||'light'));
 setSize(read('gcEquityTextSize','standard'));
 function refreshLabels(){
+ if(displaySummary)displaySummary.textContent=t('Display options','Options d’affichage');
  controls.setAttribute('role','group');controls.setAttribute('aria-label',t('Accessibility options','Options d’accessibilité'));
  theme.caption.textContent=t('Display','Affichage');size.caption.textContent=t('Text size','Taille du texte');
  controls.querySelectorAll('option').forEach(o=>o.textContent=french()?o.dataset.fr:o.dataset.en);
@@ -296,18 +311,31 @@ function setupDepartmentProfiles(){
   const directory=document.createElement('a');directory.className='gce-dept-switch';const url=new URL('organizations.html',bar.querySelector('.gce-global-brand').href);url.searchParams.set('lang',fr?'fr':'en');url.hash='filters';directory.href=url.href;directory.textContent=T('Choose another department or agency','Choisir un autre ministère ou organisme');
   const originalTitle=nav.querySelector(':scope > p');if(originalTitle)originalTitle.classList.add('gce-dept-original-title');
   list.classList.add('gce-dept-topic-list');list.before(disclosure);disclosure.append(summary,list);
-  // Group consecutive sections, retaining the exact order in the article.
-  // The sidebar is a table of contents, not a second independently sorted outline.
-  let prior=null,sub=null;
-  for(const row of rows){
-   const group=departmentTopics.find(x=>x[3].includes(row.key))||['other','Department-specific topics','Sujets propres à cet organisme',[]];
-   if(group[0]!==prior){
-    const li=document.createElement('li');li.className='gce-dept-topic';const heading=document.createElement('p');heading.className='gce-dept-topic-title';heading.textContent=T(group[1],group[2]);
-    sub=document.createElement('ol');li.append(heading,sub);list.append(li);prior=group[0];
+  // The table of contents follows the article, including sections added as its data loads.
+  function groupRows(){
+   let prior=null,sub=null;
+   for(const row of rows){
+    const group=main.hasAttribute('data-reader-first')&&row.key==='data-guide'
+     ?departmentTopics.find(x=>x[0]==='sources')
+     :departmentTopics.find(x=>x[3].includes(row.key))||['other','Department-specific topics','Sujets propres à cet organisme',[]];
+    if(group[0]!==prior){
+     const li=document.createElement('li');li.className='gce-dept-topic';const heading=document.createElement('p');heading.className='gce-dept-topic-title';heading.textContent=T(group[1],group[2]);
+     sub=document.createElement('ol');li.append(heading,sub);list.append(li);prior=group[0];
+    }
+    sub.append(row.li);
+    const label=departmentLabels[row.key];if(label&&!row.a.querySelector('span'))row.a.textContent=label[fr?1:0];
    }
-   sub.append(row.li);
-   const label=departmentLabels[row.key];if(label&&!row.a.querySelector('span'))row.a.textContent=label[fr?1:0];
   }
+  groupRows();
+  document.addEventListener('gce-department-coverage-updated',event=>{
+   if(event.detail?.language!==profile.lang)return;
+   const refreshed=[...list.children].map(li=>{
+    const a=li.querySelector(':scope > a[href^="#"]');if(!a)return null;
+    const id=a.hash.slice(1);return {li,a,id,key:departmentAliases[id]||id};
+   }).filter(Boolean);
+   if(!refreshed.length)return;
+   rows.splice(0,rows.length,...refreshed);groupRows();
+  });
   disclosure.after(directory);
   wireSectionMenu(disclosure);
   const openCurrent=()=>{if(smallSectionMenu.matches)return;const a=rows.find(row=>row.a.hash===location.hash);if(a)disclosure.open=true;};
@@ -534,7 +562,9 @@ function merge(){
   actions.classList.add('gce-profile-actions');
   const label=()=>actions.setAttribute('aria-label',french()?'Actions pour ce ministère ou organisme':'Actions for this department or agency');
   label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  actions.setAttribute('role','navigation');main.prepend(actions);
+  actions.setAttribute('role','navigation');
+  const profileTools=main.querySelector('[data-gce-profile-tools]');
+  if(profileTools)profileTools.append(actions);else main.prepend(actions);
  }
  legacy.classList.add('gce-merged-legacy-header');legacy.setAttribute('aria-hidden','true');
  for(const el of legacy.querySelectorAll('a,button'))el.tabIndex=-1;
