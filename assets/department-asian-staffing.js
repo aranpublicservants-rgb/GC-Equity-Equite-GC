@@ -13,7 +13,17 @@
     ['global-affairs-canada', 'Global Affairs Canada'],
     ['health-canada', 'Health Canada'],
     ['shared-services-canada', 'Shared Services Canada'],
-    ['statistics-canada', 'Statistics Canada']
+    ['statistics-canada', 'Statistics Canada'],
+    ['agriculture-and-agri-food-canada', 'Agriculture and Agri-Food Canada'],
+    ['correctional-service-canada', 'Correctional Service Canada'],
+    ['department-of-justice-canada', 'Department of Justice Canada'],
+    ['immigration-and-refugee-board-of-canada', 'Immigration and Refugee Board of Canada'],
+    ['innovation-science-and-economic-development-canada', 'Innovation, Science and Economic Development Canada'],
+    ['natural-resources-canada', 'Natural Resources Canada'],
+    ['public-health-agency-of-canada', 'Public Health Agency of Canada'],
+    ['public-safety-canada', 'Public Safety Canada'],
+    ['transport-canada', 'Transport Canada'],
+    ['treasury-board-of-canada-secretariat', 'Treasury Board of Canada Secretariat']
   ]);
   let org;
   try { org = JSON.parse(profile.textContent); } catch { return; }
@@ -109,8 +119,8 @@
         ? t('The results could not be loaded here. Use the source links below.', 'Impossible de charger les résultats ici. Utilisez les liens vers les sources ci-dessous.')
         : t('No matching rows are available in this extract.', 'Aucune ligne correspondante ne figure dans cet extrait.'));
     } else {
-      el('p', aside, t('Share of eligible respondents who said biases or barriers disadvantaged them in a staffing process. An unlisted subgroup is not a zero. The weighted base is not a headcount. Interpret results based on small weighted bases with care.',
-        'Part des répondants admissibles qui ont déclaré que des préjugés ou des obstacles les avaient désavantagés dans un processus de dotation. L’absence d’un sous-groupe ne signifie pas zéro. La base pondérée n’est pas un effectif. Interprétez avec prudence les résultats fondés sur de petites bases.'));
+      el('p', aside, t('The results cover eligible respondents who took part in an advertised staffing process from April 1, 2024 to March 31, 2025. They were asked whether biases or barriers disadvantaged them. A subgroup not shown does not mean zero. The weighted base is not a headcount. Interpret results based on small weighted bases with care.',
+        'Les résultats concernent les répondants admissibles qui ont participé à un processus de dotation annoncé du 1er avril 2024 au 31 mars 2025. On leur a demandé si des préjugés ou des obstacles les avaient désavantagés. L’absence d’un sous-groupe ne signifie pas zéro. La base pondérée n’est pas un effectif. Interprétez avec prudence les résultats fondés sur de petites bases.'));
       const region = el('div', aside);
       region.className = 'table-scroll';
       region.dataset.exportReady = 'true';
