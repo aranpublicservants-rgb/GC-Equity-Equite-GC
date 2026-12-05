@@ -12,6 +12,27 @@ const server=http.createServer(async(req,res)=>{try{
   await Promise.all([390,1280].flatMap(width=>['en','fr'].map(async lang=>{
    const p=await b.newPage({viewport:{width,height:900}});try{
     await p.goto(base+''+slug+'/?lang='+lang,{waitUntil:'domcontentloaded'});
+    if(slug==='duty-to-accommodate'){
+     const layout=await p.evaluate(()=>{
+      const first=document.querySelector('.first-visit'),title=document.querySelector('#top h1');
+      const ids=[...document.querySelectorAll('#content > section[id]')].map(s=>s.id);
+      const aux=document.querySelector('.section-descriptions');
+      return {titleBeforeShortcuts:!!(title.compareDocumentPosition(first)&Node.DOCUMENT_POSITION_FOLLOWING),ids,optionalCards:aux.matches('details:not([open])'),descAfterAudit:!!(document.querySelector('#accessibility').compareDocumentPosition(aux)&Node.DOCUMENT_POSITION_FOLLOWING)};
+     });
+     A.equal(layout.titleBeforeShortcuts,true);
+     A.deepEqual(layout.ids.filter(x=>['evidence','employees','accessibility'].includes(x)),['evidence','employees','accessibility']);
+     A.equal(layout.optionalCards,true);
+     A.equal(layout.descAfterAudit,true);
+     const audience=p.locator('.first-visit [lang="'+lang+'"]');
+     for(const target of ['employees','medical','privacy','unresolved','compare-workplace-results','accessibility']){
+      A.ok(await audience.locator('[href="#'+target+'"]').isVisible(),'missing direct shortcut: '+target);
+     }
+     await p.locator('.gce-section-menu').waitFor({state:'attached'});
+     for(const target of ['evidence','employees','accessibility','official']){
+      await p.locator('.gce-section-menu nav a[href="#'+target+'"]').waitFor({state:'attached'});
+     }
+     A.equal(await p.locator('header.top nav>a:visible').count(),0);
+    }
     const c=p.locator('#compare-workplace-results');
     const jump=slug==='recourse'?p.locator('#start a[href="#compare-workplace-results"]'):p.locator('.first-visit [lang="'+lang+'"] a[href="#compare-workplace-results"]');
     A.match(await jump.innerText(),lang==='fr'?/^Comparer /:/^Compare /);
