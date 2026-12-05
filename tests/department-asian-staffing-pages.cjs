@@ -12,9 +12,20 @@ const pilot=[
  ['global-affairs-canada','Global Affairs Canada',4],
  ['health-canada','Health Canada',4],
  ['shared-services-canada','Shared Services Canada',5],
- ['statistics-canada','Statistics Canada',3]
+ ['statistics-canada','Statistics Canada',3],
+ ['agriculture-and-agri-food-canada','Agriculture and Agri-Food Canada',2],
+ ['correctional-service-canada','Correctional Service Canada',3],
+ ['department-of-justice-canada','Department of Justice Canada',2],
+ ['immigration-and-refugee-board-of-canada','Immigration and Refugee Board of Canada',3],
+ ['innovation-science-and-economic-development-canada','Innovation, Science and Economic Development Canada',2],
+ ['natural-resources-canada','Natural Resources Canada',3],
+ ['public-health-agency-of-canada','Public Health Agency of Canada',2],
+ ['public-safety-canada','Public Safety Canada',1],
+ ['transport-canada','Transport Canada',2],
+ ['treasury-board-of-canada-secretariat','Treasury Board of Canada Secretariat',1]
 ];
-const selected=process.env.GCE_ASIAN_STAFFING_WAVE==='2'?pilot.slice(3):pilot;
+const wave=process.env.GCE_ASIAN_STAFFING_WAVE;
+const selected=wave==='2'?pilot.slice(3,9):wave==='3a'?pilot.slice(9,14):wave==='3b'?pilot.slice(14):pilot;
 const parse=text=>text.replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/).map(line=>Array.from(line.matchAll(/"((?:""|[^"])*)"(?:,|$)|([^,]+)(?:,|$)/g),m=>(m[1]??m[2]).replaceAll('""','"')));
 const rowCount=async section=>section.locator('table').evaluateAll(ts=>ts.filter(x=>!x.closest('[data-gce-asian-staffing-view]')).length);
 (async()=>{
@@ -35,6 +46,7 @@ const rowCount=async section=>section.locator('table').evaluateAll(ts=>ts.filter
     A.equal(await page.locator('[data-gce-asian-staffing-view]').count(),2);
     A.match(await group.locator('h1').innerText(),fr?/Canada/:new RegExp(org.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&')));
     A.match(await view.locator('caption').innerText(),/2025.*STA_14A/);
+    A.match(await view.locator('p').first().innerText(),fr?/processus de dotation annoncé du 1er avril 2024 au 31 mars 2025/:/advertised staffing process from April 1, 2024 to March 31, 2025/);
     A.ok(await rowCount(section)>0,'original staffing evidence stays with the new comparison');
     const data=source.filter(row=>row[0]===org);
     const actual=await view.locator('tbody tr').evaluateAll(rows=>rows.map(tr=>[...tr.cells].map(x=>x.textContent.trim())));
