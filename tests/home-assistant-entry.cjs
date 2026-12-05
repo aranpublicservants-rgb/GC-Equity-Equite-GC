@@ -49,7 +49,10 @@ const home = (lang, fragment = '') => new URL('?lang=' + lang + fragment, base).
         assert.equal(await page.evaluate(() => document.activeElement?.id), 'gce-topic-results-title');
         await asian.click();
         const results = topic.locator('[data-topic-results] a');
-        assert.equal(await results.count(), 2);
+        assert.equal(await results.count(), 3);
+        const destinations=await results.evaluateAll(links=>links.map(a=>new URL(a.href).pathname));
+        assert.ok(destinations[1].endsWith('/communities/filipino/'));
+        assert.ok(destinations[2].endsWith('/racialized-racises/'));
         assert.match(await results.first().getAttribute('href'), lang === 'fr' ? /\/asian\/fr\.html\?lang=fr$/ : /\/asian\/\?lang=en$/);
         await topic.locator('[data-topic-back]').click();
         assert.equal(await groups.evaluate(node => node === document.activeElement), true);
