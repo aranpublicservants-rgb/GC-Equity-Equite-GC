@@ -18,6 +18,24 @@ const orgs=['National Defence','Royal Canadian Mounted Police'];
    const p=await b.newPage({viewport:{width,height:850},acceptDownloads:true});
    const response=await p.goto(new URL('communities/filipino/?lang='+lang+'#staffing-survey',base).href,{waitUntil:'load'});
    A.equal(response.status(),200);
+   const related=p.locator('[data-filipino-related]:visible');
+   A.equal(await related.count(),1);
+   A.ok(await related.evaluate(n=>n.closest('.hero-copy')?.querySelector('h1')&&n.previousElementSibling?.classList.contains('lead')));
+   const localLinks=related.locator('a:visible');
+   A.equal(await localLinks.count(),2);
+   for(const [index,expected] of ['racialized-racises/?lang='+lang,'racialized-racises/asian/'+(fr?'fr.html':'')].entries()){
+    const target=new URL(expected,base);
+    await localLinks.nth(index).click();
+    await p.waitForURL(u=>u.origin===target.origin&&u.pathname===target.pathname&&(!target.searchParams.has('lang')||u.searchParams.get('lang')===lang));
+    await p.waitForFunction(l=>document.documentElement.lang.toLowerCase().startsWith(l),lang);
+    const back=p.locator('a[href*="communities/filipino/"][href*="lang='+lang+'"]:visible');
+    A.equal(await back.count(),1);
+    await back.click();
+    await p.waitForURL(u=>u.origin===target.origin&&u.pathname===new URL('communities/filipino/',base).pathname&&u.searchParams.get('lang')===lang);
+    await localLinks.nth(0).waitFor({state:'visible'});
+   }
+   const returned=await p.goto(new URL('communities/filipino/?lang='+lang+'#staffing-survey',base).href,{waitUntil:'load'});
+   if(returned)A.equal(returned.status(),200);
    const view=p.locator('#filipino-staffing-organizations-'+lang);
    await view.locator('table').waitFor();
    A.equal(await p.locator('#filipino-staffing-organizations-'+(fr?'en':'fr')).isVisible(),false);
@@ -48,12 +66,14 @@ const orgs=['National Defence','Royal Canadian Mounted Police'];
    await p.waitForURL(u=>u.searchParams.get('organization')===org&&u.hash==='#department-results');
    A.equal(await p.locator('#department-select').inputValue(),org);
    A.equal(await p.locator('#staffing-comparison-scope').isVisible(),true);
-   console.log('PASS Filipino organization evidence, source CSV, and scoped links',lang,width);
+   console.log('PASS Filipino organization evidence, source CSV, scoped and related-page links',lang,width);
    await p.close();
   }
   const no=await b.newPage({javaScriptEnabled:false});
   A.equal((await no.goto(new URL('communities/filipino/#staffing-survey',base).href)).status(),200);
   A.equal(await no.locator('#filipino-staffing-organizations-en tbody tr').count(),11);
   A.ok(await no.locator('#filipino-staffing-organizations-en a[download]').isVisible());
+  const fallback=no.locator('[data-filipino-related] a:visible');
+  A.deepEqual(await fallback.evaluateAll(es=>es.map(e=>e.getAttribute('href'))),['../../racialized-racises/?lang=en','../../racialized-racises/asian/']);
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
