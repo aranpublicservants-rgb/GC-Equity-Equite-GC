@@ -688,6 +688,9 @@ body.eq-department-all #view-depts{order:1!important}
 body.eq-department-all #view-orgextras{order:2!important}
 body.eq-department-all #view-compare{order:3!important}
 body.eq-department-all #view-linkages{order:4!important}
+#eqQ72SearchJump{display:inline-block;box-sizing:border-box;min-height:44px;max-width:100%;padding:.4rem 0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#eqQ72SearchJump:focus-visible,#q72-organizations h3:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#q72-organizations{border-top:2px solid #b32636;border-bottom:2px solid #b32636;padding:16px 0;margin:20px 0;min-inline-size:0}
 #eqRelocatedOrgTables .eq-orgrel-section{border-top:1px solid var(--line);padding:15px 0;margin:22px 0}
 #eqRelocatedOrgTables .eq-orgrel-section>h3{font-size:21px;margin:0 0 12px}
 #eqRelocatedOrgTables .card{margin-bottom:16px}
@@ -1657,7 +1660,15 @@ body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-i
 <!-- ================= ORGANIZATION CROSS-COMPARISONS ================= -->
 <section class="view" id="view-orgextras" aria-labelledby="eqOrgExtrasTitle">
   <h2 id="eqOrgExtrasTitle" data-fr="Comparer les organisations : résultats du sondage auprès des employés">Compare organizations: employee survey results</h2>
-  <p class="lede" data-fr="Les tableaux ci-dessous comparent les résultats publiés du sondage auprès des employés d’une organisation à l’autre, y compris l’évolution depuis 2022, les écarts entre les groupes d’employés et les résultats non publiés. Ils permettent de situer l’organisation choisie.">The tables below compare published employee survey results across organizations, including changes since 2022, gaps between employee groups, and results that are not published. Use them to place your chosen organization in context.</p>
+  <p><a id="eqQ72SearchJump" href="#orgextras" data-en="Find an organization in the racism complaint resolution results" data-fr="Trouver un organisme dans les résultats sur le règlement des plaintes de racisme">Find an organization in the racism complaint resolution results / <span lang="fr">Trouver un organisme dans les résultats sur le règlement des plaintes de racisme</span></a></p>
+  <p class="lede" data-fr="Comparez les organismes : évolution depuis 2022, écarts entre les groupes d’employés et résultats non publiés.">Compare organizations: changes since 2022, gaps between employee groups, and results not published.</p>
+  <noscript><span id="orgextras" aria-hidden="true"></span></noscript>
+  <div id="q72-organizations" data-gce-q72-comparison data-no-visual>
+    <div data-gce-q72-fallback>
+      <h3>Racism complaint resolution (Q72) / <span lang="fr">Règlement des plaintes de racisme (Q72)</span></h3>
+      <p><a href="barrier-comparisons/pses-2024-organization-source-cells.csv" download>Download source cells for all 92 organizations (CSV)</a> / <a href="barrier-comparisons/pses-2024-organization-source-cells.csv" download lang="fr">Télécharger les cellules sources des 92 organismes (CSV)</a></p>
+    </div>
+  </div>
   <div id="eqRelocatedOrgTables"></div>
 </section>
 <!-- ================= WHAT CHANGED (YoY) ================= -->
@@ -2447,6 +2458,7 @@ DICT["Public Service Equity Data Explorer · GC-Equity / Équité-GC"]="GC-Equit
     if(!root||!document.createTreeWalker)return;
     var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
       var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
+      if(p.closest?.("[data-gce-q72-content]"))return NodeFilter.FILTER_REJECT;
       var tag=p.nodeName;if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA")return NodeFilter.FILTER_REJECT;
       if(!n.nodeValue||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;}},false);
@@ -5271,7 +5283,7 @@ const DEPT_WFA_SOURCES={"w":"https://www.canada.ca/en/treasury-board-secretariat
     updateTitle(id);
     try{
       const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if(isPublic&&id!=="publicintro") document.getElementById("view-"+id)?.scrollIntoView({block:"start",behavior:reduced?"auto":"smooth"});
+      if((isPublic&&id!=="publicintro")||id==="orgextras") document.getElementById("view-"+id)?.scrollIntoView({block:"start",behavior:reduced?"auto":"smooth"});
       else window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
     }catch(e){window.scrollTo(0,0);}
     try{if(!preserveAddress&&location.hash!=="#"+id)location.hash=id;}catch(e){}
@@ -5374,7 +5386,7 @@ const DEPT_WFA_SOURCES={"w":"https://www.canada.ca/en/treasury-board-secretariat
   // Mobile table cards and focused record views.
   const enhanced=new WeakSet();
   function enhanceTable(table){
-    if(!table||table.classList.contains("eq-native-table"))return;
+    if(!table||table.classList.contains("eq-native-table")||table.closest("[data-gce-q72-comparison]"))return;
     const hs=[...table.querySelectorAll("thead th")].map(x=>(x.textContent||"").replace(/\s+/g," ").trim());
     if(!hs.length)return;
     if(!enhanced.has(table)){enhanced.add(table);table.classList.add("mobile-cards");}
@@ -5447,9 +5459,20 @@ const DEPT_WFA_SOURCES={"w":"https://www.canada.ca/en/treasury-board-secretariat
      On first load, scroll to the linked section again while it is out of view, unless the visitor has started scrolling. */
   (function(){try{const t=parse().tab;if(!t||!known(t))return;const el=document.getElementById("view-"+t);if(!el)return;let moved=false;const stop=function(){moved=true;};
    ["wheel","touchstart","keydown","mousedown"].forEach(function(ev){window.addEventListener(ev,stop,{once:true,passive:true});});
-   const fix=function(){if(moved||parse().tab!==t)return;const top=el.getBoundingClientRect().top;if(top>Math.min(window.innerHeight*0.6,480)||top<-48){try{el.scrollIntoView({block:"start",behavior:"instant"});}catch(e){try{el.scrollIntoView(true);}catch(e2){}}}};
+   const shortcut=t==="orgextras"?document.getElementById("eqQ72SearchJump"):null;
+   const fix=function(){if(moved||parse().tab!==t)return;const top=el.getBoundingClientRect().top;
+     const displacedShortcut=shortcut&&top>0&&shortcut.getBoundingClientRect().bottom>window.innerHeight;
+     const topLimit=shortcut?140:Math.min(window.innerHeight*0.6,480);
+     if(displacedShortcut||top>topLimit||top<-48){try{el.scrollIntoView({block:"start",behavior:"instant"});}catch(e){try{el.scrollIntoView(true);}catch(e2){}}}};
    let ro=null;if(window.ResizeObserver){ro=new ResizeObserver(fix);ro.observe(document.body);}
-   [500,1300,2600].forEach(function(ms){setTimeout(fix,ms);});setTimeout(function(){if(ro)ro.disconnect();},5000);}catch(e){}})();
+   const stopObserving=function(){if(ro)ro.disconnect();};
+   [500,1300,2600].forEach(function(ms){setTimeout(fix,ms);});
+   if(shortcut){
+     // Slow initial shell rendering can shift this shortcut after the parse-time checks.
+     const afterLoad=function(){requestAnimationFrame(function(){requestAnimationFrame(fix);});setTimeout(fix,500);setTimeout(stopObserving,5000);};
+     if(document.readyState==="complete")afterLoad();else window.addEventListener("load",afterLoad,{once:true});
+   }else{setTimeout(stopObserving,5000);}
+  }catch(e){}})();
   window.addEventListener("hashchange",function(){apply(false);});
 })();
 
@@ -5931,6 +5954,26 @@ document.addEventListener("click",function(e){
 </script>
 <script src="gc-ai.js"></script>
 <script src="gc-equity-additions.js?v=20261205-explorer-routes" data-gce-explorer-landing></script>
+<script src="assets/q72-organization-comparison.js" defer></script>
+<script>
+(() => {
+  const jump = document.getElementById('eqQ72SearchJump');
+  const card = document.getElementById('q72-organizations');
+  if (!jump || !card) return;
+  jump.textContent = document.documentElement.lang.toLowerCase().startsWith('fr') ? jump.dataset.fr : jump.dataset.en;
+  jump.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
+    const visible = el => el && !el.closest('[hidden]') && el.getClientRects().length;
+    const search = card.querySelector('[data-q72-control="search"]');
+    const target = visible(search) ? search : [...card.querySelectorAll('h3')].find(visible);
+    if (!target) return;
+    event.preventDefault();
+    if (target !== search) target.tabIndex = -1;
+    target.scrollIntoView({block:'center'});
+    target.focus({preventScroll:true});
+  });
+})();
+</script>
 <script src="gc-tools.js?v=20261201-1"></script>
 <script src="gc-workspace.js?v=20261130-1"></script>
 </body>
