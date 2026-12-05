@@ -1,0 +1,35 @@
+"""Trace scoped bilingual exports to the official PSC subgroup rows."""
+from pathlib import Path
+from decimal import Decimal
+import csv,gzip,os,json,re
+ROOT=Path(__file__).resolve().parents[1]
+BASE=Path(os.environ.get('GCE_WAVE_SOURCE_BASE',ROOT))
+scopes={
+ 'esdc':'Employment and Social Development Canada',
+ 'canada-border-services-agency':'Canada Border Services Agency',
+ 'privy-council-office':'Privy Council Office',
+}
+benchmark='Federal Public Service'
+raw=BASE/'data/register-gaps-2026-11/u-ef5190c33dd0919e/cfppsc_snps22.csv.gz'
+responses={n:{} for n in [*scopes.values(),benchmark]}
+with gzip.open(raw,'rt',encoding='utf-8-sig',newline='') as s:
+ for r in csv.DictReader(s):
+  if (r['pg_05_e'],r['question'])!=('Black','STA_14A') or r['dept_e'] not in responses:continue
+  d=responses[r['dept_e']];assert r['question_value_e'] not in d;d[r['question_value_e']]=r
+answer=('Yes','No',"Don't know")
+def expected(name):
+ data=responses[name]
+ assert set(data)==set(answer)|{'All respondents'}
+ return [name,data['Yes']['dept_f'],'2025','STA_14A',
+  *[format(Decimal(data[k]['shr_w_resp'])*100,'.1f') for k in answer],data['All respondents']['total_w_resp']]
+for path,name in scopes.items():
+ with (ROOT/path/'black-staffing-barriers-2025.csv').open(encoding='utf-8-sig',newline='') as s:
+  _,*down=csv.reader(s)
+ assert down==[expected(name),expected(benchmark)]
+ html=(ROOT/path/'index.html').read_text()
+ profile=json.loads(re.search(r'<script[^>]+id="dp-data"[^>]*>(.*?)</script>',html,re.S)[1])
+ assert [profile['en'],profile['fr']]==down[0][:2]
+ assert profile['staffing']['black']['STA_14A'] is not None
+ assert html.count('black-staffing-barriers-2025.csv" download')==2
+assert expected(scopes['privy-council-office'])[4]=='0.0'
+print('PASS original source, organization identity and two-scope CSVs for all three sites')
