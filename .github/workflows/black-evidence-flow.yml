@@ -1,0 +1,32 @@
+name: Black employee evidence-first page flow
+on:
+  pull_request:
+    paths:
+      - 'communities/black/index.html'
+      - 'gc-shared-shell.js'
+      - 'gc-shared-shell.css'
+      - 'tests/black-evidence-flow.cjs'
+      - '.github/workflows/black-evidence-flow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Check one open evidence path in both languages
+        run: |
+          python3 -m http.server 8362 --bind 127.0.0.1 >/tmp/gce-black-flow-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8362/ >/dev/null && break
+            sleep 1
+          done
+          node tests/black-evidence-flow.cjs

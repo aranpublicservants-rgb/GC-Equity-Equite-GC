@@ -232,11 +232,11 @@ const recruitmentViews=[
  ['organizations','Appointments by organization and self-identification','Nominations selon l’organisme et l’auto-identification'],
  ['all','Show all recruitment views','Afficher toutes les vues de recrutement']
 ];
-let recruitmentView='applicants',recruitmentPicker=null;
+let recruitmentView='all',recruitmentPicker=null;
 function refreshRecruitmentPicker(){
  if(!recruitmentPicker)return;
  const {label,select,note}=recruitmentPicker;
- label.textContent=tr('Choose the recruitment data to explore','Choisissez les données de recrutement à explorer');
+ label.textContent=tr('Show one recruitment section (optional)','Afficher une seule section de recrutement (facultatif)');
  options(select,recruitmentViews.map(([v,en,f])=>[v,tr(en,f)]),recruitmentView);
  note.textContent=tr('Each view keeps its own published population, units and reporting periods. The full source tables and download controls remain available.','Chaque vue conserve sa population publiée, ses unités et ses périodes de référence. Les tableaux sources complets et les commandes de téléchargement demeurent accessibles.');
 }
@@ -244,6 +244,11 @@ function applyRecruitmentView(value,write=false){
  if(!recruitmentViews.some(x=>x[0]===value))return;
  recruitmentView=value;
  for(const [id]of recruitmentViews.filter(x=>x[0]!=='all')){const section=$(id);section.hidden=value!=='all'&&id!==value;}
+ // Match the index to the visible sections. In the default view the shared outline
+ // can replace this index after verifying that all of its destinations are represented.
+ for(const a of document.querySelectorAll('.cta-jump a[href^="#"]')){
+  const id=a.hash.slice(1);if(recruitmentViews.some(x=>x[0]===id))a.closest('li').hidden=value!=='all'&&id!==value;
+ }
  if(recruitmentPicker)recruitmentPicker.select.value=value;
  if(write){const u=new URL(location.href);u.searchParams.set('staffview',value);if(value==='all')u.hash='';else u.hash=value;history.replaceState(null,'',u);}
 }
@@ -259,9 +264,9 @@ function installRecruitmentPicker(){
  select.id='st-recruitment-view';label.htmlFor=select.id;inner.append(label,select,note);wrapper.append(inner);$('applicants').before(wrapper);
  recruitmentPicker={label,select,note};
  const param=new URL(location.href).searchParams.get('staffview');
- recruitmentView=viewFromHash()||(recruitmentViews.some(x=>x[0]===param)?param:'applicants');refreshRecruitmentPicker();applyRecruitmentView(recruitmentView);
- // Replace the four competing data-view links with one picker. Keep catalogue and methodology links.
- for(const a of document.querySelectorAll('.cta-jump a[href^="#"]')){if(recruitmentViews.some(x=>'#'+x[0]===a.getAttribute('href')))a.closest('li').hidden=true;}
+ // A plain bookmark scrolls to its target without hiding the other evidence.
+ // A scoped URL still opens its selected view, and a more specific hash still wins.
+ recruitmentView=recruitmentViews.some(x=>x[0]===param&&x[0]!=='all')?(viewFromHash()||param):'all';refreshRecruitmentPicker();applyRecruitmentView(recruitmentView);
  select.addEventListener('change',()=>applyRecruitmentView(select.value,true));
  window.addEventListener('hashchange',()=>{const view=viewFromHash();if(view&&recruitmentView!=='all')applyRecruitmentView(view);});
  // An existing internal link may point to a view that is currently hidden.
@@ -297,10 +302,12 @@ async function load(){
  if(org&&D.hiring[org])state.org=org;
  if(ORDER.includes(g)){state.group=g;state.stgroup=g;if(g!=='w')state.sgroup=g;}
  $('st-loading').hidden=true;
- // The static tables serve visitors without scripts. Keep the applicant table as a disclosure in its section.
- const det=$('static-staffing-table'),stat=$('st-static');if(det)$('st-funnel').after(det);if(stat)stat.hidden=true;
  document.querySelectorAll('.st-after').forEach(el=>{el.hidden=false;});
  render();bind();installRecruitmentPicker();
+ // Keep all five static tables intact and visible. Once filters are usable, the
+ // original backup moves after primary results. On a fetch failure or without JS
+ // it stays at the top instead.
+ const stat=$('st-static');if(stat)$('files').before(stat);
  mountSurveyGroups();
  if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),60);}
 }
