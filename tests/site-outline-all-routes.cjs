@@ -75,8 +75,8 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>[1280,390].map(width=
        if(topics.length!==3||topics.some(panel=>panel.open!==(t.width>720)||!panel.querySelector('a[href]')))findings.push('home-topic-panels');
        const start=[...landing.querySelectorAll('.gce-public-start a')];
        const categories=[...landing.querySelectorAll('.gce-hub-public .gce-public-topic')];
-       const destinations=['barrier-comparisons/','recourse/','equity-history/'];
-       if(start.length!==3||start.some((a,i)=>!visible(a)||new URL(a.href).pathname!==new URL(destinations[i],location.href).pathname))findings.push('home-public-start');
+       const destinations=['barrier-comparisons/','duty-to-accommodate/','recourse/','equity-history/'];
+       if(start.length!==4||start.some((a,i)=>!visible(a)||new URL(a.href).pathname!==new URL(destinations[i],location.href).pathname))findings.push('home-public-start');
        if(categories.length!==4||categories.some(panel=>panel.open||!panel.querySelector('summary')||!panel.querySelector('a[href]')))findings.push('home-public-categories');
 
       }
