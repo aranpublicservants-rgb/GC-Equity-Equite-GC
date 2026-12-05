@@ -56,3 +56,13 @@ jobs:
         run: |
           node tests/local-equity-ai-browser.cjs
           node tests/local-search-weak-match-browser.cjs
+      - name: Check named community questions on phone and desktop
+        run: |
+          python -m http.server 8518 --bind 127.0.0.1 >/tmp/community-search-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8518/ >/dev/null && break
+            sleep 1
+          done
+          node tests/local-equity-ai-community-search.cjs
