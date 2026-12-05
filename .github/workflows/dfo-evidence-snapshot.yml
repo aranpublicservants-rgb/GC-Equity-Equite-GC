@@ -6,6 +6,11 @@ on:
       - 'canadian-radio-television-and-telecommunications-commission/index.html'
       - 'tests/crtc-evidence-flow.cjs'
       - 'tests/dfo-evidence-snapshot.cjs'
+      - 'dfo/data/black-staffing-barriers-2025.csv'
+      - 'isc/black-employees/index.html'
+      - 'isc/black-employees/fr.html'
+      - 'tests/department-black-staffing-2025.cjs'
+      - 'tests/department-black-staffing-2025-source.py'
       - '.github/workflows/dfo-evidence-snapshot.yml'
   workflow_dispatch:
 permissions:
@@ -22,3 +27,14 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/dfo-evidence-snapshot.cjs
       - run: node tests/crtc-evidence-flow.cjs
+      - run: python3 tests/department-black-staffing-2025-source.py
+      - name: Check Black staffing results in the correct departmental scope
+        run: |
+          python3 -m http.server 8396 --bind 127.0.0.1 >/tmp/gce-department-black-staffing.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 15); do
+            curl -fsS http://127.0.0.1:8396/dfo/ >/dev/null && break
+            sleep 1
+          done
+          GCE_CHECK_CROSS_LINK=1 node tests/department-black-staffing-2025.cjs
