@@ -71,6 +71,23 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#lang-fr .dp-coverage-gap').count(),10,'French thin page source status');
    }
    assert.ok(await page.locator('#lang-en h2').count()>=8,slug+': section coverage');
+   const overview=page.locator('#gce-department-overview');
+   if(slug==='isc'||slug==='dfo'||slug==='dnd'||slug==='cra'){
+    await overview.locator('#gce-overview-group').waitFor({timeout:60000});
+    assert.equal(await overview.locator('.gce-overview-source').count(),3,slug+': all three source views displayed without clicking');
+    assert.ok(await overview.locator('h3').first().isVisible());
+    assert.equal(await overview.locator('h2').count(),0,'overview must not add a top-level section');
+    if(slug==='isc'){
+     await overview.locator('#gce-overview-group').selectOption('rac');
+     const rep=overview.locator('.gce-overview-source').nth(0).locator('tbody tr').first(),staff=overview.locator('.gce-overview-source').nth(2).locator('tbody tr').first();
+     assert.equal(await rep.locator('td').nth(0).locator('.gce-overview-number').textContent(),'21%');
+     assert.equal(await rep.locator('td').nth(1).locator('.gce-overview-number').textContent(),'22.9%');
+     assert.equal(await staff.locator('td').nth(0).locator('.gce-overview-number').textContent(),'17%');
+     assert.equal(await staff.locator('td').nth(1).locator('.gce-overview-number').textContent(),'14%');
+     await overview.locator('#gce-overview-group').selectOption('black');
+     assert.equal(await rep.locator('td').nth(1).locator('.gce-overview-number').textContent(),'Not available');
+    }
+   }
    const ids=await page.locator('#lang-en h2[id]').evaluateAll(els=>els.map(e=>e.id));
    const nav=await page.locator('#lang-en .contents a[href^="#"]').evaluateAll(els=>els.map(e=>e.getAttribute('href').slice(1)));
    assert.deepEqual(nav,ids,slug+': section menu must follow headings');
