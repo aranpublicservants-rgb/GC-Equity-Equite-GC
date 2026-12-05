@@ -179,5 +179,5 @@
  if(!script?.src)return;
  const root=new URL('../',script.src),page=location.pathname.slice(root.pathname.length).replace(/index\.html$/,'');
  if(!['duty-to-accommodate/','recourse/'].includes(page))return;
- const local=document.createElement('script');local.src=new URL('workplace-compare.js?v=1',script.src).href;document.head.append(local);
+ const local=document.createElement('script');local.src=new URL('workplace-compare.js?v=2',script.src).href;document.head.append(local);
 })();

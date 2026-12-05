@@ -47,7 +47,17 @@ for folder,count in [('dfo',19),('dnd',22),('isc',18)]:
  heads=[(i,t) for i,t in p.headings if i!='accessibility-title']
  assert len(heads)==count*2,(folder,'section count')
  expected=[key for key in order if key not in template['nonApplicable'].get(folder,[])]
+ if folder in {'dnd','isc'}:
+  # These evidence-first profiles put the specialist finder after the evidence and publications.
+  expected.remove('data-guide')
+  expected.insert(expected.index('publications')+1,'data-guide')
  assert [x[0] for x in heads[:count]]==expected,(folder,'English section order')
+ # The app's paired IDs map translated deep links, not their visual position.
+ app=(ROOT/folder/'app.js').read_text()
+ en,fr=[json.loads(re.search(r'^const '+lang+r'=(\[[^\n]*\]);$',app,re.M).group(1)) for lang in ('en','fr')]
+ assert len(en)==len(set(en))==len(fr)==len(set(fr))==count and set(en)==set(expected),(folder,'bilingual anchor map')
+ translations=dict(zip(en,fr))
+ assert [x[0] for x in heads[count:]]==[translations[key] for key in expected],(folder,'French section order')
  assert p.nav_links==[x[0] for x in heads],(folder,'menu and headings differ')
  assert '../index.html?org=' in text,(folder,'organization return link')
  for asset in p.assets:

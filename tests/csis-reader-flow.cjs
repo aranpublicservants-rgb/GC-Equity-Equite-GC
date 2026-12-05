@@ -1,0 +1,64 @@
+'use strict';
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs'),http=require('node:http');
+const root=path.resolve(__dirname,'..'),live=process.env.GCE_TEST_LIVE_BASE;
+const server=http.createServer((req,res)=>{
+ let f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+ if(!f.startsWith(root+path.sep)&&f!==root){res.writeHead(403);return res.end();}
+ try{if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');res.writeHead(200,{'content-type':({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.json':'application/json'})[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);}
+ catch{res.writeHead(404);res.end();}
+});
+(async()=>{
+ if(!live)await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const base=live||'http://127.0.0.1:'+server.address().port+'/';
+ const browser=await chromium.launch({executablePath:process.env.GCE_TEST_CHROMIUM, ...(live&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});
+ try{
+  await Promise.all([390,1280].flatMap(width=>['en','fr'].map(async lang=>{
+   const page=await browser.newPage({ignoreHTTPSErrors:!!live,viewport:{width,height:844}});
+   if(process.env.GCE_TEST_OVERLAY)await page.route(url=>url.pathname.endsWith('/canadian-security-intelligence-service/') || /\/(department-page|gc-shared-shell)\.js$/.test(url.pathname),route=>{
+    const u=new URL(route.request().url()),js=u.pathname.endsWith('.js');
+    const file=js?(u.pathname.endsWith('/gc-shared-shell.js')?'gc-shared-shell.js':'assets/department-page.js'):'canadian-security-intelligence-service/index.html';
+    return route.fulfill({path:path.join(root,file),contentType:js?'application/javascript; charset=utf-8':'text/html; charset=utf-8'});
+   });
+   try{
+    const fr=lang==='fr',overview=fr?'apercu':'at-a-glance',workforce=fr?'qui-travaille':'who-works',library=fr?'bibliotheque':'data-library',guide=fr?'guide-donnees':'data-guide';
+    const historical='csis-occupation-2017-18-'+lang;
+    await page.goto(base+'canadian-security-intelligence-service/?lang='+lang,{waitUntil:'domcontentloaded'});
+    const profile=page.locator('#lang-'+lang), menu=profile.locator('.gce-dept-menu-disclosure'),article=profile.locator('article');
+    const gap=fr?'experience-fr':'experience';
+    await profile.locator('.dp-org-search').waitFor({state:'attached'});
+    await profile.locator('#'+gap).waitFor();
+    assert.deepEqual(await article.locator(':scope>section>h2').evaluateAll(x=>x.slice(0,2).map(h=>h.id)),[overview,workforce]);
+    assert.equal(await article.locator('.gce-department-first-visit').count(),0);
+    const facts=await page.evaluate(({overview,lib,guide,historical,workforce})=>({
+     order:!!(document.getElementById(lib).compareDocumentPosition(document.getElementById(guide)) & Node.DOCUMENT_POSITION_FOLLOWING),
+     inWorkforce:document.getElementById(historical).parentElement.getAttribute('aria-labelledby')===workforce,
+     width:document.documentElement.scrollWidth
+    }),{overview,lib:library,guide,historical,workforce});
+    assert(facts.order&&facts.inWorkforce&&facts.width<=width+2);
+    await page.locator('[data-gce-profile-tools] #gce-chart-explorer').waitFor();
+    const titleBox=await profile.locator('h1').boundingBox();
+    const before=await page.locator('#gce-global-shell').boundingBox();
+    assert(titleBox.y<450,`profile title near the top: ${lang} ${width}px, title y=${titleBox.y}, header height=${before.height}`);
+    const overviewBox=await profile.locator('#'+overview).boundingBox();
+    assert(overviewBox.y < 844, `overview is visible at ${width}px in ${lang}`);
+    assert.equal(await page.locator('.gce-profile-display-menu').evaluate(x=>x.open),false);
+    const filters=profile.locator('.csis-profile-filters');
+    assert.equal(await filters.evaluate(x=>x.open),false);
+    await filters.locator('summary').click();
+    assert(await filters.locator('.dp-org-search').isVisible());
+    await filters.locator('summary').click();
+    if(width===390)await menu.locator('summary').click();
+    assert(await menu.locator('.gce-dept-topic-title').count()>=5);
+    assert.equal(await menu.locator('a[href="#'+gap+'"]').count(),1);
+    await menu.locator('a[href="#'+workforce+'"]').click();
+    assert.equal(new URL(page.url()).hash,'#'+workforce);
+    const table=profile.locator('#'+historical);
+    assert(await table.isVisible());
+    assert.equal(await table.locator('tbody tr').count(),13);
+    const source=await table.locator('p.source a[download]').evaluate(a=>a.href);
+    assert((await page.request.get(source)).ok());
+    console.log('PASS CSIS profile',lang,width);
+   } finally {await page.close()}
+  })));
+ }finally{await browser.close();server.close()}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1});

@@ -2810,18 +2810,20 @@
       ],
       "sections": [
         "at-a-glance",
-        "data-guide",
+        "who-works",
         "hiring",
         "promised",
         "missing",
         "data-library",
+        "data-guide",
         "publications",
         "requests",
         "actions",
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 3
+      "catalogueCount": 3,
+      "readerFirst": true
     },
     {
       "id": "canadian-space-agency",

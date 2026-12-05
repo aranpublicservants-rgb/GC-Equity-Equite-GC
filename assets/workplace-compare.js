@@ -4,8 +4,9 @@ const script=document.currentScript,base=new URL('../',script.src);
 const page=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
 const recourse=page==='recourse/',mount=recourse?document.querySelector('#decisions .wrap'):document.querySelector('#compare');
 if(!mount||!['recourse/','duty-to-accommodate/'].includes(page))return;
-const panel=document.createElement('section');panel.id='compare-workplace-results';panel.className='gce-local-comparison';
-mount.append(panel);
+const panel=mount.querySelector('#compare-workplace-results')||document.createElement('section');
+panel.id='compare-workplace-results';panel.className='gce-local-comparison';
+if(!panel.isConnected)mount.append(panel);
 const source=new URL('barrier-comparisons/pses-2024-organization-source-cells.csv',base);
 const lang=()=>document.documentElement.lang.startsWith('fr')?'fr':'en';
 const t=(en,fr)=>lang()==='fr'?fr:en;
@@ -28,7 +29,7 @@ function parse(csv){
  const h=arr.shift();h[0]=h[0].replace(/^\uFEFF/,'');
  return arr.filter(r=>r.length===h.length).map(r=>Object.fromEntries(h.map((x,i)=>[x,r[i]])));
 }
-const css=el('style','.gce-local-comparison{border-block-start:2px solid #b23844;padding-block:1rem;margin-block:1.3rem;min-width:0;max-width:100%}.gce-local-comparison .gce-local-pick{display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}.gce-local-comparison label{display:grid;min-width:0;gap:.25rem}.gce-local-comparison select{width:100%;min-width:0;font:inherit;padding:.32rem}.gce-local-comparison .gce-local-results{display:grid;gap:.5rem}.gce-local-comparison meter{display:block;width:100%;height:.9rem;accent-color:#2d6099}.gce-local-comparison meter::-webkit-meter-optimum-value{background:#2d6099}.gce-local-comparison meter::-moz-meter-bar{background:#2d6099}.gce-local-comparison .gce-local-row{min-width:0;padding:.55rem;border:1px solid #a8bfd4;border-radius:.4rem}.gce-local-comparison button{font:inherit;margin:.5rem 0;padding:.35rem .55rem;cursor:pointer}');
+const css=el('style','.gce-local-comparison{border-block-start:2px solid #b23844;padding-block:1rem;margin-block:1.3rem;min-width:0;max-width:100%;scroll-margin-block-start:6rem}.gce-local-comparison .gce-local-pick{display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}.gce-local-comparison label{display:grid;min-width:0;gap:.25rem}.gce-local-comparison select{width:100%;min-width:0;font:inherit;padding:.32rem}.gce-local-comparison .gce-local-results{display:grid;gap:.5rem}.gce-local-comparison meter{display:block;width:100%;height:.9rem;accent-color:#2d6099}.gce-local-comparison meter::-webkit-meter-optimum-value{background:#2d6099}.gce-local-comparison meter::-moz-meter-bar{background:#2d6099}.gce-local-comparison .gce-local-row{min-width:0;padding:.55rem;border:1px solid #a8bfd4;border-radius:.4rem}.gce-local-comparison button{font:inherit;margin:.5rem 0;padding:.35rem .55rem;cursor:pointer}');
 document.head.append(css);
 function render(records){
  panel.replaceChildren(el('h3',title()));
@@ -67,5 +68,5 @@ function render(records){
 fetch(source).then(r=>{if(!r.ok)throw Error();return r.text();}).then(csv=>{
  const rows=parse(csv).filter(r=>r.period==='2024'&&r.organization);
  render(rows);new MutationObserver(()=>render(rows)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-}).catch(()=>{panel.append(el('h3',title()));const a=el('a',t('Open the published comparison tables','Consulter les tableaux comparatifs publiés'));a.href=new URL('barrier-comparisons/?lang='+lang()+'#'+lang()+'-'+(recourse?'q72':'q86'),base).href;panel.append(a);});
+}).catch(()=>{if(panel.hasChildNodes())return;panel.append(el('h3',title()));const a=el('a',t('Open the published comparison tables','Consulter les tableaux comparatifs publiés'));a.href=new URL('barrier-comparisons/?lang='+lang()+'#'+lang()+'-'+(recourse?'q72':'q86'),base).href;panel.append(a);});
 })();
