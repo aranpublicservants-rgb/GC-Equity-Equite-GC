@@ -1,0 +1,22 @@
+name: Indigenous French deep links reading flow
+on:
+  pull_request:
+    paths:
+      - 'communities/indigenous/index.html'
+      - 'communities/indigenous/fr.html'
+      - 'tests/indigenous-french-bookmark.cjs'
+      - '.github/workflows/indigenous-french-bookmark.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/indigenous-french-bookmark.cjs
