@@ -469,6 +469,10 @@ main .header-actions.gce-profile-actions a{min-height:24px;display:inline-flex;a
 :is(#repChart,#subChart,#cmpChart):has(>svg[role="img"]),
 .chartfig:has(svg.chart[role="img"]),
 .trend-panel:has(svg[role="img"]),
+figure:has(>svg.yap-chart[role="img"]),
+:is(#flowChart,#diMedianChart,#diGapChart,#diDisparityChart,#indSubChart,#demoMulti):has(>svg[role="img"]),
+#grpIntro>.card:has(svg[role="img"]),
+#exBars:has(>.gbar),
 .dv-widget:not(.dv-reading):has(.dv-figure:not([hidden]) .dv-svg){
   border-block-start:2px solid var(--gc-equity-red,#b23844);
   margin-block-start:1rem;
