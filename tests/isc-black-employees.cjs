@@ -44,6 +44,14 @@ try{
    await p.locator('#appointments table').waitFor();
    assert.equal(await p.locator('html').getAttribute('lang'),lang+'-CA');
    assert.equal(await p.locator('main h1').count(),1);
+   const headline=p.locator('.page-heading .isc-overview-stat');
+   assert.equal(await headline.count(),2);
+   assert.match(await headline.first().innerText(),fr?/4,5\s*%.*équité/:/4\.5%.*employment equity/);
+   assert.match(await headline.last().innerText(),fr?/15\s*%.*discrimination/:/15%.*discrimination/);
+   const headlineBounds=await headline.last().boundingBox();
+   assert.ok(headlineBounds&&headlineBounds.y+headlineBounds.height<=840,'headline evidence fits in the standard first screen');
+   const coverage=p.locator('#branches p').filter({hasText:fr?'3 des 11 unités':'3 of the 11 units'});
+   assert.ok(await coverage.isVisible(),'published branch coverage is stated beside the branch chart');
    assert.equal(await p.locator('#gce-global-shell [data-gce-site-guide]').count(),1);
    assert.equal(await p.locator('#representation tbody tr').count(),5);
    assert.match(await p.locator('#representation tbody tr').last().innerText(),/2025\s+380\s+8[\s,\u202F]*389\s+4[.,]5/);
@@ -89,6 +97,7 @@ try{
    const p=await off.newPage();
    assert.equal((await p.goto(new URL(current+(lang==='fr'?'fr.html':''),base).href)).status(),200);
    assert.equal(await p.locator('#sources a').count(),7);
+   assert.equal(await p.locator('.page-heading .isc-overview-stat').count(),2);
    assert.match(await p.locator('#representation').innerText(),/380/);
   }finally{await off.close();}
   console.log('PASS ISC Black employees',lang,width,'scope, selectors, download, no-JS sources and alternate route');

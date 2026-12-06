@@ -25,3 +25,24 @@ html[data-theme="dark"] .isc-black-evidence a{color:#b5dcff}
 html[data-theme="contrast"] .isc-black-evidence{color:#fff;background:#000}
 html[data-theme="contrast"] .isc-black-evidence :is(.page-heading,h2,thead th,button){color:#fff;background:#000}
 html[data-theme="contrast"] .isc-black-evidence a{color:#ff0}
+
+/* Compact introduction on this employee profile only. */
+.isc-black-evidence #main .page-heading {
+  padding: .65rem .85rem;
+}
+.isc-black-evidence #main .page-heading h1 {
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  line-height: 1.15;
+  margin: .28rem 0 .4rem;
+  padding: .28rem .48rem;
+}
+.isc-black-evidence #main .page-heading > p {
+  line-height: 1.3;
+  margin: .25rem 0;
+}
+.isc-black-evidence #main .page-heading > p:first-child {
+  margin-top: 0;
+}
+.isc-black-evidence #main .page-heading > .isc-overview-stat {
+  font-size: 1rem;
+}
