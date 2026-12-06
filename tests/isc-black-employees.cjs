@@ -76,6 +76,14 @@ try{
    assert.equal(await p.locator('#branches tbody tr').count(),11,'all ISC branch labels');
    assert.match(await p.locator('#branches tbody tr').filter({hasText:fr?'Secrétariat du ministère':'Corporate Secretariat'}).innerText(),/Not published|Non publié/);
    assert.equal(await p.locator('#branches figure .isc-branch-bar').count(),3,'suppressed branch cells are not plotted as values');
+   const comparisonLink=p.locator('#branches [data-content="branches"] + p > a');
+   assert.equal(await comparisonLink.count(),1,'one contextual comparison link after the branch results');
+   assert.ok(await comparisonLink.isVisible());
+   assert.equal(await comparisonLink.innerText(),fr?'Comparer la discrimination déclarée par secteur : répondants noirs et non noirs':'Compare reported discrimination by branch: Black and non-Black respondents');
+   assert.equal(await comparisonLink.evaluate(a=>a.href),new URL(`branch-equity.html?lang=${lang}&q65org=isc&q65group=Black#q65-comparisons`,base).href);
+   await p.locator('#branches [data-content="branches"] a:visible').last().focus();
+   await p.keyboard.press('Tab');
+   assert.ok(await comparisonLink.evaluate(a=>a===document.activeElement),'tab reaches the adjacent comparison link');
    assert.equal(await p.locator('#snps-year').inputValue(),'2025');
    assert.equal(await p.locator('#snps-question').inputValue(),'STA_14A');
    assert.match(await p.locator('#staffing-survey tbody tr').first().innerText(),/(Yes|Oui)\s+25[.,]7\s+45/);
@@ -89,7 +97,7 @@ try{
     assert.ok(await fig.isVisible());
     assert.equal(await fig.evaluate(n=>getComputedStyle(n).borderTopWidth),'2px');
    }
-   const [down]=await Promise.all([p.waitForEvent('download'),p.locator('#branches button').click()]);
+   const [down]=await Promise.all([p.waitForEvent('download'),p.locator('#branches [data-content="branches"]').getByRole('button',{name:fr?'Télécharger ce tableau (CSV)':'Download this table (CSV)',exact:true}).click()]);
    assert.equal(down.suggestedFilename(),'isc-black-branches-Q65-1-'+lang+'.csv');
    const lines=(await fs.readFile(await down.path(),'utf8')).trim().split(/\r?\n/);
    assert.equal(lines.length,12);
