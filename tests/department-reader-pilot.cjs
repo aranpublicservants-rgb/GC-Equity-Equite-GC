@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {chromium}=require('playwright');
 const BASE=process.env.GCE_TEST_BASE_URL||'http://127.0.0.1:8381/';
-const profiles=['health-canada','canadian-heritage','canada-school-of-public-service','canada-border-services-agency','environment-and-climate-change-canada','transport-canada','atlantic-canada-opportunities-agency','canada-economic-development-for-quebec-regions','federal-economic-development-agency-for-southern-ontario','accessibility-standards-canada','administrative-tribunals-support-service-of-canada','agriculture-and-agri-food-canada'];
+const profiles=['health-canada','canadian-heritage','canada-school-of-public-service','canada-border-services-agency','environment-and-climate-change-canada','transport-canada','atlantic-canada-opportunities-agency','canada-economic-development-for-quebec-regions','federal-economic-development-agency-for-southern-ontario','accessibility-standards-canada','administrative-tribunals-support-service-of-canada','agriculture-and-agri-food-canada','courts-administration-service','department-of-finance-canada','department-of-justice-canada'];
 const maps={
  en:{work:'who-works',guide:'data-guide',library:'data-library',survey:'experience'},
  fr:{work:'qui-travaille',guide:'guide-donnees',library:'bibliotheque',survey:'experience-fr'}
