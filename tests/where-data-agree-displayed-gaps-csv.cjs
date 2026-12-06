@@ -45,5 +45,46 @@ const n=s=>s.replace(/\s+/g,' ').trim();
   A.equal(await p.inputValue('#wda-gap-show'),'shrank');
   console.log('PASS selected table, exact scope, current order, preserved benchmark',lang,width);
   await p.close();
+  const staffingPage=async()=>{
+    const page=await b.newPage({viewport:{width,height:844},acceptDownloads:true,serviceWorkers:'block'});
+    await page.route('**/*',route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort());
+    await page.goto(base+'where-data-agree.html?lang='+lang+'#staffing');
+    await page.locator('#wda-staff-group option').first().waitFor({state:'attached'});
+    return page;
+  };
+  let sp=await staffingPage();
+  const tableNumber=text=>{
+    const s=n(text);
+    if(!s||/^(Not published|Non publié|Not available|Non disponible)$/.test(s))return '';
+    return Number(s.replace(/[\s%]/g,'').replace('−','-').replace(lang==='fr'?',':/,/g,lang==='fr'?'.':''));
+  };
+  const staffing=async (g,q)=>{
+    const displayed=await sp.locator('#wda-staff-body tr').evaluateAll(rows=>rows.map(row=>[...row.cells].map(cell=>cell.textContent)));
+    const [d]=await Promise.all([sp.waitForEvent('download'),sp.locator('#wda-staff-csv').click()]);
+    A.equal(d.suggestedFilename(),'where-data-agree-staffing-'+g+'-'+q+'.csv');
+    const [head,...rows]=csv(await fs.readFile(await d.path(),'utf8'));
+    A.equal(head[0],lang==='fr'?'Organisation':'Organization');
+    A.deepEqual(rows.map(r=>[n(r[0]),...r.slice(1).map(v=>v===''?'':Number(v))]),
+      displayed.map(r=>[n(r[0]),...r.slice(1).map(tableNumber)]));
+    A.match(rows[0][0],lang==='fr'?/Ensemble de la fonction publique/:/Public service as a whole/);
+    return rows;
+  };
+  await sp.selectOption('#wda-staff-group','woman'); await sp.selectOption('#wda-staff-q','STA_01E');
+  const original=await staffing('woman','STA_01E'); A.equal(original.length,69);
+  A.ok(original.some(r=>r.slice(1).includes(''))&&original.some(r=>r.slice(1).includes('0')));
+  await sp.locator('#wda-staff-head [data-ssort="name"]').click();
+  const az=await staffing('woman','STA_01E');
+  await sp.locator('#wda-staff-head [data-ssort="name"]').click();
+  const za=await staffing('woman','STA_01E');
+  A.notDeepEqual(az.map(r=>r[0]),za.map(r=>r[0]));
+  A.deepEqual([...az].sort(),[...original].sort()); A.deepEqual([...za].sort(),[...original].sort());
+  await sp.close();
+  sp=await staffingPage();
+  await sp.locator('#wda-staff-head [data-ssort="change"]').click();
+  await staffing('woman','STA_01E');
+  await sp.selectOption('#wda-staff-group','pwd'); await sp.selectOption('#wda-staff-q','STA_01A');
+  await staffing('pwd','STA_01A');
+  await sp.close();
+  console.log('PASS staffing CSV rows, values and visible order in each sort and after filter changes',lang,width);
  }}finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());
