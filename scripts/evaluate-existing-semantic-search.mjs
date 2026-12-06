@@ -36,3 +36,4 @@ try{
  await fs.writeFile(process.env.GCE_SEMANTIC_REPORT||'/tmp/semantic-search-evaluation.json',JSON.stringify(result,null,2)+'\n');
  console.log(JSON.stringify({documents:result.documents,storedVectors:result.storedVectors,matchingVectors:result.matchingVectors,unmatchedCurrentDocuments:missing.length,summary:result.summary,english:result.english,french:result.french}));
 }finally{await pipe.dispose?.()}
+// December 4 read-only audit trigger; no executable changes.
