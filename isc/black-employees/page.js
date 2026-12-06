@@ -122,10 +122,10 @@
     const rows=d.subgroups.filter(r=>r.en==='Black').sort((a,b)=>a.year-b.year);
     if(rows.length<1 || rows.some(x=>x.source!=='tbs-subgroups')) throw Error('Representation source missing');
     const max=Math.max(5,...rows.filter(x=>validPercent(x.share)).map(x=>Math.ceil(x.share)));
-    plot(host,t('Black employees as a share of the ISC workforce','Part du personnel noir dans l’effectif de SAC'),
+    plot(host,t('Black employees as a share of ISC staff counted for employment equity','Part du personnel noir dans l’effectif de SAC visé par l’équité en matière d’emploi'),
       rows.map(r=>[r.year,r.share]),max);
     table(host,t('Workforce on March 31, by year','Effectif au 31 mars, par année'),
-      [t('Year','Année'),t('Black employees','Personnel noir'),t('All ISC employees','Ensemble du personnel de SAC'),t('Share (%)','Part (%)')],
+      [t('Year','Année'),t('Black employees','Personnel noir'),t('ISC staff counted for employment equity','Effectif de SAC visé par l’équité en matière d’emploi'),t('Share (%)','Part (%)')],
       rows.map(r=>[r.year,fmt(r.count,'count'),fmt(r.total,'count'),fmt(r.share)]),'representation');
     links(host,d,['tbs-subgroups']);
   }
