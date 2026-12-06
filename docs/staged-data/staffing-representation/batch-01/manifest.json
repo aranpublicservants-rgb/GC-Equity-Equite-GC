@@ -4,7 +4,7 @@
   "as_of": "2026-12-06",
   "base_commit": "bc711f786837772816b67fa91a40fd82fb6341fd",
   "publication_status": "draft",
-  "verification_basis": "Byte-preserved Drive CSVs compared with the retained original publisher workbooks. No new publisher-byte download is claimed.",
+  "verification_basis": "Drive CSV record endings normalized from CRLF to LF with every parsed cell unchanged; original Drive byte hashes retained. Compared with retained original publisher workbooks. No new publisher-byte download is claimed.",
   "source_files": [
     {
       "key": "table5_en",
@@ -47,7 +47,7 @@
       "id": "GC-0330-women-2013-14",
       "kind": "group",
       "file": "ee13a-women-20261204.csv",
-      "sha256": "f981b815fe7a3d1f88098e7b7bbfe8e6d15c050419fa68073759a6a23c137d6b",
+      "sha256": "88b6bfe2f0a7b3b238713f62347e0fc4e0a878da62888ef3029f7b03bb6f3915",
       "drive_file_id": "1G8-sJfh4t2zOPqbr6VM2jybwisBD9jia",
       "source_id": "GC-0330",
       "source_column": 2,
@@ -84,13 +84,16 @@
       ],
       "publication_status": "draft",
       "suppressed_values_in_this_cut": 0,
-      "source_destination_column": "Retained verbatim for provenance. Use proposed_targets; the disability source column points to an accommodation route and must not determine publication."
+      "source_destination_column": "Retained verbatim for provenance. Use proposed_targets; the disability source column points to an accommodation route and must not determine publication.",
+      "drive_sha256": "f981b815fe7a3d1f88098e7b7bbfe8e6d15c050419fa68073759a6a23c137d6b",
+      "csv_cells_sha256": "712b27fc67da85e56e0786426316e8d76134efe29eec700af16fdbbb569849f9",
+      "normalization": "CRLF record endings converted to LF; every parsed CSV cell is unchanged."
     },
     {
       "id": "GC-0330-indigenous-2013-14",
       "kind": "group",
       "file": "ee13a-indigenous-20261204.csv",
-      "sha256": "619be07b66446d2d9bc5636790dafd9acfc44f5d94d1636a673bba66b947c630",
+      "sha256": "832c4618c132e068c996738dfffffc2318fecbe1782e0fe2a97b11ab6a948ac2",
       "drive_file_id": "1DUcTjIgvZHqoGurWbpUUvNJZ5p6GluAT",
       "source_id": "GC-0330",
       "source_column": 4,
@@ -127,13 +130,16 @@
       ],
       "publication_status": "draft",
       "suppressed_values_in_this_cut": 0,
-      "source_destination_column": "Retained verbatim for provenance. Use proposed_targets; the disability source column points to an accommodation route and must not determine publication."
+      "source_destination_column": "Retained verbatim for provenance. Use proposed_targets; the disability source column points to an accommodation route and must not determine publication.",
+      "drive_sha256": "619be07b66446d2d9bc5636790dafd9acfc44f5d94d1636a673bba66b947c630",
+      "csv_cells_sha256": "352c85981e826dc5f1b06814f782c926985e976a0339ffb16d20fec1c2515626",
+      "normalization": "CRLF record endings converted to LF; every parsed CSV cell is unchanged."
     },
     {
       "id": "GC-0330-racialized-2013-14",
       "kind": "group",
       "file": "ee13a-racialized-20261204.csv",
-      "sha256": "2f9ea04adff7dc585f1e2829e91788128fffec5e1304aa544f956c3b4cb3aabb",
+      "sha256": "7946a26068a9e943c6d5c2c8f09dcdfbd977dc31cd5ae40289728c4a9b2393de",
       "drive_file_id": "1R3X_2IKsaRfGB3MvFwv5sk2dqdpwWCrN",
       "source_id": "GC-0330",
       "source_column": 8,
@@ -170,13 +176,16 @@
       ],
       "publication_status": "draft",
       "suppressed_values_in_this_cut": 0,
-      "source_destination_column": "Retained verbatim for provenance. Use proposed_targets; the disability source column points to an accommodation route and must not determine publication."
+      "source_destination_column": "Retained verbatim for provenance. Use proposed_targets; the disability source column points to an accommodation route and must not determine publication.",
+      "drive_sha256": "2f9ea04adff7dc585f1e2829e91788128fffec5e1304aa544f956c3b4cb3aabb",
+      "csv_cells_sha256": "f20ba28290313226224ae968d816e904cd43056fd684a90e8edda877ceb9fe69",
+      "normalization": "CRLF record endings converted to LF; every parsed CSV cell is unchanged."
     },
     {
       "id": "GC-0330-disabilities-2013-14",
       "kind": "group",
       "file": "ee13a-disabilities-20261204.csv",
-      "sha256": "0421908d144c85e1fc0c8c66aadbeeef591517db905c4aab6ffb5e2e6d76c68d",
+      "sha256": "b2ac0d4ec3b35ba1be190f9280aae86800afd26adc56f0bb9587a4a757e9a554",
       "drive_file_id": "1V5rUqLE9v8VSfZA5dKjByxmSv6SeRpPV",
       "source_id": "GC-0330",
       "source_column": 6,
@@ -213,13 +222,16 @@
       ],
       "publication_status": "draft",
       "suppressed_values_in_this_cut": 0,
-      "source_destination_column": "Retained verbatim for provenance. Use proposed_targets; the disability source column points to an accommodation route and must not determine publication."
+      "source_destination_column": "Retained verbatim for provenance. Use proposed_targets; the disability source column points to an accommodation route and must not determine publication.",
+      "drive_sha256": "0421908d144c85e1fc0c8c66aadbeeef591517db905c4aab6ffb5e2e6d76c68d",
+      "csv_cells_sha256": "e496c3c8fef20f5749f509cfd3c106786712dbd364f75294a1ae3c552d0bcfd9",
+      "normalization": "CRLF record endings converted to LF; every parsed CSV cell is unchanged."
     },
     {
       "id": "GC-0344-executives-2019",
       "kind": "executives",
       "file": "ee13d-executives-wfa-2019-20261204.csv",
-      "sha256": "56d510859e1b658dc90cdbf9f16e17aed14680cf7a1d2e852c94f879c9f1df8c",
+      "sha256": "6e3d902681a63527f3676a93c0ca1393c226aa462c9be1a28c57f83e02e0ef58",
       "drive_file_id": "1XXYD29sV_e2Y6M6Kwkd_Swh_dynog7VX",
       "source_id": "GC-0344",
       "publisher_url": "https://open.canada.ca/data/en/dataset/73fe0c0f-cdf8-4932-b8a6-c32f4edd3cea",
@@ -254,7 +266,10 @@
         "accessibility-inclusion/disability-data.html#executives"
       ],
       "publication_status": "draft",
-      "suppressed_values_in_this_cut": 0
+      "suppressed_values_in_this_cut": 0,
+      "drive_sha256": "56d510859e1b658dc90cdbf9f16e17aed14680cf7a1d2e852c94f879c9f1df8c",
+      "csv_cells_sha256": "47b5f89e704f5613bfc6f4b71bed59d2227047f73f79e291c13914d99bdbf72b",
+      "normalization": "CRLF record endings converted to LF; every parsed CSV cell is unchanged."
     }
   ],
   "publication_requirements": [

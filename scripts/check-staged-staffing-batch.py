@@ -7,6 +7,7 @@ import argparse
 import csv
 from decimal import Decimal, ROUND_HALF_UP
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
@@ -75,7 +76,11 @@ def main():
     expected = openpyxl.load_workbook(ROOT / sources['executives']['path'], data_only=True).active
     for table in manifest['tables']:
         path = BATCH / table['file']
-        assert digest(path) == table['sha256'], f'Drive output bytes changed: {path}'
+        assert digest(path) == table['sha256'], f'Staged output bytes changed: {path}'
+        cells = list(csv.reader(io.StringIO(path.read_text(), newline='')))
+        cells_hash = hashlib.sha256(json.dumps(cells, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+        assert cells_hash == table['csv_cells_sha256'], f'CSV cells differ from Drive input: {path}'
+        assert len(table['drive_sha256']) == 64 and table['normalization']
         with path.open(encoding='utf-8-sig', newline='') as stream:
             records = list(csv.DictReader(stream))
         assert len(records) == table['rows'] == 4, path
@@ -139,6 +144,7 @@ def main():
               'numeric_values_checked': values, 'bilingual_source_cells_checked': source_cells,
               'source_files_sha256_checked': len(sources),
               'draft_output_sha256_checked': len(manifest['tables']),
+              'drive_csv_cell_hashes_checked': len(manifest['tables']),
               'publication_status': 'draft', 'page_wiring': 'pending',
               'scope': 'Retained workbooks and the five staged CSVs; no live-page or fresh publisher-byte certification.'}
     if args.output:

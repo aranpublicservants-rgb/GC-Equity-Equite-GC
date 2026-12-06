@@ -4,9 +4,9 @@ Checked December 6, 2026, against main `bc711f786837772816b67fa91a40fd82fb6341fd
 
 ## Batch 01
 
-Five byte-preserved Drive CSVs are staged in `batch-01/`. Four contain the 2013-2014 representation, hiring, promotion and separation rows for women, Indigenous employees, racialized employees and employees with disabilities. The fifth contains the four designated groups in the 2019 executive table. There are 20 rows in total.
+Five Drive CSVs are staged in `batch-01/`. Four contain the 2013-2014 representation, hiring, promotion and separation rows for women, Indigenous employees, racialized employees and employees with disabilities. The fifth contains the four designated groups in the 2019 executive table. There are 20 rows in total.
 
-These files are draft inputs. No page renders them yet, and no source-register entry is changed to claim integration. The manifest supplies English and Canadian French titles, periods, populations, units, source notes and proposed existing page anchors. It records exact output and retained-source hashes. The verification record is limited to this batch.
+These files are draft inputs. No page renders them yet, and no source-register entry is changed to claim integration. The manifest supplies English and Canadian French titles, periods, populations, units, source notes and proposed existing page anchors. It records exact original Drive, staged-output and retained-source hashes. The verification record is limited to this batch. The five supplied CSVs use CRLF record endings, which Git's default whitespace check flags. They are stored with LF record endings. Direct parsed comparisons confirmed every header and data cell is unchanged; the checker verifies the canonical cell hash recorded from each original Drive CSV.
 
 | File | Source | Proposed group-page placement |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ The 2019 executive table is for the core public administration. The workbook has
 - [PCO 28th annual report, executive representation table and notes 14-15](https://www.canada.ca/en/privy-council/corporate/transparency/annual-report-prime-minister-public-service/28th.html)
 - [TBS 2013-2014 source](https://open.canada.ca/data/en/dataset/896e90b8-5e4e-4a90-8655-91ba53e1709a)
 
-The supplied disability CSV has an accommodation route in its `destination_page` column. Its bytes are retained for provenance; the manifest overrides that route with `accessibility-inclusion/disability-data.html#representation`. Employment-equity data belong on the disability data page. Neither source has a Black or 2SLGBTQIA+ breakdown.
+The supplied disability CSV has an accommodation route in its `destination_page` column. That cell is retained for provenance; the manifest overrides that route with `accessibility-inclusion/disability-data.html#representation`. Employment-equity data belong on the disability data page. Neither source has a Black or 2SLGBTQIA+ breakdown.
 
 Historical source labels remain in the CSVs. The French visible-minority label comes from Table 7; its English label comes from Table 5. Those tables use different wording for the same designated group. The historical workforce availability estimates must remain distinct from later benchmarks. Table 5 provides its own promotion-coverage note. The executive gap is calculated from full source decimals, so it need not equal subtraction of the displayed rounded percentages.
 
