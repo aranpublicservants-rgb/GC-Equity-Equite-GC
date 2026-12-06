@@ -118,7 +118,8 @@ html:not([data-theme=contrast]) figure svg[role=img] [stroke="var(--rust)"]{stro
 #band svg circle[fill="#D2D7D1"]{fill:#9EB5CE}
 
 /* A red rule marks each graph, not every individual item or source link. */
-.gce-department-standard :is(.dv-reading,.evidence-chart,.dp-bars,.isc-bars,.gce-profile-chart):not([hidden]){
+.gce-department-standard :is(.dv-reading,.dp-bars,.isc-bars,.gce-profile-chart):not([hidden]),
+.gce-department-standard .evidence-chart:not([hidden]):has(.chart-plot:not([hidden]) :is(svg[role="img"],.bar-line)){
  border-block-start:2px solid var(--gc-equity-red,#B23844);
  margin-block-start:1.65rem;
  padding-block-start:.9rem;
