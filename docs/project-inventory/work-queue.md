@@ -501,3 +501,10 @@ PR #67 reconciled with main 80a0e4d: use the existing generated shared section m
 ### Integrated release candidate — 2026-12-04
 
 - Reconciles PRs #106, #103, #114, #51 and #67 in one current-main candidate after merging #113. All five individual change sets retained. Only two files overlap: the shared shell (non-overlapping mobile-filter and evidence-menu edits) and this queue (appended each original record). No source values altered. Require fresh combined site, browser, accessibility, source guidance, independent numerical and publication route checks before release. Earlier separate PR checks are not substitutes for combined testing. Do not merge the older candidates independently while this release is pending; preserve their history. No claim of completion or live publication until verified.
+
+### W-claude-racialized — Racialized page naming, chart title spacing, 2SLGBTQIA+ labels (2026-12-06)
+
+- Group-page route labels in the shared workspace navigation and the website directory now read Racialized / Personnes racisées and 2SLGBTQIA+ (no "Pride:" prefix). The page masthead reads Racialized data hub. The generator (scripts/group_hub_racialized.py) and racialized-racises/index.html carry the same masthead text.
+- Chart titles built from bilingual headings no longer join English and French text (for example "OccupationsProfessions" on the Filipino page); assets/data-visuals.js now drops the other language's spans for every page, not only the Racialized page. Chart keys are unchanged.
+- Verified already in place and left as is: Racialized hero links to Asian public servants and Filipino public servants; the contents menu precedes the charts; the homepage Equity groups list shows 2SLGBTQIA+ and does not list Youth and students (still reachable under workplace rights and support).
+- Limits: groups-hub generator was not re-run (needs the PSES cache); search index and semantic vectors were not changed. data/checksums.sha256 refreshed for assets/data-visuals.js only.
