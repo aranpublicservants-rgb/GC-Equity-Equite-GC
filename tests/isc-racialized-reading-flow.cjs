@@ -5,6 +5,8 @@ const BASE=new URL('isc/racialized-employees/',ROOT).href;
 const pth='isc/racialized-employees/';
 const original=process.env.GCE_ISC_RACIALIZED_BASELINE ? fs.readFileSync(process.env.GCE_ISC_RACIALIZED_BASELINE,'utf8') : (ROOT.startsWith('https:') ? null : require('node:child_process').execFileSync('git',['show','HEAD:'+pth+'index.html'],{encoding:'utf8',maxBuffer:10000000}));
 const changed=fs.readFileSync(pth+'index.html','utf8');
+const baseShell=process.env.GCE_ISC_RACIALIZED_BASELINE_SHELL?fs.readFileSync(process.env.GCE_ISC_RACIALIZED_BASELINE_SHELL,'utf8'):null;
+const baseStyle=process.env.GCE_ISC_RACIALIZED_BASELINE_STYLE?fs.readFileSync(process.env.GCE_ISC_RACIALIZED_BASELINE_STYLE,'utf8'):null;
 const embed=s=>s.match(/<script type="application\/json" id="portal-data">([\s\S]*?)<\/script>/)?.[1];
 const data=JSON.parse(embed(changed));
 if(original)A.equal(embed(original),embed(changed),'embedded source evidence is exactly the same bytes');
@@ -38,6 +40,8 @@ const init=async(p,l)=>{
    const c=await b.newContext({viewport:{width:w,height:850},acceptDownloads:true});
    const p=await c.newPage(),old=original?await c.newPage():null;
    if(old)await old.route(/\/isc\/racialized-employees\/\?lang=/,r=>r.fulfill({contentType:'text/html; charset=utf-8',body:original}));
+   if(old&&baseShell)await old.route(/\/gc-shared-shell\.js(?:\?|$)/,r=>r.fulfill({contentType:'text/javascript; charset=utf-8',body:baseShell}));
+   if(old&&baseStyle)await old.route(/\/gc-shared-shell\.css(?:\?|$)/,r=>r.fulfill({contentType:'text/css; charset=utf-8',body:baseStyle}));
    const [errs,oldErrs]=await Promise.all([init(p,l),old?init(old,l):Promise.resolve([])]);
    if(old)A.deepEqual(await snapshot(p),await snapshot(old),'initial tables, controls, links, and section inventory are intact');
    A.equal(await p.locator('html').getAttribute('lang'),l+'-CA');
@@ -45,7 +49,13 @@ const init=async(p,l)=>{
    A.equal(await p.locator('#gce-global-shell .gce-global-language').isVisible(),true);
    A.equal(await p.locator('#page-title').count(),1);
    const bounds=await Promise.all([p,old].filter(Boolean).map(t=>t.locator('#page-title').boundingBox()));
-   if(old)A.ok(bounds[0].y<bounds[1].y-100,'the title moves up on phone and desktop');
+   if(old){
+    if(await old.locator('body>.navigation').isVisible()){
+     A.ok(bounds[0].y<bounds[1].y-100,'the title moves up when replacing the legacy navigation');
+    }else{
+     A.ok(bounds[0].y<=bounds[1].y+1,'an already updated title does not move down');
+    }
+   }
    const menu=p.locator('.gce-section-menu');
    A.equal(await menu.count(),1);
    A.equal(await menu.evaluate(m=>m.parentElement.classList.contains('gce-page-layout')),w===1280);
