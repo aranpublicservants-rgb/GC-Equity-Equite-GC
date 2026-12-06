@@ -7,22 +7,22 @@
 <style>
   :root{
     --bg:#fbfaf8; --card:#ffffff; --ink:#1a1a1a; --ink-soft:#54514c; --line:#e4e1dc;
-    --rust:#8f3c1e; --accent:#176a73; --black:#1B2A41; --black-chart-compare:var(--gce-chart-comparison,#507DA9);
+    --rust:#8f3c1e; --accent:#2D6099; --black:#1B2A41; --black-chart-compare:var(--gce-chart-comparison,#507DA9);
     --worse:#8c2626; --worse-bg:#fbe9e7; --hl:rgba(143,60,30,.10); --on-accent:#ffffff; --ctl-border:#8d8a85;
   }
   :root[data-theme="dark"]{
     --bg:#15171a; --card:#1d2024; --ink:#eceae6; --ink-soft:#aeaba5; --line:#2e3338;
-    --rust:#e89368; --accent:#62bcc6; --black:#9bb4d4; --black-chart-compare:var(--gce-chart-comparison,#5F87AE); --worse:#f3938f; --worse-bg:#2a1a1a; --hl:rgba(232,147,104,.16); --on-accent:#0c1a1e; --ctl-border:#6b726f;
+    --rust:#e89368; --accent:#9CC3EC; --black:#9bb4d4; --black-chart-compare:var(--gce-chart-comparison,#5F87AE); --worse:#f3938f; --worse-bg:#2a1a1a; --hl:rgba(232,147,104,.16); --on-accent:#0b1b2b; --ctl-border:#6b726f;
   }
   :root[data-theme="contrast"]{
     --bg:#ffffff; --card:#ffffff; --ink:#000000; --ink-soft:#1a1a1a; --line:#000000;
-    --rust:#8a2e10; --accent:#00565e; --black:#000000; --black-chart-compare:#154E87; --worse:#9a0000; --worse-bg:#ffe3e0; --hl:#fff0c8; --on-accent:#ffffff; --ctl-border:#000000;
+    --rust:#8a2e10; --accent:#154E87; --black:#000000; --black-chart-compare:#154E87; --worse:#9a0000; --worse-bg:#ffe3e0; --hl:#fff0c8; --on-accent:#ffffff; --ctl-border:#000000;
   }
   html{font-size:100%}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
   a.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--on-accent);padding:9px 14px;z-index:20;border-radius:0 0 8px 0;font-size:.95rem}
-  header.site{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+  header.gce-legacy-merged{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;padding:0!important;margin:-1px!important}
   .bar{max-width:940px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
   .bar .b{font-weight:700;font-size:.95rem}
   .langtoggle button,.opts button{border:1px solid var(--ctl-border);background:transparent;color:var(--ink-soft);padding:6px 11px;border-radius:7px;cursor:pointer;font-size:.8rem;margin-left:6px}
@@ -97,7 +97,10 @@
 .black-reading-measure:nth-child(2) .black-reading-fill{background:var(--gce-chart-comparison,#507DA9)}
 .black-reading-value{font-variant-numeric:tabular-nums;text-align:end}
 .black-chart-block>.dv-widget,.black-staffing-exact>.dv-widget{display:none}
+.black-chart-block{border-block-start:2px solid #b23844;margin-block:1.25rem;padding-block-start:.75rem}
+.black-chart-block>.black-read-chart{border-block-start-width:0;margin-block-start:0}
 .black-chart-block>figure{margin-block-end:.75rem}
+.black-exact-data>.black-table-download{margin-block-start:.5rem}
 #black-staffing-2025 select{max-inline-size:100%;min-block-size:2.5rem;font:inherit}
 #black-staffing-2025 th,#black-staffing-2025 td{overflow-wrap:anywhere}
 #black-staffing-2025 tbody td{font-variant-numeric:tabular-nums}
@@ -110,29 +113,12 @@
 <style>.black-evidence-addition{border-top:2px solid #b23844;margin-block:1.5rem;padding-block-start:.5rem}.black-evidence-addition select{max-inline-size:100%}.black-evidence-addition tr[hidden]{display:none}.first-visit{border:1px solid currentColor;border-radius:.5rem;padding:1rem;margin:1rem 0}.first-visit ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.5rem;padding:0;list-style:none}.first-visit a{display:block;padding:.5rem;border:1px solid currentColor;border-radius:.3rem}.first-visit a:focus-visible{outline:3px solid currentColor;outline-offset:3px}</style><link rel="stylesheet" href="../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
 <body>
 <a href="#content" class="skip" id="skip">Skip to content</a>
-<header class="site">
-  <div class="bar">
-    <span class="b" id="brand">Black employees in the federal public service</span>
-    <span class="langtoggle" role="group" aria-label="Language / Langue">
-      <button id="enBtn" lang="en" aria-pressed="true">English</button>
-      <button id="frBtn" lang="fr" aria-pressed="false">Fran&ccedil;ais</button>
-    </span>
-  </div>
-  <div class="opts">
-    <div class="inner">
-      <span class="optgrp" role="group" id="themeGrp" aria-label="Colour theme">
-        <span class="optlab" id="themeLab">Colour theme</span>
-        <button type="button" data-theme-set="light" id="thLight" aria-pressed="true">Light</button>
-        <button type="button" data-theme-set="dark" id="thDark" aria-pressed="false">Dark</button>
-        <button type="button" data-theme-set="contrast" id="thContrast" aria-pressed="false">High contrast</button>
-      </span>
-      <span class="optgrp" role="group" id="textGrp" aria-label="Text size">
-        <span class="optlab" id="textLab">Text size</span>
-        <button type="button" data-text-set="1" id="txStd" aria-pressed="true">Standard</button>
-        <button type="button" data-text-set="1.18" id="txLg" aria-pressed="false">Large</button>
-      </span>
-    </div>
-  </div>
+<header class="site gce-legacy-merged" aria-hidden="true">
+  <span id="brand"></span>
+  <span class="langtoggle" role="group" aria-label="Language / Langue">
+    <button id="enBtn" type="button" lang="en" tabindex="-1" aria-pressed="true">English</button>
+    <button id="frBtn" type="button" lang="fr" tabindex="-1" aria-pressed="false">Fran&ccedil;ais</button>
+  </span>
 </header>
 <main id="content" tabindex="-1"><h1>Black employees in the federal public service / <span lang="fr">Les employés noirs dans la fonction publique fédérale</span></h1><p>For employees, managers and researchers. Independent evidence on representation, staffing and workplace experience. / <span lang="fr">Pour le personnel, les gestionnaires et les chercheurs. Données indépendantes sur la représentation, la dotation et le milieu de travail.</span></p><h2>Representation / Représentation</h2><table><caption>Core public administration, March 31, 2025 / Administration publique centrale, 31 mars 2025</caption><thead><tr><th scope="col">Population</th><th scope="col">Black share / Proportion de personnes noires</th></tr></thead><tbody><tr><th scope="row">Workforce / Effectif (n = 266,935)</th><td>5.1% (13,741)</td></tr><tr><th scope="row">Executives / Cadres (n = 7,926)</th><td>3.2%</td></tr></tbody></table><p>Source: <a href="https://www.canada.ca/en/treasury-board-secretariat/services/values-ethics/diversity-equity-inclusion/employment-equity-annual-reports.html">Treasury Board employment equity annual reports / Rapports annuels sur l’équité en matière d’emploi</a>. No Black-specific workforce availability benchmark is published here. / <span lang="fr">Aucun repère de disponibilité propre aux personnes noires n’est publié ici.</span></p><p><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/">Federal data and sources / Données et sources fédérales</a></p><section aria-labelledby="static-workplace"><h2 id="static-workplace">Workplace experience in 2024 / Expérience au travail en 2024</h2><table><caption>Public Service Employee Survey / Sondage auprès des fonctionnaires fédéraux</caption><thead><tr><th scope="col">Measure / Mesure</th><th scope="col">Black respondents / Répondants noirs</th><th scope="col">All respondents / Ensemble des répondants</th></tr></thead><tbody><tr><th scope="row">Would feel safe speaking about racism without fear of reprisal or career harm (Q24) / Se sentiraient à l’aise de parler de racisme sans crainte de représailles ou d’effet négatif sur leur carrière (Q24)</th><td>51%</td><td>72%</td></tr><tr><th scope="row">Reported discrimination in the past 12 months (Q65) / Ont déclaré avoir subi de la discrimination au cours des 12 derniers mois (Q65)</th><td>15%</td><td>9%</td></tr></tbody></table><p><a href="https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv">Black respondent results (large CSV) / Résultats des répondants noirs (fichier CSV volumineux)</a> · <a href="https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-1-sous-ensemble-1.csv">All public service results (CSV) / Ensemble des résultats de la fonction publique (CSV)</a></p></section><p><a href="../../assets/black-staffing-2025-organizations.csv" download>2025 Staffing and Non-Partisanship Survey results for Black respondents (CSV) / <span lang="fr-CA">Résultats du Sondage sur la dotation et l’impartialité politique de 2025 pour les répondants noirs (CSV)</span></a></p></main>
 <div id="srstatus" class="sr-only" role="status" aria-live="polite"></div>
@@ -329,7 +315,7 @@ function srTable(caption, headers, rows){
   var body = rows.map(function(r){
     return '<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(function(c){ return '<td class="num">'+c+'</td>'; }).join("")+'</tr>';
   }).join("");
-  return '<details class="black-exact-data"><summary>'+L("Exact chart values","Valeurs exactes du graphique")+'</summary>'+dataTable(caption,head,body)+'</details>';
+  return '<div class="black-exact-data"><details><summary>'+L("Exact chart values","Valeurs exactes du graphique")+'</summary>'+dataTable(caption,head,body)+'</details></div>';
 }
 
 /* One short, responsive chart per reading topic. Data come from the same
@@ -457,7 +443,7 @@ function addLocalTableDownloads(scope){
       a.download="gc-equity-black-"+(staffing?"staffing-2023":wrap.closest("#deptCmpOut")?"department-comparison":"table-"+Array.from(document.querySelectorAll("#content .tblwrap")).filter(function(item){return !item.closest("#black-staffing-2025");}).indexOf(wrap))+"-"+lang+".csv";
       document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},3000);
     });
-    (staffing||wrap).before(btn);
+    (staffing||wrap.closest('.black-exact-data > details')||wrap).before(btn);
   });
 }
 
@@ -695,10 +681,10 @@ function surveyTable(){
     return '<tr><th scope="row">'+ql+'</th><td class="num'+(worse ? " worse" : "")+'">'+pct(r.b)+'</td><td class="num">'+pct(r.e)+'</td><td>'+labtxt+'</td></tr>';
   }).join("");
   var head = '<th scope="col">'+L("Survey question (2024)","Question du sondage (2024)")+'</th>'
-    + '<th scope="col" class="num">'+L("Black","Noirs")+'</th>'
-    + '<th scope="col" class="num">'+L("All employees","Tous les employ\u00e9s")+'</th>'
+    + '<th scope="col" class="num">'+L("Black respondents","R\u00e9pondants noirs")+'</th>'
+    + '<th scope="col" class="num">'+L("All respondents","Ensemble des r\u00e9pondants")+'</th>'
     + '<th scope="col">'+L("Difference","\u00c9cart")+'</th>';
-  return dataTable(L("2024 Public Service Employee Survey, Black employees compared with all employees, public-service-wide. Sorted to show the largest Black disadvantages first.","Sondage aupr\u00e8s des fonctionnaires f\u00e9d\u00e9raux de 2024, employ\u00e9s noirs compar\u00e9s \u00e0 l'ensemble des employ\u00e9s, \u00e0 l'\u00e9chelle de la fonction publique. Tri\u00e9 pour montrer d'abord les plus grands d\u00e9savantages."), head, tr);
+  return dataTable(L("2024 Public Service Employee Survey, Black respondents compared with all respondents, public-service-wide. Sorted to show the largest Black disadvantages first.","Sondage aupr\u00e8s des fonctionnaires f\u00e9d\u00e9raux de 2024, r\u00e9pondants noirs compar\u00e9s \u00e0 l'ensemble des r\u00e9pondants, \u00e0 l'\u00e9chelle de la fonction publique. Tri\u00e9 pour montrer d'abord les plus grands d\u00e9savantages."), head, tr);
 }
 
 function changeTable(){
@@ -812,7 +798,7 @@ function buildBriefingNote(){
 "1. Representation. Black employees number "+intc(R.n)+", or "+pct(R.pct)+" of the workforce (up from "+pct(DATA.trend.black[0])+" in 2018), but only "+pct(R.exPct)+" of executives.",
 "2. Recruitment. In the Public Service Commission staffing audit, Black candidates fall from "+pct(10.3)+" of applications to "+pct(6.6)+" of appointments (survival ratio 0.64); the loss is at the human-review stages. Of 77 external executive hires in 2024-25, none were Black.",
 "3. Pay. The median Black salary was "+money(M.black2024)+" in 2024, against "+money(M.all2024)+" for all employees, the lowest of any group. "+pct(28.5)+" earn $100,000 or more, against "+pct(41.5)+" of all employees.",
-"4. Survey (2024). On everyday measures Black employees report at or above all employees (respect "+b.Q53+"%), but "+b.Q65+"% experienced discrimination (against "+e.Q65+"%) and only "+b.Q24+"% would feel safe speaking about racism (against "+e.Q24+"%).",
+"4. Survey (2024). On everyday measures Black respondents answer at or above all respondents (respect "+b.Q53+"%), but "+b.Q65+"% experienced discrimination (against "+e.Q65+"%) and only "+b.Q24+"% would feel safe speaking about racism (against "+e.Q24+"%).",
 "5. Change 2022 to 2024. Black results declined on all fourteen tracked questions: opportunities for promotion down 10 points, career development down 9, and the share experiencing discrimination up 4 points. No measure improved.",
 "6. Mental health. In 2022, "+DATA.racismMH2022.black+"% of Black employees said racism had harmed their mental health, more than double all other employees.",
 "",
@@ -938,15 +924,6 @@ function render(){
   document.getElementById("skip").textContent = L("Skip to content","Aller au contenu");
   document.getElementById("enBtn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
   document.getElementById("frBtn").setAttribute("aria-pressed", lang === "fr" ? "true" : "false");
-  document.getElementById("themeGrp").setAttribute("aria-label", L("Colour theme","Th\u00e8me de couleur"));
-  document.getElementById("themeLab").textContent = L("Colour theme","Th\u00e8me de couleur");
-  document.getElementById("thLight").textContent = L("Light","Clair");
-  document.getElementById("thDark").textContent = L("Dark","Sombre");
-  document.getElementById("thContrast").textContent = L("High contrast","Contraste \u00e9lev\u00e9");
-  document.getElementById("textGrp").setAttribute("aria-label", L("Text size","Taille du texte"));
-  document.getElementById("textLab").textContent = L("Text size","Taille du texte");
-  document.getElementById("txStd").textContent = L("Standard","Standard");
-  document.getElementById("txLg").textContent = L("Large","Grand");
   var H = [];
 
   H.push('<h1>'+document.title+'</h1>');
@@ -1013,6 +990,7 @@ function render(){
   H.push(blackStaffEvidence());
   H.push('<h3>'+L("Hiring, promotion and separation","Embauche, promotion et d\u00e9part")+'</h3>');
   H.push('<figure>'+svgFunnel()+'<figcaption>'+L("2024-25. Black employees as a share of hires, the workforce, promotions, and executives.","2024-2025. Les employ\u00e9s noirs en proportion des embauches, de l'effectif, des promotions et des cadres.")+'</figcaption></figure>');
+  H.push(srTable(L("Black share of hires, the workforce, promotions and executives, 2024-25","Part noire des embauches, de l'effectif, des promotions et des cadres, 2024-2025"), [L("Measure","Mesure"), L("Black share","Part noire")], [[L("Hires","Embauches"),pct(DATA.flow25.hires)],[L("Workforce","Effectif"),pct(DATA.flow25.rep)],[L("Promotions","Promotions"),pct(DATA.flow25.promos)],[L("Executives","Cadres"),pct(R.exPct)]]));
   H.push('<p class="black-chart-summary">'+L(
     "In 2024-25 Black employees were "+pct(DATA.flow25.hires)+" of hires and "+pct(DATA.flow25.seps)+" of separations. Black employees accounted for "+pct(DATA.flow25.promos)+" of promotions, about their share of the workforce. Black employees made up "+pct(R.exPct)+" of executives. Representation is higher among new hires than in the workforce overall, and lower again at the executive level.",
     "En 2024-2025, les employ\u00e9s noirs repr\u00e9sentaient "+pct(DATA.flow25.hires)+" des embauches et "+pct(DATA.flow25.seps)+" des d\u00e9parts. Ils représentaient "+pct(DATA.flow25.promos)+" des promotions, soit environ leur part de l'effectif. Les employés noirs représentaient "+pct(R.exPct)+" des cadres. La repr\u00e9sentation est plus \u00e9lev\u00e9e parmi les nouvelles recrues que dans l'ensemble de l'effectif, et de nouveau plus faible au niveau de la direction."
@@ -1096,12 +1074,12 @@ function render(){
     '<p class="note">Le tableau utilise les <a href="https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv">résultats sur l’équité en matière d’emploi (fichier CSV volumineux)</a> du Conseil du Trésor pour les répondants noirs et le <a href="https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-1-sous-ensemble-1.csv">sous-ensemble 1 (CSV)</a> pour l’ensemble des répondants de la fonction publique. Le classeur ci-dessus est une publication distincte. Il compare les résultats à ceux des <em>autres</em> répondants, et certains résultats pour les répondants noirs diffèrent entre les deux publications. Utilisez le tableau et le classeur séparément.</p>'
   ));
   H.push('<p class="black-chart-summary">'+L(
-    "The pattern is consistent. On everyday measures, Black employees report at or above all employees: "+b.Q53+"% feel treated with respect (against "+e.Q53+"%) and "+b.Q12+"% feel valued (against "+e.Q12+"%). At the same time, "+b.Q65+"% experienced discrimination in the past 12 months, against "+e.Q65+"%; "+b.Q24+"% would feel safe speaking about racism without reprisal, against "+e.Q24+"%; and "+b.Q49+"% see anti-racism initiatives implemented, against "+e.Q49+"%. Confidence is lowest in the formal processes: "+b.Q72+"% are satisfied with how racism complaints are resolved. Black employees report respectful day-to-day treatment alongside much lower confidence in recourse when something goes wrong.",
-    "Le sch\u00e9ma est constant. Sur les mesures du quotidien, les employ\u00e9s noirs d\u00e9clarent autant ou plus que l'ensemble : "+b.Q53+" % se sentent trait\u00e9s avec respect (contre "+e.Q53+" %) et "+b.Q12+" % se sentent valoris\u00e9s (contre "+e.Q12+" %). En m\u00eame temps, "+b.Q65+" % ont v\u00e9cu de la discrimination au cours des 12 derniers mois, contre "+e.Q65+" %; "+b.Q24+" % se sentiraient en s\u00e9curit\u00e9 de parler de racisme sans repr\u00e9sailles, contre "+e.Q24+" %; et "+b.Q49+" % constatent la mise en \u0153uvre d'initiatives de lutte contre le racisme, contre "+e.Q49+" %. La confiance est la plus faible dans les processus formels : "+b.Q72+" % sont satisfaits de la fa\u00e7on dont les plaintes de racisme sont r\u00e9gl\u00e9es. Les employ\u00e9s noirs d\u00e9clarent un traitement quotidien respectueux, mais une confiance bien moindre dans le recours lorsque quelque chose tourne mal."
+    "The pattern is consistent. On everyday measures, Black respondents answer at or above all respondents: "+b.Q53+"% feel treated with respect (against "+e.Q53+"%) and "+b.Q12+"% feel valued (against "+e.Q12+"%). At the same time, "+b.Q65+"% experienced discrimination in the past 12 months, against "+e.Q65+"%; "+b.Q24+"% would feel safe speaking about racism without reprisal, against "+e.Q24+"%; and "+b.Q49+"% see anti-racism initiatives implemented, against "+e.Q49+"%. Confidence is lowest in the formal processes: "+b.Q72+"% are satisfied with how racism complaints are resolved. Black employees report respectful day-to-day treatment alongside much lower confidence in recourse when something goes wrong.",
+    "Le sch\u00e9ma est constant. Sur les mesures du quotidien, les r\u00e9pondants noirs r\u00e9pondent autant ou plus que l'ensemble des r\u00e9pondants : "+b.Q53+" % se sentent trait\u00e9s avec respect (contre "+e.Q53+" %) et "+b.Q12+" % se sentent valoris\u00e9s (contre "+e.Q12+" %). En m\u00eame temps, "+b.Q65+" % ont v\u00e9cu de la discrimination au cours des 12 derniers mois, contre "+e.Q65+" %; "+b.Q24+" % se sentiraient en s\u00e9curit\u00e9 de parler de racisme sans repr\u00e9sailles, contre "+e.Q24+" %; et "+b.Q49+" % constatent la mise en \u0153uvre d'initiatives de lutte contre le racisme, contre "+e.Q49+" %. La confiance est la plus faible dans les processus formels : "+b.Q72+" % sont satisfaits de la fa\u00e7on dont les plaintes de racisme sont r\u00e9gl\u00e9es. Les employ\u00e9s noirs d\u00e9clarent un traitement quotidien respectueux, mais une confiance bien moindre dans le recours lorsque quelque chose tourne mal."
   )+'</p>');
   H.push('<p>'+L(
-    "Two career-barrier questions sharpen the discrimination finding. "+DATA.q44.disc.black+"% of Black employees say discrimination has held back their career, against "+DATA.q44.disc.all+"% of all employees, the widest of these gaps. "+DATA.q44.slt.black+"% point to a lack of access to second-language training, against "+DATA.q44.slt.all+"%; given that nearly half of Black employees report French as their first official language, access to second-language training is directly relevant to their advancement.",
-    "Deux questions sur les obstacles \u00e0 la carri\u00e8re pr\u00e9cisent le constat sur la discrimination. "+DATA.q44.disc.black+" % des employ\u00e9s noirs affirment que la discrimination a nui \u00e0 leur carri\u00e8re, contre "+DATA.q44.disc.all+" % de l'ensemble, le plus grand de ces \u00e9carts. "+DATA.q44.slt.black+" % \u00e9voquent un manque d'acc\u00e8s \u00e0 la formation en langue seconde, contre "+DATA.q44.slt.all+" %; comme pr\u00e8s de la moiti\u00e9 des employ\u00e9s noirs d\u00e9clarent le fran\u00e7ais comme premi\u00e8re langue officielle, l'acc\u00e8s \u00e0 la formation en langue seconde est directement pertinent pour leur avancement."
+    "Two career-barrier questions sharpen the discrimination finding. "+DATA.q44.disc.black+"% of Black respondents say discrimination has held back their career, against "+DATA.q44.disc.all+"% of all respondents, the widest of these gaps. "+DATA.q44.slt.black+"% point to a lack of access to second-language training, against "+DATA.q44.slt.all+"%; given that nearly half of Black employees report French as their first official language, access to second-language training is directly relevant to their advancement.",
+    "Deux questions sur les obstacles \u00e0 la carri\u00e8re pr\u00e9cisent le constat sur la discrimination. "+DATA.q44.disc.black+" % des r\u00e9pondants noirs affirment que la discrimination a nui \u00e0 leur carri\u00e8re, contre "+DATA.q44.disc.all+" % de l'ensemble des r\u00e9pondants, le plus grand de ces \u00e9carts. "+DATA.q44.slt.black+" % \u00e9voquent un manque d'acc\u00e8s \u00e0 la formation en langue seconde, contre "+DATA.q44.slt.all+" %; comme pr\u00e8s de la moiti\u00e9 des employ\u00e9s noirs d\u00e9clarent le fran\u00e7ais comme premi\u00e8re langue officielle, l'acc\u00e8s \u00e0 la formation en langue seconde est directement pertinent pour leur avancement."
   )+'</p>');
   H.push(blackAccommodationEvidence());
   H.push('<h3>'+L("Change since the 2022 survey","\u00c9volution depuis le sondage de 2022")+'</h3>');
@@ -1126,8 +1104,8 @@ function render(){
   )+'</p>');
   H.push('<h3>'+L("Results across organizations","R\u00e9sultats d'une organisation \u00e0 l'autre")+'</h3>');
   H.push('<p>'+L(
-    "Black survey results are published for "+D.withBlack+" of the "+D.total+" organizations. The public-service-wide gap on feeling safe to speak about racism (Black "+D.q24Black+"%, against all employees "+D.q24All+"%, a gap of "+(D.q24All - D.q24Black)+" points) is not an outlier. Across the "+D.q24n+" organizations with Black results, the median gap is "+D.q24MedGap+" points, and it reaches 20 points or more in "+D.q24ge20+" of them. On experiencing discrimination, Black employees report it more often than all employees in "+D.q65Higher+" of the "+D.q65n+" organizations where the two can be compared.",
-    "Les r\u00e9sultats du sondage pour les employ\u00e9s noirs sont publi\u00e9s pour "+D.withBlack+" des "+D.total+" organisations. L'\u00e9cart \u00e0 l'\u00e9chelle de la fonction publique sur le fait de se sentir en s\u00e9curit\u00e9 pour parler de racisme (employ\u00e9s noirs "+D.q24Black+" %, contre l'ensemble "+D.q24All+" %, un \u00e9cart de "+(D.q24All - D.q24Black)+" points) n'est pas une exception. Dans les "+D.q24n+" organisations ayant des r\u00e9sultats pour les employ\u00e9s noirs, l'\u00e9cart m\u00e9dian est de "+D.q24MedGap+" points et atteint 20 points ou plus dans "+D.q24ge20+" d'entre elles. Pour ce qui est d'avoir v\u00e9cu de la discrimination, les employ\u00e9s noirs le d\u00e9clarent plus souvent que l'ensemble dans "+D.q65Higher+" des "+D.q65n+" organisations o\u00f9 les deux peuvent \u00eatre compar\u00e9s."
+    "Black survey results are published for "+D.withBlack+" of the "+D.total+" organizations. The public-service-wide gap on feeling safe to speak about racism (Black "+D.q24Black+"%, against all respondents "+D.q24All+"%, a gap of "+(D.q24All - D.q24Black)+" points) is not an outlier. Across the "+D.q24n+" organizations with Black results, the median gap is "+D.q24MedGap+" points, and it reaches 20 points or more in "+D.q24ge20+" of them. On experiencing discrimination, Black respondents report it more often than all respondents in "+D.q65Higher+" of the "+D.q65n+" organizations where the two can be compared.",
+    "Les r\u00e9sultats du sondage pour les employ\u00e9s noirs sont publi\u00e9s pour "+D.withBlack+" des "+D.total+" organisations. L'\u00e9cart \u00e0 l'\u00e9chelle de la fonction publique sur le fait de se sentir en s\u00e9curit\u00e9 pour parler de racisme (r\u00e9pondants noirs "+D.q24Black+" %, contre l'ensemble des r\u00e9pondants "+D.q24All+" %, un \u00e9cart de "+(D.q24All - D.q24Black)+" points) n'est pas une exception. Dans les "+D.q24n+" organisations ayant des r\u00e9sultats pour les employ\u00e9s noirs, l'\u00e9cart m\u00e9dian est de "+D.q24MedGap+" points et atteint 20 points ou plus dans "+D.q24ge20+" d'entre elles. Pour ce qui est d'avoir v\u00e9cu de la discrimination, les r\u00e9pondants noirs le d\u00e9clarent plus souvent que l'ensemble des r\u00e9pondants dans "+D.q65Higher+" des "+D.q65n+" organisations o\u00f9 les deux peuvent \u00eatre compar\u00e9s."
   )+'</p>');
   H.push('<p class="note">'+L(
     "Per-organization Black counts are small, so figures for individual organizations move sharply and are not ranked here; the pattern across organizations, not any single organization's figure, is what matters. Black results are 2024 only, and are suppressed entirely in "+(D.total - D.withBlack)+" of the "+D.total+" organizations.",

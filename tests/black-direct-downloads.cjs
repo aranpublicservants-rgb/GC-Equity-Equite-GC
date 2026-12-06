@@ -20,6 +20,8 @@ for(const id of inline){
  assert.ok(await fig.isVisible(),id+' must not need a click');
  assert.equal(await fig.evaluate(x=>getComputedStyle(x).borderTopColor),'rgb(178, 56, 68)');
  assert.ok(await fig.locator('.black-reading-value').count()>1);
+ const line=await fig.evaluate(x=>{const b=x.closest('.black-chart-block'),c=getComputedStyle(b||x);return [c.borderTopColor,c.borderTopWidth]});
+ assert.deepEqual(line,['rgb(178, 56, 68)','2px'],id+' has one visible red line above it');
 }
 assert.match(await page.locator('#black-recruitment-stages .black-reading-value').first().innerText(),/10[.,]3\s*%/);
 assert.match(await page.locator('#black-recruitment-stages .black-reading-value').last().innerText(),/6[.,]6\s*%/);
@@ -51,7 +53,8 @@ const profileNotes=await page.locator('#content > h2').evaluateAll(hs=>{
 assert.equal(profileNotes.length,3);
 assert.ok(profileNotes.every(x=>x.max==='none'&&x.ratio>=.90),'profile notes fill the content column');
 assert.ok(await page.locator('#content table').count()>=15);
-assert.equal(await page.locator('#content .black-exact-data').count(),3);
+assert.equal(await page.locator('#content .black-exact-data').count(),4);
+assert.equal(await page.locator('#content .black-exact-data > .black-table-download:visible').count(),4,'each exact-value chart has a visible download beside it, outside the closed panel');
 const exact=page.locator('.black-exact-data').first();
 await exact.locator('summary').click();
 const [exactCsv]=await Promise.all([page.waitForEvent('download'),exact.locator('.black-table-download').click()]);
