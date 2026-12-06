@@ -17,8 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Replay baseline and candidate on frozen fixtures
@@ -27,7 +27,7 @@ jobs:
         run: node scripts/probe-exact-named-destinations.cjs | tee /tmp/named-destinations.json
       - name: Print summary
         run: python -c "import json;d=json.load(open('/tmp/keyword-search-review.json'));print([(x['name'],x['n'],x['before'],x['after'],x['regressions']) for x in d['sets']]);print(d['externalGate'])"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: keyword-search-review
           path: |

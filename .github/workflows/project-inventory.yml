@@ -23,10 +23,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Scan current checkout without modifying website
         run: python scripts/scan-project-inventory.py --output /tmp/gc-equity-inventory.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: gc-equity-inventory
           path: /tmp/gc-equity-inventory.json
