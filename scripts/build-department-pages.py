@@ -424,6 +424,8 @@ branchdefs={k:v for k,v in branchmeta.items() if k!='departments'}
 (R/'assets/department-branch-definitions.json').write_text(json.dumps(branchdefs,ensure_ascii=False,separators=(',',':'))+'\n')
 trend_index=R/'assets/department-survey-trends.json'
 trend_orgs=set(json.loads(trend_index.read_text())['organizations']) if trend_index.exists() else set()
+_acr=R/'assets/organization-acronyms.json'
+ACRONYMS=json.loads(_acr.read_text()) if _acr.exists() else {}
 registry=[];used=set();counts={'representation':0,'surveys':0,'staffing':0,'plans':0,'noReadingFigures':0}
 for rec in cross['organizations']:
  name=rec['en'];slug=special.get(name) or short.get(name) or re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',name).encode('ascii','ignore').decode().lower()).strip('-')[:100]
@@ -431,6 +433,7 @@ for rec in cross['organizations']:
  used.add(slug);rec=dict(rec,id=slug,path=slug+'/')
  d=record(rec);sections=available_sections(d);d['sections']=[s['id'] for s in sections]
  entry={'id':slug,'en':name,'fr':rec['fr'],'path':slug+'/','aliases':rec['datasetNames'],'sections':d['sections'],'specialized':name in special,'catalogueCount':d['catalogueCount']}
+ if slug in ACRONYMS:entry['acronyms']=ACRONYMS[slug]
  if name in special:
   special_html=(R/slug/'index.html').read_text()
   en_block=re.search(r'<div id="lang-en"[^>]*>(.*?)<div id="lang-fr"',special_html,re.S)
