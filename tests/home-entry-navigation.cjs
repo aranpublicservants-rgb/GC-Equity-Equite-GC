@@ -6,6 +6,34 @@ const langs={
   fr:{cards:['Ministères et organismes','Groupes visés par l’équité','Équité dans l’ensemble de la fonction publique'],sections:['Parcourir les sujets pour les ministères et organismes','Parcourir les sujets pour les groupes visés par l’équité'],moreTopics:'Autres sujets',publicTopics:['Explorer les données publiées','Comparer les données','Connaître ses droits et trouver du soutien','Comprendre l’histoire de l’équité'],assistant:'Assistant du site',accommodation:'Obligation d’adaptation'}
 };
 const base=process.env.GCE_TEST_BASE_URL||'http://127.0.0.1:8371/';
+async function verifyPublicDataEntry(page,lang){
+  await page.goto(new URL('?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(({lang,first})=>document.documentElement.lang.startsWith(lang)&&document.querySelector('#gce-home-hub .gce-hub-card h2')?.textContent===first,{lang,first:langs[lang].cards[0]});
+  const publicCard=page.locator('.gce-hub-public .gce-hub-card');
+  await publicCard.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForURL(url=>url.hash==='#equity-data');
+  const explore=page.locator('.gce-public-task-grid a').filter({has:page.locator('strong').filter({hasText:lang==='fr'?/^Explorer un jeu de données$/:/^Explore a dataset$/})});
+  assert.equal(await explore.count(),1);
+  assert.equal(await explore.getAttribute('href'),'#public-data-filter-heading','Explore a dataset must start at the filters, not below them');
+  await explore.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForURL(url=>url.hash==='#public-data-filter-heading');
+  await page.waitForFunction(()=>['public-data-filter-heading','public-group-picker','public-topic-picker'].every(id=>{
+    const r=document.getElementById(id).getBoundingClientRect();
+    return r.height>0&&r.top>=0&&r.bottom<=window.innerHeight;
+  }));
+  assert.equal(await page.locator('#gce-public-tables').evaluate(x=>x.open),true);
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'public-group-picker');
+
+  // Existing bookmarks must still open the detailed data tables directly.
+  await page.goto('about:blank');
+  await page.goto(new URL('?lang='+lang+'#gce-public-tables',base).href,{waitUntil:'domcontentloaded'});
+  await page.locator('#gce-public-tables>summary').waitFor({state:'visible'});
+  assert.deepEqual(await page.evaluate(()=>[location.hash,document.getElementById('gc-dashboard').dataset.homeView,document.getElementById('gce-public-tables').open]),['#gce-public-tables','public',true]);
+  console.log('Public data filters, keyboard entry and legacy tables link passed:',lang,page.viewportSize().width);
+}
 async function verify(browser,lang,width){
   const page=await browser.newPage({viewport:{width,height:850}});
   try {
@@ -64,6 +92,8 @@ async function verify(browser,lang,width){
     await page.locator('#gce-topic-heading').waitFor();
     assert.equal(await page.locator('#gce-supporting-tools').evaluate(x=>x.open),true);
     console.log('Homepage choices, accommodation and Site Assistant passed:',lang,width);
+
+    await verifyPublicDataEntry(page,lang);
 
     // Check the A–Z link inside the opened Departments panel, not its shortcut on the home card.
     await page.goto(new URL('?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
