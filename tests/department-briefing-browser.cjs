@@ -7,7 +7,15 @@ const server=http.createServer((req,res)=>{let f=path.resolve(root,'.'+decodeURI
 try{for(const [l,topicLabel,kind] of [['en','experience','txt'],['fr','experience','doc'],['en','workforce','txt']]){
  const ctx=await browser.newContext({acceptDownloads:true}),page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'agriculture-and-agri-food-canada/?lang='+l+'&group=Woman');
- const guide=page.locator('.dp-guide:visible').first();
+ const section=page.locator('#lang-'+l+' section[aria-labelledby="'+(l==='fr'?'guide-donnees':'data-guide')+'"]');
+ await section.waitFor({state:'visible'});
+ const details=section.locator('details.gce-department-topic-finder');
+ if(await details.count()){
+  if(await details.getAttribute('open')===null)await details.locator(':scope > summary').click();
+  assert.notEqual(await details.getAttribute('open'),null,'reader can open the data guide');
+ }
+ const guide=section.locator('.dp-guide');
+ await guide.waitFor({state:'visible'});
  await guide.locator('[data-guide-topic="'+topicLabel+'"]').click();
  await guide.locator('[data-guide-brief="'+kind+'"]').waitFor({timeout:60000});
  const shown=await guide.locator('.dp-guide-answer tbody tr').allTextContents();
