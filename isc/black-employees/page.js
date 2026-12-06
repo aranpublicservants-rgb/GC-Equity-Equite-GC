@@ -14,6 +14,30 @@
   const number = v => v.toLocaleString(fr ? 'fr-CA' : 'en-CA');
   const fmt = (v, kind) => (kind === 'count' ? count(v) : validPercent(v)) ? number(v) : na;
 
+  // Keep the same contents menu. On phones the evidence comes before it.
+  const main = $('main');
+  const overview = main.querySelector(':scope > .page-heading');
+  function mountOverviewMenu(){
+    const layout = main.closest('.gce-page-layout');
+    const menu = layout?.querySelector(':scope > .gce-native-section-menu');
+    if(!menu || !overview) return false;
+    const phone = matchMedia('(max-width:850px)');
+    const placeMenu = () => {
+      if(phone.matches) overview.after(menu);
+      else layout.prepend(menu);
+    };
+    placeMenu();
+    phone.addEventListener('change',placeMenu);
+    return true;
+  }
+  if(overview && !mountOverviewMenu()){
+    const waitForMenu = new MutationObserver(() => {
+      if(mountOverviewMenu()) waitForMenu.disconnect();
+    });
+    waitForMenu.observe(document.body,{childList:true});
+    setTimeout(() => waitForMenu.disconnect(),3000);
+  }
+
   const sibling = document.querySelector('[data-language-sibling]');
   if(sibling){
     const sync=()=>{
