@@ -70,7 +70,7 @@ const server=http.createServer((req,res)=>{
    let file=path.join(root,relative); if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');
    assert(fs.existsSync(file),to);
    if(u.hash){
-    const id=u.hash.slice(1),dynamicHome=['public-organization-comparison','public-workforce-flow','public-salary-bands'].includes(id)&&file===path.join(root,'index.html');
+    const id=u.hash.slice(1),dynamicHome=['public-organization-comparison','public-workforce-flow','public-salary-bands','public-survey','public-executives'].includes(id)&&file===path.join(root,'index.html');
     assert(fs.readFileSync(file,'utf8').includes('id="'+id+'"')||(dynamicHome&&fs.readFileSync(path.join(root,'gc-dashboard.js'),'utf8').includes("sCard('"+id+"',")),to);
    }
   }
