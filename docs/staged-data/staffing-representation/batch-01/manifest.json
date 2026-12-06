@@ -2,7 +2,7 @@
   "schema_version": 1,
   "batch": "staffing-representation-01",
   "as_of": "2026-12-06",
-  "base_commit": "bc711f786837772816b67fa91a40fd82fb6341fd",
+  "base_commit": "35a0613a0c08cb6d05965824e44e292f7b5d57d1",
   "publication_status": "draft",
   "verification_basis": "Drive CSV record endings normalized from CRLF to LF with every parsed cell unchanged; original Drive byte hashes retained. Compared with retained original publisher workbooks. No new publisher-byte download is claimed.",
   "source_files": [
@@ -282,5 +282,6 @@
     "No Black or 2SLGBTQIA+ breakdown exists in these two workbooks.",
     "Do not route employment-equity evidence to Duty to Accommodate.",
     "Do not treat the CPA executive table as an individual department result."
-  ]
+  ],
+  "original_staging_base": "bc711f786837772816b67fa91a40fd82fb6341fd"
 }

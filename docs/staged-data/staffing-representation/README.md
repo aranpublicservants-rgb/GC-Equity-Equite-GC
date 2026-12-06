@@ -1,6 +1,6 @@
 # Staffing and representation draft imports
 
-Checked December 6, 2026, against main `bc711f786837772816b67fa91a40fd82fb6341fd`.
+Original staging base: `bc711f786837772816b67fa91a40fd82fb6341fd`. Reconciled December 6, 2026, against current main `35a0613a0c08cb6d05965824e44e292f7b5d57d1` after PR #257 landed. Source checks passed again.
 
 ## Batch 01
 
