@@ -119,7 +119,7 @@ html:not([data-theme=contrast]) figure svg[role=img] [stroke="var(--rust)"]{stro
 
 /* A red rule marks each graph, not every individual item or source link. */
 .gce-department-standard :is(.dv-reading,.evidence-chart,.dp-bars,.isc-bars,.gce-profile-chart):not([hidden]){
- border-block-start:2px solid var(--gce-page-rule,#B33C48);
+ border-block-start:2px solid var(--gc-equity-red,#B23844);
  margin-block-start:1.65rem;
  padding-block-start:.9rem;
 }
