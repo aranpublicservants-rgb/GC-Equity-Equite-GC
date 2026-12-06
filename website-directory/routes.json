@@ -948,6 +948,18 @@
     "group": "departments"
   },
   {
+    "path": "isc/black-employees/",
+    "en": "Black employees at Indigenous Services Canada",
+    "fr": "Personnel noir à Services aux Autochtones Canada",
+    "group": "departments"
+  },
+  {
+    "path": "isc/employees-with-disabilities/",
+    "en": "Employees with disabilities at Indigenous Services Canada",
+    "fr": "Personnel en situation de handicap à Services aux Autochtones Canada",
+    "group": "departments"
+  },
+  {
     "path": "isc/equity-explorer/",
     "en": "Equity at Indigenous Services Canada",
     "fr": "Équité à Services aux Autochtones Canada",
@@ -1342,6 +1354,12 @@
     "en": "Public Services and Procurement Canada",
     "fr": "Services publics et Approvisionnement Canada",
     "group": "departments"
+  },
+  {
+    "path": "racialized-racises/asian/",
+    "en": "Asian public servants",
+    "fr": "Fonctionnaires asiatiques",
+    "group": "groups"
   },
   {
     "path": "racialized-racises/",
