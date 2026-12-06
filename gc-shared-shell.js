@@ -43,7 +43,7 @@ function mount(){
   const readerHub=document.querySelector('main[data-gce-reader-hub="racialized"]');
   const hubLanguage=readerHub?'button[data-lang-btn="'+other+'"]':null;
   const selectors=[...(hubLanguage?[hubLanguage]:[]),...pair,'#gcw-lang','#lang-switch','#language','#switch-language','#language-switch','#langbtn','#switch','#lang','a[hreflang="'+other+'"]'];
-  for(const sel of selectors){for(const candidate of document.querySelectorAll(sel)){if(bar.contains(candidate)||!candidate.matches('button,a[href]')||candidate.closest('[hidden]')||(!candidate.getClientRects().length&&!candidate.matches('#gcw-lang')&&!(hubLanguage&&candidate.matches(hubLanguage)))||candidate.disabled)continue;
+  for(const sel of selectors){for(const candidate of document.querySelectorAll(sel)){if((bar.contains(candidate)&&!candidate.closest('#gcw-header'))||!candidate.matches('button,a[href]')||candidate.closest('[hidden]')||(!candidate.getClientRects().length&&!candidate.matches('#gcw-lang')&&!(hubLanguage&&candidate.matches(hubLanguage)))||candidate.disabled)continue;
    const declared=candidate.getAttribute('hreflang')||candidate.getAttribute('lang');
    if(declared&&declared.toLowerCase().slice(0,2)!==other)continue;
    if(candidate.tagName==='A'){try{const u=new URL(candidate.href);if(u.origin!==location.origin||!u.pathname.startsWith(base.pathname))continue;}catch{continue;}}
@@ -107,6 +107,7 @@ function mount(){
  const workspaceHeader=document.getElementById('gcw-header');
  if(workspaceHeader)new MutationObserver(refresh).observe(workspaceHeader,{childList:true,subtree:true});
  window.addEventListener('hashchange',refresh);
+ document.addEventListener('gce-refresh-shell',refresh);
 }
 // The tracker displays both languages together. Name generic source links by the
 // actual row, reporting context and linked document, without changing destinations.
@@ -199,7 +200,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 /* Common chart explorer on every page with the shared site shell. */
-(()=>{const current=document.currentScript;if(!current?.src||document.querySelector('script[data-gce-visuals]')||window.GCEquityVisuals)return;const script=document.createElement('script');script.src=new URL('assets/data-visuals.js?v=20261204-department-reading',current.src).href;script.dataset.gceVisuals='true';script.defer=true;document.head.append(script);})();
+(()=>{const current=document.currentScript;if(!current?.src||document.querySelector('script[data-gce-visuals]')||window.GCEquityVisuals)return;const script=document.createElement('script');script.src=new URL('assets/data-visuals.js?v=20261206-title-first',current.src).href;script.dataset.gceVisuals='true';script.defer=true;document.head.append(script);})();
 
 /* Lazy department-specific employee survey explorer. Original evidence sections remain intact. */
 (()=>{const current=document.currentScript;if(!current?.src)return;const init=()=>{if(!document.querySelector('#experience,#experience-fr')||document.querySelector('script[data-gce-pses-explorer]'))return;const script=document.createElement('script');script.src=new URL('assets/pses-explorer.js?v=20261127-1',current.src).href;script.dataset.gcePsesExplorer='1';script.defer=true;document.head.append(script);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
@@ -612,4 +613,31 @@ new MutationObserver(m=>{if(m.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&
  const mount=document.createElement('section');mount.id='staffing-performance';mount.className='gce-drf';mount.dataset.drf='all';
  careers.append(mount);
  const loader=document.createElement('script');loader.src=new URL('gc-staffing-indicators.js?v=1',script.src).href;document.head.append(loader);
+})();
+
+/* One header. Pages that load gc-workspace.js also carry the workspace header (#gcw-header) with a second brand,
+   second navigation and second language control. Its unique functions (Search, Tools and guides: saved evidence,
+   briefing, compare, assistant) move into the shared header. The duplicate brand, links and language button stay in
+   the page but are hidden, because the shared controls operate them. */
+(()=>{
+'use strict';
+let tries=0;
+function merge(){
+ const bar=document.getElementById('gce-global-shell'),ws=document.getElementById('gcw-header');
+ if(!bar||!ws||document.getElementById('gc-dashboard'))return !!(ws&&ws.dataset.gceMergedWorkspace);
+ if(ws.dataset.gceMergedWorkspace)return true;
+ const inner=bar.querySelector('.gce-global-inner');if(!inner)return false;
+ ws.dataset.gceMergedWorkspace='1';ws.classList.add('gce-workspace-tools');
+ const language=inner.querySelector('.gce-global-language');
+ if(language)language.before(ws);else inner.append(ws);
+ bar.classList.add('gce-has-workspace-tools');
+ // The workspace links to the three areas duplicate the shared navigation. Keep its tools menu, drop the second navigation landmark.
+ const flatten=()=>{const n=ws.querySelector(':scope > nav.gcw-nav');if(!n)return;const d=document.createElement('div');d.className=n.className;for(const c of [...n.children])if(!c.matches('a'))d.append(c);n.replaceWith(d);};
+ flatten();new MutationObserver(flatten).observe(ws,{childList:true});
+ document.dispatchEvent(new Event('gce-refresh-shell'));
+ const ctx=document.getElementById('gcw-context');if(ctx)bar.after(ctx);
+ return true;
+}
+function run(){const step=()=>{if(!merge()&&++tries<40)setTimeout(step,150);};step();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
 })();

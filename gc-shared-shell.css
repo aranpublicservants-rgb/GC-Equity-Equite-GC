@@ -498,3 +498,50 @@ figure:has(>svg.yap-chart[role="img"]),
     border-block-start:2px solid var(--gc-equity-red,#b23844);
   }
 }
+
+/* One header: workspace tools (Search, Tools and guides) inside the shared header, compact on phones. */
+@media screen{
+.gce-global-shell .gcw-header.gce-workspace-tools{position:static;display:flex;align-items:center;gap:.4rem;flex:0 1 auto;background:transparent!important;border:0!important;padding:0!important;margin:0;color:inherit;z-index:auto;width:auto}
+.gce-workspace-tools .gcw-top{display:flex;padding:0;margin:0;max-width:none;width:auto;gap:.4rem}
+.gce-workspace-tools .gcw-brand,.gce-workspace-tools .gcw-nav>a,.gce-workspace-tools #gcw-lang,.gce-workspace-tools label[for=gcw-theme]{display:none!important}
+.gce-workspace-tools .gcw-utilities{display:flex;flex-wrap:nowrap;gap:.4rem;max-width:none;justify-content:flex-start;align-items:center}
+.gce-workspace-tools #gcw-theme{display:none!important}
+.gce-workspace-tools .gcw-nav{display:block;position:relative;border:0!important;background:transparent!important;padding:0;margin:0;max-width:none;overflow:visible}
+.gce-workspace-tools .gcw-tools-menu{margin:0;width:auto;border:0}
+.gce-workspace-tools .gcw-tools-menu>summary,.gce-workspace-tools #gcw-search-button{min-height:44px;padding:.4rem .85rem;font:600 .95rem/1.35 system-ui,sans-serif;color:var(--gce-ink)!important;background:var(--gce-paper);border:1px solid var(--gce-line);border-radius:.45rem;cursor:pointer;list-style:none}
+.gce-workspace-tools .gcw-tools-menu>ul{left:0;right:auto;z-index:200}
+.gce-global-shell.gce-has-workspace-tools .gce-global-inner{gap:.35rem .6rem}
+@media(max-width:600px){
+ .gce-global-shell.gce-has-workspace-tools{padding:.3rem .6rem}
+ .gce-global-shell.gce-has-workspace-tools .gce-global-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .4rem}
+ .gce-global-shell.gce-has-workspace-tools .gce-global-entry{display:flex;flex:1 1 auto;gap:.4rem;align-items:center;flex-wrap:wrap;min-width:0}
+ .gce-global-shell.gce-has-workspace-tools .gce-global-brand{margin:0;min-height:40px;padding:.3rem .65rem;font-size:.95rem}
+ .gce-global-shell.gce-has-workspace-tools .gce-global-ai-guide{min-height:40px;padding:.3rem .55rem;font-size:.88rem}
+ .gce-global-shell.gce-has-workspace-tools nav{order:5;flex:1 1 100%;display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;gap:.1rem}
+ .gce-global-shell.gce-has-workspace-tools nav a{flex:0 0 auto;min-height:40px;padding:.2rem .45rem;font-size:.85rem}
+ .gce-global-shell.gce-has-workspace-tools .gce-global-language{margin:0;min-height:40px;padding:.3rem .6rem;font-size:.88rem}
+ .gce-global-shell.gce-has-workspace-tools .gce-workspace-tools .gcw-tools-menu>summary,.gce-global-shell.gce-has-workspace-tools #gcw-search-button{min-height:40px;padding:.3rem .55rem;font-size:.88rem}
+ .gce-global-shell.gce-has-workspace-tools .gce-display-controls{order:6;flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:.3rem;margin:0}
+ .gce-global-shell.gce-has-workspace-tools .gce-display-controls label{display:grid;grid-template-columns:auto 1fr;gap:.3rem;font-size:.8rem}
+ .gce-global-shell.gce-has-workspace-tools .gce-display-controls select{min-height:40px;padding:.2rem .3rem;font-size:.85rem;width:100%}
+ .gce-global-shell.gce-has-workspace-tools .gce-global-note{display:none}
+}
+}
+@media screen and (max-width:850px){
+ .gce-page-layout .gce-section-menu{padding:.2rem .6rem;margin-bottom:.6rem}
+ .gce-page-layout .gce-section-menu summary{padding:.15rem 0;display:flex;align-items:center;min-height:44px}
+}
+@media screen and (max-width:600px){
+ .gce-global-shell.gce-has-workspace-tools .gce-global-entry{flex:1 1 100%;flex-wrap:nowrap;flex-direction:row!important;align-items:center!important}
+ .gce-global-shell.gce-has-workspace-tools .gce-global-brand{flex:0 1 auto;white-space:nowrap;font-size:.88rem}
+ .gce-global-shell.gce-has-workspace-tools .gce-global-ai-guide{white-space:nowrap}
+ .gce-global-shell.gce-has-workspace-tools .gcw-header.gce-workspace-tools{flex:1 1 auto}
+ .gce-workspace-tools :is(#gcw-search-button,.gcw-tools-menu>summary){white-space:nowrap}
+ .gce-global-shell.gce-has-workspace-tools .gce-global-language{order:3;margin-inline-start:auto}
+ .gcw-context{margin-top:6px;padding:4px 14px}
+}
+@media screen{
+ .gce-global-shell.gce-has-workspace-tools .gce-global-entry{flex-direction:row!important;align-items:center!important}
+ .gce-global-shell.gce-has-workspace-tools .gce-global-inner{justify-content:flex-start}
+ .gce-global-shell.gce-has-workspace-tools .gce-global-note{margin-top:0}
+}

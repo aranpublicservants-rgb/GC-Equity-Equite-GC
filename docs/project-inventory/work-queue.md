@@ -501,3 +501,10 @@ PR #67 reconciled with main 80a0e4d: use the existing generated shared section m
 ### Integrated release candidate — 2026-12-04
 
 - Reconciles PRs #106, #103, #114, #51 and #67 in one current-main candidate after merging #113. All five individual change sets retained. Only two files overlap: the shared shell (non-overlapping mobile-filter and evidence-menu edits) and this queue (appended each original record). No source values altered. Require fresh combined site, browser, accessibility, source guidance, independent numerical and publication route checks before release. Earlier separate PR checks are not substitutes for combined testing. Do not merge the older candidates independently while this release is pending; preserve their history. No claim of completion or live publication until verified.
+
+## W-claude-headers
+
+- Branch claude/headers-20261205. Pages that load gc-workspace.js showed the workspace header (#gcw-header) above the shared header (#gce-global-shell): two brands, two navigations, two language controls. The shared shell now moves #gcw-header into itself (gc-shared-shell.js) and hides the duplicate brand, three-area links and language button, which the shared controls operate. Search and Tools and guides (saved evidence, briefing, compare, history, assistant) stay in the header. The breadcrumb moves below the header. The homepage keeps its own arrangement.
+- The collapsed "Explore charts and data" panel is placed after the page title (assets/data-visuals.js). Department profiles and the racialized hub keep their own placement.
+- Phone header is compact (gc-shared-shell.css) and the section menu is shorter. The "not an official website" note is hidden in the phone header only; the footer carries it.
+- Not changed: communities/black, search ranking, data. The shared stylesheet version marker is unchanged, so cached stylesheets refresh on the normal cache cycle.
