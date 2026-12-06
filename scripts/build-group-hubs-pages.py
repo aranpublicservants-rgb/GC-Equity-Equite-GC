@@ -45,6 +45,13 @@ HUB_CSS = """/* Additions for the group hubs; the base styles are the women's hu
 .keyfig .big{display:block;font-size:1.6rem;font-weight:700;line-height:1.2}
 .keyfig .what{display:block;font-size:.95rem;color:var(--muted)}
 td.np{color:var(--muted)}
+.hub-result-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.9rem 0}
+.hub-result-actions button{min-height:44px;white-space:normal;text-align:left}
+.hub-result-actions .status{flex-basis:100%;margin:0;overflow-wrap:anywhere}
+.hub-result-actions input{max-width:100%;width:100%;font:inherit}
+.hub-result-actions button:disabled{opacity:.65;cursor:not-allowed}
+.hub-result-actions :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media print{.hub-result-actions{display:none!important}}
 """
 
 # ---------------------------------------------------------------- shared text
