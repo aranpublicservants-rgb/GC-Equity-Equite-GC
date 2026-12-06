@@ -234,7 +234,7 @@ fc26c1c3084d09843888f561fd1a684d0049aa6f41968e0706872cb15bf85269  assets/q72-org
 bad58a671e2e65ff3cac431589b72e536c83184a5df1b70b1b9c496ab20d9d6b  assets/snps-2025-context-cuts.js
 fdeca6a0f16f66ae5b8e3ecfbf4938004f3823f2a0d4034879ed4f1f94eb2e37  assets/snps-2025-context-cuts.json
 b283a0773c6eda8a730dd94d2d67ef9613cb0f613e4bfdec6bcd401c4ffeafe9  assets/snps-2025-federal-disability-status-sta-14a.csv
-669623b1c24ba4410dd60ac415acb26de98d4dc66d98f8ebce1f82bd97ae2fc1  assets/survey-file-browser.js
+dc79b9c7ef390b30d9760caba0931f74e6a31e38943cf312c0be163e66504c55  assets/survey-file-browser.js
 29bd39b9e190bae7bfc8000b3aeca7ae7380f73d1912ace4b60402427c3bbae3  assets/workplace-compare.js
 4cc50e372c7e33fc7563246fcf4988459189e7ee6801fe09405104ffe3b36acc  assets/workplace-support-nav.js
 d401a8b85c040b4a888e8bea9777223977fa90db1c94ee2db42497ff717780f6  assets/workspace-data.json
@@ -781,7 +781,7 @@ fa418a834355dbaad096cabf1b7e96a6c2a39441df13e673bea65c0715e0f235  data/public-so
 5249c979ca26b83c42df82a090d82bc1905d678ec6c79ff8b97a3645734273be  data/public-source-archive-2026-11-24/rbpo-rppo-2018-to-2021-en.csv
 713eb6a18aac1b851bad4b77df393698d09cf5fee3ab07aa3776a2a0d84846e0  data/public-source-archive-2026-11-24/rbpo-rppo-2018-to-2021-fr.csv
 510188c50020a52f2cac81f122fe2ad460a505939d426b53c8754fcd9d0fd3fc  data/public-source-archive-2026-11-24/rbpo-rppo-2020-21-to-2025-26-en.csv
-daf79e0a76f5c6684daaecfeb6b1228831b21bed5054f9c1fb56a513f97447df  data/public-source-register-2026-11-24.json
+a8286909e21046b030463eba5db8010054a18a84b214d99dc1e2a9df329e6300  data/public-source-register-2026-11-24.json
 5c5696ff4e567fccde06645ccdd8c2ca82b76e1e899b93e8968b2a57a1b25852  data/qa/fswep-browser.json
 9091829cedfc1390ecc3f9374b73a9ac8361581c7dc96a84eaf20e9832bf1721  data/recourse-case-index-2026-11.json
 1be01694d8911b3e5042bdd9feacc394ef3c3d0b6a6a7cca24ad4cf175984b02  data/register-analysis-review-2026-11-30.json
@@ -4015,7 +4015,7 @@ d8872458484d7382ea5f5aad94f22165906f4c02ff5cea9847735a3dceb3a31a  data/restored/
 9f1a5920cd429f642db8b02afc9cf61c10ab7fb741f1600a9801a91062cc32f6  data/snps-2025-by-organization.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
-3aa941511a1130a1be9dc836668676bdeb7a37ceaa224386d49646773cbe31d2  data/source-register-status.json
+2710b047e725accd1cc6250be8c3b693920e17e4ececbef9cf11d88e00cfab91  data/source-register-status.json
 2af455a42aab0be5881e71e5ddd9ee547e5c7afd816720bc5a2f45108908a4b4  data/tbs-departmental-representation-2017-2025.json
 e195ad74f14b636febb3e438e761f2082701d673f19757877dd68e7218b2607a  data/tbs-ee-annual-reports/2021-2022-en.html.gz
 6787e56d35f593335b1d13dfa43b29ab8a56e24602f23789d3151c66d34c95b5  data/tbs-ee-annual-reports/2021-2022-fr.html.gz
