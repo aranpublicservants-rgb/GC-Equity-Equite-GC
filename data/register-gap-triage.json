@@ -1410,18 +1410,6 @@
    "departmental": 0
   },
   {
-   "id": "GC-0516",
-   "family": "PBO",
-   "name": "PBO Federal Employment Tracking Tool monthly source workbook (20260915.xlsx)",
-   "period": "monthly, to 2026-09",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0534",
    "family": "CHRC",
    "name": "CHRC 2025-2026 Departmental Results Report",
@@ -2813,7 +2801,7 @@
    "id": "GC-0080",
    "family": "PSES",
    "name": "PSES 2024",
-   "period": "2019-2024",
+   "period": "2024",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -3430,6 +3418,17 @@
    "family": "PBO",
    "name": "PBO Federal Employment Tracking Tool public data",
    "period": "2015Q2-",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0516",
+   "family": "PBO",
+   "name": "PBO Federal Employment Tracking Tool monthly source workbook (20260915.xlsx)",
+   "period": "monthly, to 2026-09",
    "class": "substantive",
    "missing": [
     "analysis"
