@@ -501,3 +501,12 @@ PR #67 reconciled with main 80a0e4d: use the existing generated shared section m
 ### Integrated release candidate — 2026-12-04
 
 - Reconciles PRs #106, #103, #114, #51 and #67 in one current-main candidate after merging #113. All five individual change sets retained. Only two files overlap: the shared shell (non-overlapping mobile-filter and evidence-menu edits) and this queue (appended each original record). No source values altered. Require fresh combined site, browser, accessibility, source guidance, independent numerical and publication route checks before release. Earlier separate PR checks are not substitutes for combined testing. Do not merge the older candidates independently while this release is pending; preserve their history. No claim of completion or live publication until verified.
+
+### W-claude-home — homepage defects: organization acronyms, phone tables, history anchor, sticky buttons, DFO redirect (2026-12-06)
+
+- Organization picker: added an `acronyms` list (English and French forms certain from published applied titles) to 92 profiles in assets/department-pages.json, kept apart from `aliases` so the Site Assistant name matching is unchanged. Exact acronym or name matches rank first, then names that start with the query, then other matches. Enter in the search box opens the top match. The Site Assistant search and its ranking were not touched.
+- The 2024 survey tables had a 477 px question column on a 390 px screen, which pushed every number off screen. The question column is now capped at 10.5rem below 741 px.
+- The "Explore equity history" card now targets `#public-equity-history`. The table card keeps `#public-history`, so the generated section links and the smoke test selector stay valid. A bookmark to `#public-history` now lands on the table card.
+- On phones the Site Assistant and Menu buttons are no longer sticky.
+- dfo-equity.html forwards the query string and hash with a script; the meta refresh stays as the fallback.
+- Not fixed: dfo/ itself replaces ?lang=fr with ?lang=en when a hash is present.
