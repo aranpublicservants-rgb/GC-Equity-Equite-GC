@@ -32,7 +32,20 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
   await findings.locator('select').selectOption({index:Math.min(1,choices-1)});
   await findings.getByRole('button',{name:lang==='fr'?'Créer une invite de note':'Create briefing prompt',exact:true}).click();
   const prompt=await findings.locator('textarea').inputValue();assert.match(prompt,/2024/);assert.match(prompt,/canada\.ca/);
-  const branch=p.locator('#branch-results');await branch.scrollIntoViewIfNeeded();await branch.locator('table').waitFor({state:'visible',timeout:60000});
+  const branch=p.locator('#branch-results');await branch.scrollIntoViewIfNeeded();await branch.locator('#gce-branch-view').waitFor({timeout:60000});
+  /* ISC opens on its own branch chart (#165); the compact comparison is the next choice. */
+  assert.equal(await branch.locator('#gce-branch-view').inputValue(),'table');await branch.locator('figure.isc-branch-compare').waitFor({state:'visible',timeout:60000});
+  await branch.locator('#gce-branch-view').selectOption('comparison');await branch.locator('.gce-branch-comparison-table').waitFor({state:'visible',timeout:60000});
+  const compact=branch.locator('.gce-branch-comparison-table'), rows=compact.locator('tbody tr');
+  assert.equal(await rows.count(),11,'one row per ISC branch');
+  assert.equal(await compact.locator('thead th').count(),4);
+  const labels=await compact.locator('thead').innerText();assert.match(labels,lang==='fr'?/Non racialisé/:/Non-racialized/);
+  const expected=await rows.evaluateAll(rs=>rs.map(r=>{const cells=[...r.querySelectorAll('td')];const a=cells[0].dataset.value,b=cells[1].dataset.value;return {id:r.dataset.branchId,gap:cells[2].dataset.gap,expected:a===''||b===''?'':String(Math.round((Number(a)-Number(b))*100)/100)}}));
+  assert.ok(expected.some(r=>r.gap===''));assert.ok(expected.some(r=>r.gap!==''));assert.ok(expected.every(r=>r.gap===r.expected),'gap equals published first minus second, missing stays unavailable');
+  await branch.locator('#gce-branch-sort').selectOption('gap');const sorted=await rows.evaluateAll(rs=>rs.map(r=>r.lastElementChild.dataset.gap));const known=sorted.filter(v=>v!=='').map(v=>Math.abs(Number(v)));assert.deepEqual(known,[...known].sort((a,b)=>b-a));assert.equal(sorted.at(-1),'');
+  const event=p.waitForEvent('download');await branch.locator('.gce-branch-comparison button').first().click();const download=await event;assert.match(download.suggestedFilename(),/Q65-branch-comparison/);const csv=fs.readFileSync(await download.path(),'utf8');assert.match(csv,/AGREE/);assert.match(csv,/Q65/);assert.equal(csv.trim().split(/\r?\n/).length,12);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+4),'comparison does not overflow the page');
+  await branch.locator('#gce-branch-view').selectOption('table');await branch.locator('.gce-branch-detail-table').waitFor({state:'visible'});
   const tools=branch.locator('.gce-local-table-tools').first();await tools.locator('.gce-local-table-toggle').click();const btn=tools.locator('button[data-local-label="brief"]');await btn.click();assert.ok((await btn.getAttribute('aria-label')).includes(':'));const branchPrompt=await branch.locator('.gce-local-copy').first().inputValue();assert.match(branchPrompt,/2024/);assert.match(branchPrompt,/canada\.ca/);
   await branch.locator('#gce-branch-group').selectOption('Black');
   await branch.locator('#gce-branch-unit').selectOption('203');

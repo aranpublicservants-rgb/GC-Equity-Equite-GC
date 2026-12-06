@@ -58,7 +58,7 @@
    })().catch(e=>{loading=null;throw e;});return loading;
   }
   async function history(){
-   if(!historyLoading)historyLoading=Promise.all(['department-survey-trends','department-group-trends'].map(folder=>fetchJSON('assets/'+folder+'/'+org.id+'.json').catch(()=>null))).then(([a,b])=>{overallHistory=a?.organization===org.id?a:null;groupHistory=b?.organization===org.id?b:null;});
+   if(!historyLoading)historyLoading=fetchJSON('assets/department-survey-trends.json').then(index=>index?.organizations?.includes(org.id)?['department-survey-trends','department-group-trends']:[]).catch(()=>[]).then(folders=>Promise.all(['department-survey-trends','department-group-trends'].map(folder=>folders.includes(folder)?fetchJSON('assets/'+folder+'/'+org.id+'.json').catch(()=>null):null))).then(([a,b])=>{overallHistory=a?.organization===org.id?a:null;groupHistory=b?.organization===org.id?b:null;});
    return historyLoading;
   }
   const state={topic:'harassment',q:'Q65',group:aliases[new URL(win.location.href).searchParams.get('group')]||new URL(win.location.href).searchParams.get('group')||'all',mode:'current',compare:'all',query:''};

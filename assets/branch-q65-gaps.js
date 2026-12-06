@@ -53,6 +53,7 @@ async function load(){if(data||loading)return;loading=true;failed=false;observer
  const parts=await Promise.all(manifest.shards.map(get)),seen=new Set(),result=[];for(const part of parts)for(const [slug,o] of Object.entries(part.organizations)){if(seen.has(slug)||!idx[slug]||String(idx[slug].id)!==o.sourceId||o.rows.length!==manifest.organizations[slug]?.comparisons)throw Error('Organization mismatch');seen.add(slug);for(const [branch,group,a,b,na,nb,gap] of o.rows){if(!idx[slug].branches.some(x=>String(x.id)===branch)||!manifest.groups.some(x=>x.key===group)||![a,b].every(v=>Number.isFinite(v)&&v>=0&&v<=100)||Math.abs(gap-(a-b))>1e-6)throw Error('Invalid comparison');result.push({slug,branch,group,a,b,na,nb,gap})}}
  if(seen.size!==Object.keys(idx).length||result.length!==manifest.totalComparisons)throw Error('Incomplete index');
  data=manifest;index=idx;all=result;
+ {const params=new URL(location.href).searchParams,o=params.get('org')||params.get('dept'),g=params.get('group');if(o&&data.organizations[o])org=o;if(g&&data.groups.some(x=>x.key===g))group=g}
  }catch{failed=true;data=null}finally{loading=false;render()}}
  render();if(location.hash==='#q65-comparisons')load();else if(typeof IntersectionObserver==='function'&&navigator.connection?.saveData!==true){observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load()},{rootMargin:'150px'});observer.observe(root)}
  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

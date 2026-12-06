@@ -178,7 +178,7 @@ function watchFooters(){localizeFooters();new MutationObserver(localizeFooters).
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watchFooters,{once:true});else watchFooters();
 document.addEventListener('click',e=>localizeFooterLink(e.target.closest?.('footer a[href]')),true);
 // Carry the chosen organization and employee group to the tools that accept them.
-const CARRY=/(?:^|\/)(?:index\.html|where-data-agree\.html)?$/;
+const CARRY=/(?:^|\/)(?:index\.html|where-data-agree\.html|branch-equity\.html)?$/;
 function carry(event){
  const a=event.target.closest&&event.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download')||a.hasAttribute('data-gce-site-guide'))return;
  const here=new URL(location.href),org=here.searchParams.get('org')||here.searchParams.get('dept'),group=here.searchParams.get('group');
@@ -613,3 +613,6 @@ new MutationObserver(m=>{if(m.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&
  careers.append(mount);
  const loader=document.createElement('script');loader.src=new URL('gc-staffing-indicators.js?v=1',script.src).href;document.head.append(loader);
 })();
+
+/* Source-specific evidence at a glance; retain the department's existing section menu. */
+(()=>{const current=document.currentScript;if(!current?.src||!document.querySelector('script[src*="department-page.js"],script[src*="department-depth.js"]')||document.querySelector('script[data-gce-department-overview]'))return;const s=document.createElement('script');s.src=new URL('assets/department-overview.js?v=20261204-2',current.src).href;s.dataset.gceDepartmentOverview='true';s.defer=true;document.head.append(s);})();
