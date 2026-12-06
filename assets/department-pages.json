@@ -1127,7 +1127,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 106
+      "catalogueCount": 106,
+      "acronyms": [
+        "ATSSC",
+        "SCDATA"
+      ]
     },
     {
       "id": "agriculture-and-agri-food-canada",
@@ -1158,7 +1162,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 124
+      "catalogueCount": 124,
+      "acronyms": [
+        "AAFC",
+        "AAC"
+      ]
     },
     {
       "id": "assisted-human-reproduction-agency-of-canada",
@@ -1212,7 +1220,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 119
+      "catalogueCount": 119,
+      "acronyms": [
+        "ACOA",
+        "APECA"
+      ]
     },
     {
       "id": "atlantic-pilotage-authority-canada",
@@ -1256,7 +1268,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "AECL",
+        "EACL"
+      ]
     },
     {
       "id": "bank-of-canada",
@@ -1344,7 +1360,10 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "BDC"
+      ]
     },
     {
       "id": "cbc-radio-canada",
@@ -1484,7 +1503,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 129
+      "catalogueCount": 129,
+      "acronyms": [
+        "CBSA",
+        "ASFC"
+      ]
     },
     {
       "id": "canada-council-for-the-arts",
@@ -1528,7 +1551,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "CDIC",
+        "SADC"
+      ]
     },
     {
       "id": "canada-development-investment-corporation",
@@ -1582,7 +1609,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 105
+      "catalogueCount": 105,
+      "acronyms": [
+        "CED",
+        "DEC"
+      ]
     },
     {
       "id": "canada-employment-insurance-commission",
@@ -1636,7 +1667,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 94
+      "catalogueCount": 94,
+      "acronyms": [
+        "CER",
+        "REC"
+      ]
     },
     {
       "id": "canada-firearms-centre",
@@ -1748,7 +1783,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "CMHC",
+        "SCHL"
+      ]
     },
     {
       "id": "canada-pension-plan",
@@ -1867,7 +1906,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 23
+      "catalogueCount": 23,
+      "acronyms": [
+        "CRA",
+        "ARC"
+      ]
     },
     {
       "id": "canada-school-of-public-service",
@@ -1898,7 +1941,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 108
+      "catalogueCount": 108,
+      "acronyms": [
+        "CSPS",
+        "EFPC"
+      ]
     },
     {
       "id": "canada-science-and-technology-museum",
@@ -1972,7 +2019,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "CATSA",
+        "ACSTA"
+      ]
     },
     {
       "id": "canadian-army",
@@ -2089,7 +2140,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "CCG",
+        "GCC"
+      ]
     },
     {
       "id": "canadian-commercial-corporation",
@@ -2184,7 +2239,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 27
+      "catalogueCount": 27,
+      "acronyms": [
+        "CDC",
+        "CCL"
+      ]
     },
     {
       "id": "canadian-environmental-assessment-agency",
@@ -2239,7 +2298,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 23
+      "catalogueCount": 23,
+      "acronyms": [
+        "CFIA",
+        "ACIA"
+      ]
     },
     {
       "id": "canadian-forces-housing-agency",
@@ -2292,7 +2355,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 110
+      "catalogueCount": 110,
+      "acronyms": [
+        "CGC",
+        "CCG"
+      ]
     },
     {
       "id": "canadian-heritage",
@@ -2323,7 +2390,10 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 116
+      "catalogueCount": 116,
+      "acronyms": [
+        "PCH"
+      ]
     },
     {
       "id": "canadian-heritage-information-network",
@@ -2376,7 +2446,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 104
+      "catalogueCount": 104,
+      "acronyms": [
+        "CHRC",
+        "CCDP"
+      ]
     },
     {
       "id": "canadian-human-rights-tribunal",
@@ -2398,7 +2472,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "CHRT",
+        "TCDP"
+      ]
     },
     {
       "id": "canadian-institutes-of-health-research",
@@ -2429,7 +2507,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 23
+      "catalogueCount": 23,
+      "acronyms": [
+        "CIHR",
+        "IRSC"
+      ]
     },
     {
       "id": "canadian-intellectual-property-office",
@@ -2528,7 +2610,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 27
+      "catalogueCount": 27,
+      "acronyms": [
+        "CITT",
+        "TCCE"
+      ]
     },
     {
       "id": "canadian-judicial-council",
@@ -2572,7 +2658,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "CMHR",
+        "MCDP"
+      ]
     },
     {
       "id": "canadian-museum-of-history",
@@ -2594,7 +2684,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "CMH",
+        "MCH"
+      ]
     },
     {
       "id": "canadian-museum-of-immigration-at-pier-21",
@@ -2638,7 +2732,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "CMN",
+        "MCN"
+      ]
     },
     {
       "id": "canadian-northern-economic-development-agency",
@@ -2668,7 +2766,10 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 115
+      "catalogueCount": 115,
+      "acronyms": [
+        "CanNor"
+      ]
     },
     {
       "id": "canadian-nuclear-safety-commission",
@@ -2699,7 +2800,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 23
+      "catalogueCount": 23,
+      "acronyms": [
+        "CNSC",
+        "CCSN"
+      ]
     },
     {
       "id": "canadian-pari-mutuel-agency",
@@ -2797,7 +2902,10 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 108
+      "catalogueCount": 108,
+      "acronyms": [
+        "CRTC"
+      ]
     },
     {
       "id": "canadian-security-intelligence-service",
@@ -2823,7 +2931,11 @@
       ],
       "specialized": false,
       "catalogueCount": 3,
-      "readerFirst": true
+      "readerFirst": true,
+      "acronyms": [
+        "CSIS",
+        "SCRS"
+      ]
     },
     {
       "id": "canadian-space-agency",
@@ -2854,7 +2966,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 122
+      "catalogueCount": 122,
+      "acronyms": [
+        "CSA",
+        "ASC"
+      ]
     },
     {
       "id": "canadian-special-operations-forces-command",
@@ -2929,7 +3045,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 106
+      "catalogueCount": 106,
+      "acronyms": [
+        "CTA",
+        "OTC"
+      ]
     },
     {
       "id": "canadian-war-museum",
@@ -3170,7 +3290,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 22
+      "catalogueCount": 22,
+      "acronyms": [
+        "CSE",
+        "CST"
+      ]
     },
     {
       "id": "competition-bureau-canada",
@@ -3346,7 +3470,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 117
+      "catalogueCount": 117,
+      "acronyms": [
+        "CSC",
+        "SCC"
+      ]
     },
     {
       "id": "court-martial-appeal-court-of-canada",
@@ -3399,7 +3527,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 109
+      "catalogueCount": 109,
+      "acronyms": [
+        "CAS",
+        "SATJ"
+      ]
     },
     {
       "id": "cirnac",
@@ -3430,7 +3562,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 99
+      "catalogueCount": 99,
+      "acronyms": [
+        "CIRNAC",
+        "RCAANC"
+      ]
     },
     {
       "id": "defence-construction-canada",
@@ -3496,7 +3632,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "DRDC",
+        "RDDC"
+      ]
     },
     {
       "id": "democratic-institutions",
@@ -3552,7 +3692,10 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 108
+      "catalogueCount": 108,
+      "acronyms": [
+        "FIN"
+      ]
     },
     {
       "id": "department-of-justice-canada",
@@ -3587,7 +3730,10 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 117
+      "catalogueCount": 117,
+      "acronyms": [
+        "JUS"
+      ]
     },
     {
       "id": "destination-canada",
@@ -3693,7 +3839,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 117
+      "catalogueCount": 117,
+      "acronyms": [
+        "ESDC",
+        "EDSC"
+      ]
     },
     {
       "id": "environment-and-climate-change-canada",
@@ -3724,7 +3874,10 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 111
+      "catalogueCount": 111,
+      "acronyms": [
+        "ECCC"
+      ]
     },
     {
       "id": "environmental-protection-review-canada",
@@ -3790,7 +3943,10 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "EDC"
+      ]
     },
     {
       "id": "farm-credit-canada",
@@ -3812,7 +3968,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "FCC",
+        "FAC"
+      ]
     },
     {
       "id": "farm-products-council-of-canada",
@@ -3938,7 +4098,10 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 81
+      "catalogueCount": 81,
+      "acronyms": [
+        "FedNor"
+      ]
     },
     {
       "id": "federal-economic-development-agency-for-southern-ontario",
@@ -3969,7 +4132,10 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 116
+      "catalogueCount": 116,
+      "acronyms": [
+        "FedDev Ontario"
+      ]
     },
     {
       "id": "federal-ombudsperson-for-victims-of-crime-office-of-the",
@@ -4021,7 +4187,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 111
+      "catalogueCount": 111,
+      "acronyms": [
+        "FCAC",
+        "ACFC"
+      ]
     },
     {
       "id": "financial-transactions-and-reports-analysis-centre-of-canada",
@@ -4052,7 +4222,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 21
+      "catalogueCount": 21,
+      "acronyms": [
+        "FINTRAC",
+        "CANAFE"
+      ]
     },
     {
       "id": "dfo",
@@ -4085,7 +4259,11 @@
         "sources"
       ],
       "specialized": true,
-      "catalogueCount": 253
+      "catalogueCount": 253,
+      "acronyms": [
+        "DFO",
+        "MPO"
+      ]
     },
     {
       "id": "freshwater-fish-marketing-corporation",
@@ -4138,7 +4316,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 122
+      "catalogueCount": 122,
+      "acronyms": [
+        "GAC",
+        "AMC"
+      ]
     },
     {
       "id": "governor-general-of-canada",
@@ -4237,7 +4419,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 115
+      "catalogueCount": 115,
+      "acronyms": [
+        "HC",
+        "SC"
+      ]
     },
     {
       "id": "historic-sites-and-monuments-board-of-canada",
@@ -4347,7 +4533,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 111
+      "catalogueCount": 111,
+      "acronyms": [
+        "IRB",
+        "CISR"
+      ]
     },
     {
       "id": "immigration-refugees-and-citizenship-canada",
@@ -4378,7 +4568,10 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 113
+      "catalogueCount": 113,
+      "acronyms": [
+        "IRCC"
+      ]
     },
     {
       "id": "impact-assessment-agency-of-canada",
@@ -4409,7 +4602,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 98
+      "catalogueCount": 98,
+      "acronyms": [
+        "IAAC",
+        "AEIC"
+      ]
     },
     {
       "id": "impact-canada",
@@ -4559,7 +4756,11 @@
         "sources"
       ],
       "specialized": true,
-      "catalogueCount": 104
+      "catalogueCount": 104,
+      "acronyms": [
+        "ISC",
+        "SAC"
+      ]
     },
     {
       "id": "indigenous-and-northern-affairs-canada",
@@ -4635,7 +4836,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 107
+      "catalogueCount": 107,
+      "acronyms": [
+        "ISED",
+        "ISDE"
+      ]
     },
     {
       "id": "intelligence-commissioner-office-of-the",
@@ -4702,7 +4907,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "IDRC",
+        "CRDI"
+      ]
     },
     {
       "id": "international-joint-commission",
@@ -4931,7 +5140,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 116
+      "catalogueCount": 116,
+      "acronyms": [
+        "LAC",
+        "BAC"
+      ]
     },
     {
       "id": "management-advisory-board-for-the-rcmp-royal-canadian-mounted-police",
@@ -5080,7 +5293,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "NAC",
+        "CNA"
+      ]
     },
     {
       "id": "national-battlefields-commission",
@@ -5124,7 +5341,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "NCC",
+        "CCN"
+      ]
     },
     {
       "id": "dnd",
@@ -5163,7 +5384,13 @@
         "sources"
       ],
       "specialized": true,
-      "catalogueCount": 115
+      "catalogueCount": 115,
+      "acronyms": [
+        "DND",
+        "MDN",
+        "CAF",
+        "FAC"
+      ]
     },
     {
       "id": "national-energy-board",
@@ -5219,7 +5446,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 23
+      "catalogueCount": 23,
+      "acronyms": [
+        "NFB",
+        "ONF"
+      ]
     },
     {
       "id": "national-gallery-of-canada",
@@ -5242,7 +5473,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 1
+      "catalogueCount": 1,
+      "acronyms": [
+        "NGC",
+        "MBAC"
+      ]
     },
     {
       "id": "national-research-council-of-canada",
@@ -5274,7 +5509,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 23
+      "catalogueCount": 23,
+      "acronyms": [
+        "NRC",
+        "CNRC"
+      ]
     },
     {
       "id": "national-security-and-intelligence-review-agency",
@@ -5304,7 +5543,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 20
+      "catalogueCount": 20,
+      "acronyms": [
+        "NSIRA",
+        "OSSNR"
+      ]
     },
     {
       "id": "national-seniors-council",
@@ -5357,7 +5600,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 116
+      "catalogueCount": 116,
+      "acronyms": [
+        "NRCan",
+        "RNCan"
+      ]
     },
     {
       "id": "natural-sciences-and-engineering-research-council-of-canada",
@@ -5390,7 +5637,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 20
+      "catalogueCount": 20,
+      "acronyms": [
+        "NSERC",
+        "CRSNG"
+      ]
     },
     {
       "id": "northern-pipeline-agency-canada",
@@ -5469,7 +5720,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 23
+      "catalogueCount": 23,
+      "acronyms": [
+        "OAG",
+        "BVG"
+      ]
     },
     {
       "id": "office-of-the-commissioner-for-federal-judicial-affairs-canada",
@@ -5728,7 +5983,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 74
+      "catalogueCount": 74,
+      "acronyms": [
+        "OPC",
+        "CPVP"
+      ]
     },
     {
       "id": "office-of-the-procurement-ombudsman",
@@ -5836,7 +6095,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 93
+      "catalogueCount": 93,
+      "acronyms": [
+        "OSFI",
+        "BSIF"
+      ]
     },
     {
       "id": "offices-of-the-information-and-privacy-commissioners-of-canada",
@@ -5913,7 +6176,10 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 46
+      "catalogueCount": 46,
+      "acronyms": [
+        "PacifiCan"
+      ]
     },
     {
       "id": "pacific-pilotage-authority-canada",
@@ -5966,7 +6232,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 23
+      "catalogueCount": 23,
+      "acronyms": [
+        "PCA",
+        "APC"
+      ]
     },
     {
       "id": "parliament-of-canada",
@@ -6019,7 +6289,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 105
+      "catalogueCount": 105,
+      "acronyms": [
+        "PBC",
+        "CLCC"
+      ]
     },
     {
       "id": "passport-canada",
@@ -6156,7 +6430,10 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 61
+      "catalogueCount": 61,
+      "acronyms": [
+        "PrairiesCan"
+      ]
     },
     {
       "id": "prime-minister-of-canada",
@@ -6209,7 +6486,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 115
+      "catalogueCount": 115,
+      "acronyms": [
+        "PCO",
+        "BCP"
+      ]
     },
     {
       "id": "procurement-ombud-office-of-the",
@@ -6263,7 +6544,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 124
+      "catalogueCount": 124,
+      "acronyms": [
+        "PHAC",
+        "ASPC"
+      ]
     },
     {
       "id": "public-prosecution-service-of-canada",
@@ -6294,7 +6579,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 111
+      "catalogueCount": 111,
+      "acronyms": [
+        "PPSC",
+        "SPPC"
+      ]
     },
     {
       "id": "public-safety-canada",
@@ -6325,7 +6614,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 117
+      "catalogueCount": 117,
+      "acronyms": [
+        "PS",
+        "SP"
+      ]
     },
     {
       "id": "public-sector-integrity-commissioner-of-canada-office-of-the",
@@ -6425,7 +6718,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 117
+      "catalogueCount": 117,
+      "acronyms": [
+        "PSC",
+        "CFP"
+      ]
     },
     {
       "id": "public-service-labour-relations-and-employment-board",
@@ -6479,7 +6776,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 115
+      "catalogueCount": 115,
+      "acronyms": [
+        "PSPC",
+        "SPAC"
+      ]
     },
     {
       "id": "rcmp-external-review-committee",
@@ -6613,7 +6914,10 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "RCAF"
+      ]
     },
     {
       "id": "royal-canadian-mint",
@@ -6635,7 +6939,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "RCM",
+        "MRC"
+      ]
     },
     {
       "id": "rcmp",
@@ -6669,7 +6977,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 105
+      "catalogueCount": 105,
+      "acronyms": [
+        "RCMP",
+        "GRC"
+      ]
     },
     {
       "id": "royal-canadian-navy",
@@ -6691,7 +7003,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "RCN",
+        "MRC"
+      ]
     },
     {
       "id": "royal-military-college-of-canada",
@@ -6792,7 +7108,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 115
+      "catalogueCount": 115,
+      "acronyms": [
+        "SSC",
+        "SPC"
+      ]
     },
     {
       "id": "social-sciences-and-humanities-research-council",
@@ -6824,7 +7144,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 23
+      "catalogueCount": 23,
+      "acronyms": [
+        "SSHRC",
+        "CRSH"
+      ]
     },
     {
       "id": "social-security-tribunal-of-canada",
@@ -6846,7 +7170,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 0
+      "catalogueCount": 0,
+      "acronyms": [
+        "SST",
+        "TSS"
+      ]
     },
     {
       "id": "standards-council-of-canada",
@@ -6899,7 +7227,10 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 113
+      "catalogueCount": 113,
+      "acronyms": [
+        "StatCan"
+      ]
     },
     {
       "id": "status-of-women-canada",
@@ -7110,7 +7441,10 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 117
+      "catalogueCount": 117,
+      "acronyms": [
+        "TC"
+      ]
     },
     {
       "id": "transportation-appeal-tribunal-of-canada",
@@ -7165,7 +7499,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 112
+      "catalogueCount": 112,
+      "acronyms": [
+        "TSB",
+        "BST"
+      ]
     },
     {
       "id": "treasury-board-of-canada-secretariat",
@@ -7197,7 +7535,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 110
+      "catalogueCount": 110,
+      "acronyms": [
+        "TBS",
+        "SCT"
+      ]
     },
     {
       "id": "via-rail-canada",
@@ -7250,7 +7592,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 124
+      "catalogueCount": 124,
+      "acronyms": [
+        "VAC",
+        "ACC"
+      ]
     },
     {
       "id": "veterans-review-and-appeal-board",
@@ -7281,7 +7627,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 102
+      "catalogueCount": 102,
+      "acronyms": [
+        "VRAB",
+        "TACRA"
+      ]
     },
     {
       "id": "veterans-ombudsman-office-of-the",
@@ -7405,7 +7755,11 @@
         "sources"
       ],
       "specialized": false,
-      "catalogueCount": 84
+      "catalogueCount": 84,
+      "acronyms": [
+        "WAGE",
+        "FEGC"
+      ]
     },
     {
       "id": "youth",

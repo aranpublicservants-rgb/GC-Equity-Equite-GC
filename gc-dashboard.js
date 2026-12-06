@@ -889,14 +889,37 @@ function populatePicker(){
  if(match){picker.value=match;selected=match;}
  filterOrganizations();
 }
+function organizationMatches(q){
+ // Rank: 0 exact acronym or exact name, 1 name starts with the query, 2 query appears in a name.
+ // Acronyms count only as whole exact matches so short codes add no noise.
+ const formerlyBy=new Map();
+ for(const [from,to] of Object.entries(D.departmentPages?.redirects||{})){const label=D.departmentPages.organizations.find(o=>o.id===from)?.en||from;if(!formerlyBy.has(to))formerlyBy.set(to,[]);formerlyBy.get(to).push(label);}
+ const ranked=[];
+ organizationNames.forEach((n,index)=>{
+  const profile=D.departmentPages?.organizations.find(o=>o.en===n),formerly=formerlyBy.get(profile?.id)||[];
+  const names=[n,deptName(n),recordFor(n)?.name_fr||'',...(profile?.aliases||[]),...formerly];
+  if(!q){ranked.push({n,rank:3,index});return;}
+  let rank=null;
+  if([...(profile?.acronyms||[]),...names].some(x=>rawNorm(x)===q))rank=0;
+  else if(names.some(x=>rawNorm(x).startsWith(q)))rank=1;
+  else if(rawNorm(names.join(' ')).includes(q))rank=2;
+  if(rank!==null)ranked.push({n,rank,index});
+ });
+ return ranked.sort((a,b)=>a.rank-b.rank||a.index-b.index).map(x=>x.n);
+}
 function filterOrganizations(){
  const input=$('org-search'),picker=$('org-picker');if(!input||!picker)return;
  const q=rawNorm(input.value),current=picker.value;
- const matches=organizationNames.filter(n=>{const profile=D.departmentPages?.organizations.find(o=>o.en===n),formerly=Object.entries(D.departmentPages?.redirects||{}).filter(([,to])=>to===profile?.id).map(([from])=>D.departmentPages.organizations.find(o=>o.id===from)?.en||from);return !q||rawNorm([n,deptName(n),recordFor(n)?.name_fr||'',...(profile?.aliases||[]),...formerly].join(' ')).includes(q);});
- const names=current&&!matches.includes(current)?[current,...matches]:matches;
+ const matches=organizationMatches(q);
+ const names=current&&!matches.includes(current)?[...matches,current]:matches;
  picker.innerHTML='<option value="">'+escape(L('Select a department or agency','Sélectionner un ministère ou organisme'))+'</option>'+names.map(n=>'<option value="'+escape(n)+'">'+escape(deptName(n))+'</option>').join('');
  picker.value=current;
- $('org-search-status').textContent=q?(matches.length?L('Matching organizations: ','Organismes correspondants : ')+matches.length:L('No matching organization. Try part of its full name.','Aucun organisme correspondant. Essayez une partie de son nom complet.')):'';
+ $('org-search-status').textContent=q?(matches.length?L('Matching organizations: ','Organismes correspondants : ')+matches.length+'. '+L('Press Enter to select ','Appuyez sur Entrée pour sélectionner ')+deptName(matches[0])+'.':L('No matching organization. Try part of its full name or its acronym.','Aucun organisme correspondant. Essayez une partie de son nom complet ou son acronyme.')):'';
+}
+function selectTopOrganization(){
+ const input=$('org-search'),picker=$('org-picker');if(!input||!picker||!rawNorm(input.value))return;
+ const top=organizationMatches(rawNorm(input.value))[0];if(!top)return;
+ filterOrganizations();picker.value=top;picker.dispatchEvent(new Event('change',{bubbles:true}));
 }
 function tableCategory(id,scope){
  if(scope==='org'){
@@ -988,6 +1011,7 @@ function downloadTable(btn){
  a.href=u;a.download=(entry.filename||'gc-equity')+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
 }
 root.addEventListener('click',e=>{const btn=e.target.closest('.gce-download');if(btn)downloadTable(btn);const n=e.target.closest('.gce-page-next');if(n)paginate(n,1);const p=e.target.closest('.gce-page-prev');if(p)paginate(p,-1);const sort=e.target.closest('.gce-sort');if(sort)sortTable(sort);});
+root.addEventListener('keydown',e=>{if(e.target.id==='org-search'&&e.key==='Enter'){e.preventDefault();selectTopOrganization();}});
 root.addEventListener('input',e=>{if(e.target.id==='org-search')return filterOrganizations();if(!e.target.classList.contains('gce-table-search'))return;const id=e.target.dataset.table,entry=tableStore.get(id);if(!entry)return;const term=rawNorm(e.target.value);entry.rows=term?entry.allRows.filter(row=>rawNorm(row.join(' ')).includes(term)):entry.allRows;entry.page=0;entry.sort=-1;[...$(id).tHead.rows[0].cells].forEach(cell=>{cell.setAttribute('aria-sort','none');cell.querySelector('[aria-hidden]').textContent=' ↕';});refreshTable(id);});
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href]');if(!a||!D)return;
