@@ -22,6 +22,7 @@ const server=http.createServer(async(req,res)=>{
     }else if(name==='isc/racialized-employees/data.json')f=localData;
     else if(['isc/branch-comparison.css','isc/branch-comparison.js'].includes(name))f=path.join(root,name);
     else if(['gc-shared-shell.js','gc-shared-shell.css','gc-option-descriptions.css','gc-option-descriptions.js'].includes(name))f=path.join(localShared,name);
+    else if(['assets/data-visuals.js','assets/data-visuals.css','assets/pses-explorer.js','gc-staffing-explorer.js'].includes(name))f=path.join(root,name);
     else throw Error('Unknown');
     res.writeHead(200,{'Content-Type':ext[path.extname(f)]});
     res.end(await fs.readFile(f));
@@ -49,7 +50,12 @@ try{
    assert.match(await headline.first().innerText(),fr?/4,5\s*%.*équité/:/4\.5%.*employment equity/);
    assert.match(await headline.last().innerText(),fr?/15\s*%.*discrimination/:/15%.*discrimination/);
    const headlineBounds=await headline.last().boundingBox();
-   assert.ok(headlineBounds&&headlineBounds.y+headlineBounds.height<=840,'headline evidence fits in the standard first screen');
+   const menu=p.locator('.gce-section-menu');
+   assert.equal(await menu.count(),1,'one section menu');
+   const menuAfterOverview=await menu.evaluate(n=>n.previousElementSibling?.matches('.page-heading')===true);
+   assert.equal(menuAfterOverview,width===390,'phone reads evidence before menu; desktop keeps sidebar');
+   const bottom=headlineBounds&&headlineBounds.y+headlineBounds.height;
+   assert.ok(headlineBounds&&bottom<=840,`headline evidence fits in the standard first screen (${lang} ${width}: ${bottom})`);
    const coverage=p.locator('#branches p').filter({hasText:fr?'3 des 11 unités':'3 of the 11 units'});
    assert.ok(await coverage.isVisible(),'published branch coverage is stated beside the branch chart');
    assert.equal(await p.locator('#gce-global-shell [data-gce-site-guide]').count(),1);
@@ -88,6 +94,13 @@ try{
    const lines=(await fs.readFile(await down.path(),'utf8')).trim().split(/\r?\n/);
    assert.equal(lines.length,12);
    assert.ok(lines.some(line=>line.endsWith(',"21","25"')));
+   if(width===390){
+    await p.setViewportSize({width:1280,height:840});
+    await p.locator('.gce-page-layout > .gce-section-menu').waitFor();
+    await p.setViewportSize({width:390,height:840});
+    await p.locator('.page-heading + .gce-section-menu').waitFor();
+    assert.equal(await menu.count(),1,'the same single menu survives viewport changes');
+   }
    await p.evaluate(()=>{location.hash='#branches';});
    await p.locator('[data-language-sibling]').click();
    await p.waitForURL(u=>u.pathname.endsWith(current+(fr?'':'fr.html'))&&u.hash==='#branches');
