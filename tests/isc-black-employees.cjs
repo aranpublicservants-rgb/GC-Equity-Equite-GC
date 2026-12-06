@@ -97,7 +97,7 @@ try{
     assert.ok(await fig.isVisible());
     assert.equal(await fig.evaluate(n=>getComputedStyle(n).borderTopWidth),'2px');
    }
-   const [down]=await Promise.all([p.waitForEvent('download'),p.locator('#branches button').click()]);
+   const [down]=await Promise.all([p.waitForEvent('download'),p.locator('#branches [data-content="branches"]').getByRole('button',{name:fr?'Télécharger ce tableau (CSV)':'Download this table (CSV)',exact:true}).click()]);
    assert.equal(down.suggestedFilename(),'isc-black-branches-Q65-1-'+lang+'.csv');
    const lines=(await fs.readFile(await down.path(),'utf8')).trim().split(/\r?\n/);
    assert.equal(lines.length,12);
