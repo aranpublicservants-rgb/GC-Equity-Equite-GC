@@ -8,6 +8,9 @@ on:
       - 'communities/indigenous/isc-staffing-route.js'
       - 'tests/indigenous-isc-staffing-placement.cjs'
       - 'tests/indigenous-evidence-flow.cjs'
+      - 'tests/indigenous-french-parity.cjs'
+      - 'scripts/build-indigenous-fr.py'
+      - 'scripts/indigenous-fr-static.fragment'
       - '.github/workflows/indigenous-evidence-flow.yml'
   workflow_dispatch:
 permissions:
@@ -24,3 +27,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/indigenous-evidence-flow.cjs
       - run: node tests/indigenous-isc-staffing-placement.cjs
+      - run: node tests/indigenous-french-parity.cjs
+      - run: python3 scripts/build-indigenous-fr.py --check
