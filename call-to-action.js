@@ -25,6 +25,8 @@ const TEXT={
   'Choisissez un groupe d’employés. Pour chaque organisation, le tableau présente les objectifs de 2024 déclarés pour ce groupe, sa représentation en 2021 et en 2025, et deux résultats de sondage comparés à un groupe de comparaison de la même organisation.'],
  groupLabel:['Employee group','Groupe d’employés'], filterLabel:['Show','Afficher'], searchLabel:['Find an organization','Trouver une organisation'],
  download:['Download this table (CSV)','Télécharger ce tableau (CSV)'],
+ networkTrackerContext:['For employee-network support, use the separate accountability tracker. It distinguishes reported commitments from evidence of delivery.','Pour le soutien aux réseaux d’employés, consultez le suivi distinct de la reddition de comptes. Il distingue les engagements déclarés des preuves de leur réalisation.'],
+ networkTrackerLink:['Open the employee-network support tracker','Ouvrir le suivi du soutien aux réseaux d’employés'],
  recordTitle:['Organization record','Dossier de l’organisation'],
  recordIntro:['Read what an organization committed to, the goals it reported, and the published results for the same organization.','Consultez les engagements d’une organisation, les objectifs qu’elle a déclarés et les résultats publiés pour cette même organisation.'],
  orgLabel:['Organization','Organisation'], rgroupLabel:['Survey results for','Résultats de sondage pour'],
@@ -365,6 +367,7 @@ function renderRecord(){
 }
 
 function renderStatic(){
+ const tracker=$('cta-network-tracker');if(tracker)tracker.href='equity-history/employee-networks/support-tracker/?lang='+(fr()?'fr':'en');
  document.querySelectorAll('[data-i18n]').forEach(el=>{const t=TEXT[el.dataset.i18n];if(t)el.textContent=tr(t[0],t[1]);});
  document.title=tr('Call to Action: commitments and results by organization | GC Equity','Appel à l’action'+NB+': engagements et résultats par organisation | Équité-GC');
  $('cta-search').placeholder=tr('Name or part of a name','Nom ou partie d’un nom');

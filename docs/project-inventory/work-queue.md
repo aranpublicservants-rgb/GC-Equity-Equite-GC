@@ -501,3 +501,9 @@ PR #67 reconciled with main 80a0e4d: use the existing generated shared section m
 ### Integrated release candidate — 2026-12-04
 
 - Reconciles PRs #106, #103, #114, #51 and #67 in one current-main candidate after merging #113. All five individual change sets retained. Only two files overlap: the shared shell (non-overlapping mobile-filter and evidence-menu edits) and this queue (appended each original record). No source values altered. Require fresh combined site, browser, accessibility, source guidance, independent numerical and publication route checks before release. Earlier separate PR checks are not substitutes for combined testing. Do not merge the older candidates independently while this release is pending; preserve their history. No claim of completion or live publication until verified.
+
+### W-claude-hubs — Group hub downloads, kept selections, sturdier loading, search and Call to Action link (2026-12-06)
+
+- Brings the improvements of PR #120 (origin/pr120, related #138) onto main eb9d218. Racialized and Pride hubs: a CSV download of the displayed results and a copy-link button beside the survey, organization and branch results; selections kept in the page address; language kept across visits; optional representation and staffing files that fail to load no longer block survey results; stale branch requests are ignored. Workspace search lists both hubs and shows each page destination once. Call to Action links to the employee-network support tracker in both languages.
+- Search ranking: the scoring in `searchDocs` is unchanged. The frozen benchmark and replay scripts use `gc-built-in-ai.js`, which is not changed. Over 77 queries and 4 type filters, the relative order of existing results did not change.
+- Limitation: displayed-results CSV exports only what is shown. No data files changed, so `data/checksums.sha256` is unchanged.

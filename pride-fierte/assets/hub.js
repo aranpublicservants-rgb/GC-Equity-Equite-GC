@@ -17,7 +17,8 @@
     var p = null;
     try { p = new URLSearchParams(location.search).get('lang'); } catch (e) { p = null; }
     if (p === 'fr' || p === 'en') return p;
-    var s = getPref('lang');
+    var s; try { s = localStorage.getItem('gcEquityLang'); } catch (e) { s = null; }
+    if (s !== 'fr' && s !== 'en') s = getPref('lang');
     if (s === 'fr' || s === 'en') return s;
     return (navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
   }
@@ -36,13 +37,31 @@
     document.querySelectorAll('[data-aria-en]').forEach(function (el) { el.setAttribute('aria-label', lang === 'fr' ? el.getAttribute('data-aria-fr') : el.getAttribute('data-aria-en')); });
     document.querySelectorAll('[data-ph-en]').forEach(function (el) { el.setAttribute('placeholder', lang === 'fr' ? el.getAttribute('data-ph-fr') : el.getAttribute('data-ph-en')); });
     setPref('lang', lang);
+    try { localStorage.setItem('gcEquityLang', lang); } catch (e) { /* storage unavailable */ }
     try {
       var u = new URL(location.href);
-      if (lang === 'fr') u.searchParams.set('lang', 'fr'); else u.searchParams.delete('lang');
+      u.searchParams.set('lang', lang);
       history.replaceState(null, '', u.pathname + u.search + u.hash);
     } catch (e) { /* ignore */ }
     if (announce) say(lang === 'fr' ? 'Page affichée en français.' : 'Page shown in English.');
     document.dispatchEvent(new CustomEvent('langchange'));
+  }
+
+  // Stable selections remain in the current browser URL; no external service is used.
+  function readParam(k) { try { return new URL(location.href).searchParams.get(k) || ''; } catch (e) { return ''; } }
+  function saveParams(values) {
+    try {
+      var u = new URL(location.href);
+      Object.keys(values).forEach(function(k) { var v = values[k]; if(v === '' || v === null || v === undefined) u.searchParams.delete(k); else u.searchParams.set(k, String(v)); });
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch(e) { /* no URL API */ }
+  }
+  function choose(sel, value) {
+    if (Array.prototype.some.call(sel.options, function(o) { return o.value === String(value); })) { sel.value = String(value); return true; }
+    return false;
+  }
+  function chooseRadio(name, value) {
+    Array.prototype.forEach.call(document.getElementsByName(name), function(r) { if(r.value === value) r.checked = true; });
   }
 
   // ------------------------------------------------------------ number formats
@@ -96,6 +115,7 @@
   }
   function setSize(n) {
     root.classList.remove('fs-1', 'fs-2', 'fs-3');
+    n = [0,1,2,3].indexOf(n)===-1 ? 0 : n;
     if (n > 0) root.classList.add('fs-' + n);
     document.querySelectorAll('[data-size-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-size-btn') === String(n))); });
     setPref('size', String(n));
@@ -135,7 +155,7 @@
           return dirn === 'ascending' ? r : -r;
         });
         rows.forEach(function (r) { body.appendChild(r); });
-        var label = th.textContent.replace(/[↕▲▼]/g, '').trim();
+        var label = Array.prototype.filter.call(th.querySelectorAll('[lang]'),function(el){return el.lang.slice(0,2)===LANG;}).map(function(el){return el.textContent;}).join(' ').trim() || th.textContent.replace(/[↕▲▼]/g, '').trim();
         say(tr('Table sorted by ' + label + ', ' + (dirn === 'ascending' ? 'ascending' : 'descending') + '.',
                'Tableau trié par ' + label + ', ordre ' + (dirn === 'ascending' ? 'croissant' : 'décroissant') + '.'));
       });
@@ -143,7 +163,7 @@
   }
 
   // ------------------------------------------------------------ table filters (search box and checkboxes)
-  function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’'\u2010-\u2015-]/g,' ').replace(/\s+/g,' ').trim(); }
   function initFilters() {
     document.querySelectorAll('[data-filter-for]').forEach(function (wrap) {
       var table = document.getElementById(wrap.getAttribute('data-filter-for'));
@@ -160,7 +180,7 @@
           r.hidden = !ok;
           if (ok) shown++;
         });
-        if (out) out.textContent = tr('Showing ' + shown + ' of ' + total + ' organizations.', shown + ' organisations affichées sur ' + total + '.');
+        if (out) out.textContent = shown === 0 ? tr('No matching organizations. Change or clear the filters.', 'Aucune organisation correspondante. Modifiez ou effacez les filtres.') : tr('Showing ' + shown + ' of ' + total + ' organizations.', shown + ' organisations affichées sur ' + total + '.');
       }
       if (input) input.addEventListener('input', run);
       checks.forEach(function (c) { c.addEventListener('change', run); });
@@ -181,7 +201,8 @@
     return cache[url];
   }
   function fillSelect(sel, items, keep, placeholderKept) {
-    while (sel.options.length > (placeholderKept ? 1 : 0)) sel.remove(placeholderKept ? 1 : 0);
+    var first = placeholderKept ? sel.options[0] : null;
+    sel.replaceChildren(); if (first) sel.appendChild(first);
     items.forEach(function (it) {
       if (it.group) {
         var g = document.createElement('optgroup'); g.label = it.group;
@@ -189,7 +210,49 @@
         sel.appendChild(g);
       } else { var o = document.createElement('option'); o.value = it.value; o.textContent = it.text; sel.appendChild(o); }
     });
-    if (keep !== undefined) sel.value = keep;
+    if (keep !== undefined && !choose(sel, keep) && sel.options.length) sel.selectedIndex = 0;
+  }
+
+  // Download only the rendered results, separately from the complete source CSVs.
+  // Prefix potentially executable spreadsheet cells; do not convert missing values to zero.
+  function csvCell(value) {
+    var t=String(value == null ? '' : value).replace(/\s+/g,' ').trim();
+    if(/^[=+@-]/.test(t) && !/^[+-]?\d+(?:[.,]\d+)?(?:\s*%)?$/.test(t)) t="'"+t;
+    return '"'+t.replace(/"/g,'""')+'"';
+  }
+  function mountResultActions(out, slug, section) {
+    if(!out || !out.parentNode) return;
+    var bar=document.createElement('div'); bar.className='hub-result-actions';
+    var download=document.createElement('button'), share=document.createElement('button'), status=document.createElement('p');
+    download.type=share.type='button'; download.className=share.className='btn';
+    download.dataset.hubDownload=slug; share.dataset.hubShare=slug;
+    status.setAttribute('role','status'); status.setAttribute('aria-live','polite'); status.className='status';
+    bar.append(download,share,status); out.after(bar);
+    function tables(){ return Array.prototype.slice.call(out.querySelectorAll('table')).filter(function(t){return t.getClientRects().length;}); }
+    function labels(){download.textContent=tr('Download displayed results (CSV)','Télécharger les résultats affichés (CSV)');share.textContent=tr('Copy link to this view','Copier le lien vers cette vue');}
+    function availability(){download.disabled=!tables().length; share.disabled=!tables().length;}
+    download.addEventListener('click',function(){
+      var lines=[]; tables().forEach(function(t){
+        if(lines.length)lines.push('');
+        if(t.caption) lines.push(csvCell(t.caption.innerText));
+        Array.prototype.forEach.call(t.rows,function(r){
+          if(r.hidden || !r.getClientRects().length)return;
+          lines.push(Array.prototype.map.call(r.cells,function(c){return csvCell(c.innerText);}).join(','));
+        });
+      });
+      if(!lines.length)return;
+      var url=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+      var a=document.createElement('a');a.href=url;a.download=PREFIX+slug+'-'+LANG+'.csv';document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+      status.textContent=tr('Displayed results exported. See Sources and methods for definitions.','Résultats affichés exportés. Consultez les sources et la méthode pour les définitions.');
+    });
+    share.addEventListener('click',function(){
+      var u=new URL(location.href);u.hash=section;
+      function fallback(){var field=document.createElement('input');field.type='text';field.readOnly=true;field.value=u.href;field.setAttribute('aria-label',tr('Link to this view','Lien vers cette vue'));status.replaceChildren(field);field.focus();field.select();}
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u.href).then(function(){status.textContent=tr('Link copied.','Lien copié.');},fallback);else fallback();
+    });
+    document.addEventListener('langchange',function(){labels();status.textContent='';});
+    new MutationObserver(availability).observe(out,{childList:true,subtree:true});
+    labels();availability();
   }
 
   // ------------------------------------------------------------ question explorer
@@ -200,19 +263,21 @@
     var out = document.getElementById('qxOut'), st = document.getElementById('qxStatus');
     var qwrap = document.getElementById('qxQuestionWrap'), gwrap = document.getElementById('qxGroupWrap');
     var D = null, QI = {};
+    mountResultActions(out,'survey','explorer');
     function view() { var r = document.querySelector('input[name="qxView"]:checked'); return r ? r.value : 'question'; }
     function qtext(q) { return isFr() ? q.full_fr : q.full_en; }
     function ind(q) { return isFr() ? q.ind_fr + ' : ' + q.sub_fr : q.ind_en + ': ' + q.sub_en; }
     function fill() {
       var keepQ = qsel.value, keepG = gsel.value, keepT = tsel.value;
-      var groups = {}, order = [];
-      D.q.forEach(function (q) { var k = isFr() ? q.ind_fr : q.ind_en; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push({ value: q.id, text: qtext(q) }); });
-      fillSelect(qsel, order.map(function (k) { return { group: k, items: groups[k] }; }), keepQ || CFG.explorerDefaultQ, false);
+      var groups = {}, order = [], topics = {};
+      D.q.forEach(function (q) { var k = q.ind_en; if (!groups[k]) { groups[k] = []; order.push(k); topics[k] = isFr() ? q.ind_fr : q.ind_en; } groups[k].push({ value: q.id, text: qtext(q) }); });
+      fillSelect(qsel, order.map(function (k) { return { group: topics[k], items: groups[k] }; }), keepQ || CFG.explorerDefaultQ, false);
       fillSelect(gsel, D.groups.map(function (g) { return { value: g.id, text: L(g) }; }), keepG || D.groups[0].id, false);
-      fillSelect(tsel, [{ value: '', text: tr('All topics', 'Tous les sujets') }].concat(order.map(function (k) { return { value: k, text: k }; })), keepT, false);
+      fillSelect(tsel, [{ value: '', text: tr('All topics', 'Tous les sujets') }].concat(order.map(function (k) { return { value: k, text: topics[k] }; })), keepT, false);
     }
     function render() {
       if (!D) return;
+      saveParams({qxView:view(),qxQuestion:qsel.value,qxGroup:gsel.value,qxTopic:tsel.value});
       qwrap.hidden = view() !== 'question';
       gwrap.hidden = view() !== 'group';
       var h = [];
@@ -242,7 +307,7 @@
         var shown = 0, last = null;
         D.q.forEach(function (q) {
           var k = isFr() ? q.ind_fr : q.ind_en;
-          if (theme && k !== theme) return;
+          if (theme && q.ind_en !== theme) return;
           if (k !== last) { h.push('<tr class="grp"><th colspan="5" scope="colgroup">' + esc(k) + '</th></tr>'); last = k; }
           var r2 = D.r[q.id] || {}, a = (r2[g.id] || [null, null]), b = (r2[cg.id] || [null, null]);
           shown++;
@@ -257,7 +322,7 @@
     document.querySelectorAll('input[name="qxView"]').forEach(function (r) { r.addEventListener('change', render); });
     document.addEventListener('langchange', function () { if (D) { fill(); render(); } });
     st.textContent = tr('Loading survey results…', 'Chargement des résultats du sondage…');
-    getJSON(CFG.surveyFile).then(function (d) { D = d; d.q.forEach(function (q) { QI[q.id] = q; }); fill(); st.textContent = ''; render(); })
+    getJSON(CFG.surveyFile).then(function (d) { D = d; d.q.forEach(function (q) { QI[q.id] = q; }); fill(); chooseRadio('qxView',readParam('qxView')); choose(qsel,readParam('qxQuestion')); choose(gsel,readParam('qxGroup')); choose(tsel,readParam('qxTopic')); st.textContent = ''; render(); })
       .catch(function () { st.textContent = tr('The survey results could not be loaded. Try reloading the page.', 'Les résultats du sondage n’ont pas pu être chargés. Essayez de recharger la page.'); });
   }
 
@@ -265,7 +330,8 @@
   function initProfile() {
     var sel = document.getElementById('profileOrg'), out = document.getElementById('profileOut'), st = document.getElementById('profileStatus');
     if (!sel || !out) return;
-    var P = null, TBS = null, SNPS = null;
+    var P = null, TBS = null, SNPS = null, tbsFailed = false, snpsFailed = false;
+    mountResultActions(out,'organization','departments');
     function name(o) { return isFr() ? o.fr : o.en; }
     function fill() {
       var opts = P.orgs.map(function (o, i) { return { value: String(i), text: name(o) }; });
@@ -281,8 +347,9 @@
     function render() {
       if (!P) return;
       var i = sel.value;
-      if (i === '') { out.innerHTML = ''; st.textContent = ''; return; }
+      if (i === '' || !P.orgs[Number(i)]) { out.innerHTML = ''; st.textContent = tr('Choose an organization to see its published results.', 'Choisissez une organisation pour consulter ses résultats publiés.'); saveParams({profileOrg:''}); return; }
       var o = P.orgs[Number(i)], h = [];
+      saveParams({profileOrg:o.id || o.en});
       var G = CFG.groupLabel, O = CFG.otherLabel;
       h.push('<div class="card"><h4>' + esc(name(o)) + '</h4>');
       var t = findBy(TBS, o);
@@ -300,6 +367,7 @@
           h.push('<p>' + tr('This organization is not in the TBS representation table used here, so no workforce figures are shown.', 'Cette organisation ne figure pas dans le tableau de représentation du SCT utilisé ici; aucun chiffre sur l’effectif n’est donc présenté.') + '</p>');
         }
       }
+      if(tbsFailed) h.push('<p role="status">'+tr('Representation data could not be loaded. Survey results remain available.', 'Les données de représentation n’ont pas pu être chargées. Les résultats du sondage restent disponibles.')+'</p>');
       h.push('</div>');
       var g = o.pses.g || {}, oth = o.pses.o || {};
       var cap = tr('2024 survey results in this organization: ', 'Résultats du sondage de 2024 dans cette organisation : ') + L(G) + tr(' and ', ' et ') + L(O);
@@ -350,6 +418,7 @@
         });
         h.push('</tbody></table></div><p class="tnote">' + esc(L(CFG.snpsNote)) + '</p>');
       }
+      if(snpsFailed) h.push('<p role="status">'+tr('Staffing data could not be loaded. Survey results remain available.', 'Les données de dotation n’ont pas pu être chargées. Les résultats du sondage restent disponibles.')+'</p>');
       if (o.branch) h.push('<p><a href="#branches" data-branch-dept="' + esc(o.id) + '">' + tr('See results by branch for this organization', 'Voir les résultats par direction générale pour cette organisation') + '</a></p>');
       out.innerHTML = h.join('');
       st.textContent = tr('Showing results for ', 'Résultats affichés pour ') + name(o) + '. ' + tr(pub + ' of ' + P.q.length + ' measures published for this group.', pub + ' mesures publiées sur ' + P.q.length + ' pour ce groupe.');
@@ -358,9 +427,9 @@
     document.addEventListener('langchange', function () { if (P) { fill(); render(); } });
     st.textContent = tr('Loading organizations…', 'Chargement des organisations…');
     var jobs = [getJSON(CFG.orgFile)];
-    if (CFG.tbsFile) jobs.push(getJSON(CFG.tbsFile).then(function (d) { TBS = d.orgs; }));
-    if (CFG.snpsFile) jobs.push(getJSON(CFG.snpsFile).then(function (d) { SNPS = d.orgs; }));
-    Promise.all(jobs).then(function (r) { P = r[0]; fill(); st.textContent = ''; render(); })
+    if (CFG.tbsFile) jobs.push(getJSON(CFG.tbsFile).then(function (d) { TBS = d.orgs; }).catch(function(){tbsFailed=true;}));
+    if (CFG.snpsFile) jobs.push(getJSON(CFG.snpsFile).then(function (d) { SNPS = d.orgs; }).catch(function(){snpsFailed=true;}));
+    Promise.all(jobs).then(function (r) { P = r[0]; fill(); var saved = readParam('profileOrg'); var at = P.orgs.findIndex(function(o){return String(o.id || o.en) === saved;}); if(at >= 0) choose(sel,String(at)); st.textContent = ''; render(); })
       .catch(function () { st.textContent = tr('The organization data could not be loaded. Try reloading the page.', 'Les données des organisations n’ont pas pu être chargées. Essayez de recharger la page.'); });
   }
 
@@ -370,7 +439,8 @@
     var out = document.getElementById('brOut'), st = document.getElementById('brStatus');
     var bwrap = document.getElementById('brBranchWrap'), mwrap = document.getElementById('brMeasureWrap');
     if (!dsel || !out) return;
-    var IDX = null, DEPT = null, META = null;
+    var IDX = null, DEPT = null, META = null, requestVersion = 0;
+    mountResultActions(out,'branch','branches');
     var G = CFG.groupLabel, O = CFG.otherLabel;
     function view() { var r = document.querySelector('input[name="brView"]:checked'); return r ? r.value : 'branch'; }
     function nm(o) { return isFr() ? o.fr : o.en; }
@@ -401,12 +471,14 @@
       var v = view();
       bwrap.hidden = v !== 'branch';
       mwrap.hidden = v !== 'measure';
-      if (!DEPT || !META) return;
+      if (!DEPT || !META) { if(!dsel.value) st.textContent = tr('Choose an organization to see published branch results.', 'Choisissez une organisation pour consulter les résultats publiés par direction générale.'); return; }
+      saveParams({brDept:dsel.value,brView:v,brBranch:bsel.value,brMeasure:msel.value});
       var h = [];
       if (v === 'branch') {
         var bid = bsel.value;
         if (!bid) { st.textContent = tr('Choose a branch to see its results.', 'Choisissez une direction générale pour voir ses résultats.'); return; }
-        var b = META.branches.filter(function (x) { return x.id === bid; })[0];
+        var b = META.branches.filter(function (x) { return String(x.id) === bid; })[0];
+        if(!b) { st.textContent = tr('Choose a published branch.', 'Choisissez une direction générale publiée.'); return; }
         var rows = DEPT.rows[bid] || {};
         var cap = L(G) + tr(' and ', ' et ') + L(O) + ', ' + nm(b) + tr(', 2024 survey', ', sondage de 2024');
         h.push('<div class="tblwrap" role="region" tabindex="0" aria-label="' + esc(cap) + '"><table class="data wide"><caption>' + esc(cap) + '</caption>' + headRow(tr('Measure', 'Mesure')) + '<tbody>');
@@ -422,7 +494,7 @@
         st.textContent = tr(nm(b) + ': ' + published + ' of ' + IDX.q.length + ' measures published for this group.', nm(b) + ' : ' + published + ' mesures publiées sur ' + IDX.q.length + ' pour ce groupe.');
       } else {
         var qid = msel.value || IDX.q[0].id;
-        var q = IDX.q.filter(function (x) { return x.id === qid; })[0];
+        var q = IDX.q.filter(function (x) { return x.id === qid; })[0] || IDX.q[0];
         var list = META.branches.slice().sort(function (a, b) { return nm(a).localeCompare(nm(b), isFr() ? 'fr' : 'en'); });
         var cap2 = L(q) + ' (' + q.id + '), ' + nm(META) + tr(', 2024 survey', ', sondage de 2024');
         h.push('<p>' + qLabel(q) + '</p>');
@@ -438,14 +510,17 @@
         st.textContent = tr(pub + ' of ' + list.length + ' branches have a published result for this group on this measure.', pub + ' directions générales sur ' + list.length + ' ont un résultat publié pour ce groupe pour cette mesure.');
       }
     }
-    function loadDept(id) {
+    function loadDept(id, savedBranch) {
+      var version = ++requestVersion;
       DEPT = null; META = null; out.innerHTML = ''; bsel.value = ''; fillBranches();
-      if (!id) { st.textContent = ''; return; }
-      META = IDX.depts.filter(function (d) { return d.id === id; })[0];
+      saveParams({brDept:id,brBranch:savedBranch || '',brView:view(),brMeasure:msel.value});
+      if (!id) { st.textContent = tr('Choose an organization to see published branch results.', 'Choisissez une organisation pour consulter les résultats publiés par direction générale.'); return; }
+      META = IDX.depts.filter(function (d) { return String(d.id) === String(id); })[0];
       if (!META) { st.textContent = tr('No branch results are published for this group in this organization.', 'Aucun résultat par direction générale n’est publié pour ce groupe dans cette organisation.'); return; }
       st.textContent = tr('Loading branch results…', 'Chargement des résultats par direction générale…');
-      getJSON(CFG.branchDir + id + '.json').then(function (d) { DEPT = d; fillBranches(); render(); })
-        .catch(function () { st.textContent = tr('The branch data could not be loaded. Try reloading the page.', 'Les données par direction générale n’ont pas pu être chargées. Essayez de recharger la page.'); });
+      bsel.disabled = true;
+      getJSON(CFG.branchDir + id + '.json').then(function (d) { if(version!==requestVersion)return; DEPT = d; fillBranches(); if(savedBranch) choose(bsel,savedBranch); render(); })
+        .catch(function () { if(version!==requestVersion)return; st.textContent = tr('The branch data could not be loaded. Choose the organization again or reload the page.', 'Les données par direction générale n’ont pas pu être chargées. Choisissez de nouveau l’organisation ou rechargez la page.'); });
     }
     dsel.addEventListener('change', function () { loadDept(dsel.value); });
     bsel.addEventListener('change', render);
@@ -456,10 +531,10 @@
       var a = e.target.closest ? e.target.closest('[data-branch-dept]') : null;
       if (!a || !IDX) return;
       var id = a.getAttribute('data-branch-dept');
-      dsel.value = id; loadDept(id);
+      if(!choose(dsel,id)) return; loadDept(id);
       setTimeout(function () { dsel.focus(); }, 0);
     });
-    getJSON(CFG.branchDir + 'index.json').then(function (d) { IDX = d; fillDepts(); fillMeasures(); render(); })
+    getJSON(CFG.branchDir + 'index.json').then(function (d) { IDX = d; fillDepts(); fillMeasures(); chooseRadio('brView',readParam('brView')); choose(msel,readParam('brMeasure')); var savedDept=readParam('brDept'), savedBranch=readParam('brBranch'); if(savedDept && choose(dsel,savedDept)) loadDept(savedDept,savedBranch); else {saveParams({brDept:'',brBranch:''}); render();} })
       .catch(function () { st.textContent = tr('The branch list could not be loaded. Try reloading the page.', 'La liste des directions générales n’a pas pu être chargée. Essayez de recharger la page.'); });
   }
 
@@ -477,6 +552,7 @@
     document.querySelectorAll('[data-size-btn]').forEach(function (b) { b.addEventListener('click', function () { setSize(Number(b.getAttribute('data-size-btn'))); }); });
     document.querySelectorAll('[data-toggle]').forEach(function (b) { b.addEventListener('click', function () { var c = b.getAttribute('data-toggle'); setToggle(c, !root.classList.contains(c)); }); });
     var th = getPref('theme');
+    if (['light','dark','contrast'].indexOf(th)===-1) th=null;
     if (!th) th = (window.matchMedia && window.matchMedia('(prefers-contrast: more)').matches) ? 'contrast' : ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
     setTheme(th);
     setSize(Number(getPref('size') || 0));
