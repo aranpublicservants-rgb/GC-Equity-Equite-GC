@@ -350,6 +350,18 @@ function staffingRows(){
  Object.keys(T.groups[g]||{}).forEach(k=>{const c=T.groups[g][k][q];if(c&&(c[0]!==null||c[2]!==null||c[4]!==null))rows.push({k,c});});
  return rows;
 }
+function staffingName(k){
+ const names=D.staffing_trend.names;
+ return k==='Public Service'?tr('Public service as a whole','Ensemble de la fonction publique'):(names[k]?(fr()?names[k][0]:names[k][1]):k);
+}
+function staffingDisplayRows(all){
+ const ps=all.find(r=>r.k==='Public Service');
+ const orgs=all.filter(r=>r.k!=='Public Service'&&has(r.c[3]));
+ const byName=(a,b,locale)=>staffingName(a.k).localeCompare(staffingName(b.k),locale);
+ orgs.sort((a,b)=>state.ssort==='name'?state.sdir*byName(a,b,fr()?'fr':'en'):state.sdir*(a.c[3]-b.c[3])||byName(a,b));
+ const noChange=all.filter(r=>r.k!=='Public Service'&&!has(r.c[3]));
+ return [...(ps?[ps]:[]),...orgs,...noChange];
+}
 function renderStaffing(){
  if(!$('wda-staff-body'))return;
  const T=D.staffing_trend,g=state.sg,q=state.sq,qd=T.questions[q];
@@ -363,11 +375,8 @@ function renderStaffing(){
  $('wda-staff-caption').textContent=tr('Staffing results, 2021 and 2025: '+G(g,'s'),'Résultats en dotation, 2021 et 2025 : '+G(g,'s'));
  const sb=(k,label)=>'<button type="button" class="wda-sort" data-ssort="'+k+'">'+esc(label)+(state.ssort===k?(state.sdir<0?' ▼':' ▲'):'')+'</button>';
  $('wda-staff-head').innerHTML='<tr><th scope="col">'+sb('name',tr('Organization','Organisation'))+'</th><th scope="col" class="num">'+esc(tr('2018 (%), five-point scale','2018 (%), échelle à cinq points'))+'</th><th scope="col" class="num">'+esc(tr('2021 (%)','2021 (%)'))+'</th><th scope="col" class="num">'+esc(tr('People covered, 2021','Personnes visées, 2021'))+'</th><th scope="col" class="num">'+esc(tr('2025 (%)','2025 (%)'))+'</th><th scope="col" class="num">'+sb('change',tr('Change (points)','Variation (points)'))+'</th></tr>';
- const nm=k=>k==='Public Service'?tr('Public service as a whole','Ensemble de la fonction publique'):(T.names[k]?(fr()?T.names[k][0]:T.names[k][1]):k);
- orgs.sort((a,b)=>state.ssort==='name'?state.sdir*nm(a.k).localeCompare(nm(b.k),fr()?'fr':'en'):state.sdir*(a.c[3]-b.c[3])||nm(a.k).localeCompare(nm(b.k)));
- const noChange=all.filter(r=>r.k!=='Public Service'&&!has(r.c[3]));
- const line=r=>'<tr'+(r.k==='Public Service'?' class="wda-ps"':'')+'><th scope="row">'+(r.k==='Public Service'?esc(nm(r.k)):orgA(r.k,nm(r.k)))+'</th><td class="num">'+(has(r.c[4])?esc(pct(r.c[4])):'')+'</td><td class="num">'+(has(r.c[0])?esc(pct(r.c[0])):'<span class="wda-na">'+esc(tr('Not published','Non publié'))+'</span>')+'</td><td class="num">'+(has(r.c[1])?esc(int(r.c[1])):'')+'</td><td class="num">'+(has(r.c[2])?esc(pct(r.c[2])):'<span class="wda-na">'+esc(tr('Not published','Non publié'))+'</span>')+'</td><td class="num">'+(has(r.c[3])?esc(signed(r.c[3])):'<span class="wda-na">'+esc(tr('Not available','Non disponible'))+'</span>')+'</td></tr>';
- $('wda-staff-body').innerHTML=(ps?line(ps):'')+orgs.map(line).join('')+noChange.map(line).join('');
+ const line=r=>'<tr'+(r.k==='Public Service'?' class="wda-ps"':'')+'><th scope="row">'+(r.k==='Public Service'?esc(staffingName(r.k)):orgA(r.k,staffingName(r.k)))+'</th><td class="num">'+(has(r.c[4])?esc(pct(r.c[4])):'')+'</td><td class="num">'+(has(r.c[0])?esc(pct(r.c[0])):'<span class="wda-na">'+esc(tr('Not published','Non publié'))+'</span>')+'</td><td class="num">'+(has(r.c[1])?esc(int(r.c[1])):'')+'</td><td class="num">'+(has(r.c[2])?esc(pct(r.c[2])):'<span class="wda-na">'+esc(tr('Not published','Non publié'))+'</span>')+'</td><td class="num">'+(has(r.c[3])?esc(signed(r.c[3])):'<span class="wda-na">'+esc(tr('Not available','Non disponible'))+'</span>')+'</td></tr>';
+ $('wda-staff-body').innerHTML=staffingDisplayRows(all).map(line).join('');
  const notes=[tr('Full question, 2025: '+qd.en+'. The 2021 question was matched to it by wording.','Question complète, 2025 : '+qd.fr+'. La question de 2021 lui a été appariée selon le libellé.'),
   tr('Each result is the share who answered “to a moderate extent” or “to a great extent”, with “don’t know” answers kept in the total. 2021 results are calculated here from the Commission’s weighted counts. 2025 results are the Commission’s published figures.','Chaque résultat est la part des réponses « dans une mesure modérée » ou « dans une grande mesure », les réponses « ne sais pas » restant dans le total. Les résultats de 2021 sont calculés ici à partir des nombres pondérés de la Commission. Ceux de 2025 sont les chiffres publiés par la Commission.'),
   tr('“People covered” is the Commission’s weighted count for 2021. The 2025 file does not give the number of people who answered each group, so a large change in a small group can be chance. Read big swings with that count in mind.','« Personnes visées » est le nombre pondéré de la Commission pour 2021. Le fichier de 2025 n’indique pas le nombre de répondants de chaque groupe; une forte variation dans un petit groupe peut donc être due au hasard. Lisez les grandes variations en tenant compte de ce nombre.'),
@@ -452,7 +461,7 @@ function bind(){
  $('wda-staff-group').addEventListener('change',e=>{state.sg=e.target.value;renderStaffing();});
  $('wda-staff-q').addEventListener('change',e=>{state.sq=e.target.value;renderStaffing();});
  $('wda-staff-head').addEventListener('click',e=>{const b=e.target.closest('[data-ssort]');if(!b)return;const k=b.dataset.ssort;if(state.ssort===k)state.sdir*=-1;else{state.ssort=k;state.sdir=1;}renderStaffing();const nb=document.querySelector('#wda-staff-head [data-ssort="'+k+'"]');if(nb)nb.focus();});
- $('wda-staff-csv').addEventListener('click',()=>{const T=D.staffing_trend,g=state.sg,q=state.sq;save('where-data-agree-staffing-'+g+'-'+q+'.csv',[[tr('Organization','Organisation'),tr('2018 (%), five-point scale','2018 (%), échelle à cinq points'),tr('2021 (%)','2021 (%)'),tr('People covered, 2021 (weighted)','Personnes visées, 2021 (pondéré)'),tr('2025 (%)','2025 (%)'),tr('Change (points)','Variation (points)')]].concat(staffingRows().map(r=>[r.k==='Public Service'?tr('Public service as a whole','Ensemble de la fonction publique'):(T.names[r.k]?(fr()?T.names[r.k][0]:T.names[r.k][1]):r.k),r.c[4]===null?'':r.c[4],r.c[0]===null?'':r.c[0],r.c[1]===null?'':r.c[1],r.c[2]===null?'':r.c[2],r.c[3]===null?'':r.c[3]])));});
+ $('wda-staff-csv').addEventListener('click',()=>{const g=state.sg,q=state.sq;save('where-data-agree-staffing-'+g+'-'+q+'.csv',[[tr('Organization','Organisation'),tr('2018 (%), five-point scale','2018 (%), échelle à cinq points'),tr('2021 (%)','2021 (%)'),tr('People covered, 2021 (weighted)','Personnes visées, 2021 (pondéré)'),tr('2025 (%)','2025 (%)'),tr('Change (points)','Variation (points)')]].concat(staffingDisplayRows(staffingRows()).map(r=>[staffingName(r.k),r.c[4]===null?'':r.c[4],r.c[0]===null?'':r.c[0],r.c[1]===null?'':r.c[1],r.c[2]===null?'':r.c[2],r.c[3]===null?'':r.c[3]])));});
  $('wda-agree-group').addEventListener('change',e=>{state.agree=e.target.value;renderAgree();syncURL();});
  $('wda-gap-group').addEventListener('change',e=>{state.gg=e.target.value;renderGaps();syncURL();});
  $('wda-gap-q').addEventListener('change',e=>{state.gq=e.target.value;renderGaps();syncURL();});
