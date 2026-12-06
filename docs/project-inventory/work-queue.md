@@ -501,3 +501,13 @@ PR #67 reconciled with main 80a0e4d: use the existing generated shared section m
 ### Integrated release candidate — 2026-12-04
 
 - Reconciles PRs #106, #103, #114, #51 and #67 in one current-main candidate after merging #113. All five individual change sets retained. Only two files overlap: the shared shell (non-overlapping mobile-filter and evidence-menu edits) and this queue (appended each original record). No source values altered. Require fresh combined site, browser, accessibility, source guidance, independent numerical and publication route checks before release. Earlier separate PR checks are not substitutes for combined testing. Do not merge the older candidates independently while this release is pending; preserve their history. No claim of completion or live publication until verified.
+
+### W-claude-isc — ISC group subpages follow-up (2026-12-06)
+
+The Racialized employees, Black employees and Employees with disabilities subpages under `isc/` already existed and are linked from the ISC department page (`nav.isc-group-profiles`); this change extends them rather than adding pages.
+
+- Racialized subpage: title and description no longer say ARAN (now "GC Equity" / "Équité GC"). The "160" tile is the Treasury Board published gap (expected 1,919, counted 1,759, table 2025, ISC row); it is not derived from rounded percentages, so it is kept and now states "Gap published by TBS".
+- Black and disability subpages: the generated chart beside the first table opens automatically (the shared chart widget allows one open chart at a time, so later tables keep their "View chart" control). Each page's own charts were already open.
+- ISC department page: employee-group survey trend tables (`details.dp-group-trend`) open by default through an inline script; `assets/department-branch-widget.js` and `assets/department-trends.js` are untouched.
+- Not done: ISC SNPS 2021 visible-minority and disability breakdowns (`isc/data/source-f5061dc91470.csv.gz`, `source-d42ff91ccded.csv.gz`) and TBS 2017 to 2020 representation (`data/tbs-departmental-representation-2017-2025.json`) are in the repo but not yet on the group subpages.
+- Verification: check-site, check-dedicated-departments, check-bilingual, check-internal-links pass; tests/isc-black-employees, isc-disability-evidence, isc-reader-flow, isc-employee-group-links, isc-branch-visualization pass. isc-racialized-reading-flow and check-dfo.py fail the same way on unmodified main.

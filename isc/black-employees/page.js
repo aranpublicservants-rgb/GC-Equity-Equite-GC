@@ -214,4 +214,8 @@
       if(!section.children.length) el('p',section,t('This view could not be loaded. See the source links below.','Impossible de charger cette vue. Consultez les liens vers les sources ci-dessous.'));
     }
   });
+
+// Open the published chart beside each table once it is built.
+(()=>{const seen=new WeakSet();const go=()=>document.querySelectorAll('.dv-local-options:not([open]) > summary').forEach(s=>{const d=s.parentElement;if(seen.has(d))return;seen.add(d);s.click();});
+go();new MutationObserver(go).observe(document.body,{childList:true,subtree:true});})();
 })();
