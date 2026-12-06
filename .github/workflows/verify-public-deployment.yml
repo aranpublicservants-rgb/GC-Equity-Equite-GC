@@ -14,14 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.deployment.sha || 'main' }}
       - name: Wait for the published files to refresh
         if: github.event_name == 'deployment_status'
         run: sleep 90
       - name: Address list from the revision being checked
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha || github.event.deployment.sha || 'main' }}
           path: candidate
