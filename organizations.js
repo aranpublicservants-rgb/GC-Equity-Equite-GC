@@ -48,6 +48,23 @@ const namesFix={
 'canadianradiotelevisionandtelecommunicationscommission':'canadianradiotelevisionandtelecommunicationscommission'
 };
 const getKey=s=>namesFix[norm(s)]||norm(s);
+// Existing site acronyms, mapped only to exact current official directory identities.
+const knownAcronyms=new Map([
+ ['dfo','Fisheries and Oceans Canada'],
+ ['mpo','Fisheries and Oceans Canada'],
+ ['isc','Indigenous Services Canada'],
+ ['sac','Indigenous Services Canada'],
+ ['dnd','National Defence'],
+ ['mdn','National Defence'],
+ ['cra','Canada Revenue Agency'],
+ ['arc','Canada Revenue Agency'],
+ ['cbsa','Canada Border Services Agency'],
+ ['asfc','Canada Border Services Agency'],
+ ['psc','Public Service Commission of Canada'],
+ ['cfp','Public Service Commission of Canada'],
+ ['cse','Communications Security Establishment Canada'],
+ ['cstc','Communications Security Establishment Canada']
+]);
 const load=p=>fetch(p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(p+': '+r.status);return r.json()});
 let models=[],rows=[],extras=[],entries=new Map(),byKey=new Map(),visible=[],selected=null;
 function add(name,langName,flag,url,extraMeta){
@@ -89,7 +106,8 @@ const pageSize=25;let page=0,lastFilter='';
 function render(){
  if(!rows.length)return;
  const q=norm($('q').value),cat=$('category').value;
- const hits=r=>(!q||norm(r.name).includes(q)||norm(r.fr).includes(q)||(r.name==='Communications Security Establishment Canada'&&['cse','cstc'].includes(q)))&&
+ const acronym=knownAcronyms.get(q);
+ const hits=r=>(acronym?(r.official&&r.name===acronym):(!q||norm(r.name).includes(q)||norm(r.fr).includes(q)))&&
  (cat==='all'||cat==='data'&&any(r)||cat==='nodata'&&!any(r)||r.flags[cat]);
  visible=rows.filter(hits).sort((a,b)=>label(a).localeCompare(label(b),lang));
  const extended=extras.filter(r=>!r.official&&hits(r)).sort((a,b)=>label(a).localeCompare(label(b),lang));
@@ -146,9 +164,10 @@ async function init(){
   if(urlQ)$('q').value=urlQ;
   renderLang();
   document.querySelector('#rows').addEventListener('click',e=>{const b=e.target.closest('[data-org]');if(b){const rec=byKey.get(getKey(b.dataset.org));if(rec)detail(rec);}});
-  $('q').addEventListener('input',render);$('category').addEventListener('change',render);$('download').addEventListener('click',csv);
+  const renderFiltered=()=>{if(selected!==null){selected=null;$('details').innerHTML='';}render();};
+  $('q').addEventListener('input',renderFiltered);$('category').addEventListener('change',renderFiltered);$('download').addEventListener('click',csv);
   $('filters').addEventListener('submit',e=>e.preventDefault());
-  if(urlQ){let r=byKey.get(getKey(urlQ));if(!r&&['cse','cstc'].includes(getKey(urlQ)))r=byKey.get(getKey('Communications Security Establishment Canada'));if(r)detail(r);}
+  if(urlQ){const acronym=knownAcronyms.get(norm(urlQ));const r=acronym?rows.find(row=>row.name===acronym):byKey.get(getKey(urlQ));if(r)detail(r);}
  }catch(err){$('count').textContent=(lang==='fr'?'Impossible de charger les fichiers du répertoire. ':'Could not load the directory files. ')+err.message;}
 }
 $('lang').addEventListener('click',()=>{lang=lang==='fr'?'en':'fr';renderLang();});
