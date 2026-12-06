@@ -1,0 +1,84 @@
+name: Pull request preflight
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check changed JavaScript and JSON
+        id: syntax
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+
+          root = Path.cwd().resolve()
+          base = os.environ['BASE_SHA']
+          if not re.fullmatch(r'[0-9a-f]{40}', base):
+              raise SystemExit('The pull request must have a valid base commit.')
+          raw = subprocess.check_output([
+              'git', 'diff', '--name-only', '-z', '--diff-filter=ACMRT',
+              base, 'HEAD', '--',
+          ])
+          paths = [os.fsdecode(p) for p in raw.split(b'\0') if p]
+          deep = {
+              '.github/workflows/preflight.yml',
+              'assets/department-page-model.json',
+              'assets/department-pages.json',
+              'assets/department-profile-index.json',
+              'scripts/apply-shared-shell.py',
+              'scripts/audit-department-builder-drift.py',
+              'scripts/build-department-pages.py',
+              'scripts/patch-department-evidence-gap-key.py',
+          }
+
+          def reject_non_json(value):
+              raise ValueError(f'non-JSON numeric constant: {value}')
+
+          count = 0
+          for relative in paths:
+              p = root / relative
+              ext = p.suffix.lower()
+              if ext not in {'.js', '.cjs', '.mjs', '.json'}:
+                  continue
+              if p.is_symlink() or not p.resolve().is_relative_to(root) or not p.is_file():
+                  raise SystemExit(f'Expected a tracked regular file: {relative!r}')
+              if ext == '.json':
+                  try:
+                      json.loads(p.read_text(encoding='utf-8'), parse_constant=reject_non_json)
+                  except (UnicodeError, ValueError) as exc:
+                      raise SystemExit(f'Invalid JSON in {relative!r}: {exc}') from exc
+              else:
+                  subprocess.run(['node', '--check', '--', str(p)], check=True)
+              count += 1
+
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              flag = bool(deep.intersection(paths)) or any(
+                  p.startswith('data/department-profiles/') for p in paths
+              )
+              print(f'deep_department_audit={str(flag).lower()}', file=output)
+          print(f'Validated {count} changed JavaScript/JSON files.')
+          PY
+      - name: Verify the rendered department-page contract
+        run: python3 scripts/check-all-department-pages.py
+      - name: Review legacy builder drift in an isolated checkout
+        if: steps.syntax.outputs.deep_department_audit == 'true'
+        run: python3 scripts/audit-department-builder-drift.py --output "${RUNNER_TEMP}/department-builder-review.json"
