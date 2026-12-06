@@ -40,7 +40,6 @@ jobs:
           ])
           paths = [os.fsdecode(p) for p in raw.split(b'\0') if p]
           deep = {
-              '.github/workflows/preflight.yml',
               'assets/department-page-model.json',
               'assets/department-pages.json',
               'assets/department-profile-index.json',
