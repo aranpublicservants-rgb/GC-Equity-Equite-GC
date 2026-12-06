@@ -33,7 +33,7 @@
     accessibility: ['Accessibility and inclusion resources','Ressources sur l’accessibilité et l’inclusion','accessibility-inclusion/'],
     dta: ['Duty to accommodate','Obligation de prendre des mesures d’adaptation','duty-to-accommodate/'],
     dtaHelp: ['Get help with accommodation','Obtenir de l’aide pour les mesures d’adaptation','duty-to-accommodate/get-help.html'],
-    dtaData: ['Accommodation evidence and delivery','Données sur la mise en œuvre des mesures d’adaptation','systemic-change/accommodation-delivery-observatory/'],
+    dtaData: ['Compare accommodation implementation, 2024 survey','Comparer la mise en œuvre des mesures d’adaptation, sondage de 2024','barrier-comparisons/#en-q86','barrier-comparisons/#fr-q86'],
     recourse: ['Recourse options and filing guidance','Options de recours et renseignements sur le dépôt','recourse/','recourse/fr/'],
     cases: ['Decisions and case examples','Décisions et exemples de cas','recourse/cases/'],
     call: ['Clerk’s Call to Action','Appel à l’action du greffier','call-to-action.html'],
