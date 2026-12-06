@@ -5248,7 +5248,7 @@ var search=document.getElementById('trk-search');
 var filter=document.getElementById('trk-filter');
 var tableFocusPending=false;
 function refreshTableFocus(){
- document.querySelectorAll('.org>table').forEach(function(table){
+ document.querySelectorAll('table').forEach(function(table){
   var scrollable=table.clientWidth>0&&table.scrollWidth>table.clientWidth+1&&/auto|scroll/.test(getComputedStyle(table).overflowX);
   if(scrollable){table.setAttribute('tabindex','0');}
   else{table.removeAttribute('tabindex');}
