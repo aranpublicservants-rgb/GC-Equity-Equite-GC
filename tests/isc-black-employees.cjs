@@ -22,6 +22,7 @@ const server=http.createServer(async(req,res)=>{
     }else if(name==='isc/racialized-employees/data.json')f=localData;
     else if(['isc/branch-comparison.css','isc/branch-comparison.js'].includes(name))f=path.join(root,name);
     else if(['gc-shared-shell.js','gc-shared-shell.css','gc-option-descriptions.css','gc-option-descriptions.js'].includes(name))f=path.join(localShared,name);
+    else if(['assets/data-visuals.js','assets/data-visuals.css','assets/pses-explorer.js','gc-staffing-explorer.js'].includes(name))f=path.join(root,name);
     else throw Error('Unknown');
     res.writeHead(200,{'Content-Type':ext[path.extname(f)]});
     res.end(await fs.readFile(f));
