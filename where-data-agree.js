@@ -218,6 +218,13 @@ function gapItems(){
  Object.keys(D.trends.orgs).forEach(k=>{const it=((D.trends.orgs[k]||{})[g]||{})[q];if(it&&it.y&&it.y['2024']&&has(it.y['2024'][4]))rows.push({k,it});});
  return rows;
 }
+/* The displayed table and its download use the same movement filter and sort. */
+function visibleGapItems(items){
+ const ps=items.find(r=>r.k==='Public Service');
+ const rows=items.filter(r=>r.k!=='Public Service'&&(state.show==='all'||r.it.label===state.show));
+ rows.sort((a,b)=>{if(state.sort==='name')return state.dir*orgName(a.k).localeCompare(orgName(b.k),fr()?'fr':'en');const x=a.it.change,y=b.it.change;if(!has(x)&&!has(y))return orgName(a.k).localeCompare(orgName(b.k));if(!has(x))return 1;if(!has(y))return -1;return state.dir*(x-y)||orgName(a.k).localeCompare(orgName(b.k));});
+ return ps?[ps,...rows]:rows;
+}
 function renderGaps(){
  fillSelect($('wda-gap-group'),TGROUPS.map(g=>[g,tr(GROUP[g].t[0]+' compared with '+GROUP[g].c[0],GROUP[g].t[1]+' par rapport aux '+GROUP[g].c[1])]),state.gg);
  fillSelect($('wda-gap-q'),Object.keys(QSHORT).map(q=>[q,tr(QSHORT[q][0],QSHORT[q][1])]),state.gq);
@@ -232,9 +239,7 @@ function renderGaps(){
  $('wda-gap-caption').textContent=tr('Gap by year in points: '+G(g,'s')+' compared with '+GROUP[g].c[0]+', “'+qs+'”','Écart par année, en points : '+GROUP[g].s[1]+' par rapport aux '+GROUP[g].c[1]+', « '+qs+' »');
  const sortBtn=(k,label)=>'<button type="button" class="wda-sort" data-sort="'+k+'">'+esc(label)+(state.sort===k?(state.dir<0?' ▼':' ▲'):'')+'</button>';
  $('wda-gap-head').innerHTML='<tr><th scope="col">'+sortBtn('name',tr('Organization','Organisation'))+'</th>'+years.map(y=>'<th scope="col" class="num">'+esc(y)+'</th>').join('')+'<th scope="col" class="num">'+sortBtn('change',tr('Change','Variation'))+'</th><th scope="col">'+esc(tr('What changed','Ce qui a changé'))+'</th></tr>';
- let rows=orgs.filter(r=>state.show==='all'||r.it.label===state.show);
- rows.sort((a,b)=>{if(state.sort==='name')return state.dir*orgName(a.k).localeCompare(orgName(b.k),fr()?'fr':'en');const x=a.it.change,y=b.it.change;if(!has(x)&&!has(y))return orgName(a.k).localeCompare(orgName(b.k));if(!has(x))return 1;if(!has(y))return -1;return state.dir*(x-y)||orgName(a.k).localeCompare(orgName(b.k));});
- if(ps)rows=[ps].concat(rows);
+ const rows=visibleGapItems(all);
  const cellOf=v=>{if(!v)return '<td class="num"><span class="wda-na">'+esc(tr('Not published','Non publié'))+'</span></td>';const [av,,cv,,gap]=v;
   return '<td class="num">'+(has(gap)?esc(signed(gap)):'<span class="wda-na">'+esc(tr('Not published','Non publié'))+'</span>')+'<span class="wda-sub">'+esc((has(av)?pct(av):'..')+' / '+(has(cv)?pct(cv):'..'))+'</span></td>';};
  $('wda-gap-body').innerHTML=rows.map(r=>{const it=r.it,isPS=r.k==='Public Service';
@@ -453,7 +458,7 @@ function bind(){
  $('wda-link-show').addEventListener('change',e=>{state.ls=e.target.value;renderLinks();});
  $('wda-agree-csv').addEventListener('click',()=>{const g=state.agree;save('where-data-agree-surveys-'+g+'.csv',[[tr('Organization','Organisation'),tr('Discriminated against at work, 2024 (%)','Victimes de discrimination au travail, 2024 (%)'),tr('People who answered, 2024','Personnes ayant répondu, 2024'),tr('Faced bias or barriers in staffing, 2025 (%)','Préjugés ou obstacles en dotation, 2025 (%)'),tr('Change in representation, 2023 to 2025 (points)','Variation de la représentation, de 2023 à 2025 (points)')]].concat(agreeRows().map(r=>r.slice(0,5))));});
  $('wda-gap-csv').addEventListener('click',()=>{const g=state.gg,q=state.gq,years=D.trends.groups[g].years;const head=[tr('Organization','Organisation')];years.forEach(y=>head.push(y+' '+tr('group (%)','groupe (%)'),y+' '+tr('group answers','réponses du groupe'),y+' '+tr('comparison (%)','comparaison (%)'),y+' '+tr('comparison answers','réponses de comparaison'),y+' '+tr('gap (points)','écart (points)')));head.push(tr('Change (points)','Variation (points)'),tr('What changed','Ce qui a changé'));
-  save('where-data-agree-gaps-'+g+'-'+q+'.csv',[head].concat(gapItems().map(r=>{const it=r.it,row=[r.k==='Public Service'?tr('Public service as a whole','Ensemble de la fonction publique'):orgName(r.k)];years.forEach(y=>{const v=it.y[y]||[];row.push(...[0,1,2,3,4].map(i=>v[i]??''));});row.push(it.change??'',it.label?tr(LABEL[it.label][0],LABEL[it.label][1]):'');return row;})));});
+  save('where-data-agree-gaps-'+g+'-'+q+'.csv',[head].concat(visibleGapItems(gapItems()).map(r=>{const it=r.it,row=[r.k==='Public Service'?tr('Public service as a whole','Ensemble de la fonction publique'):orgName(r.k)];years.forEach(y=>{const v=it.y[y]||[];row.push(...[0,1,2,3,4].map(i=>v[i]??''));});row.push(it.change??'',it.label?tr(LABEL[it.label][0],LABEL[it.label][1]):'');return row;})));});
  $('wda-link-csv').addEventListener('click',()=>{save('where-data-agree-every-link.csv',[[tr('Result','Résultat'),tr('Source','Source'),tr('Compared with','Comparé à'),tr('Source','Source'),tr('Organizations','Organisations'),tr('Rank correlation, adjusted for size','Corrélation de rangs, ajustée selon la taille'),'p',tr('False discovery rate (q)','Taux de fausses découvertes (q)'),tr('How strong','Force du lien'),tr('Could it be chance?','Hasard possible?')]].concat(D.scan.pairs.map(([a,b,n,r,p,q])=>[cap(mlabel(a)),tr(SRCNAME[D.measures[a].src][0],SRCNAME[D.measures[a].src][1]),cap(mlabel(b)),tr(SRCNAME[D.measures[b].src][0],SRCNAME[D.measures[b].src][1]),n,r,p,q,cap(S(r)),chanceScan(p,q)])));});
 }
 function syncURL(){const u=new URL(location.href);u.searchParams.set('group',state.gg);u.searchParams.set('q',state.gq);u.searchParams.set('both',state.agree);u.searchParams.set('sg',state.sg);if(state.org)u.searchParams.set('org',state.org);else u.searchParams.delete('org');if(state.ca)u.searchParams.set('ca',state.ca);else u.searchParams.delete('ca');if(state.cb)u.searchParams.set('cb',state.cb);else u.searchParams.delete('cb');history.replaceState(history.state,'',u.href);}

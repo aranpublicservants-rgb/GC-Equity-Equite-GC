@@ -1,0 +1,25 @@
+name: Where the data agree downloads the displayed gaps
+on:
+  pull_request:
+    paths:
+      - where-data-agree.js
+      - where-data-agree.html
+      - data/where-data-agree.json
+      - tests/where-data-agree-displayed-gaps-csv.cjs
+      - .github/workflows/where-data-agree-displayed-gaps.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gaps-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Match the downloaded CSV to the selected and sorted table
+        run: node tests/where-data-agree-displayed-gaps-csv.cjs
