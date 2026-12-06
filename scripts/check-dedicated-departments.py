@@ -47,7 +47,11 @@ for folder,count in [('dfo',19),('dnd',22),('isc',18)]:
  heads=[(i,t) for i,t in p.headings if i!='accessibility-title']
  assert len(heads)==count*2,(folder,'section count')
  expected=[key for key in order if key not in template['nonApplicable'].get(folder,[])]
- if folder in {'dnd','isc'}:
+ if folder=='dfo':
+  # Keep workforce evidence and the Library before the optional Guide.
+  expected.remove('data-guide')
+  expected.insert(expected.index('publications'),'data-guide')
+ elif folder in {'dnd','isc'}:
   # These evidence-first profiles put the specialist finder after the evidence and publications.
   expected.remove('data-guide')
   expected.insert(expected.index('publications')+1,'data-guide')
