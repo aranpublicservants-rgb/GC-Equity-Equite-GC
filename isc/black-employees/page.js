@@ -190,15 +190,18 @@
   }
   function staffingSurvey(d) {
     const year=$('snps-year'), sel=$('snps-question'), host=target('staffing-survey');
+    const availability=document.querySelector('[data-staffing-availability]');
     const sourceRows=y=>d.snps.rows.filter(r=>r[0]===Number(y)&&r[1]===y+':Black');
     const draw=()=>{
       host.replaceChildren();
       const selected=sourceRows(year.value).filter(r=>r[2]===sel.value);
       const q=d.snps.questions[year.value]?.[sel.value];
-      if(!selected.length||!q)return;
+      if(!selected.length||!q){if(availability)availability.textContent='';return;}
       const percent=v=>typeof v==='number'&&v>=0&&v<=1 ? Math.round(v*1000)/10 : null;
       const base=selected.find(r=>r[3]==='All respondents');
       const values=selected.filter(r=>r[3]!=='All respondents');
+      if(availability)availability.textContent=values.some(r=>validPercent(percent(r[5]))||count(r[6])) ? '' :
+        t('This extract gives no figures for the response options below. A missing result is not zero.', 'Cet extrait ne donne aucun chiffre pour les réponses ci-dessous. Une valeur manquante n’est pas un zéro.');
       plot(host,t('Published weighted share by response','Pourcentage pondéré publié, selon la réponse'),
         values.map(r=>[r[fr?4:3],percent(r[5])]));
       table(host,q[lang],[t('Response','Réponse'),t('Weighted share (%)','Pourcentage pondéré (%)'),t('Weighted count','Nombre pondéré')],
