@@ -13,7 +13,7 @@
     executive: ['Glass ceiling and executive representation','Plafond de verre et représentation des cadres','systemic-change/federal-glass-ceiling/'],
     joblab: ['Equitable hiring and promotion tools','Outils d’embauche et de promotion équitables','systemic-change/equitable-staffing-lab/'],
     youth: ['Youth and student employment data','Données sur l’emploi des jeunes et des étudiants','youth-and-students/'],
-    pay: ['Public service pay gap atlas','Atlas des écarts de rémunération dans la fonction publique','systemic-change/public-service-pay-gap-atlas/'],
+    pay: ['Compare published salary ranges by group','Comparer les échelles salariales publiées par groupe','index.html?topic=pay#public-salary-bands'],
     women: ['Women in the public service','Femmes dans la fonction publique','women-femmes/'],
     indigenous: ['Indigenous public servants','Fonctionnaires autochtones','communities/indigenous/','communities/indigenous/fr.html'],
     black: ['Black public servants','Fonctionnaires noirs','communities/black/'],
@@ -22,12 +22,13 @@
     filipino: ['Filipino public servants','Fonctionnaires philippins','communities/filipino/'],
     disability: ['Public servants with disabilities','Fonctionnaires en situation de handicap','accessibility-inclusion/disability-data.html'],
     twoSpirit: ['2SLGBTQIA+ public servants','Fonctionnaires 2ELGBTQIA+','pride-fierte/'],
-    intersection: ['Compare intersecting identities','Comparer les identités croisées','systemic-change/intersectionality-without-guesswork/'],
+    intersection: ['Women in other designated equity groups','Femmes appartenant à d’autres groupes désignés','women-femmes/#intersections'],
     barriers: ['Compare workplace barriers','Comparer les obstacles au travail','barrier-comparisons/'],
     agree: ['Compare evidence from multiple sources','Comparer les données de plusieurs sources','where-data-agree.html'],
     hazard: ['Racism and discrimination as workplace hazards','Racisme et discrimination comme risques au travail','racism-hazard-prevention/','racism-hazard-prevention/index-fr.html'],
     languages: ['Official languages and equity','Langues officielles et équité','systemic-change/official-languages-equity/'],
-    exits: ['Why public servants leave','Pourquoi les fonctionnaires quittent leur emploi','systemic-change/why-public-servants-leave/'],
+    exits: ['Published departures by equity group, 2024–25','Données publiées sur les départs par groupe visé par l’équité, 2024-2025','index.html?topic=workforce#public-workforce-flow'],
+    workforceChange: ['Compare workforce changes across departments','Comparer les variations de l’effectif entre ministères','systemic-change/department-evidence-explorer/?lens=workforce'],
     work: ['Invisible work and recognition','Travail invisible et reconnaissance','systemic-change/invisible-work-project/'],
     accessibility: ['Accessibility and inclusion resources','Ressources sur l’accessibilité et l’inclusion','accessibility-inclusion/'],
     dta: ['Duty to accommodate','Obligation de prendre des mesures d’adaptation','duty-to-accommodate/'],
@@ -57,7 +58,7 @@
     ['representation','Workforce representation and pay','Représentation de l’effectif et rémunération',[
       ['workforce','Who works in the public service','Qui travaille dans la fonction publique',['workforce','comparison']],
       ['leadership','Executives and leadership','Cadres et postes de direction',['executive','workforce']],
-      ['pay','Pay gaps','Écarts de rémunération',['pay']],
+      ['pay','Pay and salary distributions','Rémunération et répartition salariale',['pay']],
       ['intersection','Intersecting identities','Identités croisées',['intersection']]
     ]],
     ['staffing','Hiring, promotions and careers','Embauche, promotions et carrières',[
@@ -75,7 +76,7 @@
       ['climate','Workplace climate, well-being and inclusion','Climat de travail, bien-être et inclusion',['surveys','barriers','accessibility']],
       ['recognition','Recognition and workload','Reconnaissance et charge de travail',['work','surveys']],
       ['language','Language of work','Langue de travail',['languages']],
-      ['retention','Retention and reasons for leaving','Maintien en poste et raisons de départ',['exits','workforce']]
+      ['retention','Departures and workforce changes','Départs et variations de l’effectif',['exits','workforceChange','workforce']]
     ]],
     ['departments','Departments, agencies and teams','Ministères, organismes et équipes',[
       ['profiles','Find an organization profile','Trouver le profil d’une organisation',['org']],
