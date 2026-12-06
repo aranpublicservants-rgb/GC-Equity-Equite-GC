@@ -398,7 +398,7 @@ if(!home){
  }
  // Reuse established section navigation where it already has the complete
  // page outline or native behavior. Preserve its original nodes and listeners.
- const nativeMenu = /\/communities\/indigenous\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('nav.tabs'):
+ const nativeMenu = /\/communities\/indigenous\/(?:index\.html|fr\.html)?$/.test(location.pathname)?document.querySelector('nav.tabs'):
    /\/equity-history\/employee-networks\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('#employee-history-section-nav'):
    /\/equity-history\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('#secnav'):
    /\/reports\.html$/.test(location.pathname)?main.querySelector('nav.report-nav'):
