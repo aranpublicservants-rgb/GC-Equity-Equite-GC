@@ -511,3 +511,11 @@ The Racialized employees, Black employees and Employees with disabilities subpag
 - ISC department page: employee-group survey trend tables (`details.dp-group-trend`) open by default through an inline script; `assets/department-branch-widget.js` and `assets/department-trends.js` are untouched.
 - Not done: ISC SNPS 2021 visible-minority and disability breakdowns (`isc/data/source-f5061dc91470.csv.gz`, `source-d42ff91ccded.csv.gz`) and TBS 2017 to 2020 representation (`data/tbs-departmental-representation-2017-2025.json`) are in the repo but not yet on the group subpages.
 - Verification: check-site, check-dedicated-departments, check-bilingual, check-internal-links pass; tests/isc-black-employees, isc-disability-evidence, isc-reader-flow, isc-employee-group-links, isc-branch-visualization pass. isc-racialized-reading-flow and check-dfo.py fail the same way on unmodified main.
+
+### W-claude-isc (follow-up 2) — ISC 2021 staffing survey and Black comparison groups (2026-12-06)
+
+- Racialized employees and Employees with disabilities subpages: new "Earlier staffing survey: 2021" section (`isc/snps-2021.js`) with one question selector, a table with a download beside it, and a link to the full ISC extract. Extracts `isc-snps-2021-visible-minorities.csv` and `isc-snps-2021-disability.csv` are written by `scripts/build-isc-snps-2021-extracts.py` from the retained ISC source files (`isc/data/source-f5061dc91470.csv.gz`, `source-d42ff91ccded.csv.gz`) with the PSC 2021 question wording; blank published cells stay "Not published".
+- The 2021 file publishes visible minority only as yes or no, so there is no Black subgroup; the Black pages say so and link to the visible-minority section.
+- Black page 2024 PSES table now shows Black respondents, employees who are not Black (EEDV_19 = 2) and all ISC respondents as three separate groups, each with its rounded response count, and the download carries all columns.
+- TBS 2017 to 2020: not added. The TBS file has ISC only from March 31, 2021; earlier years are in Health Canada and CIRNAC rows. A note on all three pages says so; no combining or estimating.
+- Verification: `tests/isc-2021-and-comparison-evidence.cjs` (new); `tests/isc-black-employees.cjs` updated for the new table columns.
