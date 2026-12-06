@@ -501,3 +501,13 @@ PR #67 reconciled with main 80a0e4d: use the existing generated shared section m
 ### Integrated release candidate — 2026-12-04
 
 - Reconciles PRs #106, #103, #114, #51 and #67 in one current-main candidate after merging #113. All five individual change sets retained. Only two files overlap: the shared shell (non-overlapping mobile-filter and evidence-menu edits) and this queue (appended each original record). No source values altered. Require fresh combined site, browser, accessibility, source guidance, independent numerical and publication route checks before release. Earlier separate PR checks are not substitutes for combined testing. Do not merge the older candidates independently while this release is pending; preserve their history. No claim of completion or live publication until verified.
+
+### W-claude-deptux — department page usability fixes (2026-12-06)
+
+- Branch claude/deptux-20261205. Scope: shared department page (assets/department-page.js and .css) and the ISC, DFO and DND pages (app.js, site.css).
+- /isc/, /dfo/ and /dnd/ now read ?group= (same alias map as mainGroups) and set the employee group selects before the first change event. Group selects list main groups first and put every other published group in an optgroup; no option is removed.
+- Table words and figures wrap at word boundaries (overflow-wrap:break-word, word-break:normal); the table scroll wrapper keeps the page from overflowing at 390 px. Link-only cards use the full card width.
+- Table CSV downloads start with title, organization, year, population and source rows, then a blank line, then the unchanged header and data rows. File names are descriptive (organization, table title, language). Library CSV downloads of filtered records are unchanged.
+- Source links named only where publisher and dataset are known from the existing source names, the retained dataset registry or the page's own source label; other links keep "Published source N". Static labels are renamed at load by department-page.js; no page HTML was edited for this.
+- Header link relabelled "Comparison tables for this organization" / "Tableaux comparatifs de cet organisme" by scripts/patch-department-comparison-link-label.py (idempotent, --check). The department builder was not run; its label string was updated to match.
+- tests/department-survey-first.cjs updated for the CSV context rows. Not verified: DFO and DND explore.js guide group selectors and the DFO evidence snapshot selector do not read ?group=.
