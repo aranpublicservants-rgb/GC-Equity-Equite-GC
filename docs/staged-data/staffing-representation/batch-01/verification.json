@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "tables": 5,
+  "rows": 20,
+  "numeric_values_checked": 64,
+  "bilingual_source_cells_checked": 45,
+  "source_files_sha256_checked": 5,
+  "draft_output_sha256_checked": 5,
+  "publication_status": "draft",
+  "page_wiring": "pending",
+  "scope": "Retained workbooks and the five staged CSVs; no live-page or fresh publisher-byte certification."
+}

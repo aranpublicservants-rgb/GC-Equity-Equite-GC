@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "batch": "staffing-representation-01",
+  "as_of": "2026-12-06",
+  "base_commit": "bc711f786837772816b67fa91a40fd82fb6341fd",
+  "publication_status": "draft",
+  "verification_basis": "Byte-preserved Drive CSVs compared with the retained original publisher workbooks. No new publisher-byte download is claimed.",
+  "source_files": [
+    {
+      "key": "table5_en",
+      "source_id": "GC-0330",
+      "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab05-hirings-promotions-separations-by-designated-group-en.xls",
+      "sha256": "11b90ac7e020710c806b8f40c8da6b12e2dc952bca10d49e9066159c5cee602a",
+      "language": "en"
+    },
+    {
+      "key": "table5_fr",
+      "source_id": "GC-0330",
+      "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab05-hirings-promotions-separations-by-designated-group-fr.xls",
+      "sha256": "6931f99d1a6465787b1cd1810347302b93a0017f853347cab06e5b920893f79b",
+      "language": "fr"
+    },
+    {
+      "key": "table7_en",
+      "source_id": "GC-0330",
+      "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab07-representation-of-designated-groups-en.xls",
+      "sha256": "1e3ff4e26dea86d188be2c2989c39167fe03977f2df51f68c17415141a711582",
+      "language": "en"
+    },
+    {
+      "key": "table7_fr",
+      "source_id": "GC-0330",
+      "path": "data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/tbs-ee-annual-report-2013-2014-tab07-representation-of-designated-groups-fr.xls",
+      "sha256": "695e0d377c7fd9a5971ca66e1cadc3c77a21193e0d1b8bdb96500493613d3431",
+      "language": "fr"
+    },
+    {
+      "key": "executives",
+      "source_id": "GC-0344",
+      "path": "data/open-canada-2026-11/tbs-executives-wfa-2019/tbs-executives-distribution-wfa-estimates-2019.xlsx",
+      "sha256": "54c7261f24b96dcd700f8680d72fd8eef3121f30385995add8c058e1ecfff2df",
+      "language": "en-fr"
+    }
+  ],
+  "tables": [
+    {
+      "id": "GC-0330-women-2013-14",
+      "kind": "group",
+      "file": "ee13a-women-20261204.csv",
+      "sha256": "f981b815fe7a3d1f88098e7b7bbfe8e6d15c050419fa68073759a6a23c137d6b",
+      "drive_file_id": "1G8-sJfh4t2zOPqbr6VM2jybwisBD9jia",
+      "source_id": "GC-0330",
+      "source_column": 2,
+      "source_tables": [
+        5,
+        7
+      ],
+      "publisher_url": "https://open.canada.ca/data/en/dataset/896e90b8-5e4e-4a90-8655-91ba53e1709a",
+      "rows": 4,
+      "title": {
+        "en": "Women: 2013-2014 representation and staffing flows",
+        "fr": "Femmes : représentation et mouvements de personnel en 2013-2014"
+      },
+      "population": {
+        "en": "Employees of organizations under Financial Administration Act Schedules I and IV, appointed indeterminately, for a term of at least three months, or seasonally. Promotions use the PSC coverage described in Table 5.",
+        "fr": "Personnel des organisations visées aux annexes I et IV de la Loi sur la gestion des finances publiques, nommé pour une période indéterminée ou déterminée de trois mois ou plus, ou pour un emploi saisonnier. Les promotions suivent la couverture de la CFP décrite au tableau 5."
+      },
+      "population_code": "FAA-I-IV-employment-equity",
+      "period": {
+        "en": "Representation on March 31, 2014; hirings, promotions and separations from April 1, 2013 to March 31, 2014.",
+        "fr": "Représentation au 31 mars 2014; embauches, promotions et cessations d’emploi du 1er avril 2013 au 31 mars 2014."
+      },
+      "units": {
+        "en": "Employees or staffing actions; percentages; calculated gaps in percentage points.",
+        "fr": "Personnes ou mouvements de personnel; pourcentages; écarts calculés en points de pourcentage."
+      },
+      "source_note": {
+        "en": "Treasury Board of Canada Secretariat, Employment Equity in the Public Service of Canada, 2013-2014, Tables 5 and 7. The availability figures are historical benchmarks. Flow shares use each action total, not the representation denominator.",
+        "fr": "Secrétariat du Conseil du Trésor du Canada, L’équité en emploi dans la fonction publique du Canada, 2013-2014, tableaux 5 et 7. La disponibilité correspond aux estimations de l’époque. La part des mouvements utilise le total de chaque type de mouvement, et non le dénominateur de la représentation."
+      },
+      "proposed_targets": [
+        "women-femmes/index.html#careers",
+        "staffing.html#staffing-volumes"
+      ],
+      "publication_status": "draft",
+      "suppressed_values_in_this_cut": 0,
+      "source_destination_column": "Retained verbatim for provenance. Use proposed_targets; the disability source column points to an accommodation route and must not determine publication."
+    },
+    {
+      "id": "GC-0330-indigenous-2013-14",
+      "kind": "group",
+      "file": "ee13a-indigenous-20261204.csv",
+      "sha256": "619be07b66446d2d9bc5636790dafd9acfc44f5d94d1636a673bba66b947c630",
+      "drive_file_id": "1DUcTjIgvZHqoGurWbpUUvNJZ5p6GluAT",
+      "source_id": "GC-0330",
+      "source_column": 4,
+      "source_tables": [
+        5,
+        7
+      ],
+      "publisher_url": "https://open.canada.ca/data/en/dataset/896e90b8-5e4e-4a90-8655-91ba53e1709a",
+      "rows": 4,
+      "title": {
+        "en": "Indigenous employees (published category: Aboriginal Peoples): 2013-2014 representation and staffing flows",
+        "fr": "Personnel autochtone (catégorie publiée : Autochtones) : représentation et mouvements de personnel en 2013-2014"
+      },
+      "population": {
+        "en": "Employees of organizations under Financial Administration Act Schedules I and IV, appointed indeterminately, for a term of at least three months, or seasonally. Promotions use the PSC coverage described in Table 5.",
+        "fr": "Personnel des organisations visées aux annexes I et IV de la Loi sur la gestion des finances publiques, nommé pour une période indéterminée ou déterminée de trois mois ou plus, ou pour un emploi saisonnier. Les promotions suivent la couverture de la CFP décrite au tableau 5."
+      },
+      "population_code": "FAA-I-IV-employment-equity",
+      "period": {
+        "en": "Representation on March 31, 2014; hirings, promotions and separations from April 1, 2013 to March 31, 2014.",
+        "fr": "Représentation au 31 mars 2014; embauches, promotions et cessations d’emploi du 1er avril 2013 au 31 mars 2014."
+      },
+      "units": {
+        "en": "Employees or staffing actions; percentages; calculated gaps in percentage points.",
+        "fr": "Personnes ou mouvements de personnel; pourcentages; écarts calculés en points de pourcentage."
+      },
+      "source_note": {
+        "en": "Treasury Board of Canada Secretariat, Employment Equity in the Public Service of Canada, 2013-2014, Tables 5 and 7. The availability figures are historical benchmarks. Flow shares use each action total, not the representation denominator.",
+        "fr": "Secrétariat du Conseil du Trésor du Canada, L’équité en emploi dans la fonction publique du Canada, 2013-2014, tableaux 5 et 7. La disponibilité correspond aux estimations de l’époque. La part des mouvements utilise le total de chaque type de mouvement, et non le dénominateur de la représentation."
+      },
+      "proposed_targets": [
+        "communities/indigenous/index.html#view-representation",
+        "staffing.html#staffing-volumes"
+      ],
+      "publication_status": "draft",
+      "suppressed_values_in_this_cut": 0,
+      "source_destination_column": "Retained verbatim for provenance. Use proposed_targets; the disability source column points to an accommodation route and must not determine publication."
+    },
+    {
+      "id": "GC-0330-racialized-2013-14",
+      "kind": "group",
+      "file": "ee13a-racialized-20261204.csv",
+      "sha256": "2f9ea04adff7dc585f1e2829e91788128fffec5e1304aa544f956c3b4cb3aabb",
+      "drive_file_id": "1R3X_2IKsaRfGB3MvFwv5sk2dqdpwWCrN",
+      "source_id": "GC-0330",
+      "source_column": 8,
+      "source_tables": [
+        5,
+        7
+      ],
+      "publisher_url": "https://open.canada.ca/data/en/dataset/896e90b8-5e4e-4a90-8655-91ba53e1709a",
+      "rows": 4,
+      "title": {
+        "en": "Racialized employees (published category: visible minorities): 2013-2014 representation and staffing flows",
+        "fr": "Personnel racisé (catégorie publiée : minorités visibles) : représentation et mouvements de personnel en 2013-2014"
+      },
+      "population": {
+        "en": "Employees of organizations under Financial Administration Act Schedules I and IV, appointed indeterminately, for a term of at least three months, or seasonally. Promotions use the PSC coverage described in Table 5.",
+        "fr": "Personnel des organisations visées aux annexes I et IV de la Loi sur la gestion des finances publiques, nommé pour une période indéterminée ou déterminée de trois mois ou plus, ou pour un emploi saisonnier. Les promotions suivent la couverture de la CFP décrite au tableau 5."
+      },
+      "population_code": "FAA-I-IV-employment-equity",
+      "period": {
+        "en": "Representation on March 31, 2014; hirings, promotions and separations from April 1, 2013 to March 31, 2014.",
+        "fr": "Représentation au 31 mars 2014; embauches, promotions et cessations d’emploi du 1er avril 2013 au 31 mars 2014."
+      },
+      "units": {
+        "en": "Employees or staffing actions; percentages; calculated gaps in percentage points.",
+        "fr": "Personnes ou mouvements de personnel; pourcentages; écarts calculés en points de pourcentage."
+      },
+      "source_note": {
+        "en": "Treasury Board of Canada Secretariat, Employment Equity in the Public Service of Canada, 2013-2014, Tables 5 and 7. The availability figures are historical benchmarks. Flow shares use each action total, not the representation denominator.",
+        "fr": "Secrétariat du Conseil du Trésor du Canada, L’équité en emploi dans la fonction publique du Canada, 2013-2014, tableaux 5 et 7. La disponibilité correspond aux estimations de l’époque. La part des mouvements utilise le total de chaque type de mouvement, et non le dénominateur de la représentation."
+      },
+      "proposed_targets": [
+        "racialized-racises/index.html#representation",
+        "staffing.html#staffing-volumes"
+      ],
+      "publication_status": "draft",
+      "suppressed_values_in_this_cut": 0,
+      "source_destination_column": "Retained verbatim for provenance. Use proposed_targets; the disability source column points to an accommodation route and must not determine publication."
+    },
+    {
+      "id": "GC-0330-disabilities-2013-14",
+      "kind": "group",
+      "file": "ee13a-disabilities-20261204.csv",
+      "sha256": "0421908d144c85e1fc0c8c66aadbeeef591517db905c4aab6ffb5e2e6d76c68d",
+      "drive_file_id": "1V5rUqLE9v8VSfZA5dKjByxmSv6SeRpPV",
+      "source_id": "GC-0330",
+      "source_column": 6,
+      "source_tables": [
+        5,
+        7
+      ],
+      "publisher_url": "https://open.canada.ca/data/en/dataset/896e90b8-5e4e-4a90-8655-91ba53e1709a",
+      "rows": 4,
+      "title": {
+        "en": "Employees with disabilities: 2013-2014 representation and staffing flows",
+        "fr": "Personnel en situation de handicap : représentation et mouvements de personnel en 2013-2014"
+      },
+      "population": {
+        "en": "Employees of organizations under Financial Administration Act Schedules I and IV, appointed indeterminately, for a term of at least three months, or seasonally. Promotions use the PSC coverage described in Table 5.",
+        "fr": "Personnel des organisations visées aux annexes I et IV de la Loi sur la gestion des finances publiques, nommé pour une période indéterminée ou déterminée de trois mois ou plus, ou pour un emploi saisonnier. Les promotions suivent la couverture de la CFP décrite au tableau 5."
+      },
+      "population_code": "FAA-I-IV-employment-equity",
+      "period": {
+        "en": "Representation on March 31, 2014; hirings, promotions and separations from April 1, 2013 to March 31, 2014.",
+        "fr": "Représentation au 31 mars 2014; embauches, promotions et cessations d’emploi du 1er avril 2013 au 31 mars 2014."
+      },
+      "units": {
+        "en": "Employees or staffing actions; percentages; calculated gaps in percentage points.",
+        "fr": "Personnes ou mouvements de personnel; pourcentages; écarts calculés en points de pourcentage."
+      },
+      "source_note": {
+        "en": "Treasury Board of Canada Secretariat, Employment Equity in the Public Service of Canada, 2013-2014, Tables 5 and 7. The availability figures are historical benchmarks. Flow shares use each action total, not the representation denominator.",
+        "fr": "Secrétariat du Conseil du Trésor du Canada, L’équité en emploi dans la fonction publique du Canada, 2013-2014, tableaux 5 et 7. La disponibilité correspond aux estimations de l’époque. La part des mouvements utilise le total de chaque type de mouvement, et non le dénominateur de la représentation."
+      },
+      "proposed_targets": [
+        "accessibility-inclusion/disability-data.html#representation",
+        "staffing.html#staffing-volumes"
+      ],
+      "publication_status": "draft",
+      "suppressed_values_in_this_cut": 0,
+      "source_destination_column": "Retained verbatim for provenance. Use proposed_targets; the disability source column points to an accommodation route and must not determine publication."
+    },
+    {
+      "id": "GC-0344-executives-2019",
+      "kind": "executives",
+      "file": "ee13d-executives-wfa-2019-20261204.csv",
+      "sha256": "56d510859e1b658dc90cdbf9f16e17aed14680cf7a1d2e852c94f879c9f1df8c",
+      "drive_file_id": "1XXYD29sV_e2Y6M6Kwkd_Swh_dynog7VX",
+      "source_id": "GC-0344",
+      "publisher_url": "https://open.canada.ca/data/en/dataset/73fe0c0f-cdf8-4932-b8a6-c32f4edd3cea",
+      "publisher_resource_url": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/EE_WFA_Open_Data_2019.xlsx",
+      "scope_corroboration_url": "https://www.canada.ca/en/privy-council/corporate/transparency/annual-report-prime-minister-public-service/28th.html",
+      "rows": 4,
+      "title": {
+        "en": "Core public administration executives, 2019",
+        "fr": "Cadres de l’administration publique centrale, 2019"
+      },
+      "population": {
+        "en": "Executives in the core public administration, not a department-specific executive population. Separate agencies are outside this population.",
+        "fr": "Cadres de l’administration publique centrale. Il ne s’agit pas des cadres d’un ministère en particulier. Les organismes distincts sont exclus."
+      },
+      "population_code": "CPA-executives",
+      "period": {
+        "en": "March 31, 2019, corroborated by the PCO executive table. The workbook itself does not print a date.",
+        "fr": "31 mars 2019, selon le tableau des cadres du BCP. Le classeur lui-même n’indique pas de date."
+      },
+      "units": {
+        "en": "Executives; expected number as published; percentages; calculated gaps in percentage points.",
+        "fr": "Cadres; nombre attendu tel que publié; pourcentages; écarts calculés en points de pourcentage."
+      },
+      "source_note": {
+        "en": "Treasury Board of Canada Secretariat, executive distribution and workforce availability workbook (GC-0344). Availability uses the 2016 Census and 2017 Canadian Survey on Disability. Gaps use the full workbook decimals before rounding.",
+        "fr": "Secrétariat du Conseil du Trésor du Canada, classeur sur la répartition des cadres et la disponibilité au sein de la population active (GC-0344). La disponibilité utilise le Recensement de 2016 et l’Enquête canadienne sur l’incapacité de 2017. Les écarts utilisent les décimales complètes du classeur avant l’arrondissement."
+      },
+      "proposed_targets": [
+        "women-femmes/index.html#careers",
+        "racialized-racises/index.html#careers",
+        "communities/indigenous/index.html#view-leadership",
+        "accessibility-inclusion/disability-data.html#executives"
+      ],
+      "publication_status": "draft",
+      "suppressed_values_in_this_cut": 0
+    }
+  ],
+  "publication_requirements": [
+    "Complete the ongoing page audits and reconcile with current main.",
+    "Render each table inline on the relevant existing page, with source, population and direct downloads in both languages.",
+    "Retain historical labels, reporting periods and source-specific denominators.",
+    "Run exact source-cell checks and the relevant rendered-page checks before the tested-PR release."
+  ],
+  "exclusions": [
+    "No Black or 2SLGBTQIA+ breakdown exists in these two workbooks.",
+    "Do not route employment-equity evidence to Duty to Accommodate.",
+    "Do not treat the CPA executive table as an individual department result."
+  ]
+}

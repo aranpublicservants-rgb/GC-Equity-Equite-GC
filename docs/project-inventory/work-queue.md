@@ -1,5 +1,12 @@
 # Existing capabilities and coordinated work queue
 
+### W-005 / CAP-009, CAP-013, CAP-041: staffing and representation draft import, batch 01 (2026-12-06)
+
+- Owner: Dot staffing/representation import session. Base: `bc711f786837772816b67fa91a40fd82fb6341fd`. Five Drive CSVs are staged under `docs/staged-data/staffing-representation/batch-01/`, with 20 rows, source IDs, retained-source and output hashes, bilingual metadata, source populations and existing page anchors. Exact candidate commit and CI are recorded in the scoped draft pull request.
+- Verification: `scripts/check-staged-staffing-batch.py` compares 64 numerical values with five retained workbooks and checks 45 corresponding bilingual source cells. Temporary changed-count and changed-gap controls are rejected even with updated output hashes. This does not claim fresh publisher-byte acquisition or rendered-page integration. The new scoped workflow repeats these checks on the PR.
+- Audit reconciliation: a complete current `pses-data` tree matches all 2,405 main-manifest partition paths and sizes. HRINFO has 90,045 2024 rows and 27 organization/job-category conditions, with no race or 2SLGBTQIA+ cuts; it already supplies Explorer organization-size context. The 2019 executive table is CPA-wide, corroborated by the PCO executive table. Correct the proposed disability destination to the disability data page while preserving supplied CSV bytes.
+- Status: draft staging only. Remaining table imports, 2023 staffing-survey placements on women/disability pages, final page audits and rendered bilingual downloads remain pending. No visitor page, production dataset, source-register integration claim or deployment changes in this batch. Details and limits: `docs/staged-data/staffing-representation/README.md`.
+
 ## Current delivery priority — 2026-11-30 (owner instruction)
 
 **Temporary sequencing change, not a change to accessibility standards.** Prioritize a coherent, useful, interconnected product before dedicating further implementation batches to detailed accessibility, keyboard navigation, contrast, or screen-reader refinement. This instruction supersedes earlier delivery priorities wherever they conflict. Keep existing accessibility features, essential controls, bilingual content, data safeguards and tests intact. Do not disable checks, alter acceptance baselines to hide failures, or claim accessibility compliance without evidence. Address defects that prevent normal use of a tool; schedule the comprehensive accessibility pass once layouts, navigation and workflows are stable.
