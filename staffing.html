@@ -58,6 +58,7 @@
 #staffing-volumes{border-top:2px solid #b23844;padding-top:1rem;scroll-margin-top:5rem}
 #staffing-volumes .ar1-sort{color:inherit;background:none;border:0;font:inherit;font-weight:inherit;text-align:start;cursor:pointer}
 #staffing-volumes .ar1-controls input{box-sizing:border-box;max-width:100%}
+html[lang^="fr"] #staffing-ar6-context [lang="en"],html:not([lang^="fr"]) #staffing-ar6-context [lang="fr"]{display:none}
 </style>
 <link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><link rel="stylesheet" href="./assets/pses-explorer.css"><script defer data-gce-extension="gc-staffing-explorer.js" src="./gc-staffing-explorer.js?v=20261203-1"></script><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><script defer src="./gc-staffing-indicators.js?v=1"></script></head>
 <body class="gcw-page">
@@ -96,6 +97,7 @@
 <section id="applicants" class="cta-section st-after" aria-labelledby="applicants-title" hidden>
 <h2 id="applicants-title" data-i18n="funnelTitle">Applicants and appointments by employment equity group</h2>
 <p data-i18n="funnelIntro"></p>
+<p class="note" id="staffing-ar6-context"><span lang="en"><a href="survey-file-browser.html?catalogue=GC-0266&amp;lang=en">Read the PSC data on external applicants by region (2012–13 to 2024–25)</a>. This is the share of applicants by region, not an appointment or success rate. The source does not break down these figures by employment equity group.</span><span lang="fr"><a href="survey-file-browser.html?catalogue=GC-0266&amp;lang=fr">Consulter les données de la CFP sur les postulants aux processus externes par région (2012–2013 à 2024–2025)</a>. Il s’agit de la proportion de postulants par région, et non d’un taux de nomination ou de réussite. La source ne ventile pas ces données selon les groupes visés par l’équité en matière d’emploi.</span></p>
 <div id="st-latest"></div>
 <div class="cta-pick"><div><label for="st-group" data-i18n="groupLabel">Employment equity group</label><select id="st-group"></select></div></div>
 <div id="st-funnel"></div>
@@ -206,7 +208,7 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
 <p class="report-directory-link"><a href="reports.html?q=promotion&amp;scope=public" data-en="Promotion-rate studies: original, three-year and five-year editions" data-fr="Études sur les taux de promotion : éditions originale, triennale et quinquennale">Promotion-rate studies: original, three-year and five-year editions</a></p>
 </section>
 </main>
-<script src="staffing.js?v=20261206-580199f7"></script>
+<script src="staffing.js?v=20261207-student-shares"></script>
 <script src="gc-ar1-staffing.js" defer></script>
 <script src="assets/snps-2021-question-lookup.js" defer></script>
 <script src="gc-workspace.js?v=20261130-1"></script>

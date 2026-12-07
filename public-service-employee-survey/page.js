@@ -19,6 +19,7 @@ r3:['A difference in percentage points describes two published results. It does 
 r4:['Employee group definitions and some labels changed between survey years. History follows a question only where its wording stayed the same.','Les définitions des groupes et certaines appellations ont changé d’un cycle à l’autre. L’historique ne suit une question que si son libellé est resté le même.'],
 r5:['Branch results by employee group are published for fewer organizations and groups than organization results.','Les résultats par direction et par groupe sont publiés pour moins d’organismes et de groupes que les résultats par organisme.'],
 src:['2024 Public Service Employee Survey open data','Données ouvertes du Sondage auprès des fonctionnaires fédéraux de 2024'],
+srcMethod:['Read the original 2024 survey questions and response options','Consulter les questions et les choix de réponse du sondage original de 2024'],
 more1:['Find an organization’s profile','Trouver le profil d’un organisme'],more2:['Compare barriers','Comparer les obstacles'],
 all:['All employees','Tous les employés'],ps:['Public service','Fonction publique'],positive:['Positive answers','Réponses positives'],negative:['Negative answers','Réponses négatives'],
 x:['Suppressed','Supprimé'],np:['Not published','Non publié'],year:['Survey year','Année du sondage'],result:['Result (%)','Résultat (%)'],n:['Responses','Réponses'],
@@ -187,7 +188,8 @@ async function branchGroup(file,token){
  host.prepend(el('p',L(question().en,question().fr),'q'));
 }
 function words(){document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t);});document.title=t('title')+' | GC Equity';
- $('src-data').href=L('https://open.canada.ca/data/en/dataset/','https://ouvert.canada.ca/data/fr/dataset/')+'7f625e97-9d02-4c12-a756-1ddebb50e69f';}
+ $('src-data').href=L('https://open.canada.ca/data/en/dataset/','https://ouvert.canada.ca/data/fr/dataset/')+'7f625e97-9d02-4c12-a756-1ddebb50e69f';
+ $('src-method').href='../workbook-browser.html?dataset=ds-bc2dcd35f2ed&lang='+L('en','fr');}
 async function render(){
  const token=++run;words();
  try{

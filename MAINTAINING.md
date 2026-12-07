@@ -1,5 +1,7 @@
 # Maintaining GC Equity / Équité-GC
 
+> **Read this first: do not regenerate the department pages.** `scripts/build-department-pages.py` holds older text than the published pages, so running it on this checkout reverts committed wording. Patch the committed pages with a reviewed, idempotent script. To compare builder output, use `scripts/audit-department-builder-drift.py`. Details are under "Dedicated department pages" below.
+
 ## Completion review follow-up, November 26, 2026
 
 - **Source register status.** `scripts/reconcile-source-register.py` checks all 538 entries of `data/public-source-register-2026-11-24.json` (left unchanged) against the current repository and writes `data/source-register-status.json`. Each entry records separately whether it is verified, hosted, downloadable, searchable, cited on organization pages, used in analysis or excluded. Run it after adding or removing source files; `check-site.py` fails when it is out of date.

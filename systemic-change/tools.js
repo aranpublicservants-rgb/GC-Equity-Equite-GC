@@ -214,6 +214,10 @@
   /* ---------- Department commitments ---------- */
   function cta(sec) {
     let out = '<section id="' + esc(sec.id) + '" aria-labelledby="' + esc(sec.id) + '-title"><h2 id="' + esc(sec.id) + '-title">' + esc(tr(sec.title)) + "</h2><p>" + esc(tr(sec.intro)) + "</p><div class=\"panel\">";
+    const comparison = new URL("call-to-action.html", site);
+    comparison.searchParams.set("lang", lang);
+    comparison.hash = "compare";
+    out += '<p><a id="cta-tracker-comparison" href="' + esc(comparison.href) + '">' + esc(L("Compare reported commitments with published workforce and survey results", "Comparer les engagements déclarés aux résultats publiés sur l’effectif et les sondages")) + "</a></p>";
     if (st.ctaError) return out + '<p class="notice">' + esc(L("The commitments data could not be loaded. Reload the page or use the Call to Action page on GC Equity.", "Les données sur les engagements n’ont pas pu être chargées. Rechargez la page ou consultez la page sur l’Appel à l’action dans Équité-GC.")) + "</p></div></section>";
     if (!st.ctaData) return out + '<p role="status">' + esc(L("Loading the published commitments…", "Chargement des engagements publiés…")) + "</p></div></section>";
     const orgs = st.ctaData.organizations.slice().sort((a, b) => tr([a.name_en, a.name_fr]).localeCompare(tr([b.name_en, b.name_fr]), lang === "fr" ? "fr-CA" : "en-CA"));

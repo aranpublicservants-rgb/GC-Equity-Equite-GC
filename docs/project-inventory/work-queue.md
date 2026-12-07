@@ -508,6 +508,10 @@ PR #67 reconciled with main 80a0e4d: use the existing generated shared section m
 - Chart titles built from bilingual headings no longer join English and French text (for example "OccupationsProfessions" on the Filipino page); assets/data-visuals.js now drops the other language's spans for every page, not only the Racialized page. Chart keys are unchanged.
 - Verified already in place and left as is: Racialized hero links to Asian public servants and Filipino public servants; the contents menu precedes the charts; the homepage Equity groups list shows 2SLGBTQIA+ and does not list Youth and students (still reachable under workplace rights and support).
 - Limits: groups-hub generator was not re-run (needs the PSES cache); search index and semantic vectors were not changed. data/checksums.sha256 refreshed for assets/data-visuals.js only.
+
+### W-claude-barriers — Barrier identification page reads as evidence (2026-12-06)
+
+`barrier-comparisons/` now draws each measure's chart open in the page flow (Q72, Q86, Q87, Q88 and the four representation tables), with a red divider between measures. Each chart carries the published public service comparator: the 2024 PSES "Public Service" row for the four survey questions (subset 1, values and rounded response counts copied as published) and the 2025 Treasury Board "Total" row for representation and availability. Each measure has a short "what this shows" and "what it cannot show" text with no causal, discrimination or significance claims. The left menu keeps the measure and organization filters and adds section links. Downloads sit beside each chart: SVG, PNG and a labelled CSV of the displayed (filtered, sorted) rows with the comparator row; the existing full and filtered table CSVs are unchanged. `assets/data-visuals.js` skips tables marked `data-gce-own-chart` so the per-table "View chart" panel is not duplicated; the chart explorer still lists them. The frozen search benchmark was not touched. Checks: `scripts/check-barrier-source-cells.py` (now verifies comparators against source), `tests/barrier-comparisons-flow.cjs`, new `tests/barrier-evidence-reading.cjs`. Limitation: the Treasury Board Total is core public administration, not the wider PSES "Public Service" population; the two comparators are not interchangeable.
 ### W-008 / Queue 5: integrate reviewed Waves 1 through 7 (2026-12-06)
 
 - Owner: Dot integration session. Apply the superseding `queue5-verified-waves1-7.patch` on `bc711f786837772816b67fa91a40fd82fb6341fd`; SHA-256 `e7c9b238ab27d784489190582374cb966c7bab05094303931e2dd653caa5f9fc`. All five commits applied with `git am` without conflicts. Imported local head: `b7e73d8`. Antigravity Section 13 and Gemini Section 8 record the upstream browser review and sign-off. The 18 reviewed files preserve the Website Directory changes from PR #251.
@@ -532,3 +536,16 @@ PR #67 reconciled with main 80a0e4d: use the existing generated shared section m
 - **Verification:** `check-site.py` passes. Indigenous Services Canada Q65: 55 group-within-branch rows equal EELEVEL2ID, gap arithmetic and order rechecked. Headless Chromium desktop and phone, English and French, no script errors or sideways page scroll.
 - **Limitations:** differences of rounded published percentages; no significance test; overlapping groups appear as separate rows. No screen reader review.
 
+
+### 2026-12-06: accommodation page missing-value labels and maintenance warning
+
+- Accommodation comparison tables now show "Not available" / "Non disponible" in place of em dash placeholders, with both explanatory notes updated. No data values or CSV exports changed. `MAINTAINING.md` now opens with the department-builder warning.
+- Checks: `scripts/check-site.py`, `tests/workplace-topic-comparisons.cjs`, and a local browser check of the page (English and French, 390 and 1440 px: no visible em dashes, page overflow or script errors).
+- Remaining: not deployed or checked on the live site; draft pull request awaiting the owner's approval to merge.
+
+
+### W-008 / CAP-041 and CAP-042: reconcile PR #224 (2026-12-07)
+
+- Review owner: Codex integration session. Merge current main `2d6a09fff10591e4415399ecea69b339c7f91480` into PR #224 without rewriting the existing branch. Preserve the barrier page chart integration, Wave 7, directory reset and all concurrent source links. Resolve the checksum from the combined chart script and keep both inventory records.
+- Scope: bilingual chart labels and existing Racialized / 2SLGBTQIA+ navigation labels. No published numerical cells, source datasets, search scoring or routes changed.
+- Verification: full `scripts/check-site.py`, `scripts/check-all-department-pages.py` (278,343 source reading cells), workspace checks and the 5,117-file checksum manifest pass locally. Browser and hosted candidate checks remain pending. Exact tested commit and hosted checks will be recorded in the PR before release. No live-publication claim.
