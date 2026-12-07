@@ -4,6 +4,7 @@ Baseline: **14e3fce3a181f765fde99fc4bf03f558f1b5aae3**, observed 2026-11-30. Thi
 
 ## Start here before changing anything
 
+- [GC Equity site standard](../DESIGN-STANDARD.md): the owner's standing requirements for plain language, one shared design, inline charts/tables, red dividers, simple controls, related-source comparisons, page placement and bilingual phone/computer review. Applies to every human, AI and automated change.
 - [Machine-readable baseline](snapshot.json): all 341 tracked HTML files, 310 directory routes, 247 registered organization profiles, source-register entries, repository inventory, capability map and work queue.
 - [All tracked main files](main-files.tsv): paths, sizes and Git blob IDs at the baseline. For historical PSES partitions, use the separate `pses-data` branch and `docs/historical-pses-partition-inventory-2026-11-29.json`; do not count them twice.
 - [Capability and work queue](work-queue.md): existing tools and only evidenced outstanding issues.

@@ -1,89 +1,187 @@
 # GC Equity / Équité-GC design standard
 
-## Current owner instruction — December 1, 2026
+Owner's standing instruction, updated December 7, 2026.
 
-Use the owner-approved sky-and-cloud homepage design (December 2, 2026): light blue hero (`#EAF3FB`) with soft cloud gradients and dark text, no trees, greenery, maple leaves, flag or external photography. Use three coordinated blue cards (`#245E94`, `#2D6B9E`, `#3575A7`) with white text, simple decorative icons and pale description/link panels. Retain the red divider (`#B23844`), desktop left navigation and mobile menu. The shared identity, substantive page titles and section-menu accents remain `#2D6099`. GC Equity is an independent resource: no Government of Canada signature, wordmark, flag logo or suggestion of official status. Maintain one global accessibility control group with light/dark/high contrast and text size, and a left-hand section menu on substantive pages. The landing page retains exactly three primary cards and the existing desktop left navigation; detailed views retain section navigation. Expose relevant evidence by default; explicit topic and organization filters remain available. Do not conflate a source-inventory reconciliation with a verified per-page evidence audit. Preserve unique tools, original source scope, suppression, language variants and old URLs when consolidating. Rebase overlapping navigation pull requests on the latest main and preserve this palette before merging.
+## Read this before every change
 
+This is the shared standard for everyone changing GC Equity, including human contributors, AI assistants and automated tools. Read it before editing and use the review checklist before publishing. Apply it to pending changes as well as new work.
 
-## Current delivery priority — 2026-11-30 (owner instruction)
+The site must feel like one coherent, user-friendly resource. Write and design for someone who is unfamiliar with equity data and wants to understand what the evidence shows, compare relevant results and identify barriers to examine.
 
-**Temporary sequencing change, not a change to accessibility standards.** Prioritize a coherent, useful, interconnected product before dedicating further implementation batches to detailed accessibility, keyboard navigation, contrast, or screen-reader refinement. This instruction supersedes earlier delivery priorities wherever they conflict. Keep existing accessibility features, essential controls, bilingual content, data safeguards and tests intact. Do not disable checks, alter acceptance baselines to hide failures, or claim accessibility compliance without evidence. Address defects that prevent normal use of a tool; schedule the comprehensive accessibility pass once layouts, navigation and workflows are stable.
-
-Implement in this order:
-
-1. **One shared layout and navigation system.** Use the recourse visual reference consistently across the GC Equity family. The shared shell is the single global header; integrate the workspace's unique search, saved evidence, briefing, compare and assistant functions into it rather than displaying a second header or duplicate tools menu. One global language switch, one display/settings entry, one context-appropriate local contents menu (desktop/mobile equivalents are fine), one primary heading and one coherent footer. Do not remove a unique feature to simplify appearance.
-2. **Exactly three primary areas.** Departments and agencies; Equity groups; Equity across the public service. Make the routes between them obvious. Use the canonical organization registry and direct section links. Keep sources, archives, directory and supporting pages secondary, with distinct purposes. Avoid reproducing the same destination list in the header, hero, cards, local navigation and footer.
-3. **Consistent, purposeful pages.** Standardize page titles, introductory text, selection controls, data tables and charts, interpretation, actions and sources. Department profiles follow the established section contract; group hubs use a shared layout with group-specific evidence. Prioritize high-value existing pages, then extend verified components. Do not run an unsafe wholesale builder regeneration.
-4. **Connected user journeys.** Make it easy to select a department or equity group, explore evidence, compare results, identify barriers and reach the relevant action or support tool. Preserve meaningful organization/group/language selections across compatible routes. Public-service-wide views must not accidentally inherit a department. No circular routes, dead ends, duplicate pickers or competing analytical tools.
-5. **Consolidate overlap.** Identify duplicates by actual visitor task and destination, not by wording alone. Choose the canonical interface, inventory its unique controls, figures, downloads, sources and assistant capabilities, and move missing functionality into that interface before retiring duplicates. Keep old URLs/bookmarks usable. Distinct questions or datasets may justify separate views. No new sites or datasets solely for appearance or completeness.
-6. **Functional and visual verification first.** Test the actual rendered visitor journey in both languages and on desktop and mobile: visible layout consistency, navigation, working selections, source fidelity, filters, results, downloads, links and no lost functionality. Log detailed accessibility and keyboard findings as a later work package; maintain the existing required checks and publication safeguards. Once the product flow is stable, complete the comprehensive accessibility, keyboard, contrast and human screen-reader review before claiming completion.
-
-Track meaningful user outcomes rather than counting styling tweaks, alias entries or bilingual copies as major work items. Keep GitHub coordination records current; inspect main and open PRs before editing. Existing data integrity and independent legal/statistical review requirements remain unchanged. No paid services.
-
-This standard applies to every page published from this repository. Pages kept at their old addresses for separately managed networks (`racialized-executives/`) are outside GC Equity navigation and load the recourse reference stylesheet only.
-
-Rules marked **checked** are enforced on every change by `scripts/check-site.py`. Changes by any developer or AI assistant must keep those checks passing.
+This update replaces conflicting earlier design proposals. Existing source safeguards, privacy rules, approved exclusions and the tested pull-request release policy in [AGENTS.md](../AGENTS.md) still apply. Writing this standard does not establish that every existing page already meets it.
 
 ## Page structure
 
-- Every page loads `gc-shared-shell.css` and `gc-shared-shell.js` with the current stylesheet version marker (`20261130-recourse-2`). Use `python3 scripts/apply-shared-shell.py` to add them. **Checked** (`apply-shared-shell.py --check`, `check-design-standard.py`).
-- The shared shell provides the site name, the three main navigation links, the language button, a skip link and the independence notice. Do not add a second site-wide header.
-- Every page declares `lang` on `<html>`, a character set, a mobile viewport and a title, and has one `<main>` landmark. **Checked** (`check-design-standard.py`).
-- Every image has an `alt` attribute. Decorative images use `alt=""`. **Checked**.
-- The home page keeps exactly three primary choices on the same page: `#department-data` (Departments and agencies), `#equity-groups` (Equity groups), and `#equity-data` (Equity across the public service). They stay visible, outside any collapsed section. **Checked** (`audit-publishing.py`, desktop and mobile smoke test).
-- Dedicated department pages follow `data/department-page-template.json`: the same ordered sections, a 236px sticky contents column on desktop, a section selector on phones, current-section highlighting and print styles. **Checked** (`check-dedicated-departments.py`, `check-all-department-pages.py`).
-
-- Keep the three-area hierarchy throughout the directories. The main directory is a searchable index; the companion guide explains what individual tools do. Do not duplicate their full navigation on the home page. Supporting sources and archives remain secondary, and bookmarked anchors must remain usable.
+- Reuse the shared GC Equity layout, styles and components. Do not add a new visual system for an individual page or AI's contribution.
+- Keep the shared shell assets, declared page language, character set, mobile viewport, meaningful title, skip link and main landmark. Images need appropriate text alternatives. Existing structural checks in `scripts/check-design-standard.py` remain enabled.
+- Keep one site-wide header, one language switch, one shared display/settings group, one main page heading and one coherent footer. Preserve search, saved evidence, comparison and assistant functions within this layout.
+- Keep the three primary areas: Departments and agencies; Equity groups; Equity across the public service. Sources, archives and directories support these areas.
+- Keep one useful local contents menu on substantive pages, with a left-hand menu on computers and a clear phone equivalent. Avoid repeated menus and lists of the same destinations.
+- Use the canonical organization registry in [assets/department-pages.json](../assets/department-pages.json). Department profiles retain their section contract in [data/department-page-template.json](../data/department-page-template.json), department-specific exceptions, existing content and bookmarks. Use the current reviewed evidence-first presentation within that contract.
+- Preserve old routes, unique tools, published data and both languages. Consolidate duplicate controls only after an equivalent is working and verified.
+- The separately managed network resource at `racialized-executives/` retains its existing navigation boundary. This rule does not authorize a competing site, a new route or an unsafe whole-page regeneration.
 
 ## Evidence-first page flow
 
-- Present the page title and purpose first, then the main finding or selection control, followed by comparative evidence, interpretation and practical actions. Keep reports and source catalogues subordinate to analysis.
-- Use a single local contents menu where necessary. Do not repeat the same anchors in multiple introductory cards or add competing headers. Preserve unique tools and old bookmarked URLs.
-- The two owner-authorized new equity hubs (Racialized Public Servants and Pride in the Public Service, 2SLGBTQIA+ data) belong under Equity groups, with the same visual and functional standard. Their canonical routes must come from the owning development session; do not publish placeholders or overlapping hubs.
+Use this reading order while retaining the page's required sections:
+
+1. A plain-language title and a short explanation of the page's purpose, population and period.
+2. The useful evidence and a short factual explanation of what it shows.
+3. Only the selections needed for the task, beside the results they change.
+4. Related comparisons and evidence from other datasets, followed by what agrees, differs or is unavailable.
+5. Practical questions or actions supported by the figures, then detailed methods, publications and other supporting resources.
+
+Keep relevant charts and tables in the page's reading flow. A visitor should be able to open the page and scroll through the evidence without opening separate pages or repeated “view chart” links. Default charts remain open. Supporting methods and advanced controls may be collapsed.
+
+A visitor should be able to answer: Who is this about? What was measured? Compared with whom or what? What does the difference mean? What are the limits? Where can I download the results?
 
 ## Language
 
-- English and French content carry the same facts, figures and links. A page switches language with `?lang=fr` or `?lang=en` and remembers the choice in `gcEquityLang`.
-- The shell's language button reuses the page's own language control where one exists. Accessible names include the visible label (WCAG 2.5.3). **Checked** by the axe-core browser tests.
-- French text uses French typography: a non-breaking space before `:`, `;`, `?`, `!` and `%`, and « » quotation marks.
-- New visitor text uses no em dashes.
+- Use factual, plain English and Canadian French. Start with the visitor's question and explain unfamiliar terms when they first appear.
+- Use short, descriptive headings and control labels. Explain survey acronyms, measure codes and published response counts beside the evidence. Do not guess the meaning of an unexplained code.
+- Distinguish a percentage, a percentage-point difference, an employee count and a weighted survey estimate. State the comparison group clearly.
+- English and French must have the same figures, context, sources, filters, downloads and functionality. Keep language and valid selections when moving between compatible pages.
+- Use sentence case and French typography. New visitor text uses no em dashes.
+- Keep development notes, AI coordination, work status and contributor instructions out of visitor pages.
 
 ## Colour and type
 
-| Token | Light | Dark | Use |
-| --- | --- | --- | --- |
-| Ink | `#173044` (recourse reference) | `#edf3fa` | Body text |
-| Identity | `#2D6099` (shared GC Equity blue), `#B23844` (divider) | `#2D6099` | Shared title panels, three homepage cards, brand and section menu |
-| Link and action accent | `#0a5795` | `#71d9ce` | Link and action states; chart encodings remain distinct |
-| Line | `#b9cad8` | `#4c6172` | Table and card borders |
-| Focus | `#ba7900` or `#a94c04` | `#ffba69` | 3px focus outline, 2 to 3px offset |
-| Link | `#0b5c8c` | inherits | Text links |
+Use the shared GC Equity styles and design tokens:
 
-- Text uses the system sans-serif stack (`system-ui, -apple-system, "Segoe UI", sans-serif`) at 1rem with 1.65 line height. Headings use sentence case.
-- Text and interface colours meet WCAG 2.1 AA contrast. Forced-colours mode keeps borders and focus outlines.
+| Element | Shared treatment |
+| --- | --- |
+| Page background and content panels | White in light mode |
+| Heading bands | Light blue `#EAF3FB` |
+| Homepage hero | Deeper light-blue base `#E2EFF9`, with the approved soft cloud treatment and dark text |
+| Identity, page titles and section-menu accents | Blue `#2D6099` |
+| Evidence separators and approved thin outlines | Red `#B23844` |
+| Charts | The existing coordinated blue chart palette, with readable labels and values |
 
-The Public Service Recourse Options page is the visual master: system sans-serif headings, navy identity badge, burgundy stripe, pale blue introductory gradient, white cards with 0.75rem radius and a 1190px content-width target. Keep the layout of specialized tables, charts, filters, forms and accessibility settings intact. The site-wide formatting workflow refreshes stylesheet links on all visitor pages, and the homepage carries the reference hero styling directly.
+The homepage retains exactly three primary cards, light-blue heading bands and white content/link panels. Keep the approved dark and high-contrast modes. Do not introduce greenery, flags, external decorative photography or Government of Canada branding.
+
+Use the shared system sans-serif type, readable text sizes, consistent spacing and existing focus styles. Do not create a separate font, card treatment or palette for each dataset.
 
 ## Tables and charts
 
-- Wide tables sit in a scroll region (`overflow:auto`, `role="region"`, `tabindex="0"`, labelled by the heading) so the page itself never scrolls sideways on a 390px screen. **Checked** for tested pages by the mobile overflow assertions.
-- Long identifiers such as checksums and URLs wrap (`overflow-wrap: break-word` in `main` text, set by the shell).
-- Column headers use `<th scope="col">` and row labels `<th scope="row">`.
-- A source line sits immediately below every table, naming the publisher, dataset and period.
-- Suppressed values are shown as suppressed, never as zero or a reconstructed number. Different populations, reporting periods and question bases are never combined in one figure.
-- Charts have a text or table equivalent and do not rely on colour alone.
+### One consistent evidence block
+
+Every table or chart block contains:
+
+1. A useful question or descriptive title.
+2. The department or public-service scope, employee group, period, measure and comparator.
+3. A suitable chart shown inline, with an accessible table of the exact values in the same block.
+4. A brief explanation of what the results show and what they cannot establish.
+5. The source immediately beside or below the results and direct downloads at that location.
+
+If a chart would mislead or add no useful information, use a readable table and record the reason in the change review.
+
+Use one thin red horizontal separator between consecutive evidence blocks, following the existing 2px `#B23844` chart-divider treatment. Avoid stacked red borders between a chart and its own table. Use shared styling so the divider is consistent across the site.
+
+Include all relevant verified tables. Do not silently omit a table or source series to simplify a page. Large tables may use simple filters, pagination or a clearly labelled table view within the same block; the underlying rows and downloads remain available. Preserve static evidence when interactive loading fails.
+
+### Few controls and useful default views
+
+- Choose a clear starting view and populate useful results by default.
+- Show only selections that help the current task, such as employee group, department, branch, question or period. Do not repeat a selection already fixed by the page.
+- Use one compact control group for each task. Prefer a simple labelled chart/table control when an alternate view is needed.
+- Put specialist display settings in an optional advanced area. Preserve existing useful functionality when simplifying its presentation.
+- Do not put every available chart type, column option and export setting in front of every visitor.
+
+### Match the visual to the question
+
+Use different visual formats where they help understanding. Do not require visitors to choose among them before seeing useful evidence.
+
+| Visitor's question | Suitable starting view |
+| --- | --- |
+| How do groups or departments differ? | Labelled horizontal bars or a dot plot |
+| How does a result compare with a published reference? | A clearly labelled comparison or gap plot |
+| How has a comparable measure changed? | A line chart using genuinely comparable periods |
+| Where do branch and group patterns occur? | A readable heatmap or small, aligned comparison panels |
+| What are the exact published values? | An accessible table with clear row and column headings |
+
+Use direct labels and a text/table equivalent. Colour alone, hover alone and tiny legends must not carry essential meaning.
+
+### Related surveys and converging evidence
+
+Show related employee-survey, staffing and representation evidence together when it helps examine the same possible barrier. Use separate, aligned panels or a clearly divided table with a source and measure label for each series.
+
+For example, a departmental view can place workforce representation, reported workplace experience and reported staffing barriers beside one another. Each measure keeps its own population, question, period, response base and source.
+
+Identify reused underlying data so that different views of the same survey are not counted as independent sources. Explain which patterns agree, which differ and where evidence is missing. Describe repeated patterns as reasons to investigate. Do not present them as proof of discrimination, causation, statistical significance or independent confirmation without supporting methods and evidence.
+
+Do not average unrelated percentages, pool overlapping respondents, construct a combined barrier score or make different survey questions appear interchangeable. A missing group-specific result stays unavailable; another group's or department's figure cannot fill it.
+
+## Put each dataset on the relevant pages
+
+Use one checked source and share it across the relevant views:
+
+- Group-specific evidence appears on the relevant employee-group page.
+- Departmental or branch evidence appears within the correct departmental profile.
+- Cross-department, public-service-wide and thematic comparisons appear in the appropriate “Equity across the public service” pages.
+
+Record the applicable English and French page sections for each dataset in its work or source record. Mark a destination not applicable only with a reason. Do not repeat a national total as though it were a department's result.
+
+A file uploaded to GitHub, an existing page anchor, a catalogue entry or a central-library link does not establish that the data are displayed on the relevant pages. Verify the actual rendered results and downloads in each applicable view. New imports must remain within the approved federal-public-service scope and existing exclusions.
+
+## Downloads and source integrity
+
+- Put downloads beside every eligible table, chart and comparison. The central library is an additional option.
+- Preserve original-source downloads and existing CSV and chart-image exporters. Offer filtered matching rows where supported; label an export as displayed rows only when that is its actual scope.
+- Check exported values, selected filters, headers, units, response bases and missing-value labels against the displayed evidence and source.
+- Keep published zero, suppressed, unavailable and not-applicable values distinct. Do not reconstruct suppressed cells or derive headcounts from rounded percentages.
+- Retain source dates, published definitions, question wording and historical group labels. State source limitations in plain language.
+- Only compare periods and categories that the sources support. Department, military, Crown-corporation and wider public-sector populations remain distinct.
+
+## Phone, computer and accessibility checks
+
+For interface changes, verify English and French at a narrow 320px width, a typical 390px phone width and a desktop width of at least 1280px. Check enlarged text at 200%, dark mode and high contrast where affected.
+
+- The whole page must not scroll sideways. Wide tables may have their own labelled, keyboard-reachable scrolling region.
+- Headings, filters, charts, source notes and download controls must stay readable and usable. Stack panels on phones instead of shrinking labels into unreadable text.
+- Keep touch controls usable, keyboard focus visible and controls labelled. Essential actions must work without a mouse or hover.
+- Tables retain captions and appropriate row/column headers. Charts retain equivalent values and explanations.
+- Test the whole visitor task: find the relevant evidence, understand its scope, change a useful selection, compare, download and reach the next relevant page or support tool.
+
+Keep existing automated accessibility checks. Record automated tests, manual browser checks and human assistive-technology review separately. Do not claim accessibility certification from an automated pass.
 
 ## Selections between tools
 
-- The home page (`index.html`) and Where the data agree (`where-data-agree.html`) accept `org` and `group` in the address. The shell carries the current values to those tools when a visitor follows a link. Both tools accept each other's group codes. **Checked** (`tests/shared-site-format-browser.cjs`).
+Preserve valid organization, employee-group and language selections across compatible routes, using existing parameter conventions. A public-service-wide view must not accidentally inherit a department filter. Old URLs and bookmarked sections must still lead to the corresponding evidence or equivalent functionality.
 
 ## Links and data freshness
 
-- Links between pages of this site must resolve. **Checked** (`check-internal-links.py`).
-- Links to other websites are checked weekly (`.github/workflows/link-check.yml`). Official source dates are compared weekly (`.github/workflows/source-check.yml`). Both report in an issue and never change the site.
-- `data/source-register-status.json` records the status of every public source register entry and must match the repository. **Checked** (`reconcile-source-register.py --check`). `data-coverage.html` is generated from it. **Checked** (`build-data-coverage.py --check`).
+Internal links and source/download routes must resolve. Preserve official publisher links, original files and existing freshness checks. Source registers, catalogues and checksums must match the reviewed changes. Historical inventory totals must not be described as current counts without a fresh check.
+
+## How every change is made
+
+1. Read this standard, [AGENTS.md](../AGENTS.md), [MAINTAINING.md](../MAINTAINING.md) and the [shared inventory](project-inventory/README.md). Inspect current main, open changes, the relevant source/page code and existing tests.
+2. Use the existing work/capability record. Check other contributors' work before editing overlapping files. Prefer shared components and scoped changes.
+3. Preserve source values, both languages, useful functions and old routes. Keep the legacy whole-page department builder isolated.
+4. Submit a pull request with a plain-language explanation of the problem and resulting behavior. Complete the standard review below, including existing pending changes before they are released.
+5. Run the applicable existing source, site and browser checks on the exact candidate. Record the base/head commits, affected page URLs and evidence. Reconcile and retest if main changes. Do not disable checks or weaken assertions to obtain a pass.
+6. Merge only through the approved tested-PR process. Verify deployment separately before calling visitor-facing changes live. Routine verified changes do not require another generic owner approval.
+
+Documentation-only changes may mark visual, source-cell and download checks not applicable with a reason. This does not waive checks already required by the repository.
+
+## Review before publishing
+
+The author and reviewer must record PASS, FAIL or NOT APPLICABLE with a reason and evidence for each applicable item. The [pull-request template](../.github/pull_request_template.md) brings this review into each new change request.
+
+- Is the page understandable to someone unfamiliar with equity data?
+- Does it follow the shared layout, palette, page order and navigation?
+- Are the relevant results inline, with one thin red separator between evidence blocks?
+- Are the default visuals useful and the controls limited to the task?
+- Are exact tables, sources, distinct missing-value labels and direct downloads preserved?
+- Are related datasets compared with their populations, measures and limitations kept clear?
+- Does the data appear on every applicable group, department and public-service topic page?
+- Do both languages work on phone and computer, with readable charts and usable keyboard/touch controls?
+- Are existing data, tools, links, bookmarks and selections preserved?
+- Did all applicable checks pass on the recorded candidate and unchanged base, with deployment status stated accurately?
+
+An unchecked item or unresolved failure is not a completed review. A checked box without evidence is not proof of correct rendering, source accuracy or usability. Record the specific limitation and keep affected work unready for publication.
 
 ## Services
 
-- Use only static GitHub Pages hosting and free GitHub Actions. Do not add paid services, paid API calls, analytics, subscriptions or hosting charges.
-- Do not publish personal contact information.
+Use the existing static GitHub hosting and free tools. Do not introduce paid services, paid API calls, subscriptions, analytics or hosting charges. Do not publish personal contact information.
+
+This standard is a contributor document. Keep it out of visitor navigation and do not describe unfinished work as a completed site-wide audit.

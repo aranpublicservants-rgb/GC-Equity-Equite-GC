@@ -1,5 +1,9 @@
 # GC Equity / Équité-GC
 
+Before changing this site, read the [GC Equity site standard](docs/DESIGN-STANDARD.md) and complete the review in the change request. This applies to human contributors, AI assistants and automation.
+
+Avant de modifier ce site, lisez la [norme du site Équité-GC](docs/DESIGN-STANDARD.md) et remplissez la liste de vérification de la demande de modification. Elle s'applique aux personnes qui contribuent au site, aux assistants d'IA et aux outils automatisés.
+
 **Website / Site Web:** https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/
 
 An independent, bilingual resource created by the Anti-Racism Ambassadors Network (ARAN) using previously collected, published Government of Canada datasets. It is **not** an official Government of Canada website.
