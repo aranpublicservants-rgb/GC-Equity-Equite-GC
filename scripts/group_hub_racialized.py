@@ -253,6 +253,12 @@ def build_racialized():
                              lede=('The Public Service Employee Survey (PSES) asks about harassment, discrimination, career support, anti-racism and well-being. The 2024 survey ran from October 28 to December 31, 2024. “Non-racialized” means respondents who did not identify as racialized.',
                                    'Le Sondage auprès des fonctionnaires fédéraux (SAFF) porte sur le harcèlement, la discrimination, le soutien à la carrière, la lutte contre le racisme et le bien-être. Le sondage de 2024 s’est déroulé du 28 octobre au 31 décembre 2024. « Non racisés » désigne les répondants qui ne se sont pas identifiés comme racisés.'))
 
+    original_2024_workbook = '<p>' + S(
+        '<a data-gce-survey-source="ds-ac3f91d90de9" href="../workbook-browser.html?dataset=ds-ac3f91d90de9&amp;lang=en&amp;sheet=Racialized_Racialis%C3%A9">Open the full 2024 survey table for racialized employees</a>',
+        '<a data-gce-survey-source="ds-ac3f91d90de9" href="../workbook-browser.html?dataset=ds-ac3f91d90de9&amp;lang=fr&amp;sheet=Racialized_Racialis%C3%A9">Consulter le tableau complet du SAFF 2024 pour les personnes racisées</a>',
+    ) + '</p>'
+    experience = experience.replace('</h2>', '</h2>' + original_2024_workbook, 1)
+
     # ---------------------------------------------------- racial groups
     rg = ['black', 'eastasian', 'seasian', 'southasian', 'arab', 'westasian', 'latin', 'otherrace', 'white']
     gq = ['Q65', 'Q58', 'Q44c', 'Q24', 'Q25', 'Q50', 'Q51', 'Q49', 'Q52', 'Q42', 'Q63', 'Q70', 'Q12', 'Q21', 'Q47', 'Q45', 'Q43', 'Q34', 'Q57_1', 'Q77']
@@ -380,8 +386,12 @@ def build_racialized():
                   note=('Lower is better. The 2022 tables grouped East and Southeast Asian respondents together and reported “Middle Eastern” respondents, so those groups are not compared here. They are in the downloadable 2022 file.',
                         'Un résultat plus bas est préférable. Les tableaux de 2022 regroupaient les répondants est-asiatiques et asiatiques du Sud-Est et présentaient les répondants « moyen-orientaux »; ces groupes ne sont donc pas comparés ici. Ils figurent dans le fichier téléchargeable de 2022.'),
                   csv_name='pses2022-2024-harassment-discrimination-by-racial-group.csv', csv_header=['Group', 'Groupe', 'Harassment 2022 (%)', 'Harassment 2024 (%)', 'Discrimination 2022 (%)', 'Discrimination 2024 (%)'], csv_rows=csvr)
+    original_2022_workbook = '<p>' + S(
+        '<a data-gce-survey-source="ds-6946d84d8d25" href="../workbook-browser.html?dataset=ds-6946d84d8d25&amp;lang=en&amp;sheet=Racialized_Racialis%C3%A9s">Open the original 2022 survey table for racialized respondents</a>',
+        '<a data-gce-survey-source="ds-6946d84d8d25" href="../workbook-browser.html?dataset=ds-6946d84d8d25&amp;lang=fr&amp;sheet=Racialized_Racialis%C3%A9s">Consulter le tableau original du SAFF de 2022 pour les répondants racisés</a>',
+    ) + '</p>'
     trend = ghp.section('trend', 'Change since 2022', 'Évolution depuis 2022',
-                        tr_t + tr2 + '<p class="dl"><a href="data/csv/pses2022-tbs-tables-matched-to-2024.csv" download>' + S('Every matched 2022 result for every group (CSV)', 'Tous les résultats de 2022 appariés pour tous les groupes (CSV)') + '</a></p>'
+                        original_2022_workbook + tr_t + tr2 + '<p class="dl"><a href="data/csv/pses2022-tbs-tables-matched-to-2024.csv" download>' + S('Every matched 2022 result for every group (CSV)', 'Tous les résultats de 2022 appariés pour tous les groupes (CSV)') + '</a></p>'
                         + srcline('src-pses22tables', 'TBS, 2022 PSES results tables by employee group', 'SCT, tableaux des résultats du SAFF 2022 par groupe d’employés'),
                         lede=('This section compares the 2022 and 2024 surveys.', 'Cette section compare les sondages de 2022 et de 2024.'))
 
