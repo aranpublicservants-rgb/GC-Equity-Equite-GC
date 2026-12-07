@@ -33,6 +33,12 @@ nohist:['No history is published here for this choice.','Aucun historique n’es
 hist:['history','historique'],failed:['The results could not be loaded. Reload the page to try again.','Impossible de charger les résultats. Rechargez la page pour réessayer.'],
 nogroup:['No group results are published for this organization.','Aucun résultat par groupe n’est publié pour cet organisme.'],
 f_all:['All groups','Tous les groupes'],f_women:['Women and gender','Femmes et genre'],f_indigenous:['Indigenous peoples','Peuples autochtones'],f_disability:['Persons with disabilities','Personnes en situation de handicap'],f_racialized:['Racialized groups','Groupes racisés'],f_2slgbtqia:['2SLGBTQIA+','2ELGBTQIA+'],f_combined:['Combined groups and leadership','Groupes combinés et direction'],
+gaps:['Biggest gaps','Écarts les plus grands'],
+gapsnote:['Groups and branches whose 2024 result is furthest from the result for the whole organization, in percentage points. Check the response count: small counts can swing widely. A gap does not show a cause or statistical significance.','Groupes et directions dont le résultat de 2024 s’éloigne le plus du résultat de l’ensemble de l’organisme, en points de pourcentage. Vérifiez le nombre de réponses : les petits nombres peuvent varier beaucoup. Un écart ne démontre ni une cause ni une signification statistique.'],
+who:['Group or branch','Groupe ou direction'],kind:['Type','Genre'],k_group:['Employee group','Groupe d’employés'],k_unit:['Branch, all employees','Direction, tous les employés'],k_both:['Group within a branch','Groupe dans une direction'],
+orgres:['Whole organization (%)','Ensemble de l’organisme (%)'],gapcol:['Gap (points)','Écart (points)'],
+nogaps:['No gaps can be ranked for this choice because the results are suppressed or not published.','Aucun écart ne peut être classé pour ce choix, car les résultats sont supprimés ou non publiés.'],
+shown:['The table shows the 20 largest gaps. The download has every ranked row:','Le tableau montre les 20 écarts les plus grands. Le fichier téléchargé contient toutes les lignes classées :'],
 cmp:['Comparison group','Groupe de comparaison'],gap:['Difference between the two groups (points)','Écart entre les deux groupes (points)']};
 const t=k=>T[k][fr()?1:0];
 const L=(en,f)=>fr()?f:en;
@@ -119,6 +125,32 @@ function byGroup(file){
  output(host,orgName()+' · '+measureName()+' (%)',[t('grp'),t('result'),t('n'),t('diff')],rows,{bar:1,values,ref:i=>i===0,question:L(question().en,question().fr),measure:measureName()},'pses-2024-groups-'+state.org+'-'+state.q);
  host.prepend(el('p',L(question().en,question().fr),'q'));
 }
+// Ranks published results against the whole-organization result for the same question and answer.
+const PAIRS=[['Indigenous','Indigenous'],['Woman','Woman'],['Persons with disability','Person with disability'],['Racialized','Racialized'],['Black','Black'],['2SLBGTQIA+','2SLGBTQIA+']];
+async function gaps(file,token){
+ const host=$('gaps-out'),m=index(state.m),qi=meta.questions.findIndex(q=>q.id===state.q),total=file.all['']?.[qi]?.[m],found=[];
+ const add=(who,kind,v,n)=>{if(isNum(v)&&isNum(total))found.push({who,kind,v,n,d:v-total});};
+ meta.groups.forEach(g=>{const c=file.groups[g.id]?.[qi];if(c)add(L(g.id,g.fr),t('k_group'),c[m],c[9]);});
+ // Unit 999 is the publisher's "I cannot find my organizational unit" answer, not a branch.
+ file.units.filter(u=>!u[0].includes('.')&&u[0]!=='999').forEach(u=>{const c=file.all[u[0]]?.[qi];if(c)add(L(u[1],u[2]),t('k_unit'),c[m],c[9]);});
+ const bo=state.org==='00'?null:meta.branchOrgs.find(d=>Number(d.id)===Number(state.org));
+ if(bo){const rows=await load('data/pses-2024-branches/'+bo.id+'.json.gz');if(token!==run)return;
+  const q=meta.branchQuestions.indexOf(state.q),col=state.m==='pos'?10:state.m==='neg'?12:3+m;
+  const wanted=new Map(PAIRS.map(([cat,en])=>{const i=meta.branchGroups.findIndex(g=>g.category===cat&&g.en===en);return [i,meta.branchGroups[i]];}));
+  const names=new Map(bo.branches.map(b=>[String(b[0]),L(b[1],b[2])]));
+  rows.forEach(r=>{const g=wanted.get(r[1]),name=names.get(String(r[0]));if(r[2]===q&&g&&name&&String(r[0])!=='999')add(L(g.en,g.fr)+' · '+name,t('k_both'),r[col],r[15]);});}
+ if(!found.length)return say(host,t('nogaps'));
+ found.sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)||(b.n||0)-(a.n||0)||a.who.localeCompare(b.who,fr()?'fr':'en'));
+ const head=[t('who'),t('kind'),t('result'),t('n'),t('orgres'),t('gapcol')];
+ const rows=found.map(f=>[f.who,f.kind,String(f.v),isNum(f.n)?String(f.n):'–',String(total),(f.d>0?'+':'')+f.d]);
+ const cap=orgName()+' · '+measureName()+' (%)';
+ const info={question:L(question().en,question().fr),measure:measureName()};
+ output(host,cap,head,rows,info,'pses-2024-gaps-'+state.org+'-'+state.q);
+ // Show the 20 largest on screen; the download keeps every ranked row.
+ [...host.querySelectorAll('tbody tr')].slice(20).forEach(tr=>tr.remove());
+ if(rows.length>20)host.lastChild.before(el('p',t('shown')+' '+rows.length+'.'));
+ host.prepend(el('p',info.question,'q'));
+}
 function byBranch(file){
  const host=$('branches-out'),m=index(state.m),qi=meta.questions.findIndex(q=>q.id===state.q);
  if(state.org==='00')return say(host,t('pickorg'));
@@ -167,12 +199,12 @@ async function render(){
   const qi=meta.questions.findIndex(q=>q.id===state.q),list=measures(question(),file.all['']?.[qi]);
   state.m=options($('measure'),list,list.some(x=>x[0]===state.m)?state.m:list[0][0]);
   $('sub').checked=state.sub;
-  byGroup(file);byBranch(file);await Promise.all([history(token),branchGroup(file,token)]);
+  byGroup(file);byBranch(file);await Promise.all([gaps(file,token),history(token),branchGroup(file,token)]);
   if(token!==run)return;
   $('status').textContent='';
   const u=new URL(location.href);for(const k of ['org','q','m','h','family','bg'])state[k]?u.searchParams.set(k,state[k]):u.searchParams.delete(k);
   state.sub?u.searchParams.set('sub','1'):u.searchParams.delete('sub');window.history.replaceState(null,'',u);
- }catch(e){console.error(e);if(token===run){$('status').textContent=t('failed');for(const id of ['history-out','groups-out','branches-out','bg-out'])$(id).replaceChildren();}}
+ }catch(e){console.error(e);if(token===run){$('status').textContent=t('failed');for(const id of ['gaps-out','history-out','groups-out','branches-out','bg-out'])$(id).replaceChildren();}}
 }
 for(const [id,key] of [['org','org'],['question','q'],['measure','m'],['hgroup','h'],['family','family'],['bgroup','bg']])$(id).addEventListener('change',e=>{state[key]=e.target.value;if(key==='q')state.m='';$('status').textContent=t('loading');render();});
 $('sub').addEventListener('change',e=>{state.sub=e.target.checked;render();});
