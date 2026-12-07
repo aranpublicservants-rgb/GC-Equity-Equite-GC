@@ -52,6 +52,10 @@
  .gce-resource-list{grid-template-columns:1fr}
  .gce-picker{padding:1rem}
  .gce-table-wrap thead th:first-child{min-width:180px}
+ /* Keep the question column narrow enough that the first number column stays on screen. */
+ #gc-dashboard .gce-table-wrap thead th:first-child,#gc-dashboard .gce-table-wrap tbody th:first-child{min-width:0;width:10.5rem;max-width:10.5rem}
+ #gc-dashboard .gce-table-wrap thead th,#gc-dashboard .gce-table-wrap td{min-width:6.5rem}
+ #gc-dashboard .gce-table-wrap table,#gc-dashboard .gce-primer .gce-table-wrap table{min-width:100%}
  .gce-table-wrap th,.gce-table-wrap td{padding:.64rem .68rem}
 }
 @media(prefers-reduced-motion:reduce){#gc-dashboard *{scroll-behavior:auto}}

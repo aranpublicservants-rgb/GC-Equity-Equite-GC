@@ -36,7 +36,9 @@ const MEASURES=[
  ["ANSCOUNT","Answer count","Nombre de réponses",false]
 ];
 const SUMMARY=MEASURES.filter(m=>m[0]!=="ANSCOUNT");
-let record,known=false,meta,rows,pairs=[],loading=false,err=false,pair="",question="",branch="",view="table",observer=null;
+let record,known=false,meta,rows,pairs=[],loading=false,err=false,pair="",question="",branch="",view="comparison",sort="branch",observer=null;
+/* ISC opens on its own branch chart (table view). Other organizations open on the one-row-per-branch comparison. */
+const defaultView=()=>slug==="isc"?"table":"comparison";
 const valid=(v,percent)=>!(v===null||v===undefined||v===""||String(v)==="9999"||!Number.isFinite(Number(v))||Number(v)<0||(percent&&Number(v)>100));
 const format=(v,percent)=>valid(v,percent)?Number(v).toLocaleString(fr()?"fr-CA":"en-CA",{maximumFractionDigits:1}):t("Unavailable","Indisponible");
 const field=name=>3+meta.schema.indexOf(name);
@@ -63,13 +65,14 @@ function chooseDefaults(){
  question=String(qi>=0?qi:Math.max(0,meta.questions.findIndex(q=>KEY_QUESTIONS.includes(q.id))));
  const preferred=pairs.find(p=>p.key===DEFAULT_PAIR)||pairs[0];
  const usable=[preferred,...pairs.filter(p=>p!==preferred)].find(p=>p&&hasComparison(p,question));
- pair=(usable||preferred).key;branch="";view="table";
+ pair=(usable||preferred).key;branch="";view=defaultView();sort="branch";
  const params=new URL(location.href).searchParams;
  if(params.get("brorg")===slug){
   const q=meta.questions.findIndex(q=>q.id===params.get("brq"));if(q>=0)question=String(q);
   if(pairs.some(p=>p.key===params.get("brpair")))pair=params.get("brpair");
   if(record.branches.some(b=>String(b.id)===params.get("brunit")))branch=params.get("brunit");
-  if(params.get("brview")==="heatmap")view="heatmap";
+  if(["table","heatmap","comparison"].includes(params.get("brview")))view=params.get("brview");
+  if(["branch","gap","first"].includes(params.get("brsort")))sort=params.get("brsort");
  }
 }
 function mount(){
@@ -83,7 +86,7 @@ function render(){
  if(!record){root.append(el("p",t("No separate branch-level extract is indexed for this organization. This does not mean zero responses or zero barriers. Department-wide results are available elsewhere on this page when published.","Aucun extrait par direction n’est indexé pour cet organisme. Cela ne signifie pas qu’il n’y a aucune réponse ni aucun obstacle. Les résultats de l’ensemble de l’organisme figurent ailleurs sur cette page lorsqu’ils sont publiés.")));return}
  root.append(el("p",t("2024 Public Service Employee Survey (PSES). Each branch shows an employee group next to its comparison group. Change the question, group or branch to narrow the results. The organization is fixed to the department you selected.","Sondage auprès des fonctionnaires fédéraux (SAFF) de 2024. Chaque direction présente un groupe d’employés à côté de son groupe de comparaison. Modifiez la question, le groupe ou la direction pour préciser les résultats. L’organisme est celui que vous avez sélectionné.")));
  const link=el("a",t("Official source and methodology","Source officielle et méthode"));link.href=fr()?"https://ouvert.canada.ca/data/fr/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f":"https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f";root.append(link);
- const across=el("a",t("Compare Q65 discrimination gaps across departments","Comparer les écarts de discrimination Q65 entre ministères"));const target=new URL("branch-equity.html",base);target.searchParams.set("lang",fr()?"fr":"en");target.hash="q65-comparisons";across.href=target.href;const acrossLine=el("p");acrossLine.append(across);root.append(acrossLine);
+ const across=el("a",t("Compare Q65 discrimination gaps across departments","Comparer les écarts de discrimination Q65 entre ministères"));const target=new URL("branch-equity.html",base);target.searchParams.set("lang",fr()?"fr":"en");target.searchParams.set("org",slug);target.hash="q65-comparisons";across.href=target.href;const acrossLine=el("p");acrossLine.append(across);root.append(acrossLine);
  if(!rows){
   const status=el("p",loading?t("Loading branch results…","Chargement des résultats par direction…"):err?t("The source could not be loaded. No values have been estimated.","La source n’a pas pu être chargée. Aucune valeur n’a été estimée."):autoLoad()?t("Branch results load when this section opens.","Les résultats par direction se chargent à l’ouverture de cette section."):t("Select the button to load branch results.","Sélectionnez le bouton pour charger les résultats par direction."));status.setAttribute("role","status");root.append(status);
   const btn=el("button",loading?t("Loading…","Chargement…"):err?t("Try again","Réessayer"):t("Load branch results now","Charger les résultats maintenant"));btn.type="button";btn.disabled=loading;btn.style.cssText="display:block;margin:.8rem 0;padding:.6rem;font:inherit";btn.onclick=load;root.append(btn);
@@ -98,19 +101,72 @@ function render(){
  },question,v=>question=v);
  select("gce-branch-group",t("Employee group","Groupe d’employés"),s=>{for(const p of pairs)s.append(opt(p.key,t(p.en,p.fr)))},pair,v=>pair=v);
  select("gce-branch-unit",t("Branch or unit","Direction ou unité"),s=>{s.append(opt("",t("All published branches","Toutes les directions publiées")));for(const b of record.branches)s.append(opt(b.id,t(b.en,b.fr)))},branch,v=>branch=v);
- select("gce-branch-view",t("Display","Affichage"),s=>{s.append(opt("table",t("Detailed table","Tableau détaillé")),opt("heatmap",t("Branch-by-group heatmap","Carte thermique par direction et groupe")))},view,v=>view=v);
+ select("gce-branch-view",t("Display","Affichage"),s=>{const choices=[opt("comparison",t("Side-by-side comparison","Comparaison côte à côte")),opt("table",slug==="isc"?t("Branch chart and source table","Graphique par direction et tableau source"):t("Detailed source table","Tableau source détaillé"))];if(slug==="isc")choices.reverse();s.append(...choices,opt("heatmap",t("Branch-by-group heatmap","Carte thermique par direction et groupe")))},view,v=>view=v);
  root.append(controls);
  const share=el("button",t("Copy link to this view","Copier le lien vers cette vue"));share.type="button";share.style.cssText="margin:.65rem 0;padding:.6rem;font:inherit";const shareStatus=el("p");shareStatus.setAttribute("role","status");share.onclick=()=>shareView(shareStatus);root.append(share,shareStatus);
  root.append(el("p",t("Suppressed and missing values are shown as unavailable, never as zero. Columns the survey does not publish for the selected question are hidden. Affirmative means agree, yes or option selected, as grouped by the survey. Do not combine branches or overlapping groups, or use answer counts to reconstruct suppressed cells.","Les valeurs supprimées ou manquantes sont indiquées comme indisponibles, jamais comme zéro. Les colonnes que le sondage ne publie pas pour la question choisie sont masquées. Une réponse affirmative signifie d’accord, oui ou option choisie, selon le regroupement du sondage. Ne combinez pas les directions ni les groupes qui se chevauchent et ne reconstituez pas les cellules supprimées à partir des nombres de réponses.")));
  const status=el("p");status.id="gce-branch-status";status.setAttribute("role","status");root.append(status);
  const output=el("div");output.id="gce-branch-output";root.append(output);results();
 }
-function shareURL(){const u=new URL(location.href);u.searchParams.set("lang",fr()?"fr":"en");u.searchParams.set("brorg",slug);u.searchParams.set("brq",meta.questions[Number(question)].id);u.searchParams.set("brpair",pair);u.searchParams.set("brview",view);if(branch)u.searchParams.set("brunit",branch);else u.searchParams.delete("brunit");u.hash="branch-results";return u.href}
+function shareURL(){const u=new URL(location.href);u.searchParams.set("lang",fr()?"fr":"en");u.searchParams.set("brorg",slug);u.searchParams.set("brq",meta.questions[Number(question)].id);u.searchParams.set("brpair",pair);u.searchParams.set("brview",view);u.searchParams.set("brsort",sort);if(branch)u.searchParams.set("brunit",branch);else u.searchParams.delete("brunit");u.hash="branch-results";return u.href}
 async function shareView(status){const link=shareURL();try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(link);status.textContent=t("View link copied.","Lien vers la vue copié.")}catch{status.replaceChildren(el("span",t("Copy this link: ","Copiez ce lien : ")));const input=el("input");input.type="text";input.readOnly=true;input.value=link;input.setAttribute("aria-label",t("Shareable branch view link","Lien partageable vers les résultats par direction"));input.style.cssText="width:100%;max-width:100%;box-sizing:border-box";status.append(input);input.focus();input.select()}}
+/* Compact comparison: one branch per row, original detailed table remains available. */
+function selectedMeasure(columns,q){return q.id==="Q65"&&columns.some(c=>c[0]==="AGREE")?"AGREE":mainMeasure(columns)}
+function comparison(p,chosen,lookup,columns,names,q){
+ const box=el("section");box.className="gce-branch-comparison";box.style.cssText="border-top:3px solid #B23844;margin-top:1rem";
+ const key=selectedMeasure(columns,q);
+ box.append(el("h4",t("Compare branches at a glance","Comparer les directions en un coup d’œil")));
+ if(!key){box.append(el("p",t("No summary measure is available. Open the detailed source table below.","Aucune mesure sommaire n’est disponible. Ouvrez le tableau source détaillé ci-dessous.")));return box}
+ const col=columns.find(c=>c[0]===key),percent=col[3],i=field(key),n=field("ANSCOUNT"),two=p.members.length===2;
+ const label=q.id==="Q65"&&key==="AGREE"?t("Reported discrimination in the past 12 months (%)","Discrimination déclarée au cours des 12 derniers mois (%)"):t(col[1],col[2]);
+ const groupNames=p.members.map(m=>t(meta.demographics[m].en,meta.demographics[m].fr).trim());
+ const groupCodes=p.members.map(m=>meta.demographics[m].code);
+ const value=(id,m)=>{const r=lookup.get(id+"|"+m);return valid(r?.[i],percent)?Number(r[i]):null};
+ const answer=(id,m)=>{const r=lookup.get(id+"|"+m);return valid(r?.[n],false)?Number(r[n]):null};
+ const gap=id=>{if(!two)return null;const a=value(id,p.members[0]),b=value(id,p.members[1]);return a===null||b===null?null:Math.round((a-b)*100)/100};
+ const signed=v=>(v>0?"+":v<0?"−":"")+format(Math.abs(v),false);
+ const unit=percent?t("pp","pp"):t("pts","pts");
+ box.append(el("p",t(record.en,record.fr)+" · "+t("2024 Public Service Employee Survey","Sondage auprès des fonctionnaires fédéraux de 2024")+" · "+label));
+ const help=el("p",two?t("Gap = "+groupNames[0]+" minus "+groupNames[1]+". A positive gap means the first group reported a higher result. "+(percent?"pp = percentage points. ":"")+"This is a descriptive difference, not a finding of statistical significance. Each cell shows the published result and answer count.","Écart = "+groupNames[0]+" moins "+groupNames[1]+". Un écart positif indique un résultat plus élevé pour le premier groupe. "+(percent?"pp = points de pourcentage. ":"")+"Il s’agit d’un écart descriptif, non d’un résultat statistiquement significatif. Chaque cellule présente le résultat publié et le nombre de réponses."):t("Each cell shows the published result and answer count. No two-group gap is calculated for this selection.","Chaque cellule présente le résultat publié et le nombre de réponses. Aucun écart entre deux groupes n’est calculé pour cette sélection."));
+ help.style.fontSize=".9em";box.append(help);
+ const bar=el("div");bar.style.cssText="display:flex;align-items:end;gap:.6rem;flex-wrap:wrap;margin:.6rem 0";
+ const sortLabel=el("label",t("Sort branches","Trier les directions")),select=el("select");select.id="gce-branch-sort";sortLabel.htmlFor=select.id;select.style.cssText="display:block;max-width:100%;padding:.4rem;font:inherit";
+ for(const [v,txt] of [["branch",t("Branch name (A–Z)","Nom de direction (A–Z)")],...(two?[["gap",t("Largest absolute gap","Écart absolu le plus important")]]:[]),["first",t("Highest result: "+groupNames[0],"Résultat le plus élevé : "+groupNames[0])]]){const opt=el("option",txt);opt.value=v;select.append(opt)}
+ if(!two&&sort==="gap")sort="branch";select.value=sort;sortLabel.append(select);bar.append(sortLabel);
+ const dl=el("button",t("Download comparison (CSV)","Télécharger la comparaison (CSV)"));dl.type="button";dl.style.cssText="padding:.55rem;font:inherit";bar.append(dl);box.append(bar);
+ const wrap=el("div");wrap.className="table-scroll";wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label",t("Branch comparison with fixed column headings","Comparaison des directions avec en-têtes fixes"));wrap.style.cssText="overflow:auto;max-width:100%;max-height:65vh;position:relative;border:1px solid #9aabb9;border-radius:.35rem";
+ const table=el("table");table.className="gce-branch-comparison-table";table.style.cssText="width:100%;min-width:25rem;table-layout:fixed;border-collapse:separate;border-spacing:0;margin:0";
+ const cap=el("caption",t(record.en,record.fr)+" · "+t("2024 Public Service Employee Survey","Sondage auprès des fonctionnaires fédéraux de 2024")+" · "+t(p.en,p.fr)+" · "+t(q.en,q.fr).trim()+" · "+label);cap.style.cssText="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)";table.append(cap);
+ const head=el("thead"),hr=el("tr"),labels=[t("Branch","Direction"),...groupNames,...(two?[t("Gap ("+unit+")","Écart ("+unit+")")]:[])];
+ labels.forEach((l,j)=>{const th=el("th",l);th.scope="col";th.style.cssText="position:sticky;top:0;z-index:2;background:#EAF3FB;color:#142C46;padding:.6rem .4rem;white-space:normal;overflow-wrap:anywhere;border-bottom:2px solid #2D6099;text-align:"+(j===0?"left":"center")+";width:"+(j===0?"40%":two&&j===labels.length-1?"17%":(two?"21.5%":String(60/p.members.length)+"%"));hr.append(th)});head.append(hr);table.append(head);const body=el("tbody");table.append(body);wrap.append(table);box.append(wrap);
+ let ordered=[];
+ function draw(){
+  ordered=[...chosen];const score=id=>sort==="gap"?(gap(id)===null?null:Math.abs(gap(id))):value(id,p.members[0]);
+  if(sort!=="branch")ordered.sort((a,b)=>{const x=score(a),y=score(b);return x===null?y===null?0:1:y===null?-1:y-x});
+  body.replaceChildren();
+  for(const id of ordered){
+   const tr=el("tr");tr.dataset.branchId=id;
+   const th=el("th",names.get(id)||id);th.scope="row";th.style.cssText="font-weight:600;white-space:normal;overflow-wrap:anywhere;padding:.65rem .4rem;border-bottom:1px solid #9aabb9;text-align:left";tr.append(th);
+   for(const m of p.members){const v=value(id,m),a=answer(id,m),td=el("td");td.style.cssText="text-align:center;padding:.55rem .3rem;border-bottom:1px solid #9aabb9;white-space:normal;overflow-wrap:anywhere";td.dataset.value=v===null?"":String(v);td.dataset.answers=a===null?"":String(a);
+    const strong=el("strong",v===null?t("Unavailable","Indisponible"):format(v,percent)+(percent?t("%"," %"):" / 100"));strong.style.cssText="display:block;font-size:1.05em";td.append(strong);
+    const small=el("small",a===null?t("Count unavailable","Nombre indisponible"):t(format(a,false)+" answers",format(a,false)+" réponses"));small.style.cssText="display:block;font-size:.8em";td.append(small);tr.append(td)}
+   if(two){const d=gap(id),td=el("td",d===null?t("Unavailable","Indisponible"):signed(d)+" "+unit);td.dataset.gap=d===null?"":String(d);td.style.cssText="font-weight:600;text-align:center;padding:.55rem .3rem;white-space:normal;overflow-wrap:anywhere;border-bottom:1px solid #9aabb9";tr.append(td)}
+   body.append(tr);
+  }
+ }
+ select.onchange=()=>{sort=select.value;draw()};
+ dl.onclick=()=>{const header=[t("Department","Ministère"),t("Survey","Sondage"),t("Year","Année"),t("Branch","Direction"),t("Question number","Numéro de la question"),t("Question","Question"),t("Measure","Mesure"),...groupNames.flatMap(name=>[name+" · "+label,name+" · "+t("answer count","nombre de réponses")]),...(two?[t("Gap ("+unit+"): "+groupNames[0]+" minus "+groupNames[1],"Écart ("+unit+") : "+groupNames[0]+" moins "+groupNames[1])]:[]),t("Publisher branch ID","Identifiant de direction de l’éditeur"),t("Publisher measure field","Champ de mesure de l’éditeur"),...groupNames.map(name=>t("Publisher group filter: ","Filtre de groupe de l’éditeur : ")+name)];
+  const rows=ordered.map(id=>[t(record.en,record.fr),t("Public Service Employee Survey","Sondage auprès des fonctionnaires fédéraux"),"2024",names.get(id)||id,q.id,t(q.en,q.fr).trim(),label,...p.members.flatMap(m=>[value(id,m),answer(id,m)]),...(two?[gap(id)]:[]),id,key,...groupCodes]);
+  const quote=x=>'"'+String(x===null?t("Unavailable","Indisponible"):x??"").replace(/"/g,'""')+'"';
+  const csv="\ufeff"+[header,...rows].map(r=>r.map(quote).join(",")).join("\r\n");
+  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=el("a");a.href=url;a.download="gc-equity-"+slug+"-"+q.id+"-branch-comparison-"+(fr()?"fr":"en")+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
+ draw();return box;
+}
 function heatmap(p,chosen,lookup,columns,names,q){
- const box=el("section");box.append(el("h4",t("Branch-by-group heatmap","Carte thermique par direction et groupe")));
+ const box=el("section");box.style.cssText="border-top:3px solid #B23844;margin-top:1rem";box.append(el("h4",t("Branch-by-group heatmap","Carte thermique par direction et groupe")));
  const has=n=>columns.some(c=>c[0]===n);
- const key=q.id==="Q65"&&has("AGREE")?"AGREE":has("NEUTRAL")&&has("MOSTPOS")?"MOSTPOS":["MOSTNEG","MOSTPOS","AGREE","SCORE100"].find(has);
+ const key=selectedMeasure(columns,q);
  if(!key){box.append(el("p",t("No comparable summary measure is published for this selection.","Aucune mesure sommaire comparable n’est publiée pour cette sélection.")));return box}
  const col=columns.find(c=>c[0]===key),i=field(key),n=field("ANSCOUNT"),percent=key!=="SCORE100",label=q.id==="Q65"&&key==="AGREE"?t("Yes, reported discrimination in the past 12 months (%)","Oui, discrimination déclarée au cours des 12 derniers mois (%)"):t(col[1],col[2]);
  box.append(el("p",label+". "+t("Darker blue means a larger value, not a better or worse workplace. The numbers and response counts are also shown. Missing or suppressed cells have no colour.","Un bleu plus foncé indique une valeur plus élevée, et non un meilleur ou un pire milieu de travail. Les valeurs et les nombres de réponses sont aussi affichés. Les cellules manquantes ou supprimées ne sont pas colorées.")));
@@ -166,8 +222,8 @@ function results(){
  const lookup=new Map();for(const r of forQuestion)if(p.members.includes(r[1]))lookup.set(String(r[0])+"|"+r[1],r);
  /* The question and group appear above the scrolling table so they wrap on phones; the caption repeats them for screen readers. */
  const questionText=el("p",t(q.en,q.fr).trim());questionText.style.cssText="margin:.8rem 0 .2rem;font-weight:600";
- const groupText=el("p",t(p.en,p.fr)+" · "+t("published results by branch","résultats publiés par direction"));groupText.style.cssText="margin:0 0 .5rem";
- const table=el("table");table.style.cssText="border-collapse:collapse;width:100%;min-width:34rem";
+ const groupText=el("p",t(record.en,record.fr)+" · "+(branch?names.get(branch):t("All published branches","Toutes les directions publiées"))+" · "+t(p.en,p.fr)+" · "+t("2024 Public Service Employee Survey","Sondage auprès des fonctionnaires fédéraux de 2024"));groupText.className="gce-branch-context";groupText.style.cssText="margin:0 0 .5rem";
+ const table=el("table");table.className="gce-branch-detail-table";table.style.cssText="border-collapse:collapse;width:100%;min-width:34rem";
  const caption=el("caption",questionText.textContent+" · "+groupText.textContent);caption.style.cssText="position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap";table.append(caption);
  const sticky="position:sticky;left:0;box-shadow:inset -1px 0 0 #c9d4d7;";
  const thead=el("thead"),header=el("tr");[t("Branch","Direction"),t("Employee group","Groupe d’employés"),...columns.map(c=>t(c[1],c[2]))].forEach((label,i)=>{const th=el("th",label);th.scope="col";if(i===0)th.style.cssText=sticky+"z-index:2;min-width:9rem";header.append(th)});thead.append(header);table.append(thead);
@@ -176,7 +232,7 @@ function results(){
   const body=el("tbody");
   p.members.forEach((member,i)=>{
    const tr=el("tr"),r=lookup.get(id+"|"+member),groupName=t(meta.demographics[member].en,meta.demographics[member].fr).trim();
-   if(i===0){const th=el("th",names.get(id)||id);th.scope="rowgroup";th.rowSpan=p.members.length;th.style.cssText=sticky+"z-index:1;background:#fff;min-width:9rem;overflow-wrap:normal;word-break:normal";tr.append(th)}
+   if(i===0){const th=el("th",names.get(id)||id);th.scope="rowgroup";th.rowSpan=p.members.length;th.style.cssText=sticky+"z-index:1;background:Canvas;color:CanvasText;min-width:9rem;overflow-wrap:anywhere;word-break:normal";tr.append(th)}
    const g=el("th",groupName);g.scope="row";g.style.cssText="min-width:7rem;overflow-wrap:normal;word-break:normal";tr.append(g);
    const cells=columns.map(([name,,,percent])=>valid(r?.[field(name)],percent)?Number(r[field(name)]):format(null));
    for(const [name,,,percent] of columns){const td=el("td",format(r?.[field(name)],percent));td.style.whiteSpace="nowrap";tr.append(td)}
@@ -187,8 +243,16 @@ function results(){
   table.append(body);
  }
  /* Charts read these complete rows, because the branch name spans both rows of each branch. Unavailable cells stay text and are never plotted. */
- table._gceVisualData={headers:[t("Branch","Direction"),t("Employee group","Groupe d’employés"),...columns.map(c=>t(c[1],c[2]))],rows:visual,title:table.caption.textContent,lang:fr()?"fr":"en",scope:"filtered",chart:{kind:"heatmap",x:0,column:1,measure:2+Math.max(0,columns.findIndex(c=>c[0]===mainMeasure(columns))),limit:100}};
- const wrap=el("div");wrap.className="table-scroll";wrap.style.cssText="overflow-x:auto;max-width:100%";wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label",t("Branch survey results table","Tableau des résultats par direction"));wrap.append(table);out.append(questionText,groupText);if(view==="table")showISCBranchChart(out,p,chosen,lookup,columns,names,q);out.append(findings(p,chosen,lookup,columns,names));if(view==="heatmap"){out.append(heatmap(p,chosen,lookup,columns,names,q));const detail=el("details");detail.append(el("summary",t("View detailed source table","Voir le tableau source détaillé")),wrap);out.append(detail)}else out.append(wrap);iscBranchDownload(out,table._gceVisualData.headers,visual,q);window.GCEquityVisuals?.update(table);
+ table._gceVisualData={headers:[t("Branch","Direction"),t("Employee group","Groupe d’employés"),...columns.map(c=>t(c[1],c[2]))],rows:visual,title:table.caption.textContent,lang:fr()?"fr":"en",scope:"filtered",chart:{kind:"heatmap",x:0,column:1,measure:2+Math.max(0,columns.findIndex(c=>c[0]===selectedMeasure(columns,q))),limit:100}};
+ const wrap=el("div");wrap.className="table-scroll";wrap.style.cssText="overflow-x:auto;max-width:100%";wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label",t("Branch survey results table","Tableau des résultats par direction"));wrap.append(table);out.append(questionText,groupText);
+ if(view==="comparison"){out.append(comparison(p,chosen,lookup,columns,names,q));const detail=el("details");detail.append(el("summary",t("View all published measures and source rows","Voir toutes les mesures publiées et les lignes sources")),wrap);out.append(detail,findings(p,chosen,lookup,columns,names,q))}
+ else{
+  /* ISC keeps the open branch chart from its three employee-group pages above the source table. */
+  if(view==="table")showISCBranchChart(out,p,chosen,lookup,columns,names,q);
+  out.append(findings(p,chosen,lookup,columns,names,q));
+  if(view==="heatmap"){out.append(heatmap(p,chosen,lookup,columns,names,q));const detail=el("details");detail.append(el("summary",t("View detailed source table","Voir le tableau source détaillé")),wrap);out.append(detail)}else out.append(wrap);
+ }
+ iscBranchDownload(out,table._gceVisualData.headers,visual,q);window.GCEquityVisuals?.update(table);
  const n=chosen.length,total=n*p.members.length;
  status.textContent=count?t(n+(n===1?" branch shown. ":" branches shown. ")+count+" of "+total+" group results are published.",n+(n===1?" direction affichée. ":" directions affichées. ")+count+" résultats de groupe publiés sur "+total+"."):t("No published values for this selection. Suppressed or missing results are shown as unavailable, not zero.","Aucune valeur publiée pour cette sélection. Les résultats supprimés ou manquants sont indiqués comme indisponibles, et non comme zéro.");
 }
@@ -197,10 +261,10 @@ function results(){
    suppressed values are excluded, never treated as zero. Not significance or causation findings. */
 /* The main measure for a question, shared by the findings and the starting chart. */
 function mainMeasure(columns){const has=n=>columns.some(c=>c[0]===n);return has("NEUTRAL")&&has("MOSTPOS")?"MOSTPOS":["MOSTNEG","MOSTPOS","AGREE","SCORE100"].find(has)}
-function findings(p,chosen,lookup,columns,names){
+function findings(p,chosen,lookup,columns,names,q){
  const box=el("section");box.append(el("h4",t("What stands out in this selection","Ce qui ressort de cette sélection")));
  /* Agreement scales start from positive answers; yes/no and extent questions from the most negative answers, as the survey groups them. */
- const key=mainMeasure(columns);
+ const key=selectedMeasure(columns,q);
  const lines=[];
  if(key){
   const percent=key!=="SCORE100",i=field(key),n=field("ANSCOUNT");

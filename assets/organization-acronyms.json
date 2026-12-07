@@ -1,0 +1,352 @@
+{
+ "administrative-tribunals-support-service-of-canada": [
+  "ATSSC",
+  "SCDATA"
+ ],
+ "agriculture-and-agri-food-canada": [
+  "AAFC",
+  "AAC"
+ ],
+ "atlantic-canada-opportunities-agency": [
+  "ACOA",
+  "APECA"
+ ],
+ "atomic-energy-of-canada-limited": [
+  "AECL",
+  "EACL"
+ ],
+ "business-development-bank-of-canada": [
+  "BDC"
+ ],
+ "canada-border-services-agency": [
+  "CBSA",
+  "ASFC"
+ ],
+ "canada-deposit-insurance-corporation": [
+  "CDIC",
+  "SADC"
+ ],
+ "canada-economic-development-for-quebec-regions": [
+  "CED",
+  "DEC"
+ ],
+ "canada-energy-regulator": [
+  "CER",
+  "REC"
+ ],
+ "canada-mortgage-and-housing-corporation": [
+  "CMHC",
+  "SCHL"
+ ],
+ "canada-school-of-public-service": [
+  "CSPS",
+  "EFPC"
+ ],
+ "canadian-air-transport-security-authority": [
+  "CATSA",
+  "ACSTA"
+ ],
+ "canadian-coast-guard": [
+  "CCG",
+  "GCC"
+ ],
+ "canadian-dairy-commission": [
+  "CDC",
+  "CCL"
+ ],
+ "canadian-food-inspection-agency": [
+  "CFIA",
+  "ACIA"
+ ],
+ "canadian-grain-commission": [
+  "CGC"
+ ],
+ "canadian-heritage": [
+  "PCH"
+ ],
+ "canadian-human-rights-commission": [
+  "CHRC",
+  "CCDP"
+ ],
+ "canadian-human-rights-tribunal": [
+  "CHRT",
+  "TCDP"
+ ],
+ "canadian-institutes-of-health-research": [
+  "CIHR",
+  "IRSC"
+ ],
+ "canadian-international-trade-tribunal": [
+  "CITT",
+  "TCCE"
+ ],
+ "canadian-museum-for-human-rights": [
+  "CMHR",
+  "MCDP"
+ ],
+ "canadian-museum-of-history": [
+  "CMH",
+  "MCH"
+ ],
+ "canadian-museum-of-nature": [
+  "CMN",
+  "MCN"
+ ],
+ "canadian-northern-economic-development-agency": [
+  "CanNor"
+ ],
+ "canadian-nuclear-safety-commission": [
+  "CNSC",
+  "CCSN"
+ ],
+ "canadian-radio-television-and-telecommunications-commission": [
+  "CRTC"
+ ],
+ "canadian-security-intelligence-service": [
+  "CSIS",
+  "SCRS"
+ ],
+ "canadian-space-agency": [
+  "CSA",
+  "ASC"
+ ],
+ "canadian-transportation-agency": [
+  "CTA",
+  "OTC"
+ ],
+ "cirnac": [
+  "CIRNAC",
+  "RCAANC"
+ ],
+ "communications-security-establishment": [
+  "CSE",
+  "CST"
+ ],
+ "correctional-service-canada": [
+  "CSC",
+  "SCC"
+ ],
+ "courts-administration-service": [
+  "CAS",
+  "SATJ"
+ ],
+ "cra": [
+  "CRA",
+  "ARC"
+ ],
+ "defence-research-and-development-canada": [
+  "DRDC",
+  "RDDC"
+ ],
+ "department-of-finance-canada": [
+  "FIN"
+ ],
+ "department-of-justice-canada": [
+  "JUS"
+ ],
+ "dfo": [
+  "DFO",
+  "MPO"
+ ],
+ "dnd": [
+  "DND",
+  "MDN"
+ ],
+ "environment-and-climate-change-canada": [
+  "ECCC"
+ ],
+ "esdc": [
+  "ESDC",
+  "EDSC"
+ ],
+ "export-development-canada": [
+  "EDC"
+ ],
+ "farm-credit-canada": [
+  "FCC",
+  "FAC"
+ ],
+ "federal-economic-development-agency-for-northern-ontario": [
+  "FedNor"
+ ],
+ "federal-economic-development-agency-for-southern-ontario": [
+  "FedDev Ontario"
+ ],
+ "financial-consumer-agency-of-canada": [
+  "FCAC",
+  "ACFC"
+ ],
+ "financial-transactions-and-reports-analysis-centre-of-canada": [
+  "FINTRAC",
+  "CANAFE"
+ ],
+ "global-affairs-canada": [
+  "GAC",
+  "AMC"
+ ],
+ "health-canada": [
+  "HC",
+  "SC"
+ ],
+ "immigration-and-refugee-board-of-canada": [
+  "IRB",
+  "CISR"
+ ],
+ "immigration-refugees-and-citizenship-canada": [
+  "IRCC"
+ ],
+ "impact-assessment-agency-of-canada": [
+  "IAAC",
+  "AEIC"
+ ],
+ "innovation-science-and-economic-development-canada": [
+  "ISED",
+  "ISDE"
+ ],
+ "international-development-research-centre": [
+  "IDRC",
+  "CRDI"
+ ],
+ "isc": [
+  "ISC",
+  "SAC"
+ ],
+ "library-and-archives-canada": [
+  "LAC",
+  "BAC"
+ ],
+ "national-arts-centre": [
+  "NAC",
+  "CNA"
+ ],
+ "national-capital-commission": [
+  "NCC",
+  "CCN"
+ ],
+ "national-film-board-of-canada": [
+  "NFB",
+  "ONF"
+ ],
+ "national-gallery-of-canada": [
+  "NGC",
+  "MBAC"
+ ],
+ "national-research-council-of-canada": [
+  "NRC",
+  "CNRC"
+ ],
+ "national-security-and-intelligence-review-agency": [
+  "NSIRA",
+  "OSSNR"
+ ],
+ "natural-resources-canada": [
+  "NRCan",
+  "RNCan"
+ ],
+ "natural-sciences-and-engineering-research-council-of-canada": [
+  "NSERC",
+  "CRSNG"
+ ],
+ "office-of-the-auditor-general-of-canada": [
+  "OAG",
+  "BVG"
+ ],
+ "office-of-the-privacy-commissioner-of-canada": [
+  "OPC",
+  "CPVP"
+ ],
+ "office-of-the-superintendent-of-financial-institutions-canada": [
+  "OSFI",
+  "BSIF"
+ ],
+ "pacific-economic-development-agency-of-canada": [
+  "PacifiCan"
+ ],
+ "parks-canada": [
+  "PCA",
+  "APC"
+ ],
+ "parole-board-of-canada": [
+  "PBC",
+  "CLCC"
+ ],
+ "prairies-economic-development-canada": [
+  "PrairiesCan"
+ ],
+ "privy-council-office": [
+  "PCO",
+  "BCP"
+ ],
+ "public-health-agency-of-canada": [
+  "PHAC",
+  "ASPC"
+ ],
+ "public-prosecution-service-of-canada": [
+  "PPSC",
+  "SPPC"
+ ],
+ "public-safety-canada": [
+  "PS",
+  "SP"
+ ],
+ "public-service-commission-of-canada": [
+  "PSC",
+  "CFP"
+ ],
+ "public-services-and-procurement-canada": [
+  "PSPC",
+  "SPAC"
+ ],
+ "rcmp": [
+  "RCMP",
+  "GRC"
+ ],
+ "royal-canadian-air-force": [
+  "RCAF"
+ ],
+ "royal-canadian-mint": [
+  "RCM"
+ ],
+ "royal-canadian-navy": [
+  "RCN",
+  "MRC"
+ ],
+ "shared-services-canada": [
+  "SSC",
+  "SPC"
+ ],
+ "social-sciences-and-humanities-research-council": [
+  "SSHRC",
+  "CRSH"
+ ],
+ "social-security-tribunal-of-canada": [
+  "SST",
+  "TSS"
+ ],
+ "statistics-canada": [
+  "StatCan"
+ ],
+ "transport-canada": [
+  "TC"
+ ],
+ "transportation-safety-board-of-canada": [
+  "TSB",
+  "BST"
+ ],
+ "treasury-board-of-canada-secretariat": [
+  "TBS",
+  "SCT"
+ ],
+ "veterans-affairs-canada": [
+  "VAC",
+  "ACC"
+ ],
+ "veterans-review-and-appeal-board": [
+  "VRAB",
+  "TACRA"
+ ],
+ "women-and-gender-equality-canada": [
+  "WAGE",
+  "FEGC"
+ ]
+}

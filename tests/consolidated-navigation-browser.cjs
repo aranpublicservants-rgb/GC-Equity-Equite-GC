@@ -115,6 +115,13 @@ async function cellText(box,rowLocator,label){
   assert.equal(await box.locator('#gce-branch-question').inputValue(),q65,slug+' default question');
   assert.equal(await box.locator('#gce-branch-group').inputValue(),pair,slug+' default group');
   assert.equal(await box.locator('#gce-branch-unit').inputValue(),'',slug+' default branch');
+  assert.equal(await box.locator('#gce-branch-view').inputValue(),slug==='isc'?'table':'comparison',slug+' default display');
+  if(slug!=='isc'){
+   const comparison=box.locator('.gce-branch-comparison-table');
+   assert.equal(await comparison.isVisible(),true,slug+' comparison opens inline');
+   assert.equal(await comparison.locator('tbody tr').count(),rec.branches.length,slug+' one comparison row per branch');
+   await box.locator('#gce-branch-view').selectOption('table');
+  }
   assert.equal(await box.locator('#gce-branch-output tbody').count(),rec.branches.length,slug+' one row group per branch');
   assert.equal(await box.locator('#gce-branch-output tbody tr').count(),rec.branches.length*m.length,slug+' two rows per branch');
   /* The shared Chart view opens as a heatmap of branches by employee group, with no filtering first. */

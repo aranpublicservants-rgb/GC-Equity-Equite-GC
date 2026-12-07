@@ -10,7 +10,7 @@ let data,index,all=[],group='',org='',min=0,higher='',page=0,loading=false,faile
 const pageSize=25;
 const minimumChoices=[20,50,100,500];
 function restoreFilters(){
- const q=new URLSearchParams(location.search),requestedGroup=q.get('q65group'),requestedOrg=q.get('q65org'),requestedMin=Number(q.get('q65min')),requestedHigher=q.get('q65higher');
+ const q=new URLSearchParams(location.search),requestedGroup=q.get('q65group')??q.get('group'),requestedOrg=q.get('q65org')??q.get('org')??q.get('dept'),requestedMin=Number(q.get('q65min')),requestedHigher=q.get('q65higher');
  group=data.groups.some(g=>g.key===requestedGroup)?requestedGroup:'';
  org=Object.hasOwn(data.organizations,requestedOrg)?requestedOrg:'';
  min=minimumChoices.includes(requestedMin)?requestedMin:0;

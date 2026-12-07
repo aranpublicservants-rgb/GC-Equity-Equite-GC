@@ -65,11 +65,17 @@ const fr=['experience','representation','staff','subgroups','orgs','scan','reque
     await p.waitForURL(u=>u.pathname.endsWith('/fr.html'));
     A.equal(new URL(p.url()).hash,'#snps-2025-staffing-barriers');
     A.match(await p.locator('html').getAttribute('lang'),/^fr/);
-    A.deepEqual(await p.locator('main>section[id]').evaluateAll(n=>n.map(e=>e.id)),fr);
-    A.deepEqual(await p.locator('nav.toc[aria-label="Sur cette page"]>a').evaluateAll(n=>n.map(e=>e.hash.slice(1))),fr);
-    await p.locator('#staff #snps-2025-staffing-barriers').waitFor();
-    A.ok(await p.locator('#representation table').count()>0);
-    A.ok(await p.locator('#orgs table').count()>0);
+    await p.locator('#view-staffing #snps-2025-staffing-barriers').waitFor();
+    A.deepEqual(await p.locator('nav.tabs #tabbar button[data-tab]').evaluateAll(n=>n.map(e=>e.dataset.tab)),en,'French page has the same twelve views as English');
+    A.deepEqual(await p.locator('#main>section.view').evaluateAll(n=>n.map(e=>e.id.slice(5))),en);
+    A.ok(await p.locator('#view-experience #pillarBlocks table').count()>0);
+    A.ok(await p.locator('#repChart svg[role=img]').isVisible());
+    for(const id of ['repTier','repSort','subQ','cmpQ','orgSel','scanRef','scanMin'])A.equal(await p.locator('#'+id).count(),1,id);
+    // original French static tables are kept
+    A.deepEqual(await p.locator('#tableaux-statiques section[id]').evaluateAll(n=>n.map(e=>e.id)),fr);
+    A.deepEqual(await p.locator('#tableaux-statiques .static-table-links[role="group"][aria-label="Sur cette page"]>a').evaluateAll(n=>n.map(e=>e.hash.slice(1))),fr);
+    A.ok(await p.locator('#tableaux-statiques #representation table').count()>0);
+    A.ok(await p.locator('#tableaux-statiques #orgs table').count()>0);
     console.log('PASS Indigenous evidence first EN/FR',width);
    }finally{await p.close()}
   }
