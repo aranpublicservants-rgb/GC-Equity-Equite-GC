@@ -20,6 +20,7 @@ r4:['Employee group definitions and some labels changed between survey years. Hi
 r5:['Branch results by employee group are published for fewer organizations and groups than organization results.','Les résultats par direction et par groupe sont publiés pour moins d’organismes et de groupes que les résultats par organisme.'],
 src:['2024 Public Service Employee Survey open data','Données ouvertes du Sondage auprès des fonctionnaires fédéraux de 2024'],
 srcMethod:['Read the original 2024 survey questions and response options','Consulter les questions et les choix de réponse du sondage original de 2024'],
+organizationComparison:['Compare published organization results for this 2024 question','Comparer les résultats de 2024 publiés par organisme pour cette question'],organizationComparisonNote:['This opens a separate comparison of overall organization results. It does not carry over your employee group, branch or response filters.','Ce lien ouvre une comparaison distincte des résultats globaux par organisme. Elle ne reprend pas vos filtres de groupe d’employés, de direction ou de réponse.'],
 more1:['Find an organization’s profile','Trouver le profil d’un organisme'],more2:['Compare barriers','Comparer les obstacles'],
 all:['All employees','Tous les employés'],ps:['Public service','Fonction publique'],positive:['Positive answers','Réponses positives'],negative:['Negative answers','Réponses négatives'],
 x:['Suppressed','Supprimé'],np:['Not published','Non publié'],year:['Survey year','Année du sondage'],result:['Result (%)','Résultat (%)'],n:['Responses','Réponses'],
@@ -190,8 +191,17 @@ async function branchGroup(file,token){
 function words(){document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t);});document.title=t('title')+' | GC Equity';
  $('src-data').href=L('https://open.canada.ca/data/en/dataset/','https://ouvert.canada.ca/data/fr/dataset/')+'7f625e97-9d02-4c12-a756-1ddebb50e69f';
  $('src-method').href='../workbook-browser.html?dataset=ds-bc2dcd35f2ed&lang='+L('en','fr');}
+function syncOrganizationComparison(){
+ const box=$('pses-organization-comparison'),a=$('pses-organization-comparison-link');
+ if(!box||!a)return;
+ const supported=/^Q(?:72|86|87|88)$/.test(state.q)&&meta.questions.some(q=>q.id===state.q);
+ box.hidden=!supported;
+ if(!supported){a.removeAttribute('href');return;}
+ const lang=fr()?'fr':'en';
+ a.href='../barrier-comparisons/?lang='+lang+'#'+lang+'-'+state.q.toLowerCase();
+}
 async function render(){
- const token=++run;words();
+ const token=++run;words();syncOrganizationComparison();
  try{
   const hist=(await data('history-public-service.json')).questions;
   state.org=options($('org'),[['00',t('ps')],...meta.orgs.filter(o=>o.id!=='00').map(o=>[o.id,L(o.en,o.fr)]).sort((a,b)=>a[1].localeCompare(b[1],fr()?'fr':'en'))],state.org);

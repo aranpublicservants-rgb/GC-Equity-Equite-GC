@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/public-service-employee-survey/">
 <script>(function(){try{var t=localStorage.getItem('gcEquityTheme');if(t==='dark'||t==='contrast')document.documentElement.dataset.theme=t;var p=new URLSearchParams(location.search).get('lang');document.documentElement.lang=(p==='fr'||p==='en')?p:(localStorage.getItem('gcEquityLang')==='fr'?'fr':'en');}catch(e){}})();</script>
 <link rel="stylesheet" href="../gc-workspace.css?v=20261116-2">
-<link rel="stylesheet" href="page.css?v=1"><script src="page.js?v=20261207-survey-methods" defer></script>
+<link rel="stylesheet" href="page.css?v=1"><script src="page.js?v=20261207-survey-methods-organization-comparison" defer></script>
 <link rel="stylesheet" href="../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head><body class="gcw-page">
 <main id="main" class="gcw-frame pses">
 <h1 data-t="title">Public Service Employee Survey</h1>
@@ -16,6 +16,7 @@
 <p><label for="question" data-t="question">Survey question</label><select id="question"></select></p>
 <p><label for="measure" data-t="measure">Result shown (2024 sections)</label><select id="measure"></select></p>
 </form>
+<p id="pses-organization-comparison" hidden><a id="pses-organization-comparison-link" data-t="organizationComparison">Compare published organization results for this 2024 question</a> <span data-t="organizationComparisonNote">This opens a separate comparison of overall organization results. It does not carry over your employee group, branch or response filters.</span></p>
 <p id="status" role="status" data-t="loading">Loading results…</p>
 <section id="gaps" aria-labelledby="h-gaps"><h2 id="h-gaps" data-t="gaps">Biggest gaps</h2>
 <p data-t="gapsnote">Groups and branches whose 2024 result is furthest from the result for the whole organization, in percentage points. Check the response count: small counts can swing widely. A gap does not show a cause or statistical significance.</p><div id="gaps-out"></div></section>
