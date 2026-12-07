@@ -1,5 +1,7 @@
 # Maintaining GC Equity / Équité-GC
 
+Start every change with the [GC Equity site standard](docs/DESIGN-STANDARD.md). Apply its page format and complete its evidence-based review before publication. It applies to all contributors and pending changes. The department-builder warning below remains in force.
+
 > **Read this first: do not regenerate the department pages.** `scripts/build-department-pages.py` holds older text than the published pages, so running it on this checkout reverts committed wording. Patch the committed pages with a reviewed, idempotent script. To compare builder output, use `scripts/audit-department-builder-drift.py`. Details are under "Dedicated department pages" below.
 
 ## Completion review follow-up, November 26, 2026

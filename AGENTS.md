@@ -1,5 +1,11 @@
 # Work on this repository
 
+## Standing site standard (December 7, 2026)
+
+Before any change, read [the GC Equity design and change standard](docs/DESIGN-STANDARD.md). It is the owner's required standard for every human, AI and automated contribution, including pending changes. Apply its plain-language reading flow, shared visual design, inline evidence, thin red separators, simple controls, source-specific comparisons, relevant page placements, direct downloads and bilingual phone/computer checks.
+
+Complete the standard review in each pull request, with evidence and reasons for checks that are not applicable. The latest standard replaces conflicting older design proposals. Existing source safeguards and the tested release process remain in force. Do not treat the written rule as proof that all existing pages already meet it.
+
 ## Owner clarification — 2026-12-03: evidence review
 
 The owner has confirmed no independent expert is available. Do not require owner approval or expert sign-off merely to correct clear errors supported by current primary legislation, official guidance, published statistical methods or independently reproducible calculations. Research and document the sources, test the exact change, state limitations, preserve suppression, and use the approved tested-PR release process. Do not claim professional certification, infer unsupported conclusions, or give definitive individualized legal advice. When evidence cannot resolve a material question, flag that specific limitation instead of requesting generic expert approval. This clarification supersedes earlier blanket independent legal/statistical sign-off requirements.
