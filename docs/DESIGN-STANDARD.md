@@ -16,7 +16,9 @@ This update replaces conflicting earlier design proposals. Existing source safeg
 - Keep the shared shell assets, declared page language, character set, mobile viewport, meaningful title, skip link and main landmark. Images need appropriate text alternatives. Existing structural checks in `scripts/check-design-standard.py` remain enabled.
 - Keep one site-wide header, one language switch, one shared display/settings group, one main page heading and one coherent footer. Preserve search, saved evidence, comparison and assistant functions within this layout.
 - Keep the three primary areas: Departments and agencies; Equity groups; Equity across the public service. Sources, archives and directories support these areas.
-- Keep one useful local contents menu on substantive pages, with a left-hand menu on computers and a clear phone equivalent. Avoid repeated menus and lists of the same destinations.
+- Keep one useful local contents menu on substantive pages, with a left-hand menu on computers and a clear phone equivalent. The homepage is the exception: use its three primary cards without a left-hand contents menu. Avoid repeated menus and lists of the same destinations.
+- Provide one assistant entry at the top left, labelled “Site assistant” in English and “Assistant du site” in French. Keep it usable on phones without covering the title or menu. Do not add competing assistant icons, an “AI guide” label or ChatGPT branding. Preserve the existing assistant functions.
+- Topic pages use the same evidence, comparison and download pattern as the group and department pages. Keep Duty to Accommodate and Recourse as separate destinations with their own purposes and useful cross-links.
 - Use the canonical organization registry in [assets/department-pages.json](../assets/department-pages.json). Department profiles retain their section contract in [data/department-page-template.json](../data/department-page-template.json), department-specific exceptions, existing content and bookmarks. Use the current reviewed evidence-first presentation within that contract.
 - Preserve old routes, unique tools, published data and both languages. Consolidate duplicate controls only after an equivalent is working and verified.
 - The separately managed network resource at `racialized-executives/` retains its existing navigation boundary. This rule does not authorize a competing site, a new route or an unsafe whole-page regeneration.
@@ -31,6 +33,8 @@ Use this reading order while retaining the page's required sections:
 4. Related comparisons and evidence from other datasets, followed by what agrees, differs or is unavailable.
 5. Practical questions or actions supported by the figures, then detailed methods, publications and other supporting resources.
 
+Follow the short introduction directly with relevant data. Do not insert an unrelated introductory chart. Use the available content width for introductions, explanations and evidence; stack them clearly on phones instead of leaving an unexplained half-width column.
+
 Keep relevant charts and tables in the page's reading flow. A visitor should be able to open the page and scroll through the evidence without opening separate pages or repeated “view chart” links. Default charts remain open. Supporting methods and advanced controls may be collapsed.
 
 A visitor should be able to answer: Who is this about? What was measured? Compared with whom or what? What does the difference mean? What are the limits? Where can I download the results?
@@ -38,6 +42,9 @@ A visitor should be able to answer: Who is this about? What was measured? Compar
 ## Language
 
 - Use factual, plain English and Canadian French. Start with the visitor's question and explain unfamiliar terms when they first appear.
+- Use the approved public labels “Racialized” for that employee-group page and “2SLGBTQIA+” on the homepage and group navigation, with corresponding French text. Do not reintroduce “Pride” as the homepage label. Retain historical source titles when citing the original publication.
+- Do not use “What the data tells us” or its French equivalent as a departmental heading. Use short headings that name the evidence or question.
+- Keep department and branch names readable beside their results. Explain labels such as “N169” only from the source's verified definition.
 - Use short, descriptive headings and control labels. Explain survey acronyms, measure codes and published response counts beside the evidence. Do not guess the meaning of an unexplained code.
 - Distinguish a percentage, a percentage-point difference, an employee count and a weighted survey estimate. State the comparison group clearly.
 - English and French must have the same figures, context, sources, filters, downloads and functionality. Keep language and valid selections when moving between compatible pages.
@@ -168,7 +175,8 @@ Documentation-only changes may mark visual, source-cell and download checks not 
 The author and reviewer must record PASS, FAIL or NOT APPLICABLE with a reason and evidence for each applicable item. The [pull-request template](../.github/pull_request_template.md) brings this review into each new change request.
 
 - Is the page understandable to someone unfamiliar with equity data?
-- Does it follow the shared layout, palette, page order and navigation?
+- Does it follow the shared layout, palette, page order and navigation, including the homepage menu exception?
+- Are the approved group labels, single top-left bilingual assistant and departmental headings used?
 - Are the relevant results inline, with one thin red separator between evidence blocks?
 - Are the default visuals useful and the controls limited to the task?
 - Are exact tables, sources, distinct missing-value labels and direct downloads preserved?
