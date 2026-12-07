@@ -11,6 +11,7 @@ OUT=ROOT/'website-directory/routes.json'
 old=json.loads(OUT.read_text())
 previous={r['path']:r for r in old}
 CURATED_LABELS={
+  'public-service-employee-survey/': ('Public Service Employee Survey', 'Sondage auprès des fonctionnaires fédéraux', 'equity'),
   'racialized-racises/asian/': ('Asian public servants', 'Fonctionnaires asiatiques', 'groups'),
   'isc/black-employees/': ('Black employees at Indigenous Services Canada', 'Personnel noir à Services aux Autochtones Canada', 'departments'),
   'isc/employees-with-disabilities/': ('Employees with disabilities at Indigenous Services Canada', 'Personnel en situation de handicap à Services aux Autochtones Canada', 'departments'),
