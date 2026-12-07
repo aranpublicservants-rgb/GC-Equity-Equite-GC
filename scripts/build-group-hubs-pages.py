@@ -400,8 +400,12 @@ def build_pride():
                   [('Identity', 'Identité'), ('Harassment, 2022', 'Harcèlement, 2022', 2), ('Harassment, 2024', 'Harcèlement, 2024', 1), ('Discrimination, 2022', 'Discrimination, 2022', 2), ('Discrimination, 2024', 'Discrimination, 2024', 1)], rows, wide=True,
                   note=('Lower is better. Pansexual and “another sexual orientation” were not reported separately in the 2022 tables.', 'Un résultat plus bas est préférable. Les catégories « pansexuel » et « autre orientation sexuelle » n’étaient pas présentées séparément dans les tableaux de 2022.'),
                   csv_name='pses2022-2024-harassment-discrimination-by-identity.csv', csv_header=['Identity', 'Identité', 'Harassment 2022 (%)', 'Harassment 2024 (%)', 'Discrimination 2022 (%)', 'Discrimination 2024 (%)'], csv_rows=csvr)
+    original_2022_workbook = '<p>' + S(
+        '<a data-gce-survey-source="ds-6946d84d8d25" href="../workbook-browser.html?dataset=ds-6946d84d8d25&amp;lang=en&amp;sheet=2SLGBTQIA%2B%20vs%20Non-2SLGBTQIA%2B">Open the original 2022 survey table for 2SLGBTQIA+ respondents</a>',
+        '<a data-gce-survey-source="ds-6946d84d8d25" href="../workbook-browser.html?dataset=ds-6946d84d8d25&amp;lang=fr&amp;sheet=2SLGBTQIA%2B%20vs%20Non-2SLGBTQIA%2B">Consulter le tableau original du SAFF de 2022 pour les répondants 2ELGBTQIA+</a>',
+    ) + '</p>'
     trend = section('trend', 'Change since 2022', 'Évolution depuis 2022',
-                    tr_t + tr2 + srcline('src-pses22tables', 'TBS, 2022 PSES results tables by employee group', 'SCT, tableaux des résultats du SAFF 2022 par groupe d’employés'),
+                    original_2022_workbook + tr_t + tr2 + srcline('src-pses22tables', 'TBS, 2022 PSES results tables by employee group', 'SCT, tableaux des résultats du SAFF 2022 par groupe d’employés'),
                     lede=('The 2022 survey was the first to publish results for 2SLGBTQIA+ respondents as a group. This section compares 2022 with 2024.',
                           'Le sondage de 2022 a été le premier à publier des résultats pour les répondants 2ELGBTQIA+ en tant que groupe. Cette section compare 2022 et 2024.'))
 
