@@ -60,6 +60,14 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
   await p.goto(shared,{waitUntil:'domcontentloaded'});
   await branch.locator('#gce-branch-view').waitFor({state:'visible'});
   assert.equal(await branch.locator('#gce-branch-view').inputValue(),'heatmap');assert.equal(await branch.locator('#gce-branch-group').inputValue(),'Black');assert.equal(await branch.locator('#gce-branch-unit').inputValue(),'203');
+  await p.goto(base+'branch-equity.html?lang='+lang+'&org=isc&group=Black#q65-comparisons',{waitUntil:'domcontentloaded'});
+  await p.locator('#q65-gap-group').waitFor({state:'visible'});
+  assert.equal(await p.locator('#q65-gap-organization').inputValue(),'isc','department carried from profile');
+  assert.equal(await p.locator('#q65-gap-group').inputValue(),'Black','group carried from profile');
+  await p.goto(base+'branch-equity.html?lang='+lang+'&org=isc&q65org=dfo&group=Black&q65group=Racialized#q65-comparisons',{waitUntil:'domcontentloaded'});
+  await p.locator('#q65-gap-group').waitFor({state:'visible'});
+  assert.equal(await p.locator('#q65-gap-organization').inputValue(),'dfo','explicit saved Q65 organization takes priority');
+  assert.equal(await p.locator('#q65-gap-group').inputValue(),'Racialized','explicit saved Q65 group takes priority');
   await p.goto(base+'branch-equity.html?lang='+lang+'#q65-comparisons',{waitUntil:'domcontentloaded'});
   const comparisons=p.locator('#q65-comparisons');await comparisons.locator('#q65-gap-group').waitFor({state:'visible'});
   await comparisons.locator('#q65-gap-group').selectOption('Racialized');await comparisons.locator('#q65-gap-organization').selectOption('isc');

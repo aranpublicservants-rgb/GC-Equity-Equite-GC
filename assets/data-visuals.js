@@ -166,9 +166,9 @@
   const racializedTable=table=>!!table.closest('main[data-gce-reader-hub="racialized"]');
   const rawText=n=>n?.textContent.trim()||'';
   function localText(n,table){
-   if(!n||!racializedTable(table)||!n.querySelector('.en[lang],.fr[lang]'))return rawText(n);
+   if(!n||!n.querySelector('.en,.fr')||!n.querySelector('.en[lang],.fr[lang]'))return rawText(n);
    const copy=n.cloneNode(true),other=language(table).startsWith('fr')?'en':'fr';
-   copy.querySelectorAll('.'+other+'[lang]').forEach(part=>part.remove());
+   copy.querySelectorAll('.'+other).forEach(part=>part.remove());
    return rawText(copy);
   }
   function headerCells(table){return [...(table.tHead?.rows[table.tHead.rows.length-1]?.cells||table.rows[0]?.cells||[])];}
@@ -414,7 +414,12 @@
    const familyText=node('span'),datasetText=node('span');familyLabel.append(familyText,family);datasetLabel.append(datasetText,dataset);
    refresh.type=original.type=share.type='button';status.setAttribute('role','status');shareStatus.setAttribute('role','status');original.hidden=share.hidden=true;
    controls.append(familyLabel,datasetLabel,refresh);body.append(desc,controls,status,original,share,shareStatus,slot);panel.append(summary,body);
-   if(anchor.id==='gce-global-shell')anchor.after(panel);else anchor.prepend(panel);
+   if(anchor.id==='gce-global-shell'){
+    // Place the explorer after the page title so the title is the first content. Keep the old position when no title exists yet.
+    const mainEl=doc.querySelector('main,[role="main"]');
+    const title=mainEl&&[...mainEl.querySelectorAll('h1')].find(h=>!h.closest('dialog,[hidden],[aria-hidden="true"],.dv-explorer'));
+    if(title){const block=title.closest('header,.hero,.gce-intro,.gcw-hero,.page-heading')||title;const owner=block.contains(mainEl)?title:block;owner.after(panel);}else anchor.after(panel);
+   }else anchor.prepend(panel);
    explorer={panel,summary,desc,familyText,datasetText,family,dataset,refresh,status,slot,original,share,shareStatus,records:[],current:null,selected:null,requested:new URL(win.location.href).searchParams.get('chart'),periodByTable:new WeakMap(),settingsByTable:new WeakMap(),gapByTable:new WeakMap()};
    family.addEventListener('change',()=>{explorer.requested=null;fillDatasets();});dataset.addEventListener('change',()=>{explorer.requested=null;selectDataset();});
    refresh.addEventListener('click',()=>refreshExplorer(explorer.selected));
@@ -502,7 +507,7 @@
    }const v=i>=0?String(i):shared?.get('chartPeriod');if(v!=null&&[...c.options].some(o=>o.value===v)){c.value=v;chosen=v==='all'?null:periodProfile(p,Number(v));if(chosen)e.periodByTable.set(r.table,String(p.rows[Number(v)][0]));}}const useGap=gap&&e.slot.querySelector('#gce-chart-gap-view')?.value==='gap';show(useGap?gap:chosen||p,!!chosen&&!useGap,!!useGap);if(shared)e.requested=null;
   }
   function enhance(table){
-   if(!table.isConnected||table.closest('.dv-widget,.dv-explorer,.gcw-dialog,.evidence-chart,[data-no-visual]'))return;
+   if(!table.isConnected||table.closest('.dv-widget,.dv-explorer,.gcw-dialog,.evidence-chart,[data-no-visual]')||table.closest('[data-gce-own-chart]'))return;
    const p=dataFor(table);if(!p)return;let w=widgets.get(table);if(w)w.dirty=false;
    if(!p.metrics.length||!p.dimensions.length){if(w){w.wrapper.removeAttribute('data-dv-hidden');w.host.remove();active.delete(w);widgets.delete(table);}return;}
    if(!explorer&&inView(table))mountExplorer();

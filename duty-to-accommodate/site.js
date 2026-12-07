@@ -8,7 +8,7 @@ const msg=(en,fr)=>lang==="fr"?fr:en;
 function safe(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 function href(v){return /^https:\/\/[a-z0-9.-]+(?:\/|$)/i.test(v||"")?v:""}
 function numeric(v){if(v===""||v==null)return null;let n=Number(v);return Number.isFinite(n)?n:null}
-function formatted(v){return v===null?"—":v.toLocaleString(lang==="fr"?"fr-CA":"en-CA",{maximumFractionDigits:1})}
+function formatted(v){return v===null?msg("Not available","Non disponible"):v.toLocaleString(lang==="fr"?"fr-CA":"en-CA",{maximumFractionDigits:1})}
 function parseCSV(csv){
   csv=csv.replace(/^\uFEFF/,"");let rows=[],row=[],cell="",quoted=false;
   for(let i=0;i<csv.length;i++){
@@ -41,11 +41,13 @@ function link(u,text){
   let url=href(u);
   return url?'<a target="_blank" rel="noopener noreferrer" href="'+safe(url)+'">'+safe(text)+'</a>':"";
 }
+const organizationNamesFr=Object.create(null);
+const normalizeOrganizationSearch=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 function calculate(){
-  const query=el("orgSearch").value.trim().toLocaleLowerCase();
+  const query=normalizeOrganizationSearch(el("orgSearch").value);
   const key=el("metricSelect").value;
   const desc=el("sortSelect").value==="high";
-  filtered=data.filter(x=>!query||x.organization.toLocaleLowerCase().includes(query)).sort((a,b)=>{
+  filtered=data.filter(x=>!query||(normalizeOrganizationSearch(x.organization).includes(query)||normalizeOrganizationSearch(organizationNamesFr[x.organization]).includes(query))).sort((a,b)=>{
     let x=numeric(a[key]),y=numeric(b[key]);
     if(x===null)return y===null?a.organization.localeCompare(b.organization):1;
     if(y===null)return -1;
@@ -66,7 +68,7 @@ function render(){
     let note=r.social_model_plan_reviewed==="yes"?
       msg("A selected accessibility plan was checked for social-model wording. This is not a rating of the organization.","Un plan a été examiné pour la mention du modèle social. Ce n'est pas une note donnée à l'organisation."):
       msg("Plan wording not reviewed in this dataset.","Les termes du plan n'ont pas été examinés dans ce jeu de données.");
-    return '<tr><td><strong>'+safe(r.organization)+'</strong><details><summary>'+msg("View sources","Voir les sources")+'</summary><p class="fine">'+safe(note)+'</p><p>'+urls+'</p></details></td><td class="num">'+(value===null?"—":formatted(value)+"%")+'</td><td class="num">'+formatted(sample)+'</td><td class="num">'+(days===null?"—":formatted(days)+" "+msg("days","jours"))+'</td></tr>';
+    return '<tr><td><strong>'+safe(r.organization)+'</strong><details><summary>'+msg("View sources","Voir les sources")+'</summary><p class="fine">'+safe(note)+'</p><p>'+urls+'</p></details></td><td class="num">'+(value===null?msg("Not available","Non disponible"):formatted(value)+"%")+'</td><td class="num">'+formatted(sample)+'</td><td class="num">'+(days===null?msg("Not available","Non disponible"):formatted(days)+" "+msg("days","jours"))+'</td></tr>';
   }).join("")||'<tr><td colspan="4">'+msg("No results. Try another search.","Aucun résultat. Essayez une autre recherche.")+"</td></tr>";
   el("moreRows").hidden=filtered.length<=12;
   el("moreRows").textContent=shown<filtered.length?msg("Show more","Afficher plus"):msg("Show fewer","Afficher moins");
@@ -74,9 +76,9 @@ function render(){
 }
 function exportCSV(){
   let key=el("metricSelect").value,den=metricNames[key][2];
-  const columns=["Organization","Indicator","Percent","Sample_n","Audited_2026","Case_closure_days","PSES_source","Plan_source"];
+  const columns=lang==="fr"?["Organisation","Indicateur","Pourcentage","Nombre de répondants","Audit 2026","Délai moyen de fermeture (jours)","Source SAFF","Source du plan"]:["Organization","Indicator","Percent","Sample_n","Audited_2026","Case_closure_days","PSES_source","Plan_source"];
   const rows=[columns];
-  filtered.forEach(r=>rows.push([r.organization,metricNames[key][0],r[key],den?r[den]:"",r.audited_2026,r.audit_avg_calendar_days_to_case_closure,r.pses_source_url,r.plan_source_url]));
+  filtered.forEach(r=>rows.push([r.organization,metricNames[key][lang==="fr"?1:0],r[key],den?r[den]:"",r.audited_2026,r.audit_avg_calendar_days_to_case_closure,r.pses_source_url,r.plan_source_url]));
   let body=rows.map(row=>row.map(x=>'"'+String(x||"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
   let url=URL.createObjectURL(new Blob(["\uFEFF"+body],{type:"text/csv;charset=utf-8"}));
   let a=document.createElement("a");a.href=url;a.download="dta-organization-comparison.csv";document.body.appendChild(a);a.click();a.remove();
@@ -92,6 +94,7 @@ function setLang(l){
   lang=l;document.documentElement.lang=l;
   document.title=msg("Accessibility and workplace accommodation: evidence and employee guidance","Accessibilité et adaptation au travail : données et démarches");
   document.querySelectorAll("[data-en][data-fr]").forEach(e=>{e.textContent=e.getAttribute("data-"+l)});
+  if(Object.keys(organizationNamesFr).length)el("orgSearch").placeholder=msg("e.g. Indigenous Services Canada","p. ex. Services aux Autochtones Canada");
   el("enLang").setAttribute("aria-pressed",String(l==="en"));
   el("frLang").setAttribute("aria-pressed",String(l==="fr"));
   document.querySelectorAll("a[data-local]").forEach(a=>{
@@ -120,6 +123,12 @@ document.addEventListener("DOMContentLoaded",()=>{
   el("exportRows").addEventListener("click",exportCSV);
   el("copyLetter").addEventListener("click",copy);
   setLang(lang);
+  fetch("organization-search-fr.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(x=>{
+    if(x.schema!==1||!x.names||typeof x.names!=="object")return;
+    for(const [original,french] of Object.entries(x.names)){if(typeof french==="string"&&french)organizationNamesFr[original]=french;}
+    el("orgSearch").placeholder=msg("e.g. Indigenous Services Canada","p. ex. Services aux Autochtones Canada");
+    render();
+  }).catch(()=>{});
   fetch("data.csv").then(r=>{if(!r.ok)throw Error(String(r.status));return r.text()})
     .then(csv=>{data=parseCSV(csv).filter(r=>r.record_type==="organization");ready=true;el("loadStatus").hidden=true;el("tableArea").hidden=false;render()})
     .catch(()=>{el("loadStatus").textContent=msg("Data unavailable. Download the source CSV from the link below.","Données indisponibles. Téléchargez le fichier CSV source ci-dessous.")});

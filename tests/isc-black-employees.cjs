@@ -22,6 +22,7 @@ const server=http.createServer(async(req,res)=>{
     }else if(name==='isc/racialized-employees/data.json')f=localData;
     else if(['isc/branch-comparison.css','isc/branch-comparison.js'].includes(name))f=path.join(root,name);
     else if(['gc-shared-shell.js','gc-shared-shell.css','gc-option-descriptions.css','gc-option-descriptions.js'].includes(name))f=path.join(localShared,name);
+    else if(['assets/data-visuals.js','assets/data-visuals.css','assets/pses-explorer.js','gc-staffing-explorer.js'].includes(name))f=path.join(root,name);
     else throw Error('Unknown');
     res.writeHead(200,{'Content-Type':ext[path.extname(f)]});
     res.end(await fs.readFile(f));
@@ -44,6 +45,19 @@ try{
    await p.locator('#appointments table').waitFor();
    assert.equal(await p.locator('html').getAttribute('lang'),lang+'-CA');
    assert.equal(await p.locator('main h1').count(),1);
+   const headline=p.locator('.page-heading .isc-overview-stat');
+   assert.equal(await headline.count(),2);
+   assert.match(await headline.first().innerText(),fr?/4,5\s*%.*équité/:/4\.5%.*employment equity/);
+   assert.match(await headline.last().innerText(),fr?/15\s*%.*discrimination/:/15%.*discrimination/);
+   const headlineBounds=await headline.last().boundingBox();
+   const menu=p.locator('.gce-section-menu');
+   assert.equal(await menu.count(),1,'one section menu');
+   const menuAfterOverview=await menu.evaluate(n=>n.previousElementSibling?.matches('.page-heading')===true);
+   assert.equal(menuAfterOverview,width===390,'phone reads evidence before menu; desktop keeps sidebar');
+   const bottom=headlineBounds&&headlineBounds.y+headlineBounds.height;
+   assert.ok(headlineBounds&&bottom<=840,`headline evidence fits in the standard first screen (${lang} ${width}: ${bottom})`);
+   const coverage=p.locator('#branches p').filter({hasText:fr?'3 des 11 unités':'3 of the 11 units'});
+   assert.ok(await coverage.isVisible(),'published branch coverage is stated beside the branch chart');
    assert.equal(await p.locator('#gce-global-shell [data-gce-site-guide]').count(),1);
    assert.equal(await p.locator('#representation tbody tr').count(),5);
    assert.match(await p.locator('#representation tbody tr').last().innerText(),/2025\s+380\s+8[\s,\u202F]*389\s+4[.,]5/);
@@ -51,7 +65,7 @@ try{
    assert.equal(await p.locator('#branch-question option').count(),207);
    const pses=p.locator('#experience table');
    assert.match(await pses.locator('caption').innerText(),/Question 65/);
-   assert.match(await pses.locator('tbody tr').first().innerText(),/(Yes|Oui)\s+15\s+155/);
+   assert.match(await pses.locator('tbody tr').first().innerText(),/(Yes|Oui)\s+15\s+9\s+10\s+155\s+3[ ,\u00a0\u202f]?325\s+4[ ,\u00a0\u202f]?410/);
    assert.ok(!(await pses.innerText()).includes('9,475'),'different federal scope never appears');
    const psel=p.locator('#pses-question');
    const mobility=await psel.locator('option').evaluateAll(opts=>opts.find(o=>o.textContent.startsWith('Question 57_1.'))?.value);
@@ -62,6 +76,14 @@ try{
    assert.equal(await p.locator('#branches tbody tr').count(),11,'all ISC branch labels');
    assert.match(await p.locator('#branches tbody tr').filter({hasText:fr?'Secrétariat du ministère':'Corporate Secretariat'}).innerText(),/Not published|Non publié/);
    assert.equal(await p.locator('#branches figure .isc-branch-bar').count(),3,'suppressed branch cells are not plotted as values');
+   const comparisonLink=p.locator('#branches [data-content="branches"] + p > a');
+   assert.equal(await comparisonLink.count(),1,'one contextual comparison link after the branch results');
+   assert.ok(await comparisonLink.isVisible());
+   assert.equal(await comparisonLink.innerText(),fr?'Comparer la discrimination déclarée par secteur : répondants noirs et non noirs':'Compare reported discrimination by branch: Black and non-Black respondents');
+   assert.equal(await comparisonLink.evaluate(a=>a.href),new URL(`branch-equity.html?lang=${lang}&q65org=isc&q65group=Black#q65-comparisons`,base).href);
+   await p.locator('#branches [data-content="branches"] a:visible').last().focus();
+   await p.keyboard.press('Tab');
+   assert.ok(await comparisonLink.evaluate(a=>a===document.activeElement),'tab reaches the adjacent comparison link');
    assert.equal(await p.locator('#snps-year').inputValue(),'2025');
    assert.equal(await p.locator('#snps-question').inputValue(),'STA_14A');
    assert.match(await p.locator('#staffing-survey tbody tr').first().innerText(),/(Yes|Oui)\s+25[.,]7\s+45/);
@@ -75,11 +97,18 @@ try{
     assert.ok(await fig.isVisible());
     assert.equal(await fig.evaluate(n=>getComputedStyle(n).borderTopWidth),'2px');
    }
-   const [down]=await Promise.all([p.waitForEvent('download'),p.locator('#branches button').click()]);
+   const [down]=await Promise.all([p.waitForEvent('download'),p.locator('#branches [data-content="branches"]').getByRole('button',{name:fr?'Télécharger ce tableau (CSV)':'Download this table (CSV)',exact:true}).click()]);
    assert.equal(down.suggestedFilename(),'isc-black-branches-Q65-1-'+lang+'.csv');
    const lines=(await fs.readFile(await down.path(),'utf8')).trim().split(/\r?\n/);
    assert.equal(lines.length,12);
    assert.ok(lines.some(line=>line.endsWith(',"21","25"')));
+   if(width===390){
+    await p.setViewportSize({width:1280,height:840});
+    await p.locator('.gce-page-layout > .gce-section-menu').waitFor();
+    await p.setViewportSize({width:390,height:840});
+    await p.locator('.page-heading + .gce-section-menu').waitFor();
+    assert.equal(await menu.count(),1,'the same single menu survives viewport changes');
+   }
    await p.evaluate(()=>{location.hash='#branches';});
    await p.locator('[data-language-sibling]').click();
    await p.waitForURL(u=>u.pathname.endsWith(current+(fr?'':'fr.html'))&&u.hash==='#branches');
@@ -89,6 +118,7 @@ try{
    const p=await off.newPage();
    assert.equal((await p.goto(new URL(current+(lang==='fr'?'fr.html':''),base).href)).status(),200);
    assert.equal(await p.locator('#sources a').count(),7);
+   assert.equal(await p.locator('.page-heading .isc-overview-stat').count(),2);
    assert.match(await p.locator('#representation').innerText(),/380/);
   }finally{await off.close();}
   console.log('PASS ISC Black employees',lang,width,'scope, selectors, download, no-JS sources and alternate route');

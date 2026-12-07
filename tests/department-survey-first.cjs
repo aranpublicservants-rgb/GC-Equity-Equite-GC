@@ -104,6 +104,8 @@ function ordered(list,...ids){
     }
     const workCSV=await csv(page,work),surveyCSV=await csv(page,survey);
     assert.equal(workCSV.toString().trim().split(/\r?\n/).length,wanted.rows+1);
+    {const [notes]=await Promise.all([page.waitForEvent('download'),work.locator('button.dp-static-export').nth(1).click()]),text=fs.readFileSync(await notes.path(),'utf8');
+     assert.ok(['Organi','Population','Source'].every(word=>text.includes(word)),'source notes name the organization, population and source');}
     assert.ok(surveyCSV.length>100);
     if(before){
      assert.deepEqual(workCSV,await csv(before,inSection(before,lang,k.work)),'executive table CSV byte-identical');

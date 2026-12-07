@@ -25,6 +25,8 @@ const TEXT={
   'Choisissez un groupe d’employés. Pour chaque organisation, le tableau présente les objectifs de 2024 déclarés pour ce groupe, sa représentation en 2021 et en 2025, et deux résultats de sondage comparés à un groupe de comparaison de la même organisation.'],
  groupLabel:['Employee group','Groupe d’employés'], filterLabel:['Show','Afficher'], searchLabel:['Find an organization','Trouver une organisation'],
  download:['Download this table (CSV)','Télécharger ce tableau (CSV)'],
+ networkTrackerContext:['For employee-network support, use the separate accountability tracker. It distinguishes reported commitments from evidence of delivery.','Pour le soutien aux réseaux d’employés, consultez le suivi distinct de la reddition de comptes. Il distingue les engagements déclarés des preuves de leur réalisation.'],
+ networkTrackerLink:['Open the employee-network support tracker','Ouvrir le suivi du soutien aux réseaux d’employés'],
  recordTitle:['Organization record','Dossier de l’organisation'],
  recordIntro:['Read what an organization committed to, the goals it reported, and the published results for the same organization.','Consultez les engagements d’une organisation, les objectifs qu’elle a déclarés et les résultats publiés pour cette même organisation.'],
  orgLabel:['Organization','Organisation'], rgroupLabel:['Survey results for','Résultats de sondage pour'],
@@ -365,6 +367,7 @@ function renderRecord(){
 }
 
 function renderStatic(){
+ const tracker=$('cta-network-tracker');if(tracker)tracker.href='equity-history/employee-networks/support-tracker/?lang='+(fr()?'fr':'en');
  document.querySelectorAll('[data-i18n]').forEach(el=>{const t=TEXT[el.dataset.i18n];if(t)el.textContent=tr(t[0],t[1]);});
  document.title=tr('Call to Action: commitments and results by organization | GC Equity','Appel à l’action'+NB+': engagements et résultats par organisation | Équité-GC');
  $('cta-search').placeholder=tr('Name or part of a name','Nom ou partie d’un nom');
@@ -437,7 +440,25 @@ function renderFindings(){
   '<p class="cta-small">'+esc(tr('Sources: ','Sources'+NB+': '))+f.src.map(L).join('; ')+'</p></li>').join('');
 }
 function render(){renderStatic();renderFindings();renderCompare();renderRecord();}
-window._applyLang=function(){render();};
+function restoreRecordState(){
+ const p=new URLSearchParams(location.search);
+ const org=p.get('org');
+ const selected=org&&(CTA.organizations.find(o=>o.id===org)||CTA.organizations.find(o=>o.site_name===org||o.pses_name===org||o.name_en===org));
+ const fallback=CTA.organizations.find(o=>o.id==='privy-council-office')||CTA.organizations[0];
+ state.org=(selected||fallback).id;
+ const g=p.get('group');
+ state.group=state.rgroup=GROUPS.some(x=>x.k===g)?g:'v';
+ return !!selected;
+}
+window._applyLang=function(){if(CTA)render();};
+window.addEventListener('popstate',()=>{
+ const next=new URLSearchParams(location.search).get('lang');
+ const changed=(next==='en'||next==='fr')&&document.documentElement.lang!==next;
+ if(changed)document.documentElement.lang=next;
+ if(CTA)restoreRecordState();
+ window._applyLang();
+ if(changed)document.dispatchEvent(new Event('langchange'));
+});
 
 function bind(){
  $('cta-group').addEventListener('change',e=>{state.group=e.target.value;state.rgroup=e.target.value;$('cta-rgroup').value=state.rgroup;renderCompare();renderRecord();syncURL();});
@@ -458,13 +479,10 @@ async function load(){
   const fail=()=>{document.querySelectorAll('[data-i18n]').forEach(el=>{const t=TEXT[el.dataset.i18n];if(t)el.textContent=tr(t[0],t[1]);});renderFindings();$('cta-loading').textContent=tr('The data could not be loaded. Reload the page to try again.','Les données n’ont pas pu être chargées. Rechargez la page pour réessayer.');};
   fail();window._applyLang=fail;return;
  }
- const p=new URLSearchParams(location.search);
- const org=p.get('org');if(org&&CTA.organizations.some(o=>o.id===org))state.org=org;else if(org){const m=CTA.organizations.find(o=>o.site_name===org||o.pses_name===org||o.name_en===org);if(m)state.org=m.id;}
- const g=p.get('group');if(GROUPS.some(x=>x.k===g)){state.group=g;state.rgroup=g;}
- if(!state.org){const pco=CTA.organizations.find(o=>o.id==='privy-council-office');state.org=(pco||CTA.organizations[0]).id;}
+ const hasBookmark=restoreRecordState();
  $('cta-loading').hidden=true;
  render();bind();
- if(location.hash==='#record'&&org)setTimeout(()=>{$('record').scrollIntoView();},60);
+ if(location.hash==='#record'&&hasBookmark)setTimeout(()=>{$('record').scrollIntoView();},60);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();
 })();

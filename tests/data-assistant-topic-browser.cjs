@@ -69,7 +69,10 @@ const server=http.createServer((req,res)=>{
    const u=new URL(to),relative=decodeURIComponent(u.pathname.slice(1));
    let file=path.join(root,relative); if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');
    assert(fs.existsSync(file),to);
-   if(u.hash)assert(fs.readFileSync(file,'utf8').includes('id="'+u.hash.slice(1)+'"')||u.hash==='#public-organization-comparison',to);
+   if(u.hash){
+    const id=u.hash.slice(1),dynamicHome=['public-organization-comparison','public-workforce-flow','public-salary-bands','public-survey','public-executives'].includes(id)&&file===path.join(root,'index.html');
+    assert(fs.readFileSync(file,'utf8').includes('id="'+id+'"')||(dynamicHome&&fs.readFileSync(path.join(root,'gc-dashboard.js'),'utf8').includes("sCard('"+id+"',")),to);
+   }
   }
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

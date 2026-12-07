@@ -8,6 +8,22 @@ const get=async p=>{const r=await fetch(new URL(p,base));if(!r.ok)throw Error('H
 const nf=v=>v==null?t('Unavailable','Indisponible'):Number(v).toLocaleString(fr()?'fr-CA':'en-CA',{maximumFractionDigits:2});
 let data,index,all=[],group='',org='',min=0,higher='',page=0,loading=false,failed=false,observer;
 const pageSize=25;
+const minimumChoices=[20,50,100,500];
+function restoreFilters(){
+ const q=new URLSearchParams(location.search),requestedGroup=q.get('q65group')??q.get('group'),requestedOrg=q.get('q65org')??q.get('org')??q.get('dept'),requestedMin=Number(q.get('q65min')),requestedHigher=q.get('q65higher');
+ group=data.groups.some(g=>g.key===requestedGroup)?requestedGroup:'';
+ org=Object.hasOwn(data.organizations,requestedOrg)?requestedOrg:'';
+ min=minimumChoices.includes(requestedMin)?requestedMin:0;
+ higher=requestedHigher==='1'||requestedHigher==='2'?requestedHigher:'';
+ page=0;
+}
+function rememberFilters(){
+ const url=new URL(location.href);
+ for(const [key,value] of [['q65group',group],['q65org',org],['q65min',min],['q65higher',higher]]){
+  if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
+ }
+ if(url.href!==location.href)history.replaceState(history.state,'',url.href);
+}
 function labelGroup(g){return g.members.map(m=>fr()?m.fr:m.en).join(t(' and ',' et '))}
 /* Minimum responses apply to both groups; an unpublished count never passes a minimum. Group 1 or 2 higher means a positive or negative gap. */
 function filtered(){return all.filter(x=>(!group||x.group===group)&&(!org||x.slug===org)&&(!min||(x.na!=null&&x.nb!=null&&x.na>=min&&x.nb>=min))&&(!higher||(higher==='1'?x.gap>0:x.gap<0))).sort((a,b)=>Math.abs(b.gap)-Math.abs(a.gap)||a.slug.localeCompare(b.slug)||a.branch.localeCompare(b.branch)||a.group.localeCompare(b.group))}
@@ -27,10 +43,10 @@ function render(){
  el('p',t(nf(data.totalComparisons)+' published comparisons out of '+nf(data.totalPossible)+' possible branch and group combinations, across '+nf(Object.keys(data.organizations).length)+' indexed organizations. '+nf(data.totalPossible-data.totalComparisons)+' combinations excluded because both percentages were not published.',nf(data.totalComparisons)+' comparaisons publiées sur '+nf(data.totalPossible)+' combinaisons possibles de directions et de groupes, dans '+nf(Object.keys(data.organizations).length)+' organismes indexés. '+nf(data.totalPossible-data.totalComparisons)+' combinaisons exclues faute de deux pourcentages publiés.'),root);
  el('p',t('Sorted by absolute percentage-point difference, not by severity or proof of discrimination. The difference is group 1 minus group 2; response counts are rounded and small samples can be unstable. Groups can overlap across comparisons. Missing percentages are excluded; no missing counts are reconstructed. Zero means a published zero, not a suppressed result.','Tri selon l’écart absolu en points de pourcentage, et non selon la gravité ou une preuve de discrimination. L’écart est le groupe 1 moins le groupe 2; les nombres de réponses sont arrondis et les petits échantillons peuvent être instables. Les groupes peuvent se chevaucher entre les comparaisons. Les pourcentages manquants sont exclus; aucun nombre manquant n’est reconstitué. Zéro correspond à une valeur zéro publiée, et non à un résultat supprimé.'),root);
  const controls=el('div',undefined,root);controls.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem';
- function select(id,label,items,value,change){const wrap=el('div',undefined,controls),l=el('label',label,wrap),s=el('select',undefined,wrap);l.htmlFor=s.id=id;s.style.cssText='display:block;width:100%;max-width:100%;padding:.55rem;font:inherit';for(const [v,txt] of items){const o=el('option',txt,s);o.value=v}s.value=value;s.onchange=()=>{change(s.value);page=0;results()}}
+ function select(id,label,items,value,change){const wrap=el('div',undefined,controls),l=el('label',label,wrap),s=el('select',undefined,wrap);l.htmlFor=s.id=id;s.style.cssText='display:block;width:100%;max-width:100%;padding:.55rem;font:inherit';for(const [v,txt] of items){const o=el('option',txt,s);o.value=v}s.value=value;s.onchange=()=>{change(s.value);page=0;rememberFilters();results()}}
  select('q65-gap-group',t('Employee group comparison','Comparaison des groupes d’employés'),[['',t('All group pairs','Toutes les paires de groupes')],...data.groups.map(g=>[g.key,labelGroup(g)])],group,v=>group=v);
  select('q65-gap-organization',t('Department or agency','Ministère ou organisme'),[['',t('All indexed organizations','Tous les organismes indexés')],...Object.entries(data.organizations).sort((a,b)=>(fr()?a[1].fr:a[1].en).localeCompare(fr()?b[1].fr:b[1].en,fr()?'fr':'en')).map(([id,o])=>[id,fr()?o.fr:o.en])],org,v=>org=v);
- select('q65-gap-min',t('Minimum responses in each group','Nombre minimal de réponses dans chaque groupe'),[['0',t('Any published result','Tout résultat publié')],...[20,50,100,500].map(n=>[String(n),t(nf(n)+' or more',nf(n)+' ou plus')])],String(min),v=>min=Number(v));
+ select('q65-gap-min',t('Minimum responses in each group','Nombre minimal de réponses dans chaque groupe'),[['0',t('Any published result','Tout résultat publié')],...minimumChoices.map(n=>[String(n),t(nf(n)+' or more',nf(n)+' ou plus')])],String(min),v=>min=Number(v));
  select('q65-gap-higher',t('Higher share answering yes','Proportion de oui la plus élevée'),[['',t('Either group','L’un ou l’autre groupe')],['1',t('Group 1','Groupe 1')],['2',t('Group 2','Groupe 2')]],higher,v=>higher=v);
  const download=el('button',t('Download filtered comparisons (CSV)','Télécharger les comparaisons filtrées (CSV)'),root);download.className='gcw-btn';download.type='button';download.style.margin='1rem 0';download.onclick=()=>exportCSV(filtered());
  const status=el('p','',root);status.id='q65-gap-status';status.setAttribute('role','status');const out=el('div',undefined,root);out.id='q65-gap-output';results()
@@ -52,9 +68,9 @@ async function load(){if(data||loading)return;loading=true;failed=false;observer
  const [manifest,idx]=await Promise.all([get('assets/branch-q65-gaps.json'),get('assets/department-branch-index.json')]);if(manifest.schema!==1||manifest.measure!=='AGREE'||manifest.question.id!=='Q65')throw Error('Unexpected manifest');
  const parts=await Promise.all(manifest.shards.map(get)),seen=new Set(),result=[];for(const part of parts)for(const [slug,o] of Object.entries(part.organizations)){if(seen.has(slug)||!idx[slug]||String(idx[slug].id)!==o.sourceId||o.rows.length!==manifest.organizations[slug]?.comparisons)throw Error('Organization mismatch');seen.add(slug);for(const [branch,group,a,b,na,nb,gap] of o.rows){if(!idx[slug].branches.some(x=>String(x.id)===branch)||!manifest.groups.some(x=>x.key===group)||![a,b].every(v=>Number.isFinite(v)&&v>=0&&v<=100)||Math.abs(gap-(a-b))>1e-6)throw Error('Invalid comparison');result.push({slug,branch,group,a,b,na,nb,gap})}}
  if(seen.size!==Object.keys(idx).length||result.length!==manifest.totalComparisons)throw Error('Incomplete index');
- data=manifest;index=idx;all=result;
- {const params=new URL(location.href).searchParams,o=params.get('org')||params.get('dept'),g=params.get('group');if(o&&data.organizations[o])org=o;if(g&&data.groups.some(x=>x.key===g))group=g}
+ data=manifest;index=idx;all=result;restoreFilters();
  }catch{failed=true;data=null}finally{loading=false;render()}}
- render();if(location.hash==='#q65-comparisons')load();else if(typeof IntersectionObserver==='function'&&navigator.connection?.saveData!==true){observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load()},{rootMargin:'150px'});observer.observe(root)}
+ render();if(location.hash==='#q65-comparisons'||['q65group','q65org','q65min','q65higher'].some(k=>new URLSearchParams(location.search).has(k)))load();else if(typeof IntersectionObserver==='function'&&navigator.connection?.saveData!==true){observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load()},{rootMargin:'150px'});observer.observe(root)}
+ window.addEventListener('popstate',()=>{if(data){restoreFilters();render()}});
  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();

@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - isc/index.html
+      - isc/snps-2021.js
+      - scripts/build-isc-snps-2021-extracts.py
+      - tests/isc-2021-and-comparison-evidence.cjs
       - 'isc/branch-*.js'
       - assets/department-branch-widget.js
       - isc/branch-comparison.css
@@ -40,3 +43,4 @@ jobs:
           node tests/isc-black-employees.cjs
           node tests/isc-disability-evidence.cjs
           node tests/isc-branch-visualization.cjs
+          node tests/isc-2021-and-comparison-evidence.cjs

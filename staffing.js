@@ -38,7 +38,7 @@ const TEXT={
  sgroupLabel:['Group','Groupe'], yearLabel:['Fiscal year','Exercice'],
  regionNote:['Regions with few appointments can show large changes from one year to the next.','Dans les régions où il y a peu de nominations, les pourcentages peuvent beaucoup varier d’une année à l’autre.'],
  studentsTitle:['Students: applicants and hires','Étudiants'+NB+': postulants et embauches'],
- studentsIntro:['Each group’s share of students who applied to advertised processes, and of students hired.','La part de chaque groupe parmi les étudiants qui ont postulé à des processus annoncés et parmi les étudiants embauchés.'],
+ studentsIntro:['Each group’s share of students who applied to advertised processes, and of students hired. The ratio divides the group’s share of hires by its share of applicants. It is not the percentage of applicants hired.','La part de chaque groupe parmi les étudiants qui ont postulé à des processus annoncés et parmi les étudiants embauchés. Le ratio divise la part du groupe parmi les étudiants embauchés par sa part parmi les postulants. Il ne s’agit pas du pourcentage de postulants embauchés.'],
  orgTitle:['Appointments by organization and employment equity self-identification','Nominations selon l’organisation et l’auto-identification aux fins de l’équité en matière d’emploi'],
  orgIntro:['From the Commission’s staffing dashboard: appointments in each organization, divided by whether the person self-identified as a member of an employment equity group in the Treasury Board employment equity data bank. The file does not say which groups are included.',
   'Tiré du tableau de bord de la dotation de la Commission'+NB+': les nominations dans chaque organisation, selon que la personne s’est auto-identifiée ou non comme membre d’un groupe visé par l’équité en matière d’emploi dans la banque de données sur l’équité en matière d’emploi du Conseil du Trésor. Le fichier n’indique pas quels groupes sont compris.'],
@@ -110,9 +110,18 @@ function renderFunnel(){
  $('st-latest').innerHTML=table('st-latest-t',tr('Share of applicants and of appointments by group, ','Part des postulants et des nominations selon le groupe, ')+fy(y),
   [tr('Group','Groupe'),tr('Applicants to advertised processes','Postulants aux processus annoncés'),tr('Appointments to the public service','Nominations à la fonction publique'),tr('Appointments ÷ applicants','Nominations ÷ postulants')],
   ORDER.map(k=>shareRow(gName(k),(A[y]||{})[k],(P[y]||{})[k])));
- $('st-funnel').innerHTML=table('st-funnel-t',tr('Share of applicants and of appointments by fiscal year: ','Part des postulants et des nominations selon l’exercice'+NB+': ')+gName(g),
+ const funnel=table('st-funnel-t',tr('Share of applicants and of appointments by fiscal year: ','Part des postulants et des nominations selon l’exercice'+NB+': ')+gName(g),
   [tr('Fiscal year','Exercice'),tr('Applicants to advertised processes','Postulants aux processus annoncés'),tr('Appointments to the public service','Nominations à la fonction publique'),tr('Appointments ÷ applicants','Nominations ÷ postulants')],
   years(A,P).map(yy=>shareRow(fy(yy),(A[yy]||{})[g],(P[yy]||{})[g])));
+ const host=$('st-funnel'),current=$('st-funnel-t');
+ if(!current){host.innerHTML=funnel;}
+ else{
+  const pending=document.createElement('template');pending.innerHTML=funnel;
+  const next=pending.content.querySelector('table');
+  current.caption.textContent=next.caption.textContent;
+  current.tHead.replaceChildren(...next.tHead.childNodes);
+  current.tBodies[0].replaceChildren(...next.tBodies[0].childNodes);
+ }
  const first=years(A).find(yy=>has(A[yy].w));
  $('st-funnel-note').textContent=tr('The applicant files have no figures for women before '+fy(first)+'. ▼ marks a ratio of 0.85 or less.','Les fichiers sur les postulants ne contiennent pas de données sur les femmes avant '+fy(first)+'. ▼ signale un ratio de 0,85 ou moins.');
 }
@@ -131,7 +140,7 @@ function renderDetail(){
 function renderStudents(){
  const S=D.students,g=state.stgroup;
  $('st-students').innerHTML=table('st-students-t',tr('Share of student applicants and of student hires by fiscal year: ','Part des étudiants postulants et des étudiants embauchés selon l’exercice'+NB+': ')+gName(g),
-  [tr('Fiscal year','Exercice'),tr('Student applicants','Étudiants postulants'),tr('Students hired','Étudiants embauchés'),tr('Hires ÷ applicants','Embauches ÷ postulants')],
+  [tr('Fiscal year','Exercice'),tr('Student applicants','Étudiants postulants'),tr('Students hired','Étudiants embauchés'),tr('Hire share ÷ applicant share','Part des embauches ÷ part des postulants')],
   years(S.applicants,S.hires).map(y=>shareRow(fy(y),(S.applicants[y]||{})[g],(S.hires[y]||{})[g])));
 }
 function orgLabel(n){const s=SPECIAL_LABEL[n];if(s)return tr(s[0],s[1]);const o=D.hiring[n];return fr()&&o&&o.fr?o.fr:n;}

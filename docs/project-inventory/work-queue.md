@@ -509,3 +509,141 @@ PR #67 reconciled with main 80a0e4d: use the existing generated shared section m
 - Owner brief points applied to branch charts: the department, branch, group and survey year appear above each branch view and in its table caption and CSV; charts open, not collapsed; red rule above each branch chart; no unexplained codes on screen (raw PSES column names now show plain labels on the department data viewers, downloads keep source names; publisher codes are in labelled CSV columns).
 - Also: "Compare Q65 discrimination gaps across departments" now passes the department (?org=) and the gaps page reads it; trend files are requested only for organizations in the published trend index (CSIS no longer requests two missing files); an overview block with no published figure for the chosen group shows a plain note instead of empty rows. Women's representation on the three bespoke pages (ISC, DFO, DND) points to their own representation section.
 - No data values changed. Not verified: live GitHub Pages deployment; ISC group subpages (owned by another helper) untouched.
+
+### W-claude-racialized — Racialized page naming, chart title spacing, 2SLGBTQIA+ labels (2026-12-06)
+
+- Group-page route labels in the shared workspace navigation and the website directory now read Racialized / Personnes racisées and 2SLGBTQIA+ (no "Pride:" prefix). The page masthead reads Racialized data hub. The generator (scripts/group_hub_racialized.py) and racialized-racises/index.html carry the same masthead text.
+- Chart titles built from bilingual headings no longer join English and French text (for example "OccupationsProfessions" on the Filipino page); assets/data-visuals.js now drops the other language's spans for every page, not only the Racialized page. Chart keys are unchanged.
+- Verified already in place and left as is: Racialized hero links to Asian public servants and Filipino public servants; the contents menu precedes the charts; the homepage Equity groups list shows 2SLGBTQIA+ and does not list Youth and students (still reachable under workplace rights and support).
+- Limits: groups-hub generator was not re-run (needs the PSES cache); search index and semantic vectors were not changed. data/checksums.sha256 refreshed for assets/data-visuals.js only.
+
+### W-claude-barriers — Barrier identification page reads as evidence (2026-12-06)
+
+`barrier-comparisons/` now draws each measure's chart open in the page flow (Q72, Q86, Q87, Q88 and the four representation tables), with a red divider between measures. Each chart carries the published public service comparator: the 2024 PSES "Public Service" row for the four survey questions (subset 1, values and rounded response counts copied as published) and the 2025 Treasury Board "Total" row for representation and availability. Each measure has a short "what this shows" and "what it cannot show" text with no causal, discrimination or significance claims. The left menu keeps the measure and organization filters and adds section links. Downloads sit beside each chart: SVG, PNG and a labelled CSV of the displayed (filtered, sorted) rows with the comparator row; the existing full and filtered table CSVs are unchanged. `assets/data-visuals.js` skips tables marked `data-gce-own-chart` so the per-table "View chart" panel is not duplicated; the chart explorer still lists them. The frozen search benchmark was not touched. Checks: `scripts/check-barrier-source-cells.py` (now verifies comparators against source), `tests/barrier-comparisons-flow.cjs`, new `tests/barrier-evidence-reading.cjs`. Limitation: the Treasury Board Total is core public administration, not the wider PSES "Public Service" population; the two comparators are not interchangeable.
+
+### W-claude-deptux — department page usability fixes (2026-12-06)
+
+- Branch claude/deptux-20261205. Scope: shared department page (assets/department-page.js and .css) and the ISC, DFO and DND pages (app.js, site.css).
+- /isc/, /dfo/ and /dnd/ now read ?group= (same alias map as mainGroups) and set the employee group selects before the first change event. Group selects list main groups first and put every other published group in an optgroup; no option is removed.
+- Table words and figures wrap at word boundaries (overflow-wrap:break-word, word-break:normal); the table scroll wrapper keeps the page from overflowing at 390 px. Link-only cards use the full card width.
+- Table CSV downloads start with title, organization, year, population and source rows, then a blank line, then the unchanged header and data rows. File names are descriptive (organization, table title, language). Library CSV downloads of filtered records are unchanged.
+- Source links named only where publisher and dataset are known from the existing source names, the retained dataset registry or the page's own source label; other links keep "Published source N". Static labels are renamed at load by department-page.js; no page HTML was edited for this.
+- Header link relabelled "Comparison tables for this organization" / "Tableaux comparatifs de cet organisme" by scripts/patch-department-comparison-link-label.py (idempotent, --check). The department builder was not run; its label string was updated to match.
+- tests/department-survey-first.cjs updated for the CSV context rows. Not verified: DFO and DND explore.js guide group selectors and the DFO evidence snapshot selector do not read ?group=.
+### W-008 / Queue 5: integrate reviewed Waves 1 through 7 (2026-12-06)
+
+- Owner: Dot integration session. Apply the superseding `queue5-verified-waves1-7.patch` on `bc711f786837772816b67fa91a40fd82fb6341fd`; SHA-256 `e7c9b238ab27d784489190582374cb966c7bab05094303931e2dd653caa5f9fc`. All five commits applied with `git am` without conflicts. Imported local head: `b7e73d8`. Antigravity Section 13 and Gemini Section 8 record the upstream browser review and sign-off. The 18 reviewed files preserve the Website Directory changes from PR #251.
+- Atomically integrate the reviewed divider token correction in `assets/data-visuals.css` and the two Explorer dark-mode outline buttons, rebuild the assistant catalogue and regenerate `data/checksums.sha256`. Catalogue JSON changes only Explorer's byte count; three manifest entries change. No source rows or numerical results change. Compare all 15 changed HTML files against the base: every link, element ID and displayed number is preserved.
+- Fresh local verification: all 11 handoff suites pass, plus assistant catalogue and checksum `--check` passes. Local Chromium launcher is incomplete and the browser download is blocked with HTTP 403; browser regression and deployment verification remain required in the scoped pull request. Do not describe upstream browser renders as this session's own tests.
+- Existing overlap: open PR #256 also touches `website-directory/index.html` for a search reset control; this bundle changes its CSS only and does not import that PR. Preserve and reconcile that separate work if main advances. Other open navigation and department PRs remain separate.
+- Remaining: final candidate CI, unchanged-base check and deployment verification. The French Duty to Accommodate prose flag remains with Claude Track 6; this bundle does not edit that page. No screen-reader certification or whole-site completion claim.
+- Combined CI on `6d1fab6` exposed two integration issues in the coupled divider fix: the broad `.evidence-chart` asset selector kept a red divider in table-only mode, and the department-reading browser test still expected the retired `#B33C48` colour. Restrict native chart dividers to a visible rendered plot, matching the shared shell's existing condition. Keep the reading test's strict colour assertion and update its expected RGB to the owner-approved `#B23844`; no assertions are removed. Regenerate the checksum and require fresh browser CI on the corrected candidate. The original 18-file patch remains unchanged.
+
+- Full-site axe on `c01309f` checked 299 pages in English and French with zero overflow or load errors, and found one French phone `scrollable-region-focusable` failure at the Accessibility Standards Canada table in the employee-network support tracker. Add `tabindex="0"` to that exact scrolling table, preserving its native table semantics, all source cells and links. All other 20 workflows passed on that candidate; require fresh full-site and keyboard verification after this scoped markup fix.
+
+- The axe finding was one rule with 100 affected table nodes, not one affected table. The first targeted fix removed one node; the next full scan reported the remaining 99. Replace that isolated attribute with a common tracker routine that makes each actual horizontal table scroller focusable after initial layout, filtering, language/display changes, font loading and resize. Non-scrolling and hidden tables do not gain an extra tab stop. Keep all axe and keyboard assertions enabled and require a fresh whole-site run.
+- The broad tracker routine on `b62f44d` resolved the organization-table findings. The full scan reported one remaining scrolling summary table outside `.org`. Extend the routine to every table in the tracker document, retaining the same actual-overflow and visibility conditions. The keyboard workflow and the other 20 workflows passed; rerun the complete accessibility gate on this final selector correction.
+
+### Public Service Employee Survey page (owner request 2026-12-06)
+- **Change:** new `public-service-employee-survey/` brings together, under one organization and question picker: results over time (existing checked trend files, 2008 to 2024), 2024 results by employee group, 2024 results by organizational unit (published subset 7), and 2024 branch results by employee group (existing `data/pses-2024-branches`). CSV beside each table; English and French. Linked from the home page "Equity across the public service" tasks, the directory and sitemap. Data built by `scripts/build-pses-page-data.py <pses-data checkout>`.
+- **Verification:** `check-site.py` passes. Organization totals equal the stored 2024 subset 1 file (14,555 cells, no mismatch); 67,097 values equal the checked department profiles; 40,779 Indigenous Services Canada branch-by-group rows equal EELEVEL2ID; 557 branch codes carry the same names in both published files. Headless Chromium, desktop and phone, English and French: no script errors or sideways page scroll.
+- **Limitations:** history covers only questions with unchanged wording (not Q58 or Q65); history for three former organizations is not selectable; branch-by-group results exist only for the organizations, groups and second-level units in EELEVEL2ID. The existing duplicate shared header (PR 255) also appears here. No screen reader review.
+
+### Biggest gaps view on the survey page (owner request 2026-12-06)
+- **Change:** `public-service-employee-survey/#gaps` ranks employee groups, top-level branches, and six equity groups within branches by the size of the gap from the whole-organization result for the chosen question and answer, with response counts. The 20 largest show on screen; the CSV holds every ranked row. Suppressed and unpublished cells are not ranked; publisher unit 999 is left out.
+- **Verification:** `check-site.py` passes. Indigenous Services Canada Q65: 55 group-within-branch rows equal EELEVEL2ID, gap arithmetic and order rechecked. Headless Chromium desktop and phone, English and French, no script errors or sideways page scroll.
+- **Limitations:** differences of rounded published percentages; no significance test; overlapping groups appear as separate rows. No screen reader review.
+
+
+### 2026-12-06: accommodation page missing-value labels and maintenance warning
+
+- Accommodation comparison tables now show "Not available" / "Non disponible" in place of em dash placeholders, with both explanatory notes updated. No data values or CSV exports changed. `MAINTAINING.md` now opens with the department-builder warning.
+- Checks: `scripts/check-site.py`, `tests/workplace-topic-comparisons.cjs`, and a local browser check of the page (English and French, 390 and 1440 px: no visible em dashes, page overflow or script errors).
+- Remaining: not deployed or checked on the live site; draft pull request awaiting the owner's approval to merge.
+
+
+### W-008 / CAP-002: reconcile PR #254 (2026-12-07)
+
+- Review owner: Codex integration session. Merge current main `2d6a09fff10591e4415399ecea69b339c7f91480` into the existing overview branch. Retain the current Q65 saved-filter and browser-history logic, accepting the generic department/group parameters used by the overview link only when the explicit Q65 parameter is absent. Preserve all concurrent source and layout changes.
+- The overview keeps PSES 2024, staffing 2025 and representation 2025 as separate measures with their own comparators. Source reading confirms ISC racialized Q65/Q58/Q42 values of 11/14/48 and departmental comparators of 10/16/46 in the committed profile. No source cells or suppressed values changed.
+- Avoid assigning a source-specific reason to the 9999 sentinel in the overview; label it unavailable. A failed or absent result in this view does not establish that the publisher omitted it. Added a browser regression for profile parameters and explicit saved-Q65 filter priority.
+- Syntax, all department contracts and dedicated department checks pass locally. Full-site and exact-candidate rendered checks are pending; results will be recorded in this PR. No publication claim.
+
+## W-claude-headers
+
+- Branch claude/headers-20261205. Pages that load gc-workspace.js showed the workspace header (#gcw-header) above the shared header (#gce-global-shell): two brands, two navigations, two language controls. The shared shell now moves #gcw-header into itself (gc-shared-shell.js) and hides the duplicate brand, three-area links and language button, which the shared controls operate. Search and Tools and guides (saved evidence, briefing, compare, history, assistant) stay in the header. The breadcrumb moves below the header. The homepage keeps its own arrangement.
+- The collapsed "Explore charts and data" panel is placed after the page title (assets/data-visuals.js). Department profiles and the racialized hub keep their own placement.
+- Phone header is compact (gc-shared-shell.css) and the section menu is shorter. The "not an official website" note is hidden in the phone header only; the footer carries it.
+- Not changed: communities/black, search ranking, data. The shared stylesheet version marker is unchanged, so cached stylesheets refresh on the normal cache cycle.
+
+
+### 2026-12-06: department table downloads and guide group preselection (pull request #225)
+
+- Table data downloads keep column headings on row 1, match main's content byte for byte, and have a separate "source notes" download. DFO and DND guides honour `?group=`.
+- Checks: `scripts/check-site.py`, department survey-first (with main baseline), ISC and DND reader flows, ISC group links, and a local DFO/DND guide check in both languages.
+- Remaining: French titles for the Indigenous representation and visible-minority subgroup sources and the 2025 staffing survey were matched to canada.ca; the other French source labels remain unverified descriptions; draft, not merged or deployed.
+
+### W-claude-home — homepage defects: organization acronyms, phone tables, history anchor, sticky buttons, DFO redirect (2026-12-06)
+
+- Organization picker: added an `acronyms` list (English and French forms certain from published applied titles) to 92 profiles in assets/department-pages.json, kept apart from `aliases` so the Site Assistant name matching is unchanged. Exact acronym or name matches rank first, then names that start with the query, then other matches. Enter in the search box opens the top match. The Site Assistant search and its ranking were not touched.
+- The 2024 survey tables had a 477 px question column on a 390 px screen, which pushed every number off screen. The question column is now capped at 10.5rem below 741 px.
+- The "Explore equity history" card now targets `#public-equity-history`. The table card keeps `#public-history`, so the generated section links and the smoke test selector stay valid. A bookmark to `#public-history` now lands on the table card.
+- On phones the Site Assistant and Menu buttons are no longer sticky.
+- dfo-equity.html forwards the query string and hash with a script; the meta refresh stays as the fallback.
+- Not fixed: dfo/ itself replaces ?lang=fr with ?lang=en when a hash is present.
+
+### W-claude-isc — ISC group subpages follow-up (2026-12-06)
+
+The Racialized employees, Black employees and Employees with disabilities subpages under `isc/` already existed and are linked from the ISC department page (`nav.isc-group-profiles`); this change extends them rather than adding pages.
+
+- Racialized subpage: title and description no longer say ARAN (now "GC Equity" / "Équité GC"). The "160" tile is the Treasury Board published gap (expected 1,919, counted 1,759, table 2025, ISC row); it is not derived from rounded percentages, so it is kept and now states "Gap published by TBS".
+- Black and disability subpages: the generated chart beside the first table opens automatically (the shared chart widget allows one open chart at a time, so later tables keep their "View chart" control). Each page's own charts were already open.
+- ISC department page: employee-group survey trend tables (`details.dp-group-trend`) open by default through an inline script; `assets/department-branch-widget.js` and `assets/department-trends.js` are untouched.
+- Not done: ISC SNPS 2021 visible-minority and disability breakdowns (`isc/data/source-f5061dc91470.csv.gz`, `source-d42ff91ccded.csv.gz`) and TBS 2017 to 2020 representation (`data/tbs-departmental-representation-2017-2025.json`) are in the repo but not yet on the group subpages.
+- Verification: check-site, check-dedicated-departments, check-bilingual, check-internal-links pass; tests/isc-black-employees, isc-disability-evidence, isc-reader-flow, isc-employee-group-links, isc-branch-visualization pass. isc-racialized-reading-flow and check-dfo.py fail the same way on unmodified main.
+
+### W-claude-isc (follow-up 2) — ISC 2021 staffing survey and Black comparison groups (2026-12-06)
+
+- Racialized employees and Employees with disabilities subpages: new "Earlier staffing survey: 2021" section (`isc/snps-2021.js`) with one question selector, a table with a download beside it, and a link to the full ISC extract. Extracts `isc-snps-2021-visible-minorities.csv` and `isc-snps-2021-disability.csv` are written by `scripts/build-isc-snps-2021-extracts.py` from the retained ISC source files (`isc/data/source-f5061dc91470.csv.gz`, `source-d42ff91ccded.csv.gz`) with the PSC 2021 question wording; blank published cells stay "Not published".
+- The 2021 file publishes visible minority only as yes or no, so there is no Black subgroup; the Black pages say so and link to the visible-minority section.
+- Black page 2024 PSES table now shows Black respondents, employees who are not Black (EEDV_19 = 2) and all ISC respondents as three separate groups, each with its rounded response count, and the download carries all columns.
+- TBS 2017 to 2020: not added. The TBS file has ISC only from March 31, 2021; earlier years are in Health Canada and CIRNAC rows. A note on all three pages says so; no combining or estimating.
+- Verification: `tests/isc-2021-and-comparison-evidence.cjs` (new); `tests/isc-black-employees.cjs` updated for the new table columns.
+
+## W-claude-black
+
+- Scope: `communities/black/` (Black employees in the federal public service). December 6, 2026.
+- History check: the page's 10 commits since November 26 only added content, so no earlier section was restored. The 2025 (GC-0165, STA_14A) and 2023 (GC-0140, STA_56 and STA_57) staffing views, region, occupation, recruitment, hires and promotions, pay, executive levels, 2024 and 2022 survey, accommodation, department comparison and briefing builders were all kept.
+- STA_57: 22.4% is the public service value and 16.2% is the labelled Fisheries and Oceans Canada value. Both match the 2023 subgroup files. 23.3% appears only as the Fisheries and Oceans Canada 2025 STA_14A value (base 109), which matches GC-0165, and is kept under that label.
+- Changes: removed the second local header (language, colour theme and text size) so the shared header is the only visible one; the language buttons stay in the page, hidden, because the shared language button operates them. The 2024 survey comparator is labelled "all respondents", not "all employees". The three exact-value chart panels have their download beside the chart, and the 2024-25 hires, workforce, promotions and executives chart now has exact values and a download. `.black-chart-block` carries the red line. Teal accents are the shared blue.
+- Verification: `python3 scripts/check-site.py`, `tests/black-staffing-2025-source.py`, `tests/black-staffing-2025-browser.cjs`, `tests/black-evidence-flow.cjs`, `tests/black-direct-downloads.cjs`. All 86 published 2023 org values were also checked against `data/restored/org/f06efd66f718f45901/`.
+- Remaining: 2024 survey, TBS representation, pay, executive and promotion-study figures were not recomputed from a source file in this repository for this change. Detailed accessibility review is not done.
+
+### W-claude-hubs — Group hub downloads, kept selections, sturdier loading, search and Call to Action link (2026-12-06)
+
+- Brings the improvements of PR #120 (origin/pr120, related #138) onto main eb9d218. Racialized and Pride hubs: a CSV download of the displayed results and a copy-link button beside the survey, organization and branch results; selections kept in the page address; language kept across visits; optional representation and staffing files that fail to load no longer block survey results; stale branch requests are ignored. Workspace search lists both hubs and shows each page destination once. Call to Action links to the employee-network support tracker in both languages.
+- Search ranking: the scoring in `searchDocs` is unchanged. The frozen benchmark and replay scripts use `gc-built-in-ai.js`, which is not changed. Over 77 queries and 4 type filters, the relative order of existing results did not change.
+- Limitation: displayed-results CSV exports only what is shown. No data files changed, so `data/checksums.sha256` is unchanged.
+
+### W-claude-indigfr — French Indigenous tool at parity with English (2026-12-06)
+
+`communities/indigenous/fr.html` is now the English interactive page in French, with the same twelve views, selectors (size band, order, question, organization), one-organization view, five Many Voices, One Mind pillar views, comparison, barrier scan, request generator and CSV downloads (current results, all organizations, pillar table, barrier scan). Both pages run the same script and the same DATA and PROF objects, so figures are identical. `scripts/build-indigenous-fr.py` regenerates fr.html from index.html. The original French static tables (all organizations, representation, scan, staffing paragraph, sources) are kept in a collapsed section at the bottom (`#tableaux-statiques`), and the French 2025 staffing survey card sits in the staffing view. Question wording is the official French PSES 2024 text already in `racialized-racises/data/csv/pses2024-all-questions-by-group.csv`; organization names come from `data/department-identity-crosswalk.json`. Shell change: the native section menu now also applies to fr.html. New test `tests/indigenous-french-parity.cjs` compares French and English figures; `tests/indigenous-evidence-flow.cjs` French assertions were updated for the new structure.
+
+- Limits: pillar names, the "survival ratio" label, the "Micro-organismes regroupés" label and the Deputy Minister Champion wording are site translations, not found as official French text in the repository. Old French short labels remain only in the static table. Not verified on the deployed site.
+
+### W-008 / CAP-041 and CAP-042: reconcile PR #224 (2026-12-07)
+
+- Review owner: Codex integration session. Merge current main `2d6a09fff10591e4415399ecea69b339c7f91480` into PR #224 without rewriting the existing branch. Preserve the barrier page chart integration, Wave 7, directory reset and all concurrent source links. Resolve the checksum from the combined chart script and keep both inventory records.
+- Scope: bilingual chart labels and existing Racialized / 2SLGBTQIA+ navigation labels. No published numerical cells, source datasets, search scoring or routes changed.
+- Verification: full `scripts/check-site.py`, `scripts/check-all-department-pages.py` (278,343 source reading cells), workspace checks and the 5,117-file checksum manifest pass locally. Browser and hosted candidate checks remain pending. Exact tested commit and hosted checks will be recorded in the PR before release. No live-publication claim.
+
+### W-008 / CAP-001, CAP-002, CAP-010, CAP-011, CAP-037, CAP-041 and CAP-042: priority PR integration (2026-12-07)
+
+- Owner: Codex integration session. PR #224 merged as `8bdd3421ea761c2181b3d597e111ca09ea2ca4a9` after all 17 current-candidate checks passed. The remaining priority branches #254, #255, #225, #219, #220, #221, #222 and #226 are reconciled into PR #254 against that main commit. Existing branch histories are retained as merge parents. See the PR description for the exact submitted tree, checks and publication status.
+- Preserve the current main survey page, its home entry, source links, Q65 saved filters, Wave 7 and all routes. Retain the older `#public-history` fragment as an alias to the history section. The workspace's Search and Tools and guides move into the single shared header. Source notes and displayed-only data exports stay separate.
+- Keep acronym lookup in its own metadata file, read by the homepage. The organization registry and disabled legacy department builder are identical to main; no whole-page regeneration is introduced. Verify aliases against the official institution directories and agency sources. Remove the proposed CAF acronym from the civilian DND lookup.
+- Independent source review: all 2,696 rows in the added ISC 2021 staffing extracts match the retained ISC-only source files and official bilingual question wording. Empty source cells remain empty; the page explains weighted estimates, rounded displayed percentages and the absence of a Black subgroup in those 2021 files. No older published data is replaced.
+- French Indigenous tools use the same data and calculations as English. Keep the current French static content and source links in the fallback fragment. Correct the strategy name to Unis dans la diversité using the official French source. Identify the five survey themes as this resource's grouping; retain every numerical observation and group assignment.
+- Reconcile Black chart dividers at the actual chart edge so the existing strict palette check remains meaningful. The racialized reader test now requires the unique Search and Tools controls inside the shared header and still tests the language switch, charts, downloads and community routes. Add the ISC 2021 and comparison suite to CI.
+- Local verification already passed: changed JavaScript syntax, dedicated department source and section checks, 40,645 bilingual pairs, workspace checks, French generator idempotence and comparison-label updater idempotence. Full-site validation and hosted combined browser checks remain required. No whole-site completion or live-publication claim.
+- Details and source references: `docs/priority-pr-integration-2026-12-07.md`. #258 remains draft; Drive and pses-data changes remain outside this integration. #229 is held for its separate builder and browser failures. Older PRs are not closed solely because of their age.

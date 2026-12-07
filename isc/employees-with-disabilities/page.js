@@ -74,4 +74,8 @@ if(!placeMenu()){
  observer.observe(document.body,{childList:true,subtree:true});
 }
 phone.addEventListener('change',placeMenu);
+
+// Open the published chart beside each table once it is built.
+(()=>{const seen=new WeakSet();const go=()=>document.querySelectorAll('.dv-local-options:not([open]) > summary').forEach(s=>{const d=s.parentElement;if(seen.has(d))return;seen.add(d);s.click();});
+go();new MutationObserver(go).observe(document.body,{childList:true,subtree:true});})();
 })();
