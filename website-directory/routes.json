@@ -972,6 +972,18 @@
     "group": "departments"
   },
   {
+    "path": "isc/indigenous-employees/fr.html",
+    "en": "Employés autochtones à Services aux Autochtones Canada",
+    "fr": null,
+    "group": "departments"
+  },
+  {
+    "path": "isc/indigenous-employees/",
+    "en": "Indigenous employees at Indigenous Services Canada",
+    "fr": null,
+    "group": "departments"
+  },
+  {
     "path": "isc/racialized-employees/",
     "en": "Racialized employees at ISC",
     "fr": "Employés racialisés à SAC",
