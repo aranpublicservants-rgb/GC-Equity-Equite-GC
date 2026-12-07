@@ -722,7 +722,7 @@ def build_racialized():
     snq = json.load(open(ROOT / 'data/snps-2025-by-organization.json', encoding='utf-8'))['questions']
     cfg = {'dir': HUB, 'modified': ghp.MODIFIED,
            'title': {'en': 'Racialized | GC Equity', 'fr': 'Personnes racisées | Équité-GC'},
-           'mast': {'en': 'Racialized public servants data hub', 'fr': 'Carrefour de données sur les fonctionnaires racisés'},
+           'mast': {'en': 'Racialized data hub', 'fr': 'Carrefour de données sur les personnes racisées'},
            'description': 'Published Government of Canada data on racialized federal public servants: representation, workplace experience by racial group, staffing, promotions, executives, pay, and results by organization and branch.',
            'js': {'prefix': 'rac-', 'title': {'en': 'Racialized | GC Equity', 'fr': 'Personnes racisées | Équité-GC'},
                   'surveyFile': 'data/survey-2024.json', 'orgFile': 'data/pses-orgs-2024.json', 'branchDir': 'data/branches/', 'tbsFile': 'data/tbs-orgs-2025.json', 'snpsFile': 'data/snps-2025-orgs.json',
