@@ -3,8 +3,9 @@ const A=require('node:assert/strict');
 const {chromium}=require('playwright');
 const live=process.env.GCE_TEST_LIVE_BASE,base=live||'http://127.0.0.1:8398/';
 const prefix='/GC-Equity-Equite-GC/';
-const routes=['racialized-employees','black-employees','employees-with-disabilities'];
+const routes=['indigenous-employees','racialized-employees','black-employees','employees-with-disabilities'];
 const expected=[
+ [/autochtone/i,/indigenous/i],
  [/racialis|racis/i,/racialized/i],
  [/noir/i,/black/i],
  [/handicap/i,/disabilit/i]
@@ -22,7 +23,7 @@ const expected=[
   const menu=visible.locator('nav.isc-group-profiles');
   A.equal(await menu.count(),1);
   const links=menu.locator('a');
-  A.equal(await links.count(),3);
+  A.equal(await links.count(),4);
   A.ok(await visible.locator('article table').count()>=12,'original evidence remains in ISC department page');
   A.ok((await menu.boundingBox()).y<(await visible.locator('article').boundingBox()).y,'group links before data');
   for(let i=0;i<routes.length;i++){
@@ -41,7 +42,7 @@ const expected=[
    A.ok(await child.locator('main table, table').count()>0,'subpage displays original group evidence');
    await child.close();
   }
-  console.log('PASS ISC and all three group pages',lang,width);
+  console.log('PASS ISC and all four group pages',lang,width);
   await ctx.close();
  }
  } finally {await b.close();}

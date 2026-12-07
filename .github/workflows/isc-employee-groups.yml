@@ -11,6 +11,8 @@ on:
       - isc/branch-comparison.css
       - isc/black-employees/**
       - isc/employees-with-disabilities/**
+      - isc/indigenous-employees/**
+      - scripts/build-isc-indigenous-page.py
       - isc/racialized-employees/**
       - scripts/build-isc-page.py
       - tests/isc-employee-group-links.cjs
