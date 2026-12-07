@@ -665,6 +665,12 @@ The Racialized employees, Black employees and Employees with disabilities subpag
 - French staffing bookmarks were starting a smooth animation during page initialization. Initial bookmark restoration now uses instant scrolling in both languages; user-activated section navigation retains its existing behavior. The French generator reproduces the page. The unchanged bookmark viewport assertion must pass in the hosted browser.
 - Local full-site validation passes, including 2,011,833 branch rows; dedicated-department checks pass with 278,343 exact reading cells, workspace checks pass, the French generator is reproducible, and all 5,119 hosted-file checksums match. Fresh combined browser checks are required before merge. Local browser acquisition is blocked by the download host; no local rendered result is claimed. Exact submitted commit, tree and hosted results belong in PR #254.
 
+### W-002 / CAP-034: review the saved ordinary page-search update (2026-12-07)
+
+- Review owner: Codex release session. GitHub Actions generated `automation/page-search-47896242158-1` from main `01f8f0935485bb3355a89ef135d8db8d7ce80c21` but could not open a PR. Submit the existing generated ordinary page index through the connected release process without changing repository permissions.
+- The index grows from 53 to 60 unique page records and retains every previous URL. Seven added records point to existing ISC group pages, the French recourse page, bilingual Asian pages and the survey page. Seventeen existing page records change to reflect current published text. No source rows, ranking code, source-question index, statistical calculations or optional vectors change.
+- Add the ordinary page index and its existing regression workflow to that workflow's pull-request paths so its source, language, mobile, weak-match and search-control checks run before publication. Regenerate the full checksum manifest, preserve the QA-record correction and require current-base site and browser checks. This is page discovery coverage, not proof that every source is indexed or the French wording is complete.
+
 ### W-008 / W-025 / CAP-008: staffing bookmark and source-view verification (2026-12-07)
 
 - Release #254 passed all 56 workflows and 60 check jobs on `5baa0bd75543dde1d91de1097ee4ab42030dfd46`; merged as `53d764f0bb2da1fc3193b259298050d7bcd5b699` with an identical tree. A later automated FSWEP QA record superseded its Pages build without changing visitor code.
@@ -672,3 +678,5 @@ The Racialized employees, Black employees and Employees with disabilities subpag
 - The separate automatic search refresh saved `automation/page-search-47896242158-1` but GitHub Actions was denied permission to create its PR. No repository permission change is included here. Hosted verification is required before merging this test/workflow follow-up.
 
 - The FSWEP push-only QA workflow directly changed its tracked JSON record after the release and left exactly one checksum stale. Preserve that historical JSON record, update its checksum, and save future successful QA records as Actions artifacts using a read-only repository token. Retain every browser and source check and add the workflow's existing path list to pre-merge verification. This removes its direct main write and avoids a new Pages deployment for a QA timestamp. Verify both workflow suites before releasing the follow-up.
+
+- Search candidate reconciled with the verified #295 merge `4eea365414d1adbe75530ef91d10a2e7ac4cd629`, which passed all six checks. Preserve its read-only QA workflow and corrected report checksum. Exact search candidate, tree and current-base browser results are recorded in its PR.

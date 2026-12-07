@@ -27,6 +27,8 @@ on:
       - '.github/workflows/local-equity-ai-tests.yml'
   pull_request:
     paths:
+      - 'assets/local-search-pages.json'
+      - '.github/workflows/local-equity-ai-tests.yml'
       - 'gc-built-in-ai.js'
       - 'assets/department-*.js'
       - 'tests/local-equity-ai*'
