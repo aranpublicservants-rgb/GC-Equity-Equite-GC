@@ -19,14 +19,21 @@ class Links(HTMLParser):
             self.links.append(dict(attrs).get("href", ""))
 p = Links()
 p.feed(page)
-# The original 15 publisher URLs remain required. Historical partitions add
-# all manifest publisher URLs and repository-hosted, source-versioned files.
+# Keep the original 15 publisher URLs and both verified historical methods links.
+# Historical partitions also include publisher URLs and hosted, versioned files.
 external = [url for url in p.links if url.startswith("https://")]
 official = [u for u in external if urlparse(u).hostname in ("www.canada.ca", "open.canada.ca")]
 hosted = [u for u in external if u not in official]
 # Official source links may appear once in the publisher list and once in the hosted catalogue.
 assert len(set(hosted)) == len(hosted), "Duplicate hosted partition route"
-for section_id, count in (("pses-title", 11), ("documentation-title", 3), ("fswep-title", 1)):
+documentation_urls = {
+    "https://www.canada.ca/content/dam/canada/tbs-sct/migration/psm-fpfm/modernizing-modernisation/pses-saff/data/2014-documentation.xlsx",
+    "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-saff/2017/2017_PSES_Supporting_Documentation_Document_reference_SAFF_2017.xlsx",
+    "https://open.canada.ca/data/en/dataset/a2f9e2ca-237b-4dda-ba19-d52c84844b54/resource/f93d3fc3-94b7-4902-bbc1-21ebed7f0744",
+    "https://open.canada.ca/data/en/dataset/2e4a1eb3-82ba-4a14-a5a3-f40bc11660bf/resource/cd371005-0746-459c-8a8a-cec36b006343",
+    "https://open.canada.ca/data/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/25076d6a-84c0-48d0-97a9-f9d20ec2a10d",
+}
+for section_id, count in (("pses-title", 11), ("documentation-title", 5), ("fswep-title", 1)):
     section = re.search(r'<section aria-labelledby="' + section_id + r'">.*?</section>', page, re.S)
     assert section, section_id
     links = Links()
@@ -34,6 +41,8 @@ for section_id, count in (("pses-title", 11), ("documentation-title", 3), ("fswe
     urls = [u for u in links.links if u.startswith("https://")]
     assert len(urls) == count and len(set(urls)) == count, (section_id, len(urls))
     assert all(u in official for u in urls), section_id
+    if section_id == "documentation-title":
+        assert set(urls) == documentation_urls, "Unexpected survey documentation publisher links"
 manifest = json.loads((ROOT / "data/pses-large-manifest.json").read_text(encoding="utf-8"))
 sources = [s for d in manifest["datasets"] for s in d["sources"]]
 section = re.search(r'<section aria-labelledby="historical-partitions-title">.*?</section>', page, re.S)
