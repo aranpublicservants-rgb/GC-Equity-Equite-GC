@@ -502,7 +502,7 @@
    }const v=i>=0?String(i):shared?.get('chartPeriod');if(v!=null&&[...c.options].some(o=>o.value===v)){c.value=v;chosen=v==='all'?null:periodProfile(p,Number(v));if(chosen)e.periodByTable.set(r.table,String(p.rows[Number(v)][0]));}}const useGap=gap&&e.slot.querySelector('#gce-chart-gap-view')?.value==='gap';show(useGap?gap:chosen||p,!!chosen&&!useGap,!!useGap);if(shared)e.requested=null;
   }
   function enhance(table){
-   if(!table.isConnected||table.closest('.dv-widget,.dv-explorer,.gcw-dialog,.evidence-chart,[data-no-visual]'))return;
+   if(!table.isConnected||table.closest('.dv-widget,.dv-explorer,.gcw-dialog,.evidence-chart,[data-no-visual]')||table.closest('[data-gce-own-chart]'))return;
    const p=dataFor(table);if(!p)return;let w=widgets.get(table);if(w)w.dirty=false;
    if(!p.metrics.length||!p.dimensions.length){if(w){w.wrapper.removeAttribute('data-dv-hidden');w.host.remove();active.delete(w);widgets.delete(table);}return;}
    if(!explorer&&inView(table))mountExplorer();
