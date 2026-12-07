@@ -8,9 +8,16 @@ on:
       - tests/fswep-source-browser.cjs
       - data/open-canada-2026-11/psc-fswep-referrals/**
       - .github/workflows/fswep-browser-check.yml
+  pull_request:
+    paths:
+      - fswep-browser.html
+      - assets/fswep-browser.js
+      - tests/fswep-source-browser.cjs
+      - data/open-canada-2026-11/psc-fswep-referrals/**
+      - .github/workflows/fswep-browser-check.yml
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: gc-equity-fswep-browser-qa
   cancel-in-progress: false
@@ -34,9 +41,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Test English, French and desktop and mobile source browser
         run: node tests/fswep-source-browser.cjs
-      - name: Record passed browser verification in repository
+      - name: Record passed browser verification as an artifact
         run: |
-          mkdir -p data/qa
           python - <<'PY'
           import datetime, json, os
           from pathlib import Path
@@ -48,11 +54,11 @@ jobs:
             'completed_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'coverage': ['desktop Chromium','mobile Pixel 5 viewport','English','French','gzip decode','full row count','filter','sort','pagination','no JavaScript exceptions']
           }
-          Path('data/qa/fswep-browser.json').write_text(json.dumps(report, indent=2)+'\n')
+          (Path(os.environ['RUNNER_TEMP']) / 'fswep-browser.json').write_text(json.dumps(report, indent=2)+'\n')
           PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/qa/fswep-browser.json
-          git commit -m "Record successful bilingual FSWEP desktop and mobile browser QA"
-          git pull --rebase origin main
-          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fswep-browser-verification
+          path: ${{ runner.temp }}/fswep-browser.json
+          if-no-files-found: error
+          retention-days: 14
