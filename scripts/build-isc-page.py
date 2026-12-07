@@ -205,7 +205,8 @@ def employee_group_links(l):
  base='https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/'
  groups=(('racialized-employees/','Racialized employees at ISC','Employés racisés à SAC'),
          ('black-employees/','Black employees at ISC','Employés noirs à SAC'),
-         ('employees-with-disabilities/','Employees with disabilities at ISC','Employés en situation de handicap à SAC'))
+         ('employees-with-disabilities/','Employees with disabilities at ISC','Employés en situation de handicap à SAC'),
+         ('indigenous-employees/','Indigenous employees at ISC','Employés autochtones à SAC'))
  links=''.join('<a class="stat-card" href="'+base+slug+('?lang=fr' if fr else '')+'">'+E(pick(l,en,ft))+'</a>' for slug,en,ft in groups)
  return '<nav class="isc-group-profiles" aria-labelledby="'+lab+'"><p class="nav-title" id="'+lab+'"><strong>'+title+'</strong></p><div class="stat-grid">'+links+'</div></nav>'
 
