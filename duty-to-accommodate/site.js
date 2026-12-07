@@ -8,7 +8,7 @@ const msg=(en,fr)=>lang==="fr"?fr:en;
 function safe(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 function href(v){return /^https:\/\/[a-z0-9.-]+(?:\/|$)/i.test(v||"")?v:""}
 function numeric(v){if(v===""||v==null)return null;let n=Number(v);return Number.isFinite(n)?n:null}
-function formatted(v){return v===null?"—":v.toLocaleString(lang==="fr"?"fr-CA":"en-CA",{maximumFractionDigits:1})}
+function formatted(v){return v===null?msg("Not available","Non disponible"):v.toLocaleString(lang==="fr"?"fr-CA":"en-CA",{maximumFractionDigits:1})}
 function parseCSV(csv){
   csv=csv.replace(/^\uFEFF/,"");let rows=[],row=[],cell="",quoted=false;
   for(let i=0;i<csv.length;i++){
@@ -68,7 +68,7 @@ function render(){
     let note=r.social_model_plan_reviewed==="yes"?
       msg("A selected accessibility plan was checked for social-model wording. This is not a rating of the organization.","Un plan a été examiné pour la mention du modèle social. Ce n'est pas une note donnée à l'organisation."):
       msg("Plan wording not reviewed in this dataset.","Les termes du plan n'ont pas été examinés dans ce jeu de données.");
-    return '<tr><td><strong>'+safe(r.organization)+'</strong><details><summary>'+msg("View sources","Voir les sources")+'</summary><p class="fine">'+safe(note)+'</p><p>'+urls+'</p></details></td><td class="num">'+(value===null?"—":formatted(value)+"%")+'</td><td class="num">'+formatted(sample)+'</td><td class="num">'+(days===null?"—":formatted(days)+" "+msg("days","jours"))+'</td></tr>';
+    return '<tr><td><strong>'+safe(r.organization)+'</strong><details><summary>'+msg("View sources","Voir les sources")+'</summary><p class="fine">'+safe(note)+'</p><p>'+urls+'</p></details></td><td class="num">'+(value===null?msg("Not available","Non disponible"):formatted(value)+"%")+'</td><td class="num">'+formatted(sample)+'</td><td class="num">'+(days===null?msg("Not available","Non disponible"):formatted(days)+" "+msg("days","jours"))+'</td></tr>';
   }).join("")||'<tr><td colspan="4">'+msg("No results. Try another search.","Aucun résultat. Essayez une autre recherche.")+"</td></tr>";
   el("moreRows").hidden=filtered.length<=12;
   el("moreRows").textContent=shown<filtered.length?msg("Show more","Afficher plus"):msg("Show fewer","Afficher moins");
