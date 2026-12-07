@@ -41,7 +41,7 @@ blockquote{margin:8px 0 8px 16px;padding:6px 12px;border-left:3px solid #2e5aa8;
 .status-insufficient{color:#555}
 .hidden{display:none}
 footer{border-top:1px solid #ccc;margin-top:28px;padding-top:12px;font-size:.92rem;color:#444}
-.table-scroll{overflow-x:auto;max-width:100%}a{overflow-wrap:anywhere}table{overflow-wrap:anywhere}a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2e5aa8;outline-offset:3px}@media(max-width:650px){table{display:block;overflow-x:auto;max-width:100%}.org{padding:12px}.stat{flex:1 1 120px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}</style><link rel="stylesheet" href="../../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../../../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script>
+.table-scroll{overflow-x:auto;overscroll-behavior-inline:contain;max-width:100%}a{overflow-wrap:anywhere}.wrap table,.wrap table th,.wrap table td{overflow-wrap:break-word}a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2e5aa8;outline-offset:3px}@media(max-width:650px){table{display:block;overflow-x:auto;overscroll-behavior-inline:contain;max-width:100%}.wrap th,.wrap td{min-width:6.5rem}.org{padding:12px}.stat{flex:1 1 120px}}html[data-theme=dark] body,html[data-gce-display-theme=dark] body{background:#101c27;color:#edf4fb}html[data-theme=dark] :is(h1 span[lang=fr],h2 span[lang=fr],.note,.meta,footer,.tag-insufficient,.status-insufficient),html[data-gce-display-theme=dark] :is(h1 span[lang=fr],h2 span[lang=fr],.note,.meta,footer,.tag-insufficient,.status-insufficient){color:#c7d7e6}html[data-theme=dark] :is(.eyebrow,.tag),html[data-gce-display-theme=dark] :is(.eyebrow,.tag){color:#9bc9f7;border-color:#7bb5e8}html[data-theme=dark] :is(.status-later,.status-multi),html[data-gce-display-theme=dark] :is(.status-later,.status-multi){color:#7ee0a0}html[data-theme=dark] :is(th,blockquote),html[data-gce-display-theme=dark] :is(th,blockquote){background:#1a2d3f;color:#edf4fb;border-color:#4b657c}html[data-theme=dark] :is(td,.stat,.org,.controls input,.controls select),html[data-gce-display-theme=dark] :is(td,.stat,.org,.controls input,.controls select){background:#142331;color:#edf4fb;border-color:#4b657c}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}</style><link rel="stylesheet" href="../../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../../../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script>
 </head>
 <body>
 <main class="wrap"><nav aria-label="GC Equity / Équité-GC" style="padding:14px 0"><a href="../">Employee networks / Réseaux d’employés</a> · <a href="../../../#employee-network-history">GC Equity / Équité-GC</a> · <a href="#funded-networks">Funding register / Registre de financement</a></nav>
@@ -5246,6 +5246,19 @@ The report mentions consultation on accessibility. / Le rapport mentionne la con
 (function(){
 var search=document.getElementById('trk-search');
 var filter=document.getElementById('trk-filter');
+var tableFocusPending=false;
+function refreshTableFocus(){
+ document.querySelectorAll('table').forEach(function(table){
+  var scrollable=table.clientWidth>0&&table.scrollWidth>table.clientWidth+1&&/auto|scroll/.test(getComputedStyle(table).overflowX);
+  if(scrollable){table.setAttribute('tabindex','0');}
+  else{table.removeAttribute('tabindex');}
+ });
+}
+function queueTableFocus(){
+ if(tableFocusPending){return;}
+ tableFocusPending=true;
+ requestAnimationFrame(function(){tableFocusPending=false;refreshTableFocus();});
+}
 function apply(){
 var q=(search.value||'').toLowerCase();
 var f=filter.value;
@@ -5263,9 +5276,15 @@ el.classList.toggle('hidden',!(okQ&&okF));
 });
 var shown=document.querySelectorAll('.org:not(.hidden)').length;
 document.getElementById('trk-count').textContent=shown+(shown===1?' organization shown / ':' organizations shown / ')+shown+(shown<=1?' organisation affichée':' organisations affichées');
+queueTableFocus();
 }
 search.addEventListener('input',apply);
 filter.addEventListener('change',apply);
+window.addEventListener('resize',queueTableFocus);
+window.addEventListener('load',queueTableFocus);
+new MutationObserver(queueTableFocus).observe(document.documentElement,{attributes:true});
+if(document.fonts){document.fonts.ready.then(queueTableFocus);}
+queueTableFocus();
 })();
 </script>
 </main>

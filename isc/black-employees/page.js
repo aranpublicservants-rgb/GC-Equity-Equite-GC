@@ -14,6 +14,30 @@
   const number = v => v.toLocaleString(fr ? 'fr-CA' : 'en-CA');
   const fmt = (v, kind) => (kind === 'count' ? count(v) : validPercent(v)) ? number(v) : na;
 
+  // Keep the same contents menu. On phones the evidence comes before it.
+  const main = $('main');
+  const overview = main.querySelector(':scope > .page-heading');
+  function mountOverviewMenu(){
+    const layout = main.closest('.gce-page-layout');
+    const menu = layout?.querySelector(':scope > .gce-native-section-menu');
+    if(!menu || !overview) return false;
+    const phone = matchMedia('(max-width:850px)');
+    const placeMenu = () => {
+      if(phone.matches) overview.after(menu);
+      else layout.prepend(menu);
+    };
+    placeMenu();
+    phone.addEventListener('change',placeMenu);
+    return true;
+  }
+  if(overview && !mountOverviewMenu()){
+    const waitForMenu = new MutationObserver(() => {
+      if(mountOverviewMenu()) waitForMenu.disconnect();
+    });
+    waitForMenu.observe(document.body,{childList:true});
+    setTimeout(() => waitForMenu.disconnect(),3000);
+  }
+
   const sibling = document.querySelector('[data-language-sibling]');
   if(sibling){
     const sync=()=>{
@@ -98,10 +122,10 @@
     const rows=d.subgroups.filter(r=>r.en==='Black').sort((a,b)=>a.year-b.year);
     if(rows.length<1 || rows.some(x=>x.source!=='tbs-subgroups')) throw Error('Representation source missing');
     const max=Math.max(5,...rows.filter(x=>validPercent(x.share)).map(x=>Math.ceil(x.share)));
-    plot(host,t('Black employees as a share of the ISC workforce','Part du personnel noir dans l’effectif de SAC'),
+    plot(host,t('Black employees as a share of ISC staff counted for employment equity','Part du personnel noir dans l’effectif de SAC visé par l’équité en matière d’emploi'),
       rows.map(r=>[r.year,r.share]),max);
     table(host,t('Workforce on March 31, by year','Effectif au 31 mars, par année'),
-      [t('Year','Année'),t('Black employees','Personnel noir'),t('All ISC employees','Ensemble du personnel de SAC'),t('Share (%)','Part (%)')],
+      [t('Year','Année'),t('Black employees','Personnel noir'),t('ISC staff counted for employment equity','Effectif de SAC visé par l’équité en matière d’emploi'),t('Share (%)','Part (%)')],
       rows.map(r=>[r.year,fmt(r.count,'count'),fmt(r.total,'count'),fmt(r.share)]),'representation');
     links(host,d,['tbs-subgroups']);
   }
@@ -166,15 +190,18 @@
   }
   function staffingSurvey(d) {
     const year=$('snps-year'), sel=$('snps-question'), host=target('staffing-survey');
+    const availability=document.querySelector('[data-staffing-availability]');
     const sourceRows=y=>d.snps.rows.filter(r=>r[0]===Number(y)&&r[1]===y+':Black');
     const draw=()=>{
       host.replaceChildren();
       const selected=sourceRows(year.value).filter(r=>r[2]===sel.value);
       const q=d.snps.questions[year.value]?.[sel.value];
-      if(!selected.length||!q)return;
+      if(!selected.length||!q){if(availability)availability.textContent='';return;}
       const percent=v=>typeof v==='number'&&v>=0&&v<=1 ? Math.round(v*1000)/10 : null;
       const base=selected.find(r=>r[3]==='All respondents');
       const values=selected.filter(r=>r[3]!=='All respondents');
+      if(availability)availability.textContent=values.some(r=>validPercent(percent(r[5]))||count(r[6])) ? '' :
+        t('This extract gives no figures for the response options below. A missing result is not zero.', 'Cet extrait ne donne aucun chiffre pour les réponses ci-dessous. Une valeur manquante n’est pas un zéro.');
       plot(host,t('Published weighted share by response','Pourcentage pondéré publié, selon la réponse'),
         values.map(r=>[r[fr?4:3],percent(r[5])]));
       table(host,q[lang],[t('Response','Réponse'),t('Weighted share (%)','Pourcentage pondéré (%)'),t('Weighted count','Nombre pondéré')],

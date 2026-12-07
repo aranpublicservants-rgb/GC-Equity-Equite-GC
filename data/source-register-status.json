@@ -9,7 +9,7 @@
   "downloadable": 382,
   "searchable": 243,
   "departmental": 188,
-  "analysis": 70,
+  "analysis": 71,
   "excluded": 156,
   "noEvidence": 0
  },
@@ -1578,7 +1578,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-pses-page-data.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {

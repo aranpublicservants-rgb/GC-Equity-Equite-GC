@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public Service Employee Survey | GC Equity</title>
+<meta name="description" content="Public Service Employee Survey results over time, by employee group, by branch, and by branch and employee group, in English and French.">
+<link rel="canonical" href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/public-service-employee-survey/">
+<script>(function(){try{var t=localStorage.getItem('gcEquityTheme');if(t==='dark'||t==='contrast')document.documentElement.dataset.theme=t;var p=new URLSearchParams(location.search).get('lang');document.documentElement.lang=(p==='fr'||p==='en')?p:(localStorage.getItem('gcEquityLang')==='fr'?'fr':'en');}catch(e){}})();</script>
+<link rel="stylesheet" href="../gc-workspace.css?v=20261116-2">
+<link rel="stylesheet" href="page.css?v=1"><script src="page.js?v=2" defer></script>
+<link rel="stylesheet" href="../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head><body class="gcw-page">
+<main id="main" class="gcw-frame pses">
+<h1 data-t="title">Public Service Employee Survey</h1>
+<p class="gcw-lede" data-t="lede">Published results over time, by employee group, by branch, and by branch and employee group.</p>
+<form class="pses-pick" id="pick" onsubmit="return false">
+<p><label for="org" data-t="org">Organization</label><select id="org"></select></p>
+<p><label for="question" data-t="question">Survey question</label><select id="question"></select></p>
+<p><label for="measure" data-t="measure">Result shown (2024 sections)</label><select id="measure"></select></p>
+</form>
+<p id="status" role="status" data-t="loading">Loading results…</p>
+<section id="gaps" aria-labelledby="h-gaps"><h2 id="h-gaps" data-t="gaps">Biggest gaps</h2>
+<p data-t="gapsnote">Groups and branches whose 2024 result is furthest from the result for the whole organization, in percentage points. Check the response count: small counts can swing widely. A gap does not show a cause or statistical significance.</p><div id="gaps-out"></div></section>
+<section id="history" aria-labelledby="h-history"><h2 id="h-history" data-t="history">Results over time</h2>
+<p><label for="hgroup" data-t="group">Employee group</label> <select id="hgroup"></select></p><div id="history-out"></div></section>
+<section id="groups" aria-labelledby="h-groups"><h2 id="h-groups" data-t="groups">2024 results by employee group</h2>
+<p><label for="family" data-t="family">Groups shown</label> <select id="family"></select></p><div id="groups-out"></div></section>
+<section id="branches" aria-labelledby="h-branches"><h2 id="h-branches" data-t="branches">2024 results by branch</h2>
+<p><label><input type="checkbox" id="sub"> <span data-t="sub">Include smaller units inside each branch</span></label></p><div id="branches-out"></div></section>
+<section id="branch-groups" aria-labelledby="h-bg"><h2 id="h-bg" data-t="bg">2024 branch results by employee group</h2>
+<p><label for="bgroup" data-t="group">Employee group</label> <select id="bgroup"></select></p><div id="bg-out"></div></section>
+<section id="sources" aria-labelledby="h-sources"><h2 id="h-sources" data-t="read">How to read these results, and sources</h2>
+<ul>
+<li data-t="r1">Percentages are copied from the Treasury Board of Canada Secretariat open data. Response counts are shown as published.</li>
+<li data-t="r2">“Suppressed” and “Not published” are not zero. This page does not estimate or rebuild them.</li>
+<li data-t="r3">A difference in percentage points describes two published results. It does not show a cause or statistical significance.</li>
+<li data-t="r4">Employee group definitions and some labels changed between survey years. History follows a question only where its wording stayed the same.</li>
+<li data-t="r5">Branch results by employee group are published for fewer organizations and groups than organization results.</li>
+</ul>
+<p><a id="src-data" href="https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f" data-t="src">2024 Public Service Employee Survey open data</a></p>
+<p><a href="../organizations.html" data-t="more1">Find an organization’s profile</a> · <a href="../barrier-comparisons/" data-t="more2">Compare barriers</a></p>
+</section>
+</main></body></html>

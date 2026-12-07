@@ -948,6 +948,18 @@
     "group": "departments"
   },
   {
+    "path": "isc/black-employees/",
+    "en": "Black employees at Indigenous Services Canada",
+    "fr": "Personnel noir à Services aux Autochtones Canada",
+    "group": "departments"
+  },
+  {
+    "path": "isc/employees-with-disabilities/",
+    "en": "Employees with disabilities at Indigenous Services Canada",
+    "fr": "Personnel en situation de handicap à Services aux Autochtones Canada",
+    "group": "departments"
+  },
+  {
     "path": "isc/equity-explorer/",
     "en": "Equity at Indigenous Services Canada",
     "fr": "Équité à Services aux Autochtones Canada",
@@ -1279,8 +1291,8 @@
   },
   {
     "path": "pride-fierte/",
-    "en": "Pride: 2SLGBTQIA+ employees in the federal public service",
-    "fr": "Fierté : employés 2ELGBTQIA+ dans la fonction publique fédérale",
+    "en": "2SLGBTQIA+ employees in the federal public service",
+    "fr": "Employés 2ELGBTQIA+ dans la fonction publique fédérale",
     "group": "equity"
   },
   {
@@ -1332,6 +1344,12 @@
     "group": "departments"
   },
   {
+    "path": "public-service-employee-survey/",
+    "en": "Public Service Employee Survey",
+    "fr": "Sondage auprès des fonctionnaires fédéraux",
+    "group": "equity"
+  },
+  {
     "path": "public-service-labour-relations-and-employment-board/",
     "en": "Public Service Labour Relations and Employment Board",
     "fr": "Commission des relations de travail et de l'emploi dans la fonction publique",
@@ -1342,6 +1360,12 @@
     "en": "Public Services and Procurement Canada",
     "fr": "Services publics et Approvisionnement Canada",
     "group": "departments"
+  },
+  {
+    "path": "racialized-racises/asian/",
+    "en": "Asian public servants",
+    "fr": "Fonctionnaires asiatiques",
+    "group": "groups"
   },
   {
     "path": "racialized-racises/",

@@ -28,7 +28,8 @@ const server=http.createServer(async(req,res)=>{
    await chart.locator('figure:visible').waitFor();await next.locator('figure:visible').waitFor();
    assert.equal(await chart.locator('.dv-reading-options').evaluate(el=>el.open),false);
    assert.equal(await chart.evaluate(el=>getComputedStyle(el).borderTopWidth),'2px');
-   assert.equal(await chart.evaluate(el=>getComputedStyle(el).borderTopColor),'rgb(179, 60, 72)');
+   // The approved shared red token is #B23844 (docs/DESIGN-STANDARD.md).
+   assert.equal(await chart.evaluate(el=>getComputedStyle(el).borderTopColor),'rgb(178, 56, 68)');
    assert.equal(await chart.evaluate(el=>!!el.nextElementSibling?.getClientRects().length),true);
    if(width===390){
     const bars=chart.locator('.dv-reading-bars:visible');
