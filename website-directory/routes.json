@@ -1344,6 +1344,12 @@
     "group": "departments"
   },
   {
+    "path": "public-service-employee-survey/",
+    "en": "Public Service Employee Survey",
+    "fr": "Sondage auprès des fonctionnaires fédéraux",
+    "group": "equity"
+  },
+  {
     "path": "public-service-labour-relations-and-employment-board/",
     "en": "Public Service Labour Relations and Employment Board",
     "fr": "Commission des relations de travail et de l'emploi dans la fonction publique",
