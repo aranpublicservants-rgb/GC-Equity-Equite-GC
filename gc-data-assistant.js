@@ -127,7 +127,8 @@ async function openDataset(m,query='',allColumns=false){
    return;
   }
   const large=isLarge(e);const stream=await csvStream(path,controller.signal);
-  const data=large?await F.previewCSV(stream,c,{key,query,encoding:F.archiveEncoding(path)}):F.parseCSV(await new Response(stream).text());
+  const frenchExecutiveArchive=path==='data/public-source-archive-2026-11-24/population-of-the-federal-public-service-by-department-and-executive-level-march-2026-fr.csv'; // GC-0296: archive manifest specifies Windows-1252.
+  const data=large?await F.previewCSV(stream,c,{key,query,encoding:frenchExecutiveArchive?'windows-1252':F.archiveEncoding(path)}):F.parseCSV(frenchExecutiveArchive?new TextDecoder('windows-1252',{fatal:true}).decode(await new Response(stream).arrayBuffer()):await new Response(stream).text());
   if(token!==s.run)return;
   s.viewer={match:m,head:data.head,rows:large?data.rows:F.organizationRows(data,c,key),page:0,query,allColumns,large,truncated:data.truncated};
   drawViewer();focus(area.querySelector(query?'#gca-table-search':'h3'));
