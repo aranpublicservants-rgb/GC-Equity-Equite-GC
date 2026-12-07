@@ -158,5 +158,9 @@
     }
   }
   const get = path => fetch(new URL(path + org + '.json', base)).then(r => r.ok ? r.json() : null).catch(() => null);
-  get('department-survey-trends/').then(renderOverall).finally(() => get('department-group-trends/').then(renderGroups));
+  /* Request the per-organization files only when the published index lists this organization. */
+  fetch(new URL('department-survey-trends.json', base)).then(r => r.ok ? r.json() : null).catch(() => null).then(index => {
+    if (!index || !Array.isArray(index.organizations) || !index.organizations.includes(org)) return;
+    get('department-survey-trends/').then(renderOverall).finally(() => get('department-group-trends/').then(renderGroups));
+  });
 })();

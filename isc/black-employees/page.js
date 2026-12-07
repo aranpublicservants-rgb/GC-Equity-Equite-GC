@@ -134,6 +134,12 @@
     const groups=Object.entries(d.pses.groups).filter(([,g])=>g.en==='Black'&&g.code==='EEDV_19 = 1');
     if(groups.length!==1 || d.pses.metrics[0]!=='answer1' || d.pses.metrics[13]!=='anscount') throw Error('Unexpected PSES dataset');
     const data=new Map(d.pses.rows.filter(r=>r[0]==='17' && String(r[1])===groups[0][0]).map(r=>[String(r[2]),r]));
+    // Comparison groups stay separate: employees who are not Black (EEDV_19 = 2) and all ISC respondents.
+    const other=Object.entries(d.pses.groups).filter(([,g])=>g.code==='EEDV_19 = 2'&&g.en==='Not Black');
+    const everyone=Object.entries(d.pses.groups).filter(([,g])=>g.kind==='main'&&g.en==='All respondents');
+    if(other.length!==1||everyone.length!==1) throw Error('Comparison groups missing');
+    const rowsFor=id=>new Map(d.pses.rows.filter(r=>r[0]==='17' && String(r[1])===id).map(r=>[String(r[2]),r]));
+    const notBlack=rowsFor(other[0][0]), allRespondents=rowsFor(everyone[0][0]);
     const qs=Object.entries(d.pses.questions).filter(([id])=>data.has(id));
     options(sel,qs.map(([id,q])=>[id,q[lang]]),qs.find(([,q])=>q.id==='Q65')?.[0]);
     const draw=()=>{
@@ -148,8 +154,11 @@
       if(!values.length) throw Error('Missing response definitions');
       const base=fmt(row[16],'count');
       plot(host,t('Response distribution among Black ISC respondents','Répartition des réponses parmi les répondants noirs de SAC'),values);
-      table(host,q[lang],[t('Response','Réponse'),t('Share (%)','Part (%)'),t('Rounded responses to this question','Réponses arrondies à cette question')],
-        values.map(([label,v])=>[label,fmt(v),base]),'employee-survey-'+q.id);
+      const nb=notBlack.get(sel.value), ar=allRespondents.get(sel.value);
+      table(host,q[lang],[t('Response','Réponse'),t('Black respondents (%)','Répondants noirs (%)'),t('Employees who are not Black (%)','Employés qui ne sont pas noirs (%)'),t('All ISC respondents (%)','Ensemble des répondants de SAC (%)'),
+          t('Rounded responses, Black','Réponses arrondies, noirs'),t('Rounded responses, not Black','Réponses arrondies, non noirs'),t('Rounded responses, all respondents','Réponses arrondies, ensemble')],
+        labels.flatMap((label,i)=>label?[[label,fmt(row[3+i]),fmt(nb?.[3+i]),fmt(ar?.[3+i]),base,fmt(nb?.[16],'count'),fmt(ar?.[16],'count')]]:[]),'employee-survey-'+q.id);
+      el('p',host,t('Employees who are not Black and all ISC respondents are separate comparison groups. ','Les employés qui ne sont pas noirs et l’ensemble des répondants de SAC sont des groupes de comparaison distincts. '));
       links(host,d,['pses','pses-options']);
     };
     controls('experience').hidden=false;
@@ -241,4 +250,8 @@
       if(!section.children.length) el('p',section,t('This view could not be loaded. See the source links below.','Impossible de charger cette vue. Consultez les liens vers les sources ci-dessous.'));
     }
   });
+
+// Open the published chart beside each table once it is built.
+(()=>{const seen=new WeakSet();const go=()=>document.querySelectorAll('.dv-local-options:not([open]) > summary').forEach(s=>{const d=s.parentElement;if(seen.has(d))return;seen.add(d);s.click();});
+go();new MutationObserver(go).observe(document.body,{childList:true,subtree:true});})();
 })();

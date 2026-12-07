@@ -414,7 +414,15 @@
    const familyText=node('span'),datasetText=node('span');familyLabel.append(familyText,family);datasetLabel.append(datasetText,dataset);
    refresh.type=original.type=share.type='button';status.setAttribute('role','status');shareStatus.setAttribute('role','status');original.hidden=share.hidden=true;
    controls.append(familyLabel,datasetLabel,refresh);body.append(desc,controls,status,original,share,shareStatus,slot);panel.append(summary,body);
-   if(anchor.id==='gce-global-shell')anchor.after(panel);else anchor.prepend(panel);
+   if(anchor.id==='gce-global-shell'){
+    // Place the explorer after the page title so the title is the first content. Keep the old position when no title exists yet.
+    const mainEl=doc.querySelector('main,[role="main"]');
+    const title=mainEl&&[...mainEl.querySelectorAll('h1')].find(h=>!h.closest('dialog,[hidden],[aria-hidden="true"],.dv-explorer'));
+    const target=mainEl?.getAttribute('data-gce-explorer-anchor'),destination=target&&mainEl.querySelector(target),profileTools=mainEl?.querySelector('[data-gce-profile-tools]');
+    if(profileTools)profileTools.prepend(panel);
+    else if(destination)destination.append(panel);
+    else if(title){const block=title.closest('header,.hero,.gce-intro,.gcw-hero,.page-heading')||title;let owner=block.contains(mainEl)?title:block;while(owner.nextElementSibling?.matches('p,.lead,.scope-note,.gce-intro'))owner=owner.nextElementSibling;owner.after(panel);}else anchor.after(panel);
+   }else anchor.prepend(panel);
    explorer={panel,summary,desc,familyText,datasetText,family,dataset,refresh,status,slot,original,share,shareStatus,records:[],current:null,selected:null,requested:new URL(win.location.href).searchParams.get('chart'),periodByTable:new WeakMap(),settingsByTable:new WeakMap(),gapByTable:new WeakMap()};
    family.addEventListener('change',()=>{explorer.requested=null;fillDatasets();});dataset.addEventListener('change',()=>{explorer.requested=null;selectDataset();});
    refresh.addEventListener('click',()=>refreshExplorer(explorer.selected));

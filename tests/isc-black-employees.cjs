@@ -65,7 +65,7 @@ try{
    assert.equal(await p.locator('#branch-question option').count(),207);
    const pses=p.locator('#experience table');
    assert.match(await pses.locator('caption').innerText(),/Question 65/);
-   assert.match(await pses.locator('tbody tr').first().innerText(),/(Yes|Oui)\s+15\s+155/);
+   assert.match(await pses.locator('tbody tr').first().innerText(),/(Yes|Oui)\s+15\s+9\s+10\s+155\s+3[ ,\u00a0\u202f]?325\s+4[ ,\u00a0\u202f]?410/);
    assert.ok(!(await pses.innerText()).includes('9,475'),'different federal scope never appears');
    const psel=p.locator('#pses-question');
    const mobility=await psel.locator('option').evaluateAll(opts=>opts.find(o=>o.textContent.startsWith('Question 57_1.'))?.value);
