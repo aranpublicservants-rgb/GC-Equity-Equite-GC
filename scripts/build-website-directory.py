@@ -16,8 +16,8 @@ CURATED_LABELS={
   'isc/black-employees/': ('Black employees at Indigenous Services Canada', 'Personnel noir à Services aux Autochtones Canada', 'departments'),
   'isc/employees-with-disabilities/': ('Employees with disabilities at Indigenous Services Canada', 'Personnel en situation de handicap à Services aux Autochtones Canada', 'departments'),
   'accessibility-inclusion/disability-data.html': ('People with Disabilities in the Federal Public Service', 'Personnes en situation de handicap dans la fonction publique fédérale', 'equity'),
-  'racialized-racises/': ('Racialized employees in the federal public service', 'Employés racisés dans la fonction publique fédérale', 'equity'),
-  'pride-fierte/': ('Pride: 2SLGBTQIA+ employees in the federal public service', 'Fierté : employés 2ELGBTQIA+ dans la fonction publique fédérale', 'equity'),
+  'racialized-racises/': ('Racialized', 'Personnes racisées', 'equity'),
+  'pride-fierte/': ('2SLGBTQIA+ employees in the federal public service', 'Employés 2ELGBTQIA+ dans la fonction publique fédérale', 'equity'),
 }
 CURATED_HISTORY={
   "equity-history/employee-networks/historical-research/": "Histoire de la défense des intérêts des employés",

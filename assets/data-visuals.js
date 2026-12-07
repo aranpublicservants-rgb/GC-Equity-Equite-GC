@@ -166,9 +166,9 @@
   const racializedTable=table=>!!table.closest('main[data-gce-reader-hub="racialized"]');
   const rawText=n=>n?.textContent.trim()||'';
   function localText(n,table){
-   if(!n||!racializedTable(table)||!n.querySelector('.en[lang],.fr[lang]'))return rawText(n);
+   if(!n||!n.querySelector('.en,.fr')||!n.querySelector('.en[lang],.fr[lang]'))return rawText(n);
    const copy=n.cloneNode(true),other=language(table).startsWith('fr')?'en':'fr';
-   copy.querySelectorAll('.'+other+'[lang]').forEach(part=>part.remove());
+   copy.querySelectorAll('.'+other).forEach(part=>part.remove());
    return rawText(copy);
   }
   function headerCells(table){return [...(table.tHead?.rows[table.tHead.rows.length-1]?.cells||table.rows[0]?.cells||[])];}
