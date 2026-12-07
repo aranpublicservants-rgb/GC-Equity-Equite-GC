@@ -1,9 +1,9 @@
 {
  "asOf": "2026-11-29",
  "eligible": 382,
- "gapEntries": 325,
+ "gapEntries": 324,
  "byClass": {
-  "substantive": 299,
+  "substantive": 298,
   "documentation": 9,
   "language-twin": 16,
   "interactive": 1
@@ -18,7 +18,7 @@
   "PSC-surveys|documentation": 6,
   "PSC-surveys|language-twin": 1,
   "PSC-surveys|substantive": 67,
-  "PSES|substantive": 65,
+  "PSES|substantive": 64,
   "TBS-EE-reports|interactive": 1,
   "TBS-EE-reports|substantive": 20,
   "accessibility|documentation": 1,
@@ -1410,18 +1410,6 @@
    "departmental": 0
   },
   {
-   "id": "GC-0516",
-   "family": "PBO",
-   "name": "PBO Federal Employment Tracking Tool monthly source workbook (20260915.xlsx)",
-   "period": "monthly, to 2026-09",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0534",
    "family": "CHRC",
    "name": "CHRC 2025-2026 Departmental Results Report",
@@ -2788,17 +2776,6 @@
    "departmental": 0
   },
   {
-   "id": "GC-0074",
-   "family": "PSES",
-   "name": "PSES 2024",
-   "period": "2024",
-   "class": "substantive",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0075",
    "family": "PSES",
    "name": "PSES 2024",
@@ -2813,7 +2790,7 @@
    "id": "GC-0080",
    "family": "PSES",
    "name": "PSES 2024",
-   "period": "2019-2024",
+   "period": "2024",
    "class": "substantive",
    "missing": [
     "analysis"
@@ -3430,6 +3407,17 @@
    "family": "PBO",
    "name": "PBO Federal Employment Tracking Tool public data",
    "period": "2015Q2-",
+   "class": "substantive",
+   "missing": [
+    "analysis"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0516",
+   "family": "PBO",
+   "name": "PBO Federal Employment Tracking Tool monthly source workbook (20260915.xlsx)",
+   "period": "monthly, to 2026-09",
    "class": "substantive",
    "missing": [
     "analysis"
