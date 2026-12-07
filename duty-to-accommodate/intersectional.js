@@ -22,7 +22,7 @@
   const french = () => document.documentElement.lang === "fr";
   const label = (en, fr) => french() ? fr : en;
   const number = x => (x === "" || x == null || !Number.isFinite(Number(x))) ? null : Number(x);
-  const fmt = x => x == null ? "—" : x.toLocaleString(french() ? "fr-CA" : "en-CA");
+  const fmt = x => x == null ? label("Not available", "Non disponible") : x.toLocaleString(french() ? "fr-CA" : "en-CA");
   function parseCSV(source) {
     source = source.replace(/^\uFEFF/, "");
     const lines = []; let row = [], value = "", quoted = false;
@@ -118,9 +118,9 @@
       const tr = document.createElement("tr");
       const name = document.createElement("th"); name.scope = "row"; name.textContent = r.name;
       tr.appendChild(name);
-      tr.appendChild(cell(r.value == null ? "—" : fmt(r.value) + "%", r.n == null ? "" : "n = " + fmt(r.n), r.lowBase));
-      tr.appendChild(cell(r.compared == null ? "—" : fmt(r.compared) + "%", r.refN == null ? "" : "n = " + fmt(r.refN), r.lowRef));
-      tr.appendChild(cell(r.gap == null ? "—" : (r.gap > 0 ? "+" : "") + fmt(r.gap), "", r.lowBase || r.lowRef));
+      tr.appendChild(cell(r.value == null ? label("Not available", "Non disponible") : fmt(r.value) + "%", r.n == null ? "" : "n = " + fmt(r.n), r.lowBase));
+      tr.appendChild(cell(r.compared == null ? label("Not available", "Non disponible") : fmt(r.compared) + "%", r.refN == null ? "" : "n = " + fmt(r.refN), r.lowRef));
+      tr.appendChild(cell(r.gap == null ? label("Not available", "Non disponible") : (r.gap > 0 ? "+" : "") + fmt(r.gap), "", r.lowBase || r.lowRef));
       body.appendChild(tr);
     }
     if (!view.length) {

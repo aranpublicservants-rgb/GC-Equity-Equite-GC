@@ -529,3 +529,9 @@ PR #67 reconciled with main 80a0e4d: use the existing generated shared section m
 - **Verification:** `check-site.py` passes. Indigenous Services Canada Q65: 55 group-within-branch rows equal EELEVEL2ID, gap arithmetic and order rechecked. Headless Chromium desktop and phone, English and French, no script errors or sideways page scroll.
 - **Limitations:** differences of rounded published percentages; no significance test; overlapping groups appear as separate rows. No screen reader review.
 
+### 2026-12-06: accommodation page missing-value labels and maintenance warning
+
+- Accommodation comparison tables now show "Not available" / "Non disponible" in place of em dash placeholders, with both explanatory notes updated. No data values or CSV exports changed. `MAINTAINING.md` now opens with the department-builder warning.
+- Checks: `scripts/check-site.py`, `tests/workplace-topic-comparisons.cjs`, and a local browser check of the page (English and French, 390 and 1440 px: no visible em dashes, page overflow or script errors).
+- Remaining: not deployed or checked on the live site; draft pull request awaiting the owner's approval to merge.
+
