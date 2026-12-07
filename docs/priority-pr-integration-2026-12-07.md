@@ -34,4 +34,10 @@ Keep the organization registry and disabled legacy builder identical to the curr
 
 Keep source values, suppressions, specialized controls, old routes and current-source links. French fallback content comes from current main, including its newer survey workbook links. Keep the original public-history fragment as an alias. The Black hub's removed local theme and text buttons have equivalent shared controls; unique language handlers remain available to the shared switch.
 
-Local source, syntax, department, bilingual and idempotence checks have passed during integration. Full site and hosted combined browser checks are pending. Local Chromium is unavailable; do not describe hosted renders as local tests. No human screen-reader certification is claimed.
+Local source, syntax, department, bilingual and idempotence checks have passed during integration. Full site validation passed on the combined tree; hosted combined browser checks are pending. Local Chromium is unavailable; do not describe hosted renders as local tests. No human screen-reader certification is claimed.
+
+## Combined browser findings under repair
+
+The first combined hosted run exposed interactions between otherwise separate changes. Keep the original workforce table before the added multi-source overview. Respect specialist profile tools and the ISC Black page menu when placing the chart explorer. Keep the introductory scope paragraph before the explorer. Restore the French staffing bookmark after dynamic tables exist. Keep the homepage assistant pinned on phones. Wrap shared header controls at narrow widths and enlarged text. Make Indigenous survey table scroll regions keyboard reachable and keep the static fallback links separate from the single interactive page menu.
+
+The ISC reading-flow preservation test compares every pre-existing table, control, source link and section with the baseline, while separately requiring the new 2021 section and retaining the existing seven exact CSV comparisons. The Black divider test requires exactly one red 2px chart edge across the figure and its parent; the strict existing palette check is retained. These adjustments account for the additive source section and equivalent divider ownership. The remaining layout, keyboard, outline and accessibility assertions are unchanged. Fresh hosted checks are required after these repairs.

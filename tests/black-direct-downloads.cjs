@@ -20,8 +20,8 @@ for(const id of inline){
  assert.ok(await fig.isVisible(),id+' must not need a click');
  assert.equal(await fig.evaluate(x=>getComputedStyle(x).borderTopColor),'rgb(178, 56, 68)');
  assert.ok(await fig.locator('.black-reading-value').count()>1);
- const line=await fig.evaluate(x=>{const b=x.closest('.black-chart-block'),c=getComputedStyle(b||x);return [c.borderTopColor,c.borderTopWidth]});
- assert.deepEqual(line,['rgb(178, 56, 68)','2px'],id+' has one visible red line above it');
+ const lines=await fig.evaluate(x=>[x,x.closest('.black-chart-block')].filter((e,i,a)=>e&&a.indexOf(e)===i).map(e=>{const c=getComputedStyle(e);return [c.borderTopColor,c.borderTopWidth]}).filter(([,width])=>parseFloat(width)>0));
+ assert.deepEqual(lines,[['rgb(178, 56, 68)','2px']],id+' has exactly one visible red line at its chart edge');
 }
 assert.match(await page.locator('#black-recruitment-stages .black-reading-value').first().innerText(),/10[.,]3\s*%/);
 assert.match(await page.locator('#black-recruitment-stages .black-reading-value').last().innerText(),/6[.,]6\s*%/);

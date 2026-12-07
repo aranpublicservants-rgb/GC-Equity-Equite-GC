@@ -707,6 +707,17 @@ ${role}`);
   build();
 })();
 
+/* Keep each horizontally scrollable table reachable by keyboard, including tables replaced by filters. */
+function labelScrollableTables(){
+  document.querySelectorAll('.tblwrap').forEach(w=>{
+    if(!w.hasAttribute('tabindex'))w.tabIndex=0;
+    if(!w.hasAttribute('role'))w.setAttribute('role','region');
+    if(!w.hasAttribute('aria-label'))w.setAttribute('aria-label',w.querySelector('caption')?.textContent.trim()||T('Data table','Tableau de données'));
+  });
+}
+labelScrollableTables();
+new MutationObserver(labelScrollableTables).observe(document.querySelector('main'),{childList:true,subtree:true});
+
 /* init */
 go(tabFromHash());
 // The tables above are built by script, so return to a requested section once they exist.

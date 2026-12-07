@@ -17,7 +17,13 @@ const groups=[
  ['woman','w','Woman','Women','Femmes']
 ];
 const root=el('section','gce-department-overview');root.id='gce-department-overview';root.setAttribute('aria-labelledby','gce-overview-title');root.dataset.noVisual='true';
-function position(){const lang=document.documentElement.lang.startsWith('fr')?'fr':'en',panel=main.querySelector('#lang-'+lang),article=panel?.querySelector('.page-grid > article')||panel?.querySelector('article'),section=article?.querySelector('section:has(> h2)');if(section){const intro=[...section.children].filter(n=>n.matches('h2,.lead,.scope-note')).at(-1);if(intro&&intro.nextElementSibling!==root)intro.after(root);}else if(!root.isConnected){const title=main.querySelector('h1');if(title)title.after(root);else main.prepend(root);}}
+function position(){
+ const lang=document.documentElement.lang.startsWith('fr')?'fr':'en',panel=main.querySelector('#lang-'+lang),scope=panel||main,article=scope.querySelector('.page-grid > article')||scope.querySelector('article');
+ const workforce=scope.querySelector('section[aria-labelledby="'+(lang==='fr'?'qui-travaille':'who-works')+'"]')||(lang==='fr'&&scope.querySelector('section[aria-labelledby="effectif-civil"]'))||scope.querySelector('section#representation');
+ const section=workforce||article?.querySelector('section:has(> h2)');
+ if(section){if(root.parentElement!==section)section.append(root);}
+ else if(!root.isConnected)main.append(root);
+}
 position();
 let org,embedded,model,profile,staff,rep,selected='rac',failed=false,ready=false;
 function sourceLink(url,label){const a=el('a','',label);a.href=url;return a;}

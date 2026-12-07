@@ -556,3 +556,13 @@ figure:has(>svg.yap-chart[role="img"]),
  .gce-global-shell.gce-has-workspace-tools .gce-global-inner{justify-content:flex-start}
  .gce-global-shell.gce-has-workspace-tools .gce-global-note{margin-top:0}
 }
+
+/* Keep the combined controls within narrow screens and enlarged text. */
+@media screen and (max-width:600px){
+ .gce-global-shell.gce-has-workspace-tools .gce-global-entry{flex-wrap:wrap;min-width:0;max-width:100%}
+ .gce-global-shell.gce-has-workspace-tools :is(.gce-global-brand,.gce-global-ai-guide){white-space:normal;min-width:0;max-width:100%}
+ .gce-global-shell.gce-has-workspace-tools .gcw-header.gce-workspace-tools{min-width:0;max-width:100%}
+ .gce-workspace-tools :is(.gcw-top,.gcw-utilities){flex-wrap:wrap;min-width:0;max-width:100%}
+ .gce-global-shell.gce-has-workspace-tools .gce-display-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gce-global-shell.gce-has-workspace-tools .gce-display-controls select{min-width:0}
+}

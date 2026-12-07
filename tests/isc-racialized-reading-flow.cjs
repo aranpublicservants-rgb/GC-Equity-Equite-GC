@@ -16,12 +16,14 @@ A.equal(data.pses.rows.filter(r=>r[0]==='17').length,5175);
 A.equal(data.branch.branches.length,11);
 A.equal(data.subgroups.filter(r=>r.status==='suppressed').length,10);
 A.ok(data.subgroups.filter(r=>r.status==='suppressed').every(r=>r.count===null&&r.share===null));
-const snapshot=p=>p.evaluate(()=>({
-sections:[...document.querySelectorAll('main section[id]')].map(e=>e.id),
-tables:[...document.querySelectorAll('main table')].map(t=>t.outerHTML),
-sources:[...document.querySelectorAll('main a[href]:not(#isc-parent-link)')].filter(a=>!a.closest('.gce-section-menu')).map(a=>a.getAttribute('href')).sort(),
-selects:[...document.querySelectorAll('main select')].map(e=>[e.id,e.value,[...e.options].map(o=>[o.value,o.textContent])])
-}));
+const snapshot=(p,include2021=true)=>p.evaluate(include2021=>{
+const retained=e=>include2021||!e.closest('#staffing-2021');
+return {
+sections:[...document.querySelectorAll('main section[id]')].filter(retained).map(e=>e.id),
+tables:[...document.querySelectorAll('main table')].filter(retained).map(t=>t.outerHTML),
+sources:[...document.querySelectorAll('main a[href]:not(#isc-parent-link)')].filter(retained).filter(a=>!a.closest('.gce-section-menu')).map(a=>a.getAttribute('href')).sort(),
+selects:[...document.querySelectorAll('main select')].filter(retained).map(e=>[e.id,e.value,[...e.options].map(o=>[o.value,o.textContent])])
+};},include2021);
 const csv=async(p,id)=>{
  if(id==='raw-csv'){const details=p.locator('details.helpdetails').filter({has:p.locator('#raw-csv')});if(await details.getAttribute('open')===null)await details.locator(':scope > summary').click();}
  const [d]=await Promise.all([p.waitForEvent('download',{timeout:15000}),p.locator('#'+id).click()]).catch(e=>{throw Error(id+': '+e.message);});
@@ -43,7 +45,17 @@ const init=async(p,l)=>{
    if(old&&baseShell)await old.route(/\/gc-shared-shell\.js(?:\?|$)/,r=>r.fulfill({contentType:'text/javascript; charset=utf-8',body:baseShell}));
    if(old&&baseStyle)await old.route(/\/gc-shared-shell\.css(?:\?|$)/,r=>r.fulfill({contentType:'text/css; charset=utf-8',body:baseStyle}));
    const [errs,oldErrs]=await Promise.all([init(p,l),old?init(old,l):Promise.resolve([])]);
-   if(old)A.deepEqual(await snapshot(p),await snapshot(old),'initial tables, controls, links, and section inventory are intact');
+   if(old){
+    const had2021=await old.locator('#staffing-2021').count()>0;
+    if(!had2021){
+     const added=p.locator('#staffing-2021');
+     await added.locator('.scroll-table table tbody tr').first().waitFor();
+     A.equal(await added.count(),1,'one additional source-backed 2021 section');
+     A.ok(await added.locator('select option').count()>60,'2021 questions remain selectable');
+     A.equal(await added.locator('a[download]').getAttribute('href'),'isc-snps-2021-visible-minorities.csv');
+    }
+    A.deepEqual(await snapshot(p,had2021),await snapshot(old),'every pre-existing table, control, link and section is intact alongside the separately tested 2021 addition');
+   }
    A.equal(await p.locator('html').getAttribute('lang'),l+'-CA');
    A.equal(await p.locator('body>.navigation').isVisible(),false);
    A.equal(await p.locator('#gce-global-shell .gce-global-language').isVisible(),true);
