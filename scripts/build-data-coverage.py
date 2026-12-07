@@ -157,7 +157,8 @@ def block(lang):
         for r in multi:
             c = r['snapshotCoverage']
             label_text = f'{c["verifiedCopies"]} / {c["expected"]}' + (' copies verified' if lang == 'en' else ' copies vérifiées')
-            o.append(f'<li>{e(r["id"])} — {e(label_text)}. <a href="{e(r["source"])}">' + ('Publisher source' if lang == 'en' else 'Source de l’éditeur') + '</a></li>')
+            sep = ': ' if lang == 'en' else ' : '
+            o.append(f'<li>{e(r["id"])}{sep}{e(label_text)}. <a href="{e(r["source"])}">' + ('Publisher source' if lang == 'en' else 'Source de l’éditeur') + '</a></li>')
         o.append('</ul>')
     o.append(f'<h2>{e(t["h_lim"])}</h2><ul>' + ''.join(f'<li>{e(x)}</li>' for x in t['lims']) + '</ul></div>')
     return '\n'.join(o)

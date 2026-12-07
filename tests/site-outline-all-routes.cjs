@@ -71,13 +71,16 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>[1280,390].map(width=
       if(landing){
        const guide=landing.querySelector('#gce-home-ai-guide'), actions=guide?.closest('.gce-home-actions');
        if(!guide||!visible(guide)||guide.getAttribute('href')!=='#gce-supporting-tools'||!actions||getComputedStyle(actions).position!=='sticky')findings.push('home-ai-guide');
-       const topics=[...landing.querySelectorAll('#gce-home-hub details.gce-hub-links')];
-       if(topics.length!==3||topics.some(panel=>panel.open!==(t.width>720)||!panel.querySelector('a[href]')))findings.push('home-topic-panels');
+       const topics=['.gce-hub-departments','.gce-hub-groups'].map(card=>landing.querySelector('#gce-home-hub '+card+' details.gce-hub-links'));
+       if(topics.some(panel=>!panel||panel.open!==(t.width>720)||!panel.querySelector('a[href]')))findings.push('home-topic-panels');
+       const publicList=landing.querySelector('#gce-home-hub .gce-hub-public .gce-public-topic-list');
+       const publicLabel=publicList?.querySelector(':scope>h3');
+       if(!publicList||publicList.tagName!=='DIV'||publicList.getAttribute('role')!=='group'||!publicLabel||!visible(publicLabel)||!publicLabel.id||publicList.getAttribute('aria-labelledby')!==publicLabel.id)findings.push('home-public-topic-group');
        const start=[...landing.querySelectorAll('.gce-public-start a')];
        const categories=[...landing.querySelectorAll('.gce-hub-public .gce-public-topic')];
        const destinations=['barrier-comparisons/','duty-to-accommodate/','recourse/','equity-history/'];
        if(start.length!==4||start.some((a,i)=>!visible(a)||new URL(a.href).pathname!==new URL(destinations[i],location.href).pathname))findings.push('home-public-start');
-       if(categories.length!==4||categories.some(panel=>panel.open||!panel.querySelector('summary')||!panel.querySelector('a[href]')))findings.push('home-public-categories');
+       if(categories.length!==4||categories.some(panel=>panel.parentElement!==publicList||panel.open||!panel.querySelector(':scope>summary')||!visible(panel.querySelector(':scope>summary'))||!panel.querySelector('a[href]')))findings.push('home-public-categories');
 
       }
       const content=mains[0];
