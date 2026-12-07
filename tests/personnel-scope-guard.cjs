@@ -37,14 +37,27 @@ const server=http.createServer((req,res)=>{
         const broken=base+'data/source-register-status.json';
         if(degraded)await p.route(broken,r=>r.abort());
         await p.goto(base+'data-catalogue.html?lang='+lang);
-        await p.waitForFunction(()=>!document.querySelector('#download').disabled);
+        if(degraded){
+          const message=lang==='fr'?/Catalogue indisponible/:/Catalogue unavailable/;
+          await p.waitForFunction(()=>/Catalogue (unavailable|indisponible)/.test(document.querySelector('#count')?.textContent||''));
+          assert.match(await p.locator('#count').innerText(),message);
+          assert.equal(await p.locator('#download').isDisabled(),true);
+          assert.equal(await p.locator('#records tr').count(),0);
+          await p.locator('#q').fill('A test filter');
+          assert.match(await p.locator('#count').innerText(),message);
+          assert.equal(await p.locator('#download').isDisabled(),true);
+          assert.equal(await p.locator('#catalogue-related-links a[href*="reports.html"]').isVisible(),true);
+          assert.equal(await p.locator('#catalogue-related-links a[href*="source-access.html"]').isVisible(),true);
+          await p.unroute(broken);
+        }else{
+          await p.waitForFunction(()=>!document.querySelector('#download').disabled);
+          const [d]=await Promise.all([p.waitForEvent('download'),p.locator('#download').click()]);
+          const csv=fs.readFileSync(await d.path(),'utf8');
+          assert.ok(!csv.includes(excludedId)); assert.ok(!csv.includes('pbo-personnel-expenditure-db'));
+          assert.ok(csv.includes('GC-0514')&&csv.includes('GC-0516'));
+          await p.locator('#q').fill(excludedId); assert.equal(await p.locator('#records tr').count(),0);
+        }
         assert.equal(await p.locator('a[href*="pbo-personnel-expenditure-db"]').count(),0);
-        const [d]=await Promise.all([p.waitForEvent('download'),p.locator('#download').click()]);
-        const csv=fs.readFileSync(await d.path(),'utf8');
-        assert.ok(!csv.includes(excludedId)); assert.ok(!csv.includes('pbo-personnel-expenditure-db'));
-        assert.ok(csv.includes('GC-0514')&&csv.includes('GC-0516'));
-        await p.locator('#q').fill(excludedId); assert.equal(await p.locator('#records tr').count(),0);
-        if(degraded)await p.unroute(broken);
       }
       const seen=[];
       p.on('request',r=>{if(r.url().endsWith('.xlsx'))seen.push(r.url());});

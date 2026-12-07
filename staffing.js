@@ -110,9 +110,18 @@ function renderFunnel(){
  $('st-latest').innerHTML=table('st-latest-t',tr('Share of applicants and of appointments by group, ','Part des postulants et des nominations selon le groupe, ')+fy(y),
   [tr('Group','Groupe'),tr('Applicants to advertised processes','Postulants aux processus annoncés'),tr('Appointments to the public service','Nominations à la fonction publique'),tr('Appointments ÷ applicants','Nominations ÷ postulants')],
   ORDER.map(k=>shareRow(gName(k),(A[y]||{})[k],(P[y]||{})[k])));
- $('st-funnel').innerHTML=table('st-funnel-t',tr('Share of applicants and of appointments by fiscal year: ','Part des postulants et des nominations selon l’exercice'+NB+': ')+gName(g),
+ const funnel=table('st-funnel-t',tr('Share of applicants and of appointments by fiscal year: ','Part des postulants et des nominations selon l’exercice'+NB+': ')+gName(g),
   [tr('Fiscal year','Exercice'),tr('Applicants to advertised processes','Postulants aux processus annoncés'),tr('Appointments to the public service','Nominations à la fonction publique'),tr('Appointments ÷ applicants','Nominations ÷ postulants')],
   years(A,P).map(yy=>shareRow(fy(yy),(A[yy]||{})[g],(P[yy]||{})[g])));
+ const host=$('st-funnel'),current=$('st-funnel-t');
+ if(!current){host.innerHTML=funnel;}
+ else{
+  const pending=document.createElement('template');pending.innerHTML=funnel;
+  const next=pending.content.querySelector('table');
+  current.caption.textContent=next.caption.textContent;
+  current.tHead.replaceChildren(...next.tHead.childNodes);
+  current.tBodies[0].replaceChildren(...next.tBodies[0].childNodes);
+ }
  const first=years(A).find(yy=>has(A[yy].w));
  $('st-funnel-note').textContent=tr('The applicant files have no figures for women before '+fy(first)+'. ▼ marks a ratio of 0.85 or less.','Les fichiers sur les postulants ne contiennent pas de données sur les femmes avant '+fy(first)+'. ▼ signale un ratio de 0,85 ou moins.');
 }

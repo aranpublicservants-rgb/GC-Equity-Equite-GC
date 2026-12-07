@@ -24,7 +24,11 @@ jobs:
       - name: Verify the first screen, section menu, and original CSV content
         run: |
           git show "${{ github.event.pull_request.base.sha }}:isc/racialized-employees/index.html" >/tmp/isc-racialized-baseline.html
+          git show "${{ github.event.pull_request.base.sha }}:gc-shared-shell.js" >/tmp/isc-racialized-baseline-shell.js
+          git show "${{ github.event.pull_request.base.sha }}:gc-shared-shell.css" >/tmp/isc-racialized-baseline-shell.css
           export GCE_ISC_RACIALIZED_BASELINE=/tmp/isc-racialized-baseline.html
+          export GCE_ISC_RACIALIZED_BASELINE_SHELL=/tmp/isc-racialized-baseline-shell.js
+          export GCE_ISC_RACIALIZED_BASELINE_STYLE=/tmp/isc-racialized-baseline-shell.css
           python -m http.server 8375 --bind 127.0.0.1 >/tmp/isc-racialized-http.log 2>&1 &
           server=$!
           trap 'kill "$server"' EXIT

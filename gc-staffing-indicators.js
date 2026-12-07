@@ -9,7 +9,7 @@ const kinds=[
 ];
 const asset=new URL('.',document.currentScript.src),e=(tag,str)=>{const n=document.createElement(tag);if(str!==undefined)n.textContent=str;return n;};
 const saved=new Map();
-const css=e('style','.gce-drf h3{margin:.6rem 0}.gce-drf{max-width:100%;min-width:0}.gce-drf article{border-block-start:2px solid #b23844;margin:1.5rem 0;padding-top:1rem;min-width:0}.gce-drf .table-scroll{overflow:auto;overscroll-behavior-inline:contain;max-width:100%;margin:.6rem 0}.gce-drf table{width:100%;min-width:30rem}.gce-drf button,.gce-drf select{font:inherit;margin:.35rem .5rem .35rem 0;padding:.3rem}.gce-drf details{margin:.6rem 0}.gce-drf summary{cursor:pointer}');
+const css=e('style','.gce-drf h3{margin:.6rem 0}.gce-drf{max-width:100%;min-width:0}.gce-drf article{border-block-start:2px solid var(--gc-equity-red,#b23844);margin:1.5rem 0;padding-top:1rem;min-width:0}.gce-drf article>a{display:inline-block;margin:.35rem .85rem .35rem 0;line-height:1.5}.gce-drf .table-scroll{overflow:auto;overscroll-behavior-inline:contain;max-width:100%;margin:.6rem 0}.gce-drf table{width:100%;min-width:30rem}.gce-drf caption{text-align:left;max-width:calc(100vw - 5rem);position:sticky;left:0}.gce-drf button,.gce-drf select{font:inherit;min-height:44px;margin:.35rem .5rem .35rem 0;padding:.4rem .7rem}.gce-drf details{margin:.6rem 0}.gce-drf summary{cursor:pointer}');
 document.head.append(css);
 function mount(){
  const li=document.documentElement.lang.startsWith('fr')?1:0,L=(en,fr)=>li?fr:en,txt=x=>x[li];

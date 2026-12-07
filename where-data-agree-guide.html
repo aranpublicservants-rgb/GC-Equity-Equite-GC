@@ -30,10 +30,10 @@
 .wda-controls>*{min-width:0}
 .wda-controls label{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
 .wda-controls select{width:100%;min-height:44px;border:1px solid #8a9daa;border-radius:6px;padding:8px 10px;background:var(--gw-card);color:var(--gw-ink)}
-.wda-scroll{position:relative;overflow-x:auto;border:1px solid var(--gw-line);border-radius:8px;background:var(--gw-card);margin:10px 0}
+.wda-scroll{position:relative;overflow-x:auto;overscroll-behavior-inline:contain;border:1px solid var(--gw-line);border-radius:8px;background:var(--gw-card);margin:10px 0}
 .wda-scroll:focus-visible{outline:3px solid var(--gw-focus);outline-offset:2px}
 .wda table{border-collapse:collapse;width:100%;font-size:14px}
-.wda caption{text-align:left;font-weight:700;padding:12px 14px 8px;font-size:15px}
+.wda caption{text-align:left;font-weight:700;padding:12px 14px 8px;font-size:15px;max-width:calc(100vw - 4.5rem);position:sticky;left:0}
 .wda th,.wda td{padding:8px 10px;border-bottom:1px solid var(--gw-line);vertical-align:top;text-align:left}
 .wda thead th{background:var(--gw-soft);font-size:13px;line-height:1.35}
 .wda td.num,.wda th.num{text-align:right;font-variant-numeric:tabular-nums}
@@ -49,7 +49,7 @@
 .wda-na{color:var(--gw-muted)}
 .wda-status{font-size:14.5px;margin:8px 0}
 .wda .note,.wda-small{font-size:13.5px;color:var(--gw-muted)}
-.wda-startbox{background:var(--gcw-soft,#f1f7f8);border:1px solid var(--gcw-line,#c9d8dc);border-radius:8px;padding:14px 18px;margin:0 0 24px}
+.wda-startbox{background:var(--gw-soft,#f1f7f8);border:1px solid var(--gw-line,#c9d8dc);border-radius:8px;padding:14px 18px;margin:0 0 24px}
 .wda-startlist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:12px}
 .wda-startlist li{display:grid;gap:4px;justify-items:start}
 .wda-start-btn{text-align:left;white-space:normal;max-width:100%}
