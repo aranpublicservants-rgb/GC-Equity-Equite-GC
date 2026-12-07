@@ -13,6 +13,7 @@ previous={r['path']:r for r in old}
 CURATED_LABELS={
   'public-service-employee-survey/': ('Public Service Employee Survey', 'Sondage auprès des fonctionnaires fédéraux', 'equity'),
   'racialized-racises/asian/': ('Asian public servants', 'Fonctionnaires asiatiques', 'groups'),
+  'isc/indigenous-employees/': ('Indigenous employees at Indigenous Services Canada', 'Employés autochtones à Services aux Autochtones Canada', 'departments'),
   'isc/black-employees/': ('Black employees at Indigenous Services Canada', 'Personnel noir à Services aux Autochtones Canada', 'departments'),
   'isc/employees-with-disabilities/': ('Employees with disabilities at Indigenous Services Canada', 'Personnel en situation de handicap à Services aux Autochtones Canada', 'departments'),
   'accessibility-inclusion/disability-data.html': ('People with Disabilities in the Federal Public Service', 'Personnes en situation de handicap dans la fonction publique fédérale', 'equity'),
@@ -63,7 +64,7 @@ NOT_LISTED=('communities/filipino/','racialized-executives/')
 # These old URLs remain reachable for saved bookmarks, not as separate directory entries.
 RETIRED_FILES={'youth/index.html','equity-history/employee-networks/historical-research/index.html','equity.html'}
 # Language variants are reached from one bilingual logical directory entry.
-LANGUAGE_VARIANTS={'racialized-racises/asian/fr.html','isc/black-employees/fr.html','communities/indigenous/fr.html','career-development/index-fr.html','racism-hazard-prevention/index-fr.html'}
+LANGUAGE_VARIANTS={'racialized-racises/asian/fr.html','isc/black-employees/fr.html','isc/indigenous-employees/fr.html','communities/indigenous/fr.html','career-development/index-fr.html','racism-hazard-prevention/index-fr.html'}
 RETIRED_ROUTES={'youth/','equity-history/employee-networks/historical-research/','equity.html'}
 rows=[entry(p) for p in sorted(paths) if p!='404.html' and p not in RETIRED_FILES and p not in LANGUAGE_VARIANTS and not redirect_only(p) and not p.startswith(NOT_LISTED)]
 links=Links();links.feed((ROOT/'companion-sites/index.html').read_text())
