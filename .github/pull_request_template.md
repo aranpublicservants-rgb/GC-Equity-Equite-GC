@@ -11,7 +11,8 @@ Identify the work/capability record, affected pages or files, current base commi
 Read the [current site standard](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/blob/main/docs/DESIGN-STANDARD.md). For each item, record PASS, FAIL or NOT APPLICABLE with a reason and evidence below. Check a box only after its review is complete.
 
 - [ ] Plain language and a logical reading order for someone unfamiliar with equity data.
-- [ ] Shared layout, navigation, palette and one thin red separator between evidence blocks.
+- [ ] Shared layout, navigation, palette, homepage menu exception and one thin red separator between evidence blocks.
+- [ ] Approved group labels, one top-left bilingual Site assistant, descriptive departmental headings and relevant data directly after the introduction.
 - [ ] Relevant results inline, suitable default visuals, exact tables and few necessary controls.
 - [ ] Related datasets clearly labelled, with separate populations, measures and limits.
 - [ ] Applicable employee-group, departmental and public-service topic placements checked.
