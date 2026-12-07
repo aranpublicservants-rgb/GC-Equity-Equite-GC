@@ -721,7 +721,7 @@ new MutationObserver(labelScrollableTables).observe(document.querySelector('main
 /* init */
 go(tabFromHash());
 // The tables above are built by script, so return to a requested section once they exist.
-if(location.hash.length>1){const back=()=>{const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"start"});};back();window.addEventListener("load",()=>{back();setTimeout(back,400);});}
+if(location.hash.length>1){const back=()=>{const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"start",behavior:"instant"});};back();window.addEventListener("load",()=>{back();setTimeout(back,400);});}
 </script>
 
 

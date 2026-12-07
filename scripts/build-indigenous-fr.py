@@ -51,7 +51,7 @@ exp_table = re.search(r'<div class="scroll".*?</div>', exp_static, re.S)[0]
 exp_table = exp_table.replace('class="scroll"', 'class="tblwrap"')
 snps_start = static.index('<div id="snps-2025-staffing-barriers"')
 snps_end = static.index('Source de la Commission de la fonction publique</a></p></div>') + len('Source de la Commission de la fonction publique</a></p></div>')
-snps_card = static[snps_start:snps_end] + '''<script>(()=>{const restore=()=>{if(location.hash==="#snps-2025-staffing-barriers")document.getElementById("snps-2025-staffing-barriers").scrollIntoView({block:"start"});};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",restore,{once:true});else restore();window.addEventListener("load",restore,{once:true});})();</script>'''
+snps_card = static[snps_start:snps_end] + '''<script>(()=>{const restore=()=>{if(location.hash==="#snps-2025-staffing-barriers")document.getElementById("snps-2025-staffing-barriers").scrollIntoView({block:"start",behavior:"instant"});};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",restore,{once:true});else restore();window.addEventListener("load",restore,{once:true});})();</script>'''
 static_wo_snps = static[:snps_start] + static[snps_end:]
 static_wo_snps = static_wo_snps.replace('<main>', '', 1).replace('</main>', '', 1)
 static_inner = re.sub(r'^<h1>.*?</h1><p>.*?</p>', '', static_wo_snps, count=1, flags=re.S)

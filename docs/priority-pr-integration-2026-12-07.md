@@ -1,6 +1,6 @@
 # Priority PR integration, December 7, 2026
 
-Current base: `8bdd3421ea761c2181b3d597e111ca09ea2ca4a9`, the verified merge of #224. PR #254 carries the remaining overlapping changes. Merge only after the exact combined candidate passes its required checks and main is unchanged. Record the candidate tree and check links in the PR. Verify public deployment separately.
+Current base: `6caae173cedef24030d4cb093f2ac0f5b789b211`, including the verified #224, #290 and #293 merges. PR #254 carries the remaining overlapping changes. Merge only after the exact combined candidate passes its required checks and main is unchanged. Record the candidate tree and check links in the PR. Verify public deployment separately.
 
 | Original PR | Preserved work |
 |---|---|
@@ -41,3 +41,9 @@ Local source, syntax, department, bilingual and idempotence checks have passed d
 The first combined hosted run exposed interactions between otherwise separate changes. Keep the original workforce table before the added multi-source overview. Respect specialist profile tools and the ISC Black page menu when placing the chart explorer. Keep the introductory scope paragraph before the explorer. Restore the French staffing bookmark after dynamic tables exist. Keep the homepage assistant pinned on phones. Wrap shared header controls at narrow widths and enlarged text. Make Indigenous survey table scroll regions keyboard reachable and keep the static fallback links separate from the single interactive page menu.
 
 The ISC reading-flow preservation test compares every pre-existing table, control, source link and section with the baseline, while separately requiring the new 2021 section and retaining the existing seven exact CSV comparisons. The Black divider test requires exactly one red 2px chart edge across the figure and its parent; the strict existing palette check is retained. These adjustments account for the additive source section and equivalent divider ownership. The remaining layout, keyboard, outline and accessibility assertions are unchanged. Fresh hosted checks are required after these repairs.
+
+## Current-main verification follow-up
+
+The reconciled candidate retains the original release and current-main catalogue work. The remaining four hosted failures were reviewed against their exact logs. The executive-table check now selects the original caption rather than also selecting the added overview tables. The branch test checks the new default comparison before selecting the original detailed source view for its unchanged cell and suppression checks. French fallback links are checked in their retained non-menu group. Initial bookmark restoration uses instant scrolling to avoid a smooth animation while the page assembles; the existing viewport requirement remains unchanged.
+
+PR #291 is included with its history preserved. It accepts an already consolidated REN baseline only when the candidate page is byte-identical, and retains all rendered menu, section, divider and download checks. Its original five hosted checks passed; the combined candidate must pass fresh checks.

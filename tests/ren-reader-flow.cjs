@@ -9,8 +9,10 @@ if(original){
    const result=fs.readFileSync(file,'utf8');
    const pattern=/<nav class="data-nav"[^>]*>[\s\S]*?<\/nav>/g;
    const removed=[...prior.matchAll(pattern)];
-   assert.equal(removed.length,1);
-   assert.equal(result,prior.replace(pattern,''),'Only the redundant in-page index is removed');
+   // Later workflow changes start from the already consolidated page. Such
+   // candidates must preserve that page byte for byte.
+   assert.ok(removed.length<=1,'The baseline has at most one redundant in-page index');
+   assert.equal(result,prior.replace(pattern,''),removed.length?'Only the redundant in-page index is removed':'The consolidated page remains byte-identical');
 }
 const base=process.env.REN_TEST_BASE||'http://127.0.0.1:8377/';
 (async()=>{

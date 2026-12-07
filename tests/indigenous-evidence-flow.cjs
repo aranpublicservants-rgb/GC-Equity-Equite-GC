@@ -73,7 +73,7 @@ const fr=['experience','representation','staff','subgroups','orgs','scan','reque
     for(const id of ['repTier','repSort','subQ','cmpQ','orgSel','scanRef','scanMin'])A.equal(await p.locator('#'+id).count(),1,id);
     // original French static tables are kept
     A.deepEqual(await p.locator('#tableaux-statiques section[id]').evaluateAll(n=>n.map(e=>e.id)),fr);
-    A.deepEqual(await p.locator('#tableaux-statiques nav.toc[aria-label="Sur cette page"]>a').evaluateAll(n=>n.map(e=>e.hash.slice(1))),fr);
+    A.deepEqual(await p.locator('#tableaux-statiques .static-table-links[role="group"][aria-label="Sur cette page"]>a').evaluateAll(n=>n.map(e=>e.hash.slice(1))),fr);
     A.ok(await p.locator('#tableaux-statiques #representation table').count()>0);
     A.ok(await p.locator('#tableaux-statiques #orgs table').count()>0);
     console.log('PASS Indigenous evidence first EN/FR',width);

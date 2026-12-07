@@ -76,9 +76,11 @@ function ordered(list,...ids){
     assert.equal(await selector.evaluate(e=>e.nextElementSibling?.getAttribute('aria-labelledby')),k.experience);
     const work=inSection(page,lang,k.work),survey=inSection(page,lang,k.experience);
     assert.equal(await work.locator('h2').textContent(),k.label);
-    assert.equal(await work.locator('caption').textContent(),k.caption);
-    assert.equal(await work.locator('tbody tr').count(),wanted.rows);
-    assert.equal(await work.locator('table').first().isVisible(),true);
+    const workforce=work.locator('table').filter({has:page.getByText(k.caption,{exact:true})});
+    assert.equal(await workforce.count(),1,'one original executive headcount table');
+    assert.equal(await workforce.locator('caption').textContent(),k.caption);
+    assert.equal(await workforce.locator('tbody tr').count(),wanted.rows);
+    assert.equal(await workforce.isVisible(),true);
     assert.ok(await work.locator(':scope > p').first().textContent().then(t=>lang==='fr'?t.includes('cadres seulement'):t.includes('headcounts only')));
     const plot=survey.locator('.dp-bars').first();
     assert.ok(await plot.isVisible());
