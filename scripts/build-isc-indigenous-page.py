@@ -34,6 +34,7 @@ snps_all = snps['orgs'][ORG]['all']
 TBS = 'https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports/employment-equity-public-service-canada-2024-2025.html'
 PSES = survey['source']
 SNPS = snps['dataset']
+BRANCH = json.loads((ROOT / 'isc/data/indigenous-branches-pses-2024.json').read_text())
 ISC_PROFILE = 'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/'
 HUB = 'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/'
 
@@ -65,7 +66,8 @@ T = {
   sec_src='Sources and downloads', src_intro='Download the extracts used on this page. Each CSV keeps the English and French labels and the source.',
   dl=['Representation (CSV)', 'Employee experience (CSV)', 'Staffing survey (CSV)'],
   links=[('Equity at ISC (department profile)', ISC_PROFILE), ('Indigenous public servants across the federal public service', HUB)],
-  nav=[('representation','Workforce representation'),('experience','Employee experience'),('staffing','Staffing survey'),('gaps','Evidence gaps'),('sources','Sources and downloads')],
+  nav=[('representation','Workforce representation'),('experience','Employee experience'),('branches','Results by branch'),('staffing','Staffing survey'),('gaps','Evidence gaps'),('sources','Sources and downloads')],
+  sec_branch='Results by branch', branch_intro='These are second-level organizational units as named in the 2024 survey. Results are for Indigenous respondents in each unit. A missing result is not zero, and small response bases (under 30) are unstable, so do not rank units on them.', branch_cols=['Unit', 'Q65 discrimination (%)', 'Q58 harassment (%)', 'Q42 recourse without fear (%)', 'Q12 feel valued (%)', 'Base (Q65)'], branch_src='Source: 2024 Public Service Employee Survey, ISC branch results (Indigenous respondents), as retained in the ISC equity explorer.', branch_dl='Download branch results (CSV)',
   pct_fmt=lambda v: f'{v}%', pub_na='Not published', na_note='Not published (not zero).',
   stat_n='Indigenous employees, March 31, 2025', stat_s='Indigenous respondents reporting discrimination (Q65)', stat_t='Indigenous respondents reporting barriers in staffing (STA_14A)'),
  'fr': dict(lang='fr-CA', title='Employés autochtones à Services aux Autochtones Canada | Équité-GC',
@@ -95,7 +97,8 @@ T = {
   sec_src='Sources et téléchargements', src_intro='Téléchargez les extraits utilisés sur cette page. Chaque fichier CSV conserve les libellés en anglais et en français ainsi que la source.',
   dl=['Représentation (CSV)', 'Expérience des employés (CSV)', 'Sondage sur la dotation (CSV)'],
   links=[('L’équité à SAC (profil ministériel)', ISC_PROFILE + '?lang=fr'), ('Employés autochtones dans l’ensemble de la fonction publique fédérale', HUB + '?lang=fr')],
-  nav=[('representation','Représentation dans l’effectif'),('experience','Expérience des employés'),('staffing','Sondage sur la dotation'),('gaps','Lacunes dans les données'),('sources','Sources et téléchargements')],
+  nav=[('representation','Représentation dans l’effectif'),('experience','Expérience des employés'),('branches','Résultats par direction'),('staffing','Sondage sur la dotation'),('gaps','Lacunes dans les données'),('sources','Sources et téléchargements')],
+  sec_branch='Résultats par direction', branch_intro='Il s’agit des unités organisationnelles de deuxième niveau telles qu’elles figurent dans le sondage de 2024. Les résultats portent sur les répondants autochtones de chaque unité. Un résultat manquant ne vaut pas zéro, et les petites bases (moins de 30) sont instables; ne classez pas les unités à partir de celles-ci.', branch_cols=['Unité', 'Q65 discrimination (%)', 'Q58 harcèlement (%)', 'Q42 recours sans crainte (%)', 'Q12 se sentent valorisés (%)', 'Base (Q65)'], branch_src='Source : Sondage auprès des fonctionnaires fédéraux de 2024, résultats par direction de SAC (répondants autochtones), tels que conservés dans l’explorateur d’équité de SAC.', branch_dl='Télécharger les résultats par direction (CSV)',
   pct_fmt=lambda v: f'{v}'.replace('.', ',') + ' %', pub_na='Non publié', na_note='Non publié (ne vaut pas zéro).',
   stat_n='employés autochtones, 31 mars 2025', stat_s='répondants autochtones signalant de la discrimination (Q65)', stat_t='répondants autochtones signalant des obstacles en dotation (STA_14A)'),
 }
@@ -143,6 +146,17 @@ def build(lang):
         q = snps_q[code]
         label = q['fr'] if lang == 'fr' else q['en']
         staff_rows.append([f'{code} · {label}', pct(snps_ind.get(code), lang), pct(snps_all.get(code), lang)])
+    def bval(rec, q):
+        v = rec.get('results', {}).get(q, {})
+        val, n = v.get('value'), v.get('n')
+        if val is None or not n:
+            return pct(None, lang), ''
+        return pct(val, lang), (fmt_num(n, lang))
+    branch_rows = []
+    for br in BRANCH['branches']:
+        name = br['fr'] if lang == 'fr' else br['en']
+        q65, n65 = bval(br, 'Q65')
+        branch_rows.append([name, q65, bval(br, 'Q58')[0], bval(br, 'Q42')[0], bval(br, 'Q12')[0], n65])
     cap_rep, cap_exp, cap_staff = t['rep_cap'], (t['sec_exp']), t['sec_staff']
     latest = rep_rows['2025']
     stat_rep = pct(round(latest[2], 1), lang)
@@ -151,6 +165,12 @@ def build(lang):
     disc = pct(int(grp['questions']['Q65']['value']), lang)
     staffv = pct(snps_ind['STA_14A'], lang)
     nav = ''.join(f'<li><a href="#{a}">{E(b)}</a></li>' for a, b in t['nav'])
+    branch_section = f'''<section id="branches" aria-labelledby="branches-title">
+<h2 id="branches-title">{E(t['sec_branch'])}</h2>
+<p>{E(t['branch_intro'])}</p>
+{table(t['sec_branch'], t['branch_cols'], branch_rows, lang)}
+<p class="source">{E(t['branch_src'])} <a href="{BRANCH['source'][lang if lang in ('en','fr') else 'en']}">{'Données source' if lang == 'fr' else 'Source data'}</a> · <a href="branches-isc-indigenous.csv">{E(t['branch_dl'])}</a></p>
+</section>'''
     links = ''.join(f'<li><a href="{E(u)}">{E(lbl)}</a></li>' for lbl, u in t['links'])
     rights = ''.join(f'<p>{E(p)}</p>' for p in t['rights'])
     gaps = ''.join(f'<li>{E(g)}</li>' for g in t['gaps'])
@@ -174,6 +194,7 @@ def build(lang):
 <link rel="canonical" href="{BASE}{'' if lang == 'en' else 'fr.html'}">
 <link rel="alternate" hreflang="en-CA" href="{BASE}">
 <link rel="alternate" hreflang="fr-CA" href="{BASE}fr.html">
+<link rel="stylesheet" href="page.css">
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../extra.css">
 <link rel="stylesheet" href="../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css">
@@ -207,6 +228,7 @@ def build(lang):
 {table(t['sec_exp'], t['exp_cols'], exp_rows, lang)}
 <p class="source">{E(t['exp_src'])} <a href="{PSES}">{'Données source' if lang == 'fr' else 'Source data'}</a> · <a href="pses-2024-isc-indigenous.csv">{'Télécharger (CSV)' if lang == 'fr' else 'Download (CSV)'}</a></p>
 </section>
+{branch_section}
 <section id="staffing" aria-labelledby="staffing-title">
 <h2 id="staffing-title">{E(t['sec_staff'])}</h2>
 <p>{E(t['staff_intro'])}</p>
@@ -249,11 +271,22 @@ def write_csvs():
             if code in snps_ind or code in snps_all:
                 w.writerow([code, q['en'], q['fr'], snps_ind.get(code, ''), snps_all.get(code, ''), SNPS])
 
+def write_branch_csv():
+    with (OUT / 'branches-isc-indigenous.csv').open('w', newline='', encoding='utf-8-sig') as f:
+        w = csv.writer(f)
+        w.writerow(['Unit (EN)', 'Unit (FR)', 'Question', 'Question (EN)', 'Question (FR)', 'Published result (%)', 'Published base (n)', 'Source'])
+        for br in BRANCH['branches']:
+            for q in sorted(br['results'], key=lambda x: (len(x), x)):
+                v = br['results'][q]
+                qe = BRANCH['questions'].get(q, {'en': q, 'fr': q})
+                w.writerow([br['en'], br['fr'], q, qe['en'], qe['fr'], v.get('value') if v.get('n') else '', v.get('n') or '', BRANCH['source']['en']])
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / 'index.html').write_text(build('en'), encoding='utf-8')
     (OUT / 'fr.html').write_text(build('fr'), encoding='utf-8')
     write_csvs()
+    write_branch_csv()
     print('wrote', OUT)
 
 if __name__ == '__main__':

@@ -3,12 +3,12 @@ const A=require('node:assert/strict');
 const {chromium}=require('playwright');
 const live=process.env.GCE_TEST_LIVE_BASE,base=live||'http://127.0.0.1:8398/';
 const prefix='/GC-Equity-Equite-GC/';
-const routes=['racialized-employees','black-employees','employees-with-disabilities','indigenous-employees'];
+const routes=['indigenous-employees','racialized-employees','black-employees','employees-with-disabilities'];
 const expected=[
+ [/autochtone/i,/indigenous/i],
  [/racialis|racis/i,/racialized/i],
  [/noir/i,/black/i],
- [/handicap/i,/disabilit/i],
- [/autochtone/i,/indigenous/i]
+ [/handicap/i,/disabilit/i]
 ];
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.GCE_TEST_CHROMIUM||undefined,...(live&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});

@@ -203,10 +203,10 @@ def employee_group_links(l):
  fr=l=='fr'; lab='group-profiles-fr' if fr else 'group-profiles'
  title=pick(l,'Explore ISC data by employee group','Données par groupe d’employés')
  base='https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/'
- groups=(('racialized-employees/','Racialized employees at ISC','Employés racisés à SAC'),
+ groups=(('indigenous-employees/','Indigenous employees at ISC','Employés autochtones à SAC'),
+         ('racialized-employees/','Racialized employees at ISC','Employés racisés à SAC'),
          ('black-employees/','Black employees at ISC','Employés noirs à SAC'),
-         ('employees-with-disabilities/','Employees with disabilities at ISC','Employés en situation de handicap à SAC'),
-         ('indigenous-employees/','Indigenous employees at ISC','Employés autochtones à SAC'))
+         ('employees-with-disabilities/','Employees with disabilities at ISC','Employés en situation de handicap à SAC'))
  links=''.join('<a class="stat-card" href="'+base+slug+('?lang=fr' if fr else '')+'">'+E(pick(l,en,ft))+'</a>' for slug,en,ft in groups)
  return '<nav class="isc-group-profiles" aria-labelledby="'+lab+'"><p class="nav-title" id="'+lab+'"><strong>'+title+'</strong></p><div class="stat-grid">'+links+'</div></nav>'
 
