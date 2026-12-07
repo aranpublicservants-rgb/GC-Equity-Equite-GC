@@ -103,9 +103,9 @@ function ordered(list,...ids){
      assert.deepEqual(changed.hrefs,original.hrefs,'all original source URLs and deep links preserved');
     }
     const workCSV=await csv(page,work),surveyCSV=await csv(page,survey);
-    {const lines=workCSV.toString().replace(/^\uFEFF/,'').trim().split(/\r?\n/),blank=lines.findIndex(l=>l.replace(/"/g,'')===''),context=lines.slice(0,Math.max(blank,0)).join('\n');
-     assert.ok(blank>0&&/Table|Tableau/.test(context)&&/Organization|Organisme/.test(context)&&/Year|Année/.test(context)&&/Population/.test(context)&&/Source/.test(context),'CSV leads with title, organization, year, population and source rows');
-     assert.equal(lines.length-blank-1,wanted.rows+1,'header plus data rows are unchanged after the context rows');}
+    assert.equal(workCSV.toString().trim().split(/\r?\n/).length,wanted.rows+1);
+    {const [notes]=await Promise.all([page.waitForEvent('download'),work.locator('button.dp-static-export').nth(1).click()]),text=fs.readFileSync(await notes.path(),'utf8');
+     assert.ok(['Organi','Population','Source'].every(word=>text.includes(word)),'source notes name the organization, population and source');}
     assert.ok(surveyCSV.length>100);
     if(before){
      assert.deepEqual(workCSV,await csv(before,inSection(before,lang,k.work)),'executive table CSV byte-identical');

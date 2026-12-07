@@ -535,3 +535,9 @@ PR #67 reconciled with main 80a0e4d: use the existing generated shared section m
 - **Verification:** `check-site.py` passes. Indigenous Services Canada Q65: 55 group-within-branch rows equal EELEVEL2ID, gap arithmetic and order rechecked. Headless Chromium desktop and phone, English and French, no script errors or sideways page scroll.
 - **Limitations:** differences of rounded published percentages; no significance test; overlapping groups appear as separate rows. No screen reader review.
 
+
+### 2026-12-06: department table downloads and guide group preselection (pull request #225)
+
+- Table data downloads keep column headings on row 1, match main's content byte for byte, and have a separate "source notes" download. DFO and DND guides honour `?group=`.
+- Checks: `scripts/check-site.py`, department survey-first (with main baseline), ISC and DND reader flows, ISC group links, and a local DFO/DND guide check in both languages.
+- Remaining: French source titles not yet verified against publisher pages; draft, not merged or deployed.
