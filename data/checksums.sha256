@@ -764,7 +764,7 @@ f494f48a5687d23b5bb1f26c9255201be227a8755863f92cb01b5520469bf3fe  data/pses-2024
 e846a606f44826b0a49926ff91c780dd5deb1881e24d9a289d69be0a1931e759  data/pses-large-manifest.json
 edea51b659b4833ad5d3aabe9683022216487303ccc4fc98f0ee9e39f2094f2a  data/pses-level1-map.json
 739ccef3d024664749796999a9bbcba43eb9c95bf5b70d2887e80f142fd56aeb  data/pses-trend-2019-2024.json
-15916e17d70646a48f22427d61679c7ffba9eb66fb596795f41361f035685f94  data/public-addresses.json
+379eb1000405c4e7f66f366a10e9543abd997429ff2acb33ae8ef4016b94772f  data/public-addresses.json
 a1f00a494bbf7b6570ed6029ff1f151a518ec4c29eb97523f092492dd9ecea51  data/public-source-archive-2026-11-24/cse-annual-pay-rate-in-dollars.csv
 628183b9f6516897be9b1b4b85c7036ff6d5027cac48a26bd82a9cdf3fcba8b2  data/public-source-archive-2026-11-24/csis-occupational-representation-2015-2016.csv
 51ba9d8633a1086ea7bd2fb8d2e33a88a2bbbf3af4308e1f31236cbdd23dbc4e  data/public-source-archive-2026-11-24/csps-ee-representation-2017-2018.xlsx
@@ -4019,7 +4019,7 @@ d8872458484d7382ea5f5aad94f22165906f4c02ff5cea9847735a3dceb3a31a  data/restored/
 9f1a5920cd429f642db8b02afc9cf61c10ab7fb741f1600a9801a91062cc32f6  data/snps-2025-by-organization.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
-02ed7813a50ef0279491adfd4435915ce43db2b4cc04bcf9767523b764ae705a  data/source-register-status.json
+1162244f546a952fe26a139bb97ef85ee4258aab7f2205ab411ce95740c8bc3f  data/source-register-status.json
 2af455a42aab0be5881e71e5ddd9ee547e5c7afd816720bc5a2f45108908a4b4  data/tbs-departmental-representation-2017-2025.json
 e195ad74f14b636febb3e438e761f2082701d673f19757877dd68e7218b2607a  data/tbs-ee-annual-reports/2021-2022-en.html.gz
 6787e56d35f593335b1d13dfa43b29ab8a56e24602f23789d3151c66d34c95b5  data/tbs-ee-annual-reports/2021-2022-fr.html.gz
@@ -4963,6 +4963,7 @@ fa6d241c271059438a8863a61d1ef30c93ff6234754ee63ad204af31540757c4  dnd/data/sourc
 7f1fb5ce3f8c7c3dd8419558182fdf04db6b624c73908641fbb2571a79c4adb4  dnd/data/survey-summary.json
 4f2294910ced061dc223398781684ddcfa7caf6b8c156e7c6ddd48954e13539f  dnd/data/visuals.json
 824a18c6b733decc1fc78a12418bd72435790e661a7cb738de7cb5907421bdd6  isc/data/catalogue.json
+12c47003f91ba00f7e9d8d889e99724c730fb90e42590a2e90ff98bf56a85bb4  isc/data/indigenous-branches-pses-2024.json
 a106285a7a161ada6ef838167ab98df3c350dfd05120e5335bb9f5caf3ae6065  isc/data/pses-2024-reading.csv.gz
 637ae43efab8c114302c48909c418b4f17e9ada97facd049d44964c25090db76  isc/data/reading-evidence.json
 3068becae2777b6d2cf58aafb9bc82cfabab0dae87db163e0f82d359dc685889  isc/data/source-01e2579fbf4e.csv.gz

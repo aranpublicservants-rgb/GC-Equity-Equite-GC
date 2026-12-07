@@ -1,0 +1,1396 @@
+{
+  "source": {
+    "en": "https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f",
+    "fr": "https://ouvert.canada.ca/data/fr/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f",
+    "csv": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv",
+    "reviewed": "2026-11-17"
+  },
+  "department": {
+    "id": "17",
+    "en": "Indigenous Services Canada",
+    "fr": "Services aux Autochtones Canada"
+  },
+  "group": {
+    "en": "Indigenous",
+    "fr": "Autochtone",
+    "code": "DIID = 1"
+  },
+  "questions": {
+    "Q12": {
+      "en": "Question 12. Overall, I feel valued at work.",
+      "fr": "Question 12. Dans l'ensemble, je me sens valorisé(e) au travail."
+    },
+    "Q24": {
+      "en": "Question 24. In my work unit, I would feel safe to speak about racism in the workplace without fear of reprisal or negative impact on my career.",
+      "fr": "Question 24. Dans mon unité de travail, je me sentirais à l’aise de parler de racisme en milieu de travail sans crainte de représailles ou d’impact négatif sur ma carrière."
+    },
+    "Q25": {
+      "en": "Question 25. In my work unit, I would feel safe to speak about racism in the workplace without negative impact on my mental health.",
+      "fr": "Question 25. Dans mon unité de travail, je me sentirais à l’aise de parler de racisme en milieu de travail sans impact négatif sur ma santé mentale."
+    },
+    "Q42": {
+      "en": "Question 42. I feel I can initiate a formal recourse process (e.g., grievance, complaint, appeal) without fear of reprisal.",
+      "fr": "Question 42. J'estime pouvoir amorcer un processus de recours officiel (p. ex. grief, plainte, droit d'appel) sans crainte de représailles."
+    },
+    "Q43": {
+      "en": "Question 43. My department or agency does a good job of supporting employee career development.",
+      "fr": "Question 43. Mon ministère ou organisme met tout en œuvre pour appuyer ses employé(e)s dans leur perfectionnement professionnel."
+    },
+    "Q44e": {
+      "en": "Question 44e. To what extent have the following adversely affected your career progress in the federal public service over the last 12 months? Accommodation issues",
+      "fr": "Question 44e. Dans quelle mesure estimez-vous que les éléments suivants ont nui à la progression de votre carrière au sein de la fonction publique fédérale au cours des 12 derniers mois? Problèmes d’adaptation"
+    },
+    "Q45": {
+      "en": "Question 45. I believe I have opportunities for promotion within my department or agency, given my education, skills and experience.",
+      "fr": "Question 45. J’estime avoir des possibilités d’obtenir une promotion au sein de mon ministère ou organisme, compte tenu de ma scolarité, de mes compétences et de mon expérience."
+    },
+    "Q47": {
+      "en": "Question 47. I think that my department or agency respects individual differences (e.g., culture, work styles, ideas, abilities).",
+      "fr": "Question 47. Je crois que mon ministère ou organisme respecte les différences individuelles (p. ex. la culture, les méthodes de travail, les idées, les habiletés)."
+    },
+    "Q49": {
+      "en": "Question 49. My department or agency implements initiatives that promote anti-racism in the workplace. ",
+      "fr": "Question 49. Mon ministère ou organisme met en œuvre des initiatives qui favorisent la lutte contre le racisme dans le milieu de travail. "
+    },
+    "Q51": {
+      "en": "Question 51. I feel that racism in my department or agency has had an adverse or negative impact on my mental health.",
+      "fr": "Question 51. J’estime que le racisme dans mon ministère ou organisme a eu une incidence négative sur ma santé mentale."
+    },
+    "Q52": {
+      "en": "Question 52. I feel that the Call to Action on Anti-Racism, Equity and Inclusion has had a positive impact in my department or agency, since it launched in January 2021.",
+      "fr": "Question 52. J’estime que l’Appel à l’action en faveur de la lutte contre le racisme, de l’équité et de l’inclusion a eu un impact positif au sein de mon ministère ou organisme depuis son lancement, en janvier 2021."
+    },
+    "Q53": {
+      "en": "Question 53. Overall, my department or agency treats me with respect.",
+      "fr": "Question 53. Dans l'ensemble, mon ministère ou organisme me traite avec respect."
+    },
+    "Q58": {
+      "en": "Question 58. Having carefully read the definition of harassment above, have you been the victim of harassment on the job in the past 12 months? ",
+      "fr": "Question 58. Après avoir lu attentivement la définition du harcèlement ci-dessus, au cours des 12 derniers mois, avez-vous été victime de harcèlement au travail?"
+    },
+    "Q63": {
+      "en": "Question 63. I am satisfied with how matters related to harassment are resolved in my department or agency. ",
+      "fr": "Question 63. Je suis satisfait(e) de la manière dont les problèmes de harcèlement sont réglés dans mon ministère ou organisme. "
+    },
+    "Q65": {
+      "en": "Question 65. Having carefully read the definition of discrimination above, have you been the victim of discrimination on the job in the past 12 months?",
+      "fr": "Question 65. Après avoir lu attentivement la définition de la discrimination ci-dessus, au cours des 12 derniers mois, avez-vous été victime de discrimination au travail?"
+    },
+    "Q70": {
+      "en": "Question 70. I am satisfied with how matters related to discrimination are resolved in my department or agency. ",
+      "fr": "Question 70. Je suis satisfait(e) de la manière dont les problèmes de discrimination sont réglés dans mon ministère ou organisme. "
+    },
+    "Q72": {
+      "en": "Question 72. I am satisfied with how concerns or complaints about racism in the workplace are resolved in my department or agency.",
+      "fr": "Question 72. Je suis satisfait(e) de la façon dont les préoccupations ou les plaintes au sujet du racisme en milieu de travail sont réglées par mon ministère ou organisme."
+    },
+    "Q73p": {
+      "en": "Question 73p. Overall, to what extent do the following factors cause you work-related stress? Accommodation issues",
+      "fr": "Question 73p. Dans l'ensemble, dans quelle mesure les facteurs suivants vous causent-ils du stress au travail? Problèmes d'adaptation"
+    },
+    "Q73q": {
+      "en": "Question 73q. Overall, to what extent do the following factors cause you work-related stress? Harassment or discrimination",
+      "fr": "Question 73q. Dans l'ensemble, dans quelle mesure les facteurs suivants vous causent-ils du stress au travail? Harcèlement ou discrimination"
+    },
+    "Q77": {
+      "en": "Question 77. In general, how is your mental health?",
+      "fr": "Question 77. En général, comment est votre santé mentale?"
+    },
+    "Q78": {
+      "en": "Question 78. My immediate supervisor supports my mental health and well-being. ",
+      "fr": "Question 78. Mon (ma) superviseur(e) immédiat(e) soutient ma santé mentale et mon bien-être."
+    },
+    "Q81": {
+      "en": "Question 81. I would describe my workplace as being psychologically healthy.",
+      "fr": "Question 81. Je dirais que mon milieu de travail est sain sur le plan psychologique."
+    },
+    "Q84": {
+      "en": "Question 84. Having carefully read the definition of duty to accommodate, have you requested workplace accommodation measures in the last two years?",
+      "fr": "Question 84. Après avoir lu attentivement la définition de l'obligation de prendre des mesures d'adaptation, au cours des deux dernières années, avez-vous demandé des mesures d’adaptation en milieu de travail?"
+    },
+    "Q85": {
+      "en": "Question 85. Were the requests for workplace accommodation measures related to a disability? ",
+      "fr": "Question 85. Les mesures d’adaptation en milieu de travail qui ont fait l’objet d’une demande étaient‑elles liées à une incapacité?"
+    },
+    "Q86": {
+      "en": "Question 86. Were any workplace accommodation measures implemented? ",
+      "fr": "Question 86. Est-ce que des mesures d'adaptation quelconques ont été prises?"
+    },
+    "Q87": {
+      "en": "Question 87. I am satisfied with the workplace accommodation measures that were implemented.",
+      "fr": "Question 87. Je suis satisfait(e) par les mesures d’adaptation en milieu de travail qui ont été prises."
+    },
+    "Q88": {
+      "en": "Question 88. I would feel comfortable requesting workplace accommodation measures from my immediate supervisor.",
+      "fr": "Question 88. Je me sentirais à l’aise de demander des mesures d’adaptation en milieu de travail auprès de mon (ma) superviseur(e) immédiat(e)."
+    }
+  },
+  "branches": [
+    {
+      "id": "200",
+      "en": "CFRDO-Chief Finances Results and Delivery Officer",
+      "fr": "DPFRE-Dirigeant principal des finances des résultats et de l'exécution",
+      "results": {
+        "Q12": {
+          "value": 72,
+          "n": 85
+        },
+        "Q24": {
+          "value": 71,
+          "n": 90
+        },
+        "Q25": {
+          "value": 72,
+          "n": 90
+        },
+        "Q42": {
+          "value": 65,
+          "n": 90
+        },
+        "Q43": {
+          "value": 71,
+          "n": 90
+        },
+        "Q44e": {
+          "value": 32,
+          "n": 90
+        },
+        "Q45": {
+          "value": 59,
+          "n": 85
+        },
+        "Q47": {
+          "value": 79,
+          "n": 90
+        },
+        "Q49": {
+          "value": 79,
+          "n": 90
+        },
+        "Q51": {
+          "value": 24,
+          "n": 85
+        },
+        "Q52": {
+          "value": 60,
+          "n": 90
+        },
+        "Q53": {
+          "value": 82,
+          "n": 90
+        },
+        "Q58": {
+          "value": 15,
+          "n": 90
+        },
+        "Q63": {
+          "value": 67,
+          "n": 90
+        },
+        "Q65": {
+          "value": 12,
+          "n": 90
+        },
+        "Q70": {
+          "value": 52,
+          "n": 90
+        },
+        "Q72": {
+          "value": null,
+          "n": null
+        },
+        "Q73p": {
+          "value": 33,
+          "n": 90
+        },
+        "Q73q": {
+          "value": 22,
+          "n": 90
+        },
+        "Q77": {
+          "value": 40,
+          "n": 90
+        },
+        "Q78": {
+          "value": 86,
+          "n": 90
+        },
+        "Q81": {
+          "value": 65,
+          "n": 90
+        },
+        "Q84": {
+          "value": 22,
+          "n": 90
+        },
+        "Q85": {
+          "value": 76,
+          "n": 20
+        },
+        "Q86": {
+          "value": 60,
+          "n": 20
+        },
+        "Q87": {
+          "value": 79,
+          "n": 15
+        },
+        "Q88": {
+          "value": 79,
+          "n": 90
+        }
+      }
+    },
+    {
+      "id": "201",
+      "en": "CFSR-Child and Family Services Reform",
+      "fr": "RSEF-Réforme des services à l'enfance et à la famille",
+      "results": {
+        "Q12": {
+          "value": 65,
+          "n": 35
+        },
+        "Q24": {
+          "value": 70,
+          "n": 35
+        },
+        "Q25": {
+          "value": 73,
+          "n": 35
+        },
+        "Q42": {
+          "value": 52,
+          "n": 35
+        },
+        "Q43": {
+          "value": 53,
+          "n": 35
+        },
+        "Q44e": {
+          "value": 49,
+          "n": 35
+        },
+        "Q45": {
+          "value": 66,
+          "n": 35
+        },
+        "Q47": {
+          "value": 71,
+          "n": 35
+        },
+        "Q49": {
+          "value": 56,
+          "n": 35
+        },
+        "Q51": {
+          "value": 45,
+          "n": 35
+        },
+        "Q52": {
+          "value": 44,
+          "n": 35
+        },
+        "Q53": {
+          "value": 83,
+          "n": 35
+        },
+        "Q58": {
+          "value": 17,
+          "n": 35
+        },
+        "Q63": {
+          "value": 42,
+          "n": 35
+        },
+        "Q65": {
+          "value": 16,
+          "n": 35
+        },
+        "Q70": {
+          "value": 32,
+          "n": 35
+        },
+        "Q72": {
+          "value": null,
+          "n": null
+        },
+        "Q73p": {
+          "value": 44,
+          "n": 35
+        },
+        "Q73q": {
+          "value": 41,
+          "n": 35
+        },
+        "Q77": {
+          "value": 22,
+          "n": 35
+        },
+        "Q78": {
+          "value": 91,
+          "n": 35
+        },
+        "Q81": {
+          "value": 34,
+          "n": 35
+        },
+        "Q84": {
+          "value": 27,
+          "n": 35
+        },
+        "Q85": {
+          "value": 54,
+          "n": 10
+        },
+        "Q86": {
+          "value": 62,
+          "n": 10
+        },
+        "Q87": {
+          "value": null,
+          "n": null
+        },
+        "Q88": {
+          "value": 77,
+          "n": 35
+        }
+      }
+    },
+    {
+      "id": "203",
+      "en": "CS-Corporate Secretariat",
+      "fr": "CS-Secrétariat du ministère",
+      "results": {
+        "Q12": {
+          "value": 74,
+          "n": 10
+        },
+        "Q24": {
+          "value": 82,
+          "n": 10
+        },
+        "Q25": {
+          "value": 82,
+          "n": 10
+        },
+        "Q42": {
+          "value": 59,
+          "n": 10
+        },
+        "Q43": {
+          "value": 42,
+          "n": 10
+        },
+        "Q44e": {
+          "value": 42,
+          "n": 10
+        },
+        "Q45": {
+          "value": 40,
+          "n": 10
+        },
+        "Q47": {
+          "value": 82,
+          "n": 10
+        },
+        "Q49": {
+          "value": 72,
+          "n": 10
+        },
+        "Q51": {
+          "value": 63,
+          "n": 10
+        },
+        "Q52": {
+          "value": 51,
+          "n": 10
+        },
+        "Q53": {
+          "value": 82,
+          "n": 10
+        },
+        "Q58": {
+          "value": 18,
+          "n": 10
+        },
+        "Q63": {
+          "value": 35,
+          "n": 10
+        },
+        "Q65": {
+          "value": 17,
+          "n": 10
+        },
+        "Q70": {
+          "value": 48,
+          "n": 10
+        },
+        "Q72": {
+          "value": null,
+          "n": null
+        },
+        "Q73p": {
+          "value": 43,
+          "n": 10
+        },
+        "Q73q": {
+          "value": 47,
+          "n": 10
+        },
+        "Q77": {
+          "value": 44,
+          "n": 10
+        },
+        "Q78": {
+          "value": 92,
+          "n": 10
+        },
+        "Q81": {
+          "value": 72,
+          "n": 10
+        },
+        "Q84": {
+          "value": 26,
+          "n": 10
+        },
+        "Q85": {
+          "value": null,
+          "n": null
+        },
+        "Q86": {
+          "value": null,
+          "n": null
+        },
+        "Q87": {
+          "value": null,
+          "n": null
+        },
+        "Q88": {
+          "value": 75,
+          "n": 10
+        }
+      }
+    },
+    {
+      "id": "202",
+      "en": "Communications and Public Affairs Sector",
+      "fr": "Secteur des Communications et affaires publiques",
+      "results": {
+        "Q12": {
+          "value": 80,
+          "n": 20
+        },
+        "Q24": {
+          "value": 88,
+          "n": 20
+        },
+        "Q25": {
+          "value": 69,
+          "n": 20
+        },
+        "Q42": {
+          "value": 47,
+          "n": 20
+        },
+        "Q43": {
+          "value": 58,
+          "n": 20
+        },
+        "Q44e": {
+          "value": 44,
+          "n": 20
+        },
+        "Q45": {
+          "value": 62,
+          "n": 20
+        },
+        "Q47": {
+          "value": 68,
+          "n": 20
+        },
+        "Q49": {
+          "value": 49,
+          "n": 20
+        },
+        "Q51": {
+          "value": 16,
+          "n": 20
+        },
+        "Q52": {
+          "value": 4,
+          "n": 20
+        },
+        "Q53": {
+          "value": 78,
+          "n": 20
+        },
+        "Q58": {
+          "value": 18,
+          "n": 20
+        },
+        "Q63": {
+          "value": 19,
+          "n": 20
+        },
+        "Q65": {
+          "value": 22,
+          "n": 20
+        },
+        "Q70": {
+          "value": 13,
+          "n": 20
+        },
+        "Q72": {
+          "value": null,
+          "n": null
+        },
+        "Q73p": {
+          "value": 32,
+          "n": 20
+        },
+        "Q73q": {
+          "value": 38,
+          "n": 20
+        },
+        "Q77": {
+          "value": 32,
+          "n": 20
+        },
+        "Q78": {
+          "value": 87,
+          "n": 20
+        },
+        "Q81": {
+          "value": 64,
+          "n": 20
+        },
+        "Q84": {
+          "value": 39,
+          "n": 20
+        },
+        "Q85": {
+          "value": null,
+          "n": null
+        },
+        "Q86": {
+          "value": null,
+          "n": null
+        },
+        "Q87": {
+          "value": null,
+          "n": null
+        },
+        "Q88": {
+          "value": 81,
+          "n": 20
+        }
+      }
+    },
+    {
+      "id": "204",
+      "en": "ESDPP-Education and Social Development Program and Partnerships",
+      "fr": "PPMEDS-Programmes et partenariats en matière d’éducation et de développement social",
+      "results": {
+        "Q12": {
+          "value": 66,
+          "n": 70
+        },
+        "Q24": {
+          "value": 74,
+          "n": 70
+        },
+        "Q25": {
+          "value": 69,
+          "n": 70
+        },
+        "Q42": {
+          "value": 46,
+          "n": 70
+        },
+        "Q43": {
+          "value": 57,
+          "n": 70
+        },
+        "Q44e": {
+          "value": 48,
+          "n": 70
+        },
+        "Q45": {
+          "value": 55,
+          "n": 70
+        },
+        "Q47": {
+          "value": 66,
+          "n": 70
+        },
+        "Q49": {
+          "value": 48,
+          "n": 70
+        },
+        "Q51": {
+          "value": 46,
+          "n": 70
+        },
+        "Q52": {
+          "value": 32,
+          "n": 70
+        },
+        "Q53": {
+          "value": 73,
+          "n": 70
+        },
+        "Q58": {
+          "value": 22,
+          "n": 70
+        },
+        "Q63": {
+          "value": 38,
+          "n": 70
+        },
+        "Q65": {
+          "value": 17,
+          "n": 70
+        },
+        "Q70": {
+          "value": 51,
+          "n": 70
+        },
+        "Q72": {
+          "value": null,
+          "n": null
+        },
+        "Q73p": {
+          "value": 44,
+          "n": 70
+        },
+        "Q73q": {
+          "value": 38,
+          "n": 70
+        },
+        "Q77": {
+          "value": 33,
+          "n": 70
+        },
+        "Q78": {
+          "value": 85,
+          "n": 70
+        },
+        "Q81": {
+          "value": 48,
+          "n": 70
+        },
+        "Q84": {
+          "value": 30,
+          "n": 70
+        },
+        "Q85": {
+          "value": 72,
+          "n": 25
+        },
+        "Q86": {
+          "value": 65,
+          "n": 25
+        },
+        "Q87": {
+          "value": 69,
+          "n": 15
+        },
+        "Q88": {
+          "value": 75,
+          "n": 70
+        }
+      }
+    },
+    {
+      "id": "205",
+      "en": "FNIH-First Nations and Inuit Health",
+      "fr": "SPNI-Santé des Premières Nations et des Inuits",
+      "results": {
+        "Q12": {
+          "value": 65,
+          "n": 240
+        },
+        "Q24": {
+          "value": 69,
+          "n": 245
+        },
+        "Q25": {
+          "value": 67,
+          "n": 245
+        },
+        "Q42": {
+          "value": 44,
+          "n": 245
+        },
+        "Q43": {
+          "value": 58,
+          "n": 245
+        },
+        "Q44e": {
+          "value": 45,
+          "n": 240
+        },
+        "Q45": {
+          "value": 53,
+          "n": 245
+        },
+        "Q47": {
+          "value": 67,
+          "n": 240
+        },
+        "Q49": {
+          "value": 59,
+          "n": 240
+        },
+        "Q51": {
+          "value": 24,
+          "n": 245
+        },
+        "Q52": {
+          "value": 45,
+          "n": 245
+        },
+        "Q53": {
+          "value": 79,
+          "n": 245
+        },
+        "Q58": {
+          "value": 22,
+          "n": 245
+        },
+        "Q63": {
+          "value": 47,
+          "n": 240
+        },
+        "Q65": {
+          "value": 14,
+          "n": 240
+        },
+        "Q70": {
+          "value": 48,
+          "n": 245
+        },
+        "Q72": {
+          "value": 6,
+          "n": 20
+        },
+        "Q73p": {
+          "value": 45,
+          "n": 240
+        },
+        "Q73q": {
+          "value": 31,
+          "n": 245
+        },
+        "Q77": {
+          "value": 27,
+          "n": 245
+        },
+        "Q78": {
+          "value": 81,
+          "n": 245
+        },
+        "Q81": {
+          "value": 55,
+          "n": 240
+        },
+        "Q84": {
+          "value": 28,
+          "n": 245
+        },
+        "Q85": {
+          "value": 70,
+          "n": 75
+        },
+        "Q86": {
+          "value": 63,
+          "n": 75
+        },
+        "Q87": {
+          "value": 72,
+          "n": 45
+        },
+        "Q88": {
+          "value": 77,
+          "n": 245
+        }
+      }
+    },
+    {
+      "id": "206",
+      "en": "FRO- First Nations and Inuit Health Regional Operation",
+      "fr": "POR-Santé des Premières Nations et des Inuits Opérations régionales",
+      "results": {
+        "Q12": {
+          "value": 55,
+          "n": 50
+        },
+        "Q24": {
+          "value": 72,
+          "n": 50
+        },
+        "Q25": {
+          "value": 65,
+          "n": 50
+        },
+        "Q42": {
+          "value": 56,
+          "n": 50
+        },
+        "Q43": {
+          "value": 59,
+          "n": 50
+        },
+        "Q44e": {
+          "value": 47,
+          "n": 50
+        },
+        "Q45": {
+          "value": 50,
+          "n": 50
+        },
+        "Q47": {
+          "value": 72,
+          "n": 50
+        },
+        "Q49": {
+          "value": 49,
+          "n": 50
+        },
+        "Q51": {
+          "value": 39,
+          "n": 50
+        },
+        "Q52": {
+          "value": 37,
+          "n": 50
+        },
+        "Q53": {
+          "value": 63,
+          "n": 50
+        },
+        "Q58": {
+          "value": 24,
+          "n": 50
+        },
+        "Q63": {
+          "value": 40,
+          "n": 50
+        },
+        "Q65": {
+          "value": 13,
+          "n": 50
+        },
+        "Q70": {
+          "value": 32,
+          "n": 50
+        },
+        "Q72": {
+          "value": null,
+          "n": null
+        },
+        "Q73p": {
+          "value": 54,
+          "n": 50
+        },
+        "Q73q": {
+          "value": 32,
+          "n": 50
+        },
+        "Q77": {
+          "value": 20,
+          "n": 50
+        },
+        "Q78": {
+          "value": 68,
+          "n": 50
+        },
+        "Q81": {
+          "value": 38,
+          "n": 50
+        },
+        "Q84": {
+          "value": 23,
+          "n": 50
+        },
+        "Q85": {
+          "value": 46,
+          "n": 15
+        },
+        "Q86": {
+          "value": 79,
+          "n": 15
+        },
+        "Q87": {
+          "value": 71,
+          "n": 10
+        },
+        "Q88": {
+          "value": 72,
+          "n": 50
+        }
+      }
+    },
+    {
+      "id": "207",
+      "en": "HR-Human Resources",
+      "fr": "RH-Ressources humaines",
+      "results": {
+        "Q12": {
+          "value": 51,
+          "n": 25
+        },
+        "Q24": {
+          "value": 84,
+          "n": 25
+        },
+        "Q25": {
+          "value": 73,
+          "n": 25
+        },
+        "Q42": {
+          "value": 50,
+          "n": 25
+        },
+        "Q43": {
+          "value": 44,
+          "n": 25
+        },
+        "Q44e": {
+          "value": 43,
+          "n": 25
+        },
+        "Q45": {
+          "value": 59,
+          "n": 25
+        },
+        "Q47": {
+          "value": 48,
+          "n": 25
+        },
+        "Q49": {
+          "value": 47,
+          "n": 25
+        },
+        "Q51": {
+          "value": 18,
+          "n": 25
+        },
+        "Q52": {
+          "value": 44,
+          "n": 20
+        },
+        "Q53": {
+          "value": 77,
+          "n": 25
+        },
+        "Q58": {
+          "value": 12,
+          "n": 25
+        },
+        "Q63": {
+          "value": 63,
+          "n": 25
+        },
+        "Q65": {
+          "value": 0,
+          "n": 25
+        },
+        "Q70": {
+          "value": 55,
+          "n": 25
+        },
+        "Q72": {
+          "value": 0,
+          "n": 0
+        },
+        "Q73p": {
+          "value": 50,
+          "n": 25
+        },
+        "Q73q": {
+          "value": 24,
+          "n": 25
+        },
+        "Q77": {
+          "value": 28,
+          "n": 25
+        },
+        "Q78": {
+          "value": 70,
+          "n": 25
+        },
+        "Q81": {
+          "value": 46,
+          "n": 25
+        },
+        "Q84": {
+          "value": 34,
+          "n": 25
+        },
+        "Q85": {
+          "value": null,
+          "n": null
+        },
+        "Q86": {
+          "value": null,
+          "n": null
+        },
+        "Q87": {
+          "value": null,
+          "n": null
+        },
+        "Q88": {
+          "value": 60,
+          "n": 25
+        }
+      }
+    },
+    {
+      "id": "208",
+      "en": "LED-Lands and Economic Development",
+      "fr": "TDE-Terres & Développement Économique",
+      "results": {
+        "Q12": {
+          "value": 61,
+          "n": 55
+        },
+        "Q24": {
+          "value": 70,
+          "n": 55
+        },
+        "Q25": {
+          "value": 60,
+          "n": 55
+        },
+        "Q42": {
+          "value": 32,
+          "n": 55
+        },
+        "Q43": {
+          "value": 53,
+          "n": 55
+        },
+        "Q44e": {
+          "value": 45,
+          "n": 55
+        },
+        "Q45": {
+          "value": 45,
+          "n": 55
+        },
+        "Q47": {
+          "value": 66,
+          "n": 55
+        },
+        "Q49": {
+          "value": 57,
+          "n": 55
+        },
+        "Q51": {
+          "value": 38,
+          "n": 55
+        },
+        "Q52": {
+          "value": 39,
+          "n": 55
+        },
+        "Q53": {
+          "value": 66,
+          "n": 55
+        },
+        "Q58": {
+          "value": 17,
+          "n": 55
+        },
+        "Q63": {
+          "value": 32,
+          "n": 55
+        },
+        "Q65": {
+          "value": 15,
+          "n": 55
+        },
+        "Q70": {
+          "value": 26,
+          "n": 55
+        },
+        "Q72": {
+          "value": null,
+          "n": null
+        },
+        "Q73p": {
+          "value": 48,
+          "n": 55
+        },
+        "Q73q": {
+          "value": 36,
+          "n": 55
+        },
+        "Q77": {
+          "value": 21,
+          "n": 55
+        },
+        "Q78": {
+          "value": 78,
+          "n": 55
+        },
+        "Q81": {
+          "value": 49,
+          "n": 55
+        },
+        "Q84": {
+          "value": 29,
+          "n": 55
+        },
+        "Q85": {
+          "value": 62,
+          "n": 20
+        },
+        "Q86": {
+          "value": 56,
+          "n": 20
+        },
+        "Q87": {
+          "value": 52,
+          "n": 10
+        },
+        "Q88": {
+          "value": 71,
+          "n": 55
+        }
+      }
+    },
+    {
+      "id": "209",
+      "en": "RO-NCR-Regional Operations",
+      "fr": "OR-RCN-Opérations régionales",
+      "results": {
+        "Q12": {
+          "value": 64,
+          "n": 245
+        },
+        "Q24": {
+          "value": 70,
+          "n": 245
+        },
+        "Q25": {
+          "value": 68,
+          "n": 245
+        },
+        "Q42": {
+          "value": 41,
+          "n": 245
+        },
+        "Q43": {
+          "value": 52,
+          "n": 245
+        },
+        "Q44e": {
+          "value": 42,
+          "n": 245
+        },
+        "Q45": {
+          "value": 57,
+          "n": 245
+        },
+        "Q47": {
+          "value": 63,
+          "n": 245
+        },
+        "Q49": {
+          "value": 55,
+          "n": 245
+        },
+        "Q51": {
+          "value": 30,
+          "n": 245
+        },
+        "Q52": {
+          "value": 34,
+          "n": 245
+        },
+        "Q53": {
+          "value": 78,
+          "n": 245
+        },
+        "Q58": {
+          "value": 18,
+          "n": 245
+        },
+        "Q63": {
+          "value": 44,
+          "n": 245
+        },
+        "Q65": {
+          "value": 12,
+          "n": 245
+        },
+        "Q70": {
+          "value": 46,
+          "n": 245
+        },
+        "Q72": {
+          "value": 0,
+          "n": 15
+        },
+        "Q73p": {
+          "value": 47,
+          "n": 245
+        },
+        "Q73q": {
+          "value": 33,
+          "n": 245
+        },
+        "Q77": {
+          "value": 29,
+          "n": 245
+        },
+        "Q78": {
+          "value": 79,
+          "n": 245
+        },
+        "Q81": {
+          "value": 51,
+          "n": 245
+        },
+        "Q84": {
+          "value": 22,
+          "n": 245
+        },
+        "Q85": {
+          "value": 70,
+          "n": 60
+        },
+        "Q86": {
+          "value": 70,
+          "n": 60
+        },
+        "Q87": {
+          "value": 81,
+          "n": 40
+        },
+        "Q88": {
+          "value": 73,
+          "n": 245
+        }
+      }
+    },
+    {
+      "id": "210",
+      "en": "SPP-Strategic Policy & Partnerships",
+      "fr": "PSP-Politiques stratégiques et partenariats",
+      "results": {
+        "Q12": {
+          "value": 78,
+          "n": 25
+        },
+        "Q24": {
+          "value": 58,
+          "n": 25
+        },
+        "Q25": {
+          "value": 67,
+          "n": 25
+        },
+        "Q42": {
+          "value": 31,
+          "n": 25
+        },
+        "Q43": {
+          "value": 40,
+          "n": 25
+        },
+        "Q44e": {
+          "value": 56,
+          "n": 25
+        },
+        "Q45": {
+          "value": 51,
+          "n": 25
+        },
+        "Q47": {
+          "value": 63,
+          "n": 25
+        },
+        "Q49": {
+          "value": 43,
+          "n": 25
+        },
+        "Q51": {
+          "value": 48,
+          "n": 25
+        },
+        "Q52": {
+          "value": 47,
+          "n": 25
+        },
+        "Q53": {
+          "value": 72,
+          "n": 25
+        },
+        "Q58": {
+          "value": 25,
+          "n": 25
+        },
+        "Q63": {
+          "value": 36,
+          "n": 25
+        },
+        "Q65": {
+          "value": 23,
+          "n": 25
+        },
+        "Q70": {
+          "value": 32,
+          "n": 25
+        },
+        "Q72": {
+          "value": null,
+          "n": null
+        },
+        "Q73p": {
+          "value": 50,
+          "n": 25
+        },
+        "Q73q": {
+          "value": 47,
+          "n": 25
+        },
+        "Q77": {
+          "value": 22,
+          "n": 25
+        },
+        "Q78": {
+          "value": 92,
+          "n": 25
+        },
+        "Q81": {
+          "value": 70,
+          "n": 25
+        },
+        "Q84": {
+          "value": 40,
+          "n": 25
+        },
+        "Q85": {
+          "value": 81,
+          "n": 10
+        },
+        "Q86": {
+          "value": 40,
+          "n": 10
+        },
+        "Q87": {
+          "value": null,
+          "n": null
+        },
+        "Q88": {
+          "value": 87,
+          "n": 25
+        }
+      }
+    }
+  ],
+  "note": "Extracted from the isc-sac-equity-equite branch-summary.json (PSES 2024, Indigenous respondents at ISC). Values are published percentages; n is the published rounded base. A value of null or n of 0 is not published."
+}
