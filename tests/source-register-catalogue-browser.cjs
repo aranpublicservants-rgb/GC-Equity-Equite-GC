@@ -32,6 +32,28 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
   const wanted=included.find(x=>x.id===id);const hrefs=await row.locator('a[href]').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
   for(const h of wanted.hosted)assert.ok(hrefs.includes(h.startsWith('pses-data:')?'https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/tree/pses-data/'+h.slice(10):h),id+' '+h);
  }
+ const survey=included.find(x=>x.id==='GC-0064');
+ const surveyName=lang==='fr'?'Tableaux des résultats du SAFF 2022–2023':'2022–23 PSES results tables';
+ await page.locator('#q').fill(surveyName);
+ await page.waitForFunction(()=>document.querySelectorAll('#records tr').length===1);
+ const surveyRow=page.locator('#records tr');
+ assert.ok((await surveyRow.locator('td').first().innerText()).startsWith(surveyName),'bilingual survey name is searchable');
+ const surveyLinks=await surveyRow.locator('a[href]').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+ assert.ok(surveyLinks.includes(survey.source),'publisher link is retained');
+ assert.ok(surveyLinks.includes(survey.hosted[0]),'original workbook download is retained');
+ const reader=surveyRow.locator('a[href^="workbook-browser.html?dataset=ds-6946d84d8d25&"]');
+ assert.equal(await reader.count(),1,'one general workbook reader');
+ const readerURL=new URL(await reader.getAttribute('href'),page.url());
+ assert.equal(readerURL.searchParams.get('lang'),lang);
+ assert.equal(readerURL.searchParams.has('sheet'),false,'catalogue does not select a group worksheet');
+ await reader.click();
+ await page.locator('#table tbody tr').first().waitFor();
+ assert.equal(await page.locator('#original').getAttribute('href'),survey.hosted[0]);
+ assert.equal(await page.locator('html').getAttribute('lang'),lang);
+ const sheetNames=await page.locator('#sheet option').allTextContents();
+ assert.ok(sheetNames.includes('Black_Noir')&&sheetNames.includes('2SLGBTQIA+ vs Non-2SLGBTQIA+'),'published group worksheets remain available');
+ await page.goBack();
+ await page.waitForFunction(()=>!document.querySelector('#download').disabled);
  await page.locator('#q').fill('GC-0342');
  const [csv]=await Promise.all([page.waitForEvent('download'),page.locator('#download').click()]);assert.equal(csv.suggestedFilename(),'gc-equity-sources.csv');
  const lines=fs.readFileSync(await csv.path(),'utf8').split('\r\n');assert.equal(lines.length,2);assert.match(lines[1],/GC-0342/);
