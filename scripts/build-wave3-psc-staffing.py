@@ -12,6 +12,7 @@ import io
 import json
 import sys
 from collections import defaultdict
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -476,13 +477,21 @@ def build_ar6_and_audits():
             if len(r) < 4:
                 continue
             fy = clean_text(r[0])
-            val = parse_num(r[-1])
+            if reg_id == "GC-0266":
+                # The source already uses percentages; keep its precision.
+                try:
+                    published = Decimal(str(r[-1]).strip())
+                except InvalidOperation as exc:
+                    raise ValueError(f"GC-0266 invalid percentage for {fy}: {r[-1]!r}") from exc
+                if not published.is_finite() or not 0 <= published <= 100:
+                    raise ValueError(f"GC-0266 percentage outside 0 to 100 for {fy}: {r[-1]!r}")
+                val = float(published)
+            else:
+                val = parse_num(r[-1])
             if val is None or not fy:
                 continue
             ce = " | ".join(clean_text(r[i]) for i, h in enumerate(hdr) if h.endswith("_e") and i < len(r) and clean_text(r[i]))
             cf = " | ".join(clean_text(r[i]) for i, h in enumerate(hdr) if h.endswith("_f") and i < len(r) and clean_text(r[i]))
-            if reg_id == "GC-0266" and val <= 1.0:
-                val = round(val * 100.0, 2)
             full_rows.append([reg_id, fy, ce, cf, val])
             if fy >= "2018-2019" or reg_id in {"GC-0262", "GC-0263"}:
                 compact_rows.append([fy, [ce, cf or ce], val, reg_id])
@@ -812,8 +821,8 @@ def main():
                 "sourceLabelEn": "PSC Open Data: AR6 Applicants & Staffing Audit Datasets",
                 "sourceLabelFr": "Données ouvertes de la CFP : Postulants RA6 et vérifications de la dotation",
                 "csvPath": "data/wave3-psc-staffing-2026-12/psc-ar6-applicants-and-staffing-audits.csv",
-                "noteEn": "GC-0266 regional shares are expressed as percentages; other rows reflect published counts.",
-                "noteFr": "Les parts régionales GC-0266 sont exprimées en pourcentage; les autres lignes reflètent les nombres publiés.",
+                "noteEn": "GC-0266 gives each region's percentage of external applicants, not the percentage appointed. These figures are already percentages in the source. Other rows are counts.",
+                "noteFr": "GC-0266 donne la part de chaque région parmi les postulants aux processus externes, et non le pourcentage de personnes nommées. La source exprime déjà ces chiffres en pourcentage. Les autres lignes sont des nombres.",
                 "filterCol": 3,
                 "filterLabelEn": "Source register ID",
                 "filterLabelFr": "Identifiant registre",
