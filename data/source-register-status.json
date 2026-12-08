@@ -9,7 +9,7 @@
   "downloadable": 382,
   "searchable": 243,
   "departmental": 188,
-  "analysis": 235,
+  "analysis": 251,
   "excluded": 156,
   "noEvidence": 0
  },
@@ -103,7 +103,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -1298,7 +1300,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-pses-2022-23-equity.py"
+   ],
    "excluded": null
   },
   {
@@ -1317,7 +1321,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-pses-2022-23-equity.py"
+   ],
    "excluded": null
   },
   {
@@ -2163,9 +2169,7 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [
-    "scripts/build-wave6-historical-context.py"
-   ],
+   "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -7454,7 +7458,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -7474,7 +7480,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -7584,7 +7592,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -7606,7 +7616,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -7628,7 +7640,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -7744,7 +7758,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -7808,7 +7824,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -7828,7 +7846,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -8023,7 +8043,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -8368,7 +8390,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -9526,9 +9550,7 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 1,
-   "analysis": [
-    "scripts/build-wave4-tbs-and-employers.py"
-   ],
+   "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -10959,7 +10981,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -10996,7 +11020,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -11016,7 +11042,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null,
    "snapshotCoverage": {
     "expected": 2,
@@ -12265,7 +12293,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -12285,7 +12315,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
