@@ -1,0 +1,10 @@
+fiscal_year_exercice,actual_fte_etp_reels,planned_fte_etp_prevus,actual_minus_planned_ecart_reels_moins_prevus,actual_status_etat_des_etp_reels,source_register_id
+2017-18,13528,13639,-111,published,GC-0358 / GC-0359
+2018-19,13956,,,published,GC-0366 / GC-0367
+2019-20,14475,,,published,GC-0366 / GC-0367
+2020-21,14396,,,published,GC-0361
+2021-22,15057,,,published,GC-0361
+2022-23,15717,,,published,GC-0361
+2023-24,16470,,,published,GC-0361
+2024-25,16890,,,published,GC-0361
+2025-26,,,,not_in_source_edition,GC-0361
