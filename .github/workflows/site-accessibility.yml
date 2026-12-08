@@ -10,6 +10,12 @@ on:
   schedule:
     - cron: '7 8 * * 4'
   workflow_dispatch:
+# Group only first-attempt checks triggered when a PR branch changes.
+# Other events and explicit reruns use a unique group and cannot cancel newer checks.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.run_attempt == '1' && format('site-accessibility-pr-{0}', github.event.pull_request.number) || format('site-accessibility-run-{0}-{1}', github.run_id, github.run_attempt) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.run_attempt == '1' }}
+
 permissions:
   contents: read
 jobs:
