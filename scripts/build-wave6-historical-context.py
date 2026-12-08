@@ -18,6 +18,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from wave_lib import (
     pses_2011_full_titles,
+    pses_2017_full_titles,
+    pses_2017_question_labels,
     pses_2011_question_labels,
     ROOT,
     clean_text,
@@ -312,12 +314,13 @@ def build_historical_pses_and_reports():
         if not qc or pos is None:
             continue
         is_key = any(w in te.lower() for w in ("harass", "discrim", "respect", "promot", "divers", "satisf", "valued", "stress"))
+        full_te, full_tf = pses_2017_full_titles(qc, te, tf)
         if lvl1 == "00":
-            pses_full.append(["GC-0018", "2017", oe, of, qc, te, tf, pos, ansc])
+            pses_full.append(["GC-0018", "2017", oe, of, qc, full_te, full_tf, pos, ansc])
             if is_key:
-                pses_compact.append(["2017", [oe, of], [f"{qc}: {te[:95]}", f"{qc} : {tf[:95]}"], pos, ansc, "GC-0018"])
+                pses_compact.append(["2017", [oe, of], list(pses_2017_question_labels(qc, te, tf, 95)), pos, ansc, "GC-0018"])
         elif is_key and qc in {"E_Q48", "E_Q55", "E_Q56", "F_Q62", "B_Q22", "A_Q10"}:
-            pses_full.append(["GC-0018", "2017", oe, of, qc, te, tf, pos, ansc])
+            pses_full.append(["GC-0018", "2017", oe, of, qc, full_te, full_tf, pos, ansc])
 
     # 4. Word reports: 2021 SNPS EE/PwD & ADAI Annex D (GC-0177..0181, GC-0313..0316)
     rep_full = []
@@ -448,8 +451,8 @@ def main():
                 "sourceLabelEn": "TBS Open Data: Historical Public Service Employee Survey (2008, 2011, 2017)",
                 "sourceLabelFr": "Données ouvertes du SCT : Sondages historiques auprès des fonctionnaires fédéraux (2008, 2011, 2017)",
                 "csvPath": "data/wave6-historical-2026-12/pses-2008-2011-2017-historical-baselines.csv",
-                "noteEn": "Historical PSES question numbers and methodologies changed between 2008, 2011, 2017 and 2024; treat as historical context rather than a single unbroken time series. For the 2011 harassment and discrimination questions (H_Q59 to H_Q60f and J_Q66 to J_Q68k), the result is the percentage who answered \u201cNever\u201d, so a higher number means fewer people reported it.",
-                "noteFr": "La numérotation et la méthodologie du SAFF ont évolué entre 2008, 2011, 2017 et 2024; à interpréter comme contexte historique. Pour les questions de 2011 sur le harcèlement et la discrimination (H_Q59 à H_Q60f et J_Q66 à J_Q68k), le résultat est le pourcentage ayant répondu «\u00a0Jamais\u00a0». Un chiffre plus élevé signifie donc que moins de personnes l'ont signalé.",
+                "noteEn": "Historical PSES question numbers and methodologies changed between 2008, 2011, 2017 and 2024; treat as historical context rather than a single unbroken time series. For the 2011 harassment and discrimination questions (H_Q59 to H_Q60f and J_Q66 to J_Q68k), the result is the percentage who answered \u201cNever\u201d, so a higher number means fewer people reported it. For 2017, harassment (G_Q63) and discrimination (I_Q75) show the percentage who answered \u201cNo\u201d, sources of stress (J_Q83a to J_Q83r) the percentage who answered \u201cNot at all\u201d or \u201cTo a small extent\u201d, and stress level (J_Q84) the percentage who answered \u201cVery low\u201d or \u201cLow\u201d.",
+                "noteFr": "La numérotation et la méthodologie du SAFF ont évolué entre 2008, 2011, 2017 et 2024; à interpréter comme contexte historique. Pour les questions de 2011 sur le harcèlement et la discrimination (H_Q59 à H_Q60f et J_Q66 à J_Q68k), le résultat est le pourcentage ayant répondu «\u00a0Jamais\u00a0». Un chiffre plus élevé signifie donc que moins de personnes l'ont signalé. Pour 2017, le harcèlement (G_Q63) et la discrimination (I_Q75) indiquent le pourcentage ayant répondu «\u00a0Non\u00a0», les sources de stress (J_Q83a à J_Q83r) le pourcentage ayant répondu «\u00a0Aucunement\u00a0» ou «\u00a0Dans une faible mesure\u00a0», et le niveau de stress (J_Q84) le pourcentage ayant répondu «\u00a0Très faible\u00a0» ou «\u00a0Faible\u00a0».",
                 "filterCol": 0,
                 "filterLabelEn": "Survey year",
                 "filterLabelFr": "Année du sondage",
