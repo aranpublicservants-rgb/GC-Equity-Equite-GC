@@ -18,6 +18,8 @@
     wave5: "data/wave5-silos-fte-2026-12/wave5-summary.json",
     wave6: "data/wave6-historical-2026-12/wave6-summary.json",
     pses2022ee: "data/pses-2022-23-equity-2026-12/pses-2022-23-equity-summary.json",
+    wave7: "data/wave7-pdfs-html-2026-12/wave7-summary.json",
+    wave8: "data/wave8-pses-data-2026-12/wave8-summary.json",
   };
   const DEPT_INDEX_PATH = "data/waves-dept-index.json";
   const DEPT_PAGES_PATH = "assets/department-pages.json";
