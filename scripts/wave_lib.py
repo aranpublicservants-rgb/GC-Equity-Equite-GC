@@ -268,3 +268,36 @@ def pses_2011_full_titles(code, title_en, title_fr):
     if code in PSES_2011_NEVER_CODES:
         return (f"[Result: {PSES_2011_NEVER_EN}] {title_en}", f"[R\u00e9sultat\u00a0: {PSES_2011_NEVER_FR}] {title_fr}")
     return (title_en, title_fr)
+
+
+# PSES 2017: questions whose published POSITIVE value counts an answer that a
+# reader would not assume from the question text. Coding and answer labels are
+# from pses2017-supporting-documentation.xlsx ("POSITIVE_NEUTRAL_NEGATIVE_AGREE"
+# and "RESPONSE OPTIONS DE RÉPONSES"): G_Q63 and I_Q75 POSITIVE = 2 (No);
+# J_Q83a-r POSITIVE = 1,2 (Not at all, To a small extent); J_Q84 POSITIVE = 1,2
+# (Very low, Low).
+_NO = ("% who answered \u201cNo\u201d", "% ayant r\u00e9pondu \u00ab\u00a0Non\u00a0\u00bb")
+_STRESS = ("% who answered \u201cNot at all\u201d or \u201cTo a small extent\u201d",
+           "% ayant r\u00e9pondu \u00ab\u00a0Aucunement\u00a0\u00bb ou \u00ab\u00a0Dans une faible mesure\u00a0\u00bb")
+_LOW = ("% who answered \u201cVery low\u201d or \u201cLow\u201d",
+        "% ayant r\u00e9pondu \u00ab\u00a0Tr\u00e8s faible\u00a0\u00bb ou \u00ab\u00a0Faible\u00a0\u00bb")
+PSES_2017_MEASURES = {"G_Q63": _NO, "I_Q75": _NO, "J_Q84": _LOW}
+PSES_2017_MEASURES.update({f"J_Q83{c}": _STRESS for c in "abcdefghijklmnopqr"})
+
+
+def pses_2017_question_labels(code, title_en, title_fr, limit=None):
+    """Return (en, fr) question labels; listed 2017 questions say what the result counts."""
+    te = title_en if limit is None else title_en[:limit]
+    tf = title_fr if limit is None else title_fr[:limit]
+    m = PSES_2017_MEASURES.get(code)
+    if m:
+        return (f"{code} ({m[0]}): {te}", f"{code} ({m[1]})\u00a0: {tf}")
+    return (f"{code}: {te}", f"{code} : {tf}")
+
+
+def pses_2017_full_titles(code, title_en, title_fr):
+    """Full CSV titles: published wording, prefixed with what the result counts when listed."""
+    m = PSES_2017_MEASURES.get(code)
+    if m:
+        return (f"[Result: {m[0]}] {title_en}", f"[R\u00e9sultat\u00a0: {m[1]}] {title_fr}")
+    return (title_en, title_fr)
