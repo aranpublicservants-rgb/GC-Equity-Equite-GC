@@ -152,9 +152,24 @@
   }
   return out;
  }
- const api={numeric,missingLabel,metricKind,profile,points,defaultDimension,trendAllowed,completeResponses,pivot,csvText,chartFamily,families,periodColumns,periodProfile,publicChartSettings,representationGap};
+ // A plain-language cue only for explicit, source-linked representation and
+ // availability pairs from the same year. Suppressed or missing cells are
+ // counted as not comparable, never as zero.
+ function barrierSignal(p,pts,tableWide){
+  if(!representationGap(p)||!pts||!pts.uniqueCategories)return null;
+  const rep=p.metrics.find(m=>m.kind==='percent'&&/^(?:representation|workforce (?:share|representation)|share of (?:the )?workforce|part de l.effectif|representation de l.effectif|representation au sein de l.effectif)(?:\s*,\s*20\d{2})?(?:\s*\(%\))?$/.test(norm(m.label)));
+  const avail=p.metrics.find(m=>m.kind==='percent'&&/^(?:(?:departmental )?workforce availability|availability|disponibilite(?: de la main-d.oeuvre)?)(?:\s*,\s*20\d{2})?(?:\s*\(%\))?$/.test(norm(m.label)));
+  if(!rep||!avail)return null;
+  const year=m=>m.label.match(/\b20\d{2}\b/)?.[0]||'';
+  if(year(rep)!==year(avail))return null;
+  if(!tableWide&&!pts.metrics.some(m=>m.index===rep.index||m.index===avail.index||/^(?:calculated gap|ecart calcule)/.test(norm(m.label))))return null;
+  const rows=pts.rows.map(r=>{const a=numeric(r.raw[rep.index],p.lang),b=numeric(r.raw[avail.index],p.lang);return {label:r.label,gap:a===null||b===null||a<0||a>100||b<0||b>100?null:Math.round((a-b)*10000)/10000};});
+  const comparable=rows.filter(r=>r.gap!==null),below=comparable.filter(r=>r.gap<0).sort((a,b)=>a.gap-b.gap);
+  return {comparable:comparable.length,below:below.length,missing:rows.length-comparable.length,largest:below[0]||null};
+ }
+ const api={barrierSignal,numeric,missingLabel,metricKind,profile,points,defaultDimension,trendAllowed,completeResponses,pivot,csvText,chartFamily,families,periodColumns,periodProfile,publicChartSettings,representationGap};
  function start(win){
-  const doc=win.document,ownScript=doc.currentScript,assetURL=new URL('data-visuals.css?v=20261204-department-reading',ownScript?.src||new URL('assets/',doc.baseURI));
+  const doc=win.document,ownScript=doc.currentScript,assetURL=new URL('data-visuals.css?v=20261208-gap-cue',ownScript?.src||new URL('assets/',doc.baseURI));
   if(!doc.getElementById('gce-visual-style')){const link=doc.createElement('link');link.id='gce-visual-style';link.rel='stylesheet';link.href=assetURL.href;doc.head.append(link);}
   if(doc.documentElement.dataset.gceVisualEngine)return;doc.documentElement.dataset.gceVisualEngine='1';
   const widgets=new WeakMap(),active=new Set(),pending=new Set(),observed=new WeakSet();let sequence=0,timer,lazy,explorer=null;
@@ -325,7 +340,7 @@
    filterPanel.hidden=!filterBox.children.length;
    const advanced=node('details','dv-advanced'),advancedTitle=node('summary','',L(l,'More chart options','Autres options du graphique')),advancedBox=node('div','dv-extra-grid');advanced.open=!!expanded.advanced;advancedTitle.dataset.dvAction='advanced-options';advanced.append(advancedTitle,advancedBox);for(const field of [...controls.children])if(field===searchLabel||field===filterPanel||field.querySelector('select[id$=\"-sort\"],select[id$=\"-limit\"]'))advancedBox.append(field);controls.append(advanced);
    const note=node('p','dv-note'),figure=node('figure','dv-figure'),caption=node('figcaption','',p.title),frame=node('div','dv-frame'),details=node('output','dv-details',L(l,'Select a mark or focus it with the keyboard for its exact value and source-row details.','Sélectionnez un point ou utilisez le clavier pour consulter sa valeur exacte et sa ligne source.'));details.setAttribute('aria-live','polite');figure.append(caption,frame,details);
-   const source=node('p','dv-source');p.sources.forEach((s,i)=>{const u=typeof s==='string'?s:s.url;try{const url=new URL(u,doc.baseURI);if(!['https:','http:'].includes(url.protocol))return;const a=node('a','',s.label&&s.label!==u?s.label:L(l,'Source '+(i+1),'Source '+(i+1)));a.href=url.href;source.append(i?' · ':'',a);}catch(e){}});figure.append(source);if(w.reading){host.append(figure);localOptions.append(note);}else host.append(note,figure);
+   const source=node('p','dv-source');p.sources.forEach((s,i)=>{const u=typeof s==='string'?s:s.url;try{const url=new URL(u,doc.baseURI);if(!['https:','http:'].includes(url.protocol))return;const a=node('a','',s.label&&s.label!==u?s.label:L(l,'Source '+(i+1),'Source '+(i+1)));a.href=url.href;source.append(i?' · ':'',a);}catch(e){}});figure.append(source);if(w.reading){host.append(figure);localOptions.append(note);}else host.append(note,figure);const cue=node('p','dv-barrier-cue');cue.hidden=true;if(w.reading)figure.after(cue);else if(!w.central)host.prepend(cue);
    const downloads=node('div','dv-downloads');for(const type of ['svg','png']){const b=node('button','',L(l,'Download chart ('+type.toUpperCase()+')','Télécharger le graphique ('+type.toUpperCase()+')'));b.type='button';b.dataset.dvAction='download-'+type;b.addEventListener('click',async()=>{const svg=frame.querySelector('svg');if(!svg)return;const copy=doc.createElementNS('http://www.w3.org/2000/svg','svg'),totalHeight=svg.viewBox.baseVal.height+150;copy.setAttribute('xmlns','http://www.w3.org/2000/svg');copy.setAttribute('viewBox','0 0 1100 '+totalHeight);copy.setAttribute('width','1100');copy.setAttribute('height',totalHeight);copy.innerHTML='<rect width=\"1100\" height=\"'+totalHeight+'\" fill=\"white\"/>';const g=doc.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('transform','translate(0,70)');for(const child of svg.children)g.append(child.cloneNode(true));copy.append(g);for(const [text,y]of [[p.title.slice(0,130),30],[L(l,'Source data and definitions: ','Données sources et définitions : ')+location.href,svg.viewBox.baseVal.height+112]]){const t=doc.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x','8');t.setAttribute('y',y);t.setAttribute('font-size','18');t.setAttribute('fill','#142C46');t.textContent=text;copy.append(t);}const blob=new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'});if(type==='svg'){save('gc-equity-chart.svg',blob);return;}const url=URL.createObjectURL(blob),image=new Image();try{await new Promise((yes,no)=>{image.onload=yes;image.onerror=no;image.src=url;});const canvas=doc.createElement('canvas');canvas.width=1100;canvas.height=totalHeight;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(png)save('gc-equity-chart.png',png);}catch(e){details.textContent=L(l,'Use the SVG download or print this page.','Utilisez le téléchargement SVG ou imprimez cette page.');}finally{URL.revokeObjectURL(url);}});downloads.append(b);}
    const records=node('button','',L(l,'Download chart rows (CSV)','Télécharger les lignes du graphique (CSV)'));records.type='button';records.dataset.dvAction='download-csv';records.addEventListener('click',()=>{const pts=points(w.p,state);save('gc-equity-chart-rows.csv',new Blob([csvText(w.p.headers,pts.rows.map(r=>r.raw))],{type:'text/csv;charset=utf-8'}));});
    let formats=null;
@@ -334,7 +349,7 @@
    host.append(downloads);
    if(w.central){const copy=node('button','',L(l,'Copy selected evidence','Copier les données sélectionnées')),feedback=node('span','dv-copy-status');copy.type='button';copy.dataset.dvAction='copy';feedback.setAttribute('role','status');copy.addEventListener('click',async()=>{const pts=points(w.p,state),data=[w.p.title,...w.p.sources.map(x=>x.label+' '+x.url),csvText(w.p.headers,pts.rows.map(r=>r.raw)),L(l,'Missing and suppressed values are not zero.','Les valeurs absentes ou supprimées ne sont pas des zéros.')].join('\n');try{await win.navigator.clipboard.writeText(data);feedback.textContent=L(l,'Evidence copied.','Données copiées.');}catch{feedback.textContent=L(l,'Clipboard unavailable. Download the chart rows instead.','Presse-papiers indisponible. Téléchargez plutôt les lignes du graphique.');}});downloads.append(copy,feedback);}
    const method=node('p','dv-method',L(l,'Each mark uses a published source row. Groups may overlap; rows are never added or averaged. Question wording, response bases, reporting periods and populations can differ. A higher value is not always better. Missing and suppressed values are not zero.','Chaque point représente une ligne source publiée. Les groupes peuvent se chevaucher; aucune somme ni moyenne des lignes n’est calculée. Les questions, bases, périodes et populations peuvent différer. Une valeur élevée n’est pas toujours préférable. Les valeurs absentes ou supprimées ne sont pas des zéros.'));if(w.reading){localOptions.append(method);host.append(localOptions);}else host.append(method);
-   w.controls={views,controls,note,figure,frame,details,downloads,method,formats,compare,col,chart,localOptions,localSummary};display(w);
+   w.controls={views,controls,note,figure,frame,details,downloads,method,formats,compare,col,chart,localOptions,localSummary,cue};display(w);updateCue(w);
    // Rebuilding the source widget must not reset a keyboard user's position or move focus from another widget.
    if(focusKey&&doc.activeElement===doc.body){
     const actions=[...host.querySelectorAll('[data-dv-action]')];
@@ -350,6 +365,14 @@
    if(!w.central&&explorer?.current&&explorer.current.state.view!=='table'){explorer.current.state.view='table';display(explorer.current);}
   }
   function display(w){const {state,controls:c,wrapper}=w,show=state.view!=='table';if(c.localOptions&&!w.reading){const returnFocus=!show&&c.localOptions.contains(doc.activeElement)&&doc.activeElement!==c.localSummary;c.localOptions.open=show;c.localSummary.textContent=show?L(w.p.lang,'Hide chart','Masquer le graphique'):L(w.p.lang,'View chart','Afficher le graphique');if(returnFocus)c.localSummary.focus();}for(const [view,b]of Object.entries(c.views))b.setAttribute('aria-pressed',String(state.view===view));wrapper.toggleAttribute('data-dv-hidden',state.view==='chart');for(const n of [c.controls,c.note,c.figure,c.downloads,c.method])n.hidden=!show;if(show)render(w);else if(w.reading)c.downloads.hidden=false;if(c.formats)c.formats.hidden=!show;}
+  function updateCue(w){
+   const c=w.controls,p=w.p,l=p.lang;if(!c?.cue)return;c.cue.hidden=true;
+   if(w.central||!doc.body.classList.contains('gce-department-standard'))return;
+   const signal=barrierSignal(p,points(p,{...w.state,compare:'',limit:250}),true);if(!signal||!signal.comparable)return;
+   const top=signal.largest;
+   c.cue.textContent=L(l,signal.below+' of '+signal.comparable+' rows in this table are below published workforce availability.',signal.below+' des '+signal.comparable+' lignes de ce tableau sont sous la disponibilité publiée de la main-d’œuvre.')+(top?' '+L(l,'Largest shortfall: ','Écart le plus important : ')+top.label+' ('+formatted(Math.abs(top.gap),'points',l)+').':'')+' '+L(l,'A gap is a reason to look closer. It does not prove discrimination.','Un écart justifie un examen plus approfondi. Il ne prouve pas une discrimination.')+(signal.missing?' '+L(l,signal.missing+' rows have no comparable published values.',signal.missing+' lignes n’ont pas de valeurs publiées comparables.'):'');
+   c.cue.hidden=false;
+  }
   function render(w){
    const {p,state,controls:c}=w,l=p.lang,pts=points(p,state);c.frame.replaceChildren();c.frame.classList.remove('dv-responsive-bars');c.details.classList.remove('dv-point-selected');c.col.closest('label').hidden=state.kind!=='heatmap';c.compare.closest('label').hidden=state.kind==='stacked'||state.kind==='heatmap';
    const trend=trendAllowed(p,pts);c.chart.querySelector('option[value="trend"]').disabled=!trend;
@@ -360,6 +383,7 @@
    c.note.textContent=(p.scope==='displayed'?L(l,'This chart uses the currently displayed table rows. ','Ce graphique utilise les lignes affichées du tableau. '):L(l,'This chart uses matching source rows, including rows beyond the table’s current page. ','Ce graphique utilise les lignes correspondantes, y compris celles au-delà de la page du tableau. '))+L(l,'Plotting ','Affichage de ')+Math.min(pts.rows.length,pts.total).toLocaleString(l)+' / '+pts.total.toLocaleString(l)+L(l,' rows. Refine the filters or change the row limit.',' lignes. Précisez les filtres ou modifiez la limite.');
    if(reason){c.frame.append(node('p','dv-empty',reason));w.host.querySelectorAll('.dv-downloads button,.dv-reading-formats button').forEach(b=>b.disabled=!w.reading||!!b.closest('.dv-reading-formats')||!pts.rows.length);return;}
    w.host.querySelectorAll('.dv-downloads button,.dv-reading-formats button').forEach(b=>b.disabled=false);
+   updateCue(w);
    if(w.reading&&state.kind==='bars'&&pts.rows.length<=12&&pts.rows.every(r=>r.values.every(v=>v===null||v>=0))){
     c.frame.append(phoneBars(p,pts));c.frame.classList.add('dv-responsive-bars');
    }else c.frame.classList.remove('dv-responsive-bars');

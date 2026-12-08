@@ -150,3 +150,6 @@ html:not([data-theme=contrast]) figure svg[role=img] [stroke="var(--rust)"]{stro
 }
 [data-theme=dark] .dv-reading .dv-frame.dv-responsive-bars{background:#152537}
 [data-theme=dark] .dv-reading-bars>li{color:#EDF4FB}
+
+/* Department charts: plain-language cue for comparable representation shortfalls. */
+.dv-barrier-cue{border-inline-start:3px solid #B23844;padding:.6rem .85rem;margin:.6rem 0 .9rem;line-height:1.5;max-width:70ch}
