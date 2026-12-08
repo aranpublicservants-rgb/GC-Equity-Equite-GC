@@ -9,7 +9,7 @@
   "downloadable": 382,
   "searchable": 243,
   "departmental": 188,
-  "analysis": 90,
+  "analysis": 94,
   "excluded": 156,
   "noEvidence": 0
  },
@@ -843,7 +843,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave2-pses.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -1080,7 +1082,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave2-pses.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -1401,7 +1405,8 @@
     "scripts/build-department-survey-trends.py",
     "scripts/build-group-hubs-pages.py",
     "scripts/build-pses-level1-map.py",
-    "scripts/build-pses-trend.py"
+    "scripts/build-pses-trend.py",
+    "scripts/build-wave2-pses.py"
    ],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -1605,7 +1610,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave2-pses.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -1749,7 +1756,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave2-pses.py"
+   ],
    "excluded": null
   },
   {
