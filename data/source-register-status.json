@@ -8,7 +8,7 @@
   "hosted": 382,
   "downloadable": 382,
   "searchable": 243,
-  "departmental": 188,
+  "departmental": 190,
   "analysis": 71,
   "excluded": 156,
   "noEvidence": 0
@@ -7745,7 +7745,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 0,
+   "departmental": 42,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -8206,7 +8206,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 26,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
