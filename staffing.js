@@ -224,9 +224,23 @@ function methodHTML(){
   '<li><a href="data/psc/open_data_ar1_documentation_en_2024-2025.pdf" download>open_data_ar1_documentation_en_2024-2025.pdf</a>'+esc(tr(': the Commission’s supporting documentation for the hiring and staffing activity tables (AR1), 2024-25, in English as published. It defines the terms and lists changes to the tables. ',NB+': la documentation à l’appui de la Commission pour les tableaux sur les activités d’embauche et de dotation (AR1), 2024-2025, en anglais, telle que publiée. Elle définit les termes et énumère les modifications apportées aux tableaux. '))+
    link('https://open.canada.ca/data/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/8a6a5bb2-eb8f-4937-af2d-96410b78517d/download/open_data_ar1_documentation_en_2024-2025.pdf',tr('Publisher file','Fichier de l’éditeur'))+'</li></ul>';
 }
+// Published static tables: show French number format (decimal comma, space before % and as thousands separator).
+// Display only. The published value is kept in data-st-raw and the source files are unchanged.
+function localizeStaticNumbers(){
+ const box=$('st-static');if(!box)return;
+ box.querySelectorAll('td').forEach(td=>{
+  const target=td.querySelector('button.gcw-number')||(td.children.length?null:td);if(!target)return;
+  if(td.dataset.stRaw===undefined){const raw=target.textContent.trim();if(!/^[-+−]?\d[\d,.]*%?$/.test(raw))return;td.dataset.stRaw=raw;}
+  const raw=td.dataset.stRaw,shown=fr()?raw.replace(/,/g,' ').replace('.',',').replace(/%$/,' %'):raw,old=target.textContent;
+  if(old===shown)return;
+  target.textContent=shown;
+  const label=target.getAttribute('aria-label');if(label&&label.endsWith(old.trim()))target.setAttribute('aria-label',label.slice(0,label.length-old.trim().length)+shown);
+ });
+}
 function renderStatic(){
  document.querySelectorAll('[data-i18n]').forEach(el=>{const t=TEXT[el.dataset.i18n];if(t)el.textContent=tr(t[0],t[1]);});
- document.querySelectorAll('#static-staffing-table [data-en][data-fr]').forEach(el=>{el.textContent=tr(el.dataset.en,el.dataset.fr);});
+ document.querySelectorAll('#st-static [data-en][data-fr], #static-staffing-table [data-en][data-fr], .cta-jump a[data-en][data-fr]').forEach(el=>{el.textContent=tr(el.dataset.en,el.dataset.fr);});
+ localizeStaticNumbers();
  document.title=tr('Hiring and staffing data from the Public Service Commission | GC Equity','Données sur l’embauche et la dotation de la Commission de la fonction publique | Équité-GC');
  const A=years(D.applicants),P=years(D.appointments),H=years(...Object.values(D.hiring).map(o=>o.years));
  $('st-meta').textContent=tr('Applicants: '+range(A[0],A[A.length-1])+'. Appointments by group: '+range(P[0],P[P.length-1])+'. Appointments by organization: '+range(H[0],H[H.length-1])+'. Files retrieved '+longDate(D.retrieved)+'.',
