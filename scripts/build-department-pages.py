@@ -501,4 +501,8 @@ print(json.dumps({'pages':len(registry['organizations']),'generated':len(registr
 # Keep direct publication routes and compact evidence gaps in future generated pages.
 import subprocess
 import sys
+# Employer files (for example the CRA 2024-25 report card, #cra-2024-2025) are
+# written into each profile's "All datasets" section by their own script. The
+# publication refresh below links to those cards, so add them first.
+subprocess.run([sys.executable, str(R/"scripts/build-department-employer-files.py")], check=True)
 subprocess.run([sys.executable, str(R/"scripts/refresh-profile-publications.py")], check=True)
