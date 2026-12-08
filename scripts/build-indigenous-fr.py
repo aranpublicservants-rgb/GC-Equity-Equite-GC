@@ -339,6 +339,8 @@ WAVE2_FR = '<section id="wave2-pses" class="gce-wave-mount" data-gce-wave="wave2
 out = re.sub(r'<section id="wave2-pses".*?</section>', lambda m: WAVE2_FR, out, count=1, flags=re.S)
 PSES22_FR = '<section id="pses-2022-23-equity" class="gce-wave-mount" data-gce-wave="pses2022ee" data-gce-views="pses2022_ee_fps" data-gce-focus="Autochtone,Premières Nations,inuits,métis" data-gce-lang="fr">\n  <p><a href="../../data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv">Télécharger le fichier CSV vérifié du SAFF 2022-2023 sur l’équité</a></p>\n</section>'
 out = re.sub(r'<section id="pses-2022-23-equity".*?</section>', lambda m: PSES22_FR, out, count=1, flags=re.S)
+WAVE3_FR = '<section id="wave3-psc" class="gce-wave-mount" data-gce-wave="wave3" data-gce-views="psc_ar4_equity_funnel,psc_special_studies_ee" data-gce-focus="Autochtone,Indigenous" data-gce-lang="fr">\n  <p><a href="../../data/wave3-psc-staffing-2026-12/psc-special-studies-ee-separations-acting-nonadv-citizenship.csv">Télécharger le fichier CSV vérifié de dotation de la CFP</a></p>\n</section>'
+out = re.sub(r'<section id="wave3-psc".*?</section>', lambda m: WAVE3_FR, out, count=1, flags=re.S)
 if '--check' in sys.argv:
     sys.exit(0 if OUT.read_text() == out else 1)
 OUT.write_text(out)
