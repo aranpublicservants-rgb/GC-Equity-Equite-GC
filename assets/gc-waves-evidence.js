@@ -17,6 +17,7 @@
     wave4: "data/wave4-tbs-employers-2026-12/wave4-summary.json",
     wave5: "data/wave5-silos-fte-2026-12/wave5-summary.json",
     wave6: "data/wave6-historical-2026-12/wave6-summary.json",
+    pses2022ee: "data/pses-2022-23-equity-2026-12/pses-2022-23-equity-summary.json",
   };
   const DEPT_INDEX_PATH = "data/waves-dept-index.json";
   const DEPT_PAGES_PATH = "assets/department-pages.json";
