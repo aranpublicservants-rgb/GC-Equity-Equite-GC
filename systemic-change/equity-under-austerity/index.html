@@ -21,6 +21,8 @@
   <p><a href="../../data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv">Download verified PSC staffing CSV dataset / Télécharger le fichier CSV vérifié de la CFP</a></p>
 </section>
 
+<p class="note" id="priority-source"><a id="priority-source-link" href="../../data/open-canada-2026-11/psc-priority-entitlements/psc-medically-released-and-surplus-priority-entitlements-vs-appointments.csv" download>Download historical priority entitlements and appointments (CSV)</a><span id="priority-source-note"> The Public Service Commission reports new priority entitlements and appointments separately for surplus employees and medically released CAF or RCMP members. An appointment can follow a priority entitlement from an earlier year, so these counts do not give a placement rate.</span></p>
+
 <section id="wave5-silos" class="gce-wave-mount" data-gce-wave="wave5" data-gce-views="employment_only_fte_pbo_infobase,tbs_march_2026_population_safe">
   <p><a href="../../data/wave5-silos-fte-2026-12/employment-only-fte-pbo-and-infobase.csv">Download verified CSV dataset / Télécharger le fichier CSV vérifié</a></p>
 </section>
@@ -30,13 +32,13 @@
 /* Page language for the austerity tool: the evidence workspace below follows the lang attribute of this page. */
 (function () {
   var T = {
-    en: { skip: "Skip to main content", home: "GC Equity", hub: "Systemic change tools", btn: "Français", btnLang: "fr", nav: "Site",
+    en: { priorityLink: "Download historical priority entitlements and appointments (CSV)", priorityNote: " The Public Service Commission reports new priority entitlements and appointments separately for surplus employees and medically released CAF or RCMP members. An appointment can follow a priority entitlement from an earlier year, so these counts do not give a placement rate.", skip: "Skip to main content", home: "GC Equity", hub: "Systemic change tools", btn: "Français", btnLang: "fr", nav: "Site",
       note: "Independent resource of the Anti-Racism Ambassadors Network (ARAN). Not an official Government of Canada website.",
       title: "Equity under austerity",
       intro: "Compare a department’s published headcount between two years, test an explicitly hypothetical reduction and review the published figures to protect before a workforce decision.",
       foot: "Independent resource using published Government of Canada sources. Each figure stays within its own organization, source, population and year. Missing or suppressed values are not zero.",
       footHome: "GC Equity home", doc: "Equity under austerity | GC Equity" },
-    fr: { skip: "Passer au contenu principal", home: "Équité-GC", hub: "Outils de changement systémique", btn: "English", btnLang: "en", nav: "Site",
+    fr: { priorityLink: "Télécharger les données historiques sur les droits de priorité et les nominations (CSV)", priorityNote: " La Commission de la fonction publique présente séparément les nouveaux droits de priorité et les nominations des fonctionnaires excédentaires et des anciens membres des FAC ou de la GRC libérés pour des raisons médicales. Une nomination peut suivre un droit de priorité accordé au cours d’une année antérieure. Ces nombres ne donnent donc pas un taux de placement.", skip: "Passer au contenu principal", home: "Équité-GC", hub: "Outils de changement systémique", btn: "English", btnLang: "en", nav: "Site",
       note: "Ressource indépendante du Réseau des ambassadeurs anti-racisme (RAAR). Ce n’est pas un site officiel du gouvernement du Canada.",
       title: "L’équité en période d’austérité",
       intro: "Comparer l’effectif publié d’un ministère entre deux années, tester une réduction explicitement hypothétique et examiner les chiffres publiés à protéger avant une décision sur l’effectif.",
@@ -65,6 +67,8 @@
     document.getElementById("note").textContent = t.note;
     document.getElementById("title").textContent = t.title;
     document.getElementById("intro").textContent = t.intro;
+    document.getElementById("priority-source-link").textContent = t.priorityLink;
+    document.getElementById("priority-source-note").textContent = t.priorityNote;
     document.getElementById("foot").textContent = t.foot;
     document.getElementById("foot-home").textContent = t.footHome;
     ["nav-home", "nav-hub", "foot-home"].forEach(function (id) { withLang(document.getElementById(id)); });
