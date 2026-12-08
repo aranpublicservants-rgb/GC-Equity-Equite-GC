@@ -332,6 +332,13 @@ out = once(out, '</main>', '''<section id="tableaux-statiques" class="static-fr"
 </main>''')
 out = once(out, '<footer class="site-foot"><div class="wrap"><p>Independent tool built from public Government of Canada data. 2024 Public Service Employee Survey and Treasury Board employment-equity data. Figures transcribed, not estimated.</p></div></footer>',
            '<footer class="site-foot"><div class="wrap"><p>Outil indépendant construit à partir de données publiques du gouvernement du Canada. Sondage auprès des fonctionnaires fédéraux de 2024 et données du Conseil du Trésor sur l’équité en matière d’emploi. Chiffres transcrits, non estimés.</p></div></footer>')
+# Wave 1 and Wave 2 evidence blocks (December 2026), in French.
+WAVE1_FR = '  <div id="snps-wave1-indigenous-fr" data-gce-w1-views="ind_trend,indsub" data-gce-w1-lang="fr" data-gce-w1-heading="h3"><p><a href="../../data/snps-wave1-2026-12/snps-2023-2025-indigenous.csv" download>Télécharger les perceptions de la dotation 2023 contre 2025 des Autochtones et sous-groupes (CSV, GC-0125, GC-0141, GC-0147, GC-0166)</a></p></div>\n'
+out = once(out, 'Tableaux de bord de dotation de la Commission de la fonction publique →</a></p>\n  </div>\n', 'Tableaux de bord de dotation de la Commission de la fonction publique →</a></p>\n  </div>\n' + WAVE1_FR)
+WAVE2_FR = '<section id="wave2-pses" class="gce-wave-mount" data-gce-wave="wave2" data-gce-views="pses2024_ee_intersectional,pses_2019_2020_di" data-gce-focus="Autochtone,Première Nation,Métis,Inuk" data-gce-lang="fr">\n  <p><a href="../../data/wave2-pses-2026-12/pses-2024-ee-intersectional-and-subgroups.csv">Télécharger le fichier CSV vérifié du SAFF</a></p>\n</section>'
+out = re.sub(r'<section id="wave2-pses".*?</section>', lambda m: WAVE2_FR, out, count=1, flags=re.S)
+PSES22_FR = '<section id="pses-2022-23-equity" class="gce-wave-mount" data-gce-wave="pses2022ee" data-gce-views="pses2022_ee_fps" data-gce-focus="Autochtone,Premières Nations,inuits,métis" data-gce-lang="fr">\n  <p><a href="../../data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv">Télécharger le fichier CSV vérifié du SAFF 2022-2023 sur l’équité</a></p>\n</section>'
+out = re.sub(r'<section id="pses-2022-23-equity".*?</section>', lambda m: PSES22_FR, out, count=1, flags=re.S)
 if '--check' in sys.argv:
     sys.exit(0 if OUT.read_text() == out else 1)
 OUT.write_text(out)

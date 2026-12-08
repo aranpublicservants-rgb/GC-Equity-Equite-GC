@@ -312,6 +312,7 @@ header.site .tag{color:#cdd6e4;margin:0;font-size:14px}
     <p style="margin:0 0 10px">If Indigenous representation is at availability overall but thinner in senior roles, the barrier has likely moved upstream into who gets acting opportunities, and at what level. That is testable: pull acting shares by Indigenous identity and subgroup for your organization.</p>
     <p style="margin:0"><a href="https://www.canada.ca/en/public-service-commission/services/staffing-assessment-tools-resources/human-resources-specialists-hiring-managers/human-resources-toolbox/staffing-dashboards.html" target="_blank" rel="noopener">Public Service Commission staffing dashboards →</a></p>
   </div>
+  <div id="snps-wave1-indigenous-en" data-gce-w1-views="ind_trend,indsub" data-gce-w1-lang="en" data-gce-w1-heading="h3"><p><a href="../../data/snps-wave1-2026-12/snps-2023-2025-indigenous.csv" download>Download SNPS 2023 vs 2025 Indigenous and subgroup staffing perceptions (CSV, GC-0125, GC-0141, GC-0147, GC-0166)</a></p></div>
 </section>
 
 <!-- LEADERSHIP -->
@@ -472,6 +473,13 @@ header.site .tag{color:#cdd6e4;margin:0;font-size:14px}
   <p style="font-size:12.5px;color:var(--ink-soft);max-width:920px">Independent analytical tool. Not a Government of Canada publication and not affiliated with or endorsed by any federal organization. Built from public open data so that anyone can examine the same figures.</p>
 </section>
 
+
+<section id="wave2-pses" class="gce-wave-mount" data-gce-wave="wave2" data-gce-views="pses2024_ee_intersectional,pses_2019_2020_di" data-gce-focus="Indigenous,First Nation,Métis,Inuk" data-gce-lang="en">
+  <p><a href="../../data/wave2-pses-2026-12/pses-2024-ee-intersectional-and-subgroups.csv">Download verified PSES CSV dataset / Télécharger le fichier CSV vérifié du SAFF</a></p>
+</section>
+<section id="pses-2022-23-equity" class="gce-wave-mount" data-gce-wave="pses2022ee" data-gce-views="pses2022_ee_fps" data-gce-focus="Indigenous,First Nation,Inuk,Métis" data-gce-lang="en">
+  <p><a href="../../data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv">Download verified 2022-23 PSES equity CSV dataset</a></p>
+</section>
 </main>
 <footer class="site-foot"><div class="wrap"><p>Independent tool built from public Government of Canada data. 2024 Public Service Employee Survey and Treasury Board employment-equity data. Figures transcribed, not estimated.</p></div></footer>
 
@@ -728,7 +736,9 @@ go(tabFromHash());
 // The tables above are built by script, so return to a requested section once they exist.
 if(location.hash.length>1){const back=()=>{const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"start",behavior:"instant"});};back();window.addEventListener("load",()=>{back();setTimeout(back,400);});}
 </script>
+<script src="../../assets/snps-wave1-subgroups.js?v=20261207" defer></script>
 
 
-<aside id="equity-related-static" aria-label="Related resources / Ressources connexes" style="max-width:70rem;margin:2rem auto;padding:1rem;line-height:1.6;border-top:1px solid currentColor"><h2>Related resources <span lang="fr">/ Ressources connexes</span></h2><p>Independent resource created by ARAN. <span lang="fr">Ressource indépendante créée par le RAAR.</span></p><ul><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/">GC Equity — federal comparisons / <span lang="fr">Équité-GC — comparaisons fédérales</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/aran-raar/">ARAN — network and recourse / <span lang="fr">RAAR — réseau et recours</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/duty-to-accommodate/">Accessibility and accommodation / <span lang="fr">Accessibilité et mesures d’adaptation</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/equity-history/">Equity history / <span lang="fr">Histoire de l’équité</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/">Black public servants / <span lang="fr">Fonctionnaires noirs</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/organizations.html#static-org-directory">Find survey results for your department and its teams / <span lang="fr">Trouver les résultats du sondage de votre ministère et de ses équipes</span></a></li></ul></aside></body>
+<aside id="equity-related-static" aria-label="Related resources / Ressources connexes" style="max-width:70rem;margin:2rem auto;padding:1rem;line-height:1.6;border-top:1px solid currentColor"><h2>Related resources <span lang="fr">/ Ressources connexes</span></h2><p>Independent resource created by ARAN. <span lang="fr">Ressource indépendante créée par le RAAR.</span></p><ul><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/">GC Equity — federal comparisons / <span lang="fr">Équité-GC — comparaisons fédérales</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/aran-raar/">ARAN — network and recourse / <span lang="fr">RAAR — réseau et recours</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/duty-to-accommodate/">Accessibility and accommodation / <span lang="fr">Accessibilité et mesures d’adaptation</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/equity-history/">Equity history / <span lang="fr">Histoire de l’équité</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/">Black public servants / <span lang="fr">Fonctionnaires noirs</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/organizations.html#static-org-directory">Find survey results for your department and its teams / <span lang="fr">Trouver les résultats du sondage de votre ministère et de ses équipes</span></a></li></ul></aside><script defer src="../../assets/gc-waves-evidence.js"></script>
+</body>
 </html>
