@@ -78,7 +78,14 @@ def block(l):
                 copies.append(e(why))
             if item['failures']:
                 copies.append('<span class="small">' + e(T(f'{len(item["failures"])} file(s) not stored (too large for this batch or download failed).', f'{len(item["failures"])} fichier(s) non conservé(s) (trop volumineux pour ce lot ou téléchargement échoué).')) + '</span>')
-            out.append(f'<tr><th scope="row">{e(item["id"])} · {e(r["name"])}<br><span class="small">{e(r.get("period") or "")} · <a href="{e(item["source"])}">{e(T("Publisher page", "Page de l’éditeur"))}</a></span></th><td>{"<br>".join(copies)}</td><td>{"<br>".join(originals)}</td><td>{e(" ".join(sorted(set(d for d in dates if d))))}</td></tr>')
+            related = ''
+            if item['id'] == 'GC-0459':
+                href = T('racism-hazard-prevention/?lang=en#wave7-reports',
+                         'racism-hazard-prevention/index-fr.html?lang=fr#wave7-reports')
+                label = T('Find this report’s excerpts on the workplace racism page',
+                          'Voir les extraits de ce rapport sur la page sur le racisme au travail')
+                related = f'<br><a href="{e(href)}">{e(label)}</a>'
+            out.append(f'<tr><th scope="row">{e(item["id"])} · {e(r["name"])}<br><span class="small">{e(r.get("period") or "")} · <a href="{e(item["source"])}">{e(T("Publisher page", "Page de l’éditeur"))}</a></span>{related}</th><td>{"<br>".join(copies)}</td><td>{"<br>".join(originals)}</td><td>{e(" ".join(sorted(set(d for d in dates if d))))}</td></tr>')
         out.append('</tbody></table></div>')
     out.append('</div>')
     return '\n'.join(out)
