@@ -163,6 +163,12 @@
     };
     controls('experience').hidden=false;
     draw();sel.onchange=draw;
+    return () => {
+      const ids = qs.filter(([,q])=>q.id==='Q65');
+      if(ids.length!==1 || sel.value===ids[0][0]) return;
+      sel.value=ids[0][0];
+      draw();
+    };
   }
   function branches(d) {
     const sel=$('branch-question'), response=$('branch-answer'), host=target('branches');
@@ -241,7 +247,7 @@
   }
 
 
-  function barrierFinder(d) {
+  function barrierFinder(d, selectDiscriminationQuestion) {
     const box = $('isc-black-barrier-finder');
     if (!box) return;
     const select = $('isc-bf-topic');
@@ -258,6 +264,7 @@
     const source = (host, anchor, name) => {
       const a = el('a',el('p',host),name);
       a.className='ibf-source'; a.href=anchor;
+      return a;
     };
     const card = (context, title) => {
       const panel = el('article',grid); panel.className='ibf-card';
@@ -326,7 +333,10 @@
         el('small',mark,t('Rounded responses: ','Réponses arrondies : ')+integer(row?.[16]));
       }
       limit(exp,t('The bars use the same 0 to 100% scale for the same question. They show survey responses, not the whole workforce.','Les barres utilisent la même échelle de 0 à 100 % pour la même question. Elles représentent les réponses au sondage, pas l’ensemble de l’effectif.'));
-      source(exp,'#experience',t('See the survey question and response counts','Voir la question et le nombre de réponses'));
+      const evidence = source(exp,'#experience',t('See the survey question and response counts','Voir la question et le nombre de réponses'));
+      evidence.addEventListener('click', event => {
+        if(!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) selectDiscriminationQuestion();
+      });
       const branch=card(t('Public Service Employee Survey, 2024','Sondage auprès des fonctionnaires fédéraux, 2024'),
         t('Compare published results by ISC branch','Comparer les résultats publiés par secteur de SAC'));
       limit(branch,t('Some branch results are not published. Check the response counts beside any result and avoid ranking branches with small counts.','Certains résultats par secteur ne sont pas publiés. Consultez les nombres de réponses et évitez de classer les secteurs dont les effectifs sont faibles.'));
@@ -347,8 +357,10 @@
     if(!r.ok || r.url!==datum.href) throw Error('Source did not load');
     return r.json();
   }).then(d=>{
-    representations(d);experience(d);branches(d);staffingSurvey(d);appointments(d);
-    barrierFinder(d);
+    representations(d);
+    const selectDiscriminationQuestion=experience(d);
+    branches(d);staffingSurvey(d);appointments(d);
+    barrierFinder(d,selectDiscriminationQuestion);
   }).catch(()=>{
     const barrierStatus=document.querySelector('#isc-black-barrier-finder .ibf-status');
     if(barrierStatus) barrierStatus.textContent=t('The comparison could not load. See the source sections below.','La comparaison n’a pas pu être chargée. Consultez les sections de sources ci-dessous.');
