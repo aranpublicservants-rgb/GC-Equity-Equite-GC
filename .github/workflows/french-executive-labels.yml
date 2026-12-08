@@ -1,0 +1,16 @@
+name: French executive labels and page preservation
+on:
+  pull_request:
+    paths: ['**/index.html', 'scripts/check-french-executive-labels.py', '.github/workflows/french-executive-labels.yml']
+permissions:
+  contents: read
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/check-french-executive-labels.py
+      - run: python3 scripts/check-all-department-pages.py

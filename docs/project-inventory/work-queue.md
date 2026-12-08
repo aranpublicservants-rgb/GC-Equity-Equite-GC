@@ -702,6 +702,13 @@ The Racialized employees, Black employees and Employees with disabilities subpag
 - **Update 2026-12-07 (directory entry fix, W-024):** the master website directory builder had no French label or language-variant rule for `isc/indigenous-employees/`, so the refresh job's link check failed with two broken references. `scripts/build-website-directory.py` now lists the page with EN and FR labels and excludes `fr.html` as a language variant, as it already does for the Black page. Rebuilt `website-directory/routes.json` (310 direct links). Verification: `scripts/check-site.py` exit 0; `scripts/check-internal-links.py`: 356 pages, 0 broken references. Limitation: the refresh workflow has not yet run on this change.
 
 
+### W-008 / W-025: French executive table labels, December 7, 2026
+
+- Apply the label correction from the recovered eight-patch handoff to current main, using a scoped row substitution. French executive tables use APC / OD and Cadres. English panels, all numerical values, original datasets, source links, IDs, controls and routes remain byte-for-byte unchanged. The legacy department builder remains isolated and was not run.
+- This release contains the label correction only. The data-mounting patches are being reviewed separately. The review found mixed-year 2018 summary rows, a misidentified 2018 source, an unreachable historical section on a redirect page, line-ending checksum mismatches and unreviewed/non-federal catalogue entries. Do not publish the original eight-patch bundle without resolving those findings.
+- `scripts/check-french-executive-labels.py --base <reviewed base>` verifies every affected page against the exact expected substitution. The read-only workflow prevents recurrence of untranslated matching rows and retains all department source-cell checks. Full site and hosted browser verification must pass on the final candidate; exact commits and status are recorded in its PR.
+- This is a scoped bilingual wording correction, not a whole-site formatting or source-completeness certification. The underlying source files and available downloads do not change.
+
 ### W-008 / CAP-019: verified accommodation group summary, December 7, 2026
 
 - Add the public-service-wide 2024 EEINFODV accommodation summary beside the existing departmental comparisons. Six employee/comparator groups retain seven question-specific percentages and their published rounded response counts. Both languages have exact tables and one direct summary CSV. Each question keeps its own eligible population; the note explains rounded counts, the two any-extent measures and descriptive limitations.
