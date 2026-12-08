@@ -240,12 +240,118 @@
     links(host,d,['psc-ee']);
   }
 
+
+  function barrierFinder(d) {
+    const box = $('isc-black-barrier-finder');
+    if (!box) return;
+    const select = $('isc-bf-topic');
+    const grid = box.querySelector('.ibf-grid');
+    const status = box.querySelector('.ibf-status');
+    const unavailable = t('Not published in this source','Non publié dans cette source');
+    const pct = v => validPercent(v) ? number(v)+t('%',' %') : unavailable;
+    const integer = v => count(v) ? number(v) : unavailable;
+    const pair = (host, label, value) => {
+      const line = el('p',host);
+      el('span',line,label+t(': ',' : '));
+      el('strong',line,value);
+    };
+    const source = (host, anchor, name) => {
+      const a = el('a',el('p',host),name);
+      a.className='ibf-source'; a.href=anchor;
+    };
+    const card = (context, title) => {
+      const panel = el('article',grid); panel.className='ibf-card';
+      el('p',panel,context).className='ibf-kicker';
+      el('h3',panel,title);
+      return panel;
+    };
+    const emphasize = (host, value) => {el('p',host,value).className='ibf-value';};
+    const limit = (host, text) => {el('p',host,text).className='ibf-scope';};
+    const only = rows => rows.length===1 ? rows[0] : null;
+    const staffing = () => {
+      const selected = d.snps.rows.filter(r=>r[0]===2025 && r[1]==='2025:Black' && r[2]==='STA_14A');
+      const yes=only(selected.filter(r=>r[3]==='Yes'));
+      const base=only(selected.filter(r=>r[3]==='All respondents'));
+      const survey=card(t('PSC staffing survey, 2025','Sondage de la CFP sur la dotation, 2025'),
+        d.snps.questions['2025']?.STA_14A?.[lang] || t('Staffing experiences reported in the survey','Expérience de la dotation déclarée dans le sondage'));
+      const local=typeof yes?.[5]==='number' && yes[5]>=0 && yes[5]<=1 ? Math.round(yes[5]*1000)/10 : null;
+      // GC-0165, STA_14A, Black subgroup, Yes, 2025: published federal row.
+      // Pinned against communities/black/index.html (58d6690141cc682038332c54a177904dc8eabad0).
+      const compared=el('div',survey);compared.className='ibf-compare';
+      for (const [label,value,weight] of [
+        [t('ISC','SAC'),local,base?.[6]],
+        [t('Federal public service','Fonction publique fédérale'),16.6,6115]
+      ]){
+        const mark=el('div',compared);mark.className='ibf-row';
+        el('span',mark,label);el('strong',mark,pct(value));
+        if(validPercent(value)){
+          const meter=el('meter',mark);meter.min=0;meter.max=100;meter.value=value;meter.setAttribute('aria-hidden','true');
+        }
+        el('small',mark,t('Weighted base: ','Base pondérée : ')+integer(weight));
+      }
+      limit(survey,t('Black respondents who answered yes to the same question. The federal result includes ISC. The difference is descriptive; it does not establish what caused it.','Répondants noirs ayant répondu oui à la même question. Le résultat fédéral comprend SAC. L’écart est descriptif et ne permet pas d’en établir la cause.'));
+      source(survey,'#staffing-survey',t('See the ISC question and all responses','Voir la question et toutes les réponses de SAC'));
+      source(survey,'../../communities/black/?lang='+lang+'#black-staffing-2025',t('See the federal comparison and its source','Voir la comparaison fédérale et sa source'));
+      const rep=card(t('Treasury Board, March 31, 2025','Conseil du Trésor, 31 mars 2025'),
+        t('Black employees in the ISC workforce','Personnel noir dans l’effectif de SAC'));
+      const workforce=only(d.subgroups.filter(r=>r.en==='Black' && r.source==='tbs-subgroups' && r.year===2025));
+      emphasize(rep,pct(workforce?.share));
+      limit(rep,workforce && count(workforce.count) && count(workforce.total) ?
+        t(number(workforce.count)+' of '+number(workforce.total)+' staff counted for employment equity. No Black-specific availability estimate is published for ISC in this source.',number(workforce.count)+' sur '+number(workforce.total)+' employés visés par l’équité en matière d’emploi. Cette source ne publie pas d’estimation de disponibilité propre au personnel noir de SAC.') : unavailable);
+      source(rep,'#representation',t('See the workforce series','Voir les données sur l’effectif au fil du temps'));
+      const activity=card(t('PSC staffing activity, 2024–25','Activités de dotation de la CFP, 2024–2025'),
+        t('Applications and staffing events','Candidatures et activités de dotation'));
+      for (const [type,frLabel] of [['Applicants','Candidats'],['Hires','Embauches'],['Promotions','Promotions'],['Acting appointments','Nominations intérimaires']]){
+        const row=only(d.psc.filter(x=>x.en==='Black'&&x.source==='psc-ee'&&/^2024[–-](?:20)?25$/.test(x.year)&&x.typeEn===type));
+        pair(activity,t(type,frLabel),integer(row?.count));
+      }
+      limit(activity,t('Published ISC counts for Black people. These measures count different populations or events. Hires are not matched to applicants.','Nombres publiés de personnes noires à SAC. Les mesures portent sur des populations ou des événements différents. Les embauches ne sont pas reliées aux candidatures.'));
+      source(activity,'#appointments',t('See staffing counts by year','Voir les nombres par exercice'));
+    };
+    const workplace = () => {
+      const exp=card(t('Public Service Employee Survey, 2024','Sondage auprès des fonctionnaires fédéraux, 2024'),
+        t('Reported discrimination at work','Discrimination au travail déclarée'));
+      const q=Object.entries(d.pses.questions).filter(([,v])=>v.id==='Q65');
+      const metric=d.pses.metrics[0]==='answer1'&&d.pses.metrics[13]==='anscount';
+      const cmp=el('div',exp);cmp.className='ibf-compare';
+      for (const [key,description] of [['1',t('Black ISC respondents','Répondants noirs de SAC')],['2',t('ISC respondents who are not Black','Répondants non noirs de SAC')]]){
+        const entries=Object.entries(d.pses.groups).filter(([,g])=>g.code==='EEDV_19 = '+key);
+        const row=metric&&q.length===1&&entries.length===1 ? only(d.pses.rows.filter(r=>r[0]==='17'&&String(r[1])===entries[0][0]&&String(r[2])===q[0][0])) : null;
+        const mark=el('div',cmp);mark.className='ibf-row';
+        el('span',mark,description);
+        el('strong',mark,pct(row?.[3]));
+        if(validPercent(row?.[3])){
+          const meter=el('meter',mark);meter.min=0;meter.max=100;meter.value=row[3];meter.setAttribute('aria-hidden','true');
+        }
+        el('small',mark,t('Rounded responses: ','Réponses arrondies : ')+integer(row?.[16]));
+      }
+      limit(exp,t('The bars use the same 0 to 100% scale for the same question. They show survey responses, not the whole workforce.','Les barres utilisent la même échelle de 0 à 100 % pour la même question. Elles représentent les réponses au sondage, pas l’ensemble de l’effectif.'));
+      source(exp,'#experience',t('See the survey question and response counts','Voir la question et le nombre de réponses'));
+      const branch=card(t('Public Service Employee Survey, 2024','Sondage auprès des fonctionnaires fédéraux, 2024'),
+        t('Compare published results by ISC branch','Comparer les résultats publiés par secteur de SAC'));
+      limit(branch,t('Some branch results are not published. Check the response counts beside any result and avoid ranking branches with small counts.','Certains résultats par secteur ne sont pas publiés. Consultez les nombres de réponses et évitez de classer les secteurs dont les effectifs sont faibles.'));
+      source(branch,'../../branch-equity.html?lang='+lang+'&q65org=isc&q65group=Black#q65-comparisons',
+        t('Open the branch comparison for Black and non-Black respondents','Ouvrir la comparaison par secteur pour les répondants noirs et non noirs'));
+    };
+    const draw = () => {
+      grid.replaceChildren();
+      if (select.value==='experience') workplace(); else staffing();
+      status.textContent=t('Now showing: ','Données affichées : ')+select.options[select.selectedIndex].text+'.';
+    };
+    draw();
+    select.addEventListener('change',draw);
+    box.querySelector('.ibf-controls').hidden=false;
+  }
+
   fetch(datum).then(r=>{
     if(!r.ok || r.url!==datum.href) throw Error('Source did not load');
     return r.json();
   }).then(d=>{
     representations(d);experience(d);branches(d);staffingSurvey(d);appointments(d);
+    barrierFinder(d);
   }).catch(()=>{
+    const barrierStatus=document.querySelector('#isc-black-barrier-finder .ibf-status');
+    if(barrierStatus) barrierStatus.textContent=t('The comparison could not load. See the source sections below.','La comparaison n’a pas pu être chargée. Consultez les sections de sources ci-dessous.');
     for(const section of document.querySelectorAll('[data-content]')){
       if(!section.children.length) el('p',section,t('This view could not be loaded. See the source links below.','Impossible de charger cette vue. Consultez les liens vers les sources ci-dessous.'));
     }

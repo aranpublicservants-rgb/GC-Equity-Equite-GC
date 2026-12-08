@@ -60,6 +60,7 @@ SRC_FETT_M = "data/public-source-archive-2026-11-24/fett-monthly-20260915.xlsx"
 SRC_DRR_FTE_EN = "data/public-source-archive-2026-11-24/drr-actual-fte-2017-18-en.csv"
 SRC_DRR_FTE_FR = "data/public-source-archive-2026-11-24/drr-actual-fte-2017-18-fr.csv"
 SRC_PROG_FTE = "data/public-source-archive-2026-11-24/federal-programs-actual-planned-employees.csv"
+NOT_PUBLISHED = ["Not published", "Non publié"]
 SRC_RBPO_20_EN = "data/public-source-archive-2026-11-24/rbpo-rppo-2020-21-to-2025-26-en.csv"
 SRC_RBPO_20_FR = "data/register-gaps-2026-11/u-985103c2cc5349e1/rbpo_rppo_fr.csv.gz"
 SRC_RBPO_18_EN = "data/public-source-archive-2026-11-24/rbpo-rppo-2018-to-2021-en.csv"
@@ -365,7 +366,10 @@ def build_employment_only_fte_and_tbs_pop():
         en_r = read_csv_dicts(ROOT / p_en)
         fr_r = read_csv_dicts(ROOT / p_fr)
         fr_org_by_id = {clean_text(x.get("organization_id")): clean_text(x.get("organization")) for x in fr_r if x.get("organization_id")}
-        rb_agg = defaultdict(lambda: [0.0, 0.0])
+        # [planned sum, actual sum, planned values seen, actual values seen].
+        # A blank source cell means "not published" (for example 2025-26 actuals,
+        # which are reported after the fiscal year ends). It is never added as 0.
+        rb_agg = defaultdict(lambda: [0.0, 0.0, 0, 0])
         rb_fr_name = {}
         for r in en_r:
             fy = clean_text(r.get(fy_col))
@@ -374,14 +378,22 @@ def build_employment_only_fte_and_tbs_pop():
             pf = parse_num(r.get("planned_ftes_1"))
             af = parse_num(r.get("actual_ftes"))
             if fy and oe and (pf is not None or af is not None):
-                rb_agg[(fy, oe)][0] += (pf or 0.0)
-                rb_agg[(fy, oe)][1] += (af or 0.0)
+                if pf is not None:
+                    rb_agg[(fy, oe)][0] += pf
+                    rb_agg[(fy, oe)][2] += 1
+                if af is not None:
+                    rb_agg[(fy, oe)][1] += af
+                    rb_agg[(fy, oe)][3] += 1
                 rb_fr_name[oe] = fr_org_by_id.get(oid) or fr_map.get(oe, oe)
-        for (fy, oe), (pf, af) in sorted(rb_agg.items()):
+        for (fy, oe), (pf, af, pn, an) in sorted(rb_agg.items()):
             of = rb_fr_name.get(oe, oe)
-            fte_full.append([f"{reg_en}/{reg_fr}", "InfoBase RBPO FTE only", "InfoBase RPPO ETP seulement", oe, of, fy, "Planned vs Actual FTE", "ETP prévus c. réels", round(pf, 1), round(af, 1)])
+            pf_full = round(pf, 1) if pn else ""
+            af_full = round(af, 1) if an else ""
+            fte_full.append([f"{reg_en}/{reg_fr}", "InfoBase RBPO FTE only", "InfoBase RPPO ETP seulement", oe, of, fy, "Planned vs Actual FTE", "ETP prévus c. réels", pf_full, af_full])
             if reg_en == "GC-0361" and fy >= "2022-2023":
-                fte_compact.append([[oe, of], fy, ["InfoBase Planned vs Actual FTE", "InfoBase ETP prévus c. réels"], round(pf, 1), round(af, 1), reg_en])
+                pf_view = round(pf, 1) if pn else NOT_PUBLISHED
+                af_view = round(af, 1) if an else NOT_PUBLISHED
+                fte_compact.append([[oe, of], fy, ["InfoBase Planned vs Actual FTE", "InfoBase ETP prévus c. réels"], pf_view, af_view, reg_en])
 
     # 4. Non-held TBS March 2026 FPS Population tables
     for reg_id, dim_e, dim_f, rel in TBS_POP_SAFE:
@@ -606,8 +618,8 @@ def main():
                 "sourceLabelEn": "PBO Federal Employment Tracking Tool & GC InfoBase (FTE columns only)",
                 "sourceLabelFr": "Outil de suivi de l'emploi fédéral du DPB et InfoBase du GC (ETP seulement)",
                 "csvPath": "data/wave5-silos-fte-2026-12/employment-only-fte-pbo-and-infobase.csv",
-                "noteEn": "Strictly employment headcount and FTE metrics only. All spending/expenditure columns and GC-0515 are excluded by site policy.",
-                "noteFr": "Effectifs et ETP strictement. Toutes les colonnes de dépenses et GC-0515 sont exclus selon la politique du site.",
+                "noteEn": "Strictly employment headcount and FTE metrics only. All spending/expenditure columns and GC-0515 are excluded by site policy. \"Not published\" means the source file leaves the value blank: InfoBase had not yet published actual FTEs for 2025-26. It does not mean zero.",
+                "noteFr": "Effectifs et ETP strictement. Toutes les colonnes de dépenses et GC-0515 sont exclus selon la politique du site. «\u00a0Non publié\u00a0» signifie que la valeur est vide dans le fichier source\u00a0: InfoBase n'avait pas encore publié les ETP réels de 2025-2026. Cela ne signifie pas zéro.",
                 "orgCol": 0,
                 "filterCol": 0,
                 "filterLabelEn": "Organization",
