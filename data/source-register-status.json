@@ -9,7 +9,7 @@
   "downloadable": 382,
   "searchable": 243,
   "departmental": 188,
-  "analysis": 94,
+  "analysis": 96,
   "excluded": 156,
   "noEvidence": 0
  },
@@ -1292,7 +1292,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-pses-2022-23-equity.py"
+   ],
    "excluded": null
   },
   {
@@ -1311,7 +1313,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-pses-2022-23-equity.py"
+   ],
    "excluded": null
   },
   {

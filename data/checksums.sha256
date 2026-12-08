@@ -220,7 +220,7 @@ c1783b8a504b71d85a5c6a92e9d00e3ba940ce45afc74cb357689e263e3049ee  assets/equity-
 8d5f4349b038eb0e35588c77498f128f8678925f84570809ff2127c4ddf84fcb  assets/federal-organizations-2026-10-15.json
 399bafb7d57e0f005c80e55e6349a6c9d9380e51f35d7e2fb2e58250c640c125  assets/filipino-snps-2025-federal.csv
 eb5684fe602cd2f755ebab4daa4780b0ded1394af66ec2b673bb47c1098f3995  assets/fswep-browser.js
-c3577f37142c44d21ec3c2c6b9410285548dac6916de06fed0b64c0be5e83fb9  assets/gc-waves-evidence.js
+f6f00e32ee600184cbfe9830c6c169880555d0f76cf76b8c0281ec2257bf020b  assets/gc-waves-evidence.js
 063c0d8bb90e9ef350aaf73615e76a98913877f6cb7360f4ed0471c3b9cb846e  assets/group-comparison-links.js
 60d72858255d02f1166a6fe2ac09a59463310c01cb9c6fd62dde5fdb3d3072f2  assets/hosted-datasets.json
 b537bb81cbeec1347c2962c1f210ca505200da47d162305849225146e9caca42  assets/library-documents.json
@@ -696,6 +696,9 @@ e329de31c1a60d9e1a89a722d08995d6f3a7e600fdf9e7b1c6792951f193284b  data/psc/reapp
 d8e758f94ed623809f97e5f703612af104e9deecc73ba7bc1b5b193cc9beb2e6  data/psc/vha_1.csv
 9b81bf04efc3099255a885801258cea8c2bde7b0bcae2eadfb6b2d4f1929f4d4  data/psc/vha_2.csv
 d3005edf5eb58242fb9d86144d3c2cd702583aae95bab1727422e2d3332c33af  data/psc/vha_3.csv
+33326c319e153f4460514703750348641b0029e548858e5d396573fced167012  data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
+47560f7c0a96fa7c3cb59e0abb0785be1d663ca35d042e1fadcf88d0420ff834  data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
+d68b020f7e3257be068e6f937dc521af2cfbdf1b3e289145891a25c0d3968061  data/pses-2022-23-equity-2026-12/pses-2022-23-equity-summary.json
 49cf1d7bf064862c47a7082dea2b21f567d320ab37d7c37c13ff8b8b3b2a4b68  data/pses-2024-branches/1.json.gz
 c078d4977f532593d19bf59115a6167f175435f1e3709a3612abe695aa94de3e  data/pses-2024-branches/10.json.gz
 c8b307710728a1421b031c3143bac4103bbbc5f32875ffcea969ac3858063720  data/pses-2024-branches/11.json.gz
@@ -4029,7 +4032,7 @@ d8dd2b0c236c8585bb62bc2893bc759a4ed0be95714c671f4909702b9ec8a8bd  data/snps-wave
 7511a426d693c92659b71ce586f96142b2fb2d3a119271656a0aeeb8233ceba0  data/snps-wave1-2026-12/snps-wave1-summary.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
-ea67053f40ce49de5a30ded31b33cec58be670b32292d9c1c7d02ec3fccd014b  data/source-register-status.json
+0d3e402b924bfaeb795c75f1c7b80ad937d6f52554ae696fbdca4d80e17c29ec  data/source-register-status.json
 2af455a42aab0be5881e71e5ddd9ee547e5c7afd816720bc5a2f45108908a4b4  data/tbs-departmental-representation-2017-2025.json
 e195ad74f14b636febb3e438e761f2082701d673f19757877dd68e7218b2607a  data/tbs-ee-annual-reports/2021-2022-en.html.gz
 6787e56d35f593335b1d13dfa43b29ab8a56e24602f23789d3151c66d34c95b5  data/tbs-ee-annual-reports/2021-2022-fr.html.gz
@@ -4061,7 +4064,7 @@ d38a51a85a71e8b02ddc208fb827b45030849ae062782ea455932fdb87235267  data/wave2-pse
 cba01ad7130e927f513d99e6f3d2e5af5e51021184038adfb45985ecafcd5cd2  data/wave2-pses-2026-12/pses-2024-executive-levels-ex01-to-ex05.csv
 409ceba5bb78bc86457ccfcf5e8468cde0bdcbe7273df7b9e32b1dd1c81b2a85  data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 4ecad08b6edbea899925f0b6e6fcc35a003697a7d3c31ee342d36c44af7199ed  data/wave2-pses-2026-12/wave2-summary.json
-42e54496bf4ef5111fb40dcf0bab29a06234a5a45d8e4631feb6fd3ad72e9323  data/waves-dept-index.json
+95cab71974fe8276e9a248f1df049d640b706f887b0d5cb78d9d1acebea4900e  data/waves-dept-index.json
 7d37034848c0fea4392040270cb1a05c30237b24884f2efc06e7545fce1d3e2d  data/where-data-agree.json
 992f1f341baa89607d7636155415c97e35aa0ae6b6db73e4a8ca9672d4ab9929  data/youth-age-profile-2010-2026.csv
 ebe40a3d2d23a96e6b552b1e4d9e2423257182b3756ce5e1a3d256f61601bdd2  data/youth-gc0230-2025-2026.csv
