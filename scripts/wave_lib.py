@@ -238,3 +238,33 @@ def rebuild_dept_index(check_only=False):
         json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n",
         check_only=check_only,
     )
+
+
+# PSES 2011: for the harassment and discrimination questions below, answer 1 is
+# "Never" (Statistics Canada 2011 questionnaire; pses2011-supporting-documentation.xls,
+# "Pos-Neg Specs": POSITIVE = 1, NEGATIVE = 2,3). The published POSITIVE value is
+# therefore the share who answered "Never". Without saying so, a result such as
+# 71% beside "have you been the victim of harassment?" reads backwards.
+PSES_2011_NEVER_CODES = frozenset(
+    ["H_Q59"] + [f"H_Q60{c}" for c in "abcdef"]
+    + ["J_Q66"] + [f"J_Q67{c}" for c in "abcdef"]
+    + [f"J_Q68{c}" for c in "abcdefghijk"]
+)
+PSES_2011_NEVER_EN = "% who answered \u201cNever\u201d"
+PSES_2011_NEVER_FR = "% ayant r\u00e9pondu \u00ab\u00a0Jamais\u00a0\u00bb"
+
+
+def pses_2011_question_labels(code, title_en, title_fr, limit=None):
+    """Return (en, fr) question labels; Never-coded 2011 questions say what the result counts."""
+    te = title_en if limit is None else title_en[:limit]
+    tf = title_fr if limit is None else title_fr[:limit]
+    if code in PSES_2011_NEVER_CODES:
+        return (f"{code} ({PSES_2011_NEVER_EN}): {te}", f"{code} ({PSES_2011_NEVER_FR})\u00a0: {tf}")
+    return (f"{code}: {te}", f"{code} : {tf}")
+
+
+def pses_2011_full_titles(code, title_en, title_fr):
+    """Full CSV titles: published wording, prefixed with what the result counts when Never-coded."""
+    if code in PSES_2011_NEVER_CODES:
+        return (f"[Result: {PSES_2011_NEVER_EN}] {title_en}", f"[R\u00e9sultat\u00a0: {PSES_2011_NEVER_FR}] {title_fr}")
+    return (title_en, title_fr)
