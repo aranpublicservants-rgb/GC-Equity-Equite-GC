@@ -127,6 +127,7 @@
 </section>
 <section id="pses-2022-23-equity" class="gce-wave-mount" data-gce-wave="pses2022ee" data-gce-views="pses2022_ee_fps" data-gce-focus="Black,Noir,noirs">
   <p><a href="../../data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv">Download verified 2022-23 PSES equity CSV / Télécharger le fichier CSV vérifié du SAFF 2022-2023 sur l’équité</a></p>
+</section>
 
 <section id="wave3-psc" class="gce-wave-mount" data-gce-wave="wave3" data-gce-views="psc_ar4_equity_funnel,psc_special_studies_ee" data-gce-focus="visible minorities,Black,Noir">
   <p><a href="../../data/wave3-psc-staffing-2026-12/psc-ar4-equity-funnel-cross-placed.csv">Download verified PSC staffing CSV dataset / Télécharger le fichier CSV vérifié de la CFP</a></p>
@@ -1212,7 +1213,14 @@ function render(){
     "Deux types de donn\u00e9es, gard\u00e9s s\u00e9par\u00e9s. Le Sondage aupr\u00e8s des fonctionnaires f\u00e9d\u00e9raux de 2024 consigne ce que les employ\u00e9s ont d\u00e9clar\u00e9 (perception). La d\u00e9claration sur l'\u00e9quit\u00e9 en emploi du Conseil du Tr\u00e9sor et la v\u00e9rification de la dotation de la Commission de la fonction publique consignent les d\u00e9nombrements, le recrutement, les embauches, les promotions, les d\u00e9parts, la r\u00e9gion, la profession, les niveaux de cadres et les salaires (donn\u00e9es administratives). Ces sources ne sont pas interchangeables. Les pourcentages et les montants en dollars sont pr\u00e9sent\u00e9s tels que publi\u00e9s; les petits d\u00e9nombrements supprim\u00e9s ne sont pas estim\u00e9s."
   )+'</p>');
 
-  document.getElementById("content").innerHTML = H.join("");
+  var content = document.getElementById("content");
+  // Keep the original evidence nodes attached when replacing this page's local content.
+  var evidence = new Set(content.querySelectorAll(":scope > section[data-gce-wave][data-gce-views]"));
+  evidence.forEach(function(mount){ mount.setAttribute("data-gce-lang", lang); });
+  Array.from(content.childNodes).forEach(function(node){
+    if(!evidence.has(node)) node.remove();
+  });
+  content.insertAdjacentHTML("afterbegin", H.join(""));
   document.getElementById("foot").innerHTML =
       '<p class="src">'+L(
         "Sources: Public Service Employee Survey, 2024 and 2022-2023 results tables (perception). Employment equity reporting, Treasury Board of Canada Secretariat: representation, flows, region, occupation and bilingual data to 2024-25, executive counts at March 31, 2025, median salary 2017-2024. Recruitment funnel: Public Service Commission staffing audit (2016-17 processes, published 2021). Workplace barriers: Canadian Human Rights Commission horizontal audit, 2024.",
