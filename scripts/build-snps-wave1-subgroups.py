@@ -34,7 +34,7 @@ import sys
 from decimal import Decimal, ROUND_HALF_UP
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RG = ROOT / "data/register-gaps-2026-11"
+RG = ROOT
 OUT = ROOT / "data/snps-wave1-2026-12"
 
 SNPS25_URL = "https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22"
@@ -43,18 +43,18 @@ SNPS23_URL = "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c1
 SNPS23_URL_FR = "https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039"
 
 FILES = {
-    "s25_all": ("GC-0143", "u-19392a36dfbfdff8/cfppsc_snps01-1.csv.gz"),
-    "s25_vm": ("GC-0146", "u-def38a8a1ff025f7/cfppsc_snps04-1.csv.gz"),
-    "s25_ind": ("GC-0147", "u-6737bbc4706467bd/cfppsc_snps05-1.csv.gz"),
-    "s25_orient": ("GC-0161", "u-1f6059cc279a04b5/cfppsc_snps18.csv.gz"),
-    "s25_ident": ("GC-0162", "u-969fabf4c089fd6c/cfppsc_snps19.csv.gz"),
-    "s25_vmsub": ("GC-0165", "u-ef5190c33dd0919e/cfppsc_snps22.csv.gz"),
-    "s25_indsub": ("GC-0166", "u-041b1683aef966ce/cfppsc_snps23.csv.gz"),
-    "s25_dis": ("GC-0167", "u-1f2f11c08dc5336e/cfppsc_snps24.csv.gz"),
-    "s23_all": ("GC-0121", "u-0d1714fcf66e9f7e/cfppsc_snps01.csv.gz"),
-    "s23_vm": ("GC-0124", "u-9c0b3b0ec64c027c/cfppsc_snps04.csv.gz"),
-    "s23_ind": ("GC-0125", "u-b516add77198baf7/cfppsc_snps05.csv.gz"),
-    "s23_indsub": ("GC-0141", "u-bedc88b4193d6239/cfppsc_snps22.csv.gz"),
+    "s25_all": ("GC-0143", "data/register-gaps-2026-11/u-19392a36dfbfdff8/cfppsc_snps01-1.csv.gz"),
+    "s25_vm": ("GC-0146", "data/register-gaps-2026-11/u-def38a8a1ff025f7/cfppsc_snps04-1.csv.gz"),
+    "s25_ind": ("GC-0147", "data/register-gaps-2026-11/u-6737bbc4706467bd/cfppsc_snps05-1.csv.gz"),
+    "s25_orient": ("GC-0161", "data/register-gaps-2026-11/u-1f6059cc279a04b5/cfppsc_snps18.csv.gz"),
+    "s25_ident": ("GC-0162", "data/register-gaps-2026-11/u-969fabf4c089fd6c/cfppsc_snps19.csv.gz"),
+    "s25_vmsub": ("GC-0165", "data/register-gaps-2026-11/u-ef5190c33dd0919e/cfppsc_snps22.csv.gz"),
+    "s25_indsub": ("GC-0166", "data/register-gaps-2026-11/u-041b1683aef966ce/cfppsc_snps23.csv.gz"),
+    "s25_dis": ("GC-0167", "data/register-gaps-2026-11/u-1f2f11c08dc5336e/cfppsc_snps24.csv.gz"),
+    "s23_all": ("GC-0121", "data/register-gaps-2026-11/u-0d1714fcf66e9f7e/cfppsc_snps01.csv.gz"),
+    "s23_vm": ("GC-0124", "data/register-gaps-2026-11/u-9c0b3b0ec64c027c/cfppsc_snps04.csv.gz"),
+    "s23_ind": ("GC-0125", "data/register-gaps-2026-11/u-b516add77198baf7/cfppsc_snps05.csv.gz"),
+    "s23_indsub": ("GC-0141", "data/register-gaps-2026-11/u-bedc88b4193d6239/cfppsc_snps22.csv.gz"),
 }
 
 PS25 = "Federal Public Service"
