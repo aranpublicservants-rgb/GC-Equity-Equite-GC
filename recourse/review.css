@@ -25,3 +25,6 @@ dl dt,dl dd{overflow-wrap:anywhere;min-width:0}
     flex: 0 0 24px;
   }
 }
+
+/* The cost-method notes sit inside the research disclosure. While that disclosure is closed, keep them out of layout so they are not measured or reached as if they were on the page. */
+.research-disclosure:not([open]) details{display:none}
