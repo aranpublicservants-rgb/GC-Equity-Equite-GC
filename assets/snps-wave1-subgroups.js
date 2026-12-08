@@ -9,6 +9,14 @@
   const BASE = new URL("../", current.src);
   const DATA_URL = new URL("data/snps-wave1-2026-12/snps-wave1-summary.json", BASE).href;
   const FPS = "Federal Public Service";
+  const frTypo = (el) => {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      const v = n.nodeValue.replace(/ ([:;?!%»$])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+  };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const csvCell = (v) => {
     let s = String(v ?? "");
@@ -247,6 +255,7 @@
           '<a href="' + esc(srcHref) + '" target="_blank" rel="noopener noreferrer">' + (fr ? "Commission de la fonction publique, SDIP 2025" : "Public Service Commission, SNPS 2025") + "</a>" +
           (src23Href ? ' · <a href="' + esc(src23Href) + '" target="_blank" rel="noopener noreferrer">' + (fr ? "SDIP 2023" : "SNPS 2023") + "</a>" : "") +
           " (" + esc(obj.registerId || obj.registerIds) + ").</p>";
+      if (fr) frTypo(mount);
 
       const vSel = mount.querySelector("#" + uid + "-view");
       if (vSel) vSel.addEventListener("change", () => { state.view = vSel.value; render(); });

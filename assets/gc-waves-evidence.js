@@ -21,6 +21,14 @@
   const DEPT_INDEX_PATH = "data/waves-dept-index.json";
   const DEPT_PAGES_PATH = "assets/department-pages.json";
 
+  const frTypo = (el) => {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      const v = n.nodeValue.replace(/ ([:;?!%»$])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+  };
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -496,6 +504,7 @@
         (srcHref ? '<a href="' + esc(srcHref) + '" target="_blank" rel="noopener noreferrer">' + esc(srcLabel) + "</a>" : esc(srcLabel)) +
         (regIds ? " (" + esc(regIds) + ")." : ".") +
         "</p>";
+      if (fr) frTypo(mount);
 
       const selV = document.getElementById(uid + "-view");
       if (selV) {
