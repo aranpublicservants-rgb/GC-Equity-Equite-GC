@@ -198,6 +198,28 @@
 
   let uidCounter = 0;
 
+  let ar1Breakdowns;
+  function loadAr1Breakdowns() {
+    if (window.GCEAR1Breakdowns) return Promise.resolve(window.GCEAR1Breakdowns);
+    if (!ar1Breakdowns) {
+      ar1Breakdowns = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = new URL("assets/gc-ar1-breakdowns.js", BASE).href;
+        const failed = () => {
+          script.remove();
+          reject(new Error("AR1 detail reader unavailable"));
+        };
+        script.onload = () => window.GCEAR1Breakdowns ? resolve(window.GCEAR1Breakdowns) : failed();
+        script.onerror = failed;
+        document.head.append(script);
+      }).catch((error) => {
+        ar1Breakdowns = undefined;
+        throw error;
+      });
+    }
+    return ar1Breakdowns;
+  }
+
   function renderViewWidget(mount, viewEntries, opts) {
     const uid = "gce-wv-" + ++uidCounter;
     const headingTag = opts.headingTag || "h2";
@@ -214,6 +236,33 @@
     const isPhone = () => !!(phoneQuery && phoneQuery.matches);
     let focusAfterRender = null;
     if (phoneQuery && phoneQuery.addEventListener) phoneQuery.addEventListener("change", () => render());
+
+    const hasAr1 = viewEntries.some(({ id }) => id === "psc_ar1_org_activities");
+    const detailHost = hasAr1 ? document.createElement("div") : null;
+    let detailController;
+    let detailPending;
+
+    function renderAr1Detail(fr) {
+      mount.append(detailHost);
+      if (detailController) {
+        detailController.setLanguage(fr ? "fr" : "en");
+        return;
+      }
+      if (detailPending) return;
+      detailPending = loadAr1Breakdowns().then((reader) => {
+        if (detailHost.parentNode !== mount || !mount.isConnected) return;
+        detailHost.replaceChildren();
+        detailController = reader.mount(detailHost, {
+          organization: opts.fixedOrgEnglish || "",
+          fixedOrganization: Boolean(fixedOrgAliases),
+          lang: isFr(mount) ? "fr" : "en",
+        });
+      }).catch(() => {
+        detailHost.textContent = isFr(mount)
+          ? "La ventilation n’est pas disponible pour le moment."
+          : "Staffing breakdowns are temporarily unavailable.";
+      }).finally(() => { detailPending = undefined; });
+    }
 
     let state = {
       viewIdx: 0,
@@ -481,6 +530,8 @@
 
       const capId = uid + "-cap";
       mount.className = "gce-wv-block";
+      // Preserve the same AR1 detail controls and selection across parent renders.
+      if (detailHost?.parentNode === mount) detailHost.remove();
       mount.innerHTML =
         '<div class="gce-wv-head"><' +
         headingTag +
@@ -531,6 +582,7 @@
         (regIds ? " (" + esc(regIds) + ")." : ".") +
         "</p>";
       if (fr) frTypo(mount);
+      if (entry.id === "psc_ar1_org_activities") renderAr1Detail(fr);
 
       const selV = document.getElementById(uid + "-view");
       if (selV) {
@@ -743,7 +795,7 @@
             }
           }
           if (entries.length) {
-            renderViewWidget(box, entries, { headingTag: "h2", fixedOrgAliases: aliases });
+            renderViewWidget(box, entries, { headingTag: "h2", fixedOrgAliases: aliases, fixedOrgEnglish: org.en });
           }
         } catch (_err) {
           renderPrompt();
