@@ -335,28 +335,42 @@ def build_employment_only_fte_and_tbs_pop():
     drr_en = read_csv_dicts(ROOT / SRC_DRR_FTE_EN)
     drr_fr = read_csv_dicts(ROOT / SRC_DRR_FTE_FR)
     _ = len(drr_fr)
-    org_fte_17 = defaultdict(lambda: [0.0, 0.0])
+    # [planned sum, actual sum, planned values seen, actual values seen]; a blank
+    # source cell is never added as 0 (an organization with no published value
+    # gets a blank cell, as in the source).
+    org_fte_17 = defaultdict(lambda: [0.0, 0.0, 0, 0])
     for r in drr_en:
         oe = clean_text(r.get("Name of the Organization"))
         pf = parse_num(r.get("2017-18 Planned FTE"))
         af = parse_num(r.get("2017-18 Actual FTE"))
         if oe:
-            org_fte_17[oe][0] += (pf or 0.0)
-            org_fte_17[oe][1] += (af or 0.0)
-    for oe, (pf, af) in sorted(org_fte_17.items()):
-        fte_full.append(["GC-0358/GC-0359", "InfoBase DRR FTE (2017-18)", "InfoBase RRM ETP (2017-2018)", oe, fr_map.get(oe, oe), "2017-2018", "Planned vs Actual FTE", "ETP prévus c. réels", round(pf, 1), round(af, 1)])
+            if pf is not None:
+                org_fte_17[oe][0] += pf
+                org_fte_17[oe][2] += 1
+            if af is not None:
+                org_fte_17[oe][1] += af
+                org_fte_17[oe][3] += 1
+    for oe, (pf, af, pn, an) in sorted(org_fte_17.items()):
+        fte_full.append(["GC-0358/GC-0359", "InfoBase DRR FTE (2017-18)", "InfoBase RRM ETP (2017-2018)", oe, fr_map.get(oe, oe), "2017-2018", "Planned vs Actual FTE", "ETP prévus c. réels", round(pf, 1) if pn else "", round(af, 1) if an else ""])
 
     # GC-0360 (federal-programs-actual-planned-employees.csv — FTEs only)
-    p_agg = defaultdict(lambda: [0.0, 0.0])
+    # The actual FTE column in programs_ftes.csv is named "fte" (there is no
+    # "fte_actual" column). Checked: for 2020 to 2024, its organization totals
+    # equal GC-0361 actual_ftes for the fiscal year starting in "year" (441 of 441).
+    p_agg = defaultdict(lambda: [0.0, 0.0, 0, 0])
     for r in read_csv_dicts(ROOT / SRC_PROG_FTE):
         yr, dc = clean_text(r.get("year")), clean_text(r.get("dept_code"))
-        pf, af = parse_num(r.get("fte_planned_1")), parse_num(r.get("fte_actual"))
+        pf, af = parse_num(r.get("fte_planned_1")), parse_num(r.get("fte"))
         if yr and dc and (pf is not None or af is not None):
-            p_agg[(yr, dc)][0] += (pf or 0.0)
-            p_agg[(yr, dc)][1] += (af or 0.0)
-    for (yr, dc), (pf, af) in sorted(p_agg.items()):
+            if pf is not None:
+                p_agg[(yr, dc)][0] += pf
+                p_agg[(yr, dc)][2] += 1
+            if af is not None:
+                p_agg[(yr, dc)][1] += af
+                p_agg[(yr, dc)][3] += 1
+    for (yr, dc), (pf, af, pn, an) in sorted(p_agg.items()):
         if yr >= "2015":
-            fte_full.append(["GC-0360", "InfoBase Program FTE", "InfoBase ETP par programme", dc, dc, yr, "Planned vs Actual FTE", "ETP prévus c. réels", round(pf, 1), round(af, 1)])
+            fte_full.append(["GC-0360", "InfoBase Program FTE", "InfoBase ETP par programme", dc, dc, yr, "Planned vs Actual FTE", "ETP prévus c. réels", round(pf, 1) if pn else "", round(af, 1) if an else ""])
 
     # GC-0361/0362 & GC-0366/0367 (RBPO/RPPO — STRICTLY planned_ftes_1 & actual_ftes ONLY! ZERO spending!)
     for reg_en, reg_fr, p_en, p_fr, fy_col in [
@@ -618,8 +632,8 @@ def main():
                 "sourceLabelEn": "PBO Federal Employment Tracking Tool & GC InfoBase (FTE columns only)",
                 "sourceLabelFr": "Outil de suivi de l'emploi fédéral du DPB et InfoBase du GC (ETP seulement)",
                 "csvPath": "data/wave5-silos-fte-2026-12/employment-only-fte-pbo-and-infobase.csv",
-                "noteEn": "Strictly employment headcount and FTE metrics only. All spending/expenditure columns and GC-0515 are excluded by site policy. \"Not published\" means the source file leaves the value blank: InfoBase had not yet published actual FTEs for 2025-26. It does not mean zero.",
-                "noteFr": "Effectifs et ETP strictement. Toutes les colonnes de dépenses et GC-0515 sont exclus selon la politique du site. «\u00a0Non publié\u00a0» signifie que la valeur est vide dans le fichier source\u00a0: InfoBase n'avait pas encore publié les ETP réels de 2025-2026. Cela ne signifie pas zéro.",
+                "noteEn": "Strictly employment headcount and FTE metrics only. All spending/expenditure columns and GC-0515 are excluded by site policy. \"Not published\" means the InfoBase results file used for these rows (GC-0361) leaves the actual FTE blank for 2025-26. It does not mean zero.",
+                "noteFr": "Effectifs et ETP strictement. Toutes les colonnes de dépenses et GC-0515 sont exclus selon la politique du site. «\u00a0Non publié\u00a0» signifie que le fichier de résultats d'InfoBase utilisé pour ces lignes (GC-0361) ne contient pas les ETP réels de 2025-2026. Cela ne signifie pas zéro.",
                 "orgCol": 0,
                 "filterCol": 0,
                 "filterLabelEn": "Organization",
