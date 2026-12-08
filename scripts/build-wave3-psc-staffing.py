@@ -218,8 +218,14 @@ def build_ar1_and_youth():
                 of, af, me, mf = agg_meta[(fy, oe, ae)]
                 t_val = int(round(total)) if abs(total - round(total)) < 1e-6 else round(total, 2)
                 ar1_full.append([reg_id, table_code, fy, f"{oe} | {ae}", f"{of} | {af}", me, mf, t_val])
-                if reg_id == "GC-0204" or fy >= "2020-2021":
-                    org_activities.append([[oe, of], fy, [ae, af], t_val, reg_id])
+                # GC-0204 publishes organization totals (2015-2016 to 2017-2018). GC-0215
+                # publishes counts by region only, so later totals are calculated by adding
+                # the organization's published regional counts and are labelled as such.
+                fy_n = fy.replace("_", "-")
+                if reg_id == "GC-0204":
+                    org_activities.append([[oe, of], fy_n, [ae, af], t_val, reg_id])
+                elif fy_n >= "2018-2019":
+                    org_activities.append([[oe, of], fy_n, [ae, af], t_val, ["GC-0215 (calculated: sum of published regional counts)", "GC-0215 (calculé\u00a0: somme des nombres régionaux publiés)"]])
         elif agg:
             for (fy, fe, me), total in sorted(agg.items()):
                 ff, mf = agg_meta[(fy, fe, me)]
@@ -632,15 +638,15 @@ def main():
             "psc_ar1_org_activities": {
                 "titleEn": "PSC AR1: Staffing activities by organization (promotions, acting, external appointments, deployments)",
                 "titleFr": "RA1 de la CFP : activités de dotation par organisme (promotions, intérims, embauches externes, mutations)",
-                "subtitleEn": "Published Public Service Commission Annual Report staffing activity counts across federal organizations (2015-16 to 2024-25).",
-                "subtitleFr": "Données publiées du Rapport annuel de la CFP sur les activités de dotation par organisme fédéral (2015-2016 à 2024-2025).",
+                "subtitleEn": "Public Service Commission staffing activity counts by organization, 2015-2016 to 2024-2025.",
+                "subtitleFr": "Nombre d'activités de dotation de la Commission de la fonction publique par organisme, 2015-2016 à 2024-2025.",
                 "sourceIds": ["GC-0204", "GC-0215"],
                 "sourceUrl": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
                 "sourceLabelEn": "PSC Open Data: Hiring and Staffing Activities (AR1)",
                 "sourceLabelFr": "Données ouvertes de la CFP : Activités d'embauche et de dotation (RA1)",
                 "csvPath": "data/wave3-psc-staffing-2026-12/psc-ar1-staffing-activities-and-org-flows.csv",
-                "noteEn": "Covers organizations subject to the Public Service Employment Act (PSEA). Separate agencies outside the PSEA are not included.",
-                "noteFr": "Couvre les organismes assujettis à la Loi sur l'emploi dans la fonction publique (LEFP).",
+                "noteEn": "Covers organizations subject to the Public Service Employment Act (PSEA). Separate agencies outside the PSEA are not included. 2015-2016 to 2017-2018 are published organization totals (GC-0204). From 2018-2019, the source (GC-0215) publishes counts by region only, so each count is calculated by adding the organization's published regional counts. No regional count is suppressed in that source.",
+                "noteFr": "Couvre les organismes assujettis à la Loi sur l'emploi dans la fonction publique (LEFP). Les organismes distincts non assujettis à la LEFP ne sont pas inclus. De 2015-2016 à 2017-2018, il s'agit des totaux publiés par organisme (GC-0204). À partir de 2018-2019, la source (GC-0215) ne publie que des nombres par région; chaque nombre est donc calculé en additionnant les nombres régionaux publiés de l'organisme. Aucun nombre régional n'est supprimé dans cette source.",
                 "orgCol": 0,
                 "filterCol": 0,
                 "filterLabelEn": "Organization",
