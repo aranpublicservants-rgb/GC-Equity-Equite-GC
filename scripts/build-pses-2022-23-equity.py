@@ -88,7 +88,7 @@ EE22_QUESTIONS = {
     "Q87": ("POS", "% Most positive (comfortable requesting)", "% Plus positif (à l'aise de demander)"),
 }
 
-# Compact org-level interactive subset (full 54 groups x 16 questions are in the CSV)
+# Compact org-level interactive subset (all published groups x 16 questions are in the CSV)
 ORG_VIEW_DEMS = {"NA", "9002", "9006", "9012", "9033", "9070", "9134", "9136", "9138", "9146"}
 ORG_VIEW_Q = {"Q23", "Q44", "Q46", "Q50", "Q57", "Q64", "Q85", "Q86"}
 
@@ -248,12 +248,12 @@ def main():
             "pses2022_ee_fps": {
                 "titleEn": "PSES 2022-23: Equity, Subgroup & Intersectional Baselines (Federal Public Service)",
                 "titleFr": "SAFF 2022-2023 : repères d'équité, sous-groupes et intersectionnalité (Fonction publique fédérale)",
-                "subtitleEn": "Extracted from the partitioned 2022-23 TBS EEinfoDV open dataset (GC-0061, GC-0062) across 54 equity, subgroup, intersectional, and executive groups and 16 core equity, anti-racism, harassment, discrimination, mental-health, and accommodation questions.",
-                "subtitleFr": "Extrait des partitions EEinfoDV 2022-2023 du SCT (GC-0061, GC-0062) couvrant 54 groupes d'équité, sous-groupes, groupes intersectionnels et cadres supérieurs ainsi que 16 questions clés.",
+                "subtitleEn": "Results from the 2022-23 Public Service Employee Survey for 51 employment equity groups, subgroups, intersecting groups and executive groups, on 16 core questions.",
+                "subtitleFr": "Résultats du Sondage auprès des fonctionnaires fédéraux de 2022-2023 pour 51 groupes visés par l’équité en emploi, sous-groupes, groupes à identités croisées et groupes de cadres supérieurs, sur 16 questions clés.",
                 "sourceIds": ["GC-0061", "GC-0062"],
                 "sourceUrl": "https://open.canada.ca/data/en/dataset/a534300a-61e0-44f2-a309-d7441c137345",
-                "sourceLabelEn": "TBS 2022-23 PSES EEinfoDV Open Dataset (pses-data partitions)",
-                "sourceLabelFr": "Jeu de données ouvertes EEinfoDV du SAFF 2022-2023 du SCT",
+                "sourceLabelEn": "Treasury Board of Canada Secretariat, 2022-23 Public Service Employee Survey open data (GC-0061, GC-0062)",
+                "sourceLabelFr": "Secrétariat du Conseil du Trésor du Canada, données ouvertes du Sondage auprès des fonctionnaires fédéraux de 2022-2023 (GC-0061, GC-0062)",
                 "csvPath": f"data/pses-2022-23-equity-2026-12/{FPS_CSV_NAME}",
                 "noteEn": "2022-23 question numbers differ from 2024 (for example, 2022 Q57 = 2024 Q58 harassment; 2022 Q64 = 2024 Q65 discrimination; 2022 Q86 = 2024 Q87 accommodation satisfaction). Published suppression and TBS 9999 not-applicable codes remain blank (never converted to zero).",
                 "noteFr": "La numérotation des questions de 2022-2023 diffère de celle de 2024 (par exemple, Q57 2022 = Q58 2024 harcèlement; Q64 2022 = Q65 2024 discrimination; Q86 2022 = Q87 2024 satisfaction envers les mesures d'adaptation). Les cellules supprimées et les codes 9999 sans objet restent vides.",
@@ -277,12 +277,12 @@ def main():
             "pses2022_ee_orgs": {
                 "titleEn": "PSES 2022-23: Departmental Equity & Intersectional Benchmarks Across 68 Organizations",
                 "titleFr": "SAFF 2022-2023 : repères ministériels d'équité et d'intersectionnalité (68 organismes)",
-                "subtitleEn": "Organization-level 2022-23 benchmarks for core equity and intersectional groups from GC-0061 and GC-0062. Full 54-group by 16-question departmental matrix is included in the CSV download.",
-                "subtitleFr": "Repères ministériels 2022-2023 pour les principaux groupes d'équité et intersectionnels (GC-0061, GC-0062). La matrice complète (54 groupes par 16 questions) figure dans le téléchargement CSV.",
+                "subtitleEn": "Organization-level results from the 2022-23 Public Service Employee Survey for the main employment equity and intersecting groups. The CSV download has all 50 groups and 16 questions for each organization.",
+                "subtitleFr": "Résultats par organisme du Sondage auprès des fonctionnaires fédéraux de 2022-2023 pour les principaux groupes visés par l’équité en emploi et groupes à identités croisées. Le fichier CSV contient les 50 groupes et les 16 questions pour chaque organisme.",
                 "sourceIds": ["GC-0061", "GC-0062"],
                 "sourceUrl": "https://open.canada.ca/data/en/dataset/a534300a-61e0-44f2-a309-d7441c137345",
-                "sourceLabelEn": "TBS 2022-23 PSES EEinfoDV Open Dataset",
-                "sourceLabelFr": "Jeu de données ouvertes EEinfoDV du SAFF 2022-2023 du SCT",
+                "sourceLabelEn": "Treasury Board of Canada Secretariat, 2022-23 Public Service Employee Survey open data (GC-0061, GC-0062)",
+                "sourceLabelFr": "Secrétariat du Conseil du Trésor du Canada, données ouvertes du Sondage auprès des fonctionnaires fédéraux de 2022-2023 (GC-0061, GC-0062)",
                 "csvPath": f"data/pses-2022-23-equity-2026-12/{ORG_CSV_NAME}",
                 "noteEn": "Suppressed small cells in individual organizations remain blank (never converted to zero). Check response counts carefully in smaller organizations.",
                 "noteFr": "Les petites cellules supprimées restent vides (jamais converties en zéro). Vérifiez attentivement le nombre de répondants dans les petits organismes.",
