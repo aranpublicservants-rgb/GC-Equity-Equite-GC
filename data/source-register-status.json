@@ -9,7 +9,7 @@
   "downloadable": 382,
   "searchable": 243,
   "departmental": 188,
-  "analysis": 96,
+  "analysis": 252,
   "excluded": 156,
   "noEvidence": 0
  },
@@ -49,7 +49,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -74,7 +76,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -99,7 +103,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -371,7 +377,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -1781,7 +1789,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave8-pses-data-branch.py"
+   ],
    "excluded": null
   },
   {
@@ -1972,7 +1982,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 5,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -1997,7 +2009,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 5,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -2022,7 +2036,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -2047,7 +2063,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 5,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -2072,7 +2090,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 5,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -2097,7 +2117,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 5,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -2122,7 +2144,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -2222,7 +2246,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 3,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -2247,7 +2273,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -3041,7 +3069,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 5,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null
   },
   {
@@ -3272,7 +3302,8 @@
    "searchable": false,
    "departmental": 5,
    "analysis": [
-    "scripts/build-snps-wave1-subgroups.py"
+    "scripts/build-snps-wave1-subgroups.py",
+    "scripts/build-wave8-pses-data-branch.py"
    ],
    "excluded": null
   },
@@ -3315,7 +3346,8 @@
    "searchable": false,
    "departmental": 5,
    "analysis": [
-    "scripts/build-snps-wave1-subgroups.py"
+    "scripts/build-snps-wave1-subgroups.py",
+    "scripts/build-wave8-pses-data-branch.py"
    ],
    "excluded": null
   },
@@ -3340,6 +3372,8 @@
     "scripts/build-isc-page.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
+    "scripts/build-wave6-historical-context.py",
+    "scripts/build-wave8-pses-data-branch.py",
     "where-data-agree.js"
    ],
    "excluded": null
@@ -3365,6 +3399,8 @@
     "scripts/build-isc-page.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
+    "scripts/build-wave6-historical-context.py",
+    "scripts/build-wave8-pses-data-branch.py",
     "where-data-agree.js"
    ],
    "excluded": null
@@ -3390,6 +3426,8 @@
     "scripts/build-isc-page.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
+    "scripts/build-wave6-historical-context.py",
+    "scripts/build-wave8-pses-data-branch.py",
     "where-data-agree.js"
    ],
    "excluded": null
@@ -3415,6 +3453,8 @@
     "scripts/build-isc-page.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
+    "scripts/build-wave6-historical-context.py",
+    "scripts/build-wave8-pses-data-branch.py",
     "where-data-agree.js"
    ],
    "excluded": null
@@ -3440,6 +3480,8 @@
     "scripts/build-isc-page.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
+    "scripts/build-wave6-historical-context.py",
+    "scripts/build-wave8-pses-data-branch.py",
     "where-data-agree.js"
    ],
    "excluded": null
@@ -3597,7 +3639,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 5,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null
   },
   {
@@ -4033,7 +4077,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 3,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4110,7 +4156,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null
   },
   {
@@ -4130,7 +4178,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null
   },
   {
@@ -4152,7 +4202,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null
   },
   {
@@ -4194,7 +4246,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null
   },
   {
@@ -4247,7 +4301,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4272,7 +4328,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4297,7 +4355,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4322,7 +4382,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4347,7 +4409,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4372,7 +4436,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4397,7 +4463,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4422,7 +4490,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4447,7 +4517,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4472,7 +4544,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4497,7 +4571,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4522,7 +4598,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4547,7 +4625,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4572,7 +4652,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4598,7 +4680,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4623,7 +4707,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4648,7 +4734,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4673,7 +4761,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4698,7 +4788,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4723,7 +4815,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4748,7 +4842,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 3,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4773,7 +4869,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4798,7 +4896,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4823,7 +4923,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4848,7 +4950,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4873,7 +4977,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4898,7 +5004,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4923,7 +5031,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 3,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4948,7 +5058,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4973,7 +5085,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -4998,7 +5112,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5023,7 +5139,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5048,7 +5166,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5073,7 +5193,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5098,7 +5220,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5151,7 +5275,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5372,7 +5498,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5397,7 +5525,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5422,7 +5552,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5503,7 +5635,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5528,7 +5662,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5553,7 +5689,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5578,7 +5716,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5631,7 +5771,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5656,7 +5798,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 2,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5682,7 +5826,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5707,7 +5853,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 2,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5732,7 +5880,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 2,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null
   },
   {
@@ -5751,7 +5901,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 5,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5776,7 +5928,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 5,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5801,7 +5955,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5826,7 +5982,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5851,7 +6009,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5876,7 +6036,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5901,7 +6063,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5926,7 +6090,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5951,7 +6117,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -5976,7 +6144,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -6001,7 +6171,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 3,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -6054,7 +6226,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -6079,7 +6253,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -6104,7 +6280,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -6129,7 +6307,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -6154,7 +6334,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -6179,7 +6361,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -6204,7 +6388,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -6229,7 +6415,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -6254,7 +6442,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -6279,7 +6469,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -6304,7 +6496,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -6329,7 +6523,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -7058,7 +7254,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave4-tbs-and-employers.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -7083,7 +7281,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave4-tbs-and-employers.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -7109,7 +7309,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null
   },
   {
@@ -7129,7 +7331,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null
   },
   {
@@ -7151,7 +7355,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null
   },
   {
@@ -7171,7 +7377,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null
   },
   {
@@ -7191,7 +7399,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null
   },
   {
@@ -7211,7 +7421,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null
   },
   {
@@ -7231,7 +7443,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null
   },
   {
@@ -7253,7 +7467,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -7273,7 +7489,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -7293,7 +7511,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null
   },
   {
@@ -7313,7 +7533,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null
   },
   {
@@ -7333,7 +7555,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null
   },
   {
@@ -7353,7 +7577,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null
   },
   {
@@ -7375,7 +7601,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -7397,7 +7625,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -7419,7 +7649,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -7441,7 +7673,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null
   },
   {
@@ -7461,7 +7695,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null
   },
   {
@@ -7507,7 +7743,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave6-historical-context.py"
+   ],
    "excluded": null
   },
   {
@@ -7529,7 +7767,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -7549,7 +7789,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null
   },
   {
@@ -7569,7 +7811,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave3-psc-staffing.py"
+   ],
    "excluded": null
   },
   {
@@ -7589,7 +7833,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -7609,7 +7855,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -7804,7 +8052,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -8149,7 +8399,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -8197,6 +8449,7 @@
     "scripts/build-group-hubs-data.py",
     "scripts/build-isc-indigenous-page.py",
     "scripts/build-isc-page.py",
+    "scripts/build-wave4-tbs-and-employers.py",
     "scripts/build-workspace.mjs",
     "systemic-change/austerity-enhancements.js",
     "systemic-change/department-evidence.js"
@@ -8265,7 +8518,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave4-tbs-and-employers.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -8305,6 +8560,7 @@
    "departmental": 0,
    "analysis": [
     "scripts/build-executive-population.py",
+    "scripts/build-wave4-tbs-and-employers.py",
     "scripts/build-youth-age-profile.py",
     "systemic-change/department-evidence.js"
    ],
@@ -8575,7 +8831,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -8600,7 +8858,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -8625,7 +8885,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -8650,7 +8912,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -8675,7 +8939,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null
   },
   {
@@ -8694,7 +8960,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null
   },
   {
@@ -8713,7 +8981,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null
   },
   {
@@ -8751,7 +9021,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -8776,7 +9048,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -8801,7 +9075,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null
   },
   {
@@ -8820,7 +9096,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null
   },
   {
@@ -8864,7 +9142,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null
   },
   {
@@ -8883,7 +9163,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null
   },
   {
@@ -9038,7 +9320,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave4-tbs-and-employers.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9063,7 +9347,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave4-tbs-and-employers.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9089,7 +9375,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave4-tbs-and-employers.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9250,7 +9538,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave4-tbs-and-employers.py"
+   ],
    "excluded": null
   },
   {
@@ -9294,7 +9584,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave4-tbs-and-employers.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9319,7 +9611,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave4-tbs-and-employers.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9661,7 +9955,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave4-tbs-and-employers.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9698,7 +9994,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave4-tbs-and-employers.py"
+   ],
    "excluded": null
   },
   {
@@ -9734,7 +10032,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave4-tbs-and-employers.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9761,7 +10061,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave4-tbs-and-employers.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9795,7 +10097,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave4-tbs-and-employers.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9893,7 +10197,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave4-tbs-and-employers.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -9923,7 +10229,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 4,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave4-tbs-and-employers.py"
+   ],
    "excluded": null
   },
   {
@@ -10038,7 +10346,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null
   },
   {
@@ -10057,7 +10367,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -10678,7 +10990,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -10715,7 +11029,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -10735,7 +11051,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null,
    "snapshotCoverage": {
     "expected": 2,
@@ -11629,7 +11947,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -11671,7 +11991,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave5-silos-and-fte.py"
+   ],
    "excluded": null
   },
   {
@@ -11980,7 +12302,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
@@ -12000,7 +12324,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave7-pdfs-html-and-remaining.py"
+   ],
    "excluded": null
   },
   {
