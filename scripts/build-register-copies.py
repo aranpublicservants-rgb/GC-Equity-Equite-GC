@@ -85,6 +85,15 @@ def block(l):
                 label = T('Find this report’s excerpts on the workplace racism page',
                           'Voir les extraits de ce rapport sur la page sur le racisme au travail')
                 related = f'<br><a href="{e(href)}">{e(label)}</a>'
+            elif item['id'] in ('GC-0313', 'GC-0314', 'GC-0316'):
+                captions = {
+                    'GC-0313': ('Find the summary alongside other Annex D reports', 'Voir le résumé avec les autres rapports de l’annexe D'),
+                    'GC-0314': ('Find the summary alongside other Annex D reports', 'Voir le résumé avec les autres rapports de l’annexe D'),
+                    'GC-0316': ('Find the summary alongside other Annex D reports', 'Voir le résumé avec les autres rapports de l’annexe D'),
+                }
+                href = T('reports.html?lang=en#wave6-hist', 'reports.html?lang=fr#wave6-hist')
+                label = T(*captions[item['id']])
+                related = f'<br><a href="{e(href)}">{e(label)}</a>'
             out.append(f'<tr><th scope="row">{e(item["id"])} · {e(r["name"])}<br><span class="small">{e(r.get("period") or "")} · <a href="{e(item["source"])}">{e(T("Publisher page", "Page de l’éditeur"))}</a></span>{related}</th><td>{"<br>".join(copies)}</td><td>{"<br>".join(originals)}</td><td>{e(" ".join(sorted(set(d for d in dates if d))))}</td></tr>')
         out.append('</tbody></table></div>')
     out.append('</div>')
