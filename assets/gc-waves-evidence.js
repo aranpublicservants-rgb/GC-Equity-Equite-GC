@@ -163,6 +163,8 @@
       ".gce-wv-bar-row.is-focus .gce-wv-bar-fill{background:#1B4370}",
       ".gce-wv-bar-val{font-variant-numeric:tabular-nums;white-space:nowrap;color:#1B263B}",
       ".gce-wv-scroll{overflow:auto;max-inline-size:100%;max-block-size:min(540px,75vh);margin:0.75rem 0;border:1px solid #D4E4F4;border-radius:4px;container-type:inline-size}",
+      "@media (max-width:640px){.gce-wv-scroll{max-block-size:none;overflow-y:visible}}",
+      ".gce-wv-btn{min-block-size:24px}",
       ".gce-wv-table{width:100%;border-collapse:separate;border-spacing:0;font-size:0.89rem;background:#FFFFFF}",
       ".gce-wv-table caption{text-align:left;font-weight:600;padding:0.55rem 0.7rem;background:#F5F9FD;color:#1B263B;border-bottom:1px solid #D4E4F4}",
       ".gce-wv-table th,.gce-wv-table td{padding:0.48rem 0.62rem;border-bottom:1px solid #E2ECF5;text-align:left;vertical-align:top}",
@@ -205,6 +207,13 @@
       .filter(Boolean);
     const fixedOrgAliases = opts.fixedOrgAliases || null;
     const maxDisplay = opts.maxRows || 150;
+    // Phones: start with a short table and let readers add rows, instead of a
+    // scroll box nested inside the page. Every row stays available.
+    const PHONE_ROWS = 10, PHONE_STEP = 40;
+    const phoneQuery = window.matchMedia ? window.matchMedia("(max-width: 640px)") : null;
+    const isPhone = () => !!(phoneQuery && phoneQuery.matches);
+    let focusAfterRender = null;
+    if (phoneQuery && phoneQuery.addEventListener) phoneQuery.addEventListener("change", () => render());
 
     let state = {
       viewIdx: 0,
@@ -212,6 +221,7 @@
       f2: "__init__",
       search: "",
       showAll: false,
+      phoneRows: PHONE_ROWS,
     };
 
     function matchesFixedOrg(row, view) {
@@ -333,8 +343,9 @@
       const colHeaders = view.cols.map((c) => (fr ? c.fr : c.en));
       const labelIdx = view.labelCol !== undefined && view.labelCol !== null ? view.labelCol : 0;
 
-      const bodyRowsHtml = shown.length
-        ? shown
+      const tableRows = isPhone() && !state.showAll ? filtered.slice(0, Math.min(state.phoneRows, maxDisplay)) : shown;
+      const bodyRowsHtml = tableRows.length
+        ? tableRows
             .map((r) => {
               const focusCls = rowIsFocus(r) ? ' class="is-focus"' : "";
               const cells = view.cols
@@ -447,14 +458,26 @@
             '"></div>'
           : "";
 
+      const phoneMore = isPhone() && !state.showAll && filtered.length > Math.min(state.phoneRows, maxDisplay) && state.phoneRows < maxDisplay;
       const moreBtn =
-        !state.showAll && filtered.length > maxDisplay
+        (phoneMore
           ? '<button type="button" class="gce-wv-btn secondary" id="' +
             uid +
-            '-more">' +
+            '-phone-more" aria-controls="' +
+            uid +
+            '-table">' +
+            esc(fr ? "Afficher plus de lignes" : "Show more rows") +
+            "</button>"
+          : "") +
+        (!state.showAll && (filtered.length > maxDisplay || phoneMore)
+          ? '<button type="button" class="gce-wv-btn secondary" id="' +
+            uid +
+            '-more" aria-controls="' +
+            uid +
+            '-table">' +
             esc(fr ? "Afficher les " + filtered.length + " lignes" : "Show all " + filtered.length + " rows") +
             "</button>"
-          : "";
+          : "");
 
       const capId = uid + "-cap";
       mount.className = "gce-wv-block";
@@ -470,16 +493,16 @@
         "</div>" +
         (viewSelHtml || f1Html || f2Html || searchHtml ? '<div class="gce-wv-controls">' + viewSelHtml + f1Html + f2Html + searchHtml + "</div>" : "") +
         barsHtml +
-        '<p class="gce-wv-meta">' +
+        '<p class="gce-wv-meta" id="' + uid + '-meta" aria-live="polite">' +
         esc(
           fr
-            ? "Affichage de " + shown.length + " sur " + filtered.length + " lignes correspondantes."
-            : "Showing " + shown.length + " of " + filtered.length + " matching rows."
+            ? "Affichage de " + tableRows.length + " sur " + filtered.length + " lignes correspondantes."
+            : "Showing " + tableRows.length + " of " + filtered.length + " matching rows."
         ) +
         "</p>" +
         '<div class="gce-wv-scroll" tabindex="0" role="region" aria-labelledby="' +
         capId +
-        '"><table class="gce-wv-table"><caption id="' +
+        '"><table class="gce-wv-table" id="' + uid + '-table"><caption id="' +
         capId +
         '">' +
         esc(title) +
@@ -517,6 +540,7 @@
           state.f2 = "__init__";
           state.search = "";
           state.showAll = false;
+          state.phoneRows = PHONE_ROWS;
           render();
         });
       }
@@ -526,6 +550,7 @@
           state.f1 = sel1.value;
           state.f2 = "__init__";
           state.showAll = false;
+          state.phoneRows = PHONE_ROWS;
           render();
         });
       }
@@ -534,6 +559,7 @@
         sel2.addEventListener("change", () => {
           state.f2 = sel2.value;
           state.showAll = false;
+          state.phoneRows = PHONE_ROWS;
           render();
         });
       }
@@ -542,6 +568,7 @@
         qIn.addEventListener("input", () => {
           state.search = qIn.value;
           state.showAll = false;
+          state.phoneRows = PHONE_ROWS;
           render();
           const nextIn = document.getElementById(uid + "-q");
           if (nextIn) {
@@ -554,8 +581,26 @@
       if (moreEl) {
         moreEl.addEventListener("click", () => {
           state.showAll = true;
+          focusAfterRender = "meta";
           render();
         });
+      }
+      const phoneMoreEl = document.getElementById(uid + "-phone-more");
+      if (phoneMoreEl) {
+        phoneMoreEl.addEventListener("click", () => {
+          state.phoneRows += PHONE_STEP;
+          focusAfterRender = "phone-more";
+          render();
+        });
+      }
+      if (focusAfterRender) {
+        // Keep keyboard and screen reader users where they were after the table grows.
+        const target = document.getElementById(uid + "-" + focusAfterRender) || document.getElementById(uid + "-more") || document.getElementById(uid + "-meta");
+        focusAfterRender = null;
+        if (target) {
+          if (target.tagName === "P") target.setAttribute("tabindex", "-1");
+          target.focus({preventScroll: true});
+        }
       }
       const dlEl = document.getElementById(uid + "-dl");
       if (dlEl) {
