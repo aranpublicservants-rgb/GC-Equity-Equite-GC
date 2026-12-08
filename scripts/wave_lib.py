@@ -206,6 +206,8 @@ def rebuild_dept_index(check_only=False):
         "wave5": ROOT / "data/wave5-silos-fte-2026-12/wave5-summary.json",
         "wave6": ROOT / "data/wave6-historical-2026-12/wave6-summary.json",
         "pses2022ee": ROOT / "data/pses-2022-23-equity-2026-12/pses-2022-23-equity-summary.json",
+        "wave7": ROOT / "data/wave7-pdfs-html-2026-12/wave7-summary.json",
+        "wave8": ROOT / "data/wave8-pses-data-2026-12/wave8-summary.json",
     }
     orgs = {}
     for wkey, fpath in wave_files.items():

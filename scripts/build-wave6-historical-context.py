@@ -58,7 +58,7 @@ SNPS18_FILES = [
     ("GC-0093", "SNPS 2018 Years of service", "SDIP 2018 Années de service", "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS10.csv.gz"),
     ("GC-0094", "SNPS 2018 Tenure", "SDIP 2018 Durée d'emploi", "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS11.csv.gz"),
     ("GC-0095", "SNPS 2018 Role", "SDIP 2018 Rôle", "data/open-canada-2026-11/snps-2018/CFPPSC_SNPS12.csv.gz"),
-    ("GC-0096", "SNPS 2018 Org Report", "SDIP 2018 Rapport ministériel", "data/open-canada-2026-11/snps-2018/snps-2018-organization-level-report-dataset.csv"),
+    # GC-0096 intentionally held back pending edition discrepancy ruling (canonical SNPS 2018 overall is GC-0084)
     ("GC-0099", "SNPS 2018 FOL & Region", "SDIP 2018 PLO et Région", "data/open-canada-2026-11/snps-2018/snps-2018-by-first-official-language-and-region-v.csv"),
     ("GC-0100", "SNPS 2018 Response Profile", "SDIP 2018 Profil de réponse", "data/open-canada-2026-11/snps-2018/snps-2018-response-profile-data.csv"),
 ]
@@ -411,7 +411,7 @@ def main():
                 "titleFr": "Sondages historiques sur la dotation (SD 2017, SDIP 2018, SDIP 2021 et SDIP 2023 Âge)",
                 "subtitleEn": "Long-run PSC staffing transparency, fairness and organizational response baselines prior to the 2025 cycle.",
                 "subtitleFr": "Repères historiques de la CFP sur la transparence, l'équité et la participation avant le cycle 2025.",
-                "sourceIds": ["GC-0084", "GC-0089", "GC-0096", "GC-0105", "GC-0113", "GC-0129", "GC-0173"],
+                "sourceIds": ["GC-0084", "GC-0089", "GC-0105", "GC-0113", "GC-0129", "GC-0173"],
                 "sourceUrl": "https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
                 "sourceLabelEn": "PSC Open Data: Historical Survey of Staffing & SNPS Datasets (2017 to 2023)",
                 "sourceLabelFr": "Données ouvertes de la CFP : Sondages historiques sur la dotation (2017 à 2023)",

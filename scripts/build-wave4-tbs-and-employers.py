@@ -46,7 +46,7 @@ SRC_CSE_2425 = "data/employer-equity-sources-2026-11/cse/cse-ee-and-first-offici
 SRC_CSE_2223 = "data/employer-equity-sources-2026-11/cse/cse-ee-and-first-official-languages-2022-2023.csv"
 SRC_CSE_2022 = "data/employer-equity-sources-2026-11/cse/cse-workforce-representation-2022-06-30-en.csv"
 SRC_CSIS_AGE_1718 = "data/register-gaps-2026-11/u-8e3153d0ba4b43bd/distribution-designated-groups_age.csv.gz"
-SRC_CSIS_AGE_1819 = "data/employer-equity-sources-2026-11/csis/csis-designated-group-members-by-age-range-2018-2019.csv"
+# GC-0391 intentionally kept link-only per Dot ruling (likely 90.00% publisher error)
 SRC_CSIS_OCC_1718 = "data/october-source-recovery/representation-designated-groups_occupational-groups.csv"
 SRC_CSIS_OCC_1516 = "data/public-source-archive-2026-11-24/csis-occupational-representation-2015-2016.csv"
 SRC_CSPS_1718 = "data/public-source-archive-2026-11-24/csps-ee-representation-2017-2018.xlsx"
@@ -287,10 +287,9 @@ def build_employers_and_separate_agencies():
             gf = clean_text(parts[1]) if len(parts) > 1 else ge
             add_row("Communications Security Establishment", "Centre de la sécurité des télécommunications", "Separate Agency", "Organisme distinct", period, ge, gf, val, None, reg_id)
 
-    # 3. CSIS (GC-0390, GC-0391, GC-0392, GC-0393)
+    # 3. CSIS (GC-0390, GC-0392, GC-0393; GC-0391 intentionally kept link-only per Dot ruling due to likely 90.00% publisher error)
     for reg_id, period, rel in [
         ("GC-0390", "2017-2018", SRC_CSIS_AGE_1718),
-        ("GC-0391", "2018-2019", SRC_CSIS_AGE_1819),
         ("GC-0392", "2017-2018", SRC_CSIS_OCC_1718),
         ("GC-0393", "2015-2016", SRC_CSIS_OCC_1516),
     ]:
@@ -590,7 +589,7 @@ def main():
                 "titleFr": "Organismes distincts, rapports ministériels d'EE et Forces armées canadiennes (portée militaire distincte)",
                 "subtitleEn": "Verified employer-published EE series for CSE, CSIS, CSPS, VAC, DND (civilian), SSC, CRA/CFIA/NRC/Parks (from departmental-ee-series.csv) and CAF (military).",
                 "subtitleFr": "Séries vérifiées publiées par les employeurs : CST, SCRS, EFPC, ACC, MDN (civils), SPC, organismes distincts et FAC (militaires).",
-                "sourceIds": ["GC-0381", "GC-0382", "GC-0383", "GC-0390", "GC-0391", "GC-0392", "GC-0393", "GC-0406", "GC-0407", "GC-0409", "GC-0410", "GC-0411", "GC-0416", "GC-0417"],
+                "sourceIds": ["GC-0381", "GC-0382", "GC-0383", "GC-0390", "GC-0392", "GC-0393", "GC-0406", "GC-0407", "GC-0409", "GC-0410", "GC-0411", "GC-0416", "GC-0417"],
                 "sourceUrl": "https://open.canada.ca/",
                 "sourceLabelEn": "Employer-published Employment Equity Open Data (CSE, CSIS, CSPS, VAC, DND, SSC, CAF)",
                 "sourceLabelFr": "Données ouvertes d'équité publiées par les employeurs (CST, SCRS, EFPC, ACC, MDN, SPC, FAC)",
