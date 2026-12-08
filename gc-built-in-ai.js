@@ -147,7 +147,7 @@ function tableActionTitle(table){
  return clean(langPart(table.caption)?.textContent||headings.at(-1)?.textContent||root.querySelector('h2,h3,h4')?.textContent||document.title);
 }
 function labelTableTools(bar,table){
- const title=tableActionTitle(table);
+ let title=tableActionTitle(table);if(String(document.documentElement.lang||'').toLowerCase().startsWith('fr'))title=title.replace(/ ([:;?!%»])/g,'\u00a0$1');
  bar.querySelector('.gce-local-table-toggle').textContent=t('Table actions: ','Actions du tableau : ')+title;
  for(const button of bar.querySelectorAll('[data-local-label]'))button.setAttribute('aria-label',button.textContent+t(': ',' : ')+title);
 }
