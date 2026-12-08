@@ -341,6 +341,8 @@ PSES22_FR = '<section id="pses-2022-23-equity" class="gce-wave-mount" data-gce-w
 out = re.sub(r'<section id="pses-2022-23-equity".*?</section>', lambda m: PSES22_FR, out, count=1, flags=re.S)
 WAVE3_FR = '<section id="wave3-psc" class="gce-wave-mount" data-gce-wave="wave3" data-gce-views="psc_ar4_equity_funnel,psc_special_studies_ee" data-gce-focus="Autochtone,Indigenous" data-gce-lang="fr">\n  <p><a href="../../data/wave3-psc-staffing-2026-12/psc-special-studies-ee-separations-acting-nonadv-citizenship.csv">Télécharger le fichier CSV vérifié de dotation de la CFP</a></p>\n</section>'
 out = re.sub(r'<section id="wave3-psc".*?</section>', lambda m: WAVE3_FR, out, count=1, flags=re.S)
+FR_WAVE4_TBS = '<section id="wave4-tbs" class="gce-wave-mount" data-gce-wave="wave4" data-gce-views="tbs_dept_ee_2017_2025,tbs_ex_2025_equity_levels,employers_separate_and_dept_ee" data-gce-focus="Autochtone" data-gce-lang="fr">\n  <p><a href="../../data/wave4-tbs-employers-2026-12/tbs-departmental-representation-women-indigenous-pwd-vm-black.csv">Télécharger le fichier CSV vérifié du SCT et des employeurs</a></p>\n</section>'
+out = re.sub(r'<section id="wave4-tbs".*?</section>', lambda m: FR_WAVE4_TBS, out, count=1, flags=re.S)
 if '--check' in sys.argv:
     sys.exit(0 if OUT.read_text() == out else 1)
 OUT.write_text(out)
