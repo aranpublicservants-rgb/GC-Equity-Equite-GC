@@ -9,7 +9,7 @@
   "downloadable": 382,
   "searchable": 243,
   "departmental": 188,
-  "analysis": 251,
+  "analysis": 252,
   "excluded": 156,
   "noEvidence": 0
  },
@@ -1789,7 +1789,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave8-pses-data-branch.py"
+   ],
    "excluded": null
   },
   {
@@ -3300,7 +3302,8 @@
    "searchable": false,
    "departmental": 5,
    "analysis": [
-    "scripts/build-snps-wave1-subgroups.py"
+    "scripts/build-snps-wave1-subgroups.py",
+    "scripts/build-wave8-pses-data-branch.py"
    ],
    "excluded": null
   },
@@ -3343,7 +3346,8 @@
    "searchable": false,
    "departmental": 5,
    "analysis": [
-    "scripts/build-snps-wave1-subgroups.py"
+    "scripts/build-snps-wave1-subgroups.py",
+    "scripts/build-wave8-pses-data-branch.py"
    ],
    "excluded": null
   },
@@ -3369,6 +3373,7 @@
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
     "scripts/build-wave6-historical-context.py",
+    "scripts/build-wave8-pses-data-branch.py",
     "where-data-agree.js"
    ],
    "excluded": null
@@ -3395,6 +3400,7 @@
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
     "scripts/build-wave6-historical-context.py",
+    "scripts/build-wave8-pses-data-branch.py",
     "where-data-agree.js"
    ],
    "excluded": null
@@ -3421,6 +3427,7 @@
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
     "scripts/build-wave6-historical-context.py",
+    "scripts/build-wave8-pses-data-branch.py",
     "where-data-agree.js"
    ],
    "excluded": null
@@ -3447,6 +3454,7 @@
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
     "scripts/build-wave6-historical-context.py",
+    "scripts/build-wave8-pses-data-branch.py",
     "where-data-agree.js"
    ],
    "excluded": null
@@ -3473,6 +3481,7 @@
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
     "scripts/build-wave6-historical-context.py",
+    "scripts/build-wave8-pses-data-branch.py",
     "where-data-agree.js"
    ],
    "excluded": null
