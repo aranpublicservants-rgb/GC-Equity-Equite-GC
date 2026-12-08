@@ -1,0 +1,17 @@
+name: Accommodation group summary source cells
+on:
+  pull_request:
+    paths: ['duty-to-accommodate/**', 'scripts/check-accommodation-group-summary.py', '.github/workflows/accommodation-group-summary.yml']
+permissions:
+  contents: read
+jobs:
+  source-cells:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/check-accommodation-group-summary.py
+      - run: python3 scripts/check-bilingual.py
+      - run: python3 scripts/check-internal-links.py
