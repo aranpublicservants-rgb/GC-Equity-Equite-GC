@@ -25,6 +25,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from wave_lib import (
+    pses_2011_full_titles,
+    pses_2011_question_labels,
     ROOT,
     clean_text,
     format_csv,
@@ -195,9 +197,10 @@ def build_gc0004():
         ansc = parse_num(r[idx["ANSCOUNT"]] if "ANSCOUNT" in idx else None)
         if pos is None:
             continue
-        full.append(["2011", oe, of, q, te, tf, pos, ansc, "GC-0004"])
+        full_te, full_tf = pses_2011_full_titles(q, te, tf)
+        full.append(["2011", oe, of, q, full_te, full_tf, pos, ansc, "GC-0004"])
         if q in {"A_Q08", "B_Q22", "E_Q48", "E_Q52", "E_Q53", "E_Q56", "F_Q62"} or any(w in te.lower() for w in ("harass", "discrim", "respects individual differences", "satisfaction from my work")):
-            compact.append([[oe, of], [f"{q}: {te[:95]}", f"{q} : {tf[:95]}"], pos, ansc, "GC-0004"])
+            compact.append([[oe, of], list(pses_2011_question_labels(q, te, tf, 95)), pos, ansc, "GC-0004"])
     return full, compact
 
 
@@ -373,8 +376,8 @@ def main():
                 "sourceLabelEn": "TBS 2011 Public Service Employee Survey (Departmental Table)",
                 "sourceLabelFr": "Sondage auprès des fonctionnaires fédéraux de 2011 (tableau ministériel)",
                 "csvPath": "data/wave7-pdfs-html-2026-12/pses-2011-departmental-baselines.csv",
-                "noteEn": "2011 question numbers and organization names reflect 2011 machinery of government (e.g., HRSDC/ESDC, PWGSC/PSPC).",
-                "noteFr": "Les numéros de questions et noms d'organismes de 2011 reflètent l'appareil gouvernemental de 2011.",
+                "noteEn": "2011 question numbers and organization names reflect 2011 machinery of government (e.g., HRSDC/ESDC, PWGSC/PSPC). For the harassment and discrimination questions (H_Q59 to H_Q60f and J_Q66 to J_Q68k), the result is the percentage who answered \u201cNever\u201d, so a higher number means fewer people reported it.",
+                "noteFr": "Les numéros de questions et noms d'organismes de 2011 reflètent l'appareil gouvernemental de 2011. Pour les questions sur le harcèlement et la discrimination (H_Q59 à H_Q60f et J_Q66 à J_Q68k), le résultat est le pourcentage ayant répondu «\u00a0Jamais\u00a0». Un chiffre plus élevé signifie donc que moins de personnes l'ont signalé.",
                 "orgCol": 0,
                 "filterCol": 0,
                 "filterLabelEn": "Organization (2011 name)",

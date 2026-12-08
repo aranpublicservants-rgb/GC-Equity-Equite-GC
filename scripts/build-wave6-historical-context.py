@@ -17,6 +17,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from wave_lib import (
+    pses_2011_full_titles,
+    pses_2011_question_labels,
     ROOT,
     clean_text,
     format_csv,
@@ -283,9 +285,10 @@ def build_historical_pses_and_reports():
         pos = parse_num(r.get("POSITIVE") or r.get("AGREE") or r.get("ANSWER1"))
         ansc = parse_num(r.get("ANSCOUNT"))
         if qc and pos is not None:
-            pses_full.append(["GC-0003", "2011", "Public Service", "Fonction publique", qc, te, tf, pos, ansc])
+            full_te, full_tf = pses_2011_full_titles(qc, te, tf)
+            pses_full.append(["GC-0003", "2011", "Public Service", "Fonction publique", qc, full_te, full_tf, pos, ansc])
             if any(w in te.lower() for w in ("harass", "discrim", "respect", "career", "promot", "divers", "satisf", "valued", "fair")):
-                pses_compact.append(["2011", ["Public Service", "Fonction publique"], [f"{qc}: {te[:95]}", f"{qc} : {tf[:95]}"], pos, ansc, "GC-0003"])
+                pses_compact.append(["2011", ["Public Service", "Fonction publique"], list(pses_2011_question_labels(qc, te, tf, 95)), pos, ansc, "GC-0003"])
 
     # 3. PSES 2017 (GC-0018): FPS + organization-level key equity/harassment/discrimination baselines
     it17 = iter_csv_gz(SRC_PSES_2017)
@@ -445,8 +448,8 @@ def main():
                 "sourceLabelEn": "TBS Open Data: Historical Public Service Employee Survey (2008, 2011, 2017)",
                 "sourceLabelFr": "Données ouvertes du SCT : Sondages historiques auprès des fonctionnaires fédéraux (2008, 2011, 2017)",
                 "csvPath": "data/wave6-historical-2026-12/pses-2008-2011-2017-historical-baselines.csv",
-                "noteEn": "Historical PSES question numbers and methodologies changed between 2008, 2011, 2017 and 2024; treat as historical context rather than a single unbroken time series.",
-                "noteFr": "La numérotation et la méthodologie du SAFF ont évolué entre 2008, 2011, 2017 et 2024; à interpréter comme contexte historique.",
+                "noteEn": "Historical PSES question numbers and methodologies changed between 2008, 2011, 2017 and 2024; treat as historical context rather than a single unbroken time series. For the 2011 harassment and discrimination questions (H_Q59 to H_Q60f and J_Q66 to J_Q68k), the result is the percentage who answered \u201cNever\u201d, so a higher number means fewer people reported it.",
+                "noteFr": "La numérotation et la méthodologie du SAFF ont évolué entre 2008, 2011, 2017 et 2024; à interpréter comme contexte historique. Pour les questions de 2011 sur le harcèlement et la discrimination (H_Q59 à H_Q60f et J_Q66 à J_Q68k), le résultat est le pourcentage ayant répondu «\u00a0Jamais\u00a0». Un chiffre plus élevé signifie donc que moins de personnes l'ont signalé.",
                 "filterCol": 0,
                 "filterLabelEn": "Survey year",
                 "filterLabelFr": "Année du sondage",
