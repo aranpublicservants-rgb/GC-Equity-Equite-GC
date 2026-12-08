@@ -6,7 +6,7 @@ main-principal (1).csv,"Public Service Employee Survey results, 2019 to 2024",Pu
 EELEVEL2ID.csv,2024 Public Service Employee Survey results by second-level unit,Public Service Employee Survey,Sondage auprès des fonctionnaires fédéraux,PSES results by branch,Résultats du SAFF par direction générale,1151526222,
 EEINFODV.csv,"Public Service Employee Survey results, 2019 to 2024",Public Service Employee Survey,Sondage auprès des fonctionnaires fédéraux,PSES source file,Fichier source du SAFF,1251517011,
 main-principal.csv,"Public Service Employee Survey results, 2019 to 2024",Public Service Employee Survey,Sondage auprès des fonctionnaires fédéraux,PSES source file,Fichier source du SAFF,912355173,
-HRINFO.csv,"Public Service Employee Survey results, 2019 to 2024",Public Service Employee Survey,Sondage auprès des fonctionnaires fédéraux,PSES source file,Fichier source du SAFF,54352081,
+HRINFO.csv,"PSES 2024 HR variables / SAFF 2024 : variables de RH",Public Service Employee Survey,Sondage auprès des fonctionnaires fédéraux,PSES source file,Fichier source du SAFF,54352081,
 representation-designated-groups_occupational-groups.csv,CSIS occupational equity representation, 2017-18,Sources,Sources,Data table,Tableau de données,919,d42e83cdcb74598e879f2d132cae8b9911fcaa93bc2714e57e67dcbbdcfdd349
 ar4e.csv,Appointments by equity group and region (%),Staffing and careers,Dotation et carrières,Data table,Tableau de données,99409,7e92f210237b16a802832ff481cb4c6049da2076f00999597c9b39dac6fb434b
 ar4d.csv,Appointments by equity group and sex (%),Staffing and careers,Dotation et carrières,Data table,Tableau de données,11311,32f94dea61a2464a17cc262b4de3ee78c34b1bdcfe1e23f75cd2419dee329b4e
