@@ -145,7 +145,7 @@
     const st = document.createElement("style");
     st.id = "gce-wv-style";
     st.textContent = [
-      ".gce-wv-block{margin:1.75rem 0;padding:1.25rem;border-top:2px solid #B23844;border-right:1px solid #C9D8E8;border-bottom:1px solid #C9D8E8;border-left:1px solid #C9D8E8;border-radius:6px;background:#FFFFFF;color:#1B263B;box-sizing:border-box;max-width:100%}",
+      ".gce-wv-block .gcw-number{min-width:24px;min-height:24px;padding-inline:3px}.gce-wv-block{margin:1.75rem 0;padding:1.25rem;border-top:2px solid #B23844;border-right:1px solid #C9D8E8;border-bottom:1px solid #C9D8E8;border-left:1px solid #C9D8E8;border-radius:6px;background:#FFFFFF;color:#1B263B;box-sizing:border-box;max-width:100%}",
       ".gce-wv-head{background:#EAF3FB;margin:-1.25rem -1.25rem 1rem;padding:0.9rem 1.25rem;border-bottom:1px solid #D4E4F4;border-radius:4px 4px 0 0}",
       ".gce-wv-head h2,.gce-wv-head h3{margin:0 0 0.35rem;color:#2D6099;font-size:1.2rem;line-height:1.3}",
       ".gce-wv-head p{margin:0;font-size:0.93rem;line-height:1.45;color:#26374A}",
