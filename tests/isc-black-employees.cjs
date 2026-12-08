@@ -17,7 +17,7 @@ const server=http.createServer(async(req,res)=>{
     const name=decodeURIComponent(url.pathname.slice(pathPrefix.length));let f;
     if(url.pathname.startsWith(pathPrefix+current)){
       const tail=name.slice(current.length);
-      if(!['','index.html','fr.html','page.css','page.js'].includes(tail))throw Error('Unknown');
+      if(!['','index.html','fr.html','page.css','barrier-finder.css','page.js'].includes(tail))throw Error('Unknown');
       f=path.join(root,current,tail||'index.html');
     }else if(name==='isc/racialized-employees/data.json')f=localData;
     else if(['isc/branch-comparison.css','isc/branch-comparison.js'].includes(name))f=path.join(root,name);
@@ -56,6 +56,23 @@ try{
    assert.equal(menuAfterOverview,width===390,'phone reads evidence before menu; desktop keeps sidebar');
    const bottom=headlineBounds&&headlineBounds.y+headlineBounds.height;
    assert.ok(headlineBounds&&bottom<=840,`headline evidence fits in the standard first screen (${lang} ${width}: ${bottom})`);
+   const borders=p.locator('#isc-black-barrier-finder');
+   assert.equal(await borders.locator('.ibf-card').count(),3);
+   assert.deepEqual(await borders.locator('meter').evaluateAll(ms=>ms.map(m=>[m.value,m.min,m.max])),[[25.7,0,100],[16.6,0,100]]);
+   assert.match(await borders.locator('.ibf-grid').innerText(),/2[ ,\u00a0\u202f]*111/);
+   const pick=borders.locator('select');
+   await pick.focus();
+   await p.keyboard.press('End');
+   assert.equal(await pick.inputValue(),'experience');
+   assert.deepEqual(await borders.locator('meter').evaluateAll(ms=>ms.map(m=>m.value)),[15,9]);
+   assert.equal(await borders.locator('.ibf-card').count(),2);
+   const helper=new URL(await borders.locator('.ibf-questions a').evaluate(a=>a.href));
+   assert.equal(helper.hash,'#data-assistant');
+   assert.equal(helper.searchParams.get('lang'),lang);
+   assert.equal(helper.searchParams.get('gcaOrg'),'Indigenous Services Canada');
+   assert.equal(helper.searchParams.get('gcaGroup'),'b');
+   await p.keyboard.press('Home');
+   assert.equal(await pick.inputValue(),'staffing');
    const coverage=p.locator('#branches p').filter({hasText:fr?'3 des 11 unités':'3 of the 11 units'});
    assert.ok(await coverage.isVisible(),'published branch coverage is stated beside the branch chart');
    assert.equal(await p.locator('#gce-global-shell [data-gce-site-guide]').count(),1);
