@@ -327,8 +327,8 @@ def main():
         "generated": "2026-12-07",
         "views": {
             "pses2024_foldv": {
-                "titleEn": "PSES 2024 (pses-data): First Official Language & Bilingual/Unilingual Region Results Across 71 Organizations",
-                "titleFr": "SAFF 2024 (pses-data) : résultats selon la première langue officielle et la région bilingue ou unilingue (71 organismes)",
+                "titleEn": "PSES 2024: First Official Language & Bilingual/Unilingual Region Results Across 71 Organizations",
+                "titleFr": "SAFF 2024 : résultats selon la première langue officielle et la région bilingue ou unilingue (71 organismes)",
                 "subtitleEn": "Extracted from the partitioned 2024 FOLDV open dataset (GC-0081) comparing Anglophones and Francophones across bilingual and unilingual regions.",
                 "subtitleFr": "Extrait des partitions FOLDV 2024 (GC-0081) comparant anglophones et francophones selon le type de région.",
                 "sourceIds": ["GC-0081"],
@@ -360,8 +360,8 @@ def main():
                 "rows": foldv_compact,
             },
             "snps_2023_vs_2025_subgroups": {
-                "titleEn": "SNPS 2023 vs 2025 (pses-data): Visible Minority Subgroups & Disability-Type Multi-Cycle Trends",
-                "titleFr": "SDIP 2023 contre 2025 (pses-data) : tendances pluriannuelles par sous-groupe de minorité visible et type d'incapacité",
+                "titleEn": "SNPS 2023 vs 2025: Visible Minority Subgroups & Disability-Type Multi-Cycle Trends",
+                "titleFr": "SDIP 2023 contre 2025 : tendances pluriannuelles par sous-groupe de minorité visible et type d'incapacité",
                 "subtitleEn": "Pairs SNPS 2023 partitions (GC-0140, GC-0142) with SNPS 2025 (GC-0165, GC-0167) for Black, Filipino, South Asian, Chinese and disability-type trends.",
                 "subtitleFr": "Jumele les partitions SDIP 2023 (GC-0140, GC-0142) et SDIP 2025 (GC-0165, GC-0167) pour les sous-groupes racisés et types d'incapacité.",
                 "sourceIds": ["GC-0140", "GC-0142", "GC-0165", "GC-0167"],
@@ -393,10 +393,10 @@ def main():
                 "rows": snps_tr_compact,
             },
             "snps2025_occ_groups": {
-                "titleEn": "SNPS 2025 (pses-data): Staffing Fairness & Bias Perceptions by Occupational Group and Level",
-                "titleFr": "SDIP 2025 (pses-data) : perceptions d'équité et de préjugés par groupe et niveau professionnel",
-                "subtitleEn": "Extracted from the remaining SNPS 2025 pses-data partitions (GC-0150, GC-0154, GC-0155) across major federal classifications.",
-                "subtitleFr": "Extrait des dernières partitions SDIP 2025 (GC-0150, GC-0154, GC-0155) pour les principales classifications fédérales.",
+                "titleEn": "SNPS 2025: Staffing Fairness & Bias Perceptions by Occupational Group and Level",
+                "titleFr": "SDIP 2025 : perceptions d'équité et de préjugés par groupe et niveau professionnel",
+                "subtitleEn": "Published SNPS 2025 results (GC-0150, GC-0154, GC-0155) for major federal occupational groups and levels.",
+                "subtitleFr": "Résultats publiés du SDIP 2025 (GC-0150, GC-0154, GC-0155) pour les principaux groupes et niveaux professionnels fédéraux.",
                 "sourceIds": ["GC-0150", "GC-0154", "GC-0155"],
                 "sourceUrl": "https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
                 "sourceLabelEn": "PSC Open Data: 2025 SNPS Occupational Group & Level Partitions",
