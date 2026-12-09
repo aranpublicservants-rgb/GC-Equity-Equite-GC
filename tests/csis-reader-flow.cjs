@@ -55,6 +55,10 @@ const server=http.createServer((req,res)=>{
     const table=profile.locator('#'+historical);
     assert(await table.isVisible());
     assert.equal(await table.locator('tbody tr').count(),13);
+    const periodGap=table.locator('p.csis-occupation-gap');
+    assert.equal(await periodGap.count(),1);
+    assert(await periodGap.isVisible());
+    assert.equal(await periodGap.innerText(),fr?"Cette page ne présente pas de ventilation vérifiée par groupe professionnel pour le SCRS en 2016-2017. Les résultats de 2017-2018 ne comblent pas cette lacune.":"This page does not show a verified CSIS occupational group breakdown for 2016–17. The 2017–18 results do not fill that gap.");
     const source=await table.locator('p.source a[download]').evaluate(a=>a.href);
     assert((await page.request.get(source)).ok());
     const cardId=fr?'csis-age-2018-2019-original-fr':'csis-age-2018-2019-original';
