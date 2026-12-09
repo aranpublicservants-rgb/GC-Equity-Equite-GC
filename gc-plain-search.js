@@ -34,7 +34,7 @@ const topics=[
     "en": "Accommodation delays and unmet needs",
     "fr": "Délais et besoins non satisfaits en matière d’adaptation",
     "desc": "Check reported accommodation experiences and whether wait times are published. A completed accommodation does not tell you how long it took.",
-    "descFr": "Examinez les expériences déclarées et vérifiez si les délais sont publiés. Une mesure accordée ne révèle pas le délai nécessaire.",
+    "descFr": "Examinez les expériences déclarées et vérifiez si les délais sont publiés. Une mesure d’adaptation accordée n’indique pas combien de temps il a fallu pour l’obtenir.",
     "links": [
       [
         "barrier-comparisons/#en-q86",
@@ -58,9 +58,9 @@ const topics=[
     "key": "fairness",
     "re": "staffing (?:is not fair|is unfair|bias|fairness)|hiring bias|unfair (?:hiring|staffing)|dotation n est pas juste|dotation.*inequitable|prejuges.*dotation|biais.*embauche",
     "en": "Fairness and barriers in staffing",
-    "fr": "Équité et obstacles en dotation",
+    "fr": "Équité et obstacles en matière de dotation",
     "desc": "Read staffing survey responses alongside appointments and employee experiences. An appointment share is not a chance of selection.",
-    "descFr": "Lisez les réponses au sondage sur la dotation avec les nominations et les expériences des employés. La part des nominations n’est pas une probabilité de sélection.",
+    "descFr": "Lisez les réponses au sondage sur la dotation avec les nominations et les expériences des employés. La part des nominations ne représente pas la probabilité de sélection d’une personne.",
     "links": [
       [
         "staffing.html#st-snps",
@@ -95,7 +95,7 @@ const topics=[
       [
         "index.html?topic=experience#public-survey",
         "Employee survey results",
-        "Résultats du sondage auprès des employés"
+        "Résultats du Sondage auprès des fonctionnaires fédéraux"
       ],
       [
         "recourse/",
@@ -172,7 +172,7 @@ const topics=[
       [
         "index.html?topic=experience#public-survey",
         "Employee survey results",
-        "Résultats du sondage auprès des employés"
+        "Résultats du Sondage auprès des fonctionnaires fédéraux"
       ],
       [
         "where-data-agree.html",
@@ -216,7 +216,7 @@ function render(target,q,base,fr,allow=true){
  const hits=match(q);if(!hits.length)return;
  const make=(tag,txt)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;return n;};
  target.append(make('h3',fr?'Autres pistes à examiner':'Other evidence to check'));
- target.append(make('p',fr?'Ces liens sont des pistes générales, pas des résultats correspondant à un cas individuel. Vérifiez le groupe, la période et la source sur chaque page.':'These are general research pointers, not results about an individual case. Check the group, period and source on each page.'));
+ target.append(make('p',fr?'Ces liens offrent des pistes générales, et non des résultats concernant une situation individuelle. Vérifiez le groupe, la période et la source sur chaque page.':'These are general research pointers, not results about an individual case. Check the group, period and source on each page.'));
  for(const c of hits){const p=make('p');p.append(make('strong',fr?c.fr:c.en),document.createTextNode(' : '+(fr?c.descFr:c.desc)));target.append(p);const list=make('ul');for(const [path,en,f,fpath] of c.links){const li=make('li'),a=make('a',fr?f:en);a.href=url(fr&&fpath?fpath:path,base,fr);li.append(a);list.append(li);}target.append(list);}
  target.hidden=false;
 }
