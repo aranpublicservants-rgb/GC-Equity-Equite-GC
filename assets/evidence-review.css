@@ -6,3 +6,16 @@
 @media(max-width:800px){.filter-grid,.review-items{grid-template-columns:1fr}.site-header nav{gap:.7rem 1rem}.review-controls{padding:1rem}.button-row button{flex:1 1 180px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{html,body{color:#000!important;background:#fff!important;font:10pt/1.42 Arial,sans-serif}.site-header,.skip,.review-controls .filter-grid,.review-controls .button-row,#review-export-note,#review-message,.item-fields,footer{display:none!important}main{max-width:none;padding:0}.review-controls{border:none;padding:0;margin:.25rem 0}.review-items{grid-template-columns:1fr 1fr;gap:.35rem}.review-item{padding:.45rem;border-color:#777;break-inside:avoid}.print-status{display:block!important;font-size:9pt;white-space:pre-wrap}.review-item details{display:block}.review-item details>summary{display:none}.review-item details:not([open])>*:not(summary){display:block!important}.review-group{break-before:auto;margin:.8rem 0}a{color:#000!important;text-decoration:underline}h1{font-size:19pt}h2{font-size:13pt}h3{font-size:11pt}.privacy-note{border:1px solid #999;background:#fff!important}}
+
+/* Optional reading aids, using the same shared colors and native disclosures. */
+.review-learning{border-top:1px solid #B23844;padding-block:1rem;min-width:0;overflow-wrap:anywhere}
+.review-learning-card{border-top:1px solid #B23844;padding:.65rem 0;min-width:0}
+.review-learning-card summary{cursor:pointer;min-height:44px;font-weight:700;color:var(--accent);padding:.5rem 0;display:list-item}
+.review-learning-card .review-learning-card{margin-inline-start:.65rem}
+.review-learning-card h3{margin-top:.8rem}.review-learning-card p{margin:.5rem 0}
+.review-quiz-question{border:1px solid var(--line);padding:.65rem;min-inline-size:0;margin:.8rem 0;max-width:100%}
+.review-quiz-question legend{font-weight:700;padding:0 .3rem;max-width:100%;white-space:normal}
+.review-quiz-option{display:flex;align-items:center;gap:.6rem;min-height:44px;font-weight:400;padding:.3rem 0}
+.review-quiz-option input[type=radio]{width:1.25rem;height:1.25rem;min-height:0;flex:none;padding:0;margin:0;accent-color:var(--accent)}
+.review-quiz-option span{display:block;margin:0;min-width:0}.review-quiz-question [role=status]{margin:.45rem 0}
+@media print{.review-learning{display:none!important}}
