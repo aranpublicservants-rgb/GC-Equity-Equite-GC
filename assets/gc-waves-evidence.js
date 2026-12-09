@@ -294,7 +294,21 @@
       const fr = isFr(mount);
       const entry = viewEntries[state.viewIdx] || viewEntries[0];
       const view = entry.view;
-      const baseRows = fixedOrgAliases ? view.rows.filter((r) => matchesFixedOrg(r, view)) : view.rows;
+      const isStaffingAdView =
+        mount.id === "wave3-psc" &&
+        location.pathname === new URL("staffing.html", BASE).pathname &&
+        entry.id === "psc_priority_vha_drf";
+      const isAdSnapshot = (row) => row[0] === "2026-2027" && row[4] === "GC-0252" && row[3] === 2429;
+      const hasAdSnapshot = isStaffingAdView && view.rows.some(isAdSnapshot);
+      const sourceRows = hasAdSnapshot
+        ? view.rows.map((row) => {
+            if (!isAdSnapshot(row)) return row;
+            const snapshot = row.slice();
+            snapshot[2] = ["Distinct posting IDs in the published file", "Identifiants d’annonce distincts dans le fichier publié"];
+            return snapshot;
+          })
+        : view.rows;
+      const baseRows = fixedOrgAliases ? sourceRows.filter((r) => matchesFixedOrg(r, view)) : sourceRows;
 
       let f1Opts = [];
       if (view.filterCol !== undefined && view.filterCol !== null && !(fixedOrgAliases && view.filterCol === view.orgCol)) {
@@ -431,6 +445,18 @@
       const srcLabel = fr ? (view.sourceLabelFr || "Source officielle publiée") : (view.sourceLabelEn || "Official published source");
       const note = fr ? view.noteFr : view.noteEn;
       const regIds = Array.isArray(view.sourceIds) ? view.sourceIds.join(", ") : String(view.sourceIds || "");
+      const adsSourceHtml = hasAdSnapshot
+        ? '<p class="gce-wv-note">' +
+          esc(fr
+            ? "GC-0252 : le fichier 2026-2027 contient 2 429 identifiants d’annonce distincts. La dernière date d’ouverture inscrite est le 30 octobre 2026. Le fichier contient aussi des annonces ouvertes avant le 1er avril 2026. Il ne présente pas le total final de l’exercice."
+            : "GC-0252: the 2026–27 file contains 2,429 distinct posting IDs. The latest recorded opening date is October 30, 2026. The file also includes postings opened before April 1, 2026. It does not show a final fiscal-year total.") +
+          ' <a href="' + (fr ? "https://ouvert.canada.ca/data/fr/" : "https://open.canada.ca/data/en/") +
+          'dataset/e61c8587-2cc9-4775-b34e-f1041ad00410/resource/7df1073a-d291-4ca8-a863-8b171d1fc322">' +
+          esc(fr ? "Consulter la fiche officielle de ce fichier" : "Open the publisher’s record for this file") +
+          '</a> · <a download href="' +
+          esc(safeHref("data/open-canada-2026-11/psc-advertisements-by-year/psc-advertisements-2026-2027.csv")) +
+          '">' + esc(fr ? "Télécharger le fichier source (CSV)" : "Download the publisher’s file (CSV)") + '</a></p>'
+        : "";
 
       const viewSelHtml =
         viewEntries.length > 1
@@ -580,7 +606,8 @@
         (note ? esc(note) + " " : "") +
         (srcHref ? '<a href="' + esc(srcHref) + '" target="_blank" rel="noopener noreferrer">' + esc(srcLabel) + "</a>" : esc(srcLabel)) +
         (regIds ? " (" + esc(regIds) + ")." : ".") +
-        "</p>";
+        "</p>" +
+        adsSourceHtml;
       if (fr) frTypo(mount);
       if (entry.id === "psc_ar1_org_activities") renderAr1Detail(fr);
 
