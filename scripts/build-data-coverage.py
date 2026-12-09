@@ -69,7 +69,7 @@ T = {
   title='Data coverage and limitations', lang='Français', langhref='?lang=fr', hl='fr',
   intro=f'This page shows which kinds of evidence each of the {n(total,"en")} organization pages contains, and what this site holds for each entry in the public source register. It is generated from the site’s own data files.',
   h_org='Evidence sections on organization pages',
-  org_note='A section appears only where a published source has data for that organization. A missing section can mean the organization was not covered by a survey or report, its results were suppressed, or it has different reporting obligations. Every organization page lists its own gaps under Evidence gaps. Figures from one organization are never used for another.',
+  org_note='This is an inventory of sections on this site, not a complete audit of what publishers make available. An absent section may reflect survey coverage, suppression, different reporting obligations or evidence that has not yet been connected to the page. Check the organization’s Evidence gaps and the original source. Figures from one organization are never used for another.',
   th_section='Section', th_pages='Organization pages with the section', th_share='Share of pages',
   h_each='Sections present for each organization', each_sum=f'Show all {n(total,"en")} organizations', th_org='Organization', th_has='Evidence sections present', th_lacks='Evidence sections not present', none='None',
   h_reg='Public source register', reg_note=f'The register lists {n(status["entries"],"en")} publications and datasets recorded on {register["asOf"]}. Each entry was checked against this repository on {status["asOf"]}.',
@@ -94,7 +94,7 @@ T = {
   title='Couverture des données et limites', lang='English', langhref='?lang=en', hl='en',
   intro=f'Cette page indique les types de données que contient chacune des {n(total,"fr")} pages d’organisme et ce que ce site conserve pour chaque entrée du registre public des sources. Elle est produite à partir des fichiers de données du site.',
   h_org='Sections de données des pages d’organisme',
-  org_note='Une section n’apparaît que si une source publiée contient des données pour cet organisme. L’absence d’une section peut signifier que l’organisme n’était pas visé par un sondage ou un rapport, que ses résultats ont été supprimés ou qu’il a d’autres obligations de déclaration. Chaque page d’organisme présente ses propres lacunes sous Lacunes dans les données. Les chiffres d’un organisme ne sont jamais utilisés pour un autre.',
+  org_note='Il s’agit d’un inventaire des sections de ce site, et non d’un examen complet de ce que les éditeurs publient. L’absence d’une section peut tenir à la couverture d’un sondage, à la suppression de résultats, à des obligations de déclaration différentes ou à des données qui ne sont pas encore reliées à la page. Consultez les lacunes de l’organisme et la source originale. Les chiffres d’un organisme ne sont jamais utilisés pour un autre.',
   th_section='Section', th_pages='Pages d’organisme comportant la section', th_share='Proportion des pages',
   h_each='Sections présentes pour chaque organisme', each_sum=f'Afficher les {n(total,"fr")} organismes', th_org='Organisme', th_has='Sections de données présentes', th_lacks='Sections de données absentes', none='Aucune',
   h_reg='Registre public des sources', reg_note=f'Le registre compte {n(status["entries"],"fr")} publications et jeux de données consignés le {register["asOf"]}. Chaque entrée a été vérifiée dans ce dépôt le {status["asOf"]}.',
@@ -118,10 +118,85 @@ T = {
 }
 
 
+GAP_TEXT = {
+  "en": {
+    "title": "What is missing, and why?",
+    "intro": "A gap on this site is a reason to check, not proof that data do not exist or that employees face no barriers.",
+    "terms": [
+      [
+        "Totals only",
+        "A total is published, but a breakdown by the group or topic is not."
+      ],
+      [
+        "Suppressed",
+        "The publisher withheld a value. Do not treat it as zero or try to reconstruct it."
+      ],
+      [
+        "Outside scope",
+        "The source does not cover the organization or population you selected."
+      ],
+      [
+        "Not yet confirmed",
+        "The site has not established whether a matching published result exists. Check the source before drawing a conclusion."
+      ]
+    ],
+    "action": "Need a missing breakdown?",
+    "request": "Ask for aggregate data for the organization, group, measure and exact period. Ask for the population, denominator, source definitions and any suppression rules. Do not request individual records or include personal details.",
+    "cat": "Find the original dataset",
+    "org": "Find an organization and its evidence gaps",
+    "filter": "Show organizations missing a section on this site",
+    "all": "All organizations",
+    "notice": "This filter identifies missing page sections, not unpublished publisher data.",
+    "shown": "Organizations shown: "
+  },
+  "fr": {
+    "title": "Quelles sont les lacunes et pourquoi?",
+    "intro": "Une lacune sur ce site indique un point à vérifier. Elle ne prouve pas que les données n’existent pas ni que les employés ne rencontrent aucun obstacle.",
+    "terms": [
+      [
+        "Totaux seulement",
+        "Un total est publié, mais aucune ventilation selon le groupe ou le sujet n’est publiée."
+      ],
+      [
+        "Valeur supprimée",
+        "L’éditeur a retiré une valeur. Ne la traitez pas comme un zéro et ne tentez pas de la reconstituer."
+      ],
+      [
+        "Hors du champ",
+        "La source ne couvre pas l’organisme ou la population sélectionnée."
+      ],
+      [
+        "Non confirmé",
+        "Le site n’a pas établi si un résultat publié correspondant existe. Vérifiez la source avant de tirer une conclusion."
+      ]
+    ],
+    "action": "Besoin d’une ventilation manquante?",
+    "request": "Demandez des données agrégées pour l’organisme, le groupe, la mesure et la période exacte. Demandez la population, le dénominateur, les définitions de la source et les règles de suppression. Ne demandez pas de dossiers individuels et n’incluez pas de renseignements personnels.",
+    "cat": "Trouver le jeu de données original",
+    "org": "Trouver un organisme et ses lacunes",
+    "filter": "Afficher les organismes dont une section est absente du site",
+    "all": "Tous les organismes",
+    "notice": "Ce filtre repère les sections absentes des pages, et non les données non publiées par les éditeurs.",
+    "shown": "Organismes affichés : "
+  }
+}
+
+def gap_intro(lang):
+    g = GAP_TEXT[lang]
+    return f'<h2 id="gap-help-{lang}">{e(g["title"])}</h2><p>{e(g["intro"])}</p><dl>' + ''.join(f'<dt>{e(a)}</dt><dd>{e(b)}</dd>' for a,b in g["terms"]) + f'</dl><h3>{e(g["action"])}</h3><p>{e(g["request"])}</p><p><a href="data-catalogue.html?lang={lang}">{e(g["cat"])}</a> · <a href="organizations.html?lang={lang}">{e(g["org"])}</a></p>'
+
+
+def gap_filter(lang):
+    g = GAP_TEXT[lang]
+    options = ''.join(f'<option value="{e(sid)}">{e(label(sid, lang))}</option>' for sid in evidence)
+    return f'<p><label for="cov-gap-{lang}">{e(g["filter"])}</label> <select id="cov-gap-{lang}" data-cov-filter><option value="">{e(g["all"])}</option>{options}</select></p><p>{e(g["notice"])}</p><p data-cov-count role="status" aria-live="polite"></p>'
+
+
 def block(lang):
     t = T[lang]
     o = [f'<div lang="{lang}" data-cov-lang="{lang}"{" hidden" if lang == "fr" else ""}>',
          f'<h1>{e(t["title"])}</h1><p>{e(t["intro"])}</p>',
+         gap_intro(lang),
          f'<h2 id="org-{lang}">{e(t["h_org"])}</h2><p>{e(t["org_note"])}</p>',
          f'<div class="cov-table" role="region" tabindex="0" aria-labelledby="org-{lang}"><table><thead><tr><th scope="col">{e(t["th_section"])}</th><th scope="col">{e(t["th_pages"])}</th><th scope="col">{e(t["th_share"])}</th></tr></thead><tbody>']
     for sid in evidence:
@@ -129,11 +204,14 @@ def block(lang):
         o.append(f'<tr><th scope="row">{e(label(sid, lang))}</th><td>{n(counts[sid], lang)} / {n(total, lang)}</td><td>{pct}{" %" if lang == "fr" else "%"}</td></tr>')
     o.append('</tbody></table></div>')
     o.append(f'<p class="cov-source">{e(t["files"])}: <a href="assets/department-pages.json">assets/department-pages.json</a>, <a href="data/department-page-template.json">data/department-page-template.json</a></p>')
-    o.append(f'<h3 id="each-{lang}">{e(t["h_each"])}</h3><details><summary>{e(t["each_sum"])}</summary><div class="cov-table" role="region" tabindex="0" aria-labelledby="each-{lang}"><table><thead><tr><th scope="col">{e(t["th_org"])}</th><th scope="col">{e(t["th_has"])}</th><th scope="col">{e(t["th_lacks"])}</th></tr></thead><tbody>')
+    o.append(f'<h3 id="each-{lang}">{e(t["h_each"])}</h3>')
+    o.append(gap_filter(lang))
+    o.append(f'<details data-cov-details><summary>{e(t["each_sum"])}</summary><div class="cov-table" role="region" tabindex="0" aria-labelledby="each-{lang}"><table><thead><tr><th scope="col">{e(t["th_org"])}</th><th scope="col">{e(t["th_has"])}</th><th scope="col">{e(t["th_lacks"])}</th></tr></thead><tbody>')
     for org in sorted(orgs, key=lambda x: x[lang].lower()):
         has = [label(s, lang) for s in evidence if s in org['sections']]
         lacks = [label(s, lang) for s in evidence if s not in org['sections']]
-        o.append(f'<tr><th scope="row"><a href="{e(org["path"])}?lang={lang}">{e(org[lang])}</a></th><td>{e("; ".join(has) or t["none"])}</td><td>{e("; ".join(lacks) or t["none"])}</td></tr>')
+        gap_ids = ' '.join(s for s in evidence if s not in org['sections'])
+        o.append(f'<tr data-cov-gaps="{e(gap_ids)}"><th scope="row"><a href="{e(org["path"])}?lang={lang}">{e(org[lang])}</a></th><td>{e("; ".join(has) or t["none"])}</td><td>{e("; ".join(lacks) or t["none"])}</td></tr>')
     o.append('</tbody></table></div></details>')
     o.append(f'<h2 id="reg-{lang}">{e(t["h_reg"])}</h2><p>{e(t["reg_note"])}</p><dl>')
     for term, d in t['defs']:
@@ -168,7 +246,7 @@ page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Data coverage and limitations | GC Equity</title>
 <meta name="description" content="Which evidence each organization page contains and what this site holds for each source in the public source register.">
-<style>body{{margin:0;font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#173848;background:#fff}}main{{max-width:72rem;margin:auto;padding:1rem}}.cov-table{{overflow:auto;max-width:100%;border:1px solid #c2d0d5;margin:.5rem 0}}table{{border-collapse:collapse;min-width:100%}}th,td{{padding:.45rem .6rem;border:1px solid #c2d0d5;text-align:start;vertical-align:top}}thead th{{background:#eef4f5}}tfoot th,tfoot td{{font-weight:700;background:#f6f9f9}}td{{font-variant-numeric:tabular-nums}}dt{{font-weight:700;margin-top:.5rem}}dd{{margin:0 0 .25rem 0}}.cov-source{{font-size:.92rem}}a{{color:#0b5c8c}}a:focus-visible,summary:focus-visible,.cov-table:focus-visible{{outline:3px solid #ba7900;outline-offset:2px}}summary{{cursor:pointer;padding:.4rem 0}}@media print{{details{{display:block}}.cov-table{{overflow:visible}}}}</style>
+<style>body{{margin:0;font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#173848;background:#fff}}main{{max-width:72rem;margin:auto;padding:1rem}}.cov-table{{overflow:auto;max-width:100%;border:1px solid #c2d0d5;margin:.5rem 0}}table{{border-collapse:collapse;min-width:100%}}th,td{{padding:.45rem .6rem;border:1px solid #c2d0d5;text-align:start;vertical-align:top}}thead th{{background:#eef4f5}}tfoot th,tfoot td{{font-weight:700;background:#f6f9f9}}td{{font-variant-numeric:tabular-nums}}dt{{font-weight:700;margin-top:.5rem}}dd{{margin:0 0 .25rem 0}}.cov-source{{font-size:.92rem}}a{{color:#0b5c8c}}a:focus-visible,summary:focus-visible,.cov-table:focus-visible{{outline:3px solid #ba7900;outline-offset:2px}}summary{{cursor:pointer;padding:.4rem 0}}@media print{{details{{display:block}}.cov-table{{overflow:visible}}}}.cov-table tr[hidden]{{display:none!important}}select[data-cov-filter]{{font:inherit;max-width:100%;min-height:44px;color:inherit;background:var(--gw-card,Canvas);border:1px solid currentColor;padding:.3rem;box-sizing:border-box}}select[data-cov-filter]:focus-visible{{outline:3px solid currentColor;outline-offset:2px}}</style>
 <link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
 <body><main id="main">
 <p><a id="lang-switch" href="?lang=fr" hreflang="fr" lang="fr">Français</a></p>
@@ -180,6 +258,16 @@ page = f'''<!doctype html>
 document.documentElement.lang=fr?'fr':'en';document.title=fr?'Couverture des données et limites | Équité-GC':'Data coverage and limitations | GC Equity';
 document.querySelectorAll('[data-cov-lang]').forEach(function(b){{b.hidden=b.getAttribute('data-cov-lang')!==(fr?'fr':'en')}});
 var s=document.getElementById('lang-switch');s.textContent=fr?'English':'Français';s.href=fr?'?lang=en':'?lang=fr';s.hreflang=fr?'en':'fr';s.lang=fr?'en':'fr';
+var selected=new URLSearchParams(location.search).get('gap')||'';
+function applyGap(value,open){{var valid=[...document.querySelectorAll('[data-cov-filter] option')].some(function(o){{return o.value===value;}});selected=valid?value:'';
+document.querySelectorAll('[data-cov-lang]').forEach(function(b){{var pick=b.querySelector('[data-cov-filter]'),rows=[...b.querySelectorAll('[data-cov-gaps]')],count=0;pick.value=selected;
+rows.forEach(function(row){{row.hidden=!!selected&&!row.dataset.covGaps.split(' ').includes(selected);if(!row.hidden)count++;}});
+b.querySelector('[data-cov-count]').textContent=(b.lang==='fr'?'Organismes affichés : ':'Organizations shown: ')+count;
+if(open||selected)b.querySelector('[data-cov-details]').open=true;}});
+var u=new URL(location.href);if(selected)u.searchParams.set('gap',selected);else u.searchParams.delete('gap');history.replaceState(history.state,'',u.href);
+var other=new URL(u);other.searchParams.set('lang',fr?'en':'fr');s.href=other.href;
+}}
+document.querySelectorAll('[data-cov-filter]').forEach(function(pick){{pick.addEventListener('change',function(){{applyGap(pick.value,true);}});}});applyGap(selected,false);
 s.addEventListener('click',function(){{try{{localStorage.setItem('gcEquityLang',fr?'en':'fr')}}catch(e){{}}}});}})();
 </script></body></html>
 '''
