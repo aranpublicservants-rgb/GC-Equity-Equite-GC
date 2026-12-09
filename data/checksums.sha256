@@ -421,6 +421,8 @@ f149400fc22a68951d976eafbb2d7dc5985bf2967dc82f095ec75b23c7727bb8  data/employer-
 3d19f909cf51a481f747e5e9e2de69370263dcb411a9b722b50a7deea17683dc  data/evidence-review-50.json
 0594e9762521110d7f36f35b82e83d31b3f2a68b72a98a10a5549ef840740601  data/executive-levels-2025-national.json
 839df97ed59433b958ea551346e590045357535647965975306fb171a9182bbd  data/executive-population-2010-2026.json
+307ff02069ba3eae9a05733388cb399453781e2d93f39820e7b96b179c2001fb  data/gc-0252-profile-snapshots/agr.csv
+5f22f11fa19b54a0d80f4caf05f937010ed05d3abcf846677bb05dfaf47e9d54  data/gc-0252-profile-snapshots/bsf.csv
 ad80a1db6a4eda7b877be0111f20956f7ca81f1db1898f5db45a78e91b4d28a8  data/gc-0252-profile-snapshots/csd.csv
 3813d8b564470e8b6ec33a6c8e80e7759c73801d61506864f45fe5d4b989ed3c  data/gc-0252-profile-snapshots/dfo.csv
 c6f98608fc4c9964485ce42a0f4b159ce13df931c2ab52ed86bad883b9fd74e6  data/gc-0252-profile-snapshots/doe.csv
@@ -428,6 +430,8 @@ c6f98608fc4c9964485ce42a0f4b159ce13df931c2ab52ed86bad883b9fd74e6  data/gc-0252-p
 90be21543e54ca36bd0a046981e9f2c8e4aa86c9d7bfa21bd9ec9d01fa0a9507  data/gc-0252-profile-snapshots/ext.csv
 416278fb3619b7f1d2d2831c8b1693cbbb5c491c7dceefffd06b9f5dd0be15b4  data/gc-0252-profile-snapshots/imc.csv
 13d9fbcefbbf08b8ece6dddb3668b5bf35e487d5283455915cb5e3560dfef28d  data/gc-0252-profile-snapshots/irb.csv
+add7e866349bfdadf974baa6b07e2c74c0a267d6904123b268fb2e74e02c5e28  data/gc-0252-profile-snapshots/jus.csv
+20bd135303655ad301da6b88b061caf60a6189f6db3c5f0f8e68a6d91d49fe22  data/gc-0252-profile-snapshots/pen.csv
 9c9f6adbdce1f67fba04435d67c2b2eb201fbeca473117626e37a3698ac1e98c  data/gc-0252-profile-snapshots/shc.csv
 8b51916b2c37d40e51eb3e7f67525ded84d1c4f2ad2f82f20dc5baf364301feb  data/hrinfo-2024-organization-size-workplace-experiences.csv
 b6bf69ac83a1293b7f9bd714aa7d203475e844b931b2b216618f22555540fad0  data/isc-women-representation-2021-2025.json
@@ -4058,7 +4062,7 @@ a2fb74679d63ea4cede06456aaddea95e99c9b9e135b52134696d1d90af116bd  data/snps-wave
 0c781d110fbfc2722dae39631a3120bbf551f8e08ff0ace57175169a1a2b40e1  data/snps-wave1-2026-12/snps-wave1-summary.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
-eb0509e39f78595bda1ec8e9f7c3e85017feea7bbd1fd4229538e68a5775a495  data/source-register-status.json
+758778cbe661003d81bad39d74de35f1a07891630e8911806e6ac751f7338502  data/source-register-status.json
 2af455a42aab0be5881e71e5ddd9ee547e5c7afd816720bc5a2f45108908a4b4  data/tbs-departmental-representation-2017-2025.json
 e195ad74f14b636febb3e438e761f2082701d673f19757877dd68e7218b2607a  data/tbs-ee-annual-reports/2021-2022-en.html.gz
 6787e56d35f593335b1d13dfa43b29ab8a56e24602f23789d3151c66d34c95b5  data/tbs-ee-annual-reports/2021-2022-fr.html.gz

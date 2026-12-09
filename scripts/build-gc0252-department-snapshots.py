@@ -11,8 +11,8 @@ resource='dataset/e61c8587-2cc9-4775-b34e-f1041ad00410/resource/7df1073a-d291-4c
 assert hashlib.sha256((base/src).read_bytes()).hexdigest()==sha
 with (base/src).open(encoding='utf-8-sig',newline='') as f: rows=list(csv.DictReader(f))
 assert max(r['OPEN_DATE'].strip() for r in rows)=='2026-10-30'
-# Independently checked archived internal/external flag pairs for the six added profiles.
-expected_flags={'DOE': {'10': 19, '01': 17}, 'CSD': {'10': 12, '01': 5}, 'EXT': {'10': 20, '01': 5}, 'SHC': {'10': 21, '01': 7}, 'IRB': {'10': 5, '01': 3}, 'DUS': {'10': 45, '01': 2}}
+# Independently checked archived internal/external flag pairs for the additional profiles.
+expected_flags={'DOE': {'10': 19, '01': 17}, 'CSD': {'10': 12, '01': 5}, 'EXT': {'10': 20, '01': 5}, 'SHC': {'10': 21, '01': 7}, 'IRB': {'10': 5, '01': 3}, 'DUS': {'10': 45, '01': 2}, 'AGR': {'10': 27, '01': 66}, 'BSF': {'10': 63, '01': 5}, 'PEN': {'10': 32, '01': 94}, 'JUS': {'10': 31, '01': 16}}
 for slug,code,en,fr,count,early in (
  ('dfo','DFO','Fisheries and Oceans Canada','Pêches et Océans Canada',38,11),
  ('immigration-refugees-and-citizenship-canada','IMC','Immigration, Refugees and Citizenship Canada','Immigration, Réfugiés et Citoyenneté Canada',48,2),
@@ -22,6 +22,10 @@ for slug,code,en,fr,count,early in (
  ('health-canada', 'SHC', 'Health Canada', 'Santé Canada', 28, 2),
  ('immigration-and-refugee-board-of-canada', 'IRB', 'Immigration and Refugee Board of Canada', "Commission de l'immigration et du statut de réfugié du Canada", 8, 2),
  ('innovation-science-and-economic-development-canada', 'DUS', 'Innovation, Science and Economic Development Canada', 'Innovation, Sciences et Développement économique Canada', 47, 0),
+ ('agriculture-and-agri-food-canada', 'AGR', 'Agriculture and Agri-Food Canada', 'Agriculture et Agroalimentaire Canada', 93, 5),
+ ('canada-border-services-agency', 'BSF', 'Canada Border Services Agency', 'Agence des services frontaliers du Canada', 68, 2),
+ ('correctional-service-canada', 'PEN', 'Correctional Service Canada', 'Service correctionnel Canada', 126, 28),
+ ('department-of-justice-canada', 'JUS', 'Department of Justice Canada', 'Ministère de la Justice Canada', 47, 1),
 ):
  report=[r for r in rows if r['organization_code'].strip()==code]
  assert all((r['organization_e'].strip(),r['organization_f'].strip())==(en,fr) for r in report)
