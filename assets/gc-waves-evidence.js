@@ -433,6 +433,15 @@
       const csvHref = safeHref(view.csvPath);
       const srcHref = safeHref(view.sourceUrl);
       const srcLabel = fr ? (view.sourceLabelFr || "Source officielle publiée") : (view.sourceLabelEn || "Official published source");
+      const publishedLink = (href, label) => '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
+      const directSources = (Array.isArray(view.sourceLinks) ? view.sourceLinks : []).map((item) => {
+        const href = safeHref(fr ? item?.urlFr : item?.urlEn);
+        const label = fr ? item?.labelFr : item?.labelEn;
+        return href && label ? publishedLink(href, label) : "";
+      }).filter(Boolean);
+      const sourceHtml = directSources.length
+        ? esc(srcLabel) + (fr ? " : " : ": ") + directSources.join(" · ")
+        : (srcHref ? publishedLink(srcHref, srcLabel) : esc(srcLabel));
       const note = fr ? view.noteFr : view.noteEn;
       const regIds = Array.isArray(view.sourceIds) ? view.sourceIds.join(", ") : String(view.sourceIds || "");
 
@@ -582,7 +591,7 @@
         "</div>" +
         '<p class="gce-wv-note">' +
         (note ? esc(note) + " " : "") +
-        (srcHref ? '<a href="' + esc(srcHref) + '" target="_blank" rel="noopener noreferrer">' + esc(srcLabel) + "</a>" : esc(srcLabel)) +
+        sourceHtml +
         (regIds ? " (" + esc(regIds) + ")." : ".") +
         "</p>";
       if (fr) frTypo(mount);
