@@ -53,7 +53,7 @@ async function verify(browser,lang,width){
       assert.equal(await card.locator('details').count(),0,'specialized links must be visible without opening menus');
       assert.equal(await card.locator('.gce-public-lane').count(),groups.length);
       for(const [i,[id,heading,en,fr,rows]] of groups.entries()){
-        const section=card.locator('.gce-public-lane').nth(i), main=section.locator('h3>a'), links=section.locator(':scope>ul>li>a');
+        const section=card.locator('.gce-public-lane').nth(i), main=section.locator('h3'), links=section.locator(':scope>ul>li>a');
         assert.equal(await main.textContent(),lang==='fr'?fr:en);
         assert.equal(await links.count(),rows.length);
         const got=await links.evaluateAll(nodes=>nodes.map(a=>{
@@ -71,8 +71,8 @@ async function verify(browser,lang,width){
           assert.ok((await a.boundingBox()).height>=43.5);
         }
         if(col==='public'&&heading.startsWith('#')){
-          await main.focus();
-          assert.equal(await main.evaluate(e=>e===document.activeElement),true);
+          await main.locator('a').focus();
+          assert.equal(await main.locator('a').evaluate(e=>e===document.activeElement),true);
           await page.keyboard.press('Enter');
           await page.waitForURL(url=>url.hash===heading);
           await page.waitForFunction(id=>document.querySelector(id)?.open===true,heading);

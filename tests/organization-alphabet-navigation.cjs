@@ -6,11 +6,14 @@ async function verify(browser,lang,width){
   try{
     const home=new URL('?lang='+lang,base);
     await page.goto(home.href,{waitUntil:'domcontentloaded'});
-    const topics=page.locator('.gce-hub-departments .gce-hub-links');
-    await topics.locator(':scope>summary').waitFor();
-    if(await topics.evaluate(x=>!x.open))await topics.locator(':scope>summary').click();
-    const directory=topics.locator('a').filter({hasText:lang==='en'?'directory (A–Z)':'(A à Z)'});
-    await directory.click();
+    const topics=page.locator('.gce-hub-departments section[aria-labelledby="gce-home-lane-dept-find"]');
+    const directory=topics.locator('a[href*="organizations.html"][href$="#static-org-directory"]');
+    await directory.waitFor({state:'visible'});
+    assert.equal(await topics.locator('details').count(),0);
+    assert.equal(await directory.count(),1);
+    await directory.focus();
+    assert.equal(await directory.evaluate(e=>e===document.activeElement),true);
+    await page.keyboard.press('Enter');
     await page.waitForURL(u=>u.pathname.endsWith('/organizations.html')&&u.hash==='#static-org-directory');
     await page.waitForFunction(lang=>document.documentElement.lang===lang,lang);
     const alpha=page.locator('.org-alpha-index a[href="#org-alpha-A"]');
