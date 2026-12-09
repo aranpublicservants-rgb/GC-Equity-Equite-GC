@@ -9,7 +9,7 @@ const pathPrefix='/GC-Equity-Equite-GC/';
 const localData=process.env.GCE_ISC_DATA_FILE || path.join(root,'isc/racialized-employees/data.json');
 const localShared=process.env.GCE_ISC_SHARED_ROOT || root;
 const current='isc/black-employees/';
-const ext={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json'};
+const ext={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.csv':'text/csv; charset=utf-8'};
 (async()=>{
 const server=http.createServer(async(req,res)=>{
   try {
@@ -17,7 +17,7 @@ const server=http.createServer(async(req,res)=>{
     const name=decodeURIComponent(url.pathname.slice(pathPrefix.length));let f;
     if(url.pathname.startsWith(pathPrefix+current)){
       const tail=name.slice(current.length);
-      if(!['','index.html','fr.html','page.css','barrier-finder.css','page.js'].includes(tail))throw Error('Unknown');
+      if(!['','index.html','fr.html','page.css','barrier-finder.css','page.js','isc-black-pses-2022-23-en.csv','isc-black-pses-2022-23-fr.csv'].includes(tail))throw Error('Unknown');
       f=path.join(root,current,tail||'index.html');
     }else if(name==='isc/racialized-employees/data.json')f=localData;
     else if(['isc/branch-comparison.css','isc/branch-comparison.js'].includes(name))f=path.join(root,name);
@@ -80,7 +80,23 @@ try{
    assert.match(await p.locator('#representation tbody tr').last().innerText(),/2025\s+380\s+8[\s,\u202F]*389\s+4[.,]5/);
    assert.equal(await p.locator('#pses-question option').count(),207);
    assert.equal(await p.locator('#branch-question option').count(),207);
-   const pses=p.locator('#experience table');
+   const pses=p.locator('#experience [data-content="experience"] table');
+   assert.equal(await pses.count(),1,'one interactive 2024 survey table');
+   const historical=p.locator('#pses-2022-23-isc');
+   {
+    assert.equal(await historical.count(),1,'one historical snapshot');
+    assert.ok(await historical.locator('table').isVisible());
+    const historyRows=await historical.locator('tbody tr').evaluateAll(rows=>rows.map(row=>[...row.cells].map(cell=>cell.innerText.replace(/\s/g,''))));
+    assert.deepEqual(historyRows.map(row=>row.slice(1)),[['19%','95'],['11%','95']]);
+    assert.match(historyRows[0][0],/Q57/);
+    assert.match(historyRows[1][0],/Q64/);
+    const historicFile='isc-black-pses-2022-23-'+lang+'.csv';
+    const historicalLink=historical.locator('a[download]');
+    assert.equal(await historicalLink.getAttribute('href'),'./'+historicFile);
+    const [histDownload]=await Promise.all([p.waitForEvent('download'),historicalLink.click()]);
+    assert.equal(histDownload.suggestedFilename(),historicFile);
+    assert.equal(await fs.readFile(await histDownload.path(),'utf8'),await fs.readFile(path.join(root,current,historicFile),'utf8'));
+   }
    assert.match(await pses.locator('caption').innerText(),/Question 65/);
    assert.match(await pses.locator('tbody tr').first().innerText(),/(Yes|Oui)\s+15\s+9\s+10\s+155\s+3[ ,\u00a0\u202f]?325\s+4[ ,\u00a0\u202f]?410/);
    assert.ok(!(await pses.innerText()).includes('9,475'),'different federal scope never appears');

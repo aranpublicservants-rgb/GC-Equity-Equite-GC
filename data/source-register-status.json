@@ -6254,7 +6254,8 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
-    "scripts/build-wave3-psc-staffing.py"
+    "scripts/build-wave3-psc-staffing.py",
+    "systemic-change/equity-under-austerity/index.html"
    ],
    "excluded": null,
    "verifiedDrivePaths": [
