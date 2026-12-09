@@ -399,7 +399,11 @@
               const focusCls = rowIsFocus(r) ? ' class="is-focus"' : "";
               const cells = view.cols
                 .map((c, idx) => {
-                  const txt = fmtCell(r[idx], c.type, fr);
+                  const hold = view.readerHold;
+                  const held = hold && r[idx] == null && hold.columns.includes(idx)
+                    && cellText(r[0], false) === hold.group
+                    && cellText(r[1], false).split(":")[0].trim() === hold.question;
+                  const txt = held ? (fr ? hold.fr : hold.en) : fmtCell(r[idx], c.type, fr);
                   const isNum = c.type === "pct" || c.type === "num" || c.type === "pp" || c.type === "currency";
                   if (idx === labelIdx) {
                     return '<th scope="row">' + esc(txt) + "</th>";
