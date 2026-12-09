@@ -131,12 +131,19 @@ def card(rec, l, taken):
     rid = rec['id'] + ('-fr' if l == 'fr' else '')
     if rid in taken:  # e.g. the DND page already has a section with id="caf"; old links land there
         rid = rec['id'] + '-files' + ('-fr' if l == 'fr' else '')
-    out = f'<article class="dataset-card" id="{E(rid)}"><h4>{E(rec["title"][l])}</h4>'
+    csis_age = rec['id'] == 'csis-age-2018-2019-original'
+    marker = ' data-csis-age-preview="2018-2019"' if csis_age else ''
+    out = f'<article class="dataset-card" id="{E(rid)}"{marker}><h4>{E(rec["title"][l])}</h4>'
     if rec.get('period'):
         out += f'<p class="employer-files-period">{E(rec["period"][l])}</p>'
     out += f'<p>{E(rec["population"][l])}</p>'
     if rec.get('note'):
-        out += f'<p>{E(rec["note"][l])}</p>'
+        if csis_age:
+            label = T('Source note:', 'Note sur la source :')
+            out += (f'<p id="{E(rid)}-note" role="note" style="border-inline-start:3px solid #b23844;padding-inline-start:.75rem">'
+                    f'<strong>{E(label)}</strong> {E(rec["note"][l])}</p>')
+        else:
+            out += f'<p>{E(rec["note"][l])}</p>'
     out += '<ul class="report-links">'
     for url, kind in rec['sources']:
         if kind == 'record':
@@ -182,6 +189,8 @@ def place(text, pid, recs):
         text = text[:at] + block(pid, recs, l, taken) + text[at:]
     if 'data-employer-files="css"' not in text:
         text = re.sub(r'</head\s*>', lambda m: HEAD + m.group(0), text, count=1, flags=re.I)
+    if pid == 'canadian-security-intelligence-service':
+        text = text.replace('employer-equity-csv-viewer.js?v=20261201', 'employer-equity-csv-viewer.js?v=csis-age-qa03-20261209', 1)
     return text
 
 
