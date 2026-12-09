@@ -1,6 +1,6 @@
 // Checks the "What else to check" helper rules: bilingual text, sources, no em dashes, no invented figures.
 const assert = require('assert');
-const { RULES, suggest, SOURCE_LINKS } = require('../gc-next-checks.js');
+const { RULES, suggest, SOURCE_LINKS, SOURCE_NAMES, BREAKDOWN_NAMES } = require('../gc-next-checks.js');
 
 const EM_DASH = /—/;
 const NUMBER = /\d/;
@@ -29,10 +29,21 @@ assert.ok(en[0].title !== fr[0].title, 'French output should differ from English
 assert.deepStrictEqual(suggest('unknown-topic', 'en'), []);
 console.log(`next-checks: ${count} checks passed`);
 
-// Every hiring source must have an official open.canada.ca dataset link.
-for (const c of RULES.find(r => r.topic === 'hiring').checks) {
+// Every source must have an official open.canada.ca dataset link.
+for (const c of RULES.flatMap(r => r.checks)) {
   for (const src of c.sources) {
     const url = SOURCE_LINKS[src];
-    assert.ok(url && url.startsWith('https://open.canada.ca/'), `hiring source "${src}" needs an official link`);
+    assert.ok(url && url.startsWith('https://open.canada.ca/'), `source "${src}" needs an official link`);
+  }
+}
+
+// Every source and breakdown shown to visitors needs a French display name, not the English one.
+for (const c of RULES.flatMap(r => r.checks)) {
+  for (const src of c.sources) {
+    assert.ok(SOURCE_NAMES[src] && SOURCE_NAMES[src].fr, `source "${src}" needs a French name`);
+    assert.notStrictEqual(SOURCE_NAMES[src].fr, src, `source "${src}" French name is still English`);
+  }
+  for (const b of c.breakdowns) {
+    assert.ok(BREAKDOWN_NAMES[b] && BREAKDOWN_NAMES[b].fr, `breakdown "${b}" needs a French name`);
   }
 }

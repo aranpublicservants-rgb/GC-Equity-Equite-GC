@@ -55,9 +55,9 @@
           title: { en: 'Is this group being hired into the department at all?', fr: 'Ce groupe est-il embauché dans le ministère?' },
           why: { en: 'Low promotion rates can reflect a small starting group, not a barrier after hiring.', fr: 'De faibles taux de promotion peuvent refléter un petit groupe de départ, et non un obstacle après l\'embauche.' },
           question: { en: 'What is this group\'s share of hires, compared with its share of employees?', fr: 'Quelle est la part de ce groupe parmi les embauches, comparée à sa part des employés?' },
-          sources: ['Staffing data (Public Service Commission)', 'Employment equity representation data'],
+          sources: ['Appointments by employment equity group (Public Service Commission)'],
           breakdowns: ['classification'],
-          gap: { en: 'Compare shares within the same year and definition only.', fr: 'Comparez les parts seulement pour la même année et la même définition.' }
+          gap: { en: 'Compare shares within the same year and definition only. The published table gives shares, not counts.', fr: 'Comparez les parts seulement pour la même année et la même définition. Le tableau publié donne des parts, non des effectifs.' }
         },
         {
           id: 'promotion-to-experience',
@@ -76,12 +76,12 @@
       checks: [
         {
           id: 'retention-after-start',
-          title: { en: 'Who is still employed a year after starting?', fr: 'Qui est encore en emploi un an après le début?' },
-          why: { en: 'Hiring numbers show who joins, not who stays.', fr: 'Les chiffres d\'embauche montrent qui arrive, non qui reste.' },
-          question: { en: 'Do employees from this group leave sooner than others in the same department?', fr: 'Les employés de ce groupe partent-ils plus tôt que les autres du même ministère?' },
-          sources: ['Staffing data (Public Service Commission)'],
+          title: { en: 'Who leaves the public service, and at what share?', fr: 'Qui quitte la fonction publique, et dans quelle proportion?' },
+          why: { en: 'Hiring numbers show who joins, not who leaves.', fr: 'Les chiffres d\'embauche montrent qui arrive, non qui part.' },
+          question: { en: 'Is this group\'s share of separations higher or lower than its share of employees?', fr: 'La part de ce groupe parmi les départs est-elle plus élevée ou plus basse que sa part des employés?' },
+          sources: ['Separation trends for employment equity groups (Public Service Commission)'],
           breakdowns: ['term or indeterminate status', 'region'],
-          gap: { en: 'Retention by group may not be published. Say so when it is missing.', fr: 'La rétention par groupe n\'est peut-être pas publiée. Indiquez-le lorsqu\'elle manque.' }
+          gap: { en: 'Separation studies cover specific periods and may not include every group. Check the study period before comparing.', fr: 'Les études sur les départs portent sur des périodes précises et peuvent ne pas inclure chaque groupe. Vérifiez la période de l\'étude avant de comparer.' }
         }
       ]
     }
@@ -112,11 +112,30 @@
     'Staffing data (Public Service Commission)': 'https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db',
     'Acting appointments data (Public Service Commission)': 'https://open.canada.ca/data/en/dataset/ef04a7a8-b871-4d2d-99fd-454c16e0047c',
     'Staffing and Non-Partisanship Survey (2025)': 'https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22',
-    'Public Service Employee Survey (PSES)': null,
-    'Employment equity representation data': null
+    'Public Service Employee Survey (PSES)': 'https://open.canada.ca/data/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f',
+    'Appointments by employment equity group (Public Service Commission)': 'https://open.canada.ca/data/en/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a',
+    'Separation trends for employment equity groups (Public Service Commission)': 'https://open.canada.ca/data/en/dataset/4aa9018b-ffe2-49ad-812d-847ee883eee7'
   };
 
-  var api = { RULES: RULES, suggest: suggest, SOURCE_LINKS: SOURCE_LINKS };
+  // Display names in French for each source and breakdown. The English key is the lookup key.
+  var SOURCE_NAMES = {
+    'Staffing data (Public Service Commission)': { en: 'Staffing data (Public Service Commission)', fr: 'Données sur la dotation (Commission de la fonction publique)' },
+    'Acting appointments data (Public Service Commission)': { en: 'Acting appointments data (Public Service Commission)', fr: 'Données sur les nominations intérimaires (Commission de la fonction publique)' },
+    'Staffing and Non-Partisanship Survey (2025)': { en: 'Staffing and Non-Partisanship Survey (2025)', fr: 'Sondage sur la dotation et l’impartialité politique (2025)' },
+    'Public Service Employee Survey (PSES)': { en: 'Public Service Employee Survey (PSES)', fr: 'Sondage auprès des fonctionnaires fédéraux (SAFF)' },
+    'Appointments by employment equity group (Public Service Commission)': { en: 'Appointments by employment equity group (Public Service Commission)', fr: 'Nominations par groupe d’équité en matière d’emploi (Commission de la fonction publique)' },
+    'Separation trends for employment equity groups (Public Service Commission)': { en: 'Separation trends for employment equity groups (Public Service Commission)', fr: 'Tendances des départs pour les groupes d’équité en matière d’emploi (Commission de la fonction publique)' }
+  };
+  var BREAKDOWN_NAMES = {
+    'classification': { en: 'classification', fr: 'classification' },
+    'term or indeterminate status': { en: 'term or indeterminate status', fr: 'statut déterminé ou indéterminé' },
+    'language': { en: 'language', fr: 'langue' },
+    'region': { en: 'region', fr: 'région' },
+    'group': { en: 'group', fr: 'groupe' },
+    'department': { en: 'department', fr: 'ministère' }
+  };
+
+  var api = { RULES: RULES, suggest: suggest, SOURCE_LINKS: SOURCE_LINKS, SOURCE_NAMES: SOURCE_NAMES, BREAKDOWN_NAMES: BREAKDOWN_NAMES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.GCNextChecks = api;
 }(typeof window !== 'undefined' ? window : globalThis));
