@@ -221,7 +221,7 @@ c1783b8a504b71d85a5c6a92e9d00e3ba940ce45afc74cb357689e263e3049ee  assets/equity-
 399bafb7d57e0f005c80e55e6349a6c9d9380e51f35d7e2fb2e58250c640c125  assets/filipino-snps-2025-federal.csv
 a1a76b7c615b3f21316112782aacb1b270672b4a13faf470c6d89dc7d023b247  assets/fswep-browser.js
 f489bc852eee33593b845a4021c05336f04d5c469c6277dd70ba059c1ed84b2f  assets/gc-ar1-breakdowns.js
-21d4567a0204b0abf7a37aed47b9e47eda80c1e062f9685c05955b05c85bc3e2  assets/gc-waves-evidence.js
+c272e1f35b411e42e26c0b4eb7877f6b35f9d257237ea9ada1099db850669488  assets/gc-waves-evidence.js
 063c0d8bb90e9ef350aaf73615e76a98913877f6cb7360f4ed0471c3b9cb846e  assets/group-comparison-links.js
 60d72858255d02f1166a6fe2ac09a59463310c01cb9c6fd62dde5fdb3d3072f2  assets/hosted-datasets.json
 b537bb81cbeec1347c2962c1f210ca505200da47d162305849225146e9caca42  assets/library-documents.json
@@ -4100,7 +4100,7 @@ eaab8b57bf33d283c07bbe7abb16756bf494f62b60a90482e9a468153826b767  data/wave3-psc
 f350f84d65ba4b5a3513511e633a6a9ad5e040d1047bb06c50f8bc12732cf484  data/wave4-tbs-employers-2026-12/separate-and-departmental-employers-ee.csv
 ad8dfb12d2f09eb55e178f029b751b03e9a7378748c85d632013337cf5db4da6  data/wave4-tbs-employers-2026-12/tbs-departmental-representation-women-indigenous-pwd-vm-black.csv
 b62137dd11985395950cbcc7663d066facb5cd6470c9d44c14366db04e8db965  data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-9d1d50e922b4254be5dd48adc31d48d8280c205bd585bf00dc226ef0ed12b6c0  data/wave4-tbs-employers-2026-12/wave4-summary.json
+ebd97aece05bb53e60eaf99ebce94eb861a503431954f04be93d4b0f7265cfa3  data/wave4-tbs-employers-2026-12/wave4-summary.json
 2c19d29c44de9d03d95e5685b6e7f4e4e4ec27647f4d311bb758e6d29e05b1e2  data/wave5-silos-fte-2026-12/accountability-pay-and-infobase-equity-indicators.csv
 f2103631427b332ed6074edd0a5378bf41b24721e147b8726ca11ef733833964  data/wave5-silos-fte-2026-12/branch-q65-coverage-by-organization.csv
 9636ca91fba9ec4f702195dc9dc43a7082379cfec14c3aae47fc0db08422decb  data/wave5-silos-fte-2026-12/dta-intersectional-by-department-cross-placed.csv
