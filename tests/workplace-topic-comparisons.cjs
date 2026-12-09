@@ -69,7 +69,12 @@ const server=http.createServer(async(req,res)=>{try{
   const start=p.locator('.gce-public-lane[aria-labelledby="gce-public-lane-resources"]');
   A.equal(await start.count(),1);
   A.equal(await start.locator('details').count(),0);
-  for(const dest of ['recourse/','duty-to-accommodate/'])A.ok(await start.locator('a[href*="'+dest+'"]').isVisible());
+  for(const dest of ['recourse/','duty-to-accommodate/']){
+   const link=start.locator('a').filter({hasText:dest==='recourse/'?/^Recourse, complaints and deadlines$/:/^Duty to Accommodate$/});
+   A.equal(await link.count(),1);
+   A.ok(await link.isVisible());
+   A.equal(new URL(await link.getAttribute('href'),base).pathname,new URL(dest,base).pathname);
+  }
   console.log('PASS independent homepage links',width);
  }finally{await p.close();}}));
 }finally{await b.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exit(1)});
