@@ -7254,7 +7254,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 1,
+   "departmental": 20,
    "analysis": [
     "scripts/build-wave4-tbs-and-employers.py"
    ],
@@ -7281,7 +7281,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 1,
+   "departmental": 20,
    "analysis": [
     "scripts/build-wave4-tbs-and-employers.py"
    ],
