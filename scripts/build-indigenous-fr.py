@@ -118,7 +118,7 @@ S['representation'] = '''<section class="view" id="view-representation">
 </section>'''.replace('%(b)s', BASE)
 
 S['staffing'] = '''<section class="view" id="view-staffing">
-  <h2>Recrutement et dotation</h2>
+  <h2>Recrutement et dotation</h2><p class="fswep-link"><a lang="fr-CA" href="../../youth-and-students/?lang=fr#fswep-external-appointments">Voir les nominations externes de personnes autochtones dans le cadre du PFETE</a></p>
 ''' + snps_card + '''
 
   <p class="lede">La représentation résulte des personnes qui entrent et de celles qui progressent. Voici les étapes de dotation où les candidats autochtones sont le plus souvent perdus, selon les vérifications de la Commission de la fonction publique et son tableau de bord de dotation. Les chiffres ci-dessous valent pour l’ensemble de la fonction publique; ce sont les données de dotation de votre organisme qui permettent de passer du constat à l’action, et la dernière section explique comment les demander.</p>
