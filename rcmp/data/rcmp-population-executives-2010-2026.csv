@@ -2,14 +2,14 @@ year,department_en,department_fr,gc0102_code,gc0102_name_en,universe_en,universe
 2010,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,6250,yes,6209,30,7,2,1,1,41,yes,0.66,yes,published
 2011,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,6147,yes,6096,39,6,4,1,1,51,yes,0.83,yes,published
 2012,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,6210,yes,6162,33,8,4,2,1,48,yes,0.77,yes,published
-2013,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,5971,yes,5925,32,10,3,1,0,46,yes,0.77,yes,published
+2013,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,Not published,,5925,32,10,3,1,Not published,Not published,,Not published,,partially published
 2014,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,6065,yes,6017,33,9,4,1,1,48,yes,0.79,yes,published
-2015,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,6437,yes,6384,34,14,4,0,1,53,yes,0.82,yes,published
+2015,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,Not published,,6384,34,14,4,Not published,1,Not published,,Not published,,partially published
 2016,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,6571,yes,6512,42,12,3,1,1,59,yes,0.9,yes,published
 2017,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,6801,yes,6729,52,14,4,1,1,72,yes,1.06,yes,published
 2018,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,7240,yes,7154,61,15,5,1,4,86,yes,1.19,yes,published
-2019,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,7564,yes,7466,76,13,7,0,2,98,yes,1.3,yes,published
-2020,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,8022,yes,7911,85,14,9,0,3,111,yes,1.38,yes,published
+2019,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,Not published,,7466,76,13,7,Not published,2,Not published,,Not published,,partially published
+2020,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,Not published,,7911,85,14,9,Not published,3,Not published,,Not published,,partially published
 2021,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,8436,yes,8307,98,17,10,2,2,129,yes,1.53,yes,published
 2022,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,8690,yes,8539,113,23,10,2,3,151,yes,1.74,yes,published
 2023,Royal Canadian Mounted Police (RCMP),Gendarmerie royale du Canada (GRC),016,Royal Canadian Mounted Police,CPA,APC,9386,yes,9212,127,31,12,1,3,174,yes,1.85,yes,published

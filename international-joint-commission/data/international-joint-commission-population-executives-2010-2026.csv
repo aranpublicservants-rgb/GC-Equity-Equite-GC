@@ -1,18 +1,18 @@
 year,department_en,department_fr,gc0102_code,gc0102_name_en,universe_en,universe_fr,total_population,total_calculated,non_executives,ex_01,ex_02,ex_03,ex_04,ex_05,executives,executives_calculated,exec_share_pct,exec_share_calculated,row_status
-2010,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,28,yes,27,0,0,1,0,0,1,yes,3.57,yes,published
-2011,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,30,yes,30,0,0,0,0,0,0,yes,0.0,yes,published
-2012,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,28,yes,27,0,0,1,0,0,1,yes,3.57,yes,published
-2013,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,32,yes,30,0,1,1,0,0,2,yes,6.25,yes,published
-2014,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,31,yes,29,0,1,1,0,0,2,yes,6.45,yes,published
-2015,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,32,yes,30,0,1,1,0,0,2,yes,6.25,yes,published
-2016,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,32,yes,30,0,1,1,0,0,2,yes,6.25,yes,published
-2017,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,32,yes,30,0,1,1,0,0,2,yes,6.25,yes,published
-2018,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,31,yes,29,0,1,1,0,0,2,yes,6.45,yes,published
-2019,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,30,yes,27,0,2,1,0,0,3,yes,10.0,yes,published
-2020,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,34,yes,31,0,2,1,0,0,3,yes,8.82,yes,published
-2021,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,31,yes,29,0,2,0,0,0,2,yes,6.45,yes,published
-2022,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,33,yes,32,0,0,1,0,0,1,yes,3.03,yes,published
-2023,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,33,yes,32,0,0,1,0,0,1,yes,3.03,yes,published
-2024,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,32,yes,30,0,1,1,0,0,2,yes,6.25,yes,published
-2025,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,30,yes,27,1,1,1,0,0,3,yes,10.0,yes,published
-2026,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,32,yes,30,1,0,1,0,0,2,yes,6.25,yes,published
+2010,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,27,Not published,Not published,1,Not published,Not published,1,,Not published,,partially published
+2011,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,30,Not published,Not published,Not published,Not published,Not published,Not published,,Not published,,partially published
+2012,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,27,Not published,Not published,1,Not published,Not published,1,,Not published,,partially published
+2013,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,30,Not published,1,1,Not published,Not published,2,,Not published,,partially published
+2014,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,29,Not published,1,1,Not published,Not published,2,,Not published,,partially published
+2015,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,30,Not published,1,1,Not published,Not published,2,,Not published,,partially published
+2016,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,30,Not published,1,1,Not published,Not published,2,,Not published,,partially published
+2017,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,30,Not published,1,1,Not published,Not published,2,,Not published,,partially published
+2018,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,29,Not published,1,1,Not published,Not published,2,,Not published,,partially published
+2019,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,27,Not published,2,1,Not published,Not published,3,,Not published,,partially published
+2020,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,31,Not published,2,1,Not published,Not published,3,,Not published,,partially published
+2021,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,29,Not published,2,Not published,Not published,Not published,2,,Not published,,partially published
+2022,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,32,Not published,Not published,1,Not published,Not published,1,,Not published,,partially published
+2023,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,32,Not published,Not published,1,Not published,Not published,1,,Not published,,partially published
+2024,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,30,Not published,1,1,Not published,Not published,2,,Not published,,partially published
+2025,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,27,1,1,1,Not published,Not published,3,,Not published,,partially published
+2026,International Joint Commission,Commission mixte internationale,107,International Joint Commission,CPA,APC,Not published,,30,1,Not published,1,Not published,Not published,2,,Not published,,partially published

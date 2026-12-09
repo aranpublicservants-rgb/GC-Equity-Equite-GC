@@ -1,18 +1,18 @@
 year,department_en,department_fr,gc0102_code,gc0102_name_en,universe_en,universe_fr,total_population,total_calculated,non_executives,ex_01,ex_02,ex_03,ex_04,ex_05,executives,executives_calculated,exec_share_pct,exec_share_calculated,row_status
-2010,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,220,yes,217,3,0,0,0,0,3,yes,1.36,yes,published
-2011,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,210,yes,206,2,2,0,0,0,4,yes,1.9,yes,published
-2012,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,226,yes,221,4,1,0,0,0,5,yes,2.21,yes,published
-2013,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,216,yes,211,4,1,0,0,0,5,yes,2.31,yes,published
-2014,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,219,yes,215,3,1,0,0,0,4,yes,1.83,yes,published
-2015,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,213,yes,209,3,1,0,0,0,4,yes,1.88,yes,published
-2016,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,212,yes,208,3,0,1,0,0,4,yes,1.89,yes,published
-2017,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,216,yes,209,6,0,1,0,0,7,yes,3.24,yes,published
-2018,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,230,yes,224,5,0,1,0,0,6,yes,2.61,yes,published
-2019,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,225,yes,218,5,1,1,0,0,7,yes,3.11,yes,published
-2020,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,237,yes,230,5,1,1,0,0,7,yes,2.95,yes,published
-2021,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,233,yes,225,6,1,1,0,0,8,yes,3.43,yes,published
-2022,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,221,yes,211,8,1,1,0,0,10,yes,4.52,yes,published
-2023,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,248,yes,238,8,1,1,0,0,10,yes,4.03,yes,published
-2024,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,249,yes,240,7,1,1,0,0,9,yes,3.61,yes,published
-2025,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,249,yes,239,8,1,1,0,0,10,yes,4.02,yes,published
-2026,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,252,yes,241,4,6,0,1,0,11,yes,4.37,yes,published
+2010,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,217,3,Not published,Not published,Not published,Not published,3,,Not published,,partially published
+2011,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,206,2,2,Not published,Not published,Not published,4,,Not published,,partially published
+2012,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,221,4,1,Not published,Not published,Not published,5,,Not published,,partially published
+2013,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,211,4,1,Not published,Not published,Not published,5,,Not published,,partially published
+2014,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,215,3,1,Not published,Not published,Not published,4,,Not published,,partially published
+2015,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,209,3,1,Not published,Not published,Not published,4,,Not published,,partially published
+2016,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,208,3,Not published,1,Not published,Not published,4,,Not published,,partially published
+2017,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,209,6,Not published,1,Not published,Not published,7,,Not published,,partially published
+2018,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,224,5,Not published,1,Not published,Not published,6,,Not published,,partially published
+2019,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,218,5,1,1,Not published,Not published,7,,Not published,,partially published
+2020,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,230,5,1,1,Not published,Not published,7,,Not published,,partially published
+2021,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,225,6,1,1,Not published,Not published,8,,Not published,,partially published
+2022,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,211,8,1,1,Not published,Not published,10,,Not published,,partially published
+2023,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,238,8,1,1,Not published,Not published,10,,Not published,,partially published
+2024,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,240,7,1,1,Not published,Not published,9,,Not published,,partially published
+2025,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,239,8,1,1,Not published,Not published,10,,Not published,,partially published
+2026,Registrar of the Supreme Court of Canada,Registraire de la Cour suprême du Canada,044,Supreme Court of Canada,CPA,APC,Not published,,241,4,6,Not published,1,Not published,11,,Not published,,partially published

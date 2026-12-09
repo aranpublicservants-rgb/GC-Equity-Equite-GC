@@ -55,6 +55,17 @@ const server=http.createServer((req,res)=>{
     const table=profile.locator('#'+historical);
     assert(await table.isVisible());
     assert.equal(await table.locator('tbody tr').count(),13);
+    const periodGap=table.locator('p.csis-occupation-gap');
+    assert.equal(await periodGap.count(),1);
+    assert(await periodGap.isVisible());
+    assert.equal(await periodGap.innerText(),fr?"Cette page ne présente pas de ventilation vérifiée par groupe professionnel pour le SCRS en 2016-2017. Les résultats de 2017-2018 ne comblent pas cette lacune.":"This page does not show a verified CSIS occupational group breakdown for 2016–17. The 2017–18 results do not fill that gap.");
+    if(fr){
+     const publisher='https://www.canada.ca/fr/conseil-prive/organisation/';
+     const publication2021=publisher+'greffier/appel-action-faveur-lutte-contre-racisme-equite-inclusion-fonction-publique-federale/lettres-mise-en-oeuvre/2/service-canadien-renseignement-securite.html';
+     const publication2024=publisher+'a-propos-appel-action/autoevaluation-orientations-suivre/3/service-canadien-renseignement-securite.html';
+     assert.equal(await profile.locator('a[href="'+publication2021+'"]').count(),2);
+     assert.equal(await profile.locator('a[href="'+publication2024+'"]').count(),3);
+    }
     const source=await table.locator('p.source a[download]').evaluate(a=>a.href);
     assert((await page.request.get(source)).ok());
     const cardId=fr?'csis-age-2018-2019-original-fr':'csis-age-2018-2019-original';
@@ -76,7 +87,20 @@ const server=http.createServer((req,res)=>{
     const csvTable=card.locator('table');
     await csvTable.waitFor();
     assert.equal(await csvTable.count(),1);
-    assert.equal(await csvTable.locator('tbody tr').filter({hasText:'55 and over'}).locator('td').nth(2).innerText(),'90.00%');
+    const ageHead=csvTable.getByRole('columnheader',{name:'Aboriginal Peoples - Autochtones',exact:true});
+    assert.equal(await ageHead.count(),1);
+    assert.equal(await ageHead.getAttribute('scope'),'col');
+    const ageRow=csvTable.getByRole('row').filter({has:page.getByRole('rowheader',{name:'55 and over',exact:true})});
+    assert.equal(await ageRow.count(),1);
+    assert.equal(await ageRow.getByRole('rowheader',{name:'55 and over',exact:true}).getAttribute('scope'),'row');
+    const ageCell=ageRow.getByRole('cell',{name:'90.00%',exact:true});
+    assert.equal(await ageCell.count(),1);
+    assert(await ageCell.isVisible());
+    assert.equal(await ageCell.evaluate(el=>el.cellIndex),await ageHead.evaluate(el=>el.cellIndex));
+    assert.equal(await note.getAttribute('role'),'note');
+    const noteId=await note.getAttribute('id');
+    assert(noteId);
+    assert.equal(await ageCell.getAttribute('aria-describedby'),noteId);
     console.log('PASS CSIS profile',lang,width);
    } finally {await page.close()}
   })));
