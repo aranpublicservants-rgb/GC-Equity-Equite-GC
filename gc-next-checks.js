@@ -121,7 +121,7 @@
   var SOURCE_NAMES = {
     'Staffing data (Public Service Commission)': { en: 'Staffing data (Public Service Commission)', fr: 'Données sur la dotation (Commission de la fonction publique)' },
     'Acting appointments data (Public Service Commission)': { en: 'Acting appointments data (Public Service Commission)', fr: 'Données sur les nominations intérimaires (Commission de la fonction publique)' },
-    'Staffing and Non-Partisanship Survey (2025)': { en: 'Staffing and Non-Partisanship Survey (2025)', fr: 'Sondage sur la dotation et l’impartialité politique (2025)' },
+    'Staffing and Non-Partisanship Survey (2025)': { en: 'Staffing and Non-Partisanship Survey (2025)', fr: 'Sondage sur la dotation et l’impartialité politique (SDIP, 2025)' },
     'Public Service Employee Survey (PSES)': { en: 'Public Service Employee Survey (PSES)', fr: 'Sondage auprès des fonctionnaires fédéraux (SAFF)' },
     'Appointments by employment equity group (Public Service Commission)': { en: 'Appointments by employment equity group (Public Service Commission)', fr: 'Nominations par groupe d’équité en matière d’emploi (Commission de la fonction publique)' },
     'Separation trends for employment equity groups (Public Service Commission)': { en: 'Separation trends for employment equity groups (Public Service Commission)', fr: 'Tendances des départs pour les groupes d’équité en matière d’emploi (Commission de la fonction publique)' }
