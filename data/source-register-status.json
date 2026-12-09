@@ -8,7 +8,7 @@
   "hosted": 382,
   "downloadable": 382,
   "searchable": 243,
-  "departmental": 188,
+  "departmental": 190,
   "analysis": 252,
   "excluded": 156,
   "noEvidence": 0
@@ -6590,7 +6590,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [
     "systemic-change/austerity-enhancements.js",
     "systemic-change/department-evidence.js"
@@ -6618,7 +6618,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used",
@@ -7254,7 +7254,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [
     "scripts/build-wave4-tbs-and-employers.py"
    ],
@@ -7281,7 +7281,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [
     "scripts/build-wave4-tbs-and-employers.py"
    ],
