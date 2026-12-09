@@ -12,7 +12,7 @@ assert hashlib.sha256((base/src).read_bytes()).hexdigest()==sha
 with (base/src).open(encoding='utf-8-sig',newline='') as f: rows=list(csv.DictReader(f))
 assert max(r['OPEN_DATE'].strip() for r in rows)=='2026-10-30'
 # Independently checked archived internal/external flag pairs for the additional profiles.
-expected_flags={'DOE': {'10': 19, '01': 17}, 'CSD': {'10': 12, '01': 5}, 'EXT': {'10': 20, '01': 5}, 'SHC': {'10': 21, '01': 7}, 'IRB': {'10': 5, '01': 3}, 'DUS': {'10': 45, '01': 2}, 'AGR': {'10': 27, '01': 66}, 'BSF': {'10': 63, '01': 5}, 'PEN': {'10': 32, '01': 94}, 'JUS': {'10': 31, '01': 16}}
+expected_flags={'DOE': {'10': 19, '01': 17}, 'CSD': {'10': 12, '01': 5}, 'EXT': {'10': 20, '01': 5}, 'SHC': {'10': 21, '01': 7}, 'IRB': {'10': 5, '01': 3}, 'DUS': {'10': 45, '01': 2}, 'AGR': {'10': 27, '01': 66}, 'BSF': {'10': 63, '01': 5}, 'PEN': {'10': 32, '01': 94}, 'JUS': {'10': 31, '01': 16}, 'DIS': {'10': 29, '01': 41}, 'AHS': {'10': 24, '01': 6}, 'PSP': {'10': 4, '01': 1}, 'SVC': {'10': 65, '01': 23}}
 for slug,code,en,fr,count,early in (
  ('dfo','DFO','Fisheries and Oceans Canada','Pêches et Océans Canada',38,11),
  ('immigration-refugees-and-citizenship-canada','IMC','Immigration, Refugees and Citizenship Canada','Immigration, Réfugiés et Citoyenneté Canada',48,2),
@@ -26,6 +26,10 @@ for slug,code,en,fr,count,early in (
  ('canada-border-services-agency', 'BSF', 'Canada Border Services Agency', 'Agence des services frontaliers du Canada', 68, 2),
  ('correctional-service-canada', 'PEN', 'Correctional Service Canada', 'Service correctionnel Canada', 126, 28),
  ('department-of-justice-canada', 'JUS', 'Department of Justice Canada', 'Ministère de la Justice Canada', 47, 1),
+ ('isc', 'DIS', 'Indigenous Services Canada', 'Services aux Autochtones Canada', 70, 18),
+ ('public-health-agency-of-canada', 'AHS', 'Public Health Agency of Canada', 'Agence de la santé publique du Canada', 30, 0),
+ ('public-safety-canada', 'PSP', 'Public Safety Canada', 'Sécurité publique Canada', 5, 0),
+ ('public-services-and-procurement-canada', 'SVC', 'Public Services and Procurement Canada', 'Services publics et Approvisionnement Canada', 88, 9),
 ):
  report=[r for r in rows if r['organization_code'].strip()==code]
  assert all((r['organization_e'].strip(),r['organization_f'].strip())==(en,fr) for r in report)
