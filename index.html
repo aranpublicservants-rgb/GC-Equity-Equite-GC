@@ -15,7 +15,8 @@
 <link rel="stylesheet" href="gc-dashboard.css?v=20261118-profile-1">
 <link rel="stylesheet" href="gc-data-assistant.css?v=20261203-choices">
 <script src="gc-ai.js?v=20261126-privacy-1" defer></script>
-<script src="gc-workspace.js?v=20261203-search-label" defer></script>
+<script src="gc-plain-search.js?v=20261208" defer></script>
+<script src="gc-workspace.js?v=20261208-plain-search" defer></script>
 <script src="gc-data-library.js?v=20261203-group-sources" defer></script>
 <script src="gc-org-sources.js?v=20261116-2" defer></script>
 <script src="gc-restored-sources.js?v=20261116-2" defer></script>
@@ -524,7 +525,7 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
 <label for="gce-query" data-gce-en="Search public data and workplace tools" data-gce-fr="Rechercher des données publiques et des outils de travail">Search public data and workplace tools</label>
 <div class="gce-search-row"><input id="gce-query" type="search" autocomplete="off" maxlength="160" aria-describedby="gce-search-note" data-gce-en="Enter a topic, organization or equity group" data-gce-fr="Entrez un sujet, une organisation ou un groupe visé par l’équité" placeholder="Enter a topic, organization or equity group"><button type="submit"><span  data-gce-en="Find" data-gce-fr="Rechercher">Find</span></button></div>
 <p id="gce-search-note" class="gce-footnote" data-gce-en="Search runs on this page. Use general topics only; do not enter names, case details or protected information." data-gce-fr="La recherche se fait sur cette page. Utilisez des sujets généraux seulement; n’entrez pas de noms, de détails de cas ni de renseignements protégés.">Search runs on this page. Use general topics only; do not enter names, case details or protected information.</p>
-</form><div id="gce-quick-status" role="status" aria-live="polite"></div><ul id="gce-quick-results"></ul>
+</form><div id="gce-quick-status" role="status" aria-live="polite"></div><ul id="gce-quick-results"></ul><div id="gce-plain-pointers" hidden></div>
 </section>
 
 <details id="understand-data" class="gce-primer">
@@ -671,10 +672,12 @@ window.GCEHomeIntent=async input=>{
   });
   if(lines.length){const found=routes.find(r=>r.url.includes('topic=experience'));if(found){found.evidence=lines;found.source=model.sources?.psesData;}}
  }
+ // General research pointers never substitute for selected organization or group data.
+ for(const p of (window.GCEPlainSearch?.pointers(input,new URL('./',location.href),fr())||[])){if(!routes.some(r=>localized(r.url)===p.url))routes.push({...p,id:'question-'+routes.length});}
  return routes;
 };
 let request=0;
-async function search(){const q=normalize($('gce-query').value),out=$('gce-quick-results'),status=$('gce-quick-status'),id=++request;out.replaceChildren();if(!q){status.textContent=L('Enter a general topic or department name.','Entrez un sujet général ou le nom d’un ministère.');return;}status.textContent=L('Finding matching public resources…','Recherche de ressources publiques correspondantes…');const data=await load();if(id!==request)return;
+async function search(){const q=normalize($('gce-query').value),out=$('gce-quick-results'),status=$('gce-quick-status'),id=++request;out.replaceChildren();$('gce-plain-pointers').hidden=true;$('gce-plain-pointers').replaceChildren();if(!q){status.textContent=L('Enter a general topic or department name.','Entrez un sujet général ou le nom d’un ministère.');return;}status.textContent=L('Finding matching public resources…','Recherche de ressources publiques correspondantes…');const data=await load();if(id!==request)return;
 const matches=(data.organizations||[]).filter(o=>o.id!=='youth'&&!data.redirects?.[o.id]).map(o=>({o,match:Math.max(0,...[o.id,o.en,o.fr,...(o.aliases||[]),...(acronymAliases[o.id]||[])].map(normalize).filter(x=>x.length>=3).map(x=>(' '+q+' ').includes(' '+x+' ')?x.length:0))})).filter(x=>x.match).sort((a,b)=>b.match-a.match);
 const topic=topics.map(t=>({t,s:score(q,t[3])})).filter(x=>x.s).sort((a,b)=>b.s-a.s)[0]?.t;const group=groupRules.find(x=>x[1].test(q))?.[0];
 const results=[];const add=(href,label)=>{if(!results.some(x=>x.href===href))results.push({href,label});};
@@ -683,7 +686,8 @@ if(topic){const t=topic[0]==='branches'?'experience':topic[0]==='plans'?'commitm
 for(const {t} of tools.map(t=>({t,s:score(q,t[3])})).filter(x=>x.s).sort((a,b)=>b.s-a.s).slice(0,4))add(localized(t[0]),L(t[1],t[2]));
 status.textContent=results.length?L('Matching resources','Ressources correspondantes'):L('No close match. Try the guided assistant or browse all tools.','Aucun résultat proche. Essayez l’assistant guidé ou parcourez tous les outils.');
 if(!results.length){add(localized('#data-assistant'),L('Guided data assistant','Assistant de données guidé'));add(localized('companion-sites/'),L('All tools by theme','Tous les outils par thème'));}
-for(const r of results.slice(0,7)){const a=node('a',r.label,node('li',undefined,out));a.href=r.href;}}
+for(const r of results.slice(0,7)){const a=node('a',r.label,node('li',undefined,out));a.href=r.href;}
+const related=$('gce-plain-pointers');window.GCEPlainSearch?.render(related,q,new URL('./',location.href),fr(),!matches.length&&!group);}
 $('gce-quick-search').addEventListener('submit',e=>{e.preventDefault();search();});
 document.addEventListener('click',e=>{const action=e.target.closest('[data-gcw="guide"]');if(action){$('gce-supporting-tools').open=true;$('gce-guided-finder').open=true;}const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href);}catch{return;}if(u.origin===location.origin&&u.pathname===location.pathname&&u.search===location.search&&u.hash){const target=$(u.hash.slice(1));for(let p=target;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;}});
 function copy(value,status){if(!navigator.clipboard?.writeText){status.textContent=L('Clipboard unavailable. Select and copy the text manually.','Presse-papiers indisponible. Sélectionnez et copiez le texte manuellement.');const ta=node('textarea',undefined,status);ta.value=value;ta.rows=5;ta.focus();ta.select();return;}navigator.clipboard.writeText(value).then(()=>{status.textContent=L('Copied.','Copié.');},()=>{status.textContent=L('Clipboard unavailable. Select and copy the text below.','Presse-papiers indisponible. Sélectionnez et copiez le texte ci-dessous.');const ta=node('textarea',undefined,status);ta.value=value;ta.rows=5;ta.focus();ta.select();});}
@@ -812,7 +816,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)
 // with the related search and guidance instead of interrupting the landing page.
 const moveTools=()=>{const tools=$('gce-local-tools'),front=$('gce-front-door');if(!tools||!front||front.contains(tools))return;
  const panels=[...tools.querySelectorAll(':scope > .gce-local-panel')],search=$('gce-local-search');
- if(search){const secondary=document.createElement('details');secondary.id='gce-secondary-search';const sum=document.createElement('summary');const label=()=>{sum.textContent=document.documentElement.lang.startsWith('fr')?'Recherche ciblée par ministère ou groupe':'Targeted department or group search'};label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});secondary.append(sum,$('gce-quick-search'),$('gce-quick-status'),$('gce-quick-results'));$('gce-assistant-question').append(search);front.append(secondary);}
+ if(search){const secondary=document.createElement('details');secondary.id='gce-secondary-search';const sum=document.createElement('summary');const label=()=>{sum.textContent=document.documentElement.lang.startsWith('fr')?'Recherche ciblée par ministère ou groupe':'Targeted department or group search'};label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});secondary.append(sum,$('gce-quick-search'),$('gce-quick-status'),$('gce-quick-results'),$('gce-plain-pointers'));$('gce-assistant-question').append(search);front.append(secondary);}
  // Existing action links and source-excerpt functions are retained in the
  // relevant supporting areas. No duplicate prominent introductory panels.
  const more=$('gce-more-home')?.querySelector('.gce-primer-body');
