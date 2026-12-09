@@ -171,6 +171,20 @@ def block(pid, recs, l, taken):
             f'<h3>{E(T("Reports and original files: ", "Rapports et fichiers originaux : ") + org)}</h3>'
             f'<p>{E(T("The organization published these files and reports itself. Each one keeps its own population and reporting period, which can differ from the Treasury Board and survey tables elsewhere on this page. Values appear as published, and suppressed cells stay suppressed.", "Ces fichiers et rapports sont publiés par l’organisme lui-même. Chacun conserve sa population et sa période de référence, qui peuvent différer des tableaux du Conseil du Trésor et des sondages présentés ailleurs dans cette page. Les valeurs sont présentées telles que publiées et les cellules supprimées le restent."))}</p>'
             + ''.join(card(r, l, taken) for r in ordered) + '</div>')
+    # Use the official French editions of these five CSIS publisher records.
+    # Keep the shared catalog, English records and original CSV routes unchanged.
+    if pid == 'canadian-security-intelligence-service' and l == 'fr':
+        for dataset_id in (
+            'd77a24fe-eb38-4d02-8e00-32148a708b11',
+            'f3b563cc-e1cb-4889-88a1-30e93d38cd68',
+            '479112da-a42a-4bf7-91bc-f40f810050a9',
+            '09337323-a186-4884-b758-f21fedd71727',
+            '633ea9e6-1d4c-4372-8627-36f02c1969ad',
+        ):
+            body = body.replace(
+                f'href="https://open.canada.ca/data/en/dataset/{dataset_id}"',
+                f'href="https://ouvert.canada.ca/data/fr/dataset/{dataset_id}"',
+            )
     return START + body + END
 
 
