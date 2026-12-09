@@ -42,49 +42,46 @@ async function verify(browser,lang,width){
     const cards=page.locator('#gce-home-hub .gce-hub-card');
     assert.deepEqual(await cards.locator('h2').allTextContents(),langs[lang].cards);
     assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(x=>new URL(x.href).hash)),['#department-data','#equity-groups','#equity-data']);
-    for(const [i,name] of ['departments','groups'].entries()){
-      const summary=page.locator('.gce-hub-'+name+' .gce-hub-links>summary');
-      await summary.waitFor();
-      await page.waitForFunction(({name,label})=>document.querySelector('.gce-hub-'+name+' .gce-hub-links>summary')?.getAttribute('aria-label')===label,{name,label:langs[lang].sections[i]});
+    const checks=require('./home-specialized-links.json');
+    const french={
+      'racism-hazard-prevention/':'racism-hazard-prevention/index-fr.html','career-development/':'career-development/index-fr.html','recourse/':'recourse/fr/',
+      'communities/indigenous/':'communities/indigenous/fr.html','racialized-racises/asian/':'racialized-racises/asian/fr.html',
+      'isc/black-employees/':'isc/black-employees/fr.html','isc/indigenous-employees/':'isc/indigenous-employees/fr.html'
+    };
+    for(const [col,groups] of Object.entries(checks)){
+      const card=page.locator('.gce-hub-'+col);
+      assert.equal(await card.locator('details').count(),0,'specialized links must be visible without opening menus');
+      assert.equal(await card.locator('.gce-public-lane').count(),groups.length);
+      for(const [i,[id,heading,en,fr,rows]] of groups.entries()){
+        const section=card.locator('.gce-public-lane').nth(i), main=section.locator('h3>a'), links=section.locator(':scope>ul>li>a');
+        assert.equal(await main.textContent(),lang==='fr'?fr:en);
+        assert.equal(await links.count(),rows.length);
+        const got=await links.evaluateAll(nodes=>nodes.map(a=>{
+          const url=new URL(a.href),base=new URL('.',location.href),params=new URLSearchParams(url.search),language=params.get('lang');params.delete('lang');
+          return {path:url.pathname.slice(base.pathname.length)+(params.size?'?'+params:''),hash:url.hash,language};
+        }));
+        const wanted=rows.map(([href])=>{
+          const [raw,frag]=href.split('#'),[pathname,query]=raw.split('?'),path=(lang==='fr'&&french[pathname]?french[pathname]:pathname)+(query?'?'+query:'');
+          return {path,hash:frag?'#'+frag:'',language:lang};
+        });
+        assert.deepEqual(got,wanted,'correct localized direct pages and deep links for '+id);
+        for(const [j,a] of (await links.all()).entries()){
+          assert.equal(await a.innerText(),rows[j][lang==='fr'?2:1]);
+          assert.equal(await a.isVisible(),true);
+          assert.ok((await a.boundingBox()).height>=43.5);
+        }
+        if(col==='public'&&heading.startsWith('#')){
+          await main.focus();
+          assert.equal(await main.evaluate(e=>e===document.activeElement),true);
+          await page.keyboard.press('Enter');
+          await page.waitForURL(url=>url.hash===heading);
+          await page.waitForFunction(id=>document.querySelector(id)?.open===true,heading);
+          await page.goto(new URL('?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
+          await page.waitForFunction(l=>document.documentElement.lang.startsWith(l),lang);
+        }
+      }
     }
     const publicCard=page.locator('.gce-hub-public');
-    const lanes=publicCard.locator('.gce-public-lane');
-    const expected=[{
-      heading:['Compare workforce, hiring and survey data','Comparer les données sur l’effectif, l’embauche et les sondages'],
-      parent:'#barrier-start',
-      links:['barrier-comparisons/','public-service-employee-survey/','?topic=workforce#equity-data','staffing.html','?topic=pay#equity-data','where-data-agree.html','sources.html']
-    },{
-      heading:['Workplace resources: racism prevention, accommodation and recourse','Ressources en milieu de travail : prévention du racisme, adaptation et recours'],
-      parent:'#guided-start',
-      links:[lang==='fr'?'racism-hazard-prevention/index-fr.html':'racism-hazard-prevention/','duty-to-accommodate/',lang==='fr'?'recourse/fr/':'recourse/','accessibility-inclusion/',lang==='fr'?'career-development/index-fr.html':'career-development/','youth-and-students/']
-    },{
-      heading:['Equity history, commitments and progress','Histoire de l’équité, engagements et progrès'],
-      parent:'#public-accountability',
-      links:['equity-history/','equity-history/employee-networks/','call-to-action.html','departmental-plans-2026-27/','systemic-change/']
-    }];
-    assert.equal(await lanes.count(),3,'the third card has three named link groups');
-    assert.equal(await publicCard.locator('details').count(),0,'the subpages should not be hidden inside disclosures');
-    for(const [i,lane] of expected.entries()){
-      const section=lanes.nth(i),heading=section.locator(':scope>h3>a'),links=section.locator(':scope>ul>li>a');
-      assert.equal(await heading.textContent(),lane.heading[lang==='fr'?1:0]);
-      assert.equal(await heading.getAttribute('href'),lane.parent);
-      const hrefs=await links.evaluateAll(nodes=>nodes.map(a=>{
-        const url=new URL(a.href), relative=url.pathname.slice(new URL('.',location.href).pathname.length),topic=url.searchParams.get('topic');
-        return {destination:relative+(topic?'?topic='+topic:'')+url.hash,lang:url.searchParams.get('lang')};
-      }));
-      assert.deepEqual(hrefs,lane.links.map(destination=>({destination,lang})),'all direct subpages use their intended language and location');
-      for(const a of await links.all()){
-        assert.equal(await a.isVisible(),true,'subpage links are visible without clicking');
-        assert.ok((await a.boundingBox()).height>=43.5,'subpage links have a usable touch target');
-      }
-      await heading.focus();
-      assert.equal(await heading.evaluate(e=>e===document.activeElement),true);
-      await page.keyboard.press('Enter');
-      await page.waitForURL(url=>url.hash===lane.parent);
-      await page.waitForFunction(id=>document.querySelector(id)?.open===true,lane.parent);
-      await page.goto(new URL('?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
-      await page.waitForFunction(l=>document.documentElement.lang.startsWith(l),lang);
-    }
     const accommodation=publicCard.getByRole('link',{name:langs[lang].accommodation,exact:true});
     assert.equal(await accommodation.count(),1);
     assert.equal(await accommodation.evaluate(x=>new URL(x.href).pathname.endsWith('/duty-to-accommodate/')),true);
@@ -122,7 +119,7 @@ async function verifyNoJavaScript(browser){
     await page.goto(new URL('?lang=fr',base).href,{waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('#department-data a[href*="organizations.html"][href$="#static-org-directory"]').getAttribute('href'),'organizations.html#static-org-directory');
     const column=page.locator('.gce-hub-public');
-    assert.equal(await column.locator('.gce-public-lane li a').count(),18);
+    assert.equal(await column.locator('.gce-public-lane li a').count(),require('./home-specialized-links.json').public.reduce((n,g)=>n+g[4].length,0));
     assert.equal(await column.locator('.gce-public-lane li a').first().isVisible(),true,'the third column subpages remain visible with JS off');
     console.log('Departments panel directory keeps the original link with JavaScript off');
   } finally {await page.close();}
