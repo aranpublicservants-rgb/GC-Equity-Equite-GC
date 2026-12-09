@@ -145,11 +145,10 @@ def panel(id, data):
     gopt=''.join(f'<option value="{i}">{H(name)}</option>' for i,name in enumerate(l['views']))
     links=' · '.join(f'<a href="{DATA}{f}" download>{H(c)}</a>' for f,c in zip(FILES,(l['whole'],l['division'])))
     return f'''<div data-ar6-panel lang="{id}" class="gce-next-{id}">
-<h2 id="ar6-recruitment-title-{id}">{H(l['title'])}</h2>
 <p>{H(l['intro'])}</p>
 <div class="ar6-filters" data-ar6-controls hidden><label>{H(l['year'])}<select data-ar6-year>{yopt}</select></label>
 <label>{H(l['area'])}<select data-ar6-view>{gopt}</select></label></div>
-<div class="cta-scroll" role="region" tabindex="0" aria-labelledby="ar6-recruitment-title-{id}"><table>
+<div class="cta-scroll" role="region" tabindex="0" aria-labelledby="ar6-recruitment-title"><table>
 <caption>{H(l['caption'])} · {years[0].replace('-', '–')} · {H(l['views'][0])}</caption><thead><tr><th scope="col">{H(l['region'])}</th>{heading}</tr></thead>
 <tbody>{byrow}</tbody></table></div>
 <p class="note">{H(l['notes'])} {H(l['detail'])}</p>
@@ -160,7 +159,8 @@ def panel(id, data):
 def region(data):
     config={'data':data,'locales':{k:{**d,'id':k} for k,d in L.items()},'programs':{'en':EN,'fr':FULLFR}}
     raw=json.dumps(config,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
-    return START+'\n<section id="recruitment-applicants-by-region" class="cta-section" aria-label="Recruitment by region / Recrutement par région">\n'+CSS+'\n'+panel('en',data)+'\n'+panel('fr',data)+'\n</section>\n<script id="ar6-recruitment-data" type="application/json">'+raw+'</script>\n'+JS+'\n'+END+'\n\n'
+    title='<h2 id="ar6-recruitment-title">'+''.join(f'<span lang="{id}" class="gce-next-{id}">{H(L[id]['title'])}</span>' for id in ('en','fr'))+'</h2>'
+    return START+'\n<section id="recruitment-applicants-by-region" class="cta-section" aria-labelledby="ar6-recruitment-title">\n'+CSS+'\n'+title+'\n'+panel('en',data)+'\n'+panel('fr',data)+'\n</section>\n<script id="ar6-recruitment-data" type="application/json">'+raw+'</script>\n'+JS+'\n'+END+'\n\n'
 def build(site,data):
     for x in (REF,NAV):
         if site.count(x)!=1:raise ValueError('Staffing anchor changed')
