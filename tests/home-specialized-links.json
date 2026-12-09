@@ -177,8 +177,8 @@
         ],
         [
           "systemic-change/hr-process-toolkit/",
-          "Review HR and staffing processes",
-          "Examiner les processus de RH et de dotation"
+          "HR Process Toolkit: job ads, hiring and language requirements",
+          "Trousse sur les processus de RH : annonces, embauche et exigences linguistiques"
         ],
         [
           "systemic-change/decision-equity-check/",
@@ -209,46 +209,6 @@
           "systemic-change/equity-under-austerity/",
           "Equity under austerity",
           "Équité en période d’austérité"
-        ],
-        [
-          "systemic-change/hr-process-toolkit/#posting",
-          "Review a job advertisement",
-          "Examiner une annonce d’emploi"
-        ],
-        [
-          "systemic-change/hr-process-toolkit/#stages",
-          "Review hiring stages",
-          "Examiner les étapes de l’embauche"
-        ],
-        [
-          "systemic-change/hr-process-toolkit/#barriers",
-          "Find barriers in an HR process",
-          "Repérer les obstacles dans un processus de RH"
-        ],
-        [
-          "systemic-change/hr-process-toolkit/#language-profile",
-          "Review language requirements",
-          "Examiner les exigences linguistiques"
-        ],
-        [
-          "systemic-change/department-evidence-explorer/?lens=accom",
-          "Explore accommodation results",
-          "Explorer les résultats sur l’adaptation"
-        ],
-        [
-          "systemic-change/decision-equity-check/#system",
-          "Review an existing system",
-          "Examiner un système existant"
-        ],
-        [
-          "systemic-change/commitments-tracker/#practices",
-          "Find examples of reported practices",
-          "Trouver des exemples de pratiques déclarées"
-        ],
-        [
-          "systemic-change/commitments-tracker/#responses",
-          "Review responses to recommendations",
-          "Examiner les réponses aux recommandations"
         ]
       ]
     ],
@@ -280,8 +240,8 @@
         ],
         [
           "staffing.html",
-          "Hiring, promotions and departures",
-          "Embauche, promotions et départs"
+          "Public service hiring, promotions and departures",
+          "Embauche, promotions et départs dans la fonction publique"
         ],
         [
           "?topic=pay#equity-data",
@@ -322,11 +282,6 @@
           "Racisme et prévention des risques au travail"
         ],
         [
-          "accessibility-inclusion/",
-          "Accessibility and inclusion",
-          "Accessibilité et inclusion"
-        ],
-        [
           "duty-to-accommodate/",
           "Duty to Accommodate",
           "Obligation d’adaptation"
@@ -335,16 +290,6 @@
           "duty-to-accommodate/evidence.html",
           "Accommodation Evidence Library",
           "Bibliothèque des données sur l’obligation d’adaptation"
-        ],
-        [
-          "duty-to-accommodate/#accessibility",
-          "Employer accessibility audits and plans",
-          "Vérifications et plans d’accessibilité des employeurs"
-        ],
-        [
-          "duty-to-accommodate/#employees",
-          "How to request accommodation",
-          "Comment demander une mesure d’adaptation"
         ],
         [
           "recourse/",
@@ -386,13 +331,8 @@
         ],
         [
           "equity-history/employee-networks/",
-          "History of employee advocacy and networks",
-          "Histoire de la défense des intérêts des employés et des réseaux"
-        ],
-        [
-          "equity-history/employee-networks/historical-research/",
-          "Employee network historical research",
-          "Recherche historique sur les réseaux d’employés"
+          "History and research on employee advocacy and networks",
+          "Histoire et recherche sur la défense des intérêts et les réseaux du personnel"
         ],
         [
           "equity-history/employee-networks/support-tracker/",
@@ -401,13 +341,13 @@
         ],
         [
           "call-to-action.html",
-          "Call to Action commitments and results",
-          "Engagements et résultats de l’appel à l’action"
+          "Call to Action: commitments and results across the public service",
+          "Appel à l’action : engagements et résultats dans la fonction publique"
         ],
         [
           "departmental-plans-2026-27/",
-          "Departmental plans",
-          "Plans ministériels"
+          "Compare departmental plans",
+          "Comparer les plans ministériels"
         ],
         [
           "reports.html",

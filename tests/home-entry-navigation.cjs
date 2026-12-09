@@ -48,6 +48,13 @@ async function verify(browser,lang,width){
       'communities/indigenous/':'communities/indigenous/fr.html','racialized-racises/asian/':'racialized-racises/asian/fr.html',
       'isc/black-employees/':'isc/black-employees/fr.html','isc/indigenous-employees/':'isc/indigenous-employees/fr.html'
     };
+    // Ignore filters and anchors when counting actual pages. A home-section jump is not a separate page.
+    const home=await page.evaluate(()=>new URL('.',location.href).pathname);
+    const specialized=await page.locator('#gce-home-hub .gce-public-lane a').evaluateAll(nodes=>nodes.map(a=>new URL(a.href).pathname));
+    const destinations=specialized.map(p=>p.replace(/\/index\.html$/,'/').replace(/\/$/,''));
+    const pages=destinations.filter(p=>p!==home.replace(/\/$/,''));
+    assert.equal(new Set(pages).size,pages.length,'each actual page appears in only one homepage group');
+    assert.equal(pages.length,60,'all distinct specialized destinations are still visible');
     for(const [col,groups] of Object.entries(checks)){
       const card=page.locator('.gce-hub-'+col);
       assert.equal(await card.locator('details').count(),0,'specialized links must be visible without opening menus');
@@ -64,7 +71,7 @@ async function verify(browser,lang,width){
           const [raw,frag]=href.split('#'),[pathname,query]=raw.split('?'),path=(lang==='fr'&&french[pathname]?french[pathname]:pathname)+(query?'?'+query:'');
           return {path,hash:frag?'#'+frag:'',language:lang};
         });
-        assert.deepEqual(got,wanted,'correct localized direct pages and deep links for '+id);
+        assert.deepEqual(got,wanted,'correct localized pages and section jumps for '+id);
         for(const [j,a] of (await links.all()).entries()){
           assert.equal(await a.innerText(),rows[j][lang==='fr'?2:1]);
           assert.equal(await a.isVisible(),true);
