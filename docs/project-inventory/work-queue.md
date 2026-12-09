@@ -158,6 +158,11 @@ The historical capability inventory and work records below remain intact for tra
 
 ## Demonstrated outstanding items
 
+### Dec. 8 — CAP-035 / W-008 coverage and missing-evidence navigation
+
+- Report improvement 5 and added visitor improvement: distinguish an absent page section from confirmed publisher suppression or out-of-scope data; add a short guide and practical aggregate-data request advice. Add one bilingual filter to the existing organization coverage table, using the same canonical section IDs in both languages and retaining the selection in the language link. No new visitor-data collection, no new figures or datasets.
+- Generator and generated page changed together. Structural verification: all 247 English and 247 French organization rows map exactly to existing section labels; no row is added or removed. Full generator check, site, keyboard, phone, bilingual and live verification pending. This does not claim a complete department/group/topic-level publisher data-gap inventory.
+
 ### W-001 — CAP-008,CAP-009,CAP-038
 
 - **Priority:** high; **owner:** source-recovery session; **status at baseline:** in progress; verify latest branch before editing
