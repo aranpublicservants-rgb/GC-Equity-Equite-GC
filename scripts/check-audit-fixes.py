@@ -7,7 +7,15 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-subprocess.run(['python3', str(ROOT / 'scripts/build-salary-index.py'), '--check'], check=True)
+# The owner retired this independent index on December 4, 2026. Verify absence instead of regenerating it.
+retired = 'DI_di_disproportionality_index_2017-2025.csv'
+assert not (ROOT / 'data/october-2026' / retired).exists()
+assert not (ROOT / 'data/october-2026/inputs/salary-index-as-received-2026-11-18.csv').exists()
+assert not (ROOT / 'docs/drive-originals/DI_di_disproportionality_index_2017-2025-original.csv').exists()
+for retained in ['DI_medians_salary_by_group_2017-2025.csv', 'DI_cleaned_imputed_salary_counts_2017-2025.csv', 'DI_imputation_estimates_NOT_TBS_PUBLISHED.csv']:
+    assert (ROOT / 'data/october-2026' / retained).is_file(), retained
+for path in ['equity.html', 'explorer.html', 'sources.html', 'gc-workspace.js', 'gc-equity-additions.js', 'assets/hosted-datasets.json']:
+    assert retired not in (ROOT / path).read_text(), path
 subprocess.run(['python3', str(ROOT / 'scripts/update-data-checksums.py'), '--check'], check=True)
 
 model = json.loads((ROOT / 'assets/workspace-data.json').read_text())
@@ -18,11 +26,11 @@ assert 'nothing is estimated' not in page and "rien n'est estimé" not in page
 assert 'id="c_sal" value="143271"' in page
 
 inventory = list(csv.DictReader((ROOT / 'data/october-2026/public-source-inventory.csv').open(newline='')))
-assert sum(r['Type'] == 'Data table' for r in inventory) == 126
-assert 'id="tables">126<' in (ROOT / 'sources.html').read_text()
+assert sum(r['Type'] == 'Data table' for r in inventory) == 125
+assert 'id="tables">125<' in (ROOT / 'sources.html').read_text()
 # A file that exists in Git can still be excluded from the GitHub Pages build.
 excluded = [line.strip()[2:] for line in (ROOT / '_config.yml').read_text().splitlines() if line.strip().startswith('- ')]
-for target in ['data/checksums.sha256', 'data/october-2026/inputs/salary-index-as-received-2026-11-18.csv']:
+for target in ['data/checksums.sha256']:
     assert target in (ROOT / 'sources.html').read_text()
     assert (ROOT / target).is_file()
     assert not any(target == item or target.startswith(item.rstrip('/')+'/') for item in excluded), f'download excluded from publication: {target}'
