@@ -413,19 +413,24 @@ def build_dashboard_and_priority():
         fh = [clean_text(c).lower() for c in fswep_rows[0]]
         full_dash.append(["GC-0253", "FSWEP referrals", "Présentation PFETE", "Public Service - Total", "Fonction publique - Total", "2025-2026", "Published FSWEP referral records", "Dossiers de présentation PFETE publiés", len(fswep_rows) - 1])
 
-    # VHA 1, 2, 3 (Veterans Hiring Act)
-    for reg_id in ("GC-0239", "GC-0240", "GC-0241"):
+    # These publisher tables have separate count columns and units.
+    for reg_id, count_index in (("GC-0239", 5), ("GC-0240", 6), ("GC-0241", 3)):
         rows = read_csv_rows(ROOT / DASH_SOURCES[reg_id])
-        hdr = [clean_text(c).lower() for c in rows[0]]
         for r in rows[1:]:
-            if len(r) < 6:
+            if len(r) <= count_index:
                 continue
             fy = clean_text(r[0])
-            ce = " | ".join(clean_text(r[i]) for i, h in enumerate(hdr) if h.endswith("_e") and clean_text(r[i]))
-            cf = " | ".join(clean_text(r[i]) for i, h in enumerate(hdr) if h.endswith("_f") and clean_text(r[i]))
-            val = parse_num(r[5])
-            if fy and val is not None:
-                prio_vha_drf.append([fy, [f"Veterans Hiring Act: {ce}", f"Loi sur l'embauche des anciens combattants : {cf}"], ["Published count", "Nombre publié"], val, reg_id])
+            val = parse_num(r[count_index])
+            if not fy or val is None:
+                continue
+            if reg_id == "GC-0239":
+                ce = " | ".join(clean_text(r[i]) for i in (1, 3) if clean_text(r[i]))
+                cf = " | ".join(clean_text(r[i]) for i in (2, 4) if clean_text(r[i]))
+                measure = ["Published count", "Nombre publié"]
+            else:
+                ce, cf = clean_text(r[1]), clean_text(r[2])
+                measure = [clean_text(r[3]), clean_text(r[4])] if reg_id == "GC-0240" else ["Eligible people", "Personnes admissibles"]
+            prio_vha_drf.append([fy, [f"Veterans Hiring Act: {ce}", f"Loi sur l'embauche des anciens combattants : {cf}"], measure, val, reg_id])
 
     # Priority inventory (GC-0242) + Priority Entitlements (GC-0255, GC-0256)
     p_inv = defaultdict(int)
@@ -626,6 +631,14 @@ def main():
             dash_full,
         ),
         (
+            "psc-priority-vha-drf.csv",
+            ["period", "category_en", "category_fr", "measure_en", "measure_fr", "published_value", "register_id"],
+            [
+                [period, *category, *measure, int(value) if value == int(value) else value, source_id]
+                for period, category, measure, value, source_id in prio_vha_drf
+            ],
+        ),
+        (
             "psc-ar6-applicants-and-staffing-audits.csv",
             ["register_id", "period", "category_en", "category_fr", "value"],
             ar6_full,
@@ -794,7 +807,7 @@ def main():
                 "sourceUrl": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
                 "sourceLabelEn": "PSC Open Data: Priority Entitlements, VHA & DRF Indicators",
                 "sourceLabelFr": "Données ouvertes de la CFP : Droits de priorité, LEAC et indicateurs CMR",
-                "csvPath": "data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv",
+                "csvPath": "data/wave3-psc-staffing-2026-12/psc-priority-vha-drf.csv",
                 "noteEn": "External time to staff (GC-0257) is reported in median calendar days; outside-NCR hires (GC-0259) are percentages; other rows are counts.",
                 "noteFr": "Le délai d'embauche externe (GC-0257) est en jours civils médians; les embauches hors RCN (GC-0259) sont en pourcentage; les autres lignes sont des nombres.",
                 "filterCol": 4,
