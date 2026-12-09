@@ -667,7 +667,7 @@ function publicTables(){
  if(repRows.length)out+=sCard('public-representation',L('Workforce representation, 2025 and historical series','Représentation au sein de l’effectif, en 2025 et au fil du temps'),
   L('Treasury Board representation data for the core public administration. Other respondent groups do not necessarily have a corresponding published workforce series. Groups overlap.','Données du Conseil du Trésor sur la représentation dans l’administration publique centrale. Les autres groupes de répondants n’ont pas nécessairement de série correspondante sur l’effectif. Les groupes se chevauchent.'),
   table(L('Published workforce representation','Représentation publiée au sein de l’effectif'),repHead,repRows,'public-workforce-representation'),
-  L('Treasury Board Secretariat annual equity statistics','Statistiques annuelles sur l’équité du Conseil du Trésor'),source.tbs);
+  L('Treasury Board Secretariat annual equity statistics','Statistiques annuelles sur l’équité du Conseil du Trésor'),L(source.tbs,'https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion.html'));
  out+=publicOrganizationComparison();
  // 1998–2025 long historical series not represented by the annual file.
  const historical=m.HIST;
