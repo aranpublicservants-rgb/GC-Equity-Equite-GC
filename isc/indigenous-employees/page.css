@@ -46,3 +46,9 @@ html[data-theme="contrast"] .isc-black-evidence a{color:#ff0}
 .isc-black-evidence #main .page-heading > .isc-overview-stat {
   font-size: 1rem;
 }
+
+/* Keep the profile’s help links near the heading on small screens. */
+.isc-indigenous-evidence #main .page-heading{padding:.65rem .85rem}
+.isc-indigenous-evidence #main .page-heading > h1{font-size:clamp(1.5rem,3.5vw,2.2rem);line-height:1.2;margin:.28rem 0 .4rem;padding:.28rem .48rem}
+.isc-indigenous-evidence #main .page-heading > p{line-height:1.35;margin:.25rem 0}
+.isc-indigenous-evidence #main .page-heading > .isc-help-first{font-size:1rem;margin:.35rem 0 .65rem}

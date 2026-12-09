@@ -41,22 +41,22 @@ HUB = 'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/
 T = {
  'en': dict(lang='en-CA', title='Indigenous employees at Indigenous Services Canada | GC Equity',
   h1='Indigenous employees at ISC', eyebrow='ISC employee group',
-  to_fr='Français', to_fr_href='fr.html', back='Equity at Indigenous Services Canada',
+  to_fr='Français', to_fr_href='fr.html', back='Equity at ISC',
   back_href='../', toc_label='On this page',
   rights_title='Indigenous Peoples are rights holders',
   rights=['First Nations, Inuit and Métis Peoples hold rights that Canada recognizes and affirms in section 35 of the Constitution Act, 1982. Those rights are not limited to the employment equity framework, and this page does not treat Indigenous employees only as an equity-deserving group.',
           'Canada’s obligation to dismantle systemic barriers faced by Indigenous people is legal, moral and historical. It exists beyond employment equity and includes the obligation to correct the treatment of the First Peoples of Canada. Employment equity data is used here as one source of evidence about where barriers may exist at ISC.'],
   ov_rep='of ISC employees counted for employment equity identified as Indigenous, March 31, 2025.',
-  ov_disc='of Indigenous survey respondents at ISC reported discrimination at work in the previous 12 months (Q65).',
-  ov_staff='of Indigenous respondents at ISC said biases or barriers disadvantaged them in a staffing process (STA_14A).',
+  ov_disc='of Indigenous respondents at ISC reported discrimination at work in the past 12 months in the 2024 Public Service Employee Survey (Q65).',
+  ov_staff='of Indigenous respondents at ISC reported being disadvantaged by bias or barriers in a staffing process in the 2025 Staffing and Non-Partisanship Survey (STA_14A).',
   sec_rep='Workforce representation', rep_intro='Representation is the share of employees who self-identified as Indigenous in the core public administration. The source publishes workforce availability for this group, which is shown as published, not as a target.',
   rep_cap='Indigenous representation at ISC, March 31, 2021 to 2025',
   rep_cols=['Year', 'Indigenous employees', 'Representation (%)', 'Workforce availability (%), as published'],
   rep_src='Source: Treasury Board of Canada Secretariat, Employment equity annual reports, representation by department (March 31, 2017 to 2025).',
-  sec_exp='Employee experience, 2024 survey', exp_intro='These results describe Indigenous survey respondents at ISC, not all Indigenous employees. Each row shows the rounded response base. A question asked only of people who gave a particular answer has a smaller base. This page does not show an ISC-wide comparison for each question; the ISC department profile has overall ISC results.',
+  sec_exp='Employee experience, 2024 survey', exp_intro='These results describe Indigenous survey respondents at ISC, not all Indigenous employees. Each row shows the rounded response base. A question asked only of people who gave a particular answer has a smaller base. For context, the department profile shows overall ISC results, which include Indigenous respondents.',
   exp_cols=['Question', 'Indigenous respondents at ISC (%)', 'Rounded base'],
   exp_src='Source: 2024 Public Service Employee Survey open data, as used on the ISC department profile.',
-  sec_staff='Staffing survey, 2025', staff_intro='Results from the 2025 Staffing and Non-Partisanship Survey. Indigenous and all-respondent results are weighted. The ISC extract used here does not record a base for each result, so this page does not show one.',
+  sec_staff='Staffing survey, 2025', staff_intro='Results from the 2025 Staffing and Non-Partisanship Survey. The published percentages are weighted. “All respondents at ISC” includes Indigenous respondents; the columns are not separate groups. The extract does not provide a response base for each result. These are survey responses, not administrative counts of hires or promotions.',
   staff_cols=['Question', 'Indigenous respondents at ISC (%)', 'All respondents at ISC (%)'],
   staff_src='Source: Public Service Commission of Canada, 2025 Staffing and Non-Partisanship Survey open data (seven staffing questions by organization and group).',
   sec_gaps='Evidence gaps', gaps=['The ISC extract used here does not include a hiring or promotion breakdown for Indigenous employees, so this page makes no claim about appointments.',
@@ -65,29 +65,29 @@ T = {
    'Questions with small response bases (for example, accommodation questions Q85 to Q87) are unstable and should be read with the base shown.'],
   sec_src='Sources and downloads', src_intro='Download the extracts used on this page. Each CSV keeps the English and French labels and the source.',
   dl=['Representation (CSV)', 'Employee experience (CSV)', 'Staffing survey (CSV)'],
-  links=[('Equity at ISC (department profile)', ISC_PROFILE), ('Indigenous public servants across the federal public service', HUB)],
+  links=[('Indigenous public servants across the federal public service', HUB)],
   nav=[('representation','Workforce representation'),('experience','Employee experience'),('branches','Results by branch'),('staffing','Staffing survey'),('gaps','Evidence gaps'),('sources','Sources and downloads')],
   sec_branch='Results by branch', branch_intro='These are second-level organizational units as named in the 2024 survey. Results are for Indigenous respondents in each unit. A missing result is not zero, and small response bases (under 30) are unstable, so do not rank units on them.', branch_cols=['Unit', 'Q65 discrimination (%)', 'Q58 harassment (%)', 'Q42 recourse without fear (%)', 'Q12 feel valued (%)', 'Base (Q65)'], branch_src='Source: 2024 Public Service Employee Survey, ISC branch results (Indigenous respondents), as retained in the ISC equity explorer.', branch_dl='Download branch results (CSV)',
   pct_fmt=lambda v: f'{v}%', pub_na='Not published', na_note='Not published (not zero).',
   stat_n='Indigenous employees, March 31, 2025', stat_s='Indigenous respondents reporting discrimination (Q65)', stat_t='Indigenous respondents reporting barriers in staffing (STA_14A)'),
  'fr': dict(lang='fr-CA', title='Employés autochtones à Services aux Autochtones Canada | Équité-GC',
   h1='Employés autochtones à SAC', eyebrow='Groupe d’employés de SAC',
-  to_fr='English', to_fr_href='index.html', back='L’équité à Services aux Autochtones Canada',
+  to_fr='English', to_fr_href='index.html', back='L’équité à SAC',
   back_href='../?lang=fr', toc_label='Sur cette page',
   rights_title='Les peuples autochtones sont titulaires de droits',
   rights=['Les peuples des Premières Nations, inuit et métis détiennent des droits que le Canada reconnaît et confirme à l’article 35 de la Loi constitutionnelle de 1982. Ces droits ne se limitent pas au cadre de l’équité en matière d’emploi, et cette page ne traite pas les employés autochtones seulement comme un groupe visé par l’équité.',
           'L’obligation du Canada de démanteler les obstacles systémiques auxquels font face les peuples autochtones est juridique, morale et historique. Elle dépasse l’équité en matière d’emploi et comprend l’obligation de corriger le traitement réservé aux Premiers Peuples du Canada. Les données d’équité servent ici de source de preuves sur les endroits où des obstacles peuvent exister à SAC.'],
   ov_rep='des employés de SAC comptés aux fins de l’équité en matière d’emploi se sont déclarés autochtones, au 31 mars 2025.',
-  ov_disc='des répondants autochtones de SAC ont signalé de la discrimination au travail au cours des 12 derniers mois (Q65).',
-  ov_staff='des répondants autochtones de SAC ont dit que des préjugés ou des obstacles les ont désavantagés dans un processus de dotation (STA_14A).',
+  ov_disc='des répondants autochtones à SAC ont signalé de la discrimination au travail au cours des 12 derniers mois dans le Sondage auprès des fonctionnaires fédéraux de 2024 (Q65).',
+  ov_staff='des répondants autochtones à SAC ont dit que des préjugés ou des obstacles les avaient désavantagés dans un processus de dotation, selon le Sondage sur la dotation et l’impartialité politique de 2025 (STA_14A).',
   sec_rep='Représentation dans l’effectif', rep_intro='La représentation correspond à la part des employés qui se sont déclarés autochtones dans l’administration publique centrale. La source publie une disponibilité de la main-d’œuvre pour ce groupe; elle est présentée telle que publiée, et non comme une cible.',
   rep_cap='Représentation autochtone à SAC, du 31 mars 2021 au 31 mars 2025',
   rep_cols=['Année', 'Employés autochtones', 'Représentation (%)', 'Disponibilité de la main-d’œuvre (%), telle que publiée'],
   rep_src='Source : Secrétariat du Conseil du Trésor du Canada, Rapports annuels sur l’équité en matière d’emploi, représentation par ministère (31 mars 2017 à 2025).',
-  sec_exp='Expérience des employés, sondage de 2024', exp_intro='Ces résultats décrivent les répondants autochtones à SAC, et non l’ensemble des employés autochtones. Chaque ligne indique la base de réponses arrondie. Une question posée seulement aux personnes ayant donné une réponse précise a une base plus petite. Cette page ne présente pas de comparaison à l’échelle de SAC pour chaque question; le profil de SAC contient les résultats d’ensemble.',
+  sec_exp='Expérience des employés, sondage de 2024', exp_intro='Ces résultats décrivent les répondants autochtones à SAC, et non l’ensemble des employés autochtones. Chaque ligne indique la base de réponses arrondie. Une question posée seulement aux personnes ayant donné une réponse précise a une base plus petite. Le profil ministériel présente les résultats d’ensemble de SAC, qui incluent les réponses des personnes autochtones.',
   exp_cols=['Question', 'Répondants autochtones de SAC (%)', 'Base arrondie'],
   exp_src='Source : Données ouvertes du Sondage auprès des fonctionnaires fédéraux de 2024, telles qu’utilisées dans le profil de SAC.',
-  sec_staff='Sondage sur la dotation, 2025', staff_intro='Résultats du Sondage sur la dotation et l’impartialité politique de 2025. Les résultats autochtones et ceux de l’ensemble des répondants sont pondérés. Le fichier de SAC utilisé ici n’indique pas la base de chaque résultat; la page n’en affiche donc aucune.',
+  sec_staff='Sondage sur la dotation, 2025', staff_intro='Résultats du Sondage sur la dotation et l’impartialité politique de 2025. Les pourcentages publiés sont pondérés. La colonne « Ensemble des répondants à SAC » comprend les répondants autochtones; les deux colonnes ne représentent pas des groupes distincts. L’extrait ne donne pas la base de réponses de chaque résultat. Il s’agit de réponses au sondage, et non de données administratives sur les embauches ou les promotions.',
   staff_cols=['Question', 'Répondants autochtones de SAC (%)', 'Ensemble des répondants de SAC (%)'],
   staff_src='Source : Commission de la fonction publique du Canada, données ouvertes du Sondage sur la dotation et l’impartialité politique de 2025 (sept questions sur la dotation par organisation et groupe).',
   sec_gaps='Lacunes dans les données', gaps=['Le fichier de SAC utilisé ici ne comprend pas de ventilation de l’embauche ou de l’avancement pour les employés autochtones; cette page ne fait donc aucune affirmation sur les nominations.',
@@ -96,7 +96,7 @@ T = {
    'Les questions dont la base de réponses est petite (par exemple les questions sur les mesures d’adaptation Q85 à Q87) sont instables et doivent être lues avec la base indiquée.'],
   sec_src='Sources et téléchargements', src_intro='Téléchargez les extraits utilisés sur cette page. Chaque fichier CSV conserve les libellés en anglais et en français ainsi que la source.',
   dl=['Représentation (CSV)', 'Expérience des employés (CSV)', 'Sondage sur la dotation (CSV)'],
-  links=[('L’équité à SAC (profil ministériel)', ISC_PROFILE + '?lang=fr'), ('Employés autochtones dans l’ensemble de la fonction publique fédérale', HUB + '?lang=fr')],
+  links=[('Employés autochtones dans l’ensemble de la fonction publique fédérale', HUB + '?lang=fr')],
   nav=[('representation','Représentation dans l’effectif'),('experience','Expérience des employés'),('branches','Résultats par direction'),('staffing','Sondage sur la dotation'),('gaps','Lacunes dans les données'),('sources','Sources et téléchargements')],
   sec_branch='Résultats par direction', branch_intro='Il s’agit des unités organisationnelles de deuxième niveau telles qu’elles figurent dans le sondage de 2024. Les résultats portent sur les répondants autochtones de chaque unité. Un résultat manquant ne vaut pas zéro, et les petites bases (moins de 30) sont instables; ne classez pas les unités à partir de celles-ci.', branch_cols=['Unité', 'Q65 discrimination (%)', 'Q58 harcèlement (%)', 'Q42 recours sans crainte (%)', 'Q12 se sentent valorisés (%)', 'Base (Q65)'], branch_src='Source : Sondage auprès des fonctionnaires fédéraux de 2024, résultats par direction de SAC (répondants autochtones), tels que conservés dans l’explorateur d’équité de SAC.', branch_dl='Télécharger les résultats par direction (CSV)',
   pct_fmt=lambda v: f'{v}'.replace('.', ',') + ' %', pub_na='Non publié', na_note='Non publié (ne vaut pas zéro).',
@@ -122,6 +122,41 @@ def table(caption, cols, rows, lang):
     body = ''.join('<tr>' + ''.join((f'<th scope="row">{E(c)}</th>' if i == 0 else f'<td>{E(c)}</td>') for i, c in enumerate(r)) + '</tr>' for r in rows)
     return (f'<div class="table-scroll" role="region" tabindex="0" aria-label="{E(caption)}"><table>'
             f'<caption>{E(caption)}</caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
+
+def front_door(lang):
+    is_fr = lang == 'fr'
+    labels = (
+        ('Besoin d’aide au travail?', 'Assistant de recours', 'Mesures d’adaptation', 'Syndicat ou convention collective') if is_fr else
+        ('Need help at work?', 'Recourse Assistant', 'Workplace accommodation', 'Union or collective agreement')
+    )
+    routes = (f'../../recourse/companion/?lang={lang}', f'../../duty-to-accommodate/?lang={lang}#employees',
+              f'../../recourse/?lang={lang}#union')
+    links = ' · '.join(f'<a href="{E(url)}">{E(label)}</a>' for label, url in zip(labels[1:], routes))
+    return f'<p class="isc-help-first"><strong>{E(labels[0])}</strong> {links}</p>'
+
+
+def overall_pses_href(lang):
+    return '../?lang=fr#experience-fr' if lang == 'fr' else '../?lang=en#experience'
+
+
+def representation_chart(lang, values):
+    title = ('Part des employés de SAC qui se sont déclarés autochtones, de 2021 à 2025' if lang == 'fr'
+             else 'Share of ISC employees who self-identified as Indigenous, 2021 to 2025')
+    scale = ('Échelle : 0 à 100 %.' if lang == 'fr' else 'Scale: 0 to 100%.')
+    lines = []
+    for idx, (year, row) in enumerate(sorted(values.items())):
+        val = row[2]
+        if val is None:
+            continue
+        y = 10 + 27 * idx
+        lines.append(f'<text x="0" y="{y + 14}">{E(year)}</text>'
+                     f'<rect x="47" y="{y}" width="212" height="17" rx="2" fill="currentColor" opacity=".16"/>'
+                     f'<rect x="47" y="{y}" width="{212 * val / 100:.2f}" height="17" rx="2" fill="currentColor"/>'
+                     f'<text x="275" y="{y + 14}">{E(pct(val, lang))}</text>')
+    return (f'<figure style="margin:1rem 0"><figcaption><strong>{E(title)}</strong> {E(scale)}</figcaption>'
+            f'<svg aria-hidden="true" width="100%" viewBox="0 0 340 145" '
+            f'style="display:block;max-width:25rem;height:auto" fill="currentColor" font-size="14">{"".join(lines)}</svg></figure>')
+
 
 def build(lang):
     t = T[lang]
@@ -207,6 +242,7 @@ def build(lang):
 <p><a href="{t['back_href']}">{E(t['back'])}</a> · <a hreflang="{'en' if lang == 'fr' else 'fr'}" lang="{'en' if lang == 'fr' else 'fr'}" data-language-sibling href="{t['to_fr_href']}">{E(t['to_fr'])}</a></p>
 <p class="eyebrow">{E(t['eyebrow'])}</p>
 <h1>{E(t['h1'])}</h1>
+{front_door(lang)}
 <p class="isc-overview-stat"><strong>{E(rep_disp)}</strong> {E(t['ov_rep'])}</p>
 <p class="isc-overview-stat"><strong>{E(disc)}</strong> {E(t['ov_disc'])}</p>
 <p class="isc-overview-stat"><strong>{E(staffv)}</strong> {E(t['ov_staff'])}</p>
@@ -219,12 +255,13 @@ def build(lang):
 <section id="representation" aria-labelledby="representation-title">
 <h2 id="representation-title">{E(t['sec_rep'])}</h2>
 <p>{E(t['rep_intro'])}</p>
+{representation_chart(lang, rep_rows)}
 {table(cap_rep, t['rep_cols'], rep_table_rows, lang)}
 <p class="source">{E(t['rep_src'])} <a href="{TBS}">{'Rapport source' if lang == 'fr' else 'Published source and definitions'}</a> · <a href="representation-isc.csv">{'Télécharger (CSV)' if lang == 'fr' else 'Download (CSV)'}</a></p>
 </section>
 <section id="experience" aria-labelledby="experience-title">
 <h2 id="experience-title">{E(t['sec_exp'])}</h2>
-<p>{E(t['exp_intro'])}</p>
+<p>{E(t['exp_intro'])} <a href="{overall_pses_href(lang)}">{'Consulter les résultats d’ensemble de SAC' if lang == 'fr' else 'See overall ISC survey results'}</a>.</p>
 {table(t['sec_exp'], t['exp_cols'], exp_rows, lang)}
 <p class="source">{E(t['exp_src'])} <a href="{PSES}">{'Données source' if lang == 'fr' else 'Source data'}</a> · <a href="pses-2024-isc-indigenous.csv">{'Télécharger (CSV)' if lang == 'fr' else 'Download (CSV)'}</a></p>
 </section>
