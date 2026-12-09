@@ -6472,6 +6472,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-staffing-ar6-recruitment.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -6499,6 +6500,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-staffing-ar6-recruitment.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
