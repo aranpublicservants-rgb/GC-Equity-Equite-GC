@@ -284,6 +284,21 @@ def build_ar1_and_youth():
 def build_ar4_cross_placed():
     pe = json.loads((ROOT / SRC_PSC_EQUITY).read_text(encoding="utf-8"))
     groups = pe["groups"]
+    # Use original PSC percentages, not the pre-rounded dashboard JSON.
+    raw = {}
+    for filename, descriptions in [
+        ("ar4a.csv", {"Percentage of applicants": "Applicants to external advertised processes"}),
+        ("ar4b.csv", {"Percentage of Student Applicants": "Student applicants", "Percentage of Student Hires": "Student hires"}),
+        ("ar4c.csv", {"Percentage of appointments to the public service": "Appointments (indeterminate or terms of 3 months or more)"}),
+    ]:
+        with (ROOT / "data/psc" / filename).open(encoding="utf-8-sig", newline="") as stream:
+            for row in csv.DictReader(stream):
+                fy = (row.get("fiscal_year") or row["FISCAL_YEAR"]).replace("_", "-")
+                key = (fy, descriptions[row["description_e"]], row["emp_equity_designated_group_e"])
+                if key in raw:
+                    raise ValueError(f"Duplicate AR4 source row: {key}")
+                value = row["n"].strip()
+                raw[key] = float(Decimal(value).quantize(Decimal("0.1"))) if value else None
     full, compact = [], []
     for stage_data, stage_en, stage_fr, register_id in [
         (pe["applicants"], "Applicants to external advertised processes", "Candidatures aux processus externes annoncés", "GC-0223"),
@@ -296,9 +311,11 @@ def build_ar4_cross_placed():
                 if group not in groups:
                     continue
                 en, fr = map(clean_text, groups[group])
-                value = round(val, 1) if isinstance(val, (int, float)) else parse_num(val)
+                value = raw.pop((fy, stage_en, en))
                 full.append([fy, stage_en, stage_fr, en, fr, value, register_id])
                 compact.append([fy, [stage_en, stage_fr], [en, fr], value])
+    if raw:
+        raise ValueError(f"Unmapped AR4 source rows: {len(raw)}")
     return full, compact
 
 
