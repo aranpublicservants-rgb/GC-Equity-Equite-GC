@@ -345,7 +345,7 @@ f099aabedc46dfb45558cf811e9f83656295ac39bdb835ced80754693741b4e5  data/departmen
 9b42ea50331635aa5ba795552d59e147cfc44c057974949d98b177994e9062c4  data/department-profiles/veterans-review-and-appeal-board-232c64f5.json.gz.b64
 e1e0a341833641c9ac0be98ecffdcd8e71c7140075e562ed371b3cd74565743c  data/department-profiles/women-and-gender-equality-canada-6ba70f99.json.gz.b64
 a2b59e64114f3c15ba50e5bc11d7aee25f1752ba3ba68c0c1e509f79bbdbd2f3  data/departmental-ee-series.csv
-774e11e6a52c8602d0f353df3122773aea3cc54a0a8e378c5a173b0bf04b7c10  data/departmental-verified-2026-12/cansofcom-pses2024-by-group.csv
+9120ca193f82ea6896c144946ed8e1c314b40cd1a5214be3ff975e9f3db9c5a5  data/departmental-verified-2026-12/cansofcom-pses2024-by-group.csv
 de62ea161f953ae40af49cbe9dd5f2f845248a874c4d664b04abd8fb973ba58a  data/departmental-verified-2026-12/cra-representation-2024-25.csv
 c8ef15ce584063a22ce7992b547ba6ce96d1a3d75a1e1ea9311beee57e73b5d9  data/departmental-verified-2026-12/crcc-population-and-executive-share-2010-2026.csv
 44760f69705980f208c2ed78ce59de1254d3e037db092d984b4e0146eee7e0db  data/departmental-verified-2026-12/dnd-ombudsman-program-fte.csv
@@ -4086,8 +4086,9 @@ cba01ad7130e927f513d99e6f3d2e5af5e51021184038adfb45985ecafcd5cd2  data/wave2-pse
 1c4b9ecb1963035acc1e5262244bc19dd79813fe1528d91a7ef5f37ce74ca034  data/wave3-psc-staffing-2026-12/psc-ar4-equity-funnel-cross-placed.csv
 ddd93b3fc4f3450e8ba038576d76475fd8211d5b19d98be7cedb21f2e1b11c42  data/wave3-psc-staffing-2026-12/psc-ar6-applicants-and-staffing-audits.csv
 851824a628060cf457683d4b5bd4a4abb0b7a999af99e8d0a85cf1349dec50ca  data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+f2f0e6c0cdccb5b9578c8fb7d44a20d8bbd48b20eaac48a3e8ff048d7e5dad22  data/wave3-psc-staffing-2026-12/psc-priority-vha-drf.csv
 eaab8b57bf33d283c07bbe7abb16756bf494f62b60a90482e9a468153826b767  data/wave3-psc-staffing-2026-12/psc-special-studies-ee-separations-acting-nonadv-citizenship.csv
-37726d54a40f69aad9225a8f6d97f560d6a8689953dbafbd954235297cc32a4a  data/wave3-psc-staffing-2026-12/wave3-summary.json
+18276def6af0ffeda17ecb3f85fa1d6e95b46c4847e6763777ac92c2cbe4ac18  data/wave3-psc-staffing-2026-12/wave3-summary.json
 f350f84d65ba4b5a3513511e633a6a9ad5e040d1047bb06c50f8bc12732cf484  data/wave4-tbs-employers-2026-12/separate-and-departmental-employers-ee.csv
 ad8dfb12d2f09eb55e178f029b751b03e9a7378748c85d632013337cf5db4da6  data/wave4-tbs-employers-2026-12/tbs-departmental-representation-women-indigenous-pwd-vm-black.csv
 b62137dd11985395950cbcc7663d066facb5cd6470c9d44c14366db04e8db965  data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv

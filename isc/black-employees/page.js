@@ -298,7 +298,6 @@
       }
       limit(survey,t('Black respondents who answered yes to the same question. The federal result includes ISC. The difference is descriptive; it does not establish what caused it.','Répondants noirs ayant répondu oui à la même question. Le résultat fédéral comprend SAC. L’écart est descriptif et ne permet pas d’en établir la cause.'));
       source(survey,'#staffing-survey',t('See the ISC question and all responses','Voir la question et toutes les réponses de SAC'));
-      source(survey,'../../communities/black/?lang='+lang+'#black-staffing-2025',t('See the federal comparison and its source','Voir la comparaison fédérale et sa source'));
       const rep=card(t('Treasury Board, March 31, 2025','Conseil du Trésor, 31 mars 2025'),
         t('Black employees in the ISC workforce','Personnel noir dans l’effectif de SAC'));
       const workforce=only(d.subgroups.filter(r=>r.en==='Black' && r.source==='tbs-subgroups' && r.year===2025));
@@ -340,8 +339,7 @@
       const branch=card(t('Public Service Employee Survey, 2024','Sondage auprès des fonctionnaires fédéraux, 2024'),
         t('Compare published results by ISC branch','Comparer les résultats publiés par secteur de SAC'));
       limit(branch,t('Some branch results are not published. Check the response counts beside any result and avoid ranking branches with small counts.','Certains résultats par secteur ne sont pas publiés. Consultez les nombres de réponses et évitez de classer les secteurs dont les effectifs sont faibles.'));
-      source(branch,'../../branch-equity.html?lang='+lang+'&q65org=isc&q65group=Black#q65-comparisons',
-        t('Open the branch comparison for Black and non-Black respondents','Ouvrir la comparaison par secteur pour les répondants noirs et non noirs'));
+      source(branch,'#branches',t('See ISC results by branch','Voir les résultats par secteur à SAC'));
     };
     const draw = () => {
       grid.replaceChildren();
