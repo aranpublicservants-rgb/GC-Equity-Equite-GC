@@ -76,7 +76,20 @@ const server=http.createServer((req,res)=>{
     const csvTable=card.locator('table');
     await csvTable.waitFor();
     assert.equal(await csvTable.count(),1);
-    assert.equal(await csvTable.locator('tbody tr').filter({hasText:'55 and over'}).locator('td').nth(2).innerText(),'90.00%');
+    const ageHead=csvTable.getByRole('columnheader',{name:'Aboriginal Peoples - Autochtones',exact:true});
+    assert.equal(await ageHead.count(),1);
+    assert.equal(await ageHead.getAttribute('scope'),'col');
+    const ageRow=csvTable.getByRole('row').filter({has:page.getByRole('rowheader',{name:'55 and over',exact:true})});
+    assert.equal(await ageRow.count(),1);
+    assert.equal(await ageRow.getByRole('rowheader',{name:'55 and over',exact:true}).getAttribute('scope'),'row');
+    const ageCell=ageRow.getByRole('cell',{name:'90.00%',exact:true});
+    assert.equal(await ageCell.count(),1);
+    assert(await ageCell.isVisible());
+    assert.equal(await ageCell.evaluate(el=>el.cellIndex),await ageHead.evaluate(el=>el.cellIndex));
+    assert.equal(await note.getAttribute('role'),'note');
+    const noteId=await note.getAttribute('id');
+    assert(noteId);
+    assert.equal(await ageCell.getAttribute('aria-describedby'),noteId);
     console.log('PASS CSIS profile',lang,width);
    } finally {await page.close()}
   })));
