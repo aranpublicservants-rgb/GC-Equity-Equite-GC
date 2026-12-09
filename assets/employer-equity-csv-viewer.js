@@ -42,6 +42,12 @@
     node.textContent = tr(en, fr, context || node);
   }
   function makeViewer(link, card) {
+    // One archived publisher file starts with a title row, then its actual headings.
+    const isCsisCard = card.dataset.csisAgePreview === '2018-2019' &&
+      /^csis-age-2018-2019-original(?:-fr)?$/.test(card.id);
+    const path = isCsisCard ? new URL(link.href) : null;
+    const isCsisAge = path && path.origin === location.origin &&
+      path.pathname.endsWith('/data/employer-equity-sources-2026-11/csis/csis-designated-group-members-by-age-range-2018-2019.csv');
     const button = document.createElement('button');
     button.type = 'button'; button.className = 'csv-preview-toggle';
     label(button, 'View table', 'Afficher le tableau', card);
@@ -53,14 +59,14 @@
     const status = document.createElement('p');
     status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
     panel.appendChild(status);
-    let dataset = null, shown = 0;
+    let dataset = null, shown = 0, publishedTitle = null;
     function render() {
       panel.querySelectorAll('table,button.csv-preview-next').forEach(x => x.remove());
       const headers = dataset[0] || [], values = dataset.slice(1), total = values.length;
       const table = document.createElement('table');
       table.className = 'csv-preview-table';
       const caption = document.createElement('caption');
-      caption.textContent = link.textContent.trim(); table.appendChild(caption);
+      caption.textContent = publishedTitle ?? link.textContent.trim(); table.appendChild(caption);
       const thead = document.createElement('thead'), hr = document.createElement('tr');
       headers.forEach(h => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = h; hr.appendChild(th); });
       thead.appendChild(hr); table.appendChild(thead);
@@ -68,7 +74,11 @@
       for (const row of values.slice(0, Math.min(total, shown))) {
         const trNode = document.createElement('tr');
         headers.forEach((_, i) => {
-          const td = document.createElement('td');
+          const td = document.createElement(isCsisAge && i === 0 ? 'th' : 'td');
+          if (isCsisAge && i === 0) td.scope = 'row';
+          if (isCsisAge && i === 2 && row[0] === '55 and over' && row[2] === '90.00%') {
+            td.setAttribute('aria-describedby', card.id + '-note');
+          }
           td.textContent = row[i] == null ? '' : row[i]; trNode.appendChild(td);
         });
         tbody.appendChild(trNode);
@@ -111,8 +121,19 @@
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const content = await response.text();
         if (content.length > 150000) throw new Error('large source');
-        dataset = parseCSV(content);
-        if (!dataset.length) throw new Error('empty source');
+        const parsed = parseCSV(content);
+        if (!parsed.length) throw new Error('empty source');
+        if (isCsisAge) {
+          const [title, headers, ...rows] = parsed;
+          if (!title?.[0]?.startsWith('Distribution of Designated Group Members and Age Range (2018 - 2019)') ||
+              !title.slice(1).every(v => v === '') || headers?.length !== 5 ||
+              headers[0] !== "Age Range - Groupe d'âges" || headers[2] !== 'Aboriginal Peoples - Autochtones' ||
+              !rows.length || !rows.every(row => row.length === headers.length)) {
+            throw new Error('unexpected CSIS age source schema');
+          }
+          publishedTitle = title[0];
+          dataset = [headers, ...rows];
+        } else dataset = parsed;
         shown = PER_PAGE; render();
       } catch (_) {
         status.textContent = tr('Unable to show this table here. Open the CSV link to read the original.',
