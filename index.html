@@ -386,6 +386,7 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
 #gc-dashboard #gce-home-hub .gce-public-lane li{margin:0}
 #gc-dashboard #gce-home-hub .gce-public-lane a{display:flex;align-items:center;min-height:44px;padding:.3rem .15rem;box-sizing:border-box;color:var(--gw-ink,#173044);text-decoration:underline;text-underline-offset:.17em;overflow-wrap:anywhere}
 #gc-dashboard #gce-home-hub .gce-public-lane li a{font-size:.9rem;line-height:1.32}
+#gc-dashboard #gce-home-hub .gce-home-data-cluster{margin:.45rem 0 .15rem}#gc-dashboard #gce-home-hub .gce-home-data-cluster h4{margin:.35rem 0 .12rem;font-size:.86rem;line-height:1.35;font-weight:700;color:var(--gw-ink,#173044)}
 #gc-dashboard #gce-home-hub .gce-public-lane>p{font-size:.84rem;line-height:1.45;margin:.1rem 0 .35rem;color:var(--gw-muted,var(--gw-ink,#173044))}
 #gc-dashboard #gce-home-hub .gce-public-links-stack{display:grid;gap:.65rem;align-content:start;min-width:0}
 </style><noscript><style>#gc-dashboard #gce-home-hub{display:block!important}</style></noscript>
@@ -422,7 +423,6 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
 <li><a href="?orgTopic=experience#department-data" data-gce-en="Employee surveys and experiences" data-gce-fr="Sondages et expériences du personnel">Employee surveys and experiences</a></li>
 <li><a href="?orgTopic=branches#department-data" data-gce-en="Teams and branches" data-gce-fr="Équipes et directions générales">Teams and branches</a></li>
 <li><a href="?orgTopic=staffing#department-data" data-gce-en="Hiring, promotions and departures" data-gce-fr="Embauche, promotions et départs">Hiring, promotions and departures</a></li>
-<li><a href="?orgTopic=commitments#department-data" data-gce-en="Call to Action commitments" data-gce-fr="Engagements liés à l’appel à l’action">Call to Action commitments</a></li>
 <li><a href="?orgTopic=plans#department-data" data-gce-en="Departmental plans" data-gce-fr="Plans ministériels">Departmental plans</a></li>
 <li><a href="?orgTopic=sources#department-data" data-gce-en="Departmental data and downloads" data-gce-fr="Données ministérielles et téléchargements">Departmental data and downloads</a></li>
 </ul>
@@ -477,18 +477,31 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
 </section>
 <section class="gce-public-lane" aria-labelledby="gce-public-lane-data">
 <h3 id="gce-public-lane-data"><a href="#barrier-start" data-gce-en="Compare workforce, hiring and survey data" data-gce-fr="Comparer les données sur l’effectif, l’embauche et les sondages">Compare workforce, hiring and survey data</a></h3>
+<div class="gce-home-data-cluster">
+<h4 data-gce-en="Workforce, pay and staffing" data-gce-fr="Effectif, rémunération et dotation">Workforce, pay and staffing</h4>
 <ul>
-<li><a href="barrier-comparisons/" data-gce-en="Compare workplace barriers" data-gce-fr="Comparer les obstacles au travail">Compare workplace barriers</a></li>
-<li><a href="public-service-employee-survey/" data-gce-en="Public Service Employee Survey" data-gce-fr="Sondage auprès des fonctionnaires fédéraux">Public Service Employee Survey</a></li>
 <li><a href="explorer.html" data-gce-en="Equity Data Explorer" data-gce-fr="Explorateur des données sur l’équité">Equity Data Explorer</a></li>
 <li><a href="?topic=workforce#equity-data" data-gce-en="Workforce representation and availability" data-gce-fr="Représentation et disponibilité de l’effectif">Workforce representation and availability</a></li>
 <li><a href="staffing.html" data-gce-en="Public service hiring, promotions and departures" data-gce-fr="Embauche, promotions et départs dans la fonction publique">Public service hiring, promotions and departures</a></li>
-<li><a href="?topic=pay#equity-data" data-gce-en="Pay ranges and salary estimates" data-gce-fr="Échelles salariales et estimations de salaire">Pay ranges and salary estimates</a></li>
 <li><a href="fswep-browser.html" data-gce-en="Federal Student Work Experience Program data" data-gce-fr="Données du Programme fédéral d’expérience de travail étudiant">Federal Student Work Experience Program data</a></li>
+<li><a href="?topic=pay#equity-data" data-gce-en="Pay ranges and salary estimates" data-gce-fr="Échelles salariales et estimations de salaire">Pay ranges and salary estimates</a></li>
+</ul>
+</div>
+<div class="gce-home-data-cluster">
+<h4 data-gce-en="Employee surveys and workplace barriers" data-gce-fr="Sondages auprès du personnel et obstacles en milieu de travail">Employee surveys and workplace barriers</h4>
+<ul>
+<li><a href="public-service-employee-survey/" data-gce-en="Public Service Employee Survey" data-gce-fr="Sondage auprès des fonctionnaires fédéraux">Public Service Employee Survey</a></li>
+<li><a href="barrier-comparisons/" data-gce-en="Compare workplace barriers" data-gce-fr="Comparer les obstacles au travail">Compare workplace barriers</a></li>
+</ul>
+</div>
+<div class="gce-home-data-cluster">
+<h4 data-gce-en="Compare findings and check evidence" data-gce-fr="Comparer les résultats et évaluer les données probantes">Compare findings and check evidence</h4>
+<ul>
 <li><a href="where-data-agree.html" data-gce-en="Compare findings from different sources" data-gce-fr="Comparer les constats de différentes sources">Compare findings from different sources</a></li>
 <li><a href="where-data-agree-guide.html" data-gce-en="How to compare data correctly" data-gce-fr="Comment bien comparer les données">How to compare data correctly</a></li>
 <li><a href="evidence-review.html" data-gce-en="Evidence quality review" data-gce-fr="Examen de la qualité des données probantes">Evidence quality review</a></li>
 </ul>
+</div>
 </section>
 <section class="gce-public-lane" aria-labelledby="gce-public-lane-resources">
 <h3 id="gce-public-lane-resources"><a href="#guided-start" data-gce-en="Workplace resources: racism prevention, accommodation and recourse" data-gce-fr="Ressources en milieu de travail : prévention du racisme, adaptation et recours">Workplace resources: racism prevention, accommodation and recourse</a></h3>

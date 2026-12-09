@@ -60,7 +60,7 @@ async function verify(browser,lang,width){
       assert.equal(await card.locator('details').count(),0,'specialized links must be visible without opening menus');
       assert.equal(await card.locator('.gce-public-lane').count(),groups.length);
       for(const [i,[id,heading,en,fr,rows]] of groups.entries()){
-        const section=card.locator('.gce-public-lane').nth(i), main=section.locator('h3'), links=section.locator(':scope>ul>li>a');
+        const section=card.locator('.gce-public-lane').nth(i), main=section.locator('h3'), links=section.locator('ul>li>a');
         assert.equal(await main.textContent(),lang==='fr'?fr:en);
         assert.equal(await links.count(),rows.length);
         const got=await links.evaluateAll(nodes=>nodes.map(a=>{
@@ -88,6 +88,11 @@ async function verify(browser,lang,width){
         }
       }
     }
+    const dataLane=page.locator('#gce-public-lane-data').locator('..');
+    const dataGroups=[["Workforce, pay and staffing","Effectif, rémunération et dotation"],["Employee surveys and workplace barriers","Sondages auprès du personnel et obstacles en milieu de travail"],["Compare findings and check evidence","Comparer les résultats et évaluer les données probantes"]];
+    assert.deepEqual(await dataLane.locator('.gce-home-data-cluster h4').allTextContents(),dataGroups.map(g=>g[lang==='fr'?1:0]));
+    assert.deepEqual(await dataLane.locator('.gce-home-data-cluster').evaluateAll(groups=>groups.map(g=>g.querySelectorAll('li>a').length)),[5,2,3]);
+    assert.equal(await page.locator('#gce-home-hub .gce-public-lane li a').filter({hasText:lang==='fr'?/appel à l’action/i:/call to action/i}).count(),1);
     const publicCard=page.locator('.gce-hub-public');
     const accommodation=publicCard.getByRole('link',{name:langs[lang].accommodation,exact:true});
     assert.equal(await accommodation.count(),1);

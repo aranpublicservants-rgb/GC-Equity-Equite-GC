@@ -50,11 +50,6 @@
           "Embauche, promotions et départs"
         ],
         [
-          "?orgTopic=commitments#department-data",
-          "Call to Action commitments",
-          "Engagements liés à l’appel à l’action"
-        ],
-        [
           "?orgTopic=plans#department-data",
           "Departmental plans",
           "Plans ministériels"
@@ -219,16 +214,6 @@
       "Comparer les données sur l’effectif, l’embauche et les sondages",
       [
         [
-          "barrier-comparisons/",
-          "Compare workplace barriers",
-          "Comparer les obstacles au travail"
-        ],
-        [
-          "public-service-employee-survey/",
-          "Public Service Employee Survey",
-          "Sondage auprès des fonctionnaires fédéraux"
-        ],
-        [
           "explorer.html",
           "Equity Data Explorer",
           "Explorateur des données sur l’équité"
@@ -244,14 +229,24 @@
           "Embauche, promotions et départs dans la fonction publique"
         ],
         [
+          "fswep-browser.html",
+          "Federal Student Work Experience Program data",
+          "Données du Programme fédéral d’expérience de travail étudiant"
+        ],
+        [
           "?topic=pay#equity-data",
           "Pay ranges and salary estimates",
           "Échelles salariales et estimations de salaire"
         ],
         [
-          "fswep-browser.html",
-          "Federal Student Work Experience Program data",
-          "Données du Programme fédéral d’expérience de travail étudiant"
+          "public-service-employee-survey/",
+          "Public Service Employee Survey",
+          "Sondage auprès des fonctionnaires fédéraux"
+        ],
+        [
+          "barrier-comparisons/",
+          "Compare workplace barriers",
+          "Comparer les obstacles au travail"
         ],
         [
           "where-data-agree.html",
