@@ -386,6 +386,9 @@ def build_dashboard_and_priority():
         agg = defaultdict(float)
         fr_m = {}
         for r in read_csv_dicts(ROOT / rel):
+            # The published program total already includes each duration category.
+            if reg_id == "GC-0229" and clean_text(r.get("days_cat_e")) != "Total":
+                continue
             oe = clean_text(r.get("department_e"))
             of = clean_text(r.get("department_f")) or oe
             fy = clean_text(r.get("fiscal_year"))
