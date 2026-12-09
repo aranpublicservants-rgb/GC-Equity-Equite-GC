@@ -2,8 +2,8 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 
 const langs={
-  en:{cards:['Departments and agencies','Equity groups','Equity across the public service'],sections:['Browse topics for departments and agencies','Browse topics for equity groups'],moreTopics:'More topics',publicTopics:['Explore published data','Compare evidence','Find workplace rights and support','Understand equity history'],assistant:'Site Assistant',accommodation:'Duty to Accommodate'},
-  fr:{cards:['Ministères et organismes','Groupes visés par l’équité','Équité dans l’ensemble de la fonction publique'],sections:['Parcourir les sujets pour les ministères et organismes','Parcourir les sujets pour les groupes visés par l’équité'],moreTopics:'Autres sujets',publicTopics:['Explorer les données publiées','Comparer les données','Connaître ses droits et trouver du soutien','Comprendre l’histoire de l’équité'],assistant:'Assistant du site',accommodation:'Obligation d’adaptation'}
+  en:{cards:['Departments and agencies','Equity groups','Equity across the federal public service'],sections:['Browse topics for departments and agencies','Browse topics for equity groups'],assistant:'Site Assistant',accommodation:'Duty to Accommodate'},
+  fr:{cards:['Ministères et organismes','Groupes visés par l’équité','Équité dans l’ensemble de la fonction publique fédérale'],sections:['Parcourir les sujets pour les ministères et organismes','Parcourir les sujets pour les groupes visés par l’équité'],assistant:'Assistant du site',accommodation:'Obligation d’adaptation'}
 };
 const base=process.env.GCE_TEST_BASE_URL||'http://127.0.0.1:8371/';
 async function verifyPublicDataEntry(page,lang){
@@ -48,44 +48,49 @@ async function verify(browser,lang,width){
       await page.waitForFunction(({name,label})=>document.querySelector('.gce-hub-'+name+' .gce-hub-links>summary')?.getAttribute('aria-label')===label,{name,label:langs[lang].sections[i]});
     }
     const publicCard=page.locator('.gce-hub-public');
-    const publicTopics=publicCard.getByRole('group',{name:langs[lang].moreTopics,exact:true});
-    assert.equal(await publicTopics.count(),1,'the third card should have one named topic group, without an outer disclosure');
-    assert.equal(await publicTopics.evaluate(x=>x.tagName==='DIV'&&x.getAttribute('aria-labelledby')==='gce-public-topic-list-title'),true);
-    const topics=publicTopics.locator(':scope>details.gce-public-topic');
-    const summaries=topics.locator(':scope>summary');
-    assert.deepEqual(await summaries.allTextContents(),langs[lang].publicTopics);
-    assert.equal(await summaries.count(),4);
-    const hrefs=await publicCard.locator('a[href]').evaluateAll(links=>links.map(link=>{
-      const url=new URL(link.href);
-      const relative=url.pathname.slice(new URL('.',location.href).pathname.length);
-      const topic=url.searchParams.get('topic');
-      return relative+(topic?'?topic='+topic:'')+url.hash;
-    }));
-    assert.deepEqual(hrefs,[
-      '#equity-data','barrier-comparisons/','duty-to-accommodate/','recourse/','equity-history/',
-      '?topic=workforce#equity-data','?topic=experience#equity-data','?topic=staffing#equity-data',
-      '?topic=pay#equity-data','?topic=commitments#equity-data','where-data-agree.html','sources.html',
-      'accessibility-inclusion/','racism-hazard-prevention/','career-development/',
-      'youth-and-students/','systemic-change/','equity-history/employee-networks/'
-    ]);
-    for(const [i,count] of [5,2,5,1].entries()){
-      const topic=topics.nth(i), summary=summaries.nth(i), links=topic.locator('li>a');
-      assert.equal(await summary.isVisible(),true,'visibility must not depend on opening an outer disclosure');
-      assert.equal(await links.count(),count);
-      assert.equal(await links.first().isVisible(),false);
-      await summary.focus();
-      assert.equal(await summary.evaluate(x=>document.activeElement===x),true);
+    const lanes=publicCard.locator('.gce-public-lane');
+    const expected=[{
+      heading:['Compare workforce, hiring and survey data','Comparer les données sur l’effectif, l’embauche et les sondages'],
+      parent:'#barrier-start',
+      links:['barrier-comparisons/','public-service-employee-survey/','?topic=workforce#equity-data','staffing.html','?topic=pay#equity-data','where-data-agree.html','sources.html']
+    },{
+      heading:['Workplace resources: racism prevention, accommodation and recourse','Ressources en milieu de travail : prévention du racisme, adaptation et recours'],
+      parent:'#guided-start',
+      links:[lang==='fr'?'racism-hazard-prevention/index-fr.html':'racism-hazard-prevention/','duty-to-accommodate/',lang==='fr'?'recourse/fr/':'recourse/','accessibility-inclusion/',lang==='fr'?'career-development/index-fr.html':'career-development/','youth-and-students/']
+    },{
+      heading:['Equity history, commitments and progress','Histoire de l’équité, engagements et progrès'],
+      parent:'#public-accountability',
+      links:['equity-history/','equity-history/employee-networks/','call-to-action.html','departmental-plans-2026-27/','systemic-change/']
+    }];
+    assert.equal(await lanes.count(),3,'the third card has three named link groups');
+    assert.equal(await publicCard.locator('details').count(),0,'the subpages should not be hidden inside disclosures');
+    for(const [i,lane] of expected.entries()){
+      const section=lanes.nth(i),heading=section.locator(':scope>h3>a'),links=section.locator(':scope>ul>li>a');
+      assert.equal(await heading.textContent(),lane.heading[lang==='fr'?1:0]);
+      assert.equal(await heading.getAttribute('href'),lane.parent);
+      const hrefs=await links.evaluateAll(nodes=>nodes.map(a=>{
+        const url=new URL(a.href), relative=url.pathname.slice(new URL('.',location.href).pathname.length),topic=url.searchParams.get('topic');
+        return {destination:relative+(topic?'?topic='+topic:'')+url.hash,lang:url.searchParams.get('lang')};
+      }));
+      assert.deepEqual(hrefs,lane.links.map(destination=>({destination,lang})),'all direct subpages use their intended language and location');
+      for(const a of await links.all()){
+        assert.equal(await a.isVisible(),true,'subpage links are visible without clicking');
+        assert.ok((await a.boundingBox()).height>=43.5,'subpage links have a usable touch target');
+      }
+      await heading.focus();
+      assert.equal(await heading.evaluate(e=>e===document.activeElement),true);
       await page.keyboard.press('Enter');
-      await links.first().waitFor({state:'visible'});
-      assert.equal(await publicTopics.locator('details[open]').count(),1);
-      await page.keyboard.press('Space');
-      await links.first().waitFor({state:'hidden'});
+      await page.waitForURL(url=>url.hash===lane.parent);
+      await page.waitForFunction(id=>document.querySelector(id)?.open===true,lane.parent);
+      await page.goto(new URL('?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
+      await page.waitForFunction(l=>document.documentElement.lang.startsWith(l),lang);
     }
-    const accommodation=page.locator('.gce-hub-public a').filter({hasText:langs[lang].accommodation});
+    const accommodation=publicCard.getByRole('link',{name:langs[lang].accommodation,exact:true});
     assert.equal(await accommodation.count(),1);
     assert.equal(await accommodation.evaluate(x=>new URL(x.href).pathname.endsWith('/duty-to-accommodate/')),true);
     assert.equal(await accommodation.isVisible(),true);
-    assert.equal(await page.locator('.gce-public-start a').evaluateAll(xs=>xs.filter(x=>new URL(x.href).pathname.endsWith('/recourse/')).length),1);
+    assert.match(await publicCard.locator('.gce-public-independent').innerText(),lang==='fr'?/ressource indépendante/:/independent resource/);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'the updated third column does not introduce overflow');
     const assistant=page.locator('#gce-home-ai-guide');
     assert.equal((await assistant.textContent()).trim(),langs[lang].assistant);
     await assistant.click();
@@ -116,6 +121,9 @@ async function verifyNoJavaScript(browser){
   try {
     await page.goto(new URL('?lang=fr',base).href,{waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('#department-data a[href*="organizations.html"][href$="#static-org-directory"]').getAttribute('href'),'organizations.html#static-org-directory');
+    const column=page.locator('.gce-hub-public');
+    assert.equal(await column.locator('.gce-public-lane li a').count(),18);
+    assert.equal(await column.locator('.gce-public-lane li a').first().isVisible(),true,'the third column subpages remain visible with JS off');
     console.log('Departments panel directory keeps the original link with JavaScript off');
   } finally {await page.close();}
 }
