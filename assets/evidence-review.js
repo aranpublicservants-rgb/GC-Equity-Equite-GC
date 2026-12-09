@@ -20,6 +20,28 @@ const status=id=>selected.get(id)||'unreviewed';
 const note=id=>notes.get(id)||'';
 const printText=c=>S[lang()].review+': '+S[lang()].statusNames[STATES.indexOf(status(c.id))]+(note(c.id)?' · '+S[lang()].notes+': '+note(c.id):'');
 function localHref(path){const url=new URL(path,location.href);if(url.origin!==location.origin||!url.pathname.startsWith(new URL('.',location.href).pathname))return 'sources.html';url.searchParams.set('lang',lang());return url.pathname+url.search+url.hash;}
+// Optional learning checks are local to the page; no grade or persistence.
+const quizAnswers=[0,0,1];
+const quizFeedback=[
+ ['A survey percentage describes respondents to that question, not every employee or staffing process. The overall survey response count is not the base of every question.','Un pourcentage de sondage décrit les répondants à cette question, et non chaque employé ou processus de dotation. Le nombre total de réponses au sondage n’est pas la base de chaque question.'],
+ ['Appointment share describes a fraction of appointments. It does not measure an individual applicant’s chance.','La part des nominations décrit une fraction des nominations. Elle ne mesure pas la probabilité de nomination d’une personne.'],
+ ['Workforce availability is a benchmark, not proof of equity. Check experiences, staffing and accommodation evidence together.','La disponibilité au sein de la population active est un repère, et non une preuve d’équité. Examinez ensemble les expériences, la dotation et les mesures d’adaptation.']
+];
+function quizRefresh(){
+ let checked=0;
+ quizAnswers.forEach((correct,i)=>{
+  const q=$('review-quiz-q'+(i+1)), feedback=$('review-quiz-feedback-'+(i+1));
+  if(!q||!feedback)return;
+  const chosen=q.querySelector('input:checked');
+  if(!chosen){feedback.textContent='';return;}
+  checked++;
+  const prefix=Number(chosen.value)===correct?t('That is the intended reading.','C’est l’interprétation attendue.'):t('Another way to read it:','Une autre façon de l’interpréter :');
+  feedback.textContent=prefix+' '+quizFeedback[i][fr()?1:0];
+ });
+ const progress=$('review-quiz-progress');
+ if(progress)progress.textContent=t('You checked '+checked+' of 3.','Vous avez vérifié '+checked+' sur 3.');
+}
+function learningLinks(){document.querySelectorAll('[data-review-route]').forEach(a=>{a.href=localHref(a.dataset.reviewRoute);});}
 function labels(){
  document.querySelectorAll('[data-en][data-fr]').forEach(el=>{el.textContent=el.dataset[lang()];});
  document.querySelectorAll('[data-aria-en][data-aria-fr]').forEach(el=>el.setAttribute('aria-label',el.dataset[fr()?'ariaFr':'ariaEn']));
@@ -29,6 +51,7 @@ function labels(){
  $('language-switch').textContent=fr()?'English':'Français';
  $('language-switch').lang=fr()?'en':'fr';
  document.title=t('Evidence quality review: 50 checks | GC Equity','Examen de la qualité des données : 50 vérifications | Équité-GC');
+ learningLinks();quizRefresh();
 }
 function statusSelect(check){
  const wrapper=make('div','',null),label=make('label','',S[lang()].review,wrapper);
@@ -150,5 +173,12 @@ $('download-review').addEventListener('click',download);
 $('copy-review').addEventListener('click',copy);
 $('print-review').addEventListener('click',()=>window.print());
 $('clear-review').addEventListener('click',()=>{if(!data||!window.confirm(S[lang()].confirm))return;selected.clear();notes.clear();render();msg(S[lang()].cleared);});
-labels();load();
+$('review-quiz')?.addEventListener('change',quizRefresh);
+function revealLearningAnchor(){
+ const id=location.hash.slice(1), target=document.getElementById(id);
+ if(!target||!target.closest('.review-learning'))return;
+ for(let node=target;node&&node.closest('.review-learning');node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
+}
+window.addEventListener('hashchange',revealLearningAnchor);
+labels();revealLearningAnchor();load();
 })();
