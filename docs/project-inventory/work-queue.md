@@ -731,3 +731,18 @@ The Racialized employees, Black employees and Employees with disabilities subpag
   10. Department consistency: coordinate W-003; preserve 22-section contract, unique evidence, old anchors and approved exceptions, not a destructive ten-section rewrite. Test preservation and active parallel PRs.
   11. Feedback: static GitHub Pages cannot privately receive/save submissions itself. Do not expose tokens, publish visitor text in public issues, collect contact details or claim feedback was saved when it was not. Hold pending a verified no-cost private collection design and confirmed privacy/help text.
 - All remaining work must satisfy the Dec. 7 design standard, retain downloads and existing functions, use official federal public-service sources only, and pass tested PR and deployment verification. The report's examples are research hypotheses, not established findings. Human review of new French text is pending; no new data dates or values were asserted.
+
+### Dec. 8 — CAP-001/034/036 plain-language search and discovery
+
+- Shared local phrase map covers eight visitor tasks in both languages, with existing canonical research destinations, plain-language interpretation and source limitations. Adds general suggestions to home targeted search, the existing question intent, workspace search and the page directory. Existing search results remain available; scope/category filters are not overridden. No visitor query is copied into suggested URLs, no new numeric values or source files, no paid service.
+- Authoring verification: sixteen bilingual sample queries match their intended categories and two unrelated queries produce no matches. Full browser, site, link, accessibility, existing assistant question regression and human bilingual checks pending. No claim that every suggestion is an exact table result; a research pointer is not a verified group-specific data match. New French text awaits review.
+
+### Dec. 8 — CAP-035 / W-008 coverage and missing-evidence navigation
+
+- Report improvement 5 and added visitor improvement: distinguish an absent page section from confirmed publisher suppression or out-of-scope data; add a short guide and practical aggregate-data request advice. Add one bilingual filter to the existing organization coverage table, using the same canonical section IDs in both languages and retaining the selection in the language link. No new visitor-data collection, no new figures or datasets.
+- Generator and generated page changed together. Structural verification: all 247 English and 247 French organization rows map exactly to existing section labels; no row is added or removed. Full generator check, site, keyboard, phone, bilingual and live verification pending. This does not claim a complete department/group/topic-level publisher data-gap inventory.
+
+### Dec. 8 — reconciled evidence-discovery candidate (CAP-001/015/034/035/036, W-008)
+
+- Replays PRs #432 and #433 onto merged #431 (`ead6f39ff41676ad9eca6170fed182a0a96c8ab2`); all five original destination blobs matched the pre-merge base. Retains all three work records. Adds seven bilingual definitions in the existing glossary and warns visitors that explicitly copied search URLs may contain their entered words. No new statistics, source files or legal interpretations.
+- Extends existing browser tests for evidence disclosures, bilingual directory suggestions and missing-section filters, and adds an actual phrase-map unit test to check-site. Existing checks retained. Candidate checks and deployment pending; human translation and assistive-technology review remain distinct from automated checks.
