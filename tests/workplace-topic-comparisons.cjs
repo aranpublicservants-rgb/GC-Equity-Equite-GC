@@ -66,7 +66,9 @@ const server=http.createServer(async(req,res)=>{try{
  }
  await Promise.all([390,1280].map(async width=>{const p=await b.newPage({viewport:{width,height:900}});try{
   await p.goto(base+'index.html?lang=en',{waitUntil:'domcontentloaded'});
-  const start=p.locator('.gce-public-start');
+  const start=p.locator('.gce-public-lane[aria-labelledby="gce-public-lane-resources"]');
+  A.equal(await start.count(),1);
+  A.equal(await start.locator('details').count(),0);
   for(const dest of ['recourse/','duty-to-accommodate/'])A.ok(await start.locator('a[href*="'+dest+'"]').isVisible());
   console.log('PASS independent homepage links',width);
  }finally{await p.close();}}));
