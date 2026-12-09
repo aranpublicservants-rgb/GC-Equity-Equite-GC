@@ -283,39 +283,22 @@ def build_ar1_and_youth():
 
 def build_ar4_cross_placed():
     pe = json.loads((ROOT / SRC_PSC_EQUITY).read_text(encoding="utf-8"))
-    groups = pe.get("groups", {})
-    full = []
-    compact = []
-    for stage_key, stage_en, stage_fr in [
-        ("applicants", "External advertised applicants (%)", "Postulants aux annonces externes (%)"),
-        ("appointments", "External advertised appointments (%)", "Nominations aux annonces externes (%)"),
+    groups = pe["groups"]
+    full, compact = [], []
+    for stage_data, stage_en, stage_fr, register_id in [
+        (pe["applicants"], "Applicants to external advertised processes", "Candidatures aux processus externes annoncés", "GC-0223"),
+        (pe["appointments"], "Appointments (indeterminate or terms of 3 months or more)", "Nominations (durée indéterminée ou déterminée d’au moins 3 mois)", "GC-0225"),
+        (pe["students"]["applicants"], "Student applicants", "Candidatures étudiantes", "GC-0224"),
+        (pe["students"]["hires"], "Student hires", "Embauches étudiantes", "GC-0224"),
     ]:
-        stage_data = pe.get(stage_key, {})
         for fy, gvals in sorted(stage_data.items()):
-            if not isinstance(gvals, dict):
-                continue
-            for gk, val in gvals.items():
-                if gk not in groups:
+            for group, val in gvals.items():
+                if group not in groups:
                     continue
-                g_en = clean_text(groups[gk][0])
-                g_fr = clean_text(groups[gk][1])
-                v = round(val, 1) if isinstance(val, (int, float)) else parse_num(val)
-                full.append([fy, stage_en, stage_fr, g_en, g_fr, v, "GC-0223/GC-0224"])
-                compact.append([fy, [stage_en, stage_fr], [g_en, g_fr], v])
-    # Students by equity group (AR4b)
-    for st_key, st_en, st_fr in [
-        ("applicants", "Student recruitment applicants (%)", "Postulants au recrutement étudiant (%)"),
-        ("appointments", "Student recruitment appointments (%)", "Nominations au recrutement étudiant (%)"),
-    ]:
-        for fy, gvals in sorted(pe.get("students", {}).get(st_key, {}).items()):
-            if isinstance(gvals, dict):
-                for gk, val in gvals.items():
-                    if gk in groups:
-                        g_en = clean_text(groups[gk][0])
-                        g_fr = clean_text(groups[gk][1])
-                        v = round(val, 1) if isinstance(val, (int, float)) else parse_num(val)
-                        full.append([fy, st_en, st_fr, g_en, g_fr, v, "GC-0225"])
-                        compact.append([fy, [st_en, st_fr], [g_en, g_fr], v])
+                en, fr = map(clean_text, groups[group])
+                value = round(val, 1) if isinstance(val, (int, float)) else parse_num(val)
+                full.append([fy, stage_en, stage_fr, en, fr, value, register_id])
+                compact.append([fy, [stage_en, stage_fr], [en, fr], value])
     return full, compact
 
 
@@ -740,17 +723,18 @@ def main():
                 "rows": sep_ex_rows,
             },
             "psc_ar4_equity_funnel": {
-                "titleEn": "PSC AR4: Employment equity share of external applicants, appointments and student hiring",
-                "titleFr": "RA4 de la CFP : part des groupes d'équité dans les candidatures externes, nominations et embauches d'étudiants",
-                "subtitleEn": "Cross-placed multi-year PSC employment equity applicant and appointment shares for Women, Indigenous peoples, Persons with disabilities and Visible minorities.",
-                "subtitleFr": "Parts pluriannuelles des candidatures et nominations selon la CFP pour les femmes, Autochtones, personnes en situation de handicap et minorités visibles.",
+                "titleEn": "PSC AR4: Applicants, appointments and student hiring by employment equity group",
+                "titleFr": "RA4 de la CFP : candidatures, nominations et embauches étudiantes par groupe d’équité",
+                "subtitleEn": "National percentages for four designated groups, 2012–13 to 2022–23. Years vary by measure.",
+                "subtitleFr": "Pourcentages nationaux pour quatre groupes désignés, de 2012–2013 à 2022–2023. Les années varient selon la mesure.",
                 "sourceIds": ["GC-0223", "GC-0224", "GC-0225"],
-                "sourceUrl": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
-                "sourceLabelEn": "PSC Open Data: Employment Equity in Staffing (AR4)",
-                "sourceLabelFr": "Données ouvertes de la CFP : Équité en matière d'emploi dans la dotation (RA4)",
+                "sourceUrl": "https://www.canada.ca/en/public-service-commission/services/publications/employment-equity-designated-groups-public-service-employment-act.html",
+                "sourceLabelEn": "Public Service Commission",
+                "sourceLabelFr": "Commission de la fonction publique",
+                "sourceLinks": [{"urlEn": "https://www.canada.ca/en/public-service-commission/services/publications/employment-equity-designated-groups-public-service-employment-act.html", "urlFr": "https://www.canada.ca/fr/commission-fonction-publique/services/publications/groupes-vises-equite-matiere-emploi-vertu-loi-emploi.html", "labelEn": "PSC methods and scope", "labelFr": "Méthodes et portée de la CFP"}, {"urlEn": "data/psc/ar4a.csv", "urlFr": "data/psc/ar4a.csv", "labelEn": "AR4A applicants (CSV)", "labelFr": "RA4A, candidatures (CSV)"}, {"urlEn": "data/psc/ar4b.csv", "urlFr": "data/psc/ar4b.csv", "labelEn": "AR4B student applicants and hires (CSV)", "labelFr": "RA4B, candidatures et embauches étudiantes (CSV)"}, {"urlEn": "data/psc/ar4c.csv", "urlFr": "data/psc/ar4c.csv", "labelEn": "AR4C appointments (CSV)", "labelFr": "RA4C, nominations (CSV)"}],
                 "csvPath": "data/wave3-psc-staffing-2026-12/psc-ar4-equity-funnel-cross-placed.csv",
-                "noteEn": "Based on voluntary self-declaration in PSC staffing processes; coverage varies by process type.",
-                "noteFr": "Basé sur l'auto-déclaration volontaire dans les processus de dotation de la CFP.",
+                "noteEn": "These are shares within separate measures, not a hiring or conversion rate. Appointments include advertised and non-advertised external processes. The student series is not a FSWEP-only measure. Missing percentages are not zero.",
+                "noteFr": "Il s’agit de parts calculées pour des mesures distinctes, et non de taux d’embauche ou de conversion. Les nominations comprennent les processus externes annoncés et non annoncés. La série sur les étudiants ne porte pas uniquement sur le PFETE. Une donnée manquante n’est pas un zéro.",
                 "filterCol": 1,
                 "filterLabelEn": "Staffing stage",
                 "filterLabelFr": "Étape de dotation",
