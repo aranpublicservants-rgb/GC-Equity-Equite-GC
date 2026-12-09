@@ -77,6 +77,7 @@
           const td = document.createElement(isCsisAge && i === 0 ? 'th' : 'td');
           if (isCsisAge && i === 0) td.scope = 'row';
           if (isCsisAge && i === 2 && row[0] === '55 and over' && row[2] === '90.00%') {
+            td.classList.add('flagged');
             td.setAttribute('aria-describedby', card.id + '-note');
           }
           td.textContent = row[i] == null ? '' : row[i]; trNode.appendChild(td);
