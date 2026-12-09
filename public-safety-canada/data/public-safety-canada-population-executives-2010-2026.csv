@@ -1,0 +1,18 @@
+year,department_en,department_fr,gc0102_code,gc0102_name_en,universe_en,universe_fr,total_population,total_calculated,non_executives,ex_01,ex_02,ex_03,ex_04,ex_05,executives,executives_calculated,exec_share_pct,exec_share_calculated,row_status
+2010,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,1127,yes,1033,48,23,17,5,1,94,,8.34,yes,published
+2011,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,1127,yes,1019,59,22,21,5,1,108,,9.58,yes,published
+2012,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,1113,yes,1013,57,17,20,4,2,100,,8.98,yes,published
+2013,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,1112,yes,1016,61,14,15,4,2,96,,8.63,yes,published
+2014,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,1057,yes,967,54,13,16,5,2,90,,8.51,yes,published
+2015,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,978,yes,899,50,9,14,5,1,79,,8.08,yes,published
+2016,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,1125,yes,1053,41,13,13,4,1,72,,6.4,yes,published
+2017,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,1149,yes,1077,39,13,15,4,1,72,,6.27,yes,published
+2018,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,1205,yes,1126,50,12,12,4,1,79,,6.56,yes,published
+2019,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,1329,yes,1244,53,14,13,4,1,85,,6.4,yes,published
+2020,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,1269,yes,1182,54,14,14,4,1,87,,6.86,yes,published
+2021,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,1256,yes,1171,48,13,17,5,2,85,,6.77,yes,published
+2022,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,1381,yes,1286,56,12,21,4,2,95,,6.88,yes,published
+2023,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,1622,yes,1518,63,14,21,5,1,104,,6.41,yes,published
+2024,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,1695,yes,1577,67,16,26,7,2,118,,6.96,yes,published
+2025,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,1789,yes,1665,72,15,26,10,1,124,,6.93,yes,published
+2026,Public Safety Canada,Sécurité publique Canada,053,Public Safety Canada,CPA,APC,1709,yes,1600,65,11,26,5,2,109,,6.38,yes,published

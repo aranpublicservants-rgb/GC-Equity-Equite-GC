@@ -101,6 +101,15 @@ const server=http.createServer((req,res)=>{
     const noteId=await note.getAttribute('id');
     assert(noteId);
     assert.equal(await ageCell.getAttribute('aria-describedby'),noteId);
+    assert.equal(await csvTable.locator('td.flagged').count(),1);
+    assert(await ageCell.evaluate(el=>el.classList.contains('flagged')));
+    assert.deepEqual(await ageCell.evaluate(el=>{const s=getComputedStyle(el);return [s.borderInlineStartWidth,s.borderInlineStartColor,s.fontWeight];}),['3px','rgb(178, 56, 68)','700']);
+    assert.equal(await ageRow.locator('td:not(.flagged)').count(),3);
+    await page.evaluate(()=>document.documentElement.dataset.gceDisplayTheme='dark');
+    assert.equal(await ageCell.evaluate(el=>getComputedStyle(el).borderInlineStartColor),'rgb(255, 137, 149)');
+    await page.evaluate(()=>document.documentElement.dataset.gceDisplayTheme='contrast');
+    assert(await ageCell.evaluate(el=>{const s=getComputedStyle(el);return s.borderInlineStartWidth==='3px'&&s.borderInlineStartColor===s.color;}));
+    await page.evaluate(()=>delete document.documentElement.dataset.gceDisplayTheme);
     console.log('PASS CSIS profile',lang,width);
    } finally {await page.close()}
   })));

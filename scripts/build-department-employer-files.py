@@ -190,7 +190,7 @@ def place(text, pid, recs):
     if 'data-employer-files="css"' not in text:
         text = re.sub(r'</head\s*>', lambda m: HEAD + m.group(0), text, count=1, flags=re.I)
     if pid == 'canadian-security-intelligence-service':
-        text = text.replace('employer-equity-csv-viewer.js?v=20261201', 'employer-equity-csv-viewer.js?v=csis-age-qa03-20261209', 1)
+        text = text.replace('employer-equity-csv-viewer.js?v=20261201', 'employer-equity-csv-viewer.js?v=csis-age-flag-20261209', 1)
     return text
 
 
