@@ -118,6 +118,8 @@ async function showSearch(q=''){
   '<button class="gcw-btn gcw-btn-primary" type="submit">'+esc(tr('Search','Rechercher'))+'</button></form>'+
   '<div class="gcw-filters" id="gcw-search-filters"></div>'+
   '<p class="gcw-small" id="gcw-search-status" role="status"></p>'+
+  '<p class="gcw-small">'+esc(tr('Use general search topics only. Do not enter names, personal case details or protected information. A copied search link can include the words you entered.','Utilisez seulement des sujets généraux. N’entrez pas de noms, de détails de cas personnels ni de renseignements protégés. Un lien de recherche copié peut contenir les mots que vous avez saisis.'))+'</p>'+
+  '<div id="gcw-plain-pointers" hidden></div>'+
   '<div id="gcw-search-results"></div>'+
   '<p class="gcw-small">'+esc(tr('Search includes published pages and selected snapshots from related public-service-wide sites. It does not search every interactive table cell. Open a result to check its original reporting period and source.','La recherche comprend les pages publiées et certains instantanés de sites liés à l’ensemble de la fonction publique. Elle ne couvre pas toutes les cellules des tableaux interactifs. Ouvrez le résultat pour vérifier la période de référence et la source.'))+'</p>';
  try{
@@ -138,6 +140,7 @@ async function runSearch(){
  try{
   const index=await searchIndex();if(run!==searchRun||activePanel!=='search')return;
   const results=searchDocs(index,q,site,kind),shown=results.slice(0,searchShown);
+  window.GCEPlainSearch?.render($('gcw-plain-pointers'),q,BASE,fr(),!site&&!kind);
   $('gcw-search-status').textContent=q?
    tr(results.length+' matching resources. Showing '+shown.length+'.',results.length+' ressources correspondantes. '+shown.length+' affichées.'):
    tr('Enter a topic, organization or question, or choose a link below.','Saisissez un sujet, un organisme ou une question, ou choisissez un lien ci-dessous.');
@@ -147,7 +150,7 @@ async function runSearch(){
     const f={title,text:excerpt(d,q),url:d.url,source:d.source||d.url,sourceTitle:d.site,period:tr('Check the original source','Vérifier la source originale'),kind:'search excerpt',limitation:tr('This is a search pointer, not an independent finding. Review the published source before citing.','Il s’agit d’un repère de recherche, non d’une conclusion indépendante. Vérifiez la source publiée avant de citer.')};
     const id=registerFact(f);
     return '<article class="gcw-result"><div class="gcw-result-meta">'+esc(d.site)+' · '+esc(kindName(d))+'</div><h3>'+link(localized(d.url),title)+'</h3><p>'+esc(excerpt(d,q))+'</p><div class="gcw-result-actions">'+button('save-fact',tr('Save reference','Retenir la référence'),'gcw-btn-small','data-fact="'+id+'"')+'</div></article>';
-   }).join('')||'<p class="gcw-empty">'+esc(tr('No match. Try fewer words or a different collection.','Aucun résultat. Essayez moins de mots ou une autre collection.'))+'</p>')+
+   }).join('')||'<p class="gcw-empty">'+esc(tr('No match in the search index. Try promotion, accommodation or staffing fairness, or choose another collection.','Aucun résultat dans l’index. Essayez promotion, mesures d’adaptation ou équité en dotation, ou choisissez une autre collection.'))+'</p>')+
    (results.length>searchShown?'<div class="gcw-actions">'+button('search-more',tr('Show more results','Afficher plus de résultats'))+'</div>':'')+
    '<div class="gcw-actions">'+button('copy-search',tr('Copy link to this search','Copier le lien vers cette recherche'),'gcw-btn-small')+'</div>';
  }catch(e){error(e);}
