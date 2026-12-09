@@ -151,7 +151,7 @@ coverage=json.loads((ROOT/'assets/data-coverage-audit.json').read_text())
 counts=Counter(r['status'] for r in coverage['drive']['rows'])
 if sum(counts.values()) != 157:errors.append('Historical Drive manifest count changed')
 if dict(counts) != coverage['drive']['counts']:errors.append('Historical Drive status counts inconsistent')
-for kind,n in [('psc',55),('women',26),('other',9)]:
+for kind,n in [('psc',55),('women',26),('other',8)]:
     items=coverage['hostedAdditional'][kind]
     if len(items)!=n:errors.append(f'{kind} source inventory should have {n} entries')
     for entry in items:
