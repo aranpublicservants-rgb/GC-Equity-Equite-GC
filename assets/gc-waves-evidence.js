@@ -431,10 +431,23 @@
       const title = fr ? view.titleFr : view.titleEn;
       const subtitle = fr ? view.subtitleFr : view.subtitleEn;
       const csvHref = safeHref(view.csvPath);
+      // Correct the provenance of only the existing compact DTA view.
+      const isDta = entry.id === "dta_intersectional_depts" &&
+        view.csvPath === "data/wave5-silos-fte-2026-12/dta-intersectional-by-department-cross-placed.csv";
+      const sourceLinks = isDta ? [{
+        urlEn: "https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f",
+        urlFr: "https://ouvert.canada.ca/data/fr/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f",
+        labelEn: "2024 PSES open data (EEINFODV)",
+        labelFr: "Données ouvertes du SAFF 2024 (EEINFODV)",
+      }] : view.sourceLinks;
+      const detailHref = isDta ? safeHref("duty-to-accommodate/?lang=" + (fr ? "fr" : "en") + "#group-evidence") : "";
+      const detailHtml = detailHref ? ' <a href="' + esc(detailHref) + '">' +
+        esc(fr ? "Voir les résultats détaillés et le nombre de réponses à chaque question" : "See detailed results and response counts for each question") +
+        "</a>." : "";
       const srcHref = safeHref(view.sourceUrl);
       const srcLabel = fr ? (view.sourceLabelFr || "Source officielle publiée") : (view.sourceLabelEn || "Official published source");
       const publishedLink = (href, label) => '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
-      const directSources = (Array.isArray(view.sourceLinks) ? view.sourceLinks : []).map((item) => {
+      const directSources = (Array.isArray(sourceLinks) ? sourceLinks : []).map((item) => {
         const href = safeHref(fr ? item?.urlFr : item?.urlEn);
         const label = fr ? item?.labelFr : item?.labelEn;
         return href && label ? publishedLink(href, label) : "";
@@ -442,8 +455,11 @@
       const sourceHtml = directSources.length
         ? esc(srcLabel) + (fr ? " : " : ": ") + directSources.join(" · ")
         : (srcHref ? publishedLink(srcHref, srcLabel) : esc(srcLabel));
-      const note = fr ? view.noteFr : view.noteEn;
-      const regIds = Array.isArray(view.sourceIds) ? view.sourceIds.join(", ") : String(view.sourceIds || "");
+      const originalNote = fr ? view.noteFr : view.noteEn;
+      const note = isDta ? originalNote + (fr
+        ? " La colonne « Q84 n » donne le nombre arrondi de réponses à la Q84 seulement. Les questions Q86, Q87 et Q88 ont chacune leur propre nombre de réponses."
+        : " The Q84 n column shows the rounded response count for Q84 only. Q86, Q87 and Q88 each have their own response count.") : originalNote;
+      const regIds = isDta ? "GC-0077" : Array.isArray(view.sourceIds) ? view.sourceIds.join(", ") : String(view.sourceIds || "");
 
       const viewSelHtml =
         viewEntries.length > 1
@@ -593,6 +609,7 @@
         (note ? esc(note) + " " : "") +
         sourceHtml +
         (regIds ? " (" + esc(regIds) + ")." : ".") +
+        detailHtml +
         "</p>";
       if (fr) frTypo(mount);
       if (entry.id === "psc_ar1_org_activities") renderAr1Detail(fr);
