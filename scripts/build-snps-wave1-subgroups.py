@@ -19,7 +19,8 @@ Inputs (all hash-verified official PSC open data hosted in data/register-gaps-20
 
 Method (exact match to data/snps-2025-by-organization.json and pride-fierte/data/snps-sogi.json):
   - Weighted percentages rounded half-up to whole percent.
-  - When weighted base >= 2000, compute 100 * count / total; otherwise sum published weighted shares * 100.
+  - For 2025 all-respondent STA_14A, use the published weighted Yes share at every base.
+  - Otherwise, when weighted base >= 2000, compute 100 * count / total; for smaller bases sum published weighted shares * 100.
   - "Don't know" remains in the denominator.
   - Missing or suppressed cells remain empty/null and are never set to zero.
   - Run with --check to verify generated outputs are up to date and exact.
@@ -182,7 +183,7 @@ def canon_org(name_en):
     return ORG_CANON.get(s, s)
 
 
-def extract_dataset(rel_path, group_col_e, group_col_f, q_ans_map, q_rename=None, group_norm=None, group_fr_override=None):
+def extract_dataset(rel_path, group_col_e, group_col_f, q_ans_map, q_rename=None, group_norm=None, group_fr_override=None, published_share_questions=()):
     """Return (data, org_fr, group_fr) where data[org_en][group_en][q] = (pct_or_None, total_or_None)."""
     rows = read_gz_rows(rel_path)
     acc = {}
@@ -233,7 +234,8 @@ def extract_dataset(rel_path, group_col_e, group_col_f, q_ans_map, q_rename=None
         for g_e, qmap in gmap.items():
             for q_out, (sh, cnt, tot, saw_ans) in qmap.items():
                 if tot is not None and tot > 0 and saw_ans:
-                    pct = share_of(sh, cnt, tot)
+                    pct = (int((100 * sh).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+                           if q_out in published_share_questions else share_of(sh, cnt, tot))
                     out.setdefault(dept_e, {}).setdefault(g_e, {})[q_out] = (pct, tot)
     return out, org_fr, group_fr
 
@@ -254,7 +256,9 @@ def build_all():
     q25_ans = {q: Q25_DEFS[q][0] for q in Q25_ORDER}
 
     # Extract all datasets
-    all25, fr_a25, _ = extract_dataset(FILES["s25_all"][1], None, None, q25_ans)
+    all25, fr_a25, _ = extract_dataset(
+        FILES["s25_all"][1], None, None, q25_ans, published_share_questions=("STA_14A",)
+    )
     vm25, fr_vm25, gfr_vm25 = extract_dataset(FILES["s25_vm"][1], "vismin_fl_e", "vismin_fl_f", q25_ans)
     ind25, fr_ind25, gfr_ind25 = extract_dataset(FILES["s25_ind"][1], "iidflag_e", "iidflag_f", q25_ans)
     orient25, fr_or25, gfr_or25 = extract_dataset(FILES["s25_orient"][1], "gdr_11A_e", "gdr_11A_f", q25_ans)
