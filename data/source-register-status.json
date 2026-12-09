@@ -9659,6 +9659,7 @@
    "searchable": true,
    "departmental": 1,
    "analysis": [
+    "scripts/build-department-pages.py",
     "scripts/build-departmental-ee-series.py"
    ],
    "excluded": null,
@@ -9958,6 +9959,7 @@
    "searchable": true,
    "departmental": 1,
    "analysis": [
+    "scripts/build-department-pages.py",
     "scripts/build-wave4-tbs-and-employers.py"
    ],
    "excluded": null,
