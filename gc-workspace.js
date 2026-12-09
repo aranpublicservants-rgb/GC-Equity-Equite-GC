@@ -17,6 +17,19 @@ function link(s,label,cls=''){const u=url(s);return u?'<a href="'+esc(u)+'"'+(cl
 function localized(s){const u=new URL(s,BASE);if(u.origin===BASE.origin){if(fr())u.searchParams.set('lang','fr');else u.searchParams.delete('lang');}return u.href;}
 function read(key,fallback){try{return JSON.parse(localStorage.getItem('gcEquityWorkspace:'+key))??fallback;}catch{return fallback;}}
 function write(key,value){try{localStorage.setItem('gcEquityWorkspace:'+key,JSON.stringify(value));return true;}catch{toast(tr('This browser could not save your work. Download a copy to keep it.','Ce navigateur n’a pas pu enregistrer votre travail. Téléchargez une copie pour le conserver.'));return false;}}
+let plainSearchPromise;
+function loadPlainSearch(){
+ if(window.GCEPlainSearch)return Promise.resolve(window.GCEPlainSearch);
+ if(!plainSearchPromise)plainSearchPromise=new Promise(resolve=>{
+  const existing=[...document.scripts].find(s=>s.src&&new URL(s.src).pathname===new URL('gc-plain-search.js',BASE).pathname);
+  const node=existing||document.createElement('script');
+  const done=()=>resolve(window.GCEPlainSearch||null);
+  node.addEventListener('load',done,{once:true});node.addEventListener('error',()=>resolve(null),{once:true});
+  if(!existing){node.src=local('gc-plain-search.js?v=20261209');document.head.append(node);}
+  else if(document.readyState!=='loading'&&window.GCEPlainSearch)done();
+ });
+ return plainSearchPromise;
+}
 let modelPromise,indexPromise,dialog,lastFocus,toastTimer,activePanel='',activeSearch='',searchRun=0,searchShown=25;
 const facts=new Map();
 let basket=read('evidence',[]);if(!Array.isArray(basket))basket=[];
@@ -140,7 +153,9 @@ async function runSearch(){
  try{
   const index=await searchIndex();if(run!==searchRun||activePanel!=='search')return;
   const results=searchDocs(index,q,site,kind),shown=results.slice(0,searchShown);
-  window.GCEPlainSearch?.render($('gcw-plain-pointers'),q,BASE,fr(),!site&&!kind);
+  const renderPointers=engine=>{if(run===searchRun&&activePanel==='search'&&$('gcw-plain-pointers'))engine?.render($('gcw-plain-pointers'),q,BASE,fr(),!site&&!kind);};
+  if(window.GCEPlainSearch)renderPointers(window.GCEPlainSearch);
+  else if(q&&!site&&!kind)loadPlainSearch().then(renderPointers);
   $('gcw-search-status').textContent=q?
    tr(results.length+' matching resources. Showing '+shown.length+'.',results.length+' ressources correspondantes. '+shown.length+' affichées.'):
    tr('Enter a topic, organization or question, or choose a link below.','Saisissez un sujet, un organisme ou une question, ou choisissez un lien ci-dessous.');
