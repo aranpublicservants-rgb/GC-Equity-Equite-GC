@@ -229,7 +229,7 @@ def build(lang):
 <link rel="canonical" href="{BASE}{'' if lang == 'en' else 'fr.html'}">
 <link rel="alternate" hreflang="en-CA" href="{BASE}">
 <link rel="alternate" hreflang="fr-CA" href="{BASE}fr.html">
-<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="page.css?v=0740fd6fc6f3">
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../extra.css">
 <link rel="stylesheet" href="../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css">
