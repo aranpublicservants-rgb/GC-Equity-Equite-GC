@@ -54,7 +54,8 @@ async function verify(browser,lang,width){
     const destinations=specialized.map(p=>p.replace(/\/index\.html$/,'/').replace(/\/$/,''));
     const pages=destinations.filter(p=>p!==home.replace(/\/$/,''));
     assert.equal(new Set(pages).size,pages.length,'each actual page appears in only one homepage group');
-    assert.equal(pages.length,60,'all distinct specialized destinations are still visible');
+    assert.equal(pages.length,54,'all distinct specialized destinations are still visible');
+    assert.ok(!pages.some(path=>path.includes('/isc/')||path.endsWith('/isc')),'ISC-specific pages are reached from the department profile');
     for(const [col,groups] of Object.entries(checks)){
       const card=page.locator('.gce-hub-'+col);
       assert.equal(await card.locator('details').count(),0,'specialized links must be visible without opening menus');
@@ -88,6 +89,29 @@ async function verify(browser,lang,width){
         }
       }
     }
+    const homeHub=page.locator('#gce-home-hub');
+    const descriptionLinks=homeHub.locator('.gce-public-lane a');
+    assert.equal(await descriptionLinks.count(),68);
+    assert.ok(await descriptionLinks.evaluateAll(links=>links.every(a=>{
+      const note=document.getElementById(a.getAttribute('aria-describedby'));
+      return note&&note.textContent===note.dataset[document.documentElement.lang==='fr'?'gceFr':'gceEn']&&note.textContent.endsWith('.');
+    })),'each navigation link has a localized sentence');
+    const sample=homeHub.locator('li a[href*="organizations.html"]').first();
+    const more=page.locator('#'+await sample.getAttribute('aria-describedby'));
+    assert.equal(await more.isVisible(),false);
+    await sample.hover();
+    await more.waitFor({state:'visible'});
+    await page.locator('.gce-home-headline').hover();
+    await more.waitFor({state:'hidden'});
+    await page.keyboard.press('Tab');
+    await sample.focus();
+    await more.waitFor({state:'visible'});
+    const descriptions=page.locator('#gce-home-note-toggle');
+    await descriptions.click();
+    assert.equal(await descriptions.getAttribute('aria-expanded'),'true');
+    assert.equal(await homeHub.locator('.gce-home-link-note:visible').count(),68);
+    await descriptions.click();
+    assert.equal(await descriptions.getAttribute('aria-expanded'),'false');
     const dataLane=page.locator('#gce-public-lane-data').locator('..');
     const dataGroups=[["Workforce, pay and staffing","Effectif, rémunération et dotation"],["Employee surveys and workplace barriers","Sondages auprès du personnel et obstacles en milieu de travail"],["Compare findings and check evidence","Comparer les résultats et évaluer les données probantes"]];
     assert.deepEqual(await dataLane.locator('.gce-home-data-cluster h4').allTextContents(),dataGroups.map(g=>g[lang==='fr'?1:0]));
@@ -136,8 +160,24 @@ async function verifyNoJavaScript(browser){
     console.log('Departments panel directory keeps the original link with JavaScript off');
   } finally {await page.close();}
 }
+async function verifyTouchDescriptions(browser,lang){
+  const page=await browser.newPage({viewport:{width:390,height:850},isMobile:true,hasTouch:true});
+  try{
+    await page.goto(new URL('?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
+    const button=page.locator('#gce-home-note-toggle');
+    await button.waitFor({state:'visible'});
+    const note=page.locator('#gce-home-note-systemic-1');
+    assert.equal(await note.isVisible(),false);
+    await button.tap();
+    assert.equal(await button.getAttribute('aria-expanded'),'true');
+    assert.equal(await note.isVisible(),true);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await button.tap();
+    assert.equal(await note.isVisible(),false);
+  }finally{await page.close();}
+}
 (async()=>{
   const b=await chromium.launch();
-  try {for(const lang of Object.keys(langs))for(const width of [390,1280])await verify(b,lang,width);await verifyNoJavaScript(b);}
+  try {for(const lang of Object.keys(langs))for(const width of [390,1280])await verify(b,lang,width);await verifyNoJavaScript(b);for(const lang of Object.keys(langs))await verifyTouchDescriptions(b,lang);}
   finally {await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

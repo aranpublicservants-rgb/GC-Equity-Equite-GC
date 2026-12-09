@@ -46,6 +46,19 @@ async function verify(browser,lang,width){
     } finally {await fresh.close();}
     assert.equal(await page.locator('.org-alpha-index a').count(),21);
     assert.equal(await page.locator('#static-org-directory details li a').count(),247);
+    await page.locator('.org-alpha-index a[href="#org-alpha-I"]').click();
+    const isc=page.locator('#org-alpha-I li a').filter({hasText:'Indigenous Services Canada'});
+    assert.equal(await isc.count(),1);
+    await isc.click();
+    await page.waitForURL(u=>u.pathname.endsWith('/isc/')&&u.searchParams.get('lang')===lang);
+    const pane=page.locator('#lang-'+lang);
+    await pane.waitFor({state:'visible'});
+    assert.equal(await pane.locator('.isc-group-profiles a').count(),4);
+    for(const leaf of ['equity-explorer','indigenous-employees','racialized-employees','black-employees','employees-with-disabilities']){
+      const link=pane.locator('a[href*="/isc/'+leaf+'/"]').first();
+      assert.ok(await link.isVisible(),'ISC profile must retain '+leaf);
+      assert.equal(new URL(await link.getAttribute('href'),page.url()).searchParams.get('lang')||'en',lang);
+    }
     console.log('Homepage to directory, first activation and direct link passed:',lang,width);
   }finally{await page.close();}
 }

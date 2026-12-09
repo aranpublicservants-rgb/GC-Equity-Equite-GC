@@ -78,14 +78,14 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>[1280,390].map(width=
         const links=[...section.querySelectorAll('ul>li>a')];
         return heading&&visible(heading)&&heading.id===section.getAttribute('aria-labelledby')&&links.length>0&&links.every(visible)&&!section.querySelector('details');
        });
-       if(cardGroups[0].length!==3||cardGroups[1].length!==2||!hasVisibleLinks([...cardGroups[0],...cardGroups[1]]))findings.push('home-topic-panels');
+       if(cardGroups[0].length!==2||cardGroups[1].length!==2||!hasVisibleLinks([...cardGroups[0],...cardGroups[1]]))findings.push('home-topic-panels');
        if(cardGroups[2].length!==5||!hasVisibleLinks(cardGroups[2])||cardGroups[2][0]?.getAttribute('aria-labelledby')!=='gce-public-lane-systemic')findings.push('home-public-topic-group');
        const menuLinks=[...hub.querySelectorAll('.gce-public-lane a[href]')];
        const routes=menuLinks.map(a=>new URL(a.href).pathname);
        const homePath=new URL('index.html',location.href).pathname.replace(/index\.html$/,'');
        const pages=routes.filter(p=>p!==homePath&&p!==homePath+'index.html').map(p=>p.replace(/\/index\.html$/,'/').replace(/\/$/,''));
        const essential=['barrier-comparisons/','duty-to-accommodate/',t.lang==='fr'?'recourse/fr/':'recourse/','equity-history/','systemic-change/'];
-       if(pages.length!==60||new Set(pages).size!==60||essential.some(path=>!routes.includes(new URL(path,location.href).pathname)))findings.push('home-public-start');
+       if(pages.length!==54||new Set(pages).size!==54||pages.some(path=>path.includes('/isc/')||path.endsWith('/isc'))||essential.some(path=>!routes.includes(new URL(path,location.href).pathname)))findings.push('home-public-start');
        const data=[...hub.querySelectorAll('.gce-home-data-cluster')];
        if(data.length!==3||data.some((section,i)=>{
         const title=section.querySelector('h4');

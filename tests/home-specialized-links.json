@@ -60,39 +60,6 @@
           "Données ministérielles et téléchargements"
         ]
       ]
-    ],
-    [
-      "isc",
-      "isc/",
-      "Indigenous Services Canada tools",
-      "Outils de Services aux Autochtones Canada",
-      [
-        [
-          "isc/equity-explorer/",
-          "ISC Equity Explorer",
-          "Explorateur de l’équité de SAC"
-        ],
-        [
-          "isc/racialized-employees/",
-          "ISC racialized employees",
-          "Personnel racisé de SAC"
-        ],
-        [
-          "isc/black-employees/",
-          "ISC Black employees",
-          "Personnel noir de SAC"
-        ],
-        [
-          "isc/indigenous-employees/",
-          "ISC Indigenous employees",
-          "Personnel autochtone de SAC"
-        ],
-        [
-          "isc/employees-with-disabilities/",
-          "ISC employees with disabilities",
-          "Personnel en situation de handicap de SAC"
-        ]
-      ]
     ]
   ],
   "groups": [
