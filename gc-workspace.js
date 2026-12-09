@@ -322,7 +322,6 @@ function renderHome(){
  L('sources.html','All sources and methods','Toutes les sources et méthodes','Review source links, limitations and the data file inventory.','Consultez les liens, les limites et l’inventaire des fichiers de données.')
  ]),
  S('published-data','Additional workforce datasets','Autres jeux de données sur l’effectif','Separate sources and derived indicators are identified as such.','Les sources distinctes et les indicateurs dérivés sont identifiés.',[
- L('data/october-2026/DI_di_disproportionality_index_2017-2025.csv','Disproportionality Index, 2017–2025 (CSV)','Indice de disproportion, 2017-2025 (CSV)','Independent analysis, not Treasury Board’s published measure.','Analyse indépendante, et non un indicateur publié par le Conseil du Trésor.'),
  L('data/october-2026/DI_medians_salary_by_group_2017-2025.csv','Median salary by group, 2017–2025 (CSV)','Salaire médian par groupe, 2017-2025 (CSV)','Review the source and methodology before comparing populations.','Vérifiez la source et la méthode avant de comparer les populations.'),
  L('sources.html','Complete inventory of source files','Inventaire complet des fichiers sources','Browse the underlying data files, including original survey and staffing resources.','Parcourez les fichiers de données sous-jacents, y compris les ressources sur les sondages et la dotation.')
  ])
