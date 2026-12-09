@@ -167,6 +167,11 @@ The historical capability inventory and work records below remain intact for tra
 - **Avoid duplication:** Do not rebuild staffing or women’s tools.
 - **Update 2026-11-30 (source-recovery session, PR #44):** the fetch workflow stored the 2021-22 to 2024-25 reports (English and French) in `data/tbs-ee-annual-reports/`. The 2024-25 report's tables 5-7 hold hires, promotions and separations for every group and Black employees, 2016-17 to 2024-25. The existing `FLOWS` series in `explorer.html` and the women's CSV match them exactly (216 values; English vs French 297 values, 0 differences). Between the 2022-23 and 2024-25 reports the publisher revised only Black employees' 2016-17 figures, and the site uses the later ones. No new values to integrate. **Remaining:** 2014-15 to 2020-21 reports are not linked from canada.ca or the archived index (blocked on their old addresses); 2013-14 tables cover a different population and are not joined. Test: `python3 scripts/verify-ee-annual-report-flows.py`; notes: `docs/ee-annual-report-flows-findings-2026-11-30.md`.
 
+### Dec. 8 — CAP-001/034/036 plain-language search and discovery
+
+- Shared local phrase map covers eight visitor tasks in both languages, with existing canonical research destinations, plain-language interpretation and source limitations. Adds general suggestions to home targeted search, the existing question intent, workspace search and the page directory. Existing search results remain available; scope/category filters are not overridden. No visitor query is copied into suggested URLs, no new numeric values or source files, no paid service.
+- Authoring verification: sixteen bilingual sample queries match their intended categories and two unrelated queries produce no matches. Full browser, site, link, accessibility, existing assistant question regression and human bilingual checks pending. No claim that every suggestion is an exact table result; a research pointer is not a verified group-specific data match. New French text awaits review.
+
 ### W-002 — CAP-034
 
 
