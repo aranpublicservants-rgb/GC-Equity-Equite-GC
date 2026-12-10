@@ -10,11 +10,15 @@ on:
       - 'tests/black-staffing-2025-browser.cjs'
       - 'assets/black-staffing-2025-organizations.csv'
       - '.github/workflows/black-evidence-flow.yml'
-      - 'communities/black/department-compare.js'
+      - 'assets/department-compare.js'
       - 'communities/black/data/black-department-compare.json'
-      - 'scripts/build-black-department-compare.py'
-      - 'tests/black-department-compare.cjs'
-      - 'tests/black-department-compare-source.py'
+      - 'racialized-racises/index.html'
+      - 'racialized-racises/data/racialized-department-compare.json'
+      - 'accessibility-inclusion/disability-data.html'
+      - 'accessibility-inclusion/data/disability-department-compare.json'
+      - 'scripts/build-department-compare.py'
+      - 'tests/department-compare.cjs'
+      - 'tests/department-compare-source.py'
       - 'isc/group-toolkit/group-toolkit.css'
       - 'public-service-employee-survey/data/**'
   workflow_dispatch:
@@ -42,5 +46,5 @@ jobs:
           python3 tests/black-staffing-2025-source.py
           node tests/black-staffing-2025-browser.cjs
           node tests/black-evidence-flow.cjs
-          python3 tests/black-department-compare-source.py
-          node tests/black-department-compare.cjs
+          python3 tests/department-compare-source.py
+          node tests/department-compare.cjs
