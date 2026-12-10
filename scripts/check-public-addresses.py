@@ -81,21 +81,31 @@ def main():
             # A transient CDN/service response is not proof of a broken route.
             # Retry only transient errors, with bounded backoff; persistent
             # failures still fail the release check. Never retry a 404/403.
-            for attempt in range(3):
+            attempts = 5
+            backoff = (5, 10, 20, 30)
+            for attempt in range(attempts):
                 try:
-                    req = urllib.request.Request(BASE + address, headers={'User-Agent': 'GC Equity address check', 'Cache-Control': 'no-cache'})
+                    url = BASE + address
+                    if attempt:
+                        url += ('&' if '?' in url else '?') + f'checkretry={attempt}'
+                    req = urllib.request.Request(url, headers={'User-Agent': 'GC Equity address check', 'Cache-Control': 'no-cache'})
                     with urllib.request.urlopen(req, timeout=30) as r:
                         return address, r.status
                 except Exception as e:  # noqa: BLE001 - report every failure
                     status = getattr(e, 'code', str(e)[:80])
+                    # GitHub Pages answers 503 under short bursts of load right
+                    # after a deployment. One such response is not proof that a
+                    # route is broken, so transient errors get a longer, bounded
+                    # retry window before the release check fails.
                     transient = (status in {429, 500, 502, 503, 504}
                                  or isinstance(e, (TimeoutError, ConnectionError))
                                  or (isinstance(e, urllib.error.URLError)
                                      and not isinstance(e, urllib.error.HTTPError)))
-                    if not transient or attempt == 2:
+                    if not transient or attempt == attempts - 1:
                         return address, status
-                    print(f'LIVE RETRY: {address or "(home)"} {status} (attempt {attempt + 2}/3)', flush=True)
-                    time.sleep(2 ** (attempt + 1))
+                    wait = backoff[min(attempt, len(backoff) - 1)]
+                    print(f'LIVE RETRY: {address or "(home)"} {status} (attempt {attempt + 2}/{attempts}, waiting {wait}s)', flush=True)
+                    time.sleep(wait)
         with ThreadPoolExecutor(max_workers=8) as pool:
             results = list(pool.map(get, listed))
         bad = [(a, s) for a, s in results if s != 200]
