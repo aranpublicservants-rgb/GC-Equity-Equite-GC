@@ -57,3 +57,83 @@ body.isc-black-evidence .isc-reader-facts a span{margin-block-start:0}
   body.isc-black-evidence .isc-reader-facts a{padding:.26rem .46rem;line-height:1.21}
   body.isc-black-evidence .isc-reader-facts a span{line-height:1.21}
 }
+
+/* Read the evidence together without changing the Barrier Finder controls or charts. */
+#isc-black-barrier-finder [data-isc-black-synthesis] {
+  min-inline-size: 0;
+  margin-block: 1.25rem .65rem;
+  padding-block-start: .75rem;
+  border-block-start: 2px solid var(--ibf-divider);
+}
+#isc-black-barrier-finder [data-isc-black-synthesis] > h3 {
+  margin: 0 0 .55rem;
+  padding: .48rem .65rem;
+  border-radius: .35rem;
+  background: var(--ibf-soft);
+  color: var(--ibf-ink);
+  font-size: clamp(1.12rem, 2vw, 1.35rem);
+  line-height: 1.28;
+}
+#isc-black-barrier-finder [data-isc-black-synthesis] > p {
+  max-inline-size: 68ch;
+}
+#isc-black-barrier-finder [data-isc-black-synthesis] > .iss-grid {
+  display: grid;
+  gap: .75rem;
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+#isc-black-barrier-finder [data-isc-black-synthesis] .iss-card {
+  min-inline-size: 0;
+  border: 1px solid var(--ibf-line);
+  border-radius: .4rem;
+  color: var(--ibf-ink);
+  padding: clamp(.7rem, 2vw, 1rem);
+  background: var(--ibf-paper);
+}
+#isc-black-barrier-finder [data-isc-black-synthesis] :is(h4, h5) {
+  margin-block: 0 .35rem;
+  color: var(--ibf-ink);
+  line-height: 1.3;
+}
+#isc-black-barrier-finder [data-isc-black-synthesis] h4 { font-size: 1.04rem; }
+#isc-black-barrier-finder [data-isc-black-synthesis] h5 { font-size: .96rem; }
+#isc-black-barrier-finder [data-isc-black-synthesis] .iss-card > p + h5 {
+  margin-block-start: .85rem;
+}
+#isc-black-barrier-finder [data-isc-black-synthesis] > section {
+  margin-block-start: .75rem;
+  padding: .65rem .75rem;
+  border-inline-start: 2px solid var(--ibf-divider);
+  background: var(--ibf-soft);
+  color: var(--ibf-ink);
+}
+#isc-black-barrier-finder [data-isc-black-synthesis] :is(.iss-card, section) > :last-child {
+  margin-block-end: 0;
+}
+@media (max-width: 480px) {
+  #isc-black-barrier-finder [data-isc-black-synthesis] > .iss-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (forced-colors: active) {
+  #isc-black-barrier-finder [data-isc-black-synthesis],
+  #isc-black-barrier-finder [data-isc-black-synthesis] .iss-card,
+  #isc-black-barrier-finder [data-isc-black-synthesis] > section {
+    border-color: CanvasText;
+  }
+}
+
+/* Two reader paths, not a second section menu. */
+.isc-reader-paths{display:flex;flex-wrap:wrap;gap:.35rem .75rem;margin:.35rem 0 .65rem}
+.isc-reader-paths a{display:inline-flex;align-items:center;min-block-size:44px;min-inline-size:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+.isc-reader-paths a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.isc-width-hint{display:none}
+@media(max-width:480px){.isc-reader-paths{display:grid;grid-template-columns:minmax(0,1fr)}.isc-width-hint{display:block}}
+@media(max-width:360px){#main>nav.toc:not(.gce-reused-toc) ul{grid-template-columns:minmax(0,1fr)}}
+
+/* Keep the comparison address action readable and reachable without another chooser. */
+#main [data-mwc-copy]{margin:.36rem 0 .7rem}
+#main [data-mwc-copy] button{max-inline-size:100%;min-block-size:44px;white-space:normal}
+#main [data-mwc-copy] input{box-sizing:border-box;max-inline-size:100%;min-inline-size:0;inline-size:min(100%,32rem)}
+#main [data-mwc-copy] [role=status]:empty{display:none}
