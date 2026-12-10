@@ -625,6 +625,13 @@ The Racialized employees, Black employees and Employees with disabilities subpag
 - Adds a separate optional four-year comparison in Hiring and promotions. Compares published PSC counts and shares by activity for ISC and the published public-service total. Preserves the default ISC view and keeps incomplete 2025–26 federal matching out. Counts come from different staffing activities; these records do not follow people through a hiring process. The separate Treasury Board representation series remains unchanged.
 - Both comparisons retain same-view CSV downloads and official source links, including localized French PSC sources. Detached exact-browser checks passed in English and French at 320, 390 and 1280 px; native exports, 2023 unmatched local-only behavior and the default ISC hiring table were checked. Repository workflows and exact production deployment verification remain release gates.
 
+### W-claude-isc (follow-up 5): Four survey cycles and same-cycle context (2026-12-10)
+
+- Extends the existing ISC comparison, without a new page or second selector, to 2019 and 2020 harassment and discrimination, and the 2024 question about speaking about workplace racism in one's work unit without fear of reprisal or career harm. The 2022–23 and 2024 harassment and discrimination results remain. Published question wording and response counts stay intact. The 2019 and 2020 comparison group is limited to respondents who identified as a visible minority and did not select Black. Sources, respondent groups and response-count definitions differ by cycle. Do not read these four cycles as a trend.
+- On the 2024 speaking-about-racism question only, an optional section shows three pairs of published ISC results by racialized, Indigenous and disability identity. The primary comparison is unchanged. Some identities overlap; the groups should not be added or treated as Black-specific intersections. No links between individuals' survey responses and administrative records.
+- Readers can bookmark a validated question and cycle, keep them when switching languages, and download the displayed tables directly. The details section stays closed unless opened. Selected-source links are supplied in both languages and four source links remain available without JavaScript.
+- Detached Chrome verification: 108 English/French option and export cases at six widths, plus six views of the optional context, bookmarks, keyboard and matching downloadable rows. Existing staffing sources, reader layout and accessibility behavior are unchanged. Fresh repository workflows and exact deployment proof are required before publishing.
+
 ## W-claude-black
 
 - Scope: `communities/black/` (Black employees in the federal public service). December 6, 2026.
