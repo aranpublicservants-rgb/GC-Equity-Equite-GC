@@ -1769,6 +1769,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-pses-2024-gc0080-workplace-climate.py",
     "scripts/build-wave2-pses.py"
    ],
    "excluded": null
