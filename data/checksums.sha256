@@ -22,6 +22,7 @@ e39d87528fdd760f5b0d1c41f4c3293f11cca290efd2050175b74da2d8218b56  assets/departm
 a238852138e2ae9ca81fa45ae30779ea6c602acdb1e5456ee3751f54a2ae4005  assets/department-black-staffing-2025/canadian-space-agency-black-staffing-2025.csv
 48eca6fa54110cb7892f7e80c2be69e46f4762c92128714ef0d06561c60f1155  assets/department-black-staffing-2025/correctional-service-canada-black-staffing-2025.csv
 124fd545f1a1c5a93371b46607f5419b80e9d487af8e5e21d74499f9eae9343f  assets/department-black-staffing-2025/department-of-justice-canada-black-staffing-2025.csv
+ad71522ec997eff4bb96ede116e84a7f7e7c13f6d3c1a8946e6428c1742232af  assets/department-black-staffing-2025/dnd-black-staffing-2025.csv
 daaa4d236825806d158c91958144f7a29d2256743cc1f27364bd53352774726a  assets/department-black-staffing-2025/elections-canada-black-staffing-2025.csv
 110a29a1dee995acd10aba289a64675818f79431b3c087dcefcf12d2a74b3c75  assets/department-black-staffing-2025/environment-and-climate-change-canada-black-staffing-2025.csv
 98af9ac55ade35d2ae9d0ee49640cd66e1582c41d3e526e90a44e350204178ba  assets/department-black-staffing-2025/esdc-black-staffing-2025.csv
@@ -221,10 +222,11 @@ b8c7f60c2e4c626b00267ea924f896bfaada3d4be0d9c1c3a930af91853b0433  assets/evidenc
 399bafb7d57e0f005c80e55e6349a6c9d9380e51f35d7e2fb2e58250c640c125  assets/filipino-snps-2025-federal.csv
 a1a76b7c615b3f21316112782aacb1b270672b4a13faf470c6d89dc7d023b247  assets/fswep-browser.js
 f489bc852eee33593b845a4021c05336f04d5c469c6277dd70ba059c1ed84b2f  assets/gc-ar1-breakdowns.js
+daa7635faba27a023cc239bdf0433bf12e580a86f19c7461a14b72b6c9824163  assets/gc-ar1b-hiring-population.js
 7f9f1c7406cc142daa65a6677b3c728c45fc46cd42986d08d99d96b3bf0327da  assets/gc-ar1bb-acting-occupations.js
 0095752741b3f41f73438aec2c86af1d3b1153203e75c038ffa2d697732638e6  assets/gc-ar1q-staffing.js
 fb3a6a54c54ded3998f855c784b140583f3da5d108f249eccd401a7552250044  assets/gc-ar4-region-share.js
-d34a91faa4c26f10825e4d417855539cc819bfb95ccb7c0317ea63618cd46d10  assets/gc-waves-evidence.js
+fec8aaa960c60dcce09d4261d55af145efadbb7957746b6a040341ac6175459f  assets/gc-waves-evidence.js
 063c0d8bb90e9ef350aaf73615e76a98913877f6cb7360f4ed0471c3b9cb846e  assets/group-comparison-links.js
 60d72858255d02f1166a6fe2ac09a59463310c01cb9c6fd62dde5fdb3d3072f2  assets/hosted-datasets.json
 b537bb81cbeec1347c2962c1f210ca505200da47d162305849225146e9caca42  assets/library-documents.json
@@ -4147,9 +4149,9 @@ dbb8dbe7cd267c341ba91f20192e8813fa32f2876d4c97a41acb7ccb07808de5  data/wave6-his
 e049d942d7a8282b3e26937c52e374a5c928079532d060d5152400a206e7e475  data/wave7-pdfs-html-2026-12/tbs-2013-14-ee-baseline-and-ali-rulings.csv
 767b5bf6a0259b5df4428d4131aeb6047172409ad12325c7d3a72343016279ec  data/wave7-pdfs-html-2026-12/wave7-summary.json
 a3cf6e6871d358da9bb61c889cde99c1d74f8213e18578d0d30f223faa716c86  data/wave8-pses-data-2026-12/pses-2024-official-languages-foldv-by-department.csv
-8a8cdeb7aa9e544f5f7fa5d5ac758a78460a6f7e5a548ca1732d5439653e4dca  data/wave8-pses-data-2026-12/snps-2023-vs-2025-vm-subgroups-and-disability-trends.csv
+666b454a63a483095229c18dbd800fb36d5ace67f587712a12ebb33279e803c1  data/wave8-pses-data-2026-12/snps-2023-vs-2025-vm-subgroups-and-disability-trends.csv
 1dee916317b969d4afdce5fd6e0b62a3a8a6e55e8d43711a939721918d2e9b88  data/wave8-pses-data-2026-12/snps-2025-occupational-groups-and-levels.csv
-c5b8d9880e67f15c66710a335eb1b2861a83ffbfbc6c50d421be7cd75ee74172  data/wave8-pses-data-2026-12/wave8-summary.json
+d523b094b81a0c0e04dbb8e2aa828b39cc9eeb8d1018ec0cf9108a8d394cd5a6  data/wave8-pses-data-2026-12/wave8-summary.json
 67ee980489498cdee2e700e7cbe960c090c900f3471e8ff810249819b4292275  data/waves-dept-index.json
 1119c595a1117e30ea71c7d107253e5c47755037179d89d7d53a2ae0bb4105f5  data/where-data-agree.json
 992f1f341baa89607d7636155415c97e35aa0ae6b6db73e4a8ca9672d4ab9929  data/youth-age-profile-2010-2026.csv
