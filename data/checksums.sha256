@@ -4163,8 +4163,8 @@ a2fb74679d63ea4cede06456aaddea95e99c9b9e135b52134696d1d90af116bd  data/snps-wave
 05c695e90faa5691d3bcd546d549e1b0ffc07379a9e55d6da871b882e268066c  data/snps-wave1-2026-12/snps-2025-visible-minority-subgroups.csv
 0c781d110fbfc2722dae39631a3120bbf551f8e08ff0ace57175169a1a2b40e1  data/snps-wave1-2026-12/snps-wave1-summary.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
-8aceea86dddb1ea1dca6154051e694f3aec7412ce27c9bee758d339d5f84197f  data/source-page-coverage.csv
-b4fa05655d3abd5a6c0b9b0638a73dbea0c8d094ffddb2b84a8ea43b00d9a8d9  data/source-page-coverage.json
+ced9a2223e325348a983d8046732415b53b7fcf4f9fe2fba87cb591981ac74cf  data/source-page-coverage.csv
+3deabcbabecac489a820ec374f334b874514ce779faeda75c374d3cf4a409997  data/source-page-coverage.json
 27a49d527e9ca1fbf9b2ce3eee7a678e0524ba04aa79ee13b81d9f33b8e10406  data/source-page-holds.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
 41b297ec83e7fe4d3ce85271e35c85a5f88441a7633d0b5b9969bdd67a6435d9  data/source-register-status.json
@@ -4193,7 +4193,7 @@ d81c8b7b0fe478658a1cbdf3bd8a69498f25222aa239f1c90f2d893a7eb7d5ba  data/tbs-sourc
 a198e2b23020f78900712e2ccbbc899da539c211ab96e18062505fc81a576df8  data/tbs-source-pages-2026-11-30/sub-i-en.html.gz
 1abf110ab562d5ec0988a21e19f53a5049a97a4972633d4698f45f926e6f7aba  data/tbs-source-pages-2026-11-30/sub-i-fr.html.gz
 b0d1023fb99d878968b563b43423f6df0a49e88dea6947bbc4fc5510ee149de8  data/tbs-women-departmental-2025.json
-1d47bcd24711a1c3df4e717d5a869a9bace9fbf302163a104b6b49d6ae46c459  data/view-summaries.json
+fc599d9970b4cf3f984742933749e56993a3c2502a68d20e6e4321df0fdcc547  data/view-summaries.json
 d38a51a85a71e8b02ddc208fb827b45030849ae062782ea455932fdb87235267  data/wave2-pses-2026-12/pses-2019-2020-diversity-inclusion-subgroups.csv
 610d827574e00cdc5aa52bc4ab31c3c5118e43b1e22575375f09ddd95f367ca4  data/wave2-pses-2026-12/pses-2019-2024-departmental-trends.csv
 086a474fd93c92cc7a2ada08af866bfdf93501df8661b92265dba62dfe732e4c  data/wave2-pses-2026-12/pses-2024-ee-intersectional-and-subgroups.csv
@@ -4233,7 +4233,11 @@ a3cf6e6871d358da9bb61c889cde99c1d74f8213e18578d0d30f223faa716c86  data/wave8-pse
 666b454a63a483095229c18dbd800fb36d5ace67f587712a12ebb33279e803c1  data/wave8-pses-data-2026-12/snps-2023-vs-2025-vm-subgroups-and-disability-trends.csv
 1dee916317b969d4afdce5fd6e0b62a3a8a6e55e8d43711a939721918d2e9b88  data/wave8-pses-data-2026-12/snps-2025-occupational-groups-and-levels.csv
 d523b094b81a0c0e04dbb8e2aa828b39cc9eeb8d1018ec0cf9108a8d394cd5a6  data/wave8-pses-data-2026-12/wave8-summary.json
-67ee980489498cdee2e700e7cbe960c090c900f3471e8ff810249819b4292275  data/waves-dept-index.json
+404d5a06b092e070fa82ee416e30ee4145a7d6fea3f7b2cb2acca4daeb75cfa4  data/wave9-departmental-ee-2026-12/cse-ee-representation-2010-to-2020.csv
+62881ccfff93b11446338c83b15d2c9b790e0adab5c54d1b4d812844be79a837  data/wave9-departmental-ee-2026-12/csis-ee-representation-1988-1989-to-2018-2019.csv
+79be1a8eff8ada4c55a55ea9467ffd6ee74406ba0bb3264268f97463b8612966  data/wave9-departmental-ee-2026-12/csps-ee-representation-2018-2019-to-2024-2025.csv
+e6ddc6e8c370d99c02b64a0ccd3d30d3e9c242f548be6bb8bc9aefd2d3c09709  data/wave9-departmental-ee-2026-12/wave9-summary.json
+7a7719ab839a7e62914eb97c980353b8eef1e33a709ca83205defbc4fc7f4edf  data/waves-dept-index.json
 1119c595a1117e30ea71c7d107253e5c47755037179d89d7d53a2ae0bb4105f5  data/where-data-agree.json
 992f1f341baa89607d7636155415c97e35aa0ae6b6db73e4a8ca9672d4ab9929  data/youth-age-profile-2010-2026.csv
 ebe40a3d2d23a96e6b552b1e4d9e2423257182b3756ce5e1a3d256f61601bdd2  data/youth-gc0230-2025-2026.csv
