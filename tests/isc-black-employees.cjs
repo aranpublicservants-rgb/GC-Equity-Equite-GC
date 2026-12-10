@@ -181,6 +181,25 @@ try{
    assert.equal(new URL(p.url()).hash,'#isc-black-barrier-finder');
    assert.match(await p.locator('#isc-bf-topic option[value="experience"]').innerText(),fr?/harcèlement et prise de parole/:/harassment and speaking up/);
 
+   const synthesis=p.locator('#isc-black-barrier-finder [data-isc-black-synthesis]');
+   for(const [topic,question] of [['harassment','Q58'],['discrimination','Q65'],['formal-recourse-without-fear','Q42']]){
+    await matched.locator('#mwc-theme').selectOption('discrimination');
+    await matched.locator('#mwc-year').selectOption('2019');
+    await p.locator('#isc-bf-topic').selectOption('experience');
+    const jump=synthesis.locator('a[href="?mwctopic='+topic+'&mwcyear=2024#matched-workplace-comparisons"]');
+    assert.equal(await jump.count(),1);
+    assert.equal(await synthesis.locator('a[href="#pses-2022-23-isc"]').count(),1);
+    assert.equal(await synthesis.locator('a[href="../../recourse/?lang='+lang+'#finder"]').count(),1);
+    await jump.press('Enter');
+    await p.waitForURL(u=>u.pathname.endsWith(current+(fr?'fr.html':''))&&
+      u.searchParams.get('mwctopic')===topic&&u.searchParams.get('mwcyear')==='2024'&&u.hash==='#matched-workplace-comparisons');
+    await matched.locator('.mwc-question').waitFor();
+    assert.equal(await matched.locator('#mwc-year').inputValue(),'2024');
+    assert.equal(await matched.locator('#mwc-theme').inputValue(),topic);
+    assert.match(await matched.locator('.mwc-question').innerText(),new RegExp('^'+question));
+   }
+
+
    const psel=p.locator('#pses-question');
    const mobility=await psel.locator('option').evaluateAll(opts=>opts.find(o=>o.textContent.startsWith('Question 57_1.'))?.value);
    assert.ok(mobility);
