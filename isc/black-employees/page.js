@@ -162,7 +162,8 @@
       const values=labels.flatMap((label,i)=>label?[[label,row[3+i]]]:[]);
       if(!values.length) throw Error('Missing response definitions');
       const base=fmt(row[16],'count');
-      plot(host,t('Response distribution among Black ISC respondents','Répartition des réponses parmi les répondants noirs de SAC'),values);
+      // The response distribution stays in the table below. A chart of the same
+      // values would repeat them without adding information.
       const nb=notBlack.get(sel.value), ar=allRespondents.get(sel.value);
       table(host,q[lang],[t('Response','Réponse'),t('Black respondents (%)','Répondants noirs (%)'),t('Employees who are not Black (%)','Employés qui ne sont pas noirs (%)'),t('All ISC respondents (%)','Ensemble des répondants de SAC (%)'),
           t('Rounded responses, Black','Réponses arrondies, noirs'),t('Rounded responses, not Black','Réponses arrondies, non noirs'),t('Rounded responses, all respondents','Réponses arrondies, ensemble')],
@@ -243,10 +244,8 @@
       if(availability)availability.textContent=values.some(r=>validPercent(percent(r[5]))||count(r[6])) ? '' :
         t('This extract gives no figures for the response options below. A missing result is not zero.', 'Cet extrait ne donne aucun chiffre pour les réponses ci-dessous. Une valeur manquante n’est pas un zéro.');
       const comparison=matchedComparison(year.value,sel.value,bases.length===1?base:null,values);
-      plot(host,comparison
-        ? t('ISC: published weighted share by response','SAC : pourcentage pondéré publié, selon la réponse')
-        : t('Published weighted share by response','Pourcentage pondéré publié, selon la réponse'),
-        values.map(r=>[r[fr?4:3],percent(r[5])]));
+      // The weighted share by response stays in the table below, including the
+      // federal comparison column. A chart of the same values would repeat it.
       const headers=[t('Response','Réponse'),t('Weighted share (%)','Pourcentage pondéré (%)'),t('Weighted count','Nombre pondéré')];
       const rows=values.map(r=>[r[fr?4:3],fmt(percent(r[5])),fmt(r[6],'count')]);
       if(comparison){
@@ -366,6 +365,160 @@
   }
 
 
+  // Staffing activity (PSC) and employee survey answers (PSES) count different
+  // populations and report on different periods. This view aligns the published
+  // periods on one axis. It never converts one source into the other and never
+  // estimates a missing period.
+  function trends(d) {
+    const host = target('trends');
+    if (!host) return;
+    const status = document.querySelector('[data-trends-status]');
+    const periods = [
+      { label: '2019-2020', short: '19-20', survey: '2019' },
+      { label: '2020-2021', short: '20-21', survey: '2020' },
+      { label: '2021-2022', short: '21-22', fiscal: '2021-2022' },
+      { label: '2022-2023', short: '22-23', fiscal: '2022-2023', survey: '2022–23' },
+      { label: '2023-2024', short: '23-24', fiscal: '2023-2024' },
+      { label: '2024-2025', short: '24-25', fiscal: '2024-2025', survey: '2024' }
+    ];
+    const staff = type => periods.map(period => {
+      const row = period.fiscal ? d.psc.find(r => r.en === 'Black' && r.source === 'psc-ee' && r.typeEn === type && r.year === period.fiscal) : null;
+      return { period, value: row && Number.isFinite(row.share) ? Math.round(row.share * 1000) / 10 : null };
+    });
+    const survey = (rows, theme) => periods.map(period => {
+      const row = period.survey ? rows.find(r => r.group === 'isc-black' && r.theme === theme && r.year === period.survey) : null;
+      return { period, value: row && Number.isFinite(row.percent) ? row.percent : null };
+    });
+    const ink = 'primary', accent = 'secondary';
+    const redraws = [];
+    function panel(parent, { title, series, max, note }) {
+      const box = el('div', parent); box.className = 'isc-trend-panel';
+      el('p', box, title).className = 'isc-trend-title';
+      const plot = el('div', box); plot.className = 'isc-trend-plot';
+      const legend = el('p', box); legend.className = 'isc-trend-legend';
+      series.forEach(s => {
+        const key = el('span', legend); key.className = 'isc-trend-key';
+        const stroke = el('i', key);
+        stroke.style.borderTopColor = 'var(--isc-trend-' + s.color + ')';
+        stroke.style.borderTopStyle = s.dash ? 'dashed' : 'solid';
+        const points = s.points.filter(p => p.value !== null);
+        el('span', key, s.name + (points.length ? ' · ' + number(points[points.length - 1].value) + ' %' : ''));
+      });
+      if (note) el('p', box, note).className = 'isc-trend-note';
+      const draw = () => {
+        plot.replaceChildren();
+        const width = Math.max(250, Math.round(plot.clientWidth || 600));
+        const small = width < 430;
+        const height = small ? 164 : 182, left = small ? 26 : 32, right = small ? 17 : 20, top = 12, bottom = small ? 30 : 26;
+        const innerW = width - left - right, innerH = height - top - bottom;
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+        svg.setAttribute('role', 'img');
+        const described = series.map(s => s.name + ': ' + s.points.filter(p => p.value !== null)
+          .map(p => p.period.label + ' ' + number(p.value) + ' %').join(', ')).join('. ');
+        svg.setAttribute('aria-label', title + '. ' + described);
+        const add = (tag, attrs) => { const n = document.createElementNS(ns, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); svg.append(n); return n; };
+        const x = i => left + (periods.length === 1 ? innerW / 2 : i * innerW / (periods.length - 1));
+        const y = v => top + innerH - (v / max) * innerH;
+        const steps = max % 5 === 0 && max / 5 <= 5 ? max / 5 : 4;
+        for (let t = 0; t <= steps; t++) {
+          const v = max * t / steps;
+          add('line', { x1: left, x2: width - right, y1: y(v), y2: y(v), 'stroke-width': 1 }).style.stroke = 'var(--isc-trend-grid)';
+          add('text', { x: left - 4, y: y(v) + 3, 'text-anchor': 'end', 'font-size': small ? 8 : 10 }).style.fill = 'var(--isc-trend-axis)';
+          svg.lastElementChild.textContent = number(v) + (t === steps ? ' %' : '');
+        }
+        periods.forEach((period, i) => {
+          add('text', { x: x(i), y: height - 7, 'text-anchor': 'middle', 'font-size': small ? 8 : 10 }).style.fill = 'var(--isc-trend-axis)';
+          svg.lastElementChild.textContent = small ? period.short : period.label;
+        });
+        series.forEach(s => {
+          const pts = s.points.map((p, i) => p.value === null ? null : [x(i), y(p.value)]).filter(Boolean);
+          if (pts.length > 1) {
+            add('path', { d: pts.map((pt, k) => (k ? 'L' : 'M') + pt[0] + ' ' + pt[1]).join(' '), fill: 'none', 'stroke-width': 2, 'stroke-dasharray': s.dash ? '6 4' : 'none', 'stroke-linejoin': 'round' }).style.stroke = 'var(--isc-trend-' + s.color + ')';
+          }
+          s.points.forEach((p, i) => {
+            if (p.value === null) return;
+            add('circle', { cx: x(i), cy: y(p.value), r: 3.2 }).style.fill = 'var(--isc-trend-' + s.color + ')';
+          });
+        });
+        plot.append(svg);
+      };
+      draw();
+      redraws.push(draw);
+    }
+    const build = rows => {
+      host.replaceChildren();
+      const pairs = [
+        { id: 'access',
+          caption: t('Access to jobs and reported discrimination','Accès aux emplois et discrimination déclarée'),
+          staff: [
+            { points: staff('Applicants'), name: t('Applicants','Candidatures'), color: ink },
+            { points: staff('Hires'), name: t('Hires','Embauches'), color: accent, dash: true }
+          ],
+          survey: { points: survey(rows, 'discrimination'), name: t('Discrimination','Discrimination') } },
+        { id: 'progression',
+          caption: t('Advancement and reported harassment','Avancement et harcèlement déclaré'),
+          staff: [
+            { points: staff('Promotions'), name: t('Promotions','Promotions'), color: ink },
+            { points: staff('Acting appointments'), name: t('Acting appointments','Nominations intérimaires'), color: accent, dash: true }
+          ],
+          survey: { points: survey(rows, 'harassment'), name: t('Harassment','Harcèlement') } }
+      ];
+      for (const pair of pairs) {
+        const figure = el('figure', host); figure.className = 'isc-trend-figure'; figure.dataset.trendPair = pair.id;
+        el('figcaption', figure, pair.caption);
+        const panels = el('div', figure); panels.className = 'isc-trend-panels';
+        panel(panels, {
+          title: t('Black share of ISC staffing activity, by fiscal year (PSC, %)','Part de personnes noires dans les activités de dotation à SAC, par exercice (CFP, %)'),
+          max: pair.id === 'access' ? 20 : 10,
+          series: pair.staff,
+          note: t('One source, one definition, so these points are joined across the fiscal years the dashboard publishes.','Une seule source et une seule définition : les points sont reliés pour les exercices publiés par le tableau de bord.')
+        });
+        panel(panels, {
+          title: t('Black ISC respondents reporting this experience, by survey cycle (PSES, %)','Répondants noirs de SAC ayant déclaré cette expérience, par cycle de sondage (SAFF, %)'),
+          max: 25,
+          series: [{ name: pair.survey.name, points: pair.survey.points, color: accent }],
+          note: t('The survey is not annual. Points are joined across the cycles that published this question, and no value is shown for a cycle that did not. Question wording, response options and comparison group differ between cycles.','Le sondage n’est pas annuel. Les points sont reliés pour les cycles qui ont publié cette question, et aucune valeur n’est indiquée pour un cycle qui ne l’a pas fait. La formulation, les choix de réponse et le groupe de comparaison varient d’un cycle à l’autre.')
+        });
+      }
+      el('p', host, t('The two panels share a fiscal year axis, not a scale. Only 2022–23 and 2024–25 appear in both sources. A move in one panel does not show that the other followed, and nothing here links a survey answer to a staffing decision.','Les deux panneaux partagent un axe d’exercices, pas une échelle. Seuls 2022–2023 et 2024–2025 figurent dans les deux sources. Une variation dans un panneau ne démontre pas que l’autre a suivi, et rien ici ne relie une réponse au sondage à une décision de dotation.')).className = 'isc-trend-caption';
+      table(host, t('Published values behind both figures','Valeurs publiées derrière les deux figures'), [
+        t('Fiscal year','Exercice'),
+        t('Applicants (%)','Candidatures (%)'),
+        t('Hires (%)','Embauches (%)'),
+        t('Promotions (%)','Promotions (%)'),
+        t('Acting appointments (%)','Nominations intérimaires (%)'),
+        t('Discrimination reported (%)','Discrimination déclarée (%)'),
+        t('Harassment reported (%)','Harcèlement déclaré (%)')
+      ], periods.map((period, i) => [period.label,
+        fmt(staff('Applicants')[i].value), fmt(staff('Hires')[i].value), fmt(staff('Promotions')[i].value),
+        fmt(staff('Acting appointments')[i].value), fmt(survey(rows,'discrimination')[i].value), fmt(survey(rows,'harassment')[i].value)
+      ]), 'trends');
+      // This table is an exact-value companion to two charts of different sources.
+      // The shared chart builder would treat each column as one series, so the table
+      // opts out and stays a table.
+      const companion = host.querySelector('table');
+      if (companion) companion.setAttribute('data-no-visual', '');
+      links(host, d, ['psc-ee','pses']);
+      if (status) status.textContent = '';
+    };
+    if (status) status.textContent = t('Loading the published series.','Chargement des séries publiées.');
+    fetch(new URL('../data/isc-black-matched-comparisons.json', script.src), { credentials: 'same-origin' })
+      .then(r => { if (!r.ok) throw Error('Comparison data did not load'); return r.json(); })
+      .then(rows => {
+        if (!Array.isArray(rows) || rows.length !== 30 || !rows.some(r => r.group === 'isc-black' && r.theme === 'discrimination')) throw Error('Unexpected comparison data');
+        build(rows);
+        if (typeof ResizeObserver === 'function') {
+          let frame = 0;
+          new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => redraws.forEach(draw => draw())); }).observe(host);
+        }
+      })
+      .catch(() => {
+        if (status) status.textContent = t('The staffing and survey series could not load. The published tables on this page still show each source separately.','Les séries sur la dotation et le sondage n’ont pas pu se charger. Les tableaux publiés sur cette page présentent chaque source séparément.');
+      });
+  }
+
   function barrierFinder(d, selectDiscriminationQuestion) {
     const box = $('isc-black-barrier-finder');
     if (!box) return;
@@ -476,7 +629,7 @@
   }).then(d=>{
     representations(d);
     const selectDiscriminationQuestion=experience(d);
-    branches(d);staffingSurvey(d);appointments(d);
+    branches(d);staffingSurvey(d);appointments(d);trends(d);
     barrierFinder(d,selectDiscriminationQuestion);
   }).catch(()=>{
     const barrierStatus=document.querySelector('#isc-black-barrier-finder .ibf-status');
