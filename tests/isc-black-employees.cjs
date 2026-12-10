@@ -103,7 +103,30 @@ try{
    assert.match(await pses.locator('tbody tr').first().innerText(),/(Yes|Oui)\s+15\s+9\s+10\s+155\s+3[ ,\u00a0\u202f]?325\s+4[ ,\u00a0\u202f]?410/);
    assert.ok(!(await pses.innerText()).includes('9,475'),'different federal scope never appears');
    const sections=await p.locator('#main > section[id]').evaluateAll(x=>x.map(e=>e.id));
-   assert.deepEqual(sections,['matched-workplace-comparisons','isc-black-barrier-finder','branches','experience','representation','staffing-survey','appointments','sources']);
+   assert.deepEqual(sections,['matched-workplace-comparisons','isc-black-barrier-finder','branches','experience','representation','staffing-survey','appointments','trends','sources']);
+   const trendFigures=p.locator('#trends figure.isc-trend-figure');
+   await trendFigures.first().locator('svg').first().waitFor();
+   assert.equal(await trendFigures.count(),2,'one figure per staffing and survey pairing');
+   assert.equal(await p.locator('#trends .isc-trend-panel svg').count(),4,'two panels per figure');
+   const trendLabels=await p.locator('#trends .isc-trend-panel svg').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')||''));
+   assert.equal(trendLabels.length,4);
+   for(const label of trendLabels){
+    assert.match(label,/2022-2023/);
+    assert.match(label,/2024-2025/);
+   }
+   const notPublished=fr?'Nonpublié':'Notpublished';
+   const trendRows=await p.locator('#trends [data-content] table tbody tr').evaluateAll(rows=>rows.map(row=>[...row.cells].map(cell=>cell.innerText.replace(/\s/g,'').replace(/,/g,'.'))));
+   assert.deepEqual(trendRows,[
+    ['2019-2020',notPublished,notPublished,notPublished,notPublished,'24','24'],
+    ['2020-2021',notPublished,notPublished,notPublished,notPublished,'19','22'],
+    ['2021-2022','9.5','4.4','3.9','3.5',notPublished,notPublished],
+    ['2022-2023','10.4','4.5','4.2','3.8','11','19'],
+    ['2023-2024','11.9','4.3','4.2','4.4',notPublished,notPublished],
+    ['2024-2025','14.8','7.3','5.3','2.7','15','15']
+   ]);
+   assert.equal(await p.locator('#trends table caption').innerText(),fr?'Valeurs publiées derrière les deux figures':'Published values behind both figures');
+   assert.equal(await p.locator('#experience figure.isc-black-plot').count(),0,'the survey chart that repeated the table is gone');
+   assert.equal(await p.locator('#staffing-survey figure.isc-black-plot').count(),0,'the staffing chart that repeated the table is gone');
    assert.equal(await p.locator('.isc-reader-paths a[href="#start"]').count(),1);
    assert.equal(await p.locator('.isc-reader-paths a[href="#matched-workplace-comparisons"]').count(),1);
    assert.equal(await p.locator('#isc-black-barrier-finder [data-isc-black-synthesis] .iss-card').count(),3);
