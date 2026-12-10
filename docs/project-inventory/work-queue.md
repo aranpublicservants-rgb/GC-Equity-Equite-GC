@@ -639,6 +639,12 @@ The Racialized employees, Black employees and Employees with disabilities subpag
 - The new same-page Copy link action shares only the current language, question and cycle, with a selectable address when clipboard access is blocked. No tracking, extra data, or statistical inference. Fix the French parent card so it opens the native French page directly; the existing alias remains.
 - Detached Chrome 159 passed the exact flow, keyboard, addresses, charts and optional group display in EN/FR at 320, 390 and 1280 px. Actual browser clipboard readback passed in English at 390 px and the manual fallback passed in all six views. Source register and coverage metadata are unchanged. The separate Duty to Accommodate reader now honors one exact ISC bookmark. The existing table opens with ISC, the Black group comparison and Q88 selected. Users can still change the filters. The data and sample threshold are unchanged. Four detached bilingual Chrome cases passed at 390 and 1280 px; unrelated bookmarks matched the original. Current-head repository checks and exact public release verification are still required.
 
+### W-claude-isc (follow-up 7): Add three exact matched questions (2026-12-10)
+
+- Adds 2024 Q81 to the existing workplace comparison: published answers from Black respondents at ISC, respondents not identified as Black at ISC and Black public-service respondents. It asks whether respondents describe their workplace as psychologically healthy. It is about respondents’ perceptions, not diagnoses, causes or incidents. The federal group includes ISC. Rounded response counts are shown with the question.
+- Adds the separately published Black ISC and federal responses to 2023 STA_56 (views on whether staffing assessment methods reduce or remove barriers) and 2025 STA_16A (whether respondents would consider using specified recourse options if they suspected a staffing irregularity). The questions have separate populations and weighted bases. These are not the results of individual staffing actions or actual recourse use. Missing ISC results and unrelated questions remain unchanged.
+- Existing selectors, bookmarks, language switching, Q24 context, charts and same-view CSVs remain. Six exact bilingual browser scenarios verified the added answers, previous matching questions, and five native exports per scenario. No extra panel or change to the official survey wording.
+
 ## W-claude-black
 
 - Scope: `communities/black/` (Black employees in the federal public service). December 6, 2026.
