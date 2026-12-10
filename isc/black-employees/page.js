@@ -196,7 +196,9 @@
       const answer=dictionary(q.id)[i];if(!answer)return;
       const rows=d.branch.branches.map(branch=>{
         const raw=data.get(branch.id+'|'+sel.value);
-        return [branch[lang], raw?.[3+i], raw?.[15]];
+        // A row published with zero responses carries placeholder percentages, not results.
+        if(!raw || raw[15]===0) return [branch[lang], null, null];
+        return [branch[lang], raw[3+i], raw[15]];
       });
       window.iscBranchComparison(host,{
         fr,title:t('2024 PSES: ','SAFF 2024 : ')+q[lang],series:[answer],
