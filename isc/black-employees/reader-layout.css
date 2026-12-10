@@ -42,3 +42,9 @@ body.isc-black-evidence .mwc-scroll{max-inline-size:100%;overflow:auto}
 body.isc-black-evidence .mwc-question{font-weight:700}
 body.isc-black-evidence .mwc-result button{min-block-size:44px}
 body.isc-black-evidence #matched-workplace-comparisons{border-block-start:2px solid var(--gc-equity-red,#b23844)}
+
+/* Keep the two evidence headlines compact and readable before the support links. */
+body.isc-black-evidence .isc-reader-facts a strong,
+body.isc-black-evidence .isc-reader-facts a span{display:inline}
+body.isc-black-evidence .isc-reader-facts a span{margin-block-start:0}
+@media(max-width:480px){body.isc-black-evidence #main>.page-heading .isc-reader-summary{margin-block:.18rem .3rem}}
