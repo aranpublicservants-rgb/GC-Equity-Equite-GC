@@ -8,7 +8,7 @@
   "hosted": 382,
   "downloadable": 382,
   "searchable": 243,
-  "departmental": 190,
+  "departmental": 194,
   "analysis": 252,
   "excluded": 156,
   "noEvidence": 0
@@ -727,7 +727,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [
     "scripts/build-department-group-trends.py"
    ],
@@ -925,7 +925,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 0,
+   "departmental": 4,
    "analysis": [
     "scripts/build-department-group-trends.py"
    ],
@@ -1299,7 +1299,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [
     "scripts/build-pses-2022-23-equity.py"
    ],
@@ -1465,7 +1465,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [
     "systemic-change/department-evidence.js"
    ],
@@ -1670,7 +1670,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 113,
+   "departmental": 114,
    "analysis": [
     "scripts/build-department-group-trends.py",
     "systemic-change/department-evidence.js"
