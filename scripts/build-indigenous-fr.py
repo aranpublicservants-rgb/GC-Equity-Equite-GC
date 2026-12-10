@@ -9,7 +9,7 @@ names come from data/department-identity-crosswalk.json. The original French
 static tables are kept in scripts/indigenous-fr-static.fragment and are shown in a
 collapsible section, so no content that was unique to the old fr.html is lost.
 """
-import html, json, re, sys
+import html, importlib.util, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +18,13 @@ OUT = ROOT / 'communities/indigenous/fr.html'
 STATIC = ROOT / 'scripts/indigenous-fr-static.fragment'
 BASE = 'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/'
 
-en = EN.read_text()
+# Generated placement blocks are owned by the shared placement builder, not the
+# translation generator. Strip the English block, then regenerate the French
+# block using the same register and localized summary metadata.
+spec = importlib.util.spec_from_file_location("gce_placements", ROOT / "scripts/apply-view-placements.py")
+placements = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(placements)
+en = placements.BLOCK_RE.sub("", EN.read_text(), count=1)
 static = STATIC.read_text()
 
 
@@ -355,6 +361,8 @@ ar4_region_fr = once(
 out = once(out, ar4_region_en, ar4_region_fr)
 FR_WAVE4_TBS = '<section id="wave4-tbs" class="gce-wave-mount" data-gce-wave="wave4" data-gce-views="tbs_dept_ee_2017_2025,tbs_ex_2025_equity_levels,employers_separate_and_dept_ee" data-gce-focus="Autochtone" data-gce-lang="fr">\n  <p><a href="../../data/wave4-tbs-employers-2026-12/tbs-departmental-representation-women-indigenous-pwd-vm-black.csv">Télécharger le fichier CSV vérifié du SCT et des employeurs</a></p>\n</section>'
 out = re.sub(r'<section id="wave4-tbs".*?</section>', lambda m: FR_WAVE4_TBS, out, count=1, flags=re.S)
+entries, anchors = placements.load_placements()
+out, _, _ = placements.page_placements(out, OUT.relative_to(ROOT).as_posix(), entries, anchors, placements.load_summaries())
 if '--check' in sys.argv:
     sys.exit(0 if OUT.read_text() == out else 1)
 OUT.write_text(out)

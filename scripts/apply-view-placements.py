@@ -150,6 +150,31 @@ def ensure_script(text, page):
     return text[:pos] + tag + text[pos:]
 
 
+def page_placements(original, page, entries, anchors, summaries):
+    """Return one canonical page's placed HTML, included views and skipped duplicates."""
+    base = BLOCK_RE.sub("", original, count=1) if "gce-placements:start" in original else original
+    fr = is_french(base, page)
+    prefix = rel_prefix(page)
+    have = existing_mounts(base)
+    mounts, placed, skipped = [], [], []
+    for e in entries:
+        if page not in e.get("pages", []):
+            continue
+        keep = [v for v in e["views"] if tuple(v.split(":", 1)) not in have]
+        for v in e["views"]:
+            if v not in keep:
+                skipped.append({"page": page, "view": v, "placement": e["id"]})
+        if not keep:
+            continue
+        mounts.append(render_mount({**e, "views": keep}, page, fr, summaries, prefix))
+        placed.extend(keep)
+        have.update(tuple(v.split(":", 1)) for v in keep)
+    if mounts:
+        block = START + "\n" + "\n".join(mounts) + "\n" + END
+        base = ensure_script(insert_block(base, block, anchors.get(page)), page)
+    return base, placed, skipped
+
+
 def build(check=False):
     summaries = load_summaries()
     entries, anchors = load_placements()
@@ -190,30 +215,8 @@ def build(check=False):
     for page in sorted(all_pages):
         path = ROOT / page
         original = path.read_text(encoding="utf-8")
-        base = BLOCK_RE.sub("", original, count=1) if "gce-placements:start" in original else original
-        fr = is_french(base, page)
-        prefix = rel_prefix(page)
-        have = existing_mounts(base)
-        mounts = []
-        placed = []
-        for e in by_page.get(page, []):
-            keep = [v for v in e["views"] if tuple(v.split(":", 1)) not in have]
-            for v in e["views"]:
-                if v not in keep:
-                    report["skippedAlreadyMounted"].append({"page": page, "view": v, "placement": e["id"]})
-            if not keep:
-                continue
-            e2 = {**e, "views": keep}
-            mounts.append(render_mount(e2, page, fr, summaries, prefix))
-            placed.extend(keep)
-            for v in keep:
-                have.add(tuple(v.split(":", 1)))
-        if mounts:
-            block = START + "\n" + "\n".join(mounts) + "\n" + END
-            new = insert_block(base, block, anchors.get(page))
-            new = ensure_script(new, page)
-        else:
-            new = base
+        new, placed, skipped = page_placements(original, page, by_page.get(page, []), anchors, summaries)
+        report["skippedAlreadyMounted"].extend(skipped)
         report["pages"][page] = placed
         if new != original:
             changed.append(page)

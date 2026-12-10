@@ -41,7 +41,10 @@ async function keyboard(page) {
   }).then(async info => {
     const seen = new Set(), noIndicator = [], hidden = []; let first = null, stuck = 0, last = null, loops = 0, skipEarly = false;
     await page.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); });
-    const limit = Math.min(info.tabbable * 2 + 40, 1400);
+    // The bound must scale with the actual number of controls. A fixed 1,400
+    // cap falsely flags later controls on large evidence tables as unreachable.
+    // The wrap, repeated-focus trap, and unreached-control assertions remain.
+    const limit = info.tabbable * 2 + 40;
     for (let i = 0; i < limit; i++) {
       await page.keyboard.press('Tab');
       const f = await page.evaluate(() => {
