@@ -4070,7 +4070,7 @@ a2fb74679d63ea4cede06456aaddea95e99c9b9e135b52134696d1d90af116bd  data/snps-wave
 0c781d110fbfc2722dae39631a3120bbf551f8e08ff0ace57175169a1a2b40e1  data/snps-wave1-2026-12/snps-wave1-summary.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
-30b4059661043739d7f1b0458a7c5d321a513c238ba8a2053b72d52e2e435d6a  data/source-register-status.json
+1f335d92c24fbe016f3b0e898112bc729fd9866d11a3dc8d1f8fca1f51fb0ea2  data/source-register-status.json
 2af455a42aab0be5881e71e5ddd9ee547e5c7afd816720bc5a2f45108908a4b4  data/tbs-departmental-representation-2017-2025.json
 e195ad74f14b636febb3e438e761f2082701d673f19757877dd68e7218b2607a  data/tbs-ee-annual-reports/2021-2022-en.html.gz
 6787e56d35f593335b1d13dfa43b29ab8a56e24602f23789d3151c66d34c95b5  data/tbs-ee-annual-reports/2021-2022-fr.html.gz
@@ -5058,7 +5058,7 @@ fa6d241c271059438a8863a61d1ef30c93ff6234754ee63ad204af31540757c4  dnd/data/sourc
 7c98bd4beedbbd93b24bbf086ff71ab6cfdca56b4f7c80015855641dda277c21  isc/data/isc-black-career-mobility-cta-annex-c-2019-2021.json
 2e6b02d5096ab6312a2b49842169ad0ed25b57f34cc74ac5eeeeeb40afdbb3ae  isc/data/isc-black-historical-mobility-en.csv
 7be86f8aa56390e00a8e684dbd385ab49ce15f5530da404e31471eeb72643e44  isc/data/isc-black-historical-mobility-fr.csv
-4096be24d3b403211e07ad280afe8810e057741b4dbc37c8bbac9602c41881a3  isc/data/isc-black-matched-comparisons.json
+b0b27f6a57d5a5265ad0c1a3735d8019d979c16d1a6c8837a7a3a63329f1e5bc  isc/data/isc-black-matched-comparisons.json
 300c874ccb3ca415da60179e08d1a01368df4f4333da024bfcab93f2c2f7e274  isc/data/isc-q24-other-published-groups.json
 1b3bac50d9830ddd4f048485ed66dbcb3938e2648cb5fd528755358f4a7c0f11  isc/data/isc-q58-other-published-groups.json
 eb9720011019fd46b2fc43f9961f8d7ca9cbb42d5160b7bf8c71481b343089a2  isc/data/isc-q65-other-published-groups.json

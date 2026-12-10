@@ -925,7 +925,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [
     "scripts/build-department-group-trends.py"
    ],

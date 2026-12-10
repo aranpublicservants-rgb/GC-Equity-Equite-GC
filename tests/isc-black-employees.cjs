@@ -108,6 +108,20 @@ try{
    await trendFigures.first().locator('svg').first().waitFor();
    assert.equal(await trendFigures.count(),2,'one figure per staffing and survey pairing');
    assert.equal(await p.locator('#trends .isc-trend-panel svg').count(),4,'two panels per figure');
+   for(const fig of await trendFigures.all()){
+    const panels=fig.locator('.isc-trend-panel');
+    assert.equal(await panels.nth(0).locator('svg path').count(),2,'staffing series remain connected');
+    assert.equal(await panels.nth(1).locator('svg path').count(),0,'survey cycles stay unconnected');
+    assert.equal(await panels.nth(1).locator('svg circle').count(),4,'four published survey cycles stay visible');
+    assert.equal(await panels.nth(1).locator('.isc-trend-title').evaluate(node=>getComputedStyle(node).display),'block','title uses the full panel instead of the generic bar grid');
+    assert.equal(await panels.nth(1).locator('.isc-trend-note').evaluate(node=>getComputedStyle(node).display),'block','note uses the full panel instead of the generic bar grid');
+    assert.equal(await panels.nth(1).locator('.isc-trend-legend').evaluate(node=>getComputedStyle(node).display),'flex','legend wraps across the panel');
+    assert.equal(await panels.nth(1).evaluate(node=>getComputedStyle(node).borderBlockStartWidth),width===390?'2px':'1px','mobile plots have a red separation');
+   }
+   assert.equal(await p.locator('#trends h2').innerText(),fr?'Dotation et résultats des sondages au fil du temps':'Staffing and survey results over time');
+   const surveys=await p.locator('#trends [data-content] a[href*="/resource/"]').evaluateAll(es=>es.map(a=>a.href).filter(h=>h.includes('open.canada.ca')||h.includes('ouvert.canada.ca')));
+   assert.equal(surveys.length,4,'four directly linked survey cycles');
+   assert.ok(surveys.every(h=>h.includes(fr?'/data/fr/':'/data/en/')),'survey sources keep the selected language');
    const trendLabels=await p.locator('#trends .isc-trend-panel svg').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')||''));
    assert.equal(trendLabels.length,4);
    for(const label of trendLabels){
@@ -151,6 +165,21 @@ try{
    assert.equal(address.searchParams.get('mwctopic'),'harassment');
    assert.equal(address.searchParams.get('mwcyear'),'2024');
    assert.equal(address.hash,'#matched-workplace-comparisons');
+
+   await matched.locator('#mwc-theme').selectOption('formal-recourse-without-fear');
+   assert.deepEqual(await matched.locator('#mwc-year option').evaluateAll(options=>options.map(option=>option.value)),['2024']);
+   assert.match(await matched.locator('.mwc-question').innerText(),/^Q42/);
+   const recourseRows=await matched.locator('.mwc-result > .mwc-scroll tbody tr').evaluateAll(rows=>rows.map(row=>[row.cells[1].innerText,row.cells[2].innerText].map(v=>v.replace(/[\s,\u202f]/g,''))));
+   assert.deepEqual(recourseRows,[['39%','155'],['48%','3320'],['51%','9490']]);
+   assert.equal(await matched.locator('details.mwc-other-groups-context').count(),0);
+   const [recourseCsv]=await Promise.all([p.waitForEvent('download'),matched.locator('.mwc-result > button').press('Enter')]);
+   assert.equal(recourseCsv.suggestedFilename(),'isc-black-formal-recourse-without-fear-2024-'+lang+'.csv');
+   assert.match(await fs.readFile(await recourseCsv.path(),'utf8'),/,"39","155","GC-0077",/);
+   const nextCheck=matched.locator('p > a[href="#isc-black-barrier-finder"]');
+   assert.equal(await nextCheck.count(),1);
+   await nextCheck.press('Enter');
+   assert.equal(new URL(p.url()).hash,'#isc-black-barrier-finder');
+   assert.match(await p.locator('#isc-bf-topic option[value="experience"]').innerText(),fr?/harcèlement et prise de parole/:/harassment and speaking up/);
 
    const psel=p.locator('#pses-question');
    const mobility=await psel.locator('option').evaluateAll(opts=>opts.find(o=>o.textContent.startsWith('Question 57_1.'))?.value);

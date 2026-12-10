@@ -14,6 +14,7 @@
     ['harassment', t('Harassment', 'Harcèlement')],
     ['discrimination', t('Discrimination', 'Discrimination')],
     ['raise-concerns', t('Feeling safe speaking about racism', 'Se sentir à l’aise de parler de racisme')],
+    ['formal-recourse-without-fear', t('Starting formal recourse without fear of reprisal', 'Amorcer un recours officiel sans crainte de représailles')],
     ['psychologically-healthy-workplace', t('Psychologically healthy workplace', 'Milieu de travail sain sur le plan psychologique')],
   ]);
   const groups = new Map([
@@ -33,7 +34,7 @@
     '2019': {sourceId: 'GC-0034', pair: 'isc-black-not-selected-vm', baseStatus: 'published-response-count', harassment: 'Q58', discrimination: 'Q66'},
     '2020': {sourceId: 'GC-0043', pair: 'isc-black-not-selected-vm', baseStatus: 'published-response-count', harassment: 'Q55', discrimination: 'Q62'},
     '2022–23': {sourceId: 'GC-0061', pair: 'isc-other-racialized', baseStatus: 'published-rounded-response-count', harassment: 'Q57', discrimination: 'Q64'},
-    '2024': {sourceId: 'GC-0077', pair: 'isc-not-black', baseStatus: 'published-rounded-response-count', harassment: 'Q58', discrimination: 'Q65', 'raise-concerns': 'Q24', 'psychologically-healthy-workplace': 'Q81'},
+    '2024': {sourceId: 'GC-0077', pair: 'isc-not-black', baseStatus: 'published-rounded-response-count', harassment: 'Q58', discrimination: 'Q65', 'raise-concerns': 'Q24', 'psychologically-healthy-workplace': 'Q81', 'formal-recourse-without-fear': 'Q42'},
   };
   const measures = {
     'published-yes': {
@@ -47,7 +48,9 @@
         'Il s’agit du résultat positif publié sur le fait de se sentir à l’aise de parler de racisme. Il ne mesure pas les représailles vécues ni la fréquence à laquelle des préoccupations ont été signalées. Les autres réponses comprennent les réponses neutres.'),
     },
   };
-  const isPositiveTheme = theme => theme === 'raise-concerns' || theme === 'psychologically-healthy-workplace';
+  const isPositiveTheme = theme => theme === 'raise-concerns' || theme === 'psychologically-healthy-workplace' || theme === 'formal-recourse-without-fear';
+  const q42Description = t('These are published positive responses about whether people feel they can start a formal workplace recourse process without fear of reprisal. They do not measure actual reprisals, complaints filed or complaint outcomes.',
+    'Ces données présentent les réponses positives publiées sur la possibilité perçue d’amorcer un recours officiel au travail sans crainte de représailles. Elles ne mesurent ni les représailles vécues, ni les plaintes déposées, ni leurs résultats.');
   const q81Description = t('These percentages show the published positive responses to whether people would describe their workplace as psychologically healthy. They describe perceptions, not diagnoses or causes.',
     'Ces pourcentages présentent les réponses positives publiées à l’énoncé sur la santé psychologique du milieu de travail. Ils décrivent des perceptions, pas des diagnostics ni des causes.');
   const localSource = (id, lang) => {
@@ -61,7 +64,7 @@
     return n;
   }
   function validate(rows) {
-    if (!Array.isArray(rows) || rows.length !== 30) throw Error('Invalid comparison data');
+    if (!Array.isArray(rows) || rows.length !== 33) throw Error('Invalid comparison data');
     const sets = new Map();
     for (const row of rows) {
       const {year, theme, q, en, fr: wordingFr, group, percent, n, sourceId, measure, baseStatus,
@@ -82,7 +85,7 @@
       if (set.q !== q || set.en !== en || set.fr !== wordingFr || set.rows.has(group)) throw Error('Ambiguous question or duplicate group');
       set.rows.set(group, row);
     }
-    if (sets.size !== 10) throw Error('Missing survey question set');
+    if (sets.size !== 11) throw Error('Missing survey question set');
     for (const set of sets.values()) {
       if (set.rows.size !== 3 || !set.rows.has('isc-black') || !set.rows.has(set.pair) || !set.rows.has('federal-black')) throw Error('Missing comparison group');
     }
@@ -303,7 +306,7 @@
       const displayMeasure = measures[active.measure];
       const title = el('p', output, active.q + ' · ' + (fr ? active.fr : active.en));
       title.className = 'mwc-question';
-      el('p', output, active.q === 'Q81' ? q81Description : displayMeasure.description);
+      el('p', output, active.q === 'Q81' ? q81Description : active.q === 'Q42' ? q42Description : displayMeasure.description);
       const scroll = el('div', output);
       scroll.className = 'scroll-table mwc-scroll';
       scroll.tabIndex = 0;
