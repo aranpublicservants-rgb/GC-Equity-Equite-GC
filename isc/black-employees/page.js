@@ -61,6 +61,15 @@
       const source = d.sources.find(s => s.id === key);
       if (!source || !source.url.startsWith('https://')) throw Error('Source missing');
       if (i) box.append(document.createTextNode(' · '));
+      const frenchStaffingSource = {
+        'psc-ee':'https://www5.psc-cfp.gc.ca/dsad-dsda/ee-by-org/index-fr.html',
+        'snps-2025':'https://ouvert.canada.ca/data/fr/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22',
+        'snps-method':'https://www.canada.ca/fr/commission-fonction-publique/services/publications/sondage-dotation-impartialite-politique-2025.html',
+      }[key];
+      if (fr && frenchStaffingSource) {
+        el('a',box,source[lang]).href = frenchStaffingSource;
+        return;
+      }
       el('a',box,source[lang]).href = fr && key === 'tbs-subgroups' ? 'https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/repartition-employes-fonction-publique-canada-sous-groupe-designe-ministere-membres-minorites-visibles.html' : source.url;
     });
   }
@@ -207,22 +216,70 @@
     const year=$('snps-year'), sel=$('snps-question'), host=target('staffing-survey');
     const availability=document.querySelector('[data-staffing-availability]');
     const sourceRows=y=>d.snps.rows.filter(r=>r[0]===Number(y)&&r[1]===y+':Black');
+    // GC-0165, 2025: exact Black-group options, published shares and question-specific weighted bases.
+    // Source archive git blob: 8154bbac77d6486e396cc460df3dbcc5a90c2d92.
+    // Each option is [English, French, ISC share, ISC weighted count, federal share].
+    const federal2025 = {"STA_14A":{"base":[174,6115],"values":[["Yes","Oui",0.257,45.0,0.166],["No","Non",0.423,73.0,0.464],["Don't know","Je ne sais pas",0.32,56.0,0.37]]},"STA_13":{"base":[309,13601],"values":[["Yes","Oui",0.325,100.0,0.329],["No","Non",0.311,96.0,0.219],["Don't know","Je ne sais pas",0.365,113.0,0.452]]},"STA_01E":{"base":[233,10016],"values":[["Not at all","Pas du tout",0.174,41.0,0.133],["To a minimal extent","Dans une faible mesure",0.172,40.0,0.139],["To a moderate extent","Dans une certaine mesure",0.24,56.0,0.297],["To a great extent","Dans une large mesure",0.414,96.0,0.431]]},"STA_01F":{"base":[205,8529],"values":[["Not at all","Pas du tout",0.219,45.0,0.201],["To a minimal extent","Dans une faible mesure",0.139,29.0,0.15],["To a moderate extent","Dans une certaine mesure",0.225,46.0,0.279],["To a great extent","Dans une large mesure",0.416,85.0,0.369]]},"STA_01A":{"base":[248,11121],"values":[["Not at all","Pas du tout",0.153,38.0,0.139],["To a minimal extent","Dans une faible mesure",0.222,55.0,0.169],["To a moderate extent","Dans une certaine mesure",0.253,63.0,0.322],["To a great extent","Dans une large mesure",0.371,92.0,0.371]]},"STA_09C":{"base":[167,5784],"values":[["Yes","Oui",0.117,19.0,0.168],["No","Non",0.695,116.0,0.702],["The process is still ongoing","Le processus est toujours en cours",0.188,31.0,0.13]]},"STA_04":{"base":[309,13552],"values":[["Yes","Oui",0.185,57.0,0.221],["No, I did not have any opportunity to act","Non, je n’ai pas eu l'occasion d’occuper un poste par intérim",0.771,238.0,0.752],["No, I had the opportunity but decided not to act","Non, j’ai eu l’occasion d'occuper un poste par intérim, mais j’ai refusé l’offre",0.044,14.0,0.027]]}};
+    // GC-0140: exact Black subgroup, 2023 STA_57 only. Source archive blob 87e225575d8d7ad51685807134893bb32a5cbc87.
+    const federal2023 = {"STA_57":{"base":[133,6546],"values":[["Yes","Oui",0.303,40,0.224],["No","Non",0.48,64,0.447],["Don't know","Je ne sais pas",0.218,29,0.329]]}};
+    const matchedComparison=(y,q,base,values)=>{
+      const byYear=y==='2025' ? federal2025 : (y==='2023' ? federal2023 : null);
+      const record=byYear && Object.hasOwn(byYear,q) ? byYear[q] : null;
+      if(y==='2023' && (base?.[4]!=='Tous les répondants' || base?.[7]!==77 || values.some(row=>row[7]!==77))) return null;
+      if(!record || base?.[5]!==1 || base?.[6]!==record.base[0] || record.values.length!==values.length) return null;
+      const exact=record.values.every(([en,fr,share,n])=>values.filter(r=>
+        r[3]===en&&r[4]===fr&&r[5]===share&&r[6]===n).length===1);
+      return exact ? record : null;
+    };
     const draw=()=>{
       host.replaceChildren();
       const selected=sourceRows(year.value).filter(r=>r[2]===sel.value);
       const q=d.snps.questions[year.value]?.[sel.value];
       if(!selected.length||!q){if(availability)availability.textContent='';return;}
       const percent=v=>typeof v==='number'&&v>=0&&v<=1 ? Math.round(v*1000)/10 : null;
-      const base=selected.find(r=>r[3]==='All respondents');
+      const bases=selected.filter(r=>r[3]==='All respondents');
+      const base=bases[0];
       const values=selected.filter(r=>r[3]!=='All respondents');
       if(availability)availability.textContent=values.some(r=>validPercent(percent(r[5]))||count(r[6])) ? '' :
         t('This extract gives no figures for the response options below. A missing result is not zero.', 'Cet extrait ne donne aucun chiffre pour les réponses ci-dessous. Une valeur manquante n’est pas un zéro.');
-      plot(host,t('Published weighted share by response','Pourcentage pondéré publié, selon la réponse'),
+      const comparison=matchedComparison(year.value,sel.value,bases.length===1?base:null,values);
+      plot(host,comparison
+        ? t('ISC: published weighted share by response','SAC : pourcentage pondéré publié, selon la réponse')
+        : t('Published weighted share by response','Pourcentage pondéré publié, selon la réponse'),
         values.map(r=>[r[fr?4:3],percent(r[5])]));
-      table(host,q[lang],[t('Response','Réponse'),t('Weighted share (%)','Pourcentage pondéré (%)'),t('Weighted count','Nombre pondéré')],
-        values.map(r=>[r[fr?4:3],fmt(percent(r[5])),fmt(r[6],'count')]),'staffing-survey-'+year.value+'-'+sel.value);
-      el('p',host,t('Weighted base for this question: ','Base pondérée pour cette question : ')+fmt(base?.[6],'count'));
-      links(host,d,['snps-'+year.value,'snps-method']);
+      const headers=[t('Response','Réponse'),t('Weighted share (%)','Pourcentage pondéré (%)'),t('Weighted count','Nombre pondéré')];
+      const rows=values.map(r=>[r[fr?4:3],fmt(percent(r[5])),fmt(r[6],'count')]);
+      if(comparison){
+        headers[1]=t('ISC share (%), weighted base ','Part à SAC (%), base pondérée ')+fmt(comparison.base[0],'count');
+        headers[2]=t('ISC weighted count','Nombre pondéré à SAC');
+        headers.push(t('Federal share (%), weighted base ','Part dans la fonction publique fédérale (%), base pondérée ')+fmt(comparison.base[1],'count'));
+        rows.forEach((row,i)=>row.push(fmt(percent(comparison.values.find(x=>x[0]===values[i][3])[4]))));
+      }
+      table(host,q[lang],headers,rows,'staffing-survey-'+year.value+'-'+sel.value);
+      if(comparison){
+        el('p',host,t('Weighted base for this question: ISC ','Base pondérée pour cette question : SAC ')+fmt(comparison.base[0],'count')+' · '+t('Federal public service ','Fonction publique fédérale ')+fmt(comparison.base[1],'count'));
+        const cycleScope=year.value==='2023'
+          ? t('Black respondents who answered the same 2023 question after taking part in a staffing process between September 16, 2022 and September 15, 2023.',
+              'Répondants noirs ayant répondu à la même question du sondage de 2023 après avoir participé à un processus de dotation entre le 16 septembre 2022 et le 15 septembre 2023.')
+          : t('Black respondents who answered the same question in 2025.', 'Répondants noirs ayant répondu à la même question en 2025.');
+        el('p',host,cycleScope+' '+t(
+          'The federal result includes ISC. The response bases and counts are weighted, not employee headcounts. This describes survey responses, not staffing outcomes, and does not establish what caused any difference.',
+          'Le résultat fédéral comprend SAC. Les bases et les nombres de réponses sont pondérés et ne sont pas des nombres d’employés. Ces chiffres décrivent les réponses au sondage, et non les résultats des processus de dotation, et ne permettent pas d’établir la cause d’un écart.'));
+      }else{
+        el('p',host,t('Weighted base for this question: ','Base pondérée pour cette question : ')+fmt(base?.[6],'count'));
+      }
+      if(year.value==='2023'){
+        const source=el('p',host,t('Sources: ','Sources : '));
+        el('a',source,t('2023 staffing survey open data','Données ouvertes du sondage sur la dotation de 2023')).href=t(
+          'https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039',
+          'https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039');
+        source.append(document.createTextNode(' · '));
+        el('a',source,t('2023 PSC survey questionnaire','Questionnaire du sondage de la CFP de 2023')).href=t(
+          'https://www.canada.ca/en/public-service-commission/services/staffing-and-non-partisanship-survey/2023-staffing-non-partisanship-survey.html',
+          'https://www.canada.ca/fr/commission-fonction-publique/services/sondage-dotation-et-impartialite-politique/sondage-dotation-impartialite-politique-2023.html');
+      }else{
+        links(host,d,['snps-'+year.value,'snps-method']);
+      }
     };
     const update=()=>{
       const questions=[...new Set(sourceRows(year.value).map(r=>r[2]))].sort();
@@ -238,11 +295,65 @@
     const measures=['Applicants','Hires','Promotions','Acting appointments','Employees'];
     const map=new Map(rows.map(r=>[r.year+'|'+r.typeEn,r]));
     const years=[...new Set(rows.map(r=>r.year))].sort();
-    table(host,t('Published ISC staffing activity and workforce counts','Activités de dotation et effectifs publiés de SAC'),
-      [t('Fiscal year','Exercice'),...measures.map(key=>{
-        const record=rows.find(r=>r.typeEn===key);
-        return record?.[fr?'typeFr':'typeEn'] || key;
-      })],years.map(y=>[y,...measures.map(key=>fmt(map.get(y+'|'+key)?.count,'count'))]),'appointments');
+    // PSC employment equity dashboard, Black subgroup, DIS and publisher's ZZZ total.
+    // Exact counts and SG_PSHAR_DEPT shares; never calculate appointment or conversion rates.
+    const sourceComparisons = {"2021-2022":{"Applicants":[1046,0.09456649489196275,26778,0.08103887614470666],"Hires":[42,0.04407135362014691,1629,0.056321958303080594],"Promotions":[34,0.038680318543799774,1393,0.0475670138296056],"Acting appointments":[28,0.034912718204488775,1313,0.051882878255028256],"Employees":[265,0.0394227908360607,9862,0.041432274489868796]},"2022-2023":{"Applicants":[1666,0.1044776119402985,29284,0.08402387237461265],"Hires":[47,0.04459203036053131,2370,0.07105807573531617],"Promotions":[49,0.041631265930331354,1659,0.05],"Acting appointments":[37,0.038302277432712216,1605,0.054614128215598204],"Employees":[293,0.04007111597374179,11819,0.046297094239402085]},"2023-2024":{"Applicants":[1970,0.11938670383613115,29754,0.09658006465936976],"Hires":[52,0.04311774461028192,1978,0.06788153334019699],"Promotions":[47,0.04162976085031001,1788,0.057616086101891534],"Acting appointments":[43,0.04365482233502538,1421,0.05588327827591631],"Employees":[339,0.04161040873941328,13240,0.04970828296177268]},"2024-2025":{"Applicants":[2111,0.14751921733053808,28611,0.10234955749046655],"Hires":[59,0.07292954264524104,1255,0.06358937981353871],"Promotions":[52,0.05344295991778006,1477,0.05805361213741058],"Acting appointments":[23,0.027283511269276393,1424,0.057698541329011345],"Employees":[379,0.04518359561278016,13731,0.05146281679372147]}};
+    const comparableYears=Object.keys(sourceComparisons).filter(year=>mayCompare(year));
+    function mayCompare(year){
+      const data=sourceComparisons[year];
+      return Boolean(data)&&measures.every(measure=>{
+        const exact=rows.filter(r=>r.year===year&&r.typeEn===measure);
+        const [iscCount,iscShare]=data[measure];
+        return exact.length===1&&exact[0].count===iscCount&&exact[0].share===iscShare;
+      });
+    }
+    const measureTitle=key=>rows.find(r=>r.typeEn===key)?.[fr?'typeFr':'typeEn'] || key;
+    const controls=el('div',host);
+    const panel=el('div',host); panel.id='isc-black-appointments-table-view';
+    const sharing=el('button',controls,t('Compare with the PSC public service total','Comparer avec le total de la fonction publique de la CFP'));
+    sharing.type='button';
+    sharing.setAttribute('aria-controls',panel.id);
+    const fiscal=el('div',controls);
+    const select=el('select',fiscal); select.id='isc-black-appointments-comparison-year';
+    const yearLabel=el('label',fiscal,t('Fiscal year','Exercice'));
+    yearLabel.htmlFor=select.id;
+    fiscal.insertBefore(yearLabel,select);
+    options(select,comparableYears.map(year=>[year,year]),comparableYears.at(-1));
+    let mode=false;
+    const share=v=>fmt(Math.round(v*1000)/10);
+    function render(){
+      panel.replaceChildren();
+      fiscal.hidden=!mode;
+      sharing.hidden=!comparableYears.length;
+      controls.hidden=!comparableYears.length;
+      sharing.setAttribute('aria-pressed',String(mode));
+      if(!mode){
+        table(panel,t('Published ISC staffing activity and workforce counts','Activités de dotation et effectifs publiés de SAC'),
+          [t('Fiscal year','Exercice'),...measures.map(measureTitle)],
+          years.map(y=>[y,...measures.map(key=>fmt(map.get(y+'|'+key)?.count,'count'))]),'appointments');
+        return;
+      }
+      const year=select.value;
+      if(!comparableYears.includes(year)) return;
+      el('p',panel,t(
+        'Each percentage is the share for Black people in that measure and organization. The public service total from the Public Service Commission (PSC) includes ISC. The groups counted for applications, hires, promotions, acting appointments and employees differ. These are not conversion, success or promotion rates. The dashboard does not provide a full set of comparable results for 2025–26.',
+        'Chaque pourcentage indique la part des personnes noires pour la mesure et l’organisation. Le total de la fonction publique publié par la Commission de la fonction publique (CFP) comprend SAC. Les populations comptées pour les candidatures, les embauches, les promotions, les nominations intérimaires et l’effectif diffèrent. Il ne s’agit pas de taux de conversion, de réussite ou de promotion. Le tableau de bord ne fournit pas un ensemble complet de résultats comparables pour 2025–2026.'));
+      table(panel,t('Published shares and counts for Black people','Parts et nombres publiés pour les personnes noires')+' · '+year,[
+        t('Measure','Mesure'),t('Fiscal year','Exercice'),t('ISC Black count','Nombre de personnes noires à SAC'),
+        t('ISC share (%)','Part à SAC (%)'),
+        t('PSC public service total: Black count','Total de la fonction publique (CFP) : nombre de personnes noires'),
+        t('PSC public service total: share (%)','Total de la fonction publique (CFP) : part (%)')
+      ],measures.map(m=>{
+        const [n1,s1,n2,s2]=sourceComparisons[year][m];
+        return [measureTitle(m),year,fmt(n1,'count'),share(s1),fmt(n2,'count'),share(s2)];
+      }),'appointments-psc-comparison-'+year);
+      el('p',panel,t(
+        'For 2024–25, this PSC dashboard counts 379 Black employees at ISC. The separate Treasury Board workforce table shows 380 on March 31, 2025. Keep the counts with their own sources.',
+        'En 2024–2025, ce tableau de bord de la CFP compte 379 employés noirs à SAC. Le tableau distinct de l’effectif du Conseil du Trésor en compte 380 au 31 mars 2025. Utilisez chaque chiffre avec sa propre source.'));
+    }
+    sharing.addEventListener('click',()=>{mode=!mode;render();});
+    select.addEventListener('change',render);
+    render();
     links(host,d,['psc-ee']);
   }
 
