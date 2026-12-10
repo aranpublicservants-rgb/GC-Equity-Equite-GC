@@ -53,10 +53,24 @@ gh pr comment "$pr" --repo "$GITHUB_REPOSITORY" --body "Exact candidate $candida
 if "$generated_only"; then
   # Retire only generated, single-commit, same-kind bot PRs after a replacement
   # passes exact-candidate validation. Keep branches and history.
-  pending="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --base main --limit 1000 --json number,headRefName,headRefOid,author,commits)"
-  matching="$(jq -r --arg prefix "automation/$kind-" --arg title "$title" '.[] | select(.headRefName | startswith($prefix)) | select(.author.login == "app/github-actions" or .author.login == "github-actions[bot]") | select((.commits | length) == 1 and .commits[0].messageHeadline == $title) | [.number,.headRefName,.headRefOid] | @tsv' <<< "$pending")"
+  # REST pagination avoids the GraphQL node limit from requesting commits and
+  # authors for up to 1,000 pull requests. Query commit details only for matches.
+  # Never retire a newer candidate that opened concurrently.
+  new_number="${pr##*/}"
+  [[ "$new_number" =~ ^[0-9]+$ ]] || exit 1
+  pending="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" |
+    jq -sr --arg prefix "automation/$kind-" --arg title "$title" --arg repo "$GITHUB_REPOSITORY" --argjson newest "$new_number" '
+      add[] | select(.number < $newest and .title == $title)
+      | select(.head.ref | startswith($prefix))
+      | select(.head.repo.full_name == $repo)
+      | select(.user.login == "app/github-actions" or .user.login == "github-actions[bot]")
+      | [.number,.head.ref,.head.sha] | @tsv')"
   while IFS=$(printf '\t') read -r number old_branch old_sha; do
-    [[ -n "$number" && "$pr" != */"$number" ]] || continue
+    [[ -n "$number" ]] || continue
+    commits="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$number/commits?per_page=2")" || continue
+    jq -e --arg sha "$old_sha" --arg title "$title" '
+      length == 1 and .[0].sha == $sha and (.[0].commit.message | split("\n")[0]) == $title
+    ' <<< "$commits" >/dev/null || continue
     git fetch origin "refs/heads/$old_branch" || continue
     [[ "$(git rev-parse FETCH_HEAD)" == "$old_sha" ]] || continue
     old_paths="$(git diff-tree --no-commit-id --name-only -r "$old_sha")"
@@ -74,8 +88,8 @@ if "$generated_only"; then
       # validation and only ever rewrites the same derived files. Requiring the
       # old base here meant retirement was skipped whenever main advanced
       # between generation and merge, which let the queue grow without bound.
-      current="$(gh pr view "$number" --repo "$GITHUB_REPOSITORY" --json headRefOid,state --jq '.headRefOid + " " + .state')"
-      [[ "$current" == "$old_sha OPEN" ]] || continue
+      current="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$number" --jq '.head.sha + " " + .state')" || continue
+      [[ "$current" == "$old_sha open" ]] || continue
       gh pr close "$number" --repo "$GITHUB_REPOSITORY" --comment "Superseded by freshly regenerated and validated $pr (candidate $candidate). Branch and history retained; no source data deleted." || echo "Could not retire PR $number; leaving it open for manual review." >&2
     fi
   done <<< "$matching"
