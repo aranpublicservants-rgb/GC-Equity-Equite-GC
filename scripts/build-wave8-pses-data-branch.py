@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tarfile
 from collections import defaultdict
+from decimal import Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -38,6 +39,8 @@ OUT_DIR = ROOT / "data/wave8-pses-data-2026-12"
 PSES24_FOLDV_DIR = "pses/pses-2024/FOLDV"  # GC-0081
 SNPS23_VMSUB_PATH = "register-gaps/u-4dca8a9366771c85/cfppsc_snps21-001.csv.gz"  # GC-0140
 SNPS23_DISAB_PATH = "register-gaps/u-7821202043c22a2d/cfppsc_snps23-001.csv.gz"  # GC-0142
+SNPS25_VMSUB_PATH = ROOT / "data/register-gaps-2026-11/u-ef5190c33dd0919e/cfppsc_snps22.csv.gz"  # GC-0165
+SNPS25_VMSUB_NATIVE_YES = {"STA_09C", "STA_13"}
 SNPS25_OCC_PATHS = [
     ("GC-0150", "SNPS 2025 Occupational Level", "Niveau professionnel SDIP 2025", "register-gaps/u-85bd0df4dd552d12/cfppsc_snps08-1-001.csv.gz"),
     ("GC-0154", "SNPS 2025 Occupational Group (A)", "Groupe professionnel SDIP 2025 (A)", "register-gaps/u-8ee1c786e566dd0d/cfppsc_snps12_a-001.csv.gz"),
@@ -206,12 +209,63 @@ def extract_snps_fps_2023(ref, git_path):
     return {k: (round(v[0], 1), v[1], v[2]) for k, v in sums.items()}
 
 
+def read_snps25_vmsub_native_yes():
+    """Keep the publisher's precise Yes share and question-specific weighted base."""
+    source = {}
+    with gzip.open(SNPS25_VMSUB_PATH, "rt", encoding="utf-8-sig", newline="") as fh:
+        for row in csv.DictReader(fh):
+            code = row["question"]
+            response = row["question_value_e"]
+            if row["dept_e"] != "Federal Public Service" or code not in SNPS25_VMSUB_NATIVE_YES:
+                continue
+            if response not in ("Yes", "All respondents"):
+                continue
+            key = (row["pg_05_e"], code)
+            item = source.setdefault(key, {})
+            if response in item:
+                raise ValueError(f"Duplicate GC-0165 response: {key} {response}")
+            item[response] = row
+    if len(source) != 22 or any(set(item) != {"Yes", "All respondents"} for item in source.values()):
+        raise ValueError("Expected both published responses for 11 GC-0165 subgroups and two measures")
+    values = {}
+    for key, item in source.items():
+        pct = Decimal(item["Yes"]["shr_w_resp"]) * 100
+        base = int(item["All respondents"]["total_w_resp"])
+        if not 0 <= pct <= 100 or pct != pct.quantize(Decimal("0.1")) or base <= 0:
+            raise ValueError(f"Unexpected published GC-0165 result or weighted base: {key}")
+        values[key] = (float(pct), base)
+    return values
+
+
+def check_snps25_vmsub_native_yes(full_csv, summary):
+    expected = read_snps25_vmsub_native_yes()
+    shown = {}
+    view = summary["views"]["snps_2023_vs_2025_subgroups"]
+    for row in view["rows"]:
+        code = row[2][0].split(":", 1)[0]
+        if row[-1] == "GC-0165" and code in SNPS25_VMSUB_NATIVE_YES:
+            key = (row[1][0], code)
+            if key in shown:
+                raise ValueError(f"Duplicate GC-0165 result in Wave 8 reader: {key}")
+            shown[key] = row[4]
+    exported = {}
+    for row in csv.DictReader(io.StringIO(full_csv)):
+        if row["register_ids"] == "GC-0165" and row["question"] in SNPS25_VMSUB_NATIVE_YES:
+            key = (row["subgroup_en"], row["question"])
+            if key in exported:
+                raise ValueError(f"Duplicate GC-0165 result in Wave 8 download: {key}")
+            exported[key] = (float(row["y2025_pct"]), int(row["y2025_weighted_n"]))
+    if shown != {key: value[0] for key, value in expected.items()} or exported != expected:
+        raise ValueError("Wave 8 GC-0165 reader and download must match published Yes shares and bases")
+
+
 def build_snps23_vs_25_subgroups(ref):
     w1 = json.loads((ROOT / "data/snps-wave1-2026-12/snps-wave1-summary.json").read_text(encoding="utf-8"))
     vm25 = w1["dimensions"]["vmsub"]["orgs"].get("Federal Public Service", {})
     dis25 = w1["dimensions"]["disability"]["orgs"].get("Federal Public Service", {})
     vm25_fr = w1["dimensions"]["vmsub"]["groupLabelsFr"]
     dis25_fr = w1["dimensions"]["disability"]["groupLabelsFr"]
+    native_yes = read_snps25_vmsub_native_yes()
 
     vm23 = extract_snps_fps_2023(ref, SNPS23_VMSUB_PATH)
     dis23 = extract_snps_fps_2023(ref, SNPS23_DISAB_PATH)
@@ -229,6 +283,11 @@ def build_snps23_vs_25_subgroups(ref):
                 c25 = d25.get(ge, {}).get(qcode)
                 p25 = c25[0] if c25 else None
                 n25 = c25[1] if c25 else None
+                if reg25 == "GC-0165" and qcode in SNPS25_VMSUB_NATIVE_YES:
+                    native = native_yes.get((ge, qcode))
+                    if native is None or n25 != native[1]:
+                        raise ValueError(f"GC-0165 subgroup or weighted base does not match: {ge} {qcode}")
+                    p25 = native[0]
                 if p23 is None and p25 is None:
                     continue
                 gf = fr25.get(ge) or gf23 or ge
@@ -294,6 +353,10 @@ def main():
             assert p.exists(), f"Missing {p}"
             t = p.read_text(encoding="utf-8")
             assert "\u2014" not in t and "\ufffd" not in t and len(t) > 200
+        check_snps25_vmsub_native_yes(
+            (OUT_DIR / "snps-2023-vs-2025-vm-subgroups-and-disability-trends.csv").read_text(encoding="utf-8"),
+            json.loads((OUT_DIR / "wave8-summary.json").read_text(encoding="utf-8")),
+        )
         rebuild_dept_index(check_only=True)
         print("Wave 8 CHECK OK (committed pses-data extracts verified)")
         return
@@ -364,16 +427,16 @@ def main():
             "snps_2023_vs_2025_subgroups": {
                 "titleEn": "SNPS 2025: Survey results by visible minority subgroup and type of disability",
                 "titleFr": "SDIP 2025 : résultats du sondage par sous-groupe des minorités visibles et type de handicap",
-                "subtitleEn": "Published survey results for the federal public service in 2025. This table does not compare survey years.",
-                "subtitleFr": "Résultats publiés du sondage de 2025 pour la fonction publique fédérale. Ce tableau ne compare pas les cycles du sondage.",
+                "subtitleEn": "Survey results for the federal public service in 2025. This table does not compare survey years.",
+                "subtitleFr": "Résultats du sondage de 2025 pour la fonction publique fédérale. Ce tableau ne compare pas les cycles du sondage.",
                 "sourceIds": ["GC-0165", "GC-0167"],
                 "sourceUrl": "https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
                 "sourceLinks": [{"urlEn": "https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22", "urlFr": "https://ouvert.canada.ca/data/fr/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22", "labelEn": "Open Government Portal", "labelFr": "Portail du gouvernement ouvert"}],
                 "sourceLabelEn": "Public Service Commission",
                 "sourceLabelFr": "Commission de la fonction publique",
                 "csvPath": "data/wave8-pses-data-2026-12/snps-2023-vs-2025-vm-subgroups-and-disability-trends.csv",
-                "noteEn": "The 2023 and change columns are blank because this table has no verified 2023 results. A blank is not a zero or evidence of suppression. These figures describe survey responses, not staffing outcomes.",
-                "noteFr": "Les colonnes de 2023 et de variation sont vides parce que ce tableau ne contient aucun résultat vérifié pour 2023. Une cellule vide ne signifie pas zéro et n’indique pas que le résultat a été supprimé. Ces chiffres décrivent les réponses au sondage, et non les résultats des processus de dotation.",
+                "noteEn": "For visible minority subgroups, STA_09C and STA_13 show the published share who answered Yes. The full CSV gives the weighted bases, not headcounts. The 2023 and change columns are blank because this table has no verified 2023 results. A blank is not a zero or evidence of suppression. These figures describe survey responses, not staffing outcomes.",
+                "noteFr": "Pour les sous-groupes de minorités visibles, STA_09C et STA_13 indiquent la proportion publiée de personnes ayant répondu Oui. Le fichier CSV complet donne les bases pondérées, et non le nombre de personnes. Les colonnes de 2023 et de variation sont vides parce que ce tableau ne contient aucun résultat vérifié pour 2023. Une cellule vide ne signifie pas zéro et n’indique pas que le résultat a été supprimé. Ces chiffres décrivent les réponses au sondage, et non les résultats des processus de dotation.",
                 "filterCol": 0,
                 "filterLabelEn": "Subgroup dimension",
                 "filterLabelFr": "Dimension",
