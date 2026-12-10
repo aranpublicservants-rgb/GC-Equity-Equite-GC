@@ -5055,6 +5055,9 @@ fa6d241c271059438a8863a61d1ef30c93ff6234754ee63ad204af31540757c4  dnd/data/sourc
 4f2294910ced061dc223398781684ddcfa7caf6b8c156e7c6ddd48954e13539f  dnd/data/visuals.json
 824a18c6b733decc1fc78a12418bd72435790e661a7cb738de7cb5907421bdd6  isc/data/catalogue.json
 12c47003f91ba00f7e9d8d889e99724c730fb90e42590a2e90ff98bf56a85bb4  isc/data/indigenous-branches-pses-2024.json
+7c98bd4beedbbd93b24bbf086ff71ab6cfdca56b4f7c80015855641dda277c21  isc/data/isc-black-career-mobility-cta-annex-c-2019-2021.json
+2e6b02d5096ab6312a2b49842169ad0ed25b57f34cc74ac5eeeeeb40afdbb3ae  isc/data/isc-black-historical-mobility-en.csv
+7be86f8aa56390e00a8e684dbd385ab49ce15f5530da404e31471eeb72643e44  isc/data/isc-black-historical-mobility-fr.csv
 4096be24d3b403211e07ad280afe8810e057741b4dbc37c8bbac9602c41881a3  isc/data/isc-black-matched-comparisons.json
 300c874ccb3ca415da60179e08d1a01368df4f4333da024bfcab93f2c2f7e274  isc/data/isc-q24-other-published-groups.json
 1b3bac50d9830ddd4f048485ed66dbcb3938e2648cb5fd528755358f4a7c0f11  isc/data/isc-q58-other-published-groups.json
