@@ -232,9 +232,11 @@ def build_snps23_vs_25_subgroups(ref):
                 if p23 is None and p25 is None:
                     continue
                 gf = fr25.get(ge) or gf23 or ge
-                chg = round(p25 - p23, 1) if (p23 is not None and p25 is not None) else None
-                full.append([dim_en, dim_fr, ge, gf, qcode, me, mf, p23, n23, p25, n25, chg, f"{reg23}/{reg25}"])
-                compact.append([[dim_en, dim_fr], [ge, gf], [f"{qcode}: {me}", f"{qcode} : {mf}"], p23, p25, chg, f"{reg23}/{reg25}"])
+                if p23 is not None:
+                    raise ValueError("Review 2023 source coverage and comparability before showing a cross-cycle change")
+                chg = None
+                full.append([dim_en, dim_fr, ge, gf, qcode, me, mf, p23, n23, p25, n25, chg, reg25])
+                compact.append([[dim_en, dim_fr], [ge, gf], [f"{qcode}: {me}", f"{qcode} : {mf}"], p23, p25, chg, reg25])
 
     return full, compact
 
@@ -360,17 +362,18 @@ def main():
                 "rows": foldv_compact,
             },
             "snps_2023_vs_2025_subgroups": {
-                "titleEn": "SNPS 2023 vs 2025: Visible Minority Subgroups & Disability-Type Multi-Cycle Trends",
-                "titleFr": "SDIP 2023 contre 2025 : tendances pluriannuelles par sous-groupe de minorité visible et type d'incapacité",
-                "subtitleEn": "Pairs SNPS 2023 partitions (GC-0140, GC-0142) with SNPS 2025 (GC-0165, GC-0167) for Black, Filipino, South Asian, Chinese and disability-type trends.",
-                "subtitleFr": "Jumele les partitions SDIP 2023 (GC-0140, GC-0142) et SDIP 2025 (GC-0165, GC-0167) pour les sous-groupes racisés et types d'incapacité.",
-                "sourceIds": ["GC-0140", "GC-0142", "GC-0165", "GC-0167"],
+                "titleEn": "SNPS 2025: Survey results by visible minority subgroup and type of disability",
+                "titleFr": "SDIP 2025 : résultats du sondage par sous-groupe des minorités visibles et type de handicap",
+                "subtitleEn": "Published survey results for the federal public service in 2025. This table does not compare survey years.",
+                "subtitleFr": "Résultats publiés du sondage de 2025 pour la fonction publique fédérale. Ce tableau ne compare pas les cycles du sondage.",
+                "sourceIds": ["GC-0165", "GC-0167"],
                 "sourceUrl": "https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
-                "sourceLabelEn": "PSC Open Data: SNPS 2023 & 2025 Subgroup Datasets",
-                "sourceLabelFr": "Données ouvertes de la CFP : sous-groupes des SDIP 2023 et 2025",
+                "sourceLinks": [{"urlEn": "https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22", "urlFr": "https://ouvert.canada.ca/data/fr/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22", "labelEn": "Open Government Portal", "labelFr": "Portail du gouvernement ouvert"}],
+                "sourceLabelEn": "Public Service Commission",
+                "sourceLabelFr": "Commission de la fonction publique",
                 "csvPath": "data/wave8-pses-data-2026-12/snps-2023-vs-2025-vm-subgroups-and-disability-trends.csv",
-                "noteEn": "Where a subgroup label changed between 2023 and 2025, each cycle's exact published label is preserved without guessing equivalences.",
-                "noteFr": "Lorsque le libellé d'un sous-groupe a changé entre 2023 et 2025, chaque libellé publié est conservé sans supposition.",
+                "noteEn": "The 2023 and change columns are blank because this table has no verified 2023 results. A blank is not a zero or evidence of suppression. These figures describe survey responses, not staffing outcomes.",
+                "noteFr": "Les colonnes de 2023 et de variation sont vides parce que ce tableau ne contient aucun résultat vérifié pour 2023. Une cellule vide ne signifie pas zéro et n’indique pas que le résultat a été supprimé. Ces chiffres décrivent les réponses au sondage, et non les résultats des processus de dotation.",
                 "filterCol": 0,
                 "filterLabelEn": "Subgroup dimension",
                 "filterLabelFr": "Dimension",
