@@ -29,7 +29,16 @@ try{
    const annual=p.locator('#st-annual-advertisements');
    const annualPath='data/open-canada-2026-11/psc-advertisements-by-year/psc-advertisements-2026-2027.csv';
    A.equal(await annual.count(),1);A.equal(await annual.isVisible(),true);
-   A.equal(await annual.evaluate(x=>x.nextElementSibling.querySelector('table')?.id||x.nextElementSibling.id),'st-files-t');
+   // The existing local table toolbar may attach before or after the first paint.
+   A.equal(await annual.evaluate(x=>{
+    const sibling=x.nextElementSibling;
+    const tableSibling=sibling?.classList.contains('gce-local-table-tools')?sibling.nextElementSibling:sibling;
+    return tableSibling?.querySelector('table')?.id||tableSibling?.id;
+   }),'st-files-t');
+   const regional=p.locator('#staffing-activities-by-region');
+   A.equal(await regional.locator('[data-ar1q-reader]').getAttribute('data-no-visual'),'');
+   await regional.locator('tbody tr').first().waitFor();
+   A.deepEqual(await regional.locator('select').evaluateAll(nodes=>nodes.map(el=>el.id)),['ar1q-year','ar1q-activity']);
    A.match(await annual.innerText(),lang==='fr'?/2 429 identifiants.*30 octobre 2026/s:/2,429 distinct advertisement IDs.*October 30, 2026/s);
    A.match(await annual.innerText(),lang==='fr'?/non une date limite officielle.*n’est pas disponible.*supprimés.*ouvertes.*2015–2016/s:/not a formal reporting cutoff.*total is unavailable.*suppressed.*still open.*2015–16/s);
    A.doesNotMatch(await annual.innerText(),/1[ ,]405|\b898\b/);
