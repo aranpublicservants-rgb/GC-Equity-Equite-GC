@@ -80,7 +80,9 @@ html[lang^="fr"] #staffing-ar6-context [lang="en"],html:not([lang^="fr"]) #staff
 <li><a href="#snps-groups" data-i18n="jumpSnps">Staffing survey by group</a></li>
 <li><a href="#staffing-volumes" data-ar1-en="Hiring and tenure" data-ar1-fr="Embauche et durée d’emploi">Hiring and tenure</a></li>
 <li><a href="#staffing-activities-by-region" data-ar1-en="Staffing activities by region" data-ar1-fr="Activités de dotation par région">Staffing activities by region</a></li>
+<li><a href="#staffing-first-official-language-region"><span lang="en" class="gce-next-en">Staffing by official language</span><span lang="fr" class="gce-next-fr">Dotation selon la langue officielle</span></a></li>
 <li><a href="#psc-acting-appointments"><span lang="en" class="gce-acting-en">Acting appointments</span><span lang="fr" class="gce-acting-fr">Nominations intérimaires</span></a></li>
+<li><a href="#lateral-downward-transfers-by-occupation"><span lang="en" class="gce-next-en">Lateral and downward moves</span><span lang="fr" class="gce-next-fr">Mutations latérales et régressives</span></a></li>
 <li><a href="#staffing-performance" data-en="Staffing indicators" data-fr="Indicateurs de dotation">Staffing indicators</a></li>
 <li><a href="#st-static-title" data-en="Published tables without filters" data-fr="Tableaux publiés sans filtres">Published tables without filters</a></li>
 <li><a href="#files" data-i18n="jumpFiles">All data files</a></li>
@@ -607,6 +609,49 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
     <noscript><p>Use the published file below. / Utilisez le fichier publié ci-dessous.</p></noscript>
     <p>GC-0185: <a data-ar1b-source href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/76a47801-dbda-422c-bc4b-0a0304b05bb9">Public Service Commission dataset</a> · <a data-ar1b-method href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html">Publisher methodology</a> · <a data-ar1b-full href="data/psc/ar1b.csv" download>Download the full published file (CSV)</a></p>
   </section>
+  <section id="staffing-first-official-language-region" aria-labelledby="ar1dd-title">
+    <style>
+      #staffing-first-official-language-region{border-top:2px solid #b23844;padding-top:1rem;margin-top:1.25rem;min-width:0}
+      #staffing-first-official-language-region .ar1dd-controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:.8rem}
+      #staffing-first-official-language-region .ar1dd-controls label{flex:1 1 12rem;min-width:0}
+      #staffing-first-official-language-region select{display:block;width:100%;max-width:100%}
+      #staffing-first-official-language-region table{width:100%;table-layout:fixed}
+      #staffing-first-official-language-region th,#staffing-first-official-language-region td{overflow-wrap:anywhere}
+      #staffing-first-official-language-region th:first-child{width:48%;text-align:start}
+      #staffing-first-official-language-region td:last-child{text-align:end}
+      #staffing-first-official-language-region button{margin-block:.65rem}
+    </style>
+    <h3 id="ar1dd-title" data-ar1dd-title>Staffing by first official language and region</h3>
+    <p data-ar1dd-intro>Choose a fiscal year and region to see four kinds of staffing activity by recorded first official language.</p>
+    <p data-ar1dd-scope>These are counts of staffing activities, not people, language proficiency or chances of appointment. They cover indeterminate and term staffing. Casual and student hires and acting appointments shorter than four months are excluded. Lateral and downward transfers include deployments.</p>
+    <p data-ar1dd-missing>“Unknown” means the region or first official language was not recorded, depending on the column. If a combination does not appear, no count was published for it. That does not mean zero.</p>
+    <div data-ar1dd-reader data-no-visual></div>
+    <noscript><p>Use the published file below. / Utilisez le fichier publié ci-dessous.</p></noscript>
+    <p>GC-0212: <a data-ar1dd-source href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/f252ee8f-77bd-4c6f-9427-bfba04834e43">Public Service Commission dataset</a> · <a data-ar1dd-method href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html">Publisher methodology</a> · <a data-ar1dd-full href="data/psc/ar1dd.csv" download>Download the full published file (CSV)</a></p>
+  </section>
+  <section id="historical-staffing-position-language-requirements" aria-labelledby="ar1ee-title">
+    <style>
+      #historical-staffing-position-language-requirements{border-top:2px solid #b23844;padding-top:1rem;margin-top:1.25rem;min-width:0}
+      #historical-staffing-position-language-requirements .ar1ee-controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:.8rem}
+      #historical-staffing-position-language-requirements .ar1ee-controls label{flex:1 1 12rem;min-width:0}
+      #historical-staffing-position-language-requirements select{display:block;width:100%;max-width:100%}
+      #historical-staffing-position-language-requirements table{width:100%;table-layout:fixed}
+      #historical-staffing-position-language-requirements th,#historical-staffing-position-language-requirements td{overflow-wrap:anywhere}
+      #historical-staffing-position-language-requirements thead th:first-child{width:46%}
+      #historical-staffing-position-language-requirements th[scope="row"]{text-align:start}
+      #historical-staffing-position-language-requirements th[scope="rowgroup"]{text-align:start;border-top:1px solid currentColor}
+      #historical-staffing-position-language-requirements td:last-child{text-align:end}
+      #historical-staffing-position-language-requirements button{margin-block:.65rem}
+    </style>
+    <h3 id="ar1ee-title" data-ar1ee-title>Position language requirements in staffing, 2015 to 2017</h3>
+    <p data-ar1ee-intro>Choose a fiscal year and region to see how the published staffing activities break down by the language requirements of the position and the employee’s recorded first official language.</p>
+    <p data-ar1ee-scope>The Commission stopped publishing this table after 2016–17 because it changed how it collected the data. Use it as a historical snapshot. Do not compare these counts with the table above as a trend. The two tables show different breakdowns and may count some of the same activities.</p>
+    <p data-ar1ee-limits>These counts cover indeterminate and term staffing activities, not individual people or measures of language proficiency. They exclude casual and student hires and acting appointments shorter than four months. Internal staffing includes lateral and downward movements, including deployments.</p>
+    <p data-ar1ee-missing>The Commission reported unknown position language requirements for 32% of external hires in 2016–17 (5,541), compared with 2.7% in 2015–16 (374), after the switch to the Phoenix pay system. Unknown region and unknown first official language are separate fields. An absent combination has no published count. It does not mean zero.</p>
+    <div data-ar1ee-reader data-no-visual></div>
+    <noscript><p>Use the published file below. / Utilisez le fichier publié ci-dessous.</p></noscript>
+    <p>GC-0213: <a data-ar1ee-source href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/427d9c22-091b-455b-856a-9ceb43e672b1">Public Service Commission dataset</a> · <a data-ar1ee-method href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html">Publisher methodology</a> · <a data-ar1ee-full href="data/psc/CFPPSC_AR1EE.csv" download>Download the full published file (CSV)</a></p>
+  </section>
 </section>
 
 <section id="acting-appointments-by-occupation" class="cta-section" aria-labelledby="ar1bb-title">
@@ -628,6 +673,24 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
   <p>GC-0210: <a data-ar1bb-source href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/ded1b8b4-df88-4149-87f0-b28c9006e29f">Publisher dataset</a> · <a href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html" data-ar1bb-method>Publisher methodology</a> · <a href="data/psc/ar1bb.csv" download data-ar1bb-original>Download the full published file (CSV)</a></p>
 </section>
 
+<section id="lateral-downward-transfers-by-occupation" class="cta-section" aria-labelledby="ar1bb-moves-title">
+  <style>
+    #lateral-downward-transfers-by-occupation{border-top:2px solid #b23844;padding-top:1rem;min-width:0}
+    #lateral-downward-transfers-by-occupation .ar1bb-moves-controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:1rem;min-width:0}
+    #lateral-downward-transfers-by-occupation .ar1bb-moves-controls label{flex:1 1 13rem;min-width:0}
+    #lateral-downward-transfers-by-occupation select{display:block;width:100%;max-width:100%}
+    #lateral-downward-transfers-by-occupation table{width:100%;table-layout:fixed}
+    #lateral-downward-transfers-by-occupation td,#lateral-downward-transfers-by-occupation th{overflow-wrap:anywhere}
+    #lateral-downward-transfers-by-occupation td:last-child,#lateral-downward-transfers-by-occupation th:last-child{text-align:right;width:33%}
+    #lateral-downward-transfers-by-occupation button{margin-top:.65rem}
+  </style>
+  <h2 id="ar1bb-moves-title">Lateral and downward moves by occupational group</h2>
+  <p data-ar1bb-moves-intro>Choose a fiscal year and region to see how many moves the Public Service Commission recorded for each occupational group.</p>
+  <p data-ar1bb-moves-scope>These counts cover lateral and downward moves together, including deployments. The Commission cannot separate them in these data. They count staffing activities, not people or appointment rates. The series includes term and indeterminate staffing and excludes casual and student hires. The Executive (EX) category includes EX and GX appointments. Unknown means the region was not recorded. No published result does not mean zero.</p>
+  <div data-ar1bb-moves-reader data-no-visual></div>
+  <noscript><p>Use the original file below. / Utilisez le fichier original ci-dessous.</p></noscript>
+  <p>GC-0210: <a data-ar1bb-moves-source href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/ded1b8b4-df88-4149-87f0-b28c9006e29f">Publisher dataset</a> · <a href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html" data-ar1bb-moves-method>Publisher methodology</a> · <a href="data/psc/ar1bb.csv" download data-ar1bb-moves-original>Download the full published file, all activity types (CSV)</a></p>
+</section>
 <section id="wave3-psc" class="gce-wave-mount" data-gce-wave="wave3" data-gce-views="psc_ar1_org_activities,psc_dashboard_org_flows,psc_ar1_separations_and_ex_lang,psc_priority_vha_drf,psc_ar6_applicants_and_audits,psc_special_studies_ee">
   <p><a href="data/wave3-psc-staffing-2026-12/psc-ar1-staffing-activities-and-org-flows.csv">Download verified PSC staffing CSV dataset / Télécharger le fichier CSV vérifié de la CFP</a></p>
 </section>
@@ -643,7 +706,10 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
 <script src="gc-ar1-staffing.js" defer></script>
 <script src="assets/gc-ar1q-staffing.js" defer></script>
 <script src="assets/gc-ar1b-hiring-population.js" defer></script>
+<script src="assets/gc-ar1dd-staffing-language.js" defer></script>
+<script src="assets/gc-ar1ee-staffing-position-language.js" defer></script>
 <script src="assets/gc-ar1bb-acting-occupations.js" defer></script>
+<script src="assets/gc-ar1bb-lateral-moves.js" defer></script>
 <script src="assets/snps-2021-question-lookup.js" defer></script>
 <script src="assets/snps-wave1-subgroups.js?v=20261207" defer></script>
 <script src="gc-workspace.js?v=20261206-one-header"></script>
