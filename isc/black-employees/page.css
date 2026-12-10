@@ -49,3 +49,5 @@ html[data-theme="contrast"] .isc-black-evidence a{color:#ff0}
 
 /* Hide the duplicate sibling only while the shared language button is installed. Keep its client rectangle for the shared handler. */
 .isc-black-evidence:has(.gce-global-language:not([hidden])) .isc-black-native-language{visibility:hidden}
+.isc-black-evidence .isc-datasets{min-width:34rem;table-layout:auto}
+.isc-black-evidence .isc-datasets th[scope=row] a{overflow-wrap:normal}

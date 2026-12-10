@@ -356,6 +356,33 @@
     render();
     links(host,d,['psc-ee']);
   }
+  function staffingShares(d) {
+    const host=target('staffing-shares');
+    if(!host) return;
+    const year='2024-2025';
+    const rows=d.psc.filter(r=>r.en==='Black'&&r.source==='psc-ee'&&r.year===year);
+    const stages=[['Applicants','Candidats'],['Hires','Embauches'],['Promotions','Promotions'],
+      ['Acting appointments','Nominations intérimaires'],['Employees','Employés']];
+    const record=type=>{
+      const found=rows.filter(r=>r.typeEn===type);
+      if(found.length!==1) throw Error('Unexpected staffing share rows');
+      return found[0];
+    };
+    // The extract stores shares as fractions of the whole ISC activity for the same measure.
+    const asPercent=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1 ? Math.round(v*1000)/10 : null;
+    const values=stages.map(([type,label])=>{
+      const row=record(type);
+      return {label:t(type,label),count:row.count,share:asPercent(row.share),within:asPercent(row.within)};
+    });
+    const cell=v=>validPercent(v)?number(v):na;
+    const max=Math.max(5,Math.ceil(Math.max(...values.filter(v=>validPercent(v.share)).map(v=>v.share))));
+    plot(host,t('Black share of each ISC staffing measure, 2024–25','Part du personnel noir dans chaque mesure de dotation de SAC, 2024-2025'),
+      values.map(v=>[v.label,v.share]),max);
+    table(host,t('Published counts and shares, 2024–25','Nombres et parts publiés, 2024-2025'),
+      [t('Measure','Mesure'),t('Black people','Personnes noires'),t('Black share of all ISC (%)','Part de tout SAC (%)'),t('Share among racialized people (%)','Part parmi les personnes racisées (%)')],
+      values.map(v=>[v.label,fmt(v.count,'count'),cell(v.share),cell(v.within)]),'staffing-shares');
+    links(host,d,['psc-ee']);
+  }
 
 
   function barrierFinder(d, selectDiscriminationQuestion) {
@@ -468,7 +495,7 @@
   }).then(d=>{
     representations(d);
     const selectDiscriminationQuestion=experience(d);
-    branches(d);staffingSurvey(d);appointments(d);
+    branches(d);staffingSurvey(d);appointments(d);staffingShares(d);
     barrierFinder(d,selectDiscriminationQuestion);
   }).catch(()=>{
     const barrierStatus=document.querySelector('#isc-black-barrier-finder .ibf-status');

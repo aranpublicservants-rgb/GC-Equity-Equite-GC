@@ -43,7 +43,7 @@ try{
    const url=new URL(current+(fr?'?lang=fr':''),base).href;
    await p.goto(url);
    await p.waitForURL(u=>u.pathname.endsWith(current+(fr?'fr.html':'')));
-   await p.locator('#appointments table').waitFor();
+   await p.locator('#appointments [data-content="appointments"] table').waitFor();
    assert.equal(await p.locator('html').getAttribute('lang'),lang+'-CA');
    assert.equal(await p.locator('main h1').count(),1);
    const headline=p.locator('.page-heading .isc-overview-stat');
@@ -135,7 +135,13 @@ try{
    await p.locator('#snps-year').selectOption('2023');
    assert.equal(await p.locator('#snps-question').inputValue(),'STA_57');
    assert.match(await p.locator('#staffing-survey tbody tr').first().innerText(),/(Yes|Oui)\s+30[.,]3\s+40/);
-   assert.match(await p.locator('#appointments tbody tr').last().innerText(),/2025-2026\s+1[\s,\u202F]*194\s+(Not published|Non publié)/);
+   assert.match(await p.locator('#appointments [data-content="appointments"] tbody tr').last().innerText(),/2025-2026\s+1[\s,\u202F]*194\s+(Not published|Non publié)/);
+   assert.equal(await p.locator('[data-content="staffing-shares"] tbody tr').count(),5,'one row per published staffing measure');
+   const shareRows=await p.locator('[data-content="staffing-shares"] tbody tr').evaluateAll(rows=>rows.map(row=>[...row.cells].map(cell=>cell.innerText.replace(/[\s\u00a0\u202f]/g,'').replace(/^(\d+),(\d)$/,'$1.$2').replace(/,/g,''))));
+   assert.deepEqual(shareRows.map(row=>row.slice(1)),[['2111','14.8','33.7'],['59','7.3','32.8'],['52','5.3','21.6'],['23','2.7','14.4'],['379','4.5','21.6']],'Black counts keep their published shares');
+   assert.match(await p.locator('[data-content="staffing-shares"] thead tr').innerText(),fr?/Part de tout SAC.*racisées/i:/Black share of all ISC.*racialized/i);
+   assert.equal(await p.locator('#gaps li').count(),7,'published gaps are listed');
+   assert.equal(await p.locator('#sources tbody tr').count(),6,'every dataset used on the page is listed');
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'no horizontal viewport overflow');
    for(const fig of await p.locator('figure.isc-black-plot').all()){
     assert.ok(await fig.isVisible());
@@ -164,7 +170,7 @@ try{
   try{
    const p=await off.newPage();
    assert.equal((await p.goto(new URL(current+(lang==='fr'?'fr.html':''),base).href)).status(),200);
-   assert.equal(await p.locator('#sources a').count(),7);
+   assert.equal(await p.locator('#sources a').count(),8,'two guides and six dataset downloads remain reachable without scripts');
    assert.equal(await p.locator('.page-heading .isc-overview-stat').count(),2);
    const nativeFallback=p.locator('[data-language-sibling]');
    assert.ok(await nativeFallback.isVisible(),'native language switch stays available without scripts');
