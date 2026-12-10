@@ -19,7 +19,7 @@ body.isc-black-evidence .isc-reader-facts a{border-inline-start:2px solid var(--
 body.isc-black-evidence .isc-reader-facts a strong{font-size:1.14rem;font-variant-numeric:tabular-nums}
 body.isc-black-evidence #main>section.isc-reader-evidence{min-inline-size:0;scroll-margin-block-start:5.4rem;margin-block:1.25rem 1.8rem}
 body.isc-black-evidence #main>section.isc-reader-evidence>h2{background:#e9f5fc;color:#163b57;margin-block:.4rem .6rem;padding:.42rem .58rem;font-size:clamp(1.3rem,3vw,1.64rem)}
-body.isc-black-evidence #main>section.isc-reader-evidence figure{max-inline-size:100%;border-block-start:2px solid var(--gc-equity-red,#b23844)}
+body.isc-black-evidence #main>section.isc-reader-evidence figure:not(.isc-branch-compare){max-inline-size:100%;border-block-start:2px solid var(--gc-equity-red,#b23844)}
 body.isc-black-evidence .isc-reader-history{max-inline-size:100%;overflow:auto;overscroll-behavior-inline:contain}
 body.isc-black-evidence .isc-reader-history table{min-inline-size:20rem}
 body.isc-black-evidence #main>nav.toc:not(.gce-reused-toc) ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem .6rem;list-style:none;padding:0}
