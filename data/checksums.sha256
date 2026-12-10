@@ -671,7 +671,6 @@ ebc7f65a4a7ef776cdb97d66ed5c28f3f12f91f06d345d1c103cbc181e0f9a9c  data/open-cana
 4221b67be044c0d55fd611f501f9e1eab7cb35c755a03fee8d360d326d354ff9  data/open-canada-2026-11/tbs-fps-population-2010-2026-suppression-aligned/population-of-the-federal-public-service-by-department-and-first-official-language-march-2026-fr.csv
 44f2661bfb14708e180feb88b7174d13c1780bee29e021ad9c2ed263f76c74fe  data/open-canada-2026-11/tbs-fps-population-2010-2026-suppression-aligned/population-of-the-federal-public-service-by-department-and-sex-march-2026-en.csv
 14bc71a0563f9df7a8fe790e45b619ed7d0367ecdbc011c08680e026af2d0a74  data/open-canada-2026-11/tbs-fps-population-2010-2026-suppression-aligned/population-of-the-federal-public-service-by-department-and-sex-march-2026-fr.csv
-f33c125bb7aef7efed85f63096b1bfe808ed58c25dd22d3cdcc2232624a2f5c0  data/psc-derived/ar1bb-acting-occupations.csv
 32358ae80152c1558027ddb61312b9b0ccdcfd73d31fae06ec4cc936f9073fe7  data/psc/CFPPSC_AR1CC.csv
 871aff9aa75472194a0716c8b5b835e98c66275a0322672a293ed7b25fe76d96  data/psc/CFPPSC_AR1D.csv
 9747933ccdac3187dad1bdc021b0828cac2e06020b31e18c3883b21818641f88  data/psc/CFPPSC_AR1E.csv
@@ -734,6 +733,7 @@ d8e758f94ed623809f97e5f703612af104e9deecc73ba7bc1b5b193cc9beb2e6  data/psc/vha_1
 d3005edf5eb58242fb9d86144d3c2cd702583aae95bab1727422e2d3332c33af  data/psc/vha_3.csv
 de2c2fa6e3d0f50b3a413eb1d81ae6ebd657eba23f204816828b1db2fca7cfb5  data/psc-acting-appointments-2026-12/annual-groups.csv
 c0e322029d06a654a594150e1818b8d38aa31d0e184b6911f6c2e78652d187a9  data/psc-acting-appointments-2026-12/overall.csv
+f33c125bb7aef7efed85f63096b1bfe808ed58c25dd22d3cdcc2232624a2f5c0  data/psc-derived/ar1bb-acting-occupations.csv
 33326c319e153f4460514703750348641b0029e548858e5d396573fced167012  data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 47560f7c0a96fa7c3cb59e0abb0785be1d663ca35d042e1fadcf88d0420ff834  data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 772f480fa656a20cf257ced85324b3c1f59049fc572775f33230bf20a00c9c9b  data/pses-2022-23-equity-2026-12/pses-2022-23-equity-summary.json
