@@ -6144,7 +6144,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 24,
+   "departmental": 27,
    "analysis": [
     "scripts/build-gc0252-department-snapshots.py",
     "scripts/build-wave3-psc-staffing.py"

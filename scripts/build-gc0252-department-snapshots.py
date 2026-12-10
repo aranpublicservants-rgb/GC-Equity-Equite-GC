@@ -13,8 +13,8 @@ with (base/src).open(encoding='utf-8-sig',newline='') as f: rows=list(csv.DictRe
 assert max(r['OPEN_DATE'].strip() for r in rows)=='2026-10-30'
 # Independently checked archived internal/external flag pairs for the additional profiles.
 expected_flags={'DOE': {'10': 19, '01': 17}, 'CSD': {'10': 12, '01': 5}, 'EXT': {'10': 20, '01': 5}, 'SHC': {'10': 21, '01': 7}, 'IRB': {'10': 5, '01': 3}, 'DUS': {'10': 45, '01': 2}, 'AGR': {'10': 27, '01': 66}, 'BSF': {'10': 63, '01': 5}, 'PEN': {'10': 32, '01': 94}, 'JUS': {'10': 31, '01': 16}, 'DIS': {'10': 29, '01': 41}, 'AHS': {'10': 24, '01': 6}, 'PSP': {'10': 4, '01': 1}, 'SVC': {'10': 65, '01': 23}}
-# Four cards with explicit scoped downloads must not receive duplicate generic controls.
-scoped_only={'GSS': {'10': 37}, 'STC': {'10': 5, '01': 6}, 'TBD': {'10': 21, '01': 19}, 'DVA': {'10': 10, '01': 7}}
+# These seven cards have exact scoped downloads. Do not add generic export buttons beside them.
+scoped_only={'RSN': {'10': 50, '01': 61}, 'SIF': {'10': 17, '01': 29}, 'GSS': {'10': 37}, 'STC': {'10': 5, '01': 6}, 'MOT': {'10': 60, '01': 46}, 'TBD': {'10': 21, '01': 19}, 'DVA': {'10': 10, '01': 7}}
 expected_flags.update(scoped_only)
 for slug,code,en,fr,count,early in (
  ('dfo','DFO','Fisheries and Oceans Canada','Pêches et Océans Canada',38,11),
@@ -33,8 +33,11 @@ for slug,code,en,fr,count,early in (
  ('public-health-agency-of-canada', 'AHS', 'Public Health Agency of Canada', 'Agence de la santé publique du Canada', 30, 0),
  ('public-safety-canada', 'PSP', 'Public Safety Canada', 'Sécurité publique Canada', 5, 0),
  ('public-services-and-procurement-canada', 'SVC', 'Public Services and Procurement Canada', 'Services publics et Approvisionnement Canada', 88, 9),
+ ('natural-resources-canada', 'RSN', 'Natural Resources Canada', 'Ressources naturelles Canada', 111, 1),
+ ('office-of-the-superintendent-of-financial-institutions-canada', 'SIF', 'Office of the Superintendent of Financial Institutions Canada', 'Bureau du surintendant des institutions financières Canada', 46, 1),
  ('shared-services-canada', 'GSS', 'Shared Services Canada', 'Services partagés Canada', 37, 1),
  ('statistics-canada', 'STC', 'Statistics Canada', 'Statistique Canada', 11, 3),
+ ('transport-canada', 'MOT', 'Transport Canada', 'Transports Canada', 106, 14),
  ('treasury-board-of-canada-secretariat', 'TBD', 'Treasury Board of Canada Secretariat', 'Secrétariat du Conseil du Trésor du Canada', 40, 1),
  ('veterans-affairs-canada', 'DVA', 'Veterans Affairs Canada', 'Anciens Combattants Canada', 17, 2),
 ):
