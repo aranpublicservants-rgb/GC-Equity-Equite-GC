@@ -5057,6 +5057,8 @@ fa6d241c271059438a8863a61d1ef30c93ff6234754ee63ad204af31540757c4  dnd/data/sourc
 12c47003f91ba00f7e9d8d889e99724c730fb90e42590a2e90ff98bf56a85bb4  isc/data/indigenous-branches-pses-2024.json
 4096be24d3b403211e07ad280afe8810e057741b4dbc37c8bbac9602c41881a3  isc/data/isc-black-matched-comparisons.json
 300c874ccb3ca415da60179e08d1a01368df4f4333da024bfcab93f2c2f7e274  isc/data/isc-q24-other-published-groups.json
+1b3bac50d9830ddd4f048485ed66dbcb3938e2648cb5fd528755358f4a7c0f11  isc/data/isc-q58-other-published-groups.json
+eb9720011019fd46b2fc43f9961f8d7ca9cbb42d5160b7bf8c71481b343089a2  isc/data/isc-q65-other-published-groups.json
 a106285a7a161ada6ef838167ab98df3c350dfd05120e5335bb9f5caf3ae6065  isc/data/pses-2024-reading.csv.gz
 637ae43efab8c114302c48909c418b4f17e9ada97facd049d44964c25090db76  isc/data/reading-evidence.json
 3068becae2777b6d2cf58aafb9bc82cfabab0dae87db163e0f82d359dc685889  isc/data/source-01e2579fbf4e.csv.gz
