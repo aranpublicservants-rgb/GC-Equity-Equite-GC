@@ -55,6 +55,149 @@ html[lang=en] .org-related-tools summary [lang=fr],html[lang=fr] .org-related-to
   <p><a href="data/wave5-silos-fte-2026-12/employment-only-fte-pbo-and-infobase.csv">Download verified CSV dataset / Télécharger le fichier CSV vérifié</a></p>
 </section>
 
+<style>#work-location-tenure [hidden]{display:none!important} #work-location-tenure .table-wrap{max-width:100%;overflow:auto}</style>
+<section id="work-location-tenure" aria-labelledby="work-location-tenure-title" style="border-top:1px solid #b23844;padding-top:1rem;margin-top:1.5rem">
+  <h2 id="work-location-tenure-title" data-work-copy="title">Where federal public servants work, by employment type</h2>
+  <p data-work-copy="intro">See how many employees worked in each location in March, from 2010 to 2026. The figures cover the core public administration and separate agencies.</p>
+  <div class="actions" id="work-location-controls" hidden>
+    <label><span data-work-copy="year">Year</span> <select id="work-location-year"></select></label>
+    <label><span data-work-copy="place">Place of work</span> <select id="work-location-place"></select></label>
+  </div>
+  <p id="work-location-status" role="status"></p>
+  <div class="table-wrap" id="work-location-results" tabindex="0" role="region" aria-labelledby="work-location-tenure-title" hidden>
+    <table>
+      <caption data-work-copy="caption">Published employee counts by place of work and employment type</caption>
+      <thead><tr><th scope="col" data-work-copy="place">Place of work</th><th scope="col" data-work-copy="tenure">Employment type</th><th scope="col" data-work-copy="employees">Employees</th></tr></thead>
+      <tbody id="work-location-rows"></tbody>
+    </table>
+  </div>
+  <p data-work-copy="note">Place of work is not place of residence. The National Capital Region is shown separately from the rest of Ontario and Quebec. An unlisted combination does not mean zero.</p>
+  <p><a id="work-location-source" href="https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84" data-work-copy="source">Source: Treasury Board of Canada Secretariat, federal public service statistics (March 2026)</a></p>
+  <p><button type="button" id="work-location-filtered" data-work-copy="filtered" hidden>Download matching rows (CSV)</button>
+    <a id="work-location-full" href="data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-province-and-tenure-march-2026-en.csv" download data-work-copy="full">Download full English source (CSV)</a>
+    <noscript> · <a href="data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-province-and-tenure-march-2026-fr.csv" download lang="fr">Télécharger le fichier source français complet (CSV)</a></noscript>
+  </p>
+</section>
+<script>
+(() => {
+  const section = document.getElementById('work-location-tenure');
+  const el = suffix => document.getElementById('work-location-' + suffix);
+  const base = 'data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-province-and-tenure-march-2026-';
+  const copy = {
+    title: ['Where federal public servants work, by employment type', 'Lieu de travail des fonctionnaires fédéraux, selon le type d’emploi'],
+    intro: ['See how many employees worked in each location in March, from 2010 to 2026. The figures cover the core public administration and separate agencies.', 'Voyez le nombre de personnes qui travaillaient dans chaque lieu en mars, de 2010 à 2026. Les chiffres couvrent l’administration publique centrale et les organismes distincts.'],
+    year: ['Year', 'Année'], place: ['Place of work', 'Lieu de travail'],
+    tenure: ['Employment type', 'Type d’emploi'], employees: ['Employees', 'Personnes employées'],
+    caption: ['Published employee counts by place of work and employment type', 'Nombre de personnes employées publié, selon le lieu de travail et le type d’emploi'],
+    note: ['Place of work is not place of residence. The National Capital Region is shown separately from the rest of Ontario and Quebec. An unlisted combination does not mean zero.', 'Le lieu de travail n’est pas le lieu de résidence. La région de la capitale nationale est présentée séparément du reste de l’Ontario et du Québec. Une combinaison absente du tableau ne signifie pas zéro.'],
+    source: ['Source: Treasury Board of Canada Secretariat, federal public service statistics (March 2026)', 'Source : Secrétariat du Conseil du Trésor du Canada, statistiques sur la fonction publique fédérale (mars 2026)'],
+    full: ['Download full English source (CSV)', 'Télécharger le fichier source français complet (CSV)'],
+    filtered: ['Download matching rows (CSV)', 'Télécharger les lignes correspondantes (CSV)'],
+    all: ['All places of work', 'Tous les lieux de travail'], empty: ['No published rows for this selection.', 'Aucune ligne publiée pour cette sélection.'],
+    unavailable: ['Table unavailable. Use the source download below.', 'Le tableau n’est pas disponible. Téléchargez le fichier source ci-dessous.']
+  };
+  const lang = () => document.documentElement.lang.toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  const tx = key => copy[key][lang() === 'fr' ? 1 : 0];
+  let datasets, failed = false, visible = [];
+  function parse(text) {
+    const [header, ...lines] = text.replace(/^\uFEFF/, '').trimEnd().split(/\r?\n/);
+    const index = new Set();
+    const rows = lines.map(raw => {
+      const fields = raw.split(',');
+      const [year, place, tenure, count] = fields;
+      const key = JSON.stringify([year, place, tenure]);
+      if (fields.length !== 4 || !/^20\d{2}$/.test(year) || !place || !tenure || !/^\d+$/.test(count) || index.has(key)) throw Error('Invalid employment CSV');
+      index.add(key);
+      return { year, place, tenure, count, raw };
+    });
+    if (header.split(',').length !== 4 || !rows.length) throw Error('Invalid employment CSV');
+    return { header, rows };
+  }
+  function options(select, entries, value) {
+    select.replaceChildren(...entries.map(([key, label]) => new Option(label, key)));
+    if (entries.some(([key]) => key === value)) select.value = value;
+  }
+  function renderRows() {
+    const { rows } = datasets[lang()];
+    const year = el('year').value, place = el('place').value;
+    visible = rows.filter(row => row.year === year && (!place || row.placeKey === place));
+    const fragment = document.createDocumentFragment();
+    const numbers = new Intl.NumberFormat(lang() === 'fr' ? 'fr-CA' : 'en-CA');
+    for (const row of visible) {
+      const tr = document.createElement('tr');
+      for (const value of [row.place, row.tenure, numbers.format(Number(row.count))]) {
+        const td = document.createElement('td');
+        td.textContent = value;
+        tr.append(td);
+      }
+      fragment.append(tr);
+    }
+    el('rows').replaceChildren(fragment);
+    el('status').textContent = visible.length ? (lang() === 'fr' ? 'Lignes publiées : ' : 'Published rows: ') + numbers.format(visible.length) : tx('empty');
+    el('results').hidden = !visible.length;
+    el('filtered').disabled = !visible.length;
+  }
+  function render() {
+    section.querySelectorAll('[data-work-copy]').forEach(node => { node.textContent = tx(node.dataset.workCopy); });
+    el('full').href = base + lang() + '.csv';
+    el('source').href = lang() === 'fr' ? 'https://ouvert.canada.ca/data/fr/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84' : 'https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84';
+    if (!datasets) {
+      el('status').textContent = failed ? tx('unavailable') : '';
+      return;
+    }
+    const rows = datasets[lang()].rows;
+    const years = [...new Set(rows.map(row => row.year))].sort().reverse();
+    const places = [...new Map(rows.map(row => [row.placeKey, row.place]))].sort((a,b) => a[1].localeCompare(b[1], lang()));
+    options(el('year'), years.map(year => [year, year]), el('year').value);
+    options(el('place'), [['', tx('all')], ...places], el('place').value);
+    el('controls').hidden = false;
+    el('filtered').hidden = false;
+    renderRows();
+  }
+  function load(language) {
+    return fetch(base + language + '.csv').then(response => {
+      if (!response.ok) throw Error('Employment source unavailable');
+      return response.arrayBuffer().then(bytes => {
+        const encoding = language === 'fr' ? 'windows-1252' : 'utf-8';
+        const text = new TextDecoder(encoding, { fatal: true }).decode(bytes);
+        if (/[\u0080-\u009F\uFFFD]/.test(text)) throw Error('Invalid employment CSV encoding');
+        return text;
+      });
+    }).then(parse);
+  }
+  el('year').addEventListener('change', renderRows);
+  el('place').addEventListener('change', renderRows);
+  el('filtered').addEventListener('click', () => {
+    if (!visible.length) return;
+    const language = lang();
+    const url = URL.createObjectURL(new Blob(['\uFEFF', datasets[language].header, '\r\n', visible.map(row => row.raw).join('\r\n'), '\r\n'], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'gc-0283-0284-work-location-tenure-' + el('year').value + '-' + language + '.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  render();
+  Promise.all([load('en'), load('fr')]).then(([en, fr]) => {
+    if (en.rows.length !== fr.rows.length) throw Error('Employment language row mismatch');
+    const groupKeys = new Map(), localePlaces = new Map(), localeTenures = new Map(), places = new Map(), tenures = new Map();
+    function paired(map, reverse, key, value) {
+      if ((map.has(key) && map.get(key) !== value) || (reverse.has(value) && reverse.get(value) !== key)) return false;
+      map.set(key, value); reverse.set(value, key); return true;
+    }
+    for (const [i, a] of en.rows.entries()) {
+      const b = fr.rows[i];
+      if (a.year !== b.year || a.count !== b.count || !paired(places, localePlaces, a.place, b.place) || !paired(tenures, localeTenures, a.tenure, b.tenure)) throw Error('Employment language key mismatch');
+      if (!groupKeys.has(a.place)) groupKeys.set(a.place, String(groupKeys.size));
+      a.placeKey = b.placeKey = groupKeys.get(a.place);
+    }
+    datasets = { en, fr };
+    render();
+  }).catch(() => { failed = true; render(); });
+})();
+</script>
+
 <section id="wave7-reports" class="gce-wave-mount" data-gce-wave="wave7" data-gce-views="tbs_2013_14_ee_baseline,pses_2011_departmental">
   <p><a href="data/wave7-pdfs-html-2026-12/tbs-2013-14-ee-baseline-and-ali-rulings.csv">Download verified CSV dataset / Télécharger le fichier CSV vérifié</a></p>
 </section>
