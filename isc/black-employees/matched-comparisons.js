@@ -14,6 +14,7 @@
     ['harassment', t('Harassment', 'Harcèlement')],
     ['discrimination', t('Discrimination', 'Discrimination')],
     ['raise-concerns', t('Feeling safe speaking about racism', 'Se sentir à l’aise de parler de racisme')],
+    ['psychologically-healthy-workplace', t('Psychologically healthy workplace', 'Milieu de travail sain sur le plan psychologique')],
   ]);
   const groups = new Map([
     ['isc-black', t('Black respondents at ISC', 'Répondants noirs à SAC')],
@@ -32,7 +33,7 @@
     '2019': {sourceId: 'GC-0034', pair: 'isc-black-not-selected-vm', baseStatus: 'published-response-count', harassment: 'Q58', discrimination: 'Q66'},
     '2020': {sourceId: 'GC-0043', pair: 'isc-black-not-selected-vm', baseStatus: 'published-response-count', harassment: 'Q55', discrimination: 'Q62'},
     '2022–23': {sourceId: 'GC-0061', pair: 'isc-other-racialized', baseStatus: 'published-rounded-response-count', harassment: 'Q57', discrimination: 'Q64'},
-    '2024': {sourceId: 'GC-0077', pair: 'isc-not-black', baseStatus: 'published-rounded-response-count', harassment: 'Q58', discrimination: 'Q65', 'raise-concerns': 'Q24'},
+    '2024': {sourceId: 'GC-0077', pair: 'isc-not-black', baseStatus: 'published-rounded-response-count', harassment: 'Q58', discrimination: 'Q65', 'raise-concerns': 'Q24', 'psychologically-healthy-workplace': 'Q81'},
   };
   const measures = {
     'published-yes': {
@@ -46,6 +47,9 @@
         'Il s’agit du résultat positif publié sur le fait de se sentir à l’aise de parler de racisme. Il ne mesure pas les représailles vécues ni la fréquence à laquelle des préoccupations ont été signalées. Les autres réponses comprennent les réponses neutres.'),
     },
   };
+  const isPositiveTheme = theme => theme === 'raise-concerns' || theme === 'psychologically-healthy-workplace';
+  const q81Description = t('These percentages show the published positive responses to whether people would describe their workplace as psychologically healthy. They describe perceptions, not diagnoses or causes.',
+    'Ces pourcentages présentent les réponses positives publiées à l’énoncé sur la santé psychologique du milieu de travail. Ils décrivent des perceptions, pas des diagnostics ni des causes.');
   const localSource = (id, lang) => {
     const item = sources[id];
     return 'https://open.canada.ca/data/' + lang + '/dataset/' + item[0] + '/resource/' + item[1];
@@ -57,7 +61,7 @@
     return n;
   }
   function validate(rows) {
-    if (!Array.isArray(rows) || rows.length !== 27) throw Error('Invalid comparison data');
+    if (!Array.isArray(rows) || rows.length !== 30) throw Error('Invalid comparison data');
     const sets = new Map();
     for (const row of rows) {
       const {year, theme, q, en, fr: wordingFr, group, percent, n, sourceId, measure, baseStatus,
@@ -65,7 +69,7 @@
       const config = Object.hasOwn(years, year) ? years[year] : null;
       if (!config || !themeNames.has(theme) || config[theme] !== q ||
           !['isc-black', config.pair, 'federal-black'].includes(group) ||
-          sourceId !== config.sourceId || measure !== (theme === 'raise-concerns' ? 'published-positive' : 'published-yes') ||
+          sourceId !== config.sourceId || measure !== (isPositiveTheme(theme) ? 'published-positive' : 'published-yes') ||
           baseStatus !== config.baseStatus || [en, wordingFr, populationEN, populationFR, condition, archive, archiveDirectory].some(v => typeof v !== 'string' || !v.trim()) ||
           !/^\d+$/.test(demcode) || !/^(?:0|00|17)-01\.csv\.gz$/.test(archive) ||
           !/^[a-f0-9]{64}$/.test(archiveSha256) ||
@@ -78,7 +82,7 @@
       if (set.q !== q || set.en !== en || set.fr !== wordingFr || set.rows.has(group)) throw Error('Ambiguous question or duplicate group');
       set.rows.set(group, row);
     }
-    if (sets.size !== 9) throw Error('Missing survey question set');
+    if (sets.size !== 10) throw Error('Missing survey question set');
     for (const set of sets.values()) {
       if (set.rows.size !== 3 || !set.rows.has('isc-black') || !set.rows.has(set.pair) || !set.rows.has('federal-black')) throw Error('Missing comparison group');
     }
@@ -289,7 +293,7 @@
       const displayMeasure = measures[active.measure];
       const title = el('p', output, active.q + ' · ' + (fr ? active.fr : active.en));
       title.className = 'mwc-question';
-      el('p', output, displayMeasure.description);
+      el('p', output, active.q === 'Q81' ? q81Description : displayMeasure.description);
       const scroll = el('div', output);
       scroll.className = 'scroll-table mwc-scroll';
       scroll.tabIndex = 0;
