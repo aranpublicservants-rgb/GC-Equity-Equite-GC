@@ -17,9 +17,10 @@ const server=http.createServer(async(req,res)=>{
     const name=decodeURIComponent(url.pathname.slice(pathPrefix.length));let f;
     if(url.pathname.startsWith(pathPrefix+current)){
       const tail=name.slice(current.length);
-      if(!['','index.html','fr.html','page.css','barrier-finder.css','page.js','isc-black-pses-2022-23-en.csv','isc-black-pses-2022-23-fr.csv'].includes(tail))throw Error('Unknown');
+      if(!['','index.html','fr.html','page.css','barrier-finder.css','page.js','reader-layout.css','matched-comparisons.js','isc-black-pses-2022-23-en.csv','isc-black-pses-2022-23-fr.csv'].includes(tail))throw Error('Unknown');
       f=path.join(root,current,tail||'index.html');
     }else if(name==='isc/racialized-employees/data.json')f=localData;
+    else if(name==='isc/data/isc-black-matched-comparisons.json')f=path.join(root,name);
     else if(['isc/branch-comparison.css','isc/branch-comparison.js'].includes(name))f=path.join(root,name);
     else if(['gc-shared-shell.js','gc-shared-shell.css','gc-option-descriptions.css','gc-option-descriptions.js'].includes(name))f=path.join(localShared,name);
     else if(['assets/data-visuals.js','assets/data-visuals.css','assets/pses-explorer.js','gc-staffing-explorer.js'].includes(name))f=path.join(root,name);
@@ -100,6 +101,16 @@ try{
    assert.match(await pses.locator('caption').innerText(),/Question 65/);
    assert.match(await pses.locator('tbody tr').first().innerText(),/(Yes|Oui)\s+15\s+9\s+10\s+155\s+3[ ,\u00a0\u202f]?325\s+4[ ,\u00a0\u202f]?410/);
    assert.ok(!(await pses.innerText()).includes('9,475'),'different federal scope never appears');
+   const matched=p.locator('#matched-workplace-comparisons');
+   assert.equal(await matched.count(),1);
+   await matched.locator('tbody tr').first().waitFor();
+   assert.equal(await matched.locator('tbody tr').count(),3);
+   assert.match(await matched.locator('.mwc-question').innerText(),/^Q58/);
+   const matchedRows=await matched.locator('tbody tr').evaluateAll(rows=>rows.map(row=>[row.cells[1].innerText,row.cells[2].innerText].map(v=>v.replace(/[\s,\u202f]/g,''))));
+   assert.deepEqual(matchedRows,[['15%','155'],['14%','3325'],['12%','9490']]);
+   const [matchedCsv]=await Promise.all([p.waitForEvent('download'),matched.locator('button').click()]);
+   assert.equal(matchedCsv.suggestedFilename(),'isc-black-harassment-2024-'+lang+'.csv');
+   assert.match(await fs.readFile(await matchedCsv.path(),'utf8'),/,"15","155",/);
    const psel=p.locator('#pses-question');
    const mobility=await psel.locator('option').evaluateAll(opts=>opts.find(o=>o.textContent.startsWith('Question 57_1.'))?.value);
    assert.ok(mobility);
@@ -143,7 +154,10 @@ try{
     assert.equal(await menu.count(),1,'the same single menu survives viewport changes');
    }
    await p.evaluate(()=>{location.hash='#branches';});
-   await p.locator('[data-language-sibling]').click();
+   const nativeSwitch=p.locator('[data-language-sibling]');
+   assert.equal(await nativeSwitch.isVisible(),false,'no duplicate visible language switch once the shared one is available');
+   await p.locator('.gce-global-language').focus();
+   await p.locator('.gce-global-language').press('Enter');
    await p.waitForURL(u=>u.pathname.endsWith(current+(fr?'':'fr.html'))&&u.hash==='#branches');
   }finally{await ctx.close();}
   const off=await b.newContext({viewport:{width,height:840},javaScriptEnabled:false});
@@ -152,6 +166,10 @@ try{
    assert.equal((await p.goto(new URL(current+(lang==='fr'?'fr.html':''),base).href)).status(),200);
    assert.equal(await p.locator('#sources a').count(),7);
    assert.equal(await p.locator('.page-heading .isc-overview-stat').count(),2);
+   const nativeFallback=p.locator('[data-language-sibling]');
+   assert.ok(await nativeFallback.isVisible(),'native language switch stays available without scripts');
+   const siblingHref=await nativeFallback.getAttribute('href');
+   assert.equal(new URL(siblingHref,p.url()).pathname,new URL(current+(lang==='fr'?'':'fr.html'),base).pathname);
    assert.match(await p.locator('#representation').innerText(),/380/);
   }finally{await off.close();}
   console.log('PASS ISC Black employees',lang,width,'scope, selectors, download, no-JS sources and alternate route');

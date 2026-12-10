@@ -612,6 +612,13 @@ The Racialized employees, Black employees and Employees with disabilities subpag
 - TBS 2017 to 2020: not added. The TBS file has ISC only from March 31, 2021; earlier years are in Health Canada and CIRNAC rows. A note on all three pages says so; no combining or estimating.
 - Verification: `tests/isc-2021-and-comparison-evidence.cjs` (new); `tests/isc-black-employees.cjs` updated for the new table columns.
 
+### W-claude-isc (follow-up 3): Black employees at ISC reader and matched survey comparisons (2026-12-10)
+
+- Keep the existing English and French ISC Black routes, support links, branch tool, survey/staffing sections and downloads. Group workplace support near the title, place employee survey evidence before the specialized sections, retain a single section index, and offer a one-line link to workplace ombuds options.
+- Match reported harassment and discrimination at ISC and across the federal public service from the 12 direct published result-and-base pairs in GC-0061 (2022–23) and GC-0077 (2024). The 2022–23 comparison group is all other racialized respondents at ISC; 2024 uses respondents not identified as Black. The federal Black result includes ISC. Compare percentages for the same question and cycle only, with an inline table, official sources and current-view CSV. The table presents exact values without a duplicate chart or trend line.
+- Fix the French Treasury Board representation link and remove the duplicate visible language control only when the shared switch is available. The native fallback and section hash are preserved.
+- Exact local Chromium fixture: English and Canadian French at 320, 390 and 1280 px; all 12 values, four filtered downloads per language and width, original four evidence tables and selectors, separate support links and no page overflow. Dark, high contrast and 200% text were checked at 390 px in both languages. Tests do not constitute assistive-technology certification. Repository workflow checks and independent production verification remain release gates.
+
 ## W-claude-black
 
 - Scope: `communities/black/` (Black employees in the federal public service). December 6, 2026.

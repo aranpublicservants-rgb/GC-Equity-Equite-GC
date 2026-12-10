@@ -46,3 +46,6 @@ html[data-theme="contrast"] .isc-black-evidence a{color:#ff0}
 .isc-black-evidence #main .page-heading > .isc-overview-stat {
   font-size: 1rem;
 }
+
+/* Hide the duplicate sibling only while the shared language button is installed. Keep its client rectangle for the shared handler. */
+.isc-black-evidence:has(.gce-global-language:not([hidden])) .isc-black-native-language{visibility:hidden}
