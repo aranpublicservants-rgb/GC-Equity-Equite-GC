@@ -77,6 +77,17 @@ html[data-theme="contrast"] .isc-black-evidence a{color:#ff0}
   background: #fff;
   padding: .7rem .8rem .55rem;
 }
+@media (width < 900px) {
+  .isc-trend-panel + .isc-trend-panel {
+    border-block-start: 2px solid var(--gc-equity-red,#b23844);
+  }
+}
+.isc-black-evidence .isc-trend-panel > :is(.isc-trend-title,.isc-trend-note) {
+  display: block;
+}
+.isc-black-evidence .isc-trend-panel > .isc-trend-legend {
+  display: flex;
+}
 .isc-trend-title {
   margin: 0 0 .45rem;
   font-weight: 600;

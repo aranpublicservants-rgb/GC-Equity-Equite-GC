@@ -373,6 +373,29 @@
     const host = target('trends');
     if (!host) return;
     const status = document.querySelector('[data-trends-status]');
+    // These are survey fieldwork dates, not the 12-month reference windows in the questions.
+    const cycles = new Map([
+      ['2019', {
+        source: 'GC-0034', pair: ['Q58', 'Q66'], condition: 'Q111A = 1', demcode: '2179',
+        dataset: '2e4a1eb3-82ba-4a14-a5a3-f40bc11660bf', resource: '44fd0b25-c2e1-4089-a3f6-6acb94d92c8d',
+        fieldwork: t('July 22 to September 6, 2019', 'du 22 juillet au 6 septembre 2019')
+      }],
+      ['2020', {
+        source: 'GC-0043', pair: ['Q55', 'Q62'], condition: 'Q121A = 1', demcode: '2043',
+        dataset: '4301f4bb-1daa-4b50-afab-d1193b5d2284', resource: '63f972a8-8bf2-4584-a735-e5d0c07a9eb6',
+        fieldwork: t('November 30, 2020 to January 29, 2021', 'du 30 novembre 2020 au 29 janvier 2021')
+      }],
+      ['2022–23', {
+        source: 'GC-0061', pair: ['Q57', 'Q64'], condition: 'EEDV_07 = 1', demcode: '9012',
+        dataset: '9f9501f3-8188-4386-87ba-50730a979044', resource: '18a2505d-b486-4ec1-85ef-af1b69575af9',
+        fieldwork: t('November 21, 2022 to February 5, 2023', 'du 21 novembre 2022 au 5 février 2023')
+      }],
+      ['2024', {
+        source: 'GC-0077', pair: ['Q58', 'Q65'], condition: 'EEDV_19 = 1', demcode: '8515',
+        dataset: '7f625e97-9d02-4c12-a756-1ddebb50e69f', resource: 'fa2dc381-0d55-44d8-8d1d-3fb2f7f2b9f8',
+        fieldwork: t('October 28 to December 31, 2024', 'du 28 octobre au 31 décembre 2024')
+      }],
+    ]);
     const periods = [
       { label: '2019-2020', short: '19-20', survey: '2019' },
       { label: '2020-2021', short: '20-21', survey: '2020' },
@@ -385,10 +408,27 @@
       const row = period.fiscal ? d.psc.find(r => r.en === 'Black' && r.source === 'psc-ee' && r.typeEn === type && r.year === period.fiscal) : null;
       return { period, value: row && Number.isFinite(row.share) ? Math.round(row.share * 1000) / 10 : null };
     });
-    const survey = (rows, theme) => periods.map(period => {
-      const row = period.survey ? rows.find(r => r.group === 'isc-black' && r.theme === theme && r.year === period.survey) : null;
-      return { period, value: row && Number.isFinite(row.percent) ? row.percent : null };
-    });
+    function validateSurvey(rows) {
+      if (!Array.isArray(rows)) throw Error('Missing survey data');
+      const survey = new Map();
+      for (const row of rows) {
+        if (row?.group !== 'isc-black' || !cycles.has(row.year) ||
+            (row.theme !== 'harassment' && row.theme !== 'discrimination')) continue;
+        const cycle = cycles.get(row.year);
+        const key = row.year + ':' + row.theme;
+        if (survey.has(key) || row.q !== cycle.pair[row.theme === 'harassment' ? 0 : 1] ||
+            row.sourceId !== cycle.source || row.condition !== cycle.condition || row.demcode !== cycle.demcode ||
+            row.measure !== 'published-yes' || !validPercent(row.percent) || !count(row.n) || row.n === 0) {
+          throw Error('Unexpected survey row');
+        }
+        survey.set(key, row.percent);
+      }
+      if (survey.size !== cycles.size * 2) throw Error('Incomplete survey data');
+      return survey;
+    }
+    const survey = (values, theme) => periods.map(period => ({
+      period, value: period.survey ? values.get(period.survey + ':' + theme) : null
+    }));
     const ink = 'primary', accent = 'secondary';
     const redraws = [];
     function panel(parent, { title, series, max, note }) {
@@ -401,6 +441,11 @@
         const stroke = el('i', key);
         stroke.style.borderTopColor = 'var(--isc-trend-' + s.color + ')';
         stroke.style.borderTopStyle = s.dash ? 'dashed' : 'solid';
+        if (s.dotsOnly) {
+          stroke.style.width = '.45rem';
+          stroke.style.borderRadius = '50%';
+          stroke.style.borderTopWidth = '.45rem';
+        }
         const points = s.points.filter(p => p.value !== null);
         el('span', key, s.name + (points.length ? ' · ' + number(points[points.length - 1].value) + ' %' : ''));
       });
@@ -434,7 +479,7 @@
         });
         series.forEach(s => {
           const pts = s.points.map((p, i) => p.value === null ? null : [x(i), y(p.value)]).filter(Boolean);
-          if (pts.length > 1) {
+          if (!s.dotsOnly && pts.length > 1) {
             add('path', { d: pts.map((pt, k) => (k ? 'L' : 'M') + pt[0] + ' ' + pt[1]).join(' '), fill: 'none', 'stroke-width': 2, 'stroke-dasharray': s.dash ? '6 4' : 'none', 'stroke-linejoin': 'round' }).style.stroke = 'var(--isc-trend-' + s.color + ')';
           }
           s.points.forEach((p, i) => {
@@ -453,7 +498,7 @@
         { id: 'access',
           caption: t('Access to jobs and reported discrimination','Accès aux emplois et discrimination déclarée'),
           staff: [
-            { points: staff('Applicants'), name: t('Applicants','Candidatures'), color: ink },
+            { points: staff('Applicants'), name: t('Applicants','Personnes candidates'), color: ink },
             { points: staff('Hires'), name: t('Hires','Embauches'), color: accent, dash: true }
           ],
           survey: { points: survey(rows, 'discrimination'), name: t('Discrimination','Discrimination') } },
@@ -478,14 +523,18 @@
         panel(panels, {
           title: t('Black ISC respondents reporting this experience, by survey cycle (PSES, %)','Répondants noirs de SAC ayant déclaré cette expérience, par cycle de sondage (SAFF, %)'),
           max: 25,
-          series: [{ name: pair.survey.name, points: pair.survey.points, color: accent }],
-          note: t('The survey is not annual. Points are joined across the cycles that published this question, and no value is shown for a cycle that did not. Question wording, response options and comparison group differ between cycles.','Le sondage n’est pas annuel. Les points sont reliés pour les cycles qui ont publié cette question, et aucune valeur n’est indiquée pour un cycle qui ne l’a pas fait. La formulation, les choix de réponse et le groupe de comparaison varient d’un cycle à l’autre.')
+          series: [{ name: pair.survey.name, points: pair.survey.points, color: accent, dotsOnly: true }],
+          note: t('Each dot is a published survey cycle. Respondents were asked about the previous 12 months, not a fiscal year.',
+                  'Chaque point correspond à un cycle du sondage. Les questions portaient sur les 12 mois précédents, et non sur un exercice.') +
+                (pair.id === 'progression' ? t(' The definition of harassment changed in 2024.', ' La définition du harcèlement a changé en 2024.') : '')
         });
       }
-      el('p', host, t('The two panels share a fiscal year axis, not a scale. Only 2022–23 and 2024–25 appear in both sources. A move in one panel does not show that the other followed, and nothing here links a survey answer to a staffing decision.','Les deux panneaux partagent un axe d’exercices, pas une échelle. Seuls 2022–2023 et 2024–2025 figurent dans les deux sources. Une variation dans un panneau ne démontre pas que l’autre a suivi, et rien ici ne relie une réponse au sondage à une décision de dotation.')).className = 'isc-trend-caption';
+      el('p', host, t('The survey ran during two of the four staffing years shown. The sources cover different time windows and do not link individuals across the two datasets.', 'Le sondage a eu lieu pendant deux des quatre exercices de dotation présentés. Les périodes de référence diffèrent, et les données ne permettent pas de relier les réponses aux dossiers de dotation.')).className = 'isc-trend-caption';
+      el('p', host, t('Survey collection dates: ', 'Dates de collecte du sondage : ') +
+        [...cycles.values()].map(cycle => cycle.fieldwork).join(' · ')).className = 'isc-trend-caption';
       table(host, t('Published values behind both figures','Valeurs publiées derrière les deux figures'), [
         t('Fiscal year','Exercice'),
-        t('Applicants (%)','Candidatures (%)'),
+        t('Applicants (%)','Personnes candidates (%)'),
         t('Hires (%)','Embauches (%)'),
         t('Promotions (%)','Promotions (%)'),
         t('Acting appointments (%)','Nominations intérimaires (%)'),
@@ -500,15 +549,20 @@
       // opts out and stays a table.
       const companion = host.querySelector('table');
       if (companion) companion.setAttribute('data-no-visual', '');
-      links(host, d, ['psc-ee','pses']);
+      links(host, d, ['psc-ee']);
+      const surveySources = el('p', host, t('Public Service Employee Survey data: ', 'Données du Sondage auprès des fonctionnaires fédéraux : '));
+      const portal = fr ? 'https://ouvert.canada.ca/data/fr/dataset/' : 'https://open.canada.ca/data/en/dataset/';
+      for (const [year, cycle] of cycles) {
+        if (year !== '2019') surveySources.append(document.createTextNode(' · '));
+        el('a', surveySources, year).href = portal + cycle.dataset + '/resource/' + cycle.resource;
+      }
       if (status) status.textContent = '';
     };
     if (status) status.textContent = t('Loading the published series.','Chargement des séries publiées.');
     fetch(new URL('../data/isc-black-matched-comparisons.json', script.src), { credentials: 'same-origin' })
       .then(r => { if (!r.ok) throw Error('Comparison data did not load'); return r.json(); })
       .then(rows => {
-        if (!Array.isArray(rows) || rows.length !== 30 || !rows.some(r => r.group === 'isc-black' && r.theme === 'discrimination')) throw Error('Unexpected comparison data');
-        build(rows);
+        build(validateSurvey(rows));
         if (typeof ResizeObserver === 'function') {
           let frame = 0;
           new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => redraws.forEach(draw => draw())); }).observe(host);
@@ -601,7 +655,7 @@
         if(validPercent(row?.[3])){
           const meter=el('meter',mark);meter.min=0;meter.max=100;meter.value=row[3];meter.setAttribute('aria-hidden','true');
         }
-        el('small',mark,t('Rounded responses: ','Réponses arrondies : ')+integer(row?.[16]));
+        el('small',mark,t('Rounded response count: ','Nombre de réponses arrondi : ')+integer(row?.[16]));
       }
       limit(exp,t('The bars use the same 0 to 100% scale for the same question. They show survey responses, not the whole workforce.','Les barres utilisent la même échelle de 0 à 100 % pour la même question. Elles représentent les réponses au sondage, pas l’ensemble de l’effectif.'));
       const evidence = source(exp,'#experience',t('See the survey question and response counts','Voir la question et le nombre de réponses'));
@@ -610,7 +664,7 @@
       });
       const branch=card(t('Public Service Employee Survey, 2024','Sondage auprès des fonctionnaires fédéraux, 2024'),
         t('Compare published results by ISC branch','Comparer les résultats publiés par secteur de SAC'));
-      limit(branch,t('Some branch results are not published. Check the response counts beside any result and avoid ranking branches with small counts.','Certains résultats par secteur ne sont pas publiés. Consultez les nombres de réponses et évitez de classer les secteurs dont les effectifs sont faibles.'));
+      limit(branch,t('Some branch results are not published. Check how many people answered before comparing branches. Avoid ranking branches when few people answered.','Certains résultats par secteur ne sont pas publiés. Vérifiez combien de personnes ont répondu avant de comparer les secteurs. Évitez de classer les secteurs lorsque peu de personnes ont répondu.'));
       source(branch,'#branches',t('See ISC results by branch','Voir les résultats par secteur à SAC'));
     };
     const draw = () => {
