@@ -9,6 +9,7 @@ import gzip
 import json
 import subprocess
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,6 +22,8 @@ pm = json.loads((ROOT / 'public-service-employee-survey/data/meta.json').read_te
 qpos = {q['id']: i for i, q in enumerate(pm['questions'])}
 org = {code: json.loads(gzip.open(ROOT / f'public-service-employee-survey/data/org-{code}.json.gz', 'rt', encoding='utf-8').read()) for code in ('17', '00')}
 tbs = list(csv.DictReader(open(ROOT / 'data/wave4-tbs-employers-2026-12/tbs-departmental-representation-women-indigenous-pwd-vm-black.csv', encoding='utf-8-sig')))
+branch_def = json.loads((ROOT / 'assets/department-branch-definitions.json').read_text(encoding='utf-8'))
+branch_raw = json.loads(gzip.open(ROOT / 'data/pses-2024-branches/17.json.gz', 'rt', encoding='utf-8').read())
 errors = []
 counts = {}
 
@@ -35,10 +38,79 @@ GROUPS = {
     'indigenous': {'tbs': 'Indigenous peoples', 'g': 'Indigenous', 'o': 'Non-Indigenous'},
     'disability': {'tbs': 'Persons with disabilities', 'g': 'Person with a disability', 'o': 'Person without a disability'},
 }
+SUBGROUPS = {
+    'racialized': ('Black', 'East Asian', 'South Asian', 'Southeast Asian', 'West Asian', 'Arab', 'Latin American',
+                   'Another racial group', 'White', 'Racialized, Woman', 'Racialized, Executives'),
+    'indigenous': ('First Nation', 'Métis', 'Inuk (Inuit)', 'Indigenous, Woman', 'Indigenous, Executives'),
+    'disability': ('Person with a chronic health condition', 'Person with a mental health-related disability',
+                   'Person with a pain-related disability', 'Person with a sensory or environmental disability',
+                   'Person with a learning disability', 'Person with a cognitive disability',
+                   'Person with a memory disability', 'Person with a mobility disability',
+                   'Person with a flexibility disability', 'Person with a seeing disability',
+                   'Person with a hearing disability', 'Person with a dexterity disability',
+                   'Person with a developmental disability', 'Person with a speech or communication disability',
+                   'Person with a disability n.i.e.', 'Person with a disability, Woman', 'Person with a disability, Executives'),
+}
+BRANCH_CODES = {'racialized': ('DRACE = 1', 'DRACE = 2'), 'indigenous': ('DIID = 1', 'DIID = 2'),
+                'disability': ('DDSB = 1', 'DDSB = 2')}
+
+
+def published_pair(share, responses):
+    # The repository extracts use null and 9999 for unavailable values. A valid
+    # published zero share with positive responses is a result; a share with
+    # zero or unavailable response count must not appear as measured evidence.
+    share_ok = type(share) in (int, float) and 0 <= share <= 100
+    count_ok = type(responses) in (int, float) and responses > 0 and responses != 9999 and int(responses) == responses
+    return [share, int(responses)] if share_ok and count_ok else None
+
+
+for share, n, wanted in ((0, 30, [0, 30]), (100, 30, [100, 30]), (0, 0, None),
+                        (44, 0, None), (None, 30, None), (9999, 30, None),
+                        (44, None, None), (44, 9999, None), (False, 30, None)):
+    expect(f'publisher sentinel {share!r}/{n!r}', published_pair(share, n), wanted)
+
+
+def org_pair(code, grp, qid):
+    a = org[code]['all'][''] if grp == '' else org[code]['groups'][grp]
+    r = a[qpos[qid]]
+    return None if r is None else published_pair(r[7], r[9])
+
+
+def decimal_or_none(raw):
+    return None if not raw.strip() else float(Decimal(raw))
+
+
+branch_codes = {x['code']: i for i, x in enumerate(branch_def['demographics'])}
+branch_qpos = {q['id']: i for i, q in enumerate(branch_def['questions'])}
+branch_pos = 3 + branch_def['schema'].index('MOSTPOS')
+branch_count = 3 + branch_def['schema'].index('ANSCOUNT')
+branch_by_key = {tuple(r[:3]): r for r in branch_raw}
+expect('unique branch source keys', len(branch_by_key), len(branch_raw))
+branch_ids = sorted({r[0] for r in branch_raw})
+org_group_meta = {g['id']: g for g in pm['groups']}
+directional_ids = {q['id'] for q in p['questions'].values() if q.get('dir') == 1}
+
+
+def branch_pair(b, d, q):
+    r = branch_by_key.get((b, d, q))
+    return None if r is None else published_pair(r[branch_pos], r[branch_count])
+
+
 for slug, cfg in GROUPS.items():
     d = json.loads((ROOT / f'isc/data/isc-{slug}-toolkit.json').read_text(encoding='utf-8'))
+    expect(f'{slug} question coverage and order', [q['id'] for q in d['pses']['questions']],
+           [q['id'] for q in pm['questions'] if q['id'] in directional_ids])
+    expect(f'{slug} subgroup labels', d['pses']['subgroups'],
+           {s: {'en': s, 'fr': org_group_meta[s]['fr']} for s in SUBGROUPS[slug]})
     n = 0
     for q in d['pses']['questions']:
+        code = q['id']
+        locales = {'g': ('17', cfg['g']), 'o': ('17', cfg['o']), 'a': ('17', ''),
+                   'pg': ('00', cfg['g']), 'po': ('00', cfg['o']), 'pa': ('00', '')}
+        expect(f'{slug} {code} published comparators including unavailable', q['v'],
+               {k: org_pair(organization, group, code) for k, (organization, group) in locales.items()})
+        expect(f'{slug} {code} published subgroups including unavailable', q['sg'],
+               {s: org_pair('17', s, code) for s in SUBGROUPS[slug]})
         if q['better'] not in ('higher', 'lower'):
             errors.append(f'{slug} {q["id"]}: no direction')
         for k, v in q['v'].items():
@@ -58,9 +130,36 @@ for slug, cfg in GROUPS.items():
             n += 1
     counts[slug] = n
     # Representation, read straight from the CSV.
-    isc25 = next(r for r in tbs if r['year'] == '2025' and r['group_en'] == cfg['tbs'] and r['organization_en'] == 'Indigenous Services Canada')
-    expect(f'{slug} ISC 2025 count', d['representation']['isc'][-1][1], int(isc25['group_count']))
-    expect(f'{slug} ISC 2025 share', d['representation']['isc'][-1][3], float(isc25['representation_pct']) if '.' in isc25['representation_pct'] else int(isc25['representation_pct']))
+    rep_source = [r for r in tbs if r['group_en'] == cfg['tbs']]
+    fields = ('group_count', 'population', 'representation_pct', 'wfa_pct')
+    expect(f'{slug} representation source keys unique', len({(r['year'], r['organization_en']) for r in rep_source}), len(rep_source))
+    for tag, name in (('isc', 'Indigenous Services Canada'), ('ps', 'Public Service')):
+        expected_rep = [[int(r['year']), *(decimal_or_none(r[k]) for k in fields)]
+                        for r in rep_source if r['organization_en'] == name]
+        expect(f'{slug} {tag} full series incl. population and WFA', d['representation'][tag], sorted(expected_rep))
+    expected_depts = [[r['organization_en'], r['organization_fr'],
+                       *(decimal_or_none(r[k]) for k in ('population', 'group_count', 'representation_pct', 'wfa_pct'))]
+                      for r in rep_source if r['year'] == '2025' and r['organization_en'] != 'Public Service']
+    expect(f'{slug} departmental rows incl. population and WFA', d['representation']['depts'],
+           sorted(expected_depts, key=lambda r: r[0]))
+
+    gr, other = (branch_codes[k] for k in BRANCH_CODES[slug])
+    wanted_questions = []
+    for qid, qix in branch_qpos.items():
+        if qid not in directional_ids:
+            continue
+        cells = {}
+        for b in branch_ids:
+            g = branch_pair(b, gr, qix)
+            if g is not None:
+                cells[str(b)] = [g, branch_pair(b, other, qix)]
+        if cells:
+            wanted_questions.append({'id': qid, 'cells': cells})
+    expect(f'{slug} ordered branch roster', [b['id'] for b in d['branches']['list']], [str(b) for b in branch_ids])
+    expect(f'{slug} branch coverage and order', [q['id'] for q in d['branches']['questions']], [q['id'] for q in wanted_questions])
+    by_question = {q['id']: q['cells'] for q in d['branches']['questions']}
+    for q in wanted_questions:
+        expect(f'{slug} branch {q["id"]} both sides incl. unavailable', by_question.get(q['id']), q['cells'])
     for bq in d['branches']['questions']:
         for bid, (gv, ov) in bq['cells'].items():
             if not gv or gv[1] in (0, None) or (ov is not None and ov[1] == 0):

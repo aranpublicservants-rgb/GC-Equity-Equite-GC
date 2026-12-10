@@ -46,11 +46,21 @@ _black = _util.module_from_spec(_spec)
 _spec.loader.exec_module(_black)
 MEANS_FR, GATE_FR, SOURCES = _black.MEANS_FR, _black.GATE_FR, dict(_black.SOURCES)
 SOURCES.update({
-    'snps-2023-2025': {
-        'en': '2023 and 2025 Staffing and Non-Partisanship Survey open data',
-        'fr': 'Données ouvertes des sondages sur la dotation et l’impartialité politique de 2023 et de 2025',
-        'url_en': 'https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22',
-        'url_fr': 'https://ouvert.canada.ca/data/fr/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22',
+    'snps-2023': {
+        'en': '2023 Staffing and Non-Partisanship Survey: open data',
+        'fr': 'Sondage sur la dotation et l’impartialité politique de 2023 : données ouvertes',
+        'url_en': 'https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039',
+        'url_fr': 'https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039',
+    },
+    'snps-questionnaire-2023': {
+        'en': '2023 questionnaire', 'fr': 'Questionnaire de 2023',
+        'url_en': 'https://www.canada.ca/en/public-service-commission/services/staffing-and-non-partisanship-survey/2023-staffing-non-partisanship-survey.html',
+        'url_fr': 'https://www.canada.ca/fr/commission-fonction-publique/services/sondage-dotation-et-impartialite-politique/sondage-dotation-impartialite-politique-2023.html',
+    },
+    'snps-questionnaire-2025': {
+        'en': '2025 questionnaire', 'fr': 'Questionnaire de 2025',
+        'url_en': 'https://www.canada.ca/en/public-service-commission/services/staffing-and-non-partisanship-survey/2025-staffing-non-partisanship-survey.html',
+        'url_fr': 'https://www.canada.ca/fr/commission-fonction-publique/services/sondage-dotation-et-impartialite-politique/sondage-dotation-impartialite-politique-2025.html',
     },
 })
 SNPS_BASE = {
@@ -60,6 +70,20 @@ SNPS_BASE = {
     'STA_01A': ('All respondents who answered', 'Répondants qui ont répondu', 'higher'),
     'STA_09C': ('Respondents who took part in a staffing activity', 'Personnes ayant participé à une activité de dotation', 'higher'),
     'STA_04': ('All respondents', 'Tous les répondants', 'higher'),
+}
+
+# Keep year-specific identifiers from the source files throughout the reader and CSV.
+SNPS_CODES_2023 = {
+    'STA_14A': 'sta_57', 'STA_13': 'sta_56', 'STA_01E': 'sta_10a_e',
+    'STA_01A': 'sta_10a_a', 'STA_09C': 'sta_38c', 'STA_04': 'sta_20',
+}
+# Publisher questionnaire lookback dates. The question codes link to each complete
+# questionnaire; the reader labels are short descriptions rather than quotations.
+SNPS_PERIOD = {
+    '2023': {'en': 'September 16, 2022 to September 15, 2023',
+             'fr': 'Du 16 septembre 2022 au 15 septembre 2023'},
+    '2025': {'en': 'April 1, 2024 to March 31, 2025',
+             'fr': 'Du 1er avril 2024 au 31 mars 2025'},
 }
 
 GROUPS = {
@@ -228,7 +252,8 @@ def snps(cfg):
             code = r['question_code_2025']
             base = SNPS_BASE[code]
             item = items.setdefault(code, {'q': code, 'en': r['measure_en'], 'fr': r['measure_fr'], 'better': base[2],
-                                           'base_en': base[0], 'base_fr': base[1], 'y2025': {}, 'y2023': {}})
+                                           'base_en': base[0], 'base_fr': base[1], 'y2025': {}, 'y2023': {},
+                                           'code2025': code, 'code2023': SNPS_CODES_2023[code]})
             for year in ('2025', '2023'):
                 v = num(r['pct_' + year]); n = num(r['n_' + year])
                 if v is not None:
@@ -292,6 +317,7 @@ def build(slug):
         'representation': representation(cfg),
         'pipeline': pipeline(cfg, d),
         'snps': snps(cfg),
+        'snps_period': SNPS_PERIOD if cfg['snps'] else {},
     }
 
 

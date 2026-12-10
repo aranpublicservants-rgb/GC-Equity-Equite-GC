@@ -68,6 +68,9 @@ html[data-theme="contrast"] .gt-root .bt-linkish { color: #ff0; background: none
 .gt-root .bt-tall { max-block-size: 34rem; overflow: auto; border: 1px solid var(--bt-line); border-radius: .3rem; padding: .2rem .6rem; }
 .gt-root .bt-two { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) { .gt-root .bt-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 899px) {
+  .gt-root .bt-two > * + * { border-block-start: 2px solid var(--bt-divider); padding-block-start: .6rem; }
+}
 .gt-root .bt-question-text { font-weight: 700; font-size: 1.05rem; max-inline-size: 80ch; }
 
 /* Diverging bars */
@@ -131,11 +134,10 @@ html[data-theme="contrast"] .gt-root :is(.bt-heat-n3, .bt-heat-n2, .bt-heat-n1, 
   .gt-root .bt-section :is(button, select, a):focus-visible { outline-color: Highlight; }
 }
 @media print {
-  .gt-root .bt-controls, .gt-root .bt-actions { display: none; }
+  .gt-root .bt-controls, .gt-root .bt-actions, .gt-root .bt-chart-download { display: none; }
   .gt-root .bt-tall { max-block-size: none; overflow: visible; }
 }
-.gt-root .bt-heat abbr { text-decoration: none; }
-.gt-root table.bt-heat thead th { min-inline-size: 7rem; vertical-align: bottom; }
+.gt-root table.bt-heat thead th { min-inline-size: 9rem; max-inline-size: 12rem; vertical-align: bottom; overflow-wrap: anywhere; }
 .gt-root .bt-line .bt-series.wfa { stroke: var(--bt-neg); stroke-dasharray: 2 4; }
 .gt-root .bt-line .bt-dot.wfa { fill: var(--bt-neg); }
 .gt-root .bt-line-legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .9rem; color: var(--bt-muted); margin: .2rem 0; }
@@ -145,8 +147,10 @@ html[data-theme="contrast"] .gt-root :is(.bt-heat-n3, .bt-heat-n2, .bt-heat-n1, 
 .gt-root .bt-line-legend .wfa::before { border-color: var(--bt-neg); border-block-start-style: dotted; }
 .gt-root table.bt-heat tbody th .bt-heat-n { display: block; font-weight: 400; margin-block-start: .2rem; }
 /* Base controls, for pages without the shared ISC button and select styles. */
-.gt-root .bt-section .bt-download { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .45rem .85rem; border: 1px solid var(--bt-line); border-radius: .35rem; background: var(--bt-soft); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
-.gt-root .bt-section .bt-download:hover { border-color: var(--bt-bar); }
+.gt-root .bt-section :is(.bt-download, .bt-chart-download) { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .45rem .85rem; border: 1px solid var(--bt-line); border-radius: .35rem; background: var(--bt-soft); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.gt-root .bt-section :is(.bt-download, .bt-chart-download):hover { border-color: var(--bt-bar); }
+.gt-root .bt-section .bt-chart-download { margin-block-start: .6rem; }
+@media print { .gt-root .bt-section .bt-chart-download { display: none; } }
 .gt-root .bt-section .bt-field { display: flex; flex-direction: column; gap: .25rem; }
 .gt-root .bt-section .bt-field label { font-weight: 600; }
 .gt-root .bt-section .bt-field select { min-height: 2.5rem; padding: .35rem .5rem; font: inherit; }

@@ -2823,8 +2823,9 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -2844,8 +2845,9 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -2865,8 +2867,9 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -2886,8 +2889,9 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -2907,8 +2911,9 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -2928,8 +2933,9 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -2949,8 +2955,9 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -2970,8 +2977,9 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -3089,8 +3097,9 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -3110,8 +3119,9 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -3131,8 +3141,9 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -3152,8 +3163,9 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -3173,8 +3185,9 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -3194,8 +3207,9 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -3215,8 +3229,9 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -3236,8 +3251,9 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -3257,8 +3273,9 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
@@ -3279,8 +3296,9 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
    "excluded": null
@@ -3300,8 +3318,9 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py",
     "scripts/build-wave8-pses-data-branch.py"
    ],
@@ -3322,8 +3341,9 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py"
    ],
@@ -3344,8 +3364,9 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 6,
+   "departmental": 9,
    "analysis": [
+    "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py",
     "scripts/build-wave8-pses-data-branch.py"
    ],
@@ -3370,7 +3391,6 @@
    "analysis": [
     "scripts/build-call-to-action-data.py",
     "scripts/build-isc-black-toolkit.py",
-    "scripts/build-isc-group-toolkits.py",
     "scripts/build-isc-page.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
@@ -3399,7 +3419,6 @@
    "analysis": [
     "scripts/build-call-to-action-data.py",
     "scripts/build-isc-black-toolkit.py",
-    "scripts/build-isc-group-toolkits.py",
     "scripts/build-isc-page.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
@@ -3428,7 +3447,6 @@
    "analysis": [
     "scripts/build-call-to-action-data.py",
     "scripts/build-isc-black-toolkit.py",
-    "scripts/build-isc-group-toolkits.py",
     "scripts/build-isc-page.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
@@ -3457,7 +3475,6 @@
    "analysis": [
     "scripts/build-call-to-action-data.py",
     "scripts/build-isc-black-toolkit.py",
-    "scripts/build-isc-group-toolkits.py",
     "scripts/build-isc-page.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
@@ -3486,7 +3503,6 @@
    "analysis": [
     "scripts/build-call-to-action-data.py",
     "scripts/build-isc-black-toolkit.py",
-    "scripts/build-isc-group-toolkits.py",
     "scripts/build-isc-page.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",

@@ -19,6 +19,7 @@ on:
       - tests/isc-black-employees.cjs
       - tests/isc-black-barrier-toolkit.cjs
       - tests/isc-group-toolkits.cjs
+      - tests/isc-group-toolkit-reader-checks.cjs
       - tests/isc-group-toolkits-source.py
       - scripts/build-isc-group-toolkits.py
       - isc/group-toolkit/**
@@ -70,6 +71,7 @@ jobs:
           node tests/isc-black-barrier-toolkit.cjs
           python3 tests/isc-group-toolkits-source.py
           node tests/isc-group-toolkits.cjs
+          node tests/isc-group-toolkit-reader-checks.cjs
           node tests/isc-disability-evidence.cjs
           node tests/isc-branch-visualization.cjs
           node tests/isc-2021-and-comparison-evidence.cjs
