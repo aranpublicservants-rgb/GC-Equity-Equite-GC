@@ -70,6 +70,26 @@ async function branchNames(page, branches, lang, width) {
   }, before);
 }
 
+async function highContrast(page) {
+  const theme = page.locator('#gce-display-theme');
+  const menu = theme.locator('xpath=ancestor::details[1]');
+  if (await menu.count() && !(await menu.evaluate(el => el.open))) await menu.locator('summary').click();
+  await theme.selectOption('contrast');
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'contrast');
+  const chart = '#gt-representation-output .bt-line .bt-chart-download';
+  const black = 'rgb(0, 0, 0)', white = 'rgb(255, 255, 255)';
+  assert.deepEqual(await page.locator(chart).evaluate(el => {
+    const style = getComputedStyle(el);
+    return [style.color, style.backgroundColor];
+  }), [black, white], 'chart download stays readable in High contrast');
+  assert.equal(await page.locator('#gt-representation-output .bt-note').first().evaluate(el => getComputedStyle(el).color), black, 'the context note remains readable');
+  assert.equal(await page.locator('#gt-representation-output .bt-axis').first().evaluate(el => getComputedStyle(el).fill), black, 'the chart axis remains readable');
+  const svg = await csvByKeyboard(page, chart);
+  assert.match(svg, /<svg\b/);
+  assert.match(svg, /xml:lang="fr-CA"/);
+  await theme.selectOption('light');
+}
+
 async function unavailable(page, lang) {
   const host = page.locator('#gt-evidence-gaps');
   assert.ok(await host.isVisible(), 'disability page explains missing measures');
@@ -146,6 +166,7 @@ async function unavailable(page, lang) {
           assert.match(await page.locator('#gt-question-output .bt-question-text').innerText(), /discrimination au travail/i);
           if (group === 'disability') await unavailable(page, 'fr');
           await branchNames(page, branches, 'fr', width);
+          if (width === 390) await highContrast(page);
 
           await switchLanguage(page, 'en');
           await selected(page, state);

@@ -18,8 +18,9 @@ html[data-theme="dark"] .gt-root .bt-section {
   --bt-bar: #a8d6ff; --bt-bar-mark: #ffffff; --bt-neg: #f29aa0; --bt-pos: #a8d6ff; --bt-track: #2b4558; --bt-divider: #f29aa0;
 }
 html[data-theme="contrast"] .gt-root .bt-section {
-  --bt-ink: #fff; --bt-muted: #fff; --bt-line: #fff; --bt-soft: #000;
-  --bt-bar: #fff; --bt-bar-mark: #ff0; --bt-neg: #ff0; --bt-pos: #fff; --bt-track: #333; --bt-divider: #fff;
+  /* The shared high-contrast theme has a white page and black foreground. */
+  --bt-ink: #000; --bt-muted: #000; --bt-line: #000; --bt-soft: #fff;
+  --bt-bar: #000; --bt-bar-mark: #000; --bt-neg: #000; --bt-pos: #000; --bt-track: #a6a6a6; --bt-divider: #000;
 }
 .gt-root .bt-section > h2 { margin-block-start: .6rem; }
 .gt-root .bt-block { border-block-start: 2px solid var(--bt-divider); margin-block-start: 1.4rem; padding-block-start: .4rem; }
@@ -44,7 +45,10 @@ html[data-theme="contrast"] .gt-root .bt-section {
 .gt-root tr.bt-mark > * { font-weight: 650; }
 .gt-root .bt-linkish { margin: 0; padding: 0; min-height: 0; border: 0; background: none; color: #23567c; text-decoration: underline; text-underline-offset: .15em; text-align: start; font: inherit; cursor: pointer; }
 html[data-theme="dark"] .gt-root .bt-linkish { color: #b5dcff; background: none; }
-html[data-theme="contrast"] .gt-root .bt-linkish { color: #ff0; background: none; }
+html[data-theme="contrast"] .gt-root .bt-linkish { color: var(--bt-ink); background: none; }
+html[data-theme="contrast"] .gt-root .bt-section :is(.bt-download, .bt-chart-download) { color: var(--bt-ink); background: var(--bt-soft); }
+html[data-theme="contrast"] .gt-root .bt-section :is(.bt-download, .bt-chart-download):hover { text-decoration: underline; }
+html[data-theme="contrast"] .gt-root .bt-section :is(button, select, a, .bt-scroll, .bt-tall):focus-visible { outline-color: var(--bt-ink); }
 
 /* Findings list */
 .gt-root .bt-signal-list { display: grid; gap: .7rem; padding: 0; margin: .7rem 0; list-style: none; counter-reset: bt; }
@@ -103,7 +107,7 @@ html[data-theme="dark"] .gt-root :is(.bt-heat-n3, .bt-heat-n2, .bt-heat-n1, .bt-
 html[data-theme="dark"] .gt-root .bt-heat-n3 { box-shadow: inset 4px 0 0 #f29aa0; }
 html[data-theme="dark"] .gt-root .bt-heat-n2 { box-shadow: inset 3px 0 0 #f29aa0; }
 html[data-theme="dark"] .gt-root .bt-heat-n1 { box-shadow: inset 2px 0 0 #f29aa0; }
-html[data-theme="contrast"] .gt-root :is(.bt-heat-n3, .bt-heat-n2, .bt-heat-n1, .bt-heat-p1) { background: #000; }
+html[data-theme="contrast"] .gt-root :is(.bt-heat-n3, .bt-heat-n2, .bt-heat-n1, .bt-heat-p1) { background: var(--bt-soft); }
 
 /* Line chart */
 .gt-root figure.bt-line svg { inline-size: 100%; max-inline-size: 44rem; block-size: auto; display: block; }
