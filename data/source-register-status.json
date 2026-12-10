@@ -1693,7 +1693,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 75,
+   "departmental": 76,
    "analysis": [
     "assets/department-page.js"
    ],
@@ -3366,9 +3366,10 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [
     "scripts/build-call-to-action-data.py",
+    "scripts/build-isc-black-toolkit.py",
     "scripts/build-isc-page.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
@@ -3393,9 +3394,10 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [
     "scripts/build-call-to-action-data.py",
+    "scripts/build-isc-black-toolkit.py",
     "scripts/build-isc-page.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
@@ -3420,9 +3422,10 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [
     "scripts/build-call-to-action-data.py",
+    "scripts/build-isc-black-toolkit.py",
     "scripts/build-isc-page.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
@@ -3447,9 +3450,10 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [
     "scripts/build-call-to-action-data.py",
+    "scripts/build-isc-black-toolkit.py",
     "scripts/build-isc-page.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
@@ -3474,9 +3478,10 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [
     "scripts/build-call-to-action-data.py",
+    "scripts/build-isc-black-toolkit.py",
     "scripts/build-isc-page.py",
     "scripts/build-pride-snps-data.py",
     "scripts/build-snps-wave1-subgroups.py",
@@ -3501,7 +3506,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3521,7 +3526,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3541,7 +3546,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3659,7 +3664,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3679,7 +3684,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3699,7 +3704,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3719,7 +3724,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3739,7 +3744,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3759,7 +3764,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3779,7 +3784,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3799,7 +3804,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3819,7 +3824,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3839,7 +3844,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3859,7 +3864,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3879,7 +3884,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3899,7 +3904,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3919,7 +3924,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [
     "scripts/build-call-to-action-data.py"
    ],
@@ -3941,7 +3946,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3961,7 +3966,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 247,
+   "departmental": 248,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
