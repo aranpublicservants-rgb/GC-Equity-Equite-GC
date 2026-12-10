@@ -843,6 +843,7 @@ def main():
                 "filterLabelEn": "Source register ID",
                 "filterLabelFr": "Identifiant registre",
                 "labelCol": 1,
+                "noVisual": True,
                 "cols": [
                     {"en": "Period", "fr": "Période", "type": "year"},
                     {"en": "Category / Region", "fr": "Catégorie / Région", "type": "text"},
