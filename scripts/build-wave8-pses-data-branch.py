@@ -15,6 +15,7 @@ Usage: python3 scripts/build-wave8-pses-data-branch.py [--check]
 """
 import csv
 import gzip
+import hashlib
 import io
 import json
 import subprocess
@@ -39,7 +40,6 @@ OUT_DIR = ROOT / "data/wave8-pses-data-2026-12"
 PSES24_FOLDV_DIR = "pses/pses-2024/FOLDV"  # GC-0081
 SNPS23_VMSUB_PATH = "register-gaps/u-4dca8a9366771c85/cfppsc_snps21-001.csv.gz"  # GC-0140
 SNPS23_DISAB_PATH = "register-gaps/u-7821202043c22a2d/cfppsc_snps23-001.csv.gz"  # GC-0142
-SNPS25_VMSUB_PATH = ROOT / "data/register-gaps-2026-11/u-ef5190c33dd0919e/cfppsc_snps22.csv.gz"  # GC-0165
 SNPS25_VMSUB_NATIVE_YES = {"STA_09C", "STA_13"}
 SNPS25_OCC_PATHS = [
     ("GC-0150", "SNPS 2025 Occupational Level", "Niveau professionnel SDIP 2025", "register-gaps/u-85bd0df4dd552d12/cfppsc_snps08-1-001.csv.gz"),
@@ -209,10 +209,47 @@ def extract_snps_fps_2023(ref, git_path):
     return {k: (round(v[0], 1), v[1], v[2]) for k, v in sums.items()}
 
 
+def snps25_vmsub_source_path():
+    """Resolve the audited GC-0165 publisher file by resource identity."""
+    manifest = json.loads((ROOT / "data/register-gaps-manifest.json").read_text(encoding="utf-8"))
+    dataset = "8766bf91-d14c-423b-a5d1-ac47f5b4dd22"
+    resource = "143635eb-63b9-4756-8831-d8a2b0585e78"
+    publisher = f"https://open.canada.ca/data/en/dataset/{dataset}"
+    download_prefix = f"https://open.canada.ca/data/dataset/{dataset}/resource/{resource}/download/"
+    directory = Path("data/register-gaps-2026-11/u-ef5190c33dd0919e")
+    publisher_sha = "ee680c33bf5fb3c47ffd56b19e7a1c1e019fc94154157f559b64261262649cbf"
+    hosted_sha = "f079a31df54dfcf0f5bebafbfe029b04d105f2300bb523f62849622c9acc4fc0"
+
+    entries = [entry for entry in manifest["entries"] if entry["id"] == "GC-0165"]
+    if len(entries) != 1 or entries[0].get("source") != publisher:
+        raise ValueError("Expected one audited GC-0165 publisher entry")
+    files = entries[0].get("files", [])
+    if len(files) != 1:
+        raise ValueError("Expected one stored GC-0165 publisher file")
+    item = files[0]
+    relative_path = Path(item.get("path", ""))
+    if (
+        item.get("stored") is not True
+        or not item.get("url", "").startswith(download_prefix)
+        or item.get("sha256") != publisher_sha
+        or relative_path.parent != directory
+        or relative_path.suffix != ".gz"
+    ):
+        raise ValueError("GC-0165 source identity does not match the audited resource")
+    path = ROOT / relative_path
+    if (
+        not path.is_file()
+        or not path.resolve().is_relative_to(ROOT.resolve())
+        or hashlib.sha256(path.read_bytes()).hexdigest() != hosted_sha
+    ):
+        raise ValueError("GC-0165 hosted gzip is missing or does not match its pinned SHA-256")
+    return path
+
+
 def read_snps25_vmsub_native_yes():
     """Keep the publisher's precise Yes share and question-specific weighted base."""
     source = {}
-    with gzip.open(SNPS25_VMSUB_PATH, "rt", encoding="utf-8-sig", newline="") as fh:
+    with gzip.open(snps25_vmsub_source_path(), "rt", encoding="utf-8-sig", newline="") as fh:
         for row in csv.DictReader(fh):
             code = row["question"]
             response = row["question_value_e"]
