@@ -22,7 +22,7 @@ fi
 # Full derived-index generators need not open a PR for failed candidates.
 # Other workflows can contain distinct source changes; retain their review history.
 generated_only=false
-case "$kind" in source-checksums|page-search) generated_only=true ;; esac
+case "$kind" in source-checksums|page-search|neural-search) generated_only=true ;; esac
 pr=''
 open_candidate() {
   git push origin "HEAD:refs/heads/$branch"
@@ -64,16 +64,19 @@ if "$generated_only"; then
     safe=true
     while IFS= read -r path; do
       case "$kind:$path" in
-        page-search:assets/local-search-pages.json|page-search:data/checksums.sha256|source-checksums:assets/assistant-catalogue.json|source-checksums:assets/assistant-catalogue.json.gz|source-checksums:data/checksums.sha256|source-checksums:data/source-register-status.json|source-checksums:data-coverage.html|source-checksums:register-copies.html|source-checksums:data/register-gap-triage.json|source-checksums:docs/register-gap-triage.md) ;;
+        page-search:assets/local-search-pages.json|page-search:data/checksums.sha256|neural-search:assets/semantic-vectors.json|neural-search:data/checksums.sha256|source-checksums:assets/assistant-catalogue.json|source-checksums:assets/assistant-catalogue.json.gz|source-checksums:data/checksums.sha256|source-checksums:data/source-register-status.json|source-checksums:data-coverage.html|source-checksums:register-copies.html|source-checksums:data/register-gap-triage.json|source-checksums:docs/register-gap-triage.md) ;;
         *) safe=false ;;
       esac
     done <<< "$old_paths"
     if "$safe"; then
-      git fetch origin main
-      [[ "$(git rev-parse origin/main)" == "$base" ]] || break
+      # Retiring a superseded generated candidate does not depend on where main
+      # points: the replacement above has already passed exact-candidate
+      # validation and only ever rewrites the same derived files. Requiring the
+      # old base here meant retirement was skipped whenever main advanced
+      # between generation and merge, which let the queue grow without bound.
       current="$(gh pr view "$number" --repo "$GITHUB_REPOSITORY" --json headRefOid,state --jq '.headRefOid + " " + .state')"
       [[ "$current" == "$old_sha OPEN" ]] || continue
-      gh pr close "$number" --repo "$GITHUB_REPOSITORY" --comment "Superseded by freshly regenerated and validated $pr (candidate $candidate). Branch and history retained; no source data deleted."
+      gh pr close "$number" --repo "$GITHUB_REPOSITORY" --comment "Superseded by freshly regenerated and validated $pr (candidate $candidate). Branch and history retained; no source data deleted." || echo "Could not retire PR $number; leaving it open for manual review." >&2
     fi
   done <<< "$matching"
 fi
