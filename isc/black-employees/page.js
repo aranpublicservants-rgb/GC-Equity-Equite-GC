@@ -61,7 +61,7 @@
       const source = d.sources.find(s => s.id === key);
       if (!source || !source.url.startsWith('https://')) throw Error('Source missing');
       if (i) box.append(document.createTextNode(' · '));
-      el('a',box,source[lang]).href = source.url;
+      el('a',box,source[lang]).href = fr && key === 'tbs-subgroups' ? 'https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/repartition-employes-fonction-publique-canada-sous-groupe-designe-ministere-membres-minorites-visibles.html' : source.url;
     });
   }
   function exportButton(host, headers, rows, id) {
