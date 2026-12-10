@@ -55,14 +55,7 @@ if "$generated_only"; then
   # passes exact-candidate validation. Keep branches and history.
   pending="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --base main --limit 1000 --json number,headRefName,headRefOid,author,commits)"
   matching="$(jq -r --arg prefix "automation/$kind-" --arg title "$title" '.[] | select(.headRefName | startswith($prefix)) | select(.author.login == "app/github-actions" or .author.login == "github-actions[bot]") | select((.commits | length) == 1 and .commits[0].messageHeadline == $title) | [.number,.headRefName,.headRefOid] | @tsv' <<< "$pending")"
-  while IFS=
-# No --admin and no direct push fallback. Repository protections are respected.
-# Without enforced up-to-date required checks, a concurrent main update can race an immediate merge.
-# Leave the tested candidate open for normal verified merging instead of bypassing that protection.
-gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json url,headRefOid,baseRefOid,mergeStateStatus
-echo "Candidate tested; use the standard verified pull-request merge process."
-
-\t' read -r number old_branch old_sha; do
+  while IFS=$(printf '\t') read -r number old_branch old_sha; do
     [[ -n "$number" && "$pr" != */"$number" ]] || continue
     git fetch origin "refs/heads/$old_branch" || continue
     [[ "$(git rev-parse FETCH_HEAD)" == "$old_sha" ]] || continue
