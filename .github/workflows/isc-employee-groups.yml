@@ -17,6 +17,30 @@ on:
       - scripts/build-isc-page.py
       - tests/isc-employee-group-links.cjs
       - tests/isc-black-employees.cjs
+      - tests/isc-black-barrier-toolkit.cjs
+      - tests/isc-group-toolkits.cjs
+      - tests/isc-group-toolkit-reader-checks.cjs
+      - tests/isc-group-toolkits-source.py
+      - scripts/build-isc-group-toolkits.py
+      - isc/group-toolkit/**
+      - isc/data/isc-racialized-toolkit.json
+      - isc/data/isc-indigenous-toolkit.json
+      - isc/data/isc-disability-toolkit.json
+      - public-service-employee-survey/data/meta.json
+      - public-service-employee-survey/data/org-00.json.gz
+      - public-service-employee-survey/data/org-17.json.gz
+      - data/pses-2024-branches/17.json.gz
+      - data/snps-wave1-2026-12/snps-2023-2025-indigenous.csv
+      - data/snps-wave1-2026-12/snps-2023-2025-visible-minorities.csv
+      - isc/indigenous-employees/**
+      - isc/employees-with-disabilities/**
+      - isc/racialized-employees/**
+      - tests/isc-black-toolkit-source.py
+      - scripts/build-isc-black-toolkit.py
+      - isc/data/isc-black-toolkit.json
+      - isc/racialized-employees/data.json
+      - data/wave4-tbs-employers-2026-12/tbs-departmental-representation-women-indigenous-pwd-vm-black.csv
+      - data/snps-wave1-2026-12/snps-2025-visible-minority-subgroups.csv
       - tests/isc-disability-evidence.cjs
       - tests/isc-branch-visualization.cjs
       - .github/workflows/isc-employee-groups.yml
@@ -43,6 +67,11 @@ jobs:
           done
           node tests/isc-employee-group-links.cjs
           node tests/isc-black-employees.cjs
+          python3 tests/isc-black-toolkit-source.py
+          node tests/isc-black-barrier-toolkit.cjs
+          python3 tests/isc-group-toolkits-source.py
+          node tests/isc-group-toolkits.cjs
+          node tests/isc-group-toolkit-reader-checks.cjs
           node tests/isc-disability-evidence.cjs
           node tests/isc-branch-visualization.cjs
           node tests/isc-2021-and-comparison-evidence.cjs

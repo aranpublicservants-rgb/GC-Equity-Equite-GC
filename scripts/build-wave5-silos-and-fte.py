@@ -431,6 +431,79 @@ def build_employment_only_fte_and_tbs_pop():
     return fte_full, fte_compact, tbs_full, tbs_compact
 
 
+def build_historical_infobase_fte_view(fte_full):
+    """Keep the available fiscal FTE rows and put the RCMP coverage notes in each export."""
+    periods = {"2018": "2018-2019", "2019": "2019-2020"}
+    rcmp = "Royal Canadian Mounted Police"
+    coverage = {
+        ("2018", rcmp): [
+            "Internal Services only. Not the RCMP total. Do not compare with 2019-20.",
+            "Services internes seulement. Ce n’est pas le total de la GRC. Ne pas comparer avec 2019-2020.",
+        ],
+        ("2019", rcmp): [
+            "The RCMP report lists 30,067 planned FTEs. The sum in InfoBase is 30,066. Both sources report 31,119 actual FTEs.",
+            "Le rapport de la GRC indique 30 067 ETP prévus. La somme dans InfoBase est de 30 066. Les deux sources indiquent 31 119 ETP réels.",
+        ],
+    }
+    rows = []
+    for row in fte_full:
+        if row[0] != "GC-0366/GC-0367" or row[5] not in periods:
+            continue
+        rows.append([
+            [row[3], row[4]], periods[row[5]],
+            float(row[8]) if row[8] not in ("", None) else None,
+            float(row[9]) if row[9] not in ("", None) else None,
+            coverage.get((row[5], row[3]), ["Available InfoBase rows", "Lignes disponibles dans InfoBase"]), row[0],
+        ])
+    return {
+        "noVisual": True,
+        "titleEn": "Older planned and actual FTEs by organization (2018-19 and 2019-20)",
+        "titleFr": "ETP prévus et réels par organisme (2018-2019 et 2019-2020)",
+        "subtitleEn": "Full-time equivalents (FTEs) calculated from available GC InfoBase rows. They measure work in full-time units, not the number of employees.",
+        "subtitleFr": "Équivalents temps plein (ETP) calculés à partir des lignes disponibles dans InfoBase du GC. Ils mesurent le travail en unités de temps plein, et non le nombre de personnes employées.",
+        "sourceIds": ["GC-0366", "GC-0367"],
+        "sourceLinks": [
+            {
+                "labelEn": "Treasury Board source and definitions",
+                "labelFr": "Source et définitions du Conseil du Trésor",
+                "urlEn": "https://open.canada.ca/data/en/dataset/b15ee8d7-2ac0-4656-8330-6c60d085cda8",
+                "urlFr": "https://ouvert.canada.ca/data/fr/dataset/b15ee8d7-2ac0-4656-8330-6c60d085cda8",
+            },
+            {
+                "labelEn": "RCMP 2018-19 results report: human resources",
+                "labelFr": "Rapport de la GRC 2018-2019 : ressources humaines",
+                "urlEn": "https://publications.gc.ca/collections/collection_2020/grc-rcmp/PS61-35-2019-eng.pdf#page=36",
+                "urlFr": "https://publications.gc.ca/collections/collection_2020/grc-rcmp/PS61-35-2019-fra.pdf#page=38",
+            },
+            {
+                "labelEn": "RCMP 2019-20 results report: human resources",
+                "labelFr": "Rapport de la GRC 2019-2020 : ressources humaines",
+                "urlEn": "https://publications.gc.ca/collections/collection_2020/grc-rcmp/PS61-35-2020-eng.pdf#page=43",
+                "urlFr": "https://publications.gc.ca/collections/collection_2020/grc-rcmp/PS61-35-2020-fra.pdf#page=49",
+            },
+        ],
+        "noteEn": "Planned FTEs are estimates. Actual FTEs are reported results. Check the coverage column before comparing years. Do not add these figures to monthly or quarterly PBO figures. Some organization names appear in English where the source file does not supply a French name. The filtered download includes the coverage notes.",
+        "noteFr": "Les ETP prévus sont des estimations. Les ETP réels sont les résultats déclarés. Vérifiez la colonne sur la portée des données avant de comparer les exercices. N’additionnez pas ces chiffres aux données mensuelles ou trimestrielles du DPB. Certains noms d’organisme s’affichent en anglais si le fichier source ne fournit pas de nom en français. Le téléchargement des résultats filtrés comprend les notes sur la portée.",
+        "csvPath": "data/wave5-silos-fte-2026-12/employment-only-fte-pbo-and-infobase.csv",
+        "filterCol": 1,
+        "filterDefault": "2018-2019",
+        "filterLabelEn": "Fiscal year",
+        "filterLabelFr": "Exercice",
+        "filter2Col": 0,
+        "filter2LabelEn": "Organization",
+        "filter2LabelFr": "Organisme",
+        "cols": [
+            {"en": "Organization", "fr": "Organisme", "type": "text"},
+            {"en": "Fiscal year", "fr": "Exercice", "type": "year"},
+            {"en": "Planned FTEs", "fr": "ETP prévus", "type": "num"},
+            {"en": "Actual FTEs", "fr": "ETP réels", "type": "num"},
+            {"en": "Coverage", "fr": "Portée des données", "type": "text"},
+            {"en": "Register IDs", "fr": "Identifiants du registre", "type": "text"},
+        ],
+        "rows": rows,
+    }
+
+
 def main():
     check_only = "--check" in sys.argv
     rac_full, rac_compact, dta_full, dta_compact, bq_full, bq_compact, rc_full, rc_compact = build_silos()
@@ -683,6 +756,7 @@ def main():
                 ],
                 "rows": tbs_compact,
             },
+            "infobase_historical_fiscal_fte": build_historical_infobase_fte_view(fte_full),
         },
     }
 
