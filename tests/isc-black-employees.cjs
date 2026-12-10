@@ -44,7 +44,7 @@ try{
    const url=new URL(current+(fr?'?lang=fr':''),base).href;
    await p.goto(url);
    await p.waitForURL(u=>u.pathname.endsWith(current+(fr?'fr.html':'')));
-   await p.locator('#appointments table').waitFor();
+   await p.locator('#appointments [data-content="appointments"] table').waitFor();
    assert.equal(await p.locator('html').getAttribute('lang'),lang+'-CA');
    assert.equal(await p.locator('main h1').count(),1);
    const headline=p.locator('.page-heading .isc-overview-stat');
@@ -176,7 +176,7 @@ try{
    await p.locator('#snps-year').selectOption('2023');
    assert.equal(await p.locator('#snps-question').inputValue(),'STA_57');
    assert.match(await p.locator('#staffing-survey tbody tr').first().innerText(),/(Yes|Oui)\s+30[.,]3\s+40/);
-   assert.match(await p.locator('#appointments tbody tr').last().innerText(),/2025-2026\s+1[\s,\u202F]*194\s+(Not published|Non publié)/);
+   assert.match(await p.locator('#appointments [data-content="appointments"] tbody tr').last().innerText(),/2025-2026\s+1[\s,\u202F]*194\s+(Not published|Non publié)/);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'no horizontal viewport overflow');
    for(const fig of await p.locator('figure.isc-black-plot').all()){
     assert.ok(await fig.isVisible());
@@ -206,6 +206,14 @@ try{
    const p=await off.newPage();
    assert.equal((await p.goto(new URL(current+(lang==='fr'?'fr.html':''),base).href)).status(),200);
    assert.equal(await p.locator('#sources a').count(),7);
+   const historical=p.locator('#appointments #historical-mobility');
+   assert.equal(await historical.locator('h3').count(),1,'historical table is separate from PSC heading');
+   assert.equal(await historical.locator('tbody tr').count(),4);
+   const historicalText=(await historical.innerText()).replace(/\u00a0|\u202f/g,' ');
+   assert.match(historicalText,/(self-identification is voluntary|auto-identification est volontaire)/i);
+   assert.match(historicalText,/0 (of|sur) 37/);
+   assert.match(historicalText,/0 (of|sur) 29/);
+   assert.equal(await historical.locator('a[download]').getAttribute('href'),`../data/isc-black-historical-mobility-${lang}.csv`);
    assert.equal(await p.locator('.page-heading .isc-overview-stat').count(),2);
    const nativeFallback=p.locator('[data-language-sibling]');
    assert.ok(await nativeFallback.isVisible(),'native language switch stays available without scripts');
