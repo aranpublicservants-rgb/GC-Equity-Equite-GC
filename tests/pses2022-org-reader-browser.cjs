@@ -30,9 +30,22 @@ const wait=async(f,m)=>{for(let i=0;i<100;i++){if(await f())return;await new Pro
   A.ok((await loc(p,'a[download]').getAttribute('href')).endsWith(K+'pses-2022-23-ee-subgroups-fps.csv'));
   await choice(p,'view').selectOption('1');
   await wait(async()=>await rows(p).count()>1,'first shard render');
-  A.equal(await choice(p,'f1').locator('option').count(),68);
-  A.equal(await choice(p,'f1').locator('option[value=__all__]').count(),0);
+  A.equal(await choice(p,'f1').locator('option').count(),69);
+  A.equal(await choice(p,'f1').locator('option[value=__all__]').count(),1);
   A.equal(requested.length,2);
+  await choice(p,'f1').selectOption('__all__');
+  A.match(await loc(p,'.gce-wv-note').first().innerText(),lang==='fr'?/3 733 résultats sélectionnés/:/3,733 selected results/);
+  await choice(p,'f2').selectOption('__all__');
+  await loc(p,'input[type=search]').fill('Q64');
+  A.match(await count(p).innerText(),/421/);
+  const allSearch=loc(p,'button[id$="-dl"]'); await allSearch.focus();
+  const [oldExport]=await Promise.all([p.waitForEvent('download'),p.keyboard.press('Enter')]);
+  const csv=(await F.readFile(await oldExport.path(),'utf-8')).split('\r\n').slice(1);
+  A.equal(csv.length,421);
+  A.ok(csv.every(l=>l.includes('Q64')));
+  A.ok(csv.some(l=>l.includes(lang==='fr'?'Services aux autochtones Canada':'Indigenous Services Canada')));
+  A.equal(requested.length,2);
+  await loc(p,'input[type=search]').fill('');
   for(const id of ['17','86']){
    const org=index.organizations.find(a=>a[0]===id);
    await choice(p,'f1').selectOption(org[1]);
@@ -67,7 +80,7 @@ const wait=async(f,m)=>{for(let i=0;i<100;i++){if(await f())return;await new Pro
   A.deepEqual(bugs,[]);
   await choice(p,'view').selectOption('0');
   A.ok((await loc(p,'a[download]').getAttribute('href')).endsWith(K+'pses-2022-23-ee-subgroups-fps.csv'));
-  console.log('pass',lang,width,'68 org options, lazy index + 3 single shards, retained federal view, exact Q48 for both source halves, two keyboard CSVs, no wide overflow');
+  console.log('pass',lang,width,'68 orgs + retained cross-org subset, lazy index + 3 single shards, retained federal view, exact Q48 for both source halves, two keyboard CSVs, no wide overflow');
   await ctx.close();
  }
  // Hold the optional index indefinitely until both national visits completed.
@@ -96,15 +109,31 @@ const wait=async(f,m)=>{for(let i=0;i<100;i++){if(await f())return;await new Pro
    A.equal(await count(p).innerText(),'Loading results…');
    A.equal(await rows(p).count(),0);
    A.equal(await loc(p,'button[id$="-dl"]').count(),0);
+   await choice(p,'f1').selectOption('__all__');
+   A.ok(await rows(p).count()>=1);
+   A.equal(requests.length,1);
    await choice(p,'view').selectOption('0');
    A.ok(await rows(p).count()>=1);
    A.ok((await loc(p,'a[download]').getAttribute('href')).endsWith(K+'pses-2022-23-ee-subgroups-fps.csv'));
    await choice(p,'view').selectOption('1');
+   await choice(p,'f1').selectOption('__all__');
+   await choice(p,'f2').selectOption('__all__');
+   const query=loc(p,'input[type=search]');
+   await query.fill('Q64');
+   const completed=p.waitForResponse(r=>r.url().endsWith('/reader-orgs/index.json'));
    release();
+   await completed;
+   A.match(await count(p).innerText(),/421/);
+   A.equal(await query.inputValue(),'Q64');
+   A.equal(await query.evaluate(e=>e===document.activeElement),true);
+   const loaded=await p.evaluate(()=>performance.getEntriesByType('resource').map(x=>x.name).filter(s=>s.includes('/reader-orgs/')));
+   A.ok(loaded.every(u=>u.endsWith('/index.json')));
+   await query.fill('');
+   await choice(p,'f1').selectOption('Indigenous Services Canada');
    await wait(async()=>await rows(p).count()>1,'selected scope after delayed index');
    A.equal(requests.length,1);
-   A.equal(await choice(p,'view').evaluate(e=>e===document.activeElement),true);
-   console.log('pass stalled index: no national dependency; switch back without waiting; one request; focus retained');
+   A.equal(await choice(p,'f1').evaluate(e=>e===document.activeElement),true);
+   console.log('pass stalled index: national and combined subset independent; settlement leaves cross-org search and focus intact');
   }finally{release();await ctx.close();}
  }
  for(const fail of ['index','17','tamper-17']){
@@ -128,7 +157,11 @@ const wait=async(f,m)=>{for(let i=0;i<100;i++){if(await f())return;await new Pro
   A.equal(await rows(p).count(),0);
   A.equal(await loc(p,'button[id$="-dl"]').count(),0);
   A.ok((await loc(p,'a[download]').getAttribute('href')).endsWith(K+'pses-2022-23-ee-subgroups-by-department.csv'));
-  console.log('pass unavailable',fail,'no stale results or misleading filtered download; full CSV remains');
+  await choice(p,'f1').selectOption('__all__');
+  A.ok(await rows(p).count()>1);
+  A.match(await loc(p,'.gce-wv-note').first().innerText(),/3,733 selected results/);
+  A.equal(await loc(p,'button[id$="-dl"]').count(),1);
+  console.log('pass unavailable',fail,'individual fail-closed; complete exact CSV and labelled cross-org subset remain');
   await ctx.close();
  }
  }finally{await b.close();}

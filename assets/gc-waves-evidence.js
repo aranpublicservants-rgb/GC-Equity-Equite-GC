@@ -345,19 +345,13 @@
       const org22 = entry.id === "pses2022_ee_orgs" && opts.org22;
       let org22Status;
       const refreshOrg = orgLabel => {
-        if (viewEntries[state.viewIdx] !== entry || (orgLabel && state.f1 !== orgLabel) || !mount.isConnected) return;
+        if (viewEntries[state.viewIdx] !== entry || state.f1 === "__all__" ||
+            (orgLabel && state.f1 !== orgLabel) || !mount.isConnected) return;
         const focused = mount.contains(document.activeElement) ? document.activeElement.id : "";
         if (focused.startsWith(uid + "-")) focusAfterRender = focused.slice(uid.length + 1);
         render();
       };
-      if (org22 && !org22.started) {
-        org22.started = true;
-        org22.loading = true;
-        prepareOrg22Reader().then(data => {
-          Object.assign(org22, data, {loading: false});
-          refreshOrg();
-        });
-      }
+
       let f1Opts = [];
       if (view.filterCol !== undefined && view.filterCol !== null && !(fixedOrgAliases && view.filterCol === view.orgCol)) {
         const seen = new Map();
@@ -365,12 +359,12 @@
           const k = cellText(r[view.filterCol], false);
           if (k && !seen.has(k)) seen.set(k, cellText(r[view.filterCol], fr));
         }
-        if (org22) {
+        if (org22?.index) {
           seen.clear();
-          for (const [, en, français] of org22.index?.organizations || []) seen.set(en, fr ? français : en);
+          for (const [, en, français] of org22.index.organizations) seen.set(en, fr ? français : en);
         }
         f1Opts = Array.from(seen.entries());
-        if (state.f1 === "__init__" || ((org22 || state.f1 !== "__all__") && !seen.has(state.f1))) {
+        if (state.f1 === "__init__" || (state.f1 !== "__all__" && !seen.has(state.f1))) {
           if (view.filterDefault && seen.has(view.filterDefault)) {
             state.f1 = view.filterDefault;
           } else if (focusTerms.length) {
@@ -386,7 +380,19 @@
 
       let rows1 = state.f1 === "__all__" ? baseRows : baseRows.filter((r) => cellText(r[view.filterCol], false) === state.f1);
 
-      if (org22) {
+      const org22All = org22 && state.f1 === "__all__";
+      const org22Notice = org22All ? (fr
+        ? "Cette vue présente 3 733 résultats sélectionnés. Choisissez un organisme pour consulter tous ses résultats publiés."
+        : "This view shows 3,733 selected results. Choose one organization for all its published results.") : "";
+      if (org22 && !org22All) {
+        if (!org22.started) {
+          org22.started = true;
+          org22.loading = true;
+          prepareOrg22Reader().then(data => {
+            Object.assign(org22, data, {loading: false});
+            refreshOrg();
+          });
+        }
         const activeOrg = org22.labels?.get(state.f1);
         const pending = activeOrg && loadOrg22Rows(org22, activeOrg, () => refreshOrg(activeOrg[1]));
         rows1 = pending?.rows || [];
@@ -558,7 +564,8 @@
             uid +
             '-f1">' +
             (view.filterAllowAll !== false
-              ? '<option value="__all__"' + (state.f1 === "__all__" ? " selected" : "") + ">" + esc(fr ? "Toutes les valeurs" : "All values") + "</option>"
+              ? '<option value="__all__"' + (state.f1 === "__all__" ? " selected" : "") + ">" + esc(org22 ? (fr ? "Tous les organismes (résultats sélectionnés)" : "All organizations (selected results)") :
+                (fr ? "Toutes les valeurs" : "All values")) + "</option>"
               : "") +
             f1Opts
               .map(([k, lbl]) => '<option value="' + esc(k) + '"' + (k === state.f1 ? " selected" : "") + ">" + esc(lbl) + "</option>")
@@ -635,7 +642,7 @@
         (subtitle ? "<p>" + esc(subtitle) + "</p>" : "") +
         "</div>" +
         (viewSelHtml || f1Html || f2Html || searchHtml ? '<div class="gce-wv-controls">' + viewSelHtml + f1Html + f2Html + searchHtml + "</div>" : "") +
-        barsHtml +
+        barsHtml + (org22Notice ? '<p class="gce-wv-note">' + esc(org22Notice) + "</p>" : "") +
         '<p class="gce-wv-meta" id="' + uid + '-meta" aria-live="polite">' +
         esc(
           org22Status || (fr
@@ -812,9 +819,9 @@
             entries.find(entry => entry.id === "pses2022_ee_orgs");
           if (orgEntry) {
             org22 = {};
-            orgEntry.view = {...orgEntry.view, filterAllowAll: false, barCol: null, noVisual: true,
-              subtitleEn: "Choose one organization to read its published 2022–23 survey results. Groups and questions vary by organization.",
-              subtitleFr: "Choisissez un organisme pour consulter ses résultats publiés du sondage de 2022-2023. Les groupes et les questions varient selon l’organisme.",
+            orgEntry.view = {...orgEntry.view, barCol: null, noVisual: true,
+              subtitleEn: "Choose one organization for its full published 2022–23 results, or all organizations for selected results.",
+              subtitleFr: "Choisissez un organisme pour consulter tous ses résultats publiés de 2022-2023, ou tous les organismes pour des résultats sélectionnés.",
               noteEn: "Counts are responses to each question. Unpublished results are not listed. A published zero is shown as zero.",
               noteFr: "Les nombres correspondent aux réponses à chaque question. Les résultats non publiés ne sont pas affichés. Un zéro publié est affiché comme zéro.",
               sourceLinks: [{urlEn: "https://open.canada.ca/data/en/dataset/a534300a-61e0-44f2-a309-d7441c137345",
