@@ -860,3 +860,13 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 - Equity under austerity adds a bilingual employment-only table from Treasury Board Secretariat GC InfoBase data. Verify 13,966 program records in 106 federal organizations, selecting the reporting fiscal year and organization; actual figures remain separate from the three published plan horizons. Full-time equivalents measure work time, not headcounts or cuts. Blanks and published zeros are distinct. Default year: the newest with published actuals.
 - Same-year official organization and program identifiers match bilingual identity labels one-to-one for the eligible FTE scope. No program spending, targets, outcomes, or unrelated metadata are included. The original employment-only download is unchanged. Attribution: Treasury Board of Canada Secretariat, Open Government Licence – Canada.
 - Exact detached source and keyboard download checks passed in English and Canadian French at 320, 390 and 1280 pixels, with the device set to Light and Dark and all three site display choices. Existing Austerity tables, links and assets are preserved. Public GitHub and deployment checks are separate.
+
+### CAP-008: Occupational hiring and promotions and regional tenure breakdown
+
+- One Staffing view adds 5,236 published external hiring counts and 4,787 promotion counts (GC-0210), by fiscal year, region and occupational group. Three Executive combinations with two official counts under the same source label are shown as unresolved, with no numeric value. The original file retains both records in each case. No totals, percentages or employee counts derive from the affected rows.
+- The existing regional Staffing view optionally shows 1,238 published term and indeterminate activity counts (GC-0216). The published regional totals and original downloads are unchanged. Missing parts of the breakdown are not zero. None of these figures is a count of unique people.
+
+### CAP-008: Two separate 2025 Staffing Survey views on barriers and participation
+
+- One bilingual Staffing entry opens two separate tables: 783 published survey results on the staffing stages respondents identified after reporting a bias or barrier (STA_14C), and 1,420 published results on reasons respondents did not enter an advertised promotion process (STA_06). Each retains exact question scope, its own question-specific weighted base and downloadable results. Respondents could choose multiple reasons. No sum, cause or hiring rate is inferred.
+- The existing acting, regional and language tables stay unchanged. This exact integration passed source checks and 20 local browser cases, including tests for a failed data load and unchanged other readers. GitHub and public verification are separate.
