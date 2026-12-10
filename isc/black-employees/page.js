@@ -232,6 +232,24 @@
         r[3]===en&&r[4]===fr&&r[5]===share&&r[6]===n).length===1);
       return exact ? record : null;
     };
+    // GC-0146, CFPPSC_SNPS04-1, SHA-256 ac5ca49cab83601a29065825dbaa59ae0a667c6d9b88e8d331ba19e840bce807.
+    // The publisher's "Not members of visible minorities" category is not "Not Black".
+    const localComparatorGroup = '2025:Not members of visible minorities';
+    function verifiedLocalComparator(cycle, question) {
+      if (cycle!=='2025' || question!=='STA_14A') return null;
+      const source = d.snps.sources?.[68];
+      const key = '8766bf91-d14c-423b-a5d1-ac47f5b4dd22/resource/0aa3b961-db7b-492e-a692-01af431ad854';
+      if (source?.year!==2025 || source.url!==
+          'https://open.canada.ca/data/dataset/'+key+'/download/cfppsc_snps04-1.csv') return null;
+      const actual = d.snps.rows.filter(r=>r[0]===2025&&r[1]===localComparatorGroup&&r[2]===question);
+      const expected = [
+        ['Yes','Oui',0.128,302],['No','Non',0.639,1508],["Don't know",'Je ne sais pas',0.233,551],
+        ['All respondents','Tous les répondants',1,2361],
+      ];
+      if (actual.length!==4 || expected.some(([en,fr,p,n])=>actual.filter(r=>
+        r[3]===en&&r[4]===fr&&r[5]===p&&r[6]===n&&r[7]===68).length!==1)) return null;
+      return {key,base:2361,values:Object.fromEntries(actual.filter(r=>r[3]!=='All respondents').map(r=>[r[3],r[5]]))};
+    }
     // GC-0165, CFPPSC_SNPS22, SHA-256 ee680c33bf5fb3c47ffd56b19e7a1c1e019fc94154157f559b64261262649cbf.
     // Question order, English and French labels; each pair is [published share, rounded weighted count].
     // Pairs are ISC selected, ISC not selected, federal selected, federal not selected.
@@ -342,6 +360,7 @@
       if(availability)availability.textContent=values.some(r=>validPercent(percent(r[5]))||count(r[6])) ? '' :
         t('This extract gives no figures for the response options below. A missing result is not zero.', 'Cet extrait ne donne aucun chiffre pour les réponses ci-dessous. Une valeur manquante n’est pas un zéro.');
       const comparison=matchedComparison(year.value,sel.value,bases.length===1?base:null,values);
+      const localComparator=comparison?verifiedLocalComparator(year.value,sel.value):null;
       // The weighted share by response stays in the table below, including the
       // federal comparison column. A chart of the same values would repeat it.
       const headers=[t('Response','Réponse'),t('Weighted share (%)','Pourcentage pondéré (%)'),t('Weighted count','Nombre pondéré')];
@@ -352,7 +371,23 @@
         headers.push(t('Federal share (%), weighted base ','Part dans la fonction publique fédérale (%), base pondérée ')+fmt(comparison.base[1],'count'));
         rows.forEach((row,i)=>row.push(fmt(percent(comparison.values.find(x=>x[0]===values[i][3])[4]))));
       }
+      if(localComparator){
+        // Preserve all existing columns and values; add one published comparator to the same table and CSV.
+        headers[1]=t('Black respondents at ISC (%), weighted base ','Répondants noirs à SAC (%), base pondérée ')+fmt(comparison.base[0],'count');
+        headers[2]=t('Black respondents at ISC, weighted count','Répondants noirs à SAC, nombre pondéré');
+        headers[3]=t('Black respondents in the federal public service (%), weighted base ',
+          'Répondants noirs dans la fonction publique fédérale (%), base pondérée ')+fmt(comparison.base[1],'count');
+        headers.push(t('ISC: Not members of visible minorities (%), weighted base ',
+          'SAC : Ne font pas partie de minorités visibles (%), base pondérée ')+fmt(localComparator.base,'count'));
+        rows.forEach((row,i)=>row.push(fmt(percent(localComparator.values[values[i][3]]))));
+      }
       table(host,q[lang],headers,rows,'staffing-survey-'+year.value+'-'+sel.value);
+      if(localComparator){
+        const note=el('p',host,t('“Not members of visible minorities” is the publisher’s category. It does not mean all respondents at ISC who did not identify as Black. ',
+          '« Ne font pas partie de minorités visibles » est la catégorie utilisée par l’organisme qui publie les données. Elle ne désigne pas toutes les personnes à SAC qui ne se sont pas identifiées comme noires. '));
+        el('a',note,t('Source for the ISC comparison group','Source pour le groupe de comparaison à SAC')).href=
+          t('https://open.canada.ca/data/en/dataset/','https://ouvert.canada.ca/data/fr/dataset/')+localComparator.key;
+      }
       if(year.value==='2025' && sel.value==='STA_16A'){
         el('p',host,t(
           'This question asks whether respondents would consider requesting an investigation from the Public Service Commission or the responsible deputy head, or filing a staffing complaint with the federal labour relations board. It does not measure whether anyone used these options.',
