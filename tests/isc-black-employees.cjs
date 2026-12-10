@@ -216,6 +216,28 @@ try{
    await p.locator('#snps-year').selectOption('2023');
    assert.equal(await p.locator('#snps-question').inputValue(),'STA_57');
    assert.match(await p.locator('#staffing-survey tbody tr').first().innerText(),/(Yes|Oui)\s+30[.,]3\s+40/);
+   assert.equal(await stage.count(),1,'the earlier cycle uses the same single optional location');
+   assert.equal(await stage.locator('table').count(),0,'earlier cycle is not rendered until open');
+   await stage.locator('summary').press('Enter');
+   await stage.locator('tbody tr').last().waitFor();
+   assert.match(await stage.locator('caption').innerText(),/2023.*STA_58/);
+   const earlierPairs=await stage.locator('tbody tr').evaluateAll(es=>es.map(r=>[...r.cells].slice(1).map(c=>String(c.textContent).replace(/,/g,'.').replace(/\.0$/,''))));
+   assert.deepEqual(earlierPairs,[['22.9','22.3'],['7.9','27.4'],['22.5','37.9'],['23','18.2'],['38.4','36.2'],['0','11.1'],['23','34.6'],['7.5','14.7']]);
+   assert.match(await stage.locator('tbody tr').last().innerText(),fr?/Autre/:/Other/);
+   assert.match(await stage.locator('thead').innerText(),/40.*1[ ,\u00a0\u202f]?460/s);
+   assert.match(await stage.locator('p').nth(1).innerText(),fr?/choix différents/:/offered different choices/);
+   const stageSource=await stage.locator('a').first().getAttribute('href');
+   assert.match(stageSource,fr?/ouvert\.canada\.ca\/data\/fr\/dataset\//:/open\.canada\.ca\/data\/en\/dataset\//);
+   assert.ok(stageSource.endsWith('/resource/1c3e883f-b5c4-4ac8-96f0-f9757139bd13'));
+   const [stage23Download]=await Promise.all([p.waitForEvent('download'),stage.getByRole('button',{name:fr?'Télécharger ce tableau (CSV)':'Download this table (CSV)',exact:true}).press('Enter')]);
+   assert.equal(stage23Download.suggestedFilename(),'isc-black-staffing-survey-2023-STA_58-stages-'+lang+'.csv');
+   const stage23Csv=(await fs.readFile(await stage23Download.path(),'utf8')).trim().split(/\r?\n/);
+   assert.equal(stage23Csv.length,9);
+   assert.match(stage23Csv[8],fr?/"Autre.*","7,5","14,7"/:/"Other.*","7\.5","14\.7"/);
+   await p.locator('#snps-question').selectOption('STA_56');
+   assert.equal(await stage.count(),0,'earlier cycle only shows the appropriate follow-up');
+   await p.locator('#snps-question').selectOption('STA_57');
+
    assert.match(await p.locator('#appointments [data-content="appointments"] tbody tr').last().innerText(),/2025-2026\s+1[\s,\u202F]*194\s+(Not published|Non publié)/);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'no horizontal viewport overflow');
    for(const fig of await p.locator('figure.isc-black-plot').all()){
