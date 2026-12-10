@@ -48,3 +48,12 @@ body.isc-black-evidence .isc-reader-facts a strong,
 body.isc-black-evidence .isc-reader-facts a span{display:inline}
 body.isc-black-evidence .isc-reader-facts a span{margin-block-start:0}
 @media(max-width:480px){body.isc-black-evidence #main>.page-heading .isc-reader-summary{margin-block:.18rem .3rem}}
+
+/* At phone widths, facts read as two full-width links, not narrow cards. */
+@media(max-width:480px){
+  body.isc-black-evidence #main>.page-heading{padding-block:.4rem .6rem}
+  body.isc-black-evidence #main>.page-heading h1{font-size:clamp(1.42rem,5.2vw,1.75rem);line-height:1.17;margin-block:.22rem .3rem}
+  body.isc-black-evidence .isc-reader-facts{grid-template-columns:minmax(0,1fr);gap:.22rem;margin-block:.24rem .16rem}
+  body.isc-black-evidence .isc-reader-facts a{padding:.26rem .46rem;line-height:1.21}
+  body.isc-black-evidence .isc-reader-facts a span{line-height:1.21}
+}
