@@ -200,6 +200,17 @@ try{
    assert.ok(await comparisonLink.evaluate(a=>a===document.activeElement),'tab reaches the adjacent comparison link');
    assert.equal(await p.locator('#snps-year').inputValue(),'2025');
    assert.equal(await p.locator('#snps-question').inputValue(),'STA_14A');
+   const stage=p.locator('#staffing-survey [data-staffing-stage-comparison]');
+   assert.equal(await stage.count(),1,'optional comparison lives under the matching question');
+   assert.equal(await stage.locator('table').count(),0,'stage values only render on open');
+   await stage.locator('summary').press('Enter');
+   await stage.locator('tbody tr').last().waitFor();
+   const stagePairs=await stage.locator('tbody tr').evaluateAll(es=>es.map(r=>[...r.cells].slice(1).map(c=>String(c.textContent).replace(/,/g,'.').replace(/\.0$/,''))));
+   assert.deepEqual(stagePairs,[['6.9','27.9'],['13.7','20.2'],['46.5','44.3'],['37.7','13.7'],['54.5','40.3'],['0','8.6'],['7','33'],['6.9','12.6'],['0','2.3']]);
+   const [stageDownload]=await Promise.all([p.waitForEvent('download'),stage.getByRole('button',{name:fr?'Télécharger ce tableau (CSV)':'Download this table (CSV)',exact:true}).press('Enter')]);
+   assert.equal(stageDownload.suggestedFilename(),'isc-black-staffing-survey-2025-STA_14C-stages-'+lang+'.csv');
+   assert.equal((await fs.readFile(await stageDownload.path(),'utf8')).trim().split(/\r?\n/).length,10);
+   await stage.locator('summary').press('Enter');
    assert.match(await p.locator('#staffing-survey tbody tr').first().innerText(),/(Yes|Oui)\s+25[.,]7\s+45/);
    assert.match(await p.locator('#staffing-survey [data-content] p').allTextContents().then(x=>x.join(' ')),/174/);
    await p.locator('#snps-year').selectOption('2023');

@@ -232,6 +232,79 @@
         r[3]===en&&r[4]===fr&&r[5]===share&&r[6]===n).length===1);
       return exact ? record : null;
     };
+    // GC-0165, CFPPSC_SNPS22, SHA-256 ee680c33bf5fb3c47ffd56b19e7a1c1e019fc94154157f559b64261262649cbf.
+    // Question order, English and French labels; each pair is [published share, rounded weighted count].
+    // Pairs are ISC selected, ISC not selected, federal selected, federal not selected.
+    const stagePairs = [
+      ['Job application','Soumission de la demande d’emploi',[0.069,3],[0.931,42],[0.279,279],[0.721,722]],
+      ['Automated screening','Présélection automatisée',[0.137,6],[0.863,39],[0.202,202],[0.798,798]],
+      ['Organizational screening','Présélection organisationnelle',[0.465,21],[0.535,24],[0.443,443],[0.557,557]],
+      ['Written exam','Examen écrit',[0.377,17],[0.623,28],[0.137,137],[0.863,864]],
+      ['Interviews','Entrevue',[0.545,24],[0.455,20],[0.403,403],[0.597,597]],
+      ['Reference checks','Vérification des références',[0,0],[1,45],[0.086,86],[0.914,915]],
+      ['Appointments','Nomination',[0.07,3],[0.93,42],[0.33,330],[0.67,671]],
+      ['Second language evaluation','Évaluation de langue seconde',[0.069,3],[0.931,42],[0.126,126],[0.874,874]],
+      ['Security clearance','Autorisation de sécurité',[0,0],[1,45],[0.023,23],[0.977,978]],
+    ];
+    // Explicit All respondents rows in both published populations, not sums of rounded cells.
+    const stageBases = [45,1000];
+    function verifiedStages(local) {
+      return stagePairs.map(([en,french,iscYes,iscNo,federalYes],i)=>{
+        const code = 'STA_14C_' + (i+1);
+        const q = d.snps.questions['2025']?.[code];
+        if (!q?.en?.startsWith(code+' -- ') || !q.en.endsWith('? '+en) ||
+            !q?.fr?.startsWith(code+' -- ') || !q.fr.endsWith('? '+french)) return null;
+        const rows = local.filter(r=>r[2]===code);
+        // Check each matching ISC response against the independently pinned publisher extract.
+        // 71 is this page catalogue's identifier for the 2025 Black subgroup source.
+        const exactly = (enLabel,frLabel,[share,n])=>rows.filter(r=>
+          r[3]===enLabel&&r[4]===frLabel&&r[5]===share&&r[6]===n&&r[7]===71).length===1;
+        if (rows.length!==3 || !exactly('All respondents','Tous les répondants',[1,stageBases[0]]) ||
+            !exactly('Selected','Sélectionné',iscYes) || !exactly('Not selected','Non sélectionné',iscNo)) return null;
+        const selected = rows.find(r=>r[3]==='Selected');
+        return [t(en,french),selected[5],federalYes[0]];
+      });
+    }
+    function addStageComparison(local, percent) {
+      const source = d.snps.sources?.[71];
+      if (source?.year!==2025 || source.url!==
+          'https://open.canada.ca/data/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22/resource/143635eb-63b9-4756-8831-d8a2b0585e78/download/cfppsc_snps22.csv') return;
+      const stages = verifiedStages(local);
+      if (stages.some(row=>row===null)) return;
+      const details = el('details',host);
+      details.dataset.staffingStageComparison = '';
+      el('summary',details,t('See where Black respondents reported staffing barriers',
+        'Voir à quelles étapes des répondants noirs ont déclaré des obstacles en dotation'));
+      let rendered = false;
+      details.addEventListener('toggle',()=>{
+        if (!details.open || rendered) return;
+        rendered = true;
+        el('p',details,t(
+          'This follow-up question was for Black survey respondents who reported bias or barriers after taking part in an advertised staffing process between April 1, 2024 and March 31, 2025. They could select more than one stage, so these percentages do not have to add to 100%.',
+          'Cette question de suivi s’adressait aux personnes répondantes noires qui ont déclaré des préjugés ou des obstacles après avoir participé à un processus de dotation annoncé entre le 1er avril 2024 et le 31 mars 2025. Elles pouvaient choisir plus d’une étape. Les pourcentages n’ont donc pas à totaliser 100 %.'));
+        const bases = t('Weighted response bases: ISC ','Bases de réponses pondérées : SAC ') +
+          fmt(stageBases[0],'count')+' · '+t('Federal public service ','Fonction publique fédérale ')+fmt(stageBases[1],'count');
+        el('p',details,bases+'. '+t(
+          'These are weighted totals, not headcounts. The ISC base is small, and the federal results include ISC. The figures do not show the chance of facing a barrier at each stage or prove there were no barriers where a published value is zero.',
+          'Ces totaux pondérés ne correspondent pas à un nombre de personnes. La base à SAC est petite et les résultats fédéraux comprennent SAC. Les chiffres n’indiquent pas la probabilité de rencontrer un obstacle à chaque étape. Un zéro publié ne prouve pas l’absence d’obstacles.'));
+        table(details,t('Hiring stages selected in the 2025 staffing survey (STA_14C)',
+          'Étapes de l’embauche sélectionnées dans le sondage sur la dotation de 2025 (STA_14C)'),[
+          t('Hiring stage','Étape de l’embauche'),
+          t('ISC share (%), weighted base ','Part à SAC (%), base pondérée ')+fmt(stageBases[0],'count'),
+          t('Federal share (%), weighted base ','Part dans la fonction publique fédérale (%), base pondérée ')+fmt(stageBases[1],'count')
+        ],stages.map(([stage,isc,fed])=>[stage,fmt(percent(isc)),fmt(percent(fed))]),'staffing-survey-2025-STA_14C-stages');
+        details.querySelector('table')?.setAttribute('data-no-visual','');
+        const sources = el('p',details,t('Sources: ','Sources : '));
+        // Use the exact validated source above. Link to its localized resource record, not the multi-file dataset landing page.
+        const resourcePath = new URL(source.url).pathname.replace(/^\/data\/dataset\//, '').split('/download/')[0];
+        el('a',sources,t('Published survey data','Données publiées du sondage')).href =
+          t('https://open.canada.ca/data/en/dataset/', 'https://ouvert.canada.ca/data/fr/dataset/') + resourcePath;
+        sources.append(document.createTextNode(' · '));
+        el('a',sources,t('Survey questionnaire','Questionnaire du sondage')).href=t(
+          'https://www.canada.ca/en/public-service-commission/services/staffing-and-non-partisanship-survey/2025-staffing-non-partisanship-survey.html',
+          'https://www.canada.ca/fr/commission-fonction-publique/services/sondage-dotation-et-impartialite-politique/sondage-dotation-impartialite-politique-2025.html');
+      });
+    }
     const draw=()=>{
       host.replaceChildren();
       const selected=sourceRows(year.value).filter(r=>r[2]===sel.value);
@@ -286,6 +359,9 @@
           'https://www.canada.ca/fr/commission-fonction-publique/services/sondage-dotation-et-impartialite-politique/sondage-dotation-impartialite-politique-2023.html');
       }else{
         links(host,d,['snps-'+year.value,'snps-method']);
+      }
+      if(year.value==='2025' && sel.value==='STA_14A' && comparison){
+        addStageComparison(sourceRows('2025'),percent);
       }
     };
     const update=()=>{
