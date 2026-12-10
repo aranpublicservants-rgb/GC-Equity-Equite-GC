@@ -69,11 +69,14 @@ if "$generated_only"; then
       esac
     done <<< "$old_paths"
     if "$safe"; then
-      git fetch origin main
-      [[ "$(git rev-parse origin/main)" == "$base" ]] || break
+      # Retiring a superseded generated candidate does not depend on where main
+      # points: the replacement above has already passed exact-candidate
+      # validation and only ever rewrites the same derived files. Requiring the
+      # old base here meant retirement was skipped whenever main advanced
+      # between generation and merge, which let the queue grow without bound.
       current="$(gh pr view "$number" --repo "$GITHUB_REPOSITORY" --json headRefOid,state --jq '.headRefOid + " " + .state')"
       [[ "$current" == "$old_sha OPEN" ]] || continue
-      gh pr close "$number" --repo "$GITHUB_REPOSITORY" --comment "Superseded by freshly regenerated and validated $pr (candidate $candidate). Branch and history retained; no source data deleted."
+      gh pr close "$number" --repo "$GITHUB_REPOSITORY" --comment "Superseded by freshly regenerated and validated $pr (candidate $candidate). Branch and history retained; no source data deleted." || echo "Could not retire PR $number; leaving it open for manual review." >&2
     fi
   done <<< "$matching"
 fi
