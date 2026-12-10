@@ -79,6 +79,7 @@ html[lang^="fr"] #staffing-ar6-context [lang="en"],html:not([lang^="fr"]) #staff
 <li><a href="#organizations" data-i18n="jumpOrg">By organization</a></li>
 <li><a href="#snps-groups" data-i18n="jumpSnps">Staffing survey by group</a></li>
 <li><a href="#staffing-volumes" data-ar1-en="Hiring and tenure" data-ar1-fr="Embauche et durée d’emploi">Hiring and tenure</a></li>
+<li><a href="#staffing-activities-by-region" data-ar1-en="Staffing activities by region" data-ar1-fr="Activités de dotation par région">Staffing activities by region</a></li>
 <li><a href="#psc-acting-appointments"><span lang="en" class="gce-acting-en">Acting appointments</span><span lang="fr" class="gce-acting-fr">Nominations intérimaires</span></a></li>
 <li><a href="#staffing-performance" data-en="Staffing indicators" data-fr="Indicateurs de dotation">Staffing indicators</a></li>
 <li><a href="#st-static-title" data-en="Published tables without filters" data-fr="Tableaux publiés sans filtres">Published tables without filters</a></li>
@@ -572,6 +573,24 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
 <p class="report-directory-link"><a href="reports.html?q=promotion&amp;scope=public" data-en="Promotion-rate studies: original, three-year and five-year editions" data-fr="Études sur les taux de promotion : éditions originale, triennale et quinquennale">Promotion-rate studies: original, three-year and five-year editions</a></p>
 </section>
 
+<section id="staffing-activities-by-region" aria-labelledby="ar1q-title" class="cta-section">
+  <style>
+    #staffing-activities-by-region{border-top:2px solid #b23844;padding-top:1rem;min-width:0}
+    #staffing-activities-by-region .ar1q-controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:1rem;min-width:0}
+    #staffing-activities-by-region .ar1q-controls label{flex:1 1 13rem;min-width:0}
+    #staffing-activities-by-region select{display:block;width:100%;max-width:100%}
+    #staffing-activities-by-region table{width:100%;table-layout:fixed}
+    #staffing-activities-by-region td,#staffing-activities-by-region th{overflow-wrap:anywhere}
+    #staffing-activities-by-region meter{display:block;width:min(100%,12rem);height:.65rem;margin-block:.15rem}
+  </style>
+  <h2 id="ar1q-title">Staffing activities by region</h2>
+  <p data-ar1q-intro>See where the Public Service Commission records promotions, acting appointments, external appointments, and lateral or downward moves under the Public Service Employment Act.</p>
+  <p data-ar1q-method>These counts describe staffing activities, not people, applications or chances of being hired. The National Capital Region is separate from the rest of Ontario and Quebec. The series covers term and indeterminate staffing. It excludes casual and student hires and acting appointments of less than four months.</p>
+  <div data-ar1q-reader></div>
+  <noscript><p>Use the published file below. / Utilisez le fichier publié ci-dessous.</p></noscript>
+  <p>GC-0200: <a href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html" data-ar1q-source>Publisher documentation</a> · <a href="data/psc/ar1q.csv" download data-ar1q-raw>Download the full published file (CSV)</a></p>
+</section>
+
 <section id="wave3-psc" class="gce-wave-mount" data-gce-wave="wave3" data-gce-views="psc_ar1_org_activities,psc_dashboard_org_flows,psc_ar1_separations_and_ex_lang,psc_priority_vha_drf,psc_ar6_applicants_and_audits,psc_special_studies_ee">
   <p><a href="data/wave3-psc-staffing-2026-12/psc-ar1-staffing-activities-and-org-flows.csv">Download verified PSC staffing CSV dataset / Télécharger le fichier CSV vérifié de la CFP</a></p>
 </section>
@@ -585,6 +604,7 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
 </main>
 <script src="staffing.js?v=20261207-student-shares"></script>
 <script src="gc-ar1-staffing.js" defer></script>
+<script src="assets/gc-ar1q-staffing.js" defer></script>
 <script src="assets/snps-2021-question-lookup.js" defer></script>
 <script src="assets/snps-wave1-subgroups.js?v=20261207" defer></script>
 <script src="gc-workspace.js?v=20261206-one-header"></script>
