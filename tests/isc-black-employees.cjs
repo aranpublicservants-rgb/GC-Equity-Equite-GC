@@ -17,10 +17,10 @@ const server=http.createServer(async(req,res)=>{
     const name=decodeURIComponent(url.pathname.slice(pathPrefix.length));let f;
     if(url.pathname.startsWith(pathPrefix+current)){
       const tail=name.slice(current.length);
-      if(!['','index.html','fr.html','page.css','barrier-finder.css','page.js','reader-layout.css','matched-comparisons.js','isc-black-pses-2022-23-en.csv','isc-black-pses-2022-23-fr.csv'].includes(tail))throw Error('Unknown');
+      if(!['','index.html','fr.html','page.css','barrier-finder.css','page.js','reader-layout.css','matched-comparisons.js','barrier-synthesis.js','copy-comparison-link.js','isc-black-pses-2022-23-en.csv','isc-black-pses-2022-23-fr.csv'].includes(tail))throw Error('Unknown');
       f=path.join(root,current,tail||'index.html');
     }else if(name==='isc/racialized-employees/data.json')f=localData;
-    else if(name==='isc/data/isc-black-matched-comparisons.json')f=path.join(root,name);
+    else if(['isc/data/isc-black-matched-comparisons.json','isc/data/isc-q24-other-published-groups.json'].includes(name))f=path.join(root,name);
     else if(['isc/branch-comparison.css','isc/branch-comparison.js'].includes(name))f=path.join(root,name);
     else if(['gc-shared-shell.js','gc-shared-shell.css','gc-option-descriptions.css','gc-option-descriptions.js'].includes(name))f=path.join(localShared,name);
     else if(['assets/data-visuals.js','assets/data-visuals.css','assets/pses-explorer.js','gc-staffing-explorer.js'].includes(name))f=path.join(root,name);
@@ -38,6 +38,7 @@ try{
  for(const lang of ['en','fr'])for(const width of [390,1280]){
   const ctx=await b.newContext({viewport:{width,height:840},acceptDownloads:true});
   try{
+   await ctx.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:undefined,configurable:true}));
    const p=await ctx.newPage();
    const fr=lang==='fr';
    const url=new URL(current+(fr?'?lang=fr':''),base).href;
@@ -101,6 +102,12 @@ try{
    assert.match(await pses.locator('caption').innerText(),/Question 65/);
    assert.match(await pses.locator('tbody tr').first().innerText(),/(Yes|Oui)\s+15\s+9\s+10\s+155\s+3[ ,\u00a0\u202f]?325\s+4[ ,\u00a0\u202f]?410/);
    assert.ok(!(await pses.innerText()).includes('9,475'),'different federal scope never appears');
+   const sections=await p.locator('#main > section[id]').evaluateAll(x=>x.map(e=>e.id));
+   assert.deepEqual(sections,['matched-workplace-comparisons','isc-black-barrier-finder','branches','experience','representation','staffing-survey','appointments','sources']);
+   assert.equal(await p.locator('.isc-reader-paths a[href="#start"]').count(),1);
+   assert.equal(await p.locator('.isc-reader-paths a[href="#matched-workplace-comparisons"]').count(),1);
+   assert.equal(await p.locator('#isc-black-barrier-finder [data-isc-black-synthesis] .iss-card').count(),3);
+   assert.match(await p.locator('#evidence-availability a[href*="duty-to-accommodate"]').getAttribute('href'),/[?&]view=isc-black-q88#group-evidence$/);
    const matched=p.locator('#matched-workplace-comparisons');
    assert.equal(await matched.count(),1);
    await matched.locator('tbody tr').first().waitFor();
@@ -108,9 +115,20 @@ try{
    assert.match(await matched.locator('.mwc-question').innerText(),/^Q58/);
    const matchedRows=await matched.locator('tbody tr').evaluateAll(rows=>rows.map(row=>[row.cells[1].innerText,row.cells[2].innerText].map(v=>v.replace(/[\s,\u202f]/g,''))));
    assert.deepEqual(matchedRows,[['15%','155'],['14%','3325'],['12%','9490']]);
-   const [matchedCsv]=await Promise.all([p.waitForEvent('download'),matched.locator('button').click()]);
+   const [matchedCsv]=await Promise.all([p.waitForEvent('download'),matched.locator('.mwc-result > button').click()]);
    assert.equal(matchedCsv.suggestedFilename(),'isc-black-harassment-2024-'+lang+'.csv');
    assert.match(await fs.readFile(await matchedCsv.path(),'utf8'),/,"15","155",/);
+   const share=matched.locator('[data-mwc-copy] button');
+   await share.focus();await share.press('Enter');
+   const manual=matched.locator('[data-mwc-copy] input[readonly]');
+   assert.ok(await manual.isVisible());
+   assert.ok(await manual.evaluate(e=>document.activeElement===e));
+   const address=new URL(await manual.inputValue());
+   assert.deepEqual([...address.searchParams.keys()],['mwctopic','mwcyear']);
+   assert.equal(address.searchParams.get('mwctopic'),'harassment');
+   assert.equal(address.searchParams.get('mwcyear'),'2024');
+   assert.equal(address.hash,'#matched-workplace-comparisons');
+
    const psel=p.locator('#pses-question');
    const mobility=await psel.locator('option').evaluateAll(opts=>opts.find(o=>o.textContent.startsWith('Question 57_1.'))?.value);
    assert.ok(mobility);
