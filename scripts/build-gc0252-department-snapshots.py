@@ -13,6 +13,9 @@ with (base/src).open(encoding='utf-8-sig',newline='') as f: rows=list(csv.DictRe
 assert max(r['OPEN_DATE'].strip() for r in rows)=='2026-10-30'
 # Independently checked archived internal/external flag pairs for the additional profiles.
 expected_flags={'DOE': {'10': 19, '01': 17}, 'CSD': {'10': 12, '01': 5}, 'EXT': {'10': 20, '01': 5}, 'SHC': {'10': 21, '01': 7}, 'IRB': {'10': 5, '01': 3}, 'DUS': {'10': 45, '01': 2}, 'AGR': {'10': 27, '01': 66}, 'BSF': {'10': 63, '01': 5}, 'PEN': {'10': 32, '01': 94}, 'JUS': {'10': 31, '01': 16}, 'DIS': {'10': 29, '01': 41}, 'AHS': {'10': 24, '01': 6}, 'PSP': {'10': 4, '01': 1}, 'SVC': {'10': 65, '01': 23}}
+# Four cards with explicit scoped downloads must not receive duplicate generic controls.
+scoped_only={'GSS': {'10': 37}, 'STC': {'10': 5, '01': 6}, 'TBD': {'10': 21, '01': 19}, 'DVA': {'10': 10, '01': 7}}
+expected_flags.update(scoped_only)
 for slug,code,en,fr,count,early in (
  ('dfo','DFO','Fisheries and Oceans Canada','Pêches et Océans Canada',38,11),
  ('immigration-refugees-and-citizenship-canada','IMC','Immigration, Refugees and Citizenship Canada','Immigration, Réfugiés et Citoyenneté Canada',48,2),
@@ -30,6 +33,10 @@ for slug,code,en,fr,count,early in (
  ('public-health-agency-of-canada', 'AHS', 'Public Health Agency of Canada', 'Agence de la santé publique du Canada', 30, 0),
  ('public-safety-canada', 'PSP', 'Public Safety Canada', 'Sécurité publique Canada', 5, 0),
  ('public-services-and-procurement-canada', 'SVC', 'Public Services and Procurement Canada', 'Services publics et Approvisionnement Canada', 88, 9),
+ ('shared-services-canada', 'GSS', 'Shared Services Canada', 'Services partagés Canada', 37, 1),
+ ('statistics-canada', 'STC', 'Statistics Canada', 'Statistique Canada', 11, 3),
+ ('treasury-board-of-canada-secretariat', 'TBD', 'Treasury Board of Canada Secretariat', 'Secrétariat du Conseil du Trésor du Canada', 40, 1),
+ ('veterans-affairs-canada', 'DVA', 'Veterans Affairs Canada', 'Anciens Combattants Canada', 17, 2),
 ):
  report=[r for r in rows if r['organization_code'].strip()==code]
  assert all((r['organization_e'].strip(),r['organization_f'].strip())==(en,fr) for r in report)
@@ -59,7 +66,8 @@ for slug,code,en,fr,count,early in (
    source=x("https://www.canada.ca/en/public-service-commission/services/publications/advertisements-public-service.html","https://www.canada.ca/fr/commission-fonction-publique/services/publications/annonces-fonction-publique.html")
    source_label=x("Public Service Commission methodology","Méthode de la Commission de la fonction publique")
   uid='gc-0252-postings-'+lang
-  card=f'<section data-gc0252-snapshot="{lang}" aria-labelledby="{uid}" style="border-top:2px solid #b23844;margin:1.2rem 0;padding-top:.8rem"><h3 id="{uid}">{title}</h3><p>{note}</p><div class="table-scroll" role="region" tabindex="0" aria-labelledby="{uid}"><table><caption>{x(en,fr)} · GC-0252</caption><thead><tr><th scope="col">{x("Distinct postings in the file","Annonces distinctes dans le fichier")}</th><th scope="col">{x("Opened before April 1, 2026","Ouvertes avant le 1er avril 2026")}</th></tr></thead><tbody><tr><td>{count}</td><td>{early}</td></tr></tbody></table></div><p class="source"><a href="{source}">{source_label}</a> · <a download href="../{src}">{x("Download the original archive (all organizations, CSV)","Télécharger le fichier d’archives original (tous les organismes, CSV)") if code in expected_flags else x("Download the original archive (CSV)","Télécharger le fichier d’archives original (CSV)")}</a></p><p><a download href="../{csvpath}">{x("Download this department’s summary (CSV)","Télécharger le sommaire du ministère (CSV)")}</a></p></section>'.encode()
+  explicit_export=' data-export-ready="true"' if code in scoped_only else ''
+  card=f'<section data-gc0252-snapshot="{lang}" aria-labelledby="{uid}" style="border-top:2px solid #b23844;margin:1.2rem 0;padding-top:.8rem"><h3 id="{uid}">{title}</h3><p>{note}</p><div class="table-scroll"{explicit_export} role="region" tabindex="0" aria-labelledby="{uid}"><table><caption>{x(en,fr)} · GC-0252</caption><thead><tr><th scope="col">{x("Distinct postings in the file","Annonces distinctes dans le fichier")}</th><th scope="col">{x("Opened before April 1, 2026","Ouvertes avant le 1er avril 2026")}</th></tr></thead><tbody><tr><td>{count}</td><td>{early}</td></tr></tbody></table></div><p class="source"><a href="{source}">{source_label}</a> · <a download href="../{src}">{x("Download the original archive (all organizations, CSV)","Télécharger le fichier d’archives original (tous les organismes, CSV)") if code in expected_flags else x("Download the original archive (CSV)","Télécharger le fichier d’archives original (CSV)")}</a></p><p><a download href="../{csvpath}">{x("Download this department’s summary (CSV)","Télécharger le sommaire du ministère (CSV)")}</a></p></section>'.encode()
   hook=rb'(<h2 id="'+anchor.encode()+rb'">[^<]+</h2>)'
   assert len(re.findall(hook,page))==1
   page=re.sub(rb'<section data-gc0252-snapshot="'+lang.encode()+rb'".*?</section>',b'',page,count=1,flags=re.S)
