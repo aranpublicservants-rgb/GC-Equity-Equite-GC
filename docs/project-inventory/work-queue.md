@@ -775,6 +775,15 @@ The Racialized employees, Black employees and Employees with disabilities subpag
 - Existing ISC suites rerun on the rebased candidate: `tests/isc-black-employees.cjs` (4 of 4), `tests/isc-branch-visualization.cjs` (16 of 16), `tests/isc-employee-group-links.cjs` and `tests/isc-2021-and-comparison-evidence.cjs` pass.
 - Limitations: French wording needs human review. No accessibility certification is claimed. Branch results exist for only three branches. Applicant and appointment shares count different populations and are not rates.
 
+### W-claude-isc-black-shared-toolkit — ISC Black employees page moved onto the shared ISC group tools (2026-12-10)
+
+- Scope: `isc/black-employees/` (EN and FR) now loads `isc/group-toolkit/group-toolkit.js` with `data-group="black" data-prefix="bt"` and `group-toolkit.css`, the same code as the ISC racialized, Indigenous and disability pages. `isc/black-employees/barrier-toolkit.js` and `.css` are removed; section anchors (`#key-findings`, `#survey-gaps` and the rest), output ids, control ids and the data request box are unchanged, so existing links still work. All four ISC group pages now change together.
+- Data: `isc/data/isc-black-toolkit.json` uses the shared layout (`g`, `o`, `a`, `pg`, `po`, `pa`; staffing survey results under `y2025`; no availability value, because none is published for Black employees). Values are unchanged. `scripts/build-isc-black-toolkit.py` and `tests/isc-black-toolkit-source.py` updated to match.
+- Shared code: the component now reads its options from the data rather than the group name: optional others comparison in the staffing survey (Black uses all ISC respondents), one or two survey years, representation with or without workforce availability, the racialized availability benchmark when the data carries it, Q58 and Q65 "yes" results when published, a marked subgroup that is the group itself, and page-specific links. "See the evidence" links point to the section that holds each output. Applicant shares are worded as people, not employees, on every page.
+- What changes for Black page visitors: two more findings (harassment and discrimination, and branch results with 30 or more responses), branch cells with fewer than 30 responses shown but not ranked, the "yes" share in the question view, weighted bases in the staffing table. Nothing removed.
+- Verification: `python3 tests/isc-black-toolkit-source.py` (670 PSES values, 21 PSC rows, 7 SNPS measures); `node tests/isc-black-barrier-toolkit.cjs` (EN and FR at 320, 390 and 1280, seven findings, every finding link resolves, fallback); `node tests/isc-group-toolkits.cjs`; `node tests/isc-black-employees.cjs`; check-site.
+- Limitations: French wording needs human review.
+
 ### W-claude-isc-group-toolkits — ISC racialized, Indigenous and disability pages: barrier identification and comparison tools (2026-12-10)
 
 - Scope: `isc/racialized-employees/`, `isc/indigenous-employees/` (English and French files), and `isc/employees-with-disabilities/`. One shared component adapts the approach from Black Employees at ISC (#584), without replacing that page or removing existing sections, figures, downloads or routes.
