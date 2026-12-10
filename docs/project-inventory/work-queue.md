@@ -619,6 +619,12 @@ The Racialized employees, Black employees and Employees with disabilities subpag
 - Fix the French Treasury Board representation link and remove the duplicate visible language control only when the shared switch is available. The native fallback and section hash are preserved.
 - Exact local Chromium fixture: English and Canadian French at 320, 390 and 1280 px; all 12 values, four filtered downloads per language and width, original four evidence tables and selectors, separate support links and no page overflow. Dark, high contrast and 200% text were checked at 390 px in both languages. Tests do not constitute assistive-technology certification. Repository workflow checks and independent production verification remain release gates.
 
+### W-claude-isc (follow-up 4): Black staffing survey and hiring comparisons (2026-12-10)
+
+- Adds federal Black comparison shares to eight matching questions already displayed for Black respondents at ISC: seven separate questions from the 2025 Staffing and Non-Partisanship Survey, and STA_57 from 2023. Retains the original ISC rates, weighted counts and charts. Scope, base, cycle and published source are stated beside the table. The federal result includes ISC. No cross-cycle trend, estimate of staff headcounts, or substitution for missing ISC figures.
+- Adds a separate optional four-year comparison in Hiring and promotions. Compares published PSC counts and shares by activity for ISC and the published public-service total. Preserves the default ISC view and keeps incomplete 2025–26 federal matching out. Counts come from different staffing activities; these records do not follow people through a hiring process. The separate Treasury Board representation series remains unchanged.
+- Both comparisons retain same-view CSV downloads and official source links, including localized French PSC sources. Detached exact-browser checks passed in English and French at 320, 390 and 1280 px; native exports, 2023 unmatched local-only behavior and the default ISC hiring table were checked. Repository workflows and exact production deployment verification remain release gates.
+
 ## W-claude-black
 
 - Scope: `communities/black/` (Black employees in the federal public service). December 6, 2026.
