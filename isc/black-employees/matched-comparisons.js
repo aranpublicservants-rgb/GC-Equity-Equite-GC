@@ -126,46 +126,56 @@
     a.remove();
     setTimeout(() => URL.revokeObjectURL(href), 1000);
   }
-  let q24ContextPromise;
-  function loadQ24Context() {
-    if (!q24ContextPromise) {
-      q24ContextPromise = fetch(new URL('../data/isc-q24-other-published-groups.json', script.src), {credentials:'same-origin'})
+  const publishedGroupContexts = {
+    Q24: {theme:'raise-concerns', measure:'published-positive', pairs:[[62,835,76,2645],[70,970,72,3245],[65,765,73,3300]]},
+    Q58: {theme:'harassment', measure:'published-yes', pairs:[[14,835,14,2645],[19,970,14,3245],[30,765,11,3300]]},
+    Q65: {theme:'discrimination', measure:'published-yes', pairs:[[11,835,9,2645],[14,970,9,3240],[23,765,7,3305]]},
+  };
+  const contextPromises = new Map();
+  function loadGroupContext(q) {
+    if (!Object.hasOwn(publishedGroupContexts,q)) return Promise.reject(Error('Unsupported ISC group context'));
+    if (!contextPromises.has(q)) {
+      const expected = publishedGroupContexts[q];
+      const contextFile = '../data/isc-'+q.toLowerCase()+'-other-published-groups.json';
+      const pending = fetch(new URL(contextFile, script.src), {credentials:'same-origin'})
         .then(response => {
-          if (!response.ok) throw Error('Q24 context unavailable');
+          if (!response.ok) throw Error('ISC group context unavailable');
           return response.json();
         })
         .then(config => {
           const exact = [
-            ['racialization','D114','2001',62,835,'2002',76,2645],
-            ['indigenous-identity','D113','1990',70,970,'1991',72,3245],
-            ['disability','D112','1943',65,765,'1944',73,3300],
+            ['racialization','D114','2001','2002'],
+            ['indigenous-identity','D113','1990','1991'],
+            ['disability','D112','1943','1944'],
           ];
           const localized = item => Boolean(item && ['en','fr'].every(lang => typeof item[lang] === 'string' && item[lang].trim()));
-          if (config?.schema !== 'gc-equity-isc-q24-other-published-groups-v1' || config.year !== '2024' ||
-              config.q !== 'Q24' || config.measure !== 'published-positive' ||
+          if (config?.schema !== 'gc-equity-isc-'+q.toLowerCase()+'-other-published-groups-v1' || config.year !== '2024' ||
+              config.q !== q || config.measure !== expected.measure ||
               config.baseStatus !== 'published-rounded-response-count' || config.sourceId !== 'GC-0077' ||
               !localized(config.question) || !localized(config.copy?.heading) || !localized(config.copy?.help) ||
               !Array.isArray(config.grouping) || config.grouping.length !== 3 ||
-              !Array.isArray(config.rows) || config.rows.length !== 6) throw Error('Invalid Q24 context');
-          for (const [i,[pair,condition,...values]] of exact.entries()) {
+              !Array.isArray(config.rows) || config.rows.length !== 6) throw Error('Invalid ISC group context');
+          for (const [i,[pair,condition,...codes]] of exact.entries()) {
+            const values=expected.pairs[i];
             const g = config.grouping[i];
-            if (g?.id !== pair || g.condition !== condition || !localized(g.label)) throw Error('Invalid Q24 category');
+            if (g?.id !== pair || g.condition !== condition || !localized(g.label)) throw Error('Invalid ISC group category');
             for (let j = 0; j < 2; j++) {
               const r = config.rows[2*i+j];
               if (r?.pair !== pair || r.scope !== 'isc' || r.level1 !== '17' || r.condition !== condition+' = '+(j+1) ||
-                  r.demcode !== values[3*j] || r.percent !== values[3*j+1] || r.n !== values[3*j+2] ||
+                  r.demcode !== codes[j] || r.percent !== values[2*j] || r.n !== values[2*j+1] ||
                   r.publication !== 'direct-already-published' || r.archive !== '17-01.csv.gz' ||
                   r.archiveSha256 !== '046923bc9b59a8b8fa5607d73c316a0ff355fe9faacdd7d8c4c98c337e6bbebd' ||
-                  !localized({en:r.populationEN,fr:r.populationFR})) throw Error('Invalid published Q24 pair');
+                  !localized({en:r.populationEN,fr:r.populationFR})) throw Error('Invalid published ISC group pair');
             }
           }
           return config;
         })
-        .catch(error => { q24ContextPromise = null; throw error; });
+        .catch(error => { contextPromises.delete(q); throw error; });
+      contextPromises.set(q,pending);
     }
-    return q24ContextPromise;
+    return contextPromises.get(q);
   }
-  function q24ContextCsv(config, lang) {
+  function groupContextCsv(config, lang) {
     const headers = ['survey_cycle','question_code','question_en','question_fr','condition_family','category_en','category_fr',
       'population_en','population_fr','display_population','scope','level1','condition','demcode','measure','display_measure',
       'published_percent','response_count_status','published_rounded_responses','status','source_id','source_url','source_url_en',
@@ -180,9 +190,9 @@
     })];
     return '\ufeff'+lines.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
   }
-  function appendQ24Context(output, active) {
+  function appendGroupContext(output, active) {
     const details = el('details',output);
-    details.className = 'mwc-q24-context';
+    details.className = active.q === 'Q24' ? 'mwc-q24-context mwc-other-groups-context' : 'mwc-other-groups-context';
     el('summary',details,t('Other published ISC groups','Autres groupes de SAC pour lesquels des résultats sont publiés'));
     const body = el('div',details);
     const lang = fr?'fr':'en';
@@ -191,9 +201,9 @@
       if (!details.open || loaded) return;
       loaded = true;
       try {
-        const config = await loadQ24Context();
+        const config = await loadGroupContext(active.q);
         if (!details.isConnected) return;
-        if (config.question.en !== active.en || config.question.fr !== active.fr) throw Error('Q24 question mismatch');
+        if (config.question.en !== active.en || config.question.fr !== active.fr) throw Error('ISC group question mismatch');
         body.replaceChildren();
         el('p',body,config.copy.help[lang]);
         const scroll=el('div',body);
@@ -203,8 +213,8 @@
         scroll.setAttribute('aria-label',config.copy.heading[lang]);
         scroll.setAttribute('data-no-visual','');
         const table=el('table',scroll);
-        el('caption',table,t('2024 Public Service Employee Survey, Q24: published results for other ISC groups',
-          'Sondage auprès des fonctionnaires fédéraux de 2024, Q24 : résultats publiés pour d’autres groupes de SAC'));
+        el('caption',table,t('2024 Public Service Employee Survey, '+config.q+': published results for other ISC groups',
+          'Sondage auprès des fonctionnaires fédéraux de 2024, '+config.q+' : résultats publiés pour d’autres groupes de SAC'));
         const heading=el('tr',el('thead',table));
         for(const v of [t('Category','Catégorie'),t('Respondents','Répondants'),measures[config.measure].header,
           t('Published rounded responses','Réponses publiées (nombre arrondi)')]) el('th',heading,v).scope='col';
@@ -224,10 +234,10 @@
         const save=el('button',body,t('Download other ISC group results (CSV)','Télécharger les résultats des autres groupes de SAC (CSV)'));
         save.type='button';
         save.addEventListener('click',()=>{
-          const href=URL.createObjectURL(new Blob([q24ContextCsv(config,lang)],{type:'text/csv;charset=utf-8'}));
+          const href=URL.createObjectURL(new Blob([groupContextCsv(config,lang)],{type:'text/csv;charset=utf-8'}));
           const a=el('a',document.body);
           a.href=href;
-          a.download='isc-q24-other-published-groups-'+lang+'.csv';
+          a.download='isc-'+config.q.toLowerCase()+'-other-published-groups-'+lang+'.csv';
           a.click();
           a.remove();
           setTimeout(()=>URL.revokeObjectURL(href),1000);
@@ -334,7 +344,7 @@
       const button = el('button',output,t('Download these results (CSV)','Télécharger ces résultats (CSV)'));
       button.type='button';
       button.addEventListener('click',()=>download(active,selected));
-      if (active.year === '2024' && active.theme === 'raise-concerns' && active.q === 'Q24') appendQ24Context(output,active);
+      if (active.year === '2024' && Object.hasOwn(publishedGroupContexts,active.q) && publishedGroupContexts[active.q].theme === active.theme) appendGroupContext(output,active);
       status.textContent=t('Showing ','Affichage : ')+themeNames.get(active.theme)+' · '+active.year;
     }
     function updateYears(preferred) {
