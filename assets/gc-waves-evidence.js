@@ -566,7 +566,7 @@
         "</p>" +
         '<div class="gce-wv-scroll" tabindex="0" role="region" aria-labelledby="' +
         capId +
-        '"><table class="gce-wv-table" id="' + uid + '-table"><caption id="' +
+        '"><table class="gce-wv-table"' + (view.noVisual === true ? " data-no-visual" : "") + ' id="' + uid + '-table"><caption id="' +
         capId +
         '">' +
         esc(title) +
