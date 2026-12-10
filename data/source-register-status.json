@@ -8917,7 +8917,8 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
-    "scripts/build-wave5-silos-and-fte.py"
+    "scripts/build-wave5-silos-and-fte.py",
+    "systemic-change/equity-under-austerity/index.html"
    ],
    "excluded": null,
    "verifiedDrivePaths": [
