@@ -220,6 +220,52 @@
     return ar1Breakdowns;
   }
 
+  const ORG22_ROOT = "data/pses-2022-23-equity-2026-12/reader-orgs/";
+
+  async function readOrg22Json(name, integrity) {
+    const options = {signal: AbortSignal.timeout(15000)};
+    if (integrity) options.integrity = integrity;
+    const response = await fetch(new URL(ORG22_ROOT + name, BASE), options);
+    if (!response.ok) throw new Error("Organization data did not load");
+    return response.json();
+  }
+
+  async function prepareOrg22Reader() {
+    try {
+      const index = await readOrg22Json("index.json");
+      if (index.version !== 1 || index.rows !== 28977 || index.organizations.length !== 68)
+        throw new Error("Unexpected organization index");
+      return {index, labels: new Map(index.organizations.map(row => [row[1], row])), queues: new Map()};
+    } catch {
+      return {unavailable: true};
+    }
+  }
+
+  function loadOrg22Rows(reader, org, onReady) {
+    const id = org[0];
+    if (!/^[1-9][0-9]?$/.test(id)) return {error: true};
+    if (reader.queues.has(id)) return reader.queues.get(id);
+    const pending = {loading: true};
+    reader.queues.set(id, pending);
+    if (!/^sha256-[A-Za-z0-9+/]{43}=$/.test(org[5])) {
+      Object.assign(pending, {error: true, loading: false});
+      return pending;
+    }
+    readOrg22Json(id + ".json", org[5]).then(shard => {
+      if (shard.organization !== id || !Array.isArray(shard.rows) || shard.rows.length !== org[4])
+        throw new Error("Unexpected organization coverage");
+      const rows = shard.rows.map(([code, key, value, count]) => {
+        const group = shard.groups[code], labels = reader.index.questions[key];
+        if (!group || !labels || !Number.isInteger(value) || value < 0 || value > 100 ||
+            !Number.isInteger(count) || count <= 0) throw new Error("Unexpected survey row");
+        return [[org[1], org[2]], group, [key + ": " + labels[0], key + " : " + labels[1]],
+          labels.slice(2, 4), value, count, org[3]];
+      });
+      Object.assign(pending, {rows, loading: false});
+    }).catch(() => Object.assign(pending, {error: true, loading: false})).finally(onReady);
+    return pending;
+  }
+
   function renderViewWidget(mount, viewEntries, opts) {
     const uid = "gce-wv-" + ++uidCounter;
     const headingTag = opts.headingTag || "h2";
@@ -296,12 +342,26 @@
       const view = entry.view;
       const baseRows = fixedOrgAliases ? view.rows.filter((r) => matchesFixedOrg(r, view)) : view.rows;
 
+      const org22 = entry.id === "pses2022_ee_orgs" && opts.org22;
+      let org22Status;
+      const refreshOrg = orgLabel => {
+        if (viewEntries[state.viewIdx] !== entry || state.f1 === "__all__" ||
+            (orgLabel && state.f1 !== orgLabel) || !mount.isConnected) return;
+        const focused = mount.contains(document.activeElement) ? document.activeElement.id : "";
+        if (focused.startsWith(uid + "-")) focusAfterRender = focused.slice(uid.length + 1);
+        render();
+      };
+
       let f1Opts = [];
       if (view.filterCol !== undefined && view.filterCol !== null && !(fixedOrgAliases && view.filterCol === view.orgCol)) {
         const seen = new Map();
         for (const r of baseRows) {
           const k = cellText(r[view.filterCol], false);
           if (k && !seen.has(k)) seen.set(k, cellText(r[view.filterCol], fr));
+        }
+        if (org22?.index) {
+          seen.clear();
+          for (const [, en, français] of org22.index.organizations) seen.set(en, fr ? français : en);
         }
         f1Opts = Array.from(seen.entries());
         if (state.f1 === "__init__" || (state.f1 !== "__all__" && !seen.has(state.f1))) {
@@ -319,6 +379,31 @@
       }
 
       let rows1 = state.f1 === "__all__" ? baseRows : baseRows.filter((r) => cellText(r[view.filterCol], false) === state.f1);
+
+      const org22All = org22 && state.f1 === "__all__";
+      const org22Notice = org22All ? (fr
+        ? "Cette vue présente 3 733 résultats sélectionnés. Choisissez un organisme pour consulter tous ses résultats publiés."
+        : "This view shows 3,733 selected results. Choose one organization for all its published results.") : "";
+      if (org22 && !org22All) {
+        if (!org22.started) {
+          org22.started = true;
+          org22.loading = true;
+          prepareOrg22Reader().then(data => {
+            Object.assign(org22, data, {loading: false});
+            refreshOrg();
+          });
+        }
+        const activeOrg = org22.labels?.get(state.f1);
+        const pending = activeOrg && loadOrg22Rows(org22, activeOrg, () => refreshOrg(activeOrg[1]));
+        rows1 = pending?.rows || [];
+        if (org22.loading || pending?.loading) {
+          org22Status = fr ? "Chargement des résultats…" : "Loading results…";
+        } else if (!pending || pending.error) {
+          org22Status = fr
+            ? "Les résultats ne se sont pas chargés. Téléchargez le fichier complet ci-dessous."
+            : "The results did not load. Download the complete file below.";
+        }
+      }
 
       let f2Opts = [];
       if (view.filter2Col !== undefined && view.filter2Col !== null && !(fixedOrgAliases && view.filter2Col === view.orgCol)) {
@@ -479,7 +564,8 @@
             uid +
             '-f1">' +
             (view.filterAllowAll !== false
-              ? '<option value="__all__"' + (state.f1 === "__all__" ? " selected" : "") + ">" + esc(fr ? "Toutes les valeurs" : "All values") + "</option>"
+              ? '<option value="__all__"' + (state.f1 === "__all__" ? " selected" : "") + ">" + esc(org22 ? (fr ? "Tous les organismes (résultats sélectionnés)" : "All organizations (selected results)") :
+                (fr ? "Toutes les valeurs" : "All values")) + "</option>"
               : "") +
             f1Opts
               .map(([k, lbl]) => '<option value="' + esc(k) + '"' + (k === state.f1 ? " selected" : "") + ">" + esc(lbl) + "</option>")
@@ -506,7 +592,7 @@
           : "";
 
       const searchHtml =
-        baseRows.length > 15
+        (org22 ? rows1.length : baseRows.length) > 15
           ? '<div class="gce-wv-field"><label for="' +
             uid +
             '-q">' +
@@ -556,15 +642,15 @@
         (subtitle ? "<p>" + esc(subtitle) + "</p>" : "") +
         "</div>" +
         (viewSelHtml || f1Html || f2Html || searchHtml ? '<div class="gce-wv-controls">' + viewSelHtml + f1Html + f2Html + searchHtml + "</div>" : "") +
-        barsHtml +
+        barsHtml + (org22Notice ? '<p class="gce-wv-note">' + esc(org22Notice) + "</p>" : "") +
         '<p class="gce-wv-meta" id="' + uid + '-meta" aria-live="polite">' +
         esc(
-          fr
+          org22Status || (fr
             ? "Affichage de " + tableRows.length + " sur " + filtered.length + " lignes correspondantes."
-            : "Showing " + tableRows.length + " of " + filtered.length + " matching rows."
+            : "Showing " + tableRows.length + " of " + filtered.length + " matching rows.")
         ) +
         "</p>" +
-        '<div class="gce-wv-scroll" tabindex="0" role="region" aria-labelledby="' +
+        (org22Status ? "" : '<div class="gce-wv-scroll" tabindex="0" role="region" aria-labelledby="' +
         capId +
         '"><table class="gce-wv-table"' + (view.noVisual === true ? " data-no-visual" : "") + ' id="' + uid + '-table"><caption id="' +
         capId +
@@ -574,12 +660,12 @@
         colHeaders.map((h) => '<th scope="col">' + esc(h) + "</th>").join("") +
         "</tr></thead><tbody>" +
         bodyRowsHtml +
-        "</tbody></table></div>" +
-        '<div class="gce-wv-actions"><button type="button" class="gce-wv-btn" id="' +
+        "</tbody></table></div>") +
+        '<div class="gce-wv-actions">' + (org22Status ? "" : '<button type="button" class="gce-wv-btn" id="' +
         uid +
         '-dl">' +
         esc(fr ? "Télécharger les lignes filtrées (CSV)" : "Download filtered rows (CSV)") +
-        "</button>" +
+        "</button>") +
         (csvHref
           ? '<a class="gce-wv-btn secondary" href="' +
             esc(csvHref) +
@@ -601,6 +687,7 @@
       if (selV) {
         selV.addEventListener("change", () => {
           state.viewIdx = Number(selV.value) || 0;
+          if (opts.org22 && viewEntries[state.viewIdx]?.id === "pses2022_ee_orgs") focusAfterRender = "view";
           state.f1 = "__init__";
           state.f2 = "__init__";
           state.search = "";
@@ -613,6 +700,7 @@
       if (sel1) {
         sel1.addEventListener("change", () => {
           state.f1 = sel1.value;
+          if (org22) focusAfterRender = "f1";
           state.f2 = "__init__";
           state.showAll = false;
           state.phoneRows = PHONE_ROWS;
@@ -726,7 +814,22 @@
           }
         }
         if (entries.length) {
+          let org22;
+          const orgEntry = m.hasAttribute("data-gce-full-pses2022-organizations") &&
+            entries.find(entry => entry.id === "pses2022_ee_orgs");
+          if (orgEntry) {
+            org22 = {};
+            orgEntry.view = {...orgEntry.view, barCol: null, noVisual: true,
+              subtitleEn: "Choose one organization for its full published 2022–23 results, or all organizations for selected results.",
+              subtitleFr: "Choisissez un organisme pour consulter tous ses résultats publiés de 2022-2023, ou tous les organismes pour des résultats sélectionnés.",
+              noteEn: "Counts are responses to each question. Unpublished results are not listed. A published zero is shown as zero.",
+              noteFr: "Les nombres correspondent aux réponses à chaque question. Les résultats non publiés ne sont pas affichés. Un zéro publié est affiché comme zéro.",
+              sourceLinks: [{urlEn: "https://open.canada.ca/data/en/dataset/a534300a-61e0-44f2-a309-d7441c137345",
+                urlFr: "https://ouvert.canada.ca/data/fr/dataset/a534300a-61e0-44f2-a309-d7441c137345",
+                labelEn: "Public Service Employee Survey open data", labelFr: "Données ouvertes du Sondage auprès des fonctionnaires fédéraux"}]};
+          }
           renderViewWidget(m, entries, {
+            org22,
             headingTag: m.getAttribute("data-gce-heading") || "h2",
             focus: m.getAttribute("data-gce-focus") || "",
           });
