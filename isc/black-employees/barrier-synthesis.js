@@ -10,9 +10,10 @@
       adminStaffing:["The counts in Hiring and promotions record separate activities. They do not follow the same people from application to hire and cannot give a hiring rate. The workforce snapshot counts employees, not staffing events.","Read the staffing activity definitions","#appointments"],
       adminWorkplace:["The evidence shown here does not give a verified ISC Black subgroup count of complaints or outcomes for these questions. Do not use staffing counts, all-staff complaint totals, or a missing value to confirm or dismiss a survey result."],
       surveyExperience:[
-        ["Harassment", "In 2024, 15% of Black ISC respondents answered yes to the harassment question (Q58; 155 responses, rounded). The 2022–23 survey also asked about harassment. These are survey answers, not formal complaint counts.", "See the 2022–23 questions and results", "#pses-2022-23-isc"],
-        ["Discrimination", "Use the same-question comparison above. It reflects Black and non-Black respondents at ISC, not everyone working there, and does not by itself explain the difference.", "Read the 2024 employee survey results", "#experience"],
-        ["Raising concerns about racism", "In 2024, 48% of Black ISC respondents agreed that they would feel safe speaking about workplace racism in their unit without fear of reprisal or harm to their career (Q24; 155 responses, rounded). The question does not measure actual reports or reprisals.", "Compare answers to Q24", "?mwctopic=raise-concerns&mwcyear=2024#matched-workplace-comparisons"]
+        ["Harassment", "In 2024, 15% of Black ISC respondents answered yes to the harassment question (Q58; 155 responses, rounded). The 2022–23 survey also asked about harassment. These are survey answers, not formal complaint counts.", "Compare 2024 harassment answers", "?mwctopic=harassment&mwcyear=2024#matched-workplace-comparisons", "See the 2022–23 questions and results", "#pses-2022-23-isc"],
+        ["Discrimination", "Black and non-Black ISC respondents answered the same question in 2024. Their answers do not represent everyone who works at ISC or explain why the results differ.", "Compare 2024 discrimination answers", "?mwctopic=discrimination&mwcyear=2024#matched-workplace-comparisons"],
+        ["Raising concerns about racism", "In 2024, 48% of Black ISC respondents agreed that they would feel safe speaking about workplace racism in their unit without fear of reprisal or harm to their career (Q24; 155 responses, rounded). The question does not measure actual reports or reprisals.", "Compare answers to Q24", "?mwctopic=raise-concerns&mwcyear=2024#matched-workplace-comparisons"],
+        ["Confidence using formal recourse", "The 2024 survey asked whether respondents felt they could start a formal process without fear of reprisal. This question did not ask whether they filed a complaint or experienced reprisal.", "Compare 2024 answers on formal recourse", "?mwctopic=formal-recourse-without-fear&mwcyear=2024#matched-workplace-comparisons"]
       ],
       surveyStaffing:[
         ["Reported staffing barriers", "Check the selected question, cycle and weighted base. When shown, the federal result includes ISC. These responses do not measure hires or an individual’s chance of being hired.", "Read the question and weighted bases", "#staffing-survey"]
@@ -29,9 +30,10 @@
       adminStaffing:["Les nombres dans Embauche et promotions décrivent des activités distinctes. Ils ne suivent pas les mêmes personnes de la candidature à l’embauche et ne donnent pas un taux d’embauche. Les données sur l’effectif comptent les employés, pas les activités de dotation.","Voir les définitions des activités de dotation","#appointments"],
       adminWorkplace:["Les données présentées ici ne fournissent pas de nombre vérifié de plaintes ni de résultats pour le personnel noir de SAC à ces questions. Les nombres liés à la dotation, les totaux de plaintes de tout le personnel et les valeurs manquantes ne permettent ni de confirmer ni d’écarter un résultat du sondage."],
       surveyExperience:[
-        ["Harcèlement", "En 2024, 15 % des répondants noirs de SAC ont répondu oui à la question sur le harcèlement (Q58; 155 réponses, nombre arrondi). Le sondage de 2022-2023 posait aussi une question sur le harcèlement. Il s’agit de réponses à un sondage, pas d’un décompte de plaintes officielles.", "Voir les questions et les résultats de 2022-2023", "#pses-2022-23-isc"],
-        ["Discrimination", "Consultez la comparaison ci-dessus, qui porte sur la même question. Elle concerne les répondants noirs et non noirs de SAC, et non l’ensemble de son personnel. Elle ne permet pas à elle seule d’expliquer l’écart.", "Voir les résultats du sondage de 2024", "#experience"],
-        ["Soulever des préoccupations liées au racisme", "En 2024, 48 % des répondants noirs de SAC étaient d’accord avec l’idée qu’ils se sentiraient à l’aise de parler de racisme dans leur unité de travail sans craindre de représailles ou de conséquences pour leur carrière (Q24; 155 réponses, nombre arrondi). La question ne mesure ni les signalements faits ni les représailles subies.", "Comparer les réponses à la Q24", "?mwctopic=raise-concerns&mwcyear=2024#matched-workplace-comparisons"]
+        ["Harcèlement", "En 2024, 15 % des répondants noirs de SAC ont répondu oui à la question sur le harcèlement (Q58; 155 réponses, nombre arrondi). Le sondage de 2022-2023 posait aussi une question sur le harcèlement. Il s’agit de réponses à un sondage, pas d’un décompte de plaintes officielles.", "Comparer les réponses de 2024 sur le harcèlement", "?mwctopic=harassment&mwcyear=2024#matched-workplace-comparisons", "Voir les questions et les résultats de 2022-2023", "#pses-2022-23-isc"],
+        ["Discrimination", "Les répondants noirs et non noirs de SAC ont répondu à la même question en 2024. Leurs réponses ne représentent pas tout le personnel de SAC et n’expliquent pas l’écart entre les résultats.", "Comparer les réponses de 2024 sur la discrimination", "?mwctopic=discrimination&mwcyear=2024#matched-workplace-comparisons"],
+        ["Soulever des préoccupations liées au racisme", "En 2024, 48 % des répondants noirs de SAC étaient d’accord avec l’idée qu’ils se sentiraient à l’aise de parler de racisme dans leur unité de travail sans craindre de représailles ou de conséquences pour leur carrière (Q24; 155 réponses, nombre arrondi). La question ne mesure ni les signalements faits ni les représailles subies.", "Comparer les réponses à la Q24", "?mwctopic=raise-concerns&mwcyear=2024#matched-workplace-comparisons"],
+        ["Confiance dans l’utilisation d’un recours officiel", "Le sondage de 2024 demandait aux répondants s’ils estimaient pouvoir engager une démarche officielle sans crainte de représailles. Cette question ne demandait pas s’ils avaient déposé une plainte ou subi des représailles.", "Comparer les réponses de 2024 sur les recours officiels", "?mwctopic=formal-recourse-without-fear&mwcyear=2024#matched-workplace-comparisons"]
       ],
       surveyStaffing:[
         ["Obstacles en dotation déclarés", "Vérifiez la question, le cycle et la base pondérée. Lorsqu’un résultat fédéral est affiché, il inclut SAC. Les réponses ne mesurent ni les embauches ni les chances individuelles d’être embauché.", "Voir la question et les bases pondérées", "#staffing-survey"]
@@ -59,7 +61,12 @@
     function link(text,href){const a=make("a",text);a.href=href;return a;}
     function detail(list, tuple){
       list.append(make("p",tuple[0]));
-      if(tuple[1]&&tuple[2]){const p=make("p","");p.append(link(tuple[1],tuple[2]));list.append(p);}
+      if(tuple[1]&&tuple[2]){
+        const p=make("p","");
+        p.append(link(tuple[1],tuple[2]));
+        if(tuple[3]&&tuple[4]) p.append(d.createTextNode(" · "),link(tuple[3],tuple[4]));
+        list.append(p);
+      }
     }
     function render(){
       const p=plan(topic.value,d.documentElement.lang.toLowerCase().startsWith("fr")?"fr":"en");
@@ -68,8 +75,8 @@
       const grid=make("div","");grid.className="iss-grid";
       const card=(label)=>{const a=make("section","");a.className="iss-card";a.append(make("h4",label));grid.append(a);return a;};
       const survey=card(p.labels[0]);
-      for(const [label,text,linkLabel,href] of p.survey){
-        survey.append(make("h5",label));detail(survey,[text,linkLabel,href]);
+      for(const [label,...details] of p.survey){
+        survey.append(make("h5",label));detail(survey,details);
       }
       detail(card(p.labels[1]),p.admin);detail(card(p.labels[2]),p.record);
       const next=make("section","");
