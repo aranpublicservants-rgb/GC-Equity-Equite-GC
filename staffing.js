@@ -163,13 +163,14 @@ function renderFiles(){
  const ds=id=>{const d=id&&C.datasets[id];return d?typo(fr()?d.fr:d.en):tr('Public Service Commission annual report tables','Tableaux du rapport annuel de la Commission de la fonction publique');};
  const files=C.files.filter(match).sort((a,b)=>(b.equity-a.equity)||a.file.localeCompare(b.file));
  const annual='data/open-canada-2026-11/psc-advertisements-by-year/psc-advertisements-2026-2027.csv';
- const annualSource='https://open.canada.ca/data/'+(fr()?'fr':'en')+'/dataset/e61c8587-2cc9-4775-b34e-f1041ad00410';
- const annualNote='<div id="st-annual-advertisements"><h3>'+esc(tr('2026–27 job advertisements file','Fichier des annonces d’emploi de 2026–2027'))+'</h3><p>'+
-  esc(tr('The published fiscal-year file contains 2,429 distinct advertisement IDs. October 30, 2026 is the latest opening date in the file, not a formal reporting cutoff. A complete applications total is unavailable: some counts are suppressed and some advertisements are still open.',
-    'Le fichier publié pour l’exercice contient 2 429 identifiants d’annonces distincts. Le 30 octobre 2026 est la date d’ouverture la plus récente dans le fichier, et non une date limite officielle. Le total des candidatures n’est pas disponible : certains nombres sont supprimés et certaines annonces sont toujours ouvertes.'))+'</p><p>'+
-  '<a href="'+annual+'" download>'+esc(tr('Download the 2026–27 advertisements CSV','Télécharger le CSV des annonces de 2026–2027'))+'</a> · <a href="'+annualSource+'">'+esc(tr('Original source','Source originale'))+'</a></p><p>'+
-  esc(tr('The Staffing Dashboard files below report separately. Do not add dashboard snapshot counts to this file or use them as annual or quarterly totals. The dashboard did not collect internal advertisements before 2015–16.',
-    'Les fichiers du Tableau de bord de la dotation ci-dessous sont distincts. N’ajoutez pas les chiffres ponctuels du tableau de bord à ce fichier et ne les utilisez pas comme totaux annuels ou trimestriels. Le tableau de bord ne recueillait pas les données sur les annonces internes avant 2015–2016.'))+'</p></div>';
+ const annualSource='https://open.canada.ca/data/'+(fr()?'fr':'en')+'/dataset/e61c8587-2cc9-4775-b34e-f1041ad00410/resource/7df1073a-d291-4ca8-a863-8b171d1fc322';
+ const dashboardSource='https://open.canada.ca/data/'+(fr()?'fr':'en')+'/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c/resource/e41a2a80-1af8-47d6-b993-c051686bc1fa';
+ const annualNote='<div id="st-annual-advertisements"><h3>'+esc(tr('2026–27 job advertisements file','Fichier des annonces d’emploi de 2026–2027'))+'</h3><p id="st-annual-coverage">'+
+  esc(tr('The published fiscal-year file contains 2,429 distinct advertisement IDs. October 30, 2026 is the latest opening date in the file, not a formal reporting cutoff. A complete applications total is unavailable: some counts are suppressed and some advertisements are still open. Missing counts do not mean zero.',
+    'Le fichier publié pour l’exercice contient 2 429 identifiants d’annonces distincts. Le 30 octobre 2026 est la date d’ouverture la plus récente dans le fichier, et non une date limite officielle. Le total des candidatures n’est pas disponible : certains nombres sont supprimés et certaines annonces sont toujours ouvertes. Une valeur non disponible ne signifie pas zéro.'))+'</p><p>'+
+  '<a href="'+annual+'" download aria-describedby="st-annual-coverage st-dashboard-coverage">'+esc(tr('Download the 2026–27 advertisements CSV','Télécharger le CSV des annonces de 2026–2027'))+'</a> · <a href="'+annualSource+'">'+esc(tr('Original source','Source originale'))+'</a> · <a href="staffing-advertisement-source-notes.txt" download>'+esc(tr('Download the source notes (TXT)','Télécharger les notes sur les sources (TXT)'))+'</a></p><p id="st-dashboard-coverage">'+
+  esc(tr('The published program totals in the separate Staffing Dashboard add up to 1,405 advertisements for the first quarter of 2026–27. That is not a count of distinct advertisement IDs. Do not add the two figures or treat either as a final annual total. The dashboard did not collect internal advertisements before 2015–16.',
+    'Dans le tableau de bord de la dotation, une source distincte, la somme des totaux publiés par programme est de 1 405 annonces pour le premier trimestre de 2026–2027. Ce chiffre ne correspond pas à un nombre d’identifiants d’annonces distincts. N’additionnez pas les deux chiffres et ne les présentez pas comme des totaux annuels définitifs. Le tableau de bord ne recueillait pas les données sur les annonces internes avant 2015–2016.'))+' <a href="'+dashboardSource+'">'+esc(tr('Dashboard source','Source du tableau de bord'))+'</a></p></div>';
  $('st-files').innerHTML=annualNote+table('st-files-t',tr('Commission data files copied to this site','Fichiers de données de la Commission copiés sur ce site'),
   [tr('File','Fichier'),tr('Contents','Contenu'),tr('Period','Période'),tr('Rows','Lignes'),tr('Size','Taille'),tr('Links','Liens')],
   files.map(f=>['<code>'+esc(f.file)+'</code>',esc(typo(fr()?f.fr:f.en))+(f.equity?' <span class="cta-pill">'+esc(tr('Employment equity','Équité en matière d’emploi'))+'</span>':'')+'<br><span class="cta-small">'+esc(ds(f.dataset))+'</span>',
@@ -224,9 +225,23 @@ function methodHTML(){
   '<li><a href="data/psc/open_data_ar1_documentation_en_2024-2025.pdf" download>open_data_ar1_documentation_en_2024-2025.pdf</a>'+esc(tr(': the Commission’s supporting documentation for the hiring and staffing activity tables (AR1), 2024-25, in English as published. It defines the terms and lists changes to the tables. ',NB+': la documentation à l’appui de la Commission pour les tableaux sur les activités d’embauche et de dotation (AR1), 2024-2025, en anglais, telle que publiée. Elle définit les termes et énumère les modifications apportées aux tableaux. '))+
    link('https://open.canada.ca/data/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/8a6a5bb2-eb8f-4937-af2d-96410b78517d/download/open_data_ar1_documentation_en_2024-2025.pdf',tr('Publisher file','Fichier de l’éditeur'))+'</li></ul>';
 }
+// Published static tables: show French number format (decimal comma, space before % and as thousands separator).
+// Display only. The published value is kept in data-st-raw and the source files are unchanged.
+function localizeStaticNumbers(){
+ const box=$('st-static');if(!box)return;
+ box.querySelectorAll('td').forEach(td=>{
+  const target=td.querySelector('button.gcw-number')||(td.children.length?null:td);if(!target)return;
+  if(td.dataset.stRaw===undefined){const raw=target.textContent.trim();if(!/^[-+−]?\d[\d,.]*%?$/.test(raw))return;td.dataset.stRaw=raw;}
+  const raw=td.dataset.stRaw,shown=fr()?raw.replace(/,/g,' ').replace('.',',').replace(/%$/,' %'):raw,old=target.textContent;
+  if(old===shown)return;
+  target.textContent=shown;
+  const label=target.getAttribute('aria-label');if(label&&label.endsWith(old.trim()))target.setAttribute('aria-label',label.slice(0,label.length-old.trim().length)+shown);
+ });
+}
 function renderStatic(){
  document.querySelectorAll('[data-i18n]').forEach(el=>{const t=TEXT[el.dataset.i18n];if(t)el.textContent=tr(t[0],t[1]);});
- document.querySelectorAll('#static-staffing-table [data-en][data-fr]').forEach(el=>{el.textContent=tr(el.dataset.en,el.dataset.fr);});
+ document.querySelectorAll('#st-static [data-en][data-fr], #static-staffing-table [data-en][data-fr], .cta-jump a[data-en][data-fr]').forEach(el=>{el.textContent=tr(el.dataset.en,el.dataset.fr);});
+ localizeStaticNumbers();
  document.title=tr('Hiring and staffing data from the Public Service Commission | GC Equity','Données sur l’embauche et la dotation de la Commission de la fonction publique | Équité-GC');
  const A=years(D.applicants),P=years(D.appointments),H=years(...Object.values(D.hiring).map(o=>o.years));
  $('st-meta').textContent=tr('Applicants: '+range(A[0],A[A.length-1])+'. Appointments by group: '+range(P[0],P[P.length-1])+'. Appointments by organization: '+range(H[0],H[H.length-1])+'. Files retrieved '+longDate(D.retrieved)+'.',

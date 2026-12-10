@@ -206,6 +206,8 @@ def rebuild_dept_index(check_only=False):
         "wave5": ROOT / "data/wave5-silos-fte-2026-12/wave5-summary.json",
         "wave6": ROOT / "data/wave6-historical-2026-12/wave6-summary.json",
         "pses2022ee": ROOT / "data/pses-2022-23-equity-2026-12/pses-2022-23-equity-summary.json",
+        "wave7": ROOT / "data/wave7-pdfs-html-2026-12/wave7-summary.json",
+        "wave8": ROOT / "data/wave8-pses-data-2026-12/wave8-summary.json",
     }
     orgs = {}
     for wkey, fpath in wave_files.items():
@@ -236,3 +238,66 @@ def rebuild_dept_index(check_only=False):
         json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n",
         check_only=check_only,
     )
+
+
+# PSES 2011: for the harassment and discrimination questions below, answer 1 is
+# "Never" (Statistics Canada 2011 questionnaire; pses2011-supporting-documentation.xls,
+# "Pos-Neg Specs": POSITIVE = 1, NEGATIVE = 2,3). The published POSITIVE value is
+# therefore the share who answered "Never". Without saying so, a result such as
+# 71% beside "have you been the victim of harassment?" reads backwards.
+PSES_2011_NEVER_CODES = frozenset(
+    ["H_Q59"] + [f"H_Q60{c}" for c in "abcdef"]
+    + ["J_Q66"] + [f"J_Q67{c}" for c in "abcdef"]
+    + [f"J_Q68{c}" for c in "abcdefghijk"]
+)
+PSES_2011_NEVER_EN = "% who answered \u201cNever\u201d"
+PSES_2011_NEVER_FR = "% ayant r\u00e9pondu \u00ab\u00a0Jamais\u00a0\u00bb"
+
+
+def pses_2011_question_labels(code, title_en, title_fr, limit=None):
+    """Return (en, fr) question labels; Never-coded 2011 questions say what the result counts."""
+    te = title_en if limit is None else title_en[:limit]
+    tf = title_fr if limit is None else title_fr[:limit]
+    if code in PSES_2011_NEVER_CODES:
+        return (f"{code} ({PSES_2011_NEVER_EN}): {te}", f"{code} ({PSES_2011_NEVER_FR})\u00a0: {tf}")
+    return (f"{code}: {te}", f"{code} : {tf}")
+
+
+def pses_2011_full_titles(code, title_en, title_fr):
+    """Full CSV titles: published wording, prefixed with what the result counts when Never-coded."""
+    if code in PSES_2011_NEVER_CODES:
+        return (f"[Result: {PSES_2011_NEVER_EN}] {title_en}", f"[R\u00e9sultat\u00a0: {PSES_2011_NEVER_FR}] {title_fr}")
+    return (title_en, title_fr)
+
+
+# PSES 2017: questions whose published POSITIVE value counts an answer that a
+# reader would not assume from the question text. Coding and answer labels are
+# from pses2017-supporting-documentation.xlsx ("POSITIVE_NEUTRAL_NEGATIVE_AGREE"
+# and "RESPONSE OPTIONS DE RÉPONSES"): G_Q63 and I_Q75 POSITIVE = 2 (No);
+# J_Q83a-r POSITIVE = 1,2 (Not at all, To a small extent); J_Q84 POSITIVE = 1,2
+# (Very low, Low).
+_NO = ("% who answered \u201cNo\u201d", "% ayant r\u00e9pondu \u00ab\u00a0Non\u00a0\u00bb")
+_STRESS = ("% who answered \u201cNot at all\u201d or \u201cTo a small extent\u201d",
+           "% ayant r\u00e9pondu \u00ab\u00a0Aucunement\u00a0\u00bb ou \u00ab\u00a0Dans une faible mesure\u00a0\u00bb")
+_LOW = ("% who answered \u201cVery low\u201d or \u201cLow\u201d",
+        "% ayant r\u00e9pondu \u00ab\u00a0Tr\u00e8s faible\u00a0\u00bb ou \u00ab\u00a0Faible\u00a0\u00bb")
+PSES_2017_MEASURES = {"G_Q63": _NO, "I_Q75": _NO, "J_Q84": _LOW}
+PSES_2017_MEASURES.update({f"J_Q83{c}": _STRESS for c in "abcdefghijklmnopqr"})
+
+
+def pses_2017_question_labels(code, title_en, title_fr, limit=None):
+    """Return (en, fr) question labels; listed 2017 questions say what the result counts."""
+    te = title_en if limit is None else title_en[:limit]
+    tf = title_fr if limit is None else title_fr[:limit]
+    m = PSES_2017_MEASURES.get(code)
+    if m:
+        return (f"{code} ({m[0]}): {te}", f"{code} ({m[1]})\u00a0: {tf}")
+    return (f"{code}: {te}", f"{code} : {tf}")
+
+
+def pses_2017_full_titles(code, title_en, title_fr):
+    """Full CSV titles: published wording, prefixed with what the result counts when listed."""
+    m = PSES_2017_MEASURES.get(code)
+    if m:
+        return (f"[Result: {m[0]}] {title_en}", f"[R\u00e9sultat\u00a0: {m[1]}] {title_fr}")
+    return (title_en, title_fr)

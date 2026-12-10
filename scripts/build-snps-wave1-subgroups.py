@@ -19,7 +19,8 @@ Inputs (all hash-verified official PSC open data hosted in data/register-gaps-20
 
 Method (exact match to data/snps-2025-by-organization.json and pride-fierte/data/snps-sogi.json):
   - Weighted percentages rounded half-up to whole percent.
-  - When weighted base >= 2000, compute 100 * count / total; otherwise sum published weighted shares * 100.
+  - For 2025 all-respondent STA_14A, use the published weighted Yes share at every base.
+  - Otherwise, when weighted base >= 2000, compute 100 * count / total; for smaller bases sum published weighted shares * 100.
   - "Don't know" remains in the denominator.
   - Missing or suppressed cells remain empty/null and are never set to zero.
   - Run with --check to verify generated outputs are up to date and exact.
@@ -34,7 +35,7 @@ import sys
 from decimal import Decimal, ROUND_HALF_UP
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RG = ROOT / "data/register-gaps-2026-11"
+RG = ROOT
 OUT = ROOT / "data/snps-wave1-2026-12"
 
 SNPS25_URL = "https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22"
@@ -43,18 +44,18 @@ SNPS23_URL = "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c1
 SNPS23_URL_FR = "https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039"
 
 FILES = {
-    "s25_all": ("GC-0143", "u-19392a36dfbfdff8/cfppsc_snps01-1.csv.gz"),
-    "s25_vm": ("GC-0146", "u-def38a8a1ff025f7/cfppsc_snps04-1.csv.gz"),
-    "s25_ind": ("GC-0147", "u-6737bbc4706467bd/cfppsc_snps05-1.csv.gz"),
-    "s25_orient": ("GC-0161", "u-1f6059cc279a04b5/cfppsc_snps18.csv.gz"),
-    "s25_ident": ("GC-0162", "u-969fabf4c089fd6c/cfppsc_snps19.csv.gz"),
-    "s25_vmsub": ("GC-0165", "u-ef5190c33dd0919e/cfppsc_snps22.csv.gz"),
-    "s25_indsub": ("GC-0166", "u-041b1683aef966ce/cfppsc_snps23.csv.gz"),
-    "s25_dis": ("GC-0167", "u-1f2f11c08dc5336e/cfppsc_snps24.csv.gz"),
-    "s23_all": ("GC-0121", "u-0d1714fcf66e9f7e/cfppsc_snps01.csv.gz"),
-    "s23_vm": ("GC-0124", "u-9c0b3b0ec64c027c/cfppsc_snps04.csv.gz"),
-    "s23_ind": ("GC-0125", "u-b516add77198baf7/cfppsc_snps05.csv.gz"),
-    "s23_indsub": ("GC-0141", "u-bedc88b4193d6239/cfppsc_snps22.csv.gz"),
+    "s25_all": ("GC-0143", "data/register-gaps-2026-11/u-19392a36dfbfdff8/cfppsc_snps01-1.csv.gz"),
+    "s25_vm": ("GC-0146", "data/register-gaps-2026-11/u-def38a8a1ff025f7/cfppsc_snps04-1.csv.gz"),
+    "s25_ind": ("GC-0147", "data/register-gaps-2026-11/u-6737bbc4706467bd/cfppsc_snps05-1.csv.gz"),
+    "s25_orient": ("GC-0161", "data/register-gaps-2026-11/u-1f6059cc279a04b5/cfppsc_snps18.csv.gz"),
+    "s25_ident": ("GC-0162", "data/register-gaps-2026-11/u-969fabf4c089fd6c/cfppsc_snps19.csv.gz"),
+    "s25_vmsub": ("GC-0165", "data/register-gaps-2026-11/u-ef5190c33dd0919e/cfppsc_snps22.csv.gz"),
+    "s25_indsub": ("GC-0166", "data/register-gaps-2026-11/u-041b1683aef966ce/cfppsc_snps23.csv.gz"),
+    "s25_dis": ("GC-0167", "data/register-gaps-2026-11/u-1f2f11c08dc5336e/cfppsc_snps24.csv.gz"),
+    "s23_all": ("GC-0121", "data/register-gaps-2026-11/u-0d1714fcf66e9f7e/cfppsc_snps01.csv.gz"),
+    "s23_vm": ("GC-0124", "data/register-gaps-2026-11/u-9c0b3b0ec64c027c/cfppsc_snps04.csv.gz"),
+    "s23_ind": ("GC-0125", "data/register-gaps-2026-11/u-b516add77198baf7/cfppsc_snps05.csv.gz"),
+    "s23_indsub": ("GC-0141", "data/register-gaps-2026-11/u-bedc88b4193d6239/cfppsc_snps22.csv.gz"),
 }
 
 PS25 = "Federal Public Service"
@@ -182,7 +183,7 @@ def canon_org(name_en):
     return ORG_CANON.get(s, s)
 
 
-def extract_dataset(rel_path, group_col_e, group_col_f, q_ans_map, q_rename=None, group_norm=None, group_fr_override=None):
+def extract_dataset(rel_path, group_col_e, group_col_f, q_ans_map, q_rename=None, group_norm=None, group_fr_override=None, published_share_questions=()):
     """Return (data, org_fr, group_fr) where data[org_en][group_en][q] = (pct_or_None, total_or_None)."""
     rows = read_gz_rows(rel_path)
     acc = {}
@@ -233,7 +234,8 @@ def extract_dataset(rel_path, group_col_e, group_col_f, q_ans_map, q_rename=None
         for g_e, qmap in gmap.items():
             for q_out, (sh, cnt, tot, saw_ans) in qmap.items():
                 if tot is not None and tot > 0 and saw_ans:
-                    pct = share_of(sh, cnt, tot)
+                    pct = (int((100 * sh).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+                           if q_out in published_share_questions else share_of(sh, cnt, tot))
                     out.setdefault(dept_e, {}).setdefault(g_e, {})[q_out] = (pct, tot)
     return out, org_fr, group_fr
 
@@ -254,7 +256,9 @@ def build_all():
     q25_ans = {q: Q25_DEFS[q][0] for q in Q25_ORDER}
 
     # Extract all datasets
-    all25, fr_a25, _ = extract_dataset(FILES["s25_all"][1], None, None, q25_ans)
+    all25, fr_a25, _ = extract_dataset(
+        FILES["s25_all"][1], None, None, q25_ans, published_share_questions=("STA_14A",)
+    )
     vm25, fr_vm25, gfr_vm25 = extract_dataset(FILES["s25_vm"][1], "vismin_fl_e", "vismin_fl_f", q25_ans)
     ind25, fr_ind25, gfr_ind25 = extract_dataset(FILES["s25_ind"][1], "iidflag_e", "iidflag_f", q25_ans)
     orient25, fr_or25, gfr_or25 = extract_dataset(FILES["s25_orient"][1], "gdr_11A_e", "gdr_11A_f", q25_ans)

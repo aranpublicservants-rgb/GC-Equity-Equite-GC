@@ -28,7 +28,7 @@ const route='racialized-racises/';
    await menu.locator('summary').click();
    A.ok(await menu.locator('a[href="#representation"]').isVisible());
   }else A.ok(await menu.evaluate(x=>x.parentElement.classList.contains('gce-page-layout')));
-  A.equal(await menu.locator('a[href^="#"]').count(),18);
+  A.equal(await menu.locator('a[href^="#"]').count(),25,'18 page sections plus 7 data panels');
   A.equal(await p.locator('#gcw-header').evaluate(n=>n.closest('#gce-global-shell')?.id),'gce-global-shell','workspace tools belong in the single shared header');
   A.equal(await global.locator('#gcw-search-button').isVisible(),true,'search remains available');
   A.equal(await global.locator('.gcw-tools-menu > summary').isVisible(),true,'saved evidence and briefing tools remain available');

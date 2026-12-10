@@ -18,6 +18,8 @@
     wave5: "data/wave5-silos-fte-2026-12/wave5-summary.json",
     wave6: "data/wave6-historical-2026-12/wave6-summary.json",
     pses2022ee: "data/pses-2022-23-equity-2026-12/pses-2022-23-equity-summary.json",
+    wave7: "data/wave7-pdfs-html-2026-12/wave7-summary.json",
+    wave8: "data/wave8-pses-data-2026-12/wave8-summary.json",
   };
   const DEPT_INDEX_PATH = "data/waves-dept-index.json";
   const DEPT_PAGES_PATH = "assets/department-pages.json";
@@ -161,6 +163,8 @@
       ".gce-wv-bar-row.is-focus .gce-wv-bar-fill{background:#1B4370}",
       ".gce-wv-bar-val{font-variant-numeric:tabular-nums;white-space:nowrap;color:#1B263B}",
       ".gce-wv-scroll{overflow:auto;max-inline-size:100%;max-block-size:min(540px,75vh);margin:0.75rem 0;border:1px solid #D4E4F4;border-radius:4px;container-type:inline-size}",
+      "@media (max-width:640px){.gce-wv-scroll{max-block-size:none;overflow-y:visible}}",
+      ".gce-wv-btn{min-block-size:24px}",
       ".gce-wv-table{width:100%;border-collapse:separate;border-spacing:0;font-size:0.89rem;background:#FFFFFF}",
       ".gce-wv-table caption{text-align:left;font-weight:600;padding:0.55rem 0.7rem;background:#F5F9FD;color:#1B263B;border-bottom:1px solid #D4E4F4}",
       ".gce-wv-table th,.gce-wv-table td{padding:0.48rem 0.62rem;border-bottom:1px solid #E2ECF5;text-align:left;vertical-align:top}",
@@ -194,6 +198,28 @@
 
   let uidCounter = 0;
 
+  let ar1Breakdowns;
+  function loadAr1Breakdowns() {
+    if (window.GCEAR1Breakdowns) return Promise.resolve(window.GCEAR1Breakdowns);
+    if (!ar1Breakdowns) {
+      ar1Breakdowns = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = new URL("assets/gc-ar1-breakdowns.js", BASE).href;
+        const failed = () => {
+          script.remove();
+          reject(new Error("AR1 detail reader unavailable"));
+        };
+        script.onload = () => window.GCEAR1Breakdowns ? resolve(window.GCEAR1Breakdowns) : failed();
+        script.onerror = failed;
+        document.head.append(script);
+      }).catch((error) => {
+        ar1Breakdowns = undefined;
+        throw error;
+      });
+    }
+    return ar1Breakdowns;
+  }
+
   function renderViewWidget(mount, viewEntries, opts) {
     const uid = "gce-wv-" + ++uidCounter;
     const headingTag = opts.headingTag || "h2";
@@ -203,6 +229,40 @@
       .filter(Boolean);
     const fixedOrgAliases = opts.fixedOrgAliases || null;
     const maxDisplay = opts.maxRows || 150;
+    // Phones: start with a short table and let readers add rows, instead of a
+    // scroll box nested inside the page. Every row stays available.
+    const PHONE_ROWS = 10, PHONE_STEP = 40;
+    const phoneQuery = window.matchMedia ? window.matchMedia("(max-width: 640px)") : null;
+    const isPhone = () => !!(phoneQuery && phoneQuery.matches);
+    let focusAfterRender = null;
+    if (phoneQuery && phoneQuery.addEventListener) phoneQuery.addEventListener("change", () => render());
+
+    const hasAr1 = viewEntries.some(({ id }) => id === "psc_ar1_org_activities");
+    const detailHost = hasAr1 ? document.createElement("div") : null;
+    let detailController;
+    let detailPending;
+
+    function renderAr1Detail(fr) {
+      mount.append(detailHost);
+      if (detailController) {
+        detailController.setLanguage(fr ? "fr" : "en");
+        return;
+      }
+      if (detailPending) return;
+      detailPending = loadAr1Breakdowns().then((reader) => {
+        if (detailHost.parentNode !== mount || !mount.isConnected) return;
+        detailHost.replaceChildren();
+        detailController = reader.mount(detailHost, {
+          organization: opts.fixedOrgEnglish || "",
+          fixedOrganization: Boolean(fixedOrgAliases),
+          lang: isFr(mount) ? "fr" : "en",
+        });
+      }).catch(() => {
+        detailHost.textContent = isFr(mount)
+          ? "La ventilation n’est pas disponible pour le moment."
+          : "Staffing breakdowns are temporarily unavailable.";
+      }).finally(() => { detailPending = undefined; });
+    }
 
     let state = {
       viewIdx: 0,
@@ -210,6 +270,7 @@
       f2: "__init__",
       search: "",
       showAll: false,
+      phoneRows: PHONE_ROWS,
     };
 
     function matchesFixedOrg(row, view) {
@@ -331,13 +392,18 @@
       const colHeaders = view.cols.map((c) => (fr ? c.fr : c.en));
       const labelIdx = view.labelCol !== undefined && view.labelCol !== null ? view.labelCol : 0;
 
-      const bodyRowsHtml = shown.length
-        ? shown
+      const tableRows = isPhone() && !state.showAll ? filtered.slice(0, Math.min(state.phoneRows, maxDisplay)) : shown;
+      const bodyRowsHtml = tableRows.length
+        ? tableRows
             .map((r) => {
               const focusCls = rowIsFocus(r) ? ' class="is-focus"' : "";
               const cells = view.cols
                 .map((c, idx) => {
-                  const txt = fmtCell(r[idx], c.type, fr);
+                  const hold = view.readerHold;
+                  const held = hold && r[idx] == null && hold.columns.includes(idx)
+                    && cellText(r[0], false) === hold.group
+                    && cellText(r[1], false).split(":")[0].trim() === hold.question;
+                  const txt = held ? (fr ? hold.fr : hold.en) : fmtCell(r[idx], c.type, fr);
                   const isNum = c.type === "pct" || c.type === "num" || c.type === "pp" || c.type === "currency";
                   if (idx === labelIdx) {
                     return '<th scope="row">' + esc(txt) + "</th>";
@@ -367,6 +433,15 @@
       const csvHref = safeHref(view.csvPath);
       const srcHref = safeHref(view.sourceUrl);
       const srcLabel = fr ? (view.sourceLabelFr || "Source officielle publiée") : (view.sourceLabelEn || "Official published source");
+      const publishedLink = (href, label) => '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
+      const directSources = (Array.isArray(view.sourceLinks) ? view.sourceLinks : []).map((item) => {
+        const href = safeHref(fr ? item?.urlFr : item?.urlEn);
+        const label = fr ? item?.labelFr : item?.labelEn;
+        return href && label ? publishedLink(href, label) : "";
+      }).filter(Boolean);
+      const sourceHtml = directSources.length
+        ? esc(srcLabel) + (fr ? " : " : ": ") + directSources.join(" · ")
+        : (srcHref ? publishedLink(srcHref, srcLabel) : esc(srcLabel));
       const note = fr ? view.noteFr : view.noteEn;
       const regIds = Array.isArray(view.sourceIds) ? view.sourceIds.join(", ") : String(view.sourceIds || "");
 
@@ -445,17 +520,31 @@
             '"></div>'
           : "";
 
+      const phoneMore = isPhone() && !state.showAll && filtered.length > Math.min(state.phoneRows, maxDisplay) && state.phoneRows < maxDisplay;
       const moreBtn =
-        !state.showAll && filtered.length > maxDisplay
+        (phoneMore
           ? '<button type="button" class="gce-wv-btn secondary" id="' +
             uid +
-            '-more">' +
+            '-phone-more" aria-controls="' +
+            uid +
+            '-table">' +
+            esc(fr ? "Afficher plus de lignes" : "Show more rows") +
+            "</button>"
+          : "") +
+        (!state.showAll && (filtered.length > maxDisplay || phoneMore)
+          ? '<button type="button" class="gce-wv-btn secondary" id="' +
+            uid +
+            '-more" aria-controls="' +
+            uid +
+            '-table">' +
             esc(fr ? "Afficher les " + filtered.length + " lignes" : "Show all " + filtered.length + " rows") +
             "</button>"
-          : "";
+          : "");
 
       const capId = uid + "-cap";
       mount.className = "gce-wv-block";
+      // Preserve the same AR1 detail controls and selection across parent renders.
+      if (detailHost?.parentNode === mount) detailHost.remove();
       mount.innerHTML =
         '<div class="gce-wv-head"><' +
         headingTag +
@@ -468,16 +557,16 @@
         "</div>" +
         (viewSelHtml || f1Html || f2Html || searchHtml ? '<div class="gce-wv-controls">' + viewSelHtml + f1Html + f2Html + searchHtml + "</div>" : "") +
         barsHtml +
-        '<p class="gce-wv-meta">' +
+        '<p class="gce-wv-meta" id="' + uid + '-meta" aria-live="polite">' +
         esc(
           fr
-            ? "Affichage de " + shown.length + " sur " + filtered.length + " lignes correspondantes."
-            : "Showing " + shown.length + " of " + filtered.length + " matching rows."
+            ? "Affichage de " + tableRows.length + " sur " + filtered.length + " lignes correspondantes."
+            : "Showing " + tableRows.length + " of " + filtered.length + " matching rows."
         ) +
         "</p>" +
         '<div class="gce-wv-scroll" tabindex="0" role="region" aria-labelledby="' +
         capId +
-        '"><table class="gce-wv-table"><caption id="' +
+        '"><table class="gce-wv-table"' + (view.noVisual === true ? " data-no-visual" : "") + ' id="' + uid + '-table"><caption id="' +
         capId +
         '">' +
         esc(title) +
@@ -502,10 +591,11 @@
         "</div>" +
         '<p class="gce-wv-note">' +
         (note ? esc(note) + " " : "") +
-        (srcHref ? '<a href="' + esc(srcHref) + '" target="_blank" rel="noopener noreferrer">' + esc(srcLabel) + "</a>" : esc(srcLabel)) +
+        sourceHtml +
         (regIds ? " (" + esc(regIds) + ")." : ".") +
         "</p>";
       if (fr) frTypo(mount);
+      if (entry.id === "psc_ar1_org_activities") renderAr1Detail(fr);
 
       const selV = document.getElementById(uid + "-view");
       if (selV) {
@@ -515,6 +605,7 @@
           state.f2 = "__init__";
           state.search = "";
           state.showAll = false;
+          state.phoneRows = PHONE_ROWS;
           render();
         });
       }
@@ -524,6 +615,7 @@
           state.f1 = sel1.value;
           state.f2 = "__init__";
           state.showAll = false;
+          state.phoneRows = PHONE_ROWS;
           render();
         });
       }
@@ -532,6 +624,7 @@
         sel2.addEventListener("change", () => {
           state.f2 = sel2.value;
           state.showAll = false;
+          state.phoneRows = PHONE_ROWS;
           render();
         });
       }
@@ -540,6 +633,7 @@
         qIn.addEventListener("input", () => {
           state.search = qIn.value;
           state.showAll = false;
+          state.phoneRows = PHONE_ROWS;
           render();
           const nextIn = document.getElementById(uid + "-q");
           if (nextIn) {
@@ -552,8 +646,26 @@
       if (moreEl) {
         moreEl.addEventListener("click", () => {
           state.showAll = true;
+          focusAfterRender = "meta";
           render();
         });
+      }
+      const phoneMoreEl = document.getElementById(uid + "-phone-more");
+      if (phoneMoreEl) {
+        phoneMoreEl.addEventListener("click", () => {
+          state.phoneRows += PHONE_STEP;
+          focusAfterRender = "phone-more";
+          render();
+        });
+      }
+      if (focusAfterRender) {
+        // Keep keyboard and screen reader users where they were after the table grows.
+        const target = document.getElementById(uid + "-" + focusAfterRender) || document.getElementById(uid + "-more") || document.getElementById(uid + "-meta");
+        focusAfterRender = null;
+        if (target) {
+          if (target.tagName === "P") target.setAttribute("tabindex", "-1");
+          target.focus({preventScroll: true});
+        }
       }
       const dlEl = document.getElementById(uid + "-dl");
       if (dlEl) {
@@ -696,7 +808,7 @@
             }
           }
           if (entries.length) {
-            renderViewWidget(box, entries, { headingTag: "h2", fixedOrgAliases: aliases });
+            renderViewWidget(box, entries, { headingTag: "h2", fixedOrgAliases: aliases, fixedOrgEnglish: org.en });
           }
         } catch (_err) {
           renderPrompt();

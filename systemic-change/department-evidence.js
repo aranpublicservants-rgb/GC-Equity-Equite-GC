@@ -581,12 +581,30 @@
    "</span><span class=\"dew-bar\" aria-hidden=\"true\" style=\"width:" + v + "%\"></span></div>").join("") + "</details>"
  }
 
+ // History alone exposes publisher links next to its selected representation evidence.
+ function historyRepSources(d, keys) {
+  const frRoot = "https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/";
+  const suffix = "-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active.html";
+  const destinations = {
+   i: ["representation-autochtones" + suffix, L("Indigenous representation and availability", "Représentation et disponibilité des Autochtones")],
+   d: ["representation-personnes-handicapees" + suffix, L("Disability representation and availability", "Représentation et disponibilité des personnes en situation de handicap")],
+   v: ["representation-membres-minorites-visibles" + suffix, L("Visible minority representation and availability", "Représentation et disponibilité des membres des minorités visibles")],
+   b: ["repartition-employes-fonction-publique-canada-sous-groupe-designe-ministere-membres-minorites-visibles.html", L("Black employee representation (subgroup tables)", "Représentation des employés noirs (tableaux par sous-groupe)")]
+  };
+  const links = [...keys].map(k => {
+   if (k === "w") return link(WOMEN_PAGE(), L("Women’s representation and availability (2025)", "Représentation et disponibilité des femmes (2025)"));
+   const entry = destinations[k], en = d?.pages?.[k]?.url;
+   return entry && en ? link(L(en, frRoot + entry[0]), entry[1]) : "";
+  }).filter(Boolean);
+  return links.length ? '<p class="dew-small">' + e(L("Treasury Board sources for the displayed groups (years vary): ", "Sources du Conseil du Trésor pour les groupes affichés (les années varient) : ")) + links.join(SEP) + '</p>' : "";
+ }
+
  function repr(d, w, o, p) {
   const a = match(d?.orgs, o),
    b = match(d?.orgs, p),
    wa = findRow(w || [], o, "Organization"),
    wb = findRow(w || [], p, "Organization");
-  const rows = [],
+  const rows = [], sourceGroups = new Set(),
    years = year === "all" ? ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"] : [year];
   for (const k of Object.keys(groups)) {
    for (const y of years) {
@@ -595,6 +613,7 @@
      z = k === "w" ? (y === "2025" && wb ? [wb.Employees, null, wb["Women (%)"], wb["Departmental workforce availability for women (%)"]] : null) : b?.[k]?.[
      y];
     if (!x && !z) continue;
+    if (slug === "equity-history") sourceGroups.add(k);
     const gap = diff(x?.[2], x?.[3]);
     const s = k === "w" ? WOMEN_PAGE() : d?.pages?.[k]?.url || url(SRC.rep);
     rows.push([t(groups[k]), y, num(x?.[1]), pct(x?.[2]), pct(x?.[3]), pp(gap), ...(p ? [pct(z?.[2]), pp(diff(z?.[2], z?.[3]))] : [])]);
@@ -621,8 +640,8 @@
    "Figures as of March 31 of each year. Workforce availability estimates the qualified labour market; it is not a hiring target. Its basis changed in 2019, 2022 and 2024, so compare each year with its own estimate. No availability estimate is published for Black employees.",
    "Données au 31 mars de chaque année. La disponibilité estime le bassin de main-d’œuvre qualifiée; ce n’est pas une cible d’embauche. Sa base a changé en 2019, en 2022 et en 2024; comparer chaque année avec sa propre estimation. Aucune disponibilité n’est publiée pour les employés noirs."
    )) + '</p>' + renderBars(rows.map(r => [r[0] + SEP + r[1], r[3]]), 0, 1, L("Show representation as bars",
-   "Afficher la représentation en barres")) + table(headers, rows, L("Representation and workforce availability by year", "Représentation et disponibilité par année")) + sourceNote(SRC.rep, L("TBS representation and workforce availability by department",
-   "SCT, représentation et disponibilité par ministère")) + sourceNote(SRC.women, L("Women by organization (2025)", "Femmes selon l’organisme (2025)")) : missing()
+   "Afficher la représentation en barres")) + table(headers, rows, L("Representation and workforce availability by year", "Représentation et disponibilité par année")) + (slug === "equity-history" ? historyRepSources(d, sourceGroups) : sourceNote(SRC.rep, L("TBS representation and workforce availability by department",
+   "SCT, représentation et disponibilité par ministère")) + sourceNote(SRC.women, L("Women by organization (2025)", "Femmes selon l’organisme (2025)"))) : missing()
  }
 
  /* Change over time: the same published survey question, all respondents, 2019 to 2024. */

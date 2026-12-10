@@ -88,6 +88,7 @@ window._applyLang=lang=>{
  document.documentElement.lang=language;
  document.title=language==='fr'?'Demandes de présentation du PFETÉ | Équité-GC':'FSWEP public referral requests | GC Equity';
  document.querySelectorAll('[data-en][data-fr]').forEach(el=>el.textContent=el.dataset[language]);
+ const hiring=document.getElementById('student-hiring-evidence-link');if(hiring)hiring.setAttribute('href','youth-and-students/?lang='+language+'#student-hiring-activity');
  if(loaded){drawHead();showPage();}
  else if(!load.disabled)status.textContent=t('ready');
 };

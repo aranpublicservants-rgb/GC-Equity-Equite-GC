@@ -32,7 +32,7 @@
     work: ['Invisible work and recognition','Travail invisible et reconnaissance','systemic-change/invisible-work-project/'],
     accessibility: ['Accessibility and inclusion resources','Ressources sur l’accessibilité et l’inclusion','accessibility-inclusion/'],
     dta: ['Duty to accommodate','Obligation de prendre des mesures d’adaptation','duty-to-accommodate/'],
-    dtaHelp: ['Get help with accommodation','Obtenir de l’aide pour les mesures d’adaptation','duty-to-accommodate/get-help.html'],
+    dtaHelp: ['Get help with accommodation','Obtenir de l’aide pour les mesures d’adaptation','duty-to-accommodate/index.html#employees'],
     dtaData: ['Compare accommodation implementation, 2024 survey','Comparer la mise en œuvre des mesures d’adaptation, sondage de 2024','barrier-comparisons/#en-q86','barrier-comparisons/#fr-q86'],
     recourse: ['Recourse options and filing guidance','Options de recours et renseignements sur le dépôt','recourse/','recourse/fr/'],
     cases: ['Decisions and case examples','Décisions et exemples de cas','recourse/cases/'],
