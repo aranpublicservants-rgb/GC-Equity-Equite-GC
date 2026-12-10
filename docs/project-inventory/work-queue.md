@@ -809,3 +809,9 @@ D
 - Replays PRs #432 and #433 onto merged #431 (`ead6f39ff41676ad9eca6170fed182a0a96c8ab2`); all five original destination blobs matched the pre-merge base. Retains all three work records. Adds seven bilingual definitions in the existing glossary and warns visitors that explicitly copied search URLs may contain their entered words. No new statistics, source files or legal interpretations.
 - Extends existing browser tests for evidence disclosures, bilingual directory suggestions and missing-section filters, and adds an actual phrase-map unit test to check-site. Existing checks retained. Candidate checks and deployment pending; human translation and assistive-technology review remain distinct from automated checks.
 
+
+### CAP-008 — Hiring and workforce size by region (GC-0185)
+
+- Staffing’s [regional evidence](../../staffing.html#regional-hiring-and-workforce) displays the Public Service Commission’s AR1B hiring activity counts and March 31 workforce counts separately. A fiscal year picker changes the 16-region table and its download. The full published file stays alongside it. The existing staffing activities and acting appointments readers are unchanged.
+- The publisher’s resource and the hosted CSV are byte-identical. All 320 published records cover 2015–16 through 2024–25. Both measures include indeterminate and term employees, casual workers and students. Hiring activities during the year and workforce on one date cannot be used to infer a hiring rate. No chart combines the two measures.
+- Detached review on base `d3a0887d59e797fddabded689727e1a72371b175` matched the publisher rows and tested the reader in English and French at 320, 390 and 1280 pixels, including the fiscal year control and native CSV. GitHub checks and published-page verification remain outstanding.
