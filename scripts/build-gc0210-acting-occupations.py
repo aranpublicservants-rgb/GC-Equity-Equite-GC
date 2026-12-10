@@ -9,7 +9,7 @@ from pathlib import Path
 ORIGINAL = "e22507972ebbe328d3f2c1db45304d6e4e3f7e1fd58cee80c1e1b220b865f7d1"
 ACTING = "f33c125bb7aef7efed85f63096b1bfe808ed58c25dd22d3cdcc2232624a2f5c0"
 SOURCE = Path("data/psc/ar1bb.csv")
-OUTPUT = Path("data/psc/ar1bb-acting-occupations.csv")
+OUTPUT = Path("data/psc-derived/ar1bb-acting-occupations.csv")
 HEADER = (
     "fiscal_year", "geo_region_e", "geo_region_f", "occ_group_e",
     "occ_group_f", "description_e", "description_f", "n",
@@ -55,5 +55,6 @@ if __name__ == "__main__":
     if opts.check:
         assert target.read_bytes() == scoped, "Stale or corrupted acting cut"
     else:
+        target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(scoped)
     print("Verified 4,128 original GC-0210 acting rows.")

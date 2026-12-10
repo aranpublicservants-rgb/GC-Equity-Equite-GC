@@ -48,7 +48,7 @@
   if(typeof document==="undefined")return;
   const section=document.getElementById("acting-appointments-by-occupation"),script=document.currentScript;
   if(!section||!script)return;
-  const area=section.querySelector("[data-ar1bb-reader]"), src=new URL("../data/psc/ar1bb-acting-occupations.csv",script.src);
+  const area=section.querySelector("[data-ar1bb-reader]"), src=new URL("../data/psc-derived/ar1bb-acting-occupations.csv",script.src);
   const state={data:null,year:"",region:PREFERRED_REGION,started:false,failed:false};
   const text={
    en:{heading:"Acting appointments by occupational group",intro:"Choose a fiscal year and region to see the published number of acting appointments for each occupational group.",scope:"Counts are staffing activities, not individual people or appointment rates. The series covers term and indeterminate staffing and excludes acting appointments shorter than four months, casual workers and students. The Executive (EX) category includes EX and GX appointments. The National Capital Region is separate from the rest of Ontario and Quebec. Unknown means the regional indicator is missing. An occupation without a published result is not shown; that does not mean zero.",year:"Fiscal year",region:"Region",group:"Occupational group",count:"Published count",wait:"Loading published acting appointment counts…",fail:"The table could not load. You can still download the original file.",absent:"No results were published for this region and fiscal year.",dl:"Download selected results (CSV)",raw:"Download the full published file (CSV)",source:"Publisher dataset",method:"Publisher methodology"},
