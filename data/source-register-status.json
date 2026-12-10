@@ -9,7 +9,7 @@
   "downloadable": 382,
   "searchable": 243,
   "departmental": 194,
-  "analysis": 252,
+  "analysis": 253,
   "excluded": 156,
   "noEvidence": 0
  },
@@ -826,7 +826,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-pses-2019-history.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -852,6 +854,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-pses-2019-history.py",
     "scripts/build-wave2-pses.py"
    ],
    "excluded": null,
@@ -8918,7 +8921,8 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
-    "scripts/build-wave5-silos-and-fte.py"
+    "scripts/build-wave5-silos-and-fte.py",
+    "systemic-change/equity-under-austerity/index.html"
    ],
    "excluded": null,
    "verifiedDrivePaths": [

@@ -839,3 +839,24 @@ D
 
 Compare Workplace Barriers adds nine workplace questions for executives (EX and equivalent), middle managers and other employees across 70 federal organizations (Treasury Board GC-0080). The [English](../../barrier-comparisons/index.html?lang=en#en-hrinfo-workplace) and [French](../../barrier-comparisons/index.html?lang=fr#fr-hrinfo-workplace) views expose 1,818 publisher-matched results; 54 suppressed entries remain out of numeric display and exports. Existing national and source file readers remain separate. Results describe respondents' perceptions, not incidents or outcomes. Checked against base `d7adfb953da9a5c2bab9d7cf2a17643ac942a6fe`, reader blob `2412b83af6a0790c401764fcd3c447a87b51030b`. Regenerate with `python scripts/build-pses-2024-gc0080-workplace-climate.py`, verify with its `--check`, and refresh hosted checksums. Six detached English and French phone/desktop cases verify question/search, rows, keyboard downloads and older panels; a forced load failure leaves both CSV links available. GitHub checks and live verification are pending.
 
+
+### CAP-008: Staffing by first official language and historical position language requirements (GC-0212 and GC-0213)
+
+- Staffing now separates 1,377 published staffing activity counts by first official language, region and fiscal year (2015–16 to 2024–25) from 567 historical counts by position language requirement, first official language and region (2015–16 and 2016–17 only). These count activities, not people, proficiency or rates. The older data collection stopped after 2016–17, and events in the two tables may overlap. The tables cannot be combined or treated as a trend.
+- Both views link to the exact publisher files and methodology and offer downloads of the selected results. Unknown region, unknown first official language and unknown position language requirement are distinct. Missing combinations are not zero. Existing regional and acting appointment views are unchanged.
+
+### CAP-008: Lateral and downward staffing moves by occupational group and region (GC-0210)
+
+- Adds one bilingual filtered Staffing table at `#lateral-downward-transfers-by-occupation` using 4,807 published lateral and downward movement records from the Public Service Commission, by fiscal year, geographic region and occupational group, from 2015 to 2025. These are staffing activities, not people or rates. Deployment is included in the combined measure and cannot be separated. Unpublished combinations are not zero.
+- The source and existing acting appointment reader are unchanged. Filtered CSV and original publisher data are downloadable. External hiring and promotions are not part of this view: three published keys have conflicting counts across those two measures and remain unresolved.
+
+### CAP-032: Historical 2019 employee survey results by equity group (GC-0040)
+
+- Adds one national, 2019-only historical survey reader in Equity History. The original Treasury Board workbook has 25 groups and 53 questions. The reader displays the 1,280 published percentages and keeps 45 withheld results separate from the 18 published zeros. It uses the response codes in GC-0039 to show what each question counts.
+- The historical worksheets may include overlapping groups and assign different meanings to response scales. This reader does not combine years, infer comparison values or show subgroup counts. The original workbook and survey documentation remain available, alongside a CSV for the selected group and topic. Existing historical views and bookmarks are unchanged.
+
+### CAP-030: Actual and planned program full-time equivalents (GC-0360)
+
+- Equity under austerity adds a bilingual employment-only table from Treasury Board Secretariat GC InfoBase data. Verify 13,966 program records in 106 federal organizations, selecting the reporting fiscal year and organization; actual figures remain separate from the three published plan horizons. Full-time equivalents measure work time, not headcounts or cuts. Blanks and published zeros are distinct. Default year: the newest with published actuals.
+- Same-year official organization and program identifiers match bilingual identity labels one-to-one for the eligible FTE scope. No program spending, targets, outcomes, or unrelated metadata are included. The original employment-only download is unchanged. Attribution: Treasury Board of Canada Secretariat, Open Government Licence – Canada.
+- Exact detached source and keyboard download checks passed in English and Canadian French at 320, 390 and 1280 pixels, with the device set to Light and Dark and all three site display choices. Existing Austerity tables, links and assets are preserved. Public GitHub and deployment checks are separate.
