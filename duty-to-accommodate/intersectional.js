@@ -47,6 +47,24 @@
     if (metric === "Q85" || metric === "Q86") return group === "Black" ? 30 : 50;
     return group === "Black" ? 50 : 100;
   }
+  const iscPreset = {
+    view: "isc-black-q88",
+    orgId: "17",
+    en: "Indigenous Services Canada",
+    fr: "Services aux Autochtones Canada",
+  };
+  let presetSearch = false;
+  function labelPresetSearch() {
+    if (presetSearch) get("groupOrgSearch").value = label(iscPreset.en, iscPreset.fr);
+  }
+  function initPreset() {
+    const views = new URLSearchParams(location.search).getAll("view");
+    if (views.length !== 1 || views[0] !== iscPreset.view) return;
+    get("groupSelect").value = "Black";
+    get("groupMetric").value = "Q88";
+    presetSearch = true;
+    labelPresetSearch();
+  }
   function getRows() {
     const group = get("groupSelect").value, metric = get("groupMetric").value, meta = groups[group];
     const min = threshold(group, metric), adequate = get("groupBase").value === "adequate";
@@ -58,8 +76,10 @@
       byId.get(rec.level1id)[rec.group] = rec;
     }
     let rows = [];
-    for (const item of byId.values()) {
-      if (term && !item.name.toLocaleLowerCase().includes(term)) continue;
+    for (const [id, item] of byId) {
+      if (presetSearch && id !== iscPreset.orgId) continue;
+      if (!presetSearch && term && !item.name.toLocaleLowerCase().includes(term) &&
+          !(id === iscPreset.orgId && term === iscPreset.fr.toLocaleLowerCase())) continue;
       const chosen = item[group], reference = item[meta.comparator];
       const value = chosen ? number(chosen[metric]) : null;
       const n = chosen ? number(chosen[metric + "_n"]) : null;
@@ -134,11 +154,20 @@
     more.setAttribute("aria-expanded", String(shown >= view.length));
   }
   document.addEventListener("DOMContentLoaded", function () {
-    ["groupOrgSearch", "groupSelect", "groupMetric", "groupBase", "groupSort"].forEach(id => {
-      get(id).addEventListener(id === "groupOrgSearch" ? "input" : "change", function () { shown = 15; render(); });
+    initPreset();
+    get("groupOrgSearch").addEventListener("input", function () {
+      presetSearch = false;
+      shown = 15;
+      render();
+    });
+    ["groupSelect", "groupMetric", "groupBase", "groupSort"].forEach(id => {
+      get(id).addEventListener("change", function () { shown = 15; render(); });
     });
     get("groupMore").addEventListener("click", function () { shown = shown < view.length ? shown + 15 : 15; render(); });
-    new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(() => {
+      labelPresetSearch();
+      render();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     Promise.all(files.map(name => fetch(name).then(response => {
       if (!response.ok) throw new Error("HTTP " + response.status);
       return response.text();

@@ -239,7 +239,9 @@ def build_snps(folder, retrieved):
         rec = {'fr': names_fr.get(dept, dept)}
         for g in GROUPS:
             # Whole per cent, rounded half up. A question without an "All respondents" row was not published for the group.
-            v = {q: share_of(*cell) for q, cell in sorted(groups.get(g, {}).items()) if cell[2] is not None}
+            v = {q: (int((100 * cell[0]).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+                     if g == "all" and q == "STA_14A" else share_of(*cell))
+                 for q, cell in sorted(groups.get(g, {}).items()) if cell[2] is not None}
             if v:
                 rec[g] = v
         orgs[dept] = rec
@@ -251,8 +253,8 @@ def build_snps(folder, retrieved):
      'dataset_fr': 'https://ouvert.canada.ca/data/fr/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22',
      'retrieved': retrieved,
      'files': files,
-     'method': 'Weighted results from the Public Service Commission open data, rounded to whole numbers. The Commission rounds weighted counts to whole numbers, so results for groups of fewer than 2,000 weighted respondents add the published percentages, and results for larger groups use the weighted counts. For agreement questions the result is the share answering “to a moderate extent” or “to a great extent”; for yes or no questions it is the share answering yes. “Don’t know” answers stay in the base, as in the Commission’s report. Results the Commission did not publish (fewer than 10 respondents) are absent, not zero.',
-     'method_fr': 'Résultats pondérés tirés des données ouvertes de la Commission de la fonction publique, arrondis à l’unité. La Commission arrondit les nombres pondérés à l’unité; les résultats des groupes de moins de 2 000 répondants pondérés additionnent donc les pourcentages publiés, et ceux des groupes plus grands utilisent les nombres pondérés. Pour les questions d’accord, le résultat est la part des réponses « dans une mesure modérée » ou « dans une grande mesure »; pour les questions par oui ou non, la part des réponses oui. Les réponses « Ne sais pas » restent dans la base, comme dans le rapport de la Commission. Les résultats non publiés par la Commission (moins de 10 répondants) sont absents; ils ne valent pas zéro.',
+     'method': 'Weighted results from the Public Service Commission open data, rounded to whole numbers. The Commission rounds weighted counts to whole numbers, so results for groups of fewer than 2,000 weighted respondents add the published percentages, and results for larger groups use the weighted counts. For agreement questions the result is the share answering “to a moderate extent” or “to a great extent”; for yes or no questions it is the share answering yes. “Don’t know” answers stay in the base, as in the Commission’s report. Results the Commission did not publish (fewer than 10 respondents) are absent, not zero. For all respondents on STA_14A, the published weighted share is used at every base.',
+     'method_fr': 'Résultats pondérés tirés des données ouvertes de la Commission de la fonction publique, arrondis à l’unité. La Commission arrondit les nombres pondérés à l’unité; les résultats des groupes de moins de 2 000 répondants pondérés additionnent donc les pourcentages publiés, et ceux des groupes plus grands utilisent les nombres pondérés. Pour les questions d’accord, le résultat est la part des réponses « dans une mesure modérée » ou « dans une grande mesure »; pour les questions par oui ou non, la part des réponses oui. Les réponses « Ne sais pas » restent dans la base, comme dans le rapport de la Commission. Les résultats non publiés par la Commission (moins de 10 répondants) sont absents; ils ne valent pas zéro. Pour l’ensemble des répondants à STA_14A, la proportion pondérée publiée est utilisée quelle que soit la base.',
      'questions': {q: {'dir': d, 'en': en, 'fr': fr, 'base': b, 'base_fr': bf} for q, (_, d, en, fr, b, bf) in QUESTIONS.items()},
      'period': 'Survey June 5 to August 14, 2025; staffing experiences from April 1, 2024, to March 31, 2025',
      'period_fr': 'Sondage du 5 juin au 14 août 2025; expériences de dotation du 1er avril 2024 au 31 mars 2025',

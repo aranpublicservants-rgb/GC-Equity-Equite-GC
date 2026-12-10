@@ -6,28 +6,37 @@ const base=new URL('../',document.currentScript.src),fr=()=>document.documentEle
 const el=(tag,text,parent)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(parent)parent.append(e);return e};
 const get=async p=>{const r=await fetch(new URL(p,base));if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
 const nf=v=>v==null?t('Unavailable','Indisponible'):Number(v).toLocaleString(fr()?'fr-CA':'en-CA',{maximumFractionDigits:2});
-let data,index,all=[],group='',org='',min=0,higher='',page=0,loading=false,failed=false,observer;
+let data,index,all=[],group='',org='',exactBranch='',min=0,higher='',page=0,loading=false,failed=false,observer;
 const pageSize=25;
 const minimumChoices=[20,50,100,500];
 function restoreFilters(){
  const q=new URLSearchParams(location.search),requestedGroup=q.get('q65group')??q.get('group'),requestedOrg=q.get('q65org')??q.get('org')??q.get('dept'),requestedMin=Number(q.get('q65min')),requestedHigher=q.get('q65higher');
  group=data.groups.some(g=>g.key===requestedGroup)?requestedGroup:'';
  org=Object.hasOwn(data.organizations,requestedOrg)?requestedOrg:'';
+ const requestedBranch=q.get('q65branch');
+ exactBranch=org==='isc'&&index.isc?.branches.some(b=>String(b.id)===requestedBranch)?requestedBranch:'';
  min=minimumChoices.includes(requestedMin)?requestedMin:0;
  higher=requestedHigher==='1'||requestedHigher==='2'?requestedHigher:'';
  page=0;
 }
 function rememberFilters(){
  const url=new URL(location.href);
- for(const [key,value] of [['q65group',group],['q65org',org],['q65min',min],['q65higher',higher]]){
+ for(const [key,value] of [['q65group',group],['q65org',org],['q65branch',exactBranch],['q65min',min],['q65higher',higher]]){
   if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
  }
  if(url.href!==location.href)history.replaceState(history.state,'',url.href);
 }
 function labelGroup(g){return g.members.map(m=>fr()?m.fr:m.en).join(t(' and ',' et '))}
 /* Minimum responses apply to both groups; an unpublished count never passes a minimum. Group 1 or 2 higher means a positive or negative gap. */
-function filtered(){return all.filter(x=>(!group||x.group===group)&&(!org||x.slug===org)&&(!min||(x.na!=null&&x.nb!=null&&x.na>=min&&x.nb>=min))&&(!higher||(higher==='1'?x.gap>0:x.gap<0))).sort((a,b)=>Math.abs(b.gap)-Math.abs(a.gap)||a.slug.localeCompare(b.slug)||a.branch.localeCompare(b.branch)||a.group.localeCompare(b.group))}
-function viewURL(x){const u=new URL(x.slug+'/',base);u.searchParams.set('lang',fr()?'fr':'en');u.searchParams.set('brorg',x.slug);u.searchParams.set('brq','Q65');u.searchParams.set('brpair',x.group);u.searchParams.set('brunit',x.branch);u.searchParams.set('brview','table');u.hash='branch-results';return u.href}
+function filtered(){return all.filter(x=>(!group||x.group===group)&&(!org||x.slug===org)&&(!exactBranch||x.branch===exactBranch)&&(!min||(x.na!=null&&x.nb!=null&&x.na>=min&&x.nb>=min))&&(!higher||(higher==='1'?x.gap>0:x.gap<0))).sort((a,b)=>Math.abs(b.gap)-Math.abs(a.gap)||a.slug.localeCompare(b.slug)||a.branch.localeCompare(b.branch)||a.group.localeCompare(b.group))}
+function viewURL(x){
+ if(x.slug==='isc'){
+   const exact=new URL('branch-equity.html',base);
+   exact.search=new URLSearchParams({lang:fr()?'fr':'en',q65org:x.slug,q65group:x.group,q65branch:x.branch});
+   exact.hash='q65-comparisons';
+   return exact.href;
+ }
+ const u=new URL(x.slug+'/',base);u.searchParams.set('lang',fr()?'fr':'en');u.searchParams.set('brorg',x.slug);u.searchParams.set('brq','Q65');u.searchParams.set('brpair',x.group);u.searchParams.set('brunit',x.branch);u.searchParams.set('brview','table');u.hash='branch-results';return u.href}
 function name(x){const o=index[x.slug],b=o.branches.find(b=>String(b.id)===x.branch);return {org:fr()?o.fr:o.en,branch:fr()?b.fr:b.en}}
 function exportCSV(rows){const names=['Organization','Branch','Group 1','Group 2','Group 1 yes (%)','Group 2 yes (%)','Group 1 response count','Group 2 response count','Gap (group 1 minus group 2, percentage points)','Survey year','Question','Official source','Exact view link'];
  const headers=fr()?['Organisme','Direction','Groupe 1','Groupe 2','Groupe 1 oui (%)','Groupe 2 oui (%)','Nombre de réponses groupe 1','Nombre de réponses groupe 2','Écart (groupe 1 moins groupe 2, points de pourcentage)','Année','Question','Source officielle','Lien vers la vue exacte']:names;
@@ -45,15 +54,25 @@ function render(){
  const controls=el('div',undefined,root);controls.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem';
  function select(id,label,items,value,change){const wrap=el('div',undefined,controls),l=el('label',label,wrap),s=el('select',undefined,wrap);l.htmlFor=s.id=id;s.style.cssText='display:block;width:100%;max-width:100%;padding:.55rem;font:inherit';for(const [v,txt] of items){const o=el('option',txt,s);o.value=v}s.value=value;s.onchange=()=>{change(s.value);page=0;rememberFilters();results()}}
  select('q65-gap-group',t('Employee group comparison','Comparaison des groupes d’employés'),[['',t('All group pairs','Toutes les paires de groupes')],...data.groups.map(g=>[g.key,labelGroup(g)])],group,v=>group=v);
- select('q65-gap-organization',t('Department or agency','Ministère ou organisme'),[['',t('All indexed organizations','Tous les organismes indexés')],...Object.entries(data.organizations).sort((a,b)=>(fr()?a[1].fr:a[1].en).localeCompare(fr()?b[1].fr:b[1].en,fr()?'fr':'en')).map(([id,o])=>[id,fr()?o.fr:o.en])],org,v=>org=v);
+ select('q65-gap-organization',t('Department or agency','Ministère ou organisme'),[['',t('All indexed organizations','Tous les organismes indexés')],...Object.entries(data.organizations).sort((a,b)=>(fr()?a[1].fr:a[1].en).localeCompare(fr()?b[1].fr:b[1].en,fr()?'fr':'en')).map(([id,o])=>[id,fr()?o.fr:o.en])],org,v=>{org=v;exactBranch=''});
  select('q65-gap-min',t('Minimum responses in each group','Nombre minimal de réponses dans chaque groupe'),[['0',t('Any published result','Tout résultat publié')],...minimumChoices.map(n=>[String(n),t(nf(n)+' or more',nf(n)+' ou plus')])],String(min),v=>min=Number(v));
  select('q65-gap-higher',t('Higher share answering yes','Proportion de oui la plus élevée'),[['',t('Either group','L’un ou l’autre groupe')],['1',t('Group 1','Groupe 1')],['2',t('Group 2','Groupe 2')]],higher,v=>higher=v);
  const download=el('button',t('Download filtered comparisons (CSV)','Télécharger les comparaisons filtrées (CSV)'),root);download.className='gcw-btn';download.type='button';download.style.margin='1rem 0';download.onclick=()=>exportCSV(filtered());
+ const selected=el('div',undefined,root);selected.id='q65-gap-selected-branch';
  const status=el('p','',root);status.id='q65-gap-status';status.setAttribute('role','status');const out=el('div',undefined,root);out.id='q65-gap-output';results()
 }
 function results(){
  const out=document.getElementById('q65-gap-output'),status=document.getElementById('q65-gap-status');if(!out||!status)return;out.replaceChildren();const rows=filtered(),first=page*pageSize;
  status.textContent=rows.length?t('Showing '+nf(first+1)+' to '+nf(Math.min(first+pageSize,rows.length))+' of '+nf(rows.length)+' matching published comparisons.','Affichage de '+nf(first+1)+' à '+nf(Math.min(first+pageSize,rows.length))+' sur '+nf(rows.length)+' comparaisons publiées correspondantes.'):t('No published comparisons match these filters.','Aucune comparaison publiée ne correspond à ces filtres.');
+ const selected=document.getElementById('q65-gap-selected-branch');
+ selected.replaceChildren();
+ if(exactBranch){
+  const unit=index.isc.branches.find(b=>String(b.id)===exactBranch);
+  el('p',t('ISC branch selected: ','Secteur de SAC sélectionné : ')+(fr()?unit.fr:unit.en),selected);
+  const clear=el('button',t('Show all ISC branches','Afficher tous les secteurs de SAC'),selected);
+  clear.type='button';clear.className='gcw-btn';
+  clear.onclick=()=>{exactBranch='';page=0;rememberFilters();results();status.tabIndex=-1;status.focus()};
+ }
  if(!rows.length)return;
  const wrap=el('div',undefined,out);wrap.className='table-scroll';wrap.style.cssText='overflow-x:auto;max-width:100%';wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',t('Scrollable Q65 comparisons','Comparaisons Q65 avec défilement'));
  const table=el('table',undefined,wrap);table.style.cssText='width:100%;min-width:40rem;border-collapse:collapse';el('caption',t('Published Q65 differences within the same branch, ordered by absolute gap','Écarts Q65 publiés au sein de la même direction, classés par écart absolu'),table);
@@ -70,7 +89,7 @@ async function load(){if(data||loading)return;loading=true;failed=false;observer
  if(seen.size!==Object.keys(idx).length||result.length!==manifest.totalComparisons)throw Error('Incomplete index');
  data=manifest;index=idx;all=result;restoreFilters();
  }catch{failed=true;data=null}finally{loading=false;render()}}
- render();if(location.hash==='#q65-comparisons'||['q65group','q65org','q65min','q65higher'].some(k=>new URLSearchParams(location.search).has(k)))load();else if(typeof IntersectionObserver==='function'&&navigator.connection?.saveData!==true){observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load()},{rootMargin:'150px'});observer.observe(root)}
+ render();if(location.hash==='#q65-comparisons'||['q65group','q65org','q65branch','q65min','q65higher'].some(k=>new URLSearchParams(location.search).has(k)))load();else if(typeof IntersectionObserver==='function'&&navigator.connection?.saveData!==true){observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load()},{rootMargin:'150px'});observer.observe(root)}
  window.addEventListener('popstate',()=>{if(data){restoreFilters();render()}});
  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();

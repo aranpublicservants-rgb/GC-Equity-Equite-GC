@@ -1194,6 +1194,7 @@ body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-i
         <option value="xs">Micro (under 250)</option>
       </select></div>
     </div>
+    <p class="howto" id="allDeptSources" data-fr="&lt;strong&gt;Sources :&lt;/strong&gt; &lt;a href=&quot;https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/apercu-donnees-demographiques-equite-matiere-emploi-2024-2025.html&quot;&gt;Représentation par organisation (annexe A, tableau 1)&lt;/a&gt; · &lt;a href=&quot;https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion.html&quot;&gt;Estimations de la disponibilité au sein de la population active&lt;/a&gt;"><strong>Sources:</strong> <a href="https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html">Representation by organization (Appendix A, Table 1)</a> · <a href="https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html">Workforce availability estimates</a></p>
     <p id="gcAllDeptSummary" class="howto"></p>
     <div class="tblwrap" style="max-height:560px;overflow-y:auto"><table id="allDeptTable"><caption data-fr="Représentation par organisation au 31 mars 2025, avec l’écart par rapport à la disponibilité propre à chaque organisation. Sources : SCT, Aperçu démographique de l’équité en matière d’emploi 2024-2025, tableau 1 de l’annexe; estimations ministérielles de la disponibilité, 2025.">Representation by organization, March 31, 2025, with the difference from each organization’s own workforce availability. Sources: TBS Employment Equity Demographic Snapshot 2024-2025, Appendix Table 1; departmental workforce availability estimates, 2025.</caption><thead></thead><tbody></tbody></table></div>
     <p class="signal-note" data-fr="Une cellule rouge n’est pas une conclusion juridique. Elle indique où un examen plus poussé pourrait être nécessaire.">A red cell is not a legal conclusion. It shows where further review may be needed.</p>
@@ -2854,7 +2855,7 @@ function renderAllDepts(){
   if(q)rows=rows.filter(d=>normalizeName(d[0]).includes(q)||normalizeName(DEPT_FR[d[0]]).includes(q));
   rows=rows.filter(d=>(tierTest[tier]||tierTest.all)(d[1]));
   const emptyMsg=isFR()?"Aucun organisme ne correspond aux filtres sélectionnés.":"No organizations match the selected filters.";
-  $("#allDeptTable tbody").innerHTML=(rows.length?rows.map(d=>"<tr><td>"+d[0]+"</td><td class='num'>"+fmt(d[1])+"</td>"+
+  $("#allDeptTable tbody").innerHTML=(rows.length?rows.map(d=>"<tr><td>"+d[0]+"</td><td class='num'>"+(isFR()&&d[1]!=null?d[1].toLocaleString("fr-CA"):fmt(d[1]))+"</td>"+
     [2,3,4,5].map(c=>{
       const v=d[c]; if(v==null)return "<td class='num supp'>supp.</td>";
       const own=(typeof DEPT_WFA_2025!=="undefined"&&DEPT_WFA_2025[d[0]])?DEPT_WFA_2025[d[0]][wfaIdx[c]]:null;
