@@ -57,7 +57,17 @@ async function verify(browser,lang,width){
     for(const leaf of ['equity-explorer','indigenous-employees','racialized-employees','black-employees','employees-with-disabilities']){
       const link=pane.locator('a[href*="/isc/'+leaf+'/"]').first();
       assert.ok(await link.isVisible(),'ISC profile must retain '+leaf);
-      assert.equal(new URL(await link.getAttribute('href'),page.url()).searchParams.get('lang')||'en',lang);
+      const destination=new URL(await link.getAttribute('href'),page.url());
+      if (leaf==='black-employees'&&lang==='fr') {
+        // This profile has a dedicated French document rather than a language query.
+        assert.ok(destination.pathname.endsWith('/isc/black-employees/fr.html'));
+        assert.equal(destination.searchParams.get('lang'),null);
+        const french=await page.request.get(new URL('isc/black-employees/fr.html',base).href);
+        assert.equal(french.status(),200);
+        assert.match(await french.text(),/<html\b[^>]*\blang=["']fr(?:-CA)?["']/i);
+      } else {
+        assert.equal(destination.searchParams.get('lang')||'en',lang);
+      }
     }
     console.log('Homepage to directory, first activation and direct link passed:',lang,width);
   }finally{await page.close();}
