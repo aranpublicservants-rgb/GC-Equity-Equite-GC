@@ -108,6 +108,13 @@ SOURCES = {
     },
 }
 # SNPS measures: True when a higher share is the more favourable result.
+# The 2025 questionnaire and the lookback period it gives for questions about recent staffing activities.
+SNPS_QUESTIONNAIRE_2025 = {
+    'en': '2025 questionnaire', 'fr': 'Questionnaire de 2025',
+    'url_en': 'https://www.canada.ca/en/public-service-commission/services/staffing-and-non-partisanship-survey/2025-staffing-non-partisanship-survey.html',
+    'url_fr': 'https://www.canada.ca/fr/commission-fonction-publique/services/sondage-dotation-et-impartialite-politique/sondage-dotation-impartialite-politique-2025.html',
+}
+SNPS_PERIOD_2025 = {'en': 'April 1, 2024 to March 31, 2025', 'fr': 'Du 1er avril 2024 au 31 mars 2025'}
 SNPS_HIGHER_IS_BETTER = {
     'STA_14A': False, 'STA_13': True, 'STA_01E': True, 'STA_01F': True,
     'STA_01A': True, 'STA_09C': True, 'STA_04': True,
@@ -180,12 +187,14 @@ def build():
     for key, q in p['questions'].items():
         if q.get('dir') != 1:
             continue
+        # Keys follow the shared ISC group toolkit: g = Black, o = not Black, a = all respondents,
+        # at ISC; pg, po and pa = the same groups across the public service.
         values = {
-            'ib': pair(rows.get((ISC_ORG, G_BLACK, key)), POS, N),
-            'inb': pair(rows.get((ISC_ORG, G_NOT_BLACK, key)), POS, N),
-            'ia': pair(rows.get((ISC_ORG, G_ALL, key)), POS, N),
-            'pb': pair(rows.get((PS_ORG, G_BLACK, key)), POS, N),
-            'pnb': pair(rows.get((PS_ORG, G_NOT_BLACK, key)), POS, N),
+            'g': pair(rows.get((ISC_ORG, G_BLACK, key)), POS, N),
+            'o': pair(rows.get((ISC_ORG, G_NOT_BLACK, key)), POS, N),
+            'a': pair(rows.get((ISC_ORG, G_ALL, key)), POS, N),
+            'pg': pair(rows.get((PS_ORG, G_BLACK, key)), POS, N),
+            'po': pair(rows.get((PS_ORG, G_NOT_BLACK, key)), POS, N),
             'pa': pair(rows.get((PS_ORG, G_ALL, key)), POS, N),
         }
         sg = {g: pair(rows.get((ISC_ORG, g, key)), POS, N) for g in SUBGROUPS}
@@ -196,11 +205,11 @@ def build():
             if labels[:2] != ['Yes', 'No']:
                 raise SystemExit('Unexpected response options for ' + q['id'])
             extra['yes'] = {k: pair(rows.get((org, g, key)), 3, N) for k, org, g in (
-                ('ib', ISC_ORG, G_BLACK), ('inb', ISC_ORG, G_NOT_BLACK), ('ia', ISC_ORG, G_ALL),
-                ('pb', PS_ORG, G_BLACK), ('pnb', PS_ORG, G_NOT_BLACK))}
+                ('g', ISC_ORG, G_BLACK), ('o', ISC_ORG, G_NOT_BLACK), ('a', ISC_ORG, G_ALL),
+                ('pg', PS_ORG, G_BLACK), ('po', PS_ORG, G_NOT_BLACK))}
         questions.append({**extra,
             'id': q['id'], 'en': q['en'], 'fr': q['fr'],
-            'theme': str(q['theme']), 'sub': str(q['sub']),
+            'theme': str(q['theme']), 'sub': str(q['sub']), 'better': 'higher',
             'means_en': q['means'], 'means_fr': MEANS_FR[q['means']],
             'gate_en': q['gate'] or '', 'gate_fr': GATE_FR[q['gate']] if q['gate'] else '',
             'v': values, 'sg': sg,
@@ -236,18 +245,20 @@ def build():
         for r in csv.DictReader(fh):
             if r['group_en'] != 'Black employees':
                 continue
-            entry = [int(r['year']), num(r['group_count']), num(r['population']), num(r['representation_pct'])]
+            # No Black-specific workforce availability is published, so the last value is always None.
+            entry = [int(r['year']), num(r['group_count']), num(r['population']), num(r['representation_pct']), None]
             if r['organization_en'] == ISC_EN:
                 rep['isc'].append(entry)
             elif r['organization_en'] == 'Public Service':
                 rep['ps'].append(entry)
             if r['year'] == '2025' and r['organization_en'] != 'Public Service':
                 rep['depts'].append([r['organization_en'], r['organization_fr'], num(r['population']),
-                                     num(r['group_count']), num(r['representation_pct'])])
+                                     num(r['group_count']), num(r['representation_pct']), None])
     rep['isc'].sort(); rep['ps'].sort()
+    rep['source'] = 'tbs-subgroups'
     rep['depts'].sort(key=lambda x: x[0])
     # Cross-check against the TBS subgroup extract already used on the page.
-    for year, cnt, total, share in rep['isc']:
+    for year, cnt, total, share, _ in rep['isc']:
         match = [s for s in d['subgroups'] if s['en'] == 'Black' and s['year'] == year]
         if len(match) != 1 or (match[0]['count'], match[0]['total'], match[0]['share']) != (cnt, total, share):
             raise SystemExit('ISC Black representation does not match the TBS subgroup extract for %s' % year)
@@ -280,25 +291,31 @@ def build():
             item = snps.setdefault(r['question_code'], {
                 'q': r['question_code'], 'en': r['measure_en'], 'fr': r['measure_fr'],
                 'better': 'higher' if SNPS_HIGHER_IS_BETTER[r['question_code']] else 'lower'})
+            year = item.setdefault('y2025', {})
             if org == ISC_EN:
-                item['ib'] = [num(r['subgroup_pct']), num(r['subgroup_n'])]
-                item['ia'] = [num(r['org_all_pct']), num(r['org_all_n'])]
+                year['g'] = [num(r['subgroup_pct']), num(r['subgroup_n'])]
+                year['a'] = [num(r['org_all_pct']), num(r['org_all_n'])]
             else:
-                item['pb'] = [num(r['subgroup_pct']), num(r['subgroup_n'])]
-                item['pa'] = [num(r['org_all_pct']), num(r['org_all_n'])]
+                year['pg'] = [num(r['subgroup_pct']), num(r['subgroup_n'])]
+                year['pa'] = [num(r['org_all_pct']), num(r['org_all_n'])]
     order = ['STA_14A', 'STA_13', 'STA_01E', 'STA_01F', 'STA_01A', 'STA_09C', 'STA_04']
     snps_list = [snps[k] for k in order if k in snps]
-    if len(snps_list) != len(order) or any(not all(k in x for k in ('ib', 'ia', 'pb', 'pa')) for x in snps_list):
+    if len(snps_list) != len(order) or any(not all(k in x['y2025'] for k in ('g', 'a', 'pg', 'pa')) for x in snps_list):
         raise SystemExit('Missing SNPS comparison rows')
 
+    for item in snps_list:
+        item['code2025'] = item['q']
     return {
         'note': 'Built by scripts/build-isc-black-toolkit.py from files already published in this repository. Do not edit by hand.',
-        'sources': SOURCES,
-        'pses': {'themes': themes, 'subs': subs, 'subgroups': subgroup_labels, 'questions': questions},
-        'branches': {'list': branches, 'questions': branch_q},
+        'group': 'black',
+        'sources': {**SOURCES, 'snps-questionnaire-2025': SNPS_QUESTIONNAIRE_2025},
+        # self: the subgroup that is the same population as g (Black respondents at ISC).
+        'pses': {'themes': themes, 'subs': subs, 'subgroups': subgroup_labels, 'self': G_BLACK, 'questions': questions},
+        'branches': {'list': branches, 'questions': branch_q, 'meta': {}},
         'representation': rep,
         'pipeline': pipeline,
         'snps': snps_list,
+        'snps_period': {'2025': SNPS_PERIOD_2025},
     }
 
 
