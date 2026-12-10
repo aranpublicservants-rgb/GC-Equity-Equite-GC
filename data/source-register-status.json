@@ -5005,6 +5005,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-gc0210-acting-occupations.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,

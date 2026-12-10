@@ -591,6 +591,25 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
   <p>GC-0200: <a href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html" data-ar1q-source>Publisher documentation</a> · <a href="data/psc/ar1q.csv" download data-ar1q-raw>Download the full published file (CSV)</a></p>
 </section>
 
+<section id="acting-appointments-by-occupation" class="cta-section" aria-labelledby="ar1bb-title">
+  <style>
+    #acting-appointments-by-occupation{border-top:2px solid #b23844;padding-top:1rem;min-width:0}
+    #acting-appointments-by-occupation .ar1bb-controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:1rem;min-width:0}
+    #acting-appointments-by-occupation .ar1bb-controls label{flex:1 1 13rem;min-width:0}
+    #acting-appointments-by-occupation select{display:block;width:100%;max-width:100%}
+    #acting-appointments-by-occupation table{width:100%;table-layout:fixed}
+    #acting-appointments-by-occupation td,#acting-appointments-by-occupation th{overflow-wrap:anywhere}
+    #acting-appointments-by-occupation td:last-child,#acting-appointments-by-occupation th:last-child{text-align:right;width:33%}
+    #acting-appointments-by-occupation button{margin-top:.65rem}
+  </style>
+  <h2 id="ar1bb-title">Acting appointments by occupational group</h2>
+  <p data-ar1bb-intro>Choose a fiscal year and region to see the published number of acting appointments for each occupational group.</p>
+  <p data-ar1bb-scope>Counts are staffing activities, not individual people or appointment rates. The series covers term and indeterminate staffing and excludes acting appointments shorter than four months, casual workers and students. The Executive (EX) category includes EX and GX appointments. The National Capital Region is separate from the rest of Ontario and Quebec. Unknown means the regional indicator is missing. An occupation without a published result is not shown; that does not mean zero.</p>
+  <div data-ar1bb-reader data-no-visual></div>
+  <noscript><p>Use the original file below. / Utilisez le fichier original ci-dessous.</p></noscript>
+  <p>GC-0210: <a data-ar1bb-source href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/ded1b8b4-df88-4149-87f0-b28c9006e29f">Publisher dataset</a> · <a href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html" data-ar1bb-method>Publisher methodology</a> · <a href="data/psc/ar1bb.csv" download data-ar1bb-original>Download the full published file (CSV)</a></p>
+</section>
+
 <section id="wave3-psc" class="gce-wave-mount" data-gce-wave="wave3" data-gce-views="psc_ar1_org_activities,psc_dashboard_org_flows,psc_ar1_separations_and_ex_lang,psc_priority_vha_drf,psc_ar6_applicants_and_audits,psc_special_studies_ee">
   <p><a href="data/wave3-psc-staffing-2026-12/psc-ar1-staffing-activities-and-org-flows.csv">Download verified PSC staffing CSV dataset / Télécharger le fichier CSV vérifié de la CFP</a></p>
 </section>
@@ -605,6 +624,7 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
 <script src="staffing.js?v=20261210-advertisements-scope"></script>
 <script src="gc-ar1-staffing.js" defer></script>
 <script src="assets/gc-ar1q-staffing.js" defer></script>
+<script src="assets/gc-ar1bb-acting-occupations.js" defer></script>
 <script src="assets/snps-2021-question-lookup.js" defer></script>
 <script src="assets/snps-wave1-subgroups.js?v=20261207" defer></script>
 <script src="gc-workspace.js?v=20261206-one-header"></script>

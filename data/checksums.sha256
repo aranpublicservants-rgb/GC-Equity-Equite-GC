@@ -221,6 +221,7 @@ c1783b8a504b71d85a5c6a92e9d00e3ba940ce45afc74cb357689e263e3049ee  assets/equity-
 399bafb7d57e0f005c80e55e6349a6c9d9380e51f35d7e2fb2e58250c640c125  assets/filipino-snps-2025-federal.csv
 a1a76b7c615b3f21316112782aacb1b270672b4a13faf470c6d89dc7d023b247  assets/fswep-browser.js
 f489bc852eee33593b845a4021c05336f04d5c469c6277dd70ba059c1ed84b2f  assets/gc-ar1-breakdowns.js
+7f9f1c7406cc142daa65a6677b3c728c45fc46cd42986d08d99d96b3bf0327da  assets/gc-ar1bb-acting-occupations.js
 0095752741b3f41f73438aec2c86af1d3b1153203e75c038ffa2d697732638e6  assets/gc-ar1q-staffing.js
 fb3a6a54c54ded3998f855c784b140583f3da5d108f249eccd401a7552250044  assets/gc-ar4-region-share.js
 c272e1f35b411e42e26c0b4eb7877f6b35f9d257237ea9ada1099db850669488  assets/gc-waves-evidence.js
@@ -732,6 +733,7 @@ d8e758f94ed623809f97e5f703612af104e9deecc73ba7bc1b5b193cc9beb2e6  data/psc/vha_1
 d3005edf5eb58242fb9d86144d3c2cd702583aae95bab1727422e2d3332c33af  data/psc/vha_3.csv
 de2c2fa6e3d0f50b3a413eb1d81ae6ebd657eba23f204816828b1db2fca7cfb5  data/psc-acting-appointments-2026-12/annual-groups.csv
 c0e322029d06a654a594150e1818b8d38aa31d0e184b6911f6c2e78652d187a9  data/psc-acting-appointments-2026-12/overall.csv
+f33c125bb7aef7efed85f63096b1bfe808ed58c25dd22d3cdcc2232624a2f5c0  data/psc-derived/ar1bb-acting-occupations.csv
 33326c319e153f4460514703750348641b0029e548858e5d396573fced167012  data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 47560f7c0a96fa7c3cb59e0abb0785be1d663ca35d042e1fadcf88d0420ff834  data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 772f480fa656a20cf257ced85324b3c1f59049fc572775f33230bf20a00c9c9b  data/pses-2022-23-equity-2026-12/pses-2022-23-equity-summary.json
@@ -4075,7 +4077,7 @@ a2fb74679d63ea4cede06456aaddea95e99c9b9e135b52134696d1d90af116bd  data/snps-wave
 0c781d110fbfc2722dae39631a3120bbf551f8e08ff0ace57175169a1a2b40e1  data/snps-wave1-2026-12/snps-wave1-summary.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
-1f335d92c24fbe016f3b0e898112bc729fd9866d11a3dc8d1f8fca1f51fb0ea2  data/source-register-status.json
+0a40e7d2ede007a4901e23bb3dfb0b5ce8a427eddec0819c4decee86b4afe284  data/source-register-status.json
 2af455a42aab0be5881e71e5ddd9ee547e5c7afd816720bc5a2f45108908a4b4  data/tbs-departmental-representation-2017-2025.json
 e195ad74f14b636febb3e438e761f2082701d673f19757877dd68e7218b2607a  data/tbs-ee-annual-reports/2021-2022-en.html.gz
 6787e56d35f593335b1d13dfa43b29ab8a56e24602f23789d3151c66d34c95b5  data/tbs-ee-annual-reports/2021-2022-fr.html.gz
