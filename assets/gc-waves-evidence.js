@@ -115,6 +115,23 @@
     }
   };
 
+  const SUMMARY_REGISTRY_PATH = "data/view-summaries.json";
+  let registryPromise = null;
+  // Summaries added to data/view-summaries.json become available without editing this file.
+  function ensureSummaryPaths(keys) {
+    if (!keys.some((k) => !WAVE_PATHS[k])) return Promise.resolve();
+    if (!registryPromise) {
+      registryPromise = loadJson(SUMMARY_REGISTRY_PATH)
+        .then((reg) => {
+          for (const [k, p] of Object.entries((reg && reg.summaries) || {})) {
+            if (!WAVE_PATHS[k] && typeof p === "string" && /^data\/[A-Za-z0-9._\/-]+\.json$/.test(p)) WAVE_PATHS[k] = p;
+          }
+        })
+        .catch(() => {});
+    }
+    return registryPromise;
+  }
+
   const cache = new Map();
   function loadJson(relPath) {
     if (!cache.has(relPath)) {
@@ -705,6 +722,7 @@
       });
       if (!pairs.length && waveAttr) waveKeys.add(waveAttr);
       try {
+        await ensureSummaryPaths(Array.from(waveKeys));
         const loaded = {};
         await Promise.all(
           Array.from(waveKeys)
@@ -794,6 +812,7 @@
           btn.textContent = isFr(box) ? "Chargement des données vérifiées..." : "Loading verified datasets...";
         }
         try {
+          await ensureSummaryPaths(Array.from(new Set(matched.map((x) => x[0]))));
           const waveKeys = Array.from(new Set(matched.map((x) => x[0]))).filter((k) => WAVE_PATHS[k]);
           const loaded = {};
           await Promise.all(
