@@ -938,6 +938,105 @@
    "departmental": 7
   },
   {
+   "id": "GC-0127",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by Region",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 6
+  },
+  {
+   "id": "GC-0133",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - Response profile data",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 6
+  },
+  {
+   "id": "GC-0135",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - List of departments",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 6
+  },
+  {
+   "id": "GC-0136",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by diploma",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 6
+  },
+  {
+   "id": "GC-0137",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by marital status",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 6
+  },
+  {
+   "id": "GC-0139",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by religion",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 6
+  },
+  {
+   "id": "GC-0140",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by visible minority subgroup",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 6
+  },
+  {
+   "id": "GC-0142",
+   "family": "PSC-surveys",
+   "name": "SNPS 2023 - By department and by type of disability",
+   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 6
+  },
+  {
+   "id": "GC-0043",
+   "family": "PSES",
+   "name": "PSES 2020",
+   "period": "2020",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 5
+  },
+  {
    "id": "GC-0110",
    "family": "PSC-surveys",
    "name": "SNPS 2021 - By department and by First Official Language",
@@ -1000,94 +1099,6 @@
    "class": "substantive",
    "missing": [
     "analysis"
-   ],
-   "departmental": 5
-  },
-  {
-   "id": "GC-0127",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by Region",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 5
-  },
-  {
-   "id": "GC-0133",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - Response profile data",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 5
-  },
-  {
-   "id": "GC-0135",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - List of departments",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 5
-  },
-  {
-   "id": "GC-0136",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by diploma",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 5
-  },
-  {
-   "id": "GC-0137",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by marital status",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 5
-  },
-  {
-   "id": "GC-0139",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by religion",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 5
-  },
-  {
-   "id": "GC-0140",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by visible minority subgroup",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 5
-  },
-  {
-   "id": "GC-0142",
-   "family": "PSC-surveys",
-   "name": "SNPS 2023 - By department and by type of disability",
-   "period": "Reference period Sep 16 2022 to Sep 15 2023 (published 2024-06-10)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
    ],
    "departmental": 5
   },
@@ -1312,6 +1323,39 @@
    "departmental": 3
   },
   {
+   "id": "GC-0034",
+   "family": "PSES",
+   "name": "PSES 2019",
+   "period": "2019",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0061",
+   "family": "PSES",
+   "name": "PSES 2022-23",
+   "period": "2022-23",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 1
+  },
+  {
+   "id": "GC-0068",
+   "family": "PSES",
+   "name": "PSES 2024",
+   "period": "2024",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 1
+  },
+  {
    "id": "GC-0076",
    "family": "PSES",
    "name": "PSES 2024",
@@ -1389,40 +1433,7 @@
    "departmental": 0
   },
   {
-   "id": "GC-0034",
-   "family": "PSES",
-   "name": "PSES 2019",
-   "period": "2019",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0043",
-   "family": "PSES",
-   "name": "PSES 2020",
-   "period": "2020",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0055",
-   "family": "PSES",
-   "name": "PSES 2022-23",
-   "period": "2022-23",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0061",
    "family": "PSES",
    "name": "PSES 2022-23",
    "period": "2022-23",
@@ -1445,17 +1456,6 @@
   },
   {
    "id": "GC-0067",
-   "family": "PSES",
-   "name": "PSES 2024",
-   "period": "2024",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0068",
    "family": "PSES",
    "name": "PSES 2024",
    "period": "2024",
@@ -2097,6 +2097,17 @@
    "missing": [
     "searchable"
    ],
+   "departmental": 6
+  },
+  {
+   "id": "GC-0270",
+   "family": "PSC-staffing",
+   "name": "Federal public service statistics - Population by department or agency (FR)",
+   "period": "March 2010 to March 2026",
+   "class": "language-twin",
+   "missing": [
+    "analysis"
+   ],
    "departmental": 5
   },
   {
@@ -2125,17 +2136,6 @@
    "id": "GC-0268",
    "family": "PSC-staffing",
    "name": "Federal public service statistics - Population of the federal public service (FR)",
-   "period": "March 2010 to March 2026",
-   "class": "language-twin",
-   "missing": [
-    "analysis"
-   ],
-   "departmental": 4
-  },
-  {
-   "id": "GC-0270",
-   "family": "PSC-staffing",
-   "name": "Federal public service statistics - Population by department or agency (FR)",
    "period": "March 2010 to March 2026",
    "class": "language-twin",
    "missing": [
