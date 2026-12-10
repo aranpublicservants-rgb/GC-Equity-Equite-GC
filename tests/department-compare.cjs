@@ -64,6 +64,33 @@ const types = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
         await p.locator('#dc-cross').locator('button.bt-download').click();
         const csv = await fs.readFile(await (await dl).path(), 'utf8');
         assert.equal(csv.trim().split(/\r\n/).length, q24All + 1, 'CSV includes the public service row and every organization');
+        // Charts use the shared palette, show exact comparison values and have a direct SVG export.
+        const chart = p.locator('#dc-cross .dc-chart');
+        assert.equal(await chart.count(), 1);
+        const chartCount = await chart.locator('.bt-bar-row').count();
+        assert.ok(chartCount >= 2 && chartCount <= 16 && chartCount % 2 === 0, 'paired group/comparator bars with a bounded preview');
+        const svgEvent = p.waitForEvent('download');
+        await chart.locator('button.bt-chart-download').click();
+        const svg = await fs.readFile(await (await svgEvent).path(), 'utf8');
+        assert.match(svg, /<svg[\s>]/);
+        assert.match(svg, /#346397/);
+        assert.match(svg, /#163b57/);
+        assert.match(svg, /<desc[\s>]/);
+        // A topic filter affects only the gap table, not the overall findings.
+        const summaryBefore = await p.locator('#dept-compare .bt-signal-list').innerText();
+        const theme = Object.keys(data.themes)[0];
+        await p.selectOption('#dc-theme', theme);
+        assert.equal(await p.locator('#dept-compare .bt-signal-list').innerText(), summaryBefore);
+        assert.match(await p.locator('#dc-gaps button.bt-download').innerText(), fr ? /thème sélectionné/ : /selected topic/);
+        await p.selectOption('#dc-theme', 'all');
+        // Representation uses the exact 2025 and 2021 rows, never an older substitute.
+        const formatter = new Intl.NumberFormat(fr ? 'fr-CA' : 'en-CA', {maximumFractionDigits: 1});
+        const repRows = await p.locator('#dc-representation tbody tr').evaluateAll(rs => rs.map(r => [r.cells[0].textContent, r.cells[1].textContent]));
+        for (const [orgName, value] of repRows) {
+          const o = data.orgs.find(o => o[lang] === orgName);
+          const v = o.tbs.find(r => r[0] === 2025)?.[3];
+          assert.equal(value, typeof v === 'number' ? formatter.format(v) + (fr ? ' %' : '%') : fr ? 'Non publié' : 'Not published');
+        }
         // Change organization and question
         await p.selectOption('#dc-org', data.orgs[2].id);
         assert.match(await p.locator('#dept-compare .bt-signal-list').innerText(), new RegExp(data.orgs[2][lang].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));

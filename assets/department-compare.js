@@ -46,7 +46,7 @@
   const plain = s => String(s).replace(/^Question\s+[0-9A-Za-z_]+\.\s*/u, '').trim();
   const params = new URLSearchParams(location.search);
   const hasOthers = () => !!W().o;
-  const state = {org: params.get('dept') || '', q: params.get('dq') || 'Q24', comp: '', sort: 'gap', theme: 'all'};
+  const state = {org: params.get('dept') || '', q: params.get('dq') || 'Q24', comp: params.get('dccomp') || '', sort: params.get('dcsort') || 'gap', theme: params.get('dctheme') || 'all'};
   let D, section;
   const site = new URL('../', script.src);
 
@@ -77,6 +77,70 @@
       setTimeout(() => URL.revokeObjectURL(href), 1000);
     });
   }
+  // Reuse the ISC group toolkit's coordinated blue bars and responsive labels.
+  // Exact values remain in the neighbouring table; no missing results are estimated.
+  function comparisonChart(parent, title, context, groupLabel, comparatorLabel, rows, name) {
+    const fig = el('figure', parent, null, 'bt-bars dc-chart');
+    el('figcaption', fig, title);
+    el('p', fig, context, 'bt-note');
+    const chartRows = [];
+    for (const item of rows) {
+      for (const [label, value, mark] of [[groupLabel, item.a, true], [comparatorLabel, item.b, false]]) {
+        const fullLabel = item.label + ' · ' + label;
+        const row = el('div', fig, null, 'bt-bar-row' + (mark ? ' bt-mark' : ''));
+        el('span', row, fullLabel, 'bt-bar-label');
+        const track = el('span', row, null, 'bt-track');
+        track.setAttribute('aria-hidden', 'true');
+        if (isPct(value)) el('span', track, null, 'bt-fill').style.inlineSize = value + '%';
+        el('span', row, pct(value), 'bt-bar-value');
+        chartRows.push({label: fullLabel, value, mark});
+      }
+    }
+    const button = el('button', fig, t('Download chart (SVG)', 'Télécharger le graphique (SVG)'), 'bt-chart-download');
+    button.type = 'button';
+    button.setAttribute('aria-label', button.textContent + ': ' + title);
+    button.addEventListener('click', () => {
+      const ns = 'http://www.w3.org/2000/svg';
+      const node = (p, tag, attrs, value) => {
+        const n = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+        if (value !== undefined) n.textContent = value;
+        if (p) p.append(n);
+        return n;
+      };
+      const wrap = value => {
+        const lines = []; let line = '';
+        for (const word of value.split(/\s+/u)) {
+          if (line && line.length + word.length + 1 > 83) { lines.push(line); line = ''; }
+          line += (line ? ' ' : '') + word;
+        }
+        if (line) lines.push(line);
+        return lines;
+      };
+      const heading = wrap(title), details = wrap(context);
+      const data = chartRows.map(x => ({...x, lines: wrap(x.label)}));
+      const height = 68 + (heading.length + details.length) * 22 + data.reduce((h, x) => h + x.lines.length * 20 + 34, 0);
+      const svg = node(null, 'svg', {width: 900, height, viewBox: '0 0 900 ' + height, role: 'img', 'aria-labelledby': 'chart-title chart-desc', 'xml:lang': lang});
+      node(svg, 'title', {id: 'chart-title'}, title);
+      node(svg, 'desc', {id: 'chart-desc'}, context + ' ' + chartRows.map(x => x.label + ': ' + pct(x.value)).join('; '));
+      node(svg, 'rect', {width: 900, height, fill: '#ffffff'});
+      const text = (x, y, value, weight = 400) => node(svg, 'text', {x, y, fill: '#172f42', 'font-family': 'system-ui,sans-serif', 'font-size': 16, 'font-weight': weight}, value);
+      let y = 30;
+      for (const line of heading) { text(24, y, line, 700); y += 22; }
+      for (const line of details) { text(24, y, line); y += 22; }
+      y += 12;
+      for (const item of data) {
+        for (const line of item.lines) { text(24, y, line, item.mark ? 700 : 400); y += 20; }
+        node(svg, 'rect', {x: 24, y: y - 10, width: 720, height: 13, rx: 3, fill: '#e6eef6'});
+        if (isPct(item.value)) node(svg, 'rect', {x: 24, y: y - 10, width: 720 * item.value / 100, height: 13, rx: 3, fill: item.mark ? '#163b57' : '#346397'});
+        text(765, y + 2, pct(item.value), 600);
+        y += 34;
+      }
+      const href = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], {type: 'image/svg+xml;charset=utf-8'}));
+      const a = el('a', document.body); a.href = href; a.download = group + '-' + name + '-' + lang + '.svg'; a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(href), 1000);
+    });
+  }
   function sources(parent, keys) {
     const p = el('p', parent, t('Source: ', 'Source : '), 'bt-source');
     keys.forEach((k, i) => { if (i) p.append(' · '); const a = el('a', p, D.sources[k][lang]); a.href = D.sources[k]['url_' + lang]; });
@@ -102,16 +166,17 @@
     ps: {label: t(`${W().g} across the public service`, `${cap(W().g)} de l’ensemble de la fonction publique`), short: t(`${W().gs}, public service`, `${W().gs}, fonction publique`)},
   });
   const compValue = (o, i, comp) => comp === 'ps' ? ps().v[i][0] : comp === 'others' ? o.v[i][2] : o.v[i][1];
-  function rowsFor(o, comp) {
+  function rowsFor(o, comp, theme = 'all') {
     return D.questions.map((q, i) => {
       const b = o.v[i][0], c = compValue(o, i, comp);
       if (!b || !c) return null;
       return {q, b: b[0], nb: b[1], c: c[0], nc: c[1], gap: b[0] - c[0]};
-    }).filter(r => r && (state.theme === 'all' || r.q.theme === state.theme)).sort((a, b) => a.gap - b.gap || a.q.id.localeCompare(b.q.id));
+    }).filter(r => r && (theme === 'all' || r.q.theme === theme)).sort((a, b) => a.gap - b.gap || a.q.id.localeCompare(b.q.id));
   }
   function share() {
     const u = new URL(location.href);
-    u.searchParams.set('lang', lang); u.searchParams.set('dept', state.org); u.searchParams.set('dq', state.q); u.hash = 'dept-compare';
+    u.searchParams.set('lang', lang); u.searchParams.set('dept', state.org); u.searchParams.set('dq', state.q);
+    u.searchParams.set('dccomp', state.comp); u.searchParams.set('dcsort', state.sort); u.searchParams.set('dctheme', state.theme); u.hash = 'dept-compare';
     return u.href;
   }
   const refocus = id => document.getElementById(id)?.focus();
@@ -119,7 +184,9 @@
   function draw() {
     fr = isFr(); lang = fr ? 'fr' : 'en';
     nf = new Intl.NumberFormat(fr ? 'fr-CA' : 'en-CA', {maximumFractionDigits: 1});
-    if (!state.comp) state.comp = hasOthers() ? 'others' : 'all';
+    if (!['all', 'ps', ...(hasOthers() ? ['others'] : [])].includes(state.comp)) state.comp = hasOthers() ? 'others' : 'all';
+    if (!['gap', 'black', 'name'].includes(state.sort)) state.sort = 'gap';
+    if (state.theme !== 'all' && !Object.hasOwn(D.themes, state.theme)) state.theme = 'all';
     const C = COMP();
     const local = hasOthers() ? 'others' : 'all';
     section.replaceChildren();
@@ -136,7 +203,7 @@
     // Findings
     const vsLocal = rowsFor(o, local), vsPs = rowsFor(o, 'ps');
     const worse = vsLocal.filter(r => r.gap <= -READING_LINE), fw = vsPs.filter(r => r.gap <= -READING_LINE);
-    const top = rs => rs.slice(0, 3).map(r => `${r.q.id} (${pct(r.b)} ${t('compared with', 'contre')} ${pct(r.c)})`).join('; ');
+    const top = rs => rs.slice(0, 3).map(r => `${plain(r.q[lang])} (${pct(r.b)} ${t('compared with', 'contre')} ${pct(r.c)})`).join('; ');
     const items = [];
     items.push([t('Survey answers within the organization', 'Réponses au sondage au sein de l’organisation'),
       t(`${W().g} at ${orgName(o)} gave the most positive answer at least ${READING_LINE} points less often than ${low(C[local].label)} on ${worse.length} of ${vsLocal.length} questions.`,
@@ -173,6 +240,7 @@
     copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(share()); status.textContent = t('Link copied.', 'Lien copié.'); } catch { status.textContent = share(); } });
     if (o.id === '17') { const a = el('a', copyRow, W().iscText); a.href = new URL(W().isc, site).href; }
     copyRow.append(status);
+    sources(section, ['pses', ...(Object.keys(D.orgs[0].snps).length ? ['snps-2025'] : []), ...(D.orgs.some(x => x.tbs.some(r => isPct(r[4]))) ? ['tbs-representation'] : ['tbs-subgroups'])]);
 
     // Largest gaps in one organization
     const block = el('div', section, null, 'bt-block');
@@ -182,14 +250,19 @@
     const comps = (hasOthers() ? ['others'] : []).concat(['all', 'ps']);
     field(c2, 'dc-comp', t('Compare with', 'Comparer avec'), comps.map(k => [k, C[k].label]), state.comp, v => { state.comp = v; draw(); refocus('dc-comp'); });
     field(c2, 'dc-theme', t('Topic', 'Thème'), [['all', t('All topics', 'Tous les thèmes')], ...Object.entries(D.themes).map(([id, n]) => [id, n[lang]])], state.theme, v => { state.theme = v; draw(); refocus('dc-theme'); });
-    const rows = rowsFor(o, state.comp);
+    const rows = rowsFor(o, state.comp, state.theme);
     const shown = rows.filter(r => r.gap < 0).slice(0, 15);
+    if (shown.length) comparisonChart(block,
+      t('2024 employee survey: largest gaps for ' + orgName(o), 'Sondage auprès des fonctionnaires de 2024 : plus grands écarts pour ' + orgName(o)),
+      t('First five questions with the largest unfavourable gaps. The table below includes up to 15; the CSV includes all comparable questions in the selected topic.', 'Cinq questions présentant les plus grands écarts défavorables. Le tableau ci-dessous en présente jusqu’à 15; le CSV comprend toutes les questions comparables du thème sélectionné.'),
+      cap(W().g), C[state.comp].label,
+      shown.slice(0, 5).map(r => ({label: plain(r.q[lang]) + ' · ' + r.q['means_' + lang], a: r.b, b: r.c})), 'gaps-' + o.id);
     if (shown.length) table(block, t('The 15 largest gaps where the group was less positive', 'Les 15 plus grands écarts défavorables au groupe'),
       [t('Question', 'Question'), t('What is counted', 'Ce qui est mesuré'), t(`${W().gs}, organization`, `${W().gs}, organisation`), C[state.comp].short, t('Difference (points)', 'Écart (points)'), t('Group responses (rounded)', 'Réponses du groupe (arrondies)')],
       shown.map(r => [r.q.id + ' · ' + plain(r.q[lang]), r.q['means_' + lang], pct(r.b), pct(r.c), pts(r.gap), int(r.nb)]), i => shown[i].gap <= -READING_LINE);
-    else el('p', block, t('No question in this selection shows the group as less positive.', 'Aucune question de cette sélection ne montre de résultat moins favorable pour le groupe.'));
+    else el('p', block, rows.length ? t('No question in this selection shows the group as less positive.', 'Aucune question de cette sélection ne montre de résultat moins favorable pour le groupe.') : t('No comparable published results for this selection.', 'Aucun résultat comparable publié pour cette sélection.'));
     const a2 = el('div', block, null, 'bt-actions');
-    csvButton(a2, t('Download every question for this organization (CSV)', 'Télécharger toutes les questions de cette organisation (CSV)'), 'survey-' + o.id, () =>
+    csvButton(a2, t('Download comparable questions in the selected topic (CSV)', 'Télécharger les questions comparables du thème sélectionné (CSV)'), 'survey-' + o.id, () =>
       [[t('Organization', 'Organisation'), t('Question code', 'Code de la question'), t('Question', 'Question'), t('What is counted', 'Ce qui est mesuré'), cap(W().g) + ' (%)', t('Group responses (rounded)', 'Réponses du groupe (arrondies)'), C[state.comp].label + ' (%)', t('Comparison responses (rounded)', 'Réponses, comparaison (arrondies)'), t('Difference (percentage points)', 'Écart (points de pourcentage)')]]
         .concat(rows.map(r => [orgName(o), r.q.id, plain(r.q[lang]), r.q['means_' + lang], r.b, r.nb, r.c, r.nc, r.gap])));
     sources(block, ['pses']);
@@ -211,8 +284,17 @@
     const all = D.orgs.map(x => ({o: x, b: x.v[qi][0], a: compValue(x, qi, local)})).filter(x => x.b && x.a).map(x => ({...x, gap: x.b[0] - x.a[0]}));
     const psRow = all.find(x => x.o.id === '00');
     const orgs2 = all.filter(x => x.o.id !== '00').sort(state.sort === 'gap' ? (a, b) => a.gap - b.gap : state.sort === 'black' ? (a, b) => a.b[0] - b.b[0] : (a, b) => orgName(a.o).localeCompare(orgName(b.o), lang));
-    el('p', cross, t(`${orgs2.length} organizations have a published result for ${low(W().g)} on ${q.id}. Across the public service: ${pct(psRow?.b[0])} of ${low(W().g)} and ${pct(psRow?.a[0])} of ${hasOthers() ? low(W().o) : 'all respondents'}.`,
-      `${orgs2.length} organisations ont un résultat publié pour les ${W().g} à la question ${q.id}. Dans l’ensemble de la fonction publique : ${pct(psRow?.b[0])} des ${W().g} et ${pct(psRow?.a[0])} des ${hasOthers() ? W().o : 'répondants dans leur ensemble'}.`), 'bt-summary');
+    el('p', cross, t(`${orgs2.length} organizations have both published comparison results for ${low(W().g)} on ${q.id}. Across the public service: ${pct(psRow?.b[0])} of ${low(W().g)} and ${pct(psRow?.a[0])} of ${hasOthers() ? low(W().o) : 'all respondents'}.`,
+      `${orgs2.length} organisations ont les deux résultats publiés nécessaires à la comparaison pour les ${W().g} à la question ${q.id}. Dans l’ensemble de la fonction publique : ${pct(psRow?.b[0])} des ${W().g} et ${pct(psRow?.a[0])} des ${hasOthers() ? W().o : 'répondants dans leur ensemble'}.`), 'bt-summary');
+    const chartOrgs = orgs2.slice(0, 6);
+    const selected = orgs2.find(x => x.o.id === state.org);
+    if (selected && !chartOrgs.includes(selected)) chartOrgs.push(selected);
+    if (psRow) chartOrgs.unshift(psRow);
+    if (chartOrgs.length) comparisonChart(cross,
+      t('2024 employee survey: ', 'Sondage auprès des fonctionnaires de 2024 : ') + plain(q[lang]),
+      q['means_' + lang] + '. ' + t('Public service comparator where available, first six organizations in the selected order, and your selected organization if available. All comparable organizations remain in the table and CSV.', 'Comparateur de la fonction publique si disponible, six premières organisations selon le tri sélectionné et votre organisation si disponible. Toutes les organisations comparables figurent dans le tableau et le CSV.'),
+      cap(W().g), hasOthers() ? cap(W().o) : t('All respondents', 'Ensemble des répondants'),
+      chartOrgs.map(x => ({label: orgName(x.o), a: x.b[0], b: x.a[0]})), 'question-' + q.id);
     table(cross, q.id + ' · ' + t('the group and the comparison, by organization, 2024', 'le groupe et la comparaison, par organisation, 2024'),
       [t('Organization', 'Organisation'), cap(W().g), C[local].short, t('Difference (points)', 'Écart (points)'), t('Group responses (rounded)', 'Réponses du groupe (arrondies)')],
       orgs2.map(x => [orgName(x.o), pct(x.b[0]), pct(x.a[0]), pts(x.gap), int(x.b[1])]), i => orgs2[i].o.id === state.org);
@@ -231,18 +313,18 @@
     const withWfa = D.orgs.some(x => x.tbs.some(r => isPct(r[4])));
     el('h3', rep2, withSnps ? t('Representation and staffing survey results, every organization', 'Représentation et sondage sur la dotation, toutes les organisations') : t('Representation, every organization', 'Représentation, toutes les organisations'));
     const repRows = D.orgs.slice(1).filter(x => x.tbs.length || Object.keys(x.snps).length).sort((a, b) => orgName(a).localeCompare(orgName(b), lang));
-    const last = x => x.tbs.at(-1), first = x => x.tbs.find(r => r[0] === 2021);
-    const head = [t('Organization', 'Organisation'), t('Share, 2025', 'Part, 2025')].concat(withWfa ? [t('Availability', 'Disponibilité'), t('Share minus availability (points)', 'Part moins disponibilité (points)')] : []).concat([t('Change since 2021 (points)', 'Variation depuis 2021 (points)')])
+    const last = x => x.tbs.find(r => r[0] === 2025), first = x => x.tbs.find(r => r[0] === 2021);
+    const head = [t('Organization', 'Organisation'), t('Share, 2025', 'Part, 2025')].concat(withWfa ? [t('Availability', 'Disponibilité'), t('Share minus availability (points)', 'Part moins disponibilité (points)')] : []).concat([t('Change from 2021 to 2025 (points)', 'Variation de 2021 à 2025 (points)')])
       .concat(withSnps ? [t('Staffing bias or barrier, group (2025)', 'Préjugé ou obstacle à la dotation, groupe (2025)'), hasOthers() ? t('Same, others', 'Idem, autres') : t('Same, all respondents', 'Idem, ensemble des répondants')] : []);
     table(rep2, withSnps ? t('Representation (core public administration) and 2025 staffing barriers, by organization', 'Représentation (administration publique centrale) et obstacles à la dotation en 2025, par organisation') : t('Representation (core public administration), by organization', 'Représentation (administration publique centrale), par organisation'), head,
       repRows.map(x => {
         const l = last(x), f = first(x);
         return [orgName(x), l ? pct(l[3]) : na()].concat(withWfa ? [l ? pct(l[4]) : na(), l && isPct(l[3]) && isPct(l[4]) ? pts(Math.round((l[3] - l[4]) * 10) / 10) : na()] : [])
-          .concat([l && f && isPct(f[3]) ? pts(Math.round((l[3] - f[3]) * 10) / 10) : na()])
+          .concat([l && f && isPct(l[3]) && isPct(f[3]) ? pts(Math.round((l[3] - f[3]) * 10) / 10) : na()])
           .concat(withSnps ? [pct(x.snps.STA_14A?.[0]), pct(hasOthers() ? x.snps.STA_14A?.[4] : x.snps.STA_14A?.[2])] : []);
       }), i => repRows[i].id === state.org);
     const a4 = el('div', rep2, null, 'bt-actions');
-    csvButton(a4, t('Download these rows (CSV)', 'Télécharger ces lignes (CSV)'), 'representation-staffing', () => {
+    csvButton(a4, t('Download all published years and staffing measures (CSV)', 'Télécharger toutes les années et mesures de dotation publiées (CSV)'), 'representation-staffing', () => {
       const out = [[t('Organization', 'Organisation'), t('Source', 'Source'), t('Year', 'Année'), t('Measure', 'Mesure'), t('Group (%)', 'Groupe (%)'), t('Group count or weighted base', 'Nombre ou base pondérée du groupe'), t('All (%)', 'Ensemble (%)'), t('Population or weighted base', 'Population ou base pondérée'), t('Others (%)', 'Autres (%)'), t('Workforce availability (%)', 'Disponibilité (%)')]];
       for (const x of D.orgs) {
         for (const r of x.tbs) out.push([orgName(x), 'TBS', r[0], t('Share of staff counted for employment equity', 'Part de l’effectif visé'), r[3], r[1], '', r[2], '', r[4] ?? '']);
@@ -297,5 +379,10 @@
       new MutationObserver(() => place()).observe(host, {childList: true});
       new MutationObserver(() => place()).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
     })
-    .catch(() => {});
+    .catch(() => {
+      if (section?.isConnected) return;
+      const host = document.querySelector('main') || document.body;
+      const message = el('p', host, t('Department comparison data could not be loaded. The other evidence on this page remains available. Reload the page to try again.', 'Les données de comparaison des ministères n’ont pas pu être chargées. Les autres données de cette page restent accessibles. Rechargez la page pour réessayer.'), 'bt-note');
+      message.setAttribute('role', 'status');
+    });
 })();
