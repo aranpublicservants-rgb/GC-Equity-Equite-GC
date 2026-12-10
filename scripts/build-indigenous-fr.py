@@ -118,7 +118,7 @@ S['representation'] = '''<section class="view" id="view-representation">
 </section>'''.replace('%(b)s', BASE)
 
 S['staffing'] = '''<section class="view" id="view-staffing">
-  <h2>Recrutement et dotation</h2>
+  <h2>Recrutement et dotation</h2><p class="fswep-link"><a lang="fr-CA" href="../../youth-and-students/?lang=fr#fswep-external-appointments">Voir les nominations externes de personnes autochtones dans le cadre du PFETE</a></p>
 ''' + snps_card + '''
 
   <p class="lede">La représentation résulte des personnes qui entrent et de celles qui progressent. Voici les étapes de dotation où les candidats autochtones sont le plus souvent perdus, selon les vérifications de la Commission de la fonction publique et son tableau de bord de dotation. Les chiffres ci-dessous valent pour l’ensemble de la fonction publique; ce sont les données de dotation de votre organisme qui permettent de passer du constat à l’action, et la dernière section explique comment les demander.</p>
@@ -339,6 +339,22 @@ WAVE2_FR = '<section id="wave2-pses" class="gce-wave-mount" data-gce-wave="wave2
 out = re.sub(r'<section id="wave2-pses".*?</section>', lambda m: WAVE2_FR, out, count=1, flags=re.S)
 PSES22_FR = '<section id="pses-2022-23-equity" class="gce-wave-mount" data-gce-wave="pses2022ee" data-gce-views="pses2022_ee_fps" data-gce-focus="Autochtone,Premières Nations,inuits,métis" data-gce-lang="fr">\n  <p><a href="../../data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv">Télécharger le fichier CSV vérifié du SAFF 2022-2023 sur l’équité</a></p>\n</section>'
 out = re.sub(r'<section id="pses-2022-23-equity".*?</section>', lambda m: PSES22_FR, out, count=1, flags=re.S)
+WAVE3_FR = '<section id="wave3-psc" class="gce-wave-mount" data-gce-wave="wave3" data-gce-views="psc_ar4_equity_funnel,psc_special_studies_ee" data-gce-focus="Autochtone,Indigenous" data-gce-lang="fr">\n  <p><a href="../../data/wave3-psc-staffing-2026-12/psc-special-studies-ee-separations-acting-nonadv-citizenship.csv">Télécharger le fichier CSV vérifié de dotation de la CFP</a></p>\n</section>'
+out = re.sub(r'<section id="wave3-psc".*?</section>', lambda m: WAVE3_FR, out, count=1, flags=re.S)
+# GC-0227 uses the same reader and source on both pages. Localize just its fallback markup.
+ar4_region = re.findall(r'<section id="gc-0227-regional-shares"[^>]*>.*?</section>', out, flags=re.S)
+assert len(ar4_region) == 1, ('GC-0227 regional section', len(ar4_region))
+ar4_region_en = ar4_region[0]
+ar4_region_fr = once(ar4_region_en, 'data-gce-ar4-region-lang="en"', 'data-gce-ar4-region-lang="fr"')
+ar4_region_fr = once(ar4_region_fr, '>Share of appointments by region</h3>', '>Part des nominations par région</h3>')
+ar4_region_fr = once(
+    ar4_region_fr,
+    '<a href="../../staffing.html?lang=en#detail">Compare all four groups on Staffing</a>',
+    '<a href="../../staffing.html?lang=fr#detail">Comparer les quatre groupes dans la page Dotation</a>',
+)
+out = once(out, ar4_region_en, ar4_region_fr)
+FR_WAVE4_TBS = '<section id="wave4-tbs" class="gce-wave-mount" data-gce-wave="wave4" data-gce-views="tbs_dept_ee_2017_2025,tbs_ex_2025_equity_levels,employers_separate_and_dept_ee" data-gce-focus="Autochtone" data-gce-lang="fr">\n  <p><a href="../../data/wave4-tbs-employers-2026-12/tbs-departmental-representation-women-indigenous-pwd-vm-black.csv">Télécharger le fichier CSV vérifié du SCT et des employeurs</a></p>\n</section>'
+out = re.sub(r'<section id="wave4-tbs".*?</section>', lambda m: FR_WAVE4_TBS, out, count=1, flags=re.S)
 if '--check' in sys.argv:
     sys.exit(0 if OUT.read_text() == out else 1)
 OUT.write_text(out)

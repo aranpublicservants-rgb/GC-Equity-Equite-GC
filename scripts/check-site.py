@@ -118,6 +118,8 @@ for org,rec in series['orgs'].items():
 assert all(set(q)<=set(snps['questions']) and all(isinstance(x,int) and 0<=x<=100 for x in q.values()) for rec in snps['orgs'].values() for g,q in rec.items() if g!='fr')
 # Public Service Commission files: each CSV matches the inventory checksum and the derived JSON files are current.
 subprocess.run(['python3','scripts/build-psc-data.py','--check'],cwd=ROOT,check=True,capture_output=True)
+# The compact acting cut is generated data, not an original PSC publisher file.
+subprocess.run(['python3','scripts/build-gc0210-acting-occupations.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['python3','scripts/build-staffing-static.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['python3','scripts/build-sources-static.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['python3','scripts/build-executive-population.py','--check'],cwd=ROOT,check=True)
