@@ -578,13 +578,13 @@
         '<div class="gce-wv-actions"><button type="button" class="gce-wv-btn" id="' +
         uid +
         '-dl">' +
-        esc(fr ? "Télécharger les lignes affichées (CSV)" : "Download displayed rows (CSV)") +
+        esc(fr ? "Télécharger les lignes filtrées (CSV)" : "Download filtered rows (CSV)") +
         "</button>" +
         (csvHref
           ? '<a class="gce-wv-btn secondary" href="' +
             esc(csvHref) +
             '" download>' +
-            esc(fr ? "Télécharger le CSV complet vérifié" : "Download full verified CSV") +
+            esc(fr ? "Télécharger le jeu de données complet (CSV)" : "Download entire dataset (CSV)") +
             "</a>"
           : "") +
         moreBtn +
