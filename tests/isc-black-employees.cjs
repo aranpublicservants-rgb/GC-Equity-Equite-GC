@@ -17,10 +17,10 @@ const server=http.createServer(async(req,res)=>{
     const name=decodeURIComponent(url.pathname.slice(pathPrefix.length));let f;
     if(url.pathname.startsWith(pathPrefix+current)){
       const tail=name.slice(current.length);
-      if(!['','index.html','fr.html','page.css','barrier-finder.css','page.js','reader-layout.css','matched-comparisons.js','barrier-synthesis.js','copy-comparison-link.js','isc-black-pses-2022-23-en.csv','isc-black-pses-2022-23-fr.csv'].includes(tail))throw Error('Unknown');
+      if(!['','index.html','fr.html','page.css','barrier-finder.css','page.js','reader-layout.css','matched-comparisons.js','barrier-synthesis.js','copy-comparison-link.js','barrier-toolkit.js','barrier-toolkit.css','isc-black-pses-2022-23-en.csv','isc-black-pses-2022-23-fr.csv'].includes(tail))throw Error('Unknown');
       f=path.join(root,current,tail||'index.html');
     }else if(name==='isc/racialized-employees/data.json')f=localData;
-    else if(['isc/data/isc-black-matched-comparisons.json','isc/data/isc-q24-other-published-groups.json'].includes(name))f=path.join(root,name);
+    else if(['isc/data/isc-black-matched-comparisons.json','isc/data/isc-q24-other-published-groups.json','isc/data/isc-black-toolkit.json'].includes(name))f=path.join(root,name);
     else if(['isc/branch-comparison.css','isc/branch-comparison.js'].includes(name))f=path.join(root,name);
     else if(['gc-shared-shell.js','gc-shared-shell.css','gc-option-descriptions.css','gc-option-descriptions.js'].includes(name))f=path.join(localShared,name);
     else if(['assets/data-visuals.js','assets/data-visuals.css','assets/pses-explorer.js','gc-staffing-explorer.js'].includes(name))f=path.join(root,name);
@@ -103,7 +103,7 @@ try{
    assert.match(await pses.locator('tbody tr').first().innerText(),/(Yes|Oui)\s+15\s+9\s+10\s+155\s+3[ ,\u00a0\u202f]?325\s+4[ ,\u00a0\u202f]?410/);
    assert.ok(!(await pses.innerText()).includes('9,475'),'different federal scope never appears');
    const sections=await p.locator('#main > section[id]').evaluateAll(x=>x.map(e=>e.id));
-   assert.deepEqual(sections,['matched-workplace-comparisons','isc-black-barrier-finder','branches','experience','representation','staffing-survey','appointments','trends','sources']);
+   assert.deepEqual(sections,['key-findings','matched-workplace-comparisons','isc-black-barrier-finder','survey-gaps','question-view','branches','branch-gaps','experience','representation','representation-compare','staffing-survey','staffing-compare','appointments','staffing-pipeline','trends','evidence-gaps','sources']);
    const trendFigures=p.locator('#trends figure.isc-trend-figure');
    await trendFigures.first().locator('svg').first().waitFor();
    assert.equal(await trendFigures.count(),2,'one figure per staffing and survey pairing');
@@ -303,7 +303,7 @@ try{
   try{
    const p=await off.newPage();
    assert.equal((await p.goto(new URL(current+(lang==='fr'?'fr.html':''),base).href)).status(),200);
-   assert.equal(await p.locator('#sources a').count(),7);
+   assert.equal(await p.locator('#sources a').count(),10,'source links plus three toolkit extracts');
    const historical=p.locator('#appointments #historical-mobility');
    assert.equal(await historical.locator('h3').count(),1,'historical table is separate from PSC heading');
    assert.equal(await historical.locator('tbody tr').count(),4);
