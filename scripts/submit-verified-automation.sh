@@ -58,7 +58,7 @@ if "$generated_only"; then
   # Never retire a newer candidate that opened concurrently.
   new_number="${pr##*/}"
   [[ "$new_number" =~ ^[0-9]+$ ]] || exit 1
-  pending="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" |
+  matching="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" |
     jq -sr --arg prefix "automation/$kind-" --arg title "$title" --arg repo "$GITHUB_REPOSITORY" --argjson newest "$new_number" '
       add[] | select(.number < $newest and .title == $title)
       | select(.head.ref | startswith($prefix))
