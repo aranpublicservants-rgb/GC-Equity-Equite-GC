@@ -101,6 +101,40 @@
             "Part des femmes dans chaque groupe"
           ]
         ]
+      },
+      {
+        "id": "women-staffing-movements",
+        "legendEn": "Show hires, promotions and separations for",
+        "legendFr": "Afficher les embauches, les promotions et les départs pour",
+        "tables": [
+          [
+            "t16",
+            "Core public administration, 2016–17 to 2024–25",
+            "Administration publique centrale, de 2016-2017 à 2024-2025"
+          ],
+          [
+            "t17",
+            "Executives, 2024–25",
+            "Cadres, 2024-2025"
+          ]
+        ]
+      },
+      {
+        "id": "women-promotion-comparators",
+        "legendEn": "Compare relative promotion rates",
+        "legendFr": "Comparer les taux de promotion relatifs",
+        "tables": [
+          [
+            "t18",
+            "Within women and within men",
+            "Femmes entre elles et hommes entre eux"
+          ],
+          [
+            "t19",
+            "Women and men within each group",
+            "Femmes et hommes au sein de chaque groupe"
+          ]
+        ]
       }
     ],
     "pride-fierte/index.html": [
