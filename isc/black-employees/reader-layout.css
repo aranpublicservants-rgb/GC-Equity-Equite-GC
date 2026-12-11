@@ -137,3 +137,22 @@ body.isc-black-evidence .isc-reader-facts a span{margin-block-start:0}
 #main [data-mwc-copy] button{max-inline-size:100%;min-block-size:44px;white-space:normal}
 #main [data-mwc-copy] input{box-sizing:border-box;max-inline-size:100%;min-inline-size:0;inline-size:min(100%,32rem)}
 #main [data-mwc-copy] [role=status]:empty{display:none}
+
+/* This static archive table keeps its native grid and wraps within its own scroll region. */
+body.isc-black-evidence #historical-mobility .isc-reader-history{min-inline-size:0}
+body.isc-black-evidence #historical-mobility .isc-reader-history :is(th,td,caption){overflow-wrap:anywhere}
+@media print{
+  body.isc-black-evidence #historical-mobility .isc-reader-history{overflow:visible}
+  body.isc-black-evidence #historical-mobility .isc-reader-history table{min-inline-size:0}
+}
+
+/* Keep the Black page's own findings readable at narrow widths and enlarged text. */
+@media screen and (max-width:480px){
+  body.isc-black-evidence #key-findings > #bt-signals-output > .bt-signal-list{
+    grid-template-columns:minmax(0,1fr);
+  }
+  body.isc-black-evidence #key-findings > #bt-signals-output > .bt-signal-list > li{
+    min-inline-size:0;
+    overflow-wrap:anywhere;
+  }
+}
