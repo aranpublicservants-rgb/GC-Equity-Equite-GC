@@ -109,7 +109,18 @@ const base=process.env.GCE_TEST_LIVE_BASE || 'http://127.0.0.1:8392/';
    const p=await ctx.newPage();
    assert.equal((await p.goto(new URL('racialized-racises/asian/'+name,base).href)).status(),200);
    assert.equal(await p.locator('main table').count(),5);
-   assert.equal(await p.locator('main a[download], main a[href$=".csv"]').count(),6);
+   // Preserve all six existing static downloads and verify the four new placements independently.
+   const allCsv=p.locator('main a[download], main a[href$=".csv"]');
+   assert.equal(await allCsv.count(),10);
+   const placed=p.locator('main section[data-gce-placement] a[href$=".csv"]');
+   assert.equal(await placed.count(),4);
+   const csvPaths=await placed.evaluateAll(xs=>xs.map(a=>a.getAttribute('href')).sort());
+   assert.deepEqual(csvPaths,[
+    '../../data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv',
+    '../../data/wave2-pses-2026-12/pses-2024-ee-intersectional-and-subgroups.csv',
+    '../../data/wave5-silos-fte-2026-12/racialized-and-black-executives-cross-placed.csv',
+    '../../data/wave8-pses-data-2026-12/snps-2023-vs-2025-vm-subgroups-and-disability-trends.csv'
+   ]);
    assert.equal(await p.locator('#organization-filter').isVisible(),false);
    await ctx.close();
   }
