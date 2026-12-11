@@ -11,19 +11,19 @@
  },
  "eligibleTotals": {
   "Integrated": 151,
-  "Integrated (dedicated)": 64,
-  "Download only": 58,
-  "Citation only": 88,
-  "Not integrated": 13,
+  "Integrated (dedicated)": 74,
+  "Download only": 59,
+  "Citation only": 78,
+  "Not integrated": 12,
   "Held or excluded": 8,
   "eligible": 382
  },
  "allTotals": {
   "Integrated": 151,
-  "Integrated (dedicated)": 64,
-  "Download only": 58,
-  "Citation only": 88,
-  "Not integrated": 13,
+  "Integrated (dedicated)": 74,
+  "Download only": 59,
+  "Citation only": 78,
+  "Not integrated": 12,
   "Held or excluded": 164
  },
  "pagesWithIntegratedEvidence": 314,
@@ -303,10 +303,13 @@
    "name": "PSES 2017",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "equity-history/index.html"
+    ],
     "Citation only": [
      "register-copies.html"
     ]
@@ -359,10 +362,13 @@
    "name": "PSES 2017",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
+   "status": "Download only",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
+    "Download only": [
+     "equity-history/index.html"
+    ],
     "Citation only": [
      "source-access.html"
     ]
@@ -575,10 +581,14 @@
    "name": "PSES 2019",
    "family": "PSES",
    "eligible": true,
-   "status": "Not integrated",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
-   "pages": {}
+   "pages": {
+    "Integrated (dedicated)": [
+     "equity-history/index.html"
+    ]
+   }
   },
   {
    "id": "GC-0040",
@@ -641,10 +651,13 @@
    "name": "PSES 2020",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "equity-history/index.html"
+    ],
     "Citation only": [
      "source-access.html"
     ]
@@ -739,10 +752,13 @@
    "name": "PSES 2020",
    "family": "PSES",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "equity-history/index.html"
+    ],
     "Download only": [
      "public-service-employee-survey/index.html"
     ]
@@ -11572,17 +11588,19 @@
    "name": "AR1 - Staffing activities by type and occupational group (CFPPSC_AR1P.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -11650,17 +11668,19 @@
    "name": "AR1 - Student recruitment by region and program (CFPPSC_AR1T.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
      "source-access.html",
-     "staffing.html",
      "youth-and-students/index.html"
     ]
    }
@@ -11777,17 +11797,19 @@
    "name": "AR1 - Tenure transitions (ar1aa.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -11836,17 +11858,19 @@
    "name": "AR1 - Hiring and staffing by first official language and region (ar1dd.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -11855,17 +11879,19 @@
    "name": "AR1 - Staffing by language requirements and region (CFPPSC_AR1EE.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -11917,17 +11943,19 @@
    "name": "AR1 - Hiring and staffing by region and tenure (ar1z.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -13171,8 +13199,10 @@
      "systemic-change/department-evidence-explorer/index.html",
      "systemic-change/equity-under-austerity/index.html"
     ],
+    "Download only": [
+     "organizations.html"
+    ],
     "Citation only": [
-     "organizations.html",
      "register-copies.html"
     ]
    }
@@ -13182,12 +13212,14 @@
    "name": "Federal public service statistics - Population by department and province or territory of work (FR)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
+   "status": "Download only",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
+    "Download only": [
+     "organizations.html"
+    ],
     "Citation only": [
-     "organizations.html",
      "register-copies.html"
     ]
    }
@@ -15894,7 +15926,11 @@
    "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {},
+   "pages": {
+    "Citation only": [
+     "systemic-change/equity-under-austerity/index.html"
+    ]
+   },
    "reason": "not approved in the source register"
   },
   {
@@ -15905,7 +15941,11 @@
    "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {},
+   "pages": {
+    "Citation only": [
+     "systemic-change/equity-under-austerity/index.html"
+    ]
+   },
    "reason": "not approved in the source register"
   },
   {
@@ -15916,7 +15956,11 @@
    "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {},
+   "pages": {
+    "Citation only": [
+     "systemic-change/equity-under-austerity/index.html"
+    ]
+   },
    "reason": "not approved in the source register"
   },
   {
@@ -15927,7 +15971,11 @@
    "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {},
+   "pages": {
+    "Citation only": [
+     "systemic-change/equity-under-austerity/index.html"
+    ]
+   },
    "reason": "not approved in the source register"
   },
   {

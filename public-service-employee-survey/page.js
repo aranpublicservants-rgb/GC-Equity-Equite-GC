@@ -35,7 +35,7 @@ nohistq:['This question is not followed over time. Questions marked “history�
 nohist:['No history is published here for this choice.','Aucun historique n’est publié ici pour ce choix.'],
 hist:['history','historique'],failed:['The results could not be loaded. Reload the page to try again.','Impossible de charger les résultats. Rechargez la page pour réessayer.'],
 nogroup:['No group results are published for this organization.','Aucun résultat par groupe n’est publié pour cet organisme.'],
-f_all:['All groups','Tous les groupes'],f_women:['Women and gender','Femmes et genre'],f_indigenous:['Indigenous peoples','Peuples autochtones'],f_disability:['Persons with disabilities','Personnes en situation de handicap'],f_racialized:['Racialized groups','Groupes racisés'],f_2slgbtqia:['2SLGBTQIA+','2ELGBTQIA+'],f_combined:['Combined groups and leadership','Groupes combinés et direction'],
+f_all:['All groups','Tous les groupes'],f_women:['Women and gender','Femmes et genre'],f_indigenous:['Indigenous peoples','Peuples autochtones'],f_disability:['Persons with disabilities','Personnes en situation de handicap'],f_racialized:['Racialized groups','Groupes racisés'],f_2slgbtqia:['2SLGBTQIA+','2ELGBTQIA+'],f_combined:['Combined groups and leadership','Groupes combinés et direction'],f_exec_neutral:['Executive groups: published neutral responses','Groupes de cadres : réponses neutres publiées'],
 gaps:['Biggest gaps','Écarts les plus grands'],
 gapsnote:['Groups and branches whose 2024 result is furthest from the result for the whole organization, in percentage points. Check the response count: small counts can swing widely. A gap does not show a cause or statistical significance.','Groupes et directions dont le résultat de 2024 s’éloigne le plus du résultat de l’ensemble de l’organisme, en points de pourcentage. Vérifiez le nombre de réponses : les petits nombres peuvent varier beaucoup. Un écart ne démontre ni une cause ni une signification statistique.'],
 who:['Group or branch','Groupe ou direction'],kind:['Type','Genre'],k_group:['Employee group','Groupe d’employés'],k_unit:['Branch, all employees','Direction, tous les employés'],k_both:['Group within a branch','Groupe dans une direction'],
@@ -118,7 +118,44 @@ function chart(years,a,b,label){const NS='http://www.w3.org/2000/svg',s=document
  if(b)box.append(el('p',L('Solid line: ','Ligne pleine : ')+orgName()+'. '+L('Dashed line: public service.','Ligne pointillée : fonction publique.')));
  return box;}
 
-function byGroup(file){
+async function byExecutiveNeutral(token){
+ const host=$('groups-out');
+ host.setAttribute('data-no-visual','');
+ const q=question(), qid=state.q, oid=state.org;
+ const error=L('The executive results could not be loaded. Change the selected group and try again.','Impossible de charger les résultats des cadres. Changez de groupe et réessayez.');
+ say(host,t('loading'));
+ let store;
+ try{store=await data('executive-neutral-2024.json');}catch(e){if(token===run)say(host,error);return;}
+ if(token!==run)return;
+ const groups=[
+  L('Racialized executives','Cadres racisés'),
+  L('Non-racialized executives','Cadres non racisés')
+ ];
+ const measure=L('Published neutral or middle response','Réponse neutre ou du milieu selon les résultats publiés');
+ const note=L(
+  'This table uses the selected organization and question. It shows the publisher’s separate neutral percentage, not the raw percentage for answer option 3. The response control above does not change this table. Response counts are rounded counts of people who answered the question, not counts of neutral answers or exact bases for the percentages. A published 0% can be rounded and does not mean no one chose that answer.',
+  'Ce tableau correspond à l’organisme et à la question sélectionnés. Il présente le pourcentage distinct de réponses neutres publié par la source, et non le pourcentage brut du choix de réponse 3. Le choix de réponse ci-dessus ne modifie pas ce tableau. Les nombres indiquent, après arrondissement, combien de personnes ont répondu à la question. Ils ne correspondent ni au nombre de réponses neutres ni aux bases exactes des pourcentages. Une valeur publiée de 0 % peut être arrondie et ne veut pas dire que personne n’a choisi cette réponse.'
+ );
+ const cells=store.rows[oid]?.[qid], title=L(q.en,q.fr);
+ if(!store.questions.includes(qid)){
+  say(host,L('The publisher did not define a neutral response for this question.','La source ne définit pas de réponse neutre pour cette question.'));
+ }else if(!cells){
+  say(host,L('No executive neutral result was published for this organization and question.','Aucun résultat neutre pour les cadres n’a été publié pour cet organisme et cette question.'));
+ }else{
+  const rows=groups.map((g,i)=>[g,show(cells[i]?.[0]),show(cells[i]?.[1])]);
+  const responses=L('Rounded response count','Nombre arrondi de réponses');
+  output(host,orgName()+' · '+measure+' (%)',[t('grp'),t('result'),responses],rows,
+   {question:title,measure},'pses-2024-executive-neutral-'+oid+'-'+qid);
+ }
+ const link=el('a',L('Treasury Board source data and documentation','Données et documentation du Conseil du Trésor'));
+ link.href=L('https://open.canada.ca/data/en/dataset/','https://ouvert.canada.ca/data/fr/dataset/')+'7f625e97-9d02-4c12-a756-1ddebb50e69f';
+ const source=el('p');source.append(link);
+ host.prepend(el('p',title,'q'),el('p',note));host.append(source);
+}
+
+function byGroup(file,token){
+ if(state.family==='exec-neutral')return byExecutiveNeutral(token);
+ $('groups-out').removeAttribute('data-no-visual');
  const host=$('groups-out'),m=index(state.m),qi=meta.questions.findIndex(q=>q.id===state.q),total=file.all['']?.[qi]?.[m];
  const list=meta.groups.filter(g=>file.groups[g.id]&&(state.family==='all'||g.family===state.family));
  if(!list.length)return say(host,t('nogroup'));
@@ -207,12 +244,12 @@ async function render(){
   const hist=(await data('history-public-service.json')).questions;
   state.org=options($('org'),[['00',t('ps')],...meta.orgs.filter(o=>o.id!=='00').map(o=>[o.id,L(o.en,o.fr)]).sort((a,b)=>a[1].localeCompare(b[1],fr()?'fr':'en'))],state.org);
   state.q=options($('question'),meta.questions.map(q=>[q.id,L(q.en,q.fr).replace(/^Question /,'')+(hist[q.id]?' ['+t('hist')+']':'')]),state.q);
-  options($('family'),['all','women','indigenous','disability','racialized','2slgbtqia','combined'].map(f=>[f,t('f_'+f)]),state.family);
+  options($('family'),['all','women','indigenous','disability','racialized','2slgbtqia','combined','exec-neutral'].map(f=>[f,t('f_'+f.replace('-','_'))]),state.family);
   const file=await data('org-'+state.org+'.json.gz');if(token!==run)return;
   const qi=meta.questions.findIndex(q=>q.id===state.q),list=measures(question(),file.all['']?.[qi]);
   state.m=options($('measure'),list,list.some(x=>x[0]===state.m)?state.m:list[0][0]);
   $('sub').checked=state.sub;
-  byGroup(file);byBranch(file);await Promise.all([gaps(file,token),history(token),branchGroup(file,token)]);
+  byBranch(file);await Promise.all([byGroup(file,token),gaps(file,token),history(token),branchGroup(file,token)]);
   if(token!==run)return;
   $('status').textContent='';
   const u=new URL(location.href);for(const k of ['org','q','m','h','family','bg'])state[k]?u.searchParams.set(k,state[k]):u.searchParams.delete(k);

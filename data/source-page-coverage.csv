@@ -86,10 +86,12 @@ GC-0018,PSES,barrier-comparisons/index.html,Integrated,wave6:pses_historical_200
 GC-0018,PSES,equity-history/index.html,Integrated,wave6:pses_historical_2008_2017
 GC-0018,PSES,public-service-employee-survey/index.html,Integrated,wave6:pses_historical_2008_2017
 GC-0018,PSES,register-copies.html,Download only,data/register-gaps-2026-11/u-dda73ba98ab67f4d/2017_PSES_SAFF_Subset-1_Sous-ensemble-1.csv.gz
+GC-0019,PSES,equity-history/index.html,Integrated (dedicated),data/pses-history/pses-2017-equity-gc-0019.json
 GC-0019,PSES,register-copies.html,Citation only,GC-0019; https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-saff/2017/2017_PSES_SAFF_Subset-2_Sous-ensemble-2.csv
 GC-0020,PSES,register-copies.html,Citation only,GC-0020; https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-saff/2017/2017_PSES_SAFF_Subset-3_Sous-ensemble-3.csv
 GC-0021,PSES,register-copies.html,Citation only,GC-0021; https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-saff/2017/2017_PSES_SAFF_Subset-4_Sous-ensemble-4.csv
 GC-0022,PSES,register-copies.html,Citation only,GC-0022; https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-saff/2017/2017_PSES_SAFF_Subset-5_Sous-ensemble-5.csv
+GC-0023,PSES,equity-history/index.html,Download only,data/open-canada-2026-11/pses-supporting-documentation/pses2017-supporting-documentation.xlsx
 GC-0023,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-saff/2017/2017_PSES_Supporting_Documentation_Document_reference_SAFF_2017.xlsx
 GC-0024,PSES,register-copies.html,Citation only,GC-0024; https://www.canada.ca/content/dam/tbs-sct/images/modernizing-modernisation/pses-saff/2017-pses-results-saff-resultats.csv
 GC-0025,PSES,data-catalogue.html,Download only,data/public-source-archive-2026-11-24/pseas2017-supporting-documentation.xls
@@ -104,6 +106,7 @@ GC-0035,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/
 GC-0036,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/Main_9.12.03.b_subset_4.csv
 GC-0037,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/2019_PSES_SAFF_Subset-5_Sous-ensemble-5.csv
 GC-0038,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/2019%20Public%20Service%20Employee%20Survey%20open%20dataset_Ensemble%20de%20donn%C3%83%C2%A9es%20ouvertes%20du%20Sondage%20aupr%C3%83%C2%A8s%20des%20fonctionnaires%20f%C3%83%C2%A9d%C3%83%C2%A9raux%20de%202019.csv
+GC-0039,PSES,equity-history/index.html,Integrated (dedicated),data/pses-history/pses-2019-equity-results.json
 GC-0040,PSES,accessibility-inclusion/disability-data.html,Integrated,wave2:pses_2019_2020_di
 GC-0040,PSES,barrier-comparisons/index.html,Integrated,wave2:pses_2019_2020_di
 GC-0040,PSES,communities/black/index.html,Integrated,wave2:pses_2019_2020_di
@@ -120,6 +123,7 @@ GC-0040,PSES,racialized-racises/index.html,Integrated,wave2:pses_2019_2020_di
 GC-0040,PSES,reports.html,Download only,data/open-canada-2026-11/pses-2019/pses2019-diversity-inclusion-tables.xlsx
 GC-0040,PSES,women-femmes/index.html,Integrated,wave2:pses_2019_2020_di
 GC-0042,PSES,source-access.html,Citation only,https://open.canada.ca/data/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/12d848dd-568d-41b6-8a78-09d898541f07/download/subset-2-sous-ensemble-2.csv
+GC-0043,PSES,equity-history/index.html,Integrated (dedicated),data/pses-history/pses-2020-confirmed-equity-results.json
 GC-0043,PSES,source-access.html,Citation only,https://open.canada.ca/data/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/63f972a8-8bf2-4584-a735-e5d0c07a9eb6/download/subset-3-sous-ensemble-3.csv
 GC-0044,PSES,source-access.html,Citation only,https://open.canada.ca/data/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/39f42f93-8ea4-4de2-b4d2-174b6b31e412/download/subset-4-sous-ensemble-4.csv
 GC-0045,PSES,source-access.html,Citation only,https://open.canada.ca/data/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/56d0ebe0-4353-493f-889a-b9ab36259751/download/subset-5-sous-ensemble-5.csv
@@ -127,6 +131,7 @@ GC-0046,PSES,source-access.html,Citation only,https://open.canada.ca/data/datase
 GC-0047,PSES,source-access.html,Citation only,https://open.canada.ca/data/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/6e430653-54ee-4e96-8af3-a44c9c2cfea1/download/subset-7-sous-ensemble-7-1.csv
 GC-0048,PSES,source-access.html,Citation only,https://open.canada.ca/data/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/8bf75d4b-a80d-4828-839a-bf8c0b76af51/download/2020-public-service-employee-survey-open-dataset-ensemble-de-donnees-ouvertes-du-sondage-aupres-.csv
 GC-0049,PSES,register-copies.html,Citation only,GC-0049; https://open.canada.ca/data/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/be8b4432-b071-4bf0-850a-1d7552b39762/download/2020-pses-employment-equity-derived-variable-dataset-saff-2020-ensemble-de-donnees-variables-der.csv
+GC-0050,PSES,equity-history/index.html,Integrated (dedicated),data/pses-history/pses-2020-confirmed-equity-results.json
 GC-0050,PSES,public-service-employee-survey/index.html,Download only,data/open-canada-2026-11/pses-supporting-documentation/pses2020-supporting-documentation.xlsx
 GC-0051,PSES,accessibility-inclusion/disability-data.html,Integrated,wave2:pses_2019_2020_di
 GC-0051,PSES,barrier-comparisons/index.html,Integrated,wave2:pses_2019_2020_di
@@ -9002,7 +9007,7 @@ GC-0166,PSC-surveys,social-security-tribunal-of-canada/index.html,Integrated (de
 GC-0166,PSC-surveys,source-access.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,source-table.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,sources.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0166,PSC-surveys,staffing.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0166,PSC-surveys,staffing.html,Integrated (dedicated),data/snps-2025-staffing-barrier-stages.json; data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,standards-council-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,statistics-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,status-of-women-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9515,7 +9520,7 @@ GC-0199,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/dat
 GC-0199,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0199,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0199,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0199,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0199,PSC-staffing,staffing.html,Integrated (dedicated),data/open-canada-2026-11/psc-hiring-staffing-ar1-legacy/psc-ar1p-staffing-activities-by-type-and-occupational-group-to-2018.csv
 GC-0200,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0200,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0200,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
@@ -9539,7 +9544,7 @@ GC-0203,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/dat
 GC-0203,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0203,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0203,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0203,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0203,PSC-staffing,staffing.html,Integrated (dedicated),data/psc/CFPPSC_AR1T.csv
 GC-0203,PSC-staffing,youth-and-students/index.html,Citation only,GC-0203
 GC-0204,PSC-staffing,accessibility-standards-canada/index.html,Integrated,wave3:psc_ar1_org_activities (department profile)
 GC-0204,PSC-staffing,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave3:psc_ar1_org_activities (department profile)
@@ -9661,7 +9666,7 @@ GC-0209,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/dat
 GC-0209,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0209,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0209,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0209,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0209,PSC-staffing,staffing.html,Integrated (dedicated),data/psc/ar1aa.csv
 GC-0210,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0210,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0210,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
@@ -9679,13 +9684,13 @@ GC-0212,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/dat
 GC-0212,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0212,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0212,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0212,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0212,PSC-staffing,staffing.html,Integrated (dedicated),data/psc/ar1dd.csv
 GC-0213,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0213,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0213,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0213,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0213,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0213,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0213,PSC-staffing,staffing.html,Integrated (dedicated),data/psc/CFPPSC_AR1EE.csv
 GC-0214,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0214,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0214,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
@@ -9783,7 +9788,7 @@ GC-0216,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/dat
 GC-0216,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0216,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0216,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0216,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0216,PSC-staffing,staffing.html,Integrated (dedicated),data/psc/ar1z.csv
 GC-0217,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0217,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0217,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
@@ -10561,11 +10566,11 @@ GC-0271,PSC-staffing,systemic-change/department-evidence-explorer/index.html,Int
 GC-0271,PSC-staffing,systemic-change/equity-under-austerity/index.html,Integrated (dedicated),data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-tenure-march-2026-en.csv
 GC-0272,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84
 GC-0272,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84
-GC-0273,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84
+GC-0273,PSC-staffing,organizations.html,Download only,data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-province-march-2026-en.csv
 GC-0273,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84
 GC-0273,PSC-staffing,systemic-change/department-evidence-explorer/index.html,Integrated (dedicated),data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-province-march-2026-en.csv
 GC-0273,PSC-staffing,systemic-change/equity-under-austerity/index.html,Integrated (dedicated),data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-province-march-2026-en.csv
-GC-0274,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84
+GC-0274,PSC-staffing,organizations.html,Download only,data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-province-march-2026-fr.csv
 GC-0274,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84
 GC-0275,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84
 GC-0275,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-98184a0fc075b66d/population-of-the-federal-public-service-by-department-and-age-band-march-2026.csv.gz
@@ -12940,6 +12945,10 @@ GC-0372,InfoBase,federal-economic-development-agency-for-southern-ontario/index.
 GC-0372,InfoBase,impact-assessment-agency-of-canada/index.html,Integrated,wave5:accountability_pay_and_infobase_ee (department profile)
 GC-0372,InfoBase,national-film-board-of-canada/index.html,Integrated,wave5:accountability_pay_and_infobase_ee (department profile)
 GC-0372,InfoBase,register-copies.html,Download only,data/register-gaps-2026-11/u-3d9f82329a1141f3/a_per_1718_fr.csv.gz
+GC-0373,InfoBase,systemic-change/equity-under-austerity/index.html,Citation only,https://open.canada.ca/data/en/dataset/a35cf382-690c-4221-a971-cf0fd189a46f
+GC-0374,InfoBase,systemic-change/equity-under-austerity/index.html,Citation only,https://open.canada.ca/data/en/dataset/a35cf382-690c-4221-a971-cf0fd189a46f
+GC-0375,InfoBase,systemic-change/equity-under-austerity/index.html,Citation only,https://open.canada.ca/data/en/dataset/a35cf382-690c-4221-a971-cf0fd189a46f
+GC-0376,InfoBase,systemic-change/equity-under-austerity/index.html,Citation only,https://open.canada.ca/data/en/dataset/a35cf382-690c-4221-a971-cf0fd189a46f
 GC-0381,departmental-EE,accessibility-inclusion/disability-data.html,Integrated,wave4:employers_separate_and_dept_ee
 GC-0381,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave4:employers_separate_and_dept_ee (department profile)
 GC-0381,departmental-EE,canadian-security-intelligence-service/index.html,Integrated,wave4:employers_separate_and_dept_ee (department profile)

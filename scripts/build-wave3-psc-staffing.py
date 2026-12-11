@@ -160,6 +160,14 @@ def build_ar1_and_youth():
         rows = read_csv_rows(ROOT / rel)
         if len(rows) < 2:
             continue
+        if reg_id == "GC-0199":
+            # The publisher gives this identical key twice, with no disjoint group field.
+            # Keep both records in the original CSV. Do not construct a total.
+            held = ["2015_2016", "EX - Executive", "EX - Direction", "Promotions", "Promotions"]
+            held_counts = [r[5] for r in rows[1:] if r[:5] == held]
+            if sorted(held_counts) != ["1", "717"]:
+                raise ValueError("GC-0199 historical EX promotion source key changed; review before rebuilding")
+            rows = [rows[0]] + [r for r in rows[1:] if r[:5] != held]
         hdr = [clean_text(c).lower() for c in rows[0]]
         n_idx = next((i for i, h in enumerate(hdr) if h in {"n", "count", "number"}), len(hdr) - 1)
         fy_idx = next((i for i, h in enumerate(hdr) if "fiscal" in h or "year" in h), 0)
