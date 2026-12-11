@@ -186,6 +186,22 @@ html[data-gce-display-theme="dark"] #repChart > svg rect[fill="#9C0006"] { fill:
   #repChart > svg line { stroke:CanvasText; }
 }
 
+/* Keep hydrated staffing and workforce bars inside the narrow evidence column. */
+@media screen and (max-width:640px) {
+  #main :is(.gce-wv-bar-row,.gce-w1-bar-row) {
+    grid-template-columns:minmax(0,1fr) minmax(0,auto);
+  }
+  #main :is(.gce-wv-bar-row,.gce-w1-bar-row) > :first-child {
+    grid-area:1 / 1; min-inline-size:0; overflow-wrap:anywhere;
+  }
+  #main :is(.gce-wv-bar-val,.gce-w1-bar-val) {
+    grid-area:1 / 2; min-inline-size:0; white-space:normal; overflow-wrap:anywhere;
+  }
+  #main :is(.gce-wv-bar-track,.gce-w1-bar-track) {
+    grid-area:2 / 1 / 3 / -1; min-inline-size:0;
+  }
+}
+
 /* Keep the chart open by default; offer a compact full-name readout and printable table. */
 #repReadout{max-block-size:min(50vh,18rem);overflow:auto;margin-block:.75rem}
 #repReadout table{table-layout:fixed;font-size:1rem}
