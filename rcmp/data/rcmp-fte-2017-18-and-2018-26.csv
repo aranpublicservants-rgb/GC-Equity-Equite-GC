@@ -1,0 +1,10 @@
+section,fiscal_year,planned_fte,actual_fte,difference_fte,programs_in_file,note,source
+Part A,2017-18,29521.00,29555.00,34.00,34,,GC-0358 / GC-0359
+Part B,2018-19,,5868,,10,"File holds Internal Services programs only in 2018-19. Operational policing programs are missing, so the FTEs here are Internal Services only, not the whole organization.",GC-0366 / GC-0367
+Part B,2019-20,,31119,,31,,GC-0366 / GC-0367
+Part B,2020-21,,31023,,31,,GC-0361
+Part B,2021-22,,31161,,31,,GC-0361
+Part B,2022-23,,31415,,30,,GC-0361
+Part B,2023-24,,31820,,30,,GC-0361
+Part B,2024-25,,33250,,30,,GC-0361
+Part B,2025-26,,Not published,,30,No actuals yet. The Departmental Results Report for 2025-26 has not been tabled.,GC-0361
