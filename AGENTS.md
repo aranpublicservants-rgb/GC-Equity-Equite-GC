@@ -1,6 +1,8 @@
 # Work on this repository
 
-## Standing site standard (December 7, 2026)
+## Standing site standard (updated December 11, 2026)
+
+**Canonical visual reference:** [GC Equity Data sources](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/sources.html?lang=en). Apply the Data Sources colour palette, type hierarchy, section bands, topic grouping and spacing described in the design standard to every substantive GC Equity page. Earlier ARAN and recourse visual references are secondary where they conflict. Keep the homepage exception, source fidelity, bilingual functionality and the tested release process. A shared stylesheet change is not proof that every route has migrated.
 
 Before any change, read [the GC Equity design and change standard](docs/DESIGN-STANDARD.md). It is the owner's required standard for every human, AI and automated contribution, including pending changes. Apply its plain-language reading flow, shared visual design, inline evidence, thin red separators, simple controls, source-specific comparisons, relevant page placements, direct downloads and bilingual phone/computer checks.
 
