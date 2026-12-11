@@ -327,16 +327,23 @@
 
   function record(sec) {
     const heading = simulator ? L("3. Record your comparison", "3. Consignez votre comparaison") : tr(sec.title || ["Create a record", "Produire une fiche"]);
+    const exports = '<button type="button" id="rec-download">' + esc(L("Download (.txt)", "Télécharger (.txt)")) + '</button><button type="button" id="rec-copy">' + esc(L("Copy", "Copier")) + '</button><button type="button" id="rec-print">' + esc(L("Print or save as PDF", "Imprimer ou enregistrer en PDF")) + "</button>";
+    const status = '<p class="small" role="status" id="rec-msg"></p>';
+    const saved = esc(st.record);
+    const hidden = st.record ? "" : " hidden";
+    const outcome = simulator
+      ? "</div>" + status +
+        '<section id="sim-record-result" tabindex="-1" aria-labelledby="sim-record-result-title"' + hidden + '><h3 id="sim-record-result-title">' +
+        esc(L("Your comparison", "Votre comparaison")) + '</h3><pre class="out" id="rec-out">' + saved + '</pre></section>' +
+        '<div class="row no-print" id="sim-record-actions"' + hidden + '>' + exports + "</div>"
+      : exports + "</div>" + status + '<pre class="out" id="rec-out" aria-live="polite"' + hidden + ">" + saved + "</pre>";
     return '<section id="record"' + (simulator ? ' class="sim-step"' : '') + ' aria-labelledby="record-title"><h2 id="record-title">' + esc(heading) + "</h2><p>" + esc(tr(sec.intro)) + '</p><div class="panel">' +
       '<label for="rec-notes">' + esc(L("Local context, decision or next step (no names or personal information)", "Contexte local, décision ou prochaine étape (sans noms ni renseignements personnels)")) + '</label><textarea id="rec-notes" maxlength="3000">' + esc(st.notes) + "</textarea>" +
       '<div class="grid"><div><label for="rec-owner">' + esc(L("Responsible function (optional)", "Fonction responsable (facultatif)")) + '</label><input type="text" id="rec-owner" value="' + esc(st.owner) + '"></div>' +
       '<div><label for="rec-due">' + esc(L("Review date (optional)", "Date d’examen (facultatif)")) + '</label><input type="date" id="rec-due" value="' + esc(st.due) + '"></div>' +
       '<div><label for="rec-measure">' + esc(L("How success will be measured (optional)", "Mesure du succès (facultatif)")) + '</label><input type="text" id="rec-measure" value="' + esc(st.measure) + '"></div></div>' +
       '<div class="row no-print"><button type="button" class="primary" id="rec-build">' + esc(L("Create the record", "Produire la fiche")) + '</button>' +
-      (simulator ? '<div id="sim-record-actions"' + (st.record ? '' : ' hidden') + '>' : '') +
-      '<button type="button" id="rec-download">' + esc(L("Download (.txt)", "Télécharger (.txt)")) + '</button><button type="button" id="rec-copy">' + esc(L("Copy", "Copier")) + '</button><button type="button" id="rec-print">' + esc(L("Print or save as PDF", "Imprimer ou enregistrer en PDF")) + "</button>" +
-      (simulator ? "</div>" : "") + "</div>" +
-      '<p class="small" role="status" id="rec-msg"></p><pre class="out" id="rec-out" aria-live="polite"' + (st.record ? "" : " hidden") + ">" + esc(st.record) + "</pre>" +
+      outcome +
       '<p class="small">' + esc(L("What you type stays in this browser tab. Nothing is saved or sent.", "Ce que vous saisissez reste dans cet onglet. Rien n’est enregistré ni envoyé.")) + "</p></div></section>";
   }
 
@@ -539,13 +546,18 @@
       const out = $("rec-out");
       out.textContent = st.record;
       out.hidden = false;
+      const result = simulator ? $("sim-record-result") : null;
+      if (result) result.hidden = false;
       if (simulator) $("sim-record-actions").hidden = false;
       if (t.id === "rec-download") save(slug + "-" + today() + ".txt", st.record);
       if (t.id === "rec-copy") {
         const done = () => { $("rec-msg").textContent = L("Record copied.", "Fiche copiée."); };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(st.record).then(done, () => { $("rec-msg").textContent = L("Copy was blocked by the browser. Select the record text below and copy it.", "Le navigateur a bloqué la copie. Sélectionnez le texte de la fiche ci-dessous et copiez-le."); });
       }
-      if (t.id === "rec-build") $("rec-msg").textContent = L("Record created below.", "Fiche produite ci-dessous.");
+      if (t.id === "rec-build") {
+        $("rec-msg").textContent = L("Record created below.", "Fiche produite ci-dessous.");
+        if (result) result.focus();
+      }
       if (t.id === "rec-print") window.print();
     }
   });
