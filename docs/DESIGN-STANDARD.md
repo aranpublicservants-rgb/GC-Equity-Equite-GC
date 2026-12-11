@@ -1,6 +1,17 @@
 # GC Equity / Équité-GC design standard
 
-Owner's standing instruction, updated December 7, 2026.
+Owner's standing instruction, updated December 11, 2026.
+
+## Mandatory owner instruction — December 11, 2026: ARAN is the definitive design template
+
+**This instruction takes precedence over every conflicting earlier visual/layout instruction in this repository, including the Recourse reference, DFO visual reference, boxed title panels and legacy header or palette rules.** Department-specific evidence contracts and functional requirements still apply. "Standardize", "continue standardization", "same as ARAN", and equivalent requests mean replicate the actual ARAN design system, not an ARAN-inspired approximation.
+
+- Live reference: https://aranpublicservants-rgb.github.io/aran-raar/ (English) and https://aranpublicservants-rgb.github.io/aran-raar/fr.html (French).
+- Authoritative source: https://github.com/aranpublicservants-rgb/aran-raar . Retrieve the current source HTML, linked CSS in cascade order (including styles.css, enhancements.css and site-v3.css), and relevant JavaScript before editing. Record the reference commit and inspect the rendered reference; do not substitute another GC Equity site.
+- Match actual ARAN colour scheme, type hierarchy, two-tier header/navigation structure, white and pale-blue surfaces, hero, open sections, cards, subtle borders, buttons, links, icons, spacing and mobile/desktop layout. Adapt labels, branding and controls to GC Equity without copying unrelated ARAN content or implying affiliation with government. The current reference tokens include primary blue #2D6099, navy #173044, link blue #0A5795, red #B23844, soft #F1F6F9, hero #EAF3FB to white, white cards, heading weight 650, heading line-height 1.23 and body line-height 1.65. Verify against current source, not this snapshot alone.
+- Default light mode must remain visually consistent even on a device set to dark; preserve explicit dark/high-contrast and text-size choices, keyboard access, bilingual functionality, one contextual Site Assistant, desktop left navigation (except homepage), phone equivalent, three homepage entry cards and existing data/tools. No dark cards or turquoise links in default light mode. Preserve all evidence, downloads, controls, original series and deep links; organize related evidence by reader task, not import order. No changes to source values, scope or statistical definitions.
+- **Pilot gate:** first fully publish ONE reference page through the tested PR process. Compare rendered ARAN and candidate side by side in both languages, at 320/390/1280px and enlarged text, including OS dark preference with default light selected, explicit dark/contrast and keyboard use. Save comparable screenshots with the reference and candidate commits, and confirm public deployment. Obtain the owner's visual acceptance of the pilot before publishing the wider design rollout; preparation may continue without publication. Subsequent verified routine changes within that accepted template follow the existing release policy.
+- Passing technical checks, copying colours or merging a PR is not proof of visual equivalence or deployment. If reference access, browser rendering or deployment cannot be verified, report the specific blocker and do not claim completion or publish a visually unverified rollout. Never bypass existing checks.
 
 ## Read this before every change
 
@@ -9,6 +20,12 @@ This is the shared standard for everyone changing GC Equity, including human con
 The site must feel like one coherent, user-friendly resource. Write and design for someone who is unfamiliar with equity data and wants to understand what the evidence shows, compare relevant results and identify barriers to examine.
 
 This update replaces conflicting earlier design proposals. Existing source safeguards, privacy rules, approved exclusions and the tested pull-request release policy in [AGENTS.md](../AGENTS.md) still apply. Writing this standard does not establish that every existing page already meets it.
+
+## ARAN reference for the site-wide design review
+
+The [ARAN site](https://aranpublicservants-rgb.github.io/aran-raar/) is the reference for the reading order and visual rhythm. Use the actual rendered English and French pages, not an earlier stylesheet rule hidden by later rules. In the default display, ARAN uses white paper, navy text (`#173044`), a light-blue to white hero (`#EAF3FB` to `#FFFFFF`), soft blue-gray section surfaces (`#F1F6F9`), and system fonts. Its body text has 1.65 line spacing; headings use weight 650 and roughly 1.23 line spacing.
+
+Apply these treatments with the existing GC Equity shell. Keep the GC Equity title panel, landing cards, left contents menu, red evidence divider and accessible display options. Do not copy ARAN branding or alter chart scales, sources or values. Use roomier section spacing when it clarifies the reading order; do not put a second heading or two dividers around the same table. A shared style update does not verify the reading order or usability of every page.
 
 ## Page structure
 
