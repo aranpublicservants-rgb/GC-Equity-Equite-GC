@@ -315,8 +315,11 @@ header.site .tag{color:#cdd6e4;margin:0;font-size:14px}
 </style>
 <link rel="canonical" href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/">
 <style id="first-visit-style">.first-visit{max-width:1100px;margin:1rem auto;padding:1rem;border:1px solid currentColor;border-radius:.55rem;box-sizing:border-box;line-height:1.55}.first-visit h2{font-size:1.2em;margin:0 0 .45rem}.first-visit p{margin:.4rem 0}.first-visit ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.4rem .8rem;list-style:none;margin:.65rem 0 0;padding:0}.first-visit a{display:block;padding:.55rem .7rem;border:1px solid currentColor;border-radius:.3rem;text-decoration:underline;overflow-wrap:anywhere}.first-visit a:focus-visible{outline:3px solid currentColor;outline-offset:3px}.first-visit [lang="fr"]{display:none}html[lang^="fr"] .first-visit [lang="en"]{display:none}html[lang^="fr"] .first-visit [lang="fr"]{display:revert}</style><noscript><style>.view{display:block!important}</style></noscript><script>if(new URLSearchParams(location.search).get('lang')==='fr'){const u=new URL('fr.html',location.href);u.search=location.search;u.hash=location.hash;location.replace(u);}</script><link rel="stylesheet" href="../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../../gc-shared-shell.js?v=20261211-group-outline" defer data-gce-shared-shell="js"></script><script src="../../assets/snps-2025-context-cuts.js?v=20261202-1" defer></script>
-<script src="isc-staffing-route.js" defer></script></head>
-<body>
+<script src="isc-staffing-route.js" defer></script>
+<link rel="stylesheet" href="aran-reader.css?v=20261211-national-indigenous">
+<script src="aran-reader.js?v=20261211-national-indigenous" defer></script>
+</head>
+<body class="indigenous-aran-pilot">
 <a href="#main" class="skip">Skip to content</a>
 <header class="site">
   <div class="wrap">
@@ -643,10 +646,13 @@ function trackIndigenousSection(){
       indigenousScrollRetry=setTimeout(trackIndigenousSection,Math.ceil(remaining)+1);
       return;
     }
+    const header=document.getElementById("gce-global-shell");
+    const threshold=header?.dataset.indigenousAranReady==="1"&&getComputedStyle(header).position==="sticky"
+      ? Math.max(110,header.getBoundingClientRect().bottom+32) : 110;
     let id=SECTIONS[0][0];
     for(const [key] of SECTIONS){
       const panel=document.getElementById("view-"+key);
-      if(panel&&panel.getBoundingClientRect().top<=110)id=key;
+      if(panel&&panel.getBoundingClientRect().top<=threshold)id=key;
       else if(panel)break;
     }
     highlightIndigenousSection(id);
