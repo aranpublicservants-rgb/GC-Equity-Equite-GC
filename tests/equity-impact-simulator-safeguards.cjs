@@ -15,7 +15,7 @@ const path='systemic-change/equity-impact-simulator/';
   try{
    const assets=isLive?Promise.all([
     ['systemic-change/tools.js?v=20261211-simulator-layout','f327d14b455dbb8f942ec70887b5c6bc75eeeb04'],
-    ['systemic-change/equity-impact-simulator/simulator.css?v=20261211-layout','670068393e99ec0fa0b8f6c3d2295a653bf45792']
+    ['systemic-change/equity-impact-simulator/simulator.css?v=20261211-layout','7a77173d17020b6780ff220b81aa7a3ff462f0ed']
    ].map(async ([file,pin])=>{
      const r=await p.waitForResponse(x=>x.url()===base+file,{timeout:23000});
      assert.equal(r.status(),200);assert.equal(git(await r.body()),pin);
@@ -36,7 +36,7 @@ const path='systemic-change/equity-impact-simulator/';
        paper:val('body','backgroundColor'),rule:val('#scenarios-list article','borderTopColor'),
        weight:val('#scenarios-list article','borderTopWidth'),sameRow:a.top===b.top,touchTall:a.height>=44};
    });
-   assert.deepEqual(style,{hero:'rgb(218, 234, 248)',heading:'rgb(234, 243, 251)',paper:'rgb(255, 255, 255)',
+   assert.deepEqual(style,{hero:'rgb(226, 239, 249)',heading:'rgb(234, 243, 251)',paper:'rgb(255, 255, 255)',
       rule:'rgb(178, 56, 68)',weight:'2px',sameRow:width>560,touchTall:true});
    assert.equal(await p.locator('#sim-record-actions').isVisible(),false);
    const group=p.locator('#scenarios-list');

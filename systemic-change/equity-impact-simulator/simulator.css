@@ -1,7 +1,7 @@
 /* The simulator loads this sheet without changing the rest of the toolkit. */
 html[data-tool="equity-impact-simulator"] {
   --sim-paper:#fff;--sim-ink:#173044;--sim-blue:#2d6099;--sim-link:#174f87;
-  --sim-red:#b23844;--sim-hero:#daeaf8;--sim-heading:#eaf3fb;--sim-line:#b9cad8;--sim-focus:#174f87;
+  --sim-red:#b23844;--sim-hero:#e2eff9;--sim-heading:#eaf3fb;--sim-line:#b9cad8;--sim-focus:#174f87;
 }
 html[data-tool="equity-impact-simulator"]:is([data-theme="dark"],[data-gce-display-theme="dark"]) {
   --sim-paper:#152635;--sim-ink:#eef5fa;--sim-blue:#83b5e7;--sim-link:#a9d9ff;
