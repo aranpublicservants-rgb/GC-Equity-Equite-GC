@@ -20,7 +20,7 @@ const server=http.createServer(async(req,res)=>{try{
       return {titleBeforeShortcuts:!!(title.compareDocumentPosition(first)&Node.DOCUMENT_POSITION_FOLLOWING),ids,optionalCards:aux.matches('details:not([open])'),descAfterAudit:!!(document.querySelector('#accessibility').compareDocumentPosition(aux)&Node.DOCUMENT_POSITION_FOLLOWING)};
      });
      A.equal(layout.titleBeforeShortcuts,true);
-     A.deepEqual(layout.ids.filter(x=>['evidence','employees','accessibility'].includes(x)),['evidence','employees','accessibility']);
+     A.deepEqual(layout.ids.filter(x=>['evidence','employees','accessibility'].includes(x)),['employees','evidence','accessibility']);
      A.equal(layout.optionalCards,true);
      A.equal(layout.descAfterAudit,true);
      const audience=p.locator('.first-visit [lang="'+lang+'"]');

@@ -834,3 +834,139 @@ D
 - Candidate based on `d7adfb953da9a5c2bab9d7cf2a17643ac942a6fe`; modifies the shared reader rather than the three page templates or source data. Adds two inline, directly labelled percentage comparisons using existing toolkit styles and blue palette, bilingual SVG exports, and clear chart-preview versus full table/CSV boundaries. No new dataset or changed published value.
 - Corrects topic filtering so overall findings remain overall; exact 2025 and 2021 representation periods; readable survey question names; source links by findings; truthful filtered/full export labels and an explicit no-comparable-results message. Shared links retain comparison, sort and topic state. Data-load failure gives a bilingual message.
 - Existing source and browser checks retained; browser tests extended to check chart SVG, palette, paired bars, invariant findings and exact-year table values in all three groups and both languages. JavaScript syntax and old/new SHA-256 independently checked in the editing environment. Full site, browser, accessibility and live deployment verification pending; do not merge until the candidate checks pass and the latest base is reconciled.
+
+### CAP-016: 2024 survey results by management level
+
+Compare Workplace Barriers adds nine workplace questions for executives (EX and equivalent), middle managers and other employees across 70 federal organizations (Treasury Board GC-0080). The [English](../../barrier-comparisons/index.html?lang=en#en-hrinfo-workplace) and [French](../../barrier-comparisons/index.html?lang=fr#fr-hrinfo-workplace) views expose 1,818 publisher-matched results; 54 suppressed entries remain out of numeric display and exports. Existing national and source file readers remain separate. Results describe respondents' perceptions, not incidents or outcomes. Checked against base `d7adfb953da9a5c2bab9d7cf2a17643ac942a6fe`, reader blob `2412b83af6a0790c401764fcd3c447a87b51030b`. Regenerate with `python scripts/build-pses-2024-gc0080-workplace-climate.py`, verify with its `--check`, and refresh hosted checksums. Six detached English and French phone/desktop cases verify question/search, rows, keyboard downloads and older panels; a forced load failure leaves both CSV links available. GitHub checks and live verification are pending.
+
+
+### CAP-008: Staffing by first official language and historical position language requirements (GC-0212 and GC-0213)
+
+- Staffing now separates 1,377 published staffing activity counts by first official language, region and fiscal year (2015–16 to 2024–25) from 567 historical counts by position language requirement, first official language and region (2015–16 and 2016–17 only). These count activities, not people, proficiency or rates. The older data collection stopped after 2016–17, and events in the two tables may overlap. The tables cannot be combined or treated as a trend.
+- Both views link to the exact publisher files and methodology and offer downloads of the selected results. Unknown region, unknown first official language and unknown position language requirement are distinct. Missing combinations are not zero. Existing regional and acting appointment views are unchanged.
+
+### CAP-008: Lateral and downward staffing moves by occupational group and region (GC-0210)
+
+- Adds one bilingual filtered Staffing table at `#lateral-downward-transfers-by-occupation` using 4,807 published lateral and downward movement records from the Public Service Commission, by fiscal year, geographic region and occupational group, from 2015 to 2025. These are staffing activities, not people or rates. Deployment is included in the combined measure and cannot be separated. Unpublished combinations are not zero.
+- The source and existing acting appointment reader are unchanged. Filtered CSV and original publisher data are downloadable. External hiring and promotions are not part of this view: three published keys have conflicting counts across those two measures and remain unresolved.
+
+### CAP-032: Historical 2019 employee survey results by equity group (GC-0040)
+
+- Adds one national, 2019-only historical survey reader in Equity History. The original Treasury Board workbook has 25 groups and 53 questions. The reader displays the 1,280 published percentages and keeps 45 withheld results separate from the 18 published zeros. It uses the response codes in GC-0039 to show what each question counts.
+- The historical worksheets may include overlapping groups and assign different meanings to response scales. This reader does not combine years, infer comparison values or show subgroup counts. The original workbook and survey documentation remain available, alongside a CSV for the selected group and topic. Existing historical views and bookmarks are unchanged.
+
+### CAP-030: Actual and planned program full-time equivalents (GC-0360)
+
+- Equity under austerity adds a bilingual employment-only table from Treasury Board Secretariat GC InfoBase data. Verify 13,966 program records in 106 federal organizations, selecting the reporting fiscal year and organization; actual figures remain separate from the three published plan horizons. Full-time equivalents measure work time, not headcounts or cuts. Blanks and published zeros are distinct. Default year: the newest with published actuals.
+- Same-year official organization and program identifiers match bilingual identity labels one-to-one for the eligible FTE scope. No program spending, targets, outcomes, or unrelated metadata are included. The original employment-only download is unchanged. Attribution: Treasury Board of Canada Secretariat, Open Government Licence – Canada.
+- Exact detached source and keyboard download checks passed in English and Canadian French at 320, 390 and 1280 pixels, with the device set to Light and Dark and all three site display choices. Existing Austerity tables, links and assets are preserved. Public GitHub and deployment checks are separate.
+
+
+### W-008 / CAP-009, CAP-008 and W-claude-isc-black-shared-toolkit — combined verified-candidate reconciliation (2026-12-10)
+
+- Current base `0792dc953ca21c928015203c3ba9080d12252121` includes #726 (staffing, history and program employment). No overlap in 17 implementation paths with prior base `0d09de79dc92bf8868e3daf94143388a8b8ae6c3`. Exact blobs from #727 (5 successful workflows), #728 (4), and #730 (14). Only two checksums changed; newer inventory retained.
+- #727 preserves nine legacy figures and explicitly verifies two newer Black department comparison charts, labels and downloads. #728 retains 694 AR6 staffing rows and filters, and avoids charting counts and percentages together. #730 consolidates ISC Black employee barrier tools with other ISC group tools, preserving routes, evidence, small-cell safeguards and downloads. Earlier source tests cover 670 PSES values, 21 PSC rows and seven SNPS measures.
+- Combined exact-candidate checks and deployment are separate from the 23 prior successful runs. No direct push to main; do not merge duplicate candidates.
+
+### CAP-008: Occupational hiring and promotions and regional tenure breakdown
+
+- One Staffing view adds 5,236 published external hiring counts and 4,787 promotion counts (GC-0210), by fiscal year, region and occupational group. Three Executive combinations with two official counts under the same source label are shown as unresolved, with no numeric value. The original file retains both records in each case. No totals, percentages or employee counts derive from the affected rows.
+- The existing regional Staffing view optionally shows 1,238 published term and indeterminate activity counts (GC-0216). The published regional totals and original downloads are unchanged. Missing parts of the breakdown are not zero. None of these figures is a count of unique people.
+
+### CAP-008: Two separate 2025 Staffing Survey views on barriers and participation
+
+- One bilingual Staffing entry opens two separate tables: 783 published survey results on the staffing stages respondents identified after reporting a bias or barrier (STA_14C), and 1,420 published results on reasons respondents did not enter an advertised promotion process (STA_06). Each retains exact question scope, its own question-specific weighted base and downloadable results. Respondents could choose multiple reasons. No sum, cause or hiring rate is inferred.
+- The existing acting, regional and language tables stay unchanged. This exact integration passed source checks and 20 local browser cases, including tests for a failed data load and unchanged other readers. GitHub and public verification are separate.
+
+### CAP-032: Historical 2020 employee survey results that match two sources (GC-0051 and GC-0043)
+
+- Adds a separate 2020-only national Equity History reader: 28 respondent groups, 64 questions and 1,724 published percentages (19 published zeros). Keeps 55 results not published in either source blank. One question has wording differences across 28 groups, and 13 other entries have conflicting values or publication status. Those entries and the historical sexual orientation grouping without a directly matching open dataset category are not shown.
+- Uses the 2020 response codes in GC-0050 and exact 2020 question wording from GC-0043, keeping the restricted scope of conditional questions. Shows group percentages, not counts, rankings, cross-year comparisons, or inferred group gaps. The 2019 reader remains separate and unchanged.
+
+### GC-0297: Published employee departures and representation
+
+- Reports adds seven Public Service Commission tables with 136 published percentages. Departure shares, non-retirement departure rates and workforce shares remain separate. The study covers appointments under the Public Service Employment Act; it does not identify reasons beyond its published categories or link individual records.
+- Each language has the original study and an exact portable CSV. The existing Wave 3 summary remains unchanged. Publisher Tables 4a–4c stay outside this reader while source discrepancies remain unresolved.
+
+### GC-0514: Quarterly workforce by organization and employment type
+
+- Organizations adds one reader with 18,095 published quarter, organization and employment-type records. That is 16,907 records beyond the existing Wave 5 sample. The same-language Austerity link leads to Organizations. Headcounts and full-time equivalents stay separate. No spending, plans, or calculation of totals across overlapping categories.
+
+### GC-0069: National workplace barriers by occupation
+
+- Compare Workplace Barriers shows 401 published percentages across four questions and 121 occupational groups. It keeps 83 suppressed slots and seven published zeros distinct. Agreement and yes answers are reported for the applicable questions with rounded response counts. The figures are survey results, not case counts, and do not document causes or actual retaliation.
+
+### CAP-039: Published neutral survey responses for the two executive groups
+
+- Survey Explorer’s existing group selector adds a separate 2024 published neutral measure for two executive groups. The 6,694 numeric values cover 79 questions. Some equal the raw answer 3 figure, but other values differ. Rounded response counts describe the question; they are not counts of neutral answers. Suppressed values stay suppressed.
+- Independent primary publisher checks covered the federal public service, ESDC and ISC. The reproducible compact extract matches the original public aggregate extract and Treasury Board coding. The separate Racialized Executives page stays unchanged.
+
+### Staffing: Regional activity, historical occupation, and separate survey measures
+
+- Adds 2,255 published regional counts by previous employment status and new tenure (GC-0209). Counts are staffing activities, not people. That unit label is corrected on the 104 existing national results; no national totals change or are added.
+- Adds 159 historic regional recruitment counts (GC-0203), with student hires separate from appointments. Excludes 56 records already shown in newer sources and six Recruitment of Policy Leaders records where the reporting method changed.
+- Adds 793 published historical counts by occupational group (GC-0199). The original 2015–16 Executive promotions key has two figures, 717 and 1, under identical labels. Both stay in the original. The new table does not give a number for the key; replaces no source value, and the existing Wave 3 derived export omits the unsupported sum of 718.
+- Adds 335 published GC-0303 study figures, with appointment shares separate from subgroup counts, and the 15 suppressed cells preserved. One conflicting publisher subgroup label across the English and French versions (30 slots) remains outside this scoped reader.
+- Adds 100 published 2025 assessment-related survey results for reasons respondents did not request accommodation (GC-0145). The question applies to the respondents identified by the original survey, not the federal workforce or hiring decisions. The prior 465-item candidate is not restored. The existing survey readers remain untouched.
+
+### GC-0273/0274: March workforce counts by organization and work location
+
+- Organizations adds 10,945 published year, organization and work-location records per language. Counts are for March 31 in each year. The reader keeps the publisher's organization names separate in each language and explains the 2016 data system change. The published Unknown area category stays visible. No organization totals, inferred joins, trends, simulated results or figures for money are added.
+
+### GC-0019: The 2017 triennial employee survey by equity group
+
+- Equity History adds 216 published percentages across 24 workplace questions and nine published groups. The dates and response wording are specific to the 2017 triennial survey. Other 2017 data from the annual survey are not merged, and older reader anchors for 2019 and 2020 are kept. The exact publisher group labels, survey measure and rounded response counts are preserved.
+
+### GC-0358/0359: Historical full-time equivalents below the program level
+
+- The existing Equity under Austerity page adds 882 distinct 2017–18 full-time-equivalent records below the program level, separate from GC-0360's existing program-level reader. The added rows retain published planned and actual figures, leave one actual and six planned results blank when not published, and exclude spending and descriptions. Language-specific complete and selected employment-only CSVs are available in the same section.
+
+### CAP-025: Layout of the Equity Impact Simulator
+
+- The existing simulator now follows three steps: name two options, compare the four open scenarios and create a record. It uses the shared light-blue headings, white panels and thin red rules. Phone controls stack; computer controls display side by side. The shared site menu, local section menu, language switch and display settings remain.
+- The options, scenario prompts, ratings, source links, safeguards and record actions remain available. The simulator does not send or store what people enter. The download, copy and print controls appear after a record is created. The Systemic Change hub and Decision Equity Check rendered the same content with the old and new shared script.
+- Local browser checks covered English and Canadian French at 320, 390 or 393, and 1280 pixels. They covered light, dark and high-contrast modes, 200% text on a narrow screen, touch and keyboard interaction, and exact downloaded text. Run the repository simulator test and confirm the public deployment before reporting the redesign as live.
+
+
+### CAP-039 — Published executive survey neutral responses (2026-12-10)
+
+- Current base `0792dc953ca21c928015203c3ba9080d12252121`. Exact #715 page blob `85d3ba751a29ab468a75f743198f27fe472a6310` differs from main only by the bilingual neutral response option and three-line publisher-definition branch. Verified exact whole-file equality after those insertions; embedded data unchanged. Separate REN resource remains outside GC Equity navigation.
+- The existing byte-preservation test now permits only that exact intended transformation and the previous exact redundant navigation removal, preserving all other bytes. Added browser checks for the public service Q24 published neutral values (10% racialized executives and 6% non-racialized executives), native CSV measure/source and an existing suppressed cell. These are checks against already embedded source values, not an independent publisher re-extraction. Prior candidate source verification is recorded in #715. Fresh site and EN/FR browser checks pending, public release not claimed.
+
+- Independent cross-check against the separately built, publisher-pinned Survey Explorer asset merged in #752: all 6,694 published neutral percentages and response counts, and 3,734 suppressed entries match by exact bilingual organization identity, question ID and executive group; unavailable entries remain unavailable. This is published neutral, not raw answer 3. No new calculation or source values.
+
+
+- The network's existing in-page menu uses one sticky left rail on computers and one collapsible section menu on phones. It lists the current section and preserves the network's own header, all original targets, embedded survey data and keyboard downloads. The published neutral response remains distinct from the source answer categories. The separate layout does not add a duplicate homepage destination.
+
+
+### CAP-013: Assessment accommodations employees requested and received (GC-0143, GC-0145, GC-0167)
+
+- Adds one bilingual table under Staffing flows on Disability Data. It shows 252 published 2025 survey results across the federal result, disability status and disability type. The default shows 12 measures. The table is preferable to a chart here because the groups can overlap and respondents could choose more than one measure.
+- Keeps Q12C separate from the nearby unrequested-accommodation question, the reasons for not requesting on Staffing and general workplace accommodation guidance. Reported zeros and weighted bases are preserved. Exports include the selected group and all results in this table. The question and Public Service Commission source links remain beside the table.
+- Rebuilt from three pinned releases and the published question dictionary. Local bilingual phone and desktop checks, release checks and public verification are recorded on the pull request. No new government-wide rate or headcount was calculated.
+
+### CAP-001 / CAP-009–013 / CAP-040–042: A clearer reading path for equity-group pages
+
+- Uses ARAN's short, task-focused approach without changing GC Equity's identity. The six main group pages and the linked Asian and Filipino pages keep one local section outline. The desktop rail and phone menu identify the current section. Original links, including bookmarked links, retain their destinations as evidence loads.
+- Updates bilingual headings on Women, Racialized and Disability Data. The Black page puts workplace experience and the organization comparison before careers. The 2SLGBTQIA+ page keeps related experience measures together and presents current staffing evidence before older results. Individual data, filters, scopes and sources remain distinct.
+- The Indigenous hub keeps its section controls and the original links and exports. It uses a link to the same 14-question table in place of one verbatim French repeat. The old jump target and the separate French fallback tables remain. Filipino uses one section menu instead of two, without changing article or evidence bytes.
+- Checks cover both languages on phone and computer, keyboard activation, scroll-driven section labels, exact local targets, and preservation of relevant data and downloads. The pull request records the exact tested result and the public deployment check. The separate Racialized Executives Network layout is not part of this change.
+
+### CAP-009 / CAP-041: Reduce repeated evidence on the Women and Racialized pages
+
+- Women: one department and agency table for March 31, 2025 shows the exact published counts of women, representation, workforce availability and the calculated percentage-point difference. It keeps the 71 organizations, scope notes, filters, old anchor and original downloads. Two unpublished counts stay blank in exports. The core public administration total and the four earlier ISC snapshots remain distinctly labelled; the separate employer view is not combined.
+- Racialized: the existing executive summary selector opens on the distinct six Black executive-level records instead of repeating the subgroup and audit tables shown elsewhere on the page. All series, gaps, metrics, original data and downloads remain available; the workplace accommodation view is unchanged. The audit section links to the fuller selectable view.
+- Reproduced the Women values against the official English and French Treasury Board tables and the existing approved derivative. Verified both pages' default views, selections, exact downloaded rows, retained anchors and localized behavior before publishing. The layout changes are released separately.
+
+
+### CAP-001 / W-008: Adopt ARAN's measured reading and heading rhythm
+
+- The shared shell follows the ARAN reference for title and section heading weight, line spacing, white and soft section surfaces, and the light-blue to white hero. Keeps the existing separately tested GC Equity page-title panel, homepage, red divider, navigation, chart palette and dark or high-contrast options.
+- This establishes a consistent foundation on shared-shell routes. Route-level testing and fixes for actual reading order, first useful evidence or guidance, and old controls remain tracked separately. The pull request records representative phone/computer tests, bilingual checks and the exact public deployment.
+
+
+### CAP-016: More workplace survey questions by occupational group (GC-0069)
+
+- Adds eight questions to the existing occupational-group reader in Compare Workplace Barriers. The source publishes 739 results across 121 occupational groups. The 229 suppressed slots remain nonnumeric; three published zeros remain 0%. The earlier four questions and their downloads are unchanged.
+- Uses the published agreement measure except on whether accommodation measures were put in place, which uses the published Yes response. Keeps separate groups of respondents for racism concerns, accommodation requests and satisfaction. No ranking, trend, or pooled score.
+- One selector and in-page tables keep the results and downloads together. Both languages passed six local phone and desktop checks against the exact CSV files, including keyboard downloads. Release checks and independent public verification are tracked on the pull request.

@@ -20,8 +20,20 @@ html:not([data-theme="dark"]):not([data-theme="contrast"]) .isc-racialized-profi
  background:#e5f1fb;border-radius:.35rem;padding:.25rem .5rem
 }
 @media print{.isc-racialized-profile #isc-parent-link{display:none}}
-</style><link rel="stylesheet" href="../branch-comparison.css"><link rel="stylesheet" href="../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="../group-toolkit/group-toolkit.css?v=20261210">
-<script src="../group-toolkit/group-toolkit.js?v=20261210" data-group="racialized" defer></script>
+</style><link rel="stylesheet" href="../branch-comparison.css"><link rel="stylesheet" href="../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="../group-toolkit/group-toolkit.css?v=20261210-black">
+<script src="../group-toolkit/group-toolkit.js?v=20261210-black" data-group="racialized" defer></script>
+<style id="isc-racialized-small-reflow">
+@media (max-width:340px) {
+  body.isc-racialized-profile #main .panelhead {flex-wrap:wrap;gap:.35rem}
+  body.isc-racialized-profile #main .panelhead > :is(h3,.pill,.btn) {min-inline-size:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+  body.isc-racialized-profile #main :is(.grid2,.downloadgrid,.sources,.coverage) {grid-template-columns:minmax(0,1fr)}
+  body.isc-racialized-profile #main :is(.control,.control.wide) {grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+  body.isc-racialized-profile #main .toolbar > .btn {min-inline-size:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+  body.isc-racialized-profile #main #gt-key-findings .bt-signal-list {grid-template-columns:minmax(0,1fr)}
+  body.isc-racialized-profile #main #gt-key-findings .bt-signal-list > li {min-inline-size:0;overflow-wrap:anywhere}
+  body.isc-racialized-profile #main .pager {flex-wrap:wrap}
+}
+</style>
 </head>
 <body class="isc-racialized-profile"><a class="skip skip-link" href="#main"><span data-fr="Passer au contenu principal" >Skip to main content</span></a>
 <div class="utility"><div class="wrap"><span data-fr="Une ressource indépendante du RAAR. Ce site n’est pas un site du gouvernement du Canada." >An independent ARAN resource. Not a Government of Canada website.</span><span class="right">Indigenous Services Canada / Services aux Autochtones Canada</span></div></div>

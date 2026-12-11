@@ -28,7 +28,33 @@ const route='racialized-racises/';
    await menu.locator('summary').click();
    A.ok(await menu.locator('a[href="#representation"]').isVisible());
   }else A.ok(await menu.evaluate(x=>x.parentElement.classList.contains('gce-page-layout')));
-  A.equal(await menu.locator('a[href^="#"]').count(),25,'18 page sections plus 7 data panels');
+  const expectedOutline=['#gce-group-overview','#findings','#representation','#experience','#groups',
+   '#intersections','#what','#trend','#wave2-pses','#pses-2022-23-equity','#explorer','#staffing',
+   '#wave3-psc','#wave6-hist','#wave8-pses-data','#careers','#wave5-silos','#pay','#departments',
+   '#wave4-tbs','#branches','#audit','#gaps','#law','#ask','#sources'];
+  A.deepEqual(await menu.locator('a[href^="#"]').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),
+   expectedOutline,'one overview, 18 original page sections and 7 original data panels');
+  const overview=menu.locator('a[data-gce-group-overview]');
+  await p.waitForFunction(()=>document.querySelector('a[data-gce-group-overview]')?.getAttribute('aria-current')==='location');
+  A.equal(await overview.innerText(),lang==='fr'?'Aperçu':'Overview');
+  A.equal(await overview.evaluate(a=>document.getElementById(a.hash.slice(1))?.matches('main > .hero')),true,
+   'Overview returns to the title and community links');
+  A.equal(await menu.locator('[aria-current="location"]').count(),1);
+  const findings=p.locator('#findings');
+  const headline=findings.locator(':scope > ul.findings:visible > li');
+  A.deepEqual(await headline.evaluateAll(items=>items.map(li=>li.querySelector('a').getAttribute('href'))),
+   ['#experience','#representation','#staffing'],'three key results link to their existing evidence');
+  const more=findings.locator(':scope > details.gce-racialized-more-findings');
+  const moreSummary=more.locator(':scope > summary');
+  A.equal(await more.evaluate(d=>d.open),false,'secondary findings start closed');
+  A.equal(await moreSummary.innerText(),lang==='fr'?'Autres constats':'More findings');
+  await moreSummary.press('Enter');
+  A.equal(await more.evaluate(d=>d.open),true,'keyboard opens the secondary findings');
+  A.equal(await more.locator('ul.findings:visible > li').count(),9);
+  await moreSummary.press('Enter');
+  A.equal(await more.evaluate(d=>d.open),false);
+  A.equal(await findings.locator('a[href="#howto"]').count(),1);
+  A.equal(await p.locator('#howto').evaluate(n=>n.closest('section').id),'sources');
   A.equal(await p.locator('#gcw-header').evaluate(n=>n.closest('#gce-global-shell')?.id),'gce-global-shell','workspace tools belong in the single shared header');
   A.equal(await global.locator('#gcw-search-button').isVisible(),true,'search remains available');
   A.equal(await global.locator('.gcw-tools-menu > summary').isVisible(),true,'saved evidence and briefing tools remain available');
