@@ -887,3 +887,42 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 
 - Reports adds seven Public Service Commission tables with 136 published percentages. Departure shares, non-retirement departure rates and workforce shares remain separate. The study covers appointments under the Public Service Employment Act; it does not identify reasons beyond its published categories or link individual records.
 - Each language has the original study and an exact portable CSV. The existing Wave 3 summary remains unchanged. Publisher Tables 4a–4c stay outside this reader while source discrepancies remain unresolved.
+
+### GC-0514: Quarterly workforce by organization and employment type
+
+- Organizations adds one reader with 18,095 published quarter, organization and employment-type records. That is 16,907 records beyond the existing Wave 5 sample. The same-language Austerity link leads to Organizations. Headcounts and full-time equivalents stay separate. No spending, plans, or calculation of totals across overlapping categories.
+
+### GC-0069: National workplace barriers by occupation
+
+- Compare Workplace Barriers shows 401 published percentages across four questions and 121 occupational groups. It keeps 83 suppressed slots and seven published zeros distinct. Agreement and yes answers are reported for the applicable questions with rounded response counts. The figures are survey results, not case counts, and do not document causes or actual retaliation.
+
+### CAP-039: Published neutral survey responses for the two executive groups
+
+- Survey Explorer’s existing group selector adds a separate 2024 published neutral measure for two executive groups. The 6,694 numeric values cover 79 questions. Some equal the raw answer 3 figure, but other values differ. Rounded response counts describe the question; they are not counts of neutral answers. Suppressed values stay suppressed.
+- Independent primary publisher checks covered the federal public service, ESDC and ISC. The reproducible compact extract matches the original public aggregate extract and Treasury Board coding. The separate Racialized Executives page stays unchanged.
+
+### Staffing: Regional activity, historical occupation, and separate survey measures
+
+- Adds 2,255 published regional counts by previous employment status and new tenure (GC-0209). Counts are staffing activities, not people. That unit label is corrected on the 104 existing national results; no national totals change or are added.
+- Adds 159 historic regional recruitment counts (GC-0203), with student hires separate from appointments. Excludes 56 records already shown in newer sources and six Recruitment of Policy Leaders records where the reporting method changed.
+- Adds 793 published historical counts by occupational group (GC-0199). The original 2015–16 Executive promotions key has two figures, 717 and 1, under identical labels. Both stay in the original. The new table does not give a number for the key; replaces no source value, and the existing Wave 3 derived export omits the unsupported sum of 718.
+- Adds 335 published GC-0303 study figures, with appointment shares separate from subgroup counts, and the 15 suppressed cells preserved. One conflicting publisher subgroup label across the English and French versions (30 slots) remains outside this scoped reader.
+- Adds 100 published 2025 assessment-related survey results for reasons respondents did not request accommodation (GC-0145). The question applies to the respondents identified by the original survey, not the federal workforce or hiring decisions. The prior 465-item candidate is not restored. The existing survey readers remain untouched.
+
+### GC-0273/0274: March workforce counts by organization and work location
+
+- Organizations adds 10,945 published year, organization and work-location records per language. Counts are for March 31 in each year. The reader keeps the publisher's organization names separate in each language and explains the 2016 data system change. The published Unknown area category stays visible. No organization totals, inferred joins, trends, simulated results or figures for money are added.
+
+### GC-0019: The 2017 triennial employee survey by equity group
+
+- Equity History adds 216 published percentages across 24 workplace questions and nine published groups. The dates and response wording are specific to the 2017 triennial survey. Other 2017 data from the annual survey are not merged, and older reader anchors for 2019 and 2020 are kept. The exact publisher group labels, survey measure and rounded response counts are preserved.
+
+### GC-0358/0359: Historical full-time equivalents below the program level
+
+- The existing Equity under Austerity page adds 882 distinct 2017–18 full-time-equivalent records below the program level, separate from GC-0360's existing program-level reader. The added rows retain published planned and actual figures, leave one actual and six planned results blank when not published, and exclude spending and descriptions. Language-specific complete and selected employment-only CSVs are available in the same section.
+
+### CAP-025: Layout of the Equity Impact Simulator
+
+- The existing simulator now follows three steps: name two options, compare the four open scenarios and create a record. It uses the shared light-blue headings, white panels and thin red rules. Phone controls stack; computer controls display side by side. The shared site menu, local section menu, language switch and display settings remain.
+- The options, scenario prompts, ratings, source links, safeguards and record actions remain available. The simulator does not send or store what people enter. The download, copy and print controls appear after a record is created. The Systemic Change hub and Decision Equity Check rendered the same content with the old and new shared script.
+- Local browser checks covered English and Canadian French at 320, 390 or 393, and 1280 pixels. They covered light, dark and high-contrast modes, 200% text on a narrow screen, touch and keyboard interaction, and exact downloaded text. Run the repository simulator test and confirm the public deployment before reporting the redesign as live.
