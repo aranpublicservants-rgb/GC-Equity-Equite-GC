@@ -21,46 +21,41 @@ jobs:
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/equity/shared-placements-current-main
           test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "c63e1df2809b1c37e50467371fea2e10c33c8479"
+          test "$(git rev-parse HEAD^)" = "0ffe087016c77c3dfc8bbebd3222aa3798cd46eb"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git merge --no-commit --no-ff a3f5244c5f8f402dd314594107ae0c63fbe74f01; then
+          if ! git merge --no-commit --no-ff f76aeb555dce5aa81e6e4d2377997ad912f8f1ab; then
+            git diff --name-only --diff-filter=U > /tmp/gce-conflicts
+            test -s /tmp/gce-conflicts
             while IFS= read -r path; do
               case "$path" in
-                accessibility-inclusion/disability-data.html|communities/indigenous/fr.html|communities/indigenous/index.html|data/checksums.sha256|racialized-racises/asian/fr.html|racialized-racises/asian/index.html|racialized-racises/index.html|scripts/build-indigenous-fr.py|women-femmes/index.html) ;;
+                duty-to-accommodate/index.html|racialized-racises/index.html|racism-hazard-prevention/index-fr.html|racism-hazard-prevention/index.html|recourse/index.html|women-femmes/index.html|data/checksums.sha256) ;;
                 *) echo "Unexpected conflict: $path"; exit 1 ;;
               esac
-            done < <(git diff --name-only --diff-filter=U)
+            done < /tmp/gce-conflicts
           fi
-          git checkout a3f5244c5f8f402dd314594107ae0c63fbe74f01 -- accessibility-inclusion/disability-data.html communities/indigenous/fr.html communities/indigenous/index.html data/checksums.sha256 racialized-racises/asian/fr.html racialized-racises/asian/index.html racialized-racises/index.html scripts/build-indigenous-fr.py women-femmes/index.html
-          python - <<'PY'
-          import pathlib, re, subprocess
-          def once(s,a,b):
-              assert s.count(a)==1, (a[:80],s.count(a))
-              return s.replace(a,b)
-          p=pathlib.Path('accessibility-inclusion/disability-data.html')
-          current=p.read_text()
-          earlier=subprocess.check_output(['git','show','261b83a80088ee8bf379a0143c6e46ceccf85083:'+str(p)],text=True)
-          nav=re.search(r'<nav id="disability-section-nav"[\s\S]*?</nav>',earlier).group()
-          entries=re.findall(r'<li><a href="#gce-placed-[^"]+"[\s\S]*?</li>',nav)
-          assert len(entries)==2
-          current_nav=re.search(r'<nav id="disability-section-nav"[\s\S]*?</nav>',current).group()
-          target=re.search(r'<li><a href="#data-explorer"[\s\S]*?</li>',current_nav).group()
-          p.write_text(once(current,target,''.join(entries)+target))
-          p=pathlib.Path('scripts/build-indigenous-fr.py')
-          s=p.read_text()
-          s=once(s,'import html, json, re, sys','import html, importlib.util, json, re, sys')
-          s=once(s,'en = EN.read_text()','''# Shared placement blocks are regenerated separately in each language.
-          spec = importlib.util.spec_from_file_location("gce_placements", ROOT / "scripts/apply-view-placements.py")
-          placements = importlib.util.module_from_spec(spec)
-          spec.loader.exec_module(placements)
-          en = placements.BLOCK_RE.sub("", EN.read_text(), count=1)''')
-          s=once(s,"if '--check' in sys.argv:",'''entries, anchors = placements.load_placements()
-          out, _, _ = placements.page_placements(out, OUT.relative_to(ROOT).as_posix(), entries, anchors, placements.load_summaries())
-          if '--check' in sys.argv:''')
-          p.write_text(s)
-          PY
+          git checkout f76aeb555dce5aa81e6e4d2377997ad912f8f1ab -- duty-to-accommodate/index.html racialized-racises/index.html racism-hazard-prevention/index-fr.html racism-hazard-prevention/index.html recourse/index.html women-femmes/index.html data/checksums.sha256
           python scripts/apply-view-placements.py
+          python - <<'PY'
+          import pathlib, re, subprocess, json
+          pin = "f76aeb555dce5aa81e6e4d2377997ad912f8f1ab"
+          old = "0ffe087016c77c3dfc8bbebd3222aa3798cd46eb"
+          block = re.compile(r"<!-- gce-placements:start[^>]*-->.*?<!-- gce-placements:end -->", re.S)
+          tag = '<script defer src="../assets/gc-waves-evidence.js"></script>'
+          def read(ref, path):
+              return subprocess.check_output(['git', 'show', ref+':'+path], text=True)
+          def normalize(text):
+              return re.sub(r'\s+', ' ', block.sub('', text).replace(tag, '')).strip()
+          for path in ["duty-to-accommodate/index.html","racialized-racises/index.html","racism-hazard-prevention/index-fr.html","racism-hazard-prevention/index.html","recourse/index.html","women-femmes/index.html"]:
+              baseline = read(pin, path)
+              result = pathlib.Path(path).read_text()
+              assert normalize(result) == normalize(baseline), path
+              assert len(block.findall(result)) == 1, path
+              assert result.count('assets/gc-waves-evidence.js') == 1, path
+          prior = json.loads(read(old, 'data/placements-applied.json'))
+          current = json.loads(pathlib.Path('data/placements-applied.json').read_text())
+          assert prior == current, 'Placement inventory changed; review rather than silently drop any evidence'
+          PY
           python scripts/build-indigenous-fr.py --check
           python scripts/apply-view-placements.py --check
           python scripts/build-source-page-coverage.py
@@ -74,7 +69,7 @@ jobs:
           python scripts/build-source-page-coverage.py --check
           python scripts/update-data-checksums.py --check
           python scripts/check-site.py
-          git diff --name-only a3f5244c5f8f402dd314594107ae0c63fbe74f01 > /tmp/gce-changed-paths
+          git diff --name-only f76aeb555dce5aa81e6e4d2377997ad912f8f1ab > /tmp/gce-changed-paths
           while IFS= read -r path; do
             case "$path" in
               .github/workflows/department-reader-pilot.yml|accessibility-inclusion/disability-data.html|assets/department-depth.js|assets/department-page.js|assets/gc-waves-evidence.js|branch-equity.html|career-development/index-fr.html|career-development/index.html|communities/indigenous/fr.html|communities/indigenous/index.html|data/checksums.sha256|data/placements-applied.json|data/placements/README.md|data/placements/shared-views-cross-placement.json|data/source-page-coverage.csv|data/source-page-coverage.json|data/source-page-holds.json|data/view-summaries.json|duty-to-accommodate/index.html|equity-history/index.html|organizations.html|public-service-employee-survey/index.html|racialized-racises/asian/fr.html|racialized-racises/asian/index.html|racialized-racises/index.html|racism-hazard-prevention/index-fr.html|racism-hazard-prevention/index.html|recourse/fr/index.html|recourse/index.html|scripts/apply-view-placements.py|scripts/build-indigenous-fr.py|scripts/build-source-page-coverage.py|scripts/check-site.py|scripts/wave_lib.py|staffing.html|tests/asian-public-servants.cjs|tests/keyboard-reflow-browser.cjs|women-femmes/index.html|youth-and-students/index.html|.github/workflows/draft-shared-placements-reconcile.yml|data/source-register-status.json|data-coverage.html) ;;
@@ -84,5 +79,5 @@ jobs:
           git add --pathspec-from-file=/tmp/gce-changed-paths
           git diff --exit-code
           test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
-          git commit -m "Reapply verified placements to ARAN-style group pages"
+          git commit -m "Preserve latest design changes and regenerate shared evidence placements"
           git push origin "HEAD:$GITHUB_REF"
