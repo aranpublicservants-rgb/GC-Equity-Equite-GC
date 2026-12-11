@@ -298,3 +298,11 @@
     min-height:44px;max-width:100%;white-space:normal;overflow-wrap:break-word;box-sizing:border-box;
   }
 }
+
+/* Longer French download labels must still fit the panel at larger text sizes. */
+@media screen and (max-width:380px) {
+  body.racialized-aran-reader #main :is(.bt-download,.gce-w1-btn,.gce-wv-btn) {
+    box-sizing:border-box;min-inline-size:0;max-inline-size:100%;
+    white-space:normal;overflow-wrap:anywhere;
+  }
+}
