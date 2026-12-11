@@ -891,7 +891,17 @@ function menu(open,restore=false){
  else if(restore&&mobile.matches)toggle.focus({preventScroll:true});
 }
 toggle.hidden=false;toggle.addEventListener('click',()=>menu(root.dataset.homeMenu!=='open',true));close.addEventListener('click',()=>menu(false,true));backdrop.addEventListener('click',()=>menu(false,true));mobile.addEventListener('change',()=>menu(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.dataset.homeMenu==='open'){e.preventDefault();menu(false,true);}});
+document.addEventListener('keydown',e=>{
+ if(root.dataset.homeMenu!=='open'||!mobile.matches||e.defaultPrevented)return;
+ if(e.key==='Escape'){e.preventDefault();menu(false,true);return;}
+ if(e.key!=='Tab')return;
+ const items=[...sidebar.querySelectorAll('a[href],button:not([disabled]),[tabindex]')].filter(n=>n.tabIndex>=0&&n.getClientRects().length);
+ if(!items.length)return;
+ const first=items[0],last=items.at(-1),active=document.activeElement;
+ if(!sidebar.contains(active)||(e.shiftKey?active===first:active===last)){
+  e.preventDefault();(e.shiftKey?last:first).focus();
+ }
+});
 function sectionFor(id){
  const target=$(id);
  if(id==='department-data'||/^org-/.test(id)||target?.closest('#department-data'))return 'departments';
