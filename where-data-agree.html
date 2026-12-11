@@ -76,12 +76,28 @@
 .wda-combo-card p{margin:.5rem 0}
 @media print{.wda-evidence-check,.wda-combinations{display:none}}
 </style>
-<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
+<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><style id="gce-wda-reader-flow">
+.wda :is(h1,h2,h3) {font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.23;letter-spacing:-.015em}
+.wda > .wda-startbox {border-block-start:2px solid var(--gc-equity-red,#B23844);margin-block:1rem 1.35rem}
+.wda > .wda-section:not(.wda-startbox) {border-block-start:1px solid var(--gce-page-line,var(--gw-line));padding-block-start:1rem}
+@media (forced-colors:active){.wda > .wda-startbox,.wda > .wda-section:not(.wda-startbox){border-block-start-color:CanvasText}}
+</style>
+</head>
 <body class="gcw-page">
 <main id="main" class="gcw-frame wda">
 <p class="gcw-eyebrow" data-i18n="eyebrow">Equity across the public service</p>
 <h1 data-i18n="title">Where the data agree</h1>
 <p class="gcw-lede" data-i18n="lede">Government sources measure equity in different ways: who works where, what employees say in two separate surveys, and who gets hired. This page puts them side by side for every federal organization to find patterns that no single source shows. A pattern tells you where to look first. It does not prove discrimination, and it does not tell you what happened to any one person.</p>
+
+<p id="wda-loading" role="status" data-i18n="loading">Loading the data…</p>
+<noscript><p>This page needs JavaScript to read its data file. The file is listed under Sources. / Cette page a besoin de JavaScript pour lire son fichier de données. Le fichier est indiqué sous Sources.</p></noscript>
+
+<section id="start" class="wda-section wda-startbox" aria-labelledby="start-title">
+<h2 id="start-title" data-i18n="startTitle">Start here</h2>
+<p data-i18n="startIntro">Pick the group you want to look at, then pick a question.</p>
+<div class="wda-controls"><div><label for="wda-start-group" data-i18n="startGroup">Employee group</label><select id="wda-start-group"></select></div></div>
+<ul class="wda-startlist" id="wda-start-list" role="list"></ul>
+</section>
 
 <p class="wda-meta"><a href="where-data-agree-guide.html" data-i18n="guideLink">New here? Read the five-minute guide.</a></p>
 <ul class="wda-jump">
@@ -98,16 +114,6 @@
 <li><a href="#sources" data-i18n="jumpSources">Sources and data files</a></li>
 </ul>
 <ul class="wda-stats" id="wda-stats" data-i18n-label="statsLabel" aria-label="Summary"></ul>
-<p id="wda-loading" role="status" data-i18n="loading">Loading the data…</p>
-<noscript><p>This page needs JavaScript to read its data file. The file is listed under Sources. / Cette page a besoin de JavaScript pour lire son fichier de données. Le fichier est indiqué sous Sources.</p></noscript>
-
-<section id="start" class="wda-section wda-startbox" aria-labelledby="start-title">
-<h2 id="start-title" data-i18n="startTitle">Start here</h2>
-<p data-i18n="startIntro">Pick the group you want to look at, then pick a question.</p>
-<div class="wda-controls"><div><label for="wda-start-group" data-i18n="startGroup">Employee group</label><select id="wda-start-group"></select></div></div>
-<ul class="wda-startlist" id="wda-start-list" role="list"></ul>
-</section>
-
 <section id="findings" class="wda-section" aria-labelledby="findings-title">
 <h2 id="findings-title" data-i18n="findingsTitle">What stands out</h2>
 <p data-i18n="findingsIntro">These patterns come from comparing results across federal organizations. Each one says how many organizations it covers, how strong it is and whether it could be chance.</p>
