@@ -1,20 +1,20 @@
 /* Women public servants data hub. Plain CSS, no external fonts or libraries. */
 :root{
   color-scheme:light;
-  --paper:#ffffff; --surface:#f6f5f9; --card:#ffffff; --ink:#1f1d24; --muted:#4f4a59; --line:#d6d1de;
-  --accent:#4b2577; --accent-ink:#ffffff; --accent-soft:#efe8f7; --link:#4b2577; --link-hover:#2a0f4d;
-  --focus:#0b57d0; --track:#e9e7ee;
+  --paper:#ffffff; --surface:#f1f6f9; --card:#ffffff; --ink:#173044; --muted:#486174; --line:#b9cad8;
+  --accent:#0a5795; --accent-ink:#ffffff; --accent-soft:#eaf3fb; --link:#174f87; --link-hover:#083c6b;
+  --focus:#b26900; --track:#e2ecf5;
   --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a;
   --fav:#1d6b38; --unfav:#a3261a;
-  --shadow:0 1px 3px rgba(31,29,36,.12);
+  --shadow:0 1px 3px rgba(23,48,68,.12);
   --maxw:72rem;
   --ink-soft:var(--muted); --teal:var(--accent);
 }
 html[data-theme="dark"]{
   color-scheme:dark;
-  --paper:#141317; --surface:#1d1b22; --card:#1a1a19; --ink:#f2f0f5; --muted:#cfcad8; --line:#4a4552;
-  --accent:#d9c2f5; --accent-ink:#1a1022; --accent-soft:#2a2234; --link:#d9c2f5; --link-hover:#f1e6ff;
-  --focus:#8ab4f8; --track:#2c2a31;
+  --paper:#121a24; --surface:#1a2838; --card:#162230; --ink:#e6eef7; --muted:#dce6f2; --line:#5f7c98;
+  --accent:#9cc4ec; --accent-ink:#121a24; --accent-soft:#24384e; --link:#9cc4ec; --link-hover:#e6eef7;
+  --focus:#8ab4f8; --track:#24384e;
   --s1:#3987e5; --s2:#d95926; --s3:#199e70;
   --fav:#7fd69b; --unfav:#ff9c8f;
   --shadow:none;
@@ -31,9 +31,12 @@ html[data-theme="contrast"]{
 *{box-sizing:border-box}
 html{font-size:100%;-webkit-text-size-adjust:100%}
 html.fs-1{font-size:112.5%} html.fs-2{font-size:125%} html.fs-3{font-size:150%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;line-height:1.6;font-size:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.65;font-size:1rem}
 html.easy body{line-height:1.9;letter-spacing:.012em;word-spacing:.06em}
 html.altfont body{font-family:Verdana,"Trebuchet MS",Arial,sans-serif}
+/* Preserve the reader’s alternative font even when the shared shell styles headings. */
+html.altfont { --rec-font:Verdana,"Trebuchet MS",Arial,sans-serif; }
+html.altfont body :is(main,header) :is(h1,h2,h3,h4){font-family:Verdana,"Trebuchet MS",Arial,sans-serif!important}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 /* Language display: without JavaScript both languages show; with it, only the chosen one. */
@@ -71,7 +74,8 @@ details.settings .ctrlwrap{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;padding:
 main{max-width:var(--maxw);margin:0 auto;padding:0 1rem 2rem}
 .hero{padding:1.6rem 0 .6rem}
 .eyebrow{margin:0 0 .3rem;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;font-weight:700;color:var(--muted)}
-h1{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.2;margin:.2rem 0 .8rem;max-width:44ch}
+h1{font-size:clamp(2.05rem,5vw,3.6rem);margin:.2rem 0 .8rem;max-width:44ch;overflow-wrap:anywhere}
+#main :where(h1,h2,h3,h4){font-weight:650;line-height:1.2;letter-spacing:-.025em}
 .lead{font-size:1.15rem;max-width:62ch;margin:0 0 .8rem}
 .badge{display:inline-block;margin:.2rem 0 1rem;padding:.35rem .7rem;border-radius:6px;background:var(--accent-soft);color:var(--ink);font-size:.95rem}
 html[data-theme="contrast"] .badge{border:1px solid #fff}
@@ -88,6 +92,10 @@ html[data-theme="contrast"] .independent{border:2px solid #fff;border-left-width
 .toc li{margin:.2rem 0;break-inside:avoid}
 
 section{border-top:1px solid var(--line);padding:1.4rem 0 .6rem}
+@media screen and (forced-colors: none){
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #main > section{border-top:2px solid #b23844}
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) :is(.independent,footer){border-color:#b23844}
+}
 h2{font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.25;margin:.2rem 0 .6rem}
 h3{font-size:1.25rem;line-height:1.3;margin:1.6rem 0 .5rem}
 .lede{font-size:1.06rem;max-width:70ch}
@@ -219,4 +227,18 @@ details.settings>summary::-webkit-details-marker,details.more>summary::-webkit-d
   table.data{min-width:0}
   a{color:#000}
   section{break-inside:auto}
+}
+
+/* Keep historical chart type readable at the device width and with larger text. */
+#main .gce-trend-scroll { max-inline-size:100%; overflow-x:auto; }
+#main .gce-trend-scroll > svg.chart { width:42rem; max-width:none; height:auto; }
+#main .gce-trend-scroll svg.chart text { font-family:inherit; font-size:16px; }
+#main .gce-trend-scroll svg.chart .lab { font-weight:600; }
+#main .gce-trend-scroll svg.chart .tick { font-weight:400; }
+#main .gce-trend-scroll-note { display:none; color:var(--muted); font-size:.875rem; margin:.35rem 0; }
+@media(max-width:75rem) { #main .gce-trend-scroll-note { display:block; } }
+@media print {
+  #main .gce-trend-scroll { overflow:visible; }
+  #main .gce-trend-scroll > svg.chart { width:100%; }
+  #main .gce-trend-scroll-note { display:none; }
 }
