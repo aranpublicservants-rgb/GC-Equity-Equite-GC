@@ -1,0 +1,211 @@
+{
+  "about": "Tables that share a structure, shown one at a time behind a selector. Every table, note, source line and download stays in the page unchanged; scripts/apply-table-switches.py only adds wrappers. Without JavaScript, or when printing, every table shows.",
+  "pages": {
+    "women-femmes/index.html": [
+      {
+        "id": "women-work-breakdown",
+        "legendEn": "Show women’s share by",
+        "legendFr": "Afficher la part des femmes selon",
+        "tables": [
+          [
+            "t20",
+            "Occupational category",
+            "Catégorie professionnelle"
+          ],
+          [
+            "tocc",
+            "Occupational group",
+            "Groupe professionnel"
+          ],
+          [
+            "t22",
+            "Region",
+            "Région"
+          ]
+        ]
+      },
+      {
+        "id": "women-salary-ranges",
+        "legendEn": "Show salary ranges as",
+        "legendFr": "Afficher les échelles salariales selon",
+        "tables": [
+          [
+            "t24",
+            "Each group’s share",
+            "Part de chaque groupe"
+          ],
+          [
+            "t25",
+            "Women’s share (calculated)",
+            "Part des femmes (calculée)"
+          ]
+        ]
+      },
+      {
+        "id": "women-pses-2022",
+        "legendEn": "Compare",
+        "legendFr": "Comparer",
+        "tables": [
+          [
+            "t3",
+            "Women with a disability",
+            "Femmes en situation de handicap"
+          ],
+          [
+            "t4",
+            "Indigenous women",
+            "Femmes autochtones"
+          ],
+          [
+            "t5",
+            "Racialized women",
+            "Femmes racisées"
+          ],
+          [
+            "t6",
+            "All women, 2020 and 2022",
+            "Ensemble des femmes, 2020 et 2022"
+          ]
+        ]
+      },
+      {
+        "id": "women-sses-2024",
+        "legendEn": "Show 2024 results for",
+        "legendFr": "Afficher les résultats de 2024 pour",
+        "tables": [
+          [
+            "t8",
+            "Women, men and all respondents",
+            "Femmes, hommes et ensemble des répondants"
+          ],
+          [
+            "t9",
+            "Selected equity groups",
+            "Certains groupes d’équité"
+          ]
+        ]
+      },
+      {
+        "id": "women-intersections",
+        "legendEn": "Show",
+        "legendFr": "Afficher",
+        "tables": [
+          [
+            "t1",
+            "Women who are also in another group",
+            "Femmes qui font aussi partie d’un autre groupe"
+          ],
+          [
+            "t2",
+            "Share of each group who are women",
+            "Part des femmes dans chaque groupe"
+          ]
+        ]
+      }
+    ],
+    "pride-fierte/index.html": [
+      {
+        "id": "sogi-intersections",
+        "legendEn": "Show 2SLGBTQIA+ employees",
+        "legendFr": "Afficher les employés 2ELGBTQIA+",
+        "tables": [
+          [
+            "t101",
+            "By racial group",
+            "Selon le groupe racial"
+          ],
+          [
+            "t102",
+            "By Indigenous group",
+            "Selon le groupe autochtone"
+          ]
+        ]
+      },
+      {
+        "id": "sogi-staffing-views",
+        "legendEn": "Show views on",
+        "legendFr": "Afficher les opinions sur",
+        "tables": [
+          [
+            "t13",
+            "Merit",
+            "Mérite"
+          ],
+          [
+            "t14",
+            "Fairness",
+            "Équité"
+          ],
+          [
+            "t15",
+            "Transparency",
+            "Transparence"
+          ]
+        ]
+      }
+    ],
+    "racialized-racises/index.html": [
+      {
+        "id": "racialized-staffing-barriers",
+        "legendEn": "Show biases and barriers",
+        "legendFr": "Afficher les préjugés et obstacles",
+        "tables": [
+          [
+            "t12",
+            "By group",
+            "Selon le groupe"
+          ],
+          [
+            "t13",
+            "By prohibited ground",
+            "Selon le motif de distinction illicite"
+          ],
+          [
+            "t14",
+            "By stage of hiring",
+            "Selon l’étape de nomination"
+          ]
+        ]
+      },
+      {
+        "id": "racialized-staffing-views",
+        "legendEn": "Show views on",
+        "legendFr": "Afficher les opinions sur",
+        "tables": [
+          [
+            "t15",
+            "Merit",
+            "Mérite"
+          ],
+          [
+            "t16",
+            "Fairness",
+            "Équité"
+          ],
+          [
+            "t17",
+            "Transparency",
+            "Transparence"
+          ]
+        ]
+      },
+      {
+        "id": "racialized-promotion-gaps",
+        "legendEn": "Show promotion rate differences by",
+        "legendFr": "Afficher les écarts des taux de promotion selon",
+        "tables": [
+          [
+            "t23",
+            "Subgroup and period",
+            "Sous-groupe et période"
+          ],
+          [
+            "t24",
+            "Occupational category and executive pathway",
+            "Catégorie professionnelle et cheminement vers la direction"
+          ]
+        ]
+      }
+    ]
+  }
+}
