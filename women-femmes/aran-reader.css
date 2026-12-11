@@ -1,0 +1,185 @@
+/* Women pilot. Values/relationship drawn from ARaN styles.css,
+   enhancements.css and site-v3.css at ff32cecfcdc9e15aa537452a4ae6c79a4263f04d.
+   Scoped to this page; data, export styles and explicit display modes remain. */
+@media screen {
+  body.women-aran-pilot {
+    --women-font:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    --women-ink:#173044;--women-blue:#0a5795;--women-identity:#2d6099;
+    --women-border:#b9cad8;--women-red:#b23844;--women-paper:#fff;
+    --women-width:min(1190px, calc(100% - 2.2rem));
+    --women-rail:236px;--women-gap:clamp(1rem,2.5vw,2rem);
+    font-family:var(--women-font);font-size:1rem;line-height:1.65;
+  }
+  body.women-aran-pilot:has(#gce-global-shell[data-women-aran-ready]) .women-aran-native-header {margin:0;padding:0}
+  body.women-aran-pilot #gce-global-shell[data-women-aran-ready] {
+    border-inline:0;padding:0;box-shadow:0 2px 12px #172e3d0b;
+    font-family:var(--women-font);font-size:1rem;line-height:1.65;
+  }
+  body.women-aran-pilot #gce-global-shell[data-women-aran-ready] .gce-global-inner {
+    width:var(--women-width);display:block;padding:14px 0 0;
+  }
+  body.women-aran-pilot .women-identity-inner {
+    width:var(--women-width);min-height:50px;margin-inline:auto;display:flex;
+    align-items:center;justify-content:space-between;gap:20px;padding-block:3px;min-width:0;
+  }
+  body.women-aran-pilot .women-utility-actions {
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 12px;
+    min-width:0;
+  }
+  body.women-aran-pilot .women-access {position:relative}
+  body.women-aran-pilot #gce-global-shell .women-identity-line :is(.gce-global-brand,.gce-global-language,.women-utility-button,#gcw-search-button) {
+    font:inherit;min-height:44px;line-height:1.4;display:flex;align-items:center;
+    border:0;background:transparent!important;border-radius:0;padding:10px 2px;
+    margin:0;text-align:start;white-space:normal;max-width:100%;overflow-wrap:anywhere;
+  }
+  body.women-aran-pilot #gce-global-shell .women-identity-line :is(.gce-global-language,.women-utility-button,#gcw-search-button) {text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  body.women-aran-pilot #gce-global-shell .women-identity-line .gce-global-brand {font-weight:400;text-decoration:none}
+  body.women-aran-pilot #gce-global-shell .women-identity-line .gce-global-language {font-weight:650}
+  body.women-aran-pilot .women-access-panel {
+    position:absolute;z-index:40;top:100%;inset-inline-end:0;min-inline-size:min(20rem,calc(100vw - 1.5rem));max-inline-size:calc(100vw - 1.5rem);
+    background:var(--gce-paper);color:var(--gce-ink);border:1px solid var(--gce-line);border-radius:.75rem;
+    padding:.75rem;box-shadow:0 5px 16px #172e3d15;
+  }
+  body.women-aran-pilot #gce-global-shell .women-access-panel .gce-display-controls {display:flex;flex-wrap:wrap;gap:.5rem;width:100%;max-width:100%;font:inherit}
+  body.women-aran-pilot #gce-global-shell .women-access-panel label {display:flex;flex:1 1 100%;gap:.4rem;min-inline-size:0;font:inherit}
+  body.women-aran-pilot #gce-global-shell .women-access-panel select {max-inline-size:100%;inline-size:auto;font:inherit}
+  body.women-aran-pilot .women-access-panel .settings {display:block;max-width:100%;border:0;padding:0;margin:.55rem 0 0;box-shadow:none}
+  body.women-aran-pilot .women-access-panel .settings summary {min-height:44px;display:flex;align-items:center}
+  body.women-aran-pilot .women-product-row {
+    min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  body.women-aran-pilot .women-product-row .name {font-size:.94rem;font-weight:700;line-height:1.25;max-width:24ch;margin:0}
+  body.women-aran-pilot #gce-global-shell .women-product-row .gce-global-ai-guide {
+    font:.94rem/1.4 var(--women-font);min-height:44px;min-width:0;border-radius:.48rem;
+    padding:10px 12px;white-space:normal;text-align:left;
+  }
+  body.women-aran-pilot .women-primary-menu {width:100%;min-width:0}
+  body.women-aran-pilot #gce-global-shell .women-primary-menu:not([open]) > .women-nav-row {display:none}
+  body.women-aran-pilot .women-menu-toggle {
+    width:max-content;max-width:100%;text-align:start;margin-inline-start:auto;
+    min-height:44px;display:flex;align-items:center;padding:8px 15px;
+    border:1px solid var(--gce-line);border-radius:.48rem;cursor:pointer;
+  }
+  body.women-aran-pilot #gce-global-shell .women-nav-row {
+    width:100%;min-width:0;display:flex;align-items:center;flex-wrap:wrap;
+  }
+  body.women-aran-pilot #gce-global-shell .women-nav-row > nav {
+    display:flex;flex-wrap:wrap;order:0;width:auto;min-width:0;overflow:visible;flex:1 1 auto;
+    gap:10px 28px;margin-top:8px;padding-block:8px 4px;justify-content:flex-start;font-size:.94rem;
+  }
+  body.women-aran-pilot #gce-global-shell .women-nav-row > nav a {
+    min-height:44px;padding:10px 2px;font:inherit;text-decoration:none;max-width:100%;
+  }
+  body.women-aran-pilot #gce-global-shell .women-nav-row > nav a:is(:hover,:focus-visible) {text-decoration:underline}
+  body.women-aran-pilot #gce-global-shell .women-nav-row #gcw-header {flex:0 0 auto}
+  body.women-aran-pilot #gce-global-shell .gcw-tools-menu > ul {inset-inline-start:auto;inset-inline-end:0}
+  body.women-aran-pilot #gce-global-shell[data-women-aran-ready] .gce-global-note {
+    width:var(--women-width);margin:0 auto;padding:.3rem 0;max-width:none;font-size:.77rem;line-height:1.4;
+  }
+  body.women-aran-pilot .women-hero-context {max-inline-size:610px;margin:.8rem 0 0;font:.94rem/1.65 var(--women-font)}
+  body.women-aran-pilot .women-hero-context > p {margin:.65rem 0}
+  body.women-aran-pilot .women-hero-context .gce-global-note {font-size:.77rem}
+  body.women-aran-pilot .women-hero-context .gcw-context {width:100%;max-width:none;margin:0;padding:0;background:transparent;border:0}
+  body.women-aran-pilot .women-hero-context .gcw-breadcrumb {display:flex;align-items:baseline;gap:.35rem;flex-wrap:wrap;margin:0;padding:0;min-width:0}
+  body.women-aran-pilot .women-hero-context .gcw-breadcrumb > * {min-width:0;overflow-wrap:anywhere}
+  body.women-aran-pilot .gce-page-layout[data-women-aran-ready] {
+    width:var(--women-width);margin:0 auto 2rem;grid-template-columns:var(--women-rail) minmax(0,1fr);gap:var(--women-gap);
+  }
+  body.women-aran-pilot .gce-page-layout[data-women-aran-ready] > main {padding-inline:0}
+  body.women-aran-pilot .gce-page-layout[data-women-aran-ready] #main > .hero {
+    --women-lead-offset:calc(var(--women-rail) + var(--women-gap));
+    margin-inline-start:calc(-1 * (var(--women-lead-offset) + var(--women-outer-start, 0px)));
+    margin-inline-end:calc(-1 * var(--women-outer-end, 0px));
+    padding:62px var(--women-outer-end, 0px) 62px var(--women-outer-start, 0px);
+    border-block-end:1px solid #d3e1ed;
+  }
+  body.women-aran-pilot #main > .hero :is(h1,.lead,.badge,.independent,.actions) {overflow-wrap:anywhere}
+  body.women-aran-pilot #main > .hero > h1.gce-page-title {
+    box-sizing:border-box;border:0!important;border-radius:0!important;padding:0!important;
+    max-inline-size:800px!important;margin:18px 0 20px!important;text-wrap:initial;
+    font:650 clamp(2.05rem,5vw,3.6rem)/1.23 var(--women-font)!important;letter-spacing:-.015em;
+  }
+  body.women-aran-pilot #main :is(h2,h3,h4) {font-family:var(--women-font);font-weight:650;line-height:1.23;letter-spacing:-.015em}
+  body.women-aran-pilot #main h2:not(.gce-toc-original-title) {font-size:clamp(1.55rem,3vw,2.15rem)}
+  body.women-aran-pilot #main h3 {font-size:1.25rem}
+  body.women-aran-pilot #main > .hero .lead {font:1.13rem/1.6 var(--women-font);max-width:610px;margin:0 0 14px}
+  body.women-aran-pilot #main > .hero .eyebrow {margin:0;font:700 .79rem/1.65 var(--women-font);letter-spacing:.16em;text-transform:uppercase}
+  body.women-aran-pilot #main > .hero .badge {max-inline-size:610px}
+  body.women-aran-pilot #main > .hero .independent {box-sizing:border-box;max-width:610px;margin:22px 0 0;padding:0 0 0 16px;font:.94rem/1.65 var(--women-font)}
+  body.women-aran-pilot #main > .hero .actions {margin:27px 0 0}
+  body.women-aran-pilot #main > .hero .primary {
+    box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:50px;
+    padding:11px 19px;border:1px solid currentColor;border-radius:.48rem;font:650 .91rem/1.45 var(--women-font);
+  }
+  body.women-aran-pilot #main > section {padding-block:clamp(2rem,4vw,4.875rem)}
+  body.women-aran-pilot .gce-page-layout > .gce-section-menu {margin-block-start:calc(var(--women-hero-height, 0px) + 16px)}
+  body.women-aran-pilot .gce-section-menu {border-radius:.75rem;padding:.75rem}
+  body.women-aran-pilot .gce-section-menu :is(nav a, [data-gce-group-overview]) {min-height:44px;padding:.55rem .4rem;font-size:.94rem;line-height:1.4}
+  body.women-aran-pilot .gce-section-menu a[aria-current=location] {text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+
+  /* Preserve dark, high contrast and forced-colour choices. */
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.women-aran-pilot {
+    color:var(--women-ink);background:#fff;
+  }
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.women-aran-pilot {
+    & #gce-global-shell[data-women-aran-ready] {border-color:var(--women-border);border-top-color:var(--women-red)}
+    & #gce-global-shell .women-identity-line {background:var(--women-identity);color:#fff;font-size:.82rem;line-height:1.4}
+    & #gce-global-shell .women-identity-line :is(.gce-global-brand,.gce-global-language,.women-utility-button,#gcw-search-button) {color:#fff!important}
+    & #gce-global-shell .women-identity-line :is(.gce-global-brand,.gce-global-language,.women-utility-button,#gcw-search-button):hover {background:#083c6b!important}
+    & #gce-global-shell :is(.women-product-row .gce-global-ai-guide,.women-menu-toggle) {background:#fff!important;color:var(--women-blue)!important;border-color:var(--women-blue)}
+    & #main > .hero {background:linear-gradient(120deg,#eaf3fb,#fff 64%);color:var(--women-ink)}
+    & #main > .hero h1.gce-page-title {background:transparent!important;color:var(--women-ink)!important}
+    & #main > .hero .lead {color:#2d4d65}
+    & #main > .hero .eyebrow {color:#9c3442}
+    & #main > .hero .independent {border-inline-start:3px solid #a04e2b;background:transparent;border-radius:0;color:#454b43}
+    & #main > .hero .primary {background:var(--women-identity);border-color:var(--women-identity);color:white}
+    & #main > .hero .primary:hover {background:#083c6b;border-color:#083c6b}
+    & #main :is(section,article)>h2:not(.gce-toc-original-title) {background:transparent;border:0;border-radius:0;padding:0;color:var(--women-ink)}
+    & #findings {background:#f1f6f9;padding-inline:clamp(.75rem,2vw,1.65rem)}
+    & .gce-section-menu {border-color:#c4c6bf;background:#fff}
+    & .gce-section-menu a[aria-current=location] {border-inline-start-color:transparent;background:#eaf3fb;color:#083c6b!important}
+    & footer {background:#eaf0ed;color:var(--women-ink)}
+  }
+  @media (min-width:721px) {
+    body.women-aran-pilot #gce-global-shell[data-women-aran-ready] .women-menu-toggle {display:none}
+  }
+  @media (min-width:851px) {
+    body.women-aran-pilot .gce-section-menu {top:calc(var(--women-header-height, 0px) + 16px)}
+  }
+  @media (min-width:381px) {
+    html:has(body.women-aran-pilot #gce-global-shell[data-women-aran-ready]) {scroll-padding-top:calc(var(--women-header-height, 0px) + 12px)}
+    body.women-aran-pilot #gce-global-shell[data-women-aran-ready] {position:sticky;top:0;z-index:30}
+  }
+  @media (max-width:850px) {
+    body.women-aran-pilot .gce-page-layout[data-women-aran-ready] #main > .hero {
+      --women-lead-offset:0px;padding-block:38px;
+    }
+    body.women-aran-pilot .gce-section-menu {margin-block-start:1rem}
+  }
+  @media (max-width:720px) {
+    body.women-aran-pilot {--women-width:min(1190px,calc(100% - 1.5rem))}
+    body.women-aran-pilot #gce-global-shell .women-identity-line {font-size:.73rem}
+    body.women-aran-pilot .women-identity-inner {gap:8px}
+    body.women-aran-pilot .women-utility-actions {gap:0 8px}
+    body.women-aran-pilot .women-access {position:static}
+    body.women-aran-pilot .women-access-panel {inset-block-start:auto;inset-inline:.75rem;width:auto;min-inline-size:0;margin-top:0}
+    body.women-aran-pilot #gce-global-shell[data-women-aran-ready] .gce-global-inner {padding:10px 0}
+    body.women-aran-pilot .women-product-row {min-height:44px;margin-bottom:10px}
+    body.women-aran-pilot #gce-global-shell .women-nav-row {gap:4px 10px}
+    body.women-aran-pilot #gce-global-shell .women-nav-row nav {gap:4px 12px}
+    body.women-aran-pilot #gce-global-shell .gcw-tools-menu > ul {position:static}
+    body.women-aran-pilot #main > .hero .lead {font-size:1.06rem}
+    body.women-aran-pilot #main > .hero .primary {width:100%;font-size:1rem;padding:12px}
+  }
+  @media (max-width:380px) {
+    body.women-aran-pilot .women-identity-inner {flex-wrap:wrap}
+    body.women-aran-pilot .women-utility-actions {flex:1 1 auto}
+    body.women-aran-pilot .women-access {position:static}
+    body.women-aran-pilot .women-access-panel {inset-block-start:auto;inset-inline:.75rem;width:auto;min-inline-size:0;margin-top:0}
+    body.women-aran-pilot #main :is(.gce-local-table-tools,.gce-local-table-toggle) {box-sizing:border-box;min-inline-size:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+    body.women-aran-pilot #gce-global-shell .gcw-tools-menu ul {min-inline-size:0;max-inline-size:calc(100vw - 1.5rem);overflow-wrap:anywhere}
+  }
+  @media (forced-colors:active) {
+    body.women-aran-pilot :is(.women-identity-line,.women-access-panel,.women-menu-toggle) {border:1px solid CanvasText;background:Canvas;color:CanvasText}
+  }
+}
