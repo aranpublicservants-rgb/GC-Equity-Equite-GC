@@ -170,7 +170,7 @@ def page_placements(original, page, entries, anchors, summaries):
         placed.extend(keep)
         have.update(tuple(v.split(":", 1)) for v in keep)
     if mounts:
-        block = START + "\n" + "\n".join(mounts) + "\n" + END
+        block = START + "\n<div class=\"gce-placed-group\">\n" + "\n".join(mounts) + "\n</div>\n" + END
         base = ensure_script(insert_block(base, block, anchors.get(page)), page)
     return base, placed, skipped
 
