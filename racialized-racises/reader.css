@@ -26,3 +26,31 @@ html[data-theme="contrast"] [data-gce-reader-hub="racialized"] .related-communit
  [data-gce-reader-hub="racialized"] > .hero .lead{font-size:1rem;line-height:1.45;max-width:none}
  [data-gce-reader-hub="racialized"] > .hero h1.gce-page-title{padding-block:.18rem;line-height:1.12}
 }
+
+/* Keep historical chart type readable at the device width and with larger text. */
+#main .gce-trend-scroll { max-inline-size:100%; overflow-x:auto; }
+#main .gce-trend-scroll > svg.chart { width:40rem; max-width:none; height:auto; }
+#main .gce-trend-scroll svg.chart text { font-family:inherit; font-size:16px; }
+#main .gce-trend-scroll svg.chart .lab { font-weight:600; }
+#main .gce-trend-scroll svg.chart .tick { font-weight:400; }
+#main .gce-trend-scroll-note { display:none; color:var(--muted); font-size:.875rem; margin:.35rem 0; }
+@media(max-width:75rem) { #main .gce-trend-scroll-note { display:block; } }
+@media print {
+  #main .gce-trend-scroll { overflow:visible; }
+  #main .gce-trend-scroll > svg.chart { width:100%; }
+  #main .gce-trend-scroll-note { display:none; }
+}
+
+/* Use one reading hierarchy for chart text; series colours and plot geometry stay unchanged. */
+main[data-gce-reader-hub="racialized"] { --rac-chart-type:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; }
+html.altfont main[data-gce-reader-hub="racialized"] { --rac-chart-type:Verdana,"Trebuchet MS",Arial,sans-serif; }
+main[data-gce-reader-hub="racialized"] :is(.chartfig,.dv-widget,.dc-chart,.num:has(>.bar)) {
+  font-family:var(--rac-chart-type);
+}
+main[data-gce-reader-hub="racialized"] .dv-svg text { font-family:var(--rac-chart-type); }
+main[data-gce-reader-hub="racialized"] :is(.chartfig .legend li,.dv-reading-measure,.gce-wv-bar-row,.dc-chart .bt-bar-label,.dc-chart .bt-bar-value) {
+  font-size:1rem;line-height:1.35;
+}
+main[data-gce-reader-hub="racialized"] :is(.dv-reading-bars strong,.dc-chart .bt-bar-value) {
+  font-weight:650;font-variant-numeric:tabular-nums;
+}

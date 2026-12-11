@@ -220,9 +220,8 @@ async function cellText(box,rowLocator,label){
  await directoryBranch.click();
  await page.waitForURL(u=>u.pathname.endsWith('/branch-equity.html')&&u.hash==='#q65-comparisons');
  await page.goto(base+'?lang=fr',{waitUntil:'domcontentloaded'});
- const topics=page.locator('#gce-home-hub .gce-hub-departments details');
- if(!await topics.evaluate(el=>el.open))await topics.locator('summary').click();
- const branchEntry=topics.locator('a[href*="orgTopic=branches"]');
+ const branchEntry=page.locator('#gce-home-hub .gce-hub-departments a[href*="orgTopic=branches"]');
+ await branchEntry.waitFor({state:'visible'});
  assert.equal(new URL(await branchEntry.getAttribute('href')).searchParams.get('lang'),'fr');
  await branchEntry.click();
  await page.waitForURL(u=>u.searchParams.get('orgTopic')==='branches');
