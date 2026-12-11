@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/public-service-employee-survey/">
 <script>(function(){try{var t=localStorage.getItem('gcEquityTheme');if(t==='dark'||t==='contrast')document.documentElement.dataset.theme=t;var p=new URLSearchParams(location.search).get('lang');document.documentElement.lang=(p==='fr'||p==='en')?p:(localStorage.getItem('gcEquityLang')==='fr'?'fr':'en');}catch(e){}})();</script>
 <link rel="stylesheet" href="../gc-workspace.css?v=20261116-2">
-<link rel="stylesheet" href="page.css?v=1"><script src="page.js?v=20261211-executive-neutral" defer></script>
+<link rel="stylesheet" href="page.css?v=1"><script src="page.js?v=20261211-static-copy-bilingual" defer></script>
 <link rel="stylesheet" href="../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><style id="pses-d112-style">
 html:lang(en) [data-d112-lang=fr],html:lang(fr) [data-d112-lang=en]{display:none}
 #pses-disability-types [hidden]{display:none!important}
@@ -24,6 +24,13 @@ html:lang(en) [data-d115-lang=fr],html:lang(fr) [data-d115-lang=en]{display:none
 #pses-ethnic-or-cultural-origin thead th:first-child{width:50%}
 </style>
 <noscript><style>#pses-ethnic-or-cultural-origin [data-d115-lang],#d115-link [data-d115-lang]{display:inline!important}[data-d115-lang=en]+[data-d115-lang=fr]::before{content:" / "}</style></noscript>
+<style id="pses-reader-flow">
+#federal-survey-comparisons {border-block-start:2px solid var(--gc-equity-red,#B23844);padding-block-start:1rem}
+#federal-survey-comparisons > h2 {line-height:1.23;letter-spacing:-.015em}
+#federal-survey-comparisons .pses-federal-scope {background:var(--gce-page-soft,var(--gw-soft));padding:.75rem 1rem;border-radius:.5rem}
+html[lang|=fr] :is(#h-federal-survey-comparisons,.pses-federal-scope) > [lang=en],
+html:not([lang|=fr]) :is(#h-federal-survey-comparisons,.pses-federal-scope) > [lang=fr] {display:none!important}
+</style>
 </head><body class="gcw-page">
 <main id="main" class="gcw-frame pses">
 <h1 data-t="title">Public Service Employee Survey</h1>
@@ -35,15 +42,22 @@ html:lang(en) [data-d115-lang=fr],html:lang(fr) [data-d115-lang=en]{display:none
 </form>
 <p id="pses-organization-comparison" hidden><a id="pses-organization-comparison-link" data-t="organizationComparison">Compare published organization results for this 2024 question</a> <span data-t="organizationComparisonNote">This opens a separate comparison of overall organization results. It does not carry over your employee group, branch or response filters.</span></p>
 <p id="status" role="status" data-t="loading">Loading results…</p>
-<section id="gaps" aria-labelledby="h-gaps"><h2 id="h-gaps" data-t="gaps">Biggest gaps</h2>
-<p data-t="gapsnote">Groups and branches whose 2024 result is furthest from the result for the whole organization, in percentage points. Check the response count: small counts can swing widely. A gap does not show a cause or statistical significance.</p><div id="gaps-out"></div></section>
 <section id="history" aria-labelledby="h-history"><h2 id="h-history" data-t="history">Results over time</h2>
 <p><label for="hgroup" data-t="group">Employee group</label> <select id="hgroup"></select></p><div id="history-out"></div></section>
 <section id="groups" aria-labelledby="h-groups"><h2 id="h-groups" data-t="groups">2024 results by employee group</h2>
 <p><label for="family" data-t="family">Groups shown</label> <select id="family"></select></p><div id="groups-out"></div><p id="d115-link"><a href="#pses-ethnic-or-cultural-origin"><span lang="en" data-d115-lang="en">See discrimination results by ethnic or cultural origin</span><span lang="fr" data-d115-lang="fr">Voir les résultats sur la discrimination selon l’origine ethnique ou culturelle</span></a></p>
 <p id="d112-link"><a href="#pses-disability-types"><span lang="en" data-d112-lang="en">Compare workplace experiences by disability type</span><span lang="fr" data-d112-lang="fr">Comparer les expériences au travail selon le type de handicap</span></a></p></section>
+<section id="branches" aria-labelledby="h-branches"><h2 id="h-branches" data-t="branches">2024 results by branch</h2>
+<p><label><input type="checkbox" id="sub"> <span data-t="sub">Include smaller units inside each branch</span></label></p><div id="branches-out"></div></section>
+<section id="branch-groups" aria-labelledby="h-bg"><h2 id="h-bg" data-t="bg">2024 branch results by employee group</h2>
+<p><label for="bgroup" data-t="group">Employee group</label> <select id="bgroup"></select></p><div id="bg-out"></div></section>
+<section id="gaps" aria-labelledby="h-gaps"><h2 id="h-gaps" data-t="gaps">Biggest gaps</h2>
+<p data-t="gapsnote">Groups and branches whose 2024 result is furthest from the result for the whole organization, in percentage points. Check the response count: small counts can swing widely. A gap does not show a cause or statistical significance.</p><div id="gaps-out"></div></section>
+<section id="federal-survey-comparisons" aria-labelledby="h-federal-survey-comparisons">
+<h2 id="h-federal-survey-comparisons"><span lang="en">Federal public service comparisons</span><span lang="fr">Comparaisons dans la fonction publique fédérale</span></h2>
+<p class="pses-federal-scope"><span lang="en">The two comparisons below use federal results. The organization and survey question selected above do not change them.</span><span lang="fr">Les deux comparaisons ci-dessous utilisent les résultats fédéraux. L’organisme et la question sélectionnés ci-dessus ne les modifient pas.</span></p>
 <section id="pses-disability-types" aria-labelledby="h-disability-types">
-<h2 id="h-disability-types"><span lang="en" data-d112-lang="en">Workplace experiences by disability type</span><span lang="fr" data-d112-lang="fr">Expériences au travail selon le type de handicap</span></h2>
+<h3 id="h-disability-types"><span lang="en" data-d112-lang="en">Workplace experiences by disability type</span><span lang="fr" data-d112-lang="fr">Expériences au travail selon le type de handicap</span></h3>
 <p><span lang="en" data-d112-lang="en">The 2024 federal results compare survey respondents with a disability who selected each type with respondents with a disability who did not select that type. The table does not compare them with people without disabilities.</span><span lang="fr" data-d112-lang="fr">Les résultats fédéraux de 2024 comparent les personnes répondantes ayant déclaré un handicap qui ont sélectionné chaque type avec celles qui ne l’ont pas sélectionné. Le tableau ne les compare pas aux personnes sans handicap.</span></p>
 <p><span lang="en" data-d112-lang="en">People could select more than one disability type. Do not add the rows together. Each rounded count is the published number of responses for that question and group, not a count of incidents. The organization and group filters above do not change this federal comparison.</span><span lang="fr" data-d112-lang="fr">Les personnes pouvaient sélectionner plus d’un type de handicap. Il ne faut pas additionner les lignes. Chaque nombre arrondi correspond aux réponses publiées pour la question et le groupe indiqués, et non au nombre d’incidents. Les filtres par organisme et par groupe ci-dessus ne changent pas cette comparaison fédérale.</span></p>
 <p id="d112-control" hidden><label for="d112-question"><span lang="en" data-d112-lang="en">Choose a question for this comparison</span><span lang="fr" data-d112-lang="fr">Choisir une question pour cette comparaison</span></label> <select id="d112-question" aria-controls="d112-panel-q58 d112-panel-q65 d112-panel-q24 d112-panel-q42"><option value="Q58" data-en="Harassment (Q58)" data-fr="Harcèlement (Q58)">Harassment (Q58)</option><option value="Q65" data-en="Discrimination (Q65)" data-fr="Discrimination (Q65)">Discrimination (Q65)</option><option value="Q24" data-en="Speaking about racism (Q24)" data-fr="Parler de racisme (Q24)">Speaking about racism (Q24)</option><option value="Q42" data-en="Starting formal recourse (Q42)" data-fr="Amorcer un recours officiel (Q42)">Starting formal recourse (Q42)</option></select></p>
@@ -182,7 +196,7 @@ language();render();document.getElementById('d112-control').hidden=false;
 new MutationObserver(language).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();</script>
 <section id="pses-ethnic-or-cultural-origin" aria-labelledby="h-pses-ethnic-or-cultural-origin">
-<h2 id="h-pses-ethnic-or-cultural-origin"><span lang="en" data-d115-lang="en">Discrimination by ethnic or cultural origin</span><span lang="fr" data-d115-lang="fr">Discrimination selon l’origine ethnique ou culturelle</span></h2>
+<h3 id="h-pses-ethnic-or-cultural-origin"><span lang="en" data-d115-lang="en">Discrimination by ethnic or cultural origin</span><span lang="fr" data-d115-lang="fr">Discrimination selon l’origine ethnique ou culturelle</span></h3>
 <p><span lang="en" data-d115-lang="en">This table shows 2024 federal survey results by the ethnic or cultural origins people identified with. An origin is not the same as a racial group, nationality or place of birth. The organization and group filters above do not change this table.</span><span lang="fr" data-d115-lang="fr">Le tableau présente les résultats du sondage fédéral de 2024 selon les origines ethniques ou culturelles déclarées. L’origine n’est pas la même chose que le groupe racial, la nationalité ou le lieu de naissance. Les filtres par organisme et par groupe ci-dessus ne changent pas ce tableau.</span></p>
 <p><span lang="en" data-d115-lang="en">People could select more than one origin, so do not add the rows together. People who identified only as First Nations, Inuit or Métis were asked to skip the origin question. The rows do not represent all federal employees.</span><span lang="fr" data-d115-lang="fr">Les personnes pouvaient sélectionner plus d’une origine. Il ne faut pas additionner les lignes. Les personnes qui s’identifiaient uniquement comme membres des Premières Nations, Inuits ou Métis devaient sauter la question sur l’origine. Les lignes ne représentent pas l’ensemble du personnel fédéral.</span></p>
 <p class="q"><span lang="en" data-d115-lang="en">Question 65. Having carefully read the definition of discrimination above, have you been the victim of discrimination on the job in the past 12 months?</span><span lang="fr" data-d115-lang="fr">Question 65. Après avoir lu attentivement la définition de la discrimination ci-dessus, au cours des 12 derniers mois, avez-vous été victime de discrimination au travail?</span></p>
@@ -232,10 +246,7 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
 <p><a href="https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-3-sous-ensemble-3.csv"><span lang="en" data-d115-lang="en">Treasury Board source (2024 survey, Subset 3)</span><span lang="fr" data-d115-lang="fr">Source du Conseil du Trésor (sondage de 2024, sous-ensemble 3)</span></a> (GC-0068)</p>
 <p><span lang="en" data-d115-lang="en"><a href="https://www.canada.ca/en/treasury-board-secretariat/services/innovation/public-service-employee-survey/2024-25/2024-25-public-service-employee-survey.html">How the survey asked about origins (Q115)</a></span><span lang="fr" data-d115-lang="fr"><a href="https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/sondage-fonctionnaires-federaux/2024-25/sondage-aupres-fonctionnaires-federaux-2024-25.html">Question du sondage sur les origines (Q115)</a></span></p>
 </section>
-<section id="branches" aria-labelledby="h-branches"><h2 id="h-branches" data-t="branches">2024 results by branch</h2>
-<p><label><input type="checkbox" id="sub"> <span data-t="sub">Include smaller units inside each branch</span></label></p><div id="branches-out"></div></section>
-<section id="branch-groups" aria-labelledby="h-bg"><h2 id="h-bg" data-t="bg">2024 branch results by employee group</h2>
-<p><label for="bgroup" data-t="group">Employee group</label> <select id="bgroup"></select></p><div id="bg-out"></div></section>
+</section>
 <section id="sources" aria-labelledby="h-sources"><h2 id="h-sources" data-t="read">How to read these results, and sources</h2>
 <ul>
 <li data-t="r1">Percentages are copied from the Treasury Board of Canada Secretariat open data. Response counts are shown as published.</li>
