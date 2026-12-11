@@ -926,3 +926,10 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 - The existing simulator now follows three steps: name two options, compare the four open scenarios and create a record. It uses the shared light-blue headings, white panels and thin red rules. Phone controls stack; computer controls display side by side. The shared site menu, local section menu, language switch and display settings remain.
 - The options, scenario prompts, ratings, source links, safeguards and record actions remain available. The simulator does not send or store what people enter. The download, copy and print controls appear after a record is created. The Systemic Change hub and Decision Equity Check rendered the same content with the old and new shared script.
 - Local browser checks covered English and Canadian French at 320, 390 or 393, and 1280 pixels. They covered light, dark and high-contrast modes, 200% text on a narrow screen, touch and keyboard interaction, and exact downloaded text. Run the repository simulator test and confirm the public deployment before reporting the redesign as live.
+
+
+### CAP-013: Assessment accommodations employees requested and received (GC-0143, GC-0145, GC-0167)
+
+- Adds one bilingual table under Staffing flows on Disability Data. It shows 252 published 2025 survey results across the federal result, disability status and disability type. The default shows 12 measures. The table is preferable to a chart here because the groups can overlap and respondents could choose more than one measure.
+- Keeps Q12C separate from the nearby unrequested-accommodation question, the reasons for not requesting on Staffing and general workplace accommodation guidance. Reported zeros and weighted bases are preserved. Exports include the selected group and all results in this table. The question and Public Service Commission source links remain beside the table.
+- Rebuilt from three pinned releases and the published question dictionary. Local bilingual phone and desktop checks, release checks and public verification are recorded on the pull request. No new government-wide rate or headcount was calculated.
