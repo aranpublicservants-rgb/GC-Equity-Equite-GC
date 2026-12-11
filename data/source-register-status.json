@@ -8,7 +8,7 @@
   "hosted": 382,
   "downloadable": 382,
   "searchable": 243,
-  "departmental": 194,
+  "departmental": 195,
   "analysis": 254,
   "excluded": 156,
   "noEvidence": 0
@@ -8094,7 +8094,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 0,
+   "departmental": 42,
    "analysis": [
     "scripts/build-wave7-pdfs-html-and-remaining.py"
    ],
