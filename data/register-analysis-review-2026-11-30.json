@@ -112,6 +112,7 @@
   "GC-0072": {
    "verdict": "used",
    "analysis": [
+    "scripts/build-pses-2024-gc0072-public-service-roles.py",
     "systemic-change/department-evidence.js"
    ],
    "evidence": "department-evidence.js reads pses-2024/<this folder> partitions (folder families at lines ~700-880)."
