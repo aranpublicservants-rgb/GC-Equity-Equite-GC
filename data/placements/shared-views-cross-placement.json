@@ -1,0 +1,397 @@
+{
+ "about": "Places existing verified shared views on every relevant equity-group and public-service page that did not yet show them. Department profiles receive organization-level views automatically through data/waves-dept-index.json. National totals are never placed on department profiles. Focus terms only choose the starting selection and highlight matching rows; every published row stays available.",
+ "owner": "Shared placement mechanism (AI 1, December 2026)",
+ "pageAnchors": {
+  "racialized-racises/asian/index.html": {
+   "before": "further"
+  },
+  "racialized-racises/asian/fr.html": {
+   "before": "further"
+  },
+  "duty-to-accommodate/index.html": {
+   "before": "employees"
+  }
+ },
+ "placements": [
+  {
+   "id": "asian-pses-2024-2019",
+   "views": [
+    "wave2:pses2024_ee_intersectional",
+    "wave2:pses_2019_2020_di"
+   ],
+   "focus": "East Asian,Southeast Asian,South Asian,West Asian,Chinese,Japanese,Korean,Filipino",
+   "pages": [
+    "racialized-racises/asian/index.html",
+    "racialized-racises/asian/fr.html"
+   ],
+   "why": "Asian subgroup rows in the 2024 and 2019 to 2020 PSES tables"
+  },
+  {
+   "id": "asian-pses-2022",
+   "views": [
+    "pses2022ee:pses2022_ee_fps"
+   ],
+   "focus": "East/Southeast Asian,South Asian",
+   "pages": [
+    "racialized-racises/asian/index.html",
+    "racialized-racises/asian/fr.html"
+   ],
+   "why": "PSES 2022-23 East/Southeast Asian and South Asian rows"
+  },
+  {
+   "id": "asian-snps-subgroups",
+   "views": [
+    "wave8:snps_2023_vs_2025_subgroups"
+   ],
+   "focus": "Chinese,Filipino,Japanese,Korean,South Asian,Southeast Asian,West Asian",
+   "pages": [
+    "racialized-racises/asian/index.html",
+    "racialized-racises/asian/fr.html"
+   ],
+   "why": "SNPS staffing results for Asian visible minority subgroups"
+  },
+  {
+   "id": "asian-exec-subgroups",
+   "views": [
+    "wave5:racialized_exec_subgroups"
+   ],
+   "focus": "Chinese,Japanese,Korean,Filipino,South Asian,Southeast Asian",
+   "pages": [
+    "racialized-racises/asian/index.html",
+    "racialized-racises/asian/fr.html"
+   ],
+   "why": "Executive representation of Asian subgroups"
+  },
+  {
+   "id": "groups-ee-baseline-2014",
+   "views": [
+    "wave7:tbs_2013_14_ee_baseline"
+   ],
+   "pages": [
+    "women-femmes/index.html",
+    "communities/indigenous/index.html",
+    "communities/indigenous/fr.html",
+    "accessibility-inclusion/disability-data.html",
+    "racialized-racises/index.html"
+   ],
+   "why": "Departmental representation of each designated group, March 31, 2014"
+  },
+  {
+   "id": "groups-ex-levels-2025",
+   "views": [
+    "wave4:tbs_ex_2025_equity_levels"
+   ],
+   "pages": [
+    "women-femmes/index.html",
+    "accessibility-inclusion/disability-data.html"
+   ],
+   "why": "Executive representation by EX level for women and persons with disabilities"
+  },
+  {
+   "id": "youth-population-age",
+   "views": [
+    "wave5:tbs_march_2026_population_safe"
+   ],
+   "focus": "20-24,25-29,30-34",
+   "pages": [
+    "youth-and-students/index.html"
+   ],
+   "why": "Federal public service population by age band"
+  },
+  {
+   "id": "youth-employer-age",
+   "views": [
+    "wave4:employers_separate_and_dept_ee"
+   ],
+   "focus": "Under 35",
+   "pages": [
+    "youth-and-students/index.html"
+   ],
+   "why": "Separate employers' designated group members under 35"
+  },
+  {
+   "id": "staffing-equity-funnel",
+   "views": [
+    "wave3:psc_ar4_equity_funnel",
+    "wave3:psc_ar1_students_youth"
+   ],
+   "pages": [
+    "staffing.html"
+   ],
+   "why": "Applicants and appointments by employment equity group; student and youth hiring"
+  },
+  {
+   "id": "career-promotion-trends",
+   "views": [
+    "wave2:pses_2019_2024_trends"
+   ],
+   "focus": "Q45",
+   "pages": [
+    "career-development/index.html",
+    "career-development/index-fr.html"
+   ],
+   "why": "Promotion opportunity question across four PSES cycles by department"
+  },
+  {
+   "id": "career-promotion-2022",
+   "views": [
+    "pses2022ee:pses2022_ee_fps"
+   ],
+   "focus": "Q44",
+   "pages": [
+    "career-development/index.html",
+    "career-development/index-fr.html"
+   ],
+   "why": "Promotion opportunities by employee group, PSES 2022-23"
+  },
+  {
+   "id": "career-staffing-funnel",
+   "views": [
+    "wave3:psc_ar4_equity_funnel"
+   ],
+   "pages": [
+    "career-development/index.html",
+    "career-development/index-fr.html"
+   ],
+   "why": "Applications and appointments by equity group"
+  },
+  {
+   "id": "dta-intersectional",
+   "views": [
+    "wave5:dta_intersectional_depts"
+   ],
+   "pages": [
+    "duty-to-accommodate/index.html"
+   ],
+   "why": "Accommodation requests, implementation and satisfaction by group and department, PSES 2024"
+  },
+  {
+   "id": "dta-pses-2022",
+   "views": [
+    "pses2022ee:pses2022_ee_fps"
+   ],
+   "focus": "Q85",
+   "pages": [
+    "duty-to-accommodate/index.html"
+   ],
+   "why": "Accommodation questions Q84 to Q87 by employee group, PSES 2022-23"
+  },
+  {
+   "id": "dta-pses-2022-orgs",
+   "views": [
+    "pses2022ee:pses2022_ee_orgs"
+   ],
+   "focus": "Q85",
+   "pages": [
+    "duty-to-accommodate/index.html"
+   ],
+   "why": "Accommodation questions by organization, PSES 2022-23"
+  },
+  {
+   "id": "recourse-pses-harassment",
+   "views": [
+    "pses2022ee:pses2022_ee_fps"
+   ],
+   "focus": "Q57",
+   "pages": [
+    "recourse/index.html",
+    "recourse/fr/index.html"
+   ],
+   "why": "Harassment, discrimination and resolution questions by employee group"
+  },
+  {
+   "id": "recourse-chrc-accountability",
+   "views": [
+    "wave7:html_tbs_accessibility_chrc"
+   ],
+   "pages": [
+    "recourse/index.html",
+    "recourse/fr/index.html"
+   ],
+   "why": "CHRC and TBS published accountability tables"
+  },
+  {
+   "id": "history-representation",
+   "views": [
+    "wave4:tbs_dept_ee_2017_2025",
+    "wave4:tbs_ex_region_province_fol"
+   ],
+   "pages": [
+    "equity-history/index.html"
+   ],
+   "why": "Representation and executive distribution over time"
+  },
+  {
+   "id": "history-staffing",
+   "views": [
+    "wave3:psc_ar1_students_youth",
+    "wave3:psc_ar4_equity_funnel"
+   ],
+   "pages": [
+    "equity-history/index.html"
+   ],
+   "why": "Youth share since 1996 and equity staffing since 2012-13"
+  },
+  {
+   "id": "history-pses",
+   "views": [
+    "wave2:pses_2019_2024_trends",
+    "wave2:pses_2019_2020_di"
+   ],
+   "pages": [
+    "equity-history/index.html"
+   ],
+   "why": "PSES trends from 2019"
+  },
+  {
+   "id": "history-fte",
+   "views": [
+    "wave5:infobase_historical_fiscal_fte"
+   ],
+   "pages": [
+    "equity-history/index.html"
+   ],
+   "why": "Older planned and actual FTEs"
+  },
+  {
+   "id": "survey-explorer-2024",
+   "views": [
+    "wave2:pses2024_ee_intersectional",
+    "wave2:pses2024_hrinfo_fps",
+    "wave2:pses2024_hrinfo_orgs",
+    "wave2:pses2024_ex_levels"
+   ],
+   "pages": [
+    "public-service-employee-survey/index.html"
+   ],
+   "why": "All PSES 2024 shared tables"
+  },
+  {
+   "id": "survey-explorer-trends",
+   "views": [
+    "wave2:pses_2019_2024_trends",
+    "wave2:pses_2019_2020_di"
+   ],
+   "pages": [
+    "public-service-employee-survey/index.html"
+   ],
+   "why": "PSES 2019 to 2024"
+  },
+  {
+   "id": "survey-explorer-history",
+   "views": [
+    "wave6:pses_historical_2008_2017"
+   ],
+   "pages": [
+    "public-service-employee-survey/index.html"
+   ],
+   "why": "PSES 2008 to 2017"
+  },
+  {
+   "id": "survey-explorer-2011",
+   "views": [
+    "wave7:pses_2011_departmental"
+   ],
+   "pages": [
+    "public-service-employee-survey/index.html"
+   ],
+   "why": "PSES 2011 by department"
+  },
+  {
+   "id": "orgs-pses",
+   "views": [
+    "wave2:pses2024_hrinfo_orgs",
+    "wave2:pses_2019_2024_trends"
+   ],
+   "pages": [
+    "organizations.html"
+   ],
+   "why": "PSES results across organizations"
+  },
+  {
+   "id": "orgs-pses-2022",
+   "views": [
+    "pses2022ee:pses2022_ee_orgs"
+   ],
+   "pages": [
+    "organizations.html"
+   ],
+   "why": "PSES 2022-23 equity results across organizations"
+  },
+  {
+   "id": "orgs-accommodation",
+   "views": [
+    "wave5:dta_intersectional_depts"
+   ],
+   "pages": [
+    "organizations.html"
+   ],
+   "why": "Accommodation results across organizations"
+  },
+  {
+   "id": "orgs-staffing",
+   "views": [
+    "wave3:psc_ar1_org_activities",
+    "wave3:psc_dashboard_org_flows"
+   ],
+   "pages": [
+    "organizations.html"
+   ],
+   "why": "Staffing activities and flows across organizations"
+  },
+  {
+   "id": "orgs-official-languages",
+   "views": [
+    "wave8:pses2024_foldv"
+   ],
+   "pages": [
+    "organizations.html"
+   ],
+   "why": "PSES 2024 by first official language across organizations"
+  },
+  {
+   "id": "orgs-snps-history",
+   "views": [
+    "wave6:snps_historical_2017_2025"
+   ],
+   "pages": [
+    "organizations.html"
+   ],
+   "why": "Historical staffing surveys by organization"
+  },
+  {
+   "id": "hazard-pses-trends",
+   "views": [
+    "wave2:pses_2019_2024_trends"
+   ],
+   "focus": "Q24",
+   "pages": [
+    "racism-hazard-prevention/index.html",
+    "racism-hazard-prevention/index-fr.html"
+   ],
+   "why": "Racism questions across PSES cycles by department"
+  },
+  {
+   "id": "hazard-pses-2022",
+   "views": [
+    "pses2022ee:pses2022_ee_fps"
+   ],
+   "focus": "Q23",
+   "pages": [
+    "racism-hazard-prevention/index.html",
+    "racism-hazard-prevention/index-fr.html"
+   ],
+   "why": "Racism questions by employee group, PSES 2022-23"
+  },
+  {
+   "id": "branch-q65-coverage",
+   "views": [
+    "wave5:branch_q65_org_coverage"
+   ],
+   "pages": [
+    "branch-equity.html"
+   ],
+   "why": "Published branch-level coverage of the PSES 2024 discrimination question"
+  }
+ ]
+}
