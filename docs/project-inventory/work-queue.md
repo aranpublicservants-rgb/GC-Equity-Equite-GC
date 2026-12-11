@@ -877,3 +877,8 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 
 - One bilingual Staffing entry opens two separate tables: 783 published survey results on the staffing stages respondents identified after reporting a bias or barrier (STA_14C), and 1,420 published results on reasons respondents did not enter an advertised promotion process (STA_06). Each retains exact question scope, its own question-specific weighted base and downloadable results. Respondents could choose multiple reasons. No sum, cause or hiring rate is inferred.
 - The existing acting, regional and language tables stay unchanged. This exact integration passed source checks and 20 local browser cases, including tests for a failed data load and unchanged other readers. GitHub and public verification are separate.
+
+### CAP-032: Historical 2020 employee survey results that match two sources (GC-0051 and GC-0043)
+
+- Adds a separate 2020-only national Equity History reader: 28 respondent groups, 64 questions and 1,724 published percentages (19 published zeros). Keeps 55 results not published in either source blank. One question has wording differences across 28 groups, and 13 other entries have conflicting values or publication status. Those entries and the historical sexual orientation grouping without a directly matching open dataset category are not shown.
+- Uses the 2020 response codes in GC-0050 and exact 2020 question wording from GC-0043, keeping the restricted scope of conditional questions. Shows group percentages, not counts, rankings, cross-year comparisons, or inferred group gaps. The 2019 reader remains separate and unchanged.
