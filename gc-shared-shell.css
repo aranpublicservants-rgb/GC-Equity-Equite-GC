@@ -322,6 +322,7 @@ body:has(.gce-global-language:not([hidden])) [data-gce-native-language]{
  body:has(.gce-global-shell):not(.dark,.hc,.high-contrast,[data-theme=dark],[data-theme=contrast]){
   --gce-reference-title:#e2eff9;
   --gce-reference-heading:#eaf3fb;
+  --gce-reference-section:#f1f6f9;
   --gce-reference-border:#b23844;
   --gce-reference-outline:#b7858b;
   --gce-reference-ink:#173044;
@@ -341,9 +342,11 @@ body:has(.gce-global-language:not([hidden])) [data-gce-native-language]{
   & .gce-global-shell :is(.gce-global-brand,.gce-global-ai-guide,nav a):is(:hover,[aria-current=page]){
    background:var(--gce-reference-heading)!important;border-color:var(--gce-reference-border);color:var(--gce-reference-ink)!important;
   }
-  & :is(.hero,.gce-intro,.masthead,.site-hero,.page-hero,.page-heading):has(.gce-page-title){
-   background:#fff;
-   border-block-end-color:var(--gce-reference-outline);
+  /* The surrounding hero uses the ARAN reference gradient. Keep the
+     separately tested light-blue GC Equity title panel and its red rule. */
+  & :is(.hero,.gce-intro,.masthead,.site-hero,.page-hero,.page-heading):has(.gce-page-title):not(#gcw-home,#gcw-home *){
+   background:linear-gradient(120deg,#eaf3fb,#fff 64%);
+   border-block-end-color:#d3e1ed;
    color:var(--gce-reference-ink);
   }
   & .gce-page-title{
@@ -369,13 +372,24 @@ body:has(.gce-global-language:not([hidden])) [data-gce-native-language]{
    color:var(--gce-reference-ink)!important;
   }
   & :is(main,[role=main]):not(#gcw-home) :is(section,article)>h2:not(.gce-toc-original-title){
-   background:var(--gce-reference-heading);
+   background:var(--gce-reference-section);
    color:var(--gce-reference-ink);
    border-block-end:1px solid var(--gce-reference-outline);
    border-radius:.5rem .5rem 0 0;
    padding:.55rem .7rem;
    box-sizing:border-box;
   }
+ }
+}
+
+/* Shared reader headings use the measured ARAN type rhythm. Keep current
+   heading sizes, title wrapping, focus colours and dark/contrast tokens. */
+@media screen{
+ body:has(.gce-global-shell) .gce-page-title,
+ body:has(.gce-global-shell) :is(main,[role=main]):not(#gcw-home) :is(section,article)>h2:not(.gce-toc-original-title):not(dialog *){
+  font-family:var(--rec-font)!important;
+  font-weight:650;
+  line-height:1.23!important;
  }
 }
 

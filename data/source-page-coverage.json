@@ -14489,7 +14489,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 75,
+   "integratedPages": 74,
    "departmentProfiles": 65,
    "pages": {
     "Integrated": [
@@ -14501,8 +14501,7 @@
      "organizations.html",
      "racialized-racises/asian/fr.html",
      "racialized-racises/asian/index.html",
-     "racialized-racises/index.html",
-     "women-femmes/index.html"
+     "racialized-racises/index.html"
     ],
     "Download only": [
      "register-copies.html"
