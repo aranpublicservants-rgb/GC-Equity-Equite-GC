@@ -3,7 +3,8 @@
   const page = document.querySelector('main[data-gce-reader-hub="racialized"]');
   const sources = page?.querySelector('#sources');
   if (!sources) return;
-  const pending = new Set(['gcw-header','gce-group-comparison-links']);
+  const nativeTools = document.body.classList.contains('racialized-aran-reader');
+  const pending = new Set(nativeTools ? ['gce-group-comparison-links'] : ['gcw-header','gce-group-comparison-links']);
   function placeSecondaryTools() {
     for (const id of pending) {
       const node = document.getElementById(id);
@@ -12,7 +13,7 @@
       pending.delete(id);
     }
     const settings = document.querySelector('body > header > details.settings');
-    if (settings) sources.append(settings);
+    if (settings && !nativeTools) sources.append(settings);
     if (!pending.size) observer.disconnect();
   }
   const observer = new MutationObserver(changes => {
