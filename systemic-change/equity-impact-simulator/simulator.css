@@ -1,0 +1,106 @@
+/* The simulator loads this sheet without changing the rest of the toolkit. */
+html[data-tool="equity-impact-simulator"] {
+  --sim-paper:#fff;--sim-ink:#173044;--sim-blue:#2d6099;--sim-link:#174f87;
+  --sim-red:#b23844;--sim-hero:#daeaf8;--sim-heading:#eaf3fb;--sim-line:#b9cad8;--sim-focus:#174f87;
+}
+html[data-tool="equity-impact-simulator"]:is([data-theme="dark"],[data-gce-display-theme="dark"]) {
+  --sim-paper:#152635;--sim-ink:#eef5fa;--sim-blue:#83b5e7;--sim-link:#a9d9ff;
+  --sim-red:#ee8291;--sim-hero:#284b66;--sim-heading:#203c53;--sim-line:#627d90;--sim-focus:#a9d9ff;
+}
+html[data-tool="equity-impact-simulator"]:is([data-theme="contrast"],[data-gce-display-theme="contrast"]) {
+  --sim-paper:#fff;--sim-ink:#000;--sim-blue:#000;--sim-link:#000;
+  --sim-red:#000;--sim-hero:#fff;--sim-heading:#fff;--sim-line:#000;--sim-focus:#000;
+}
+html[data-tool="equity-impact-simulator"] body,
+html[data-tool="equity-impact-simulator"] .site-header {background:var(--sim-paper);color:var(--sim-ink);}
+html[data-tool="equity-impact-simulator"] .site-header {
+  padding-block:1rem 1.15rem;border-block-end:2px solid var(--sim-red);
+}
+html[data-tool="equity-impact-simulator"] .site-header a,
+html[data-tool="equity-impact-simulator"] main a {color:var(--sim-link);}
+html[data-tool="equity-impact-simulator"] body:has(.gce-global-shell) .site-header .gce-page-title,
+html[data-tool="equity-impact-simulator"] .site-header h1 {
+  background:var(--sim-hero)!important;color:var(--sim-ink)!important;
+  border:1px solid var(--sim-red);border-block-end-width:2px;border-radius:.45rem;
+  font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.16;margin-block:.65rem .55rem;
+  padding:clamp(.8rem,2.4vw,1.45rem);overflow-wrap:anywhere;
+}
+html[data-tool="equity-impact-simulator"] .site-header .intro {margin:0;max-width:74ch;}
+html[data-tool="equity-impact-simulator"] .site-header .note {font-size:.86rem;line-height:1.42;}
+html[data-tool="equity-impact-simulator"] .sim-step {margin-block:0 1.55rem;min-width:0;}
+html[data-tool="equity-impact-simulator"] .sim-step>h2 {
+  margin-block:0 .65rem;padding:.56rem .75rem;background:var(--sim-heading);color:var(--sim-ink);
+  border:1px solid var(--sim-red);border-radius:.35rem;font-size:clamp(1.18rem,2.2vw,1.5rem);line-height:1.35;
+}
+html[data-tool="equity-impact-simulator"] .sim-step>p {max-width:74ch;margin-block:.5rem .65rem;}
+html[data-tool="equity-impact-simulator"] .sim-help {font-size:.93rem;color:var(--sim-ink);}
+html[data-tool="equity-impact-simulator"] .sim-pair {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem .95rem;min-width:0;
+}
+html[data-tool="equity-impact-simulator"] .sim-pair label {margin-top:0;overflow-wrap:anywhere;}
+html[data-tool="equity-impact-simulator"] #scenarios-list>.item {
+  background:var(--sim-paper);color:var(--sim-ink);border:1px solid var(--sim-line);
+  border-block-start:2px solid var(--sim-red);border-radius:.42rem;margin-block:.85rem;
+  padding:clamp(.65rem,2vw,1rem);overflow-wrap:anywhere;
+}
+html[data-tool="equity-impact-simulator"] #scenarios-list>.item h3 {
+  background:var(--sim-heading);color:var(--sim-ink);padding:.45rem .65rem;border-radius:.3rem;line-height:1.3;
+}
+html[data-tool="equity-impact-simulator"] #scenarios-list .sources {margin-block:.5rem .1rem;font-size:.88rem;color:var(--sim-ink);}
+html[data-tool="equity-impact-simulator"] .sim-ratings {margin-block:.85rem .5rem;}
+html[data-tool="equity-impact-simulator"] .sim-ratings>div {
+  min-width:0;border:1px solid var(--sim-line);background:var(--sim-heading);border-radius:.35rem;padding:.55rem;
+}
+html[data-tool="equity-impact-simulator"] #main :is(input,select,textarea,button) {
+  min-width:0;min-height:44px;background:var(--sim-paper);color:var(--sim-ink);border-color:var(--sim-line);
+}
+html[data-tool="equity-impact-simulator"] #main :is(input,select,textarea,button,a):focus-visible {
+  outline:3px solid var(--sim-focus);outline-offset:3px;
+}
+html[data-tool="equity-impact-simulator"] .sim-safeguard textarea {min-height:4.25rem;resize:vertical;}
+html[data-tool="equity-impact-simulator"] #record .panel {
+  border:1px solid var(--sim-red);padding:clamp(.65rem,2vw,1rem);
+}
+html[data-tool="equity-impact-simulator"] #record #rec-build {
+  background:var(--sim-blue);color:var(--sim-paper);border-color:var(--sim-blue);
+}
+html[data-tool="equity-impact-simulator"] #sim-record-actions {display:flex;flex-wrap:wrap;gap:.45rem;}
+html[data-tool="equity-impact-simulator"] #sim-record-actions[hidden] {display:none;}
+html[data-tool="equity-impact-simulator"] #rec-out:not([hidden]) {
+  color:var(--sim-ink);background:var(--sim-heading);border:1px solid var(--sim-line);
+}
+@media(max-width:560px){
+  html[data-tool="equity-impact-simulator"] .site-header {padding:.65rem .8rem .85rem;}
+  html[data-tool="equity-impact-simulator"] .sim-pair {grid-template-columns:minmax(0,1fr);gap:.55rem;}
+  html[data-tool="equity-impact-simulator"] #record .grid {gap:.3rem;}
+}
+@media print{
+  html[data-tool="equity-impact-simulator"] .site-header,
+  html[data-tool="equity-impact-simulator"] .sim-step>h2,
+  html[data-tool="equity-impact-simulator"] #scenarios-list>.item h3,
+  html[data-tool="equity-impact-simulator"] .site-header h1 {background:#fff!important;color:#000!important;}
+}
+
+/* The shared banner already links home and says this site is independent. */
+html[data-tool="equity-impact-simulator"] body:has(.gce-global-shell) .site-header .note,
+html[data-tool="equity-impact-simulator"] body:has(.gce-global-shell) .site-header nav>a:first-child {display:none;}
+@media(max-width:560px){
+  html[data-tool="equity-impact-simulator"] body .gce-global-shell .gce-global-inner {
+    display:flex;gap:.2rem .5rem;justify-content:space-between;
+  }
+  html[data-tool="equity-impact-simulator"] body .gce-global-shell .gce-global-inner nav {
+    order:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;width:100%;
+  }
+  html[data-tool="equity-impact-simulator"] body .gce-global-shell .gce-global-inner nav a {
+    font-size:.83rem;line-height:1.25;overflow-wrap:anywhere;
+  }
+  html[data-tool="equity-impact-simulator"] body .gce-global-shell .gce-display-controls {
+    order:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem;width:100%;font-size:.8rem;
+  }
+  html[data-tool="equity-impact-simulator"] body .gce-global-shell .gce-display-controls label {
+    display:grid;gap:.1rem;min-width:0;
+  }
+  html[data-tool="equity-impact-simulator"] body .gce-global-shell .gce-display-controls select {
+    width:100%;min-width:0;font-size:inherit;
+  }
+}
