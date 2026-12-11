@@ -224,6 +224,8 @@ for name in ['gc-workspace.js','gc-workspace.css','gc-dashboard.css','gc-dashboa
 # Where the data agree: recalculate the links between sources from the published files and fail if the page data differ.
 subprocess.run(['python3','scripts/build-where-data-agree.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['python3','scripts/apply-view-placements.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/build-wave9-departmental-ee.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','-c','from scripts.wave_lib import rebuild_dept_index; rebuild_dept_index(check_only=True)'],cwd=ROOT,check=True)
 subprocess.run(['python3','scripts/build-source-page-coverage.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['node','scripts/check-workspace.mjs'],cwd=ROOT,check=True)
 subprocess.run(['node','scripts/check-findings.js'],cwd=ROOT,check=True)

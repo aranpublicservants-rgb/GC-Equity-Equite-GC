@@ -934,3 +934,11 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 - The existing byte-preservation test now permits only that exact intended transformation and the previous exact redundant navigation removal, preserving all other bytes. Added browser checks for the public service Q24 published neutral values (10% racialized executives and 6% non-racialized executives), native CSV measure/source and an existing suppressed cell. These are checks against already embedded source values, not an independent publisher re-extraction. Prior candidate source verification is recorded in #715. Fresh site and EN/FR browser checks pending, public release not claimed.
 
 - Independent cross-check against the separately built, publisher-pinned Survey Explorer asset merged in #752: all 6,694 published neutral percentages and response counts, and 3,734 suppressed entries match by exact bilingual organization identity, question ID and executive group; unavailable entries remain unavailable. This is published neutral, not raw answer 3. No new calculation or source values.
+
+### Wave 9 — department-published historical representation (2026-12-10)
+
+- Stacked on reconciled #704 revision `384b4068ed75559ce4be1827b735efb04e851109`; original prepared branch `claude/wave9-departmental-ee`. Three organization-specific views, 196 published representation observations: CSPS 28 (2018–19 to 2024–25), CSE 44 (2010–2020), CSIS 124 (1988–89 to 2018–19). No cross-employer pooling or imputation. Original publisher downloads and group definitions retained.
+- Register 9 data records through the shared department index and coverage map. The CSPS data dictionary GC-0402 remains a supporting source, not a separate integrated data table. GC-0391, GC-0419 and GC-0421 remain held with documented reasons.
+- Candidate source builder and exact department-index regeneration added to check-site; full source rebuild, page render, bilingual downloads and desktop/mobile checks pending. Do not merge before #704 is published and this candidate is reconciled and rechecked.
+
+- Reconciled against #745 candidate 261b83a80088ee8bf379a0143c6e46ceccf85083; exact historical source CSV, summary and builder blobs retained. Await full regeneration and checks; stacked release remains draft until parent publication.

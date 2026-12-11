@@ -1,0 +1,46 @@
+name: Draft Wave 9 coverage regeneration
+on:
+  push:
+    branches: [chatgpt/wave9-historical-department-representation]
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify sources and regenerate coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/chatgpt/wave9-historical-department-representation
+          test "$(git ls-remote origin refs/heads/equity/shared-placements-current-main | cut -f1)" = "261b83a80088ee8bf379a0143c6e46ceccf85083"
+          git merge-base --is-ancestor 261b83a80088ee8bf379a0143c6e46ceccf85083 HEAD
+          python scripts/build-wave9-departmental-ee.py --check
+          python -c 'from scripts.wave_lib import rebuild_dept_index; rebuild_dept_index(check_only=True)'
+          python scripts/apply-view-placements.py --check
+          python scripts/build-source-page-coverage.py
+          python scripts/update-data-checksums.py
+          python scripts/reconcile-source-register.py
+          python scripts/build-data-coverage.py
+          python scripts/build-source-page-coverage.py
+          python scripts/update-data-checksums.py
+          python scripts/reconcile-source-register.py --check
+          python scripts/build-data-coverage.py --check
+          python scripts/build-source-page-coverage.py --check
+          python scripts/update-data-checksums.py --check
+          python scripts/check-site.py
+          git add data/source-page-coverage.json data/source-page-coverage.csv data/checksums.sha256 data/source-register-status.json data-coverage.html
+          git diff --exit-code
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/equity/shared-placements-current-main | cut -f1)" = "261b83a80088ee8bf379a0143c6e46ceccf85083"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate verified Wave 9 coverage, register and checksums"
+          git push origin "HEAD:$GITHUB_REF"
