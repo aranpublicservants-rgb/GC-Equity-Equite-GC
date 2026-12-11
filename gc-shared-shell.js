@@ -277,7 +277,8 @@ refreshLabels();
 const main=document.querySelector('main,[role="main"]');
 if(!main)return;
 const home=main.id==='gcw-home';
-const equityGroupOutline=/(?:^|\/)(?:women-femmes\/(?:index\.html)?|racialized-racises\/(?:index\.html|asian\/(?:index\.html|fr\.html)?)?|pride-fierte\/(?:index\.html)?|communities\/(?:black|filipino)\/(?:index\.html)?|accessibility-inclusion\/disability-data\.html)$/.test(location.pathname);
+const iscEquityGroupOutline=/(?:^|\/)isc\/(?:(?:black-employees|indigenous-employees)\/(?:index\.html|fr\.html)?|(?:racialized-employees|employees-with-disabilities)\/(?:index\.html)?)$/.test(location.pathname);
+const equityGroupOutline=iscEquityGroupOutline||/(?:^|\/)(?:women-femmes\/(?:index\.html)?|racialized-racises\/(?:index\.html|asian\/(?:index\.html|fr\.html)?)?|pride-fierte\/(?:index\.html)?|communities\/(?:black|filipino)\/(?:index\.html)?|accessibility-inclusion\/disability-data\.html)$/.test(location.pathname);
 
 /* Department profiles: one predictable topic menu for both rich and sparse profiles.
    Existing sections, links, tables and their event listeners remain intact. */
@@ -495,7 +496,8 @@ function wireEquityGroupOutline(layout,menu,details,nav){
  const summary=details.querySelector('summary');
  const h1=[...main.querySelectorAll('h1')].find(h=>!h.closest('[hidden],[aria-hidden="true"]')&&h.getClientRects().length)
   ||[...document.querySelectorAll('header h1')].find(h=>!bar.contains(h)&&h.getClientRects().length);
- const intro=main.querySelector(':scope > .hero,:scope > .page-heading');
+ const intro=main.querySelector(':scope > .hero,:scope > .page-heading')
+  ||(iscEquityGroupOutline?main.querySelector(':scope > .wrap > .hero'):null);
  const target=intro||h1||main;
  if(!target.id)target.id='gce-group-overview';
  const overview=document.createElement('a');
