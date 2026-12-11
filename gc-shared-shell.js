@@ -277,6 +277,8 @@ refreshLabels();
 const main=document.querySelector('main,[role="main"]');
 if(!main)return;
 const home=main.id==='gcw-home';
+const equityGroupOutline=/(?:^|\/)(?:women-femmes\/(?:index\.html)?|racialized-racises\/(?:index\.html|asian\/(?:index\.html|fr\.html)?)?|pride-fierte\/(?:index\.html)?|communities\/(?:black|filipino)\/(?:index\.html)?|accessibility-inclusion\/disability-data\.html)$/.test(location.pathname);
+
 /* Department profiles: one predictable topic menu for both rich and sparse profiles.
    Existing sections, links, tables and their event listeners remain intact. */
 const departmentProfiles=[...main.querySelectorAll('#lang-en,#lang-fr')].filter(p=>p.querySelector('.page-heading h1')&&p.querySelector('.page-grid > nav.contents > ol')&&p.querySelector('.page-grid > article'));
@@ -374,6 +376,103 @@ function wireSectionMenu(details,{mobileOnly=false,showFilters=false}={}){
   if(e.target.matches('select'))details.open=false;
  });
 }
+// One local outline with an overview and a current-section label. Only the
+// listed equity group routes opt in; original links/buttons keep their actions.
+function keepGroupBookmark(menu,nav){
+ // Some evidence panels render after the visitor activates a link. Keep the
+ // requested section in place while those initial panels load; stop at once
+ // when the visitor starts scrolling or makes another choice.
+ let pending=null,until=0,frame=0;
+ const remember=(id)=>{pending=id||null;until=performance.now()+8000};
+ const fromHash=()=>{try{remember(decodeURIComponent(location.hash.slice(1)))}catch{pending=null}};
+ const settle=()=>{
+  frame=0;
+  if(!pending||performance.now()>until)return;
+  const destination=document.getElementById(pending);
+  if(!destination||!destination.getClientRects().length)return;
+  const top=destination.getBoundingClientRect().top;
+  const header=Math.max(0,bar.getBoundingClientRect().bottom);
+  if(top>Math.max(170,header+110)||top<header-55)destination.scrollIntoView({block:'start',behavior:'instant'});
+ };
+ const queue=()=>{if(!frame&&pending)frame=requestAnimationFrame(settle)};
+ const cancel=()=>{pending=null};
+ menu.addEventListener('click',e=>{
+  const trigger=e.target.closest('a[href^="#"],button[data-tab][aria-controls]');
+  if(!trigger||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  if(trigger.matches('button'))remember(trigger.getAttribute('aria-controls'));
+  else try{remember(decodeURIComponent(trigger.hash.slice(1)))}catch{pending=null}
+ });
+ window.addEventListener('hashchange',()=>{fromHash();queue()});
+ for(const type of ['wheel','touchmove'])window.addEventListener(type,cancel,{passive:true});
+ window.addEventListener('keydown',e=>{if(e.key==='Tab'||/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)&&!e.target.closest('button,input,textarea,select,[contenteditable],summary'))cancel()});
+ fromHash();
+ if(window.ResizeObserver)new ResizeObserver(queue).observe(main);
+ main.addEventListener('gce:content-rendered',queue);
+}
+function wireEquityGroupOutline(layout,menu,details,nav){
+ const summary=details.querySelector('summary');
+ const h1=[...main.querySelectorAll('h1')].find(h=>!h.closest('[hidden],[aria-hidden="true"]')&&h.getClientRects().length)
+  ||[...document.querySelectorAll('header h1')].find(h=>!bar.contains(h)&&h.getClientRects().length);
+ const intro=main.querySelector(':scope > .hero,:scope > .page-heading');
+ const target=intro||h1||main;
+ if(!target.id)target.id='gce-group-overview';
+ const overview=document.createElement('a');
+ overview.href='#'+encodeURIComponent(target.id);
+ overview.dataset.gceGroupOverview='1';
+ details.insertBefore(overview,nav);
+ menu.dataset.gceGroupOutline='1';
+ const place=()=>{
+  if(!smallSectionMenu.matches){if(menu.parentElement!==layout)layout.prepend(menu);return}
+  const after=intro||(h1?.parentElement===main?(h1.nextElementSibling?.tagName==='P'?h1.nextElementSibling:h1):null);
+  if(after&&after.nextElementSibling!==menu)after.after(menu);
+ };
+ place();smallSectionMenu.addEventListener('change',place);
+ let frame=0;
+ const current=()=>{
+  frame=0;
+  const links=[...nav.querySelectorAll('a[href^="#"],button[data-tab][aria-controls]')];
+  const existingOverview=links.find(link=>['#first-overview','#overview'].includes(link.getAttribute('href'))||link.getAttribute('href')===overview.getAttribute('href'));
+  overview.style.display=existingOverview?'none':'';
+  const controls=existingOverview?links:[overview,...links];
+  const offset=Math.max(110,bar.getBoundingClientRect().bottom+12);
+  let active=existingOverview||overview,best=-Infinity;
+  let hash;try{hash=decodeURIComponent(location.hash.slice(1));}catch{hash=null;}
+  for(const control of controls){
+   let id;
+   try{id=control.matches('button')?control.getAttribute('aria-controls'):decodeURIComponent(control.hash.slice(1));}catch{continue}
+   const section=document.getElementById(id);
+   if(!section||!section.getClientRects().length||section.closest('[hidden],[aria-hidden="true"]'))continue;
+   const top=section.getBoundingClientRect().top;
+   const jumpOffset=id===hash?(parseFloat(getComputedStyle(section).scrollMarginTop)||0)+(parseFloat(getComputedStyle(root).scrollPaddingTop)||0)+4:0;
+   if(top<=Math.max(offset,jumpOffset)&&top>=best){active=control;best=top}
+  }
+  const label=t('Overview','Aperçu');
+  if(overview.textContent!==label)overview.textContent=label;
+  for(const control of controls){
+   if(control===active){if(control.getAttribute('aria-current')!=='location')control.setAttribute('aria-current','location')}
+   else if(control.hasAttribute('aria-current'))control.removeAttribute('aria-current');
+  }
+  let name=(active.innerText||active.textContent||'').replace(/\s+/g,' ').trim();
+  const visible=[...active.querySelectorAll('span[lang],span.en,span.fr')].filter(v=>(french()?/^fr/.test(v.lang)||v.classList.contains('fr'):/^en/.test(v.lang)||v.classList.contains('en'))&&!v.closest('[hidden]'));
+  if(visible.length===1)name=visible[0].textContent.replace(/\s+/g,' ').trim();
+  const title=t('On this page','Sur cette page')+': '+(name||label);
+  if(summary.textContent!==title)summary.textContent=title;
+ };
+ const queue=()=>{if(!frame)frame=requestAnimationFrame(current)};
+ menu.addEventListener('click',e=>{
+  if(smallSectionMenu.matches&&e.target.closest('button[data-tab]'))details.open=false;
+  queue();
+ });
+ window.addEventListener('scroll',queue,{passive:true});
+ window.addEventListener('hashchange',queue);
+ window.addEventListener('pageshow',queue);
+ window.addEventListener('resize',queue);
+ nav.addEventListener('gce:menu-updated',queue);
+ new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['lang']});
+ new MutationObserver(queue).observe(nav,{childList:true,subtree:true,characterData:true});
+ if(window.ResizeObserver)new ResizeObserver(queue).observe(main);
+ queue();
+}
 function wrapLegacyPhoneMenu(control){
  if(!control||control.closest('.gce-legacy-mobile-menu'))return;
  const details=document.createElement('details');details.className='gce-legacy-mobile-menu';
@@ -400,6 +499,7 @@ if(!home){
  // Reuse established section navigation where it already has the complete
  // page outline or native behavior. Preserve its original nodes and listeners.
  const nativeMenu = /\/communities\/indigenous\/(?:index\.html|fr\.html)?$/.test(location.pathname)?document.querySelector('nav.tabs'):
+   /\/accessibility-inclusion\/disability-data\.html$/.test(location.pathname)?main.querySelector('#disability-section-nav'):
    /\/equity-history\/employee-networks\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('#employee-history-section-nav'):
    /\/equity-history\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('#secnav'):
    /\/reports\.html$/.test(location.pathname)?main.querySelector('nav.report-nav'):
@@ -416,11 +516,13 @@ if(!home){
   update();new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['lang']});
   main.before(layout);layout.append(menu,main);details.append(summary,nativeMenu);menu.append(details);
   const readerHero=main.matches('[data-gce-reader-hub="racialized"]')&&main.querySelector(':scope > .hero');
-  if(readerHero){
+  if(readerHero&&!equityGroupOutline){
    const place=()=>{if(smallSectionMenu.matches)readerHero.after(menu);else layout.prepend(menu);};
    place();smallSectionMenu.addEventListener('change',place);
   }
   nativeMenu.classList.add('gce-native-section-nav');
+  if(equityGroupOutline)wireEquityGroupOutline(layout,menu,details,nativeMenu);
+  if(equityGroupOutline||nativeMenu.matches('nav.tabs')&&nativeMenu.querySelector('button[data-tab][aria-controls]'))keepGroupBookmark(menu,nativeMenu);
    // Keep the history’s period links in its single sidebar, not a second menu.
    if(nativeMenu.id==='employee-history-section-nav'){
     const periods=main.querySelector('nav.period-nav[aria-labelledby="history-period-picker"]');
@@ -485,9 +587,10 @@ if(!home){
     const summary=document.createElement('summary');summary.className='gce-section-menu-title';
     nav=document.createElement('nav');ul=document.createElement('ul');nav.append(ul);details.append(summary,nav);menu.append(details);
     main.before(layout);layout.append(menu,main);
+    if(equityGroupOutline){wireEquityGroupOutline(layout,menu,details,nav);keepGroupBookmark(menu,nav);}
     // A contextual menu is hidden only if all its destinations remain reachable.
    }
-   const heading=t('On this page','Sur cette page');details.querySelector('summary').textContent=heading;nav.setAttribute('aria-label',heading);
+   const heading=t('On this page','Sur cette page');if(!equityGroupOutline)details.querySelector('summary').textContent=heading;nav.setAttribute('aria-label',heading);
    const signature=JSON.stringify(rows);if(signature===lastSignature)return;lastSignature=signature;
    const fragment=document.createDocumentFragment();
    for(const row of rows){const li=document.createElement('li'),a=document.createElement('a');if(row.sub)li.className='gce-subheading';a.href='#'+encodeURIComponent(row.id);a.textContent=row.label;li.append(a);fragment.append(li)}
@@ -508,7 +611,7 @@ if(!home){
    for(const a of links){if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
   };
   const scheduleCurrent=()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(currentSection)};
-  window.addEventListener('scroll',scheduleCurrent,{passive:true});window.addEventListener('hashchange',scheduleCurrent);scheduleCurrent();
+  if(!equityGroupOutline){window.addEventListener('scroll',scheduleCurrent,{passive:true});window.addEventListener('hashchange',scheduleCurrent);scheduleCurrent();}
  }
 }
 // Add a small local section finder only to long, flat section lists. It never

@@ -99,6 +99,19 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>[1280,390].map(width=
        if(title.backgroundColor!=='rgb(226, 239, 249)'||title.borderBottomColor!=='rgb(178, 56, 68)'||title.color!=='rgb(23, 48, 68)')findings.push('interior-title-palette');
        if(assistant.backgroundColor!=='rgb(255, 255, 255)'||assistant.borderTopColor!=='rgb(183, 133, 139)')findings.push('interior-assistant-palette');
        if(getComputedStyle(document.body).backgroundColor!=='rgb(255, 255, 255)')findings.push('interior-paper');
+       // These representative reader routes are browser-tested against the
+       // measured ARAN styles. The existing every-route palette and layout
+       // assertions above and below are unchanged.
+       const reference=t.route.split(/[?#]/)[0].replace(/index\.html$/,'');
+       if(['women-femmes/','staffing.html','dfo/','systemic-change/'].includes(reference)){
+        if(!title.fontFamily.includes('system-ui')||title.fontWeight!=='650'||Math.abs(parseFloat(title.lineHeight)/parseFloat(title.fontSize)-1.23)>.02)findings.push('aran-reader-title-type');
+        const section=[...content.querySelectorAll('section>h2,article>h2')].find(h=>visible(h)&&!h.classList.contains('gce-toc-original-title'));
+        if(section){const style=getComputedStyle(section);if(style.backgroundColor!=='rgb(241, 246, 249)'||style.fontWeight!=='650')findings.push('aran-reader-section-styling');}
+        if(['women-femmes/','dfo/'].includes(reference)){
+         const hero=h1[0].closest('.hero,.gce-intro,.masthead,.site-hero,.page-hero,.page-heading');
+         if(!hero||getComputedStyle(hero).backgroundImage!=='linear-gradient(120deg, rgb(234, 243, 251), rgb(255, 255, 255) 64%)')findings.push('aran-reader-hero');
+        }
+       }
       }
       if(content&&t.width===1280&&!landing){const leftMenus=menus.filter(m=>m.tagName!=='SELECT'&&m.matches('.gce-section-menu,.gce-reference-contents,.gce-home-contents,.gce-evidence-contents,.systemic-hub-contents,.contents,.desktop-toc'));
        if(!document.querySelector('#gc-dashboard')&&!leftMenus.length)findings.push('missing-desktop-left-menu');

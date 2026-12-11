@@ -934,3 +934,32 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 - The existing byte-preservation test now permits only that exact intended transformation and the previous exact redundant navigation removal, preserving all other bytes. Added browser checks for the public service Q24 published neutral values (10% racialized executives and 6% non-racialized executives), native CSV measure/source and an existing suppressed cell. These are checks against already embedded source values, not an independent publisher re-extraction. Prior candidate source verification is recorded in #715. Fresh site and EN/FR browser checks pending, public release not claimed.
 
 - Independent cross-check against the separately built, publisher-pinned Survey Explorer asset merged in #752: all 6,694 published neutral percentages and response counts, and 3,734 suppressed entries match by exact bilingual organization identity, question ID and executive group; unavailable entries remain unavailable. This is published neutral, not raw answer 3. No new calculation or source values.
+
+
+- The network's existing in-page menu uses one sticky left rail on computers and one collapsible section menu on phones. It lists the current section and preserves the network's own header, all original targets, embedded survey data and keyboard downloads. The published neutral response remains distinct from the source answer categories. The separate layout does not add a duplicate homepage destination.
+
+
+### CAP-013: Assessment accommodations employees requested and received (GC-0143, GC-0145, GC-0167)
+
+- Adds one bilingual table under Staffing flows on Disability Data. It shows 252 published 2025 survey results across the federal result, disability status and disability type. The default shows 12 measures. The table is preferable to a chart here because the groups can overlap and respondents could choose more than one measure.
+- Keeps Q12C separate from the nearby unrequested-accommodation question, the reasons for not requesting on Staffing and general workplace accommodation guidance. Reported zeros and weighted bases are preserved. Exports include the selected group and all results in this table. The question and Public Service Commission source links remain beside the table.
+- Rebuilt from three pinned releases and the published question dictionary. Local bilingual phone and desktop checks, release checks and public verification are recorded on the pull request. No new government-wide rate or headcount was calculated.
+
+### CAP-001 / CAP-009–013 / CAP-040–042: A clearer reading path for equity-group pages
+
+- Uses ARAN's short, task-focused approach without changing GC Equity's identity. The six main group pages and the linked Asian and Filipino pages keep one local section outline. The desktop rail and phone menu identify the current section. Original links, including bookmarked links, retain their destinations as evidence loads.
+- Updates bilingual headings on Women, Racialized and Disability Data. The Black page puts workplace experience and the organization comparison before careers. The 2SLGBTQIA+ page keeps related experience measures together and presents current staffing evidence before older results. Individual data, filters, scopes and sources remain distinct.
+- The Indigenous hub keeps its section controls and the original links and exports. It uses a link to the same 14-question table in place of one verbatim French repeat. The old jump target and the separate French fallback tables remain. Filipino uses one section menu instead of two, without changing article or evidence bytes.
+- Checks cover both languages on phone and computer, keyboard activation, scroll-driven section labels, exact local targets, and preservation of relevant data and downloads. The pull request records the exact tested result and the public deployment check. The separate Racialized Executives Network layout is not part of this change.
+
+### CAP-009 / CAP-041: Reduce repeated evidence on the Women and Racialized pages
+
+- Women: one department and agency table for March 31, 2025 shows the exact published counts of women, representation, workforce availability and the calculated percentage-point difference. It keeps the 71 organizations, scope notes, filters, old anchor and original downloads. Two unpublished counts stay blank in exports. The core public administration total and the four earlier ISC snapshots remain distinctly labelled; the separate employer view is not combined.
+- Racialized: the existing executive summary selector opens on the distinct six Black executive-level records instead of repeating the subgroup and audit tables shown elsewhere on the page. All series, gaps, metrics, original data and downloads remain available; the workplace accommodation view is unchanged. The audit section links to the fuller selectable view.
+- Reproduced the Women values against the official English and French Treasury Board tables and the existing approved derivative. Verified both pages' default views, selections, exact downloaded rows, retained anchors and localized behavior before publishing. The layout changes are released separately.
+
+
+### CAP-001 / W-008: Adopt ARAN's measured reading and heading rhythm
+
+- The shared shell follows the ARAN reference for title and section heading weight, line spacing, white and soft section surfaces, and the light-blue to white hero. Keeps the existing separately tested GC Equity page-title panel, homepage, red divider, navigation, chart palette and dark or high-contrast options.
+- This establishes a consistent foundation on shared-shell routes. Route-level testing and fixes for actual reading order, first useful evidence or guidance, and old controls remain tracked separately. The pull request records representative phone/computer tests, bilingual checks and the exact public deployment.
