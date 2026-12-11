@@ -957,3 +957,9 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 - Women: one department and agency table for March 31, 2025 shows the exact published counts of women, representation, workforce availability and the calculated percentage-point difference. It keeps the 71 organizations, scope notes, filters, old anchor and original downloads. Two unpublished counts stay blank in exports. The core public administration total and the four earlier ISC snapshots remain distinctly labelled; the separate employer view is not combined.
 - Racialized: the existing executive summary selector opens on the distinct six Black executive-level records instead of repeating the subgroup and audit tables shown elsewhere on the page. All series, gaps, metrics, original data and downloads remain available; the workplace accommodation view is unchanged. The audit section links to the fuller selectable view.
 - Reproduced the Women values against the official English and French Treasury Board tables and the existing approved derivative. Verified both pages' default views, selections, exact downloaded rows, retained anchors and localized behavior before publishing. The layout changes are released separately.
+
+
+### CAP-001 / W-008: Adopt ARAN's measured reading and heading rhythm
+
+- The shared shell follows the ARAN reference for title and section heading weight, line spacing, white and soft section surfaces, and the light-blue to white hero. Keeps the existing separately tested GC Equity page-title panel, homepage, red divider, navigation, chart palette and dark or high-contrast options.
+- This establishes a consistent foundation on shared-shell routes. Route-level testing and fixes for actual reading order, first useful evidence or guidance, and old controls remain tracked separately. The pull request records representative phone/computer tests, bilingual checks and the exact public deployment.
