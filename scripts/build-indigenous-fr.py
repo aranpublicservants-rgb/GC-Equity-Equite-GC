@@ -47,8 +47,8 @@ def pct(v):
 
 # The French static survey table, public service, from the original page.
 exp_static = re.search(r'<section id="experience">(.*?)</section>', static, re.S)[1]
-exp_table = re.search(r'<div class="scroll".*?</div>', exp_static, re.S)[0]
-exp_table = exp_table.replace('class="scroll"', 'class="tblwrap"')
+exp_table_source = re.search(r'<div class="scroll".*?</div>', exp_static, re.S)[0]
+exp_table = exp_table_source.replace('class="scroll"', 'class="tblwrap"')
 snps_start = static.index('<div id="snps-2025-staffing-barriers"')
 snps_end = static.index('Source de la Commission de la fonction publique</a></p></div>') + len('Source de la Commission de la fonction publique</a></p></div>')
 snps_card = static[snps_start:snps_end] + '''<script>(()=>{const restore=()=>{if(location.hash==="#snps-2025-staffing-barriers")document.getElementById("snps-2025-staffing-barriers").scrollIntoView({block:"start",behavior:"instant"});};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",restore,{once:true});else restore();window.addEventListener("load",restore,{once:true});})();</script>'''
@@ -56,6 +56,10 @@ static_wo_snps = static[:snps_start] + static[snps_end:]
 static_wo_snps = static_wo_snps.replace('<main>', '', 1).replace('</main>', '', 1)
 static_inner = re.sub(r'^<h1>.*?</h1><p>.*?</p>', '', static_wo_snps, count=1, flags=re.S)
 assert not static_inner.startswith('<h1>')
+# The same complete national table is rendered in the main evidence section above.
+# Keep the legacy #experience target and workbook link, leaving every other static table unchanged.
+static_inner = once(static_inner, exp_table_source,
+                    '<p><a href="#static-indigenous-data">Voir les 14 résultats de la fonction publique ci-dessus</a>.</p>')
 # These links belong to the optional static tables; the interactive tools keep the page menu.
 static_inner = re.sub(r'<nav class="toc"([^>]*)>(.*?)</nav>',
                       r'<div class="static-table-links" role="group"\1>\2</div>',
@@ -94,7 +98,7 @@ scan_static = (
 # ---- French sections ------------------------------------------------------
 S = {}
 S['experience'] = '''<section class="view" id="view-experience">
-  <h2>L’expérience au travail, par thème</h2><p><a data-gce-survey-source="ds-ac3f91d90de9" href="../../workbook-browser.html?dataset=ds-ac3f91d90de9&amp;lang=fr&amp;sheet=Indigenous_Autochtone">Consulter le tableau complet du SAFF 2024 pour les employés autochtones</a></p>
+  <h2>Expérience au travail par thème</h2><p><a data-gce-survey-source="ds-ac3f91d90de9" href="../../workbook-browser.html?dataset=ds-ac3f91d90de9&amp;lang=fr&amp;sheet=Indigenous_Autochtone">Consulter le tableau complet du SAFF 2024 pour les employés autochtones</a></p>
   <p class="lede">Réponses des employés autochtones au sondage de 2024, regroupées selon les cinq thèmes de cette page. Chaque résultat est présenté à côté du résultat de l’ensemble de la fonction publique et de l’écart entre les deux. Il s’agit du portrait le plus complet des points où l’expérience des employés autochtones s’éloigne de la moyenne de l’effectif.</p>
   <div id="pillarBlocks"></div>
   <div class="card">
@@ -104,7 +108,7 @@ S['experience'] = '''<section class="view" id="view-experience">
 </section>'''.replace('%(b)s', BASE).replace('%(t)s', exp_table)
 
 S['representation'] = '''<section class="view" id="view-representation">
-  <h2>Représentation par rapport à la disponibilité de la main-d’œuvre</h2>
+  <h2>Représentation et disponibilité de la main-d’œuvre</h2>
   <p class="lede">La disponibilité de la main-d’œuvre autochtone, soit la part de la main-d’œuvre disponible pour le gouvernement fédéral qui est autochtone, est de <strong>4,0 %</strong>. Les barres comparent la représentation autochtone de chaque organisme au repère commun de 4,0 % pour l’ensemble de la fonction publique, et non à l’estimation de disponibilité propre à chaque ministère. Pour SAC, l’estimation propre au ministère est de 5,6 %; consultez le <a href="%(b)sisc/?lang=fr">profil de SAC</a>. Le rouge indique un résultat sous la disponibilité.</p>
   <div class="card">
     <div class="controls">
@@ -187,7 +191,7 @@ S['compare'] = '''<section class="view" id="view-compare">
 </section>'''
 
 S['organization'] = '''<section class="view" id="view-organization">
-  <h2>Un organisme en détail</h2>
+  <h2>Explorer un organisme</h2>
   <p class="lede">Tout ce que les données contiennent sur les employés autochtones d’un seul organisme : la représentation par rapport à la disponibilité, les résultats du sondage à côté du chiffre des Autochtones de l’ensemble de la fonction publique et du résultat global de l’organisme, et les sous-groupes lorsque les résultats sont publiés.</p>
   <div class="card">
     <div class="ctl" style="margin-bottom:8px"><label for="orgSel">Organisme</label><select id="orgSel"></select></div>
@@ -196,7 +200,7 @@ S['organization'] = '''<section class="view" id="view-organization">
 </section>'''
 
 S['linkages'] = '''<section class="view" id="view-linkages">
-  <h2>Liens entre les données</h2>
+  <h2>Pistes à examiner</h2>
   <p class="lede">Liens entre des ensembles de données qu’aucun tableau unique ne montre, chacun étant une question à vérifier dans votre organisme plutôt qu’une conclusion établie. Le cheminement des données est indiqué pour que vous puissiez le suivre.</p>
   <div class="card">
     <div class="tblwrap"><table><caption>Liens entre ensembles de données concernant les employés autochtones. Chacun est une hypothèse à examiner, avec les données à l’appui.</caption>
@@ -210,7 +214,7 @@ S['linkages'] = '''<section class="view" id="view-linkages">
 </section>'''
 
 S['scan'] = '''<section class="view" id="view-scan">''' + scan_static + '''
-  <h2>Analyse automatique des obstacles</h2>
+  <h2>Repérer les obstacles possibles</h2>
   <p class="lede">Cette analyse examine en une seule fois tous les organismes et toutes les questions concernant les employés autochtones, puis classe les plus grands écarts : les cas où les employés autochtones s’en tirent moins bien que les employés autochtones de l’ensemble de la fonction publique, ou moins bien que le résultat global de leur organisme. C’est le moyen le plus rapide d’obtenir une liste restreinte d’endroits à examiner.</p>
   <div class="card" style="border-left:5px solid var(--rust)">
     <div class="controls">
@@ -224,7 +228,7 @@ S['scan'] = '''<section class="view" id="view-scan">''' + scan_static + '''
 </section>'''
 
 S['request'] = '''<section class="view" id="view-request">
-  <h2>Demander les données</h2>
+  <h2>Demander des données</h2>
   <p class="lede">Les chiffres propres aux Autochtones les plus importants ne figurent sur aucun portail public : nominations intérimaires selon l’identité autochtone, taux de réussite aux entrevues et à la présélection, résultats des mesures d’adaptation, raisons de départ. Votre organisme les détient. Cochez ce dont vous avez besoin et l’outil rédige une demande interne officielle, qui cite les instruments obligeant l’organisme à repérer et à éliminer les obstacles et qui nomme les systèmes où se trouvent les données.</p>
   <p>Demandez des tableaux agrégés par identité autochtone et sous-groupe, lorsque la confidentialité le permet. Exigez la période de référence, la population admissible, les définitions et les règles de suppression. Ne demandez pas de renseignements nominatifs. Respectez les règles de protection de la vie privée de l’organisme.</p>
   <div class="card">
@@ -242,7 +246,7 @@ S['request'] = '''<section class="view" id="view-request">
 </section>'''
 
 S['intro'] = '''<section class="view" id="view-intro"><p>Pour les fonctionnaires autochtones, les réseaux, les gestionnaires et les chercheurs. Ressource indépendante du RAAR. <a href="%(b)srecourse/?lang=fr">Recours et délais</a>.</p>
-  <h2>À propos de cet outil</h2>
+  <h2>Comment lire les résultats</h2>
   <p class="lede">Les peuples autochtones apportent des connaissances, des compétences et des points de vue qui renforcent la fonction publique fédérale. Cet outil examine honnêtement dans quelle mesure la fonction publique respecte son engagement d’accueillir, de respecter, de soutenir et d’inclure pleinement les employés des Premières Nations, métis et inuits : leur représentation, ce qu’ils ont déclaré dans le Sondage auprès des fonctionnaires fédéraux de 2024, et les points où l’expérience demeure en deçà de cet engagement. Chaque chiffre provient de données publiées du gouvernement du Canada; rien n’est estimé.</p>
   <p style="font-size:14px;max-width:920px">Cette page regroupe les questions du sondage en cinq thèmes sur l’expérience au travail. Cette ressource a choisi ces regroupements pour examiner des enjeux liés à <a href="https://www.canada.ca/fr/gouvernement/fonctionpublique/mieux-etre-inclusion-diversite-fonction-publique/diversite-equite-matiere-emploi/cercle-savoir/unis-diversite.html">Unis dans la diversité : une voie vers la réconciliation</a>, la stratégie fédérale d’inclusion des Autochtones. Ce travail s’inscrit dans un esprit de réconciliation et dans le respect des Premières Nations, des Métis et des Inuit en tant que peuples distincts, et non comme un groupe unique.</p>
   <div class="card" style="border-left:5px solid var(--teal)">
@@ -274,7 +278,7 @@ S['intro'] = '''<section class="view" id="view-intro"><p>Pour les fonctionnaires
 </section>'''.replace('%(b)s', BASE)
 
 S['sources'] = '''<section class="view" id="view-sources">
-  <h2>Sources et méthode</h2>
+  <h2 id="sources-fr">Sources et limites</h2>
   <div class="card">
     <h3>D’où viennent les chiffres</h3>
     <ul class="tight">
@@ -355,6 +359,8 @@ ar4_region_fr = once(
 out = once(out, ar4_region_en, ar4_region_fr)
 FR_WAVE4_TBS = '<section id="wave4-tbs" class="gce-wave-mount" data-gce-wave="wave4" data-gce-views="tbs_dept_ee_2017_2025,tbs_ex_2025_equity_levels,employers_separate_and_dept_ee" data-gce-focus="Autochtone" data-gce-lang="fr">\n  <p><a href="../../data/wave4-tbs-employers-2026-12/tbs-departmental-representation-women-indigenous-pwd-vm-black.csv">Télécharger le fichier CSV vérifié du SCT et des employeurs</a></p>\n</section>'
 out = re.sub(r'<section id="wave4-tbs".*?</section>', lambda m: FR_WAVE4_TBS, out, count=1, flags=re.S)
+# Keep the remaining legacy French tables readable at narrow widths.
+out = once(out, '</head>', '<style>#tableaux-statiques .scroll{max-width:100%;overflow-x:auto}</style>\n</head>')
 if '--check' in sys.argv:
     sys.exit(0 if OUT.read_text() == out else 1)
 OUT.write_text(out)

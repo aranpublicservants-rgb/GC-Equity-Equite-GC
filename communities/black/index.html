@@ -112,8 +112,8 @@
 @media(forced-colors:active){.black-reading-track{border:1px solid CanvasText}.black-reading-fill{background:Highlight;forced-color-adjust:none}}
 </style>
 <link rel="canonical" href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/">
-<style>.black-evidence-addition{border-top:2px solid #b23844;margin-block:1.5rem;padding-block-start:.5rem}.black-evidence-addition select{max-inline-size:100%}.black-evidence-addition tr[hidden]{display:none}.first-visit{border:1px solid currentColor;border-radius:.5rem;padding:1rem;margin:1rem 0}.first-visit ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.5rem;padding:0;list-style:none}.first-visit a{display:block;padding:.5rem;border:1px solid currentColor;border-radius:.3rem}.first-visit a:focus-visible{outline:3px solid currentColor;outline-offset:3px}</style><link rel="stylesheet" href="../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="../../isc/group-toolkit/group-toolkit.css?v=20261210">
-<script src="../../assets/department-compare.js?v=20261211-positive-responses" data-group="black" data-src="data/black-department-compare.json" data-before="#first-brief" defer></script>
+<style>.black-evidence-addition{border-top:2px solid #b23844;margin-block:1.5rem;padding-block-start:.5rem}.black-evidence-addition select{max-inline-size:100%}.black-evidence-addition tr[hidden]{display:none}.first-visit{border:1px solid currentColor;border-radius:.5rem;padding:1rem;margin:1rem 0}.first-visit ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.5rem;padding:0;list-style:none}.first-visit a{display:block;padding:.5rem;border:1px solid currentColor;border-radius:.3rem}.first-visit a:focus-visible{outline:3px solid currentColor;outline-offset:3px}</style><link rel="stylesheet" href="../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../../gc-shared-shell.js?v=20261211-group-outline" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="../../isc/group-toolkit/group-toolkit.css?v=20261210">
+<script src="../../assets/department-compare.js?v=20261211-positive-responses" data-group="black" data-src="data/black-department-compare.json" data-before="#first-careers" defer></script>
 </head>
 <body>
 <a href="#content" class="skip" id="skip">Skip to content</a>
@@ -958,6 +958,7 @@ function render(){
     "What the published federal data shows about Black employees specifically, in one place: how many and where they work, recruitment, advancement, pay, who Black employees are, and what they reported in the 2024 employee survey. Survey figures are what employees reported. Administrative figures are head counts. Where a figure is not published, that gap is identified rather than estimated.",
     "Ce que les donn\u00e9es f\u00e9d\u00e9rales publi\u00e9es r\u00e9v\u00e8lent au sujet des employ\u00e9s noirs en particulier, r\u00e9uni : combien ils sont et o\u00f9 ils travaillent, le recrutement, l'avancement, la r\u00e9mun\u00e9ration, qui ils sont, et ce qu'ils ont d\u00e9clar\u00e9 dans le sondage de 2024. Les chiffres du sondage sont d\u00e9clar\u00e9s par les employ\u00e9s. Les chiffres administratifs sont des d\u00e9nombrements. L\u00e0 o\u00f9 un chiffre n'est pas publi\u00e9, l'\u00e9cart est signal\u00e9 plut\u00f4t qu'estim\u00e9."
   )+'</p>');
+  H.push('<h2 id="first-overview">'+L("Overview","Aperçu")+'</h2>');
   H.push('<div class="caveat"><p>'+L(
     'There is no workforce-availability benchmark specific to Black employees. The Employment Equity Act groups all racialized employees together as one designated group ("members of visible minorities" in the Act\'s wording), not Black people separately. This page can therefore report how many Black employees there are, but not whether that count meets an official target. Black employees are counted within the racialized group, which is '+pct(R.racialized)+' of the workforce, above its '+pct(R.racializedBench)+' availability estimate. A group that exceeds its overall benchmark can still mask a gap for a subgroup within it.',
     'Il n\'existe aucun rep\u00e8re de disponibilit\u00e9 au sein de la population active propre aux employ\u00e9s noirs. La Loi sur l\'\u00e9quit\u00e9 en emploi regroupe tous les employ\u00e9s racis\u00e9s en un seul groupe d\u00e9sign\u00e9 (\u00ab les membres des minorit\u00e9s visibles \u00bb dans le libell\u00e9 de la Loi), et non les personnes noires s\u00e9par\u00e9ment. Cette page peut donc indiquer combien d\'employ\u00e9s noirs il y a, mais pas si ce nombre atteint une cible officielle. Les employ\u00e9s noirs sont compt\u00e9s au sein du groupe racis\u00e9, qui repr\u00e9sente '+pct(R.racialized)+' de l\'effectif, au-dessus de son estimation de disponibilit\u00e9 de '+pct(R.racializedBench)+'. Un groupe qui d\u00e9passe son rep\u00e8re global peut tout de m\u00eame masquer un \u00e9cart pour un sous-groupe qu\'il contient.'
@@ -1001,6 +1002,8 @@ function render(){
     "La repr\u00e9sentation noire est publi\u00e9e par r\u00e9gion et par cat\u00e9gorie professionnelle, mais non par minist\u00e8re : les tableaux minist\u00e9riels des donn\u00e9es sources ventilent les femmes, les peuples autochtones, les personnes en situation de handicap et les employ\u00e9s racis\u00e9s, mais pas les employ\u00e9s noirs s\u00e9par\u00e9ment."
   )+'</p>');
 
+  /* The workplace evidence follows the workforce context. */
+  var workplacePosition = H.length;
   /* 3. Recruitment, advancement and leadership */
   H.push('<h2 id="first-careers">'+L("Recruitment, advancement and leadership","Recrutement, avancement et leadership")+'</h2>');
   H.push('<h3>'+L("The recruitment process, stage by stage","Le processus de recrutement, \u00e9tape par \u00e9tape")+'</h3>');
@@ -1093,6 +1096,7 @@ function render(){
   )+'</p>');
 
   /* 6. Survey */
+  var workplaceStart = H.length;
   H.push('<h2 id="first-experience">'+L("What Black employees report (2024 survey)","Ce que les employ\u00e9s noirs d\u00e9clarent (sondage de 2024)")+'</h2>');
   H.push(L("<p><a data-gce-survey-source=\"ds-ac3f91d90de9\" href=\"../../workbook-browser.html?dataset=ds-ac3f91d90de9&amp;lang=en&amp;sheet=Black_Noir\">Open the full 2024 survey table for Black employees</a></p>","<p><a data-gce-survey-source=\"ds-ac3f91d90de9\" href=\"../../workbook-browser.html?dataset=ds-ac3f91d90de9&amp;lang=fr&amp;sheet=Black_Noir\">Consulter le tableau complet du SAFF 2024 pour les employés noirs</a></p>"));
   H.push(blackWithChart(blackSelectedExperience(),surveyTable()));
@@ -1167,8 +1171,11 @@ function render(){
   H.push('<div id="deptCmpOut" style="margin-top:12px"></div>');
   H.push('</div>');
 
+  H.splice.apply(H,[workplacePosition,0].concat(H.splice(workplaceStart)));
+  H.push('<h2 id="first-additional-evidence">'+L("More survey and staffing tables","Autres tableaux sur les sondages et la dotation")+'</h2>');
+
   /* 7. Gaps */
-  H.push('<h2>'+L("What the published data does not show","Ce que les donn\u00e9es publi\u00e9es ne montrent pas")+'</h2>');
+  H.push('<h2 data-black-evidence-end>'+L("What the published data does not show","Ce que les donn\u00e9es publi\u00e9es ne montrent pas")+'</h2>');
   var gaps = [
     L("No workforce-availability benchmark for Black employees: the Act designates racialized employees as one group, so there is no official target for the Black share.",
       "Aucun rep\u00e8re de disponibilit\u00e9 pour les employ\u00e9s noirs : la Loi d\u00e9signe les employ\u00e9s racis\u00e9s comme un seul groupe, il n'y a donc pas de cible officielle pour la part noire."),
@@ -1228,6 +1235,8 @@ function render(){
     if(!evidence.has(node)) node.remove();
   });
   content.insertAdjacentHTML("afterbegin", H.join(""));
+  var evidenceEnd = content.querySelector("[data-black-evidence-end]");
+  evidence.forEach(function(mount){ content.insertBefore(mount, evidenceEnd); });
   document.getElementById("foot").innerHTML =
       '<p class="src">'+L(
         "Sources: Public Service Employee Survey, 2024 and 2022-2023 results tables (perception). Employment equity reporting, Treasury Board of Canada Secretariat: representation, flows, region, occupation and bilingual data to 2024-25, executive counts at March 31, 2025, median salary 2017-2024. Recruitment funnel: Public Service Commission staffing audit (2016-17 processes, published 2021). Workplace barriers: Canadian Human Rights Commission horizontal audit, 2024.",
