@@ -1,6 +1,8 @@
 /* Barrier identification and comparison tools for ISC employee group pages
-   (racialized, Indigenous, disability). Load with:
+   (Black, racialized, Indigenous, disability). Load with:
      <script src="../group-toolkit/group-toolkit.js" data-group="indigenous" defer></script>
+   Optional data-prefix (default "gt") sets the prefix of the output, control and request ids.
+   "See the evidence" links point to the section that holds each output, whatever its id.
    Data: ../data/isc-<group>-toolkit.json, built by scripts/build-isc-group-toolkits.py
    from published files already on this site. Gaps are calculated here from the
    published rounded percentages. Unavailable values stay unavailable.
@@ -10,6 +12,7 @@
   const script = document.currentScript;
   if (!script) return;
   const group = script.dataset.group;
+  const P = script.dataset.prefix || 'gt';
   const READING_LINE = 5;
   const $ = id => document.getElementById(id);
   const isFr = () => document.documentElement.lang.toLowerCase().startsWith('fr');
@@ -28,23 +31,33 @@
   /* Group wording. "g" is the group at ISC, "o" the other ISC respondents, "a" all ISC respondents,
      "pg", "po" and "pa" the same groups across the public service. */
   const WORDS = {
+    black: {
+      en: {name: 'Black', people: 'Black employees', persons: 'Black people', g: 'Black respondents at ISC', o: 'Other ISC respondents (not Black)', pg: 'Black respondents across the public service', po: 'Other respondents across the public service (not Black)', gs: 'Black, ISC', os: 'Not Black, ISC', pgs: 'Black, public service', sg: 'Racial identity groups at ISC', rep: 'Black employees'},
+      fr: {name: 'noirs', people: 'Employés noirs', persons: 'Personnes noires', g: 'Répondants noirs de SAC', o: 'Autres répondants de SAC (non noirs)', pg: 'Répondants noirs de l’ensemble de la fonction publique', po: 'Autres répondants de l’ensemble de la fonction publique (non noirs)', gs: 'Noirs, SAC', os: 'Non noirs, SAC', pgs: 'Noirs, fonction publique', sg: 'Groupes d’identité raciale à SAC', rep: 'employés noirs'},
+      // Links to other evidence on the same page or site, shown with the related view.
+      links: {
+        staffing: [['#staffing-survey', 'See every response option for each question, with Black respondents across the public service, in the staffing survey section', 'Voir toutes les options de réponse de chaque question, avec les répondants noirs de l’ensemble de la fonction publique, dans la section sur le sondage sur la dotation']],
+        pipeline: [['#appointments', 'Compare each share with the Public Service Commission total for the public service, in Hiring and promotions', 'Comparer chaque part avec le total de la fonction publique publié par la Commission de la fonction publique, dans Embauche et promotions'],
+          [l => '../../communities/black/?lang=' + l + '#first-careers', 'See the public-service-wide recruitment funnel for Black candidates, from application to appointment', 'Voir l’entonnoir de recrutement des candidats noirs dans l’ensemble de la fonction publique, de la candidature à la nomination']],
+      },
+    },
     racialized: {
-      en: {name: 'racialized', people: 'Racialized employees', g: 'Racialized respondents at ISC', o: 'Non-racialized respondents at ISC', pg: 'Racialized respondents across the public service', po: 'Non-racialized respondents across the public service', gs: 'Racialized, ISC', os: 'Non-racialized, ISC', pgs: 'Racialized, public service', sg: 'Racial identity and intersecting groups at ISC', rep: 'racialized employees (members of visible minorities)'},
-      fr: {name: 'racisés', people: 'Employés racisés', g: 'Répondants racisés de SAC', o: 'Répondants non racisés de SAC', pg: 'Répondants racisés de l’ensemble de la fonction publique', po: 'Répondants non racisés de l’ensemble de la fonction publique', gs: 'Racisés, SAC', os: 'Non racisés, SAC', pgs: 'Racisés, fonction publique', sg: 'Groupes d’identité raciale et groupes croisés à SAC', rep: 'employés racisés (membres des minorités visibles)'},
+      en: {name: 'racialized', people: 'Racialized employees', persons: 'Racialized people', g: 'Racialized respondents at ISC', o: 'Non-racialized respondents at ISC', pg: 'Racialized respondents across the public service', po: 'Non-racialized respondents across the public service', gs: 'Racialized, ISC', os: 'Non-racialized, ISC', pgs: 'Racialized, public service', sg: 'Racial identity and intersecting groups at ISC', rep: 'racialized employees (members of visible minorities)'},
+      fr: {name: 'racisés', people: 'Employés racisés', persons: 'Personnes racisées', g: 'Répondants racisés de SAC', o: 'Répondants non racisés de SAC', pg: 'Répondants racisés de l’ensemble de la fonction publique', po: 'Répondants non racisés de l’ensemble de la fonction publique', gs: 'Racisés, SAC', os: 'Non racisés, SAC', pgs: 'Racisés, fonction publique', sg: 'Groupes d’identité raciale et groupes croisés à SAC', rep: 'employés racisés (membres des minorités visibles)'},
     },
     indigenous: {
-      en: {name: 'Indigenous', people: 'Indigenous employees', g: 'Indigenous respondents at ISC', o: 'Non-Indigenous respondents at ISC', pg: 'Indigenous respondents across the public service', po: 'Non-Indigenous respondents across the public service', gs: 'Indigenous, ISC', os: 'Non-Indigenous, ISC', pgs: 'Indigenous, public service', sg: 'First Nations, Métis and Inuit respondents and intersecting groups at ISC', rep: 'Indigenous employees'},
-      fr: {name: 'autochtones', people: 'Employés autochtones', g: 'Répondants autochtones de SAC', o: 'Répondants non autochtones de SAC', pg: 'Répondants autochtones de l’ensemble de la fonction publique', po: 'Répondants non autochtones de l’ensemble de la fonction publique', gs: 'Autochtones, SAC', os: 'Non autochtones, SAC', pgs: 'Autochtones, fonction publique', sg: 'Répondants des Premières Nations, métis et inuits, et groupes croisés à SAC', rep: 'employés autochtones'},
+      en: {name: 'Indigenous', people: 'Indigenous employees', persons: 'Indigenous people', g: 'Indigenous respondents at ISC', o: 'Non-Indigenous respondents at ISC', pg: 'Indigenous respondents across the public service', po: 'Non-Indigenous respondents across the public service', gs: 'Indigenous, ISC', os: 'Non-Indigenous, ISC', pgs: 'Indigenous, public service', sg: 'First Nations, Métis and Inuit respondents and intersecting groups at ISC', rep: 'Indigenous employees'},
+      fr: {name: 'autochtones', people: 'Employés autochtones', persons: 'Personnes autochtones', g: 'Répondants autochtones de SAC', o: 'Répondants non autochtones de SAC', pg: 'Répondants autochtones de l’ensemble de la fonction publique', po: 'Répondants non autochtones de l’ensemble de la fonction publique', gs: 'Autochtones, SAC', os: 'Non autochtones, SAC', pgs: 'Autochtones, fonction publique', sg: 'Répondants des Premières Nations, métis et inuits, et groupes croisés à SAC', rep: 'employés autochtones'},
     },
     disability: {
-      en: {name: 'with a disability', people: 'Employees with disabilities', g: 'Respondents with a disability at ISC', o: 'Respondents without a disability at ISC', pg: 'Respondents with a disability across the public service', po: 'Respondents without a disability across the public service', gs: 'With a disability, ISC', os: 'Without a disability, ISC', pgs: 'With a disability, public service', sg: 'Types of disability and intersecting groups at ISC', rep: 'employees with disabilities'},
-      fr: {name: 'en situation de handicap', people: 'Employés en situation de handicap', g: 'Répondants en situation de handicap de SAC', o: 'Répondants sans handicap de SAC', pg: 'Répondants en situation de handicap de l’ensemble de la fonction publique', po: 'Répondants sans handicap de l’ensemble de la fonction publique', gs: 'En situation de handicap, SAC', os: 'Sans handicap, SAC', pgs: 'En situation de handicap, fonction publique', sg: 'Types de handicap et groupes croisés à SAC', rep: 'employés en situation de handicap'},
+      en: {name: 'with a disability', people: 'Employees with disabilities', persons: 'People with disabilities', g: 'Respondents with a disability at ISC', o: 'Respondents without a disability at ISC', pg: 'Respondents with a disability across the public service', po: 'Respondents without a disability across the public service', gs: 'With a disability, ISC', os: 'Without a disability, ISC', pgs: 'With a disability, public service', sg: 'Types of disability and intersecting groups at ISC', rep: 'employees with disabilities'},
+      fr: {name: 'en situation de handicap', people: 'Employés en situation de handicap', persons: 'Personnes en situation de handicap', g: 'Répondants en situation de handicap de SAC', o: 'Répondants sans handicap de SAC', pg: 'Répondants en situation de handicap de l’ensemble de la fonction publique', po: 'Répondants sans handicap de l’ensemble de la fonction publique', gs: 'En situation de handicap, SAC', os: 'Sans handicap, SAC', pgs: 'En situation de handicap, fonction publique', sg: 'Types de handicap et groupes croisés à SAC', rep: 'employés en situation de handicap'},
     },
   };
   if (!WORDS[group]) return;
   const W = () => WORDS[group][lang];
   // Lower-case the first letter for use inside a sentence, except for proper nouns.
-  const lower = s => /^(Indigenous|Non-Indigenous|First Nations|ISC)\b/u.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1);
+  const lower = s => /^(Indigenous|Non-Indigenous|First Nations|Black|ISC)\b/u.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1);
   const SMALL = 30;
   const KEY = () => ({
     g: {label: W().g, short: W().gs}, o: {label: W().o, short: W().os},
@@ -137,7 +150,7 @@
     button.type = 'button';
     button.setAttribute('aria-label', button.textContent + ': ' + label);
     button.addEventListener('click', () => {
-      const section = figure.closest('.gt-section');
+      const section = figure.closest('section[id]');
       const position = section ? [...section.querySelectorAll('.bt-chart-download')].indexOf(button) + 1 : 1;
       saveText(`isc-${group}-${section?.id || 'chart'}-${position}-${lang}.svg`,
         new XMLSerializer().serializeToString(svgFn()), 'image/svg+xml;charset=utf-8');
@@ -216,7 +229,7 @@
       if (item.note) el('span', row, item.note, 'bt-bar-note');
     }
     const contextTitle = (fig.closest('.bt-card')?.querySelector('h3') ||
-      fig.closest('#gt-question-output')?.querySelector('.bt-question-text'))?.textContent;
+      fig.closest('#' + P + '-question-output')?.querySelector('.bt-question-text'))?.textContent;
     const exportTitle = contextTitle ? contextTitle + ' (' + caption + ')' : caption;
     if (items.some(item => isPct(item.value))) chartButton(fig, exportTitle, () => barGraphic(exportTitle, items, max));
     return fig;
@@ -243,11 +256,16 @@
       el('span', row, pts(item.adj), 'bt-div-value');
     }
     const signKey = t('Negative: less favourable. Positive: more favourable.', 'Négatif : moins favorable. Positif : plus favorable.');
-    const compare = fig.closest('#gt-gaps-output')?.querySelector('#gt-gap-compare')?.selectedOptions[0]?.textContent;
+    const compare = fig.closest('#' + P + '-gaps-output')?.querySelector('#' + P + '-gap-compare')?.selectedOptions[0]?.textContent;
     const title = compare ? caption + ' (' + t('compared with', 'comparaison avec') + ' ' + compare + ')' : caption;
     chartButton(fig, title, () => barGraphic(title, items, scale, true, signKey));
   }
   const note = (parent, text) => el('p', parent, text, 'bt-note');
+  // The section that holds an output, for "See the evidence" links.
+  const at = name => '#' + ($(P + '-' + name + '-output')?.closest('section[id]')?.id || '');
+  function pageLinks(host, key) {
+    for (const [href, en, francais] of WORDS[group].links?.[key] || []) link(el('p', host), t(en, francais), typeof href === 'function' ? href(lang) : href);
+  }
 
   /* ---------------- Data helpers ---------------- */
   let D;
@@ -269,6 +287,11 @@
   const stageLabel = () => ({'Applicants': t('Applicants', 'Candidatures'), 'Hires': t('Hires', 'Embauches'), 'Promotions': t('Promotions', 'Promotions'), 'Acting appointments': t('Acting appointments', 'Nominations intérimaires'), 'Employees': t('Employees', 'Employés')});
   const yearLabel = y => y.replace(/^(\d{4})-(\d{4})$/, (m, a, b) => a + '–' + b.slice(2));
   const pipelineFor = year => { const m = new Map(D.pipeline.filter(r => r[0] === year).map(r => [r[1], r])); return Object.keys(stageLabel()).map(s => ({stage: s, row: m.get(s) || null})); };
+  // Staffing survey years in the data, newest first, and the ISC comparison used (others if published, otherwise all).
+  const snpsYears = () => [...new Set(D.snps.flatMap(s => Object.keys(s).filter(k => /^y\d{4}$/.test(k) && Object.keys(s[k]).length)))].sort().reverse();
+  const snpsOther = y => D.snps.some(s => s[y]?.o) ? 'o' : 'a';
+  const hasWfa = () => [...D.representation.isc, ...D.representation.ps].some(r => isPct(r[4]));
+  const repSource = () => D.representation.source || 'tbs-representation';
   const fullYears = () => [...new Set(D.pipeline.map(r => r[0]))].filter(y => pipelineFor(y).every(x => x.row)).sort();
 
   /* ---------------- 1. What stands out ---------------- */
@@ -277,18 +300,27 @@
     const local = gapRows('all', 'o');
     const worse = local.filter(r => r.adj <= -READING_LINE), better = local.filter(r => r.adj >= READING_LINE);
     const top = worse.slice(0, 3);
-    items.push({href: '#gt-survey-gaps', title: t('Survey answers compared with other ISC respondents', 'Réponses au sondage comparées à celles des autres répondants de SAC'),
+    items.push({href: at('gaps'), title: t('Survey answers compared with other ISC respondents', 'Réponses au sondage comparées à celles des autres répondants de SAC'),
       text: t(`In the 2024 Public Service Employee Survey, results for ${lower(W().g)} were less favourable than for ${lower(W().o)} by ${READING_LINE} points or more on ${worse.length} of ${local.length} questions, and more favourable by ${READING_LINE} points or more on ${better.length}.`,
         `Au Sondage auprès des fonctionnaires fédéraux de 2024, les résultats des ${lower(W().g)} étaient moins favorables que ceux des ${lower(W().o)}, par ${READING_LINE} points ou plus, pour ${worse.length} des ${local.length} questions, et plus favorables, par ${READING_LINE} points ou plus, pour ${better.length}.`) +
         (top.length ? t(' The largest differences: ', ' Les écarts les plus importants : ') + top.map(r => `${r.q.id} (${pct(r.g)} ${t('compared with', 'contre')} ${pct(r.c)})`).join('; ') + '.' : ''),
       detail: top.map(r => r.q.id + ': ' + qText(r.q)).join(' | ')});
     if (comparatorsAvailable().includes('pg')) {
       const fed = gapRows('all', 'pg'), fw = fed.filter(r => r.adj <= -READING_LINE), ft = fw.slice(0, 3);
-      items.push({href: '#gt-survey-gaps', title: t('Survey answers compared with the same group across the public service', 'Réponses au sondage comparées au même groupe dans l’ensemble de la fonction publique'),
+      items.push({href: at('gaps'), title: t('Survey answers compared with the same group across the public service', 'Réponses au sondage comparées au même groupe dans l’ensemble de la fonction publique'),
         text: t(`Results for ${lower(W().g)} were ${READING_LINE} points or more less favourable than for ${lower(W().pg)} on ${fw.length} of ${fed.length} questions.`,
           `Les résultats des ${lower(W().g)} étaient moins favorables, par ${READING_LINE} points ou plus, que ceux des ${lower(W().pg)} pour ${fw.length} des ${fed.length} questions.`) +
           (ft.length ? t(' The largest differences: ', ' Les écarts les plus importants : ') + ft.map(r => `${r.q.id} (${pct(r.g)} ${t('compared with', 'contre')} ${pct(r.c)})`).join('; ') + '.' : '') + t(' The public service result includes ISC.', ' Le résultat de la fonction publique comprend SAC.'),
         detail: ft.map(r => r.q.id + ': ' + qText(r.q)).join(' | ')});
+    }
+    const yesQs = D.pses.questions.filter(q => q.yes);
+    if (yesQs.length) {
+      const parts = yesQs.map(q => {
+        const y = q.yes, what = q.id === 'Q65' ? t('discrimination', 'de la discrimination') : t('harassment', 'du harcèlement');
+        return t(`${pct(y.g?.[0])} of ${lower(W().g)} reported ${what} at work in the previous 12 months (${q.id}), compared with ${pct(y.o?.[0])} of ${lower(W().o)} and ${pct(y.pg?.[0])} of ${lower(W().pg)}`,
+          `${pct(y.g?.[0])} des ${lower(W().g)} ont déclaré avoir subi ${what} au travail au cours des 12 mois précédents (${q.id}), contre ${pct(y.o?.[0])} des ${lower(W().o)} et ${pct(y.pg?.[0])} des ${lower(W().pg)}`);
+      });
+      items.push({href: at('question'), title: t('Reported harassment and discrimination, 2024', 'Harcèlement et discrimination déclarés, 2024'), text: parts.join('. ') + '.'});
     }
     const branchRows = branchGapRows('all').filter(r => r.min !== null);
     const counted = branchRows.reduce((n, r) => n + r.cells.filter(c => c && !c.small && c.adj !== null && c.adj <= -10).length, 0);
@@ -296,27 +328,34 @@
     if (worst) {
       const i = worst.cells.findIndex(c => c && !c.small && c.adj === worst.min);
       const b = branchesUsed()[i];
-      items.push({href: '#gt-branch-gaps', title: t('Inside ISC branches', 'Au sein des secteurs de SAC'),
+      items.push({href: at('branch'), title: t('Inside ISC branches', 'Au sein des secteurs de SAC'),
         text: t(`Across ${branchesUsed().length} branches and ${branchRows.length} questions, ${counted} branch results for ${lower(W().g)} based on 30 or more responses were 10 points or more less favourable than for ${lower(W().o)} in the same branch. The largest: ${worst.q.id} in ${b[lang]} (${pct(worst.cells[i].g)} compared with ${pct(worst.cells[i].o)}).`,
           `Dans ${branchesUsed().length} secteurs et ${branchRows.length} questions, ${counted} résultats par secteur des ${lower(W().g)} fondés sur 30 réponses ou plus étaient moins favorables, par 10 points ou plus, que ceux des ${lower(W().o)} du même secteur. Le plus important : ${worst.q.id}, ${b[lang]} (${pct(worst.cells[i].g)} contre ${pct(worst.cells[i].o)}).`),
         detail: worst.q.id + ': ' + qText(worst.q)});
     }
     const barrier = D.snps.find(s => s.q === 'STA_14A');
-    if (barrier) {
-      const y = barrier.y2025;
-      items.push({href: '#gt-staffing-compare', title: t('Staffing survey, 2025', 'Sondage sur la dotation, 2025'),
-        text: t(`${pct(y.g?.[0])} of ${lower(W().g)} said they experienced bias or a barrier in a staffing process, compared with ${pct(y.o?.[0])} of ${lower(W().o)} and ${pct(y.pg?.[0])} of ${lower(W().pg)}.`,
-          `${pct(y.g?.[0])} des ${lower(W().g)} ont dit avoir vécu un préjugé ou un obstacle dans un processus de dotation, contre ${pct(y.o?.[0])} des ${lower(W().o)} et ${pct(y.pg?.[0])} des ${lower(W().pg)}.`)});
+    if (barrier?.y2025?.g) {
+      const y = barrier.y2025, ok = snpsOther('y2025'), K = KEY();
+      const offer = D.snps.find(s => s.q === 'STA_09C')?.y2025;
+      const ofEn = lower(K[ok].label), ofFr = ok === 'o' ? 'des ' + lower(W().o) : 'de l’ensemble des répondants de SAC';
+      items.push({href: at('staffing'), title: t('Staffing survey, 2025', 'Sondage sur la dotation, 2025'),
+        text: t(`${pct(y.g?.[0])} of ${lower(W().g)} said they experienced bias or a barrier in a staffing process, compared with ${pct(y[ok]?.[0])} of ${ofEn} and ${pct(y.pg?.[0])} of ${lower(W().pg)}.`,
+          `${pct(y.g?.[0])} des ${lower(W().g)} ont dit avoir vécu un préjugé ou un obstacle dans un processus de dotation, contre ${pct(y[ok]?.[0])} ${ofFr} et ${pct(y.pg?.[0])} des ${lower(W().pg)}.`) +
+          (offer?.g ? t(` ${pct(offer.g[0])} of ${lower(W().g)} reported receiving an offer of appointment, compared with ${pct(offer[ok]?.[0])} of ${ofEn}.`, ` ${pct(offer.g[0])} des ${lower(W().g)} ont déclaré avoir reçu une offre de nomination, contre ${pct(offer[ok]?.[0])} ${ofFr}.`) : '')});
     }
     const years = fullYears(), latest = years.at(-1);
     if (latest) {
       const s = Object.fromEntries(pipelineFor(latest).map(x => [x.stage, x.row[3]]));
-      items.push({href: '#gt-staffing-pipeline', title: t(`Staffing activity, ${yearLabel(latest)}`, `Activités de dotation, ${yearLabel(latest)}`),
-        text: t(`${W().people} were ${pct(s.Applicants)} of applicants to ISC processes, ${pct(s.Hires)} of hires, ${pct(s.Promotions)} of promotions and ${pct(s['Acting appointments'])} of acting appointments, and ${pct(s.Employees)} of ISC employees in the same source.`,
-          `Les ${lower(W().people)} représentaient ${pct(s.Applicants)} des personnes ayant posé leur candidature à SAC, ${pct(s.Hires)} des embauches, ${pct(s.Promotions)} des promotions et ${pct(s['Acting appointments'])} des nominations intérimaires, et ${pct(s.Employees)} de l’effectif de SAC dans la même source.`)});
+      items.push({href: at('pipeline'), title: t(`Staffing activity, ${yearLabel(latest)}`, `Activités de dotation, ${yearLabel(latest)}`),
+        text: t(`${W().persons} were ${pct(s.Applicants)} of applicants to ISC processes, ${pct(s.Hires)} of hires, ${pct(s.Promotions)} of promotions and ${pct(s['Acting appointments'])} of acting appointments. ${W().people} were ${pct(s.Employees)} of ISC employees in the same source.`,
+          `Les ${lower(W().persons)} représentaient ${pct(s.Applicants)} des personnes ayant posé leur candidature à SAC, ${pct(s.Hires)} des embauches, ${pct(s.Promotions)} des promotions et ${pct(s['Acting appointments'])} des nominations intérimaires. Les ${lower(W().people)} représentaient ${pct(s.Employees)} de l’effectif de SAC dans la même source.`)});
     }
     const isc = D.representation.isc.at(-1), ps = D.representation.ps.find(r => r[0] === isc[0]);
-    items.push({href: '#gt-representation-compare', title: t(`Workforce representation, March 31, ${isc[0]}`, `Représentation dans l’effectif, 31 mars ${isc[0]}`),
+    const published = D.representation.depts.filter(r => isPct(r[4])), above = published.filter(r => r[4] > isc[3]).length;
+    if (!isPct(isc[4])) items.push({href: at('representation'), title: t(`Workforce representation, March 31, ${isc[0]}`, `Représentation dans l’effectif, 31 mars ${isc[0]}`),
+      text: t(`${W().people} were ${pct(isc[3])} of ISC staff counted for employment equity, compared with ${pct(ps?.[3])} across the public service. ${above} of the ${published.length} organizations with a published figure had a higher share than ISC.`,
+        `Les ${lower(W().people)} représentaient ${pct(isc[3])} de l’effectif de SAC visé par l’équité en matière d’emploi, contre ${pct(ps?.[3])} dans l’ensemble de la fonction publique. ${above} des ${published.length} organisations ayant un chiffre publié affichaient une part plus élevée que SAC.`)});
+    else items.push({href: at('representation'), title: t(`Workforce representation, March 31, ${isc[0]}`, `Représentation dans l’effectif, 31 mars ${isc[0]}`),
       text: t(`${W().people} were ${pct(isc[3])} of ISC staff counted for employment equity, against a workforce availability estimate of ${pct(isc[4])} for ISC. Across the public service the share was ${pct(ps?.[3])} against availability of ${pct(ps?.[4])}.`,
         `Les ${lower(W().people)} représentaient ${pct(isc[3])} de l’effectif de SAC visé par l’équité en matière d’emploi, pour une disponibilité estimée de ${pct(isc[4])} à SAC. Dans l’ensemble de la fonction publique, la part était de ${pct(ps?.[3])} pour une disponibilité de ${pct(ps?.[4])}.`)});
     const list = el('ol', host, null, 'bt-signal-list');
@@ -348,9 +387,9 @@
   let openQuestion = () => {};
   function surveyGaps(host) {
     const controls = el('div', host, null, 'bt-controls');
-    const theme = field(controls, 'gt-gap-theme', t('Topic', 'Thème'));
-    const comp = field(controls, 'gt-gap-compare', t('Compare with', 'Comparer avec'));
-    const view = field(controls, 'gt-gap-view', t('Show', 'Afficher'));
+    const theme = field(controls, P + '-gap-theme', t('Topic', 'Thème'));
+    const comp = field(controls, P + '-gap-compare', t('Compare with', 'Comparer avec'));
+    const view = field(controls, P + '-gap-view', t('Show', 'Afficher'));
     const usedThemes = new Set(D.pses.questions.map(q => q.theme));
     fill(theme, [['all', t('All topics', 'Tous les thèmes')], ...Object.entries(D.pses.themes).filter(([id]) => usedThemes.has(id)).map(([id, n]) => [id, n[lang]])], 'all');
     const K = KEY();
@@ -391,7 +430,7 @@
   /* ---------------- 3. One question across groups ---------------- */
   function questionView(host) {
     const controls = el('div', host, null, 'bt-controls');
-    const select = field(controls, 'gt-question', t('Survey question', 'Question du sondage'));
+    const select = field(controls, P + '-question', t('Survey question', 'Question du sondage'));
     fill(select, Object.entries(D.pses.themes).map(([id, n]) => ({group: n[lang], options: D.pses.questions.filter(q => q.theme === id && q.v.g).map(q => [q.id, qLabel(q)])})).filter(g => g.options.length),
       D.pses.questions.some(q => q.id === 'Q24') ? 'Q24' : D.pses.questions[0].id);
     const out = el('div', host);
@@ -406,14 +445,18 @@
       const grid = el('div', out, null, 'bt-two');
       bars(el('div', grid), t('Compared with other groups', 'Comparaison avec d’autres groupes'), keys.map(k => ({label: K[k].label, value: q.v[k]?.[0], mark: k === 'g', note: q.v[k] ? t('Responses: ', 'Réponses : ') + int(q.v[k][1]) : ''})));
       const sg = Object.entries(D.pses.subgroups).map(([code, n]) => ({code, label: n[lang], v: q.sg[code]}));
-      bars(el('div', grid), W().sg, sg.map(s => ({label: s.label, value: s.v?.[0], note: s.v ? t('Responses: ', 'Réponses : ') + int(s.v[1]) : ''})));
+      // A subgroup that is the same population as the group is marked in the chart and not repeated in the table.
+      const self = D.pses.self, others = sg.filter(s => s.code !== self);
+      bars(el('div', grid), W().sg, sg.map(s => ({label: s.label, value: s.v?.[0], mark: s.code === self, note: s.v ? t('Responses: ', 'Réponses : ') + int(s.v[1]) : ''})));
+      if (q.yes) el('p', out, t(`Share who answered yes: ${pct(q.yes.g?.[0])} of ${lower(W().g)}, ${pct(q.yes.o?.[0])} of ${lower(W().o)}, ${pct(q.yes.pg?.[0])} of ${lower(W().pg)}.`,
+        `Part ayant répondu oui : ${pct(q.yes.g?.[0])} des ${lower(W().g)}, ${pct(q.yes.o?.[0])} des ${lower(W().o)}, ${pct(q.yes.pg?.[0])} des ${lower(W().pg)}.`), 'bt-summary');
       tableBlock(out, q.id + ' · ' + t('published results by group', 'résultats publiés par groupe'), [t('Group', 'Groupe'), t('Result (%)', 'Résultat (%)'), t('Responses (rounded)', 'Réponses (arrondies)')],
-        keys.map(k => [K[k].label, pct(q.v[k]?.[0]), int(q.v[k]?.[1])]).concat(sg.map(s => [s.label + t(' (ISC)', ' (SAC)'), pct(s.v?.[0]), int(s.v?.[1])])), {mark: i => i === 0});
+        keys.map(k => [K[k].label, pct(q.v[k]?.[0]), int(q.v[k]?.[1])]).concat(others.map(s => [s.label + t(' (ISC)', ' (SAC)'), pct(s.v?.[0]), int(s.v?.[1])])), {mark: i => i === 0});
       const actions = el('div', out, null, 'bt-actions');
       csvButton(actions, t('Download this question (CSV)', 'Télécharger cette question (CSV)'), 'question-' + q.id, () =>
         [[t('Question code', 'Code de la question'), t('Question', 'Question'), t('What is counted', 'Ce qui est mesuré'), t('Group', 'Groupe'), t('Result (%)', 'Résultat (%)'), t('Responses (rounded)', 'Réponses (arrondies)'), t('Status', 'Statut')]]
           .concat(keys.map(k => [q.id, qText(q), q['means_' + lang], K[k].label, q.v[k]?.[0] ?? '', q.v[k]?.[1] ?? '', q.v[k] ? t('Published', 'Publié') : na()]))
-          .concat(sg.map(s => [q.id, qText(q), q['means_' + lang], s.label + t(' (ISC)', ' (SAC)'), s.v?.[0] ?? '', s.v?.[1] ?? '', s.v ? t('Published', 'Publié') : na()])));
+          .concat(others.map(s => [q.id, qText(q), q['means_' + lang], s.label + t(' (ISC)', ' (SAC)'), s.v?.[0] ?? '', s.v?.[1] ?? '', s.v ? t('Published', 'Publié') : na()])));
       note(out, t('Groups overlap: the group is also counted in “All ISC respondents” and in the public service totals, and the identity groups can overlap one another. Small groups may have results that are not published.',
         'Les groupes se chevauchent : le groupe est aussi compté dans « Ensemble des répondants de SAC » et dans les totaux de la fonction publique, et les groupes d’identité peuvent se recouper. Les résultats de petits groupes peuvent ne pas être publiés.'));
     };
@@ -423,7 +466,7 @@
     openQuestion = id => {
       if (![...select.options].some(o => o.value === id)) return;
       select.value = id; remembered[select.id] = id; draw();
-      $('gt-question-view')?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+      $(at('question').slice(1))?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
       select.focus({preventScroll: true});
     };
   }
@@ -450,9 +493,9 @@
   function branchGaps(host) {
     const list = branchesUsed();
     const controls = el('div', host, null, 'bt-controls');
-    const theme = field(controls, 'gt-branch-theme', t('Topic', 'Thème'));
+    const theme = field(controls, P + '-branch-theme', t('Topic', 'Thème'));
     fill(theme, [['all', t('All topics', 'Tous les thèmes')], ...Object.entries(D.pses.themes).map(([id, n]) => [id, n[lang]])], 'all');
-    const view = field(controls, 'gt-branch-view', t('Show', 'Afficher'));
+    const view = field(controls, P + '-branch-view', t('Show', 'Afficher'));
     fill(view, [['low', t('The 20 questions with the largest unfavourable gap in any branch', 'Les 20 questions présentant le plus grand écart défavorable dans un secteur')], ['all', t('All questions', 'Toutes les questions')]], 'low');
     el('p', host, t(`The survey publishes branch results for ${lower(W().g)} in ${list.length} of ${D.branches.list.length} ISC branches. Each cell compares them with ${lower(W().o)} in the same branch.`,
       `Le sondage publie des résultats par secteur pour les ${lower(W().g)} dans ${list.length} des ${D.branches.list.length} secteurs de SAC. Chaque cellule les compare aux ${lower(W().o)} du même secteur.`), 'bt-summary');
@@ -520,7 +563,8 @@
     const legend = el('p', fig, null, 'bt-line-legend');
     el('span', legend, t('ISC share', 'Part à SAC'), 'isc');
     el('span', legend, t('Public service share', 'Part dans la fonction publique'), 'ps');
-    el('span', legend, t('ISC workforce availability', 'Disponibilité à SAC'), 'wfa');
+    const wfa = hasWfa();
+    if (wfa) el('span', legend, t('ISC workforce availability', 'Disponibilité à SAC'), 'wfa');
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
@@ -544,8 +588,8 @@
     const trendSeries = [
       [legend.querySelector('.isc').textContent, rep.isc, 3, 'isc', svgPalette.dark, ''],
       [legend.querySelector('.ps').textContent, rep.ps, 3, 'ps', svgPalette.blue, '6 4'],
-      [legend.querySelector('.wfa').textContent, rep.isc, 4, 'wfa', svgPalette.red, '2 4'],
-    ];
+      [legend.querySelector('.wfa')?.textContent, rep.isc, 4, 'wfa', svgPalette.red, '2 4'],
+    ].filter(x => x[0]);
     chartButton(fig, trendTitle, () => {
       const titles = svgWrap(trendTitle, 60);
       const chartY = 64 + titles.length * 24 + trendSeries.length * 20;
@@ -578,25 +622,31 @@
       }
       return result;
     });
-    tableBlock(host, t('Representation and workforce availability, ISC and the public service', 'Représentation et disponibilité, SAC et fonction publique'),
+    if (wfa) tableBlock(host, t('Representation and workforce availability, ISC and the public service', 'Représentation et disponibilité, SAC et fonction publique'),
       [t('March 31', '31 mars'), t('ISC: employees in the group', 'SAC : employés du groupe'), t('ISC: staff counted', 'SAC : effectif visé'), t('ISC share', 'Part à SAC'), t('ISC availability', 'Disponibilité à SAC'), t('ISC share minus availability (points)', 'Part à SAC moins disponibilité (points)'), t('Public service share', 'Part dans la fonction publique'), t('Public service availability', 'Disponibilité dans la fonction publique')],
       rep.ps.map(r => { const i = iscBy.get(r[0]); return [String(r[0]), i ? int(i[1]) : t('Not reported separately', 'Non déclaré séparément'), i ? int(i[2]) : '', i ? pct(i[3]) : '', i ? pct(i[4]) : '', i && isPct(i[4]) ? pts(round1(i[3] - i[4])) : '', pct(r[3]), pct(r[4])]; }), {wide: true});
-    note(host, t('ISC is reported separately in this series from March 31, 2021. The public service total includes ISC. Availability estimates come from the Census and changed from the 2016 to the 2021 Census in 2024, so a change between 2023 and 2024 can reflect the new benchmark. Differences are calculated from published rounded percentages.',
-      'SAC est déclaré séparément dans cette série à compter du 31 mars 2021. Le total de la fonction publique comprend SAC. Les estimations de disponibilité proviennent du Recensement et sont passées du Recensement de 2016 à celui de 2021 en 2024; une variation entre 2023 et 2024 peut donc refléter le nouveau repère. Les écarts sont calculés à partir des pourcentages arrondis publiés.'));
+    else tableBlock(host, t('Share of staff counted for employment equity, ISC and the public service', 'Part de l’effectif visé par l’équité en matière d’emploi, SAC et fonction publique'),
+      [t('March 31', '31 mars'), t('ISC: employees in the group', 'SAC : employés du groupe'), t('ISC: staff counted', 'SAC : effectif visé'), t('ISC share', 'Part à SAC'), t('Public service: employees in the group', 'Fonction publique : employés du groupe'), t('Public service share', 'Part dans la fonction publique'), t('ISC minus public service (points)', 'SAC moins fonction publique (points)')],
+      rep.ps.map(r => { const i = iscBy.get(r[0]); return [String(r[0]), i ? int(i[1]) : t('Not reported separately', 'Non déclaré séparément'), i ? int(i[2]) : '', i ? pct(i[3]) : '', int(r[1]), pct(r[3]), i ? pts(round1(i[3] - r[3])) : '']; }), {wide: true});
+    note(host, t('ISC is reported separately in this series from March 31, 2021. The public service total includes ISC. ', 'SAC est déclaré séparément dans cette série à compter du 31 mars 2021. Le total de la fonction publique comprend SAC. ') +
+      (wfa ? t('Availability estimates come from the Census and changed from the 2016 to the 2021 Census in 2024, so a change between 2023 and 2024 can reflect the new benchmark. ', 'Les estimations de disponibilité proviennent du Recensement et sont passées du Recensement de 2016 à celui de 2021 en 2024; une variation entre 2023 et 2024 peut donc refléter le nouveau repère. ')
+        : t('This source publishes no workforce availability estimate for this group. ', 'Cette source ne publie aucune estimation de disponibilité pour ce groupe. ')) +
+      t('Differences are calculated from published rounded percentages.', 'Les écarts sont calculés à partir des pourcentages arrondis publiés.'));
     const actions = el('div', host, null, 'bt-actions');
     csvButton(actions, t('Download the trend (CSV)', 'Télécharger la tendance (CSV)'), 'representation-trend', () =>
       [[t('March 31', '31 mars'), t('Organization', 'Organisation'), t('Employees in the group', 'Employés du groupe'), t('Staff counted for employment equity', 'Effectif visé par l’équité en matière d’emploi'), t('Share (%)', 'Part (%)'), t('Workforce availability (%)', 'Disponibilité (%)')]]
-        .concat(rep.isc.map(r => [r[0], t('Indigenous Services Canada', 'Services aux Autochtones Canada'), r[1], r[2], r[3], r[4] ?? ''])).concat(rep.ps.map(r => [r[0], t('Public service', 'Fonction publique'), r[1], r[2], r[3], r[4] ?? ''])));
-    sources(host, ['tbs-representation']);
+        .map(row => wfa ? row : row.slice(0, 5))
+        .concat(rep.isc.map(r => [r[0], t('Indigenous Services Canada', 'Services aux Autochtones Canada'), r[1], r[2], r[3], r[4] ?? ''].slice(0, wfa ? 6 : 5))).concat(rep.ps.map(r => [r[0], t('Public service', 'Fonction publique'), r[1], r[2], r[3], r[4] ?? ''].slice(0, wfa ? 6 : 5))));
+    sources(host, [repSource()]);
 
     const block = el('div', host, null, 'bt-block');
     const year = rep.isc.at(-1)[0];
     el('h3', block, t(`How ISC compares with other organizations, March 31, ${year}`, `Comparaison de SAC avec d’autres organisations, 31 mars ${year}`));
     const controls = el('div', block, null, 'bt-controls');
-    const size = field(controls, 'gt-dept-size', t('Organizations to include', 'Organisations à inclure'));
+    const size = field(controls, P + '-dept-size', t('Organizations to include', 'Organisations à inclure'));
     fill(size, [['1000', t('1,000 or more employees counted', '1 000 employés visés ou plus')], ['0', t('All organizations with a published figure', 'Toutes les organisations ayant un chiffre publié')]], '1000');
-    const order = field(controls, 'gt-dept-order', t('Order by', 'Trier selon'));
-    fill(order, [['share', t('Share of staff', 'Part de l’effectif')], ['gap', t('Share minus availability', 'Part moins disponibilité')]], 'share');
+    const order = wfa ? field(controls, P + '-dept-order', t('Order by', 'Trier selon')) : {value: 'share', addEventListener() {}};
+    if (wfa) fill(order, [['share', t('Share of staff', 'Part de l’effectif')], ['gap', t('Share minus availability', 'Part moins disponibilité')]], 'share');
     const out = el('div', block);
     const draw = () => {
       out.replaceChildren();
@@ -604,64 +654,91 @@
       const list = rep.depts.filter(r => isPct(r[4]) && (r[2] ?? 0) >= Number(size.value) && (!byGap || isPct(r[5])))
         .map(r => ({r, gap: isPct(r[5]) ? round1(r[4] - r[5]) : null}))
         .sort((a, b) => (byGap ? b.gap - a.gap : b.r[4] - a.r[4]) || a.r[0].localeCompare(b.r[0]));
-      const at = list.findIndex(x => x.r[0] === 'Indigenous Services Canada');
-      el('p', out, t(`ISC is ${at + 1} of ${list.length} organizations in this list, ordered from the highest ${byGap ? 'share minus availability' : 'share'}.`, `SAC occupe le rang ${at + 1} sur ${list.length} organisations de cette liste, classées de la plus élevée à la plus faible ${byGap ? 'part moins disponibilité' : 'part'}.`), 'bt-summary');
+      const rank = list.findIndex(x => x.r[0] === 'Indigenous Services Canada');
+      el('p', out, t(`ISC is ${rank + 1} of ${list.length} organizations in this list, ordered from the highest ${byGap ? 'share minus availability' : 'share'}.`, `SAC occupe le rang ${rank + 1} sur ${list.length} organisations de cette liste, classées de la plus élevée à la plus faible ${byGap ? 'part moins disponibilité' : 'part'}.`) +
+        (wfa ? '' : t(` The public service share was ${pct(rep.ps.find(r => r[0] === year)?.[3])}.`, ` La part dans la fonction publique était de ${pct(rep.ps.find(r => r[0] === year)?.[3])}.`)), 'bt-summary');
       const box = el('div', out, null, 'bt-tall');
       box.tabIndex = 0;
       box.setAttribute('role', 'region');
       box.setAttribute('aria-label', t('Organizations, scrollable list', 'Organisations, liste défilante'));
       bars(box, t('Share of staff counted for employment equity, by organization', 'Part de l’effectif visé, par organisation'),
-        list.map(x => ({label: fr ? x.r[1] : x.r[0], value: x.r[4], mark: x.r[0] === 'Indigenous Services Canada', note: t('Availability: ', 'Disponibilité : ') + pct(x.r[5]) + (x.gap === null ? '' : ' · ' + t('difference: ', 'écart : ') + ptsWords(x.gap)) + ' · ' + t('staff counted: ', 'effectif visé : ') + int(x.r[2])})),
+        list.map(x => ({label: fr ? x.r[1] : x.r[0], value: x.r[4], mark: x.r[0] === 'Indigenous Services Canada', note: (wfa ? t('Availability: ', 'Disponibilité : ') + pct(x.r[5]) + (x.gap === null ? '' : ' · ' + t('difference: ', 'écart : ') + ptsWords(x.gap)) + ' · ' + t('staff counted: ', 'effectif visé : ') : t('Staff counted: ', 'Effectif visé : ')) + int(x.r[2])})),
         Math.ceil(Math.max(...list.map(x => x.r[4]))));
       const actions = el('div', out, null, 'bt-actions');
       csvButton(actions, t('Download this list (CSV)', 'Télécharger cette liste (CSV)'), 'representation-organizations-' + year, () =>
         [[t('Organization', 'Organisation'), t('Staff counted for employment equity', 'Effectif visé par l’équité en matière d’emploi'), t('Employees in the group', 'Employés du groupe'), t('Share (%)', 'Part (%)'), t('Workforce availability (%)', 'Disponibilité (%)'), t('Share minus availability (percentage points)', 'Part moins disponibilité (points de pourcentage)'), t('March 31', '31 mars')]]
-          .concat(list.map(x => [fr ? x.r[1] : x.r[0], x.r[2], x.r[3], x.r[4], x.r[5] ?? '', x.gap ?? '', year])));
+          .concat(list.map(x => [fr ? x.r[1] : x.r[0], x.r[2], x.r[3], x.r[4], x.r[5] ?? '', x.gap ?? '', year]))
+          .map(row => wfa ? row : [...row.slice(0, 4), row[6]]));
     };
     [size, order].forEach(s => s.addEventListener('change', draw));
     draw();
-    note(block, t('Organizations differ in size, location and type of work. Each availability estimate is specific to its organization. Use this list for context, not as a ranking of performance.',
-      'Les organisations diffèrent par leur taille, leur emplacement et la nature du travail. Chaque estimation de disponibilité est propre à son organisation. Utilisez cette liste comme contexte, et non comme un classement du rendement.'));
-    sources(block, ['tbs-representation']);
+    note(block, t('Organizations differ in size, location and type of work. ', 'Les organisations diffèrent par leur taille, leur emplacement et la nature du travail. ') +
+      (wfa ? t('Each availability estimate is specific to its organization. ', 'Chaque estimation de disponibilité est propre à son organisation. ') : t('This source publishes no availability estimate for this group in any organization. ', 'Cette source ne publie d’estimation de disponibilité pour ce groupe dans aucune organisation. ')) +
+      t('Use this list for context, not as a ranking of performance.', 'Utilisez cette liste comme contexte, et non comme un classement du rendement.'));
+    sources(block, [repSource()]);
+    if (rep.iscRacialized) racializedBenchmark(host, rep.iscRacialized);
   }
+
+  // The closest published availability benchmark when none exists for the group itself.
+  function racializedBenchmark(host, rows) {
+    const ctx = el('div', host, null, 'bt-block');
+    el('h3', ctx, t('The closest published benchmark: racialized employees at ISC', 'Le repère publié le plus proche : employés racisés à SAC'));
+    el('p', ctx, t(`No workforce availability estimate is published for ${lower(W().people)} at ISC. The Treasury Board publishes one for racialized employees (members of visible minorities) as a whole. It is context for these results, not a substitute for them.`,
+      `Aucune estimation de disponibilité n’est publiée pour les ${lower(W().people)} de SAC. Le Conseil du Trésor en publie une pour l’ensemble des employés racisés (membres des minorités visibles). Elle sert de contexte à ces résultats; elle ne les remplace pas.`));
+    tableBlock(ctx, t('Racialized employees at ISC compared with workforce availability', 'Employés racisés à SAC comparés à la disponibilité au sein de la population active'),
+      [t('March 31', '31 mars'), t('Racialized share at ISC', 'Part des employés racisés à SAC'), t('Workforce availability', 'Disponibilité'), t('Difference (points)', 'Écart (points)'), t('Census used for availability', 'Recensement utilisé pour la disponibilité')],
+      rows.map(r => [String(r[0]), pct(r[1]), pct(r[2]), pts(round1(r[1] - r[2])), String(r[3])]));
+    note(ctx, t('Availability estimates changed from the 2016 to the 2021 Census in 2024, so the jump between 2023 and 2024 reflects a new benchmark, not only a change at ISC.',
+      'Les estimations de disponibilité sont passées du Recensement de 2016 à celui de 2021 en 2024; la variation entre 2023 et 2024 reflète donc un nouveau repère, et pas seulement un changement à SAC.'));
+    const actions = el('div', ctx, null, 'bt-actions');
+    csvButton(actions, t('Download this table (CSV)', 'Télécharger ce tableau (CSV)'), 'racialized-availability', () =>
+      [[t('March 31', '31 mars'), t('Racialized share at ISC (%)', 'Part des employés racisés à SAC (%)'), t('Workforce availability (%)', 'Disponibilité (%)'), t('Difference (percentage points)', 'Écart (points de pourcentage)'), t('Census', 'Recensement')]]
+        .concat(rows.map(r => [r[0], r[1], r[2], round1(r[1] - r[2]), r[3]])));
+    sources(ctx, ['tbs-representation']);
+  }
+
 
   /* ---------------- 6. Staffing survey compared ---------------- */
   function staffingCompare(host) {
     const K = KEY();
     const controls = el('div', host, null, 'bt-controls');
-    const year = field(controls, 'gt-snps-year', t('Survey year', 'Année du sondage'));
-    fill(year, [['2025', '2025'], ['2023', '2023']], '2025');
+    // Survey years with published results; one year needs no selector.
+    const years = snpsYears().map(y => y.slice(1));
+    const year = years.length > 1 ? field(controls, P + '-snps-year', t('Survey year', 'Année du sondage')) : {value: years[0], addEventListener() {}};
+    if (years.length > 1) fill(year, years.map(y => [y, y]), years[0]);
+    else controls.remove();
     const out = el('div', host);
-    const keys = ['g', 'o', 'a', 'pg', 'pa'];
     const draw = () => {
       out.replaceChildren();
-      const y = 'y' + year.value;
+      const y = 'y' + year.value, ok = snpsOther(y);
+      const keys = ['g', 'o', 'a', 'pg', 'pa'].filter(k => D.snps.some(s => s[y]?.[k]));
+      const okEn = ok === 'o' ? 'others at ISC' : 'all ISC respondents', okFr = ok === 'o' ? 'autres à SAC' : 'ensemble des répondants de SAC';
       const grid = el('div', out, null, 'bt-cards');
       for (const s of D.snps) {
         const card = el('article', grid, null, 'bt-card');
         el('h3', card, s[lang]);
-        el('p', card, (s.better === 'lower' ? t('A lower share is more favourable. ', 'Une part plus faible est plus favorable. ') : t('A higher share is more favourable. ', 'Une part plus élevée est plus favorable. ')) + t('Base: ', 'Base : ') + lower(s['base_' + lang]) + '.', 'bt-kicker');
-        bars(card, s['code' + year.value] + ' · ' + year.value, keys.map(k => ({label: K[k].short, value: s[y][k]?.[0], mark: k === 'g'})));
-        if (s[y].g && s[y].o) {
-          const gap = s[y].g[0] - s[y].o[0], worse = s.better === 'lower' ? gap > 0 : gap < 0;
-          el('p', card, t('Compared with others at ISC: ', 'Par rapport aux autres à SAC : ') + ptsWords(gap) + (gap === 0 ? '' : worse ? t(' (less favourable)', ' (moins favorable)') : t(' (more favourable)', ' (plus favorable)')), 'bt-card-gap');
+        el('p', card, (s.better === 'lower' ? t('A lower share is more favourable. ', 'Une part plus faible est plus favorable. ') : t('A higher share is more favourable. ', 'Une part plus élevée est plus favorable. ')) + (s['base_' + lang] ? t('Base: ', 'Base : ') + lower(s['base_' + lang]) + '.' : ''), 'bt-kicker');
+        bars(card, s['code' + year.value] + ' · ' + year.value, keys.map(k => ({label: K[k].short, value: s[y]?.[k]?.[0], mark: k === 'g'})));
+        if (s[y]?.g && s[y][ok]) {
+          const gap = s[y].g[0] - s[y][ok][0], worse = s.better === 'lower' ? gap > 0 : gap < 0;
+          el('p', card, t(`Compared with ${okEn}: `, ok === 'o' ? 'Par rapport aux autres à SAC : ' : 'Par rapport à l’ensemble des répondants de SAC : ') + ptsWords(gap) + (gap === 0 ? '' : worse ? t(' (less favourable)', ' (moins favorable)') : t(' (more favourable)', ' (plus favorable)')), 'bt-card-gap');
         }
       }
       tableBlock(out, t(`Staffing survey results, ${year.value}`, `Résultats du sondage sur la dotation, ${year.value}`),
-        [t('Measure', 'Mesure'), ...keys.map(k => K[k].short), t('Group minus others at ISC (points)', 'Groupe moins autres à SAC (points)')],
-        D.snps.map(s => [s['code' + year.value] + ' · ' + s[lang], ...keys.map(k => pct(s[y][k]?.[0])), s[y].g && s[y].o ? pts(s[y].g[0] - s[y].o[0]) : na()]), {wide: true});
+        [t('Measure', 'Mesure'), ...keys.map(k => K[k].short), t(`Group minus ${okEn} (points)`, `Groupe moins ${okFr} (points)`)],
+        D.snps.map(s => [s['code' + year.value] + ' · ' + s[lang], ...keys.map(k => pct(s[y]?.[k]?.[0])), s[y]?.g && s[y][ok] ? pts(s[y].g[0] - s[y][ok][0]) : na()]), {wide: true});
       const actions = el('div', out, null, 'bt-actions');
       const getRows = years => {
         const rows = [[t('Survey year', 'Année du sondage'), t('Publisher question code', 'Code de la question du sondage'), t('Measure summary', 'Résumé de la mesure'), t('Base', 'Base'), t('Group', 'Groupe'), t('Result (%)', 'Résultat (%)'), t('Weighted base', 'Base pondérée'), t('Open data source', 'Source des données ouvertes'), t('Questionnaire', 'Questionnaire')]];
         for (const yy of years) for (const s of D.snps) for (const k of ['g', 'o', 'a', 'pg', 'po', 'pa']) {
-          if (!s['y' + yy][k]) continue;
-          rows.push([yy, s['code' + yy], s[lang], s['base_' + lang], K[k].label, s['y' + yy][k][0], s['y' + yy][k][1],
+          if (!s['y' + yy]?.[k]) continue;
+          rows.push([yy, s['code' + yy], s[lang], s['base_' + lang] || '', K[k].label, s['y' + yy][k][0], s['y' + yy][k][1],
             D.sources['snps-' + yy]['url_' + lang], D.sources['snps-questionnaire-' + yy]['url_' + lang]]);
         }
         return rows;
       };
       csvButton(actions, t('Download selected year (CSV)', 'Télécharger l’année sélectionnée (CSV)'), 'staffing-survey-' + year.value, () => getRows([year.value]));
-      csvButton(actions, t('Download both snapshots (CSV)', 'Télécharger les deux années (CSV)'), 'staffing-survey-snapshots', () => getRows(['2023', '2025']));
+      if (years.length > 1) csvButton(actions, t('Download both snapshots (CSV)', 'Télécharger les deux années (CSV)'), 'staffing-survey-snapshots', () => getRows(years.slice().reverse()));
       note(out, t('Reference period for questions about recent staffing activities: ', 'Période de référence des questions sur les activités de dotation récentes : ') + D.snps_period[year.value][lang]);
       sources(out, ['snps-' + year.value, 'snps-questionnaire-' + year.value]);
     };
@@ -669,8 +746,11 @@
     draw();
     note(host, t('Results are weighted survey estimates rounded to whole percentages; answers of “don’t know” stay in the base. Weighted bases are estimates, not headcounts. “All” includes the group.',
       'Les résultats sont des estimations pondérées arrondies au pourcentage entier; les réponses « je ne sais pas » restent dans la base. Les bases pondérées sont des estimations, et non des effectifs. « Ensemble » comprend le groupe.'));
-    note(host, t('The two survey years are shown separately. The short measure labels help you find results; consult each questionnaire for the exact wording. A difference between the two surveys does not, on its own, show that conditions changed.',
+    if (years.length > 1) note(host, t('The two survey years are shown separately. The short measure labels help you find results; consult each questionnaire for the exact wording. A difference between the two surveys does not, on its own, show that conditions changed.',
       'Les deux années de sondage sont présentées séparément. Les libellés abrégés aident à repérer les résultats; consultez chaque questionnaire pour le libellé exact. Un écart entre les deux sondages ne suffit pas à démontrer que la situation a changé.'));
+    else note(host, t('The short measure labels help you find results; consult the questionnaire for the exact wording. Each question has its own base: some are asked only of people who applied or took part in a staffing process.',
+      'Les libellés abrégés aident à repérer les résultats; consultez le questionnaire pour le libellé exact. Chaque question a sa propre base : certaines ne sont posées qu’aux personnes ayant postulé ou participé à un processus de dotation.'));
+    pageLinks(host, 'staffing');
   }
 
   /* ---------------- 7. Staffing pipeline ---------------- */
@@ -678,7 +758,7 @@
     const years = fullYears();
     const S = stageLabel();
     const controls = el('div', host, null, 'bt-controls');
-    const year = field(controls, 'gt-pipeline-year', t('Fiscal year', 'Exercice'));
+    const year = field(controls, P + '-pipeline-year', t('Fiscal year', 'Exercice'));
     fill(year, years.slice().reverse().map(y => [y, yearLabel(y)]), years.at(-1));
     const out = el('div', host);
     const draw = () => {
@@ -710,6 +790,7 @@
     csvButton(actions, t('Download all years (CSV)', 'Télécharger tous les exercices (CSV)'), 'staffing-pipeline', () => csv(D.pipeline));
     note(host, t('Each share is the group count divided by the ISC total for that measure, as published by the Public Service Commission. Applicants include people from outside ISC and may be counted once per process. Hires, promotions and acting appointments count staffing activities, not unique people, and are not matched to applicants. These shares are not hiring or promotion rates. A difference can show where to look more closely, but it does not tell us why it occurred.',
       'Chaque part compare le nombre publié pour le groupe au total de SAC pour la même mesure. Les candidatures peuvent provenir de personnes qui ne travaillent pas à SAC. Une personne peut être comptée dans plus d’un processus. Les embauches, les promotions et les nominations intérimaires comptent des activités, pas des personnes distinctes. Ces activités ne sont pas reliées aux candidatures. Ces parts ne sont pas des taux d’embauche ou de promotion. Un écart indique où regarder de plus près, mais n’explique pas pourquoi il existe.'));
+    pageLinks(host, 'pipeline');
     sources(host, ['psc-ee']);
   }
 
@@ -722,19 +803,19 @@
     }
   }
   function request() {
-    const box = $('gt-request-text');
+    const box = $(P + '-request-text');
     if (!box || box.dataset.gtBound) return;
     box.dataset.gtBound = '1';
     box.addEventListener('input', () => { box.dataset.gtEdited = '1'; });
-    const status = $('gt-request-status');
-    $('gt-request-copy')?.addEventListener('click', async () => {
+    const status = $(P + '-request-status');
+    $(P + '-request-copy')?.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(box.value); status.textContent = t('Copied.', 'Copié.'); }
       catch { box.select(); status.textContent = t('Select the text and copy it.', 'Sélectionnez le texte et copiez-le.'); }
     });
-    $('gt-request-download')?.addEventListener('click', () => saveText(`isc-${group}-data-request-${lang}.txt`, box.value, 'text/plain;charset=utf-8'));
+    $(P + '-request-download')?.addEventListener('click', () => saveText(`isc-${group}-data-request-${lang}.txt`, box.value, 'text/plain;charset=utf-8'));
   }
-  const STEPS = [['gt-signals-output', signals], ['gt-gaps-output', surveyGaps], ['gt-question-output', questionView], ['gt-branch-output', branchGaps],
-    ['gt-representation-output', representation], ['gt-staffing-output', staffingCompare], ['gt-pipeline-output', pipeline]];
+  const STEPS = [['signals', signals], ['gaps', surveyGaps], ['question', questionView], ['branch', branchGaps],
+    ['representation', representation], ['staffing', staffingCompare], ['pipeline', pipeline]].map(([name, fn]) => [P + '-' + name + '-output', fn]);
   function render() {
     fr = isFr(); lang = fr ? 'fr' : 'en';
     nf = new Intl.NumberFormat(fr ? 'fr-CA' : 'en-CA', {maximumFractionDigits: 1});

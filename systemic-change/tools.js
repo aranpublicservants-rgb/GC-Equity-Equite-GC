@@ -5,6 +5,7 @@
   const C = window.GCE_TOOLS;
   const slug = document.documentElement.dataset.tool;
   const P = C && C.pages[slug];
+  const simulator = slug === "equity-impact-simulator";
   const app = document.getElementById("app");
   if (!P || !app) return;
   const script = document.currentScript;
@@ -23,7 +24,7 @@
   const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
 
   const st = {
-    picked: new Set(), status: {}, statusB: {}, optA: "", optB: "", evidence: {}, hours: {}, query: {},
+    picked: new Set(), status: {}, statusB: {}, optA: "", optB: "", safeguards: {}, evidence: {}, hours: {}, query: {},
     notes: "", owner: "", due: "", measure: "", record: "",
     posting: "", flags: null, log: [], logDraft: { rec: "", fn: "", date: "", status: "0", ev: "" },
     ctaOrg: "", ctaData: null, ctaDir: null, ctaError: false,
@@ -59,7 +60,11 @@
       '<button type="button" class="lang" id="switch" lang="' + (lang === "en" ? "fr" : "en") + '">' + (lang === "en" ? "Français" : "English") + "</button></nav>" +
       '<p class="note">' + esc(L("Independent resource of the Anti-Racism Ambassadors Network (ARAN). Not an official Government of Canada website.",
         "Ressource indépendante du Réseau des ambassadeurs anti-racisme (RAAR). Ce n’est pas un site officiel du gouvernement du Canada.")) + "</p>" +
-      "<h1>" + esc(tr(P.title)) + '</h1><p class="intro">' + esc(tr(P.intro)) + "</p></header>";
+      "<h1>" + esc(simulator ? L("Compare two workplace options", "Comparez deux options en milieu de travail") : tr(P.title)) +
+      '</h1><p class="intro">' + esc(simulator ? L(
+        "Compare how two options could affect employees. Note what would reduce the risks. This tool does not predict outcomes or give a risk score.",
+        "Comparez les effets possibles de deux options sur les employés. Notez les mesures qui réduiraient les risques. Cet outil ne prédit pas les résultats et ne donne pas de cote de risque."
+      ) : tr(P.intro)) + "</p></header>";
   }
 
   function hub(sec) {
@@ -86,13 +91,37 @@
   function field(f) {
     return "<dt>" + esc(tr(f.l)) + "</dt><dd>" + esc(tr(f.v)) + "</dd>";
   }
+  function optionRatingLabel(sec, key) {
+    const name = key === "sa" ? st.optA.trim() : st.optB.trim();
+    const fallback = key === "sa" ? L("Option A", "Option A") : L("Option B", "Option B");
+    return (name || fallback) + COL() + tr(sec.statusLabel);
+  }
+  function refreshOptionRatingLabels() {
+    if (!simulator) return;
+    const section = P.sections.find(s => s.mode === "compare");
+    if (!section) return;
+    for (const label of app.querySelectorAll("[data-sim-rating-label]")) {
+      label.textContent = optionRatingLabel(section, label.dataset.simRatingLabel);
+    }
+  }
+
   function control(sec, it) {
     const id = esc(it.id);
     if (sec.mode === "pick") return '<label class="check"><input type="checkbox" data-pick="' + id + '" ' + (st.picked.has(it.id) ? "checked" : "") + "> " + esc(L("Include in my record", "Inclure dans ma fiche")) + "</label>";
     if (sec.mode === "compare") {
-      const mk = (key, store, label) => '<div><label for="' + key + "-" + id + '">' + esc(label) + '</label><select id="' + key + "-" + id + '" data-' + (key === "sa" ? "status" : "statusb") + '="' + id + '">' +
-        tr(sec.statuses).map((s, k) => '<option value="' + k + '" ' + (Number(store[it.id] || 0) === k ? "selected" : "") + ">" + esc(s) + "</option>").join("") + "</select></div>";
-      return '<div class="grid">' + mk("sa", st.status, (st.optA || L("Option A", "Option A")) + ": " + tr(sec.statusLabel)) + mk("sb", st.statusB, (st.optB || L("Option B", "Option B")) + ": " + tr(sec.statusLabel)) + "</div>";
+      const mk = (key, store, label) => {
+        const selectId = key + "-" + id;
+        const labelId = selectId + "-label";
+        const attr = simulator ? ' id="' + labelId + '" data-sim-rating-label="' + key + '"' : "";
+        const named = simulator ? ' aria-labelledby="' + id + '-title ' + labelId + '"' : "";
+        return '<div><label' + attr + ' for="' + selectId + '">' + esc(label) + '</label><select id="' + selectId + '"' + named + ' data-' + (key === "sa" ? "status" : "statusb") + '="' + id + '">' +
+          tr(sec.statuses).map((s, k) => '<option value="' + k + '" ' + (Number(store[it.id] || 0) === k ? "selected" : "") + ">" + esc(s) + "</option>").join("") + "</select></div>";
+      };
+      const notes = !simulator ? "" :
+        '<label for="sim-action-' + id + '">' + esc(L("What would you do to reduce the risk? (optional)", "Comment pourriez-vous réduire le risque? (facultatif)")) + '</label>' +
+        '<textarea id="sim-action-' + id + '" aria-describedby="' + id + '-title sim-action-help" data-sim-action="' + id + '" rows="2" maxlength="500">' + esc(st.safeguards[it.id] || "") + '</textarea>';
+      return '<div class="' + (simulator ? "sim-pair sim-ratings" : "grid") + '">' + mk("sa", st.status, optionRatingLabel(sec, "sa")) +
+        mk("sb", st.statusB, optionRatingLabel(sec, "sb")) + "</div>" + (simulator ? '<div class="sim-safeguard">' + notes + '</div>' : notes);
     }
     if (sec.mode === "status" || sec.mode === "tracking") {
       const opts = tr(sec.statuses).map((s, k) => '<option value="' + k + '" ' + (Number(st.status[it.id] || 0) === k ? "selected" : "") + ">" + esc(s) + "</option>").join("");
@@ -113,17 +142,40 @@
   const fmtHours = n => n.toLocaleString(lang === "fr" ? "fr-CA" : "en-CA", { maximumFractionDigits: 1 }) + " " + L(n === 1 ? "hour" : "hours", n < 2 ? "heure" : "heures");
 
   function item(sec, it) {
-    return '<article class="item" id="' + esc(it.id) + '"><h3>' + esc(tr(it.title)) + (it.badge ? '<span class="badge">' + esc(tr(it.badge)) + "</span>" : "") + "</h3><dl>" +
-      it.fields.map(field).join("") + "</dl>" + (it.sources && it.sources.length ? '<p class="sources">' + esc(L("Sources: ", "Sources\u00a0: ")) + it.sources.map(source).join(" · ") + "</p>" : "") +
+    const inputs = control(sec, it);
+    return '<article class="item" id="' + esc(it.id) + '"><h3' + (simulator ? ' id="' + esc(it.id) + '-title"' : "") + '>' + esc(tr(it.title)) + (it.badge ? '<span class="badge">' + esc(tr(it.badge)) + "</span>" : "") + "</h3><dl>" +
+      it.fields.map(field).join("") + "</dl>" + (simulator ? inputs : "") +
+      (it.sources && it.sources.length ? '<p class="sources">' + esc(L("Sources: ", "Sources\u00a0: ")) + it.sources.map(source).join(" · ") + "</p>" : "") +
       (it.links && it.links.length ? '<p class="sources">' + esc(L("Published evidence for a department: ", "Données publiées pour un ministère\u00a0: ")) + it.links.map(k => '<a href="' + esc(href(k.href)) + '">' + esc(tr(k.l)) + "</a>").join(" · ") + "</p>" : "") +
-      control(sec, it) + "</article>";
+      (simulator ? "" : inputs) + "</article>";
+  }
+
+  function simulatorOptions() {
+    return '<section class="sim-step" id="sim-options" aria-labelledby="sim-options-title"><h2 id="sim-options-title">' +
+      esc(L("1. Name the two options", "1. Nommez les deux options")) + '</h2><p>' +
+      esc(L("Use short labels so you can tell the options apart. Leave out names and other personal information.",
+        "Utilisez des libellés courts pour distinguer les deux options. N’indiquez aucun nom ni autre renseignement personnel.")) +
+      '</p><div class="sim-pair no-print"><div><label for="opt-a">' + esc(L("Option A", "Option A")) +
+      '</label><input type="text" id="opt-a" value="' + esc(st.optA) + '" maxlength="80"></div><div><label for="opt-b">' +
+      esc(L("Option B", "Option B")) + '</label><input type="text" id="opt-b" value="' + esc(st.optB) +
+      '" maxlength="80"></div></div></section>';
   }
 
   function library(sec) {
     const all = sec.groups.flatMap(g => g.items);
     let out = '<section id="' + esc(sec.id) + '" aria-labelledby="' + esc(sec.id) + '-title"><h2 id="' + esc(sec.id) + '-title">' + esc(tr(sec.title)) + "</h2>" + (sec.intro ? "<p>" + esc(tr(sec.intro)) + "</p>" : "");
-    if (sec.mode === "compare") out += '<div class="grid no-print"><div><label for="opt-a">' + esc(L("Name of option A (no personal information)", "Nom de l’option A (sans renseignements personnels)")) + '</label><input type="text" id="opt-a" value="' + esc(st.optA) + '" maxlength="80"></div>' +
+    if (simulator && sec.mode === "compare") {
+      out = simulatorOptions() + '<section class="sim-step" id="scenarios" aria-labelledby="scenarios-title"><h2 id="scenarios-title">' +
+        esc(L("2. Compare the scenarios", "2. Comparez les scénarios")) + '</h2><p>' +
+        esc(L("Rate each option only where the scenario applies. Leave a rating as Not assessed if you don’t have enough information.",
+          "Évaluez chaque option seulement si le scénario s’applique. Laissez la cote à Non évalué si vous manquez de renseignements.")) + '</p>';
+    }
+    if (!simulator && sec.mode === "compare") out += '<div class="grid no-print"><div><label for="opt-a">' + esc(L("Name of option A (no personal information)", "Nom de l’option A (sans renseignements personnels)")) + '</label><input type="text" id="opt-a" value="' + esc(st.optA) + '" maxlength="80"></div>' +
       '<div><label for="opt-b">' + esc(L("Name of option B (no personal information)", "Nom de l’option B (sans renseignements personnels)")) + '</label><input type="text" id="opt-b" value="' + esc(st.optB) + '" maxlength="80"></div></div>';
+    if (simulator && sec.mode === "compare") out += '<p class="small sim-help" id="sim-action-help">' + esc(L(
+      "You can add an action for each scenario. Say which option it applies to if that isn’t clear.",
+      "Vous pouvez proposer une mesure pour chaque scénario. Précisez l’option visée si ce n’est pas clair."
+    )) + "</p>";
     if (all.length > 6) out += '<div class="no-print"><label for="q-' + esc(sec.id) + '">' + esc(L("Search these topics", "Rechercher dans ces sujets")) + '</label><input type="search" id="q-' + esc(sec.id) + '" data-search="' + esc(sec.id) + '" value="' + esc(st.query[sec.id] || "") + '"><p class="small" role="status" id="qs-' + esc(sec.id) + '"></p></div>';
     for (const g of sec.groups) {
       out += '<div data-group="' + esc(g.id || "") + '"' + (g.id ? ' id="' + esc(g.id) + '"' : "") + ">" + (g.title ? "<h3 class=\"group-title\">" + esc(tr(g.title)) + "</h3>" : "") + (g.intro ? "<p>" + esc(tr(g.intro)) + "</p>" : "") +
@@ -274,12 +326,16 @@
   }
 
   function record(sec) {
-    return '<section id="record" aria-labelledby="record-title"><h2 id="record-title">' + esc(tr(sec.title || ["Create a record", "Produire une fiche"])) + "</h2><p>" + esc(tr(sec.intro)) + '</p><div class="panel">' +
+    const heading = simulator ? L("3. Record your comparison", "3. Consignez votre comparaison") : tr(sec.title || ["Create a record", "Produire une fiche"]);
+    return '<section id="record"' + (simulator ? ' class="sim-step"' : '') + ' aria-labelledby="record-title"><h2 id="record-title">' + esc(heading) + "</h2><p>" + esc(tr(sec.intro)) + '</p><div class="panel">' +
       '<label for="rec-notes">' + esc(L("Local context, decision or next step (no names or personal information)", "Contexte local, décision ou prochaine étape (sans noms ni renseignements personnels)")) + '</label><textarea id="rec-notes" maxlength="3000">' + esc(st.notes) + "</textarea>" +
       '<div class="grid"><div><label for="rec-owner">' + esc(L("Responsible function (optional)", "Fonction responsable (facultatif)")) + '</label><input type="text" id="rec-owner" value="' + esc(st.owner) + '"></div>' +
       '<div><label for="rec-due">' + esc(L("Review date (optional)", "Date d’examen (facultatif)")) + '</label><input type="date" id="rec-due" value="' + esc(st.due) + '"></div>' +
       '<div><label for="rec-measure">' + esc(L("How success will be measured (optional)", "Mesure du succès (facultatif)")) + '</label><input type="text" id="rec-measure" value="' + esc(st.measure) + '"></div></div>' +
-      '<div class="row no-print"><button type="button" class="primary" id="rec-build">' + esc(L("Create the record", "Produire la fiche")) + '</button><button type="button" id="rec-download">' + esc(L("Download (.txt)", "Télécharger (.txt)")) + '</button><button type="button" id="rec-copy">' + esc(L("Copy", "Copier")) + '</button><button type="button" id="rec-print">' + esc(L("Print or save as PDF", "Imprimer ou enregistrer en PDF")) + "</button></div>" +
+      '<div class="row no-print"><button type="button" class="primary" id="rec-build">' + esc(L("Create the record", "Produire la fiche")) + '</button>' +
+      (simulator ? '<div id="sim-record-actions"' + (st.record ? '' : ' hidden') + '>' : '') +
+      '<button type="button" id="rec-download">' + esc(L("Download (.txt)", "Télécharger (.txt)")) + '</button><button type="button" id="rec-copy">' + esc(L("Copy", "Copier")) + '</button><button type="button" id="rec-print">' + esc(L("Print or save as PDF", "Imprimer ou enregistrer en PDF")) + "</button>" +
+      (simulator ? "</div>" : "") + "</div>" +
       '<p class="small" role="status" id="rec-msg"></p><pre class="out" id="rec-out" aria-live="polite"' + (st.record ? "" : " hidden") + ">" + esc(st.record) + "</pre>" +
       '<p class="small">' + esc(L("What you type stays in this browser tab. Nothing is saved or sent.", "Ce que vous saisissez reste dans cet onglet. Rien n’est enregistré ni envoyé.")) + "</p></div></section>";
   }
@@ -320,6 +376,8 @@
           for (const g of sec.groups) for (const it of g.items) {
             const a = Number(st.status[it.id] || 0), b = Number(st.statusB[it.id] || 0);
             lines.push("- " + tr(it.title), "  " + nA + COL() + statuses[a], "  " + nB + COL() + statuses[b]);
+            const safeguard = simulator ? (st.safeguards[it.id] || "").trim() : "";
+            if (safeguard) lines.push("  " + L("Action to reduce the risk", "Mesure pour réduire le risque") + COL() + safeguard.replace(/\n/g, "\n    "));
             if (a > 0 || b > 0) for (const f of it.fields.slice(1)) lines.push("  " + tr(f.l) + COL() + tr(f.v));
           }
         } else if (sec.mode === "status" || sec.mode === "tracking") {
@@ -391,7 +449,7 @@
       "invisible-work-project": ["Record work such as supporting colleagues or employee networks that may not appear in your job duties. Estimates come from your own inputs.", "Consignez le travail, comme le soutien aux collègues ou aux réseaux d’employés, qui ne figure pas toujours dans vos tâches. Les estimations proviennent de vos propres renseignements."],
       "global-public-service-equity": ["Choose a country and read its published workforce figures. Definitions may differ; do not treat unlike measures as a ranking.", "Choisissez un pays et consultez les chiffres publiés sur son effectif. Les définitions peuvent différer; ne classez pas les pays à partir de mesures différentes."]
     };
-    if (slug === "hub") return "";
+    if (slug === "hub" || simulator) return "";
     const msg = guide[slug];
     if (!msg) return "";
     const valid = new Set(["library","scanner","cta","global","log","explorer","record"]);
@@ -481,6 +539,7 @@
       const out = $("rec-out");
       out.textContent = st.record;
       out.hidden = false;
+      if (simulator) $("sim-record-actions").hidden = false;
       if (t.id === "rec-download") save(slug + "-" + today() + ".txt", st.record);
       if (t.id === "rec-copy") {
         const done = () => { $("rec-msg").textContent = L("Record copied.", "Fiche copiée."); };
@@ -495,8 +554,9 @@
     const el = ev.target;
     if (el.dataset.search) { st.query[el.dataset.search] = el.value; filter(el.dataset.search); }
     else if (el.dataset.evidence) st.evidence[el.dataset.evidence] = el.value;
-    else if (el.id === "opt-a") st.optA = el.value;
-    else if (el.id === "opt-b") st.optB = el.value;
+    else if (el.id === "opt-a") { st.optA = el.value; refreshOptionRatingLabels(); }
+    else if (el.id === "opt-b") { st.optB = el.value; refreshOptionRatingLabels(); }
+    else if (simulator && el.dataset.simAction) st.safeguards[el.dataset.simAction] = el.value.slice(0, 500);
     else if (el.dataset.hours) {
       const h = st.hours[el.dataset.hours] || (st.hours[el.dataset.hours] = { w: "", n: "" });
       h[el.dataset.part] = el.value;
