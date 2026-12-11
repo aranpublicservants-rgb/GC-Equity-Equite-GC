@@ -11,8 +11,8 @@
 
   // ------------------------------------------------------------ language
   var TITLES = {
-    en: 'Women in the federal public service: intersectional barriers | Women public servants data hub',
-    fr: 'Les femmes dans la fonction publique fédérale : obstacles intersectionnels | Carrefour de données sur les femmes fonctionnaires'
+    en: 'Women in the federal public service | Women public servants data hub',
+    fr: 'Les femmes dans la fonction publique fédérale | Carrefour de données sur les femmes fonctionnaires'
   };
   function initialLang() {
     var p = null;
