@@ -1,6 +1,6 @@
 # GC Equity / Équité-GC design standard
 
-Owner's standing instruction, updated December 7, 2026.
+Owner's standing instruction, updated December 11, 2026.
 
 ## Read this before every change
 
@@ -10,11 +10,37 @@ The site must feel like one coherent, user-friendly resource. Write and design f
 
 This update replaces conflicting earlier design proposals. Existing source safeguards, privacy rules, approved exclusions and the tested pull-request release policy in [AGENTS.md](../AGENTS.md) still apply. Writing this standard does not establish that every existing page already meets it.
 
-## ARAN reference for the site-wide design review
+## Canonical ARAN visual reference — December 11, 2026
 
-The [ARAN site](https://aranpublicservants-rgb.github.io/aran-raar/) is the reference for the reading order and visual rhythm. Use the actual rendered English and French pages, not an earlier stylesheet rule hidden by later rules. In the default display, ARAN uses white paper, navy text (`#173044`), a light-blue to white hero (`#EAF3FB` to `#FFFFFF`), soft blue-gray section surfaces (`#F1F6F9`), and system fonts. Its body text has 1.65 line spacing; headings use weight 650 and roughly 1.23 line spacing.
+The owner's corrected and authoritative visual reference is the [ARAN homepage](https://aranpublicservants-rgb.github.io/aran-raar/), not the GC Equity Data Sources page. Use the English and French ARAN pages and the final cascade of [styles.css](https://github.com/aranpublicservants-rgb/aran-raar/blob/main/styles.css), [enhancements.css](https://github.com/aranpublicservants-rgb/aran-raar/blob/main/enhancements.css) and [site-v3.css](https://github.com/aranpublicservants-rgb/aran-raar/blob/main/site-v3.css). The later recourse-reference media block overrides earlier cream, green and copper colours. ARAN is the primary design reference; copy its visual grammar, not its branding, contact details, network content or navigation destinations.
 
-Apply these treatments with the existing GC Equity shell. Keep the GC Equity title panel, landing cards, left contents menu, red evidence divider and accessible display options. Do not copy ARAN branding or alter chart scales, sources or values. Use roomier section spacing when it clarifies the reading order; do not put a second heading or two dividers around the same table. A shared style update does not verify the reading order or usability of every page.
+### Visual grammar
+
+| Feature | ARAN reference / GC Equity application |
+| --- | --- |
+| Paper and text | White, navy `#173044`, secondary `#486174` |
+| Identity | Blue `#2D6099`, red top rule `#B23844`, white text |
+| Hero | 120-degree gradient from `#EAF3FB` to white at 64%; retain GC Equity's approved homepage cloud treatment and pale-blue title panel |
+| Topic surfaces | Alternate white and `#F1F6F9` for major reader sections where useful, not for each table or paragraph |
+| Links and primary action | `#0A5795`, primary blue `#2D6099`, hover `#083C6B` |
+| Accent and borders | `#9C3442` for optional eyebrow accents, `#B9CAD8` for ordinary boundaries; retain the GC Equity thin red evidence divider `#B23844` |
+| Type | System UI, Apple system font, Segoe UI, Arial, sans-serif; default 1rem, body line-height 1.65 |
+| Headings | Weight 650, line-height 1.23, letter-spacing -0.015em; reference H1 clamp(2.05rem,5vw,3.6rem), H2 clamp(1.55rem,3vw,2.15rem), H3 1.25rem; dense data headings may be smaller where needed |
+| Reading width | ARAN container up to 1190px; preserve the wider GC Equity data/department layouts and keep prose to a readable measure |
+| Spacing | ARAN has generous section padding (78px desktop and 32px on small screens); adapt this rhythm to data pages rather than adding blank space between every chart |
+| Cards | Selective white task cards with modest 0.75rem radius, 1px border and useful heading; responsive columns, single column on narrow screens |
+
+### Page flow and divisions
+
+Use a compact identity/navigation area, one prominent title, a short purpose statement, and meaningful topic sections. Each topic starts with an open, left-aligned heading and concise explanation followed by the relevant content. Use full-width evidence blocks, small related-card groups for discrete visitor tasks, and optional disclosures for supporting details. Avoid a grid of cards for ordinary paragraphs, nested boxes, competing calls to action and repetitive section banners. Follow the ARAN examples of a three-card task group, a split heading/explanation on wide screens where appropriate, and clearly separated resource groups. Stack those layouts on phones.
+
+Adapt the design to evidence-rich pages: preserve the existing GC Equity title panel, three homepage cards, left contents menu on substantive pages, bilingual assistant, downloads and 2px red evidence separators. Do not copy ARAN's logo, contact details, network content or dark promotional sections. Do not change chart values, scales, data definitions or source fidelity. Preserve light, dark and high-contrast modes. Keep primary evidence visible and use the established page section contract.
+
+### Migration acceptance
+
+Use the shared shell and reusable components first. Review homepage, source/library and topic hubs, departmental templates and all profiles, equity-group and intersectional pages, comparisons, history, recourse, accommodation and specialist tools. Preserve redirects, separately managed network sites, original source archives and every valid dataset, control, language variant and route.
+
+For every visitor-facing route, record its family, rendered English/French review, deviations/fixes, evidence/download preservation and phone/computer/theme results. Verify 320/390/1280px, enlarged text at 200%, both languages, affected display modes and all relevant site/data/browser checks before merge. Verify the published deployment separately. A shared stylesheet change does not establish that every page is migrated.
 
 ## Page structure
 
