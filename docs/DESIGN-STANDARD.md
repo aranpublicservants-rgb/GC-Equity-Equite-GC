@@ -55,6 +55,36 @@ For every visitor-facing route, record its family, rendered English/French revie
 - Preserve old routes, unique tools, published data and both languages. Consolidate duplicate controls only after an equivalent is working and verified.
 - The separately managed network resource at `racialized-executives/` retains its existing navigation boundary. This rule does not authorize a competing site, a new route or an unsafe whole-page regeneration.
 
+## Mandatory topic-led evidence architecture — owner clarification, December 11, 2026
+
+The supplied mobile ARAN screenshots are the visual acceptance reference: compact blue/red identity strip and white navigation; open navy headings, readable prose, white and pale blue-grey major sections, restrained cards, short supporting descriptions, clear link treatments, generous spacing, and phone-first single-column flow. Preserve GC Equity's existing top accessibility fields and their full functionality, including language, text size, light/dark/high contrast and other available settings; do not replace them with ARAN's control arrangement.
+
+**Organize around the visitor's question, never the order in which datasets were acquired.** A page must not read like a sequence of unrelated dataset imports. Place PSES, PSC Staffing and Non-Partisanship Survey, other PSC staffing evidence, employer representation, and other verified sources under the relevant substantive topic. Keep multiple years of the same comparable measure together in chronological order. Do not scatter additional results for the same topic after unrelated topics merely because the data arrived later.
+
+### Required content map before layout edits
+
+For every substantive page, inventory each evidence block and its current anchor, population, source, survey/question or measure, period, filters, downloads and bilingual equivalent. Assign one primary topic based on its actual meaning; retain links from other relevant topics and retain all eligible underlying data. Distinct source measures stay clearly labelled within the topic, and reused underlying datasets must not be counted as independent confirmation. Where a source serves multiple topics, use verified relevant subsets or cross-links, not an unlabelled repeated dump. New datasets must be placed into the existing topic sequence, not appended at the bottom. No invented values, reclassification from ambiguous labels, or hidden data.
+
+### Recommended reader sequence
+
+| Reader question | Evidence to group when available |
+| --- | --- |
+| Who is represented? | Workforce, executive and occupational representation, appropriate availability benchmarks |
+| Who gets hired and advances? | Recruitment, appointments, promotions, staffing perceptions and barriers |
+| How do employees experience work? | Inclusion, belonging, respect, leadership and engagement |
+| What barriers do people report? | Discrimination, harassment, racism, accessibility and accommodation; distinct subsections when needed |
+| Who stays or leaves? | Departures, retention, intention to leave and comparable trends |
+| What is being done and what is missing? | Plans, commitments, reported outcomes, recourse, evidence gaps and practical actions |
+| Where can I verify or download evidence? | Sources, methods, definitions and the complete relevant data library |
+
+Apply this sequence flexibly to the page's purpose, preserving the established department section IDs/contract and specialized topics. Do not force empty sections or hide source-specific methodological distinctions. Keep the department profile topic map, group hubs and public-service-wide topics aligned; the source inventory itself may be organized by source where that is its purpose.
+
+Within a topic: use a short plain-language introduction, then the primary evidence, comparable historical trends, related evidence from other sources, and a factual explanation of agreement, difference or limitations. Each chart/table keeps its own population, period, question wording, response base, methodology and direct download. Use one thin red divider between distinct evidence blocks. Never pool unrelated measures or imply causal findings from converging descriptive data.
+
+### Acceptance: coherence is a functional requirement
+
+Before changing a page, map all existing evidence to topics and record any repeated or misplaced block. After changing it, compare the full before/after inventory (values, sources, labels, controls, exports, translations, anchor destinations). Check the rendered order in English and French on phones and desktop: related topics should be contiguous, links and controls work, primary evidence is visible, and the reader can move naturally to the next question. An accessibility or data-preservation failure blocks publication. A stylesheet-only change, source catalogue link or structural lint pass is not evidence that the page is coherent. Maintain a route-level audit with topic order, deviations, resolution, data preservation and browser results. Reconcile overlapping changes before merge.
+
 ## Evidence-first page flow
 
 Use this reading order while retaining the page's required sections:
