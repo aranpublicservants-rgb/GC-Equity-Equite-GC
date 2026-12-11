@@ -226,7 +226,8 @@ async function branchGroup(file,token){
  output(host,orgName()+' · '+names[0]+' · '+measureName()+' (%)',[t('unit'),names[0]+' (%)',names[0]+' : '+t('n'),names[1]+' (%)',t('all')+' (%)',t('gap')],rows,{bar:1,values,question:L(question().en,question().fr),measure:measureName()},'pses-2024-branch-groups-'+state.org+'-'+state.q);
  host.prepend(el('p',L(question().en,question().fr),'q'));
 }
-function words(){document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t);});document.title=t('title')+' | GC Equity';
+function localizeStaticText(){document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t);});document.title=t('title')+' | GC Equity';}
+function words(){localizeStaticText();
  $('src-data').href=L('https://open.canada.ca/data/en/dataset/','https://ouvert.canada.ca/data/fr/dataset/')+'7f625e97-9d02-4c12-a756-1ddebb50e69f';
  $('src-method').href='../workbook-browser.html?dataset=ds-bc2dcd35f2ed&lang='+L('en','fr');}
 function syncOrganizationComparison(){
@@ -259,6 +260,7 @@ async function render(){
 for(const [id,key] of [['org','org'],['question','q'],['measure','m'],['hgroup','h'],['family','family'],['bgroup','bg']])$(id).addEventListener('change',e=>{state[key]=e.target.value;if(key==='q')state.m='';$('status').textContent=t('loading');render();});
 $('sub').addEventListener('change',e=>{state.sub=e.target.checked;render();});
 let lang=document.documentElement.lang;
-new MutationObserver(()=>{if(meta&&document.documentElement.lang!==lang){lang=document.documentElement.lang;render();}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-data('meta.json').then(m=>{meta=m;render();}).catch(()=>{$('status').textContent=t('failed');});
+new MutationObserver(()=>{if(document.documentElement.lang!==lang){lang=document.documentElement.lang;if(meta)render();else localizeStaticText();}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+localizeStaticText();
+data('meta.json').then(m=>{meta=m;render();}).catch(()=>{const status=$('status');status.dataset.t='failed';status.textContent=t('failed');});
 })();
