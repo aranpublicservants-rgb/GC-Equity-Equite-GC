@@ -30,6 +30,8 @@
   const toggle=create('details','racialized-primary-menu');
   const toggleLabel=create('summary','racialized-menu-toggle');
   const navRow=create('div','racialized-nav-row');
+  const menuSet=create('div','racialized-menu-set');
+  const mobileTools=create('div','racialized-mobile-tools');
   const layout=main.closest('.gce-page-layout');
   const hero=main.querySelector(':scope > .hero');
   const desktop=matchMedia('(min-width:721px)');
@@ -45,7 +47,8 @@
   inner.prepend(product);
   navRow.append(overviewNav);
   toggle.append(toggleLabel,navRow);
-  inner.append(toggle);
+  menuSet.append(mobileTools,toggle);
+  inner.append(menuSet);
   if(oldHeader)oldHeader.classList.add('racialized-aran-native-header');
   const heroContext=hero?.querySelector('.racialized-hero-context');
   const note=bar.querySelector(':scope > .gce-global-note');
@@ -69,7 +72,8 @@
       actions.prepend(search);
       if(restoreFocus)search.focus({preventScroll:true});
     }
-    if(w.parentElement!==navRow)navRow.append(w);
+    const destination=desktop.matches?navRow:mobileTools;
+    if(w.parentElement!==destination)destination.append(w);
   };
   locale();
   const syncMenu=()=>{
@@ -77,7 +81,7 @@
     desktopMode=desktop.matches;toggle.open=desktopMode;
   };
   syncMenu();
-  desktop.addEventListener('change',syncMenu);
+  desktop.addEventListener('change',()=>{syncMenu();readyTools();});
   document.addEventListener('gce-refresh-shell',readyTools);
   new MutationObserver(locale).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   new MutationObserver(readyTools).observe(inner,{childList:true,subtree:true});

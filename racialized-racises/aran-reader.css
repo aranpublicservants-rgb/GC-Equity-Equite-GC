@@ -281,3 +281,20 @@
     overflow-wrap:break-word;
   }
 }
+
+/* Saved evidence and briefing tools are available before opening navigation. */
+@media screen and (min-width:721px) {
+  body.racialized-aran-reader #gce-global-shell .racialized-mobile-tools {display:none}
+}
+@media screen and (max-width:720px) {
+  body.racialized-aran-reader #gce-global-shell .racialized-menu-set {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.35rem;
+    min-width:0;max-width:100%;
+  }
+  body.racialized-aran-reader #gce-global-shell .racialized-menu-set:has(details[open]) {grid-template-columns:minmax(0,1fr)}
+  body.racialized-aran-reader #gce-global-shell .racialized-mobile-tools,
+  body.racialized-aran-reader #gce-global-shell .racialized-mobile-tools #gcw-header {min-width:0;width:100%;max-width:100%}
+  body.racialized-aran-reader #gce-global-shell .racialized-mobile-tools .gcw-tools-menu > summary {
+    min-height:44px;max-width:100%;white-space:normal;overflow-wrap:break-word;box-sizing:border-box;
+  }
+}
