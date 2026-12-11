@@ -8,7 +8,24 @@
 <meta name="description" content="Tools for finding barriers in published data, reviewing HR processes and decisions, and following commitments in the federal public service.">
 <link rel="stylesheet" href="tools.css?v=20261122-2">
 <script>if(new URLSearchParams(location.search).get("lang")==="fr")document.documentElement.lang="fr";</script>
-<script defer data-gce-built-in="true" src="../gc-built-in-ai.js?v=20261130-1"></script><link rel="stylesheet" href="../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><script src="../assets/workplace-support-nav.js?v=20261202-1" defer data-gce-support-nav></script></head>
+<script defer data-gce-built-in="true" src="../gc-built-in-ai.js?v=20261130-1"></script><link rel="stylesheet" href="../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><script src="../assets/workplace-support-nav.js?v=20261202-1" defer data-gce-support-nav></script><style id="aran-systemic-hub">
+@media screen {
+ html[data-tool=hub] #app main {line-height:1.65}
+ html[data-tool=hub] #app main > h2 {font-size:clamp(1.35rem,2.4vw,1.85rem);font-weight:650;line-height:1.23;border-block-start:2px solid var(--gc-equity-red,#b23844);padding-block-start:1.1rem;margin-block:1.65rem .8rem}
+ html[data-tool=hub] #app main > .cards {grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:clamp(.75rem,1.5vw,1.25rem);margin-block:.6rem 1.6rem}
+ html[data-tool=hub] #app main > .cards > .card {min-width:0;padding:clamp(1rem,2vw,1.4rem);box-shadow:none;overflow-wrap:anywhere}
+ html[data-tool=hub] #app main > .cards > .card h3 {font-weight:650;line-height:1.3}
+ html[data-tool=hub] #app main > .cards > .card h3 a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.15em}
+ html[data-tool=hub] #app main > .cards > .card p {margin-block:.35rem 0;max-width:70ch}
+ html[data-tool=hub] #app main > section[id^="systemic-start-"] li {margin-block:.5rem}
+ html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #app main > .cards > .card {background:#f1f6f9;color:#173044;border:1px solid #b9cad8}
+ html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #app main > .cards > .card h3 a {color:#2d6099}
+ @media(prefers-color-scheme:dark) {
+ html[data-tool=hub]:not([data-theme],[data-gce-display-theme]) #app main > .cards > .card {background:var(--panel);color:var(--text);border-color:var(--line)}
+ html[data-tool=hub]:not([data-theme],[data-gce-display-theme]) #app main > .cards > .card h3 a {color:var(--accent)}
+ }
+}
+</style></head>
 <body>
 <div id="app">
 <a class="skip" href="#main">Skip to main content / <span lang="fr">Passer au contenu principal</span></a>
@@ -25,6 +42,12 @@
 <li><a href="hr-process-toolkit/?lang=en">Make hiring and workplace processes fairer</a></li>
 <li><a href="decision-equity-check/?lang=en">Check whether a decision is fair</a></li>
 <li><a href="commitments-tracker/?lang=en">Track action on commitments</a></li>
+<li><a href="equity-under-austerity/?lang=en">Equity under austerity</a></li>
+<li><a href="equity-impact-simulator/?lang=en">Compare the possible effects of decisions</a></li>
+<li><a href="managers-equity-toolkit/?lang=en">Help managers remove barriers</a></li>
+<li><a href="invisible-work-project/?lang=en">The Invisible Work Project</a></li>
+<li><a href="global-public-service-equity/?lang=en">Compare public services in other countries</a></li>
+<li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-History-Histoire-de-l-equite-au-GC/">History of Equity in Canada’s Public Service</a></li>
 </ul>
 <p><a href="../companion-sites/?lang=en">See all websites and what they do</a></p>
 </section>
@@ -36,12 +59,18 @@
 <li><a href="hr-process-toolkit/?lang=fr">Rendre les processus d’embauche et de travail plus équitables</a></li>
 <li><a href="decision-equity-check/?lang=fr">Vérifier si une décision est équitable</a></li>
 <li><a href="commitments-tracker/?lang=fr">Suivre les mesures prises à la suite des engagements</a></li>
+<li><a href="equity-under-austerity/?lang=fr">L’équité en période d’austérité</a></li>
+<li><a href="equity-impact-simulator/?lang=fr">Comparer les effets possibles des décisions</a></li>
+<li><a href="managers-equity-toolkit/?lang=fr">Aider les gestionnaires à éliminer les obstacles</a></li>
+<li><a href="invisible-work-project/?lang=fr">Le projet du travail invisible</a></li>
+<li><a href="global-public-service-equity/?lang=fr">Comparer les fonctions publiques d’autres pays</a></li>
+<li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-History-Histoire-de-l-equite-au-GC/?lang=fr">Histoire de l’équité dans la fonction publique du Canada</a></li>
 </ul>
 <p><a href="../companion-sites/?lang=fr">Voir tous les sites et leur utilité</a></p>
 </section>
 </main>
 </div>
-<script src="tools-content.js?v=20261122-5"></script>
+<script src="tools-content.js?v=20261211-aran-hub"></script>
 <script src="tools.js?v=20261124-dedup-1"></script>
 <script>
 (() => {
