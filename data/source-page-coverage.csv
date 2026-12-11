@@ -938,6 +938,7 @@ GC-0077,PSES,veterans-affairs-canada/index.html,Citation only,https://www.canada
 GC-0077,PSES,veterans-review-and-appeal-board/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
 GC-0077,PSES,women-and-gender-equality-canada/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
 GC-0077,PSES,women-femmes/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
+GC-0078,PSES,accessibility-standards-canada/index.html,Citation only,GC-0078; https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
 GC-0078,PSES,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
 GC-0078,PSES,agriculture-and-agri-food-canada/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
 GC-0078,PSES,atlantic-canada-opportunities-agency/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
@@ -1321,6 +1322,7 @@ GC-0101,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-
 GC-0101,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0101,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0101,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/snps-2018-list-of-questions.csv
+GC-0102,PSC-surveys,accessibility-standards-canada/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,competition-bureau-canada/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/snps-2018-list-of-departments.csv
 GC-0102,PSC-surveys,elections-canada/index.html,Citation only,GC-0102

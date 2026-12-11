@@ -373,7 +373,7 @@
     document.querySelectorAll('[data-size-btn]').forEach(function (b) { b.addEventListener('click', function () { setSize(Number(b.getAttribute('data-size-btn'))); }); });
     document.querySelectorAll('[data-toggle]').forEach(function (b) { b.addEventListener('click', function () { var c = b.getAttribute('data-toggle'); setToggle(c, !root.classList.contains(c)); }); });
     var th = getPref('theme');
-    if (!th) th = (window.matchMedia && window.matchMedia('(prefers-contrast: more)').matches) ? 'contrast' : ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+    if (!th) th = (window.matchMedia && window.matchMedia('(prefers-contrast: more)').matches) ? 'contrast' : 'light'; // ARAN standard: default light even when the device is set to dark
     setTheme(th);
     setSize(Number(getPref('size') || 0));
     setToggle('easy', getPref('easy') === '1');
