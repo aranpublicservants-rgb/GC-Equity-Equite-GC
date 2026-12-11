@@ -1334,7 +1334,7 @@
    {
     "name": "departmental-ee-series.csv",
     "path": "data/departmental-ee-series.csv",
-    "bytes": 41425,
+    "bytes": 42245,
     "titleEn": "Departmental employment equity representation series (CSPS, CSE, CSIS, NRC)",
     "titleFr": "Série de représentation en équité en matière d’emploi par organisme (ESFP, CST, SCRS, CNRC)",
     "kind": "derived",
