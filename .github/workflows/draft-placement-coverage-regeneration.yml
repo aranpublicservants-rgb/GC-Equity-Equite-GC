@@ -1,0 +1,37 @@
+name: Draft placement coverage regeneration
+on:
+  push:
+    branches: [equity/shared-placements-current-main]
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild and verify generated coverage
+        run: |
+          python scripts/apply-view-placements.py --check
+          python scripts/build-source-page-coverage.py
+          python scripts/update-data-checksums.py
+          python scripts/build-source-page-coverage.py --check
+          python scripts/update-data-checksums.py --check
+          git diff --stat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regenerated-placement-coverage
+          path: |
+            data/source-page-coverage.json
+            data/source-page-coverage.csv
+            data/checksums.sha256
+          if-no-files-found: error
+          retention-days: 3
+      - name: Verify full site
+        run: python scripts/check-site.py
