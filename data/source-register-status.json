@@ -8,7 +8,7 @@
   "hosted": 382,
   "downloadable": 382,
   "searchable": 243,
-  "departmental": 195,
+  "departmental": 196,
   "analysis": 254,
   "excluded": 156,
   "noEvidence": 0
@@ -102,7 +102,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 34,
    "analysis": [
     "scripts/build-wave7-pdfs-html-and-remaining.py"
    ],
@@ -4087,7 +4087,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 3,
+   "departmental": 13,
    "analysis": [
     "scripts/build-where-data-agree.py"
    ],
@@ -4114,7 +4114,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 3,
+   "departmental": 13,
    "analysis": [
     "scripts/build-wave6-historical-context.py"
    ],
