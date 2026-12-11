@@ -46,9 +46,10 @@
   "GC-0043": {
    "verdict": "used",
    "analysis": [
-    "scripts/build-department-group-trends.py"
+    "scripts/build-department-group-trends.py",
+    "scripts/build-pses-2020-confirmed-history.py"
    ],
-   "evidence": "build-department-group-trends.py reads pses-2020/subset-3-sous-ensemble-3. department-evidence.js reads only pses-2024, so it does not use this 2020 file."
+   "evidence": "build-department-group-trends.py reads pses-2020/subset-3-sous-ensemble-3. department-evidence.js reads only pses-2024, so it does not use this 2020 file. build-pses-2020-confirmed-history.py checks the pinned national GC-0043 shard against the workbook before keeping published percentages."
   },
   "GC-0044": {
    "verdict": "not used",

@@ -244,6 +244,7 @@ eb54fff4465d5d90cd62e9c3b8f1c8e06a10453a2d16b453c046e8a5593c5cfb  assets/organiz
 fdda9d7745c35258109fb867e86ba28c9c987627d3ee5010481e97c943629955  assets/organization-source-scopes.json
 a3069cfc2925cb6d926e7e1c81187e42d57b7fd01ce5a32a7c8327cd89be6803  assets/psc-organization-index.json
 b83bbc3c431eede1b365252912821ff840496beacfc1ec73ac6308edc7f9c8c7  assets/pses-2019-history.js
+603b43b000752f92a94b6d989e63ff2aec984e543c1c68df486a5316e68b8265  assets/pses-2020-confirmed-history.js
 e06c825c6a3e01df28903b9a7df305aebc3380a5916382394989e4620004b6ac  assets/pses-explorer.css
 1210e4fc9d32c01d69a4881835c01a3a6ece81cdb83aaf3a2b685546c7578d19  assets/pses-explorer.js
 fc26c1c3084d09843888f561fd1a684d0049aa6f41968e0706872cb15bf85269  assets/q72-organization-comparison.js
@@ -905,6 +906,7 @@ e58f9880fe073d4905bc53f5ebd2825b3e9201825cbf8f3fb632845cfb17397f  data/pses-2024
 461862f9811ac2a4a25329be40de15f50ad381c50ab0726f02ecde753ca63ac1  data/pses-2024-gc-0080-workplace-climate/workplace-climate.csv
 d9919d90af88de3601c042b1298953e6b329a65b6df536b84f7d4ff77505e4ee  data/pses-2024-gc-0080-workplace-climate/workplace-climate.json
 b811e69895524a92e67bb1d83bc097ef5c1ab915e9d454628d518ce2fbbb0a3b  data/pses-history/pses-2019-equity-results.json
+34c36a0ff0a9f39ba4f18d62b09e60b884525c04947ce6dfb694cb079fa638f1  data/pses-history/pses-2020-confirmed-equity-results.json
 e846a606f44826b0a49926ff91c780dd5deb1881e24d9a289d69be0a1931e759  data/pses-large-manifest.json
 edea51b659b4833ad5d3aabe9683022216487303ccc4fc98f0ee9e39f2094f2a  data/pses-level1-map.json
 739ccef3d024664749796999a9bbcba43eb9c95bf5b70d2887e80f142fd56aeb  data/pses-trend-2019-2024.json
@@ -932,7 +934,7 @@ fa418a834355dbaad096cabf1b7e96a6c2a39441df13e673bea65c0715e0f235  data/public-so
 a8286909e21046b030463eba5db8010054a18a84b214d99dc1e2a9df329e6300  data/public-source-register-2026-11-24.json
 fa6d03cd5d7779eae560189af72300768c618b71b2d0a08102915b14984c7698  data/qa/fswep-browser.json
 9091829cedfc1390ecc3f9374b73a9ac8361581c7dc96a84eaf20e9832bf1721  data/recourse-case-index-2026-11.json
-1be01694d8911b3e5042bdd9feacc394ef3c3d0b6a6a7cca24ad4cf175984b02  data/register-analysis-review-2026-11-30.json
+95354e480b0007625b10d67e9d64ec2b318cadfb0a9afe5f1344d5f751574c3d  data/register-analysis-review-2026-11-30.json
 190bfe0eee115774a3af5fe92ac492cac753b84144b41786ff756c7ae14fb765  data/register-gap-triage.json
 1371becec38266e3c95b7c105754386f067b56888fd8b09f3bff5107aa27d43e  data/register-gaps-2026-11/u-01e56443a278f399/dsad-6002-analysis-part-3-fra.docx.gz
 e6c5600798a78dc923356d733c340930212877329877c638e7a40b52eee711f7  data/register-gaps-2026-11/u-02b6a6a4e9c7c458/cfppsc_snps09-1.csv.gz
@@ -4171,7 +4173,7 @@ a2fb74679d63ea4cede06456aaddea95e99c9b9e135b52134696d1d90af116bd  data/snps-wave
 0c781d110fbfc2722dae39631a3120bbf551f8e08ff0ace57175169a1a2b40e1  data/snps-wave1-2026-12/snps-wave1-summary.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
-a5bf7babb6187e603e1622e58b06122f17efaa0636c46a10921509ba05154e17  data/source-register-status.json
+e925840c6abdcda82594deea26d43b65b3c7b5138431d00829220985cc41fc3b  data/source-register-status.json
 2af455a42aab0be5881e71e5ddd9ee547e5c7afd816720bc5a2f45108908a4b4  data/tbs-departmental-representation-2017-2025.json
 e195ad74f14b636febb3e438e761f2082701d673f19757877dd68e7218b2607a  data/tbs-ee-annual-reports/2021-2022-en.html.gz
 6787e56d35f593335b1d13dfa43b29ab8a56e24602f23789d3151c66d34c95b5  data/tbs-ee-annual-reports/2021-2022-fr.html.gz
