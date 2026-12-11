@@ -1,0 +1,60 @@
+name: Draft consolidated evidence release
+on:
+  push:
+    branches: [equity/consolidated-evidence-release-dec11]
+permissions:
+  contents: write
+jobs:
+  consolidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconcile verified evidence candidates on released main
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/equity/consolidated-evidence-release-dec11
+          test "$(git rev-parse HEAD^)" = "f2aa65cfa7f2b02c2d229be1af150852a35d68e8"
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git merge --no-commit --no-ff e6ad6e1a0805f307239c286dccb41de24246a85d; then
+            test "$(git diff --name-only --diff-filter=U)" = "data/checksums.sha256"
+            git checkout e6ad6e1a0805f307239c286dccb41de24246a85d -- data/checksums.sha256
+          fi
+          test -z "$(git diff --name-only --diff-filter=U)"
+          python scripts/draft-consolidated-evidence-dec11.py
+          python scripts/build-wave9-departmental-ee.py --check
+          python -c 'from scripts.wave_lib import rebuild_dept_index; rebuild_dept_index()'
+          python scripts/apply-view-placements.py --check
+          python scripts/build-source-page-coverage.py
+          python scripts/update-data-checksums.py
+          python scripts/reconcile-source-register.py
+          python scripts/build-data-coverage.py
+          python scripts/build-source-page-coverage.py
+          python scripts/update-data-checksums.py
+          python - <<'PY'
+          import pathlib, subprocess
+          allowed=set([".github/workflows/department-reader-pilot.yml",".github/workflows/draft-consolidated-evidence-dec11.yml","accessibility-inclusion/disability-data.html","accessibility-standards-canada/data/accessibility-standards-canada-pses2024-branch-by-group-20261207.csv","accessibility-standards-canada/index.html","assets/department-depth.js","assets/department-page.js","assets/department-pages.json","assets/gc-waves-evidence.js","branch-equity.html","career-development/index-fr.html","career-development/index.html","communities/indigenous/fr.html","communities/indigenous/index.html","data-coverage.html","data/checksums.sha256","data/placements-applied.json","data/placements/README.md","data/placements/shared-views-cross-placement.json","data/source-page-coverage.csv","data/source-page-coverage.json","data/source-page-holds.json","data/source-register-status.json","data/tbs-executives-wfa-2019.csv","data/view-summaries.json","data/wave9-departmental-ee-2026-12/cse-ee-representation-2010-to-2020.csv","data/wave9-departmental-ee-2026-12/csis-ee-representation-1988-1989-to-2018-2019.csv","data/wave9-departmental-ee-2026-12/csps-ee-representation-2018-2019-to-2024-2025.csv","data/wave9-departmental-ee-2026-12/wave9-summary.json","data/waves-dept-index.json","docs/project-inventory/work-queue.md","duty-to-accommodate/index.html","equity-history/index.html","organizations.html","pride-fierte/index.html","public-service-employee-survey/index.html","racialized-racises/asian/fr.html","racialized-racises/asian/index.html","racialized-racises/index.html","racism-hazard-prevention/index-fr.html","racism-hazard-prevention/index.html","recourse/fr/index.html","recourse/index.html","scripts/apply-view-placements.py","scripts/build-group-hubs-pages.py","scripts/build-indigenous-fr.py","scripts/build-source-page-coverage.py","scripts/build-wave9-departmental-ee.py","scripts/check-site.py","scripts/draft-consolidated-evidence-dec11.py","scripts/wave_lib.py","staffing.html","tests/asian-public-servants.cjs","tests/keyboard-reflow-browser.cjs","women-femmes/index.html","youth-and-students/index.html"])
+          changed=set(subprocess.check_output(["git","diff","--name-only","e6ad6e1a0805f307239c286dccb41de24246a85d"],text=True).splitlines())
+          changed.update(subprocess.check_output(["git","ls-files","--others","--exclude-standard"],text=True).splitlines())
+          assert changed <= allowed, sorted(changed-allowed)
+          pathlib.Path("/tmp/gce-consolidated-stage").write_text("\n".join(sorted(changed))+"\n")
+          print("Exact candidate scope:",len(changed),"paths")
+          PY
+          git add --pathspec-from-file=/tmp/gce-consolidated-stage
+          python scripts/reconcile-source-register.py --check
+          python scripts/build-data-coverage.py --check
+          python scripts/build-source-page-coverage.py --check
+          python scripts/update-data-checksums.py --check
+          python scripts/check-site.py
+          git diff --exit-code
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          git commit -m "Consolidate verified shared placements, historical representation, ASC and executive evidence"
+          git push origin "HEAD:$GITHUB_REF"
