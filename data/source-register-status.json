@@ -12039,6 +12039,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-pbo-monthly-employment.py",
     "scripts/build-wave5-silos-and-fte.py"
    ],
    "excluded": null

@@ -90,6 +90,49 @@ html[lang=en] .org-related-tools summary [lang=fr],html[lang=fr] .org-related-to
   </p>
 </section>
 <script defer src="assets/gc-pbo-quarterly-employment.js"></script>
+<section id="monthly-federal-employment" data-pbo-monthly aria-labelledby="pbo-monthly-title">
+  <style>
+    #monthly-federal-employment{min-width:0;margin-top:1.5rem;padding-top:1rem;border-top:2px solid var(--gc-equity-red,#b23844)}
+    #monthly-federal-employment [hidden]{display:none!important}
+    html[lang|=fr] #monthly-federal-employment .monthly-copy [lang=en],html:not([lang|=fr]) #monthly-federal-employment .monthly-copy [lang=fr]{display:none!important}
+    #monthly-federal-employment .monthly-controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}
+    #monthly-federal-employment label{display:flex;flex-direction:column;min-width:0;max-width:100%}
+    #monthly-federal-employment select{max-width:100%}
+    #monthly-federal-employment table{width:100%;min-width:22rem}
+    #monthly-federal-employment .table-wrap{max-width:100%;overflow:auto;margin-top:.6rem}
+  </style>
+  <h2 id="pbo-monthly-title" class="monthly-copy"><span lang="en">Monthly federal employment by organization</span><span lang="fr">Emploi fédéral par mois et par organisme</span></h2>
+  <div class="monthly-copy">
+    <p lang="en">Choose a month and an organization to see employee counts and full-time equivalents (FTEs) by employment type. The Parliamentary Budget Officer’s organization series uses Treasury Board data for the core public administration and separate agencies. This workbook has published results for 99 organizations from March 2015 to June 2026.</p>
+    <p lang="fr">Choisissez un mois et un organisme pour voir les effectifs et les équivalents temps plein (ETP) selon la durée d’emploi. La série du Bureau de la directrice parlementaire du budget repose sur les données du Conseil du Trésor pour l’administration publique centrale et les organismes distincts. Ce classeur contient des résultats publiés pour 99 organismes de mars 2015 à juin 2026.</p>
+    <p lang="en">Headcount counts people. FTEs measure work in full-time units. The table rounds FTEs to two decimal places; CSV downloads keep the published precision. These are monthly observations, not quarterly averages or annual plans. Organization coverage can change over time. A missing row is not zero. “Employment type not specified” is the publisher’s category called “missing.” It does not mean the employee count or FTE figure is missing.</p>
+    <p lang="fr">L’effectif compte les personnes. Les ETP mesurent le travail en unités de travail à temps plein. Le tableau arrondit les ETP à deux décimales; les fichiers CSV conservent la précision de la source. Il s’agit d’observations mensuelles, et non de moyennes trimestrielles ou de prévisions annuelles. La couverture des organismes peut changer au fil du temps. L’absence d’une ligne ne signifie pas zéro. « Durée d’emploi non précisée » correspond à la catégorie « missing » de la source. Cela ne signifie pas que l’effectif ou le nombre d’ETP est manquant.</p>
+    <p lang="en">The source reports Canadian Armed Forces Regular Force and RCMP members in a separate headcount series, for 26 published months only. The workbook’s FTE column repeats the headcount for these records. The table shows headcount only; the CSV preserves both source columns and marks their relationship. Do not add these figures to the organization series or assume unreported months had no members.</p>
+    <p lang="fr">La source présente l’effectif de la Force régulière des Forces armées canadiennes et des membres de la GRC dans une série distincte, pour 26 mois publiés seulement. La colonne des ETP du classeur répète ces effectifs. Le tableau affiche seulement l’effectif; le fichier CSV conserve les deux colonnes de la source et précise leur lien. N’ajoutez pas ces chiffres à la série par organisme et ne présumez pas que les mois non publiés ne comptaient aucun membre.</p>
+  </div>
+  <details data-month-open>
+    <summary class="monthly-copy"><span lang="en">Explore monthly employment figures</span><span lang="fr">Explorer les chiffres mensuels sur l’emploi</span></summary>
+    <p role="status" data-month-status></p>
+    <div class="monthly-controls" data-month-controls hidden>
+      <label for="pbo-month-date"><span data-month-label="month">Month</span><select id="pbo-month-date"></select></label>
+      <label for="pbo-month-org"><span data-month-label="org">Organization</span><select id="pbo-month-org"></select></label>
+      <button type="button" data-month-download disabled data-month-label="download">Download these results (CSV)</button>
+    </div>
+    <div class="table-wrap" role="region" aria-labelledby="pbo-month-caption" tabindex="0" data-month-results data-no-visual hidden>
+      <table data-no-visual>
+        <caption id="pbo-month-caption"></caption>
+        <thead><tr><th scope="col" data-month-label="tenure">Employment type</th><th scope="col" data-month-label="pop">Number of employees</th><th scope="col" data-month-label="fte">Full-time equivalents (FTEs)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <noscript><p class="monthly-copy"><span lang="en">Enable JavaScript to filter the table, or download the ZIP with the complete employment CSV below.</span><span lang="fr">Activez JavaScript pour filtrer le tableau ou téléchargez le fichier ZIP contenant le CSV complet sur l’emploi ci-dessous.</span></p></noscript>
+  </details>
+  <p class="monthly-copy">
+    <span lang="en"><a href="data/pbo-monthly-employment/employment-csv.zip" download>Download all 44,460 employment records (ZIP with one CSV)</a> · <a href="https://www.pbo-dpb.ca/en/publications/NT-2627-011-S--pbo-releases-federal-employment-tracking-tool--bdpb-lance-outil-suivi-emploi-federal">Read the PBO methodology</a> (GC-0516)</span>
+    <span lang="fr"><a href="data/pbo-monthly-employment/employment-csv.zip" download>Télécharger les 44 460 lignes sur l’emploi (ZIP contenant un fichier CSV)</a> · <a href="https://fallback--repli.pbo-dpb.ca/fr/publications/NT-2627-011-S--pbo-releases-federal-employment-tracking-tool--bdpb-lance-outil-suivi-emploi-federal">Lire la méthode du DPB</a> (GC-0516)</span>
+  </p>
+</section>
+<script defer src="assets/gc-pbo-monthly-employment.js"></script>
 <section id="wave5-silos" class="gce-wave-mount" data-gce-wave="wave5" data-gce-views="employment_only_fte_pbo_infobase,tbs_march_2026_population_safe,branch_q65_org_coverage,infobase_historical_fiscal_fte">
   <p><a href="data/wave5-silos-fte-2026-12/employment-only-fte-pbo-and-infobase.csv">Download verified CSV dataset / Télécharger le fichier CSV vérifié</a></p>
 </section>
