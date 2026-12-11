@@ -1800,6 +1800,7 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [
+    "scripts/build-pses-2024-foldv-q52-q53-bilingual-regions.py",
     "scripts/build-wave8-pses-data-branch.py"
    ],
    "excluded": null
