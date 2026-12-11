@@ -1,0 +1,68 @@
+name: Draft shared placements preservation and regeneration
+on:
+  push:
+    branches: [equity/shared-placements-current-main]
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preserve both releases and regenerate the derived files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/equity/shared-placements-current-main
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "3edb65f8afae0afd64ea8fa6b465118f0bcdfd23"
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "261b83a80088ee8bf379a0143c6e46ceccf85083"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          page=accessibility-inclusion/disability-data.html
+          git show 261b83a80088ee8bf379a0143c6e46ceccf85083:$page > /tmp/placements-page
+          git show 2e4d69e7572a213f95a86c8dc25fde8a209dea77:$page > /tmp/base-page
+          git show 3edb65f8afae0afd64ea8fa6b465118f0bcdfd23:$page > /tmp/accommodations-page
+          git merge-file -p /tmp/placements-page /tmp/base-page /tmp/accommodations-page > /tmp/expected-page
+          if ! git merge --no-commit --no-ff 3edb65f8afae0afd64ea8fa6b465118f0bcdfd23; then
+            while IFS= read -r path; do
+              case "$path" in
+                data/checksums.sha256|data/source-register-status.json|data/source-page-coverage.json|data/source-page-coverage.csv|data-coverage.html)
+                  git checkout --ours -- "$path"; git add "$path" ;;
+                accessibility-inclusion/disability-data.html)
+                  cp /tmp/expected-page "$path"; git add "$path" ;;
+                *) echo "Unexpected conflict: $path"; exit 1 ;;
+              esac
+            done < <(git diff --name-only --diff-filter=U)
+          fi
+          cmp /tmp/expected-page "$page"
+          git diff 2e4d69e7572a213f95a86c8dc25fde8a209dea77 261b83a80088ee8bf379a0143c6e46ceccf85083 --unified=0 -- "$page" | grep -E '^[+-][^+-]' > /tmp/placement-delta
+          git diff 3edb65f8afae0afd64ea8fa6b465118f0bcdfd23 --unified=0 -- "$page" | grep -E '^[+-][^+-]' > /tmp/merged-delta
+          cmp /tmp/placement-delta /tmp/merged-delta
+          for path in assets/snps-2025-assessment-accommodations-received.csv assets/snps-2025-assessment-accommodations-received.js assets/snps-2025-assessment-accommodations-received.json scripts/build-snps-2025-assessment-accommodations-received.py docs/project-inventory/work-queue.md; do
+            git diff --exit-code 3edb65f8afae0afd64ea8fa6b465118f0bcdfd23 -- "$path"
+          done
+          python scripts/apply-view-placements.py --check
+          python scripts/build-source-page-coverage.py
+          python scripts/update-data-checksums.py
+          python scripts/reconcile-source-register.py
+          python scripts/build-data-coverage.py
+          python scripts/build-source-page-coverage.py
+          python scripts/update-data-checksums.py
+          python scripts/reconcile-source-register.py --check
+          python scripts/build-data-coverage.py --check
+          python scripts/build-source-page-coverage.py --check
+          python scripts/update-data-checksums.py --check
+          python scripts/check-site.py
+          git add data/checksums.sha256 data/source-register-status.json data/source-page-coverage.json data/source-page-coverage.csv data-coverage.html
+          git diff --exit-code
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "3edb65f8afae0afd64ea8fa6b465118f0bcdfd23"
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          git commit -m "Reconcile verified placements with assessment accommodation release"
+          git push origin "HEAD:$GITHUB_REF"
