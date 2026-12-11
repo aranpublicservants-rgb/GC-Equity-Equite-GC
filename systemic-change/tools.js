@@ -5,6 +5,7 @@
   const C = window.GCE_TOOLS;
   const slug = document.documentElement.dataset.tool;
   const P = C && C.pages[slug];
+  const simulator = slug === "equity-impact-simulator";
   const app = document.getElementById("app");
   if (!P || !app) return;
   const script = document.currentScript;
@@ -23,7 +24,7 @@
   const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
 
   const st = {
-    picked: new Set(), status: {}, statusB: {}, optA: "", optB: "", evidence: {}, hours: {}, query: {},
+    picked: new Set(), status: {}, statusB: {}, optA: "", optB: "", safeguards: {}, evidence: {}, hours: {}, query: {},
     notes: "", owner: "", due: "", measure: "", record: "",
     posting: "", flags: null, log: [], logDraft: { rec: "", fn: "", date: "", status: "0", ev: "" },
     ctaOrg: "", ctaData: null, ctaDir: null, ctaError: false,
@@ -86,13 +87,36 @@
   function field(f) {
     return "<dt>" + esc(tr(f.l)) + "</dt><dd>" + esc(tr(f.v)) + "</dd>";
   }
+  function optionRatingLabel(sec, key) {
+    const name = key === "sa" ? st.optA.trim() : st.optB.trim();
+    const fallback = key === "sa" ? L("Option A", "Option A") : L("Option B", "Option B");
+    return (name || fallback) + COL() + tr(sec.statusLabel);
+  }
+  function refreshOptionRatingLabels() {
+    if (!simulator) return;
+    const section = P.sections.find(s => s.mode === "compare");
+    if (!section) return;
+    for (const label of app.querySelectorAll("[data-sim-rating-label]")) {
+      label.textContent = optionRatingLabel(section, label.dataset.simRatingLabel);
+    }
+  }
+
   function control(sec, it) {
     const id = esc(it.id);
     if (sec.mode === "pick") return '<label class="check"><input type="checkbox" data-pick="' + id + '" ' + (st.picked.has(it.id) ? "checked" : "") + "> " + esc(L("Include in my record", "Inclure dans ma fiche")) + "</label>";
     if (sec.mode === "compare") {
-      const mk = (key, store, label) => '<div><label for="' + key + "-" + id + '">' + esc(label) + '</label><select id="' + key + "-" + id + '" data-' + (key === "sa" ? "status" : "statusb") + '="' + id + '">' +
-        tr(sec.statuses).map((s, k) => '<option value="' + k + '" ' + (Number(store[it.id] || 0) === k ? "selected" : "") + ">" + esc(s) + "</option>").join("") + "</select></div>";
-      return '<div class="grid">' + mk("sa", st.status, (st.optA || L("Option A", "Option A")) + ": " + tr(sec.statusLabel)) + mk("sb", st.statusB, (st.optB || L("Option B", "Option B")) + ": " + tr(sec.statusLabel)) + "</div>";
+      const mk = (key, store, label) => {
+        const selectId = key + "-" + id;
+        const labelId = selectId + "-label";
+        const attr = simulator ? ' id="' + labelId + '" data-sim-rating-label="' + key + '"' : "";
+        const named = simulator ? ' aria-labelledby="' + id + '-title ' + labelId + '"' : "";
+        return '<div><label' + attr + ' for="' + selectId + '">' + esc(label) + '</label><select id="' + selectId + '"' + named + ' data-' + (key === "sa" ? "status" : "statusb") + '="' + id + '">' +
+          tr(sec.statuses).map((s, k) => '<option value="' + k + '" ' + (Number(store[it.id] || 0) === k ? "selected" : "") + ">" + esc(s) + "</option>").join("") + "</select></div>";
+      };
+      const notes = !simulator ? "" :
+        '<label for="sim-action-' + id + '">' + esc(L("What would you do to reduce the risk? (optional)", "Comment pourriez-vous réduire le risque? (facultatif)")) + '</label>' +
+        '<textarea id="sim-action-' + id + '" aria-describedby="' + id + '-title sim-action-help" data-sim-action="' + id + '" rows="2" maxlength="500">' + esc(st.safeguards[it.id] || "") + '</textarea>';
+      return '<div class="grid">' + mk("sa", st.status, optionRatingLabel(sec, "sa")) + mk("sb", st.statusB, optionRatingLabel(sec, "sb")) + "</div>" + notes;
     }
     if (sec.mode === "status" || sec.mode === "tracking") {
       const opts = tr(sec.statuses).map((s, k) => '<option value="' + k + '" ' + (Number(st.status[it.id] || 0) === k ? "selected" : "") + ">" + esc(s) + "</option>").join("");
@@ -113,7 +137,7 @@
   const fmtHours = n => n.toLocaleString(lang === "fr" ? "fr-CA" : "en-CA", { maximumFractionDigits: 1 }) + " " + L(n === 1 ? "hour" : "hours", n < 2 ? "heure" : "heures");
 
   function item(sec, it) {
-    return '<article class="item" id="' + esc(it.id) + '"><h3>' + esc(tr(it.title)) + (it.badge ? '<span class="badge">' + esc(tr(it.badge)) + "</span>" : "") + "</h3><dl>" +
+    return '<article class="item" id="' + esc(it.id) + '"><h3' + (simulator ? ' id="' + esc(it.id) + '-title"' : "") + '>' + esc(tr(it.title)) + (it.badge ? '<span class="badge">' + esc(tr(it.badge)) + "</span>" : "") + "</h3><dl>" +
       it.fields.map(field).join("") + "</dl>" + (it.sources && it.sources.length ? '<p class="sources">' + esc(L("Sources: ", "Sources\u00a0: ")) + it.sources.map(source).join(" · ") + "</p>" : "") +
       (it.links && it.links.length ? '<p class="sources">' + esc(L("Published evidence for a department: ", "Données publiées pour un ministère\u00a0: ")) + it.links.map(k => '<a href="' + esc(href(k.href)) + '">' + esc(tr(k.l)) + "</a>").join(" · ") + "</p>" : "") +
       control(sec, it) + "</article>";
@@ -124,6 +148,10 @@
     let out = '<section id="' + esc(sec.id) + '" aria-labelledby="' + esc(sec.id) + '-title"><h2 id="' + esc(sec.id) + '-title">' + esc(tr(sec.title)) + "</h2>" + (sec.intro ? "<p>" + esc(tr(sec.intro)) + "</p>" : "");
     if (sec.mode === "compare") out += '<div class="grid no-print"><div><label for="opt-a">' + esc(L("Name of option A (no personal information)", "Nom de l’option A (sans renseignements personnels)")) + '</label><input type="text" id="opt-a" value="' + esc(st.optA) + '" maxlength="80"></div>' +
       '<div><label for="opt-b">' + esc(L("Name of option B (no personal information)", "Nom de l’option B (sans renseignements personnels)")) + '</label><input type="text" id="opt-b" value="' + esc(st.optB) + '" maxlength="80"></div></div>';
+    if (simulator && sec.mode === "compare") out += '<p class="small" id="sim-action-help">' + esc(L(
+      "For each scenario, say which option your action applies to if it isn’t clear. Do not enter names or other personal information.",
+      "Pour chaque scénario, précisez l’option visée si ce n’est pas clair. N’indiquez aucun nom ni autre renseignement personnel."
+    )) + "</p>";
     if (all.length > 6) out += '<div class="no-print"><label for="q-' + esc(sec.id) + '">' + esc(L("Search these topics", "Rechercher dans ces sujets")) + '</label><input type="search" id="q-' + esc(sec.id) + '" data-search="' + esc(sec.id) + '" value="' + esc(st.query[sec.id] || "") + '"><p class="small" role="status" id="qs-' + esc(sec.id) + '"></p></div>';
     for (const g of sec.groups) {
       out += '<div data-group="' + esc(g.id || "") + '"' + (g.id ? ' id="' + esc(g.id) + '"' : "") + ">" + (g.title ? "<h3 class=\"group-title\">" + esc(tr(g.title)) + "</h3>" : "") + (g.intro ? "<p>" + esc(tr(g.intro)) + "</p>" : "") +
@@ -320,6 +348,8 @@
           for (const g of sec.groups) for (const it of g.items) {
             const a = Number(st.status[it.id] || 0), b = Number(st.statusB[it.id] || 0);
             lines.push("- " + tr(it.title), "  " + nA + COL() + statuses[a], "  " + nB + COL() + statuses[b]);
+            const safeguard = simulator ? (st.safeguards[it.id] || "").trim() : "";
+            if (safeguard) lines.push("  " + L("Action to reduce the risk", "Mesure pour réduire le risque") + COL() + safeguard.replace(/\n/g, "\n    "));
             if (a > 0 || b > 0) for (const f of it.fields.slice(1)) lines.push("  " + tr(f.l) + COL() + tr(f.v));
           }
         } else if (sec.mode === "status" || sec.mode === "tracking") {
@@ -495,8 +525,9 @@
     const el = ev.target;
     if (el.dataset.search) { st.query[el.dataset.search] = el.value; filter(el.dataset.search); }
     else if (el.dataset.evidence) st.evidence[el.dataset.evidence] = el.value;
-    else if (el.id === "opt-a") st.optA = el.value;
-    else if (el.id === "opt-b") st.optB = el.value;
+    else if (el.id === "opt-a") { st.optA = el.value; refreshOptionRatingLabels(); }
+    else if (el.id === "opt-b") { st.optB = el.value; refreshOptionRatingLabels(); }
+    else if (simulator && el.dataset.simAction) st.safeguards[el.dataset.simAction] = el.value.slice(0, 500);
     else if (el.dataset.hours) {
       const h = st.hours[el.dataset.hours] || (st.hours[el.dataset.hours] = { w: "", n: "" });
       h[el.dataset.part] = el.value;
