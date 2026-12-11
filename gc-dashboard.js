@@ -658,7 +658,7 @@ function publicTables(){
   const black=m.SUBG.v.rows.find(x=>x.name==='Black');if(black)repRows.push([L('Black employees (racialized subgroup)','Employés noirs (sous-groupe racisé)'),N(black.n),P(black.p)]);
  }else if(field){
   repHead=[L('Year','Année'),L('Total employees','Effectif total'),L('Group employees','Employés du groupe'),L('Group share (%)','Part du groupe (%)')];
-  repRows=rep.map(r=>[r.period_or_benchmark,N(r.all_employees_number),N(r[field[0]]),P(r[field[1]])]);
+  repRows=rep.map(r=>[(lang()&&typeof r.period_or_benchmark==='string')?r.period_or_benchmark.replace(/^As of March 31 (\d{4})$/,'Au 31 mars $1'):r.period_or_benchmark,N(r.all_employees_number),N(r[field[0]]),P(r[field[1]])]);
  }else if(current==='b'){
   const black=m.SUBG.v.rows.find(x=>x.name==='Black');
   repHead=[L('Year','Année'),L('Employees in group','Employés du groupe'),L('Share of workforce (%)','Part de l’effectif (%)')];

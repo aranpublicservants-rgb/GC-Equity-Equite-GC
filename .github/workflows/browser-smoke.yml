@@ -54,6 +54,8 @@ jobs:
         run: node tests/accessibility-restored-browser.cjs
       - name: Verify public source catalogue and downloads
         run: node tests/source-register-catalogue-browser.cjs
+      - name: Verify scope and contents of shared evidence exports
+        run: node tests/wave-filtered-export-browser.cjs
       - name: Verify same-page tables on desktop and mobile
         run: |
           node <<'JS'

@@ -2354,12 +2354,14 @@
    chosen.clear();
    extraNote = "";
    sync();
-   render()
+   render();
+   if (EXPLORER) $("org")?.focus({preventScroll:true})
   };
   $("peer").onchange = () => {
    peer = $("peer").value;
    sync();
-   render()
+   render();
+   if (EXPLORER) $("peer")?.focus({preventScroll:true})
   };
   $("year").onchange = () => {
    year = $("year").value;

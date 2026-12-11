@@ -46,7 +46,11 @@ function updateScroll(){
  const header=document.querySelector('.site-header'),offset=getComputedStyle(header).position==='sticky'?header.getBoundingClientRect().height+22:20,sections=[...document.querySelectorAll('[data-section]')];
  document.documentElement.style.setProperty('--section-offset',offset+'px');
  let current=sections[0]?.id;
- for(const section of sections)if(section.getBoundingClientRect().top<=offset)current=section.id;
+ const scrollPadding=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+ for(const section of sections){
+  const margin=parseFloat(getComputedStyle(section).scrollMarginTop)||0;
+  if(section.getBoundingClientRect().top<=Math.max(offset,scrollPadding+margin)+1)current=section.id;
+ }
  const max=document.documentElement.scrollHeight-innerHeight;
  if(max>0&&scrollY>=max-3)current='resources';
  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});

@@ -17,11 +17,11 @@ const server=http.createServer(async(req,res)=>{
     const name=decodeURIComponent(url.pathname.slice(pathPrefix.length));let f;
     if(url.pathname.startsWith(pathPrefix+current)){
       const tail=name.slice(current.length);
-      if(!['','index.html','fr.html','page.css','barrier-finder.css','page.js','reader-layout.css','matched-comparisons.js','barrier-synthesis.js','copy-comparison-link.js','barrier-toolkit.js','barrier-toolkit.css','isc-black-pses-2022-23-en.csv','isc-black-pses-2022-23-fr.csv'].includes(tail))throw Error('Unknown');
+      if(!['','index.html','fr.html','page.css','barrier-finder.css','page.js','reader-layout.css','matched-comparisons.js','barrier-synthesis.js','copy-comparison-link.js','isc-black-pses-2022-23-en.csv','isc-black-pses-2022-23-fr.csv'].includes(tail))throw Error('Unknown');
       f=path.join(root,current,tail||'index.html');
     }else if(name==='isc/racialized-employees/data.json')f=localData;
     else if(['isc/data/isc-black-matched-comparisons.json','isc/data/isc-q24-other-published-groups.json','isc/data/isc-black-toolkit.json'].includes(name))f=path.join(root,name);
-    else if(['isc/branch-comparison.css','isc/branch-comparison.js'].includes(name))f=path.join(root,name);
+    else if(['isc/branch-comparison.css','isc/branch-comparison.js','isc/group-toolkit/group-toolkit.js','isc/group-toolkit/group-toolkit.css'].includes(name))f=path.join(root,name);
     else if(['gc-shared-shell.js','gc-shared-shell.css','gc-option-descriptions.css','gc-option-descriptions.js'].includes(name))f=path.join(localShared,name);
     else if(['assets/data-visuals.js','assets/data-visuals.css','assets/pses-explorer.js','gc-staffing-explorer.js'].includes(name))f=path.join(root,name);
     else throw Error('Unknown');
