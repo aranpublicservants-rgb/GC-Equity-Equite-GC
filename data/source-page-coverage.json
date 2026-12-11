@@ -10,18 +10,18 @@
   "Held or excluded": "Excluded in the source register, or held with a documented reason in data/source-page-holds.json."
  },
  "eligibleTotals": {
-  "Integrated": 151,
+  "Integrated": 160,
   "Integrated (dedicated)": 74,
-  "Download only": 59,
+  "Download only": 50,
   "Citation only": 78,
   "Not integrated": 12,
   "Held or excluded": 8,
   "eligible": 382
  },
  "allTotals": {
-  "Integrated": 151,
+  "Integrated": 160,
   "Integrated (dedicated)": 74,
-  "Download only": 59,
+  "Download only": 50,
   "Citation only": 78,
   "Not integrated": 12,
   "Held or excluded": 164
@@ -1694,6 +1694,7 @@
    "departmentProfiles": 0,
    "pages": {
     "Citation only": [
+     "accessibility-standards-canada/index.html",
      "administrative-tribunals-support-service-of-canada/index.html",
      "agriculture-and-agri-food-canada/index.html",
      "atlantic-canada-opportunities-agency/index.html",
@@ -2223,9 +2224,19 @@
      "survey-file-browser.html"
     ],
     "Citation only": [
+     "accessibility-standards-canada/index.html",
      "competition-bureau-canada/index.html",
+     "elections-canada/index.html",
+     "environment-and-climate-change-canada/index.html",
      "federal-economic-development-agency-for-southern-ontario/index.html",
      "financial-consumer-agency-of-canada/index.html",
+     "global-affairs-canada/index.html",
+     "immigration-refugees-and-citizenship-canada/index.html",
+     "impact-assessment-agency-of-canada/index.html",
+     "innovation-science-and-economic-development-canada/index.html",
+     "office-of-the-secretary-to-the-governor-general/index.html",
+     "public-services-and-procurement-canada/index.html",
+     "rcmp/index.html",
      "register-copies.html",
      "registrar-of-the-supreme-court-of-canada/index.html",
      "reports.html"
@@ -14308,6 +14319,18 @@
      "racialized-racises/index.html",
      "reports.html",
      "women-femmes/index.html"
+    ],
+    "Citation only": [
+     "environment-and-climate-change-canada/index.html",
+     "global-affairs-canada/index.html",
+     "immigration-refugees-and-citizenship-canada/index.html",
+     "impact-assessment-agency-of-canada/index.html",
+     "innovation-science-and-economic-development-canada/index.html",
+     "office-of-the-secretary-to-the-governor-general/index.html",
+     "public-prosecution-service-of-canada/index.html",
+     "public-services-and-procurement-canada/index.html",
+     "rcmp/index.html",
+     "women-and-gender-equality-canada/index.html"
     ]
    }
   },
@@ -16101,13 +16124,11 @@
    "name": "CSE employment equity series, 2018, 2019 and 2020",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "communications-security-establishment/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16162,13 +16183,11 @@
    "name": "CSIS employment equity representation, time series from 1988/89",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canadian-security-intelligence-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16294,13 +16313,11 @@
    "name": "CSPS employment equity representation, 2018-2019 (CSV+XLSX)",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canada-school-of-public-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16311,13 +16328,11 @@
    "name": "CSPS employment equity representation, 2019-2020 (CSV+XLSX)",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canada-school-of-public-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16328,13 +16343,11 @@
    "name": "CSPS employment equity representation, 2020-2021 (CSV+XLSX)",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canada-school-of-public-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16345,13 +16358,11 @@
    "name": "CSPS employment equity representation, 2021-2022 (CSV+XLSX)",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canada-school-of-public-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16362,13 +16373,11 @@
    "name": "CSPS employment equity representation, 2022-2023 (CSV+XLSX)",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canada-school-of-public-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16379,13 +16388,11 @@
    "name": "CSPS employment equity representation, 2023-2024 (CSV+XLSX)",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canada-school-of-public-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16396,13 +16403,11 @@
    "name": "CSPS employment equity representation, 2024-2025 (CSV+XLSX)",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canada-school-of-public-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]

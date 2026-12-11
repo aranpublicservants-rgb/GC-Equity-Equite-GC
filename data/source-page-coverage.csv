@@ -938,6 +938,7 @@ GC-0077,PSES,veterans-affairs-canada/index.html,Citation only,https://www.canada
 GC-0077,PSES,veterans-review-and-appeal-board/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
 GC-0077,PSES,women-and-gender-equality-canada/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
 GC-0077,PSES,women-femmes/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
+GC-0078,PSES,accessibility-standards-canada/index.html,Citation only,GC-0078; https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
 GC-0078,PSES,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
 GC-0078,PSES,agriculture-and-agri-food-canada/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
 GC-0078,PSES,atlantic-canada-opportunities-agency/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
@@ -1321,10 +1322,20 @@ GC-0101,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-
 GC-0101,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0101,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0101,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/snps-2018-list-of-questions.csv
+GC-0102,PSC-surveys,accessibility-standards-canada/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,competition-bureau-canada/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/snps-2018-list-of-departments.csv
+GC-0102,PSC-surveys,elections-canada/index.html,Citation only,GC-0102
+GC-0102,PSC-surveys,environment-and-climate-change-canada/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,federal-economic-development-agency-for-southern-ontario/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,financial-consumer-agency-of-canada/index.html,Citation only,GC-0102
+GC-0102,PSC-surveys,global-affairs-canada/index.html,Citation only,GC-0102
+GC-0102,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Citation only,GC-0102
+GC-0102,PSC-surveys,impact-assessment-agency-of-canada/index.html,Citation only,GC-0102
+GC-0102,PSC-surveys,innovation-science-and-economic-development-canada/index.html,Citation only,GC-0102
+GC-0102,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Citation only,GC-0102
+GC-0102,PSC-surveys,public-services-and-procurement-canada/index.html,Citation only,GC-0102
+GC-0102,PSC-surveys,rcmp/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0102,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
@@ -11049,15 +11060,20 @@ GC-0330,TBS-EE-reports,courts-administration-service/index.html,Integrated,wave7
 GC-0330,TBS-EE-reports,department-of-finance-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,department-of-justice-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,elections-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
+GC-0330,TBS-EE-reports,environment-and-climate-change-canada/index.html,Citation only,GC-0330
 GC-0330,TBS-EE-reports,equity-history/index.html,Integrated,wave7:tbs_2013_14_ee_baseline
 GC-0330,TBS-EE-reports,esdc/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,farm-products-council-of-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,federal-economic-development-agency-for-southern-ontario/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
+GC-0330,TBS-EE-reports,global-affairs-canada/index.html,Citation only,GC-0330
 GC-0330,TBS-EE-reports,health-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,housing-infrastructure-and-communities-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,human-rights-tribunal-of-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,immigration-and-refugee-board-of-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
+GC-0330,TBS-EE-reports,immigration-refugees-and-citizenship-canada/index.html,Citation only,GC-0330
+GC-0330,TBS-EE-reports,impact-assessment-agency-of-canada/index.html,Citation only,GC-0330
 GC-0330,TBS-EE-reports,indian-residential-schools-truth-and-reconciliation-commission/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
+GC-0330,TBS-EE-reports,innovation-science-and-economic-development-canada/index.html,Citation only,GC-0330
 GC-0330,TBS-EE-reports,international-joint-commission/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,library-and-archives-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,military-grievances-external-review-committee/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
@@ -11069,6 +11085,7 @@ GC-0330,TBS-EE-reports,office-of-the-commissioner-of-official-languages/index.ht
 GC-0330,TBS-EE-reports,office-of-the-information-commissioner-of-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,office-of-the-privacy-commissioner-of-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,office-of-the-public-sector-integrity-commissioner-of-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
+GC-0330,TBS-EE-reports,office-of-the-secretary-to-the-governor-general/index.html,Citation only,GC-0330
 GC-0330,TBS-EE-reports,offices-of-the-information-and-privacy-commissioners-of-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,organizations.html,Integrated,wave7:tbs_2013_14_ee_baseline
 GC-0330,TBS-EE-reports,parole-board-of-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
@@ -11076,11 +11093,14 @@ GC-0330,TBS-EE-reports,patented-medicine-prices-review-board-canada/index.html,I
 GC-0330,TBS-EE-reports,prairies-economic-development-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,privy-council-office/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,public-health-agency-of-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
+GC-0330,TBS-EE-reports,public-prosecution-service-of-canada/index.html,Citation only,GC-0330
 GC-0330,TBS-EE-reports,public-safety-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,public-servants-disclosure-protection-tribunal-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,public-service-commission-of-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
+GC-0330,TBS-EE-reports,public-services-and-procurement-canada/index.html,Citation only,GC-0330
 GC-0330,TBS-EE-reports,racialized-racises/index.html,Integrated,wave7:tbs_2013_14_ee_baseline
 GC-0330,TBS-EE-reports,rcmp-external-review-committee/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
+GC-0330,TBS-EE-reports,rcmp/index.html,Citation only,GC-0330
 GC-0330,TBS-EE-reports,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,registry-of-the-competition-tribunal/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
@@ -11093,6 +11113,7 @@ GC-0330,TBS-EE-reports,transportation-appeal-tribunal-of-canada/index.html,Integ
 GC-0330,TBS-EE-reports,transportation-safety-board-of-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,treasury-board-of-canada-secretariat/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
 GC-0330,TBS-EE-reports,veterans-affairs-canada/index.html,Integrated,wave7:tbs_2013_14_ee_baseline (department profile)
+GC-0330,TBS-EE-reports,women-and-gender-equality-canada/index.html,Citation only,GC-0330
 GC-0330,TBS-EE-reports,women-femmes/index.html,Integrated,wave7:tbs_2013_14_ee_baseline
 GC-0331,TBS-EE-reports,accessibility-inclusion/disability-data.html,Citation only,https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports.html
 GC-0331,TBS-EE-reports,register-copies.html,Download only,data/register-gaps-2026-11/u-95b4efef52e43578/page-snapshot.html.gz
@@ -12996,9 +13017,9 @@ GC-0383,departmental-EE,shared-services-canada/index.html,Integrated,wave4:emplo
 GC-0383,departmental-EE,veterans-affairs-canada/index.html,Integrated,wave4:employers_separate_and_dept_ee (department profile)
 GC-0383,departmental-EE,women-femmes/index.html,Integrated,wave4:employers_separate_and_dept_ee
 GC-0383,departmental-EE,youth-and-students/index.html,Integrated,wave4:employers_separate_and_dept_ee
-GC-0384,departmental-EE,communications-security-establishment/index.html,Download only,data/employer-equity-sources-2026-11/cse/cse-employment-equity-2018.csv; data/employer-equity-sources-2026-11/cse/cse-employment-equity-2019.csv; data/employer-equity-sources-2026-11/cse/cse-employment-equity-2020.csv
+GC-0384,departmental-EE,communications-security-establishment/index.html,Integrated,wave9:cse_ee_representation_2010_2020 (department profile)
 GC-0384,departmental-EE,data-catalogue.html,Citation only,GC-0384
-GC-0389,departmental-EE,canadian-security-intelligence-service/index.html,Download only,data/employer-equity-sources-2026-11/csis/csis-ee-representation-2020.csv
+GC-0389,departmental-EE,canadian-security-intelligence-service/index.html,Integrated,wave9:csis_ee_representation_1989_2019 (department profile)
 GC-0389,departmental-EE,data-catalogue.html,Citation only,GC-0389
 GC-0390,departmental-EE,accessibility-inclusion/disability-data.html,Integrated,wave4:employers_separate_and_dept_ee
 GC-0390,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave4:employers_separate_and_dept_ee (department profile)
@@ -13053,19 +13074,19 @@ GC-0393,departmental-EE,shared-services-canada/index.html,Integrated,wave4:emplo
 GC-0393,departmental-EE,veterans-affairs-canada/index.html,Integrated,wave4:employers_separate_and_dept_ee (department profile)
 GC-0393,departmental-EE,women-femmes/index.html,Integrated,wave4:employers_separate_and_dept_ee
 GC-0393,departmental-EE,youth-and-students/index.html,Integrated,wave4:employers_separate_and_dept_ee
-GC-0395,departmental-EE,canada-school-of-public-service/index.html,Download only,data/employer-equity-sources-2026-11/csps/csps-ee-representation-2018-2019.csv; data/employer-equity-sources-2026-11/csps/csps-ee-representation-2018-2019.xlsx
+GC-0395,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave9:csps_ee_representation_2019_2025 (department profile)
 GC-0395,departmental-EE,data-catalogue.html,Citation only,GC-0395
-GC-0396,departmental-EE,canada-school-of-public-service/index.html,Download only,data/employer-equity-sources-2026-11/csps/csps-ee-representation-2019-2020.csv; data/employer-equity-sources-2026-11/csps/csps-ee-representation-2019-2020.xlsx
+GC-0396,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave9:csps_ee_representation_2019_2025 (department profile)
 GC-0396,departmental-EE,data-catalogue.html,Citation only,GC-0396
-GC-0397,departmental-EE,canada-school-of-public-service/index.html,Download only,data/employer-equity-sources-2026-11/csps/csps-ee-representation-2020-2021.csv; data/employer-equity-sources-2026-11/csps/csps-ee-representation-2020-2021.xlsx
+GC-0397,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave9:csps_ee_representation_2019_2025 (department profile)
 GC-0397,departmental-EE,data-catalogue.html,Citation only,GC-0397
-GC-0398,departmental-EE,canada-school-of-public-service/index.html,Download only,data/employer-equity-sources-2026-11/csps/csps-ee-representation-2021-2022.csv; data/employer-equity-sources-2026-11/csps/csps-ee-representation-2021-2022.xlsx
+GC-0398,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave9:csps_ee_representation_2019_2025 (department profile)
 GC-0398,departmental-EE,data-catalogue.html,Citation only,GC-0398
-GC-0399,departmental-EE,canada-school-of-public-service/index.html,Download only,data/employer-equity-sources-2026-11/csps/csps-ee-representation-2022-2023.csv; data/employer-equity-sources-2026-11/csps/csps-ee-representation-2022-2023.xlsx
+GC-0399,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave9:csps_ee_representation_2019_2025 (department profile)
 GC-0399,departmental-EE,data-catalogue.html,Citation only,GC-0399
-GC-0400,departmental-EE,canada-school-of-public-service/index.html,Download only,data/employer-equity-sources-2026-11/csps/csps-ee-representation-2023-2024.csv; data/employer-equity-sources-2026-11/csps/csps-ee-representation-2023-2024.xlsx
+GC-0400,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave9:csps_ee_representation_2019_2025 (department profile)
 GC-0400,departmental-EE,data-catalogue.html,Citation only,GC-0400
-GC-0401,departmental-EE,canada-school-of-public-service/index.html,Download only,data/employer-equity-sources-2026-11/csps/csps-ee-representation-2024-2025.csv; data/employer-equity-sources-2026-11/csps/csps-ee-representation-2024-2025.xlsx
+GC-0401,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave9:csps_ee_representation_2019_2025 (department profile)
 GC-0401,departmental-EE,data-catalogue.html,Citation only,GC-0401
 GC-0402,departmental-EE,canada-school-of-public-service/index.html,Download only,data/employer-equity-sources-2026-11/csps/csps-ee-representation-data-dictionary-2021-present.xlsx
 GC-0402,departmental-EE,data-catalogue.html,Citation only,GC-0402

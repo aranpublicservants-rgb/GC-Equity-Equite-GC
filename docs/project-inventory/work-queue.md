@@ -963,3 +963,15 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 
 - The shared shell follows the ARAN reference for title and section heading weight, line spacing, white and soft section surfaces, and the light-blue to white hero. Keeps the existing separately tested GC Equity page-title panel, homepage, red divider, navigation, chart palette and dark or high-contrast options.
 - This establishes a consistent foundation on shared-shell routes. Route-level testing and fixes for actual reading order, first useful evidence or guidance, and old controls remain tracked separately. The pull request records representative phone/computer tests, bilingual checks and the exact public deployment.
+
+
+### Wave 7E1 / GC-0078 — Accessibility Standards Canada (December 11)
+- Preservation-first replacement for #335, pinned source CSV blob a6baac54edb06e075a2eac13c0cad3caae2d3d5d; 40 rows, 24 suppressed gaps, four questions, one published micro-organization unit (155). Retains all existing page bytes outside two bilingual sections, their menu entries and the corrected evidence-gap rows. No estimates or new calculations. Original source verification recorded in #335; fresh full site, bilingual and browser checks required. No claim of live release. Branch pack and other Wave 7E1 records remain separate.
+
+### Wave 9 — department-published historical representation (2026-12-10)
+
+- Stacked on reconciled #704 revision `384b4068ed75559ce4be1827b735efb04e851109`; original prepared branch `claude/wave9-departmental-ee`. Three organization-specific views, 196 published representation observations: CSPS 28 (2018–19 to 2024–25), CSE 44 (2010–2020), CSIS 124 (1988–89 to 2018–19). No cross-employer pooling or imputation. Original publisher downloads and group definitions retained.
+- Register 9 data records through the shared department index and coverage map. The CSPS data dictionary GC-0402 remains a supporting source, not a separate integrated data table. GC-0391, GC-0419 and GC-0421 remain held with documented reasons.
+- Candidate source builder and exact department-index regeneration added to check-site; full source rebuild, page render, bilingual downloads and desktop/mobile checks pending. Do not merge before #704 is published and this candidate is reconciled and rechecked.
+
+- Reconciled against #745 candidate 261b83a80088ee8bf379a0143c6e46ceccf85083; exact historical source CSV, summary and builder blobs retained. Await full regeneration and checks; stacked release remains draft until parent publication.
