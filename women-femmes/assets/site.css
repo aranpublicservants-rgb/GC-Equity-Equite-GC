@@ -242,3 +242,15 @@ details.settings>summary::-webkit-details-marker,details.more>summary::-webkit-d
   #main .gce-trend-scroll > svg.chart { width:100%; }
   #main .gce-trend-scroll-note { display:none; }
 }
+
+/* Match the generated tables' stacked layout, without changing desktop tables. */
+@container (width < 580px) {
+  body.women-aran-pilot #main .gce-wv-table > caption {
+    display:block;
+    box-sizing:border-box;
+    inline-size:100%;
+    max-inline-size:100%;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+}
