@@ -29,7 +29,7 @@ const types = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
   if (serve) await new Promise(r => server.listen(0, '127.0.0.1', r));
   const base = process.env.GCE_ISC_TOOLKIT_BASE || `http://127.0.0.1:${server.address().port}${prefix}`;
   const data = JSON.parse(await fs.readFile(path.join(root, 'isc/data/isc-black-toolkit.json'), 'utf8'));
-  let browser;
+  let browser, text0;
   try {
     browser = await chromium.launch({headless: true, executablePath: process.env.GCE_TEST_CHROMIUM || undefined});
     for (const lang of ['en', 'fr']) for (const width of [320, 390, 1280]) {
@@ -46,11 +46,14 @@ const types = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
         const overflow = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         assert.ok(overflow <= 1, `no sideways page scroll (${lang} ${width}: ${overflow})`);
 
-        // 1. Findings: six items, numbers from the data.
+        // 1. Findings: seven items, numbers from the data.
         const findings = p.locator('#bt-signals-output .bt-signal-list > li');
-        assert.equal(await findings.count(), 6);
+        assert.equal(await findings.count(), 7);
+        assert.match(text0 = await p.locator('#bt-signals-output').innerText(), fr ? /15\s*%[\s\S]*Q65/ : /15%[\s\S]*Q65/);
+        // Every "See the evidence" link points to a section on this page.
+        for (const href of await p.locator('#bt-signals-output .bt-signal-list a').evaluateAll(xs => xs.map(a => a.getAttribute('href')))) assert.ok(href.length > 1 && await p.locator(href).count() === 1, 'finding link ' + href);
         const text = await p.locator('#bt-signals-output').innerText();
-        assert.match(text, fr ? /14,8\s*%.*postulants/s : /14\.8%.*applicants/s);
+        assert.match(text, fr ? /14,8\s*%.*candidature/s : /14\.8%.*applicants/s);
         assert.match(text, fr ? /26\s*%/ : /26%/);
         assert.match(text, /Q24/);
 
@@ -60,17 +63,17 @@ const types = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
         const first = await gapRows.first().innerText();
         assert.match(first, /Q24/);
         assert.match(first, fr ? /48\s*%[\s\S]*74\s*%[\s\S]*−26/ : /48%[\s\S]*74%[\s\S]*−26/);
-        await p.selectOption('#bt-gap-compare', 'pb');
+        await p.selectOption('#bt-gap-compare', 'pg');
         assert.match(await p.locator('#bt-gaps-output .bt-status, #survey-gaps [role=status]').first().innerText(), fr ? /fonction publique/ : /public service/);
         await p.selectOption('#bt-gap-view', 'all');
-        const all = data.pses.questions.filter(q => q.v.ib && q.v.pb).length;
+        const all = data.pses.questions.filter(q => q.v.g && q.v.pg).length;
         assert.equal(await gapRows.count(), all, 'all questions with both published values');
         const dl = p.waitForEvent('download');
         await p.locator('#bt-gaps-output button.bt-download').nth(1).click();
         const csv = await fs.readFile(await (await dl).path(), 'utf8');
         assert.ok(csv.startsWith('﻿'));
         assert.equal(csv.trim().split(/\r\n/).length, all + 1, 'CSV has every row');
-        await p.selectOption('#bt-gap-compare', 'inb');
+        await p.selectOption('#bt-gap-compare', 'o');
         await p.selectOption('#bt-gap-view', 'low');
 
         // 3. Opening a question from the chart updates the question view.
@@ -83,13 +86,14 @@ const types = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
         const heads = p.locator('#bt-branch-output table.bt-heat thead th');
         assert.equal(await heads.count(), 4);
         const heat = await p.locator('#bt-branch-output table.bt-heat').innerText();
-        assert.doesNotMatch(heat, fr ? /noirs : 0\b/ : /Black responses: 0\b/);
+        assert.doesNotMatch(heat, fr ? /groupe : 0\b/ : /Group responses: 0\b/);
 
         // 5. Representation: 2025 figures and organization list.
         const rep = await p.locator('#bt-representation-output').innerText();
         assert.match(rep, /380/);
         assert.match(rep, fr ? /13\s741/ : /13,741/);
-        assert.equal(await p.locator('#bt-representation-output svg polyline').count(), 2);
+        assert.equal(await p.locator('#bt-representation-output svg polyline').count(), 2, 'ISC and public service lines; no availability line');
+        assert.match(rep, fr ? /repère publié le plus proche/ : /closest published benchmark/);
         await p.selectOption('#bt-dept-size', '0');
         const published = data.representation.depts.filter(r => typeof r[4] === 'number').length;
         assert.equal(await p.locator('#bt-representation-output .bt-tall .bt-bar-row').count(), published);
