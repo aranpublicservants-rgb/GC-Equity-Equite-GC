@@ -17,7 +17,7 @@
   body.gce-aran-shell #gce-global-shell[data-aran-ready] .gce-global-inner {
     display:block!important;width:var(--aran-width);max-width:none!important;margin:0 auto!important;padding:10px 0 0!important;grid-template-columns:none!important;
   }
-  body.gce-aran-shell .gce-aran-identity {background:#2D6099;color:#fff;font-size:.82rem;line-height:1.4}
+  body.gce-aran-shell .gce-aran-identity {display:block;max-width:none!important;margin:0!important;padding:0!important;background:#2D6099;color:#fff;font-size:.82rem;line-height:1.4}
   body.gce-aran-shell .gce-aran-identity-inner {width:var(--aran-width);min-height:44px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
   body.gce-aran-shell .gce-aran-tag {white-space:nowrap}
   body.gce-aran-shell .gce-aran-utility {display:flex;align-items:center;gap:0 16px;min-width:0}
