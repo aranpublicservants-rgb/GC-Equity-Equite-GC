@@ -226,7 +226,21 @@ async function branchGroup(file,token){
  output(host,orgName()+' · '+names[0]+' · '+measureName()+' (%)',[t('unit'),names[0]+' (%)',names[0]+' : '+t('n'),names[1]+' (%)',t('all')+' (%)',t('gap')],rows,{bar:1,values,question:L(question().en,question().fr),measure:measureName()},'pses-2024-branch-groups-'+state.org+'-'+state.q);
  host.prepend(el('p',L(question().en,question().fr),'q'));
 }
-function localizeStaticText(){document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t);});document.title=t('title')+' | GC Equity';}
+const languageSwitch=$('lang-switch');
+function syncLanguageSwitch(){
+ if(!languageSwitch)return;
+ const next=fr()?'en':'fr',label=languageSwitch.firstElementChild;
+ label.lang=next;label.textContent=L('Français','English');
+ languageSwitch.setAttribute('aria-label',L('Lire cette page en français','Read this page in English'));
+}
+function switchLanguage(){
+ const next=fr()?'en':'fr',u=new URL(location.href);
+ u.searchParams.set('lang',next);
+ try{localStorage.setItem('gcEquityLang',next);}catch{}
+ window.history.replaceState(window.history.state,'',u.href);
+ document.documentElement.lang=next;
+}
+function localizeStaticText(){syncLanguageSwitch();document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t);});document.title=t('title')+' | GC Equity';}
 function words(){localizeStaticText();
  $('src-data').href=L('https://open.canada.ca/data/en/dataset/','https://ouvert.canada.ca/data/fr/dataset/')+'7f625e97-9d02-4c12-a756-1ddebb50e69f';
  $('src-method').href='../workbook-browser.html?dataset=ds-bc2dcd35f2ed&lang='+L('en','fr');}
@@ -261,6 +275,7 @@ for(const [id,key] of [['org','org'],['question','q'],['measure','m'],['hgroup',
 $('sub').addEventListener('change',e=>{state.sub=e.target.checked;render();});
 let lang=document.documentElement.lang;
 new MutationObserver(()=>{if(document.documentElement.lang!==lang){lang=document.documentElement.lang;if(meta)render();else localizeStaticText();}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+if(languageSwitch){languageSwitch.addEventListener('click',switchLanguage);languageSwitch.hidden=false;}
 localizeStaticText();
 data('meta.json').then(m=>{meta=m;render();}).catch(()=>{const status=$('status');status.dataset.t='failed';status.textContent=t('failed');});
 })();
