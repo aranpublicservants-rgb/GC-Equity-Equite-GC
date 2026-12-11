@@ -222,6 +222,7 @@ b8c7f60c2e4c626b00267ea924f896bfaada3d4be0d9c1c3a930af91853b0433  assets/evidenc
 8d5f4349b038eb0e35588c77498f128f8678925f84570809ff2127c4ddf84fcb  assets/federal-organizations-2026-10-15.json
 399bafb7d57e0f005c80e55e6349a6c9d9380e51f35d7e2fb2e58250c640c125  assets/filipino-snps-2025-federal.csv
 a1a76b7c615b3f21316112782aacb1b270672b4a13faf470c6d89dc7d023b247  assets/fswep-browser.js
+d6fe2abec05498066cfc2305457d4d1c4b9796893095915513189cafd056e456  assets/gc-0069-occupation-barriers.js
 e4e1211193f648104a4d82f59da174965321fdc9d187d0f8166d2dac564de4c7  assets/gc-0072-q42-position-language-en.svg
 421ad5b710d08711844cd1c2da666113c245cd6ca4ecc216bce000f74793f301  assets/gc-0072-q42-position-language-fr.svg
 f489bc852eee33593b845a4021c05336f04d5c469c6277dd70ba059c1ed84b2f  assets/gc-ar1-breakdowns.js
@@ -235,6 +236,7 @@ e6a5294bffa10ba8a8e7ed57d3bb88b2f2bdae43e2812ea96ebeed15c7c40f77  assets/gc-ar1b
 fb3a6a54c54ded3998f855c784b140583f3da5d108f249eccd401a7552250044  assets/gc-ar4-region-share.js
 170f6a756ef4062fbe496c1d5171487be1d53852c18ace044a397686dc2c6b96  assets/gc-hrinfo-workplace.js
 250b04f9b2e424caa2a17678b430ae04cbe6163776ea0cc58f7da3c95135ce11  assets/gc-infobase-program-fte.js
+513afb5cc0d89b470b69ae783cb4ad9a2e479fabfd0b4bde9c10b21ad992784f  assets/gc-pbo-quarterly-employment.js
 861e27260177f3da30d63d2295b774e1dc498f67929642385a1b728f70739e50  assets/gc-waves-evidence.js
 063c0d8bb90e9ef350aaf73615e76a98913877f6cb7360f4ed0471c3b9cb846e  assets/group-comparison-links.js
 60d72858255d02f1166a6fe2ac09a59463310c01cb9c6fd62dde5fdb3d3072f2  assets/hosted-datasets.json
@@ -697,6 +699,7 @@ ebc7f65a4a7ef776cdb97d66ed5c28f3f12f91f06d345d1c103cbc181e0f9a9c  data/open-cana
 4221b67be044c0d55fd611f501f9e1eab7cb35c755a03fee8d360d326d354ff9  data/open-canada-2026-11/tbs-fps-population-2010-2026-suppression-aligned/population-of-the-federal-public-service-by-department-and-first-official-language-march-2026-fr.csv
 44f2661bfb14708e180feb88b7174d13c1780bee29e021ad9c2ed263f76c74fe  data/open-canada-2026-11/tbs-fps-population-2010-2026-suppression-aligned/population-of-the-federal-public-service-by-department-and-sex-march-2026-en.csv
 14bc71a0563f9df7a8fe790e45b619ed7d0367ecdbc011c08680e026af2d0a74  data/open-canada-2026-11/tbs-fps-population-2010-2026-suppression-aligned/population-of-the-federal-public-service-by-department-and-sex-march-2026-fr.csv
+0c42204186b5d7aa704497e48308e50f19897f62c1e559ef425690b50e0de297  data/pbo-quarterly/employment.json
 32358ae80152c1558027ddb61312b9b0ccdcfd73d31fae06ec4cc936f9073fe7  data/psc/CFPPSC_AR1CC.csv
 871aff9aa75472194a0716c8b5b835e98c66275a0322672a293ed7b25fe76d96  data/psc/CFPPSC_AR1D.csv
 9747933ccdac3187dad1bdc021b0828cac2e06020b31e18c3883b21818641f88  data/psc/CFPPSC_AR1E.csv
@@ -907,6 +910,11 @@ c09c734e358d41d29fef87d8d92a29fe1b1cd3365d9c4cc7be8aaec8404f815e  data/pses-2024
 011824d7f37b3f69e4189f8d8e6744b72d751feb37b4a000faf6a1c5e0112ebe  data/pses-2024-gc-0068-d112-q58.csv
 e58f9880fe073d4905bc53f5ebd2825b3e9201825cbf8f3fb632845cfb17397f  data/pses-2024-gc-0068-d112-q65.csv
 3b073a1c38e3786999a35bc39ceaf800e651fd3bd3dda264a0b53b2328ec21a2  data/pses-2024-gc-0068-d115-q65.csv
+1909b0e75d8358e8bc37b714e398ff889680c34ff3e4148d206c288f350c97a7  data/pses-2024-gc-0069-occupation/occupation-barriers.csv
+ef0b336b1090749079b5ae98c20fce1112f7bc43e8e645122105cf4dc49c9927  data/pses-2024-gc-0069-occupation/q24.csv
+a807c189219751a599d725e1f58bf730c174cdfffb31bcea7cf560c5d42075de  data/pses-2024-gc-0069-occupation/q42.csv
+0d70f6871b005123677c1e19cd1b74b646aea1d23b8b588bb0dd4681f8b3d8f7  data/pses-2024-gc-0069-occupation/q58.csv
+44b1256b15ca98a20904a4def437ca34e4957c2200c2ca70869804ead35edcbd  data/pses-2024-gc-0069-occupation/q65.csv
 387d78d1b38cf41d1dcd55b3bfe672c25f35a2499faad8c7808e8835dce1f98c  data/pses-2024-gc-0071-work-arrangement-discrimination.csv
 876096fb730635e50a93bc5ee0ce5ca173732ecfbef24090cdc5495b45e6694c  data/pses-2024-gc-0072-meeting-language-choice.csv
 5e5917ec8cd2ac48acf2750b47e9744c1f2d8235f5b9f7fbd8f55eca275fa5f6  data/pses-2024-gc-0072-q42-position-language.csv
@@ -4182,7 +4190,7 @@ a2fb74679d63ea4cede06456aaddea95e99c9b9e135b52134696d1d90af116bd  data/snps-wave
 0c781d110fbfc2722dae39631a3120bbf551f8e08ff0ace57175169a1a2b40e1  data/snps-wave1-2026-12/snps-wave1-summary.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
-e925840c6abdcda82594deea26d43b65b3c7b5138431d00829220985cc41fc3b  data/source-register-status.json
+c6573d22fd4d82d686e21b00e3249301b8e35a6b9de3a257af5e6cb50084ec11  data/source-register-status.json
 2af455a42aab0be5881e71e5ddd9ee547e5c7afd816720bc5a2f45108908a4b4  data/tbs-departmental-representation-2017-2025.json
 e195ad74f14b636febb3e438e761f2082701d673f19757877dd68e7218b2607a  data/tbs-ee-annual-reports/2021-2022-en.html.gz
 6787e56d35f593335b1d13dfa43b29ab8a56e24602f23789d3151c66d34c95b5  data/tbs-ee-annual-reports/2021-2022-fr.html.gz

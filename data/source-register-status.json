@@ -1603,6 +1603,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-executive-neutral-2024.py",
     "scripts/build-pses-page-data.py"
    ],
    "excluded": null,
