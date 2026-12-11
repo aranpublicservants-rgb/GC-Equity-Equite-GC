@@ -259,27 +259,12 @@ const pilot=pilotFlow()||thinSurveyFlow();
 /* Keep menu wording clear without altering source labels, section IDs or official titles. */
 (()=>{const labels={"Organizational units":"Teams and branches","Unités organisationnelles":"Équipes et directions","Recourse and decisions":"Workplace complaints and decisions","Recours et décisions":"Plaintes au travail et décisions","Evidence gaps":"What data are missing","Lacunes dans les données":"Quelles données manquent","Turn evidence into action":"Use data to improve the workplace","Passer des données à l’action":"Utiliser les données pour améliorer le milieu de travail"};for(const n of document.querySelectorAll('.contents a,.mobile-jump option,article>section>h2')){const value=labels[n.textContent.trim()];if(value)n.textContent=value;}})();
 
-/* ARAN design layer for department pages: loads the shared ARAN stylesheet and maps the existing
-   GC Equity shell into ARAN's identity line, product row and navigation row. Controls keep their handlers. */
-(()=>{if(document.body.classList.contains('gce-aran'))return;const base=new URL('../assets/',document.currentScript?.src||location.href);
-const css=f=>{if(document.querySelector(`link[data-gce-aran="${f}"]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=new URL(f+'?v=20261211-dept1',base).href;l.dataset.gceAran=f;document.head.append(l);};
-css('aran-design.css');css('aran-department.css');document.body.classList.add('gce-aran','gce-aran-dept');
-const mk=(t,c)=>{const e=document.createElement(t);e.className=c;return e;};
-function mount(){const bar=document.getElementById('gce-global-shell');if(!bar||bar.dataset.aranReady)return !!bar;
- const inner=bar.querySelector('.gce-global-inner'),brand=bar.querySelector('.gce-global-brand'),guide=bar.querySelector('.gce-global-ai-guide'),nav=inner?.querySelector(':scope nav'),language=bar.querySelector('.gce-global-language'),display=bar.querySelector('.gce-display-controls');
- if(!inner||!brand||!nav||!language)return true;bar.dataset.aranReady='1';
- const id=mk('div','gce-aran-identity'),idIn=mk('div','gce-aran-identity-inner'),tag=mk('span','gce-aran-tag'),acts=mk('div','gce-aran-utility'),acc=mk('details','gce-aran-access'),accS=mk('summary','gce-aran-utility-button'),accP=mk('div','gce-aran-access-panel');
- tag.textContent='GC Equity / Équité-GC';acc.append(accS,accP);if(display)accP.append(display);acts.append(acc,language);idIn.append(tag,acts);id.append(idIn);bar.prepend(id);
- const prod=mk('div','gce-aran-product'),right=mk('div','gce-aran-product-actions'),menu=mk('details','gce-aran-menu'),menuS=mk('summary','gce-aran-menu-toggle'),row=mk('div','gce-aran-nav-row');
- if(guide)right.append(guide);right.append(menu);menu.append(menuS);prod.append(brand,right);row.append(nav);inner.prepend(prod);inner.append(row);
- const adopt=()=>{const d=bar.querySelector('.gce-display-controls');if(d&&d.parentElement!==accP)accP.prepend(d);const t=document.getElementById('accessibility-toggle');if(t&&t.parentElement!==accP&&!accP.contains(t))accP.append(t);const n=bar.querySelector('.gce-global-note'),h=document.querySelector('.gce-dept-hero-inner');if(n&&h)h.append(n);const e=inner.querySelector(':scope > .gce-global-entry');if(e&&!e.children.length)e.hidden=true;links();};
- const links=()=>{const main=document.getElementById('main');if(!main)return;const q=[...main.children].filter(c=>c.matches('p:has(#gce-department-datasets),.gce-profile-actions'));if(!q.length)return;let w=main.querySelector(':scope > .gce-aran-quicklinks');if(!w){w=mk('div','gce-aran-quicklinks');q[0].before(w);}w.append(...q);};adopt();
- new MutationObserver(links).observe(document.getElementById('main')||document.body,{childList:true});
- const ob=new MutationObserver(adopt);ob.observe(bar,{childList:true,subtree:true});setTimeout(()=>ob.disconnect(),15000);
- const mq=matchMedia('(max-width:720px)');const place=()=>{if(mq.matches){menu.append(row);}else{menu.open=false;inner.append(row);}};mq.addEventListener('change',place);place();
- const words=()=>{const fr=document.documentElement.lang.startsWith('fr');accS.textContent=fr?'Accessibilité':'Accessibility';menuS.textContent='Menu';};words();
- new MutationObserver(words).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){for(const d of [acc,menu])if(d.open){d.open=false;d.querySelector('summary').focus();}}});
- return true;}
-if(!mount()){const o=new MutationObserver(()=>{if(mount())o.disconnect();});o.observe(document.body,{childList:true,subtree:true});setTimeout(()=>o.disconnect(),10000);}
+/* ARAN design layer for department pages: loads the shared ARAN stylesheets and header script.
+   aran-shell.js maps the GC Equity shell into ARAN's header; this file only adds the department quick links row. */
+(()=>{if(document.body.classList.contains('gce-aran'))return;const base=new URL('../assets/',document.currentScript?.src||location.href),v='?v=20261211-shell1';
+const css=f=>{if(document.querySelector(`link[data-gce-aran="${f}"]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=new URL(f+v,base).href;l.dataset.gceAran=f;document.head.append(l);};
+css('aran-design.css');css('aran-shell.css');css('aran-department.css');document.body.classList.add('gce-aran','gce-aran-shell','gce-aran-dept');
+if(!document.querySelector('script[data-gce-aran-shell]')){const s=document.createElement('script');s.src=new URL('aran-shell.js'+v,base).href;s.dataset.gceAranShell='js';document.head.append(s);}
+const links=()=>{const main=document.getElementById('main');if(!main)return;const q=[...main.children].filter(c=>c.matches('p:has(#gce-department-datasets),.gce-profile-actions'));if(!q.length)return;let w=main.querySelector(':scope > .gce-aran-quicklinks');if(!w){w=document.createElement('div');w.className='gce-aran-quicklinks';q[0].before(w);}w.append(...q);};
+links();const main=document.getElementById('main');if(main){const o=new MutationObserver(links);o.observe(main,{childList:true});setTimeout(()=>o.disconnect(),15000);}
 })();
