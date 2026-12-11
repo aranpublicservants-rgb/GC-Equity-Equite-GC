@@ -582,3 +582,65 @@ figure:has(>svg.yap-chart[role="img"]),
  .gce-global-shell.gce-has-workspace-tools .gce-display-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
  .gce-global-shell.gce-has-workspace-tools .gce-display-controls select{min-width:0}
 }
+
+
+/* Data Sources visual contract (2026-12-11).
+   Only shared reader headings and explicitly identified topic grids are styled.
+   No data, navigation, chart semantics or interactive state is changed. */
+@media screen {
+  body:has(.gce-global-shell) :is(main,[role=main]) :is(section,article,.card,.panel)>h2:not(.gce-toc-original-title):not(dialog *) {
+    font-family:var(--rec-font)!important;
+    font-weight:650;
+    line-height:1.23;
+    letter-spacing:-.015em;
+    overflow-wrap:anywhere;
+  }
+  body:has(.gce-global-shell) :is(main,[role=main]) :is(section,article,.card,.panel)>h3:not(dialog *) {
+    font-family:var(--rec-font)!important;
+    font-weight:650;
+    line-height:1.23;
+    letter-spacing:-.015em;
+    overflow-wrap:anywhere;
+  }
+  /* Reusable opt-in topic grouping; the canonical source page uses this
+     existing class. Other templates may opt in without moving their nodes. */
+  body:has(.gce-global-shell) :is(.source-nav-grid,.gce-topic-grid) {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+    gap:1rem;
+    align-items:start;
+    min-width:0;
+    max-width:100%;
+  }
+  body:has(.gce-global-shell) :is(.source-nav-grid,.gce-topic-grid)>:is(section,article) {
+    min-width:0;
+    max-width:100%;
+    border:1px solid var(--gce-page-line,#b9cad8);
+    border-radius:.75rem;
+    padding:1rem;
+    box-sizing:border-box;
+  }
+  body:has(.gce-global-shell) :is(.source-nav-grid,.gce-topic-grid)>:is(section,article)>h3 {
+    margin-top:0;
+    font-weight:650;
+    line-height:1.23;
+  }
+  body:has(.gce-global-shell) :is(.source-nav-grid,.gce-topic-grid) :is(a,li,p) {
+    overflow-wrap:anywhere;
+  }
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast)
+  body:has(.gce-global-shell):not(.dark,.hc,.high-contrast,[data-theme=dark],[data-theme=contrast]) :is(main,[role=main]):not(#gcw-home) :is(.card,.panel):not(section,article)>h2:not(.gce-toc-original-title):not(dialog *) {
+    background:var(--gce-reference-section,#f1f6f9);
+    color:var(--gce-reference-ink,#173044);
+    border-block-end:1px solid var(--gce-reference-outline,#b7858b);
+    border-radius:.5rem .5rem 0 0;
+    padding:.55rem .7rem;
+    box-sizing:border-box;
+  }
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast)
+  body:has(.gce-global-shell):not(.dark,.hc,.high-contrast,[data-theme=dark],[data-theme=contrast]) :is(.source-nav-grid,.gce-topic-grid)>:is(section,article) {
+    background:#fff;
+    color:var(--gce-reference-ink,#173044);
+    border-color:var(--gce-reference-outline,#b7858b);
+  }
+}
