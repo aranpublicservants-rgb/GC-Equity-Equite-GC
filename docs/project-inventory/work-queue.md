@@ -963,3 +963,7 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 
 - The shared shell follows the ARAN reference for title and section heading weight, line spacing, white and soft section surfaces, and the light-blue to white hero. Keeps the existing separately tested GC Equity page-title panel, homepage, red divider, navigation, chart palette and dark or high-contrast options.
 - This establishes a consistent foundation on shared-shell routes. Route-level testing and fixes for actual reading order, first useful evidence or guidance, and old controls remain tracked separately. The pull request records representative phone/computer tests, bilingual checks and the exact public deployment.
+
+
+### Wave 7E1 / GC-0078 — Accessibility Standards Canada (December 11)
+- Preservation-first replacement for #335, pinned source CSV blob a6baac54edb06e075a2eac13c0cad3caae2d3d5d; 40 rows, 24 suppressed gaps, four questions, one published micro-organization unit (155). Retains all existing page bytes outside two bilingual sections, their menu entries and the corrected evidence-gap rows. No estimates or new calculations. Original source verification recorded in #335; fresh full site, bilingual and browser checks required. No claim of live release. Branch pack and other Wave 7E1 records remain separate.
