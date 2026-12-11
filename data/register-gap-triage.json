@@ -37,7 +37,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0154",
@@ -49,7 +49,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0155",
@@ -61,7 +61,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0156",
@@ -73,7 +73,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0158",
@@ -85,7 +85,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0275",
@@ -380,18 +380,6 @@
    "family": "PSES",
    "name": "PSES 2019",
    "period": "2019/2018/2017/2014/2011/2008",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0039",
-   "family": "PSES",
-   "name": "PSES 2019",
-   "period": "2019",
    "class": "substantive",
    "missing": [
     "searchable",
@@ -792,7 +780,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0149",
@@ -803,7 +791,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0152",
@@ -814,7 +802,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0153",
@@ -825,7 +813,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0159",
@@ -836,7 +824,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0160",
@@ -847,7 +835,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0161",
@@ -858,7 +846,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0162",
@@ -869,7 +857,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0163",
@@ -880,7 +868,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0164",
@@ -891,7 +879,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0166",
@@ -902,7 +890,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0167",
@@ -913,7 +901,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0354",
@@ -927,17 +915,6 @@
    "departmental": 234
   },
   {
-   "id": "GC-0355",
-   "family": "TBS-EE-reports",
-   "name": "Employment Equity Demographic Snapshot 2024-2025",
-   "period": "2024-2025",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 7
-  },
-  {
    "id": "GC-0127",
    "family": "PSC-surveys",
    "name": "SNPS 2023 - By department and by Region",
@@ -946,7 +923,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
   },
   {
    "id": "GC-0133",
@@ -957,7 +934,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
   },
   {
    "id": "GC-0135",
@@ -968,7 +945,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
   },
   {
    "id": "GC-0136",
@@ -979,7 +956,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
   },
   {
    "id": "GC-0137",
@@ -990,7 +967,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
   },
   {
    "id": "GC-0139",
@@ -1001,7 +978,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
   },
   {
    "id": "GC-0140",
@@ -1012,7 +989,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
   },
   {
    "id": "GC-0142",
@@ -1023,7 +1000,18 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
+  },
+  {
+   "id": "GC-0355",
+   "family": "TBS-EE-reports",
+   "name": "Employment Equity Demographic Snapshot 2024-2025",
+   "period": "2024-2025",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 7
   },
   {
    "id": "GC-0043",
@@ -1426,6 +1414,17 @@
    "family": "PSES",
    "name": "PSES 2018",
    "period": "2018",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0039",
+   "family": "PSES",
+   "name": "PSES 2019",
+   "period": "2019",
    "class": "substantive",
    "missing": [
     "searchable"
@@ -2014,7 +2013,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0276",
@@ -2097,7 +2096,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
   },
   {
    "id": "GC-0270",
