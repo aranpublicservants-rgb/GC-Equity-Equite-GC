@@ -936,6 +936,9 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 - Independent cross-check against the separately built, publisher-pinned Survey Explorer asset merged in #752: all 6,694 published neutral percentages and response counts, and 3,734 suppressed entries match by exact bilingual organization identity, question ID and executive group; unavailable entries remain unavailable. This is published neutral, not raw answer 3. No new calculation or source values.
 
 
+- The network's existing in-page menu uses one sticky left rail on computers and one collapsible section menu on phones. It lists the current section and preserves the network's own header, all original targets, embedded survey data and keyboard downloads. The published neutral response remains distinct from the source answer categories. The separate layout does not add a duplicate homepage destination.
+
+
 ### CAP-013: Assessment accommodations employees requested and received (GC-0143, GC-0145, GC-0167)
 
 - Adds one bilingual table under Staffing flows on Disability Data. It shows 252 published 2025 survey results across the federal result, disability status and disability type. The default shows 12 measures. The table is preferable to a chart here because the groups can overlap and respondents could choose more than one measure.

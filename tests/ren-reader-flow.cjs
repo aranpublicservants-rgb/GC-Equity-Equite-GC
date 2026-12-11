@@ -25,7 +25,12 @@ if(original){
      expected=expected.replace(negativeOption,neutralOption+negativeOption)
        .replace(labelAnchor,neutralBlock+labelAnchor);
    }
-   assert.equal(result,expected,'Only exact authorized navigation/neutral-response changes are permitted');
+   const railHook='<link rel="stylesheet" href="section-rail.css"><script src="section-rail.js" defer></script>';
+   if(!prior.includes(railHook)&&result.includes(railHook)){
+     assert.equal(expected.split('</head>').length,2);
+     expected=expected.replace('</head>',railHook+'</head>');
+   }
+   assert.equal(result,expected,'Only exact authorized navigation, neutral response and rail hook changes are permitted');
 }
 const base=process.env.REN_TEST_BASE||'http://127.0.0.1:8377/';
 (async()=>{
@@ -39,12 +44,23 @@ const base=process.env.REN_TEST_BASE||'http://127.0.0.1:8377/';
    assert.equal(await index.count(),1);
    assert.equal(await index.getAttribute('aria-label'),lang==='fr'?'Sur cette page':'On this page');
    assert.equal(await p.locator('main nav.data-nav').count(),0);
+   const rail=p.locator('main details.ren-reader-rail');
+   const hasRail=await rail.count()===1;
+   if(hasRail){
+     assert.equal(await rail.locator('a').count(),12);
+     assert.equal(await rail.evaluate(el=>el.open),width>=1100);
+     if(width>=1100)assert.equal(await rail.evaluate(el=>getComputedStyle(el).position),'sticky');
+     assert.equal(await rail.locator('a[aria-current="location"]').count(),1);
+   }
    for(const section of ['representation','careers','workplace','organizations','contribute','resources','sources']){
      const link=index.locator('a[href="#'+section+'"]');
      assert.equal(await link.count(),1,section);
-     await link.click();
+     if(hasRail&&width<1100&&!await rail.evaluate(el=>el.open))await rail.locator('summary').press('Enter');
+     await link.press('Enter');
+     if(hasRail&&width<1100)assert.equal(await rail.evaluate(el=>el.open),false);
      await p.waitForFunction(s=>location.hash==='#'+s,section);
      assert.equal(await p.locator('#'+section).count(),1);
+     if(hasRail) await p.waitForFunction(s=>document.querySelector('main .ren-reader-rail [aria-current="location"]')?.hash==='#'+s,section);
    }
    const trend=p.locator('.trend-panel:has(svg[role="img"])').first();
    await trend.waitFor();
