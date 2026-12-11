@@ -115,7 +115,16 @@ S['representation'] = '''<section class="view" id="view-representation">
       <div class="ctl"><label for="repTier">Taille de l’organisme</label><select id="repTier"><option value="all">Tous les organismes</option><option value="xl">Très grands (10 000 et plus)</option><option value="l">Grands (5 000 à 9 999)</option><option value="m">Moyens (1 000 à 4 999)</option><option value="s">Petits (moins de 1 000)</option></select></div>
       <div class="ctl"><label for="repSort">Ordre</label><select id="repSort"><option value="gap">Du plus loin sous la disponibilité au plus proche</option><option value="rep">De la représentation la plus élevée à la plus basse</option><option value="name">Organisme (A à Z)</option></select></div>
     </div>
-    <div id="repChart"></div>
+    <details id="repReadoutToggle" hidden><summary>Consulter ou imprimer le tableau</summary>
+    <div id="repReadout" data-no-visual class="tblwrap" role="region" tabindex="0" aria-label="Représentation autochtone par organisme" hidden>
+      <table><caption>Représentation autochtone par organisme</caption><thead><tr><th scope="col">Organisme</th><th scope="col" class="num">Représentation (%)</th><th scope="col" class="num rep-print-col">Effectif de l’organisme</th><th scope="col" class="num rep-print-col">Écart par rapport à 4,0 % (points)</th></tr></thead><tbody></tbody></table>
+    </div>
+      <div class="actionbar"><button type="button" id="repPrint">Imprimer ce tableau</button></div>
+    </details>
+    <details id="repChartExpanded" open hidden><summary>Graphique de la représentation</summary>
+      <p id="repChartHint">Le graphique présente jusqu’à 45 organismes. Faites défiler horizontalement pour voir le graphique en entier.</p>
+      <div id="repChart" role="region" tabindex="0" aria-label="Graphique de la représentation autochtone par organisme" aria-describedby="repChartHint"></div>
+    </details>
     <div id="repSummary" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
     <div class="actionbar" style="margin-top:10px"><button type="button" id="repFilteredCsv">Télécharger les résultats affichés (CSV)</button> <button type="button" id="repCsv">Télécharger tous les organismes (CSV)</button></div>
   </div>

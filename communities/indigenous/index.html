@@ -173,6 +173,66 @@ dd{margin-left:0;color:var(--ink-soft);font-size:14.5px}
   .print-only{display:block!important}
 }
 .print-only{display:none}
+/* Detached experiment: preserve data and chart geometry; apply display modes only. */
+@media screen and (max-width:360px) {
+  main.wrap .view .card h3 { overflow-wrap:anywhere; }
+}
+html[data-gce-display-theme="dark"] #repChart > svg text { fill:#edf5ff; }
+html[data-gce-display-theme="dark"] #repChart > svg line { stroke:#edf5ff; }
+html[data-gce-display-theme="dark"] #repChart > svg rect { fill:#83bfff; }
+html[data-gce-display-theme="dark"] #repChart > svg rect[fill="#9C0006"] { fill:#ffaaa5; }
+@media (forced-colors:active) {
+  #repChart > svg :is(text,rect) { fill:CanvasText; }
+  #repChart > svg line { stroke:CanvasText; }
+}
+
+/* Keep the chart open by default; offer a compact full-name readout and printable table. */
+#repReadout{max-block-size:min(50vh,18rem);overflow:auto;margin-block:.75rem}
+#repReadout table{table-layout:fixed;font-size:1rem}
+#repReadout caption{text-align:start;font-weight:650;padding:.45rem}
+#repReadout thead th,#repReadout tbody th{font-size:inherit;text-transform:none;letter-spacing:normal;overflow-wrap:anywhere}
+#repReadout tbody th{position:static;background:transparent;color:inherit;font-weight:500;z-index:auto}
+#repReadout thead th:nth-child(2){width:38%}
+#repReadout .rep-print-col{display:none}
+#repChartExpanded{margin-block:.75rem}
+#repChartExpanded > summary{cursor:pointer;padding-block:.35rem;text-wrap:pretty}
+#repChart{max-inline-size:100%;overflow-x:auto}
+#repChart > svg{display:block;width:max(720px,45rem);max-width:none;height:auto;overflow:visible;margin-inline:max(128px,8rem) .5rem;margin-block-start:max(8px,.5rem)}
+#repChart > svg text{font-size:16px}
+#repChart:focus-visible,#repReadout:focus-visible{outline:3px solid var(--focus,#b26900);outline-offset:2px}
+@media print{
+  /* Only the dedicated representation-table action opts into this print layout. */
+  body.gce-rep-print-table > :not(:has(#repReadout)),
+  body.gce-rep-print-table .gce-page-layout > :not(#main),
+  body.gce-rep-print-table #main > :not(#view-representation),
+  body.gce-rep-print-table #view-representation > :not(.card),
+  body.gce-rep-print-table #view-representation > .card > :not(#repReadoutToggle),
+  body.gce-rep-print-table #repReadoutToggle > :not(#repReadout){display:none!important}
+  body.gce-rep-print-table :is(.gce-page-layout,#main,#view-representation,#view-representation > .card,#repReadoutToggle){
+    display:block!important;box-sizing:border-box;width:100%!important;max-width:none!important;
+    margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;
+    overflow:visible!important;break-inside:auto!important
+  }
+  body.gce-rep-print-table #repReadout{
+    max-block-size:none!important;max-inline-size:none!important;overflow:visible!important;
+    margin:0!important;padding:0!important;border:0!important
+  }
+  body.gce-rep-print-table #repReadout table{
+    width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font:9.5pt/1.25 system-ui,sans-serif
+  }
+  body.gce-rep-print-table #repReadout caption{padding:0 0 .5rem;font-size:12pt}
+  body.gce-rep-print-table #repReadout .rep-print-col{display:table-cell}
+  body.gce-rep-print-table #repReadout thead{display:table-header-group}
+  body.gce-rep-print-table #repReadout tr{break-inside:avoid}
+  body.gce-rep-print-table #repReadout :is(th,td){
+    position:static;font-size:9.5pt;white-space:normal!important;overflow-wrap:anywhere;
+    word-break:normal;hyphens:auto;padding:3pt 4pt;letter-spacing:normal
+  }
+  body.gce-rep-print-table #repReadout thead th:nth-child(1){width:44%}
+  body.gce-rep-print-table #repReadout thead th:nth-child(2){width:21%}
+  body.gce-rep-print-table #repReadout thead th:nth-child(3){width:14%}
+  body.gce-rep-print-table #repReadout thead th:nth-child(4){width:21%}
+}
 /* department profile + confidence + signal styling */
 .profile-strip{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .profile-strip>div{flex:1;min-width:150px;background:#F1F2EE;border-radius:8px;padding:10px 13px}
@@ -276,7 +336,16 @@ header.site .tag{color:#cdd6e4;margin:0;font-size:14px}
       <div class="ctl"><label for="repTier">Size band</label><select id="repTier"><option value="all">All organizations</option><option value="xl">Very large (10,000+)</option><option value="l">Large (5,000–9,999)</option><option value="m">Medium (1,000–4,999)</option><option value="s">Small (under 1,000)</option></select></div>
       <div class="ctl"><label for="repSort">Order</label><select id="repSort"><option value="gap">Furthest below availability first</option><option value="rep">Highest representation first</option><option value="name">Organization (A–Z)</option></select></div>
     </div>
-    <div id="repChart"></div>
+    <details id="repReadoutToggle" hidden><summary>Read or print the table</summary>
+    <div id="repReadout" data-no-visual class="tblwrap" role="region" tabindex="0" aria-label="Indigenous representation by organization" hidden>
+      <table><caption>Indigenous representation by organization</caption><thead><tr><th scope="col">Organization</th><th scope="col" class="num">Representation (%)</th><th scope="col" class="num rep-print-col">Employees</th><th scope="col" class="num rep-print-col">Gap from 4.0% (points)</th></tr></thead><tbody></tbody></table>
+    </div>
+      <div class="actionbar"><button type="button" id="repPrint">Print this table</button></div>
+    </details>
+    <details id="repChartExpanded" open hidden><summary>Representation chart</summary>
+      <p id="repChartHint">The chart shows up to 45 organizations. Scroll sideways to see the whole chart.</p>
+      <div id="repChart" role="region" tabindex="0" aria-label="Chart of Indigenous representation by organization" aria-describedby="repChartHint"></div>
+    </details>
     <div id="repSummary" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
     <div class="actionbar" style="margin-top:10px"><button type="button" id="repFilteredCsv">Download current results (CSV)</button> <button type="button" id="repCsv">Download all organizations (CSV)</button></div>
   </div>
@@ -617,6 +686,17 @@ window.addEventListener("hashchange",openIndigenousLegacyDestination);
     return rows.sort(sort==="gap"?sortByGap:sort==="rep"?(a,b)=>b.rep-a.rep:(a,b)=>a.disp.localeCompare(b.disp,FR?"fr":"en"));
   }
   function render(){const rows=currentRows();
+    const readout=$('#repReadout'), tbody=readout.querySelector('tbody');
+    tbody.replaceChildren(...rows.map(o=>{
+      const tr=document.createElement('tr'), name=document.createElement('th');
+      name.scope='row';name.textContent=o.disp;tr.append(name);
+      [NF(o.rep),String(o.n),NF((o.rep-WFA_I).toFixed(1))].forEach((value,i)=>{
+        const td=document.createElement('td');
+        td.className=i?'num rep-print-col':'num';td.textContent=value;tr.append(td);
+      });
+      return tr;
+    }));
+    readout.hidden=false;$('#repReadoutToggle').hidden=false;$('#repChartExpanded').hidden=false;
     const show=rows.slice(0,45),scaleMax=Math.max(8,...show.map(o=>o.rep))*1.05;
     const W=720,rh=20,pl=250,pr=44,pt=18,h=pt+show.length*rh+6,bx=WFA_I/scaleMax*(W-pl-pr)+pl;
     let svg=`<svg viewBox="0 0 ${W} ${h}" width="100%" role="img" aria-label="${T("Indigenous representation by organization against 4.0% workforce availability.","Représentation autochtone par organisme, comparée à la disponibilité de 4,0 % de la main-d’œuvre.")}">`;
@@ -635,6 +715,16 @@ window.addEventListener("hashchange",openIndigenousLegacyDestination);
   }
   $("#repFilteredCsv").addEventListener("click",()=>exportRepresentation(T("indigenous-representation-current-results.csv","autochtones-representation-resultats-affiches.csv"),currentRows()));
   $("#repCsv").addEventListener("click",()=>exportRepresentation(T("indigenous-representation.csv","autochtones-representation.csv"),rows0.slice().sort(sortByGap)));
+  $("#repPrint").addEventListener("click",()=>{
+    const section=$("#view-representation"), body=document.body;
+    const clear=()=>{
+      section.classList.remove("printing");body.classList.remove("gce-rep-print-table");
+      window.removeEventListener("afterprint",clear);
+    };
+    section.classList.add("printing");body.classList.add("gce-rep-print-table");
+    window.addEventListener("afterprint",clear,{once:true});
+    try{window.print();}catch(e){clear();throw e;}
+  });
   render();
 })();
 
