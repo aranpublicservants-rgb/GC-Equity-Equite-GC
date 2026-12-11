@@ -78,11 +78,13 @@ html[lang^="fr"] #staffing-ar6-context [lang="en"],html:not([lang^="fr"]) #staff
 <li><a href="#students" data-i18n="jumpStudents">Students</a></li>
 <li><a href="#organizations" data-i18n="jumpOrg">By organization</a></li>
 <li><a href="#snps-groups" data-i18n="jumpSnps">Staffing survey by group</a></li>
+<li><a href="#snps-2025-barriers-participation"><span lang="en" class="snps-detail-en">Staffing survey: barriers and participation</span><span lang="fr" class="snps-detail-fr">Sondage sur la dotation : obstacles et participation</span></a></li>
 <li><a href="#staffing-volumes" data-ar1-en="Hiring and tenure" data-ar1-fr="Embauche et durée d’emploi">Hiring and tenure</a></li>
 <li><a href="#staffing-activities-by-region" data-ar1-en="Staffing activities by region" data-ar1-fr="Activités de dotation par région">Staffing activities by region</a></li>
 <li><a href="#staffing-first-official-language-region"><span lang="en" class="gce-next-en">Staffing by official language</span><span lang="fr" class="gce-next-fr">Dotation selon la langue officielle</span></a></li>
 <li><a href="#psc-acting-appointments"><span lang="en" class="gce-acting-en">Acting appointments</span><span lang="fr" class="gce-acting-fr">Nominations intérimaires</span></a></li>
 <li><a href="#lateral-downward-transfers-by-occupation"><span lang="en" class="gce-next-en">Lateral and downward moves</span><span lang="fr" class="gce-next-fr">Mutations latérales et régressives</span></a></li>
+<li><a href="#hiring-promotions-by-occupation"><span lang="en" class="gce-next-en">Hiring and promotions by occupation</span><span lang="fr" class="gce-next-fr">Embauche et promotions par groupe professionnel</span></a></li>
 <li><a href="#staffing-performance" data-en="Staffing indicators" data-fr="Indicateurs de dotation">Staffing indicators</a></li>
 <li><a href="#st-static-title" data-en="Published tables without filters" data-fr="Tableaux publiés sans filtres">Published tables without filters</a></li>
 <li><a href="#files" data-i18n="jumpFiles">All data files</a></li>
@@ -691,10 +693,79 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
   <noscript><p>Use the original file below. / Utilisez le fichier original ci-dessous.</p></noscript>
   <p>GC-0210: <a data-ar1bb-moves-source href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/ded1b8b4-df88-4149-87f0-b28c9006e29f">Publisher dataset</a> · <a href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html" data-ar1bb-moves-method>Publisher methodology</a> · <a href="data/psc/ar1bb.csv" download data-ar1bb-moves-original>Download the full published file, all activity types (CSV)</a></p>
 </section>
+<section id="hiring-promotions-by-occupation" class="cta-section" aria-labelledby="ar1bb-hp-title">
+  <style>
+    #hiring-promotions-by-occupation{border-top:2px solid #b23844;padding-top:1rem;min-width:0}
+    #hiring-promotions-by-occupation .ar1bb-hp-filters{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:1rem;min-width:0}
+    #hiring-promotions-by-occupation .ar1bb-hp-filters label{flex:1 1 11rem;min-width:0}
+    #hiring-promotions-by-occupation select{display:block;width:100%;max-width:100%}
+    #hiring-promotions-by-occupation table{width:100%;table-layout:fixed}
+    #hiring-promotions-by-occupation td,#hiring-promotions-by-occupation th{overflow-wrap:anywhere}
+    #hiring-promotions-by-occupation td:last-child,#hiring-promotions-by-occupation th:last-child{text-align:right;width:33%}
+    #hiring-promotions-by-occupation [data-ar1bb-hp-held]{text-align:start;font-size:.925em}
+    #hiring-promotions-by-occupation button{margin-top:.65rem}
+  </style>
+  <h2 id="ar1bb-hp-title" data-ar1bb-hp-title>Hiring and promotions by occupational group</h2>
+  <p data-ar1bb-hp-lead>Choose an activity, fiscal year and region to see the counts the Public Service Commission published for each occupational group.</p>
+  <p data-ar1bb-hp-scope>These counts are staffing activities, not people or appointment rates. The source covers term and indeterminate staffing and excludes casual and student hires. The Executive (EX) category includes EX and GX appointments. Unknown means the region was not recorded. Unlisted results are not zero.</p>
+  <p data-ar1bb-hp-held>For three results in the National Capital Region, the publisher lists two counts under the same Executive label. The table does not choose or combine them. Both entries are in the original file.</p>
+  <div data-ar1bb-hp data-no-visual></div>
+  <noscript><p>Use the original file below. / Utilisez le fichier original ci-dessous.</p></noscript>
+  <p>GC-0210: <a data-ar1bb-hp-source href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/ded1b8b4-df88-4149-87f0-b28c9006e29f">Publisher dataset</a> · <a href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html" data-ar1bb-hp-method>Publisher methodology</a> · <a href="data/psc/ar1bb.csv" download data-ar1bb-hp-full>Download the full published file, all activity types (CSV)</a></p>
+</section>
 <section id="wave3-psc" class="gce-wave-mount" data-gce-wave="wave3" data-gce-views="psc_ar1_org_activities,psc_dashboard_org_flows,psc_ar1_separations_and_ex_lang,psc_priority_vha_drf,psc_ar6_applicants_and_audits,psc_special_studies_ee">
   <p><a href="data/wave3-psc-staffing-2026-12/psc-ar1-staffing-activities-and-org-flows.csv">Download verified PSC staffing CSV dataset / Télécharger le fichier CSV vérifié de la CFP</a></p>
 </section>
 
+<section id="snps-2025-barriers-participation" class="gce-2025-survey-detail" aria-labelledby="snps-2025-barriers-participation-title">
+  <style>
+    html[lang^="fr"] :is(a[href="#snps-2025-barriers-participation"],#snps-2025-barriers-participation-title) .snps-detail-en,
+    html:not([lang^="fr"]) :is(a[href="#snps-2025-barriers-participation"],#snps-2025-barriers-participation-title) .snps-detail-fr{display:none}
+  </style>
+  <h2 id="snps-2025-barriers-participation-title"><span lang="en" class="snps-detail-en">Staffing survey: barriers and participation</span><span lang="fr" class="snps-detail-fr">Sondage sur la dotation : obstacles et participation</span></h2>
+<section id="snps-2025-staffing-barrier-stages" class="cta-section" data-no-visual aria-labelledby="snps-stages-title">
+  <style>
+        #snps-2025-staffing-barrier-stages{border-top:2px solid #b23844;padding-top:1rem;min-width:0}
+        #snps-2025-staffing-barrier-stages label,#snps-2025-staffing-barrier-stages select{display:block}
+        #snps-2025-staffing-barrier-stages select{max-width:100%;margin-bottom:.55rem}
+        #snps-2025-staffing-barrier-stages table{width:100%;table-layout:fixed}
+        #snps-2025-staffing-barrier-stages :is(th,td){overflow-wrap:anywhere}
+        #snps-2025-staffing-barrier-stages th[scope=row]{text-align:start}
+        #snps-2025-staffing-barrier-stages td{text-align:end}
+        html[lang^=fr] #snps-2025-staffing-barrier-stages [lang=en],html:not([lang^=fr]) #snps-2025-staffing-barrier-stages [lang=fr]{display:none}
+      </style>
+      <h2 id="snps-stages-title"><span lang="en">Where were staffing barriers reported?</span><span lang="fr">À quelles étapes a-t-on signalé des obstacles à la dotation?</span></h2>
+  <p><span lang="en">2025 Staffing and Non-Partisanship Survey. These results describe federal public service respondents who said they experienced biases or barriers in a staffing process. They could select more than one stage. Percentages do not add to 100%.</span><span lang="fr">Sondage sur la dotation et l’impartialité politique de 2025. Ces résultats concernent les répondants de la fonction publique fédérale qui ont indiqué avoir subi des préjugés ou des obstacles dans un processus de dotation. Ils pouvaient choisir plusieurs étapes. Les pourcentages ne s’additionnent pas à 100 %.</span></p>
+  <p><span lang="en">Weighted bases are not headcounts. These are survey responses, not rates for all candidates. An unpublished result is not zero.</span><span lang="fr">Les bases pondérées ne sont pas des nombres de personnes. Il s’agit de réponses au sondage, non de taux pour l’ensemble des candidats. Un résultat non publié ne signifie pas zéro.</span></p>
+  <div data-snps-stages-view></div>
+  <p><a href="data/snps-2025-staffing-barrier-stages.csv" download><span lang="en">Download all stages and groups (bilingual CSV)</span><span lang="fr">Télécharger toutes les étapes et tous les groupes (CSV bilingue)</span></a></p>
+  <p><a lang="en" href="https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22">Public Service Commission datasets</a><a lang="fr" href="https://ouvert.canada.ca/data/fr/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22">Jeux de données de la Commission de la fonction publique</a></p>
+</section>
+<section id="snps-2025-promotion-reasons" class="cta-section" aria-labelledby="snps-promotion-title">
+  <style>
+    #snps-2025-promotion-reasons{border-top:2px solid #b23844;padding-top:1rem;min-width:0}
+    html:not([lang^="fr"]) #snps-2025-promotion-reasons .spr-fr,html[lang^="fr"] #snps-2025-promotion-reasons .spr-en{display:none}
+    #snps-2025-promotion-reasons [data-spr-controls]{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:1rem}
+    #snps-2025-promotion-reasons [data-spr-controls]>div{flex:1 1 16rem;min-width:0}
+    #snps-2025-promotion-reasons [data-spr-controls] label{display:block}
+    #snps-2025-promotion-reasons select{display:block;width:100%;max-width:100%}
+    #snps-2025-promotion-reasons table{width:100%;table-layout:fixed}
+    #snps-2025-promotion-reasons td,#snps-2025-promotion-reasons th{overflow-wrap:anywhere}
+    #snps-2025-promotion-reasons td:not(:first-child){text-align:right}
+    #snps-2025-promotion-reasons button{margin-block:.6rem}
+  </style>
+  <h2 id="snps-promotion-title"><span lang="en" class="spr-en">Why employees did not take part in advertised promotion processes</span><span lang="fr" class="spr-fr">Pourquoi des employés n’ont pas participé à des processus annoncés de promotion</span></h2>
+  <p><span lang="en" class="spr-en">Choose a breakdown and a reason to compare published survey responses across the federal public service. The survey asked employees who said they did not take part in an advertised promotion process between April 1, 2024, and March 31, 2025.</span><span lang="fr" class="spr-fr">Choisissez une ventilation et une raison pour comparer les réponses publiées dans l’ensemble de la fonction publique fédérale. La question s’adressait aux employés ayant déclaré ne pas avoir participé à un processus annoncé de promotion du 1er avril 2024 au 31 mars 2025.</span></p>
+  <p><span lang="en" class="spr-en">Respondents could select more than one reason. Do not add the percentages. Groups can overlap. A published 0% can reflect rounding. These results do not show why a person received or did not receive a promotion. The weighted base applies to this question; it is not a count of people.</span><span lang="fr" class="spr-fr">Les répondants pouvaient choisir plusieurs raisons. Il ne faut pas additionner les pourcentages. Les groupes peuvent se chevaucher. Un résultat publié de 0 % peut être dû à l’arrondissement. Ces résultats n’expliquent pas pourquoi une personne a obtenu ou non une promotion. La base pondérée porte sur cette question; elle ne correspond pas à un nombre de personnes.</span></p>
+  <div data-spr-app data-no-visual></div>
+  <noscript><p><span lang="en" class="spr-en">Use the full results download below.</span><span lang="fr" class="spr-fr">Téléchargez le fichier complet ci-dessous.</span></p></noscript>
+  <p>
+    <a href="assets/snps-2025-promotion-reasons.csv" download><span lang="en" class="spr-en">Download all published results in this view (CSV)</span><span lang="fr" class="spr-fr">Télécharger tous les résultats publiés de cette section (CSV)</span></a>
+    <span aria-hidden="true"> · </span>
+    <a href="https://www.canada.ca/en/public-service-commission/services/staffing-and-non-partisanship-survey/2025-staffing-non-partisanship-survey.html" lang="en" class="spr-en">2025 survey questions and eligibility</a><a href="https://www.canada.ca/fr/commission-fonction-publique/services/sondage-dotation-et-impartialite-politique/sondage-dotation-impartialite-politique-2025.html" lang="fr" class="spr-fr">Questions et admissibilité au sondage de 2025</a>
+  </p>
+</section>
+</section>
 <section id="wave6-hist" class="gce-wave-mount" data-gce-wave="wave6" data-gce-views="snps2025_contextual_cuts,snps_historical_2017_2025,snps2021_and_adai_annex_d">
   <p><a href="data/wave6-historical-2026-12/snps-2025-contextual-demographics-fol-region-age-tenure-education-family-religion.csv">Download verified historical CSV dataset / Télécharger le fichier CSV vérifié</a></p>
 </section>
@@ -710,9 +781,12 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
 <script src="assets/gc-ar1ee-staffing-position-language.js" defer></script>
 <script src="assets/gc-ar1bb-acting-occupations.js" defer></script>
 <script src="assets/gc-ar1bb-lateral-moves.js" defer></script>
+<script src="assets/gc-ar1bb-hiring-promotions.js" defer></script>
 <script src="assets/snps-2021-question-lookup.js" defer></script>
 <script src="assets/snps-wave1-subgroups.js?v=20261207" defer></script>
 <script src="gc-workspace.js?v=20261206-one-header"></script>
 <script defer src="assets/gc-waves-evidence.js"></script>
+<script src="assets/snps-2025-staffing-barrier-stages.js" defer></script>
+<script defer src="assets/snps-2025-promotion-reasons.js"></script>
 </body>
 </html>
