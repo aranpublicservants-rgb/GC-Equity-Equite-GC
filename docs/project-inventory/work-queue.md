@@ -900,3 +900,11 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 
 - Survey Explorer’s existing group selector adds a separate 2024 published neutral measure for two executive groups. The 6,694 numeric values cover 79 questions. Some equal the raw answer 3 figure, but other values differ. Rounded response counts describe the question; they are not counts of neutral answers. Suppressed values stay suppressed.
 - Independent primary publisher checks covered the federal public service, ESDC and ISC. The reproducible compact extract matches the original public aggregate extract and Treasury Board coding. The separate Racialized Executives page stays unchanged.
+
+### Staffing: Regional activity, historical occupation, and separate survey measures
+
+- Adds 2,255 published regional counts by previous employment status and new tenure (GC-0209). Counts are staffing activities, not people. That unit label is corrected on the 104 existing national results; no national totals change or are added.
+- Adds 159 historic regional recruitment counts (GC-0203), with student hires separate from appointments. Excludes 56 records already shown in newer sources and six Recruitment of Policy Leaders records where the reporting method changed.
+- Adds 793 published historical counts by occupational group (GC-0199). The original 2015–16 Executive promotions key has two figures, 717 and 1, under identical labels. Both stay in the original. The new table does not give a number for the key; replaces no source value, and the existing Wave 3 derived export omits the unsupported sum of 718.
+- Adds 335 published GC-0303 study figures, with appointment shares separate from subgroup counts, and the 15 suppressed cells preserved. One conflicting publisher subgroup label across the English and French versions (30 slots) remains outside this scoped reader.
+- Adds 100 published 2025 assessment-related survey results for reasons respondents did not request accommodation (GC-0145). The question applies to the respondents identified by the original survey, not the federal workforce or hiring decisions. The prior 465-item candidate is not restored. The existing survey readers remain untouched.
