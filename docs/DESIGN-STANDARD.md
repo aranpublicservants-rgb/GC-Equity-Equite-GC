@@ -10,11 +10,21 @@ The site must feel like one coherent, user-friendly resource. Write and design f
 
 This update replaces conflicting earlier design proposals. Existing source safeguards, privacy rules, approved exclusions and the tested pull-request release policy in [AGENTS.md](../AGENTS.md) still apply. Writing this standard does not establish that every existing page already meets it.
 
-## ARAN reference for the site-wide design review
+## Canonical visual reference — December 11, 2026
 
-The [ARAN site](https://aranpublicservants-rgb.github.io/aran-raar/) is the reference for the reading order and visual rhythm. Use the actual rendered English and French pages, not an earlier stylesheet rule hidden by later rules. In the default display, ARAN uses white paper, navy text (`#173044`), a light-blue to white hero (`#EAF3FB` to `#FFFFFF`), soft blue-gray section surfaces (`#F1F6F9`), and system fonts. Its body text has 1.65 line spacing; headings use weight 650 and roughly 1.23 line spacing.
+The owner's designated visual reference is [GC Equity: Data sources](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/sources.html?lang=en), in both languages, including shared shell styles overriding legacy inline styles. This supersedes conflicting ARAN or recourse visual references, not source integrity, release, navigation or evidence requirements.
 
-Apply these treatments with the existing GC Equity shell. Keep the GC Equity title panel, landing cards, left contents menu, red evidence divider and accessible display options. Do not copy ARAN branding or alter chart scales, sources or values. Use roomier section spacing when it clarifies the reading order; do not put a second heading or two dividers around the same table. A shared style update does not verify the reading order or usability of every page.
+- One shared header, assistant, language and display controls; one page title and short purpose statement; one desktop left contents menu and mobile equivalent. Keep the approved three-card homepage exception and cloud hero.
+- White paper, navy text `#173044`, pale-blue title panel `#E2EFF9`, light-blue accents `#EAF3FB`, soft blue-grey section headings `#F1F6F9`, identity/chart blue `#2D6099`, red evidence separators `#B23844`, muted red outlines `#B7858B`. Title panel: thin outline and 3px red bottom rule. Section headings: 1px muted-red bottom edge, modest rounded top corners, consistent padding. One 2px red separator between evidence blocks, not within a chart/table pair. Preserve dark and high-contrast themes.
+- Use `system-ui,-apple-system,"Segoe UI",Arial,sans-serif`; primary and section headings weight 650, line-height 1.23, letter spacing -0.015em; body line-height 1.65. Responsive sizes, sentence case, semantic H1/H2/H3 hierarchy.
+- Divide topics by visitor purpose: descriptive H2, short explanation, related destinations in bordered white cards with H3 and short link lists. The source page's four categories (find/download, official reports, methods/coverage, community resources) are examples, not compulsory topics elsewhere. Use an adaptive grid (approximately 260px minimum when space permits, 1rem gap), stacking on phones. Primary evidence stays inline; collapse supporting detail or advanced controls only.
+- Preserve the page's evidence-first order, values, charts, tables, sources, downloads, filters, language variants, routes and specialist tools. Reuse shared shell and components, not the source page's content or legacy CSS.
+
+### Migration and acceptance
+
+Apply safe shared-shell improvements first, then review homepage, source/library and topic hubs, department templates and profiles, equity-group and intersectional pages, comparisons, history and specialist tools. Reconcile overlapping changes with main. Preserve department template contracts, redirects, original archives and separately managed network sites.
+
+For each visitor-facing route record its family, English/French render status, deviations and fixes, content and download preservation, and mobile/desktop/theme checks. Inspect rendered pages, not just stylesheet references. A family is migrated only after route-level verification or tested template plus route-specific regression checks. Run existing site, design, data and browser checks before merge; verify 320/390/1280px, 200% text, both languages and affected dark/high-contrast views. Keep failures visible and verify deployment separately.
 
 ## Page structure
 
@@ -64,9 +74,9 @@ Use the shared GC Equity styles and design tokens:
 | Element | Shared treatment |
 | --- | --- |
 | Page background and content panels | White in light mode |
-| Heading bands | Light blue `#EAF3FB` |
+| Heading bands | Soft blue-grey `#F1F6F9`; light blue `#EAF3FB` for navigation and secondary accents |
 | Homepage hero | Deeper light-blue base `#E2EFF9`, with the approved soft cloud treatment and dark text |
-| Identity, page titles and section-menu accents | Blue `#2D6099` |
+| Identity and section-menu accents | Blue `#2D6099`; title surface `#E2EFF9` with navy text `#173044` |
 | Evidence separators and approved thin outlines | Red `#B23844` |
 | Charts | The existing coordinated blue chart palette, with readable labels and values |
 
