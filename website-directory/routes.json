@@ -516,6 +516,12 @@
     "group": "equity"
   },
   {
+    "path": "communities/filipino/",
+    "en": "Filipino public servants in the federal public service",
+    "fr": "Fonctionnaires philippins dans la fonction publique fédérale",
+    "group": "groups"
+  },
+  {
     "path": "communities/indigenous/",
     "en": "Indigenous Federal Public Servants: Representation and Workplace Experience",
     "fr": "Fonctionnaires autochtones : représentation et expérience au travail",
@@ -1366,6 +1372,12 @@
     "en": "Public Services and Procurement Canada",
     "fr": "Services publics et Approvisionnement Canada",
     "group": "departments"
+  },
+  {
+    "path": "racialized-executives/",
+    "en": "Racialized Executives Network",
+    "fr": "Réseau des cadres racialisés",
+    "group": "groups"
   },
   {
     "path": "racialized-racises/asian/",
