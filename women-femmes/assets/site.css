@@ -254,3 +254,23 @@ details.settings>summary::-webkit-details-marker,details.more>summary::-webkit-d
     overflow-wrap:anywhere;
   }
 }
+
+/* At high zoom, let the two-word Assistant button reflow, not the entire page. */
+@media screen and (max-width:380px) {
+  body.gce-aran.women-aran-pilot #gce-global-shell .women-product-row {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    justify-items:start;
+  }
+  body.gce-aran.women-aran-pilot #gce-global-shell .women-product-row .gce-global-ai-guide {
+    min-inline-size:0!important;
+    max-inline-size:100%;
+    width:max-content;
+    white-space:normal;
+  }
+  body.gce-aran.women-aran-pilot #gce-global-shell .women-product-row .gce-global-ai-guide > span {
+    min-inline-size:0;
+    flex-shrink:1;
+    overflow-wrap:anywhere;
+  }
+}
