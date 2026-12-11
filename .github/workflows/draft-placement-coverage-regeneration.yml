@@ -1,29 +1,63 @@
-name: Draft placement coverage regeneration
+name: Draft placement reconciliation and coverage regeneration
 on:
   push:
     branches: [equity/shared-placements-current-main]
 permissions:
-  contents: read
+  contents: write
 jobs:
   regenerate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Rebuild and verify generated coverage
+      - name: Reconcile only the draft and regenerate from complete checkout
+        shell: bash
         run: |
-          python scripts/apply-view-placements.py --check
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/equity/shared-placements-current-main
+          base=e60b522cc5a9eff5af7e05f8ec118f24f0c88051
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$base"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-commit --no-ff "$base" || test -f .git/MERGE_HEAD
+          python - <<'PY'
+          import subprocess
+          allowed = {'data/checksums.sha256', 'equity-history/index.html', 'organizations.html', 'public-service-employee-survey/index.html', 'racialized-racises/index.html', 'staffing.html'}
+          conflicts = set(subprocess.check_output(['git','diff','--name-only','--diff-filter=U'], text=True).splitlines())
+          if conflicts - allowed:
+              raise SystemExit('Unexpected conflict, preserve draft: ' + str(sorted(conflicts-allowed)))
+          PY
+          # These five pages changed only through generated placements in this PR.
+          # Rebuild on the exact current main versions, preserving new readers.
+          git restore --source="$base" --staged --worktree -- equity-history/index.html organizations.html public-service-employee-survey/index.html racialized-racises/index.html staffing.html data/checksums.sha256
+          test -z "$(git diff --name-only --diff-filter=U)"
+          python scripts/apply-view-placements.py
           python scripts/build-source-page-coverage.py
           python scripts/update-data-checksums.py
+          python scripts/apply-view-placements.py --check
           python scripts/build-source-page-coverage.py --check
           python scripts/update-data-checksums.py --check
-          git diff --stat
+          python scripts/check-site.py
+          git add -u
+          # No unrelated source or page edits relative to main.
+          python - <<'PY'
+          import subprocess
+          base = "e60b522cc5a9eff5af7e05f8ec118f24f0c88051"
+          original = "8f355409ae0bb41a9d67d32288886aa2ade21fec"
+          allowed = set(subprocess.check_output(['git','diff','--name-only','4368dc2f31fa8bd7ff8045e8ba48a829fecdc0fc',original],text=True).splitlines())
+          actual = set(subprocess.check_output(['git','diff','--cached','--name-only',base],text=True).splitlines())
+          if actual - allowed:
+              raise SystemExit('Unexpected paths: ' + str(sorted(actual-allowed)))
+          PY
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$base"
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          git commit -m "Reconcile draft placements and regenerate verified coverage"
+          git push origin "HEAD:$GITHUB_REF"
       - uses: actions/upload-artifact@v4
         with:
           name: regenerated-placement-coverage
@@ -33,5 +67,3 @@ jobs:
             data/checksums.sha256
           if-no-files-found: error
           retention-days: 3
-      - name: Verify full site
-        run: python scripts/check-site.py
