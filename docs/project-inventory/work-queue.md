@@ -934,3 +934,10 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 - The existing byte-preservation test now permits only that exact intended transformation and the previous exact redundant navigation removal, preserving all other bytes. Added browser checks for the public service Q24 published neutral values (10% racialized executives and 6% non-racialized executives), native CSV measure/source and an existing suppressed cell. These are checks against already embedded source values, not an independent publisher re-extraction. Prior candidate source verification is recorded in #715. Fresh site and EN/FR browser checks pending, public release not claimed.
 
 - Independent cross-check against the separately built, publisher-pinned Survey Explorer asset merged in #752: all 6,694 published neutral percentages and response counts, and 3,734 suppressed entries match by exact bilingual organization identity, question ID and executive group; unavailable entries remain unavailable. This is published neutral, not raw answer 3. No new calculation or source values.
+
+
+### CAP-013: Assessment accommodations employees requested and received (GC-0143, GC-0145, GC-0167)
+
+- Adds one bilingual table under Staffing flows on Disability Data. It shows 252 published 2025 survey results across the federal result, disability status and disability type. The default shows 12 measures. The table is preferable to a chart here because the groups can overlap and respondents could choose more than one measure.
+- Keeps Q12C separate from the nearby unrequested-accommodation question, the reasons for not requesting on Staffing and general workplace accommodation guidance. Reported zeros and weighted bases are preserved. Exports include the selected group and all results in this table. The question and Public Service Commission source links remain beside the table.
+- Rebuilt from three pinned releases and the published question dictionary. Local bilingual phone and desktop checks, release checks and public verification are recorded on the pull request. No new government-wide rate or headcount was calculated.
