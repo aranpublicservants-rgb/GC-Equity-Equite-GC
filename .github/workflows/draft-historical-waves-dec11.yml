@@ -15,40 +15,65 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Restore verified historical evidence in draft only
+      - name: Verify existing historical placements and rebuild generated indexes
         shell: bash
         run: |
           set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
           test "$GITHUB_REF" = refs/heads/equity/historical-surveys-bulk-dec11
-          test "$(git rev-parse HEAD^)" = "68a1d58cc2584c2e3a1dcfe4242d4fe6fab273ca"
-          test "$(git rev-parse HEAD^2)" = "e6ad6e1a0805f307239c286dccb41de24246a85d"
+          test "$(git rev-parse HEAD^)" = "f070fc61e3bc1cf66bf6fa9746324cbc6c6002f0"
           test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
-          python scripts/draft-historical-waves-dec11.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-commit --no-ff 1f2ffb848d8f16a9bb8df28d5255566bdb7f456c
+          test -z "$(git diff --name-only --diff-filter=U)"
+          python - <<'PY'
+          import csv, io, json, pathlib, subprocess
+          config=json.loads(pathlib.Path("docs/project-inventory/draft-historical-waves-dec11.json").read_text())
+          report=[]
+          for wave in config:
+              for page, csvpath in wave["pairs"]:
+                  raw=pathlib.Path(csvpath).read_bytes()
+                  assert raw == subprocess.check_output(["git","show",wave["ref"]+":"+csvpath]), csvpath
+                  rows=list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+                  assert len(rows)==wave["rows"], csvpath
+                  assert all(any(k in row.get("source",row.get("source_id","")) for k in wave["ids"]) for row in rows), csvpath
+                  html=pathlib.Path(page).read_text(encoding="utf-8")
+                  relative=csvpath.split("/",1)[1]
+                  assert html.count('href="'+relative+'" download')==2, (page,relative)
+                  if wave["kind"]=="fte":
+                      assert list(rows[0])==["section","fiscal_year","planned_fte","actual_fte","difference_fte","programs_in_file","note","source"], csvpath
+                  report.append({"page":page,"file":csvpath,"rows":len(rows),"kind":wave["kind"],"source_blob_verified":True})
+          assert len(report)==91 and len({x["page"] for x in report})==54
+          pathlib.Path("/tmp/gce-historical-placement-report.json").write_text(json.dumps(report,indent=2))
+          print("Verified",len(report),"exact original CSVs, on",len({x["page"] for x in report}),"profiles")
+          PY
+          python scripts/build-source-page-coverage.py
           python scripts/update-data-checksums.py
           python scripts/reconcile-source-register.py
           python scripts/build-data-coverage.py
+          python scripts/build-source-page-coverage.py
           python scripts/update-data-checksums.py
-          python scripts/reconcile-source-register.py --check
-          python scripts/build-data-coverage.py --check
-          python scripts/update-data-checksums.py --check
           python - <<'PY'
-          import json, subprocess, pathlib
-          allowed=set(json.loads(pathlib.Path("/tmp/gce-historical-allowed.json").read_text()))
-          allowed.update(["data/checksums.sha256","data/source-register-status.json","data-coverage.html"])
+          import pathlib, subprocess
+          allowed={"data/checksums.sha256","data/source-register-status.json","data-coverage.html","data/source-page-coverage.json","data/source-page-coverage.csv"}
           changed=set(subprocess.check_output(["git","diff","--name-only"],text=True).splitlines())
           changed.update(subprocess.check_output(["git","ls-files","--others","--exclude-standard"],text=True).splitlines())
-          assert changed and changed <= allowed, sorted(changed-allowed)
-          pathlib.Path("/tmp/gce-historical-stage").write_text("\n".join(sorted(changed))+"\n")
+          assert changed <= allowed, sorted(changed-allowed)
+          if changed:
+              subprocess.run(["git","add","--",*sorted(changed)],check=True)
           PY
-          git add --pathspec-from-file=/tmp/gce-historical-stage
+          python scripts/reconcile-source-register.py --check
+          python scripts/build-data-coverage.py --check
+          python scripts/build-source-page-coverage.py --check
+          python scripts/update-data-checksums.py --check
           python scripts/check-site.py
           git diff --exit-code
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          test -z "$(git ls-files --others --exclude-standard)"
           test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
-          git commit -m "Place eligible historical survey and workforce evidence without replacing existing profiles"
+          git commit -m "Reconcile historical evidence with released survey improvements and regenerate indexes"
           git push origin "HEAD:$GITHUB_REF"
-      - name: Retain placement and hold report
+      - name: Retain exact CSV verification report
         if: always()
         uses: actions/upload-artifact@v4
         with:
