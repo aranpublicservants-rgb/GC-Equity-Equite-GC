@@ -206,8 +206,8 @@
     const top = rs => rs.slice(0, 3).map(r => `${plain(r.q[lang])} (${pct(r.b)} ${t('compared with', 'contre')} ${pct(r.c)})`).join('; ');
     const items = [];
     items.push([t('Survey answers within the organization', 'Réponses au sondage au sein de l’organisation'),
-      t(`${W().g} at ${orgName(o)} gave the most positive answer at least ${READING_LINE} points less often than ${low(C[local].label)} on ${worse.length} of ${vsLocal.length} questions.`,
-        `Les ${W().g} de ${orgName(o)} ont donné la réponse la plus favorable au moins ${READING_LINE} points moins souvent que ${hasOthers() ? 'les ' + W().o : 'l’ensemble des répondants'} de l’organisation pour ${worse.length} des ${vsLocal.length} questions.`) +
+      t(`At ${orgName(o)}, the share of positive responses from ${low(W().g)} was at least ${READING_LINE} percentage points lower than for ${low(C[local].label)} on ${worse.length} of ${vsLocal.length} questions.`,
+        `La part de réponses positives des ${W().g} de ${orgName(o)} était inférieure d’au moins ${READING_LINE} points de pourcentage à celle ${hasOthers() ? 'des ' + W().o : 'de l’ensemble des répondants'} de l’organisation pour ${worse.length} des ${vsLocal.length} questions.`) +
       (worse.length ? t(' Largest: ', ' Les plus grands écarts : ') + top(worse) + '.' : '')]);
     items.push([t('Compared with the same group across the public service', 'Comparaison avec le même groupe dans l’ensemble de la fonction publique'),
       t(`Results were ${READING_LINE} points or more less positive than for ${low(W().g)} across the public service on ${fw.length} of ${vsPs.length} questions.`, `Les résultats étaient moins favorables, par ${READING_LINE} points ou plus, que ceux des ${W().g} de l’ensemble de la fonction publique pour ${fw.length} des ${vsPs.length} questions.`) +
