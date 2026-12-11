@@ -928,6 +928,14 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 - Local browser checks covered English and Canadian French at 320, 390 or 393, and 1280 pixels. They covered light, dark and high-contrast modes, 200% text on a narrow screen, touch and keyboard interaction, and exact downloaded text. Run the repository simulator test and confirm the public deployment before reporting the redesign as live.
 
 
+### CAP-039 — Published executive survey neutral responses (2026-12-10)
+
+- Current base `0792dc953ca21c928015203c3ba9080d12252121`. Exact #715 page blob `85d3ba751a29ab468a75f743198f27fe472a6310` differs from main only by the bilingual neutral response option and three-line publisher-definition branch. Verified exact whole-file equality after those insertions; embedded data unchanged. Separate REN resource remains outside GC Equity navigation.
+- The existing byte-preservation test now permits only that exact intended transformation and the previous exact redundant navigation removal, preserving all other bytes. Added browser checks for the public service Q24 published neutral values (10% racialized executives and 6% non-racialized executives), native CSV measure/source and an existing suppressed cell. These are checks against already embedded source values, not an independent publisher re-extraction. Prior candidate source verification is recorded in #715. Fresh site and EN/FR browser checks pending, public release not claimed.
+
+- Independent cross-check against the separately built, publisher-pinned Survey Explorer asset merged in #752: all 6,694 published neutral percentages and response counts, and 3,734 suppressed entries match by exact bilingual organization identity, question ID and executive group; unavailable entries remain unavailable. This is published neutral, not raw answer 3. No new calculation or source values.
+
+
 ### CAP-013: Assessment accommodations employees requested and received (GC-0143, GC-0145, GC-0167)
 
 - Adds one bilingual table under Staffing flows on Disability Data. It shows 252 published 2025 survey results across the federal result, disability status and disability type. The default shows 12 measures. The table is preferable to a chart here because the groups can overlap and respondents could choose more than one measure.
