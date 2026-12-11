@@ -5,7 +5,7 @@ on:
 permissions:
   contents: write
 jobs:
-  reconcile:
+  regenerate:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -15,39 +15,53 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Preserve both releases and regenerate the derived files
+      - name: Reapply shared evidence to the latest reviewed visual design
         shell: bash
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/equity/shared-placements-current-main
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "3edb65f8afae0afd64ea8fa6b465118f0bcdfd23"
           test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "261b83a80088ee8bf379a0143c6e46ceccf85083"
+          test "$(git rev-parse HEAD^)" = "f35b1b2bcd8110c3e3aed39662b12597a4c514f2"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          page=accessibility-inclusion/disability-data.html
-          git show 261b83a80088ee8bf379a0143c6e46ceccf85083:$page > /tmp/placements-page
-          git show 2e4d69e7572a213f95a86c8dc25fde8a209dea77:$page > /tmp/base-page
-          git show 3edb65f8afae0afd64ea8fa6b465118f0bcdfd23:$page > /tmp/accommodations-page
-          git merge-file -p /tmp/placements-page /tmp/base-page /tmp/accommodations-page > /tmp/expected-page
-          if ! git merge --no-commit --no-ff 3edb65f8afae0afd64ea8fa6b465118f0bcdfd23; then
+          if ! git merge --no-commit --no-ff a3f5244c5f8f402dd314594107ae0c63fbe74f01; then
             while IFS= read -r path; do
               case "$path" in
-                data/checksums.sha256|data/source-register-status.json|data/source-page-coverage.json|data/source-page-coverage.csv|data-coverage.html)
-                  git checkout --ours -- "$path"; git add "$path" ;;
-                accessibility-inclusion/disability-data.html)
-                  cp /tmp/expected-page "$path"; git add "$path" ;;
+                accessibility-inclusion/disability-data.html|communities/indigenous/fr.html|communities/indigenous/index.html|data/checksums.sha256|racialized-racises/asian/fr.html|racialized-racises/asian/index.html|racialized-racises/index.html|scripts/build-indigenous-fr.py|women-femmes/index.html) ;;
                 *) echo "Unexpected conflict: $path"; exit 1 ;;
               esac
             done < <(git diff --name-only --diff-filter=U)
           fi
-          cmp /tmp/expected-page "$page"
-          git diff 2e4d69e7572a213f95a86c8dc25fde8a209dea77 261b83a80088ee8bf379a0143c6e46ceccf85083 --unified=0 -- "$page" | grep -E '^[+-][^+-]' > /tmp/placement-delta
-          git diff 3edb65f8afae0afd64ea8fa6b465118f0bcdfd23 --unified=0 -- "$page" | grep -E '^[+-][^+-]' > /tmp/merged-delta
-          cmp /tmp/placement-delta /tmp/merged-delta
-          for path in assets/snps-2025-assessment-accommodations-received.csv assets/snps-2025-assessment-accommodations-received.js assets/snps-2025-assessment-accommodations-received.json scripts/build-snps-2025-assessment-accommodations-received.py docs/project-inventory/work-queue.md; do
-            git diff --exit-code 3edb65f8afae0afd64ea8fa6b465118f0bcdfd23 -- "$path"
-          done
+          git checkout a3f5244c5f8f402dd314594107ae0c63fbe74f01 -- accessibility-inclusion/disability-data.html communities/indigenous/fr.html communities/indigenous/index.html data/checksums.sha256 racialized-racises/asian/fr.html racialized-racises/asian/index.html racialized-racises/index.html scripts/build-indigenous-fr.py women-femmes/index.html
+          python - <<'PY'
+          import pathlib, re, subprocess
+          def once(s,a,b):
+              assert s.count(a)==1, (a[:80],s.count(a))
+              return s.replace(a,b)
+          p=pathlib.Path('accessibility-inclusion/disability-data.html')
+          current=p.read_text()
+          earlier=subprocess.check_output(['git','show','261b83a80088ee8bf379a0143c6e46ceccf85083:'+str(p)],text=True)
+          nav=re.search(r'<nav id="disability-section-nav"[\s\S]*?</nav>',earlier).group()
+          entries=re.findall(r'<li><a href="#gce-placed-[^"]+"[\s\S]*?</li>',nav)
+          assert len(entries)==2
+          current_nav=re.search(r'<nav id="disability-section-nav"[\s\S]*?</nav>',current).group()
+          target=re.search(r'<li><a href="#data-explorer"[\s\S]*?</li>',current_nav).group()
+          p.write_text(once(current,target,''.join(entries)+target))
+          p=pathlib.Path('scripts/build-indigenous-fr.py')
+          s=p.read_text()
+          s=once(s,'import html, json, re, sys','import html, importlib.util, json, re, sys')
+          s=once(s,'en = EN.read_text()','''# Shared placement blocks are regenerated separately in each language.
+          spec = importlib.util.spec_from_file_location("gce_placements", ROOT / "scripts/apply-view-placements.py")
+          placements = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(placements)
+          en = placements.BLOCK_RE.sub("", EN.read_text(), count=1)''')
+          s=once(s,"if '--check' in sys.argv:",'''entries, anchors = placements.load_placements()
+          out, _, _ = placements.page_placements(out, OUT.relative_to(ROOT).as_posix(), entries, anchors, placements.load_summaries())
+          if '--check' in sys.argv:''')
+          p.write_text(s)
+          PY
+          python scripts/apply-view-placements.py
+          python scripts/build-indigenous-fr.py --check
           python scripts/apply-view-placements.py --check
           python scripts/build-source-page-coverage.py
           python scripts/update-data-checksums.py
@@ -60,9 +74,13 @@ jobs:
           python scripts/build-source-page-coverage.py --check
           python scripts/update-data-checksums.py --check
           python scripts/check-site.py
-          git add data/checksums.sha256 data/source-register-status.json data/source-page-coverage.json data/source-page-coverage.csv data-coverage.html
+          while IFS= read -r path; do
+            case "$path" in
+              .github/workflows/department-reader-pilot.yml|accessibility-inclusion/disability-data.html|assets/department-depth.js|assets/department-page.js|assets/gc-waves-evidence.js|branch-equity.html|career-development/index-fr.html|career-development/index.html|communities/indigenous/fr.html|communities/indigenous/index.html|data/checksums.sha256|data/placements-applied.json|data/placements/README.md|data/placements/shared-views-cross-placement.json|data/source-page-coverage.csv|data/source-page-coverage.json|data/source-page-holds.json|data/view-summaries.json|duty-to-accommodate/index.html|equity-history/index.html|organizations.html|public-service-employee-survey/index.html|racialized-racises/asian/fr.html|racialized-racises/asian/index.html|racialized-racises/index.html|racism-hazard-prevention/index-fr.html|racism-hazard-prevention/index.html|recourse/fr/index.html|recourse/index.html|scripts/apply-view-placements.py|scripts/build-indigenous-fr.py|scripts/build-source-page-coverage.py|scripts/check-site.py|scripts/wave_lib.py|staffing.html|tests/asian-public-servants.cjs|tests/keyboard-reflow-browser.cjs|women-femmes/index.html|youth-and-students/index.html|.github/workflows/draft-shared-placements-reconcile.yml|data/source-register-status.json|data-coverage.html) git add -- "$path" ;;
+              *) echo "Unexpected candidate change: $path"; exit 1 ;;
+            esac
+          done < <(git diff --name-only a3f5244c5f8f402dd314594107ae0c63fbe74f01)
           git diff --exit-code
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "3edb65f8afae0afd64ea8fa6b465118f0bcdfd23"
           test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
-          git commit -m "Reconcile verified placements with assessment accommodation release"
+          git commit -m "Reapply verified placements to ARAN-style group pages"
           git push origin "HEAD:$GITHUB_REF"
