@@ -692,13 +692,6 @@
     "status": "hosted"
    },
    {
-    "name": "DI_di_disproportionality_index_2017-2025.csv",
-    "path": "data/october-2026/DI_di_disproportionality_index_2017-2025.csv",
-    "bytes": 5715,
-    "kind": "derived",
-    "status": "hosted"
-   },
-   {
     "name": "DI_imputation_estimates_NOT_TBS_PUBLISHED.csv",
     "path": "data/october-2026/DI_imputation_estimates_NOT_TBS_PUBLISHED.csv",
     "bytes": 856,

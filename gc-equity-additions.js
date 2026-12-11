@@ -15,7 +15,6 @@ const FILES={
  pwd:'TBS_disability_subgroups_by_department_2024.csv',
  rep:'TBS_EE_representation_with_WFA_2017-2025.csv',
  ex:'TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv',
- di:'DI_di_disproportionality_index_2017-2025.csv',
  med:'DI_medians_salary_by_group_2017-2025.csv',
  count:'DI_cleaned_imputed_salary_counts_2017-2025.csv',
  imputed:'DI_imputation_estimates_NOT_TBS_PUBLISHED.csv'
@@ -61,8 +60,8 @@ function csvParse(s){
 }
 const data={};let loading=null;
 function load(){
- // The department page uses the subgroup tables; the group summary uses the salary index and medians.
- if(!loading)loading=Promise.all(Object.entries(FILES).filter(([k])=>['ind','pwd','di','med'].includes(k)).map(([k,f])=>fetch(DIR+f).then(r=>{if(!r.ok)throw Error(f+' (HTTP '+r.status+')');return r.text();}).then(t=>{data[k]=csvParse(t);})))
+ // The department page uses the subgroup tables; the group summary uses the estimated salary medians.
+ if(!loading)loading=Promise.all(Object.entries(FILES).filter(([k])=>['ind','pwd','med'].includes(k)).map(([k,f])=>fetch(DIR+f).then(r=>{if(!r.ok)throw Error(f+' (HTTP '+r.status+')');return r.text();}).then(t=>{data[k]=csvParse(t);})))
   .catch(e=>{loading=null;throw e;});
  return loading;
 }
@@ -318,13 +317,10 @@ function glanceSurvey(g){
   (()=>{const n=Math.abs(r.a-r.b),pts=n===1?tr(' point',' point'):tr(' points',n<2?' point':' points');return r.adv>0?tr(n+pts+' less favourable.','Écart de '+n+pts+', moins favorable.'):r.adv<0?tr(n+pts+' more favourable.','Écart de '+n+pts+', plus favorable.'):tr('No difference.','Aucun écart.');})()+'</li>');
 }
 function glanceSalary(g){
- if(!g.di)return [];
- const di=(data.di||[]).filter(r=>r.year_di==='2025'&&r.quintile&&r.quintile!=='NA');
- const top=di.find(r=>r.quintile_label==='Top 20th'),bottom=di.find(r=>r.quintile_label==='Bottom 20th');
+ if(!g.med)return [];
  const med=(data.med||[]).find(r=>r.Year==='2025');
  const out=[];
  const who=g.diAll?tr('Indigenous employees as a whole','l’ensemble des employés autochtones'):'';
- if(top&&bottom)out.push('<li><span class="gc-ghead">'+tr('Salary index, 2025','Indice salarial, 2025')+'</span>'+sep()+(who?who+(isFr()?NBSP+': ':': '):'')+ratio(top['di_'+g.di])+tr(' in the highest fifth of salaries and ',' dans le cinquième supérieur des salaires et ')+ratio(bottom['di_'+g.di])+tr(' in the lowest. An index of 1.00 means the same concentration as all employees.',' dans le cinquième inférieur. Un indice de 1,00 signifie la même concentration que l’ensemble des employés.')+'</li>');
  if(med&&isNum(med[g.med])&&isNum(med['All Employees']))out.push('<li><span class="gc-ghead">'+tr('Estimated median salary, 2025','Salaire médian estimé, 2025')+'</span>'+sep()+(who?who+(isFr()?NBSP+': ':': '):'')+money(med[g.med])+tr(', compared with ',', comparativement à ')+money(med['All Employees'])+tr(' for all employees.',' pour l’ensemble des employés.')+'</li>');
  return out;
 }
@@ -334,14 +330,14 @@ function glance(g){
  if(emp.length)h+='<h5 class="gc-gsub">'+tr('Employment, hiring, promotion, pay and separations','Effectif, embauches, promotions, rémunération et départs')+'</h5><ul class="gc-glance">'+emp.join('')+'</ul>'+
   '<p class="gc-small">'+tr('A ratio compares the group with a benchmark; 1.00 means the same rate. Marked results meet the screening rule used on this site. They show where to look more closely. They do not show the cause.','Un ratio compare le groupe avec un point de comparaison; 1,00 signifie le même taux. Les résultats signalés répondent à la règle de repérage utilisée sur ce site. Ils indiquent où regarder de plus près. Ils n’en indiquent pas la cause.')+goLink('overview','See the employment cycle table','Voir le tableau du cycle d’emploi')+'</p>';
  if(sur.length)h+='<h5 class="gc-gsub">'+tr('Employee survey, 2024','Sondage auprès des employés, 2024')+'</h5><ul class="gc-glance">'+sur.join('')+'</ul><p class="gc-small">'+tr('Differences are between published percentages. They are not tests of statistical significance.','Les écarts sont calculés entre des pourcentages publiés. Il ne s’agit pas de tests de signification statistique.')+goLink(g.key==='black'?'black':(['indigenous','first_nations','metis','inuit'].includes(g.key)?'indigenous':'demo'),'See the survey results','Voir les résultats du sondage')+'</p>';
- if(sal.length)h+='<h5 class="gc-gsub">'+tr('Salary estimates, 2025','Estimations salariales, 2025')+'</h5><ul class="gc-glance">'+sal.join('')+'</ul><p class="gc-small">'+tr('These are estimates from an independent analysis of Treasury Board statistics. They are not Government of Canada data.','Ce sont des estimations tirées d’une analyse indépendante des statistiques du Conseil du Trésor. Ce ne sont pas des données du gouvernement du Canada.')+goLink('di','See the salary index','Voir l’indice salarial')+'</p>';
+ if(sal.length)h+='<h5 class="gc-gsub">'+tr('Salary estimates, 2025','Estimations salariales, 2025')+'</h5><ul class="gc-glance">'+sal.join('')+'</ul><p class="gc-small">'+tr('These are estimates from an independent analysis of Treasury Board statistics. They are not Government of Canada data.','Ce sont des estimations tirées d’une analyse indépendante des statistiques du Conseil du Trésor. Ce ne sont pas des données du gouvernement du Canada.')+'</p>';
  if(!h)h='<p>'+tr('No summary is available for this group.','Aucun résumé n’est disponible pour ce groupe.')+'</p>';
  return h;
 }
 // Detailed sections that matter for each group, in page order. Their titles come from the page itself.
 function detailLinks(g){
- const ids=['groups','profile','flows','ex','salary','di','snps','demo'].concat(g.views||[]);
- const order=['groups','profile','snps','flows','ex','salary','di','demo','intersect','indigenous','black'];
+ const ids=['groups','profile','flows','ex','salary','snps','demo'].concat(g.views||[]);
+ const order=['groups','profile','snps','flows','ex','salary','demo','intersect','indigenous','black'];
  return order.filter(id=>ids.includes(id)).map(id=>{const sec=$('view-'+id);const h=sec&&sec.querySelector('h2');return h?{id,title:h.textContent.replace(/\s+/g,' ').trim()}:null;}).filter(Boolean);
 }
 function setDemo(g){
