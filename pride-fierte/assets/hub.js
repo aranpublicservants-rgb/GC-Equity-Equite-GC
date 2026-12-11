@@ -553,7 +553,7 @@
     document.querySelectorAll('[data-toggle]').forEach(function (b) { b.addEventListener('click', function () { var c = b.getAttribute('data-toggle'); setToggle(c, !root.classList.contains(c)); }); });
     var th = getPref('theme');
     if (['light','dark','contrast'].indexOf(th)===-1) th=null;
-    if (!th) th = (window.matchMedia && window.matchMedia('(prefers-contrast: more)').matches) ? 'contrast' : ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+    if (!th) th = (window.matchMedia && window.matchMedia('(prefers-contrast: more)').matches) ? 'contrast' : 'light';
     setTheme(th);
     setSize(Number(getPref('size') || 0));
     setToggle('easy', getPref('easy') === '1');
