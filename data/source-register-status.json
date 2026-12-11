@@ -9,7 +9,7 @@
   "downloadable": 382,
   "searchable": 243,
   "departmental": 194,
-  "analysis": 253,
+  "analysis": 254,
   "excluded": 156,
   "noEvidence": 0
  },
@@ -930,7 +930,8 @@
    "searchable": false,
    "departmental": 5,
    "analysis": [
-    "scripts/build-department-group-trends.py"
+    "scripts/build-department-group-trends.py",
+    "scripts/build-pses-2020-confirmed-history.py"
    ],
    "excluded": null,
    "analysisReview": "used"
@@ -1068,7 +1069,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-pses-2020-confirmed-history.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -1094,6 +1097,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-pses-2020-confirmed-history.py",
     "scripts/build-wave2-pses.py"
    ],
    "excluded": null,
