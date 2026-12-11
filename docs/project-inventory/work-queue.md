@@ -920,3 +920,9 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 ### GC-0358/0359: Historical full-time equivalents below the program level
 
 - The existing Equity under Austerity page adds 882 distinct 2017–18 full-time-equivalent records below the program level, separate from GC-0360's existing program-level reader. The added rows retain published planned and actual figures, leave one actual and six planned results blank when not published, and exclude spending and descriptions. Language-specific complete and selected employment-only CSVs are available in the same section.
+
+### CAP-025: Layout of the Equity Impact Simulator
+
+- The existing simulator now follows three steps: name two options, compare the four open scenarios and create a record. It uses the shared light-blue headings, white panels and thin red rules. Phone controls stack; computer controls display side by side. The shared site menu, local section menu, language switch and display settings remain.
+- The options, scenario prompts, ratings, source links, safeguards and record actions remain available. The simulator does not send or store what people enter. The download, copy and print controls appear after a record is created. The Systemic Change hub and Decision Equity Check rendered the same content with the old and new shared script.
+- Local browser checks covered English and Canadian French at 320, 390 or 393, and 1280 pixels. They covered light, dark and high-contrast modes, 200% text on a narrow screen, touch and keyboard interaction, and exact downloaded text. Run the repository simulator test and confirm the public deployment before reporting the redesign as live.
