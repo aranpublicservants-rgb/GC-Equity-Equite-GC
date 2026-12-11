@@ -867,3 +867,13 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 - Current base `0792dc953ca21c928015203c3ba9080d12252121` includes #726 (staffing, history and program employment). No overlap in 17 implementation paths with prior base `0d09de79dc92bf8868e3daf94143388a8b8ae6c3`. Exact blobs from #727 (5 successful workflows), #728 (4), and #730 (14). Only two checksums changed; newer inventory retained.
 - #727 preserves nine legacy figures and explicitly verifies two newer Black department comparison charts, labels and downloads. #728 retains 694 AR6 staffing rows and filters, and avoids charting counts and percentages together. #730 consolidates ISC Black employee barrier tools with other ISC group tools, preserving routes, evidence, small-cell safeguards and downloads. Earlier source tests cover 670 PSES values, 21 PSC rows and seven SNPS measures.
 - Combined exact-candidate checks and deployment are separate from the 23 prior successful runs. No direct push to main; do not merge duplicate candidates.
+
+### CAP-008: Occupational hiring and promotions and regional tenure breakdown
+
+- One Staffing view adds 5,236 published external hiring counts and 4,787 promotion counts (GC-0210), by fiscal year, region and occupational group. Three Executive combinations with two official counts under the same source label are shown as unresolved, with no numeric value. The original file retains both records in each case. No totals, percentages or employee counts derive from the affected rows.
+- The existing regional Staffing view optionally shows 1,238 published term and indeterminate activity counts (GC-0216). The published regional totals and original downloads are unchanged. Missing parts of the breakdown are not zero. None of these figures is a count of unique people.
+
+### CAP-008: Two separate 2025 Staffing Survey views on barriers and participation
+
+- One bilingual Staffing entry opens two separate tables: 783 published survey results on the staffing stages respondents identified after reporting a bias or barrier (STA_14C), and 1,420 published results on reasons respondents did not enter an advertised promotion process (STA_06). Each retains exact question scope, its own question-specific weighted base and downloadable results. Respondents could choose multiple reasons. No sum, cause or hiring rate is inferred.
+- The existing acting, regional and language tables stay unchanged. This exact integration passed source checks and 20 local browser cases, including tests for a failed data load and unchanged other readers. GitHub and public verification are separate.
