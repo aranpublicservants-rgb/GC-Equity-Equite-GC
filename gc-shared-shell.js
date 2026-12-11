@@ -67,6 +67,17 @@ function mount(){
    const youthPath=new URL('youth-and-students/',base).pathname;
    const isYouthTopic=location.pathname===youthPath||location.pathname===youthPath+'index.html';
    guide.href=route('index.html',isYouthTopic?'gce-assistant-question':'gce-supporting-tools');
+   // Reuse a page-authored, scoped assistant destination, or the
+   // canonical department link populated from the organization registry.
+   // Never carry an organization from an unrelated visitor's URL.
+   const scoped=[...document.querySelectorAll('main a[href*="gcaScope=org"],[role="main"] a[href*="gcaScope=org"]')].map(a=>{
+    try{return new URL(a.href);}catch{return null;}
+   }).filter(u=>u&&u.origin===location.origin&&u.pathname===new URL('index.html',base).pathname&&u.hash==='#data-assistant'&&u.searchParams.get('gcaScope')==='org'&&u.searchParams.get('gcaOrg')&&!u.searchParams.has('gcaDataset'));
+   const distinct=new Map(scoped.map(u=>[JSON.stringify([u.searchParams.get('gcaOrg'),u.searchParams.get('gcaGroup')||'']),u]));
+   if(distinct.size===1){
+    const u=new URL(distinct.values().next().value.href);
+    u.searchParams.set('lang',fr()?'fr':'en');guide.href=u.href;
+   }
   }
   nav.setAttribute('aria-label',L('GC Equity site navigation','Navigation du site Équité-GC'));
   for(let i=0;i<items.length;i++){const [path,hash,en,f]=items[i],a=links[i];a.textContent=L(en,f);a.href=route(path,hash);const u=new URL(a.href);const current=location.pathname.replace(/index\.html$/,'');const next=u.pathname.replace(/index\.html$/,'');if(next===current&&hash===location.hash.slice(1))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
@@ -97,6 +108,7 @@ function mount(){
     const u=new URL(route('index.html','data-assistant'));u.searchParams.set('gcaScope','org');u.searchParams.set('gcaOrg',org.en);a.href=u.href;
    };
    label();
+   if(guide)guide.href=a.href;
    const title=main.querySelector(':scope > h1,:scope > header:has(h1)');
    const tools=main.querySelector('[data-gce-profile-tools]');
    if(tools)tools.append(paragraph);else if(title)title.after(paragraph);else main.prepend(paragraph);
