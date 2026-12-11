@@ -11,6 +11,7 @@ GC-0003,PSES,public-service-employee-survey/index.html,Integrated,wave6:pses_his
 GC-0004,PSES,agriculture-and-agri-food-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,atlantic-canada-opportunities-agency/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,canada-border-services-agency/index.html,Integrated,wave7:pses_2011_departmental (department profile)
+GC-0004,PSES,canada-energy-regulator/index.html,Download only,data/public-source-archive-2026-11-24/pses2011-dept.xls
 GC-0004,PSES,canada-industrial-relations-board/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,canada-school-of-public-service/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,canadian-dairy-commission/index.html,Integrated,wave7:pses_2011_departmental (department profile)
@@ -35,15 +36,20 @@ GC-0004,PSES,courts-administration-service/index.html,Integrated,wave7:pses_2011
 GC-0004,PSES,cra/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,data-catalogue.html,Download only,data/public-source-archive-2026-11-24/pses2011-dept.xls
 GC-0004,PSES,elections-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
+GC-0004,PSES,environment-and-climate-change-canada/index.html,Download only,data/public-source-archive-2026-11-24/pses2011-dept.xls
 GC-0004,PSES,equity-history/index.html,Integrated,wave7:pses_2011_departmental
 GC-0004,PSES,federal-economic-development-agency-for-southern-ontario/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,financial-consumer-agency-of-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,financial-transactions-and-reports-analysis-centre-of-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
+GC-0004,PSES,global-affairs-canada/index.html,Download only,data/public-source-archive-2026-11-24/pses2011-dept.xls
 GC-0004,PSES,hazardous-materials-information-review-commission/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,health-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,housing-infrastructure-and-communities-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,immigration-and-refugee-board-of-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
+GC-0004,PSES,immigration-refugees-and-citizenship-canada/index.html,Download only,data/public-source-archive-2026-11-24/pses2011-dept.xls
+GC-0004,PSES,impact-assessment-agency-of-canada/index.html,Download only,data/public-source-archive-2026-11-24/pses2011-dept.xls
 GC-0004,PSES,indian-oil-and-gas-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
+GC-0004,PSES,innovation-science-and-economic-development-canada/index.html,Download only,data/public-source-archive-2026-11-24/pses2011-dept.xls
 GC-0004,PSES,international-joint-commission/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,library-and-archives-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,national-capital-commission/index.html,Integrated,wave7:pses_2011_departmental (department profile)
@@ -61,18 +67,22 @@ GC-0004,PSES,parks-canada/index.html,Integrated,wave7:pses_2011_departmental (de
 GC-0004,PSES,parole-board-of-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,passport-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,patented-medicine-prices-review-board-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
+GC-0004,PSES,prairies-economic-development-canada/index.html,Download only,data/public-source-archive-2026-11-24/pses2011-dept.xls
 GC-0004,PSES,privy-council-office/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,public-health-agency-of-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,public-prosecution-service-of-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,public-safety-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,public-service-commission-of-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,public-service-employee-survey/index.html,Integrated,wave7:pses_2011_departmental
+GC-0004,PSES,public-services-and-procurement-canada/index.html,Download only,data/public-source-archive-2026-11-24/pses2011-dept.xls
 GC-0004,PSES,rcmp/index.html,Integrated,wave7:pses_2011_departmental (department profile)
+GC-0004,PSES,registrar-of-the-supreme-court-of-canada/index.html,Download only,data/public-source-archive-2026-11-24/pses2011-dept.xls
 GC-0004,PSES,statistics-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,status-of-women-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,transport-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,transportation-safety-board-of-canada/index.html,Integrated,wave7:pses_2011_departmental (department profile)
 GC-0004,PSES,treasury-board-of-canada-secretariat/index.html,Integrated,wave7:pses_2011_departmental (department profile)
+GC-0004,PSES,veterans-affairs-canada/index.html,Download only,data/public-source-archive-2026-11-24/pses2011-dept.xls
 GC-0005,PSES,data-catalogue.html,Download only,data/public-source-archive-2026-11-24/pses2011-supporting-documentation.xls
 GC-0008,PSES,public-service-employee-survey/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/public-service-employee-survey.html
 GC-0010,PSES,register-copies.html,Citation only,GC-0010; https://www.canada.ca/content/dam/canada/tbs-sct/migration/psm-fpfm/modernizing-modernisation/pses-saff/data/2014-results-resultats.csv
