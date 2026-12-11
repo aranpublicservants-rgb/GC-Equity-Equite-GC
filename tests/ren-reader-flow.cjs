@@ -12,7 +12,20 @@ if(original){
    // Later workflow changes start from the already consolidated page. Such
    // candidates must preserve that page byte for byte.
    assert.ok(removed.length<=1,'The baseline has at most one redundant in-page index');
-   assert.equal(result,prior.replace(pattern,''),removed.length?'Only the redundant in-page index is removed':'The consolidated page remains byte-identical');
+   let expected=prior.replace(pattern,'');
+   const neutralOption="<option data-en=\"Neutral response\" data-fr=\"Réponse neutre\" value=\"neutral\">Neutral response</option>";
+   const negativeOption="<option data-en=\"Negative response\" data-fr=\"Réponse négative\" value=\"negative\">Negative response</option>";
+   const labelAnchor=" const label=metric==='agree'?";
+   const neutralBlock=" if(metric==='neutral'){\n  return names.length?L('Neutral response: ','Réponse neutre : ')+names.join(' + '):L('The publisher does not define a neutral response for this question.','La source ne définit pas de réponse neutre pour cette question.');\n }\n";
+   // The only additional authorized page change is the exact bilingual neutral
+   // option and publisher-defined label. All other bytes must still match.
+   if(!prior.includes(neutralOption)&&result.includes(neutralOption)){
+     assert.equal(expected.split(negativeOption).length,2);
+     assert.equal(expected.split(labelAnchor).length,2);
+     expected=expected.replace(negativeOption,neutralOption+negativeOption)
+       .replace(labelAnchor,neutralBlock+labelAnchor);
+   }
+   assert.equal(result,expected,'Only exact authorized navigation/neutral-response changes are permitted');
 }
 const base=process.env.REN_TEST_BASE||'http://127.0.0.1:8377/';
 (async()=>{
@@ -39,6 +52,30 @@ const base=process.env.REN_TEST_BASE||'http://127.0.0.1:8377/';
    assert.deepEqual(border,['2px','rgb(178, 56, 68)']);
    const download=p.locator('#sources a[download][href="network-data.zip"]');
    assert.equal(await download.count(),1);
+   if(fs.readFileSync(file,'utf8').includes('value="neutral">Neutral response</option>')){
+     const data=await p.locator('#ren-data').evaluate(e=>JSON.parse(e.textContent).pses);
+     const key=Object.keys(data.questions).find(k=>data.questions[k].id==='Q24');
+     const metricIndex=3+data.metrics.indexOf('neutral');
+     assert.ok(metricIndex>=3);
+     const read=(dept,group)=>data.rows.find(r=>String(r[0])===dept&&r[1]===group&&String(r[2])===key)?.[metricIndex];
+     assert.deepEqual([read('0',106),read('0',107)],[10,6]);
+     await p.selectOption('#pses-dept','0');
+     await p.selectOption('#pses-question',key);
+     await p.selectOption('#pses-metric','neutral');
+     assert.match(await p.locator('#question-measure').innerText(),lang==='fr'?/^Réponse neutre :/:/^Neutral response:/);
+     const values=await p.locator('#pses-table tbody tr').evaluateAll(rs=>rs.map(r=>r.cells[1].textContent.trim()));
+     assert.deepEqual(values.map(x=>x.replace(/\s/g,'')),['10%','6%']);
+     const event=p.waitForEvent('download');
+     await p.locator('#pses-download').click();
+     const download=await event;
+     const csv=fs.readFileSync(await download.path(),'utf8');
+     assert.match(csv,lang==='fr'?/Réponse neutre/:/Neutral response/);
+     assert.match(csv,/EEINFODV\.csv/);
+     assert.equal(read('9',106),'X');
+     await p.selectOption('#pses-dept','9');
+     const missing=await p.locator('#pses-table tbody tr').first().locator('td,th').nth(1).innerText();
+     assert.equal(missing,lang==='fr'?'Indisponible':'Unavailable');
+   }
    console.log('REN in-page navigation and evidence',lang,width);
    await p.close();
  }}finally{await browser.close();}

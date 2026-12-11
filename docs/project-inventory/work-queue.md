@@ -877,3 +877,9 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 
 - One bilingual Staffing entry opens two separate tables: 783 published survey results on the staffing stages respondents identified after reporting a bias or barrier (STA_14C), and 1,420 published results on reasons respondents did not enter an advertised promotion process (STA_06). Each retains exact question scope, its own question-specific weighted base and downloadable results. Respondents could choose multiple reasons. No sum, cause or hiring rate is inferred.
 - The existing acting, regional and language tables stay unchanged. This exact integration passed source checks and 20 local browser cases, including tests for a failed data load and unchanged other readers. GitHub and public verification are separate.
+
+
+### CAP-039 — Published executive survey neutral responses (2026-12-10)
+
+- Current base `0792dc953ca21c928015203c3ba9080d12252121`. Exact #715 page blob `85d3ba751a29ab468a75f743198f27fe472a6310` differs from main only by the bilingual neutral response option and three-line publisher-definition branch. Verified exact whole-file equality after those insertions; embedded data unchanged. Separate REN resource remains outside GC Equity navigation.
+- The existing byte-preservation test now permits only that exact intended transformation and the previous exact redundant navigation removal, preserving all other bytes. Added browser checks for the public service Q24 published neutral values (10% racialized executives and 6% non-racialized executives), native CSV measure/source and an existing suppressed cell. These are checks against already embedded source values, not an independent publisher re-extraction. Prior candidate source verification is recorded in #715. Fresh site and EN/FR browser checks pending, public release not claimed.
