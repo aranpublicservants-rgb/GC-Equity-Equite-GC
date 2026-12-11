@@ -104,3 +104,18 @@ td a{overflow-wrap:anywhere}
 @media(max-width:920px){.fieldline{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.nav{gap:11px}.topinner{align-items:flex-start;padding:11px 0;flex-wrap:wrap}}
 @media(max-width:640px){.wrap{width:calc(100% - 30px)}.topinner{gap:8px}.brand{font-size:1rem}.nav{width:100%;gap:10px;justify-content:space-between}.nav a{font-size:.82rem}.hero{padding:43px 0}.choose,.grid,.grid.two,.sourcecols,.fieldline{grid-template-columns:1fr}.main-section{padding:43px 0 54px}.choice{min-height:0;padding:20px}.step{grid-template-columns:39px 1fr;gap:11px;padding:17px}.step-num{height:35px;width:35px;font-size:.95rem}.fact-value{font-size:2.1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.choice{transition:none}}
+
+/* Keep guidance panels and the employee steps readable with enlarged text. */
+@media (max-width: 680px) {
+ #content :is(.choose,.grid,.grid.two,.sourcecols,.fieldline,.step-list) {
+  grid-template-columns: minmax(0, 1fr);
+ }
+ #content .step { grid-template-columns: 43px minmax(0, 1fr); }
+ #content :is(.wrap,.step > div,.panel,#letterText,.choice,input,select) {
+  min-width: 0;
+  max-width: 100%;
+ }
+ #content :is(h1,h2,h3,h4,p,summary,li,a,button,#letterText) {
+  overflow-wrap: anywhere;
+ }
+}
