@@ -225,14 +225,18 @@ a1a76b7c615b3f21316112782aacb1b270672b4a13faf470c6d89dc7d023b247  assets/fswep-b
 d6fe2abec05498066cfc2305457d4d1c4b9796893095915513189cafd056e456  assets/gc-0069-occupation-barriers.js
 e4e1211193f648104a4d82f59da174965321fdc9d187d0f8166d2dac564de4c7  assets/gc-0072-q42-position-language-en.svg
 421ad5b710d08711844cd1c2da666113c245cd6ca4ecc216bce000f74793f301  assets/gc-0072-q42-position-language-fr.svg
+6933179eea69b4ec99ef876dc88cf2252fed2b999f0664314ff6a58109606302  assets/gc-0303-appointments-by-type.js
 f489bc852eee33593b845a4021c05336f04d5c469c6277dd70ba059c1ed84b2f  assets/gc-ar1-breakdowns.js
+dfb63bd4a048995ef4ec6e06bd769f71c873ba69ffc9bb0cf135af2cfad41011  assets/gc-ar1aa-regional-transitions.js
 daa7635faba27a023cc239bdf0433bf12e580a86f19c7461a14b72b6c9824163  assets/gc-ar1b-hiring-population.js
 7f9f1c7406cc142daa65a6677b3c728c45fc46cd42986d08d99d96b3bf0327da  assets/gc-ar1bb-acting-occupations.js
 eca7a1cd0bfcd67f9f90ea6f3db00bf69fcb9ec1acf720e5e4adda854668c11b  assets/gc-ar1bb-hiring-promotions.js
 e6a5294bffa10ba8a8e7ed57d3bb88b2f2bdae43e2812ea96ebeed15c7c40f77  assets/gc-ar1bb-lateral-moves.js
 6bba9106b536e3e50be01caeb8525dbf22ef6c20846f8c8abcf006f7374550f1  assets/gc-ar1dd-staffing-language.js
 7eaf7eea36170429e52f6c5163a61604389e49a07d2f090e25b737bfb4413f61  assets/gc-ar1ee-staffing-position-language.js
+30a25fe00b0ac0d4bb1785617fddf2f6ea6a31169a2a53bfc9b26b2696fe0fd9  assets/gc-ar1p-historical-occupations.js
 0347e5095856f1f66accfd3d6a7ea82d9f6f4edd1028d2d155b35a97202cdf6a  assets/gc-ar1q-staffing.js
+cac38b34d8ee887ea698c756a7fa32ddaef55091942c387ed0bcd657ba3f30bb  assets/gc-ar1t-historical-recruitment.js
 fb3a6a54c54ded3998f855c784b140583f3da5d108f249eccd401a7552250044  assets/gc-ar4-region-share.js
 170f6a756ef4062fbe496c1d5171487be1d53852c18ace044a397686dc2c6b96  assets/gc-hrinfo-workplace.js
 250b04f9b2e424caa2a17678b430ae04cbe6163776ea0cc58f7da3c95135ce11  assets/gc-infobase-program-fte.js
@@ -255,6 +259,9 @@ fc26c1c3084d09843888f561fd1a684d0049aa6f41968e0706872cb15bf85269  assets/q72-org
 94f0c17b961fd83b05716f96bfee2d40ed890e0687b517fa264335a1640b1a58  assets/search-index.json
 42368f177117f4874ef1533e47b79e303ae44f72433ef2d3e61a0117eb9a3b30  assets/semantic-vectors.json
 ba64fc66512b0521109ebcc1e1ddde2dd823cf8f5a4faab0e4c68dd61030461f  assets/snps-2021-question-lookup.js
+69462aaccf3ebc7a1e756a152ac5cb84a0e9400a67c249c1feace2f5d13663c0  assets/snps-2025-assessment-accommodation-disability.csv
+4faa1ffbed66dc90ac7ad8a9fd9742cf087bb75555af341f12dc1fc9a650c030  assets/snps-2025-assessment-accommodation-disability.js
+d1661dabde3966f1acaffaa89021d479a36f8a53556502ee6ffcc78ed0ce16df  assets/snps-2025-assessment-accommodation-disability.json
 bad58a671e2e65ff3cac431589b72e536c83184a5df1b70b1b9c496ab20d9d6b  assets/snps-2025-context-cuts.js
 fdeca6a0f16f66ae5b8e3ecfbf4938004f3823f2a0d4034879ed4f1f94eb2e37  assets/snps-2025-context-cuts.json
 b283a0773c6eda8a730dd94d2d67ef9613cb0f613e4bfdec6bcd401c4ffeafe9  assets/snps-2025-federal-disability-status-sta-14a.csv
@@ -762,6 +769,8 @@ d8e758f94ed623809f97e5f703612af104e9deecc73ba7bc1b5b193cc9beb2e6  data/psc/vha_1
 d3005edf5eb58242fb9d86144d3c2cd702583aae95bab1727422e2d3332c33af  data/psc/vha_3.csv
 de2c2fa6e3d0f50b3a413eb1d81ae6ebd657eba23f204816828b1db2fca7cfb5  data/psc-acting-appointments-2026-12/annual-groups.csv
 c0e322029d06a654a594150e1818b8d38aa31d0e184b6911f6c2e78652d187a9  data/psc-acting-appointments-2026-12/overall.csv
+b4b6307f4e3cca35fdfd4b631014c7123753da2c3dac8ed4166aaee1512679f5  data/psc-appointments-by-type/gc-0303-appointments-by-type.csv
+c29540766607340d2d249baf0528165e23d0e32592cad6f8e7c9045c9ab62160  data/psc-appointments-by-type/gc-0303-appointments-by-type.json
 f33c125bb7aef7efed85f63096b1bfe808ed58c25dd22d3cdcc2232624a2f5c0  data/psc-derived/ar1bb-acting-occupations.csv
 69d3fc582857d4bf7e3cf24c606b1718b6aff0e4bc9ba335246ba6f7349a5714  data/psc-separations-2022-23/published-departures-en.csv
 658a7beb473f382887f2380b3c181f072ab796bd7836049794698cf429605986  data/psc-separations-2022-23/published-departures-fr.csv
@@ -4190,7 +4199,7 @@ a2fb74679d63ea4cede06456aaddea95e99c9b9e135b52134696d1d90af116bd  data/snps-wave
 0c781d110fbfc2722dae39631a3120bbf551f8e08ff0ace57175169a1a2b40e1  data/snps-wave1-2026-12/snps-wave1-summary.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
-c6573d22fd4d82d686e21b00e3249301b8e35a6b9de3a257af5e6cb50084ec11  data/source-register-status.json
+b64c2da1e8fce9935124a9e7d279ed0047ef87dbc7aace3fa805e8c2ea465389  data/source-register-status.json
 2af455a42aab0be5881e71e5ddd9ee547e5c7afd816720bc5a2f45108908a4b4  data/tbs-departmental-representation-2017-2025.json
 e195ad74f14b636febb3e438e761f2082701d673f19757877dd68e7218b2607a  data/tbs-ee-annual-reports/2021-2022-en.html.gz
 6787e56d35f593335b1d13dfa43b29ab8a56e24602f23789d3151c66d34c95b5  data/tbs-ee-annual-reports/2021-2022-fr.html.gz
@@ -4222,7 +4231,7 @@ d38a51a85a71e8b02ddc208fb827b45030849ae062782ea455932fdb87235267  data/wave2-pse
 cba01ad7130e927f513d99e6f3d2e5af5e51021184038adfb45985ecafcd5cd2  data/wave2-pses-2026-12/pses-2024-executive-levels-ex01-to-ex05.csv
 409ceba5bb78bc86457ccfcf5e8468cde0bdcbe7273df7b9e32b1dd1c81b2a85  data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 f4ef8ccb769d448f127b8109a4817c7626f8d6f4f8c890fe7ae1b92e5d9e57cd  data/wave2-pses-2026-12/wave2-summary.json
-14e925f94aef6a6fabb9f5efa96723baa7b1aeb052924e0eed165b9318763936  data/wave3-psc-staffing-2026-12/psc-ar1-staffing-activities-and-org-flows.csv
+8761d0c440f43b8fce8c801711e038eaefad78a3c7b7a7d591af6deb39f13655  data/wave3-psc-staffing-2026-12/psc-ar1-staffing-activities-and-org-flows.csv
 42a090b9d0c47d95083bf297d03b92c3dcd27f73b81168e16fe694df9d89f204  data/wave3-psc-staffing-2026-12/psc-ar4-equity-funnel-cross-placed.csv
 ddd93b3fc4f3450e8ba038576d76475fd8211d5b19d98be7cedb21f2e1b11c42  data/wave3-psc-staffing-2026-12/psc-ar6-applicants-and-staffing-audits.csv
 5869fa444d2e2c09d213aa7c904df8b3352717ececf05f074994ee7f8eadef97  data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
