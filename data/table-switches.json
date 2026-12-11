@@ -102,6 +102,110 @@
           ]
         ]
       }
+    ],
+    "pride-fierte/index.html": [
+      {
+        "id": "sogi-intersections",
+        "legendEn": "Show 2SLGBTQIA+ employees",
+        "legendFr": "Afficher les employés 2ELGBTQIA+",
+        "tables": [
+          [
+            "t101",
+            "By racial group",
+            "Selon le groupe racial"
+          ],
+          [
+            "t102",
+            "By Indigenous group",
+            "Selon le groupe autochtone"
+          ]
+        ]
+      },
+      {
+        "id": "sogi-staffing-views",
+        "legendEn": "Show views on",
+        "legendFr": "Afficher les opinions sur",
+        "tables": [
+          [
+            "t13",
+            "Merit",
+            "Mérite"
+          ],
+          [
+            "t14",
+            "Fairness",
+            "Équité"
+          ],
+          [
+            "t15",
+            "Transparency",
+            "Transparence"
+          ]
+        ]
+      }
+    ],
+    "racialized-racises/index.html": [
+      {
+        "id": "racialized-staffing-barriers",
+        "legendEn": "Show biases and barriers",
+        "legendFr": "Afficher les préjugés et obstacles",
+        "tables": [
+          [
+            "t12",
+            "By group",
+            "Selon le groupe"
+          ],
+          [
+            "t13",
+            "By prohibited ground",
+            "Selon le motif de distinction illicite"
+          ],
+          [
+            "t14",
+            "By stage of hiring",
+            "Selon l’étape de nomination"
+          ]
+        ]
+      },
+      {
+        "id": "racialized-staffing-views",
+        "legendEn": "Show views on",
+        "legendFr": "Afficher les opinions sur",
+        "tables": [
+          [
+            "t15",
+            "Merit",
+            "Mérite"
+          ],
+          [
+            "t16",
+            "Fairness",
+            "Équité"
+          ],
+          [
+            "t17",
+            "Transparency",
+            "Transparence"
+          ]
+        ]
+      },
+      {
+        "id": "racialized-promotion-gaps",
+        "legendEn": "Show promotion rate differences by",
+        "legendFr": "Afficher les écarts des taux de promotion selon",
+        "tables": [
+          [
+            "t23",
+            "Subgroup and period",
+            "Sous-groupe et période"
+          ],
+          [
+            "t24",
+            "Occupational category and executive pathway",
+            "Catégorie professionnelle et cheminement vers la direction"
+          ]
+        ]
+      }
     ]
   }
 }

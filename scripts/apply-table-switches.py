@@ -68,7 +68,12 @@ def apply(page, groups, check):
             continue
         if check:
             raise SystemExit(f'{page}: group {g["id"]} is not applied; run scripts/apply-table-switches.py')
-        starts = [lead_start(s, wrap_start(s, t[0])) for t in g['tables']]
+        wraps = [wrap_start(s, t[0]) for t in g['tables']]
+        starts = [lead_start(s, w) for w in wraps]
+        # A subheading before the first table belongs to the group unless every
+        # table has its own subheading; then each option carries its own.
+        if any(st == w for st, w in zip(starts, wraps)):
+            starts[0] = wraps[0]
         if starts != sorted(starts):
             raise SystemExit(f'{page} {g["id"]}: tables are not in page order')
         ends = []
