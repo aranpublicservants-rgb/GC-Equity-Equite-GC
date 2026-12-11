@@ -12,7 +12,7 @@ def rowcount(raw):
 def heading_text(fragment):
     return re.sub("<[^>]+>", "", fragment)
 patterns = {
-    "pses": r"(?i)(?:PSES|SAFF|Employee Survey|fonctionnaires fédéraux)\s*(?:de\s*)?2011",
+    "pses": r"(?i)(?:PSES|SAFF|Employee Survey|fonctionnaires fédéraux)[\s,]*(?:de\s*)?2011",
     "staffing": r"(?i)(?:Survey of Staffing|Enquête sur la dotation|Sondage sur la dotation).{0,35}2011",
     "fte": r"(?i)full.time equivalents|équivalents temps plein"
 }
@@ -43,9 +43,13 @@ for wave in CONFIG:
                 raise ValueError("existing different CSV")
             additions = []
             for i,(section,head) in enumerate(zip(wave["sections"],wave["headings"])):
-                if original.count(head)!=1:
+                heads=[head]
+                if wave["kind"]=="pses" and i==1:
+                    heads.append("<h3>Sondage auprès des fonctionnaires fédéraux, 2011")
+                matches=[original.index(x) for x in heads if original.count(x)==1]
+                if len(matches)!=1:
                     raise ValueError("unexpected candidate heading")
-                a=original.index(head)
+                a=matches[0]
                 end=original.find("</ul>",a)
                 if end<0 or end>original.find("</section>",a):
                     raise ValueError("candidate block boundary")
@@ -85,9 +89,10 @@ for wave in CONFIG:
                 if any(re.search(patterns[wave["kind"]],heading_text(x)) for x in headings):
                     raise ValueError("possible duplicate series in current page")
                 anchor='<div class="section-tools">'
-                if section_text.count(anchor)!=1:
-                    raise ValueError("missing or ambiguous section tools")
-                pos=s.index(anchor,start)
+                if section_text.count(anchor)>1:
+                    raise ValueError("ambiguous section tools")
+                # For a section with no print controls, append just before its closing tag.
+                pos=s.index(anchor,start) if section_text.count(anchor)==1 else stop
                 additions.append((pos,"\n"+b))
             result=s
             for pos,b in sorted(additions,reverse=True):

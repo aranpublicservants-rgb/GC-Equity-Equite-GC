@@ -20,7 +20,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/equity/historical-surveys-bulk-dec11
-          test "$(git rev-parse HEAD^)" = "2243fff612734648daa986a7605ebf5f3a559436"
+          test "$(git rev-parse HEAD^)" = "68a1d58cc2584c2e3a1dcfe4242d4fe6fab273ca"
+          test "$(git rev-parse HEAD^2)" = "e6ad6e1a0805f307239c286dccb41de24246a85d"
           test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
           python scripts/draft-historical-waves-dec11.py
           python scripts/update-data-checksums.py
@@ -30,7 +31,6 @@ jobs:
           python scripts/reconcile-source-register.py --check
           python scripts/build-data-coverage.py --check
           python scripts/update-data-checksums.py --check
-          python scripts/check-site.py
           python - <<'PY'
           import json, subprocess, pathlib
           allowed=set(json.loads(pathlib.Path("/tmp/gce-historical-allowed.json").read_text()))
@@ -41,6 +41,7 @@ jobs:
           pathlib.Path("/tmp/gce-historical-stage").write_text("\n".join(sorted(changed))+"\n")
           PY
           git add --pathspec-from-file=/tmp/gce-historical-stage
+          python scripts/check-site.py
           git diff --exit-code
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
