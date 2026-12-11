@@ -1,6 +1,8 @@
 # Work on this repository
 
-## Standing site standard (December 7, 2026)
+## Standing site standard (December 11, 2026)
+
+**Owner's corrected visual reference:** [ARAN homepage](https://aranpublicservants-rgb.github.io/aran-raar/), not the GC Equity Data Sources page. Use the final ARAN stylesheet cascade and its open editorial section structure, typography, spacing, restrained cards, and white/light-blue surfaces. Follow the detailed canonical ARAN visual grammar in the design standard. Preserve the approved GC Equity homepage exception, data integrity, bilingual functionality, navigation and release checks. Do not copy ARAN branding. All substantive pages must be reviewed against this reference; shared CSS alone does not establish completion.
 
 Before any change, read [the GC Equity design and change standard](docs/DESIGN-STANDARD.md). It is the owner's required standard for every human, AI and automated contribution, including pending changes. Apply its plain-language reading flow, shared visual design, inline evidence, thin red separators, simple controls, source-specific comparisons, relevant page placements, direct downloads and bilingual phone/computer checks.
 
