@@ -407,7 +407,9 @@ body:has(.gce-global-language:not([hidden])) [data-gce-native-language]{
  body.gce-department-standard .page-grid>.contents{display:block;position:sticky;top:.75rem;max-height:calc(100dvh - 1.5rem);overflow:auto;padding:.75rem;min-width:0}
  body.gce-department-standard .mobile-jump{display:none!important}
  body.gce-department-standard .gce-dept-original-title{display:none}
- body.gce-department-standard .gce-dept-menu-disclosure>summary{font-weight:750;cursor:pointer;min-height:44px;padding:.55rem .2rem;line-height:1.4}
+ body.gce-department-standard .gce-dept-menu-disclosure>summary{font-weight:750;cursor:pointer;min-height:44px;padding:.55rem .2rem;line-height:1.4;min-inline-size:0;white-space:normal;overflow-wrap:anywhere}
+ body.gce-department-standard :is(.gce-dept-menu-disclosure>summary,.gce-dept-topic a):focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+ body.gce-department-standard .page-grid>article section h2[tabindex="-1"]:focus-visible{outline:3px solid currentColor;outline-offset:2px}
  body.gce-department-standard .gce-dept-topic-list{list-style:none;margin:0;padding:0}
  body.gce-department-standard .gce-dept-topic{margin:.55rem 0 1rem}
  body.gce-department-standard .gce-dept-topic-title{font-size:.86rem;font-weight:750;line-height:1.4;margin:0 0 .3rem;padding:.42rem .5rem;background:var(--gce-page-soft);color:var(--gce-page-ink);border-radius:.3rem}
