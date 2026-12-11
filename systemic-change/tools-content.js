@@ -3041,8 +3041,8 @@ window.GCE_TOOLS = {
     href: "equity-impact-simulator/",
     title: ["Compare the possible effects of decisions", "Comparer les effets possibles des décisions"],
     intro: [
-      "Rate two options for a proposed decision side by side across four scenarios, and record the mitigation. It is a qualitative scenario assessment, not a prediction or a validated risk score.",
-      "Évaluer côte à côte deux options pour une décision proposée selon quatre scénarios, et consigner l’atténuation. C’est une évaluation qualitative de scénarios, non une prévision ni un score de risque validé."
+      "Compare two options for a workplace decision. For each scenario, record your concerns and what you would do to reduce the risk. The tool does not predict outcomes or score risk.",
+      "Comparez deux options pour une décision en milieu de travail. Pour chaque scénario, notez vos préoccupations et ce que vous feriez pour réduire le risque. L’outil ne prédit pas les résultats et ne calcule pas de cote de risque."
     ]
   };
   const at = T.order.indexOf("decision-equity-check") + 1;
@@ -3071,8 +3071,8 @@ window.GCE_TOOLS = {
       type: "record",
       title: ["Create a record", "Produire une fiche"],
       intro: [
-        "The record lists each scenario with the rating of each option, and the mitigation for scenarios you assessed.",
-        "La fiche présente chaque scénario avec l’évaluation de chaque option, et l’atténuation pour les scénarios évalués."
+        "The record lists both ratings for each scenario, along with any actions you entered to reduce the risk.",
+        "La fiche présente les deux évaluations pour chaque scénario, ainsi que les mesures que vous avez saisies pour réduire le risque."
       ]
     }],
     limits: [
