@@ -295,7 +295,7 @@
     min-inline-size:0!important;max-inline-size:100%;width:max-content;white-space:normal;
   }
   body.gce-aran.black-aran-pilot #gce-global-shell .black-aran-product-row .gce-global-ai-guide span {
-    min-inline-size:0;overflow-wrap:anywhere;
+    min-inline-size:0;overflow-wrap:anywhere;flex-shrink:1;white-space:normal;
   }
   body.gce-aran.black-aran-pilot #content :is(.bt-actions,.bt-download,.gce-w1-note,.black-evidence-addition p) {overflow-wrap:anywhere;}
 }
