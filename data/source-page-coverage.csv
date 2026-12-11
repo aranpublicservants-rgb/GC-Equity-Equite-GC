@@ -12997,9 +12997,9 @@ GC-0383,departmental-EE,shared-services-canada/index.html,Integrated,wave4:emplo
 GC-0383,departmental-EE,veterans-affairs-canada/index.html,Integrated,wave4:employers_separate_and_dept_ee (department profile)
 GC-0383,departmental-EE,women-femmes/index.html,Integrated,wave4:employers_separate_and_dept_ee
 GC-0383,departmental-EE,youth-and-students/index.html,Integrated,wave4:employers_separate_and_dept_ee
-GC-0384,departmental-EE,communications-security-establishment/index.html,Download only,data/employer-equity-sources-2026-11/cse/cse-employment-equity-2018.csv; data/employer-equity-sources-2026-11/cse/cse-employment-equity-2019.csv; data/employer-equity-sources-2026-11/cse/cse-employment-equity-2020.csv
+GC-0384,departmental-EE,communications-security-establishment/index.html,Integrated,wave9:cse_ee_representation_2010_2020 (department profile)
 GC-0384,departmental-EE,data-catalogue.html,Citation only,GC-0384
-GC-0389,departmental-EE,canadian-security-intelligence-service/index.html,Download only,data/employer-equity-sources-2026-11/csis/csis-ee-representation-2020.csv
+GC-0389,departmental-EE,canadian-security-intelligence-service/index.html,Integrated,wave9:csis_ee_representation_1989_2019 (department profile)
 GC-0389,departmental-EE,data-catalogue.html,Citation only,GC-0389
 GC-0390,departmental-EE,accessibility-inclusion/disability-data.html,Integrated,wave4:employers_separate_and_dept_ee
 GC-0390,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave4:employers_separate_and_dept_ee (department profile)
@@ -13054,19 +13054,19 @@ GC-0393,departmental-EE,shared-services-canada/index.html,Integrated,wave4:emplo
 GC-0393,departmental-EE,veterans-affairs-canada/index.html,Integrated,wave4:employers_separate_and_dept_ee (department profile)
 GC-0393,departmental-EE,women-femmes/index.html,Integrated,wave4:employers_separate_and_dept_ee
 GC-0393,departmental-EE,youth-and-students/index.html,Integrated,wave4:employers_separate_and_dept_ee
-GC-0395,departmental-EE,canada-school-of-public-service/index.html,Download only,data/employer-equity-sources-2026-11/csps/csps-ee-representation-2018-2019.csv; data/employer-equity-sources-2026-11/csps/csps-ee-representation-2018-2019.xlsx
+GC-0395,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave9:csps_ee_representation_2019_2025 (department profile)
 GC-0395,departmental-EE,data-catalogue.html,Citation only,GC-0395
-GC-0396,departmental-EE,canada-school-of-public-service/index.html,Download only,data/employer-equity-sources-2026-11/csps/csps-ee-representation-2019-2020.csv; data/employer-equity-sources-2026-11/csps/csps-ee-representation-2019-2020.xlsx
+GC-0396,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave9:csps_ee_representation_2019_2025 (department profile)
 GC-0396,departmental-EE,data-catalogue.html,Citation only,GC-0396
-GC-0397,departmental-EE,canada-school-of-public-service/index.html,Download only,data/employer-equity-sources-2026-11/csps/csps-ee-representation-2020-2021.csv; data/employer-equity-sources-2026-11/csps/csps-ee-representation-2020-2021.xlsx
+GC-0397,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave9:csps_ee_representation_2019_2025 (department profile)
 GC-0397,departmental-EE,data-catalogue.html,Citation only,GC-0397
-GC-0398,departmental-EE,canada-school-of-public-service/index.html,Download only,data/employer-equity-sources-2026-11/csps/csps-ee-representation-2021-2022.csv; data/employer-equity-sources-2026-11/csps/csps-ee-representation-2021-2022.xlsx
+GC-0398,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave9:csps_ee_representation_2019_2025 (department profile)
 GC-0398,departmental-EE,data-catalogue.html,Citation only,GC-0398
-GC-0399,departmental-EE,canada-school-of-public-service/index.html,Download only,data/employer-equity-sources-2026-11/csps/csps-ee-representation-2022-2023.csv; data/employer-equity-sources-2026-11/csps/csps-ee-representation-2022-2023.xlsx
+GC-0399,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave9:csps_ee_representation_2019_2025 (department profile)
 GC-0399,departmental-EE,data-catalogue.html,Citation only,GC-0399
-GC-0400,departmental-EE,canada-school-of-public-service/index.html,Download only,data/employer-equity-sources-2026-11/csps/csps-ee-representation-2023-2024.csv; data/employer-equity-sources-2026-11/csps/csps-ee-representation-2023-2024.xlsx
+GC-0400,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave9:csps_ee_representation_2019_2025 (department profile)
 GC-0400,departmental-EE,data-catalogue.html,Citation only,GC-0400
-GC-0401,departmental-EE,canada-school-of-public-service/index.html,Download only,data/employer-equity-sources-2026-11/csps/csps-ee-representation-2024-2025.csv; data/employer-equity-sources-2026-11/csps/csps-ee-representation-2024-2025.xlsx
+GC-0401,departmental-EE,canada-school-of-public-service/index.html,Integrated,wave9:csps_ee_representation_2019_2025 (department profile)
 GC-0401,departmental-EE,data-catalogue.html,Citation only,GC-0401
 GC-0402,departmental-EE,canada-school-of-public-service/index.html,Download only,data/employer-equity-sources-2026-11/csps/csps-ee-representation-data-dictionary-2021-present.xlsx
 GC-0402,departmental-EE,data-catalogue.html,Citation only,GC-0402

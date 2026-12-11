@@ -9,7 +9,7 @@
   "downloadable": 382,
   "searchable": 243,
   "departmental": 194,
-  "analysis": 254,
+  "analysis": 255,
   "excluded": 156,
   "noEvidence": 0
  },
@@ -9451,7 +9451,8 @@
    "searchable": true,
    "departmental": 1,
    "analysis": [
-    "scripts/build-departmental-ee-series.py"
+    "scripts/build-departmental-ee-series.py",
+    "scripts/build-wave9-departmental-ee.py"
    ],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9554,7 +9555,8 @@
    "searchable": true,
    "departmental": 1,
    "analysis": [
-    "scripts/build-departmental-ee-series.py"
+    "scripts/build-departmental-ee-series.py",
+    "scripts/build-wave9-departmental-ee.py"
    ],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9700,7 +9702,8 @@
    "departmental": 1,
    "analysis": [
     "scripts/build-department-pages.py",
-    "scripts/build-departmental-ee-series.py"
+    "scripts/build-departmental-ee-series.py",
+    "scripts/build-wave9-departmental-ee.py"
    ],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9732,7 +9735,8 @@
    "searchable": true,
    "departmental": 1,
    "analysis": [
-    "scripts/build-departmental-ee-series.py"
+    "scripts/build-departmental-ee-series.py",
+    "scripts/build-wave9-departmental-ee.py"
    ],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9764,7 +9768,8 @@
    "searchable": true,
    "departmental": 1,
    "analysis": [
-    "scripts/build-departmental-ee-series.py"
+    "scripts/build-departmental-ee-series.py",
+    "scripts/build-wave9-departmental-ee.py"
    ],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9796,7 +9801,8 @@
    "searchable": true,
    "departmental": 1,
    "analysis": [
-    "scripts/build-departmental-ee-series.py"
+    "scripts/build-departmental-ee-series.py",
+    "scripts/build-wave9-departmental-ee.py"
    ],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9828,7 +9834,8 @@
    "searchable": true,
    "departmental": 1,
    "analysis": [
-    "scripts/build-departmental-ee-series.py"
+    "scripts/build-departmental-ee-series.py",
+    "scripts/build-wave9-departmental-ee.py"
    ],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9860,7 +9867,8 @@
    "searchable": true,
    "departmental": 1,
    "analysis": [
-    "scripts/build-departmental-ee-series.py"
+    "scripts/build-departmental-ee-series.py",
+    "scripts/build-wave9-departmental-ee.py"
    ],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9892,7 +9900,8 @@
    "searchable": true,
    "departmental": 1,
    "analysis": [
-    "scripts/build-departmental-ee-series.py"
+    "scripts/build-departmental-ee-series.py",
+    "scripts/build-wave9-departmental-ee.py"
    ],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -9922,7 +9931,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 1,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave9-departmental-ee.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
