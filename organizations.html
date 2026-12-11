@@ -95,6 +95,45 @@ html[lang=en] .org-related-tools summary [lang=fr],html[lang=fr] .org-related-to
 </section>
 
 <style>#work-location-tenure [hidden]{display:none!important} #work-location-tenure .table-wrap{max-width:100%;overflow:auto}</style>
+<style>
+  #march-workplace-by-organization{min-width:0;margin-top:1.5rem;padding-top:1rem;border-top:2px solid var(--gc-equity-red,#b23844)}
+  #march-workplace-by-organization [hidden]{display:none!important}
+  html[lang|=fr] #march-workplace-by-organization .march-place-locale [lang=en],html:not([lang|=fr]) #march-workplace-by-organization .march-place-locale [lang=fr]{display:none!important}
+  #march-workplace-by-organization .table-wrap{overflow:auto;max-width:100%;margin-top:.6rem}
+  #march-workplace-by-organization .march-place-controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}
+  #march-workplace-by-organization .march-place-controls label{display:inline-flex;max-width:100%;min-width:0;flex-direction:column}
+  #march-workplace-by-organization select{max-width:100%}
+</style>
+<section id="march-workplace-by-organization" data-march-workplace aria-labelledby="march-workplace-by-organization-title">
+  <h2 id="march-workplace-by-organization-title" class="march-place-locale"><span lang="en">Where employees work, by organization</span><span lang="fr">Lieu de travail du personnel, par organisme</span></h2>
+  <div class="march-place-locale">
+    <p lang="en">Choose an organization and a year to see where its employees worked on March 31. The Treasury Board figures cover the core public administration and separate agencies from 2010 to 2026. These headcounts count people, not full-time equivalents, quarterly averages or forecasts. They show the place of work, not employees’ home addresses.</p>
+    <p lang="fr">Choisissez un organisme et une année pour voir où son personnel travaillait le 31 mars. Les chiffres du Conseil du Trésor couvrent l’administration publique centrale et les organismes distincts de 2010 à 2026. Ils comptent des personnes et ne sont ni des équivalents temps plein, ni des moyennes trimestrielles, ni des prévisions. Ils indiquent le lieu de travail, et non le domicile des personnes.</p>
+    <p lang="en">The National Capital Region is separate from the Ontario and Quebec figures. The publisher reports a headcount under “Unknown” when the place of work is unavailable. Changes to the data system in 2016 increased the number in this category. A location without a published row is not zero.</p>
+    <p lang="fr">La région de la capitale nationale est distincte des chiffres de l’Ontario et du Québec. La source publie un effectif sous « Non disponible » si le lieu de travail est inconnu. Une modification du système de données en 2016 a augmenté le nombre de personnes dans cette catégorie. L’absence d’une ligne pour un lieu ne signifie pas zéro.</p>
+    <p lang="en">Organization names are shown as published in each language and year. When you switch languages, choose the organization again.</p>
+    <p lang="fr">Les noms des organismes sont ceux publiés dans chaque langue et pour chaque année. Si vous changez de langue, sélectionnez de nouveau l’organisme.</p>
+  </div>
+  <div class="march-place-controls" data-march-place-controls hidden>
+    <label for="march-place-year"><span data-march-place-copy="year">March year</span><select id="march-place-year" data-march-place-year></select></label>
+    <label for="march-place-org"><span data-march-place-copy="org">Organization</span><select id="march-place-org" data-march-place-org></select></label>
+    <button type="button" data-march-place-copy="download" data-march-place-csv disabled>Download these results (CSV)</button>
+  </div>
+  <p role="status" data-march-place-status></p>
+  <noscript><p class="march-place-locale"><span lang="en">Turn on JavaScript to filter the table, or download the original CSV.</span><span lang="fr">Activez JavaScript pour filtrer le tableau ou téléchargez le fichier CSV d’origine.</span></p></noscript>
+  <div class="table-wrap" data-march-place-view tabindex="0" role="region" aria-labelledby="march-place-caption" data-no-visual hidden>
+    <table data-march-place-table data-no-visual>
+      <caption id="march-place-caption">Employees by place of work</caption>
+      <thead><tr><th scope="col" data-march-place-copy="place">Province or territory of work</th><th scope="col" data-march-place-copy="employees">Number of employees</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="march-place-locale">
+    <span lang="en"><a href="data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-province-march-2026-en.csv" download>Download the original Treasury Board CSV</a> · <a href="https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84/resource/33a658fe-3d05-4344-af2b-f462d5c1e6b7">See the publisher’s source</a> (GC-0273)</span>
+    <span lang="fr"><a href="data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-province-march-2026-fr.csv" download>Télécharger le fichier CSV d’origine du Conseil du Trésor</a> · <a href="https://ouvert.canada.ca/data/fr/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84/resource/75a7b02d-7ed5-4dc2-896f-f971a2fcfbcd">Consulter la source officielle</a> (GC-0274)</span>
+  </p>
+</section>
+<script defer src="assets/gc-march-workplace-by-organization.js"></script>
 <section id="work-location-tenure" aria-labelledby="work-location-tenure-title" style="border-top:1px solid #b23844;padding-top:1rem;margin-top:1.5rem">
   <h2 id="work-location-tenure-title" data-work-copy="title">Where federal public servants work, by employment type</h2>
   <p data-work-copy="intro">See how many employees worked in each location in March, from 2010 to 2026. The figures cover the core public administration and separate agencies.</p>

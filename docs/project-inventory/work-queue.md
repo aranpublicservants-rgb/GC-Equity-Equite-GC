@@ -908,3 +908,15 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 - Adds 793 published historical counts by occupational group (GC-0199). The original 2015–16 Executive promotions key has two figures, 717 and 1, under identical labels. Both stay in the original. The new table does not give a number for the key; replaces no source value, and the existing Wave 3 derived export omits the unsupported sum of 718.
 - Adds 335 published GC-0303 study figures, with appointment shares separate from subgroup counts, and the 15 suppressed cells preserved. One conflicting publisher subgroup label across the English and French versions (30 slots) remains outside this scoped reader.
 - Adds 100 published 2025 assessment-related survey results for reasons respondents did not request accommodation (GC-0145). The question applies to the respondents identified by the original survey, not the federal workforce or hiring decisions. The prior 465-item candidate is not restored. The existing survey readers remain untouched.
+
+### GC-0273/0274: March workforce counts by organization and work location
+
+- Organizations adds 10,945 published year, organization and work-location records per language. Counts are for March 31 in each year. The reader keeps the publisher's organization names separate in each language and explains the 2016 data system change. The published Unknown area category stays visible. No organization totals, inferred joins, trends, simulated results or figures for money are added.
+
+### GC-0019: The 2017 triennial employee survey by equity group
+
+- Equity History adds 216 published percentages across 24 workplace questions and nine published groups. The dates and response wording are specific to the 2017 triennial survey. Other 2017 data from the annual survey are not merged, and older reader anchors for 2019 and 2020 are kept. The exact publisher group labels, survey measure and rounded response counts are preserved.
+
+### GC-0358/0359: Historical full-time equivalents below the program level
+
+- The existing Equity under Austerity page adds 882 distinct 2017–18 full-time-equivalent records below the program level, separate from GC-0360's existing program-level reader. The added rows retain published planned and actual figures, leave one actual and six planned results blank when not published, and exclude spending and descriptions. Language-specific complete and selected employment-only CSVs are available in the same section.
