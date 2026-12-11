@@ -51,6 +51,45 @@ html[lang=en] .org-related-tools summary [lang=fr],html[lang=fr] .org-related-to
   <p><a href="data/wave4-tbs-employers-2026-12/separate-and-departmental-employers-ee.csv">Download verified TBS and employer EE CSV dataset / Télécharger le fichier CSV vérifié</a></p>
 </section>
 
+<style>
+  #quarterly-federal-employment{border-top:2px solid var(--gc-equity-red,#b23844);padding-top:1rem;margin-top:1.5rem;min-width:0}
+  #quarterly-federal-employment [hidden]{display:none!important}
+  html[lang|=fr] .pbo-quarterly-copy [lang=en],html:not([lang|=fr]) .pbo-quarterly-copy [lang=fr],
+  html[lang|=fr] .pbo-quarterly-copy[lang=en],html:not([lang|=fr]) .pbo-quarterly-copy[lang=fr]{display:none!important}
+  #quarterly-federal-employment .table-wrap{overflow:auto;max-width:100%;margin-top:0.6rem}
+  #quarterly-federal-employment table{min-width:34rem;width:100%}
+  #quarterly-federal-employment .quarter-controls label{display:inline-flex;flex-direction:column;max-width:100%}
+  #quarterly-federal-employment select{max-width:100%}
+</style>
+<section id="quarterly-federal-employment" data-pbo-quarterly aria-labelledby="quarterly-federal-employment-title">
+  <h2 id="quarterly-federal-employment-title" class="pbo-quarterly-copy"><span lang="en">Quarterly federal employment by organization</span><span lang="fr">Emploi fédéral par trimestre et par organisme</span></h2>
+  <div class="pbo-quarterly-copy">
+    <p lang="en">Compare the average number of employees and full-time equivalents (FTEs) in 99 federal organizations, from April to June 2015 through April to June 2026. Choose a calendar quarter and an organization to see the published figures by type of employment.</p>
+    <p lang="fr">Comparez le nombre moyen de personnes employées et les équivalents temps plein (ETP) dans 99 organismes fédéraux, d’avril à juin 2015 à avril à juin 2026. Choisissez un trimestre civil et un organisme pour voir les chiffres publiés selon la durée d’emploi.</p>
+    <p lang="en">The Parliamentary Budget Officer averages month-end observations. Headcount measures people and may include decimals because it is an average. FTEs measure hours worked in full-time units. These are not March 31 counts or annual plans. Keep them separate from other workforce series.</p>
+    <p lang="fr">Le Directeur parlementaire du budget calcule la moyenne des observations de fin de mois. L’effectif compte les personnes et peut comporter des décimales puisqu’il s’agit d’une moyenne. Les ETP expriment les heures travaillées en unités de travail à temps plein. Ces chiffres ne sont ni des effectifs au 31 mars ni des prévisions annuelles. Gardez-les distincts des autres séries sur l’effectif.</p>
+    <p lang="en">Coverage is the core public administration and separate agencies. The workbook does not include separate military or RCMP member series. Organization boundaries can change over time. A zero comes from the workbook; an absent row does not mean zero. “Employment type not specified” means the publisher did not have that information.</p>
+    <p lang="fr">Les données couvrent l’administration publique centrale et les organismes distincts. Le classeur ne contient pas de séries distinctes sur les militaires ou les membres de la GRC. La composition des organismes peut changer au fil du temps. Un zéro provient du classeur; l’absence d’une ligne ne signifie pas zéro. « Durée d’emploi non précisée » signifie que la source ne disposait pas de ce renseignement.</p>
+  </div>
+  <div class="actions quarter-controls" data-pbo-controls hidden>
+    <label for="pbo-quarter"><span data-pbo-copy="quarter">Quarter</span><select id="pbo-quarter" data-pbo-period></select></label>
+    <label for="pbo-organization"><span data-pbo-copy="org">Organization</span><select id="pbo-organization" data-pbo-org></select></label>
+    <button type="button" data-pbo-download data-pbo-copy="download" disabled>Download these results (CSV)</button>
+  </div>
+  <p role="status" data-pbo-status></p>
+  <noscript><p class="pbo-quarterly-copy"><span lang="en">Enable JavaScript for filters, or download the original workbook.</span><span lang="fr">Activez JavaScript pour utiliser les filtres ou téléchargez le classeur d’origine.</span></p></noscript>
+  <div class="table-wrap" role="region" aria-labelledby="pbo-quarter-caption" data-pbo-results tabindex="0" hidden data-no-visual>
+    <table data-pbo-table data-no-visual>
+      <caption id="pbo-quarter-caption">Quarterly federal employment</caption>
+      <thead><tr><th scope="col" data-pbo-copy="org">Organization</th><th scope="col" data-pbo-copy="tenure">Employment type</th><th scope="col" data-pbo-copy="avgHead">Average number of employees</th><th scope="col" data-pbo-copy="avgFte">Average full-time equivalents (FTEs)</th></tr></thead><tbody></tbody>
+    </table>
+  </div>
+  <p class="pbo-quarterly-copy">
+    <span lang="en"><a href="data/public-source-archive-2026-11-24/fett-publicdata.xlsx" download>Download the original bilingual PBO workbook</a> · <a href="https://www.pbo-dpb.ca/en/publications/NT-2627-011-S--pbo-releases-federal-employment-tracking-tool--bdpb-lance-outil-suivi-emploi-federal">Read the PBO methodology</a> (GC-0514)</span>
+    <span lang="fr"><a href="data/public-source-archive-2026-11-24/fett-publicdata.xlsx" download>Télécharger le classeur bilingue d’origine du DPB</a> · <a href="https://www.pbo-dpb.ca/fr/publications/NT-2627-011-S--pbo-releases-federal-employment-tracking-tool--bdpb-lance-outil-suivi-emploi-federal">Lire la méthode du DPB</a> (GC-0514)</span>
+  </p>
+</section>
+<script defer src="assets/gc-pbo-quarterly-employment.js"></script>
 <section id="wave5-silos" class="gce-wave-mount" data-gce-wave="wave5" data-gce-views="employment_only_fte_pbo_infobase,tbs_march_2026_population_safe,branch_q65_org_coverage,infobase_historical_fiscal_fte">
   <p><a href="data/wave5-silos-fte-2026-12/employment-only-fte-pbo-and-infobase.csv">Download verified CSV dataset / Télécharger le fichier CSV vérifié</a></p>
 </section>

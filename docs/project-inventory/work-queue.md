@@ -887,3 +887,16 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 
 - Reports adds seven Public Service Commission tables with 136 published percentages. Departure shares, non-retirement departure rates and workforce shares remain separate. The study covers appointments under the Public Service Employment Act; it does not identify reasons beyond its published categories or link individual records.
 - Each language has the original study and an exact portable CSV. The existing Wave 3 summary remains unchanged. Publisher Tables 4a–4c stay outside this reader while source discrepancies remain unresolved.
+
+### GC-0514: Quarterly workforce by organization and employment type
+
+- Organizations adds one reader with 18,095 published quarter, organization and employment-type records. That is 16,907 records beyond the existing Wave 5 sample. The same-language Austerity link leads to Organizations. Headcounts and full-time equivalents stay separate. No spending, plans, or calculation of totals across overlapping categories.
+
+### GC-0069: National workplace barriers by occupation
+
+- Compare Workplace Barriers shows 401 published percentages across four questions and 121 occupational groups. It keeps 83 suppressed slots and seven published zeros distinct. Agreement and yes answers are reported for the applicable questions with rounded response counts. The figures are survey results, not case counts, and do not document causes or actual retaliation.
+
+### CAP-039: Published neutral survey responses for the two executive groups
+
+- Survey Explorer’s existing group selector adds a separate 2024 published neutral measure for two executive groups. The 6,694 numeric values cover 79 questions. Some equal the raw answer 3 figure, but other values differ. Rounded response counts describe the question; they are not counts of neutral answers. Suppressed values stay suppressed.
+- Independent primary publisher checks covered the federal public service, ESDC and ISC. The reproducible compact extract matches the original public aggregate extract and Treasury Board coding. The separate Racialized Executives page stays unchanged.
