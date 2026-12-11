@@ -21,7 +21,7 @@ jobs:
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/equity/shared-placements-current-main
           test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "f35b1b2bcd8110c3e3aed39662b12597a4c514f2"
+          test "$(git rev-parse HEAD^)" = "c63e1df2809b1c37e50467371fea2e10c33c8479"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git merge --no-commit --no-ff a3f5244c5f8f402dd314594107ae0c63fbe74f01; then
@@ -74,12 +74,14 @@ jobs:
           python scripts/build-source-page-coverage.py --check
           python scripts/update-data-checksums.py --check
           python scripts/check-site.py
+          git diff --name-only a3f5244c5f8f402dd314594107ae0c63fbe74f01 > /tmp/gce-changed-paths
           while IFS= read -r path; do
             case "$path" in
-              .github/workflows/department-reader-pilot.yml|accessibility-inclusion/disability-data.html|assets/department-depth.js|assets/department-page.js|assets/gc-waves-evidence.js|branch-equity.html|career-development/index-fr.html|career-development/index.html|communities/indigenous/fr.html|communities/indigenous/index.html|data/checksums.sha256|data/placements-applied.json|data/placements/README.md|data/placements/shared-views-cross-placement.json|data/source-page-coverage.csv|data/source-page-coverage.json|data/source-page-holds.json|data/view-summaries.json|duty-to-accommodate/index.html|equity-history/index.html|organizations.html|public-service-employee-survey/index.html|racialized-racises/asian/fr.html|racialized-racises/asian/index.html|racialized-racises/index.html|racism-hazard-prevention/index-fr.html|racism-hazard-prevention/index.html|recourse/fr/index.html|recourse/index.html|scripts/apply-view-placements.py|scripts/build-indigenous-fr.py|scripts/build-source-page-coverage.py|scripts/check-site.py|scripts/wave_lib.py|staffing.html|tests/asian-public-servants.cjs|tests/keyboard-reflow-browser.cjs|women-femmes/index.html|youth-and-students/index.html|.github/workflows/draft-shared-placements-reconcile.yml|data/source-register-status.json|data-coverage.html) git add -- "$path" ;;
+              .github/workflows/department-reader-pilot.yml|accessibility-inclusion/disability-data.html|assets/department-depth.js|assets/department-page.js|assets/gc-waves-evidence.js|branch-equity.html|career-development/index-fr.html|career-development/index.html|communities/indigenous/fr.html|communities/indigenous/index.html|data/checksums.sha256|data/placements-applied.json|data/placements/README.md|data/placements/shared-views-cross-placement.json|data/source-page-coverage.csv|data/source-page-coverage.json|data/source-page-holds.json|data/view-summaries.json|duty-to-accommodate/index.html|equity-history/index.html|organizations.html|public-service-employee-survey/index.html|racialized-racises/asian/fr.html|racialized-racises/asian/index.html|racialized-racises/index.html|racism-hazard-prevention/index-fr.html|racism-hazard-prevention/index.html|recourse/fr/index.html|recourse/index.html|scripts/apply-view-placements.py|scripts/build-indigenous-fr.py|scripts/build-source-page-coverage.py|scripts/check-site.py|scripts/wave_lib.py|staffing.html|tests/asian-public-servants.cjs|tests/keyboard-reflow-browser.cjs|women-femmes/index.html|youth-and-students/index.html|.github/workflows/draft-shared-placements-reconcile.yml|data/source-register-status.json|data-coverage.html) ;;
               *) echo "Unexpected candidate change: $path"; exit 1 ;;
             esac
-          done < <(git diff --name-only a3f5244c5f8f402dd314594107ae0c63fbe74f01)
+          done < /tmp/gce-changed-paths
+          git add --pathspec-from-file=/tmp/gce-changed-paths
           git diff --exit-code
           test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
           git commit -m "Reapply verified placements to ARAN-style group pages"
