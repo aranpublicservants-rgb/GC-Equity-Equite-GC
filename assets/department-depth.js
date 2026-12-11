@@ -106,4 +106,4 @@ if(new URL(location.href).searchParams.get("depth")==="1")init();
 
 ;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-built-in]'))return;const s=document.createElement('script');s.dataset.gceBuiltIn='true';s.src=new URL('../gc-built-in-ai.js?v=20261130-1',here.src).href;s.defer=true;document.head.append(s)})();
 ;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-waves-evidence]'))return;const s=document.createElement('script');s.dataset.gceWavesEvidence='true';s.src=new URL('gc-waves-evidence.js?v=20261207-1',here.src).href;s.defer=true;document.head.append(s)})();
-
+;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-converging]'))return;const s=document.createElement('script');s.dataset.gceConverging='true';s.src=new URL('gc-converging-evidence.js?v=20261210-1',here.src).href;s.defer=true;document.head.append(s)})();
