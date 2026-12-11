@@ -334,6 +334,63 @@ function setupDepartmentProfiles(){
    }
   }
   groupRows();
+  // Use each department's own section titles for the collapsed phone menu.
+  const markerAtHash=()=>rows.find(row=>row.a.hash===location.hash);
+  const markerInMenu=()=>rows.find(row=>row.a.getAttribute('aria-current')==='location');
+  const markSection=active=>{
+   if(!active||!profile.getClientRects().length)return;
+   for(const row of rows){
+    if(row===active){
+     if(row.a.getAttribute('aria-current')!=='location')row.a.setAttribute('aria-current','location');
+    }else if(row.a.hasAttribute('aria-current'))row.a.removeAttribute('aria-current');
+   }
+  };
+  const refreshSectionLabel=(preferHash=false)=>{
+   const linked=markerAtHash(),tracked=markerInMenu();
+   const active=(preferHash?linked||tracked:tracked||linked)||rows[0];
+   // Seed Overview and handle explicit fragments. Existing generic observers
+   // remain in charge of which section is current during ordinary scrolling.
+   if(!tracked||(preferHash&&linked&&linked!==tracked))markSection(active);
+   const name=active?.a.textContent.replace(/\s+/g,' ').trim();
+   const baseLabel=T('On this page','Sur cette page');
+   const next=smallSectionMenu.matches
+    ?(name?baseLabel+T(': ','\u00a0: ')+name:baseLabel)
+    :T('Explore this department','Explorer cet organisme');
+   if(summary.textContent!==next)summary.textContent=next;
+  };
+  new MutationObserver(()=>refreshSectionLabel()).observe(list,{attributes:true,attributeFilter:['aria-current'],childList:true,subtree:true,characterData:true});
+  window.addEventListener('hashchange',()=>refreshSectionLabel(true));
+  smallSectionMenu.addEventListener('change',()=>refreshSectionLabel());
+  new MutationObserver(()=>refreshSectionLabel(true)).observe(root,{attributes:true,attributeFilter:['lang']});
+  refreshSectionLabel(true);
+
+  // DFO, ISC and DND use bespoke profiles without the generic scroll marker.
+  if(!document.getElementById('dp-data')&&/(?:^|\/)(?:dfo|isc|dnd)\/(?:index\.html)?$/.test(location.pathname)){
+   let sectionFrame=0;
+   const trackDedicatedSection=()=>{
+    sectionFrame=0;
+    if(!profile.getClientRects().length)return;
+    const offset=Math.max(110,bar.getBoundingClientRect().bottom+12);
+    const padding=parseFloat(getComputedStyle(root).scrollPaddingTop)||0;
+    const hashMarker=markerAtHash();
+    let active=rows[0],best=-Infinity;
+    for(const row of rows){
+     const target=document.getElementById(row.id);
+     if(!target||!profile.contains(target)||!target.getClientRects().length)continue;
+     const top=target.getBoundingClientRect().top;
+     const landing=row===hashMarker?(parseFloat(getComputedStyle(target).scrollMarginTop)||0)+padding+4:0;
+     if(top<=Math.max(offset,landing)&&top>=best){active=row;best=top;}
+    }
+    markSection(active);
+    refreshSectionLabel();
+   };
+   const queueDedicatedSection=()=>{if(!sectionFrame)sectionFrame=requestAnimationFrame(trackDedicatedSection);};
+   window.addEventListener('scroll',queueDedicatedSection,{passive:true});
+   window.addEventListener('resize',queueDedicatedSection);
+   window.addEventListener('pageshow',queueDedicatedSection);
+   if(window.ResizeObserver)new ResizeObserver(queueDedicatedSection).observe(profile);
+   queueDedicatedSection();
+  }
   document.addEventListener('gce-department-coverage-updated',event=>{
    if(event.detail?.language!==profile.lang)return;
    const refreshed=[...list.children].map(li=>{
@@ -348,6 +405,31 @@ function setupDepartmentProfiles(){
    placeDirectory();smallSectionMenu.addEventListener('change',placeDirectory);
   }else disclosure.after(directory);
   wireSectionMenu(disclosure);
+  // Existing bookmark links still navigate natively. After a keyboard or
+  // assistive-technology activation, focus the actual content heading.
+  disclosure.addEventListener('click',event=>{
+   if(event.detail!==0||event.button!==0||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const anchor=event.target.closest?.('a[href^="#"]:not([download]):not([target])');
+   const row=rows.find(item=>item.a===anchor);
+   if(!row)return;
+   const initialFocus=document.activeElement;
+   requestAnimationFrame(()=>{
+    if(event.defaultPrevented||location.hash!==anchor.hash)return;
+    const heading=document.getElementById(row.id);
+    if(!heading?.matches('h2[id]')||!profile.contains(heading)||!heading.getClientRects().length)return;
+    const active=document.activeElement;
+    if(active===heading)return;
+    if(active&&active!==initialFocus&&active!==anchor&&active!==summary&&active!==document.body)return;
+    const temporary=!heading.hasAttribute('tabindex');
+    if(temporary)heading.setAttribute('tabindex','-1');
+    heading.focus({preventScroll:true});
+    if(temporary){
+     const clean=()=>{if(heading.getAttribute('tabindex')==='-1')heading.removeAttribute('tabindex');};
+     if(document.activeElement===heading)heading.addEventListener('blur',clean,{once:true});
+     else clean();
+    }
+   });
+  });
   const openCurrent=()=>{if(smallSectionMenu.matches)return;const a=rows.find(row=>row.a.hash===location.hash);if(a)disclosure.open=true;};
   window.addEventListener('hashchange',openCurrent);
   const hero=profile.querySelector('.page-heading .container');if(hero)hero.classList.add('gce-dept-hero-inner');
