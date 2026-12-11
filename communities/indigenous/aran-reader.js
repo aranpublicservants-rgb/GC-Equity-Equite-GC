@@ -33,7 +33,7 @@
   const toggleLabel=create('summary','indigenous-menu-toggle');
   const navRow=create('div','indigenous-nav-row');
   const mastTitle=create('p','name');
-  const hero=create('section','hero indigenous-hero');
+  const hero=create('div','hero indigenous-hero');
   const eyebrow=create('p','eyebrow');
   const actionsRow=create('p','actions');
   const action=create('a','primary');
@@ -55,6 +55,7 @@
   hero.append(eyebrow,title,lead,actionsRow,heroContext);
   main.prepend(hero);
   if(!title.id)title.id='indigenous-page-title';
+  hero.setAttribute('role','region');
   hero.setAttribute('aria-labelledby',title.id);
   const smallRail=matchMedia('(max-width:850px)');
   const positionRail=()=>{

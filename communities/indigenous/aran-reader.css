@@ -202,7 +202,6 @@
   }
   body.indigenous-aran-pilot #main :is(button,select,input,textarea,table,svg text) {font-family:var(--indigenous-font)}
   body.indigenous-aran-pilot #main :is(.card,.grid2,.grid3,.gce-wv-block) {min-inline-size:0;max-inline-size:100%}
-  body.indigenous-aran-pilot #main > :is(section.view,#rights-holders,#tableaux-statiques) {border-block-start:2px solid #b23844}
   body.indigenous-aran-pilot .indigenous-fallback-language {
     position:absolute!important; width:1px!important; height:1px!important;
     margin:-1px!important; padding:0!important; overflow:hidden!important;
@@ -263,5 +262,56 @@
   body.indigenous-aran-pilot .gce-page-layout[data-indigenous-aran-ready] #main > .hero {
     margin-inline-start:calc(-1 * var(--indigenous-main-start, 0px));
     margin-inline-end:calc(-1 * var(--indigenous-main-end, 0px));
+  }
+}
+
+/* Let narrow displays wrap native control labels and long resource links
+   without making the page itself scroll sideways. */
+@media screen and (max-width: 380px) {
+  body.indigenous-aran-pilot #main :is(.bt-download,.gce-w1-btn,.gce-wv-btn,.ctl label,#repChartExpanded > summary,a:not(.indigenous-fallback-language)),
+  body.indigenous-aran-pilot #equity-related-static a {
+    box-sizing:border-box;
+    min-inline-size:0;
+    max-inline-size:100%;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+}
+
+
+@media screen {
+  body.indigenous-aran-pilot.gce-aran .gce-native-section-menu #tabbar > button {
+    border:0; border-radius:0; box-shadow:none; background:none; color:inherit;
+    font-size:.85rem; font-weight:400; line-height:1.6;
+    text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px;
+  }
+  body.indigenous-aran-pilot.gce-aran .gce-native-section-menu #tabbar > button[aria-current=location] {
+    font-weight:650; text-decoration-thickness:3px; text-underline-offset:8px;
+  }
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast)
+  body.indigenous-aran-pilot.gce-aran .gce-native-section-menu #tabbar > button {color:var(--aran-blue)}
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast)
+  body.indigenous-aran-pilot.gce-aran .gce-native-section-menu #tabbar > button[aria-current=location] {color:var(--aran-primary-hover)}
+}
+
+/* The canonical heading metrics can make the header label and outline button
+   wider than one row at large text sizes. Move intact labels to the next row. */
+@media screen and (max-width:380px) {
+  body.indigenous-aran-pilot.gce-aran #gce-global-shell .indigenous-product-row {
+    flex-wrap:wrap; row-gap:.25rem;
+  }
+  body.indigenous-aran-pilot.gce-aran #gce-global-shell .indigenous-product-row .name {
+    flex:1 1 12ch; min-inline-size:0; overflow-wrap:anywhere;
+  }
+  body.indigenous-aran-pilot.gce-aran #gce-global-shell .indigenous-product-row .gce-global-ai-guide {
+    box-sizing:border-box; max-inline-size:100%; overflow-wrap:anywhere;
+  }
+}
+@media screen and (max-width:380px) {
+  body.indigenous-aran-pilot.gce-aran #gce-global-shell .indigenous-product-row .gce-global-ai-guide {
+    min-inline-size:0!important; flex-shrink:1!important;
+  }
+  body.indigenous-aran-pilot.gce-aran #gce-global-shell .indigenous-product-row .gce-global-ai-guide > span {
+    min-inline-size:0; flex-shrink:1; overflow-wrap:normal;
   }
 }

@@ -60,6 +60,7 @@
   inner.append(toggle);
   if(oldHeader){
     oldHeader.classList.add('pwd-aran-native-header');
+    oldHeader.setAttribute('aria-hidden','true');
     for(const button of oldHeader.querySelectorAll('button')){button.tabIndex=-1;button.setAttribute('aria-hidden','true');}
   }
   const heroContext=hero?.querySelector('.pwd-aran-hero-context');
