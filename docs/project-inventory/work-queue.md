@@ -963,3 +963,10 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 
 - The shared shell follows the ARAN reference for title and section heading weight, line spacing, white and soft section surfaces, and the light-blue to white hero. Keeps the existing separately tested GC Equity page-title panel, homepage, red divider, navigation, chart palette and dark or high-contrast options.
 - This establishes a consistent foundation on shared-shell routes. Route-level testing and fixes for actual reading order, first useful evidence or guidance, and old controls remain tracked separately. The pull request records representative phone/computer tests, bilingual checks and the exact public deployment.
+
+
+### CAP-016: More workplace survey questions by occupational group (GC-0069)
+
+- Adds eight questions to the existing occupational-group reader in Compare Workplace Barriers. The source publishes 739 results across 121 occupational groups. The 229 suppressed slots remain nonnumeric; three published zeros remain 0%. The earlier four questions and their downloads are unchanged.
+- Uses the published agreement measure except on whether accommodation measures were put in place, which uses the published Yes response. Keeps separate groups of respondents for racism concerns, accommodation requests and satisfaction. No ranking, trend, or pooled score.
+- One selector and in-page tables keep the results and downloads together. Both languages passed six local phone and desktop checks against the exact CSV files, including keyboard downloads. Release checks and independent public verification are tracked on the pull request.

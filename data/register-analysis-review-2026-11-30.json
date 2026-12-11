@@ -97,9 +97,10 @@
   "GC-0069": {
    "verdict": "used",
    "analysis": [
+    "scripts/build-pses-2024-gc-0069-additional-occupation-barriers.py",
     "systemic-change/department-evidence.js"
    ],
-   "evidence": "department-evidence.js reads pses-2024/<this folder> partitions (folder families at lines ~700-880)."
+   "evidence": "department-evidence.js reads pses-2024/<this folder> partitions (folder families at lines ~700-880). The occupation reader uses the pinned federal aggregate shard to add eight published questions to Compare Workplace Barriers without duplicating the earlier four."
   },
   "GC-0071": {
    "verdict": "used",

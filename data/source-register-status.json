@@ -1496,6 +1496,7 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [
+    "scripts/build-pses-2024-gc-0069-additional-occupation-barriers.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null,
