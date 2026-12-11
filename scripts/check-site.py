@@ -223,6 +223,8 @@ for name in ['gc-workspace.js','gc-workspace.css','gc-dashboard.css','gc-dashboa
         assert phrase not in text.lower(),f'internal wording: {name}'
 # Where the data agree: recalculate the links between sources from the published files and fail if the page data differ.
 subprocess.run(['python3','scripts/build-where-data-agree.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/apply-view-placements.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/build-source-page-coverage.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['node','scripts/check-workspace.mjs'],cwd=ROOT,check=True)
 subprocess.run(['node','scripts/check-findings.js'],cwd=ROOT,check=True)
 print(f'PASS: all published pages, local assets, JavaScript, published-data checksums, {meta["totalRows"]:,} branch rows, {len(index["docs"])} search entries, {len(orgs)} Call to Action records with {len(findings)} findings checked against the data, {len(pcat['files'])} Public Service Commission files, and snapshot provenance')
