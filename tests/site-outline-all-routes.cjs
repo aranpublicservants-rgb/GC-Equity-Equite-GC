@@ -236,7 +236,17 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
       if(mains.length!==1)findings.push('visible-main-count');
       if(h1.length!==1)findings.push('visible-heading-count');
       if(!document.documentElement.lang.startsWith(t.lang))findings.push('language');
-      if(document.documentElement.scrollWidth>innerWidth+3)findings.push('page-overflow');
+      const hasPageOverflow=document.documentElement.scrollWidth>innerWidth+3;
+      if(hasPageOverflow)findings.push('page-overflow');
+      // Diagnose the exact overflowing element on a failing route without relaxing the assertion.
+      const overflowDetails=hasPageOverflow?{
+       viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,
+       candidates:[...document.querySelectorAll('body *')].filter(visible).map(e=>({e,r:e.getBoundingClientRect()}))
+        .filter(({e,r})=>r.width>0&&(r.right>innerWidth+3||r.left< -3)&&!e.closest('.sr-only,[aria-hidden="true"]'))
+        .filter(({e})=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){const a=p.getBoundingClientRect(),s=getComputedStyle(p);if(/^(auto|scroll|hidden|clip)$/.test(s.overflowX)&&a.left>=-3&&a.right<=innerWidth+3)return false;}return true;})
+        .sort((a,b)=>Math.max(b.r.right-innerWidth,-b.r.left)-Math.max(a.r.right-innerWidth,-a.r.left))
+        .slice(0,24).map(({e,r})=>{const s=getComputedStyle(e);return {tag:e.tagName,id:e.id,className:String(e.className).slice(0,160),parent:e.parentElement?.id||String(e.parentElement?.className||'').slice(0,100),left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scrollWidth:e.scrollWidth,minWidth:s.minWidth,whiteSpace:s.whiteSpace,display:s.display,overflowX:s.overflowX};})
+      }:undefined;
       if([...targets,...secondary].some(a=>!a.exists))findings.push('missing-local-target');
       if(href&&!document.getElementById(href))findings.push('route-fragment-needs-review');
       if(menus.length>1)findings.push('multiple-local-menus');
@@ -247,7 +257,7 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
       }
       // Complex evidence pages should have an identifiable local navigation.
       if(!landing&&mains[0]&&[...mains[0].querySelectorAll('h2')].filter(visible).length>=5&&!menus.length)findings.push('long-page-no-local-menu');
-      return {title:document.title,finalPath:location.pathname+location.search+location.hash,heading:h1.map(h=>h.innerText.slice(0,200)),language:document.documentElement.lang,menus:menus.map(m=>({className:String(m.className),links:m.querySelectorAll('a[href^="#"]').length,position:getComputedStyle(m).position})),targets,findings};
+      return {title:document.title,finalPath:location.pathname+location.search+location.hash,heading:h1.map(h=>h.innerText.slice(0,200)),language:document.documentElement.lang,menus:menus.map(m=>({className:String(m.className),links:m.querySelectorAll('a[href^="#"]').length,position:getComputedStyle(m).position})),targets,findings,overflowDetails};
      },{localSelectors,t,prefix});
      results.push({...t,status:response?.status(),...result,errors});
     }catch(e){results.push({...t,findings:['load-failed'],error:String(e.message).slice(0,300)});}
@@ -263,6 +273,7 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
  fs.writeFileSync(process.argv[2]||'site-outline-report.json',JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({...report,results:undefined}));
  for(const r of results.filter(r=>r.findings.length||r.errors?.length||r.status!==200))console.log(r.route,r.lang,r.width,r.status||'',r.findings.join(','),r.errors?.join('; ')||r.error||'');
+ for(const r of results.filter(r=>r.overflowDetails))console.log('Overflow details',r.route,r.lang,r.width,JSON.stringify(r.overflowDetails));
  // Fail if any rendered route has an exception; do not equate a generated report with verification.
  if(results.length!==tasks.length||report.verifiedWithoutFindings!==results.length)process.exitCode=1;
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});
