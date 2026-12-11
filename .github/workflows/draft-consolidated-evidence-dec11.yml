@@ -19,8 +19,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
           test "$GITHUB_REF" = refs/heads/equity/consolidated-evidence-release-dec11
-          test "$(git rev-parse HEAD^)" = "f2aa65cfa7f2b02c2d229be1af150852a35d68e8"
+          test "$(git rev-parse HEAD^)" = "18dd4896fcc6d9bbd7dd908104a8d17d251b31af"
+          # This is a retry of the original pinned draft only; reconcile with current main before release.
           test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
