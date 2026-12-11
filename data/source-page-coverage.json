@@ -103,7 +103,17 @@
      "public-service-employee-survey/index.html"
     ],
     "Download only": [
-     "data-catalogue.html"
+     "canada-energy-regulator/index.html",
+     "data-catalogue.html",
+     "environment-and-climate-change-canada/index.html",
+     "global-affairs-canada/index.html",
+     "immigration-refugees-and-citizenship-canada/index.html",
+     "impact-assessment-agency-of-canada/index.html",
+     "innovation-science-and-economic-development-canada/index.html",
+     "prairies-economic-development-canada/index.html",
+     "public-services-and-procurement-canada/index.html",
+     "registrar-of-the-supreme-court-of-canada/index.html",
+     "veterans-affairs-canada/index.html"
     ]
    }
   },
