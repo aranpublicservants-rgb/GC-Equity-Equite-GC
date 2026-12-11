@@ -442,6 +442,32 @@ html[data-theme=dark] #pses-2020-equity select,html[data-gce-display-theme=dark]
 </section>
 
 <div class="wrap">
+<section id="pses-2017-equity" aria-labelledby="p17-title" style="border-top:2px solid var(--ledger);scroll-margin-top:8rem">
+  <style>
+  #pses-2017-equity [hidden]{display:none!important}
+  #pses-2017-equity select{display:block;max-width:100%;width:100%;min-height:2.75rem;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--ink2);border-radius:.35rem;padding:.35rem}
+  #pses-2017-equity select:focus-visible,#pses-2017-equity button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+  #pses-2017-equity table{width:100%;border-collapse:collapse;text-align:start;table-layout:fixed}
+  #pses-2017-equity caption{font-weight:700;text-align:start;margin-bottom:.6rem}
+  #pses-2017-equity th,#pses-2017-equity td{text-align:start;padding:.45rem .3rem;border-block-end:1px solid var(--rule);overflow-wrap:anywhere}
+  #pses-2017-equity th:first-child{width:55%}
+  #pses-2017-equity tbody th{font-weight:400}
+  #pses-2017-equity [data-p17-download]{min-height:2.75rem}
+  </style>
+  <h2 id="p17-title" data-p17-text="heading">2017 employee survey results by equity group</h2>
+  <p data-p17-text="intro">See what respondents in the federal public service reported in the 2017 Public Service Employee Survey. This is the survey conducted every three years, not the separate 2017 annual survey.</p>
+  <p data-p17-text="method">The counts are responses to each question, not exact denominators for the percentages or employee counts. Groups can overlap. Do not add their results together or compare surveys with different questions or periods.</p>
+  <p data-p17-text="legacy">The table keeps the group labels used in 2017. The publisher’s question wording and response codes are included.</p>
+  <p data-p17-controls hidden><label for="p17-select"><span data-p17-text="selector">Survey question</span></label><select id="p17-select"></select></p>
+  <p data-p17-question hidden></p><p data-p17-status role="status"></p>
+  <table data-no-visual data-gce-local="opt-out" hidden><caption>Published result (%)</caption><thead><tr><th scope="col" data-p17-text="group">Published survey group</th><th scope="col" data-p17-text="result">Published result</th><th scope="col" data-p17-text="count">Responses to the question</th></tr></thead><tbody></tbody></table>
+  <p><button type="button" class="ctl" data-p17-download data-p17-text="scoped" hidden>Download this question (CSV, bilingual)</button></p>
+  <p><a data-p17-complete data-p17-text="complete" download href="../data/pses-history/pses-2017-equity-gc-0019.csv">Download all 24 questions (CSV, bilingual)</a> · <a data-p17-source data-p17-text="source" href="https://open.canada.ca/data/en/dataset/9322c841-1498-4f18-91c5-3e09235f63ac">Open the Treasury Board survey dataset</a> · <a data-p17-doc data-p17-text="doc" href="../data/open-canada-2026-11/pses-supporting-documentation/pses2017-supporting-documentation.xlsx" download>Read the survey coding workbook (XLSX)</a></p>
+  <noscript><p lang="en">The complete bilingual table is in the CSV above.</p><p lang="fr">Le tableau bilingue complet se trouve dans le fichier CSV ci-dessus.</p></noscript>
+</section>
+</div>
+
+<div class="wrap">
 <section id="pses-2019-equity" aria-labelledby="p19-title">
   <div data-p19-copy>
     <h2 id="p19-title" data-p19-text="heading">2019 employee survey results by equity group</h2>
@@ -2133,5 +2159,6 @@ openEntryHash();
 <aside id="equity-related-static" aria-label="Related resources / Ressources connexes" style="max-width:70rem;margin:2rem auto;padding:1rem;line-height:1.6;border-top:1px solid currentColor"><h2>Related resources <span lang="fr">/ Ressources connexes</span></h2><p>Independent resource created by ARAN. <span lang="fr">Ressource indépendante créée par le RAAR.</span></p><ul><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/">GC Equity: federal comparisons / <span lang="fr">Équité-GC : comparaisons fédérales</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/aran-raar/">ARAN: network and recourse / <span lang="fr">RAAR : réseau et recours</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/duty-to-accommodate/">Accessibility and accommodation / <span lang="fr">Accessibilité et mesures d’adaptation</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/">Indigenous public servants / <span lang="fr">Fonctionnaires autochtones</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/">Black public servants / <span lang="fr">Fonctionnaires noirs</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/pses-2024-branch.html/">2024 employee survey by branch / <span lang="fr">Sondage de 2024 par secteur</span></a></li></ul></aside><script defer src="../assets/gc-waves-evidence.js"></script>
 <script defer src="../assets/pses-2019-history.js"></script>
 <script defer src="../assets/pses-2020-confirmed-history.js"></script>
+<script defer src="../assets/pses-2017-equity-history.js"></script>
 </body>
 </html>
