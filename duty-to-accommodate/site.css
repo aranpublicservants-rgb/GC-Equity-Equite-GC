@@ -119,3 +119,10 @@ td a{overflow-wrap:anywhere}
   overflow-wrap: anywhere;
  }
 }
+
+/* Keep the localized staffing comparison chart within its own card. */
+@media (max-width: 640px) {
+ #snps-wave1-dta-disability .gce-w1-bar-row { grid-template-columns: minmax(0, 1fr) auto; }
+ #snps-wave1-dta-disability .gce-w1-bar-row > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+ #snps-wave1-dta-disability .gce-w1-field { min-width: 0; max-width: 100%; }
+}
