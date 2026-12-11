@@ -25,7 +25,7 @@
   const content = document.createElement('div');
   content.className = 'ren-reader-content';
   const rail = document.createElement('details');
-  rail.className = 'ren-reader-rail';
+  rail.className = 'ren-reader-rail desktop-toc';
   const summary = document.createElement('summary');
   rail.append(summary, nav);
   reader.append(rail, content);
@@ -46,6 +46,19 @@
   width();
   desktop.addEventListener('change', width);
   const header = document.querySelector('.site-header');
+  const reconcileHeader = () => {
+    if (!header || !document.getElementById('gce-global-shell')) return;
+    header.inert = true;
+    header.setAttribute('aria-hidden','true');
+  };
+  reconcileHeader();
+  const chromeObserver = new MutationObserver(() => {
+    if (document.getElementById('gce-global-shell')) {
+      reconcileHeader();
+      chromeObserver.disconnect();
+    }
+  });
+  if (!document.getElementById('gce-global-shell')) chromeObserver.observe(document.body, {childList:true});
   const links = Array.from(list.querySelectorAll('a'));
   let current = 0;
   let frame = 0;
