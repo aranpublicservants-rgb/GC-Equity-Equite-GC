@@ -37,7 +37,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0154",
@@ -49,7 +49,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0155",
@@ -61,7 +61,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0156",
@@ -73,7 +73,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0158",
@@ -85,7 +85,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0275",
@@ -388,18 +388,6 @@
    "departmental": 0
   },
   {
-   "id": "GC-0039",
-   "family": "PSES",
-   "name": "PSES 2019",
-   "period": "2019",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0042",
    "family": "PSES",
    "name": "PSES 2020",
@@ -473,18 +461,6 @@
   },
   {
    "id": "GC-0049",
-   "family": "PSES",
-   "name": "PSES 2020",
-   "period": "2020",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0050",
    "family": "PSES",
    "name": "PSES 2020",
    "period": "2020",
@@ -792,7 +768,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0149",
@@ -803,7 +779,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0152",
@@ -814,7 +790,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0153",
@@ -825,7 +801,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0159",
@@ -836,7 +812,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0160",
@@ -847,7 +823,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0161",
@@ -858,7 +834,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0162",
@@ -869,7 +845,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0163",
@@ -880,7 +856,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0164",
@@ -891,7 +867,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0166",
@@ -902,7 +878,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0167",
@@ -913,7 +889,7 @@
    "missing": [
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0354",
@@ -927,15 +903,15 @@
    "departmental": 234
   },
   {
-   "id": "GC-0355",
+   "id": "GC-0330",
    "family": "TBS-EE-reports",
-   "name": "Employment Equity Demographic Snapshot 2024-2025",
-   "period": "2024-2025",
+   "name": "Employment Equity in the Public Service of Canada, 2013-2014 tables (19 tables x EN/FR)",
+   "period": "2013-2014",
    "class": "substantive",
    "missing": [
     "searchable"
    ],
-   "departmental": 7
+   "departmental": 42
   },
   {
    "id": "GC-0127",
@@ -946,7 +922,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
   },
   {
    "id": "GC-0133",
@@ -957,7 +933,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
   },
   {
    "id": "GC-0135",
@@ -968,7 +944,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
   },
   {
    "id": "GC-0136",
@@ -979,7 +955,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
   },
   {
    "id": "GC-0137",
@@ -990,7 +966,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
   },
   {
    "id": "GC-0139",
@@ -1001,7 +977,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
   },
   {
    "id": "GC-0140",
@@ -1012,7 +988,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
   },
   {
    "id": "GC-0142",
@@ -1023,7 +999,18 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
+  },
+  {
+   "id": "GC-0355",
+   "family": "TBS-EE-reports",
+   "name": "Employment Equity Demographic Snapshot 2024-2025",
+   "period": "2024-2025",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 7
   },
   {
    "id": "GC-0043",
@@ -1433,6 +1420,28 @@
    "departmental": 0
   },
   {
+   "id": "GC-0039",
+   "family": "PSES",
+   "name": "PSES 2019",
+   "period": "2019",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0050",
+   "family": "PSES",
+   "name": "PSES 2020",
+   "period": "2020",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 0
+  },
+  {
    "id": "GC-0055",
    "family": "PSES",
    "name": "PSES 2022-23",
@@ -1818,17 +1827,6 @@
    "departmental": 0
   },
   {
-   "id": "GC-0330",
-   "family": "TBS-EE-reports",
-   "name": "Employment Equity in the Public Service of Canada, 2013-2014 tables (19 tables x EN/FR)",
-   "period": "2013-2014",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0340",
    "family": "TBS-EE-reports",
    "name": "Employment Equity in the Public Service of Canada, 2023-2024 annual report",
@@ -2014,7 +2012,7 @@
     "searchable",
     "analysis"
    ],
-   "departmental": 248
+   "departmental": 251
   },
   {
    "id": "GC-0276",
@@ -2097,7 +2095,7 @@
    "missing": [
     "searchable"
    ],
-   "departmental": 6
+   "departmental": 9
   },
   {
    "id": "GC-0270",
