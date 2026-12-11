@@ -582,3 +582,67 @@ figure:has(>svg.yap-chart[role="img"]),
  .gce-global-shell.gce-has-workspace-tools .gce-display-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
  .gce-global-shell.gce-has-workspace-tools .gce-display-controls select{min-width:0}
 }
+
+
+/* Canonical ARAN reader rhythm, 2026-12-11.
+   Apply to ordinary top-level reading sections only; preserve chart/table
+   headings, the approved title panel, home cards, native tools and themes. */
+@media screen {
+  body:has(.gce-global-shell) .gce-page-layout>main>section:not(.card,.panel,.hero,.page-hero,.evidence-chart,[hidden]),
+  body.gce-department-standard .page-grid>article>section:not(.card,.panel,.evidence-chart,[hidden]) {
+    margin-block-end:clamp(1.5rem,3vw,2.75rem);
+  }
+  body:has(.gce-global-shell) .gce-page-layout>main>section:not(.card,.panel,.hero,.page-hero,.evidence-chart)>h2:not(.gce-toc-original-title),
+  body.gce-department-standard .page-grid>article>section:not(.card,.panel,.evidence-chart)>h2:not(.gce-toc-original-title) {
+    font-family:var(--rec-font)!important;
+    font-weight:650;
+    line-height:1.23;
+    letter-spacing:-.015em;
+    font-size:clamp(1.4rem,2.5vw,1.9rem);
+    margin-block:.25rem .85rem;
+    overflow-wrap:anywhere;
+  }
+  body:has(.gce-global-shell) .gce-page-layout>main>section:not(.card,.panel,.hero,.page-hero,.evidence-chart)>p:not(.source),
+  body.gce-department-standard .page-grid>article>section>p:not(.source) {
+    max-inline-size:83ch;
+    line-height:1.65;
+  }
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast)
+  body:has(.gce-global-shell):not(.dark,.hc,.high-contrast,[data-theme=dark],[data-theme=contrast]) {
+    & .gce-page-layout>main>section:not(.card,.panel,.hero,.page-hero,.evidence-chart)>h2:not(.gce-toc-original-title),
+    &.gce-department-standard .page-grid>article>section:not(.card,.panel,.evidence-chart)>h2:not(.gce-toc-original-title) {
+      background:transparent;
+      color:var(--gce-reference-ink,#173044);
+      border-radius:0;
+      padding:.2rem 0 .55rem;
+      border-block-end:1px solid #b9cad8;
+    }
+  }
+  /* Reusable, opt-in ARAN task group: no automatic reparenting of content. */
+  .gce-aran-task-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+    align-items:stretch;
+    gap:clamp(.85rem,2vw,1.375rem);
+    min-width:0;
+  }
+  .gce-aran-task-grid>:is(section,article) {
+    min-width:0;
+    padding:clamp(1rem,2vw,1.6875rem);
+    border:1px solid var(--gce-page-line,#b9cad8);
+    border-radius:.75rem;
+    background:var(--gce-page-paper,#fff);
+    color:var(--gce-page-ink,#173044);
+    overflow-wrap:anywhere;
+  }
+  .gce-aran-task-grid>:is(section,article)>h3 {
+    font-family:var(--rec-font);
+    font-size:1.25rem;
+    font-weight:650;
+    line-height:1.23;
+    margin-block:0 .75rem;
+  }
+}
+@media screen and (max-width:720px) {
+  .gce-aran-task-grid {grid-template-columns:minmax(0,1fr)}
+}
