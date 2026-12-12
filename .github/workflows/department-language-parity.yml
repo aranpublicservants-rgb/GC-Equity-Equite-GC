@@ -1,0 +1,36 @@
+name: Department bilingual evidence parity
+on:
+  pull_request:
+    paths:
+      - '**/*.html'
+      - 'assets/department-pages.json'
+      - 'scripts/check-department-language-parity.mjs'
+      - 'tests/department-language-parity.test.mjs'
+      - '.github/workflows/department-language-parity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bilingual-structure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock cheerio@1.0.0
+      - name: Regression fixtures
+        run: node --test tests/department-language-parity.test.mjs
+      - name: Compare changed registered profiles against base and inventory all profiles
+        env:
+          GCE_PARITY_BASE: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/check-department-language-parity.mjs department-language-parity.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: department-language-parity
+          path: department-language-parity.json
+          retention-days: 14
