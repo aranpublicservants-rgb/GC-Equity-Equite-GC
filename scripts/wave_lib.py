@@ -209,6 +209,11 @@ def rebuild_dept_index(check_only=False):
         "wave7": ROOT / "data/wave7-pdfs-html-2026-12/wave7-summary.json",
         "wave8": ROOT / "data/wave8-pses-data-2026-12/wave8-summary.json",
     }
+    # Summaries registered in data/view-summaries.json reach department profiles too.
+    registry = ROOT / "data/view-summaries.json"
+    if registry.exists():
+        for wkey, rel in json.loads(registry.read_text(encoding="utf-8")).get("summaries", {}).items():
+            wave_files.setdefault(wkey, ROOT / rel)
     orgs = {}
     for wkey, fpath in wave_files.items():
         if not fpath.exists():
