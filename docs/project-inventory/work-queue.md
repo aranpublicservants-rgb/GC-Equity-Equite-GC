@@ -970,3 +970,8 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 - Adds eight questions to the existing occupational-group reader in Compare Workplace Barriers. The source publishes 739 results across 121 occupational groups. The 229 suppressed slots remain nonnumeric; three published zeros remain 0%. The earlier four questions and their downloads are unchanged.
 - Uses the published agreement measure except on whether accommodation measures were put in place, which uses the published Yes response. Keeps separate groups of respondents for racism concerns, accommodation requests and satisfaction. No ranking, trend, or pooled score.
 - One selector and in-page tables keep the results and downloads together. Both languages passed six local phone and desktop checks against the exact CSV files, including keyboard downloads. Release checks and independent public verification are tracked on the pull request.
+
+
+### W-008 — national racialized and 2SLGBTQIA+ evidence flow (#857)
+
+- Reconciled on `3606893`: preserve the existing ARAN reading layouts and first useful findings. Keep 2SLGBTQIA+ historical workplace survey results adjacent to related current results; keep the racialized question explorer after related organization and branch comparisons. Native bilingual contents follow the evidence. Exact original section blocks, complete tables, scripts, links, controls and generated placements preserved. Disability and Filipino work is in #880, not duplicated here. Fresh CI and visual gate pending.
