@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="tools.css?v=20261122-2">
 <script>if(new URLSearchParams(location.search).get("lang")==="fr")document.documentElement.lang="fr";</script>
 <script defer data-gce-built-in="true" src="../gc-built-in-ai.js?v=20261130-1"></script><link rel="stylesheet" href="../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><script src="../assets/workplace-support-nav.js?v=20261202-1" defer data-gce-support-nav></script><style id="aran-systemic-hub">
-/* Source: aran-raar/styles.css and site-v3.css, ARAN reference design.
+/* Source: aran-raar/styles.css, enhancements.css and site-v3.css at ff32cecf, ARAN reference design.
+   Retain current shared header/title/assistant styling until the shared ARAN shell migration is verified.
    Scope this pilot to the hub. The GC Equity display controls remain intact.
    Light is the default even if the phone requests a dark colour scheme. */
 @media screen {
@@ -22,9 +23,9 @@
  html[data-tool=hub] #app>.site-header {padding-block:clamp(1.75rem,5vw,3.875rem)}
  html[data-tool=hub] #app>.site-header h1 {
   font-weight:650;line-height:1.23;letter-spacing:-.015em;
-  font-size:clamp(2.05rem,5vw,3.6rem);margin:1.25rem 0 1.375rem;
+  font-size:clamp(2.05rem,5vw,3.6rem);margin:1.25rem 0 1.375rem;overflow-wrap:anywhere;
  }
- html[data-tool=hub] #app>.site-header .intro {font-size:1.06rem;line-height:1.65;max-width:65ch}
+ html[data-tool=hub] #app>.site-header .intro {font-size:1.06rem;line-height:1.65;max-width:65ch;overflow-wrap:anywhere}
  html[data-tool=hub] #app main > h2 {
   font-size:clamp(1.55rem,3vw,2.15rem);font-weight:650;line-height:1.23;
   letter-spacing:-.015em;border-block-start:2px solid #b23844;
@@ -32,16 +33,12 @@
  }
  html[data-tool=hub] #app main > .cards {
   grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));
-  gap:1.375rem;margin-block:.6rem 2rem;padding:0;counter-reset:aran-tool;
+  gap:1.375rem;margin-block:.6rem 2rem;padding:0;
  }
  html[data-tool=hub] #app main > .cards > .card {
   min-width:0;padding:1.6875rem;box-shadow:none;border-radius:.75rem;
-  overflow-wrap:anywhere;counter-increment:aran-tool;
+  overflow-wrap:anywhere;
   display:flex;flex-direction:column;align-items:flex-start;
- }
- html[data-tool=hub] #app main > .cards > .card::before {
-  content:counter(aran-tool,decimal-leading-zero);font-size:.85rem;
-  line-height:1.4;align-self:flex-end;margin-block-end:1.125rem;
  }
  html[data-tool=hub] #app main > .cards > .card h3 {
   font-size:1.25rem;font-weight:650;line-height:1.23;letter-spacing:-.015em;
@@ -55,7 +52,7 @@
  html[data-tool=hub] #app main > section[id^="systemic-start-"] li {margin-block:.5rem}
  @media(max-width:720px){
   html[data-tool=hub] #app main > .cards {grid-template-columns:minmax(0,1fr)}
-  html[data-tool=hub] #app main > .cards > .card {padding:1.5rem}
+  html[data-tool=hub] #app main > .cards > .card {padding:clamp(.75rem,4vw,1.5rem)}
  }
  @media(forced-colors:none) {
   html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) {
@@ -69,10 +66,6 @@
    background:linear-gradient(120deg,#eaf3fb,#fff 64%);color:#173044;
    border-block-end:1px solid #d3e1ed;
   }
-  html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #app>.site-header h1 {
-   background:transparent!important;color:#173044!important;border:0;
-   border-radius:0;padding:0;text-wrap:pretty;
-  }
   html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #app>.site-header .intro {color:#2d4d65}
   html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #app main > h2 {color:#173044;background:transparent}
   html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #app main > .cards {
@@ -81,36 +74,9 @@
   html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #app main > .cards > .card {
    background:#fff;color:#173044;border:1px solid #c4c6bf;
   }
-  html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #app main > .cards > .card::before {color:#9c3442}
   html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #app main > .cards > .card p {color:#4c544e}
   html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #app main > .cards > .card h3 a {color:#0a5795}
-  html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #gce-global-shell {
-   border-top:5px solid #b23844;border-bottom:1px solid #b9cad8;
-   background:#fff;
-  }
-  html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #gce-global-shell .gce-global-inner {
-   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;align-items:center;
-  }
-  html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #gce-global-shell .gce-display-controls {
-   grid-row:1;grid-column:1;background:#2d6099;color:#fff;padding:.5rem .65rem;border-radius:.48rem;min-width:0;
-  }
-  html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #gce-global-shell .gce-global-language {
-   grid-row:1;grid-column:2;background:#2d6099!important;color:#fff!important;border-color:#2d6099;
-  }
-  html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #gce-global-shell .gce-global-entry {
-   grid-column:1/-1;flex-direction:row;align-items:center;
-  }
-  html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #gce-global-shell .gce-global-entry .gce-global-brand {
-   background:#fff!important;color:#173044!important;border:0;padding-inline:0;
-  }
-  html[data-tool=hub]:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #gce-global-shell .gce-global-entry .gce-global-ai-guide {
-   color:#0a5795!important;background:#fff!important;border:1px solid #0a5795;border-radius:.48rem;
-  }
-  html[data-tool=hub] #gce-global-shell nav {grid-column:1/-1}
-  @media(max-width:400px){
-   html[data-tool=hub] #gce-global-shell .gce-global-inner {grid-template-columns:minmax(0,1fr)}
-   html[data-tool=hub] #gce-global-shell .gce-global-language {grid-row:2;grid-column:1;justify-self:start}
-  }
+
  }
 }
 </style></head>

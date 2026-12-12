@@ -84,7 +84,7 @@ async function cellText(box,rowLocator,label){
   ['Indigenous Services Canada','isc','en','branches','branches',1366],
   ['National Defence','dnd','fr','branches','secteurs',390],
   ['Fisheries and Oceans Canada','dfo','fr','commitments','promesses',390],
-  ['Accessibility Standards Canada','accessibility-standards-canada','en','branches','missing',1366],
+  ['Accessibility Standards Canada','accessibility-standards-canada','en','branches','branches',1366],
   ['Health Canada','health-canada','en','staffing','hiring',1366]
  ]){
   const context=await browser.newContext({viewport:{width,height:850}}),page=await context.newPage();
