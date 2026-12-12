@@ -4,7 +4,7 @@
 (()=>{'use strict';
 const dataNode=document.getElementById('dp-data');if(!dataNode)return;
 let D;try{D=JSON.parse(dataNode.textContent)}catch{return}
-const has=(id,root)=>!!root.querySelector('article>section>h2#'+id);
+const has=(id,root)=>!!root.querySelector('article section>h2#'+id);
 const ids=['at-a-glance','data-guide','who-works','experience','harassment','accommodation','hiring','branches','promised','planned','accessibility-plan','recourse','missing','data-library','publications','requests','actions','sources'];
 const frids={'at-a-glance':'apercu','data-guide':'guide-donnees','who-works':'qui-travaille',experience:'experience-fr',harassment:'harcelement',accommodation:'mesures-adaptation',hiring:'embauche',branches:'unites',promised:'engagements',planned:'plans','accessibility-plan':'plan-accessibilite',recourse:'recours',missing:'lacunes','data-library':'bibliotheque',publications:'publications-fr',requests:'demandes',actions:'agir',sources:'sources-fr'};
 const titles={
@@ -40,11 +40,11 @@ for(const language of ['en','fr']){const root=document.getElementById('lang-'+la
  for(const key of review){const id=language==='fr'?frids[key]:key;if(has(id,root))continue;
   const next=ids.slice(ids.indexOf(key)+1).map(x=>language==='fr'?frids[x]:x).map(x=>article.querySelector('section>h2#'+x)?.parentElement).find(Boolean);
   const node=buildSection(key,language);
-  if(next)article.insertBefore(node,next);else article.append(node);
+  if(next)next.before(node);else article.append(node);
   added.push(id);
  }
  if(!added.length)continue;
- const sections=[...article.querySelectorAll(':scope>section')],nav=root.querySelector('nav.contents ol'),jump=root.querySelector('.mobile-jump select');
+ const sections=[...article.querySelectorAll('section:not(.dp-standard-group)')].filter(x=>x.parentElement===article||x.parentElement.matches('.dp-standard-group')),nav=root.querySelector('nav.contents ol'),jump=root.querySelector('.mobile-jump select');
  if(nav){nav.replaceChildren();for(const section of sections){const h=section.querySelector('h2[id]');if(!h)continue;const li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;li.append(a);nav.append(li)}}
  if(jump){const old=jump.value;jump.replaceChildren();for(const section of sections){const h=section.querySelector('h2[id]');if(!h)continue;const option=new Option(h.textContent,h.id);jump.add(option)}if([...jump.options].some(x=>x.value===old))jump.value=old}
  if('IntersectionObserver' in window){const io=new IntersectionObserver(items=>{for(const item of items){if(!item.isIntersecting)continue;root.querySelectorAll('.contents a').forEach(a=>{if(a.hash==='#'+item.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}},{rootMargin:'-5% 0px -75% 0px'});for(const id of added){const h=document.getElementById(id);if(h)io.observe(h)}}

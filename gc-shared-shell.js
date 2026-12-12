@@ -285,12 +285,13 @@ const equityGroupOutline=iscEquityGroupOutline||/(?:^|\/)(?:women-femmes\/(?:ind
 const departmentProfiles=[...main.querySelectorAll('#lang-en,#lang-fr')].filter(p=>p.querySelector('.page-heading h1')&&p.querySelector('.page-grid > nav.contents > ol')&&p.querySelector('.page-grid > article'));
 const isDepartment=departmentProfiles.length===2;
 const departmentTopics=[
- ['overview','Start here','Commencer ici',['at-a-glance','data-guide']],
- ['workforce','Workforce and representation','Effectif et représentation',['who-works','identities']],
- ['experience','Workplace experience','Expérience au travail',['experience','harassment','accommodation']],
- ['careers','Hiring, careers and teams','Embauche, carrière et équipes',['hiring','branches']],
- ['accountability','Commitments, accountability and recourse','Engagements, responsabilisation et recours',['caf','conduct','promised','planned','accessibility-plan','recourse','coast-guard']],
- ['sources','Data, sources and action','Données, sources et action',['missing','data-library','publications','requests','actions','sources']]
+ ['overview','Overview','Aperçu',['at-a-glance']],
+ ['workforce','Who works here: Representation and executives','Qui travaille ici : Représentation et cadres',['who-works','identities']],
+ ['experience','Employee experience in the workplace','Expérience des employés en milieu de travail',['experience','harassment','accommodation']],
+ ['careers','Hiring, staffing, and advancement','Embauche, dotation et avancement',['hiring','branches']],
+ ['finder','Find data by topic','Trouver des données par sujet',['data-guide']],
+ ['accountability','Commitments, accessibility plans, and evidence gaps','Engagements, plans d’accessibilité et lacunes dans les données',['caf','conduct','promised','planned','accessibility-plan','recourse','coast-guard','missing']],
+ ['sources','Sources, methods, and related pages','Sources, méthodes et pages connexes',['data-library','publications','requests','actions','sources']]
 ];
 const departmentAliases={apercu:'at-a-glance','guide-donnees':'data-guide','qui-travaille':'who-works','effectif-civil':'who-works',identites:'identities','experience-fr':'experience',harcelement:'harassment','mesures-adaptation':'accommodation',embauche:'hiring',unites:'branches',secteurs:'branches',promesses:'promised',engagements:'promised',plans:'planned','plan-accessibilite':'accessibility-plan',recours:'recourse',fac:'caf',conduite:'conduct','garde-cotiere':'coast-guard',lacunes:'missing',manquant:'missing','donnees-manquantes':'missing',bibliotheque:'data-library','publications-fr':'publications',demandes:'requests',agir:'actions','sources-fr':'sources'};
 const departmentLabels={
