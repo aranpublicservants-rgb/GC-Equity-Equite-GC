@@ -4343,6 +4343,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -4397,6 +4398,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -4424,6 +4426,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -4478,6 +4481,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -4505,6 +4509,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -4532,6 +4537,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -4586,6 +4592,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -4667,6 +4674,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -4694,6 +4702,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -4722,6 +4731,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -4803,6 +4813,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -4830,6 +4841,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -4965,6 +4977,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -4992,6 +5005,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -5074,6 +5088,7 @@
    "searchable": true,
    "departmental": 3,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -5155,6 +5170,7 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -5236,6 +5252,7 @@
    "searchable": true,
    "departmental": 0,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -5595,6 +5612,7 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -5678,6 +5696,7 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,
@@ -5705,6 +5724,7 @@
    "searchable": true,
    "departmental": 4,
    "analysis": [
+    "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
    ],
    "excluded": null,

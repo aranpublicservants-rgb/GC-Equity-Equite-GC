@@ -9453,7 +9453,7 @@ GC-0184,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/dat
 GC-0184,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0184,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0184,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0184,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0184,PSC-staffing,staffing.html,Integrated,wave11:psc_ar1a_hiring_by_tenure
 GC-0185,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0185,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0185,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
@@ -9461,12 +9461,13 @@ GC-0185,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/d
 GC-0185,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0185,PSC-staffing,staffing.html,Integrated (dedicated),data/psc/ar1b.csv
 GC-0186,PSC-staffing,register-copies.html,Citation only,GC-0186
+GC-0186,PSC-staffing,staffing.html,Integrated,wave11:psc_ar1c_indeterminate_appointments
 GC-0187,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0187,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0187,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0187,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0187,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0187,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0187,PSC-staffing,staffing.html,Integrated,wave11:psc_ar1d_staffing_activities
 GC-0188,PSC-staffing,career-development/index-fr.html,Integrated,wave3:psc_ar1_separations_and_ex_lang
 GC-0188,PSC-staffing,career-development/index.html,Integrated,wave3:psc_ar1_separations_and_ex_lang
 GC-0188,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
@@ -9481,7 +9482,7 @@ GC-0189,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/dat
 GC-0189,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0189,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0189,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0189,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0189,PSC-staffing,staffing.html,Integrated,wave11:psc_ar1f_new_indeterminate
 GC-0190,PSC-staffing,career-development/index-fr.html,Citation only,GC-0190
 GC-0190,PSC-staffing,career-development/index.html,Citation only,GC-0190
 GC-0190,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
@@ -9489,13 +9490,13 @@ GC-0190,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/dat
 GC-0190,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0190,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0190,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0190,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0190,PSC-staffing,staffing.html,Integrated,wave11:psc_ar1g_internal_staffing
 GC-0191,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0191,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0191,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0191,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0191,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0191,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0191,PSC-staffing,staffing.html,Integrated,wave11:psc_ar1h_internal_staffing_type
 GC-0192,PSC-staffing,career-development/index-fr.html,Integrated,wave3:psc_ar1_separations_and_ex_lang
 GC-0192,PSC-staffing,career-development/index.html,Integrated,wave3:psc_ar1_separations_and_ex_lang
 GC-0192,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
@@ -9510,7 +9511,7 @@ GC-0193,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/dat
 GC-0193,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0193,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0193,PSC-staffing,source-access.html,Download only,data/psc/CFPPSC_AR1J.csv
-GC-0193,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0193,PSC-staffing,staffing.html,Integrated,wave11:psc_ar1j_language_requirements
 GC-0194,PSC-staffing,equity-history/index.html,Integrated,wave3:psc_ar1_students_youth
 GC-0194,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0194,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
@@ -9530,14 +9531,15 @@ GC-0196,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/dat
 GC-0196,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0196,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0196,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0196,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0196,PSC-staffing,staffing.html,Integrated,wave11:psc_ar1m_recruitment_mechanism
 GC-0197,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0197,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0197,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0197,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0197,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0197,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0197,PSC-staffing,staffing.html,Integrated,wave11:psc_ar1n_staffing_by_tenure
 GC-0198,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-4d0576999a8f8e78/CFPPSC_AR1O.csv.gz
+GC-0198,PSC-staffing,staffing.html,Integrated,wave11:psc_ar1o_tenure_transition
 GC-0199,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0199,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0199,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
@@ -9555,13 +9557,13 @@ GC-0201,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/dat
 GC-0201,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0201,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0201,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0201,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0201,PSC-staffing,staffing.html,Integrated,wave11:psc_ar1r_first_official_language
 GC-0202,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0202,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0202,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0202,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0202,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0202,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0202,PSC-staffing,staffing.html,Integrated,wave11:psc_ar1s_appointment_language
 GC-0203,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0203,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0203,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
@@ -9677,13 +9679,13 @@ GC-0207,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/dat
 GC-0207,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0207,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0207,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0207,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0207,PSC-staffing,staffing.html,Integrated,wave11:psc_ar1x_appointment_language_profile
 GC-0208,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0208,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0208,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0208,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0208,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0208,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0208,PSC-staffing,staffing.html,Integrated,wave11:psc_ar1y_language_and_region
 GC-0209,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0209,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0209,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
@@ -9696,12 +9698,79 @@ GC-0210,PSC-staffing,racialized-racises/index.html,Citation only,https://open.ca
 GC-0210,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0210,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0210,PSC-staffing,staffing.html,Integrated (dedicated),data/psc/ar1bb.csv
+GC-0211,PSC-staffing,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,agriculture-and-agri-food-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,atlantic-canada-opportunities-agency/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,canada-border-services-agency/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,canada-economic-development-for-quebec-regions/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,canada-school-of-public-service/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,canadian-environmental-assessment-agency/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,canadian-grain-commission/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,canadian-heritage/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,canadian-human-rights-commission/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,canadian-intergovernmental-conference-secretariat/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,canadian-northern-economic-development-agency/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,canadian-radio-television-and-telecommunications-commission/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,canadian-space-agency/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,canadian-transportation-agency/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,copyright-board-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,correctional-service-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,courts-administration-service/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,department-of-finance-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,department-of-justice-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,elections-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,environment-and-climate-change-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
 GC-0211,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0211,PSC-staffing,esdc/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,farm-products-council-of-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,federal-economic-development-agency-for-southern-ontario/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,financial-consumer-agency-of-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,global-affairs-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,health-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,immigration-and-refugee-board-of-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,immigration-refugees-and-citizenship-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,indian-oil-and-gas-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,indigenous-and-northern-affairs-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,innovation-science-and-economic-development-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,international-joint-commission/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,library-and-archives-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,military-grievances-external-review-committee/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,military-police-complaints-commission-of-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,national-energy-board/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,natural-resources-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,office-of-the-commissioner-for-federal-judicial-affairs-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,office-of-the-commissioner-of-lobbying-of-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,office-of-the-commissioner-of-official-languages/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,office-of-the-public-sector-integrity-commissioner-of-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,office-of-the-secretary-to-the-governor-general/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,office-of-the-superintendent-of-financial-institutions-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,offices-of-the-information-and-privacy-commissioners-of-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
 GC-0211,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0211,PSC-staffing,parole-board-of-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,patented-medicine-prices-review-board-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,privy-council-office/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,public-health-agency-of-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,public-prosecution-service-of-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,public-safety-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,public-service-commission-of-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,public-services-and-procurement-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
 GC-0211,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0211,PSC-staffing,rcmp-external-review-committee/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,rcmp/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
 GC-0211,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0211,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,shared-services-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
 GC-0211,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0211,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0211,PSC-staffing,statistics-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,status-of-women-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,transport-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,transportation-safety-board-of-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,treasury-board-of-canada-secretariat/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,veterans-affairs-canada/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
+GC-0211,PSC-staffing,veterans-review-and-appeal-board/index.html,Integrated,wave11:psc_ar1cc_org_region (department profile)
 GC-0212,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0212,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0212,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
@@ -9714,12 +9783,82 @@ GC-0213,PSC-staffing,racialized-racises/index.html,Citation only,https://open.ca
 GC-0213,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0213,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0213,PSC-staffing,staffing.html,Integrated (dedicated),data/psc/CFPPSC_AR1EE.csv
+GC-0214,PSC-staffing,accessibility-standards-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,agriculture-and-agri-food-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,atlantic-canada-opportunities-agency/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,canada-border-services-agency/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,canada-economic-development-for-quebec-regions/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,canada-energy-regulator/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,canada-school-of-public-service/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,canadian-grain-commission/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,canadian-heritage/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,canadian-human-rights-commission/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,canadian-intergovernmental-conference-secretariat/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,canadian-northern-economic-development-agency/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,canadian-radio-television-and-telecommunications-commission/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,canadian-space-agency/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,canadian-transportation-agency/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,cirnac/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,copyright-board-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,correctional-service-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,courts-administration-service/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,department-of-finance-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,department-of-justice-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,elections-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,environment-and-climate-change-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
 GC-0214,PSC-staffing,equity-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0214,PSC-staffing,esdc/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,federal-economic-development-agency-for-northern-ontario/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,federal-economic-development-agency-for-southern-ontario/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,financial-consumer-agency-of-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,global-affairs-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,health-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,immigration-and-refugee-board-of-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,immigration-refugees-and-citizenship-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,impact-assessment-agency-of-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,indian-oil-and-gas-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,innovation-science-and-economic-development-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,international-joint-commission/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,library-and-archives-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,military-grievances-external-review-committee/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,military-police-complaints-commission-of-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,natural-resources-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,office-of-the-commissioner-for-federal-judicial-affairs-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,office-of-the-commissioner-of-lobbying-of-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,office-of-the-commissioner-of-official-languages/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,office-of-the-correctional-investigator/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,office-of-the-information-commissioner-of-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,office-of-the-privacy-commissioner-of-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,office-of-the-public-sector-integrity-commissioner-of-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,office-of-the-secretary-to-the-governor-general/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,office-of-the-superintendent-of-financial-institutions-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
 GC-0214,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0214,PSC-staffing,parole-board-of-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,patented-medicine-prices-review-board-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,prairies-economic-development-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,privy-council-office/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,public-health-agency-of-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,public-prosecution-service-of-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,public-safety-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,public-service-commission-of-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,public-services-and-procurement-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
 GC-0214,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0214,PSC-staffing,rcmp/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
 GC-0214,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0214,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,shared-services-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
 GC-0214,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0214,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0214,PSC-staffing,statistics-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,transport-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,transportation-safety-board-of-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,treasury-board-of-canada-secretariat/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,veterans-affairs-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,veterans-review-and-appeal-board/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
+GC-0214,PSC-staffing,women-and-gender-equality-canada/index.html,Integrated,wave11:psc_ar1ff_student_hiring_org (department profile)
 GC-0214,PSC-staffing,youth-and-students/index.html,Download only,data/psc/ar1ff.csv
 GC-0215,PSC-staffing,accessibility-standards-canada/index.html,Integrated,wave3:psc_ar1_org_activities (department profile)
 GC-0215,PSC-staffing,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave3:psc_ar1_org_activities (department profile)
@@ -9817,7 +9956,7 @@ GC-0217,PSC-staffing,organizations.html,Citation only,https://open.canada.ca/dat
 GC-0217,PSC-staffing,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0217,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
 GC-0217,PSC-staffing,source-access.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
-GC-0217,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db
+GC-0217,PSC-staffing,staffing.html,Integrated,wave11:psc_ar1hh_recruitment_programs
 GC-0218,PSC-staffing,equity-history/index.html,Integrated,wave3:psc_ar1_students_youth
 GC-0218,PSC-staffing,register-copies.html,Citation only,GC-0218
 GC-0218,PSC-staffing,staffing.html,Integrated,wave3:psc_ar1_students_youth
@@ -9861,8 +10000,18 @@ GC-0225,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_ar4_equi
 GC-0225,PSC-staffing,staffing.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0225,PSC-staffing,women-femmes/index.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0225,PSC-staffing,youth-and-students/index.html,Integrated,wave3:psc_ar4_equity_funnel
-GC-0226,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a
-GC-0227,PSC-staffing,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a
+GC-0226,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated,wave11:psc_ar4d_appointments_group_sex
+GC-0226,PSC-staffing,communities/indigenous/fr.html,Integrated,wave11:psc_ar4d_appointments_group_sex
+GC-0226,PSC-staffing,communities/indigenous/index.html,Integrated,wave11:psc_ar4d_appointments_group_sex
+GC-0226,PSC-staffing,racialized-racises/index.html,Integrated,wave11:psc_ar4d_appointments_group_sex
+GC-0226,PSC-staffing,staffing.html,Integrated,wave11:psc_ar4d_appointments_group_sex
+GC-0226,PSC-staffing,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a
+GC-0227,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated,wave11:psc_ar4e_appointments_group_region
+GC-0227,PSC-staffing,communities/indigenous/fr.html,Integrated,wave11:psc_ar4e_appointments_group_region
+GC-0227,PSC-staffing,communities/indigenous/index.html,Integrated,wave11:psc_ar4e_appointments_group_region
+GC-0227,PSC-staffing,racialized-racises/index.html,Integrated,wave11:psc_ar4e_appointments_group_region
+GC-0227,PSC-staffing,staffing.html,Integrated,wave11:psc_ar4e_appointments_group_region
+GC-0227,PSC-staffing,women-femmes/index.html,Integrated,wave11:psc_ar4e_appointments_group_region
 GC-0228,PSC-staffing,accessibility-standards-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0228,PSC-staffing,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0228,PSC-staffing,agriculture-and-agri-food-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
@@ -9942,7 +10091,81 @@ GC-0228,PSC-staffing,veterans-affairs-canada/index.html,Integrated,wave3:psc_das
 GC-0228,PSC-staffing,veterans-review-and-appeal-board/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0228,PSC-staffing,women-and-gender-equality-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0229,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c
+GC-0230,PSC-staffing,accessibility-standards-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,agriculture-and-agri-food-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,atlantic-canada-opportunities-agency/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,canada-border-services-agency/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,canada-economic-development-for-quebec-regions/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,canada-energy-regulator/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,canada-school-of-public-service/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,canadian-grain-commission/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,canadian-heritage/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,canadian-human-rights-commission/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,canadian-intergovernmental-conference-secretariat/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,canadian-northern-economic-development-agency/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,canadian-radio-television-and-telecommunications-commission/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,canadian-space-agency/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,canadian-transportation-agency/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,cirnac/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,copyright-board-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,correctional-service-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,courts-administration-service/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,department-of-finance-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,department-of-justice-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,elections-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,environment-and-climate-change-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,esdc/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,federal-economic-development-agency-for-northern-ontario/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,federal-economic-development-agency-for-southern-ontario/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,financial-consumer-agency-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,global-affairs-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,health-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,immigration-and-refugee-board-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,immigration-refugees-and-citizenship-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,impact-assessment-agency-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,indian-oil-and-gas-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,innovation-science-and-economic-development-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,international-joint-commission/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,law-commission-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,library-and-archives-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,military-grievances-external-review-committee/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,military-police-complaints-commission-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,natural-resources-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,office-of-the-commissioner-for-federal-judicial-affairs-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,office-of-the-commissioner-of-lobbying-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,office-of-the-commissioner-of-official-languages/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,office-of-the-correctional-investigator/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,office-of-the-information-commissioner-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,office-of-the-privacy-commissioner-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,office-of-the-public-sector-integrity-commissioner-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,office-of-the-secretary-to-the-governor-general/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,office-of-the-superintendent-of-financial-institutions-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,parole-board-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,patented-medicine-prices-review-board-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,prairies-economic-development-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,privy-council-office/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,public-health-agency-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,public-prosecution-service-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,public-safety-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,public-service-commission-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,public-services-and-procurement-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,rcmp-external-review-committee/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,rcmp/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
 GC-0230,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c
+GC-0230,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,shared-services-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,staffing.html,Integrated,wave11:psc_dash_hiring_age_ps
+GC-0230,PSC-staffing,statistics-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,transport-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,transportation-safety-board-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,treasury-board-of-canada-secretariat/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,veterans-affairs-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,veterans-review-and-appeal-board/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,women-and-gender-equality-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
 GC-0230,PSC-staffing,youth-and-students/index.html,Download only,data/psc/demo_age.csv
 GC-0231,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/psc/demo_ee.csv
@@ -10258,8 +10481,156 @@ GC-0231,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/p
 GC-0231,PSC-staffing,youth/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0232,PSC-staffing,index.html,Integrated (dedicated),data/psc/demo_fol.csv
 GC-0232,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c
+GC-0233,PSC-staffing,accessibility-standards-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,agriculture-and-agri-food-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,atlantic-canada-opportunities-agency/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,canada-border-services-agency/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,canada-economic-development-for-quebec-regions/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,canada-energy-regulator/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,canada-school-of-public-service/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,canadian-grain-commission/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,canadian-heritage/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,canadian-human-rights-commission/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,canadian-intergovernmental-conference-secretariat/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,canadian-northern-economic-development-agency/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,canadian-radio-television-and-telecommunications-commission/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,canadian-space-agency/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,canadian-transportation-agency/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,cirnac/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,copyright-board-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,correctional-service-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,courts-administration-service/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,department-of-finance-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,department-of-justice-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,elections-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,environment-and-climate-change-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,esdc/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,federal-economic-development-agency-for-northern-ontario/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,federal-economic-development-agency-for-southern-ontario/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,financial-consumer-agency-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,global-affairs-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,health-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,immigration-and-refugee-board-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,immigration-refugees-and-citizenship-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,impact-assessment-agency-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,indian-oil-and-gas-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,innovation-science-and-economic-development-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,international-joint-commission/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,law-commission-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,library-and-archives-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,military-grievances-external-review-committee/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,military-police-complaints-commission-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,natural-resources-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,office-of-the-commissioner-for-federal-judicial-affairs-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,office-of-the-commissioner-of-lobbying-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,office-of-the-commissioner-of-official-languages/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,office-of-the-correctional-investigator/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,office-of-the-information-commissioner-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,office-of-the-privacy-commissioner-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,office-of-the-public-sector-integrity-commissioner-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,office-of-the-secretary-to-the-governor-general/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,office-of-the-superintendent-of-financial-institutions-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,parole-board-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,patented-medicine-prices-review-board-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,prairies-economic-development-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,privy-council-office/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,public-health-agency-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,public-prosecution-service-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,public-safety-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,public-service-commission-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,public-services-and-procurement-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,rcmp-external-review-committee/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,rcmp/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
 GC-0233,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c
+GC-0233,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,shared-services-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,staffing.html,Integrated,wave11:psc_dash_hiring_group_ps
+GC-0233,PSC-staffing,statistics-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,transport-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,transportation-safety-board-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,treasury-board-of-canada-secretariat/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,veterans-affairs-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,veterans-review-and-appeal-board/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,women-and-gender-equality-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0234,PSC-staffing,accessibility-standards-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,agriculture-and-agri-food-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,atlantic-canada-opportunities-agency/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,canada-border-services-agency/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,canada-economic-development-for-quebec-regions/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,canada-energy-regulator/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,canada-school-of-public-service/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,canadian-grain-commission/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,canadian-heritage/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,canadian-human-rights-commission/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,canadian-intergovernmental-conference-secretariat/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,canadian-northern-economic-development-agency/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,canadian-radio-television-and-telecommunications-commission/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,canadian-space-agency/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,canadian-transportation-agency/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,cirnac/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,copyright-board-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,correctional-service-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,courts-administration-service/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,department-of-finance-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,department-of-justice-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,elections-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,environment-and-climate-change-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,esdc/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,federal-economic-development-agency-for-northern-ontario/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,federal-economic-development-agency-for-southern-ontario/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,financial-consumer-agency-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,global-affairs-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,health-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,immigration-and-refugee-board-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,immigration-refugees-and-citizenship-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,impact-assessment-agency-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,indian-oil-and-gas-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,innovation-science-and-economic-development-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,international-joint-commission/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,law-commission-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,library-and-archives-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,military-grievances-external-review-committee/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,military-police-complaints-commission-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,natural-resources-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,office-of-the-commissioner-for-federal-judicial-affairs-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,office-of-the-commissioner-of-lobbying-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,office-of-the-commissioner-of-official-languages/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,office-of-the-correctional-investigator/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,office-of-the-information-commissioner-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,office-of-the-privacy-commissioner-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,office-of-the-public-sector-integrity-commissioner-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,office-of-the-secretary-to-the-governor-general/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,office-of-the-superintendent-of-financial-institutions-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,parole-board-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,patented-medicine-prices-review-board-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,prairies-economic-development-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,privy-council-office/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,public-health-agency-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,public-prosecution-service-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,public-safety-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,public-service-commission-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,public-services-and-procurement-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,rcmp-external-review-committee/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,rcmp/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
 GC-0234,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c
+GC-0234,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,shared-services-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,staffing.html,Integrated,wave11:psc_dash_hiring_region_ps
+GC-0234,PSC-staffing,statistics-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,transport-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,transportation-safety-board-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,treasury-board-of-canada-secretariat/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,veterans-affairs-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,veterans-review-and-appeal-board/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,women-and-gender-equality-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
 GC-0235,PSC-staffing,accessibility-standards-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0235,PSC-staffing,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0235,PSC-staffing,agriculture-and-agri-food-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)

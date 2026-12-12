@@ -10,19 +10,19 @@
   "Held or excluded": "Excluded in the source register, or held with a documented reason in data/source-page-holds.json."
  },
  "eligibleTotals": {
-  "Integrated": 161,
+  "Integrated": 183,
   "Integrated (dedicated)": 74,
-  "Download only": 50,
-  "Citation only": 78,
+  "Download only": 46,
+  "Citation only": 60,
   "Not integrated": 12,
   "Held or excluded": 7,
   "eligible": 382
  },
  "allTotals": {
-  "Integrated": 161,
+  "Integrated": 183,
   "Integrated (dedicated)": 74,
-  "Download only": 50,
-  "Citation only": 78,
+  "Download only": 46,
+  "Citation only": 60,
   "Not integrated": 12,
   "Held or excluded": 163
  },
@@ -11314,17 +11314,19 @@
    "name": "AR1 - Hiring activities by tenure (ar1a.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -11354,10 +11356,13 @@
    "name": "AR1 - Indeterminate appointments and conversions (ar1c.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Citation only": [
      "register-copies.html"
     ]
@@ -11368,17 +11373,19 @@
    "name": "AR1 - Staffing activities (CFPPSC_AR1D.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -11411,17 +11418,19 @@
    "name": "AR1 - New indeterminate employees (ar1f.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -11430,10 +11439,13 @@
    "name": "AR1 - Internal staffing by activity (ar1g.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Citation only": [
      "career-development/index-fr.html",
      "career-development/index.html",
@@ -11441,8 +11453,7 @@
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -11451,17 +11462,19 @@
    "name": "AR1 - Internal staffing by type (ar1h.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -11494,10 +11507,13 @@
    "name": "AR1 - Appointments by position and language requirements (CFPPSC_AR1J.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Download only": [
      "source-access.html"
     ],
@@ -11505,8 +11521,7 @@
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
-     "register-copies.html",
-     "staffing.html"
+     "register-copies.html"
     ]
    }
   },
@@ -11559,17 +11574,19 @@
    "name": "AR1 - Indeterminate appointments by recruitment mechanism (CFPPSC_AR1M.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -11578,17 +11595,19 @@
    "name": "AR1 - Hiring and staffing by tenure (CFPPSC_AR1N.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -11597,10 +11616,13 @@
    "name": "AR1 - Hiring and staffing by tenure transition (CFPPSC_AR1O.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Download only": [
      "register-copies.html"
     ]
@@ -11653,17 +11675,19 @@
    "name": "AR1 - Staffing by first official language (CFPPSC_AR1R.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -11672,17 +11696,19 @@
    "name": "AR1 - Appointments by type and language requirements (CFPPSC_AR1S.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -11782,17 +11808,19 @@
    "name": "AR1 - Appointments by type and language requirements (CFPPSC_AR1X.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -11801,17 +11829,19 @@
    "name": "AR1 - Appointments by first official language and region (ar1y.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -11862,10 +11892,11 @@
    "name": "AR1 - Hiring and staffing by organization and region (CFPPSC_AR1CC.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 67,
+   "departmentProfiles": 67,
    "pages": {
+    "Integrated": [],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
@@ -11923,10 +11954,11 @@
    "name": "AR1 - Student hiring by organization, region and program (ar1ff.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 70,
+   "departmentProfiles": 70,
    "pages": {
+    "Integrated": [],
     "Download only": [
      "youth-and-students/index.html"
     ],
@@ -11987,17 +12019,19 @@
    "name": "AR1 - Recruitment program appointments by region (ar1hh.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Citation only": [
      "equity-history/index.html",
      "organizations.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "source-access.html",
-     "staffing.html"
+     "source-access.html"
     ]
    }
   },
@@ -12155,12 +12189,19 @@
    "name": "AR4 - Appointments by equity group and sex (%) (ar4d.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 5,
    "departmentProfiles": 0,
    "pages": {
-    "Citation only": [
+    "Integrated": [
+     "accessibility-inclusion/disability-data.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
+     "racialized-racises/index.html",
      "staffing.html"
+    ],
+    "Citation only": [
+     "women-femmes/index.html"
     ]
    }
   },
@@ -12169,12 +12210,17 @@
    "name": "AR4 - Appointments by equity group and region (%) (ar4e.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 6,
    "departmentProfiles": 0,
    "pages": {
-    "Citation only": [
-     "staffing.html"
+    "Integrated": [
+     "accessibility-inclusion/disability-data.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
+     "racialized-racises/index.html",
+     "staffing.html",
+     "women-femmes/index.html"
     ]
    }
   },
@@ -12216,10 +12262,13 @@
    "name": "PSC Staffing Dashboard - Hiring by age group (demo_age.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 74,
+   "departmentProfiles": 73,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Download only": [
      "youth-and-students/index.html"
     ],
@@ -12575,10 +12624,13 @@
    "name": "PSC Staffing Dashboard - Hiring by occupational group (demo_group.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 74,
+   "departmentProfiles": 73,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Citation only": [
      "register-copies.html"
     ]
@@ -12589,10 +12641,13 @@
    "name": "PSC Staffing Dashboard - Hiring by region (demo_region.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 74,
+   "departmentProfiles": 73,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Citation only": [
      "register-copies.html"
     ]
