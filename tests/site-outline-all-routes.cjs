@@ -60,13 +60,14 @@ const batchTwoMarkers={
  'barrier-comparisons/':'barrier-aran',
  ...Object.fromEntries(iscIndigenousRoutes.map(route=>[route,'isc-ind-aran'])),
  'duty-to-accommodate/':'dta-aran',
+ 'racism-hazard-prevention/':'hazard-aran',
  'communities/black/':'black-aran',
  'communities/indigenous/':'indigenous-aran',
  'accessibility-inclusion/disability-data.html':'pwd-aran',
  'racialized-racises/asian/':'asian-aran',
  'communities/filipino/':'filipino-aran',
 };
-const batchTwoMarker=route=>batchTwoMarkers[canonical(route)];
+const batchTwoMarker=route=>canonical(route)==='racism-hazard-prevention/index-fr.html'?'hazard-aran':batchTwoMarkers[canonical(route)];
 const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(r.path)||isSogiReader(r.path)||batchTwoMarker(r.path))?[1280,390,320]:[1280,390]).map(width=>({route:r.path,group:r.group,lang,width}))));
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -134,7 +135,9 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
       const batchTwoRoute=t.route.split(/[?#]/)[0].replace(/index\.html$/,'');
       const iscIndigenous=['isc/indigenous-employees/','isc/indigenous-employees/fr.html'].includes(batchTwoRoute);
       const dtaAran=batchTwoRoute==='duty-to-accommodate/';
+      const hazardAran=batchTwoRoute==='racism-hazard-prevention/'||batchTwoRoute==='racism-hazard-prevention/index-fr.html';
       const batchTwoAran={
+       ...(hazardAran?{[batchTwoRoute]:{prefix:'hazard',marker:'hazard-aran-guide',ready:'hazardAranReady',hero:'#main > .hero',cta:'.hero-actions a[href="#employees"]',anchor:'#employees',height:50,access:'.hazard-access > summary',search:'.hazard-source-search',openHeading:'#employees > h2'}}:{}),
        'duty-to-accommodate/':{prefix:'dta',marker:'dta-aran-pilot',ready:'dtaAranReady',hero:'#content > .hero',cta:'.first-visit div[lang="'+t.lang+'"] .dta-primary-task',anchor:'#employees',height:50,access:'.dta-access > summary.dta-utility-button',openHeading:'#employeesTitle'},
        'barrier-comparisons/':{prefix:'barrier-aran',ready:'barrierAranReady',hero:'#gce-global-main > article > .hero',cta:'.barrier-aran-action a',anchor:'#barrier-measure',height:50,access:'.barrier-aran-access > summary',search:'.barrier-aran-page-search,#gcw-search-button',openHeading:'article:not([hidden]) > section > h2'},
        ...(iscIndigenous?{[batchTwoRoute]:{prefix:'isc-ind',marker:'isc-ind-aran-pilot',ready:'iscIndAranReady',hero:'#main > .isc-ind-hero',cta:':scope > .actions a.primary',anchor:'#gt-survey-gaps',height:50,access:'.isc-ind-utility-button',openHeading:'#rights > h2'}}:{}),
@@ -249,7 +252,7 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
        }
       }
       if(batchTwoAran){
-       const pageRail=content?.closest('.gce-page-layout')?.querySelector('.gce-section-menu');
+       const pageRail=hazardAran?content?.querySelector(':scope > .layout > aside.contents'):content?.closest('.gce-page-layout')?.querySelector('.gce-section-menu');
        const disclosure=shell?.querySelector('.'+batchTwoAran.prefix+'-primary-menu');
        const summary=disclosure?.querySelector(':scope > summary');
        const railPaint=pageRail&&getComputedStyle(pageRail);
@@ -290,11 +293,26 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
       // Diagnose the exact overflowing element on a failing route without relaxing the assertion.
       const overflowDetails=hasPageOverflow?{
        viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,
-       candidates:[...document.querySelectorAll('body *')].filter(visible).map(e=>({e,r:e.getBoundingClientRect()}))
-        .filter(({e,r})=>r.width>0&&(r.right>innerWidth+3||r.left< -3)&&!e.closest('.sr-only,[aria-hidden="true"]'))
-        .filter(({e})=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){const a=p.getBoundingClientRect(),s=getComputedStyle(p);if(/^(auto|scroll|hidden|clip)$/.test(s.overflowX)&&a.left>=-3&&a.right<=innerWidth+3)return false;}return true;})
-        .sort((a,b)=>Math.max(b.r.right-innerWidth,-b.r.left)-Math.max(a.r.right-innerWidth,-a.r.left))
-        .slice(0,24).map(({e,r})=>{const s=getComputedStyle(e);return {tag:e.tagName,id:e.id,className:String(e.className).slice(0,160),parent:e.parentElement?.id||String(e.parentElement?.className||'').slice(0,100),left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scrollWidth:e.scrollWidth,minWidth:s.minWidth,whiteSpace:s.whiteSpace,display:s.display,overflowX:s.overflowX};})
+       candidates:[...document.querySelectorAll('body *')].filter(visible).flatMap(e=>{
+        const r=e.getBoundingClientRect(),style=getComputedStyle(e);
+        if(!r.width)return [];
+        const contentRight=!/^(auto|scroll|hidden|clip)$/.test(style.overflowX)&&e.scrollWidth>e.clientWidth+3
+          ?r.left+e.clientLeft+e.scrollWidth:r.right;
+        const right=Math.max(r.right,contentRight);
+        if(right<=innerWidth+3)return [];
+        for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){
+         const a=p.getBoundingClientRect(),s=getComputedStyle(p);
+         if(/^(auto|scroll|hidden|clip)$/.test(s.overflowX)&&a.left>=-3&&a.right<=innerWidth+3)return [];
+        }
+        return [{e,r,style,right}];
+       }).sort((a,b)=>b.right-a.right).slice(0,24).map(({e,r,style,right})=>({
+        tag:e.tagName,id:e.id,className:String(e.className).slice(0,160),
+        parent:e.parentElement?.id||String(e.parentElement?.className||'').slice(0,100),
+        left:Math.round(r.left),right:Math.round(r.right),contentRight:Math.round(right),
+        clientWidth:e.clientWidth,scrollWidth:e.scrollWidth,minWidth:style.minWidth,
+        whiteSpace:style.whiteSpace,display:style.display,overflowX:style.overflowX,
+        ariaHidden:!!e.closest('[aria-hidden="true"]')
+       }))
       }:undefined;
       if([...targets,...secondary].some(a=>!a.exists))findings.push('missing-local-target');
       if(href&&!document.getElementById(href))findings.push('route-fragment-needs-review');
