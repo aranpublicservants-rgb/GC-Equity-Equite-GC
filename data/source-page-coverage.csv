@@ -1795,14 +1795,20 @@ GC-0121,PSC-surveys,women-femmes/index.html,Integrated (dedicated),data/snps-wav
 GC-0121,PSC-surveys,workbook-browser.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,youth-and-students/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,youth/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0122,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0122,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0122,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0122,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0122,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-51b226e89a52fde2/cfppsc_snps02.csv.gz
+GC-0122,PSC-surveys,staffing.html,Integrated,wave12snps23:snps2023_gender
+GC-0122,PSC-surveys,women-femmes/index.html,Integrated,wave12snps23:snps2023_gender
+GC-0123,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated,wave12snps23:snps2023_disability
 GC-0123,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0123,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0123,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0123,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-455d64a8489771f5/cfppsc_snps03-1.csv.gz
+GC-0123,PSC-surveys,staffing.html,Integrated,wave12snps23:snps2023_disability
+GC-0123,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0124,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -2427,18 +2433,27 @@ GC-0125,PSC-surveys,women-femmes/index.html,Integrated (dedicated),data/snps-wav
 GC-0125,PSC-surveys,workbook-browser.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,youth-and-students/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,youth/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0126,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0126,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0126,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0126,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0126,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-553a822927c964e0/cfppsc_snps06.csv.gz
+GC-0126,PSC-surveys,staffing.html,Integrated,wave12snps23b:snps2023_first_official_language
+GC-0126,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0127,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0127,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0127,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0127,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0127,PSC-surveys,register-copies.html,Citation only,GC-0127; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0127,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0127,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0128,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0128,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0128,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0128,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0128,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-d0648d99001ea5ae/cfppsc_snps08.csv.gz
+GC-0128,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0128,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0129,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0129,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0129,PSC-surveys,canada-economic-development-for-quebec-regions/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
@@ -2486,51 +2501,228 @@ GC-0129,PSC-surveys,transportation-safety-board-of-canada/index.html,Integrated,
 GC-0129,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0129,PSC-surveys,veterans-affairs-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0129,PSC-surveys,youth-and-students/index.html,Citation only,GC-0129
+GC-0130,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0130,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0130,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0130,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0130,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-2a9619d2bee5c4df/cfppsc_snps10.csv.gz
+GC-0130,PSC-surveys,staffing.html,Integrated,wave12snps23b:snps2023_years_of_service
+GC-0130,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0131,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0131,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0131,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0131,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0131,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-2af941df918114fa/cfppsc_snps11.csv.gz
+GC-0131,PSC-surveys,staffing.html,Integrated,wave12snps23b:snps2023_tenure
+GC-0131,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0132,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0132,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0132,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0132,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0132,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-7fd6bf9510ce2264/cfppsc_snps12-1.csv.gz
+GC-0132,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0132,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0133,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0133,PSC-surveys,accessibility-standards-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,canada-border-services-agency/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,canada-economic-development-for-quebec-regions/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,canada-energy-regulator/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,canada-school-of-public-service/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,canadian-grain-commission/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,canadian-heritage/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,canadian-human-rights-commission/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,canadian-intergovernmental-conference-secretariat/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,canadian-northern-economic-development-agency/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,canadian-radio-television-and-telecommunications-commission/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,canadian-space-agency/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,canadian-transportation-agency/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,cirnac/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,copyright-board-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,correctional-service-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,courts-administration-service/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,department-of-finance-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,department-of-justice-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0133,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0133,PSC-surveys,elections-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,environment-and-climate-change-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,esdc/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0133,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0133,PSC-surveys,farm-products-council-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,federal-economic-development-agency-for-northern-ontario/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,federal-economic-development-agency-for-southern-ontario/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,financial-consumer-agency-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,global-affairs-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,health-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,impact-assessment-agency-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,indian-oil-and-gas-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,innovation-science-and-economic-development-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,international-joint-commission/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,library-and-archives-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,military-grievances-external-review-committee/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,natural-resources-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,office-of-the-commissioner-for-federal-judicial-affairs-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,office-of-the-commissioner-of-lobbying-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,office-of-the-correctional-investigator/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,office-of-the-information-commissioner-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,office-of-the-public-sector-integrity-commissioner-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,pacific-economic-development-agency-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,parole-board-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,patented-medicine-prices-review-board-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,prairies-economic-development-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0133,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0133,PSC-surveys,privy-council-office/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,public-health-agency-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,public-prosecution-service-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,public-safety-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,public-service-commission-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,public-services-and-procurement-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,rcmp-external-review-committee/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,rcmp/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0133,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-975f73dfeb181bb6/cfppsc_snps13.csv.gz
+GC-0133,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,shared-services-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0133,PSC-surveys,statistics-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,transport-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,transportation-safety-board-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,veterans-affairs-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,veterans-review-and-appeal-board/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,women-and-gender-equality-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0134,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated,wave12snps23:snps2023_disability
 GC-0134,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0134,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
-GC-0134,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0134,PSC-surveys,pride-fierte/index.html,Integrated,wave12snps23:snps2023_2slgbtqia
 GC-0134,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-d12683cdd3834f52/cfppsc_snps14.csv.gz
+GC-0134,PSC-surveys,staffing.html,Integrated,wave12snps23:snps2023_2slgbtqia; wave12snps23:snps2023_disability; wave12snps23:snps2023_gender; wave12snps23b:snps2023_first_official_language; wave12snps23b:snps2023_tenure; wave12snps23b:snps2023_years_of_service
+GC-0134,PSC-surveys,women-femmes/index.html,Integrated,wave12snps23:snps2023_gender
+GC-0135,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated,wave12snps23:snps2023_disability
+GC-0135,PSC-surveys,accessibility-standards-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,canada-border-services-agency/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,canada-economic-development-for-quebec-regions/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,canada-energy-regulator/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,canada-school-of-public-service/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,canadian-grain-commission/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,canadian-heritage/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,canadian-human-rights-commission/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,canadian-intergovernmental-conference-secretariat/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,canadian-northern-economic-development-agency/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,canadian-radio-television-and-telecommunications-commission/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,canadian-space-agency/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,canadian-transportation-agency/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,cirnac/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,copyright-board-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,correctional-service-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,courts-administration-service/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,department-of-finance-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,department-of-justice-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0135,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0135,PSC-surveys,elections-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,environment-and-climate-change-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,esdc/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0135,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
-GC-0135,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0135,PSC-surveys,farm-products-council-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,federal-economic-development-agency-for-northern-ontario/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,federal-economic-development-agency-for-southern-ontario/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,financial-consumer-agency-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,global-affairs-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,health-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,impact-assessment-agency-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,indian-oil-and-gas-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,innovation-science-and-economic-development-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,international-joint-commission/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,library-and-archives-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,military-grievances-external-review-committee/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,natural-resources-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,office-of-the-commissioner-for-federal-judicial-affairs-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,office-of-the-commissioner-of-lobbying-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,office-of-the-correctional-investigator/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,office-of-the-information-commissioner-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,office-of-the-public-sector-integrity-commissioner-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,pacific-economic-development-agency-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,parole-board-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,patented-medicine-prices-review-board-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,prairies-economic-development-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,pride-fierte/index.html,Integrated,wave12snps23:snps2023_2slgbtqia
+GC-0135,PSC-surveys,privy-council-office/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,public-health-agency-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,public-prosecution-service-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,public-safety-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,public-service-commission-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,public-services-and-procurement-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,rcmp-external-review-committee/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,rcmp/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0135,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-6e8d7c178a8025a0/cfppsc_snps15.csv.gz
+GC-0135,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,shared-services-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,staffing.html,Integrated,wave12snps23:snps2023_2slgbtqia; wave12snps23:snps2023_disability; wave12snps23:snps2023_gender; wave12snps23b:snps2023_first_official_language; wave12snps23b:snps2023_tenure; wave12snps23b:snps2023_years_of_service
+GC-0135,PSC-surveys,statistics-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,transport-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,transportation-safety-board-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,veterans-affairs-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,veterans-review-and-appeal-board/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,women-and-gender-equality-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,women-femmes/index.html,Integrated,wave12snps23:snps2023_gender
+GC-0136,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0136,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0136,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0136,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0136,PSC-surveys,register-copies.html,Citation only,GC-0136; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0136,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0136,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0137,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0137,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0137,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0137,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0137,PSC-surveys,register-copies.html,Citation only,GC-0137; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0137,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0137,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0138,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0138,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0138,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
-GC-0138,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0138,PSC-surveys,pride-fierte/index.html,Integrated,wave12snps23:snps2023_2slgbtqia
 GC-0138,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-8a4016ff8d2c3856/cfppsc_snps18.csv.gz
+GC-0138,PSC-surveys,staffing.html,Integrated,wave12snps23:snps2023_2slgbtqia
+GC-0138,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0139,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0139,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0139,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0139,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0139,PSC-surveys,register-copies.html,Citation only,GC-0139; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0139,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0139,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0140,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,communities/black/index.html,Citation only,GC-0140
 GC-0140,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,register-copies.html,Citation only,GC-0140; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0140,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0140,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0141,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -2843,11 +3035,13 @@ GC-0141,PSC-surveys,women-femmes/index.html,Integrated (dedicated),data/snps-wav
 GC-0141,PSC-surveys,workbook-browser.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,youth-and-students/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,youth/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0142,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,GC-0142
+GC-0142,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,GC-0142; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0142,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0142,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0142,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0142,PSC-surveys,register-copies.html,Citation only,GC-0142; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0142,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0142,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0143,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -3387,7 +3581,7 @@ GC-0144,PSC-surveys,service-canada/index.html,Citation only,https://open.canada.
 GC-0144,PSC-surveys,shared-services-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,social-sciences-and-humanities-research-council/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,social-security-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0144,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0144,PSC-surveys,staffing.html,Integrated,wave12snps25:snps2025_gender
 GC-0144,PSC-surveys,standards-council-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,statistics-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,status-of-women-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -3408,8 +3602,9 @@ GC-0144,PSC-surveys,via-rail-canada/index.html,Citation only,https://open.canada
 GC-0144,PSC-surveys,western-economic-diversification-canada-incl-pacifican-and-prairiescan/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,windsor-detroit-bridge-authority/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,women-and-gender-equality-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0144,PSC-surveys,women-femmes/index.html,Integrated,wave12snps25:snps2025_gender
 GC-0144,PSC-surveys,youth/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0145,PSC-surveys,accessibility-inclusion/disability-data.html,Download only,data/register-gaps-2026-11/u-7d755779ff59b2f9/cfppsc_snps03-2.csv.gz
+GC-0145,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated,wave12snps25:snps2025_disability
 GC-0145,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -3636,7 +3831,7 @@ GC-0145,PSC-surveys,service-canada/index.html,Citation only,https://open.canada.
 GC-0145,PSC-surveys,shared-services-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,social-sciences-and-humanities-research-council/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,social-security-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0145,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0145,PSC-surveys,staffing.html,Integrated,wave12snps25:snps2025_disability
 GC-0145,PSC-surveys,standards-council-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,statistics-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,status-of-women-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -3657,6 +3852,7 @@ GC-0145,PSC-surveys,via-rail-canada/index.html,Citation only,https://open.canada
 GC-0145,PSC-surveys,western-economic-diversification-canada-incl-pacifican-and-prairiescan/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,windsor-detroit-bridge-authority/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,women-and-gender-equality-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0145,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,youth/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0146,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -5039,6 +5235,7 @@ GC-0150,PSC-surveys,via-rail-canada/index.html,Citation only,https://open.canada
 GC-0150,PSC-surveys,western-economic-diversification-canada-incl-pacifican-and-prairiescan/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,windsor-detroit-bridge-authority/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,women-and-gender-equality-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0150,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,youth/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0151,PSC-surveys,barrier-comparisons/index.html,Integrated,wave6:snps2025_contextual_cuts
 GC-0151,PSC-surveys,career-development/index-fr.html,Integrated,wave6:snps2025_contextual_cuts
@@ -5806,6 +6003,7 @@ GC-0154,PSC-surveys,via-rail-canada/index.html,Citation only,https://open.canada
 GC-0154,PSC-surveys,western-economic-diversification-canada-incl-pacifican-and-prairiescan/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,windsor-detroit-bridge-authority/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,women-and-gender-equality-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0154,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,youth/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6056,13 +6254,14 @@ GC-0155,PSC-surveys,via-rail-canada/index.html,Citation only,https://open.canada
 GC-0155,PSC-surveys,western-economic-diversification-canada-incl-pacifican-and-prairiescan/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,windsor-detroit-bridge-authority/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,women-and-gender-equality-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0155,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,youth/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,accessibility-standards-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,atomic-energy-of-canada-limited/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,bank-of-canada-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6072,13 +6271,13 @@ GC-0156,PSC-surveys,business-development-bank-of-canada/index.html,Citation only
 GC-0156,PSC-surveys,canada-agricultural-review-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canada-agriculture-and-food-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canada-aviation-and-space-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,canada-border-services-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,canada-border-services-agency/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,canada-council-for-the-arts/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canada-deposit-insurance-corporation/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canada-development-investment-corporation/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,canada-economic-development-for-quebec-regions/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,canada-economic-development-for-quebec-regions/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,canada-employment-insurance-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,canada-energy-regulator/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,canada-energy-regulator/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,canada-firearms-centre/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canada-industrial-relations-board/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canada-infrastructure-bank/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6088,9 +6287,9 @@ GC-0156,PSC-surveys,canada-pension-plan-investment-board/index.html,Citation onl
 GC-0156,PSC-surveys,canada-pension-plan/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canada-post/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canada-research-chairs/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,canada-school-of-public-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,canada-school-of-public-service/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,canada-science-and-technology-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,canada-water-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,canada-water-agency/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,canadian-air-transport-security-authority/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canadian-army/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canadian-artists-and-producers-professional-relations-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6104,14 +6303,14 @@ GC-0156,PSC-surveys,canadian-dairy-commission/index.html,Citation only,https://o
 GC-0156,PSC-surveys,canadian-environmental-assessment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canadian-food-inspection-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canadian-forces-housing-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,canadian-grain-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,canadian-grain-commission/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,canadian-heritage-information-network/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,canadian-heritage/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,canadian-human-rights-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,canadian-heritage/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,canadian-human-rights-commission/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,canadian-human-rights-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canadian-institutes-of-health-research/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canadian-intellectual-property-office/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,canadian-intergovernmental-conference-secretariat/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,canadian-intergovernmental-conference-secretariat/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,canadian-international-development-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canadian-international-trade-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canadian-judicial-council/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6119,23 +6318,23 @@ GC-0156,PSC-surveys,canadian-museum-for-human-rights/index.html,Citation only,ht
 GC-0156,PSC-surveys,canadian-museum-of-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canadian-museum-of-immigration-at-pier-21/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canadian-museum-of-nature/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,canadian-northern-economic-development-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,canadian-northern-economic-development-agency/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,canadian-nuclear-safety-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canadian-pari-mutuel-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canadian-police-college/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canadian-race-relations-foundation/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,canadian-radio-television-and-telecommunications-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,canadian-radio-television-and-telecommunications-commission/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,canadian-security-intelligence-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,canadian-space-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,canadian-space-agency/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,canadian-special-operations-forces-command/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canadian-trade-commissioner-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,canadian-transportation-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,canadian-transportation-agency/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,canadian-war-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,cbc-radio-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,chief-accessibility-officer-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,chief-military-judge-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,cirnac/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,cirnac/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,communications-research-centre-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,communications-security-establishment/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,communities/filipino/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6143,27 +6342,27 @@ GC-0156,PSC-surveys,communities/indigenous/index.html,Citation only,https://open
 GC-0156,PSC-surveys,competition-bureau-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,competition-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,conflict-of-interest-and-ethics-commissioner-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,copyright-board-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,copyright-board-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,corcan/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,correctional-service-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,correctional-service-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,courts-administration-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,courts-administration-service/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,democratic-institutions/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,department-of-finance-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,department-of-justice-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,department-of-finance-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,department-of-justice-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,destination-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,digital-museums-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,dnd/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,elections-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,environment-and-climate-change-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,environment-and-climate-change-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,environmental-protection-review-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,esdc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,esdc/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6172,33 +6371,33 @@ GC-0156,PSC-surveys,farm-products-council-of-canada/index.html,Citation only,htt
 GC-0156,PSC-surveys,federal-bridge-corporation/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,federal-court-of-appeal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,federal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,federal-economic-development-agency-for-northern-ontario/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,federal-economic-development-agency-for-southern-ontario/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,federal-economic-development-agency-for-northern-ontario/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,federal-economic-development-agency-for-southern-ontario/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,federal-ombudsperson-for-victims-of-crime-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,financial-consumer-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,financial-consumer-agency-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,financial-transactions-and-reports-analysis-centre-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,freshwater-fish-marketing-corporation/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,global-affairs-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,global-affairs-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,governor-general-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,great-lakes-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,hazardous-materials-information-review-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,health-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,health-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,historic-sites-and-monuments-board-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,human-rights-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,impact-assessment-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,impact-assessment-agency-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,impact-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,independent-review-panel-for-defence-acquisition/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,indian-oil-and-gas-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,indian-oil-and-gas-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,indian-residential-schools-truth-and-reconciliation-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,indigenous-and-northern-affairs-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,industrial-technologies-office/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,innovation-science-and-economic-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,innovation-science-and-economic-development-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,intergovernmental-affairs/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,international-development-research-centre/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,international-joint-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,international-joint-commission/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,invest-in-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,isc/equity-explorer/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,isc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6210,12 +6409,12 @@ GC-0156,PSC-surveys,labour-program/index.html,Citation only,https://open.canada.
 GC-0156,PSC-surveys,laurentian-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,law-commission-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,leader-of-the-government-in-the-house-of-commons/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,library-and-archives-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,library-and-archives-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,management-advisory-board-for-the-rcmp-royal-canadian-mounted-police/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,marine-atlantic/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,measurement-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,military-grievances-external-review-committee/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,military-police-complaints-commission-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,military-grievances-external-review-committee/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,military-police-complaints-commission-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,national-arts-centre/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,national-capital-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,national-energy-board/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6224,55 +6423,55 @@ GC-0156,PSC-surveys,national-gallery-of-canada/index.html,Citation only,https://
 GC-0156,PSC-surveys,national-research-council-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,national-security-and-intelligence-review-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,national-seniors-council/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,natural-resources-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,natural-resources-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,natural-sciences-and-engineering-research-council-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,northern-pipeline-agency-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,occupational-health-and-safety-tribunal-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,office-of-the-auditor-general-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,office-of-the-commissioner-for-federal-judicial-affairs-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,office-of-the-commissioner-of-lobbying-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,office-of-the-correctional-investigator/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,office-of-the-commissioner-for-federal-judicial-affairs-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,office-of-the-commissioner-of-lobbying-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,office-of-the-correctional-investigator/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,office-of-the-foreign-influence-commissioner-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,office-of-the-information-commissioner-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,office-of-the-information-commissioner-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,office-of-the-intelligence-commissioner/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,office-of-the-national-defence-and-canadian-armed-forces-ombudsman/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,office-of-the-procurement-ombudsman/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,office-of-the-public-sector-integrity-commissioner-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,office-of-the-public-sector-integrity-commissioner-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,offices-of-the-information-and-privacy-commissioners-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,ombudsman-for-the-department-of-national-defence-and-the-canadian-armed-forces-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,pacific-economic-development-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,pacific-economic-development-agency-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,pacific-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,parks-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,parliament-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,parole-board-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,parole-board-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,passport-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,passport-program/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,patented-medicine-prices-review-board-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,patented-medicine-prices-review-board-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,polar-knowledge-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,prairies-economic-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,prairies-economic-development-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,prime-minister-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,privy-council-office/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,public-health-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,public-prosecution-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,public-safety-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,privy-council-office/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,public-health-agency-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,public-prosecution-service-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,public-safety-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,public-sector-pension-investment-board/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,public-servants-disclosure-protection-tribunal-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,public-service-commission-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,public-service-commission-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,public-service-labour-relations-and-employment-board/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,public-services-and-procurement-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,public-services-and-procurement-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,rcmp-external-review-committee/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,rcmp/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,rcmp-external-review-committee/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,rcmp/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-3ae6753daec599c5/cfppsc_snps13-1.csv.gz
-GC-0156,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,registry-of-the-competition-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,registry-of-the-specific-claims-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,royal-canadian-air-force/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6281,12 +6480,12 @@ GC-0156,PSC-surveys,royal-canadian-navy/index.html,Citation only,https://open.ca
 GC-0156,PSC-surveys,royal-military-college-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,service-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,shared-services-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,shared-services-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,social-sciences-and-humanities-research-council/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,social-security-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,standards-council-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,statistics-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,statistics-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,status-of-women-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,superintendent-of-bankruptcy-canada-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,tax-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6294,19 +6493,20 @@ GC-0156,PSC-surveys,taxpayers-ombudsperson-office-of-the/index.html,Citation onl
 GC-0156,PSC-surveys,telefilm-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,the-national-battlefields-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,translation-bureau/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,transport-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,transport-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,transportation-appeal-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,transportation-safety-board-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,veterans-affairs-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,transportation-safety-board-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,veterans-affairs-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,veterans-ombudsman-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,veterans-review-and-appeal-board/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,veterans-review-and-appeal-board/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,via-rail-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,western-economic-diversification-canada-incl-pacifican-and-prairiescan/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,windsor-detroit-bridge-authority/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0156,PSC-surveys,women-and-gender-equality-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,women-and-gender-equality-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,youth/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0157,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0157,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated,wave12snps25:snps2025_disability
 GC-0157,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6533,7 +6733,7 @@ GC-0157,PSC-surveys,service-canada/index.html,Citation only,https://open.canada.
 GC-0157,PSC-surveys,shared-services-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,social-sciences-and-humanities-research-council/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,social-security-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0157,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0157,PSC-surveys,staffing.html,Integrated,wave12snps25:snps2025_disability; wave12snps25:snps2025_gender
 GC-0157,PSC-surveys,standards-council-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,statistics-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,status-of-women-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6554,13 +6754,14 @@ GC-0157,PSC-surveys,via-rail-canada/index.html,Citation only,https://open.canada
 GC-0157,PSC-surveys,western-economic-diversification-canada-incl-pacifican-and-prairiescan/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,windsor-detroit-bridge-authority/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,women-and-gender-equality-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0157,PSC-surveys,women-femmes/index.html,Integrated,wave12snps25:snps2025_gender
 GC-0157,PSC-surveys,youth/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated,wave12snps25:snps2025_disability
+GC-0158,PSC-surveys,accessibility-standards-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,atomic-energy-of-canada-limited/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,bank-of-canada-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6570,13 +6771,13 @@ GC-0158,PSC-surveys,business-development-bank-of-canada/index.html,Citation only
 GC-0158,PSC-surveys,canada-agricultural-review-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canada-agriculture-and-food-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canada-aviation-and-space-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,canada-border-services-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,canada-border-services-agency/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,canada-council-for-the-arts/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canada-deposit-insurance-corporation/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canada-development-investment-corporation/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,canada-economic-development-for-quebec-regions/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,canada-economic-development-for-quebec-regions/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,canada-employment-insurance-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,canada-energy-regulator/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,canada-energy-regulator/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,canada-firearms-centre/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canada-industrial-relations-board/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canada-infrastructure-bank/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6586,9 +6787,9 @@ GC-0158,PSC-surveys,canada-pension-plan-investment-board/index.html,Citation onl
 GC-0158,PSC-surveys,canada-pension-plan/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canada-post/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canada-research-chairs/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,canada-school-of-public-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,canada-school-of-public-service/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,canada-science-and-technology-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,canada-water-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,canada-water-agency/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,canadian-air-transport-security-authority/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canadian-army/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canadian-artists-and-producers-professional-relations-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6602,14 +6803,14 @@ GC-0158,PSC-surveys,canadian-dairy-commission/index.html,Citation only,https://o
 GC-0158,PSC-surveys,canadian-environmental-assessment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canadian-food-inspection-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canadian-forces-housing-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,canadian-grain-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,canadian-grain-commission/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,canadian-heritage-information-network/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,canadian-heritage/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,canadian-human-rights-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,canadian-heritage/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,canadian-human-rights-commission/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,canadian-human-rights-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canadian-institutes-of-health-research/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canadian-intellectual-property-office/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,canadian-intergovernmental-conference-secretariat/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,canadian-intergovernmental-conference-secretariat/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,canadian-international-development-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canadian-international-trade-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canadian-judicial-council/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6617,23 +6818,23 @@ GC-0158,PSC-surveys,canadian-museum-for-human-rights/index.html,Citation only,ht
 GC-0158,PSC-surveys,canadian-museum-of-history/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canadian-museum-of-immigration-at-pier-21/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canadian-museum-of-nature/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,canadian-northern-economic-development-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,canadian-northern-economic-development-agency/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,canadian-nuclear-safety-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canadian-pari-mutuel-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canadian-police-college/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canadian-race-relations-foundation/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,canadian-radio-television-and-telecommunications-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,canadian-radio-television-and-telecommunications-commission/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,canadian-security-intelligence-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,canadian-space-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,canadian-space-agency/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,canadian-special-operations-forces-command/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canadian-trade-commissioner-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,canadian-transportation-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,canadian-transportation-agency/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,canadian-war-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,cbc-radio-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,chief-accessibility-officer-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,chief-military-judge-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,cirnac/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,cirnac/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,communications-research-centre-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,communications-security-establishment/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,communities/filipino/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6641,27 +6842,27 @@ GC-0158,PSC-surveys,communities/indigenous/index.html,Citation only,https://open
 GC-0158,PSC-surveys,competition-bureau-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,competition-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,conflict-of-interest-and-ethics-commissioner-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,copyright-board-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,copyright-board-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,corcan/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,correctional-service-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,correctional-service-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,courts-administration-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,courts-administration-service/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,democratic-institutions/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,department-of-finance-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,department-of-justice-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,department-of-finance-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,department-of-justice-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,destination-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,digital-museums-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,dnd/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,elections-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,environment-and-climate-change-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,environment-and-climate-change-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,environmental-protection-review-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,esdc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,esdc/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6670,33 +6871,33 @@ GC-0158,PSC-surveys,farm-products-council-of-canada/index.html,Citation only,htt
 GC-0158,PSC-surveys,federal-bridge-corporation/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,federal-court-of-appeal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,federal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,federal-economic-development-agency-for-northern-ontario/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,federal-economic-development-agency-for-southern-ontario/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,federal-economic-development-agency-for-northern-ontario/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,federal-economic-development-agency-for-southern-ontario/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,federal-ombudsperson-for-victims-of-crime-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,financial-consumer-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,financial-consumer-agency-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,financial-transactions-and-reports-analysis-centre-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,freshwater-fish-marketing-corporation/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,global-affairs-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,global-affairs-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,governor-general-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,great-lakes-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,hazardous-materials-information-review-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,health-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,health-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,historic-sites-and-monuments-board-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,human-rights-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,impact-assessment-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,impact-assessment-agency-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,impact-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,independent-review-panel-for-defence-acquisition/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,indian-oil-and-gas-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,indian-oil-and-gas-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,indian-residential-schools-truth-and-reconciliation-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,indigenous-and-northern-affairs-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,industrial-technologies-office/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,innovation-science-and-economic-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,innovation-science-and-economic-development-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,intergovernmental-affairs/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,international-development-research-centre/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,international-joint-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,international-joint-commission/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,invest-in-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,isc/equity-explorer/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,isc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6708,12 +6909,12 @@ GC-0158,PSC-surveys,labour-program/index.html,Citation only,https://open.canada.
 GC-0158,PSC-surveys,laurentian-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,law-commission-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,leader-of-the-government-in-the-house-of-commons/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,library-and-archives-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,library-and-archives-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,management-advisory-board-for-the-rcmp-royal-canadian-mounted-police/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,marine-atlantic/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,measurement-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,military-grievances-external-review-committee/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,military-police-complaints-commission-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,military-grievances-external-review-committee/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,military-police-complaints-commission-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,national-arts-centre/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,national-capital-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,national-energy-board/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6722,55 +6923,55 @@ GC-0158,PSC-surveys,national-gallery-of-canada/index.html,Citation only,https://
 GC-0158,PSC-surveys,national-research-council-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,national-security-and-intelligence-review-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,national-seniors-council/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,natural-resources-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,natural-resources-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,natural-sciences-and-engineering-research-council-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,northern-pipeline-agency-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,occupational-health-and-safety-tribunal-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,office-of-the-auditor-general-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,office-of-the-commissioner-for-federal-judicial-affairs-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,office-of-the-commissioner-of-lobbying-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,office-of-the-correctional-investigator/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,office-of-the-commissioner-for-federal-judicial-affairs-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,office-of-the-commissioner-of-lobbying-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,office-of-the-correctional-investigator/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,office-of-the-foreign-influence-commissioner-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,office-of-the-information-commissioner-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,office-of-the-information-commissioner-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,office-of-the-intelligence-commissioner/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,office-of-the-national-defence-and-canadian-armed-forces-ombudsman/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,office-of-the-procurement-ombudsman/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,office-of-the-public-sector-integrity-commissioner-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,office-of-the-public-sector-integrity-commissioner-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,offices-of-the-information-and-privacy-commissioners-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,ombudsman-for-the-department-of-national-defence-and-the-canadian-armed-forces-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,pacific-economic-development-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,pacific-economic-development-agency-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,pacific-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,parks-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,parliament-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,parole-board-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,parole-board-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,passport-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,passport-program/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,patented-medicine-prices-review-board-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,patented-medicine-prices-review-board-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,polar-knowledge-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,prairies-economic-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,prairies-economic-development-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,prime-minister-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,privy-council-office/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,public-health-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,public-prosecution-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,public-safety-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,privy-council-office/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,public-health-agency-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,public-prosecution-service-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,public-safety-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,public-sector-pension-investment-board/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,public-servants-disclosure-protection-tribunal-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,public-service-commission-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,public-service-commission-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,public-service-labour-relations-and-employment-board/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,public-services-and-procurement-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,public-services-and-procurement-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,rcmp-external-review-committee/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,rcmp/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,rcmp-external-review-committee/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,rcmp/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-27747a03fba1d21a/cfppsc_snps15-1.csv.gz
-GC-0158,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,registry-of-the-competition-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,registry-of-the-specific-claims-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,royal-canadian-air-force/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6779,12 +6980,12 @@ GC-0158,PSC-surveys,royal-canadian-navy/index.html,Citation only,https://open.ca
 GC-0158,PSC-surveys,royal-military-college-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,service-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,shared-services-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,shared-services-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,social-sciences-and-humanities-research-council/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,social-security-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,staffing.html,Integrated,wave12snps25:snps2025_disability; wave12snps25:snps2025_gender
 GC-0158,PSC-surveys,standards-council-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,statistics-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,statistics-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,status-of-women-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,superintendent-of-bankruptcy-canada-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,tax-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6792,17 +6993,18 @@ GC-0158,PSC-surveys,taxpayers-ombudsperson-office-of-the/index.html,Citation onl
 GC-0158,PSC-surveys,telefilm-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,the-national-battlefields-commission/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,translation-bureau/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,transport-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,transport-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,transportation-appeal-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,transportation-safety-board-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,veterans-affairs-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,transportation-safety-board-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,veterans-affairs-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,veterans-ombudsman-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,veterans-review-and-appeal-board/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,veterans-review-and-appeal-board/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,via-rail-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,western-economic-diversification-canada-incl-pacifican-and-prairiescan/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,windsor-detroit-bridge-authority/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0158,PSC-surveys,women-and-gender-equality-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,women-and-gender-equality-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,women-femmes/index.html,Integrated,wave12snps25:snps2025_gender
 GC-0158,PSC-surveys,youth/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22

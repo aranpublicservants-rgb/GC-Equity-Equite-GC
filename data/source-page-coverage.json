@@ -10,18 +10,18 @@
   "Held or excluded": "Excluded in the source register, or held with a documented reason in data/source-page-holds.json."
  },
  "eligibleTotals": {
-  "Integrated": 183,
+  "Integrated": 197,
   "Integrated (dedicated)": 74,
-  "Download only": 46,
+  "Download only": 32,
   "Citation only": 60,
   "Not integrated": 12,
   "Held or excluded": 7,
   "eligible": 382
  },
  "allTotals": {
-  "Integrated": 183,
+  "Integrated": 197,
   "Integrated (dedicated)": 74,
-  "Download only": 46,
+  "Download only": 32,
   "Citation only": 60,
   "Not integrated": 12,
   "Held or excluded": 163
@@ -2874,14 +2874,19 @@
    "name": "SNPS 2023 - By department and by Employment Equity Group: Women",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html",
+     "women-femmes/index.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
     "Citation only": [
+     "accessibility-inclusion/disability-data.html",
      "dfo/index.html",
      "explorer.html",
      "pride-fierte/index.html"
@@ -2893,17 +2898,22 @@
    "name": "SNPS 2023 - By department and by Employment Equity Group: Persons with disabilities",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "accessibility-inclusion/disability-data.html",
+     "staffing.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
     "Citation only": [
      "dfo/index.html",
      "explorer.html",
-     "pride-fierte/index.html"
+     "pride-fierte/index.html",
+     "women-femmes/index.html"
     ]
    }
   },
@@ -3562,17 +3572,22 @@
    "name": "SNPS 2023 - By department and by First Official Language",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
     "Citation only": [
+     "accessibility-inclusion/disability-data.html",
      "dfo/index.html",
      "explorer.html",
-     "pride-fierte/index.html"
+     "pride-fierte/index.html",
+     "women-femmes/index.html"
     ]
    }
   },
@@ -3586,10 +3601,13 @@
    "departmentProfiles": 0,
    "pages": {
     "Citation only": [
+     "accessibility-inclusion/disability-data.html",
      "dfo/index.html",
      "explorer.html",
      "pride-fierte/index.html",
-     "register-copies.html"
+     "register-copies.html",
+     "staffing.html",
+     "women-femmes/index.html"
     ]
    }
   },
@@ -3606,9 +3624,12 @@
      "register-copies.html"
     ],
     "Citation only": [
+     "accessibility-inclusion/disability-data.html",
      "dfo/index.html",
      "explorer.html",
-     "pride-fierte/index.html"
+     "pride-fierte/index.html",
+     "staffing.html",
+     "women-femmes/index.html"
     ]
    }
   },
@@ -3637,17 +3658,22 @@
    "name": "SNPS 2023 - By department and by Years of Service",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
     "Citation only": [
+     "accessibility-inclusion/disability-data.html",
      "dfo/index.html",
      "explorer.html",
-     "pride-fierte/index.html"
+     "pride-fierte/index.html",
+     "women-femmes/index.html"
     ]
    }
   },
@@ -3656,17 +3682,22 @@
    "name": "SNPS 2023 - By department and by Tenure",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
     "Citation only": [
+     "accessibility-inclusion/disability-data.html",
      "dfo/index.html",
      "explorer.html",
-     "pride-fierte/index.html"
+     "pride-fierte/index.html",
+     "women-femmes/index.html"
     ]
    }
   },
@@ -3683,9 +3714,12 @@
      "register-copies.html"
     ],
     "Citation only": [
+     "accessibility-inclusion/disability-data.html",
      "dfo/index.html",
      "explorer.html",
-     "pride-fierte/index.html"
+     "pride-fierte/index.html",
+     "staffing.html",
+     "women-femmes/index.html"
     ]
    }
   },
@@ -3694,17 +3728,21 @@
    "name": "SNPS 2023 - Response profile data",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 72,
+   "departmentProfiles": 72,
    "pages": {
+    "Integrated": [],
     "Download only": [
      "register-copies.html"
     ],
     "Citation only": [
+     "accessibility-inclusion/disability-data.html",
      "dfo/index.html",
      "explorer.html",
-     "pride-fierte/index.html"
+     "pride-fierte/index.html",
+     "staffing.html",
+     "women-femmes/index.html"
     ]
    }
   },
@@ -3713,17 +3751,22 @@
    "name": "SNPS 2023 - List of questions",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 4,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "accessibility-inclusion/disability-data.html",
+     "pride-fierte/index.html",
+     "staffing.html",
+     "women-femmes/index.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
     "Citation only": [
      "dfo/index.html",
-     "explorer.html",
-     "pride-fierte/index.html"
+     "explorer.html"
     ]
    }
   },
@@ -3732,17 +3775,22 @@
    "name": "SNPS 2023 - List of departments",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 76,
+   "departmentProfiles": 72,
    "pages": {
+    "Integrated": [
+     "accessibility-inclusion/disability-data.html",
+     "pride-fierte/index.html",
+     "staffing.html",
+     "women-femmes/index.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
     "Citation only": [
      "dfo/index.html",
-     "explorer.html",
-     "pride-fierte/index.html"
+     "explorer.html"
     ]
    }
   },
@@ -3756,10 +3804,13 @@
    "departmentProfiles": 0,
    "pages": {
     "Citation only": [
+     "accessibility-inclusion/disability-data.html",
      "dfo/index.html",
      "explorer.html",
      "pride-fierte/index.html",
-     "register-copies.html"
+     "register-copies.html",
+     "staffing.html",
+     "women-femmes/index.html"
     ]
    }
   },
@@ -3773,10 +3824,13 @@
    "departmentProfiles": 0,
    "pages": {
     "Citation only": [
+     "accessibility-inclusion/disability-data.html",
      "dfo/index.html",
      "explorer.html",
      "pride-fierte/index.html",
-     "register-copies.html"
+     "register-copies.html",
+     "staffing.html",
+     "women-femmes/index.html"
     ]
    }
   },
@@ -3785,17 +3839,22 @@
    "name": "SNPS 2023 - By department and by 2SLGBTQIA+ identity",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "pride-fierte/index.html",
+     "staffing.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
     "Citation only": [
+     "accessibility-inclusion/disability-data.html",
      "dfo/index.html",
      "explorer.html",
-     "pride-fierte/index.html"
+     "women-femmes/index.html"
     ]
    }
   },
@@ -3809,10 +3868,13 @@
    "departmentProfiles": 0,
    "pages": {
     "Citation only": [
+     "accessibility-inclusion/disability-data.html",
      "dfo/index.html",
      "explorer.html",
      "pride-fierte/index.html",
-     "register-copies.html"
+     "register-copies.html",
+     "staffing.html",
+     "women-femmes/index.html"
     ]
    }
   },
@@ -3826,11 +3888,14 @@
    "departmentProfiles": 0,
    "pages": {
     "Citation only": [
+     "accessibility-inclusion/disability-data.html",
      "communities/black/index.html",
      "dfo/index.html",
      "explorer.html",
      "pride-fierte/index.html",
-     "register-copies.html"
+     "register-copies.html",
+     "staffing.html",
+     "women-femmes/index.html"
     ]
    }
   },
@@ -4173,7 +4238,9 @@
      "dfo/index.html",
      "explorer.html",
      "pride-fierte/index.html",
-     "register-copies.html"
+     "register-copies.html",
+     "staffing.html",
+     "women-femmes/index.html"
     ]
    }
   },
@@ -4507,10 +4574,14 @@
    "name": "SNPS 2025 - By department and by Employment Equity Group: Women",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html",
+     "women-femmes/index.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
@@ -4741,7 +4812,6 @@
      "shared-services-canada/index.html",
      "social-sciences-and-humanities-research-council/index.html",
      "social-security-tribunal-of-canada/index.html",
-     "staffing.html",
      "standards-council-of-canada/index.html",
      "statistics-canada/index.html",
      "status-of-women-canada/index.html",
@@ -4771,12 +4841,15 @@
    "name": "SNPS 2025 - By department and by Employment Equity Group: Persons with disabilities",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
-    "Download only": [
+    "Integrated": [
      "accessibility-inclusion/disability-data.html",
+     "staffing.html"
+    ],
+    "Download only": [
      "register-copies.html"
     ],
     "Citation only": [
@@ -5005,7 +5078,6 @@
      "shared-services-canada/index.html",
      "social-sciences-and-humanities-research-council/index.html",
      "social-security-tribunal-of-canada/index.html",
-     "staffing.html",
      "standards-council-of-canada/index.html",
      "statistics-canada/index.html",
      "status-of-women-canada/index.html",
@@ -5026,6 +5098,7 @@
      "western-economic-diversification-canada-incl-pacifican-and-prairiescan/index.html",
      "windsor-detroit-bridge-authority/index.html",
      "women-and-gender-equality-canada/index.html",
+     "women-femmes/index.html",
      "youth/index.html"
     ]
    }
@@ -6483,6 +6556,7 @@
      "western-economic-diversification-canada-incl-pacifican-and-prairiescan/index.html",
      "windsor-detroit-bridge-authority/index.html",
      "women-and-gender-equality-canada/index.html",
+     "women-femmes/index.html",
      "youth/index.html"
     ]
    }
@@ -7314,6 +7388,7 @@
      "western-economic-diversification-canada-incl-pacifican-and-prairiescan/index.html",
      "windsor-detroit-bridge-authority/index.html",
      "women-and-gender-equality-canada/index.html",
+     "women-femmes/index.html",
      "youth/index.html"
     ]
    }
@@ -7579,6 +7654,7 @@
      "western-economic-diversification-canada-incl-pacifican-and-prairiescan/index.html",
      "windsor-detroit-bridge-authority/index.html",
      "women-and-gender-equality-canada/index.html",
+     "women-femmes/index.html",
      "youth/index.html"
     ]
    }
@@ -7588,20 +7664,17 @@
    "name": "SNPS 2025 - Response profile data",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 72,
+   "departmentProfiles": 72,
    "pages": {
+    "Integrated": [],
     "Download only": [
      "register-copies.html"
     ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
-     "accessibility-standards-canada/index.html",
-     "administrative-tribunals-support-service-of-canada/index.html",
-     "agriculture-and-agri-food-canada/index.html",
      "assisted-human-reproduction-agency-of-canada/index.html",
-     "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
      "bank-of-canada-museum/index.html",
@@ -7611,13 +7684,10 @@
      "canada-agricultural-review-tribunal/index.html",
      "canada-agriculture-and-food-museum/index.html",
      "canada-aviation-and-space-museum/index.html",
-     "canada-border-services-agency/index.html",
      "canada-council-for-the-arts/index.html",
      "canada-deposit-insurance-corporation/index.html",
      "canada-development-investment-corporation/index.html",
-     "canada-economic-development-for-quebec-regions/index.html",
      "canada-employment-insurance-commission/index.html",
-     "canada-energy-regulator/index.html",
      "canada-firearms-centre/index.html",
      "canada-industrial-relations-board/index.html",
      "canada-infrastructure-bank/index.html",
@@ -7627,9 +7697,7 @@
      "canada-pension-plan/index.html",
      "canada-post/index.html",
      "canada-research-chairs/index.html",
-     "canada-school-of-public-service/index.html",
      "canada-science-and-technology-museum/index.html",
-     "canada-water-agency/index.html",
      "canadian-air-transport-security-authority/index.html",
      "canadian-army/index.html",
      "canadian-artists-and-producers-professional-relations-tribunal/index.html",
@@ -7643,14 +7711,10 @@
      "canadian-environmental-assessment-agency/index.html",
      "canadian-food-inspection-agency/index.html",
      "canadian-forces-housing-agency/index.html",
-     "canadian-grain-commission/index.html",
      "canadian-heritage-information-network/index.html",
-     "canadian-heritage/index.html",
-     "canadian-human-rights-commission/index.html",
      "canadian-human-rights-tribunal/index.html",
      "canadian-institutes-of-health-research/index.html",
      "canadian-intellectual-property-office/index.html",
-     "canadian-intergovernmental-conference-secretariat/index.html",
      "canadian-international-development-agency/index.html",
      "canadian-international-trade-tribunal/index.html",
      "canadian-judicial-council/index.html",
@@ -7658,23 +7722,17 @@
      "canadian-museum-of-history/index.html",
      "canadian-museum-of-immigration-at-pier-21/index.html",
      "canadian-museum-of-nature/index.html",
-     "canadian-northern-economic-development-agency/index.html",
      "canadian-nuclear-safety-commission/index.html",
      "canadian-pari-mutuel-agency/index.html",
      "canadian-police-college/index.html",
      "canadian-race-relations-foundation/index.html",
-     "canadian-radio-television-and-telecommunications-commission/index.html",
      "canadian-security-intelligence-service/index.html",
-     "canadian-space-agency/index.html",
      "canadian-special-operations-forces-command/index.html",
      "canadian-trade-commissioner-service/index.html",
-     "canadian-transportation-agency/index.html",
      "canadian-war-museum/index.html",
      "cbc-radio-canada/index.html",
      "chief-accessibility-officer-office-of-the/index.html",
      "chief-military-judge-office-of-the/index.html",
-     "cirnac/index.html",
-     "civilian-review-and-complaints-commission-for-the-rcmp/index.html",
      "communications-research-centre-canada/index.html",
      "communications-security-establishment/index.html",
      "communities/filipino/index.html",
@@ -7682,27 +7740,20 @@
      "competition-bureau-canada/index.html",
      "competition-tribunal/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
-     "copyright-board-canada/index.html",
      "corcan/index.html",
-     "correctional-service-canada/index.html",
      "court-martial-appeal-court-of-canada/index.html",
-     "courts-administration-service/index.html",
      "cra/index.html",
      "defence-construction-canada/index.html",
      "defence-investment-agency/index.html",
      "defence-research-and-development-canada/index.html",
      "democratic-institutions/index.html",
-     "department-of-finance-canada/index.html",
-     "department-of-justice-canada/index.html",
      "destination-canada/index.html",
      "dfo/index.html",
      "digital-museums-canada/index.html",
      "dnd/index.html",
      "elections-canada/index.html",
-     "environment-and-climate-change-canada/index.html",
      "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
-     "esdc/index.html",
      "evidence-review.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -7711,33 +7762,21 @@
      "federal-bridge-corporation/index.html",
      "federal-court-of-appeal/index.html",
      "federal-court-of-canada/index.html",
-     "federal-economic-development-agency-for-northern-ontario/index.html",
-     "federal-economic-development-agency-for-southern-ontario/index.html",
      "federal-ombudsperson-for-victims-of-crime-office-of-the/index.html",
-     "financial-consumer-agency-of-canada/index.html",
      "financial-transactions-and-reports-analysis-centre-of-canada/index.html",
      "freshwater-fish-marketing-corporation/index.html",
-     "global-affairs-canada/index.html",
      "governor-general-of-canada/index.html",
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
-     "health-canada/index.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
-     "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
-     "immigration-and-refugee-board-of-canada/index.html",
-     "immigration-refugees-and-citizenship-canada/index.html",
-     "impact-assessment-agency-of-canada/index.html",
      "impact-canada/index.html",
      "independent-review-panel-for-defence-acquisition/index.html",
-     "indian-oil-and-gas-canada/index.html",
      "indian-residential-schools-truth-and-reconciliation-commission/index.html",
      "indigenous-and-northern-affairs-canada/index.html",
      "industrial-technologies-office/index.html",
-     "innovation-science-and-economic-development-canada/index.html",
      "intergovernmental-affairs/index.html",
      "international-development-research-centre/index.html",
-     "international-joint-commission/index.html",
      "invest-in-canada/index.html",
      "isc/equity-explorer/index.html",
      "isc/index.html",
@@ -7749,12 +7788,9 @@
      "laurentian-pilotage-authority-canada/index.html",
      "law-commission-of-canada/index.html",
      "leader-of-the-government-in-the-house-of-commons/index.html",
-     "library-and-archives-canada/index.html",
      "management-advisory-board-for-the-rcmp-royal-canadian-mounted-police/index.html",
      "marine-atlantic/index.html",
      "measurement-canada/index.html",
-     "military-grievances-external-review-committee/index.html",
-     "military-police-complaints-commission-of-canada/index.html",
      "national-arts-centre/index.html",
      "national-capital-commission/index.html",
      "national-energy-board/index.html",
@@ -7763,54 +7799,31 @@
      "national-research-council-of-canada/index.html",
      "national-security-and-intelligence-review-agency/index.html",
      "national-seniors-council/index.html",
-     "natural-resources-canada/index.html",
      "natural-sciences-and-engineering-research-council-of-canada/index.html",
      "northern-pipeline-agency-canada/index.html",
      "occupational-health-and-safety-tribunal-canada/index.html",
      "office-of-the-auditor-general-of-canada/index.html",
-     "office-of-the-commissioner-for-federal-judicial-affairs-canada/index.html",
-     "office-of-the-commissioner-of-lobbying-of-canada/index.html",
-     "office-of-the-commissioner-of-official-languages/index.html",
-     "office-of-the-correctional-investigator/index.html",
      "office-of-the-foreign-influence-commissioner-of-canada/index.html",
-     "office-of-the-information-commissioner-of-canada/index.html",
      "office-of-the-intelligence-commissioner/index.html",
      "office-of-the-national-defence-and-canadian-armed-forces-ombudsman/index.html",
-     "office-of-the-privacy-commissioner-of-canada/index.html",
      "office-of-the-procurement-ombudsman/index.html",
-     "office-of-the-public-sector-integrity-commissioner-of-canada/index.html",
-     "office-of-the-secretary-to-the-governor-general/index.html",
-     "office-of-the-superintendent-of-financial-institutions-canada/index.html",
      "offices-of-the-information-and-privacy-commissioners-of-canada/index.html",
      "ombudsman-for-the-department-of-national-defence-and-the-canadian-armed-forces-office-of-the/index.html",
      "organizations.html",
-     "pacific-economic-development-agency-of-canada/index.html",
      "pacific-pilotage-authority-canada/index.html",
      "parks-canada/index.html",
      "parliament-of-canada/index.html",
-     "parole-board-of-canada/index.html",
      "passport-canada/index.html",
      "passport-program/index.html",
-     "patented-medicine-prices-review-board-canada/index.html",
      "polar-knowledge-canada/index.html",
-     "prairies-economic-development-canada/index.html",
      "pride-fierte/index.html",
      "prime-minister-of-canada/index.html",
-     "privy-council-office/index.html",
-     "public-health-agency-of-canada/index.html",
-     "public-prosecution-service-of-canada/index.html",
-     "public-safety-canada/index.html",
      "public-sector-pension-investment-board/index.html",
      "public-servants-disclosure-protection-tribunal-canada/index.html",
-     "public-service-commission-of-canada/index.html",
      "public-service-labour-relations-and-employment-board/index.html",
-     "public-services-and-procurement-canada/index.html",
      "racialized-racises/asian/fr.html",
      "racialized-racises/asian/index.html",
      "racialized-racises/index.html",
-     "rcmp-external-review-committee/index.html",
-     "rcmp/index.html",
-     "registrar-of-the-supreme-court-of-canada/index.html",
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "royal-canadian-air-force/index.html",
@@ -7819,12 +7832,10 @@
      "royal-military-college-of-canada/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "service-canada/index.html",
-     "shared-services-canada/index.html",
      "social-sciences-and-humanities-research-council/index.html",
      "social-security-tribunal-of-canada/index.html",
      "staffing.html",
      "standards-council-of-canada/index.html",
-     "statistics-canada/index.html",
      "status-of-women-canada/index.html",
      "superintendent-of-bankruptcy-canada-office-of-the/index.html",
      "tax-court-of-canada/index.html",
@@ -7832,17 +7843,12 @@
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
      "translation-bureau/index.html",
-     "transport-canada/index.html",
      "transportation-appeal-tribunal-of-canada/index.html",
-     "transportation-safety-board-of-canada/index.html",
-     "treasury-board-of-canada-secretariat/index.html",
-     "veterans-affairs-canada/index.html",
      "veterans-ombudsman-office-of-the/index.html",
-     "veterans-review-and-appeal-board/index.html",
      "via-rail-canada/index.html",
      "western-economic-diversification-canada-incl-pacifican-and-prairiescan/index.html",
      "windsor-detroit-bridge-authority/index.html",
-     "women-and-gender-equality-canada/index.html",
+     "women-femmes/index.html",
      "youth/index.html"
     ]
    }
@@ -7852,15 +7858,19 @@
    "name": "SNPS 2025 - List of questions",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 3,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "accessibility-inclusion/disability-data.html",
+     "staffing.html",
+     "women-femmes/index.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
     "Citation only": [
-     "accessibility-inclusion/disability-data.html",
      "accessibility-standards-canada/index.html",
      "administrative-tribunals-support-service-of-canada/index.html",
      "agriculture-and-agri-food-canada/index.html",
@@ -8086,7 +8096,6 @@
      "shared-services-canada/index.html",
      "social-sciences-and-humanities-research-council/index.html",
      "social-security-tribunal-of-canada/index.html",
-     "staffing.html",
      "standards-council-of-canada/index.html",
      "statistics-canada/index.html",
      "status-of-women-canada/index.html",
@@ -8116,20 +8125,20 @@
    "name": "SNPS 2025 - List of departments",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 75,
+   "departmentProfiles": 72,
    "pages": {
+    "Integrated": [
+     "accessibility-inclusion/disability-data.html",
+     "staffing.html",
+     "women-femmes/index.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
     "Citation only": [
-     "accessibility-inclusion/disability-data.html",
-     "accessibility-standards-canada/index.html",
-     "administrative-tribunals-support-service-of-canada/index.html",
-     "agriculture-and-agri-food-canada/index.html",
      "assisted-human-reproduction-agency-of-canada/index.html",
-     "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
      "bank-of-canada-museum/index.html",
@@ -8139,13 +8148,10 @@
      "canada-agricultural-review-tribunal/index.html",
      "canada-agriculture-and-food-museum/index.html",
      "canada-aviation-and-space-museum/index.html",
-     "canada-border-services-agency/index.html",
      "canada-council-for-the-arts/index.html",
      "canada-deposit-insurance-corporation/index.html",
      "canada-development-investment-corporation/index.html",
-     "canada-economic-development-for-quebec-regions/index.html",
      "canada-employment-insurance-commission/index.html",
-     "canada-energy-regulator/index.html",
      "canada-firearms-centre/index.html",
      "canada-industrial-relations-board/index.html",
      "canada-infrastructure-bank/index.html",
@@ -8155,9 +8161,7 @@
      "canada-pension-plan/index.html",
      "canada-post/index.html",
      "canada-research-chairs/index.html",
-     "canada-school-of-public-service/index.html",
      "canada-science-and-technology-museum/index.html",
-     "canada-water-agency/index.html",
      "canadian-air-transport-security-authority/index.html",
      "canadian-army/index.html",
      "canadian-artists-and-producers-professional-relations-tribunal/index.html",
@@ -8171,14 +8175,10 @@
      "canadian-environmental-assessment-agency/index.html",
      "canadian-food-inspection-agency/index.html",
      "canadian-forces-housing-agency/index.html",
-     "canadian-grain-commission/index.html",
      "canadian-heritage-information-network/index.html",
-     "canadian-heritage/index.html",
-     "canadian-human-rights-commission/index.html",
      "canadian-human-rights-tribunal/index.html",
      "canadian-institutes-of-health-research/index.html",
      "canadian-intellectual-property-office/index.html",
-     "canadian-intergovernmental-conference-secretariat/index.html",
      "canadian-international-development-agency/index.html",
      "canadian-international-trade-tribunal/index.html",
      "canadian-judicial-council/index.html",
@@ -8186,23 +8186,17 @@
      "canadian-museum-of-history/index.html",
      "canadian-museum-of-immigration-at-pier-21/index.html",
      "canadian-museum-of-nature/index.html",
-     "canadian-northern-economic-development-agency/index.html",
      "canadian-nuclear-safety-commission/index.html",
      "canadian-pari-mutuel-agency/index.html",
      "canadian-police-college/index.html",
      "canadian-race-relations-foundation/index.html",
-     "canadian-radio-television-and-telecommunications-commission/index.html",
      "canadian-security-intelligence-service/index.html",
-     "canadian-space-agency/index.html",
      "canadian-special-operations-forces-command/index.html",
      "canadian-trade-commissioner-service/index.html",
-     "canadian-transportation-agency/index.html",
      "canadian-war-museum/index.html",
      "cbc-radio-canada/index.html",
      "chief-accessibility-officer-office-of-the/index.html",
      "chief-military-judge-office-of-the/index.html",
-     "cirnac/index.html",
-     "civilian-review-and-complaints-commission-for-the-rcmp/index.html",
      "communications-research-centre-canada/index.html",
      "communications-security-establishment/index.html",
      "communities/filipino/index.html",
@@ -8210,27 +8204,20 @@
      "competition-bureau-canada/index.html",
      "competition-tribunal/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
-     "copyright-board-canada/index.html",
      "corcan/index.html",
-     "correctional-service-canada/index.html",
      "court-martial-appeal-court-of-canada/index.html",
-     "courts-administration-service/index.html",
      "cra/index.html",
      "defence-construction-canada/index.html",
      "defence-investment-agency/index.html",
      "defence-research-and-development-canada/index.html",
      "democratic-institutions/index.html",
-     "department-of-finance-canada/index.html",
-     "department-of-justice-canada/index.html",
      "destination-canada/index.html",
      "dfo/index.html",
      "digital-museums-canada/index.html",
      "dnd/index.html",
      "elections-canada/index.html",
-     "environment-and-climate-change-canada/index.html",
      "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
-     "esdc/index.html",
      "evidence-review.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -8239,33 +8226,21 @@
      "federal-bridge-corporation/index.html",
      "federal-court-of-appeal/index.html",
      "federal-court-of-canada/index.html",
-     "federal-economic-development-agency-for-northern-ontario/index.html",
-     "federal-economic-development-agency-for-southern-ontario/index.html",
      "federal-ombudsperson-for-victims-of-crime-office-of-the/index.html",
-     "financial-consumer-agency-of-canada/index.html",
      "financial-transactions-and-reports-analysis-centre-of-canada/index.html",
      "freshwater-fish-marketing-corporation/index.html",
-     "global-affairs-canada/index.html",
      "governor-general-of-canada/index.html",
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
-     "health-canada/index.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
-     "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
-     "immigration-and-refugee-board-of-canada/index.html",
-     "immigration-refugees-and-citizenship-canada/index.html",
-     "impact-assessment-agency-of-canada/index.html",
      "impact-canada/index.html",
      "independent-review-panel-for-defence-acquisition/index.html",
-     "indian-oil-and-gas-canada/index.html",
      "indian-residential-schools-truth-and-reconciliation-commission/index.html",
      "indigenous-and-northern-affairs-canada/index.html",
      "industrial-technologies-office/index.html",
-     "innovation-science-and-economic-development-canada/index.html",
      "intergovernmental-affairs/index.html",
      "international-development-research-centre/index.html",
-     "international-joint-commission/index.html",
      "invest-in-canada/index.html",
      "isc/equity-explorer/index.html",
      "isc/index.html",
@@ -8277,12 +8252,9 @@
      "laurentian-pilotage-authority-canada/index.html",
      "law-commission-of-canada/index.html",
      "leader-of-the-government-in-the-house-of-commons/index.html",
-     "library-and-archives-canada/index.html",
      "management-advisory-board-for-the-rcmp-royal-canadian-mounted-police/index.html",
      "marine-atlantic/index.html",
      "measurement-canada/index.html",
-     "military-grievances-external-review-committee/index.html",
-     "military-police-complaints-commission-of-canada/index.html",
      "national-arts-centre/index.html",
      "national-capital-commission/index.html",
      "national-energy-board/index.html",
@@ -8291,54 +8263,31 @@
      "national-research-council-of-canada/index.html",
      "national-security-and-intelligence-review-agency/index.html",
      "national-seniors-council/index.html",
-     "natural-resources-canada/index.html",
      "natural-sciences-and-engineering-research-council-of-canada/index.html",
      "northern-pipeline-agency-canada/index.html",
      "occupational-health-and-safety-tribunal-canada/index.html",
      "office-of-the-auditor-general-of-canada/index.html",
-     "office-of-the-commissioner-for-federal-judicial-affairs-canada/index.html",
-     "office-of-the-commissioner-of-lobbying-of-canada/index.html",
-     "office-of-the-commissioner-of-official-languages/index.html",
-     "office-of-the-correctional-investigator/index.html",
      "office-of-the-foreign-influence-commissioner-of-canada/index.html",
-     "office-of-the-information-commissioner-of-canada/index.html",
      "office-of-the-intelligence-commissioner/index.html",
      "office-of-the-national-defence-and-canadian-armed-forces-ombudsman/index.html",
-     "office-of-the-privacy-commissioner-of-canada/index.html",
      "office-of-the-procurement-ombudsman/index.html",
-     "office-of-the-public-sector-integrity-commissioner-of-canada/index.html",
-     "office-of-the-secretary-to-the-governor-general/index.html",
-     "office-of-the-superintendent-of-financial-institutions-canada/index.html",
      "offices-of-the-information-and-privacy-commissioners-of-canada/index.html",
      "ombudsman-for-the-department-of-national-defence-and-the-canadian-armed-forces-office-of-the/index.html",
      "organizations.html",
-     "pacific-economic-development-agency-of-canada/index.html",
      "pacific-pilotage-authority-canada/index.html",
      "parks-canada/index.html",
      "parliament-of-canada/index.html",
-     "parole-board-of-canada/index.html",
      "passport-canada/index.html",
      "passport-program/index.html",
-     "patented-medicine-prices-review-board-canada/index.html",
      "polar-knowledge-canada/index.html",
-     "prairies-economic-development-canada/index.html",
      "pride-fierte/index.html",
      "prime-minister-of-canada/index.html",
-     "privy-council-office/index.html",
-     "public-health-agency-of-canada/index.html",
-     "public-prosecution-service-of-canada/index.html",
-     "public-safety-canada/index.html",
      "public-sector-pension-investment-board/index.html",
      "public-servants-disclosure-protection-tribunal-canada/index.html",
-     "public-service-commission-of-canada/index.html",
      "public-service-labour-relations-and-employment-board/index.html",
-     "public-services-and-procurement-canada/index.html",
      "racialized-racises/asian/fr.html",
      "racialized-racises/asian/index.html",
      "racialized-racises/index.html",
-     "rcmp-external-review-committee/index.html",
-     "rcmp/index.html",
-     "registrar-of-the-supreme-court-of-canada/index.html",
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "royal-canadian-air-force/index.html",
@@ -8347,12 +8296,9 @@
      "royal-military-college-of-canada/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "service-canada/index.html",
-     "shared-services-canada/index.html",
      "social-sciences-and-humanities-research-council/index.html",
      "social-security-tribunal-of-canada/index.html",
-     "staffing.html",
      "standards-council-of-canada/index.html",
-     "statistics-canada/index.html",
      "status-of-women-canada/index.html",
      "superintendent-of-bankruptcy-canada-office-of-the/index.html",
      "tax-court-of-canada/index.html",
@@ -8360,17 +8306,11 @@
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
      "translation-bureau/index.html",
-     "transport-canada/index.html",
      "transportation-appeal-tribunal-of-canada/index.html",
-     "transportation-safety-board-of-canada/index.html",
-     "treasury-board-of-canada-secretariat/index.html",
-     "veterans-affairs-canada/index.html",
      "veterans-ombudsman-office-of-the/index.html",
-     "veterans-review-and-appeal-board/index.html",
      "via-rail-canada/index.html",
      "western-economic-diversification-canada-incl-pacifican-and-prairiescan/index.html",
      "windsor-detroit-bridge-authority/index.html",
-     "women-and-gender-equality-canada/index.html",
      "youth/index.html"
     ]
    }

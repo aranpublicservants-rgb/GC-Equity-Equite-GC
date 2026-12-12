@@ -4,7 +4,9 @@
    "wave7:tbs_2013_14_ee_baseline",
    "wave4:tbs_ex_2025_equity_levels",
    "wave11:psc_ar4d_appointments_group_sex",
-   "wave11:psc_ar4e_appointments_group_region"
+   "wave11:psc_ar4e_appointments_group_region",
+   "wave12snps25:snps2025_disability",
+   "wave12snps23:snps2023_disability"
   ],
   "branch-equity.html": [
    "wave5:branch_q65_org_coverage"
@@ -61,6 +63,9 @@
    "wave3:psc_dashboard_org_flows",
    "wave8:pses2024_foldv",
    "wave6:snps_historical_2017_2025"
+  ],
+  "pride-fierte/index.html": [
+   "wave12snps23:snps2023_2slgbtqia"
   ],
   "public-service-employee-survey/index.html": [
    "wave2:pses2024_ee_intersectional",
@@ -129,18 +134,28 @@
    "wave11:psc_ar1x_appointment_language_profile",
    "wave11:psc_ar1y_language_and_region",
    "wave11:psc_ar4d_appointments_group_sex",
-   "wave11:psc_ar4e_appointments_group_region"
+   "wave11:psc_ar4e_appointments_group_region",
+   "wave12snps25:snps2025_gender",
+   "wave12snps25:snps2025_disability",
+   "wave12snps23:snps2023_gender",
+   "wave12snps23:snps2023_disability",
+   "wave12snps23:snps2023_2slgbtqia",
+   "wave12snps23b:snps2023_first_official_language",
+   "wave12snps23b:snps2023_years_of_service",
+   "wave12snps23b:snps2023_tenure"
   ],
   "women-femmes/index.html": [
    "wave7:tbs_2013_14_ee_baseline",
    "wave4:tbs_ex_2025_equity_levels",
-   "wave11:psc_ar4e_appointments_group_region"
+   "wave11:psc_ar4e_appointments_group_region",
+   "wave12snps25:snps2025_gender",
+   "wave12snps23:snps2023_gender"
   ],
   "youth-and-students/index.html": [
    "wave5:tbs_march_2026_population_safe",
    "wave4:employers_separate_and_dept_ee"
   ]
  },
- "placements": 44,
+ "placements": 52,
  "skippedAlreadyMounted": []
 }
