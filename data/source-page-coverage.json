@@ -10,21 +10,21 @@
   "Held or excluded": "Excluded in the source register, or held with a documented reason in data/source-page-holds.json."
  },
  "eligibleTotals": {
-  "Integrated": 151,
+  "Integrated": 161,
   "Integrated (dedicated)": 74,
-  "Download only": 59,
+  "Download only": 50,
   "Citation only": 78,
   "Not integrated": 12,
-  "Held or excluded": 8,
+  "Held or excluded": 7,
   "eligible": 382
  },
  "allTotals": {
-  "Integrated": 151,
+  "Integrated": 161,
   "Integrated (dedicated)": 74,
-  "Download only": 59,
+  "Download only": 50,
   "Citation only": 78,
   "Not integrated": 12,
-  "Held or excluded": 164
+  "Held or excluded": 163
  },
  "pagesWithIntegratedEvidence": 314,
  "sourceCatalogsNotCounted": [
@@ -16136,13 +16136,11 @@
    "name": "CSE employment equity series, 2018, 2019 and 2020",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "communications-security-establishment/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16197,13 +16195,11 @@
    "name": "CSIS employment equity representation, time series from 1988/89",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canadian-security-intelligence-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16329,13 +16325,11 @@
    "name": "CSPS employment equity representation, 2018-2019 (CSV+XLSX)",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canada-school-of-public-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16346,13 +16340,11 @@
    "name": "CSPS employment equity representation, 2019-2020 (CSV+XLSX)",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canada-school-of-public-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16363,13 +16355,11 @@
    "name": "CSPS employment equity representation, 2020-2021 (CSV+XLSX)",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canada-school-of-public-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16380,13 +16370,11 @@
    "name": "CSPS employment equity representation, 2021-2022 (CSV+XLSX)",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canada-school-of-public-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16397,13 +16385,11 @@
    "name": "CSPS employment equity representation, 2022-2023 (CSV+XLSX)",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canada-school-of-public-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16414,13 +16400,11 @@
    "name": "CSPS employment equity representation, 2023-2024 (CSV+XLSX)",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canada-school-of-public-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16431,13 +16415,11 @@
    "name": "CSPS employment equity representation, 2024-2025 (CSV+XLSX)",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canada-school-of-public-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
@@ -16448,18 +16430,15 @@
    "name": "CSPS employment equity representation data dictionary, 2021-present",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Held or excluded",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
+   "departmentProfiles": 1,
    "pages": {
-    "Download only": [
-     "canada-school-of-public-service/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
      "data-catalogue.html"
     ]
    },
-   "reason": "CSPS data dictionary. Used to check group labels and to word the note on the CSPS representation table; it has no values of its own.",
    "hold": {
     "status": "unnecessary",
     "reason": "CSPS data dictionary. Used to check group labels and to word the note on the CSPS representation table; it has no values of its own."
