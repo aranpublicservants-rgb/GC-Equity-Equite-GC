@@ -84,7 +84,7 @@
     accessButton.textContent=fr?'Accessibilité':'Accessibility';
     mastTitle.textContent=fr?'Obstacles au travail':'Workplace barriers';
     pageSearch.textContent=fr?'Rechercher':'Search';
-    pageSearch.setAttribute('aria-label',fr?'Trouver un organisme dans cette comparaison':'Find an organization in this comparison');
+    pageSearch.setAttribute('aria-label',fr?'Rechercher un organisme dans cette comparaison':'Search for an organization in this comparison');
     toggleLabel.textContent='Menu';
   };
   const readyTools=()=>{

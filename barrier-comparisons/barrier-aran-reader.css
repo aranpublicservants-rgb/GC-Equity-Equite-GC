@@ -357,7 +357,8 @@
     display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:.35rem;
   }
   body.barrier-aran-pilot.gce-aran #gce-global-shell .barrier-aran-product-row .gce-global-ai-guide {
-    min-inline-size:0!important;max-inline-size:100%;width:max-content;white-space:normal;
+    display:grid;grid-template-columns:auto minmax(0,1fr);box-sizing:border-box;
+    min-inline-size:0!important;max-inline-size:100%;width:fit-content;white-space:normal;
   }
   body.barrier-aran-pilot.gce-aran #gce-global-shell .barrier-aran-product-row .gce-global-ai-guide span {
     min-inline-size:0;overflow-wrap:anywhere;
