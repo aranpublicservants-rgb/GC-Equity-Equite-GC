@@ -2,7 +2,7 @@
 import argparse,collections,csv,gzip,hashlib,json,re
 from pathlib import Path
 from openpyxl import load_workbook
-PAGE='a7e85f2d2021ef5f95c198cc5de7ee1ffd3f8d8e'
+PAGE='eb077eeb191561e4db920f42d4b4cb82da6ffc45'
 RAW='000a407205d02ee3152fa231543c0cfcc00f410dbbb90aab6189fbf5c91ad3f2'
 DOCS={'2019':('Q94A','2c2e8ead018960dcbc9532eb392f6a4ccf1ff20b'),'2020':('Q106A','1003d726aab3ea406d2eee56640f2dcdf825fb48'),'2022':('GRPCODE','5e67f8bdf109b2b7490094d4dd892bfbf53fad71')}
 MAP={'2019':{'Q42':'Q43','Q58':'Q58','Q65':'Q66'},'2020':{'Q42':'Q40','Q58':'Q55','Q65':'Q62'},'2022':{'Q42':'Q41','Q58':'Q57','Q65':'Q64'}}
@@ -14,6 +14,22 @@ def sha(x):return hashlib.sha256(x).hexdigest()
 def oid(b):return hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()
 def norm(x):return re.sub(r'\s+','',str(x)).casefold()
 def one(s,a,b):assert s.count(a)==1,a;return s.replace(a,b,1)
+def place_on_page(s,payload):
+ assert s.count(':is(#service-roles-title,#foldv-title)')==3
+ s=s.replace(':is(#service-roles-title,#foldv-title)',':is(#service-roles-title,#foldv-title,#gc0070-title)')
+ for ln,label in [('en','See historical workplace results by occupational group'),('fr','Voir les résultats historiques selon le groupe professionnel')]:
+  start=s.index(f'<section id="{ln}-occupational-barriers"');end=s.index('</h2>',start)+len('</h2>')
+  s=s[:end]+f'<p><a href="#{ID}">{label}</a></p>'+s[end:]
+ section=f'''<section id="{ID}" aria-labelledby="gc0070-title" style="border-top:2px solid #a52b32;padding-top:1rem">
+<h2 id="gc0070-title"><span lang="en">Historical workplace results by occupational group</span><span class="barrier-locale-separator"> / </span><span lang="fr">Résultats historiques sur le milieu de travail selon le groupe professionnel</span></h2>
+<div id="gc0070-reader"></div>
+<noscript><p><a download href="../{CSV}">Download these historical results (bilingual CSV) / Télécharger les résultats historiques (CSV bilingue)</a></p></noscript>
+<script type="application/json" id="gc0070-data">{payload}</script>
+</section>
+'''
+ s=one(s,'<section id="public-service-roles-and-speaking-up"',section+'<section id="public-service-roles-and-speaking-up"')
+ s=one(s,'</body></html>','<script defer src="../assets/gc-0070-historical-occupation.js?v=20261211"></script>\n</body></html>')
+ return s
 def main(a):
  assert oid(a.page.read_bytes())==PAGE and sha(a.raw.read_bytes())==RAW
  catalogs={};questions={}
@@ -59,20 +75,8 @@ def main(a):
   w=csv.writer(f);w.writerow(cols)
   for y,q,g,g0,code,e,fr,pct,n in kept:w.writerow(['GC-0070','2022-23' if y=='2022' else y,y,q,*questions[y][q],g,g0,code,e,fr,'AGREE' if q=='Q42' else 'ANSWER1',pct,n,'published' if pct else 'not published',SOURCE])
  print('withheld unresolved labels:',sorted(set((r[0],r[2],r[3],r[4]) for r in held)))
- s=a.page.read_text(encoding='utf-8')
- for ln,label in [('en','See historical workplace results by occupational group'),('fr','Voir les résultats historiques selon le groupe professionnel')]:
-  start=s.index(f'<section id="{ln}-occupational-barriers"');end=s.index('</h2>',start)+len('</h2>')
-  s=s[:end]+f'<p><a href="#{ID}">{label}</a></p>'+s[end:]
  payload=json.dumps({'cols':cols,'questions':questions,'rows':kept},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
- section=f'''<section id="{ID}" aria-labelledby="gc0070-title" style="border-top:2px solid #a52b32;padding-top:1rem">
-<h2 id="gc0070-title"><span lang="en">Historical workplace results by occupational group</span> / <span lang="fr">Résultats historiques sur le milieu de travail selon le groupe professionnel</span></h2>
-<div id="gc0070-reader"></div>
-<noscript><p><a download href="../{CSV}">Download these historical results (bilingual CSV) / Télécharger les résultats historiques (CSV bilingue)</a></p></noscript>
-<script type="application/json" id="gc0070-data">{payload}</script>
-</section>
-'''
- s=one(s,'<section id="public-service-roles-and-speaking-up"',section+'<section id="public-service-roles-and-speaking-up"')
- s=one(s,'</body></html>','<script defer src="../assets/gc-0070-historical-occupation.js?v=20261211"></script>\n</body></html>')
+ s=place_on_page(a.page.read_text(encoding="utf-8"),payload)
  page=a.output/'barrier-comparisons/index.html';page.parent.mkdir(parents=True,exist_ok=True);page.write_text(s,encoding='utf-8')
  for p in (data,page):
   b=p.read_bytes();print(p.relative_to(a.output),len(b),oid(b),sha(b))

@@ -5,6 +5,7 @@ on:
     paths:
       - 'index.html'
       - 'tests/home-entry-navigation.cjs'
+      - 'tests/home-aran-reference.cjs'
       - '.github/workflows/home-entry-navigation.yml'
 
 permissions:
@@ -30,3 +31,21 @@ jobs:
             sleep 1
           done
           node tests/home-entry-navigation.cjs
+
+      - name: Check out the actual ARAN design reference
+        uses: actions/checkout@v4
+        with:
+          repository: aranpublicservants-rgb/aran-raar
+          ref: ff32cecfcdc9e15aa537452a4ae6c79a4263f04d
+          path: .aran-reference
+          persist-credentials: false
+      - name: Capture paired homepage screenshots
+        env:
+          GCE_CANDIDATE_SHA: ${{ github.sha }}
+        run: node tests/home-aran-reference.cjs . .aran-reference homepage-aran-report
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-aran-reference
+          path: homepage-aran-report
+          retention-days: 14

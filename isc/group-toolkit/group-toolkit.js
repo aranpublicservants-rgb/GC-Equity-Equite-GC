@@ -838,6 +838,28 @@
     }
   }
   document.body.classList.add('gt-root');
+  // Keep the existing section order and expose the group for scoped reader styles.
+  const mainReader=document.querySelector('main');
+  if(mainReader)mainReader.dataset.iscAranReader=group;
+  // Use the one existing shared top assistant, with the verified ISC scope.
+  const assistantGroup={indigenous:'i',disability:'d',racialized:'v',black:'b'}[group];
+  function scopeTopAssistant(){
+    const guide=document.querySelector('#gce-global-shell .gce-global-ai-guide');
+    if(!guide||!assistantGroup)return;
+    const dest=new URL('../../index.html',script.src);
+    dest.searchParams.set('lang',isFr()?'fr':'en');
+    dest.searchParams.set('gcaScope','org');
+    dest.searchParams.set('gcaOrg','Indigenous Services Canada');
+    dest.searchParams.set('gcaGroup',assistantGroup);
+    dest.hash='data-assistant';
+    if(guide.href!==dest.href)guide.href=dest.href;
+  }
+  scopeTopAssistant();
+  document.addEventListener('gce-refresh-shell',scopeTopAssistant);
+  document.addEventListener('DOMContentLoaded',scopeTopAssistant,{once:true});
+  new MutationObserver(scopeTopAssistant).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  const topGuide=document.querySelector('#gce-global-shell .gce-global-ai-guide');
+  if(topGuide)new MutationObserver(scopeTopAssistant).observe(topGuide,{attributes:true,attributeFilter:['href']});
   request();
   staticText();
   new MutationObserver(() => { if (isFr() !== fr) render(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});

@@ -1,0 +1,13 @@
+{
+ "about": "Documented reasons why an eligible source is not shown as a table or chart. Read by scripts/build-source-page-coverage.py. Each reason is a plain-language finding, not a permanent ruling.",
+ "holds": {
+  "GC-0391": {"status": "held", "reason": "The CSIS age-range file reports 90.00% Aboriginal representation for ages 55 and over against 2.3% overall, which looks like a publisher error. Kept as a download on the CSIS profile until the publisher corrects it."},
+  "GC-0419": {"status": "held", "reason": "The hosted Parks Canada copy is only the index page that links to six annual reports. It has no tables, and the reports are not in the repository."},
+  "GC-0421": {"status": "held", "reason": "The hosted Canada Energy Regulator copy is only the index page that links to annual reports. It has no tables, and the reports are not in the repository."},
+  "GC-0357": {"status": "unnecessary", "reason": "Snapshot of the TBS HR Data Hub landing page, an interactive tool with no table in the hosted copy. The underlying TBS tables are integrated from their own records."},
+  "GC-0354": {"status": "unnecessary", "reason": "Snapshot of the TBS diversity and inclusion statistics landing page. It only links to tables that are integrated from their own records."},
+  "GC-0365": {"status": "unnecessary", "reason": "GC InfoBase program results dataset. It reports program results, not workforce or equity data, so it has no relevant equity page."},
+  "GC-0370": {"status": "unnecessary", "reason": "GC InfoBase departmental results data dictionary. It defines fields and has no values to show."},
+  "GC-0402": {"status": "unnecessary", "reason": "CSPS data dictionary. Used to check group labels and to word the note on the CSPS representation table; it has no values of its own."}
+ }
+}

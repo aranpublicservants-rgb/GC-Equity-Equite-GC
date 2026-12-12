@@ -239,8 +239,8 @@ window.GCE_TOOLS = {
     "Outils pour rendre les milieux de travail plus équitables"
    ],
    "intro": [
-    "Nine tools for finding barriers in published data, reviewing HR processes and decisions, comparing with other countries, and following commitments in the federal public service.",
-    "Neuf outils pour repérer les obstacles dans les données publiées, examiner les processus et les décisions de RH, comparer avec d’autres pays et suivre les engagements dans la fonction publique fédérale."
+    "Find barriers in published data, review workplace processes and decisions, track commitments, record equity work and explore public service equity in Canada and other countries.",
+    "Repérez les obstacles dans les données publiées, examinez les processus et les décisions en milieu de travail, suivez les engagements, consignez le travail en matière d’équité et explorez l’équité dans les fonctions publiques du Canada et d’autres pays."
    ],
    "sections": [
     {

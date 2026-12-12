@@ -1,0 +1,108 @@
+{
+ "pages": {
+  "accessibility-inclusion/disability-data.html": [
+   "wave7:tbs_2013_14_ee_baseline",
+   "wave4:tbs_ex_2025_equity_levels"
+  ],
+  "branch-equity.html": [
+   "wave5:branch_q65_org_coverage"
+  ],
+  "career-development/index-fr.html": [
+   "wave2:pses_2019_2024_trends",
+   "pses2022ee:pses2022_ee_fps",
+   "wave3:psc_ar4_equity_funnel"
+  ],
+  "career-development/index.html": [
+   "wave2:pses_2019_2024_trends",
+   "pses2022ee:pses2022_ee_fps",
+   "wave3:psc_ar4_equity_funnel"
+  ],
+  "communities/indigenous/fr.html": [
+   "wave7:tbs_2013_14_ee_baseline"
+  ],
+  "communities/indigenous/index.html": [
+   "wave7:tbs_2013_14_ee_baseline"
+  ],
+  "duty-to-accommodate/index.html": [
+   "wave5:dta_intersectional_depts",
+   "pses2022ee:pses2022_ee_fps",
+   "pses2022ee:pses2022_ee_orgs"
+  ],
+  "equity-history/index.html": [
+   "wave4:tbs_dept_ee_2017_2025",
+   "wave4:tbs_ex_region_province_fol",
+   "wave3:psc_ar1_students_youth",
+   "wave3:psc_ar4_equity_funnel",
+   "wave2:pses_2019_2024_trends",
+   "wave2:pses_2019_2020_di",
+   "wave5:infobase_historical_fiscal_fte"
+  ],
+  "organizations.html": [
+   "wave2:pses2024_hrinfo_orgs",
+   "wave2:pses_2019_2024_trends",
+   "pses2022ee:pses2022_ee_orgs",
+   "wave5:dta_intersectional_depts",
+   "wave3:psc_ar1_org_activities",
+   "wave3:psc_dashboard_org_flows",
+   "wave8:pses2024_foldv",
+   "wave6:snps_historical_2017_2025"
+  ],
+  "public-service-employee-survey/index.html": [
+   "wave2:pses2024_ee_intersectional",
+   "wave2:pses2024_hrinfo_fps",
+   "wave2:pses2024_hrinfo_orgs",
+   "wave2:pses2024_ex_levels",
+   "wave2:pses_2019_2024_trends",
+   "wave2:pses_2019_2020_di",
+   "wave6:pses_historical_2008_2017",
+   "wave7:pses_2011_departmental"
+  ],
+  "racialized-racises/asian/fr.html": [
+   "wave2:pses2024_ee_intersectional",
+   "wave2:pses_2019_2020_di",
+   "pses2022ee:pses2022_ee_fps",
+   "wave8:snps_2023_vs_2025_subgroups",
+   "wave5:racialized_exec_subgroups"
+  ],
+  "racialized-racises/asian/index.html": [
+   "wave2:pses2024_ee_intersectional",
+   "wave2:pses_2019_2020_di",
+   "pses2022ee:pses2022_ee_fps",
+   "wave8:snps_2023_vs_2025_subgroups",
+   "wave5:racialized_exec_subgroups"
+  ],
+  "racialized-racises/index.html": [
+   "wave7:tbs_2013_14_ee_baseline"
+  ],
+  "racism-hazard-prevention/index-fr.html": [
+   "wave2:pses_2019_2024_trends",
+   "pses2022ee:pses2022_ee_fps"
+  ],
+  "racism-hazard-prevention/index.html": [
+   "wave2:pses_2019_2024_trends",
+   "pses2022ee:pses2022_ee_fps"
+  ],
+  "recourse/fr/index.html": [
+   "pses2022ee:pses2022_ee_fps",
+   "wave7:html_tbs_accessibility_chrc"
+  ],
+  "recourse/index.html": [
+   "pses2022ee:pses2022_ee_fps",
+   "wave7:html_tbs_accessibility_chrc"
+  ],
+  "staffing.html": [
+   "wave3:psc_ar4_equity_funnel",
+   "wave3:psc_ar1_students_youth"
+  ],
+  "women-femmes/index.html": [
+   "wave7:tbs_2013_14_ee_baseline",
+   "wave4:tbs_ex_2025_equity_levels"
+  ],
+  "youth-and-students/index.html": [
+   "wave5:tbs_march_2026_population_safe",
+   "wave4:employers_separate_and_dept_ee"
+  ]
+ },
+ "placements": 34,
+ "skippedAlreadyMounted": []
+}

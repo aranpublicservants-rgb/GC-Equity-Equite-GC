@@ -1,0 +1,54 @@
+/* The national Women and Racialized pages share chart-label typography.
+   The existing data, colours of the marks and accessibility modes stay intact. */
+#main :is(.gce-w1-bar-row,.gce-wv-bar-row) {
+  font-family:inherit;
+  font-size:1rem;
+  line-height:1.35;
+}
+#main :is(.gce-w1-bar-row,.gce-wv-bar-row) > :first-child {
+  min-inline-size:0;
+  overflow-wrap:anywhere;
+}
+#main :is(.gce-w1-bar-val,.gce-wv-bar-val) {
+  font-variant-numeric:tabular-nums;
+}
+@media screen and (max-width:640px) {
+  #main :is(.gce-w1-bar-row,.gce-wv-bar-row) {
+    grid-template-columns:minmax(0,1fr) minmax(0,auto);
+  }
+  #main :is(.gce-w1-bar-row,.gce-wv-bar-row) > :first-child { grid-area:1 / 1; }
+  #main :is(.gce-w1-bar-val,.gce-wv-bar-val) {
+    grid-area:1 / 2;
+    min-inline-size:0;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  #main :is(.gce-w1-bar-track,.gce-wv-bar-track) {
+    grid-area:2 / 1 / 3 / -1;
+    min-inline-size:0;
+  }
+}
+/* Keep the Racialized hub's existing display controls; replace only its
+   remaining light-mode purple accents, not dark or high-contrast settings. */
+@media screen and (forced-colors:none) {
+  html:not([data-theme="dark"],[data-theme="contrast"],[data-gce-display-theme="dark"],[data-gce-display-theme="contrast"])
+  body:has(main[data-gce-reader-hub="racialized"])
+  :is(button[data-theme-btn],button[data-size-btn])[aria-pressed="true"] {
+    background:#0a5795;
+    color:#fff;
+    border-color:#0a5795;
+  }
+  html:not([data-theme="dark"],[data-theme="contrast"],[data-gce-display-theme="dark"],[data-gce-display-theme="contrast"])
+  body:has(main[data-gce-reader-hub="racialized"]) > footer {
+    border-block-start-color:var(--gc-equity-red,#B23844);
+  }
+}
+@media screen and (max-width:640px) {
+  main[data-gce-reader-hub="racialized"] #dept-compare .bt-signal-list {
+    grid-template-columns:minmax(0,1fr);
+  }
+  main[data-gce-reader-hub="racialized"] #dept-compare .bt-signal-list > li {
+    min-inline-size:0;
+    overflow-wrap:anywhere;
+  }
+}

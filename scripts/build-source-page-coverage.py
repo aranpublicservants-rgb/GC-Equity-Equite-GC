@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""Build the source-to-page register: where each eligible source is shown.
+
+Reads the source register (data/source-register-status.json), the shared view
+summaries (data/view-summaries.json), the department index
+(data/waves-dept-index.json), every public HTML page and the scripts and JSON
+files those pages load. Writes:
+
+  data/source-page-coverage.json  one record per eligible or excluded source
+  data/source-page-coverage.csv   one row per source and page relationship
+
+Relationship statuses, strongest first:
+  Integrated            shown in a shared table or chart (explicit mount,
+                        placement block, or department profile auto-mount)
+  Integrated (dedicated) a page-specific script reads the hosted file, or reads
+                        a derived JSON file that names the source ID. Detected
+                        from code, so it is a code-level finding.
+  Download only         the page links to a hosted file of the source
+  Citation only         the page names the source ID or links its publisher URL
+A source with none of these is "Not integrated". Excluded register rows and
+documented holds (data/source-page-holds.json) are "Held or excluded".
+A source link alone is never counted as integrated.
+
+Run with --check to fail when the committed files are out of date.
+"""
+import csv
+import io
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[1]
+REGISTER = ROOT / "data/source-register-status.json"
+SUMMARIES = ROOT / "data/view-summaries.json"
+DEPT_INDEX = ROOT / "data/waves-dept-index.json"
+DEPT_PAGES = ROOT / "assets/department-pages.json"
+HOLDS = ROOT / "data/source-page-holds.json"
+OUT_JSON = ROOT / "data/source-page-coverage.json"
+OUT_CSV = ROOT / "data/source-page-coverage.csv"
+
+# Files that only list sources (catalogs, registers, indexes) do not show the
+# data itself, so a page that loads them is not counted as integrating every
+# source they name.
+CATALOG_MIN_IDS = 40
+NOT_READERS = {
+    "data/source-register-status.json",
+    "data/view-summaries.json",
+    "data/waves-dept-index.json",
+    "assets/department-pages.json",
+    "data/source-page-coverage.json",
+    "data/placements-applied.json",
+    # Search indexes and download catalogs list sources without showing values.
+    "assets/local-search-pages.json",
+    "assets/semantic-vectors.json",
+    "assets/restored-datasets.json",
+}
+NOT_READER_PATTERNS = (re.compile(r"(^|/)manifest[^/]*\.json$"), re.compile(r"(^|/)csv-header-review[^/]*\.json$"))
+
+STATUS_ORDER = ["Integrated", "Integrated (dedicated)", "Download only", "Citation only"]
+ID_RE = re.compile(r"\bGC-\d{4}\b")
+DATA_REF_RE = re.compile(r"(?<![\w/])(?:\.\./)*((?:data|assets)/[A-Za-z0-9_./%-]+\.(?:json|csv|tsv|xlsx|gz))")
+JS_REF_RE = re.compile(r"([A-Za-z0-9_./-]+\.js)(?:\?[^\"'`\s)]*)?")
+SCRIPT_SRC_RE = re.compile(r"<script\b[^>]*\bsrc=\"([^\"]+)\"", re.I)
+HREF_RE = re.compile(r"\bhref=\"([^\"]+)\"", re.I)
+TAG_RE = re.compile(r"<[^>]*\bdata-gce-wave=\"([^\"]*)\"[^>]*>", re.I)
+VIEWS_ATTR_RE = re.compile(r"\bdata-gce-views=\"([^\"]*)\"", re.I)
+
+
+def norm_org(s):
+    s = unicodedata.normalize("NFD", str(s or ""))
+    s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def rel(p):
+    return p.relative_to(ROOT).as_posix()
+
+
+def resolve(page_rel, target):
+    """Resolve a link or script path on a page to a repo-relative path."""
+    target = unquote(target.split("#")[0].split("?")[0])
+    if not target or re.match(r"^[a-z]+:", target) or target.startswith("//"):
+        return None
+    if target.startswith("/"):
+        parts = target.lstrip("/").split("/")
+        if parts and parts[0].lower() == "gc-equity-equite-gc":
+            parts = parts[1:]
+        return "/".join(parts)
+    base = Path(page_rel).parent
+    parts = []
+    for seg in (base / target).as_posix().split("/"):
+        if seg in ("", "."):
+            continue
+        if seg == "..":
+            if parts:
+                parts.pop()
+            continue
+        parts.append(seg)
+    return "/".join(parts)
+
+
+def public_pages():
+    pages = []
+    for p in sorted(ROOT.rglob("*.html")):
+        r = rel(p)
+        if r.startswith(("data/", "node_modules/", ".git/", "scripts/", "tests/")):
+            continue
+        pages.append(r)
+    return pages
+
+
+def load_summaries():
+    reg = json.loads(SUMMARIES.read_text(encoding="utf-8"))["summaries"]
+    out = {}
+    for key, path in reg.items():
+        views = json.loads((ROOT / path).read_text(encoding="utf-8")).get("views", {})
+        out[key] = {"path": path, "views": {vid: v.get("sourceIds") or [] for vid, v in views.items()}}
+    return out
+
+
+def dept_auto_views():
+    """Map department profile page to the shared views auto-mounted there."""
+    reg = json.loads(DEPT_PAGES.read_text(encoding="utf-8"))
+    idx = json.loads(DEPT_INDEX.read_text(encoding="utf-8")).get("orgs", {})
+    out = {}
+    for org in reg.get("organizations", []):
+        aliases = [org.get("en"), org.get("fr"), *(org.get("aliases") or [])]
+        if org.get("id") == "dnd":
+            aliases += ["National Defence (Public service employees)", "Department of National Defence"]
+        if org.get("id") == "elections-canada":
+            aliases.append("Office of the Chief Electoral Officer")
+        keys = {norm_org(a) for a in aliases if a}
+        refs = []
+        for k in sorted(keys):
+            for ref in idx.get(k, []):
+                if tuple(ref) not in refs:
+                    refs.append(tuple(ref))
+        if refs:
+            out[(org.get("path") or "").rstrip("/") + "/index.html"] = refs
+    return out
+
+
+class Reader:
+    """Follows scripts and JSON files a page loads, with caching."""
+
+    def __init__(self, summary_paths):
+        self.summary_paths = set(summary_paths)
+        self.js_cache = {}
+        self.json_cache = {}
+        self.js_files = {rel(p) for p in ROOT.rglob("*.js") if ".git/" not in rel(p) and "node_modules" not in rel(p)}
+        self.js_by_name = {}
+        for f in self.js_files:
+            self.js_by_name.setdefault(Path(f).name, []).append(f)
+
+    def js_refs(self, js_rel, depth=0):
+        """Data files read by a script and by scripts it loads."""
+        if js_rel in self.js_cache:
+            return self.js_cache[js_rel]
+        self.js_cache[js_rel] = set()
+        p = ROOT / js_rel
+        if not p.is_file() or depth > 4:
+            return set()
+        text = p.read_text(encoding="utf-8", errors="ignore")
+        data = {m.group(1).replace("%20", " ") for m in DATA_REF_RE.finditer(text)}
+        for m in JS_REF_RE.finditer(text):
+            name = Path(m.group(1)).name
+            for cand in self.js_by_name.get(name, []):
+                if cand != js_rel and (cand.startswith("assets/") or "/" not in cand):
+                    data |= self.js_refs(cand, depth + 1)
+        self.js_cache[js_rel] = data
+        return data
+
+    def json_sources(self, data_rel, hosted_index):
+        """Source IDs named by a derived data file, or None for a catalog."""
+        if data_rel in self.json_cache:
+            return self.json_cache[data_rel]
+        ids = set()
+        if data_rel in hosted_index:
+            ids |= hosted_index[data_rel]
+        p = ROOT / data_rel
+        if p.is_file() and p.suffix in (".json", ".csv", ".tsv") and data_rel not in NOT_READERS and not any(rx.search(data_rel) for rx in NOT_READER_PATTERNS) and data_rel not in self.summary_paths:
+            text = p.read_text(encoding="utf-8", errors="ignore")
+            named = set(ID_RE.findall(text))
+            for h, sids in hosted_index.items():
+                if h in text:
+                    named |= sids
+            if len(named) >= CATALOG_MIN_IDS:
+                self.json_cache[data_rel] = None
+                return None
+            ids |= named
+        self.json_cache[data_rel] = ids
+        return ids
+
+
+def build():
+    register = json.loads(REGISTER.read_text(encoding="utf-8"))
+    rows = register["rows"]
+    holds = json.loads(HOLDS.read_text(encoding="utf-8")).get("holds", {}) if HOLDS.exists() else {}
+    summaries = load_summaries()
+    view_sources = {(k, vid): ids for k, s in summaries.items() for vid, ids in s["views"].items()}
+
+    hosted_index = {}
+    url_index = {}
+    for r in rows:
+        for h in r.get("hosted") or []:
+            hosted_index.setdefault(h, set()).add(r["id"])
+            if h.endswith(".gz"):
+                hosted_index.setdefault(h[:-3], set()).add(r["id"])
+        if r.get("source"):
+            url_index.setdefault(r["source"].rstrip("/"), set()).add(r["id"])
+
+    reader = Reader([s["path"] for s in summaries.values()])
+    dept_views = dept_auto_views()
+    catalogs = set()
+    rel_map = {}  # (source, page) -> {status: [evidence]}
+
+    def add(sid, page, status, evidence):
+        rel_map.setdefault((sid, page), {}).setdefault(status, set()).add(evidence)
+
+    for page in public_pages():
+        text = (ROOT / page).read_text(encoding="utf-8", errors="ignore")
+
+        # Shared reader: explicit mounts and placement blocks.
+        for m in TAG_RE.finditer(text):
+            wave = m.group(1).strip()
+            va = VIEWS_ATTR_RE.search(m.group(0))
+            specs = [s.strip() for s in (va.group(1) if va else "").split(",") if s.strip()]
+            if not specs and wave in summaries:
+                specs = list(summaries[wave]["views"])
+            for sp in specs:
+                w, v = sp.split(":", 1) if ":" in sp else (wave, sp)
+                for sid in view_sources.get((w, v), []):
+                    add(sid, page, "Integrated", f"{w}:{v}")
+
+        # Shared reader: department profile auto-mount.
+        if page in dept_views and "department-page.js" in text:
+            for w, v in dept_views[page]:
+                for sid in view_sources.get((w, v), []):
+                    add(sid, page, "Integrated", f"{w}:{v} (department profile)")
+
+        # Dedicated readers: page scripts and inline code.
+        data_refs = {m.group(1) for m in DATA_REF_RE.finditer(re.sub(r"\bhref=\"[^\"]*\"", "", text))}
+        data_refs = {resolve(page, d) if not d.startswith(("data/", "assets/")) else d for d in data_refs}
+        for src in SCRIPT_SRC_RE.findall(text):
+            js = resolve(page, src)
+            if js:
+                data_refs |= reader.js_refs(js)
+        for d in sorted(x for x in data_refs if x):
+            if d in NOT_READERS or d in reader.summary_paths or any(rx.search(d) for rx in NOT_READER_PATTERNS):
+                continue
+            ids = reader.json_sources(d, hosted_index)
+            if ids is None:
+                catalogs.add(d)
+                continue
+            for sid in ids:
+                add(sid, page, "Integrated (dedicated)", d)
+
+        # Links: hosted files are downloads, publisher pages are citations.
+        for href in HREF_RE.findall(text):
+            target = resolve(page, href)
+            if target and target in hosted_index:
+                for sid in hosted_index[target]:
+                    add(sid, page, "Download only", target)
+            elif href.startswith("http"):
+                for sid in url_index.get(href.rstrip("/"), ()):
+                    add(sid, page, "Citation only", href)
+        for sid in set(ID_RE.findall(text)):
+            add(sid, page, "Citation only", sid)
+
+    sources = []
+    csv_rows = []
+    totals = {s: 0 for s in ["Integrated", "Integrated (dedicated)", "Download only", "Citation only", "Not integrated", "Held or excluded"]}
+    eligible_status = {s: 0 for s in totals}
+    for r in rows:
+        sid = r["id"]
+        pages = {}
+        for (s, page), statuses in rel_map.items():
+            if s != sid:
+                continue
+            best = next(st for st in STATUS_ORDER if st in statuses)
+            pages[page] = (best, sorted(statuses[best]))
+        by_status = {st: sorted(p for p, (b, _) in pages.items() if b == st) for st in STATUS_ORDER}
+        dept_profiles = sorted(p for p in by_status["Integrated"] if any("(department profile)" in e for e in pages[p][1]))
+        if r.get("excluded"):
+            overall, reason = "Held or excluded", r["excluded"]
+        elif by_status["Integrated"]:
+            overall, reason = "Integrated", ""
+        elif by_status["Integrated (dedicated)"]:
+            overall, reason = "Integrated (dedicated)", ""
+        elif sid in holds:
+            overall, reason = "Held or excluded", holds[sid].get("reason", "")
+        elif by_status["Download only"]:
+            overall, reason = "Download only", ""
+        elif by_status["Citation only"]:
+            overall, reason = "Citation only", ""
+        else:
+            overall, reason = "Not integrated", ""
+        totals[overall] += 1
+        if not r.get("excluded"):
+            eligible_status[overall] += 1
+        rec = {
+            "id": sid,
+            "name": r.get("name"),
+            "family": r.get("family"),
+            "eligible": not r.get("excluded"),
+            "status": overall,
+            "integratedPages": len(by_status["Integrated"]) + len(by_status["Integrated (dedicated)"]),
+            "departmentProfiles": len(dept_profiles),
+            "pages": {st: [p for p in by_status[st] if p not in dept_profiles] for st in STATUS_ORDER if by_status[st]},
+        }
+        if reason:
+            rec["reason"] = reason
+        if sid in holds and not r.get("excluded"):
+            rec["hold"] = holds[sid]
+        sources.append(rec)
+        for page in sorted(pages):
+            st, ev = pages[page]
+            csv_rows.append([sid, r.get("family") or "", page, st, "; ".join(ev[:6])])
+
+    pages_with_new = sorted({p for (s, p), st in rel_map.items() if "Integrated" in st or "Integrated (dedicated)" in st})
+    doc = {
+        "about": "Source-to-page register for GC Equity. Built by scripts/build-source-page-coverage.py from the source register, the shared view summaries, the department index and the public pages. A source link alone is never counted as integrated. 'Integrated (dedicated)' is detected from page code, not from a rendered page.",
+        "registerAsOf": register.get("asOf"),
+        "statusLegend": {
+            "Integrated": "Shown in a shared table or chart on the page (explicit mount, placement block, or department profile auto-mount).",
+            "Integrated (dedicated)": "A page-specific script reads the hosted file or a derived file that names the source. Code-level finding.",
+            "Download only": "The page links to a hosted file but does not show its values.",
+            "Citation only": "The page names the source or links the publisher page.",
+            "Not integrated": "No page relationship found.",
+            "Held or excluded": "Excluded in the source register, or held with a documented reason in data/source-page-holds.json.",
+        },
+        "eligibleTotals": dict(eligible_status, eligible=sum(1 for r in rows if not r.get("excluded"))),
+        "allTotals": totals,
+        "pagesWithIntegratedEvidence": len(pages_with_new),
+        "sourceCatalogsNotCounted": sorted(catalogs),
+        "sources": sources,
+    }
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["source_id", "family", "page", "status", "evidence"])
+    w.writerows(csv_rows)
+    return json.dumps(doc, ensure_ascii=False, indent=1) + "\n", buf.getvalue()
+
+
+def main():
+    check = "--check" in sys.argv
+    out_json, out_csv = build()
+    if check:
+        stale = [p for p, t in ((OUT_JSON, out_json), (OUT_CSV, out_csv)) if not p.exists() or p.read_text(encoding="utf-8") != t]
+        if stale:
+            print("Source-to-page register is stale: " + ", ".join(rel(p) for p in stale) + ". Run scripts/build-source-page-coverage.py.")
+            sys.exit(1)
+        print("source-page coverage ok")
+        return
+    OUT_JSON.write_text(out_json, encoding="utf-8")
+    OUT_CSV.write_text(out_csv, encoding="utf-8")
+    t = json.loads(out_json)["eligibleTotals"]
+    print("eligible sources by status: " + ", ".join(f"{k} {v}" for k, v in t.items()))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,13 @@
+{
+ "about": "Summary files read by the shared renderer assets/gc-waves-evidence.js. Add a line here to make a new summary's views available to page mounts and data/placements without editing the renderer.",
+ "summaries": {
+  "wave2": "data/wave2-pses-2026-12/wave2-summary.json",
+  "wave3": "data/wave3-psc-staffing-2026-12/wave3-summary.json",
+  "wave4": "data/wave4-tbs-employers-2026-12/wave4-summary.json",
+  "wave5": "data/wave5-silos-fte-2026-12/wave5-summary.json",
+  "wave6": "data/wave6-historical-2026-12/wave6-summary.json",
+  "pses2022ee": "data/pses-2022-23-equity-2026-12/pses-2022-23-equity-summary.json",
+  "wave7": "data/wave7-pdfs-html-2026-12/wave7-summary.json",
+  "wave8": "data/wave8-pses-data-2026-12/wave8-summary.json"
+ }
+}
