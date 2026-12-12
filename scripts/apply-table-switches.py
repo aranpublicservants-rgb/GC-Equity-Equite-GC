@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Group tables that share a structure behind one selector, without changing any table.
 
-Reads data/table-switches.json. For each group, the tables' wrappers (div.tblwrap) and the
+Reads data/table-switches.json. For each group, the tables' wrappers (div.tblwrap, or div.wrap labelled by a caption id) and the
 notes, download links and source lines that belong to each table are wrapped in
 div.gce-switch-item, and the whole group in div.gce-switch. Nothing inside is edited, so
 every value, suppression mark, note, source and download stays exactly as it was.
@@ -27,9 +27,13 @@ LEAD = re.compile(r'<h[34] id="[^"]+">(?:(?!</h[34]>).)*</h[34]>(?:<p class="(?:
 
 
 def wrap_start(s, tid):
-    m = re.search(r'<div class="tblwrap"[^>]*>\s*<table id="%s"' % re.escape(tid), s)
+    # A table is named by its own id, or, where it has none, by the caption id that
+    # its scrolling wrapper (div.wrap) is labelled by.
+    t = re.escape(tid)
+    m = (re.search(r'<div class="(?:tblwrap|wrap)"[^>]*>\s*<table id="%s"' % t, s)
+         or re.search(r'<div class="wrap"[^>]*aria-labelledby="%s"[^>]*>\s*<table\b' % t, s))
     if not m:
-        raise SystemExit(f'table {tid}: no div.tblwrap wrapper found')
+        raise SystemExit(f'table {tid}: no div.tblwrap or div.wrap wrapper found')
     return m.start()
 
 
@@ -61,7 +65,7 @@ def apply(page, groups, check):
     changed = False
     for g in groups:
         if f'data-gce-switch="{g["id"]}"' in s:
-            ids = re.findall(r'<table id="([^"]+)"', s[s.index(f'data-gce-switch="{g["id"]}"'):])
+            ids = re.findall(r'class="gce-switch-item" data-table="([^"]+)"', s[s.index(f'data-gce-switch="{g["id"]}"'):])
             want = [t[0] for t in g['tables']]
             if ids[:len(want)] != want:
                 raise SystemExit(f'{page} {g["id"]}: tables in the group do not match the config')
