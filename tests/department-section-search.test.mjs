@@ -30,3 +30,23 @@ test('No index records for non-pilot departments or hidden script/table cell tex
  assert.doesNotMatch(JSON.stringify(docs),/SECRET_/);
  assert.deepEqual(sectionDocuments(load,html,{...org,id:'other'}),[]);
 });
+
+test('Scoped search prioritizes matching department and language without changing global or personal guidance routing',()=>{
+ const src=fs.readFileSync('gc-built-in-ai.js','utf8');
+ const body=src.slice(src.indexOf('(()=>'),src.indexOf('window.GCEBuiltIn='))+'return {scopedDepartmentSections};})();';
+ const base='https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/';
+ const api=new Function('window','document','URL','location','fetch','return '+body)({}, {currentScript:{src:base+'gc-built-in-ai.js'},documentElement:{lang:'en'}},URL,new URL(base),()=>{throw Error('No fetch expected')});
+ const docs=registry.organizations.filter(o=>pilotIds.has(o.id)).flatMap(o=>sectionDocuments(load,fs.readFileSync(o.path+'index.html','utf8'),o));
+ for(const [q,lang,org,anchor] of [
+  ['CRA harassment 2024','en','cra','#harassment'],
+  ['Harcèlement ARC 2024','fr','cra','#harcelement'],
+  ['ISC harassment 2024','en','isc','#harassment'],
+  ['Harcèlement SAC 2024','fr','isc','#harcelement']
+ ]){
+  const hits=api.scopedDepartmentSections(docs,q,lang);
+  assert.ok(hits.length,q);assert.equal(hits[0].organization,org,q);
+  assert.ok(hits.every(d=>d.lang===lang&&d.organization===org),q);
+  assert.ok(hits[0].url.endsWith(anchor),q);
+ }
+ for(const q of ['harassment','CRA','ISC and CRA harassment','CRA zxqvzz','My manager at ISC refused accommodation','I want to file a grievance at CRA'])assert.deepEqual(api.scopedDepartmentSections(docs,q,'en'),[],q);
+});
