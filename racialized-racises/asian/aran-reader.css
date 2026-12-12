@@ -270,3 +270,7 @@
  body.gce-aran.asian-aran-pilot #main .gce-placed-group .gce-wv-bar-row {grid-template-columns:minmax(0,1fr) auto}
  body.gce-aran.asian-aran-pilot #main .gce-placed-group .gce-wv-bar-row :is(span:first-child,.gce-wv-bar-track) {min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
 }
+
+@media screen and (max-width:380px) {
+ body.gce-aran.asian-aran-pilot #gce-global-shell .asian-aran-product-row .gce-global-ai-guide > span:last-child { flex-shrink:1; }
+}

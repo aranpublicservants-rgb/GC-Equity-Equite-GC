@@ -299,3 +299,12 @@
  body.gce-aran.filipino-aran-pilot #main .search-panel label.sr-only {contain:inline-size}
  body.gce-aran.filipino-aran-pilot #main .search-panel label.sr-only :is(.en,.fr) {white-space:normal;overflow-wrap:anywhere}
 }
+
+@media screen and (max-width:380px) {
+ body.gce-aran.filipino-aran-pilot #gce-global-shell .filipino-product-row .gce-global-ai-guide { flex-shrink:1!important; }
+ body.gce-aran.filipino-aran-pilot #gce-global-shell .filipino-product-row .gce-global-ai-guide > span:last-child { min-inline-size:0; flex-shrink:1; white-space:normal; overflow-wrap:anywhere; }
+ body.gce-aran.filipino-aran-pilot #main .history-intro { grid-template-columns:minmax(0,1fr); min-inline-size:0; max-inline-size:100%; }
+ body.gce-aran.filipino-aran-pilot #main .history-intro > * { min-inline-size:0; max-inline-size:100%; overflow-wrap:anywhere; }
+}
+html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gce-aran.filipino-aran-pilot #main .pses-access-panel > .pses-actions > a.action-primary { color:#fff; background-color:#0a5795; border-color:#0a5795; }
+html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gce-aran.filipino-aran-pilot #main .pses-access-panel > .pses-actions > a.action-primary:hover { background-color:#083c6b; border-color:#083c6b; }
