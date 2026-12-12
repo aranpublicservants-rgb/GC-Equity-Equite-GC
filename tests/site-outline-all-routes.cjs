@@ -27,7 +27,13 @@ const homeRoute=registry.some(r=>r.path==='index.html'||r.path==='')?[]:[{path:'
 const allRoutes=[...homeRoute,...registry,...extra];
 const isRacializedReader=route=>canonical(route)==='racialized-racises/';
 const isSogiReader=route=>canonical(route)==='pride-fierte/';
-const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(r.path)||isSogiReader(r.path))?[1280,390,320]:[1280,390]).map(width=>({route:r.path,group:r.group,lang,width}))));
+const batchTwoMarkers={
+ 'communities/black/':'black-aran',
+ 'communities/indigenous/':'indigenous-aran',
+ 'accessibility-inclusion/disability-data.html':'pwd-aran',
+};
+const batchTwoMarker=route=>batchTwoMarkers[canonical(route)];
+const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(r.path)||isSogiReader(r.path)||batchTwoMarker(r.path))?[1280,390,320]:[1280,390]).map(width=>({route:r.path,group:r.group,lang,width}))));
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const base='http://127.0.0.1:'+server.address().port+prefix;
@@ -56,6 +62,11 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
       if(t.width===320)await page.evaluate(()=>document.documentElement.style.setProperty('font-size','200%','important'));
       await page.locator('#gce-global-shell[data-sogi-aran-ready] .sogi-identity-line #gcw-search-button').waitFor({state:'visible',timeout:5000}).catch(()=>{});
      }
+     const batchTwo=batchTwoMarker(t.route);
+     if(batchTwo){
+      if(t.width===320)await page.evaluate(()=>document.documentElement.style.setProperty('font-size','200%','important'));
+      await page.locator('#gce-global-shell[data-'+batchTwo+'-ready]').waitFor({state:'visible',timeout:5000}).catch(()=>{});
+     }
      const result=await page.evaluate(({localSelectors,t,prefix})=>{
       const visible=e=>!!e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('[hidden]');
       const shell=document.querySelector('#gce-global-shell');
@@ -78,6 +89,13 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
       // These individually migrated equity pages follow the published ARaN masthead,
       // not the previous individual pale-blue identity chip. Exact reference:
       // aranpublicservants-rgb/aran-raar@ff32cecfcdc9e15aa537452a4ae6c79a4263f04d.
+      // Batch two keeps each page's original controls and entry point.
+      const batchTwoRoute=t.route.split(/[?#]/)[0].replace(/index\.html$/,'');
+      const batchTwoAran={
+       'communities/black/':{prefix:'black-aran',ready:'blackAranReady',hero:'#content > .black-aran-hero',cta:':scope > .actions a.primary',anchor:'#first-overview',height:50,access:'.black-aran-utility-button'},
+       'communities/indigenous/':{prefix:'indigenous',marker:'indigenous-aran-pilot',ready:'indigenousAranReady',hero:'main > .indigenous-hero',cta:':scope > .actions a.primary',anchor:'#view-experience',height:50,access:'.indigenous-utility-button'},
+       'accessibility-inclusion/disability-data.html':{prefix:'pwd-aran',ready:'pwdAranReady',hero:'#main > .hero',cta:'.pwd-top-tasks a[href="#representation"]',anchor:'#representation',height:44,access:'.pwd-aran-access > summary',search:'.pwd-aran-page-search'}
+      }[batchTwoRoute];
       const womenAran=t.route.split(/[?#]/)[0].replace(/index\.html$/,'')==='women-femmes/';
       const racializedAran=t.route.split(/[?#]/)[0].replace(/index\.html$/,'')==='racialized-racises/';
       const sogiAran=t.route.split(/[?#]/)[0].replace(/index\.html$/,'')==='pride-fierte/';
@@ -89,6 +107,14 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
        const bandStyle=band&&getComputedStyle(band),r=band?.getBoundingClientRect();
        const utility=band&&[brand,band.querySelector('.gce-global-language'),band.querySelector(`.${aranPrefix}-utility-button`),band.querySelector('#gcw-search-button')];
        if(!document.body.classList.contains(aranMarker)||shell?.dataset[aranReady]!=='1'||!band||!visible(band)||Math.abs(r.left)>1||Math.abs(r.right-innerWidth)>1||r.height<44||
+          bandStyle.backgroundColor!=='rgb(45, 96, 153)'||barStyle.backgroundColor!=='rgb(255, 255, 255)'||barStyle.borderTopWidth!=='5px'||barStyle.borderTopColor!=='rgb(178, 56, 68)'||
+          utility.some(e=>!e||!band.contains(e)||!visible(e)||e.getBoundingClientRect().height<44||getComputedStyle(e).color!=='rgb(255, 255, 255)'||getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)'))findings.push('identity-blue');
+      }else if(batchTwoAran){
+       const {prefix:part,marker=part+'-pilot',ready,access,search}=batchTwoAran;
+       const band=shell?.querySelector(':scope > .'+part+'-identity-line'),barStyle=shell&&getComputedStyle(shell);
+       const bandStyle=band&&getComputedStyle(band),r=band?.getBoundingClientRect();
+       const utility=band&&[brand,band.querySelector('.gce-global-language'),band.querySelector(access),...(search?[band.querySelector(search)]:[])];
+       if(!document.body.classList.contains(marker)||shell?.dataset[ready]!=='1'||!band||!visible(band)||Math.abs(r.left)>1||Math.abs(r.right-innerWidth)>1||r.height<44||
           bandStyle.backgroundColor!=='rgb(45, 96, 153)'||barStyle.backgroundColor!=='rgb(255, 255, 255)'||barStyle.borderTopWidth!=='5px'||barStyle.borderTopColor!=='rgb(178, 56, 68)'||
           utility.some(e=>!e||!band.contains(e)||!visible(e)||e.getBoundingClientRect().height<44||getComputedStyle(e).color!=='rgb(255, 255, 255)'||getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)'))findings.push('identity-blue');
       }else if(!brand||getComputedStyle(brand).backgroundColor!=='rgb(234, 243, 251)'||(landing&&getComputedStyle(brand).borderTopColor!=='rgb(178, 56, 68)'))findings.push('identity-blue');
@@ -132,6 +158,28 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
         if(!outline||!outline.closest(`#gce-global-shell .${aranPrefix}-product-row`)||outline.getBoundingClientRect().height<44||
            assistant.backgroundColor!=='rgb(255, 255, 255)'||assistant.color!=='rgb(10, 87, 149)'||
            ['Top','Right','Bottom','Left'].some(side=>assistant['border'+side+'Width']!=='1px'||assistant['border'+side+'Color']!=='rgb(10, 87, 149)'))findings.push('interior-assistant-palette');
+       }else if(batchTwoAran){
+        const hero=h1[0].closest(batchTwoAran.hero),heroStyle=hero&&getComputedStyle(hero),cta=hero?.querySelector(batchTwoAran.cta),r=hero?.getBoundingClientRect();
+        const ctaStyle=cta&&getComputedStyle(cta),outline=guides[0];
+        if(!hero||!visible(hero)||Math.abs(r.left)>1||Math.abs(r.right-innerWidth)>1||title.backgroundColor!=='rgba(0, 0, 0, 0)'||title.borderBottomWidth!=='0px'||title.color!=='rgb(23, 48, 68)'||
+           heroStyle.borderBottomWidth!=='1px'||heroStyle.borderBottomColor!=='rgb(211, 225, 237)'||!cta||!visible(cta)||cta.getAttribute('href')!==batchTwoAran.anchor||
+           !document.getElementById(batchTwoAran.anchor.slice(1))||cta.getBoundingClientRect().height<batchTwoAran.height||ctaStyle.backgroundColor!=='rgb(45, 96, 153)'||
+           ctaStyle.borderTopColor!=='rgb(45, 96, 153)'||ctaStyle.color!=='rgb(255, 255, 255)')findings.push('interior-title-palette');
+        const expectedTitle=t.width===1280?'57.6px':t.width===320?'65.6px':'32.8px';
+        if(title.fontSize!==expectedTitle||!title.fontFamily.includes('system-ui')||title.fontWeight!=='650'||Math.abs(parseFloat(title.lineHeight)/parseFloat(title.fontSize)-1.23)>.02)findings.push('aran-reader-title-type');
+        if(!hero||heroStyle.backgroundImage!=='linear-gradient(120deg, rgb(234, 243, 251), rgb(255, 255, 255) 64%)')findings.push('aran-reader-hero');
+        const openHeading=content.querySelector(batchTwoRoute==='communities/black/'?'h2[id^="first-"]:not(#first-overview)':batchTwoRoute==='communities/indigenous/'?'#view-experience > h2':'#representation > h2');
+        const openSection=openHeading?.closest('section');
+        const frame=openSection||openHeading;
+        const frameCSS=frame&&getComputedStyle(frame);
+        const openCSS=openHeading&&getComputedStyle(openHeading);
+        if(!document.body.classList.contains('gce-aran')||
+           ![...document.styleSheets].some(style=>style.href&&new URL(style.href).pathname===prefix+'assets/aran-design.css')||
+           !openHeading||!visible(openHeading)||openCSS.fontWeight!=='650'||!frameCSS||
+           frameCSS.borderRadius!=='0px'||frameCSS.boxShadow!=='none')findings.push('aran-reader-open-section');
+        if(!outline||!outline.closest('#gce-global-shell .'+batchTwoAran.prefix+'-product-row')||outline.getBoundingClientRect().height<44||
+           assistant.backgroundColor!=='rgb(255, 255, 255)'||assistant.color!=='rgb(10, 87, 149)'||
+           ['Top','Right','Bottom','Left'].some(side=>assistant['border'+side+'Width']!=='1px'||assistant['border'+side+'Color']!=='rgb(10, 87, 149)'))findings.push('interior-assistant-palette');
        }else{
         if(title.backgroundColor!=='rgb(226, 239, 249)'||title.borderBottomColor!=='rgb(178, 56, 68)'||title.color!=='rgb(23, 48, 68)')findings.push('interior-title-palette');
         if(assistant.backgroundColor!=='rgb(255, 255, 255)'||assistant.borderTopColor!=='rgb(183, 133, 139)')findings.push('interior-assistant-palette');
@@ -150,6 +198,20 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
          if(!hero||getComputedStyle(hero).backgroundImage!=='linear-gradient(120deg, rgb(234, 243, 251), rgb(255, 255, 255) 64%)')findings.push('aran-reader-hero');
         }
        }
+      }
+      if(batchTwoAran){
+       const pageRail=content?.closest('.gce-page-layout')?.querySelector('.gce-section-menu');
+       const disclosure=shell?.querySelector('.'+batchTwoAran.prefix+'-primary-menu');
+       const summary=disclosure?.querySelector(':scope > summary');
+       const railPaint=pageRail&&getComputedStyle(pageRail);
+       if(!pageRail||!railPaint||railPaint.borderInlineStartWidth!=='2px'||railPaint.borderTopWidth!=='0px'||
+          railPaint.borderRadius!=='0px'||railPaint.boxShadow!=='none')findings.push('aran-reader-plain-contents');
+       const indigenous=batchTwoRoute==='communities/indigenous/';
+       const nativeTabs=[...pageRail?.querySelectorAll('nav.tabs button[data-tab][aria-controls]')||[]];
+       const localLinks=indigenous?(nativeTabs.length>=6&&nativeTabs.filter(b=>b.hasAttribute('aria-current')).length===1&&
+          nativeTabs.every(b=>document.getElementById(b.getAttribute('aria-controls')))):!!pageRail?.querySelector('nav a[href^="#"]');
+       if(!pageRail||!visible(pageRail)||!localLinks||!disclosure||disclosure.open!==(t.width>720)||!summary||
+          (t.width<=720&&(!visible(summary)||summary.getBoundingClientRect().height<44)))findings.push('aran-batch-two-outline');
       }
       if(racializedAran){
        const outline=content?.closest('.gce-page-layout')?.querySelector('.gce-section-menu');
@@ -174,7 +236,17 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
       if(mains.length!==1)findings.push('visible-main-count');
       if(h1.length!==1)findings.push('visible-heading-count');
       if(!document.documentElement.lang.startsWith(t.lang))findings.push('language');
-      if(document.documentElement.scrollWidth>innerWidth+3)findings.push('page-overflow');
+      const hasPageOverflow=document.documentElement.scrollWidth>innerWidth+3;
+      if(hasPageOverflow)findings.push('page-overflow');
+      // Diagnose the exact overflowing element on a failing route without relaxing the assertion.
+      const overflowDetails=hasPageOverflow?{
+       viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,
+       candidates:[...document.querySelectorAll('body *')].filter(visible).map(e=>({e,r:e.getBoundingClientRect()}))
+        .filter(({e,r})=>r.width>0&&(r.right>innerWidth+3||r.left< -3)&&!e.closest('.sr-only,[aria-hidden="true"]'))
+        .filter(({e})=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){const a=p.getBoundingClientRect(),s=getComputedStyle(p);if(/^(auto|scroll|hidden|clip)$/.test(s.overflowX)&&a.left>=-3&&a.right<=innerWidth+3)return false;}return true;})
+        .sort((a,b)=>Math.max(b.r.right-innerWidth,-b.r.left)-Math.max(a.r.right-innerWidth,-a.r.left))
+        .slice(0,24).map(({e,r})=>{const s=getComputedStyle(e);return {tag:e.tagName,id:e.id,className:String(e.className).slice(0,160),parent:e.parentElement?.id||String(e.parentElement?.className||'').slice(0,100),left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scrollWidth:e.scrollWidth,minWidth:s.minWidth,whiteSpace:s.whiteSpace,display:s.display,overflowX:s.overflowX};})
+      }:undefined;
       if([...targets,...secondary].some(a=>!a.exists))findings.push('missing-local-target');
       if(href&&!document.getElementById(href))findings.push('route-fragment-needs-review');
       if(menus.length>1)findings.push('multiple-local-menus');
@@ -185,7 +257,7 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
       }
       // Complex evidence pages should have an identifiable local navigation.
       if(!landing&&mains[0]&&[...mains[0].querySelectorAll('h2')].filter(visible).length>=5&&!menus.length)findings.push('long-page-no-local-menu');
-      return {title:document.title,finalPath:location.pathname+location.search+location.hash,heading:h1.map(h=>h.innerText.slice(0,200)),language:document.documentElement.lang,menus:menus.map(m=>({className:String(m.className),links:m.querySelectorAll('a[href^="#"]').length,position:getComputedStyle(m).position})),targets,findings};
+      return {title:document.title,finalPath:location.pathname+location.search+location.hash,heading:h1.map(h=>h.innerText.slice(0,200)),language:document.documentElement.lang,menus:menus.map(m=>({className:String(m.className),links:m.querySelectorAll('a[href^="#"]').length,position:getComputedStyle(m).position})),targets,findings,overflowDetails};
      },{localSelectors,t,prefix});
      results.push({...t,status:response?.status(),...result,errors});
     }catch(e){results.push({...t,findings:['load-failed'],error:String(e.message).slice(0,300)});}
@@ -201,6 +273,7 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
  fs.writeFileSync(process.argv[2]||'site-outline-report.json',JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({...report,results:undefined}));
  for(const r of results.filter(r=>r.findings.length||r.errors?.length||r.status!==200))console.log(r.route,r.lang,r.width,r.status||'',r.findings.join(','),r.errors?.join('; ')||r.error||'');
+ for(const r of results.filter(r=>r.overflowDetails))console.log('Overflow details',r.route,r.lang,r.width,JSON.stringify(r.overflowDetails));
  // Fail if any rendered route has an exception; do not equate a generated report with verification.
  if(results.length!==tasks.length||report.verifiedWithoutFindings!==results.length)process.exitCode=1;
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});
