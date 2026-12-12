@@ -1,0 +1,301 @@
+/* Filipino evidence page. Values/relationship drawn from ARaN styles.css,
+   enhancements.css and site-v3.css at ff32cecfcdc9e15aa537452a4ae6c79a4263f04d.
+   Scoped to this page; data, export styles and explicit display modes remain. */
+@media screen {
+  body.filipino-aran-pilot {
+    --filipino-font:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    --filipino-ink:#173044;--filipino-blue:#0a5795;--filipino-identity:#2d6099;
+    --filipino-border:#b9cad8;--filipino-red:#b23844;--filipino-paper:#fff;
+    --filipino-width:min(1190px, calc(100% - 2.2rem));
+    --filipino-rail:236px;--filipino-gap:clamp(1rem,2.5vw,2rem);
+    font-family:var(--filipino-font);font-size:1rem;line-height:1.65;
+  }
+  body.filipino-aran-pilot:has(#gce-global-shell[data-filipino-aran-ready]) .filipino-aran-native-header {display:none}
+  body.filipino-aran-pilot #gce-global-shell[data-filipino-aran-ready] {
+    border-inline:0;padding:0;box-shadow:0 2px 12px #172e3d0b;
+    font-family:var(--filipino-font);font-size:1rem;line-height:1.65;
+  }
+  body.filipino-aran-pilot #gce-global-shell[data-filipino-aran-ready] .gce-global-inner {
+    width:var(--filipino-width);display:block;padding:14px 0 0;
+  }
+  body.filipino-aran-pilot .filipino-identity-inner {
+    width:var(--filipino-width);min-height:50px;margin-inline:auto;display:flex;
+    align-items:center;justify-content:space-between;gap:20px;padding-block:3px;min-width:0;
+  }
+  body.filipino-aran-pilot .filipino-utility-actions {
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 12px;
+    min-width:0;
+  }
+  body.filipino-aran-pilot .filipino-access {position:relative}
+  body.filipino-aran-pilot #gce-global-shell .filipino-identity-line :is(.gce-global-brand,.gce-global-language,.filipino-utility-button,#gcw-search-button) {
+    font:inherit;min-height:44px;line-height:1.4;display:flex;align-items:center;
+    border:0;background:transparent!important;border-radius:0;padding:10px 2px;
+    margin:0;text-align:start;white-space:normal;max-width:100%;overflow-wrap:anywhere;
+  }
+  body.filipino-aran-pilot #gce-global-shell .filipino-identity-line :is(.gce-global-language,.filipino-utility-button,#gcw-search-button) {text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  body.filipino-aran-pilot #gce-global-shell .filipino-identity-line .gce-global-brand {font-weight:400;text-decoration:none}
+  body.filipino-aran-pilot #gce-global-shell .filipino-identity-line .gce-global-language {font-weight:650}
+  body.filipino-aran-pilot .filipino-access-panel {
+    position:absolute;z-index:40;top:100%;inset-inline-end:0;min-inline-size:min(20rem,calc(100vw - 1.5rem));max-inline-size:calc(100vw - 1.5rem);
+    background:var(--gce-paper);color:var(--gce-ink);border:1px solid var(--gce-line);border-radius:.75rem;
+    padding:.75rem;box-shadow:0 5px 16px #172e3d15;
+  }
+  body.filipino-aran-pilot #gce-global-shell .filipino-access-panel .gce-display-controls {display:flex;flex-wrap:wrap;gap:.5rem;width:100%;max-width:100%;font:inherit}
+  body.filipino-aran-pilot #gce-global-shell .filipino-access-panel label {display:flex;flex:1 1 100%;gap:.4rem;min-inline-size:0;font:inherit}
+  body.filipino-aran-pilot #gce-global-shell .filipino-access-panel select {max-inline-size:100%;inline-size:auto;font:inherit}
+  body.filipino-aran-pilot .filipino-access-panel .settings {display:block;max-width:100%;border:0;padding:0;margin:.55rem 0 0;box-shadow:none}
+  body.filipino-aran-pilot .filipino-access-panel .settings summary {min-height:44px;display:flex;align-items:center}
+  body.filipino-aran-pilot .filipino-product-row {
+    min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  body.filipino-aran-pilot .filipino-product-row .name {font-size:.94rem;font-weight:700;line-height:1.25;max-width:24ch;margin:0}
+  body.filipino-aran-pilot #gce-global-shell .filipino-product-row .gce-global-ai-guide {
+    font:.94rem/1.4 var(--filipino-font);min-height:44px;min-width:0;border-radius:.48rem;
+    padding:10px 12px;white-space:normal;text-align:left;
+  }
+  body.filipino-aran-pilot .filipino-primary-menu {width:100%;min-width:0}
+  body.filipino-aran-pilot #gce-global-shell .filipino-primary-menu:not([open]) > .filipino-nav-row {display:none}
+  body.filipino-aran-pilot .filipino-menu-toggle {
+    width:max-content;max-width:100%;text-align:start;margin-inline-start:auto;
+    min-height:44px;display:flex;align-items:center;padding:8px 15px;
+    border:1px solid var(--gce-line);border-radius:.48rem;cursor:pointer;
+  }
+  body.filipino-aran-pilot #gce-global-shell .filipino-nav-row {
+    width:100%;min-width:0;display:flex;align-items:center;flex-wrap:wrap;
+  }
+  body.filipino-aran-pilot #gce-global-shell .filipino-nav-row > nav {
+    display:flex;flex-wrap:wrap;order:0;width:auto;min-width:0;overflow:visible;flex:1 1 auto;
+    gap:10px 28px;margin-top:8px;padding-block:8px 4px;justify-content:flex-start;font-size:.94rem;
+  }
+  body.filipino-aran-pilot #gce-global-shell .filipino-nav-row > nav a {
+    min-height:44px;padding:10px 2px;font:inherit;text-decoration:none;max-width:100%;
+  }
+  body.filipino-aran-pilot #gce-global-shell .filipino-nav-row > nav a:is(:hover,:focus-visible) {text-decoration:underline}
+  body.filipino-aran-pilot #gce-global-shell .filipino-nav-row #gcw-header {flex:0 0 auto}
+  body.filipino-aran-pilot #gce-global-shell .gcw-tools-menu > ul {inset-inline-start:auto;inset-inline-end:0}
+  body.filipino-aran-pilot #gce-global-shell[data-filipino-aran-ready] .gce-global-note {
+    width:var(--filipino-width);margin:0 auto;padding:.3rem 0;max-width:none;font-size:.77rem;line-height:1.4;
+  }
+  body.filipino-aran-pilot .filipino-hero-context {max-inline-size:610px;margin:.8rem 0 0;font:.94rem/1.65 var(--filipino-font)}
+  body.filipino-aran-pilot .filipino-hero-context > p {margin:.65rem 0}
+  body.filipino-aran-pilot .filipino-hero-context .gce-global-note {font-size:.77rem}
+  body.filipino-aran-pilot .filipino-hero-context .gcw-context {width:100%;max-width:none;margin:0;padding:0;background:transparent;border:0}
+  body.filipino-aran-pilot .filipino-hero-context .gcw-breadcrumb {display:flex;align-items:baseline;gap:.35rem;flex-wrap:wrap;margin:0;padding:0;min-width:0}
+  body.filipino-aran-pilot .filipino-hero-context .gcw-breadcrumb > * {min-width:0;overflow-wrap:anywhere}
+  body.filipino-aran-pilot .gce-page-layout[data-filipino-aran-ready] {
+    width:var(--filipino-width);margin:0 auto 2rem;grid-template-columns:var(--filipino-rail) minmax(0,1fr);gap:var(--filipino-gap);
+  }
+  body.filipino-aran-pilot .gce-page-layout[data-filipino-aran-ready] > main {padding-inline:0}
+  body.filipino-aran-pilot .gce-page-layout[data-filipino-aran-ready] #main > .hero {
+    --filipino-lead-offset:calc(var(--filipino-rail) + var(--filipino-gap));
+    margin-inline-start:calc(-1 * (var(--filipino-lead-offset) + var(--filipino-outer-start, 0px)));
+    margin-inline-end:calc(-1 * var(--filipino-outer-end, 0px));
+    padding:62px var(--filipino-outer-end, 0px) 62px var(--filipino-outer-start, 0px);max-width:none;
+    border-block-end:1px solid #d3e1ed;
+  }
+  body.filipino-aran-pilot #main > .hero :is(h1,.lead,.badge,.independent,.actions) {overflow-wrap:anywhere}
+  body.filipino-aran-pilot #main > .hero .hero-copy > h1.gce-page-title {
+    box-sizing:border-box;border:0!important;border-radius:0!important;padding:0!important;
+    max-inline-size:800px!important;margin:18px 0 20px!important;text-wrap:initial;
+    font:650 clamp(2.05rem,5vw,3.6rem)/1.23 var(--filipino-font)!important;letter-spacing:-.015em;
+  }
+  body.filipino-aran-pilot #main :is(h2,h3,h4) {font-family:var(--filipino-font);font-weight:650;line-height:1.23;letter-spacing:-.015em}
+  body.filipino-aran-pilot #main h2:not(.gce-toc-original-title) {font-size:clamp(1.55rem,3vw,2.15rem)}
+  body.filipino-aran-pilot #main h3 {font-size:1.25rem}
+  body.filipino-aran-pilot #main > .hero .lead {font:1.13rem/1.6 var(--filipino-font);max-width:610px;margin:0 0 14px}
+  body.filipino-aran-pilot #main > .hero .eyebrow {margin:0;font:700 .79rem/1.65 var(--filipino-font);letter-spacing:.16em;text-transform:uppercase}
+  body.filipino-aran-pilot #main > .hero .badge {max-inline-size:610px}
+  body.filipino-aran-pilot #main > .hero .independent {box-sizing:border-box;max-width:610px;margin:22px 0 0;padding:0 0 0 16px;font:.94rem/1.65 var(--filipino-font)}
+  body.filipino-aran-pilot #main > .hero .actions {margin:27px 0 0}
+  body.filipino-aran-pilot #main > .hero .primary {
+    box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:50px;
+    padding:11px 19px;border:1px solid currentColor;border-radius:.48rem;font:650 .91rem/1.45 var(--filipino-font);
+  }
+  body.filipino-aran-pilot .gce-page-layout > .gce-section-menu {margin-block-start:calc(var(--filipino-hero-height, 0px) + 16px)}
+
+  /* Preserve dark, high contrast and forced-colour choices. */
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.filipino-aran-pilot {
+    color:var(--filipino-ink);background:#fff;
+  }
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.filipino-aran-pilot {
+    & #gce-global-shell[data-filipino-aran-ready] {border-color:var(--filipino-border);border-top-color:var(--filipino-red)}
+    & #gce-global-shell .filipino-identity-line {background:var(--filipino-identity);color:#fff;font-size:.82rem;line-height:1.4}
+    & #gce-global-shell .filipino-identity-line :is(.gce-global-brand,.gce-global-language,.filipino-utility-button,#gcw-search-button) {color:#fff!important}
+    & #gce-global-shell .filipino-identity-line :is(.gce-global-brand,.gce-global-language,.filipino-utility-button,#gcw-search-button):hover {background:#083c6b!important}
+    & #gce-global-shell :is(.filipino-product-row .gce-global-ai-guide,.filipino-menu-toggle) {background:#fff!important;color:var(--filipino-blue)!important;border-color:var(--filipino-blue)}
+    & #main > .hero {background:linear-gradient(120deg,#eaf3fb,#fff 64%);color:var(--filipino-ink)}
+    & #main > .hero h1.gce-page-title {background:transparent!important;color:var(--filipino-ink)!important}
+    & #main > .hero .lead {color:#2d4d65}
+    & #main > .hero .eyebrow {color:#9c3442}
+    & #main > .hero .independent {border-inline-start:3px solid #a04e2b;background:transparent;border-radius:0;color:#454b43}
+    & #main > .hero .primary {background:var(--filipino-identity);border-color:var(--filipino-identity);color:white}
+    & #main > .hero .primary:hover {background:#083c6b;border-color:#083c6b}
+    & #main :is(section,article)>h2:not(.gce-toc-original-title) {background:transparent;border:0;border-radius:0;padding:0;color:var(--filipino-ink)}
+    & #overview {background:#f1f6f9;padding-inline:clamp(.75rem,2vw,1.65rem)}
+    & footer {background:#eaf0ed;color:var(--filipino-ink)}
+  }
+  @media (min-width:721px) {
+    body.filipino-aran-pilot #gce-global-shell[data-filipino-aran-ready] .filipino-menu-toggle {display:none}
+  }
+  @media (min-width:851px) {
+    body.filipino-aran-pilot .gce-section-menu {top:calc(var(--filipino-header-height, 0px) + 16px)}
+  }
+  @media (min-width:381px) {
+    html:has(body.filipino-aran-pilot #gce-global-shell[data-filipino-aran-ready]) {scroll-padding-top:calc(var(--filipino-header-height, 0px) + 12px)}
+    body.filipino-aran-pilot #gce-global-shell[data-filipino-aran-ready] {position:sticky;top:0;z-index:30}
+  }
+  @media (max-width:850px) {
+    body.filipino-aran-pilot .gce-page-layout[data-filipino-aran-ready] #main > .hero {
+      --filipino-lead-offset:0px;padding-block:38px;
+    }
+    body.filipino-aran-pilot .gce-section-menu {margin-block-start:1rem}
+  }
+  @media (max-width:720px) {
+    body.filipino-aran-pilot {--filipino-width:min(1190px,calc(100% - 1.5rem))}
+    body.filipino-aran-pilot #gce-global-shell .filipino-identity-line {font-size:.73rem}
+    body.filipino-aran-pilot .filipino-identity-inner {gap:8px}
+    body.filipino-aran-pilot .filipino-utility-actions {gap:0 8px}
+    body.filipino-aran-pilot .filipino-access {position:static}
+    body.filipino-aran-pilot .filipino-access-panel {inset-block-start:auto;inset-inline:.75rem;width:auto;min-inline-size:0;margin-top:0}
+    body.filipino-aran-pilot #gce-global-shell[data-filipino-aran-ready] .gce-global-inner {padding:10px 0}
+    body.filipino-aran-pilot .filipino-product-row {min-height:44px;margin-bottom:10px}
+    body.filipino-aran-pilot #gce-global-shell .filipino-nav-row {gap:4px 10px}
+    body.filipino-aran-pilot #gce-global-shell .filipino-nav-row nav {gap:4px 12px}
+    body.filipino-aran-pilot #gce-global-shell .gcw-tools-menu > ul {position:static}
+    body.filipino-aran-pilot #main > .hero .lead {font-size:1.06rem}
+    body.filipino-aran-pilot #main > .hero .primary {width:100%;font-size:1rem;padding:12px}
+  }
+  @media (max-width:380px) {
+    body.filipino-aran-pilot .filipino-identity-inner {flex-wrap:wrap}
+    body.filipino-aran-pilot .filipino-utility-actions {flex:1 1 auto}
+    body.filipino-aran-pilot .filipino-access {position:static}
+    body.filipino-aran-pilot .filipino-access-panel {inset-block-start:auto;inset-inline:.75rem;width:auto;min-inline-size:0;margin-top:0}
+    body.filipino-aran-pilot #main :is(.gce-local-table-tools,.gce-local-table-toggle) {box-sizing:border-box;min-inline-size:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+    body.filipino-aran-pilot #gce-global-shell .gcw-tools-menu ul {min-inline-size:0;max-inline-size:calc(100vw - 1.5rem);overflow-wrap:anywhere}
+  }
+  @media (forced-colors:active) {
+    body.filipino-aran-pilot :is(.filipino-identity-line,.filipino-access-panel,.filipino-menu-toggle) {border:1px solid CanvasText;background:Canvas;color:CanvasText}
+  }
+}
+
+@media screen {
+  html.altfont body.filipino-aran-pilot {--filipino-font:"Trebuchet MS",Verdana,Arial,sans-serif}
+  body.filipino-aran-pilot #gce-global-shell {max-width:none;margin-inline:0}
+  body.filipino-aran-pilot #gce-global-shell .resource-name {gap:.45rem;color:var(--gce-ink)}
+  body.filipino-aran-pilot #gce-global-shell .resource-mark {
+    min-inline-size:32px;inline-size:32px;block-size:32px;border-color:currentColor;color:inherit;
+  }
+  body.filipino-aran-pilot:has(#gce-global-shell[data-filipino-aran-ready]) :is(
+    .hero .ctrlbar:has(#btn-en):has(#btn-fr),#heroAsk,#chatLauncher,#searchAsk,
+    .filipino-access-panel #settings .grp:has(#th-light),.filipino-access-panel #settings .grp:has(#fs-0)
+  ) {display:none}
+  body.filipino-aran-pilot:has(#gce-global-shell[data-filipino-aran-ready]) .filipino-access-panel .ctrlbar {margin:0}
+  body.filipino-aran-pilot .filipino-access-panel #settings {padding:0;max-block-size:min(60dvh,36rem);overflow-y:auto}
+  body.filipino-aran-pilot .filipino-all-tools {display:inline-block;padding:.4rem .75rem;align-self:flex-start;color:var(--link)}
+  body.filipino-aran-pilot .gce-page-layout[data-filipino-aran-ready] > #main {padding-block-start:0}
+  body.filipino-aran-pilot #main > header.filipino-page-hero .hero-layout {grid-template-columns:minmax(0,800px) minmax(0,1fr);padding:0}
+  body.filipino-aran-pilot #main > header.filipino-page-hero .hero-copy {min-width:0}
+  body.filipino-aran-pilot #main > header.filipino-page-hero .title-rule {display:none}
+  body.filipino-aran-pilot #main > header.filipino-page-hero .hero-actions a {max-inline-size:100%;white-space:normal;overflow-wrap:break-word}
+  body.filipino-aran-pilot #main > header.filipino-page-hero .action-secondary {border-width:1px;border-color:currentColor;border-radius:.48rem;font-weight:650}
+  body.filipino-aran-pilot #main > header.filipino-page-hero .independent {margin:1.2rem 0 0}
+  body.filipino-aran-pilot #main .filipino-hero-context .breadcrumb {padding:0;overflow:visible;margin:.55rem 0 0;box-shadow:none}
+  body.filipino-aran-pilot #main .filipino-hero-context .breadcrumb ol {margin:0}
+  body.filipino-aran-pilot #main .filipino-hero-context .resource-status {max-inline-size:100%}
+  body.filipino-aran-pilot #main :is(button,select,input,textarea,table,svg text,.bar-label,.bar-num,.chart-label,.chart-value) {font-family:var(--filipino-font)}
+  body.filipino-aran-pilot #main :is(.card,.search-panel,.explorer-shell,.wrap) {min-inline-size:0;max-inline-size:100%}
+  body.filipino-aran-pilot #main table :is(th,td){word-break:normal;overflow-wrap:break-word}
+  body.filipino-aran-pilot #main [tabindex="0"].wrap {overflow-x:auto}
+  body.filipino-aran-pilot #main :is(.bar-label,.bar-num,.chart-label,.chart-value){white-space:normal;overflow-wrap:break-word}
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],.dark,.hc,.high-contrast) body.filipino-aran-pilot {
+    --paper:#fff;--surface:#f1f6f9;--card:#fff;--ink:#173044;--muted:#2d4d65;
+    --line:#b9cad8;--link:#0a5795;--link-hover:#083c6b;--nav:#2d6099;
+    --blue:#2d6099;--blue-2:#2d6099;--blue-pale:#eaf3fb;--accent:#b23844;--red:#b23844;
+  }
+}
+@media screen and (max-width:850px) {
+  body.filipino-aran-pilot #main > header.filipino-page-hero .hero-layout {grid-template-columns:minmax(0,1fr)}
+  body.filipino-aran-pilot #main > .gce-native-section-menu {margin:1rem 0}
+}
+@media screen and (max-width:720px) {
+  body.filipino-aran-pilot #main .search-panel .search-row {display:grid;grid-template-columns:minmax(0,1fr)}
+  body.filipino-aran-pilot #main .search-panel .search-row > * {min-inline-size:0;max-inline-size:100%;grid-column:auto}
+  body.filipino-aran-pilot #main :is(.chart-bar,.bar-row) {grid-template-columns:minmax(0,1fr) minmax(1rem,.9fr) minmax(2.3rem,auto)}
+  body.filipino-aran-pilot #main > header.filipino-page-hero .filipino-hero-context .breadcrumb {display:block}
+}
+@media screen and (min-width:381px) and (max-width:720px) {
+  body.filipino-aran-pilot #gce-global-shell[data-filipino-aran-ready] .gce-global-inner {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .4rem;align-items:center;padding-block:.3rem;
+  }
+  body.filipino-aran-pilot #gce-global-shell .filipino-product-row {grid-column:1;grid-row:1;margin:0;min-width:0;gap:.3rem}
+  body.filipino-aran-pilot #gce-global-shell .filipino-product-row .name {min-width:0;overflow-wrap:break-word}
+  body.filipino-aran-pilot #gce-global-shell .filipino-product-row .gce-global-ai-guide,
+  body.filipino-aran-pilot #gce-global-shell .filipino-menu-toggle {padding-inline:.42rem;min-width:0}
+  body.filipino-aran-pilot #gce-global-shell .filipino-primary-menu:not([open]) {grid-column:2;grid-row:1;width:auto}
+  body.filipino-aran-pilot #gce-global-shell .gce-global-inner:has(.filipino-primary-menu[open]) {grid-template-columns:minmax(0,1fr)}
+  body.filipino-aran-pilot #gce-global-shell .filipino-primary-menu[open] {grid-column:1;grid-row:2}
+}
+@media screen and (max-width:720px) and (max-height:540px) {
+  html:has(body.filipino-aran-pilot #gce-global-shell[data-filipino-aran-ready]) {scroll-padding-top:12px}
+  body.filipino-aran-pilot #gce-global-shell[data-filipino-aran-ready] {position:relative;top:auto}
+}
+@media screen {
+  body.filipino-aran-pilot #gce-global-shell .filipino-access-panel :is(#settings, #settings .ctrlbar, #settings .grp) {
+    min-inline-size:0;max-inline-size:100%;
+  }
+  body.filipino-aran-pilot #gce-global-shell .filipino-access-panel #settings button {white-space:normal;overflow-wrap:break-word}
+  body.filipino-aran-pilot #gce-global-shell .gce-global-nav {background:transparent}
+}
+@media screen and (max-width:640px) {
+  body.filipino-aran-pilot #main .hero-viz {grid-template-columns:minmax(0,1fr);padding:clamp(.7rem,4vw,1.1rem)}
+  body.filipino-aran-pilot #main .hero-viz > * {min-width:0;max-width:100%}
+  body.filipino-aran-pilot #main .comparison-row {
+    grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:.35rem;
+  }
+  body.filipino-aran-pilot #main .comparison-row .track {grid-column:1/-1;grid-row:2;width:100%}
+  body.filipino-aran-pilot #main .comparison-row .comparison-value {grid-column:2;grid-row:1}
+  body.filipino-aran-pilot #main .comparison-row > :first-child {min-inline-size:0;overflow-wrap:anywhere}
+  body.filipino-aran-pilot #main .history-explorer {margin-inline:0;min-width:0;max-width:100%;padding:clamp(.6rem,3vw,1.05rem)}
+  body.filipino-aran-pilot #main .history-card {grid-template-columns:minmax(0,1fr);gap:.35rem;padding-left:.65rem;border-inline-start:2px solid var(--line)}
+  body.filipino-aran-pilot #main .history-timeline:before,body.filipino-aran-pilot #main .history-year:after {display:none}
+  body.filipino-aran-pilot #main .history-year {text-align:start;padding-top:0}
+  body.filipino-aran-pilot #main :is(.history-card-body,.history-filter,.history-number,.history-era) {min-width:0;max-width:100%;overflow-wrap:break-word}
+}
+@media screen and (max-width:640px) {
+  body.filipino-aran-pilot #main .gce-wv-bar-row {grid-template-columns:minmax(0,1fr) minmax(0,auto);min-width:0;max-width:100%}
+  body.filipino-aran-pilot #main .gce-wv-bar-track {min-width:0;max-width:100%}
+  body.filipino-aran-pilot #main .gce-wv-bar-row > span:first-child {min-width:0;overflow-wrap:anywhere}
+  body.filipino-aran-pilot :is(#equity-related-static,.equity-related-static) h2 {white-space:normal;overflow-wrap:break-word}
+  body.filipino-aran-pilot :is(#equity-related-static,.equity-related-static) h2 span {white-space:normal;overflow-wrap:anywhere}
+}
+@media screen and (max-width:720px) {
+  body.filipino-aran-pilot #gce-global-shell .filipino-product-row .resource-name {flex:1 1 0;min-width:0}
+  body.filipino-aran-pilot #gce-global-shell .filipino-product-row .gce-global-ai-guide {flex:0 0 auto}
+  body.filipino-aran-pilot #gce-global-shell .filipino-product-row .gce-global-ai-guide span:last-child {white-space:normal;overflow-wrap:normal;word-break:normal}
+  body.filipino-aran-pilot #main .explorer-table-wrap {min-width:0;max-width:100%}
+  body.filipino-aran-pilot #main #explorerTable {table-layout:fixed;width:100%}
+  body.filipino-aran-pilot #main #explorerTable :is(caption,th,td) {white-space:normal;overflow-wrap:break-word}
+  body.filipino-aran-pilot #main #explorerTable thead th:first-child {width:66%}
+}
+@media screen and (max-width:380px) {
+  body.filipino-aran-pilot #gce-global-shell .filipino-product-row .gce-global-ai-guide {flex:0 1 auto;min-width:min-content}
+}
+
+@media screen {
+ body.gce-aran.filipino-aran-pilot {--aran-font:var(--filipino-font)}
+ body.gce-aran.filipino-aran-pilot #main > header.filipino-page-hero {display:block}
+ body.gce-aran.filipino-aran-pilot #main > header.filipino-page-hero > .hero-layout {max-inline-size:none}
+ body.gce-aran.filipino-aran-pilot #main > header.filipino-page-hero .gce-global-note {display:block}
+ body.gce-aran.filipino-aran-pilot #main > .first-visit > div > h2 {border:0;padding-block-end:14px}
+ body.gce-aran.filipino-aran-pilot #main > .search-panel > h2 {border:0}
+}
+@media screen and (max-width:380px) {
+ body.gce-aran.filipino-aran-pilot #gce-global-shell .filipino-product-row {flex-wrap:wrap}
+ body.gce-aran.filipino-aran-pilot #gce-global-shell .filipino-product-row :is(.name,.gce-global-ai-guide) {min-inline-size:0!important;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+}
+@media screen and (max-width:380px) {
+ body.gce-aran.filipino-aran-pilot #main .pathway-grid {grid-template-columns:minmax(0,1fr)}
+ body.gce-aran.filipino-aran-pilot #main .pathway-card {min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+ body.gce-aran.filipino-aran-pilot #main .search-panel label.sr-only {contain:inline-size}
+ body.gce-aran.filipino-aran-pilot #main .search-panel label.sr-only :is(.en,.fr) {white-space:normal;overflow-wrap:anywhere}
+}
