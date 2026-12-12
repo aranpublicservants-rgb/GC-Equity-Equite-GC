@@ -113,7 +113,7 @@
   }
   body.isc-ind-aran-pilot #main > section {padding-block:clamp(2rem,4vw,4.875rem)}
   body.isc-ind-aran-pilot .gce-page-layout > .gce-section-menu {margin-block-start:calc(var(--isc-ind-hero-height, 0px) + 16px)}
-  body.isc-ind-aran-pilot .gce-section-menu {border-radius:.75rem;padding:.75rem}
+  body.isc-ind-aran-pilot.gce-aran .gce-page-layout .gce-section-menu {border:0!important;border-inline-start:2px solid var(--gce-line,#d3e1ed)!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:.75rem 0 .75rem 16px}
   body.isc-ind-aran-pilot .gce-section-menu :is(nav a, [data-gce-group-overview]) {min-height:44px;padding:.55rem .4rem;font-size:.94rem;line-height:1.4}
   body.isc-ind-aran-pilot .gce-section-menu a[aria-current=location] {text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
 
@@ -125,6 +125,7 @@
     & #gce-global-shell[data-isc-ind-aran-ready] {border-color:var(--isc-ind-border);border-top-color:var(--isc-ind-red)}
     & #gce-global-shell .isc-ind-identity-line {background:var(--isc-ind-identity);color:#fff;font-size:.82rem;line-height:1.4}
     & #gce-global-shell .isc-ind-identity-line :is(.gce-global-brand,.gce-global-language,.isc-ind-utility-button,#gcw-search-button) {color:#fff!important}
+    & #gce-global-shell .isc-ind-identity-line :is(.gce-global-brand,.gce-global-language,.isc-ind-utility-button,#gcw-search-button).isc-ind-utility-button:not(:hover) {background-color:var(--isc-ind-identity)!important}
     & #gce-global-shell .isc-ind-identity-line :is(.gce-global-brand,.gce-global-language,.isc-ind-utility-button,#gcw-search-button):hover {background:#083c6b!important}
     & #gce-global-shell :is(.isc-ind-product-row .gce-global-ai-guide,.isc-ind-menu-toggle) {background:#fff!important;color:var(--isc-ind-blue)!important;border-color:var(--isc-ind-blue)}
     & #main > .hero {background:linear-gradient(120deg,#eaf3fb,#fff 64%);color:var(--isc-ind-ink)}
@@ -136,7 +137,7 @@
     & #main > .hero .primary:hover {background:#083c6b;border-color:#083c6b}
     & #main :is(section,article)>h2:not(.gce-toc-original-title) {background:transparent;border:0;border-radius:0;padding:0;color:var(--isc-ind-ink)}
     & #gt-key-findings {background:#f1f6f9;padding-inline:clamp(.75rem,2vw,1.65rem)}
-    & .gce-section-menu {border-color:#c4c6bf;background:#fff}
+    & .gce-section-menu {border-color:#d3e1ed;background:transparent}
     & .gce-section-menu a[aria-current=location] {border-inline-start-color:transparent;background:#eaf3fb;color:#083c6b!important}
     & footer {background:#eaf0ed;color:var(--isc-ind-ink)}
   }
