@@ -970,3 +970,8 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 - Adds eight questions to the existing occupational-group reader in Compare Workplace Barriers. The source publishes 739 results across 121 occupational groups. The 229 suppressed slots remain nonnumeric; three published zeros remain 0%. The earlier four questions and their downloads are unchanged.
 - Uses the published agreement measure except on whether accommodation measures were put in place, which uses the published Yes response. Keeps separate groups of respondents for racism concerns, accommodation requests and satisfaction. No ranking, trend, or pooled score.
 - One selector and in-page tables keep the results and downloads together. Both languages passed six local phone and desktop checks against the exact CSV files, including keyboard downloads. Release checks and independent public verification are tracked on the pull request.
+
+
+### W-015 / W-008 — ISC group reader order (PR #844)
+
+- Reconciled on `3606893`. Keep ISC department landing-page order in #872; preserve the current Black reading-order test and merged Indigenous reader (#914). Apply the existing preservation-first topic-node reordering only to the racialized and disability toolkits; keep their current assistant implementation and the narrow-screen findings fix. Nested staffing blocks move intact. New bilingual browser assertions check the exact topic order and retained section count. No HTML, data or source values changed; original order remains available if JavaScript is disabled. Exact CI and visual pilot gates remain pending.

@@ -1,5 +1,5 @@
-# Women in the federal public service: intersectional barriers
-# Les femmes dans la fonction publique fédérale : obstacles intersectionnels
+# Women in the federal public service
+# Les femmes dans la fonction publique fédérale
 
 Live site / Site en ligne: https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/women-femmes/
 

@@ -838,14 +838,15 @@
     }
   }
   document.body.classList.add('gt-root');
+  // Keep the existing section order and expose the group for scoped reader styles.
+  const mainReader=document.querySelector('main');
+  if(mainReader)mainReader.dataset.iscAranReader=group;
   // ISC ARAN reader pilot: move the existing evidence nodes, never clone or
   // regenerate them. Preserve every ID, table, download, listener and control.
   // Fail closed if a page changes its section contract.
   const readerOrders = {
-    indigenous: ['representation','gt-representation-compare','staffing','gt-staffing-compare','experience','gt-survey-gaps','gt-question-view','branches','gt-branch-gaps','gaps','gt-evidence-gaps','sources'],
     disability: ['representation','gt-representation-compare','disability-groups','staffing','staffing-2021','workplace','accommodation','gt-survey-gaps','gt-question-view','branches','gt-branch-gaps','gt-evidence-gaps','sources'],
     racialized: ['representation','gt-representation-compare','staffing','gt-staffing-pipeline','snps','gt-staffing-compare','staffing-2021','pses','gt-survey-gaps','gt-question-view','branches','gt-branch-gaps','coverage','gt-evidence-gaps','sources','downloads'],
-    black: ['representation','representation-compare','appointments','staffing-pipeline','staffing-survey','staffing-compare','experience','matched-workplace-comparisons','survey-gaps','question-view','branches','branch-gaps','trends','isc-black-barrier-finder','evidence-availability','evidence-gaps','sources']
   };
   function applyReaderOrder() {
     const order=readerOrders[group], main=document.querySelector('main');
@@ -883,7 +884,8 @@
     }
     document.querySelectorAll('.gce-section-menu nav').forEach(n=>n.dispatchEvent(new Event('gce:menu-updated')));
   }
-  applyReaderOrder();
+  // Preserve the already reviewed Indigenous and Black reading paths.
+  if(group==='disability'||group==='racialized')applyReaderOrder();
   // Use the one existing shared top assistant, with the verified ISC scope.
   const assistantGroup={indigenous:'i',disability:'d',racialized:'v',black:'b'}[group];
   function scopeTopAssistant(){
@@ -903,7 +905,6 @@
   new MutationObserver(scopeTopAssistant).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   const topGuide=document.querySelector('#gce-global-shell .gce-global-ai-guide');
   if(topGuide)new MutationObserver(scopeTopAssistant).observe(topGuide,{attributes:true,attributeFilter:['href']});
-
   request();
   staticText();
   new MutationObserver(() => { if (isFr() !== fr) render(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
