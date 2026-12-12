@@ -436,6 +436,43 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
   #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-card-heading{min-inline-size:0}
  }
 }
+
+ /* The screenshot comparison showed earlier, more specific homepage rules
+    overriding ARAN's title scale and retaining a boxed white identity bar.
+    Scope these corrections to the landing view, not the analytical views. */
+ @media screen {
+  body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro h1 {
+   font-size:clamp(2.05rem,5vw,3.6rem);font-weight:650;line-height:1.23;letter-spacing:-.015em;max-width:30ch
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gce-global-shell {
+   background:#2D6099;color:#fff;border-top:5px solid #B23844;border-bottom:1px solid #b9cad8
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gce-global-shell .gce-global-brand {
+   background:#2D6099;color:#fff!important;border:1px solid transparent;border-radius:0;box-shadow:none;text-decoration:none;font-weight:650
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gce-global-shell :is(.gce-global-note,.gce-display-controls label) {color:#fff}
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gce-global-shell #gcw-lang {
+   background:#2D6099;color:#fff;border:1px solid transparent;box-shadow:none;text-decoration:underline;text-underline-offset:3px
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gce-global-shell .gce-display-controls select {
+   background:#fff;color:#173044;border:1px solid #b9cad8
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) :is(#gce-home-ai-guide,#gce-home-menu-toggle) {
+   border-color:#0a5795;color:#0a5795;border-radius:.48rem;box-shadow:none
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro {
+   border:0;border-bottom:1px solid #d3e1ed;border-radius:0;background:#e2eff9;box-shadow:none
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro .gcw-lede {
+   border:0;background:#e2eff9;color:#2d4d65;line-height:1.65;padding-block:0 1.4rem;max-width:none
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-brand {
+   color:#9c3442;font-weight:700;letter-spacing:.16em
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gce-global-shell :is(a,button,select):focus-visible {
+   outline:3px solid #ffbf47;outline-offset:3px
+  }
+ }
 </style>
 </head>
 <body class="gcw-page">
