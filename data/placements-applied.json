@@ -7,6 +7,12 @@
   "branch-equity.html": [
    "wave5:branch_q65_org_coverage"
   ],
+  "canada-school-of-public-service/index.html": [
+   "wave9:csps_ee_representation_2019_2025"
+  ],
+  "canadian-security-intelligence-service/index.html": [
+   "wave9:csis_ee_representation_1989_2019"
+  ],
   "career-development/index-fr.html": [
    "wave2:pses_2019_2024_trends",
    "pses2022ee:pses2022_ee_fps",
@@ -16,6 +22,9 @@
    "wave2:pses_2019_2024_trends",
    "pses2022ee:pses2022_ee_fps",
    "wave3:psc_ar4_equity_funnel"
+  ],
+  "communications-security-establishment/index.html": [
+   "wave9:cse_ee_representation_2010_2020"
   ],
   "communities/indigenous/fr.html": [
    "wave7:tbs_2013_14_ee_baseline"
@@ -103,6 +112,6 @@
    "wave4:employers_separate_and_dept_ee"
   ]
  },
- "placements": 34,
+ "placements": 37,
  "skippedAlreadyMounted": []
 }
