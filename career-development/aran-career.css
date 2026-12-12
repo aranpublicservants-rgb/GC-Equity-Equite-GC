@@ -75,3 +75,13 @@
     min-inline-size:0!important;box-sizing:border-box;flex-shrink:1!important;
   }
 }
+
+/* Keep the mobility view switch usable with enlarged text on narrow screens. */
+@media screen and (max-width:540px) {
+  body.career-aran-page #mobility-tool .comparison-tools .segmented{
+    box-sizing:border-box;max-inline-size:100%;min-inline-size:0;flex-wrap:wrap;
+  }
+  body.career-aran-page #mobility-tool .comparison-tools .segmented > button{
+    min-inline-size:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;
+  }
+}
