@@ -17,13 +17,13 @@ jobs:
       matrix:
         collection: [pses-2018, pses-2019, pses-2020, pses-2022-2023, pses-2024]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Download each original and compare size and SHA-256 with the manifest
         run: python scripts/verify-pses-publisher-checksums.py "${{ matrix.collection }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ${{ matrix.collection }}-publisher-checksums
