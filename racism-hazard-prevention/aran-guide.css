@@ -231,3 +231,9 @@
     white-space:normal;overflow-wrap:anywhere;
   }
 }
+@media screen and (max-width:380px) {
+  body.gce-aran.hazard-aran-guide #gce-global-shell .hazard-product-row .gce-global-ai-guide > span:last-child {
+    min-inline-size:0;max-inline-size:100%;flex-shrink:1;
+    white-space:normal;overflow-wrap:anywhere;
+  }
+}

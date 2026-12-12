@@ -293,11 +293,26 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
       // Diagnose the exact overflowing element on a failing route without relaxing the assertion.
       const overflowDetails=hasPageOverflow?{
        viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,
-       candidates:[...document.querySelectorAll('body *')].filter(visible).map(e=>({e,r:e.getBoundingClientRect()}))
-        .filter(({e,r})=>r.width>0&&(r.right>innerWidth+3||r.left< -3)&&!e.closest('.sr-only,[aria-hidden="true"]'))
-        .filter(({e})=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){const a=p.getBoundingClientRect(),s=getComputedStyle(p);if(/^(auto|scroll|hidden|clip)$/.test(s.overflowX)&&a.left>=-3&&a.right<=innerWidth+3)return false;}return true;})
-        .sort((a,b)=>Math.max(b.r.right-innerWidth,-b.r.left)-Math.max(a.r.right-innerWidth,-a.r.left))
-        .slice(0,24).map(({e,r})=>{const s=getComputedStyle(e);return {tag:e.tagName,id:e.id,className:String(e.className).slice(0,160),parent:e.parentElement?.id||String(e.parentElement?.className||'').slice(0,100),left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scrollWidth:e.scrollWidth,minWidth:s.minWidth,whiteSpace:s.whiteSpace,display:s.display,overflowX:s.overflowX};})
+       candidates:[...document.querySelectorAll('body *')].filter(visible).flatMap(e=>{
+        const r=e.getBoundingClientRect(),style=getComputedStyle(e);
+        if(!r.width)return [];
+        const contentRight=!/^(auto|scroll|hidden|clip)$/.test(style.overflowX)&&e.scrollWidth>e.clientWidth+3
+          ?r.left+e.clientLeft+e.scrollWidth:r.right;
+        const right=Math.max(r.right,contentRight);
+        if(right<=innerWidth+3)return [];
+        for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){
+         const a=p.getBoundingClientRect(),s=getComputedStyle(p);
+         if(/^(auto|scroll|hidden|clip)$/.test(s.overflowX)&&a.left>=-3&&a.right<=innerWidth+3)return [];
+        }
+        return [{e,r,style,right}];
+       }).sort((a,b)=>b.right-a.right).slice(0,24).map(({e,r,style,right})=>({
+        tag:e.tagName,id:e.id,className:String(e.className).slice(0,160),
+        parent:e.parentElement?.id||String(e.parentElement?.className||'').slice(0,100),
+        left:Math.round(r.left),right:Math.round(r.right),contentRight:Math.round(right),
+        clientWidth:e.clientWidth,scrollWidth:e.scrollWidth,minWidth:style.minWidth,
+        whiteSpace:style.whiteSpace,display:style.display,overflowX:style.overflowX,
+        ariaHidden:!!e.closest('[aria-hidden="true"]')
+       }))
       }:undefined;
       if([...targets,...secondary].some(a=>!a.exists))findings.push('missing-local-target');
       if(href&&!document.getElementById(href))findings.push('route-fragment-needs-review');
