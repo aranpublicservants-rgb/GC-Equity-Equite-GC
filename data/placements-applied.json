@@ -54,6 +54,14 @@
    "wave2:pses_2019_2020_di",
    "wave5:infobase_historical_fiscal_fte"
   ],
+  "equity.html": [
+   "wave13:fps_pop_province",
+   "wave13:fps_pop_province_tenure",
+   "wave13:fps_pop_ncr",
+   "wave13:fps_pop_tenure",
+   "wave13:fps_pop_fol",
+   "wave13:fps_pop_age"
+  ],
   "organizations.html": [
    "wave2:pses2024_hrinfo_orgs",
    "wave2:pses_2019_2024_trends",
@@ -62,7 +70,13 @@
    "wave3:psc_ar1_org_activities",
    "wave3:psc_dashboard_org_flows",
    "wave8:pses2024_foldv",
-   "wave6:snps_historical_2017_2025"
+   "wave6:snps_historical_2017_2025",
+   "wave13:fps_pop_province",
+   "wave13:fps_pop_province_tenure",
+   "wave13:fps_pop_ncr",
+   "wave13:fps_pop_tenure",
+   "wave13:fps_pop_fol",
+   "wave13:fps_pop_age"
   ],
   "pride-fierte/index.html": [
    "wave12snps23:snps2023_2slgbtqia"
@@ -153,9 +167,10 @@
   ],
   "youth-and-students/index.html": [
    "wave5:tbs_march_2026_population_safe",
-   "wave4:employers_separate_and_dept_ee"
+   "wave4:employers_separate_and_dept_ee",
+   "wave13:fps_pop_age"
   ]
  },
- "placements": 52,
+ "placements": 54,
  "skippedAlreadyMounted": []
 }

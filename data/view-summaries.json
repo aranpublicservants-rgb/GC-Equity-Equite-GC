@@ -14,6 +14,7 @@
   "wave11dash": "data/wave11-psc-series-2026-12/wave11dash-summary.json",
   "wave12snps23": "data/wave12-snps-groups-2026-12/wave12snps23-summary.json",
   "wave12snps25": "data/wave12-snps-groups-2026-12/wave12snps25-summary.json",
-  "wave12snps23b": "data/wave12-snps-groups-2026-12/wave12snps23b-summary.json"
+  "wave12snps23b": "data/wave12-snps-groups-2026-12/wave12snps23b-summary.json",
+  "wave13": "data/wave13-fps-population-2026-12/wave13-summary.json"
  }
 }

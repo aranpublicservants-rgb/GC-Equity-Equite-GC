@@ -10,19 +10,19 @@
   "Held or excluded": "Excluded in the source register, or held with a documented reason in data/source-page-holds.json."
  },
  "eligibleTotals": {
-  "Integrated": 197,
-  "Integrated (dedicated)": 74,
-  "Download only": 32,
-  "Citation only": 60,
+  "Integrated": 215,
+  "Integrated (dedicated)": 71,
+  "Download only": 25,
+  "Citation only": 52,
   "Not integrated": 12,
   "Held or excluded": 7,
   "eligible": 382
  },
  "allTotals": {
-  "Integrated": 197,
-  "Integrated (dedicated)": 74,
-  "Download only": 32,
-  "Citation only": 60,
+  "Integrated": 215,
+  "Integrated (dedicated)": 71,
+  "Download only": 25,
+  "Citation only": 52,
   "Not integrated": 12,
   "Held or excluded": 163
  },
@@ -13135,20 +13135,20 @@
    "name": "Federal public service statistics - Population by department or agency (EN)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Integrated (dedicated)",
-   "integratedPages": 2,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 100,
+   "departmentProfiles": 98,
    "pages": {
+    "Integrated": [],
     "Integrated (dedicated)": [
      "systemic-change/department-evidence-explorer/index.html",
      "systemic-change/equity-under-austerity/index.html"
     ],
-    "Download only": [
-     "office-of-the-auditor-general-of-canada/index.html"
-    ],
     "Citation only": [
+     "equity.html",
      "organizations.html",
-     "register-copies.html"
+     "register-copies.html",
+     "youth-and-students/index.html"
     ]
    }
   },
@@ -13157,16 +13157,16 @@
    "name": "Federal public service statistics - Population by department or agency (FR)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 98,
+   "departmentProfiles": 98,
    "pages": {
-    "Download only": [
-     "office-of-the-auditor-general-of-canada/index.html"
-    ],
+    "Integrated": [],
     "Citation only": [
+     "equity.html",
      "organizations.html",
-     "register-copies.html"
+     "register-copies.html",
+     "youth-and-students/index.html"
     ]
    }
   },
@@ -13175,17 +13175,20 @@
    "name": "Federal public service statistics - Population by department and tenure (EN)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Integrated (dedicated)",
-   "integratedPages": 2,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 88,
+   "departmentProfiles": 86,
    "pages": {
+    "Integrated": [],
     "Integrated (dedicated)": [
      "systemic-change/department-evidence-explorer/index.html",
      "systemic-change/equity-under-austerity/index.html"
     ],
     "Citation only": [
+     "equity.html",
      "organizations.html",
-     "register-copies.html"
+     "register-copies.html",
+     "youth-and-students/index.html"
     ]
    }
   },
@@ -13194,13 +13197,16 @@
    "name": "Federal public service statistics - Population by department and tenure (FR)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 86,
+   "departmentProfiles": 86,
    "pages": {
+    "Integrated": [],
     "Citation only": [
+     "equity.html",
      "organizations.html",
-     "register-copies.html"
+     "register-copies.html",
+     "youth-and-students/index.html"
     ]
    }
   },
@@ -13209,10 +13215,11 @@
    "name": "Federal public service statistics - Population by department and province or territory of work (EN)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Integrated (dedicated)",
-   "integratedPages": 2,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 88,
+   "departmentProfiles": 86,
    "pages": {
+    "Integrated": [],
     "Integrated (dedicated)": [
      "systemic-change/department-evidence-explorer/index.html",
      "systemic-change/equity-under-austerity/index.html"
@@ -13221,7 +13228,9 @@
      "organizations.html"
     ],
     "Citation only": [
-     "register-copies.html"
+     "equity.html",
+     "register-copies.html",
+     "youth-and-students/index.html"
     ]
    }
   },
@@ -13230,15 +13239,18 @@
    "name": "Federal public service statistics - Population by department and province or territory of work (FR)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 86,
+   "departmentProfiles": 86,
    "pages": {
+    "Integrated": [],
     "Download only": [
      "organizations.html"
     ],
     "Citation only": [
-     "register-copies.html"
+     "equity.html",
+     "register-copies.html",
+     "youth-and-students/index.html"
     ]
    }
   },
@@ -13247,15 +13259,17 @@
    "name": "Federal public service statistics - Population by department and age band (EN)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 87,
+   "departmentProfiles": 87,
    "pages": {
+    "Integrated": [],
     "Download only": [
      "register-copies.html",
      "youth-and-students/index.html"
     ],
     "Citation only": [
+     "equity.html",
      "organizations.html"
     ]
    }
@@ -13265,15 +13279,17 @@
    "name": "Federal public service statistics - Population by department and age band (FR)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 87,
+   "departmentProfiles": 87,
    "pages": {
+    "Integrated": [],
     "Download only": [
      "register-copies.html",
      "youth-and-students/index.html"
     ],
     "Citation only": [
+     "equity.html",
      "organizations.html"
     ]
    }
@@ -13323,13 +13339,16 @@
    "name": "Federal public service statistics - Population by department and first official language (EN)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 87,
+   "departmentProfiles": 87,
    "pages": {
+    "Integrated": [],
     "Citation only": [
+     "equity.html",
      "organizations.html",
-     "register-copies.html"
+     "register-copies.html",
+     "youth-and-students/index.html"
     ]
    }
   },
@@ -13338,15 +13357,18 @@
    "name": "Federal public service statistics - Population by department and first official language (FR)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 87,
+   "departmentProfiles": 87,
    "pages": {
+    "Integrated": [],
     "Download only": [
      "register-copies.html"
     ],
     "Citation only": [
-     "organizations.html"
+     "equity.html",
+     "organizations.html",
+     "youth-and-students/index.html"
     ]
    }
   },
@@ -13355,13 +13377,16 @@
    "name": "Federal public service statistics - Population by department and sex (EN)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 98,
+   "departmentProfiles": 98,
    "pages": {
+    "Integrated": [],
     "Citation only": [
+     "equity.html",
      "organizations.html",
-     "register-copies.html"
+     "register-copies.html",
+     "youth-and-students/index.html"
     ]
    }
   },
@@ -13370,15 +13395,18 @@
    "name": "Federal public service statistics - Population by department and sex (FR)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 98,
+   "departmentProfiles": 98,
    "pages": {
+    "Integrated": [],
     "Download only": [
      "register-copies.html"
     ],
     "Citation only": [
-     "organizations.html"
+     "equity.html",
+     "organizations.html",
+     "youth-and-students/index.html"
     ]
    }
   },
@@ -13407,15 +13435,17 @@
    "name": "Federal public service statistics - Population by province or territory of work and tenure (FR)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
-    "Download only": [
+    "Integrated": [
+     "equity.html",
      "organizations.html"
     ],
     "Citation only": [
-     "register-copies.html"
+     "register-copies.html",
+     "youth-and-students/index.html"
     ]
    }
   },
@@ -13444,13 +13474,17 @@
    "name": "Federal public service statistics - Population by province or territory of work (FR)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "equity.html",
+     "organizations.html"
+    ],
     "Citation only": [
-     "organizations.html",
-     "register-copies.html"
+     "register-copies.html",
+     "youth-and-students/index.html"
     ]
    }
   },
@@ -13479,13 +13513,17 @@
    "name": "Federal public service statistics - Population in the National Capital Region (FR)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "equity.html",
+     "organizations.html"
+    ],
     "Citation only": [
-     "organizations.html",
-     "register-copies.html"
+     "register-copies.html",
+     "youth-and-students/index.html"
     ]
    }
   },
@@ -13514,13 +13552,17 @@
    "name": "Federal public service statistics - Population by tenure (FR)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "equity.html",
+     "organizations.html"
+    ],
     "Citation only": [
-     "organizations.html",
-     "register-copies.html"
+     "register-copies.html",
+     "youth-and-students/index.html"
     ]
    }
   },
@@ -13549,13 +13591,17 @@
    "name": "Federal public service statistics - Population by first official language (FR)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "equity.html",
+     "organizations.html"
+    ],
     "Citation only": [
-     "organizations.html",
-     "register-copies.html"
+     "register-copies.html",
+     "youth-and-students/index.html"
     ]
    }
   },
@@ -13584,12 +13630,16 @@
    "name": "Federal public service statistics - Population by age band (FR)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 3,
    "departmentProfiles": 0,
    "pages": {
-    "Citation only": [
+    "Integrated": [
+     "equity.html",
      "organizations.html",
+     "youth-and-students/index.html"
+    ],
+    "Citation only": [
      "register-copies.html"
     ]
    }
