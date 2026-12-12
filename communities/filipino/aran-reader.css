@@ -133,6 +133,7 @@
     & #main :is(section,article)>h2:not(.gce-toc-original-title) {background:transparent;border:0;border-radius:0;padding:0;color:var(--filipino-ink)}
     & #overview {background:#f1f6f9;padding-inline:clamp(.75rem,2vw,1.65rem)}
     & footer {background:#eaf0ed;color:var(--filipino-ink)}
+    & footer .footer-grid a[href="#sources"] {color:var(--filipino-blue);text-decoration:underline;text-underline-offset:.18em}
   }
   @media (min-width:721px) {
     body.filipino-aran-pilot #gce-global-shell[data-filipino-aran-ready] .filipino-menu-toggle {display:none}
@@ -308,3 +309,7 @@
 }
 html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gce-aran.filipino-aran-pilot #main .pses-access-panel > .pses-actions > a.action-primary { color:#fff; background-color:#0a5795; border-color:#0a5795; }
 html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gce-aran.filipino-aran-pilot #main .pses-access-panel > .pses-actions > a.action-primary:hover { background-color:#083c6b; border-color:#083c6b; }
+
+@media screen and (max-width:380px) {
+ body.gce-aran.filipino-aran-pilot #tools details.tool > summary { min-inline-size:0; max-inline-size:100%; white-space:normal; overflow-wrap:anywhere; }
+}
