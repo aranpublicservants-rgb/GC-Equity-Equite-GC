@@ -4,12 +4,22 @@
   const dir = 'data/open-canada-2026-11/tbs-fps-population-2010-2026/';
   const stems = {
     total: 'population-of-the-federal-public-service-by-department-or-agency-march-2026-',
-    tenure: 'population-of-the-federal-public-service-by-department-and-tenure-march-2026-'
+    tenure: 'population-of-the-federal-public-service-by-department-and-tenure-march-2026-',
+    location: 'population-of-the-federal-public-service-by-department-and-province-march-2026-'
   };
   const sources = Object.fromEntries(Object.entries(stems).map(([type, stem]) => [type, { en: dir + stem + 'en.csv', fr: dir + stem + 'fr.csv' }]));
   const tenureLabels = [
     ['Indeterminate', 'Période indéterminée'], ['Term', 'Période déterminée'],
     ['Casual', 'Employé occasionnel'], ['Student', 'Étudiant'], ['Unknown', 'Non disponible']
+  ];
+  const locationLabels = [
+    ['Alberta','Alberta'], ['British Columbia','Colombie-Britannique'], ['Manitoba','Manitoba'],
+    ['National Capital Region (NCR)','Région de la capitale nationale (RCN)'],
+    ['New Brunswick','Nouveau-Brunswick'], ['Newfoundland and Labrador','Terre-Neuve et Labrador'],
+    ['Nova Scotia','Nouvelle-Écosse'], ['Ontario (minus the NCR)','Ontario (moins la RCN)'],
+    ['Outside of Canada',"À l'extérieur du Canada"], ['Prince Edward Island','Île-du-Prince-Édouard'],
+    ['Quebec (minus the NCR)','Québec (moins la RCN)'], ['Saskatchewan','Saskatchewan'], ['Yukon','Yukon'],
+    ['Northwest Territories','Territoires du Nord-Ouest'], ['Nunavut','Nunavut'], ['Unknown','Non disponible']
   ];
   const universes = {
     CPA: ['Core public administration', 'Administration publique centrale'],
@@ -26,6 +36,14 @@
     intro: ['Compare published employee counts by organization and employment type as of March 31 each year, from 2010 to 2026.', 'Comparez le nombre publié de personnes employées par organisme et durée d’emploi au 31 mars de chaque année, de 2010 à 2026.'],
     scope: ['The Treasury Board figures cover active employees in the core public administration and covered separate agencies. Some separate agencies are not in the pay-system data. Organizations can merge or change names, so historical names stay as published.', 'Les chiffres du Conseil du Trésor couvrent le personnel actif de l’administration publique centrale et des organismes distincts visés. Certains organismes distincts ne figurent pas dans les données du système de paye. Les organismes peuvent fusionner ou changer de nom : les noms historiques sont conservés tels qu’ils ont été publiés.'],
     missingNote: ['“Not listed” means this source does not list that employment type for this organization and year. It is blank in the filtered download, not zero. “Unknown” is a category published by Treasury Board.', '« Non indiqué » signifie que la source ne présente pas cette durée d’emploi pour cet organisme et cette année. La cellule est vide dans le fichier filtré, et non égale à zéro. « Non disponible » est une catégorie publiée par le Conseil du Trésor.'],
+    breakdown: ['Show counts by', 'Afficher les effectifs selon'],
+    employmentType: ['Employment type (all categories)', 'Durée d’emploi (toutes les catégories)'],
+    locationTitle: ['Workforce size by work location', 'Effectif selon le lieu de travail'],
+    locationIntro: ['Compare published employee counts at the selected work location and total employer headcounts on March 31 of each year.', 'Comparez les effectifs publiés au lieu de travail choisi et les effectifs totaux par organisme au 31 mars de chaque année.'],
+    locationNote: ['“Not listed” means the source does not list that work location for this organization and year, not that the count is zero. The National Capital Region is a separate published category; Ontario and Quebec exclude it.', '« Non indiqué » signifie que la source ne présente pas ce lieu de travail pour cet organisme et cette année, et non que l’effectif est nul. La région de la capitale nationale est une catégorie publiée distincte : l’Ontario et le Québec l’excluent.'],
+    originalLocation: ['Download original work location counts (CSV)', 'Télécharger les effectifs d’origine selon le lieu de travail (CSV)'],
+    locationLoading: ['Loading work location figures…', 'Chargement des effectifs selon le lieu de travail…'],
+    locationUnavailable: ['Work location figures could not be loaded or verified. Choose employment type or download the original location file.', 'Impossible de charger ou de vérifier les effectifs selon le lieu de travail. Choisissez la durée d’emploi ou téléchargez le fichier d’origine.'],
     year: ['Year', 'Année'], employer: ['Organization', 'Organisme'], all: ['All organizations', 'Tous les organismes'],
     universe: ['Population', 'Population'], total: ['Total employees', 'Effectif total'],
     caption: ['Published March 31 employee counts', 'Effectifs publiés au 31 mars'],
@@ -51,6 +69,10 @@
     tenure: [
       ['Year', 'Department or agency', 'Tenure', 'Number of employees'],
       ['Année', 'Ministère ou organisme', 'Durée d’emploi', 'Nombre des employés']
+    ],
+    location: [
+      ['Year', 'Department or agency', 'Province or territory of work', 'Number of employees'],
+      ['Année', 'Ministère ou organisme', 'Province ou territoire de travail', 'Nombre des employés']
     ]
   };
   const key = (...xs) => JSON.stringify(xs);
@@ -119,21 +141,41 @@
     }
     return { rows: [...totals.values()], aliases };
   }
-  const labels = (l) => {
+  function buildLocations(model, input) {
+    const locations = new Map(), names = new Map(locationLabels);
+    const totals = new Map(model.rows.map(r => [key(r.year,r.employer),r]));
+    const normalized = text => text.replace(/[’']/g, "'");
+    requireCondition(input.en.length === input.fr.length);
+    for (const [i,[year,employer,place,n]] of input.en.entries()) {
+      const [yfr,efr,pfr,nfr] = input.fr[i];
+      const rowKey = key(year,employer), row = totals.get(rowKey);
+      requireCondition(row && year === yfr && n === nfr && normalized(model.aliases.get(employer)) === normalized(efr) && names.get(place) === pfr);
+      if (!locations.has(rowKey)) locations.set(rowKey,new Map());
+      const values = locations.get(rowKey);
+      requireCondition(!values.has(place)); values.set(place,n);
+    }
+    for (const [k,row] of totals) {
+      const values = locations.get(k);
+      requireCondition(values && [...values.values()].reduce((sum,n) => sum+Number(n),0) === Number(row.total));
+    }
+    return locations;
+  }
+  const labels = (l,breakdown='tenure') => {
     const locale = l === 'fr' ? 1 : 0;
-    return [words.employer[locale], words.universe[locale], words.total[locale], ...tenureLabels.map(x => x[locale])];
+    const categories = breakdown === 'tenure' ? tenureLabels : locationLabels.filter(([en]) => en === breakdown);
+    return [words.employer[locale], words.universe[locale], words.total[locale], ...categories.map(x => x[locale])];
   };
-  function cells(model, row, l, display) {
+  function cells(model, row, l, display, breakdown='tenure') {
     const locale = l === 'fr' ? 1 : 0;
-    const vals = [row.total, ...tenureLabels.map(([en]) => row.tenure.get(en))];
+    const vals = [row.total, ...(breakdown === 'tenure' ? tenureLabels.map(([en]) => row.tenure.get(en)) : [model.locations.get(key(row.year,row.employer)).get(breakdown)])];
     const fmt = new Intl.NumberFormat(l === 'fr' ? 'fr-CA' : 'en-CA');
     return [locale ? model.aliases.get(row.employer) : row.employer, universes[row.universe][locale],
       ...vals.map(value => value === undefined ? (display ? words.missing[locale] : '') : (display ? fmt.format(Number(value)) : value))];
   }
   const csvCell = v => '"' + String(v).replace(/"/g, '""') + '"';
-  function matchingCSV(model, rows, l) {
-    const header = [words.year[l === 'fr' ? 1 : 0], ...labels(l)];
-    return '\uFEFF' + [header, ...rows.map(row => [row.year, ...cells(model, row, l, false)])].map(one => one.map(csvCell).join(',')).join('\r\n') + '\r\n';
+  function matchingCSV(model, rows, l,breakdown='tenure') {
+    const header = [words.year[l === 'fr' ? 1 : 0], ...labels(l,breakdown)];
+    return '\uFEFF' + [header, ...rows.map(row => [row.year, ...cells(model, row, l, false,breakdown)])].map(one => one.map(csvCell).join(',')).join('\r\n') + '\r\n';
   }
   function boot(mount) {
     const language = () => document.documentElement.lang.toLowerCase().startsWith('fr') ? 'fr' : 'en';
@@ -143,33 +185,34 @@
     title.id = mount.id + '-title';
     const filters = make('div'), year = make('select'), employer = make('select'), yearText = make('span'), employerText = make('span');
     filters.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem';
-    const yLabel = make('label'), eLabel = make('label');
-    yLabel.append(yearText, year); eLabel.append(employerText, employer); filters.append(yLabel, eLabel);
+    const yLabel = make('label'), eLabel = make('label'), bLabel=make('label'), breakdownText=make('span'), breakdown=make('select');
+    yLabel.append(yearText, year); eLabel.append(employerText, employer); bLabel.append(breakdownText,breakdown); filters.append(yLabel, eLabel,bLabel);
     const status = make('p'); status.setAttribute('role', 'status');
     const reader = make('div'); reader.className = 'table-wrap'; reader.style.cssText = 'max-width:100%;overflow:auto';
     reader.tabIndex = 0; reader.setAttribute('role','region'); reader.setAttribute('aria-labelledby',title.id);
     const table = make('table'), caption = make('caption'), head = make('thead'), body = make('tbody');
     table.append(caption, head, body); reader.append(table);
     const controls = make('div'); controls.className = 'actions';
-    const filtered = make('button'), originalTotal = make('a'), originalTenure = make('a'), source = make('a'), sourceLine = make('p');
-    filtered.type = 'button'; originalTotal.download = ''; originalTenure.download = ''; sourceLine.append(source);
-    controls.append(filtered, originalTotal, originalTenure);
+    const filtered = make('button'), originalTotal = make('a'), originalTenure = make('a'), originalLocation = make('a'), source = make('a'), sourceLine = make('p');
+    filtered.type = 'button'; originalTotal.download = ''; originalTenure.download = ''; originalLocation.download = ''; sourceLine.append(source);
+    controls.append(filtered, originalTotal, originalTenure,originalLocation);
     const rendered = make('div');
     rendered.append(title, intro, scope, filters, status, reader, caveat, sourceLine, controls);
     mount.replaceChildren(rendered); mount.setAttribute('aria-labelledby',title.id);
-    let model, failed = false, visible = [];
+    let model, failed = false, visible = [], locationPromise, locationFailed=false;
     function refreshRows() {
-      const l = language();
+      const l = language(), selected=breakdown.value||'tenure';
+      if(selected !== 'tenure' && !model.locations){visible=[];reader.hidden=true;filtered.disabled=true;status.textContent=t(locationFailed?'locationUnavailable':'locationLoading');return;}
       visible = model.rows.filter(row => row.year === year.value && (!employer.value || row.employer === employer.value));
       visible.sort((a,b) => (l === 'fr' ? model.aliases.get(a.employer) : a.employer).localeCompare(l === 'fr' ? model.aliases.get(b.employer) : b.employer,l));
       const tr = make('tr');
-      for (const name of labels(l)) {
+      for (const name of labels(l,selected)) {
         const th = make('th',name); th.scope = 'col'; tr.append(th);
       }
       head.replaceChildren(tr);
       body.replaceChildren(...visible.map(row => {
         const r = make('tr');
-        cells(model,row,l,true).forEach((value,i) => {
+        cells(model,row,l,true,selected).forEach((value,i) => {
           const c = make(i === 0 ? 'th' : 'td', value);
           if (i === 0) { c.scope = 'row'; c.style.position = 'static'; }
           r.append(c);
@@ -185,21 +228,29 @@
       if (pairs.some(([key]) => key === current)) select.value = current;
     }
     function render() {
-      const l = language();
-      for (const [node,k] of [[title,'title'],[intro,'intro'],[scope,'scope'],[yearText,'year'],[employerText,'employer'],[caption,'caption'],[caveat,'missingNote'],[source,'source'],[filtered,'filtered'],[originalTotal,'originalTotal'],[originalTenure,'originalTenure']]) node.textContent = t(k);
-      source.href = publisher[l]; originalTotal.href = sources.total[l]; originalTenure.href = sources.tenure[l];
+      const l = language(), locationMode=breakdown.value!==''&&breakdown.value!=='tenure';
+      for (const [node,k] of [[title,locationMode?'locationTitle':'title'],[intro,locationMode?'locationIntro':'intro'],[scope,'scope'],[yearText,'year'],[employerText,'employer'],[breakdownText,'breakdown'],[caption,'caption'],[caveat,locationMode?'locationNote':'missingNote'],[source,'source'],[filtered,'filtered'],[originalTotal,'originalTotal'],[originalTenure,'originalTenure'],[originalLocation,'originalLocation']]) node.textContent = t(k);
+      source.href = publisher[l]; originalTotal.href = sources.total[l]; originalTenure.href = sources.tenure[l]; originalLocation.href = sources.location[l];
       filters.style.display = model ? 'grid' : 'none'; filtered.style.display = model ? '' : 'none';
       if (!model) { reader.hidden = true; status.textContent = t(failed ? 'unavailable' : 'loading'); return; }
       const years = [...new Set(model.rows.map(row => row.year))].sort().reverse();
       const names = [...model.aliases].map(([en,fr]) => [en,l === 'fr' ? fr : en]).sort((a,b) => a[1].localeCompare(b[1],l));
       fill(year,years.map(y => [y,y])); fill(employer,[['',t('all')],...names]);
+      fill(breakdown,[['tenure',t('employmentType')],...locationLabels.map(([en,fr])=>[en,l==='fr'?fr:en]).sort((a,b)=>a[1].localeCompare(b[1],l))]);
       refreshRows();
     }
     year.addEventListener('change',refreshRows); employer.addEventListener('change',refreshRows);
+    breakdown.addEventListener('change',()=>{
+      if(breakdown.value!=='tenure'&&!model.locations&&!locationPromise){
+        locationFailed=false;
+        locationPromise=Promise.all([load('location','en'),load('location','fr')]).then(([en,fr])=>{model.locations=buildLocations(model,{en,fr});}).catch(()=>{locationFailed=true;}).finally(()=>{locationPromise=null;render();});
+      }
+      render();
+    });
     filtered.addEventListener('click',() => {
       if (!visible.length) return;
-      const l = language(), url = URL.createObjectURL(new Blob([matchingCSV(model,visible,l)], { type:'text/csv;charset=utf-8' }));
-      const a = make('a'); a.href = url; a.download = 'tbs-workforce-size-employment-type-' + year.value + '-' + l + '.csv';
+      const l = language(), selected=breakdown.value||'tenure', url = URL.createObjectURL(new Blob([matchingCSV(model,visible,l,selected)], { type:'text/csv;charset=utf-8' }));
+      const a = make('a'); a.href = url; a.download = (selected==='tenure'?'tbs-workforce-size-employment-type-':'tbs-workforce-location-') + year.value + '-' + l + '.csv';
       a.click(); setTimeout(() => URL.revokeObjectURL(url),1000);
     });
     new MutationObserver(render).observe(document.documentElement,{ attributes:true,attributeFilter:['lang'] });
@@ -212,7 +263,7 @@
       .then(([te,tf,ne,nf]) => { model = buildModel({ total:{en:te,fr:tf},tenure:{en:ne,fr:nf} }); render(); })
       .catch(() => { failed = true; render(); });
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = { sources, parseCSV, decode, buildModel, cells, matchingCSV };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { sources, parseCSV, decode, buildModel, buildLocations, cells, matchingCSV };
   if (typeof document !== 'undefined') {
     const mount = document.querySelector('[data-tbs-workforce]');
     if (mount) boot(mount);
