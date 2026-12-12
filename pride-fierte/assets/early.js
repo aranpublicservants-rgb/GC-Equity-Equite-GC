@@ -11,7 +11,7 @@
   var t = pref('theme');
   if (t !== 'light' && t !== 'dark' && t !== 'contrast') {
     t = (window.matchMedia && window.matchMedia('(prefers-contrast: more)').matches) ? 'contrast'
-      : ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+      : 'light';
   }
   root.setAttribute('data-theme', t);
   var s = Number(pref('size') || 0);

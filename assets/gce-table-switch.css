@@ -1,0 +1,13 @@
+/* Selector for tables that share a structure (assets/gce-table-switch.js).
+   ARAN tokens: primary #2D6099, focus #ffbf47, button radius .48rem, weight 650. */
+.gce-switch-ctl{margin:1rem 0 .4rem;padding:0;border:0;min-width:0}
+.gce-switch-ctl legend{padding:0;margin:0 0 .45rem;font-weight:650;line-height:1.23}
+.gce-switch-opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.gce-switch-opts label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--aran-primary,#2D6099);border-radius:.48rem;font-size:.92rem;font-weight:650;line-height:1.35;cursor:pointer;background:transparent;color:inherit}
+.gce-switch-opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.gce-switch-opts label:has(input:checked){background:var(--aran-primary,#2D6099);color:#fff}
+.gce-switch-opts label:has(input:focus-visible){outline:3px solid var(--aran-focus,#ffbf47);outline-offset:2px}
+.gce-switch-opts label:hover{border-color:var(--aran-primary-hover,#083c6b)}
+.gce-switch-item[hidden]{display:none!important}
+@media (forced-colors:active){.gce-switch-opts label:has(input:checked){border-width:4px;forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media print{.gce-switch-ctl{display:none!important}.gce-switch-item[hidden]{display:block!important}}

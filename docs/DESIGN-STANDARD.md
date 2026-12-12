@@ -1,6 +1,17 @@
 # GC Equity / Équité-GC design standard
 
-Owner's standing instruction, updated December 7, 2026.
+Owner's standing instruction, updated December 11, 2026.
+
+## Mandatory owner instruction — December 11, 2026: ARAN is the definitive design template
+
+**This instruction takes precedence over every conflicting earlier visual/layout instruction in this repository, including the Recourse reference, DFO visual reference, boxed title panels and legacy header or palette rules.** Department-specific evidence contracts and functional requirements still apply. "Standardize", "continue standardization", "same as ARAN", and equivalent requests mean replicate the actual ARAN design system, not an ARAN-inspired approximation.
+
+- Live reference: https://aranpublicservants-rgb.github.io/aran-raar/ (English) and https://aranpublicservants-rgb.github.io/aran-raar/fr.html (French).
+- Authoritative source: https://github.com/aranpublicservants-rgb/aran-raar . Retrieve the current source HTML, linked CSS in cascade order (including styles.css, enhancements.css and site-v3.css), and relevant JavaScript before editing. Record the reference commit and inspect the rendered reference; do not substitute another GC Equity site.
+- Match actual ARAN colour scheme, type hierarchy, two-tier header/navigation structure, white and pale-blue surfaces, hero, open sections, cards, subtle borders, buttons, links, icons, spacing and mobile/desktop layout. Adapt labels, branding and controls to GC Equity without copying unrelated ARAN content or implying affiliation with government. The current reference tokens include primary blue #2D6099, navy #173044, link blue #0A5795, red #B23844, soft #F1F6F9, hero #EAF3FB to white, white cards, heading weight 650, heading line-height 1.23 and body line-height 1.65. Verify against current source, not this snapshot alone.
+- Default light mode must remain visually consistent even on a device set to dark; preserve explicit dark/high-contrast and text-size choices, keyboard access, bilingual functionality, one contextual Site Assistant, desktop left navigation (except homepage), phone equivalent, three homepage entry cards and existing data/tools. No dark cards or turquoise links in default light mode. Preserve all evidence, downloads, controls, original series and deep links; organize related evidence by reader task, not import order. No changes to source values, scope or statistical definitions.
+- **Pilot gate:** first fully publish ONE reference page through the tested PR process. Compare rendered ARAN and candidate side by side in both languages, at 320/390/1280px and enlarged text, including OS dark preference with default light selected, explicit dark/contrast and keyboard use. Save comparable screenshots with the reference and candidate commits, and confirm public deployment. Obtain the owner's visual acceptance of the pilot before publishing the wider design rollout; preparation may continue without publication. Subsequent verified routine changes within that accepted template follow the existing release policy.
+- Passing technical checks, copying colours or merging a PR is not proof of visual equivalence or deployment. If reference access, browser rendering or deployment cannot be verified, report the specific blocker and do not claim completion or publish a visually unverified rollout. Never bypass existing checks.
 
 ## Read this before every change
 
@@ -73,6 +84,14 @@ Use the shared GC Equity styles and design tokens:
 The homepage retains exactly three primary cards, light-blue heading bands and white content/link panels. Keep the approved dark and high-contrast modes. Do not introduce greenery, flags, external decorative photography or Government of Canada branding.
 
 Use the shared system sans-serif type, readable text sizes, consistent spacing and existing focus styles. Do not create a separate font, card treatment or palette for each dataset.
+
+## Organize data by theme and consolidate repeated views
+
+- On data pages, group results under short, bilingual headings that describe what readers came to find. Examples include Representation, Hiring and promotion, Workplace experience, and Pay. Use the same labels in the page's contents menu. Within a theme, show the most useful result first and put the survey name, period and source beside the result rather than using file names or upload waves as the page structure.
+- If related charts or tables answer the same reader question, use one shared evidence block. Show a useful default and, when readers need to switch, offer one labelled control for the dataset, group, measure or period. Keep the selected chart and matching table together. Do not create another page or repeated chart just to show a different view of the same evidence.
+- Combine values into a chart, trend or calculated comparison only when the source definitions, measures, units, populations, reference groups and periods support that comparison. If the measures answer related but different questions, use separate views within the theme or clearly labelled side-by-side panels. Do not imply they are directly comparable.
+- Keep each original figure, series, caption, note, source, suppression label, download and bookmarked entry point. The selected chart and table must stay in step, with the matching source and export clearly identified. Preserve a way to read every original table when JavaScript is unavailable or when printing where the existing reader supports it. Display each caption across its table's available width on a phone.
+- When a page is a practical guide rather than a data reader, put the steps or help first. Link to the relevant evidence theme when it helps the reader. Do not add a data section merely because a related dataset exists.
 
 ## Tables and charts
 
@@ -184,7 +203,9 @@ The author and reviewer must record PASS, FAIL or NOT APPLICABLE with a reason a
 - Does it follow the shared layout, palette, page order and navigation, including the homepage menu exception?
 - Are the approved group labels, single top-left bilingual assistant and departmental headings used?
 - Are the relevant results inline, with one thin red separator between evidence blocks?
-- Are the default visuals useful and the controls limited to the task?
+- Can visitors find data by a plain-language theme from the contents menu?
+- Are related charts and tables consolidated where useful, with a clear default and minimal labelled controls?
+- Can each original series still be found, compared only where valid, and downloaded from its view?
 - Are exact tables, sources, distinct missing-value labels and direct downloads preserved?
 - Are related datasets compared with their populations, measures and limitations kept clear?
 - Does the data appear on every applicable group, department and public-service topic page?
