@@ -10,7 +10,7 @@ const server=http.createServer((req,res)=>{
  if(f!==root&&!f.startsWith(root+path.sep)){res.writeHead(403);return res.end();}
  try{if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');res.writeHead(200,{'content-type':mime[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);}catch{res.writeHead(404);res.end();}
 });
-const langVariants={'communities/indigenous/':'communities/indigenous/fr.html','career-development/':'career-development/index-fr.html','racism-hazard-prevention/':'racism-hazard-prevention/index-fr.html'};
+const langVariants={'communities/indigenous/':'communities/indigenous/fr.html','racialized-racises/asian/':'racialized-racises/asian/fr.html','career-development/':'career-development/index-fr.html','racism-hazard-prevention/':'racism-hazard-prevention/index-fr.html'};
 const localSelectors=['.gce-section-menu','.gce-legacy-mobile-menu','.gce-reference-contents','.gce-home-contents','.gce-evidence-contents','.systemic-hub-contents','.contents','.desktop-toc','nav.toc','nav.jump','nav.tabs','nav#secnav','nav[aria-label="On this page"]','nav[aria-label="Dans cette page"]','nav[aria-label="Sur cette page"]','.mobile-jump select','#section-jump','#barrier-measure','nav.report-nav','nav.period-nav','nav#tabbar'];
 const pageRoutes=registry.map(r=>r.path);
 const tracked=require('node:child_process').execFileSync('git',['ls-files','-z','--','*.html'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean);
@@ -31,6 +31,8 @@ const batchTwoMarkers={
  'communities/black/':'black-aran',
  'communities/indigenous/':'indigenous-aran',
  'accessibility-inclusion/disability-data.html':'pwd-aran',
+ 'racialized-racises/asian/':'asian-aran',
+ 'communities/filipino/':'filipino-aran',
 };
 const batchTwoMarker=route=>batchTwoMarkers[canonical(route)];
 const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(r.path)||isSogiReader(r.path)||batchTwoMarker(r.path))?[1280,390,320]:[1280,390]).map(width=>({route:r.path,group:r.group,lang,width}))));
@@ -66,6 +68,10 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
      if(batchTwo){
       if(t.width===320)await page.evaluate(()=>document.documentElement.style.setProperty('font-size','200%','important'));
       await page.locator('#gce-global-shell[data-'+batchTwo+'-ready]').waitFor({state:'visible',timeout:5000}).catch(()=>{});
+      if(t.width===320&&(batchTwo==='asian-aran'||batchTwo==='filipino-aran')){
+       // These hero widths update after the phone text scale changes.
+       await page.waitForFunction(()=>{const r=document.querySelector('main > .hero')?.getBoundingClientRect();return r&&Math.abs(r.left)<=1&&Math.abs(r.right-innerWidth)<=1;},{},{timeout:3000}).catch(()=>{});
+      }
      }
      const result=await page.evaluate(({localSelectors,t,prefix})=>{
       const visible=e=>!!e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('[hidden]');
@@ -89,12 +95,14 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
       // These individually migrated equity pages follow the published ARaN masthead,
       // not the previous individual pale-blue identity chip. Exact reference:
       // aranpublicservants-rgb/aran-raar@ff32cecfcdc9e15aa537452a4ae6c79a4263f04d.
-      // Batch two keeps each page's original controls and entry point.
+      // The enrolled group pages keep their original controls and entry points.
       const batchTwoRoute=t.route.split(/[?#]/)[0].replace(/index\.html$/,'');
       const batchTwoAran={
        'communities/black/':{prefix:'black-aran',ready:'blackAranReady',hero:'#content > .black-aran-hero',cta:':scope > .actions a.primary',anchor:'#first-overview',height:50,access:'.black-aran-utility-button'},
        'communities/indigenous/':{prefix:'indigenous',marker:'indigenous-aran-pilot',ready:'indigenousAranReady',hero:'main > .indigenous-hero',cta:':scope > .actions a.primary',anchor:'#view-experience',height:50,access:'.indigenous-utility-button'},
-       'accessibility-inclusion/disability-data.html':{prefix:'pwd-aran',ready:'pwdAranReady',hero:'#main > .hero',cta:'.pwd-top-tasks a[href="#representation"]',anchor:'#representation',height:44,access:'.pwd-aran-access > summary',search:'.pwd-aran-page-search'}
+       'accessibility-inclusion/disability-data.html':{prefix:'pwd-aran',ready:'pwdAranReady',hero:'#main > .hero',cta:'.pwd-top-tasks a[href="#representation"]',anchor:'#representation',height:44,access:'.pwd-aran-access > summary',search:'.pwd-aran-page-search'},
+       'racialized-racises/asian/':{prefix:'asian-aran',ready:'asianAranReady',hero:'#main > .first-asian-hero',cta:':scope > .actions a.primary',anchor:'#representation',height:50,access:'.asian-aran-utility-button'},
+       'communities/filipino/':{prefix:'filipino',marker:'filipino-aran-pilot',ready:'filipinoAranReady',hero:'#main > .filipino-page-hero',cta:'.hero-copy .actions a.primary[href="#explorer"]',anchor:'#explorer',height:50,access:'.filipino-access > summary',search:'.filipino-page-search,#gcw-search-button'}
       }[batchTwoRoute];
       const womenAran=t.route.split(/[?#]/)[0].replace(/index\.html$/,'')==='women-femmes/';
       const racializedAran=t.route.split(/[?#]/)[0].replace(/index\.html$/,'')==='racialized-racises/';
