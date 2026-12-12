@@ -237,3 +237,9 @@
     white-space:normal;overflow-wrap:anywhere;
   }
 }
+@media screen and (max-width:380px) {
+  /* Keep the disclosure marker and form labels readable at enlarged text sizes. */
+  body.gce-aran.hazard-aran-guide #main .reading :is(details > summary,#hazard-form .field > label) {
+    overflow-wrap:anywhere;
+  }
+}
