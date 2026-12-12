@@ -15,6 +15,34 @@ const localSelectors=['.gce-section-menu','.gce-legacy-mobile-menu','.gce-refere
 const pageRoutes=registry.map(r=>r.path);
 const tracked=require('node:child_process').execFileSync('git',['ls-files','-z','--','*.html'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean);
 const canonical=r=>r.split(/[?#]/)[0].replace(/^\.\//,'').replace(/(^|\/)index\.html$/,'$1');
+const dtaAliasTargets={
+ 'accessibility-inclusion/duty-to-accommodate/accessibility.html':'#about-page',
+ 'accessibility-inclusion/duty-to-accommodate/get-help.html':'#employees',
+ 'accessibility-inclusion/duty-to-accommodate/':'passthrough',
+ 'accessibility-inclusion/':'accessibility',
+ 'duty-to-accommodate/accessibility.html':'#about-page',
+ 'duty-to-accommodate/get-help.html':'#employees',
+};
+function expectedDtaAlias(route,source,base){
+ const key=canonical(route);
+ if(!Object.hasOwn(dtaAliasTargets,key))return null;
+ const target=dtaAliasTargets[key], result=new URL('duty-to-accommodate/',base);
+ if(target.startsWith('#')){
+  result.pathname+='index.html';
+  if(source.searchParams.get('lang')==='fr')result.searchParams.set('lang','fr');
+  result.hash=target;
+ }else{
+  result.search=source.search;
+  result.hash=source.hash;
+  if(target==='accessibility'){
+   const bookmark=source.hash.match(/^#(oag-audit|oag-heading|access-publications|access-publications-title|accessibility-official)-(en|fr)$/);
+   result.hash=bookmark?'#'+bookmark[1]+'-'+source.searchParams.get('lang'):'#accessibility';
+  }
+ }
+ // The destination reader removes the default English lang query after load.
+ if(result.searchParams.get('lang')==='en')result.searchParams.delete('lang');
+ return result;
+}
 const indexed=new Set(registry.map(r=>canonical(r.path)));
 const variantSet=new Set(Object.values(langVariants));
 const extra=tracked.filter(p=>{
@@ -58,6 +86,9 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
      u.searchParams.set('lang',t.lang);
      await page.setViewportSize({width:t.width,height:850});
      const response=await page.goto(u.href,{waitUntil:'domcontentloaded',timeout:45000});
+     const alias=expectedDtaAlias(t.route,u,base);
+     if(alias)await page.waitForURL(alias.href,{waitUntil:'domcontentloaded',timeout:12000});
+     const rendered=alias?{...t,route:'duty-to-accommodate/'}:t;
      await page.locator('#gce-global-shell').waitFor({state:'visible',timeout:12000}).catch(()=>{});
      await page.locator('#gce-display-theme').waitFor({state:'visible',timeout:12000}).catch(()=>{});
      if(isRacializedReader(t.route)){
@@ -68,7 +99,7 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
       if(t.width===320)await page.evaluate(()=>document.documentElement.style.setProperty('font-size','200%','important'));
       await page.locator('#gce-global-shell[data-sogi-aran-ready] .sogi-identity-line #gcw-search-button').waitFor({state:'visible',timeout:5000}).catch(()=>{});
      }
-     const batchTwo=batchTwoMarker(t.route);
+     const batchTwo=batchTwoMarker(rendered.route);
      if(batchTwo){
       if(t.width===320)await page.evaluate(()=>document.documentElement.style.setProperty('font-size','200%','important'));
       await page.locator('#gce-global-shell[data-'+batchTwo+'-ready]').waitFor({state:'visible',timeout:5000}).catch(()=>{});
@@ -276,7 +307,7 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
       // Complex evidence pages should have an identifiable local navigation.
       if(!landing&&mains[0]&&[...mains[0].querySelectorAll('h2')].filter(visible).length>=5&&!menus.length)findings.push('long-page-no-local-menu');
       return {title:document.title,finalPath:location.pathname+location.search+location.hash,heading:h1.map(h=>h.innerText.slice(0,200)),language:document.documentElement.lang,menus:menus.map(m=>({className:String(m.className),links:m.querySelectorAll('a[href^="#"]').length,position:getComputedStyle(m).position})),targets,findings,overflowDetails};
-     },{localSelectors,t,prefix});
+     },{localSelectors,t:rendered,prefix});
      results.push({...t,status:response?.status(),...result,errors});
     }catch(e){results.push({...t,findings:['load-failed'],error:String(e.message).slice(0,300)});}
     finally{await page.close();}
