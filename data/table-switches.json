@@ -240,6 +240,96 @@
           ]
         ]
       }
+    ],
+    "accessibility-inclusion/disability-data.html": [
+      {
+        "id": "disability-flows-en",
+        "legendEn": "Show",
+        "legendFr": "Afficher",
+        "tables": [
+          [
+            "table-caption-15",
+            "Hires",
+            "Embauches"
+          ],
+          [
+            "table-caption-16",
+            "Promotions",
+            "Promotions"
+          ],
+          [
+            "table-caption-17",
+            "Departures",
+            "Départs"
+          ]
+        ]
+      },
+      {
+        "id": "disability-flows-fr",
+        "legendEn": "Show",
+        "legendFr": "Afficher",
+        "tables": [
+          [
+            "table-caption-18",
+            "Hires",
+            "Embauches"
+          ],
+          [
+            "table-caption-19",
+            "Promotions",
+            "Promotions"
+          ],
+          [
+            "table-caption-20",
+            "Departures",
+            "Départs"
+          ]
+        ]
+      },
+      {
+        "id": "disability-profile-en",
+        "legendEn": "Show representation by",
+        "legendFr": "Afficher la représentation par",
+        "tables": [
+          [
+            "table-caption-23",
+            "Region",
+            "Région"
+          ],
+          [
+            "table-caption-24",
+            "Occupational category",
+            "Catégorie professionnelle"
+          ],
+          [
+            "table-caption-25",
+            "Occupational group",
+            "Groupe professionnel"
+          ]
+        ]
+      },
+      {
+        "id": "disability-profile-fr",
+        "legendEn": "Show representation by",
+        "legendFr": "Afficher la représentation par",
+        "tables": [
+          [
+            "table-caption-26",
+            "Region",
+            "Région"
+          ],
+          [
+            "table-caption-27",
+            "Occupational category",
+            "Catégorie professionnelle"
+          ],
+          [
+            "table-caption-28",
+            "Occupational group",
+            "Groupe professionnel"
+          ]
+        ]
+      }
     ]
   }
 }
