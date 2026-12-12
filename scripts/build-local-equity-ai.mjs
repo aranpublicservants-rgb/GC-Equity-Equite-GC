@@ -2,6 +2,7 @@
 import fs from 'node:fs/promises';
 import {gunzipSync} from 'node:zlib';
 import {runInNewContext} from 'node:vm';
+import {sectionDocuments,pilotIds} from './department-section-search.mjs';
 const read=async p=>JSON.parse(await fs.readFile(p,'utf8'));
 const write=async(p,x)=>fs.writeFile(p,JSON.stringify(x)+'\n');
 const clean=x=>String(x??'').replace(/\s+/g,' ').trim();
@@ -53,6 +54,11 @@ for(const [,location] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)){
  const fr=clean($('h1[data-fr]').first().attr('data-fr')||$('h1[data-gce-fr]').first().attr('data-gce-fr')||$('h1[data-label-fr]').first().attr('data-label-fr')||title);
  const desc=clean($('meta[name="description"]').attr('content')||'');
  publicPages.push({id:'page-local-'+file,url:relative||'./',en,fr,text:desc+' '+first,textFr:clean($('main [lang="fr"],main #lang-fr').text()).slice(0,1200)});
+}
+// Pilot registered department profiles explicitly, using their canonical registry paths.
+for(const org of registry.organizations.filter(o=>pilotIds.has(o.id))){
+ const html=await fs.readFile(org.path+'index.html','utf8');
+ publicPages.push(...sectionDocuments(load,html,org));
 }
 await write('assets/local-search-pages.json',{schema:1,docs:publicPages});
 
