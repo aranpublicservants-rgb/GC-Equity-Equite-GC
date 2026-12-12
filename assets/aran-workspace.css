@@ -1,0 +1,81 @@
+/* ARAN design for the workspace pages (body.gce-aran-workspace): Data Explorer, Staffing, Organizations, reports and other
+   pages built on gc-workspace.css, with the ARAN header from aran-shell.css.
+   Values from aranpublicservants-rgb/aran-raar at ff32cecfcdc9e15aa537452a4ae6c79a4263f04d.
+   Layout and colour only: views, charts, tables, downloads and tools are unchanged. */
+@media screen {
+  /* Light mode: ARAN blue replaces the explorer's teal accent; dark and contrast keep their own palettes */
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gce-aran-workspace {
+    --teal:#0a5795;--teal-soft:#f1f6f9;--ink:#173044;--ink-soft:#486174;--line:#b9cad8;--paper:#fff;
+    color-scheme:light;color:var(--aran-ink);background:#fff;
+    & .gce-page-layout {background:linear-gradient(180deg,#fff0 12rem,#fff 26rem) no-repeat 0 0/100% 26rem,linear-gradient(120deg,#eaf3fb,#fff 64%) no-repeat 0 0/100% 26rem}
+    & a:not(.gcw-btn,.button) {color:var(--aran-blue)}
+    & :focus-visible {outline:3px solid #ffbf47!important;outline-offset:2px}
+    & #main .eq-kicker, & #main .eq-step {color:#9c3442!important}
+    & #main .eq-choice {background:#fff}
+    & aside.gce-section-menu :is(summary,a) {color:var(--aran-ink)}
+  }
+  body.gce-aran-workspace {font-family:var(--aran-font);line-height:1.65}
+  /* The independence notice stays in both footers, as on the Women reference page */
+  body.gce-aran-workspace #gce-global-shell .gce-global-note {display:none!important}
+
+  /* Breadcrumb and opening title: open, as on ARAN */
+  body.gce-aran-workspace #gcw-context {width:var(--aran-width);margin:0 auto;padding:14px 0 0!important;border:0!important;background:none!important}
+  body.gce-aran-workspace #gcw-context .gcw-breadcrumb {border:0!important;padding:0!important;margin:0!important;font-size:.88rem}
+  body.gce-aran-workspace #main h1 {
+    background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:clamp(1.4rem,4vw,2.6rem) 0 1.6rem!important;
+    font-family:var(--aran-font)!important;font-size:clamp(2.05rem,5vw,3.6rem)!important;font-weight:650!important;line-height:1.23!important;letter-spacing:-.025em;color:var(--aran-ink)!important;max-width:22ch;
+  }
+  body.gce-aran-workspace #main :is(h2,h3,h4) {font-family:var(--aran-font);font-weight:650;line-height:1.23;letter-spacing:-.015em}
+  /* Section headings: open, as ARAN's section h2 (no shaded box) */
+  body.gce-aran-workspace #main :is(section.view,#gce-local-tools section) > h2 {background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;font-size:1.6rem}
+  body.gce-aran-workspace #main .eq-kicker, body.gce-aran-workspace #main .eq-step {font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+
+  /* Contents: ARAN rail instead of a boxed panel */
+  body.gce-aran-workspace aside.gce-section-menu {background:transparent!important;border:0!important;border-inline-start:2px solid var(--aran-line)!important;border-radius:0!important;box-shadow:none!important;padding:0 0 0 1rem!important}
+  body.gce-aran-workspace aside.gce-section-menu :is(summary,a) {font-size:.85rem;min-height:44px;display:flex;align-items:center}
+  body.gce-aran-workspace aside.gce-section-menu a:is(:hover,:focus-visible,[aria-current]) {color:var(--aran-blue);text-decoration:underline;text-underline-offset:4px}
+
+  /* Cards and buttons */
+  body.gce-aran-workspace #main .eq-choice {border:1px solid var(--aran-line)!important;border-radius:.75rem!important;box-shadow:none!important}
+  body.gce-aran-workspace #main .eq-choice.eq-choice-first {border-top:3px solid #B23844!important}
+  body.gce-aran-workspace #main :is(.eq-primary,.eq-outline) {border-radius:.48rem!important;min-height:44px;font-weight:650}
+  body.gce-aran-workspace #main .eq-outline {border:1px solid #84909a!important;background:#fff!important;color:var(--aran-blue)!important}
+  body.gce-aran-workspace #main .eq-primary:not(.eq-outline) {background:#2D6099!important;border-color:#2D6099!important;color:#fff!important}
+  body.gce-aran-workspace #main .eq-primary:not(.eq-outline):hover {background:#083c6b!important}
+  /* Workspace buttons: ARAN primary (filled blue) and secondary (outlined) */
+  body.gce-aran-workspace #main :is(.gcw-btn,.button) {border-radius:.48rem!important;min-height:44px;font-weight:650;text-decoration:none}
+  body.gce-aran-workspace #main :is(.gcw-btn-primary,.button.primary) {background:#2D6099!important;border:1px solid #2D6099!important;color:#fff!important}
+  body.gce-aran-workspace #main :is(.gcw-btn-primary,.button.primary):hover {background:#083c6b!important}
+  body.gce-aran-workspace aside.gce-section-menu a {white-space:normal!important}
+
+  /* Workspace tools (Search, Tools and guides) sit in the ARAN navigation row */
+  body.gce-aran-workspace #gce-global-shell .gce-aran-nav-row .gce-workspace-tools {display:flex!important;align-items:center;gap:4px 20px;margin:0 0 0 auto!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;position:static!important}
+  body.gce-aran-workspace #gce-global-shell .gce-aran-nav-row .gce-workspace-tools :is(.gcw-top,.gcw-nav,.gcw-utilities) {display:flex;align-items:center;gap:4px 20px;margin:0;padding:0;border:0;background:none}
+  body.gce-aran-workspace #gce-global-shell .gce-aran-nav-row .gce-workspace-tools :is(button,summary,a) {
+    font-size:.94rem!important;font-weight:500!important;color:var(--aran-ink)!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+    min-height:44px;padding:10px 0!important;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none
+  }
+  body.gce-aran-workspace #gce-global-shell .gce-aran-nav-row .gce-workspace-tools :is(button,summary,a):is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:5px}
+
+  /* Footers: ARAN soft band */
+  body.gce-aran-workspace > footer, body.gce-aran-workspace #gcw-footer {background:#f1f6f9!important;border-top:1px solid var(--aran-line)!important;color:var(--aran-muted)}
+
+  html:is([data-theme=dark],[data-gce-display-theme=dark]) body.gce-aran-workspace {
+    & #main h1 {color:#f3f7fa!important}
+    & aside.gce-section-menu :is(summary,a) {color:#d8e3ec!important}
+    & #main .eq-choice {border-color:#3b5266!important}
+    & .gce-page-layout {background:none}
+    & #gce-global-shell .gce-aran-nav-row .gce-workspace-tools :is(button,summary,a) {color:#edf4f8!important}
+    & > footer, & #gcw-footer {background:#13212d!important;color:#d8e3ec}
+  }
+  html:is([data-theme=contrast],[data-gce-display-theme=contrast]) body.gce-aran-workspace {
+    & #main h1 {color:#000!important}
+    & .gce-page-layout {background:none}
+  }
+}
+@media screen and (max-width:720px) {
+  body.gce-aran-workspace .gce-page-layout {margin-inline:0!important;padding-inline:8px!important}
+  body.gce-aran-workspace aside.gce-section-menu {border-inline-start:0!important;padding:0!important;width:var(--aran-width)!important;max-width:none!important;margin:0 auto!important}
+  body.gce-aran-workspace #gce-global-shell .gce-aran-nav-row .gce-workspace-tools {margin:0!important;flex-direction:column;align-items:flex-start}
+  body.gce-aran-workspace #main #eqStartTitle, body.gce-aran-workspace #main :is(section.view,#gce-local-tools section) > h2 {font-size:1.45rem}
+}

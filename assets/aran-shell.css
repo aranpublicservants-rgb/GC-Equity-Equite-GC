@@ -1,0 +1,100 @@
+/* ARAN header for GC Equity pages that use the shared shell (body.gce-aran-shell).
+   Values from aranpublicservants-rgb/aran-raar at ff32cecfcdc9e15aa537452a4ae6c79a4263f04d.
+   Maps the existing shell into ARAN's identity line, product row and navigation row (see aran-shell.js).
+   Controls keep their handlers; explicit dark, contrast and text size remain. */
+@media screen {
+  body.gce-aran-shell {
+    --aran-ink:#173044; --aran-muted:#486174; --aran-blue:#0a5795; --aran-line:#b9cad8;
+    --aran-font:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    --aran-width:min(1190px,calc(100% - 2.2rem));
+  }
+  /* Header: identity line, product row, navigation row */
+  body.gce-aran-shell #gce-global-shell[data-aran-ready] {
+    position:sticky;top:0;z-index:30;border:0!important;border-top:5px solid #B23844!important;border-bottom:1px solid var(--aran-line)!important;
+    padding:0!important;margin:0!important;box-shadow:0 2px 12px #172e3d0b;background:#fff;
+    font-family:var(--aran-font,system-ui,-apple-system,"Segoe UI",Arial,sans-serif);font-size:1rem;line-height:1.65;
+  }
+  body.gce-aran-shell #gce-global-shell[data-aran-ready] .gce-global-inner {
+    display:block!important;width:var(--aran-width);max-width:none!important;margin:0 auto!important;padding:10px 0 0!important;grid-template-columns:none!important;
+  }
+  body.gce-aran-shell .gce-aran-identity {display:block;max-width:none!important;margin:0!important;padding:0!important;background:#2D6099;color:#fff;font-size:.82rem;line-height:1.4}
+  body.gce-aran-shell .gce-aran-identity-inner {width:var(--aran-width);min-height:44px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  body.gce-aran-shell .gce-aran-tag {white-space:nowrap}
+  body.gce-aran-shell .gce-aran-utility {display:flex;align-items:center;gap:0 16px;min-width:0}
+  body.gce-aran-shell #gce-global-shell .gce-aran-access {position:relative;background:transparent!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+  body.gce-aran-shell #gce-global-shell :is(.gce-aran-utility-button,.gce-aran-utility .gce-global-language) {
+    font:inherit!important;color:#fff!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+    min-height:44px;display:flex;align-items:center;padding:0 2px!important;margin:0!important;cursor:pointer;
+    text-decoration:underline;text-underline-offset:3px;list-style:none;
+  }
+  body.gce-aran-shell #gce-global-shell .gce-aran-utility .gce-global-language {font-weight:650!important}
+  body.gce-aran-shell .gce-aran-utility-button::-webkit-details-marker {display:none}
+  body.gce-aran-shell #gce-global-shell :is(.gce-aran-utility-button,.gce-aran-utility .gce-global-language):hover {background:#083c6b!important}
+  body.gce-aran-shell .gce-aran-access-panel {
+    position:absolute;z-index:40;top:100%;inset-inline-end:0;min-inline-size:min(20rem,calc(100vw - 1.5rem));max-inline-size:calc(100vw - 1.5rem);
+    background:#fff;color:var(--aran-ink);border:1px solid var(--aran-line);border-radius:.75rem;padding:.75rem;box-shadow:0 5px 16px #172e3d15;
+  }
+  body.gce-aran-shell #gce-global-shell .gce-aran-access-panel .gce-display-controls {display:flex!important;flex-wrap:wrap;gap:.5rem;margin:0!important;padding:0!important;border:0!important;width:100%}
+  body.gce-aran-shell #gce-global-shell .gce-aran-access-panel label {display:flex;flex:1 1 100%;align-items:center;gap:.5rem;font:inherit;color:inherit}
+  body.gce-aran-shell .gce-aran-product {min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  body.gce-aran-shell #gce-global-shell .gce-aran-product .gce-global-brand {
+    font-size:.94rem!important;font-weight:700!important;line-height:1.25;color:var(--aran-ink)!important;background:transparent!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;min-height:44px;display:flex;align-items:center;text-decoration:none;
+  }
+  body.gce-aran-shell .gce-aran-product-actions {display:flex;align-items:center;gap:8px}
+  body.gce-aran-shell #gce-global-shell .gce-aran-product .gce-global-ai-guide,
+  body.gce-aran-shell .gce-aran-menu-toggle {
+    font-size:.94rem!important;line-height:1.4!important;font-weight:500!important;min-height:44px;display:inline-flex;align-items:center;gap:.4rem;padding:8px 14px!important;
+    border:1px solid var(--aran-blue)!important;border-radius:.48rem!important;background:#fff!important;color:var(--aran-blue)!important;
+    box-shadow:none!important;text-decoration:none;cursor:pointer;margin:0!important;
+  }
+  body.gce-aran-shell .gce-aran-menu {display:none}
+  body.gce-aran-shell #gce-global-shell .gce-aran-menu {background:transparent!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+  body.gce-aran-shell #gce-global-shell .gce-aran-product .gce-global-brand {flex:1 1 6rem!important;min-width:6rem!important;max-width:none!important;width:auto!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important}
+  body.gce-aran-shell .gce-aran-product {flex-wrap:wrap;row-gap:4px}
+  body.gce-aran-shell #gce-global-shell :is(.gce-aran-utility-button,.gce-aran-utility .gce-global-language,.gce-aran-tag) {white-space:nowrap;overflow-wrap:normal!important;word-break:normal!important}
+  body.gce-aran-shell .gce-aran-identity-inner {flex-wrap:wrap}
+  body.gce-aran-shell .gce-aran-product-actions {margin-inline-start:auto}
+  body.gce-aran-shell .gce-aran-menu-toggle {list-style:none;white-space:nowrap;flex-shrink:0}
+  body.gce-aran-shell .gce-aran-product-actions > * {flex-shrink:0}
+  body.gce-aran-shell #gce-global-shell .gce-aran-access-panel #accessibility-toggle {margin-top:.25rem!important}
+  body.gce-aran-shell .gce-aran-menu-toggle::-webkit-details-marker {display:none}
+  body.gce-aran-shell .gce-aran-nav-row {display:flex;align-items:center;gap:4px 28px;min-height:48px;padding-bottom:6px}
+  body.gce-aran-shell #gce-global-shell .gce-aran-nav-row nav {display:flex!important;flex-wrap:wrap;gap:4px 28px;margin:0!important;padding:0!important;border:0!important;background:none!important}
+  body.gce-aran-shell #gce-global-shell .gce-aran-nav-row nav a {
+    color:var(--aran-ink)!important;background:none!important;border:0!important;border-radius:0!important;padding:10px 0!important;min-height:44px;
+    display:flex;align-items:center;font-size:.94rem;font-weight:500;text-decoration:none!important;box-shadow:none!important;
+  }
+  body.gce-aran-shell #gce-global-shell .gce-aran-nav-row nav a:is(:hover,:focus-visible) {text-decoration:underline!important;text-underline-offset:5px}
+  body.gce-aran-shell #gce-global-shell .gce-aran-nav-row nav a[aria-current] {color:#083c6b!important;font-weight:650;text-decoration:underline!important;text-decoration-thickness:3px!important;text-underline-offset:6px}
+
+  html:is([data-theme=dark],[data-gce-display-theme=dark]) body.gce-aran-shell {
+    & #gce-global-shell[data-aran-ready], & .gce-aran-access-panel {background:#13212d!important;color:#edf4f8}
+    & #gce-global-shell .gce-aran-product .gce-global-brand, & #gce-global-shell .gce-aran-nav-row nav a {color:#edf4f8!important}
+    & #gce-global-shell .gce-aran-product .gce-global-ai-guide, & .gce-aran-menu-toggle {background:transparent!important;color:#9fd0f5!important;border-color:#9fd0f5!important}
+  }
+  html:is([data-theme=contrast],[data-gce-display-theme=contrast]) body.gce-aran-shell {
+    & .gce-aran-identity {background:#000}
+    & #gce-global-shell[data-aran-ready] {border-top-color:#000!important}
+  }
+}
+@media screen and (max-width:720px) {
+  body.gce-aran-shell {--aran-width:calc(100% - 36px)}
+  body.gce-aran-shell .gce-aran-identity {font-size:.73rem}
+  body.gce-aran-shell .gce-aran-identity-inner {gap:8px}
+  body.gce-aran-shell .gce-aran-utility {gap:0 10px}
+  body.gce-aran-shell .gce-aran-access {position:static}
+  body.gce-aran-shell .gce-aran-access-panel {inset-inline:.75rem;width:auto;min-inline-size:0}
+  body.gce-aran-shell .gce-aran-menu {display:block;position:static}
+  body.gce-aran-shell .gce-aran-menu[open] > .gce-aran-nav-row {position:absolute;inset-inline:0;top:100%;background:#fff;border-bottom:1px solid var(--aran-line);padding:6px 18px 12px;display:block;z-index:35}
+  body.gce-aran-shell #gce-global-shell .gce-aran-nav-row nav {flex-direction:column;gap:0}
+  body.gce-aran-shell #gce-global-shell[data-aran-ready] {position:relative}
+  body.gce-aran-shell #gce-global-shell .gce-aran-product .gce-global-ai-guide, body.gce-aran-shell .gce-aran-menu-toggle {padding:8px 10px!important;font-size:.88rem!important}
+  body.gce-aran-shell #gce-global-shell .gce-aran-product .gce-global-brand {font-size:.86rem!important}
+}
+@media (forced-colors:active) {
+  body.gce-aran-shell :is(.gce-aran-identity,.gce-aran-access-panel,.gce-aran-menu-toggle) {border:1px solid CanvasText;background:Canvas;color:CanvasText}
+}
+@media print {
+  body.gce-aran-shell :is(.gce-aran-identity,.gce-aran-menu,.gce-aran-access) {display:none!important}
+}
