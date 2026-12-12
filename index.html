@@ -306,7 +306,7 @@ html[data-theme=contrast] #gce-home-hub .gce-hub-number{color:inherit}
  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]){
   --home-heading:#eaf3fb;--home-cloud-heading:#e2eff9;--home-outline:#b23844;--home-text:#173044
  }
- html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) :is(.gce-global-shell .gce-global-brand,#gc-dashboard #gce-home-back){
+ html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gc-dashboard #gce-home-back{
   background:var(--home-heading);color:var(--home-text)!important;border:1px solid var(--home-outline)
  }
  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) :is(.gce-global-shell .gce-global-language,.gce-display-controls select,#gce-home-ai-guide,#gce-home-menu-toggle){
@@ -400,6 +400,80 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
 #gc-dashboard #gce-home-hub .gce-public-lane li a{font-size:.95rem;line-height:1.55}
 #gc-dashboard #gce-home-hub .gce-home-link-note{line-height:1.55}
 </style><noscript><style>#gc-dashboard #gce-home-hub{display:block!important}</style></noscript>
+<style id="gce-aran-home-standard">
+/* Homepage only: preserve the three entry columns and every existing link.
+   ARAN reference ff32cecf; detailed views keep their existing contents rail. */
+@media screen {
+ #gc-dashboard[data-home-view="home"] .gce-home-layout{display:block;min-height:0}
+ #gc-dashboard[data-home-view="home"] .gce-home-content{min-inline-size:0;max-inline-size:100%}
+ @media(min-width:721px){
+  #gc-dashboard[data-home-view="home"] #gce-home-sidebar{display:none!important}
+ }
+ #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro h1{
+  font:650 clamp(2.05rem,5vw,3.6rem)/1.23 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  letter-spacing:-.015em;max-inline-size:30ch;overflow-wrap:anywhere
+ }
+ #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro .gcw-lede{line-height:1.65}
+ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro .gcw-lede{color:#2d4d65}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-public-lane h3{line-height:1.23}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-card h2{
+  font-weight:650;line-height:1.23;overflow-wrap:anywhere
+ }
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-card .gce-hub-description{line-height:1.65}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-public-lane{
+  padding:.85rem 0 1rem;margin:0;border:0;border-block-start:1px solid var(--gc-equity-red,#b23844);
+  border-radius:0;background:transparent;box-shadow:none
+ }
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-public-lane h3{font-weight:650;font-size:1.15rem;line-height:1.3}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-public-lane li a{line-height:1.55;overflow-wrap:anywhere}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-public-links-stack{gap:1rem}
+ @media(max-width:380px){
+  #gc-dashboard[data-home-view="home"] .gce-home-actions{min-inline-size:0;max-inline-size:100%}
+  #gc-dashboard[data-home-view="home"] #gce-home-ai-guide{
+   min-inline-size:0;max-inline-size:100%;white-space:normal
+  }
+  #gc-dashboard[data-home-view="home"] #gce-home-ai-guide>span:last-child{min-inline-size:0;overflow-wrap:anywhere}
+  #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-card-heading{min-inline-size:0}
+ }
+}
+
+ /* The screenshot comparison showed earlier, more specific homepage rules
+    overriding ARAN's title scale and retaining a boxed white identity bar.
+    Scope these corrections to the landing view, not the analytical views. */
+ @media screen {
+  body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro h1 {
+   font-size:clamp(2.05rem,5vw,3.6rem);font-weight:650;line-height:1.23;letter-spacing:-.015em;max-width:30ch
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gce-global-shell {
+   background:#2D6099;color:#fff;border-top:5px solid #B23844;border-bottom:1px solid #b9cad8
+  }
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gcw-page:has(#gc-dashboard[data-home-view="home"]):not(.dark,.hc,.high-contrast,[data-theme=dark],[data-theme=contrast]) #gce-global-shell .gce-global-brand {
+   background:#2D6099!important;color:#fff!important;border:1px solid transparent;border-radius:0;box-shadow:none;text-decoration:none;font-weight:650
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gce-global-shell :is(.gce-global-note,.gce-display-controls label) {color:#fff}
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gce-global-shell #gcw-lang {
+   background:#2D6099;color:#fff;border:1px solid transparent;box-shadow:none;text-decoration:underline;text-underline-offset:3px
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gce-global-shell .gce-display-controls select {
+   background:#fff;color:#173044;border:1px solid #b9cad8
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) :is(#gce-home-ai-guide,#gce-home-menu-toggle) {
+   border-color:#0a5795;color:#0a5795;border-radius:.48rem;box-shadow:none
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro {
+   border:0;border-bottom:1px solid #d3e1ed;border-radius:0;background:#e2eff9;box-shadow:none
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro .gcw-lede {
+   border:0;background:#e2eff9;color:#2d4d65;line-height:1.65;padding-block:0 1.4rem;max-width:none
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-brand {
+   color:#9c3442;font-weight:700;letter-spacing:.16em
+  }
+  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gce-global-shell :is(a,button,select):focus-visible {
+   outline:3px solid #ffbf47;outline-offset:3px
+  }
+ }
+</style>
 </head>
 <body class="gcw-page">
 <main id="gcw-home" class="gcw-frame gcw-landing">
