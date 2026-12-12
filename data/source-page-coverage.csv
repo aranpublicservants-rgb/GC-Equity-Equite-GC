@@ -108,6 +108,7 @@ GC-0035,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/
 GC-0036,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/Main_9.12.03.b_subset_4.csv
 GC-0037,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/2019_PSES_SAFF_Subset-5_Sous-ensemble-5.csv
 GC-0038,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/2019%20Public%20Service%20Employee%20Survey%20open%20dataset_Ensemble%20de%20donn%C3%83%C2%A9es%20ouvertes%20du%20Sondage%20aupr%C3%83%C2%A8s%20des%20fonctionnaires%20f%C3%83%C2%A9d%C3%83%C2%A9raux%20de%202019.csv
+GC-0039,PSES,barrier-comparisons/index.html,Download only,data/open-canada-2026-11/pses-supporting-documentation/pses2019-supporting-documentation.xlsx
 GC-0039,PSES,equity-history/index.html,Integrated (dedicated),data/pses-history/pses-2019-equity-results.json
 GC-0040,PSES,accessibility-inclusion/disability-data.html,Integrated,wave2:pses_2019_2020_di
 GC-0040,PSES,barrier-comparisons/index.html,Integrated,wave2:pses_2019_2020_di
@@ -133,6 +134,7 @@ GC-0046,PSES,source-access.html,Citation only,https://open.canada.ca/data/datase
 GC-0047,PSES,source-access.html,Citation only,https://open.canada.ca/data/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/6e430653-54ee-4e96-8af3-a44c9c2cfea1/download/subset-7-sous-ensemble-7-1.csv
 GC-0048,PSES,source-access.html,Citation only,https://open.canada.ca/data/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/8bf75d4b-a80d-4828-839a-bf8c0b76af51/download/2020-public-service-employee-survey-open-dataset-ensemble-de-donnees-ouvertes-du-sondage-aupres-.csv
 GC-0049,PSES,register-copies.html,Citation only,GC-0049; https://open.canada.ca/data/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/be8b4432-b071-4bf0-850a-1d7552b39762/download/2020-pses-employment-equity-derived-variable-dataset-saff-2020-ensemble-de-donnees-variables-der.csv
+GC-0050,PSES,barrier-comparisons/index.html,Download only,data/open-canada-2026-11/pses-supporting-documentation/pses2020-supporting-documentation.xlsx
 GC-0050,PSES,equity-history/index.html,Integrated (dedicated),data/pses-history/pses-2020-confirmed-equity-results.json
 GC-0050,PSES,public-service-employee-survey/index.html,Download only,data/open-canada-2026-11/pses-supporting-documentation/pses2020-supporting-documentation.xlsx
 GC-0051,PSES,accessibility-inclusion/disability-data.html,Integrated,wave2:pses_2019_2020_di
@@ -324,6 +326,7 @@ GC-0062,PSES,treasury-board-of-canada-secretariat/index.html,Integrated,pses2022
 GC-0062,PSES,veterans-affairs-canada/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
 GC-0062,PSES,women-and-gender-equality-canada/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
 GC-0062,PSES,women-femmes/index.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0063,PSES,barrier-comparisons/index.html,Download only,data/ee-reports/pses2022-23-supporting-documentation.xlsx
 GC-0063,PSES,reports.html,Download only,data/ee-reports/pses2022-23-supporting-documentation.xlsx
 GC-0064,PSES,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave2:pses_2019_2024_trends (department profile)
 GC-0064,PSES,agriculture-and-agri-food-canada/index.html,Integrated,wave2:pses_2019_2024_trends (department profile)
@@ -802,6 +805,7 @@ GC-0068,PSES,women-femmes/index.html,Integrated,wave5:dta_intersectional_depts
 GC-0069,PSES,explorer.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-4-sous-ensemble-4.csv
 GC-0069,PSES,register-copies.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-4-sous-ensemble-4.csv
 GC-0069,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-4-sous-ensemble-4.csv
+GC-0070,PSES,barrier-comparisons/index.html,Integrated (dedicated),data/pses-gc-0070-historical-occupation.csv
 GC-0070,PSES,register-copies.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-4-sous-ensemble-4_hist.csv
 GC-0070,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-4-sous-ensemble-4_hist.csv
 GC-0071,PSES,barrier-comparisons/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-5-sous-ensemble-5.csv
