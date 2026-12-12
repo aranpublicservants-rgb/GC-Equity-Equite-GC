@@ -11,7 +11,8 @@ const nm=x=>String(x??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowe
 const fr=()=>document.documentElement.lang.toLowerCase().startsWith("fr");
 const t=(en,frText)=>fr()?frText:en;
 const fmt=x=>valid(x)?Number(x).toLocaleString(fr()?"fr-CA":"en-CA",{maximumFractionDigits:1}):t("Unavailable / suppressed","Indisponible / supprimé");
-const pp=x=>(x>0?"+":"")+fmt(x)+t(" percentage points"," points de pourcentage");
+// Derived differences are not publisher-coded source cells. A computed -1 is a valid result.
+const pp=x=>Number.isFinite(x)?(x>0?"+":"")+x.toLocaleString(fr()?"fr-CA":"en-CA",{maximumFractionDigits:1})+t(" percentage points"," points de pourcentage"):t("Not comparable","Non comparable");
 const src=(u,label)=>{try{const z=new URL(u,base);return ["http:","https:"].includes(z.protocol)?'<a href="'+esc(z.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':""}catch{return""}};
 const paths={registry:"assets/department-pages.json",index:"assets/department-profile-index.json",model:"assets/department-page-model.json",snps:"data/snps-2025-by-organization.json",psc:"data/psc/psc-equity.json",wave1:"data/snps-wave1-2026-12/snps-wave1-summary.json"};
 const lazy=new Map;function load(path){if(!lazy.has(path))lazy.set(path,fetch(new URL(paths[path]||path,base)).then(r=>{if(!r.ok)throw Error(r.status+" "+path);return r.json()}).catch(e=>{lazy.delete(path);throw e}));return lazy.get(path)}
@@ -104,5 +105,5 @@ if(new URL(location.href).searchParams.get("depth")==="1")init();
 ;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-branch-widget]'))return;const s=document.createElement('script');s.dataset.gceBranchWidget='true';s.src=new URL('department-branch-widget.js?v=20261126-4',here.src).href;s.defer=true;document.head.append(s)})();
 
 ;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-built-in]'))return;const s=document.createElement('script');s.dataset.gceBuiltIn='true';s.src=new URL('../gc-built-in-ai.js?v=20261130-1',here.src).href;s.defer=true;document.head.append(s)})();
-;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-waves-evidence]'))return;const s=document.createElement('script');s.dataset.gceWavesEvidence='true';s.src=new URL('gc-waves-evidence.js?v=20261207-1',here.src).href;s.defer=true;document.head.append(s)})();
+;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-waves-evidence]'))return;const s=document.createElement('script');s.dataset.gceWavesEvidence='true';s.src=new URL('gc-waves-evidence.js?v=20261210-placements',here.src).href;s.defer=true;document.head.append(s)})();
 

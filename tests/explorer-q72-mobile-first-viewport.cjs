@@ -82,6 +82,8 @@ function inside(box, width, label, minHeight=1){
    const p=await ctx.newPage(); await p.goto(root+'explorer.html',{waitUntil:'domcontentloaded'});
    await p.locator('#eqQ72SearchJump').focus();
    await p.keyboard.press('Enter');
+   // Native fragment navigation can finish after the Enter key event.
+   await p.waitForURL(u=>u.hash==='#orgextras',{timeout:2500});
    assert.equal(new URL(p.url()).hash,'#orgextras');
    const fallback=p.locator('[data-gce-q72-fallback]');
    inside(await fallback.locator('h3').boundingBox(),320,'bilingual fallback heading');

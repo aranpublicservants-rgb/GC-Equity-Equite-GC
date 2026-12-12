@@ -129,6 +129,10 @@ def build_gc0075():
             if re.match(r"^Q\d+[a-z]?$", c0):
                 grp_val = parse_num(r[3] if len(r) > 3 else None)
                 oth_val = parse_num(r[4] if len(r) > 4 else None)
+                # QA-08: retain the archival GC-0075 literal; its Black Q87
+                # respondent count is unavailable. Do not use it in this presentation.
+                if sname == "Black_Noir" and grp_en == "Black" and c0 == "Q87":
+                    grp_val = None
                 # Guard against Excel formula bug evaluating blank - other = -other
                 gap_val = round(grp_val - oth_val, 1) if (grp_val is not None and oth_val is not None) else None
                 if gap_val is not None and gap_val == int(gap_val):
@@ -394,8 +398,9 @@ def main():
                 "sourceLabelEn": "Treasury Board of Canada Secretariat: 2024 PSES Employment Equity Results Tables",
                 "sourceLabelFr": "Secrétariat du Conseil du Trésor du Canada : Tableaux des résultats d'équité en emploi du SAFF 2024",
                 "csvPath": "data/wave2-pses-2026-12/pses-2024-ee-intersectional-and-subgroups.csv",
-                "noteEn": "Published affirmative percentages. Suppressed cells remain blank and gap formulas are cleared whenever a group cell is suppressed.",
-                "noteFr": "Pourcentages affirmatifs publiés. Les cellules supprimées restent vides et les écarts ne sont jamais calculés à partir de cellules supprimées.",
+                "noteEn": "Published affirmative percentages. Suppressed cells remain blank and gap formulas are cleared whenever a group cell is suppressed. For Black respondents on Q87, the workbook does not give a respondent count. This view does not show the Black result or the difference. It keeps the workbook’s 76% for all other employees. The employment equity data extract reports a separate comparison.",
+                "noteFr": "Pourcentages affirmatifs publiés. Les cellules supprimées restent vides et les écarts ne sont jamais calculés à partir de cellules supprimées. À la Q87, le classeur ne donne pas le nombre de répondants noirs. Ce tableau ne présente ni leur résultat ni l’écart. Il conserve le résultat de 76 % publié pour tous les autres employés. L’extrait de données sur l’équité en emploi présente une comparaison distincte.",
+                "readerHold": {'group': 'Black', 'question': 'Q87', 'columns': [2, 4], 'en': 'Result not shown', 'fr': 'Résultat non affiché'},
                 "filterCol": 1,
                 "filterLabelEn": "PSES 2024 question",
                 "filterLabelFr": "Question du SAFF 2024",

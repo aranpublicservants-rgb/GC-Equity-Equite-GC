@@ -17,7 +17,8 @@ A.equal(data.branch.branches.length,11);
 A.equal(data.subgroups.filter(r=>r.status==='suppressed').length,10);
 A.ok(data.subgroups.filter(r=>r.status==='suppressed').every(r=>r.count===null&&r.share===null));
 const snapshot=(p,include2021=true)=>p.evaluate(include2021=>{
-const retained=e=>include2021||!e.closest('#staffing-2021');
+// The comparison tools (.gt-section and their menu links) are additions tested in tests/isc-group-toolkits.cjs.
+const retained=e=>(include2021||!e.closest('#staffing-2021'))&&!e.closest('.gt-section')&&!(e.matches('a[href^="#gt-"]'));
 return {
 sections:[...document.querySelectorAll('main section[id]')].filter(retained).map(e=>e.id),
 tables:[...document.querySelectorAll('main table')].filter(retained).map(t=>t.outerHTML),

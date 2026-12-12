@@ -160,6 +160,14 @@ def build_ar1_and_youth():
         rows = read_csv_rows(ROOT / rel)
         if len(rows) < 2:
             continue
+        if reg_id == "GC-0199":
+            # The publisher gives this identical key twice, with no disjoint group field.
+            # Keep both records in the original CSV. Do not construct a total.
+            held = ["2015_2016", "EX - Executive", "EX - Direction", "Promotions", "Promotions"]
+            held_counts = [r[5] for r in rows[1:] if r[:5] == held]
+            if sorted(held_counts) != ["1", "717"]:
+                raise ValueError("GC-0199 historical EX promotion source key changed; review before rebuilding")
+            rows = [rows[0]] + [r for r in rows[1:] if r[:5] != held]
         hdr = [clean_text(c).lower() for c in rows[0]]
         n_idx = next((i for i, h in enumerate(hdr) if h in {"n", "count", "number"}), len(hdr) - 1)
         fy_idx = next((i for i, h in enumerate(hdr) if "fiscal" in h or "year" in h), 0)
@@ -283,39 +291,39 @@ def build_ar1_and_youth():
 
 def build_ar4_cross_placed():
     pe = json.loads((ROOT / SRC_PSC_EQUITY).read_text(encoding="utf-8"))
-    groups = pe.get("groups", {})
-    full = []
-    compact = []
-    for stage_key, stage_en, stage_fr in [
-        ("applicants", "External advertised applicants (%)", "Postulants aux annonces externes (%)"),
-        ("appointments", "External advertised appointments (%)", "Nominations aux annonces externes (%)"),
+    groups = pe["groups"]
+    # Use original PSC percentages, not the pre-rounded dashboard JSON.
+    raw = {}
+    for filename, descriptions in [
+        ("ar4a.csv", {"Percentage of applicants": "Applicants to external advertised processes"}),
+        ("ar4b.csv", {"Percentage of Student Applicants": "Student applicants", "Percentage of Student Hires": "Student hires"}),
+        ("ar4c.csv", {"Percentage of appointments to the public service": "Appointments (indeterminate or terms of 3 months or more)"}),
     ]:
-        stage_data = pe.get(stage_key, {})
+        with (ROOT / "data/psc" / filename).open(encoding="utf-8-sig", newline="") as stream:
+            for row in csv.DictReader(stream):
+                fy = (row.get("fiscal_year") or row["FISCAL_YEAR"]).replace("_", "-")
+                key = (fy, descriptions[row["description_e"]], row["emp_equity_designated_group_e"])
+                if key in raw:
+                    raise ValueError(f"Duplicate AR4 source row: {key}")
+                value = row["n"].strip()
+                raw[key] = float(Decimal(value).quantize(Decimal("0.1"))) if value else None
+    full, compact = [], []
+    for stage_data, stage_en, stage_fr, register_id in [
+        (pe["applicants"], "Applicants to external advertised processes", "Candidatures aux processus externes annoncés", "GC-0223"),
+        (pe["appointments"], "Appointments (indeterminate or terms of 3 months or more)", "Nominations (durée indéterminée ou déterminée d’au moins 3 mois)", "GC-0225"),
+        (pe["students"]["applicants"], "Student applicants", "Candidatures étudiantes", "GC-0224"),
+        (pe["students"]["hires"], "Student hires", "Embauches étudiantes", "GC-0224"),
+    ]:
         for fy, gvals in sorted(stage_data.items()):
-            if not isinstance(gvals, dict):
-                continue
-            for gk, val in gvals.items():
-                if gk not in groups:
+            for group, val in gvals.items():
+                if group not in groups:
                     continue
-                g_en = clean_text(groups[gk][0])
-                g_fr = clean_text(groups[gk][1])
-                v = round(val, 1) if isinstance(val, (int, float)) else parse_num(val)
-                full.append([fy, stage_en, stage_fr, g_en, g_fr, v, "GC-0223/GC-0224"])
-                compact.append([fy, [stage_en, stage_fr], [g_en, g_fr], v])
-    # Students by equity group (AR4b)
-    for st_key, st_en, st_fr in [
-        ("applicants", "Student recruitment applicants (%)", "Postulants au recrutement étudiant (%)"),
-        ("appointments", "Student recruitment appointments (%)", "Nominations au recrutement étudiant (%)"),
-    ]:
-        for fy, gvals in sorted(pe.get("students", {}).get(st_key, {}).items()):
-            if isinstance(gvals, dict):
-                for gk, val in gvals.items():
-                    if gk in groups:
-                        g_en = clean_text(groups[gk][0])
-                        g_fr = clean_text(groups[gk][1])
-                        v = round(val, 1) if isinstance(val, (int, float)) else parse_num(val)
-                        full.append([fy, st_en, st_fr, g_en, g_fr, v, "GC-0225"])
-                        compact.append([fy, [st_en, st_fr], [g_en, g_fr], v])
+                en, fr = map(clean_text, groups[group])
+                value = raw.pop((fy, stage_en, en))
+                full.append([fy, stage_en, stage_fr, en, fr, value, register_id])
+                compact.append([fy, [stage_en, stage_fr], [en, fr], value])
+    if raw:
+        raise ValueError(f"Unmapped AR4 source rows: {len(raw)}")
     return full, compact
 
 
@@ -386,6 +394,8 @@ def build_dashboard_and_priority():
         agg = defaultdict(float)
         fr_m = {}
         for r in read_csv_dicts(ROOT / rel):
+            if reg_id == "GC-0229" and clean_text(r.get("days_cat_e")) != "Total":
+                continue
             oe = clean_text(r.get("department_e"))
             of = clean_text(r.get("department_f")) or oe
             fy = clean_text(r.get("fiscal_year"))
@@ -413,19 +423,24 @@ def build_dashboard_and_priority():
         fh = [clean_text(c).lower() for c in fswep_rows[0]]
         full_dash.append(["GC-0253", "FSWEP referrals", "Présentation PFETE", "Public Service - Total", "Fonction publique - Total", "2025-2026", "Published FSWEP referral records", "Dossiers de présentation PFETE publiés", len(fswep_rows) - 1])
 
-    # VHA 1, 2, 3 (Veterans Hiring Act)
-    for reg_id in ("GC-0239", "GC-0240", "GC-0241"):
+    # These publisher tables have separate count columns and units.
+    for reg_id, count_index in (("GC-0239", 5), ("GC-0240", 6), ("GC-0241", 3)):
         rows = read_csv_rows(ROOT / DASH_SOURCES[reg_id])
-        hdr = [clean_text(c).lower() for c in rows[0]]
         for r in rows[1:]:
-            if len(r) < 6:
+            if len(r) <= count_index:
                 continue
             fy = clean_text(r[0])
-            ce = " | ".join(clean_text(r[i]) for i, h in enumerate(hdr) if h.endswith("_e") and clean_text(r[i]))
-            cf = " | ".join(clean_text(r[i]) for i, h in enumerate(hdr) if h.endswith("_f") and clean_text(r[i]))
-            val = parse_num(r[5])
-            if fy and val is not None:
-                prio_vha_drf.append([fy, [f"Veterans Hiring Act: {ce}", f"Loi sur l'embauche des anciens combattants : {cf}"], ["Published count", "Nombre publié"], val, reg_id])
+            val = parse_num(r[count_index])
+            if not fy or val is None:
+                continue
+            if reg_id == "GC-0239":
+                ce = " | ".join(clean_text(r[i]) for i in (1, 3) if clean_text(r[i]))
+                cf = " | ".join(clean_text(r[i]) for i in (2, 4) if clean_text(r[i]))
+                measure = ["Published count", "Nombre publié"]
+            else:
+                ce, cf = clean_text(r[1]), clean_text(r[2])
+                measure = [clean_text(r[3]), clean_text(r[4])] if reg_id == "GC-0240" else ["Eligible people", "Personnes admissibles"]
+            prio_vha_drf.append([fy, [f"Veterans Hiring Act: {ce}", f"Loi sur l'embauche des anciens combattants : {cf}"], measure, val, reg_id])
 
     # Priority inventory (GC-0242) + Priority Entitlements (GC-0255, GC-0256)
     p_inv = defaultdict(int)
@@ -493,7 +508,7 @@ def build_ar6_and_audits():
             ce = " | ".join(clean_text(r[i]) for i, h in enumerate(hdr) if h.endswith("_e") and i < len(r) and clean_text(r[i]))
             cf = " | ".join(clean_text(r[i]) for i, h in enumerate(hdr) if h.endswith("_f") and i < len(r) and clean_text(r[i]))
             full_rows.append([reg_id, fy, ce, cf, val])
-            if fy >= "2018-2019" or reg_id in {"GC-0262", "GC-0263"}:
+            if fy >= "2018-2019" or reg_id in {"GC-0262", "GC-0263", "GC-0266"}:
                 compact_rows.append([fy, [ce, cf or ce], val, reg_id])
 
     # Staffing Audit Tool (GC-0260): aggregate by audit_year x ad_nonad x int_ext
@@ -626,6 +641,14 @@ def main():
             dash_full,
         ),
         (
+            "psc-priority-vha-drf.csv",
+            ["period", "category_en", "category_fr", "measure_en", "measure_fr", "published_value", "register_id"],
+            [
+                [period, *category, *measure, int(value) if value == int(value) else value, source_id]
+                for period, category, measure, value, source_id in prio_vha_drf
+            ],
+        ),
+        (
             "psc-ar6-applicants-and-staffing-audits.csv",
             ["register_id", "period", "category_en", "category_fr", "value"],
             ar6_full,
@@ -727,17 +750,18 @@ def main():
                 "rows": sep_ex_rows,
             },
             "psc_ar4_equity_funnel": {
-                "titleEn": "PSC AR4: Employment equity share of external applicants, appointments and student hiring",
-                "titleFr": "RA4 de la CFP : part des groupes d'équité dans les candidatures externes, nominations et embauches d'étudiants",
-                "subtitleEn": "Cross-placed multi-year PSC employment equity applicant and appointment shares for Women, Indigenous peoples, Persons with disabilities and Visible minorities.",
-                "subtitleFr": "Parts pluriannuelles des candidatures et nominations selon la CFP pour les femmes, Autochtones, personnes en situation de handicap et minorités visibles.",
+                "titleEn": "PSC AR4: Applicants, appointments and student hiring by employment equity group",
+                "titleFr": "RA4 de la CFP : candidatures, nominations et embauches étudiantes par groupe d’équité",
+                "subtitleEn": "National percentages for four designated groups, 2012–13 to 2022–23. Years vary by measure.",
+                "subtitleFr": "Pourcentages nationaux pour quatre groupes désignés, de 2012–2013 à 2022–2023. Les années varient selon la mesure.",
                 "sourceIds": ["GC-0223", "GC-0224", "GC-0225"],
-                "sourceUrl": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
-                "sourceLabelEn": "PSC Open Data: Employment Equity in Staffing (AR4)",
-                "sourceLabelFr": "Données ouvertes de la CFP : Équité en matière d'emploi dans la dotation (RA4)",
+                "sourceUrl": "https://www.canada.ca/en/public-service-commission/services/publications/employment-equity-designated-groups-public-service-employment-act.html",
+                "sourceLabelEn": "Public Service Commission",
+                "sourceLabelFr": "Commission de la fonction publique",
+                "sourceLinks": [{"urlEn": "https://www.canada.ca/en/public-service-commission/services/publications/employment-equity-designated-groups-public-service-employment-act.html", "urlFr": "https://www.canada.ca/fr/commission-fonction-publique/services/publications/groupes-vises-equite-matiere-emploi-vertu-loi-emploi.html", "labelEn": "PSC methods and scope", "labelFr": "Méthodes et portée de la CFP"}, {"urlEn": "data/psc/ar4a.csv", "urlFr": "data/psc/ar4a.csv", "labelEn": "AR4A applicants (CSV)", "labelFr": "RA4A, candidatures (CSV)"}, {"urlEn": "data/psc/ar4b.csv", "urlFr": "data/psc/ar4b.csv", "labelEn": "AR4B student applicants and hires (CSV)", "labelFr": "RA4B, candidatures et embauches étudiantes (CSV)"}, {"urlEn": "data/psc/ar4c.csv", "urlFr": "data/psc/ar4c.csv", "labelEn": "AR4C appointments (CSV)", "labelFr": "RA4C, nominations (CSV)"}],
                 "csvPath": "data/wave3-psc-staffing-2026-12/psc-ar4-equity-funnel-cross-placed.csv",
-                "noteEn": "Based on voluntary self-declaration in PSC staffing processes; coverage varies by process type.",
-                "noteFr": "Basé sur l'auto-déclaration volontaire dans les processus de dotation de la CFP.",
+                "noteEn": "These are shares within separate measures, not a hiring or conversion rate. Appointments include advertised and non-advertised external processes. The student series is not a FSWEP-only measure. Missing percentages are not zero.",
+                "noteFr": "Il s’agit de parts calculées pour des mesures distinctes, et non de taux d’embauche ou de conversion. Les nominations comprennent les processus externes annoncés et non annoncés. La série sur les étudiants ne porte pas uniquement sur le PFETE. Une donnée manquante n’est pas un zéro.",
                 "filterCol": 1,
                 "filterLabelEn": "Staffing stage",
                 "filterLabelFr": "Étape de dotation",
@@ -794,7 +818,7 @@ def main():
                 "sourceUrl": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
                 "sourceLabelEn": "PSC Open Data: Priority Entitlements, VHA & DRF Indicators",
                 "sourceLabelFr": "Données ouvertes de la CFP : Droits de priorité, LEAC et indicateurs CMR",
-                "csvPath": "data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv",
+                "csvPath": "data/wave3-psc-staffing-2026-12/psc-priority-vha-drf.csv",
                 "noteEn": "External time to staff (GC-0257) is reported in median calendar days; outside-NCR hires (GC-0259) are percentages; other rows are counts.",
                 "noteFr": "Le délai d'embauche externe (GC-0257) est en jours civils médians; les embauches hors RCN (GC-0259) sont en pourcentage; les autres lignes sont des nombres.",
                 "filterCol": 4,
@@ -812,22 +836,22 @@ def main():
                 "rows": prio_vha_drf,
             },
             "psc_ar6_applicants_and_audits": {
-                "titleEn": "PSC AR6 Applicant-to-Appointment Funnel & Staffing Audit Outcomes (2013 to 2016)",
-                "titleFr": "Entonnoir candidatures-nominations RA6 de la CFP et résultats des vérifications de la dotation (2013 à 2016)",
-                "subtitleEn": "Published officer vs non-officer national advertised funnels, recruitment programs by region, Staffing Audit Tool records, and 2016 System-Wide Staffing Audit.",
-                "subtitleFr": "Entonnoirs nationaux agents contre non-agents, programmes régionaux, Outil de vérification de la dotation et Vérification de la dotation à l'échelle du système 2016.",
+                "titleEn": "PSC data on applications, appointments and staffing audits",
+                "titleFr": "Données de la CFP sur les demandes d’emploi, les nominations et les vérifications de la dotation",
+                "subtitleEn": "Choose a source to see the years and measures it covers. The years differ across sources. The full CSV includes earlier years not shown in this table.",
+                "subtitleFr": "Choisissez une source pour voir les années et les mesures qu’elle couvre. Les années varient selon la source. Le fichier CSV complet comprend des années antérieures qui ne figurent pas dans ce tableau.",
                 "sourceIds": ["GC-0260", "GC-0261", "GC-0262", "GC-0263", "GC-0264", "GC-0265", "GC-0266"],
                 "sourceUrl": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
                 "sourceLabelEn": "PSC Open Data: AR6 Applicants & Staffing Audit Datasets",
                 "sourceLabelFr": "Données ouvertes de la CFP : Postulants RA6 et vérifications de la dotation",
                 "csvPath": "data/wave3-psc-staffing-2026-12/psc-ar6-applicants-and-staffing-audits.csv",
-                "noteEn": "GC-0266 gives each region's percentage of external applicants, not the percentage appointed. These figures are already percentages in the source. Other rows are counts.",
-                "noteFr": "GC-0266 donne la part de chaque région parmi les postulants aux processus externes, et non le pourcentage de personnes nommées. La source exprime déjà ces chiffres en pourcentage. Les autres lignes sont des nombres.",
+                "noteEn": "GC-0262 and GC-0263 show counts of advertisements, applications and appointments, plus percentages from other geographic regions. GC-0266 shows each region’s share of applicants to external advertisements, not its appointment rate. The other rows show counts. Do not use these separate totals to calculate an applicant’s chances of appointment.",
+                "noteFr": "Les sources GC-0262 et GC-0263 indiquent le nombre d’annonces, de demandes d’emploi et de nominations, ainsi que les pourcentages de demandes ou de nominations provenant d’autres régions. La source GC-0266 indique la part de chaque région parmi les postulants à des annonces externes, et non un taux de nomination. Les autres lignes indiquent des nombres. N’utilisez pas ces totaux distincts pour calculer les chances de nomination d’une personne.",
                 "filterCol": 3,
                 "filterLabelEn": "Source register ID",
                 "filterLabelFr": "Identifiant registre",
                 "labelCol": 1,
-                "barCol": 2,
+                "noVisual": True,
                 "cols": [
                     {"en": "Period", "fr": "Période", "type": "year"},
                     {"en": "Category / Region", "fr": "Catégorie / Région", "type": "text"},

@@ -57,6 +57,7 @@
 #snps-groups .psx-controls select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
 
 html:not([lang^="fr"]) .gce-acting-fr, html[lang^="fr"] .gce-acting-en{display:none}
+html:not([lang^="fr"]) .gce-next-fr, html[lang^="fr"] .gce-next-en{display:none}
 #psc-acting-appointments details{margin:.55rem 0}
 #staffing-volumes{border-top:2px solid #b23844;padding-top:1rem;scroll-margin-top:5rem}
 #staffing-volumes .ar1-sort{color:inherit;background:none;border:0;font:inherit;font-weight:inherit;text-align:start;cursor:pointer}
@@ -72,12 +73,22 @@ html[lang^="fr"] #staffing-ar6-context [lang="en"],html:not([lang^="fr"]) #staff
 <p class="cta-meta" id="st-meta"></p>
 <ul class="cta-jump">
 <li><a href="#applicants" data-i18n="jumpFunnel">Applicants and appointments</a></li>
+<li data-ar6-recruitment-nav><a href="#recruitment-applicants-by-region"><span lang="en" class="gce-next-en">Recruitment by region</span><span lang="fr" class="gce-next-fr">Recrutement par région</span></a></li>
 <li><a href="#detail" data-i18n="jumpDetail">By sex and region</a></li>
 <li><a href="#students" data-i18n="jumpStudents">Students</a></li>
+<li><a href="#historical-recruitment-by-region"><span lang="en" class="gce-next-en">Historical recruitment by region</span><span lang="fr" class="gce-next-fr">Historique du recrutement par région</span></a></li>
 <li><a href="#organizations" data-i18n="jumpOrg">By organization</a></li>
 <li><a href="#snps-groups" data-i18n="jumpSnps">Staffing survey by group</a></li>
+<li><a href="#snps-2025-barriers-participation"><span lang="en" class="snps-detail-en">Staffing survey: barriers and participation</span><span lang="fr" class="snps-detail-fr">Sondage sur la dotation : obstacles et participation</span></a></li>
 <li><a href="#staffing-volumes" data-ar1-en="Hiring and tenure" data-ar1-fr="Embauche et durée d’emploi">Hiring and tenure</a></li>
+<li><a href="#regional-tenure-transitions"><span lang="en" class="gce-next-en">Previous employment status by region</span><span lang="fr" class="gce-next-fr">Situation professionnelle antérieure par région</span></a></li>
+<li><a href="#staffing-activities-by-region" data-ar1-en="Staffing activities by region" data-ar1-fr="Activités de dotation par région">Staffing activities by region</a></li>
+<li><a href="#staffing-first-official-language-region"><span lang="en" class="gce-next-en">Staffing by official language</span><span lang="fr" class="gce-next-fr">Dotation selon la langue officielle</span></a></li>
 <li><a href="#psc-acting-appointments"><span lang="en" class="gce-acting-en">Acting appointments</span><span lang="fr" class="gce-acting-fr">Nominations intérimaires</span></a></li>
+<li><a href="#lateral-downward-transfers-by-occupation"><span lang="en" class="gce-next-en">Lateral and downward moves</span><span lang="fr" class="gce-next-fr">Mutations latérales et régressives</span></a></li>
+<li><a href="#hiring-promotions-by-occupation"><span lang="en" class="gce-next-en">Hiring and promotions by occupation</span><span lang="fr" class="gce-next-fr">Embauche et promotions par groupe professionnel</span></a></li>
+<li><a href="#historical-staffing-by-occupation"><span lang="en" class="gce-next-en">Historical staffing by occupation</span><span lang="fr" class="gce-next-fr">Historique de la dotation par groupe professionnel</span></a></li>
+  <li><a href="#appointments-by-type-and-equity-group"><span lang="en" class="gce-next-en">Appointment shares by equity group</span><span lang="fr" class="gce-next-fr">Part des nominations par groupe d’équité</span></a></li>
 <li><a href="#staffing-performance" data-en="Staffing indicators" data-fr="Indicateurs de dotation">Staffing indicators</a></li>
 <li><a href="#st-static-title" data-en="Published tables without filters" data-fr="Tableaux publiés sans filtres">Published tables without filters</a></li>
 <li><a href="#files" data-i18n="jumpFiles">All data files</a></li>
@@ -109,6 +120,95 @@ html[lang^="fr"] #staffing-ar6-context [lang="en"],html:not([lang^="fr"]) #staff
 <div class="cta-btnrow"><button type="button" class="gcw-btn" id="st-dl-funnel" data-i18n="download">Download this table (CSV)</button></div>
 </section>
 
+<!-- staffing-ar6-recruitment:start -->
+<section id="recruitment-applicants-by-region" class="cta-section" aria-labelledby="ar6-recruitment-title">
+<style>
+#recruitment-applicants-by-region{border-top:2px solid #b23844;padding-top:1rem;scroll-margin-top:5rem}
+#recruitment-applicants-by-region [hidden]{display:none}
+#recruitment-applicants-by-region .ar6-filters{display:flex;gap:.7rem;flex-wrap:wrap;margin:.8rem 0}
+#recruitment-applicants-by-region .ar6-filters label{display:grid;gap:.25rem;max-width:100%}
+#recruitment-applicants-by-region .ar6-filters select{max-width:100%;min-height:44px;background:var(--gw-card);color:var(--gw-ink);border:1px solid var(--gw-line);border-radius:6px;padding:.35rem}
+#recruitment-applicants-by-region .cta-scroll{max-width:100%}
+#recruitment-applicants-by-region table{width:100%;min-width:30rem}
+#recruitment-applicants-by-region th,#recruitment-applicants-by-region td{padding:.5rem;text-align:left}
+#recruitment-applicants-by-region caption{text-align:left;font-weight:700;padding:.5rem}
+</style>
+<h2 id="ar6-recruitment-title"><span lang="en" class="gce-next-en">Applicants by recruitment program and region</span><span lang="fr" class="gce-next-fr">Postulants par programme de recrutement et par région</span></h2>
+<div data-ar6-panel lang="en" class="gce-next-en">
+<p>See how many people applied through four federal recruitment programs from 2012–13 to 2024–25. These are counts of applicants by where they lived, not appointments, employment equity results or hiring rates.</p>
+<div class="ar6-filters" data-ar6-controls hidden><label>Fiscal year<select data-ar6-year><option value="2024-2025">2024–2025</option><option value="2023-2024">2023–2024</option><option value="2022-2023">2022–2023</option><option value="2021-2022">2021–2022</option><option value="2020-2021">2020–2021</option><option value="2019-2020">2019–2020</option><option value="2018-2019">2018–2019</option><option value="2017-2018">2017–2018</option><option value="2016-2017">2016–2017</option><option value="2015-2016">2015–2016</option><option value="2014-2015">2014–2015</option><option value="2013-2014">2013–2014</option><option value="2012-2013">2012–2013</option></select></label>
+<label>Geographic view<select data-ar6-view><option value="0">Provinces and territories</option><option value="1">Ontario, Quebec and the National Capital Region</option></select></label></div>
+<div class="cta-scroll" role="region" tabindex="0" aria-labelledby="ar6-recruitment-title"><table>
+<caption>Published applicant counts by place of residence · 2024–2025 · Provinces and territories</caption><thead><tr><th scope="col">Place of residence</th><th scope="col">Federal Student Work Experience Program (FSWEP)</th><th scope="col">Post-Secondary Recruitment Program (PSR)</th><th scope="col">Research Affiliate Program (RAP)</th><th scope="col">Recruitment of Policy Leaders Initiative (RPL)</th></tr></thead>
+<tbody><tr><th scope="row">Newfoundland and Labrador</th><td>Not published</td><td>No source row</td><td>41</td><td>No source row</td></tr><tr><th scope="row">Prince Edward Island</th><td>Not published</td><td>No source row</td><td>103</td><td>No source row</td></tr><tr><th scope="row">Nova Scotia</th><td>Not published</td><td>No source row</td><td>123</td><td>No source row</td></tr><tr><th scope="row">New Brunswick</th><td>Not published</td><td>No source row</td><td>96</td><td>No source row</td></tr><tr><th scope="row">Quebec</th><td>Not published</td><td>No source row</td><td>512</td><td>No source row</td></tr><tr><th scope="row">Ontario</th><td>Not published</td><td>No source row</td><td>1,756</td><td>No source row</td></tr><tr><th scope="row">Manitoba</th><td>Not published</td><td>No source row</td><td>73</td><td>No source row</td></tr><tr><th scope="row">Saskatchewan</th><td>Not published</td><td>No source row</td><td>80</td><td>No source row</td></tr><tr><th scope="row">Alberta</th><td>Not published</td><td>No source row</td><td>174</td><td>No source row</td></tr><tr><th scope="row">British Columbia</th><td>Not published</td><td>No source row</td><td>182</td><td>No source row</td></tr><tr><th scope="row">Yukon</th><td>Not published</td><td>No source row</td><td>17</td><td>No source row</td></tr><tr><th scope="row">Northwest Territories</th><td>Not published</td><td>No source row</td><td>2</td><td>No source row</td></tr><tr><th scope="row">Nunavut</th><td>Not published</td><td>No source row</td><td>2</td><td>No source row</td></tr><tr><th scope="row">Outside Canada</th><td>Not published</td><td>No source row</td><td>608</td><td>No source row</td></tr><tr><th scope="row">Unknown</th><td>Not published</td><td>No source row</td><td>42</td><td>No source row</td></tr></tbody></table></div>
+<p class="note">Compare regions within one view at a time. The Ontario, Quebec and National Capital Region view uses overlapping geography with the province-level view; do not add the two. An empty value in the source is not zero. The Commission changed how it counted applicants in 2017–18. After the January 2017 redesign, the regional figures exclude applicants from the redesigned FSWEP student application process. The policy leaders recruitment advertisement moved outside the source system in 2021–22. There was no fall Post-Secondary Recruitment campaign in 2023 or 2024. A missing value cannot tell you how many applied.</p>
+<p data-ar6-status aria-live="polite" class="note"></p>
+<p><button type="button" class="gcw-btn" data-ar6-download hidden>Download this table (CSV)</button></p>
+<p><a href="https://www.canada.ca/en/public-service-commission/services/publications/applications-public-service.html">Public Service Commission: how these data were collected</a> · Download the two original CSVs: <a href="data/open-canada-2026-11/psc-applicants-ar6/psc-applicants-by-recruitment-program-and-region-ar6c.csv" download>Provinces and territories</a> · <a href="data/open-canada-2026-11/psc-applicants-ar6/psc-applicants-by-recruitment-program-and-region-ontario-ncr-quebec-ar6d.csv" download>Ontario, Quebec and National Capital Region</a></p>
+</div>
+<div data-ar6-panel lang="fr" class="gce-next-fr">
+<p>Consultez le nombre de personnes qui ont postulé à quatre programmes fédéraux de recrutement de 2012–2013 à 2024–2025. Les chiffres sont présentés selon le lieu de résidence. Ils ne portent ni sur les nominations ni sur l’équité en matière d’emploi et ne mesurent pas le taux d’embauche.</p>
+<div class="ar6-filters" data-ar6-controls hidden><label>Exercice<select data-ar6-year><option value="2024-2025">2024–2025</option><option value="2023-2024">2023–2024</option><option value="2022-2023">2022–2023</option><option value="2021-2022">2021–2022</option><option value="2020-2021">2020–2021</option><option value="2019-2020">2019–2020</option><option value="2018-2019">2018–2019</option><option value="2017-2018">2017–2018</option><option value="2016-2017">2016–2017</option><option value="2015-2016">2015–2016</option><option value="2014-2015">2014–2015</option><option value="2013-2014">2013–2014</option><option value="2012-2013">2012–2013</option></select></label>
+<label>Découpage géographique<select data-ar6-view><option value="0">Provinces et territoires</option><option value="1">Ontario, Québec et région de la capitale nationale</option></select></label></div>
+<div class="cta-scroll" role="region" tabindex="0" aria-labelledby="ar6-recruitment-title"><table>
+<caption>Nombre de postulants publié selon le lieu de résidence · 2024–2025 · Provinces et territoires</caption><thead><tr><th scope="col">Lieu de résidence</th><th scope="col">Programme fédéral d’expérience de travail étudiant (PFETE)</th><th scope="col">Recrutement postsecondaire (RPS)</th><th scope="col">Programme des adjoints de recherche (PAR)</th><th scope="col">Recrutement de leaders en politiques (RLP)</th></tr></thead>
+<tbody><tr><th scope="row">Terre-Neuve-et-Labrador</th><td>Non publié</td><td>Aucune ligne dans la source</td><td>41</td><td>Aucune ligne dans la source</td></tr><tr><th scope="row">Île-du-Prince-Édouard</th><td>Non publié</td><td>Aucune ligne dans la source</td><td>103</td><td>Aucune ligne dans la source</td></tr><tr><th scope="row">Nouvelle-Écosse</th><td>Non publié</td><td>Aucune ligne dans la source</td><td>123</td><td>Aucune ligne dans la source</td></tr><tr><th scope="row">Nouveau-Brunswick</th><td>Non publié</td><td>Aucune ligne dans la source</td><td>96</td><td>Aucune ligne dans la source</td></tr><tr><th scope="row">Québec</th><td>Non publié</td><td>Aucune ligne dans la source</td><td>512</td><td>Aucune ligne dans la source</td></tr><tr><th scope="row">Ontario</th><td>Non publié</td><td>Aucune ligne dans la source</td><td>1 756</td><td>Aucune ligne dans la source</td></tr><tr><th scope="row">Manitoba</th><td>Non publié</td><td>Aucune ligne dans la source</td><td>73</td><td>Aucune ligne dans la source</td></tr><tr><th scope="row">Saskatchewan</th><td>Non publié</td><td>Aucune ligne dans la source</td><td>80</td><td>Aucune ligne dans la source</td></tr><tr><th scope="row">Alberta</th><td>Non publié</td><td>Aucune ligne dans la source</td><td>174</td><td>Aucune ligne dans la source</td></tr><tr><th scope="row">Colombie-Britannique</th><td>Non publié</td><td>Aucune ligne dans la source</td><td>182</td><td>Aucune ligne dans la source</td></tr><tr><th scope="row">Yukon</th><td>Non publié</td><td>Aucune ligne dans la source</td><td>17</td><td>Aucune ligne dans la source</td></tr><tr><th scope="row">Territoires du Nord-Ouest</th><td>Non publié</td><td>Aucune ligne dans la source</td><td>2</td><td>Aucune ligne dans la source</td></tr><tr><th scope="row">Nunavut</th><td>Non publié</td><td>Aucune ligne dans la source</td><td>2</td><td>Aucune ligne dans la source</td></tr><tr><th scope="row">Extérieur du Canada</th><td>Non publié</td><td>Aucune ligne dans la source</td><td>608</td><td>Aucune ligne dans la source</td></tr><tr><th scope="row">Inconnu</th><td>Non publié</td><td>Aucune ligne dans la source</td><td>42</td><td>Aucune ligne dans la source</td></tr></tbody></table></div>
+<p class="note">Comparez les régions à l’intérieur d’un même découpage. Le découpage de l’Ontario, du Québec et de la région de la capitale nationale recoupe celui par province. N’additionnez pas les deux. Une valeur vide dans la source n’est pas un zéro. La Commission a changé sa méthode de dénombrement en 2017–2018. Après la refonte de janvier 2017, les chiffres par région excluent les personnes ayant postulé au nouveau processus de demande d’emploi étudiant du PFETE. À partir de 2021–2022, l’annonce du programme de recrutement de leaders en politiques n’a plus été publiée dans le système qui alimente ces données. Il n’y a eu aucune campagne de recrutement postsecondaire à l’automne 2023 ni à l’automne 2024. Une valeur manquante ne permet pas de savoir combien de personnes ont postulé.</p>
+<p data-ar6-status aria-live="polite" class="note"></p>
+<p><button type="button" class="gcw-btn" data-ar6-download hidden>Télécharger ce tableau (CSV)</button></p>
+<p><a href="https://www.canada.ca/fr/commission-fonction-publique/services/publications/demandes-emploi-fonction-publique.html">Commission de la fonction publique : méthode de collecte des données</a> · Télécharger les deux fichiers CSV originaux : <a href="data/open-canada-2026-11/psc-applicants-ar6/psc-applicants-by-recruitment-program-and-region-ar6c.csv" download>Provinces et territoires</a> · <a href="data/open-canada-2026-11/psc-applicants-ar6/psc-applicants-by-recruitment-program-and-region-ontario-ncr-quebec-ar6d.csv" download>Ontario, Québec et région de la capitale nationale</a></p>
+</div>
+</section>
+<script id="ar6-recruitment-data" type="application/json">{"data":[{"2012-2013":[["Newfoundland and Labrador","Terre-Neuve-et-Labrador",393,9,8,24],["Prince Edward Island","Île-du-Prince-Édouard",681,9,96,4],["Nova Scotia","Nouvelle-Écosse",1682,76,23,40],["New Brunswick","Nouveau-Brunswick",1332,64,38,38],["Quebec","Québec",12271,1011,231,391],["Ontario","Ontario",26732,1532,476,764],["Manitoba","Manitoba",1810,31,27,20],["Saskatchewan","Saskatchewan",860,24,16,11],["Alberta","Alberta",2171,51,89,62],["British Columbia","Colombie-Britannique",4554,169,70,92],["Yukon","Yukon",17,3,1,1],["Northwest Territories","Territoires du Nord-Ouest",57,1,null,2],["Nunavut","Nunavut",5,null,5,1],["Outside Canada","Extérieur du Canada",238,33,32,41],["Unknown","Inconnu",20,3,4,10]],"2013-2014":[["Newfoundland and Labrador","Terre-Neuve-et-Labrador",298,85,9,17],["Prince Edward Island","Île-du-Prince-Édouard",555,66,51,5],["Nova Scotia","Nouvelle-Écosse",1309,302,22,27],["New Brunswick","Nouveau-Brunswick",1058,691,48,20],["Quebec","Québec",9974,5806,159,370],["Ontario","Ontario",23128,9001,606,895],["Manitoba","Manitoba",1383,268,30,22],["Saskatchewan","Saskatchewan",739,155,22,11],["Alberta","Alberta",1642,620,51,63],["British Columbia","Colombie-Britannique",3407,1190,42,100],["Yukon","Yukon",16,16,null,null],["Northwest Territories","Territoires du Nord-Ouest",26,6,null,1],["Nunavut","Nunavut",6,1,2,null],["Outside Canada","Extérieur du Canada",150,224,37,37],["Unknown","Inconnu",11,32,3,13]],"2014-2015":[["Newfoundland and Labrador","Terre-Neuve-et-Labrador",311,126,22,12],["Prince Edward Island","Île-du-Prince-Édouard",568,88,45,8],["Nova Scotia","Nouvelle-Écosse",1150,347,71,46],["New Brunswick","Nouveau-Brunswick",1285,278,42,30],["Quebec","Québec",10080,9783,269,466],["Ontario","Ontario",23372,13884,715,1032],["Manitoba","Manitoba",1391,377,21,27],["Saskatchewan","Saskatchewan",629,248,17,25],["Alberta","Alberta",1620,867,89,82],["British Columbia","Colombie-Britannique",3172,1907,80,117],["Yukon","Yukon",10,7,2,null],["Northwest Territories","Territoires du Nord-Ouest",23,15,null,1],["Nunavut","Nunavut",3,2,null,null],["Outside Canada","Extérieur du Canada",199,406,57,52],["Unknown","Inconnu",11,50,1,7]],"2015-2016":[["Newfoundland and Labrador","Terre-Neuve-et-Labrador",477,240,45,24],["Prince Edward Island","Île-du-Prince-Édouard",688,114,69,11],["Nova Scotia","Nouvelle-Écosse",1490,676,246,43],["New Brunswick","Nouveau-Brunswick",1571,480,123,28],["Quebec","Québec",13521,15924,1142,687],["Ontario","Ontario",29340,27075,2295,1008],["Manitoba","Manitoba",1764,758,87,35],["Saskatchewan","Saskatchewan",803,477,57,24],["Alberta","Alberta",2542,1809,271,127],["British Columbia","Colombie-Britannique",4215,3079,326,153],["Yukon","Yukon",19,26,9,null],["Northwest Territories","Territoires du Nord-Ouest",35,20,4,3],["Nunavut","Nunavut",12,7,null,2],["Outside Canada","Extérieur du Canada",362,541,156,52],["Unknown","Inconnu",17,41,6,8]],"2016-2017":[["Newfoundland and Labrador","Terre-Neuve-et-Labrador","",209,39,23],["Prince Edward Island","Île-du-Prince-Édouard","",124,70,6],["Nova Scotia","Nouvelle-Écosse","",649,151,46],["New Brunswick","Nouveau-Brunswick","",493,108,17],["Quebec","Québec","",10336,769,539],["Ontario","Ontario","",18250,1888,970],["Manitoba","Manitoba","",557,56,32],["Saskatchewan","Saskatchewan","",365,41,16],["Alberta","Alberta","",1567,254,131],["British Columbia","Colombie-Britannique","",2044,224,124],["Yukon","Yukon","",11,10,null],["Northwest Territories","Territoires du Nord-Ouest","",15,2,4],["Nunavut","Nunavut","",4,3,1],["Outside Canada","Extérieur du Canada","",434,161,73],["Unknown","Inconnu","",22,6,5]],"2017-2018":[["Newfoundland and Labrador","Terre-Neuve-et-Labrador","",315,82,19],["Prince Edward Island","Île-du-Prince-Édouard","",80,20,5],["Nova Scotia","Nouvelle-Écosse","",627,160,38],["New Brunswick","Nouveau-Brunswick","",382,131,16],["Quebec","Québec","",6802,849,440],["Ontario","Ontario","",13052,2235,774],["Manitoba","Manitoba","",626,98,28],["Saskatchewan","Saskatchewan","",388,89,26],["Alberta","Alberta","",1526,464,91],["British Columbia","Colombie-Britannique","",1826,423,106],["Yukon","Yukon","",15,9,null],["Northwest Territories","Territoires du Nord-Ouest","",18,8,1],["Nunavut","Nunavut","",10,2,1],["Outside Canada","Extérieur du Canada","",495,173,81],["Unknown","Inconnu","",21,8,6]],"2018-2019":[["Newfoundland and Labrador","Terre-Neuve-et-Labrador","",298,88,22],["Prince Edward Island","Île-du-Prince-Édouard","",73,116,5],["Nova Scotia","Nouvelle-Écosse","",486,211,28],["New Brunswick","Nouveau-Brunswick","",395,186,20],["Quebec","Québec","",6643,810,436],["Ontario","Ontario","",10977,2660,906],["Manitoba","Manitoba","",619,125,21],["Saskatchewan","Saskatchewan","",369,77,29],["Alberta","Alberta","",1597,434,100],["British Columbia","Colombie-Britannique","",1520,454,138],["Yukon","Yukon","",8,9,1],["Northwest Territories","Territoires du Nord-Ouest","",4,10,null],["Nunavut","Nunavut","",10,2,2],["Outside Canada","Extérieur du Canada","",589,286,63],["Unknown","Inconnu","",51,21,8]],"2019-2020":[["Newfoundland and Labrador","Terre-Neuve-et-Labrador","",293,75,30],["Prince Edward Island","Île-du-Prince-Édouard","",118,80,3],["Nova Scotia","Nouvelle-Écosse","",659,116,37],["New Brunswick","Nouveau-Brunswick","",521,112,47],["Quebec","Québec","",8919,666,649],["Ontario","Ontario","",17128,1544,1499],["Manitoba","Manitoba","",764,71,46],["Saskatchewan","Saskatchewan","",542,80,47],["Alberta","Alberta","",2037,306,174],["British Columbia","Colombie-Britannique","",2086,185,276],["Yukon","Yukon","",8,2,null],["Northwest Territories","Territoires du Nord-Ouest","",20,3,1],["Nunavut","Nunavut","",13,4,1],["Outside Canada","Extérieur du Canada","",993,308,98],["Unknown","Inconnu","",90,33,9]],"2020-2021":[["Newfoundland and Labrador","Terre-Neuve-et-Labrador","",127,92,27],["Prince Edward Island","Île-du-Prince-Édouard","",77,74,13],["Nova Scotia","Nouvelle-Écosse","",241,127,60],["New Brunswick","Nouveau-Brunswick","",217,96,36],["Quebec","Québec","",2421,629,541],["Ontario","Ontario","",5974,1614,1601],["Manitoba","Manitoba","",279,74,44],["Saskatchewan","Saskatchewan","",165,72,51],["Alberta","Alberta","",786,252,183],["British Columbia","Colombie-Britannique","",795,175,179],["Yukon","Yukon","",1,null,3],["Northwest Territories","Territoires du Nord-Ouest","",3,1,null],["Nunavut","Nunavut","",1,2,4],["Outside Canada","Extérieur du Canada","",244,340,91],["Unknown","Inconnu","",15,19,10]],"2021-2022":[["Newfoundland and Labrador","Terre-Neuve-et-Labrador","",152,85,null],["Prince Edward Island","Île-du-Prince-Édouard","",74,96,null],["Nova Scotia","Nouvelle-Écosse","",307,153,null],["New Brunswick","Nouveau-Brunswick","",260,125,null],["Quebec","Québec","",3738,495,null],["Ontario","Ontario","",6834,1567,null],["Manitoba","Manitoba","",336,134,null],["Saskatchewan","Saskatchewan","",196,52,null],["Alberta","Alberta","",816,187,null],["British Columbia","Colombie-Britannique","",1092,152,null],["Yukon","Yukon","",6,1,null],["Northwest Territories","Territoires du Nord-Ouest","",12,null,null],["Nunavut","Nunavut","",7,1,null],["Outside Canada","Extérieur du Canada","",357,346,null],["Unknown","Inconnu","",23,13,null]],"2022-2023":[["Newfoundland and Labrador","Terre-Neuve-et-Labrador","",69,69,null],["Prince Edward Island","Île-du-Prince-Édouard","",32,70,null],["Nova Scotia","Nouvelle-Écosse","",115,131,null],["New Brunswick","Nouveau-Brunswick","",126,113,null],["Quebec","Québec","",736,394,null],["Ontario","Ontario","",2624,1436,null],["Manitoba","Manitoba","",151,159,null],["Saskatchewan","Saskatchewan","",106,61,null],["Alberta","Alberta","",367,171,null],["British Columbia","Colombie-Britannique","",430,124,null],["Yukon","Yukon","",3,30,null],["Northwest Territories","Territoires du Nord-Ouest","",2,null,null],["Nunavut","Nunavut","",2,1,null],["Outside Canada","Extérieur du Canada","",343,498,null],["Unknown","Inconnu","",18,37,null]],"2023-2024":[["Newfoundland and Labrador","Terre-Neuve-et-Labrador","",null,36,null],["Prince Edward Island","Île-du-Prince-Édouard","",null,116,null],["Nova Scotia","Nouvelle-Écosse","",null,149,null],["New Brunswick","Nouveau-Brunswick","",null,83,null],["Quebec","Québec","",null,484,null],["Ontario","Ontario","",null,1615,null],["Manitoba","Manitoba","",null,87,null],["Saskatchewan","Saskatchewan","",null,69,null],["Alberta","Alberta","",null,177,null],["British Columbia","Colombie-Britannique","",null,133,null],["Yukon","Yukon","",null,49,null],["Northwest Territories","Territoires du Nord-Ouest","",null,null,null],["Nunavut","Nunavut","",null,null,null],["Outside Canada","Extérieur du Canada","",null,698,null],["Unknown","Inconnu","",null,29,null]],"2024-2025":[["Newfoundland and Labrador","Terre-Neuve-et-Labrador","",null,41,null],["Prince Edward Island","Île-du-Prince-Édouard","",null,103,null],["Nova Scotia","Nouvelle-Écosse","",null,123,null],["New Brunswick","Nouveau-Brunswick","",null,96,null],["Quebec","Québec","",null,512,null],["Ontario","Ontario","",null,1756,null],["Manitoba","Manitoba","",null,73,null],["Saskatchewan","Saskatchewan","",null,80,null],["Alberta","Alberta","",null,174,null],["British Columbia","Colombie-Britannique","",null,182,null],["Yukon","Yukon","",null,17,null],["Northwest Territories","Territoires du Nord-Ouest","",null,2,null],["Nunavut","Nunavut","",null,2,null],["Outside Canada","Extérieur du Canada","",null,608,null],["Unknown","Inconnu","",null,42,null]]},{"2012-2013":[["Quebec (except NCR)","Québec (sauf la RCN)",9290,713,187,319],["National Capital Region (NCR)","Région de la capitale nationale (RCN)",13870,1097,292,384],["Ontario (except NCR)","Ontario (sauf la RCN)",15843,733,228,452]],"2013-2014":[["Quebec (except NCR)","Québec (sauf la RCN)",7085,4341,116,306],["National Capital Region (NCR)","Région de la capitale nationale (RCN)",13519,5998,329,424],["Ontario (except NCR)","Ontario (sauf la RCN)",12498,4468,320,535]],"2014-2015":[["Quebec (except NCR)","Québec (sauf la RCN)",7180,7562,211,398],["National Capital Region (NCR)","Région de la capitale nationale (RCN)",13714,9434,373,446],["Ontario (except NCR)","Ontario (sauf la RCN)",12558,6671,400,654]],"2015-2016":[["Quebec (except NCR)","Québec (sauf la RCN)",9800,10788,800,606],["National Capital Region (NCR)","Région de la capitale nationale (RCN)",17541,21008,1549,500],["Ontario (except NCR)","Ontario (sauf la RCN)",15520,11203,1088,589]],"2016-2017":[["Quebec (except NCR)","Québec (sauf la RCN)","",7448,585,440],["National Capital Region (NCR)","Région de la capitale nationale (RCN)","",12575,1228,465],["Ontario (except NCR)","Ontario (sauf la RCN)","",8563,844,604]],"2017-2018":[["Quebec (except NCR)","Québec (sauf la RCN)","",5161,601,362],["National Capital Region (NCR)","Région de la capitale nationale (RCN)","",7734,1464,338],["Ontario (except NCR)","Ontario (sauf la RCN)","",6959,1019,514]],"2018-2019":[["Quebec (except NCR)","Québec (sauf la RCN)","",4977,558,375],["National Capital Region (NCR)","Région de la capitale nationale (RCN)","",6381,1737,366],["Ontario (except NCR)","Ontario (sauf la RCN)","",6262,1175,601]],"2019-2020":[["Quebec (except NCR)","Québec (sauf la RCN)","",6492,507,549],["National Capital Region (NCR)","Région de la capitale nationale (RCN)","",10587,869,668],["Ontario (except NCR)","Ontario (sauf la RCN)","",8968,834,931]],"2020-2021":[["Quebec (except NCR)","Québec (sauf la RCN)","",1801,503,442],["National Capital Region (NCR)","Région de la capitale nationale (RCN)","",2857,836,703],["Ontario (except NCR)","Ontario (sauf la RCN)","",3737,904,997]],"2021-2022":[["Quebec (except NCR)","Québec (sauf la RCN)","",2755,378,null],["National Capital Region (NCR)","Région de la capitale nationale (RCN)","",4028,777,null],["Ontario (except NCR)","Ontario (sauf la RCN)","",3789,907,null]],"2022-2023":[["Quebec (except NCR)","Québec (sauf la RCN)","",626,309,null],["National Capital Region (NCR)","Région de la capitale nationale (RCN)","",821,685,null],["Ontario (except NCR)","Ontario (sauf la RCN)","",1913,836,null]],"2023-2024":[["Quebec (except NCR)","Québec (sauf la RCN)","",null,378,null],["National Capital Region (NCR)","Région de la capitale nationale (RCN)","",null,766,null],["Ontario (except NCR)","Ontario (sauf la RCN)","",null,955,null]],"2024-2025":[["Quebec (except NCR)","Québec (sauf la RCN)","",null,387,null],["National Capital Region (NCR)","Région de la capitale nationale (RCN)","",null,899,null],["Ontario (except NCR)","Ontario (sauf la RCN)","",null,982,null]]}],"locales":{"en":{"title":"Applicants by recruitment program and region","year":"Fiscal year","area":"Geographic view","views":["Provinces and territories","Ontario, Quebec and the National Capital Region"],"caption":"Published applicant counts by place of residence","region":"Place of residence","blank":"Not published","absent":"No source row","download":"Download this table (CSV)","full":"Download the two original CSVs:","whole":"Provinces and territories","division":"Ontario, Quebec and National Capital Region","methods":"Public Service Commission: how these data were collected","intro":"See how many people applied through four federal recruitment programs from 2012–13 to 2024–25. These are counts of applicants by where they lived, not appointments, employment equity results or hiring rates.","notes":"Compare regions within one view at a time. The Ontario, Quebec and National Capital Region view uses overlapping geography with the province-level view; do not add the two. An empty value in the source is not zero. The Commission changed how it counted applicants in 2017–18. After the January 2017 redesign, the regional figures exclude applicants from the redesigned FSWEP student application process.","detail":"The policy leaders recruitment advertisement moved outside the source system in 2021–22. There was no fall Post-Secondary Recruitment campaign in 2023 or 2024. A missing value cannot tell you how many applied.","status":"Place-of-residence rows shown:","header":["Fiscal year","Geographic view","Place of residence"],"id":"en"},"fr":{"title":"Postulants par programme de recrutement et par région","year":"Exercice","area":"Découpage géographique","views":["Provinces et territoires","Ontario, Québec et région de la capitale nationale"],"caption":"Nombre de postulants publié selon le lieu de résidence","region":"Lieu de résidence","blank":"Non publié","absent":"Aucune ligne dans la source","download":"Télécharger ce tableau (CSV)","full":"Télécharger les deux fichiers CSV originaux :","whole":"Provinces et territoires","division":"Ontario, Québec et région de la capitale nationale","methods":"Commission de la fonction publique : méthode de collecte des données","intro":"Consultez le nombre de personnes qui ont postulé à quatre programmes fédéraux de recrutement de 2012–2013 à 2024–2025. Les chiffres sont présentés selon le lieu de résidence. Ils ne portent ni sur les nominations ni sur l’équité en matière d’emploi et ne mesurent pas le taux d’embauche.","notes":"Comparez les régions à l’intérieur d’un même découpage. Le découpage de l’Ontario, du Québec et de la région de la capitale nationale recoupe celui par province. N’additionnez pas les deux. Une valeur vide dans la source n’est pas un zéro. La Commission a changé sa méthode de dénombrement en 2017–2018. Après la refonte de janvier 2017, les chiffres par région excluent les personnes ayant postulé au nouveau processus de demande d’emploi étudiant du PFETE.","detail":"À partir de 2021–2022, l’annonce du programme de recrutement de leaders en politiques n’a plus été publiée dans le système qui alimente ces données. Il n’y a eu aucune campagne de recrutement postsecondaire à l’automne 2023 ni à l’automne 2024. Une valeur manquante ne permet pas de savoir combien de personnes ont postulé.","status":"Lignes de lieux de résidence affichées :","header":["Exercice","Découpage géographique","Lieu de résidence"],"id":"fr"}},"programs":{"en":["Federal Student Work Experience Program","Post-Secondary Recruitment Program","Research Affiliate Program","Recruitment of Policy Leaders Initiative"],"fr":["Programme fédéral d’expérience de travail étudiant","Recrutement postsecondaire","Programme des adjoints de recherche","Recrutement de leaders en politiques"]}}</script>
+<script>
+(function(){
+  'use strict';
+  const root=document.getElementById('recruitment-applicants-by-region');
+  const {data,locales,programs}=JSON.parse(document.getElementById('ar6-recruitment-data').textContent);
+  const panels=root.querySelectorAll('[data-ar6-panel]');
+  let selection={year:Object.keys(data[0]).sort().at(-1),view:0};
+  const value=(v,l)=>v===null?l.absent:v===''?l.blank:new Intl.NumberFormat(l.id==='fr'?'fr-CA':'en-CA').format(v);
+  const qs=(p,s)=>p.querySelector(s);
+  function countRows(){return data[selection.view][selection.year];}
+  function render(panel,announce){
+    const id=panel.lang,l=locales[id],body=qs(panel,'tbody'),doc=body.ownerDocument;
+    const rows=countRows(),fragment=doc.createDocumentFragment();
+    for(const line of rows){
+      const tr=doc.createElement('tr'),region=doc.createElement('th');
+      region.scope='row';region.textContent=line[id==='fr'?1:0];tr.append(region);
+      for(const v of line.slice(2)){const td=doc.createElement('td');td.textContent=value(v,l);tr.append(td);}
+      fragment.append(tr);
+    }
+    body.replaceChildren(fragment);
+    qs(panel,'caption').textContent=l.caption+' · '+selection.year.replace('-', '–')+' · '+l.views[selection.view];
+    qs(panel,'[data-ar6-year]').value=selection.year;
+    qs(panel,'[data-ar6-view]').value=String(selection.view);
+    if(announce)qs(panel,'[data-ar6-status]').textContent=l.status+' '+rows.length;
+  }
+  for(const panel of panels){
+    for(const sel of panel.querySelectorAll('select'))sel.addEventListener('change',function(){
+      selection={year:qs(panel,'[data-ar6-year]').value,view:Number(qs(panel,'[data-ar6-view]').value)};
+      for(const p of panels)render(p,p===panel);
+    });
+    qs(panel,'[data-ar6-download]').addEventListener('click',function(){
+      const id=panel.lang,l=locales[id];
+      const csvCell=v=>'"'+String(v).replaceAll('"','""')+'"';
+      const statusHeader=id==='fr'?'État':'Status';
+      const header=[...l.header,...programs[id].flatMap(name=>[name,name+' ('+statusHeader+')'])];
+      const rows=countRows().map(r=>[selection.year,l.views[selection.view],r[id==='fr'?1:0],
+        ...r.slice(2).flatMap(v=>typeof v==='number'?[v,'']:[null,v===null?l.absent:l.blank])]);
+      const csv=[header,...rows].map(r=>r.map(v=>csvCell(v??'')).join(',')).join('\r\n')+'\r\n';
+      const file=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+      const a=document.createElement('a');a.href=file;a.download='recruitment-applicants-ar6'+(selection.view?'d':'c')+'-'+selection.year+'-'+id+'.csv';
+      panel.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(file),2000);
+    });
+    qs(panel,'[data-ar6-controls]').hidden=false;
+    qs(panel,'[data-ar6-download]').hidden=false;
+  }
+})();
+</script>
+<!-- staffing-ar6-recruitment:end -->
+
 <section id="detail" class="cta-section st-after" aria-labelledby="detail-title" hidden>
 <h2 id="detail-title" data-i18n="detailTitle">Appointments by group, sex and region</h2>
 <p data-i18n="detailIntro"></p>
@@ -128,8 +228,35 @@ html[lang^="fr"] #staffing-ar6-context [lang="en"],html:not([lang^="fr"]) #staff
 <section id="students" class="cta-section st-after" aria-labelledby="students-title" hidden>
 <h2 id="students-title" data-i18n="studentsTitle">Students: applicants and hires</h2>
 <p data-i18n="studentsIntro"></p>
+<p class="fswep-link"><a class="gce-next-en" lang="en-CA" href="youth-and-students/?lang=en#fswep-external-appointments">See external FSWEP appointments by employment equity group</a><a class="gce-next-fr" lang="fr-CA" href="youth-and-students/?lang=fr#fswep-external-appointments">Voir les nominations externes du PFETE par groupe visé par l’équité en matière d’emploi</a></p>
 <div class="cta-pick"><div><label for="st-stgroup" data-i18n="groupLabel">Employment equity group</label><select id="st-stgroup"></select></div></div>
 <div id="st-students"></div>
+</section>
+
+<section class="cta-section" id="historical-recruitment-by-region" aria-labelledby="ar1t-title">
+  <style>
+    #historical-recruitment-by-region{border-top:2px solid #b23844;padding-top:1rem;scroll-margin-top:5rem;min-width:0}
+    #historical-recruitment-by-region .ar1t-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:.75rem;margin-block:1rem;min-width:0}
+    #historical-recruitment-by-region label{flex:1 1 12rem;min-width:0}
+    #historical-recruitment-by-region select{display:block;width:100%;max-width:100%}
+    #historical-recruitment-by-region table{width:100%;table-layout:fixed}
+    #historical-recruitment-by-region td,#historical-recruitment-by-region th{overflow-wrap:anywhere}
+    #historical-recruitment-by-region td:last-child,#historical-recruitment-by-region thead th:last-child{text-align:right;width:26%}
+    #historical-recruitment-by-region button{margin-top:.65rem}
+  </style>
+  <h2 id="ar1t-title"><span lang="en" class="gce-next-en">Historical student hiring and recruitment by region</span><span lang="fr" class="gce-next-fr">Historique de l’embauche d’étudiants et du recrutement par région</span></h2>
+  <p lang="en" class="gce-next-en">See the published regional counts for student hiring in 2015–16 and 2016–17, or select a separate table of appointments. These figures count staffing activities, not unique people, applications or hiring rates.</p>
+  <p lang="fr" class="gce-next-fr">Consultez les nombres régionaux publiés sur l’embauche d’étudiants en 2015–2016 et 2016–2017, ou choisissez le tableau distinct des nominations. Ces chiffres représentent des activités de dotation, et non des personnes distinctes, des demandes d’emploi ou des taux d’embauche.</p>
+  <details data-ar1t-details>
+    <summary><span lang="en" class="gce-next-en">Show the historical table</span><span lang="fr" class="gce-next-fr">Afficher le tableau historique</span></summary>
+    <p lang="en" class="gce-next-en">For 2017–18, this table shows only General recruitment appointments. Matching student-hiring and post-secondary recruitment counts are available in newer source files. Recruitment of Policy Leaders is not shown here because the reporting method changed in 2017–18. The original file includes those results.</p>
+    <p lang="fr" class="gce-next-fr">Pour 2017–2018, ce tableau montre seulement les nominations par recrutement général. Les nombres correspondants pour l’embauche d’étudiants et le recrutement postsecondaire figurent dans des fichiers plus récents. Les résultats du Recrutement de leaders en politiques ne sont pas affichés ici, car la méthode de déclaration a changé en 2017–2018. Ils se trouvent dans le fichier original.</p>
+    <p lang="en" class="gce-next-en">General recruitment includes, but is not limited to, former students. The post-secondary recruitment program includes appointments from earlier campaigns. “Unknown” means the region was not recorded. The National Capital Region is separate from the rest of Ontario and Quebec. An unpublished result does not mean zero.</p>
+    <p lang="fr" class="gce-next-fr">Le recrutement général comprend notamment d’anciens étudiants. Le programme de recrutement postsecondaire comprend des nominations issues de campagnes antérieures. Le libellé « Inconnu » indique que la région n’a pas été consignée. La région de la capitale nationale est distincte du reste de l’Ontario et du Québec. L’absence d’un résultat publié ne veut pas dire zéro.</p>
+    <div data-ar1t-reader data-no-visual></div>
+    <noscript><p>Use the published file below. / Utilisez le fichier publié ci-dessous.</p></noscript>
+    <p>GC-0203: <a href="data/psc/CFPPSC_AR1T.csv" download><span lang="en" class="gce-next-en">Download the full published file (CSV)</span><span lang="fr" class="gce-next-fr">Télécharger le fichier publié au complet (CSV)</span></a> · <a lang="en" class="gce-next-en" href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html">Publisher methodology</a><a lang="fr" class="gce-next-fr" href="https://www.canada.ca/fr/commission-fonction-publique/services/publications/activites-embauche-dotation-loi-emploi-fonction-publique.html">Méthode de la source</a></p>
+  </details>
 </section>
 
 <section id="organizations" class="cta-section st-after" aria-labelledby="org-title" hidden>
@@ -194,6 +321,29 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
 </ul>
 <p><a href="https://open.canada.ca/data/fr/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db">Commission de la fonction publique : données sources sur l’embauche et la dotation</a></p>
 </details>
+<section class="cta-section" id="regional-tenure-transitions" aria-labelledby="ar1aa-title">
+  <style>
+    #regional-tenure-transitions{border-top:2px solid #b23844;padding-top:1rem;margin-top:1.25rem;scroll-margin-top:5rem;min-width:0}
+    #regional-tenure-transitions .ar1aa-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:.75rem;margin-block:1rem}
+    #regional-tenure-transitions label{flex:1 1 12rem;min-width:0}
+    #regional-tenure-transitions select{display:block;width:100%;max-width:100%}
+    #regional-tenure-transitions table{width:100%;table-layout:fixed}
+    #regional-tenure-transitions td,#regional-tenure-transitions th{overflow-wrap:anywhere}
+    #regional-tenure-transitions td:last-child,#regional-tenure-transitions thead th:last-child{text-align:right;width:28%}
+    #regional-tenure-transitions button{margin-top:.65rem}
+  </style>
+  <h3 id="ar1aa-title"><span lang="en" class="gce-next-en">Previous employment status and new tenure by region</span><span lang="fr" class="gce-next-fr">Situation professionnelle antérieure et nouvelle durée d’emploi par région</span></h3>
+  <p lang="en" class="gce-next-en">See the employment status recorded before a staffing activity and the type of employment recorded after it, by fiscal year and region. This is not a breakdown by staffing activity type, such as promotions or acting appointments.</p>
+  <p lang="fr" class="gce-next-fr">Consultez la situation professionnelle consignée avant une activité de dotation et la durée d’emploi après cette activité, par exercice et par région. Il ne s’agit pas d’une ventilation par type d’activité, comme les promotions ou les nominations intérimaires.</p>
+  <details data-ar1aa-details>
+    <summary><span lang="en" class="gce-next-en">Show the regional table</span><span lang="fr" class="gce-next-fr">Afficher le tableau régional</span></summary>
+    <p lang="en" class="gce-next-en">The Public Service Commission published these regional counts for 2015–16 to 2024–25. They count staffing activities, not individual people or rates. The National Capital Region is separate from the rest of Ontario and Quebec. A region marked “Unknown” means the region was not recorded. An unpublished combination does not mean zero.</p>
+    <p lang="fr" class="gce-next-fr">La Commission de la fonction publique a publié ces nombres régionaux pour les exercices de 2015–2016 à 2024–2025. Ils représentent des activités de dotation, et non des personnes ou des taux. La région de la capitale nationale est distincte du reste de l’Ontario et du Québec. Le libellé « Inconnu » indique que la région n’a pas été consignée. L’absence d’un résultat publié ne veut pas dire zéro.</p>
+    <div data-ar1aa-reader data-no-visual></div>
+    <noscript><p>Use the published file below. / Utilisez le fichier publié ci-dessous.</p></noscript>
+    <p>GC-0209: <a href="data/psc/ar1aa.csv" download><span lang="en" class="gce-next-en">Download the full published file (CSV)</span><span lang="fr" class="gce-next-fr">Télécharger le fichier publié au complet (CSV)</span></a> · <a lang="en" class="gce-next-en" href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html">Publisher methodology</a><a lang="fr" class="gce-next-fr" href="https://www.canada.ca/fr/commission-fonction-publique/services/publications/activites-embauche-dotation-loi-emploi-fonction-publique.html">Méthode de la source</a></p>
+  </details>
+</section>
 </section>
 
 <section class="cta-section" id="psc-acting-appointments" aria-labelledby="psc-acting-appointments-title" style="border-top:2px solid #b23844;padding-top:1rem;scroll-margin-top:5rem">
@@ -458,6 +608,7 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
 <p><a href="data/psc-acting-appointments-2026-12/annual-groups.csv" download>Télécharger les parts de tous les groupes (CSV)</a> · <a href="data/register-gaps-2026-11/u-d7e50a4fba74d8e2/ee-representation-in-acting-appointments-fr-1.docx.gz" download>Télécharger l’étude originale en français (DOCX compressé)</a> (GC-0306)</p></div>
 </section>
 
+<section id="staffing-next-checks" class="cta-section" aria-labelledby="snc-title"><h2 id="snc-title"><span lang="en" class="gce-next-en">Other checks to make with staffing data</span><span lang="fr" class="gce-next-fr">Autres vérifications à faire avec les données sur la dotation</span></h2><p><span lang="en" class="gce-next-en">These checks point to related evidence to examine next to the results above. They are not findings.</span><span lang="fr" class="gce-next-fr">Ces vérifications indiquent des données connexes à examiner à côté des résultats ci-dessus. Ce ne sont pas des conclusions.</span></p><div lang="en" class="gce-next-en"><h3>Hiring</h3><ol><li><h4>Who is promoted after being hired?</h4><p><strong>Why it is easy to miss:</strong> A fair hiring result can still leave a group behind after the first appointment.</p><p><strong>Question to ask:</strong> For the same group, how do promotion rates compare with hiring rates in this department?</p><p><strong>Official sources to check:</strong> <a href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db">Staffing data (Public Service Commission)</a></p><p><strong>Break down by:</strong> classification, term or indeterminate status</p><p><strong>If the data is missing:</strong> Promotion tables may be totals only. Check whether the group is shown.</p></li><li><h4>Who gets acting assignments?</h4><p><strong>Why it is easy to miss:</strong> Acting roles often lead to later promotions, and they are not always counted as hiring.</p><p><strong>Question to ask:</strong> How often does this group receive acting assignments compared with its share of employees?</p><p><strong>Official sources to check:</strong> <a href="https://open.canada.ca/data/en/dataset/ef04a7a8-b871-4d2d-99fd-454c16e0047c">Acting appointments data (Public Service Commission)</a></p><p><strong>Break down by:</strong> language, region</p><p><strong>If the data is missing:</strong> The published acting study covers the whole public service, not individual departments. Say so when comparing.</p></li><li><h4>How long do people wait in a pool?</h4><p><strong>Why it is easy to miss:</strong> A process can look fair at the end but take much longer for some groups.</p><p><strong>Question to ask:</strong> Is the time from application to appointment different for this group?</p><p><strong>Official sources to check:</strong> <a href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db">Staffing data (Public Service Commission)</a></p><p><strong>Break down by:</strong> region, classification</p><p><strong>If the data is missing:</strong> Time-to-appointment figures may not be published by group. Say so when they are missing.</p></li><li><h4>Do employees think hiring is fair?</h4><p><strong>Why it is easy to miss:</strong> Appointment numbers do not show how employees experience the process.</p><p><strong>Question to ask:</strong> How do survey answers on fairness differ for this group, and does that match the appointment data?</p><p><strong>Official sources to check:</strong> <a href="https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22">Staffing and Non-Partisanship Survey (2025)</a></p><p><strong>Break down by:</strong> group, department</p><p><strong>If the data is missing:</strong> Survey results are based on respondents' experiences, not every employee. Check the response count before comparing.</p></li></ol><h3>Promotion</h3><ol><li><h4>Is this group being hired into the department at all?</h4><p><strong>Why it is easy to miss:</strong> Low promotion rates can reflect a small starting group, not a barrier after hiring.</p><p><strong>Question to ask:</strong> What is this group's share of hires, compared with its share of employees?</p><p><strong>Official sources to check:</strong> <a href="https://open.canada.ca/data/en/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a">Appointments by employment equity group (Public Service Commission)</a></p><p><strong>Break down by:</strong> classification</p><p><strong>If the data is missing:</strong> Compare shares within the same year and definition only. The published table gives shares, not counts.</p></li><li><h4>Do employees who were promoted report different experiences?</h4><p><strong>Why it is easy to miss:</strong> Promotion numbers alone do not show whether the process felt fair.</p><p><strong>Question to ask:</strong> How do this group's answers on career progression compare with the wider public service?</p><p><strong>Official sources to check:</strong> <a href="https://open.canada.ca/data/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f">Public Service Employee Survey (PSES)</a></p><p><strong>Break down by:</strong> group, department</p><p><strong>If the data is missing:</strong> PSES results may be suppressed for small groups. Show &quot;suppressed&quot; rather than zero.</p></li></ol><h3>Staying and leaving</h3><ol><li><h4>Who leaves the public service, and at what share?</h4><p><strong>Why it is easy to miss:</strong> Hiring numbers show who joins, not who leaves.</p><p><strong>Question to ask:</strong> Is this group's share of separations higher or lower than its share of employees?</p><p><strong>Official sources to check:</strong> <a href="https://open.canada.ca/data/en/dataset/4aa9018b-ffe2-49ad-812d-847ee883eee7">Separation trends for employment equity groups (Public Service Commission)</a></p><p><strong>Break down by:</strong> term or indeterminate status, region</p><p><strong>If the data is missing:</strong> Separation studies cover specific periods and may not include every group. Check the study period before comparing.</p></li></ol></div><div lang="fr" class="gce-next-fr"><h3>Embauche</h3><ol><li><h4>Qui est promu après avoir été embauché?</h4><p><strong>Pourquoi c’est facile à manquer:</strong> Une embauche équitable peut tout de même laisser un groupe en arrière après la première nomination.</p><p><strong>Question à poser:</strong> Pour le même groupe, comment les taux de promotion se comparent-ils aux taux d'embauche dans ce ministère?</p><p><strong>Sources officielles à vérifier:</strong> <a href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db">Données sur la dotation (Commission de la fonction publique)</a></p><p><strong>Ventiler par:</strong> classification, statut déterminé ou indéterminé</p><p><strong>Si les données manquent:</strong> Les tableaux de promotion peuvent ne présenter que des totaux. Vérifiez si le groupe apparaît.</p></li><li><h4>Qui obtient des affectations intérimaires?</h4><p><strong>Pourquoi c’est facile à manquer:</strong> Les affectations intérimaires mènent souvent à des promotions et ne sont pas toujours comptées comme embauches.</p><p><strong>Question à poser:</strong> À quelle fréquence ce groupe obtient-il des affectations intérimaires par rapport à sa part des employés?</p><p><strong>Sources officielles à vérifier:</strong> <a href="https://open.canada.ca/data/en/dataset/ef04a7a8-b871-4d2d-99fd-454c16e0047c">Données sur les nominations intérimaires (Commission de la fonction publique)</a></p><p><strong>Ventiler par:</strong> langue, région</p><p><strong>Si les données manquent:</strong> L'étude publiée sur les nominations intérimaires porte sur l'ensemble de la fonction publique, et non sur les ministères. Précisez-le lorsque vous comparez.</p></li><li><h4>Combien de temps les gens attendent-ils dans un bassin?</h4><p><strong>Pourquoi c’est facile à manquer:</strong> Un processus peut sembler équitable à la fin, mais durer beaucoup plus longtemps pour certains groupes.</p><p><strong>Question à poser:</strong> Le délai entre la demande et la nomination est-il différent pour ce groupe?</p><p><strong>Sources officielles à vérifier:</strong> <a href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db">Données sur la dotation (Commission de la fonction publique)</a></p><p><strong>Ventiler par:</strong> région, classification</p><p><strong>Si les données manquent:</strong> Les délais jusqu'à la nomination ne sont peut-être pas publiés par groupe. Indiquez-le lorsqu'ils manquent.</p></li><li><h4>Les employés croient-ils que l'embauche est équitable?</h4><p><strong>Pourquoi c’est facile à manquer:</strong> Les chiffres de nomination ne montrent pas comment les employés vivent le processus.</p><p><strong>Question à poser:</strong> Comment les réponses au sondage sur l'équité diffèrent-elles pour ce groupe, et cela correspond-il aux données de nomination?</p><p><strong>Sources officielles à vérifier:</strong> <a href="https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22">Sondage sur la dotation et l’impartialité politique (SDIP, 2025)</a></p><p><strong>Ventiler par:</strong> groupe, ministère</p><p><strong>Si les données manquent:</strong> Les résultats du sondage reflètent l'expérience des répondants, pas de chaque employé. Vérifiez le nombre de réponses avant de comparer.</p></li></ol><h3>Promotion</h3><ol><li><h4>Ce groupe est-il embauché dans le ministère?</h4><p><strong>Pourquoi c’est facile à manquer:</strong> De faibles taux de promotion peuvent refléter un petit groupe de départ, et non un obstacle après l'embauche.</p><p><strong>Question à poser:</strong> Quelle est la part de ce groupe parmi les embauches, comparée à sa part des employés?</p><p><strong>Sources officielles à vérifier:</strong> <a href="https://open.canada.ca/data/en/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a">Nominations par groupe d’équité en matière d’emploi (Commission de la fonction publique)</a></p><p><strong>Ventiler par:</strong> classification</p><p><strong>Si les données manquent:</strong> Comparez les parts seulement pour la même année et la même définition. Le tableau publié donne des parts, non des effectifs.</p></li><li><h4>Les employés promus signalent-ils des expériences différentes?</h4><p><strong>Pourquoi c’est facile à manquer:</strong> Les chiffres de promotion seuls ne montrent pas si le processus a semblé équitable.</p><p><strong>Question à poser:</strong> Comment les réponses de ce groupe sur l'avancement se comparent-elles à celles de l'ensemble de la fonction publique?</p><p><strong>Sources officielles à vérifier:</strong> <a href="https://open.canada.ca/data/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f">Sondage auprès des fonctionnaires fédéraux (SAFF)</a></p><p><strong>Ventiler par:</strong> groupe, ministère</p><p><strong>Si les données manquent:</strong> Les résultats du SAFP peuvent être supprimés pour les petits groupes. Affichez « supprimé » plutôt que zéro.</p></li></ol><h3>Rester et partir</h3><ol><li><h4>Qui quitte la fonction publique, et dans quelle proportion?</h4><p><strong>Pourquoi c’est facile à manquer:</strong> Les chiffres d'embauche montrent qui arrive, non qui part.</p><p><strong>Question à poser:</strong> La part de ce groupe parmi les départs est-elle plus élevée ou plus basse que sa part des employés?</p><p><strong>Sources officielles à vérifier:</strong> <a href="https://open.canada.ca/data/en/dataset/4aa9018b-ffe2-49ad-812d-847ee883eee7">Tendances des départs pour les groupes d’équité en matière d’emploi (Commission de la fonction publique)</a></p><p><strong>Ventiler par:</strong> statut déterminé ou indéterminé, région</p><p><strong>Si les données manquent:</strong> Les études sur les départs portent sur des périodes précises et peuvent ne pas inclure chaque groupe. Vérifiez la période de l'étude avant de comparer.</p></li></ol></div></section>
 <section id="staffing-performance" class="gce-drf" data-drf="all"></section>
 <section id="files" class="cta-section st-after" aria-labelledby="files-title" hidden>
 <h2 id="files-title" data-i18n="filesTitle">All Public Service Commission data files on this site</h2>
@@ -479,22 +630,294 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
 <p class="report-directory-link"><a href="reports.html?q=promotion&amp;scope=public" data-en="Promotion-rate studies: original, three-year and five-year editions" data-fr="Études sur les taux de promotion : éditions originale, triennale et quinquennale">Promotion-rate studies: original, three-year and five-year editions</a></p>
 </section>
 
+<section id="staffing-activities-by-region" aria-labelledby="ar1q-title" class="cta-section">
+  <style>
+    #staffing-activities-by-region{border-top:2px solid #b23844;padding-top:1rem;min-width:0}
+    #staffing-activities-by-region .ar1q-controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:1rem;min-width:0}
+    #staffing-activities-by-region .ar1q-controls label{flex:1 1 13rem;min-width:0}
+    #staffing-activities-by-region select{display:block;width:100%;max-width:100%}
+    #staffing-activities-by-region table{width:100%;table-layout:fixed}
+    #staffing-activities-by-region td,#staffing-activities-by-region th{overflow-wrap:anywhere}
+    #staffing-activities-by-region meter{display:block;width:min(100%,12rem);height:.65rem;margin-block:.15rem}
+  </style>
+  <h2 id="ar1q-title">Staffing activities by region</h2>
+  <p data-ar1q-intro>See where the Public Service Commission records promotions, acting appointments, external appointments, and lateral or downward moves under the Public Service Employment Act.</p>
+  <p data-ar1q-method>These counts describe staffing activities, not people, applications or chances of being hired. The National Capital Region is separate from the rest of Ontario and Quebec. The series covers term and indeterminate staffing. It excludes casual and student hires and acting appointments of less than four months.</p>
+  <div data-ar1q-reader data-no-visual></div>
+  <noscript><p>Use the published file below. / Utilisez le fichier publié ci-dessous.</p></noscript>
+  <p>GC-0200: <a href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html" data-ar1q-source>Publisher documentation</a> · <a href="data/psc/ar1q.csv" download data-ar1q-raw>Download the full published file (CSV)</a></p>
+  <section id="regional-hiring-and-workforce" aria-labelledby="ar1b-title">
+    <style>
+      #regional-hiring-and-workforce{border-top:2px solid #b23844;padding-top:1rem;margin-top:1.25rem;min-width:0}
+      #regional-hiring-and-workforce label{display:block;max-width:18rem;margin-block:.75rem}
+      #regional-hiring-and-workforce select{display:block;max-width:100%;width:100%}
+      #regional-hiring-and-workforce table{width:100%;table-layout:fixed}
+      #regional-hiring-and-workforce th,#regional-hiring-and-workforce td{overflow-wrap:anywhere}
+      #regional-hiring-and-workforce th[scope="row"]{text-align:start}
+      #regional-hiring-and-workforce td{text-align:end}
+      #regional-hiring-and-workforce button{margin-block:.65rem}
+    </style>
+    <h3 id="ar1b-title" data-ar1b-title>Hiring and workforce size by region</h3>
+    <p data-ar1b-intro>See how much hiring took place in each region and how many people were in its workforce on March 31.</p>
+    <p data-ar1b-scope>Hiring counts activities during the fiscal year. Workforce counts people on March 31. These figures use different measures. Do not divide one by the other to calculate a hiring rate. Both cover organizations subject to the Public Service Employment Act and include indeterminate and term employees, casual workers and students. The National Capital Region is separate from the rest of Ontario and Quebec. Unknown means the region was not recorded.</p>
+    <div data-ar1b-reader data-no-visual></div>
+    <noscript><p>Use the published file below. / Utilisez le fichier publié ci-dessous.</p></noscript>
+    <p>GC-0185: <a data-ar1b-source href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/76a47801-dbda-422c-bc4b-0a0304b05bb9">Public Service Commission dataset</a> · <a data-ar1b-method href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html">Publisher methodology</a> · <a data-ar1b-full href="data/psc/ar1b.csv" download>Download the full published file (CSV)</a></p>
+  </section>
+  <section id="staffing-first-official-language-region" aria-labelledby="ar1dd-title">
+    <style>
+      #staffing-first-official-language-region{border-top:2px solid #b23844;padding-top:1rem;margin-top:1.25rem;min-width:0}
+      #staffing-first-official-language-region .ar1dd-controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:.8rem}
+      #staffing-first-official-language-region .ar1dd-controls label{flex:1 1 12rem;min-width:0}
+      #staffing-first-official-language-region select{display:block;width:100%;max-width:100%}
+      #staffing-first-official-language-region table{width:100%;table-layout:fixed}
+      #staffing-first-official-language-region th,#staffing-first-official-language-region td{overflow-wrap:anywhere}
+      #staffing-first-official-language-region th:first-child{width:48%;text-align:start}
+      #staffing-first-official-language-region td:last-child{text-align:end}
+      #staffing-first-official-language-region button{margin-block:.65rem}
+    </style>
+    <h3 id="ar1dd-title" data-ar1dd-title>Staffing by first official language and region</h3>
+    <p data-ar1dd-intro>Choose a fiscal year and region to see four kinds of staffing activity by recorded first official language.</p>
+    <p data-ar1dd-scope>These are counts of staffing activities, not people, language proficiency or chances of appointment. They cover indeterminate and term staffing. Casual and student hires and acting appointments shorter than four months are excluded. Lateral and downward transfers include deployments.</p>
+    <p data-ar1dd-missing>“Unknown” means the region or first official language was not recorded, depending on the column. If a combination does not appear, no count was published for it. That does not mean zero.</p>
+    <div data-ar1dd-reader data-no-visual></div>
+    <noscript><p>Use the published file below. / Utilisez le fichier publié ci-dessous.</p></noscript>
+    <p>GC-0212: <a data-ar1dd-source href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/f252ee8f-77bd-4c6f-9427-bfba04834e43">Public Service Commission dataset</a> · <a data-ar1dd-method href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html">Publisher methodology</a> · <a data-ar1dd-full href="data/psc/ar1dd.csv" download>Download the full published file (CSV)</a></p>
+  </section>
+  <section id="historical-staffing-position-language-requirements" aria-labelledby="ar1ee-title">
+    <style>
+      #historical-staffing-position-language-requirements{border-top:2px solid #b23844;padding-top:1rem;margin-top:1.25rem;min-width:0}
+      #historical-staffing-position-language-requirements .ar1ee-controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:.8rem}
+      #historical-staffing-position-language-requirements .ar1ee-controls label{flex:1 1 12rem;min-width:0}
+      #historical-staffing-position-language-requirements select{display:block;width:100%;max-width:100%}
+      #historical-staffing-position-language-requirements table{width:100%;table-layout:fixed}
+      #historical-staffing-position-language-requirements th,#historical-staffing-position-language-requirements td{overflow-wrap:anywhere}
+      #historical-staffing-position-language-requirements thead th:first-child{width:46%}
+      #historical-staffing-position-language-requirements th[scope="row"]{text-align:start}
+      #historical-staffing-position-language-requirements th[scope="rowgroup"]{text-align:start;border-top:1px solid currentColor}
+      #historical-staffing-position-language-requirements td:last-child{text-align:end}
+      #historical-staffing-position-language-requirements button{margin-block:.65rem}
+    </style>
+    <h3 id="ar1ee-title" data-ar1ee-title>Position language requirements in staffing, 2015 to 2017</h3>
+    <p data-ar1ee-intro>Choose a fiscal year and region to see how the published staffing activities break down by the language requirements of the position and the employee’s recorded first official language.</p>
+    <p data-ar1ee-scope>The Commission stopped publishing this table after 2016–17 because it changed how it collected the data. Use it as a historical snapshot. Do not compare these counts with the table above as a trend. The two tables show different breakdowns and may count some of the same activities.</p>
+    <p data-ar1ee-limits>These counts cover indeterminate and term staffing activities, not individual people or measures of language proficiency. They exclude casual and student hires and acting appointments shorter than four months. Internal staffing includes lateral and downward movements, including deployments.</p>
+    <p data-ar1ee-missing>The Commission reported unknown position language requirements for 32% of external hires in 2016–17 (5,541), compared with 2.7% in 2015–16 (374), after the switch to the Phoenix pay system. Unknown region and unknown first official language are separate fields. An absent combination has no published count. It does not mean zero.</p>
+    <div data-ar1ee-reader data-no-visual></div>
+    <noscript><p>Use the published file below. / Utilisez le fichier publié ci-dessous.</p></noscript>
+    <p>GC-0213: <a data-ar1ee-source href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/427d9c22-091b-455b-856a-9ceb43e672b1">Public Service Commission dataset</a> · <a data-ar1ee-method href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html">Publisher methodology</a> · <a data-ar1ee-full href="data/psc/CFPPSC_AR1EE.csv" download>Download the full published file (CSV)</a></p>
+  </section>
+</section>
+
+<section id="acting-appointments-by-occupation" class="cta-section" aria-labelledby="ar1bb-title">
+  <style>
+    #acting-appointments-by-occupation{border-top:2px solid #b23844;padding-top:1rem;min-width:0}
+    #acting-appointments-by-occupation .ar1bb-controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:1rem;min-width:0}
+    #acting-appointments-by-occupation .ar1bb-controls label{flex:1 1 13rem;min-width:0}
+    #acting-appointments-by-occupation select{display:block;width:100%;max-width:100%}
+    #acting-appointments-by-occupation table{width:100%;table-layout:fixed}
+    #acting-appointments-by-occupation td,#acting-appointments-by-occupation th{overflow-wrap:anywhere}
+    #acting-appointments-by-occupation td:last-child,#acting-appointments-by-occupation th:last-child{text-align:right;width:33%}
+    #acting-appointments-by-occupation button{margin-top:.65rem}
+  </style>
+  <h2 id="ar1bb-title">Acting appointments by occupational group</h2>
+  <p data-ar1bb-intro>Choose a fiscal year and region to see the published number of acting appointments for each occupational group.</p>
+  <p data-ar1bb-scope>Counts are staffing activities, not individual people or appointment rates. The series covers term and indeterminate staffing and excludes acting appointments shorter than four months, casual workers and students. The Executive (EX) category includes EX and GX appointments. The National Capital Region is separate from the rest of Ontario and Quebec. Unknown means the regional indicator is missing. An occupation without a published result is not shown; that does not mean zero.</p>
+  <div data-ar1bb-reader data-no-visual></div>
+  <noscript><p>Use the original file below. / Utilisez le fichier original ci-dessous.</p></noscript>
+  <p>GC-0210: <a data-ar1bb-source href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/ded1b8b4-df88-4149-87f0-b28c9006e29f">Publisher dataset</a> · <a href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html" data-ar1bb-method>Publisher methodology</a> · <a href="data/psc/ar1bb.csv" download data-ar1bb-original>Download the full published file (CSV)</a></p>
+</section>
+
+<section id="lateral-downward-transfers-by-occupation" class="cta-section" aria-labelledby="ar1bb-moves-title">
+  <style>
+    #lateral-downward-transfers-by-occupation{border-top:2px solid #b23844;padding-top:1rem;min-width:0}
+    #lateral-downward-transfers-by-occupation .ar1bb-moves-controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:1rem;min-width:0}
+    #lateral-downward-transfers-by-occupation .ar1bb-moves-controls label{flex:1 1 13rem;min-width:0}
+    #lateral-downward-transfers-by-occupation select{display:block;width:100%;max-width:100%}
+    #lateral-downward-transfers-by-occupation table{width:100%;table-layout:fixed}
+    #lateral-downward-transfers-by-occupation td,#lateral-downward-transfers-by-occupation th{overflow-wrap:anywhere}
+    #lateral-downward-transfers-by-occupation td:last-child,#lateral-downward-transfers-by-occupation th:last-child{text-align:right;width:33%}
+    #lateral-downward-transfers-by-occupation button{margin-top:.65rem}
+  </style>
+  <h2 id="ar1bb-moves-title">Lateral and downward moves by occupational group</h2>
+  <p data-ar1bb-moves-intro>Choose a fiscal year and region to see how many moves the Public Service Commission recorded for each occupational group.</p>
+  <p data-ar1bb-moves-scope>These counts cover lateral and downward moves together, including deployments. The Commission cannot separate them in these data. They count staffing activities, not people or appointment rates. The series includes term and indeterminate staffing and excludes casual and student hires. The Executive (EX) category includes EX and GX appointments. Unknown means the region was not recorded. No published result does not mean zero.</p>
+  <div data-ar1bb-moves-reader data-no-visual></div>
+  <noscript><p>Use the original file below. / Utilisez le fichier original ci-dessous.</p></noscript>
+  <p>GC-0210: <a data-ar1bb-moves-source href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/ded1b8b4-df88-4149-87f0-b28c9006e29f">Publisher dataset</a> · <a href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html" data-ar1bb-moves-method>Publisher methodology</a> · <a href="data/psc/ar1bb.csv" download data-ar1bb-moves-original>Download the full published file, all activity types (CSV)</a></p>
+</section>
+<section id="hiring-promotions-by-occupation" class="cta-section" aria-labelledby="ar1bb-hp-title">
+  <style>
+    #hiring-promotions-by-occupation{border-top:2px solid #b23844;padding-top:1rem;min-width:0}
+    #hiring-promotions-by-occupation .ar1bb-hp-filters{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:1rem;min-width:0}
+    #hiring-promotions-by-occupation .ar1bb-hp-filters label{flex:1 1 11rem;min-width:0}
+    #hiring-promotions-by-occupation select{display:block;width:100%;max-width:100%}
+    #hiring-promotions-by-occupation table{width:100%;table-layout:fixed}
+    #hiring-promotions-by-occupation td,#hiring-promotions-by-occupation th{overflow-wrap:anywhere}
+    #hiring-promotions-by-occupation td:last-child,#hiring-promotions-by-occupation th:last-child{text-align:right;width:33%}
+    #hiring-promotions-by-occupation [data-ar1bb-hp-held]{text-align:start;font-size:.925em}
+    #hiring-promotions-by-occupation button{margin-top:.65rem}
+  </style>
+  <h2 id="ar1bb-hp-title" data-ar1bb-hp-title>Hiring and promotions by occupational group</h2>
+  <p data-ar1bb-hp-lead>Choose an activity, fiscal year and region to see the counts the Public Service Commission published for each occupational group.</p>
+  <p data-ar1bb-hp-scope>These counts are staffing activities, not people or appointment rates. The source covers term and indeterminate staffing and excludes casual and student hires. The Executive (EX) category includes EX and GX appointments. Unknown means the region was not recorded. Unlisted results are not zero.</p>
+  <p data-ar1bb-hp-held>For three results in the National Capital Region, the publisher lists two counts under the same Executive label. The table does not choose or combine them. Both entries are in the original file.</p>
+  <div data-ar1bb-hp data-no-visual></div>
+  <noscript><p>Use the original file below. / Utilisez le fichier original ci-dessous.</p></noscript>
+  <p>GC-0210: <a data-ar1bb-hp-source href="https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/ded1b8b4-df88-4149-87f0-b28c9006e29f">Publisher dataset</a> · <a href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html" data-ar1bb-hp-method>Publisher methodology</a> · <a href="data/psc/ar1bb.csv" download data-ar1bb-hp-full>Download the full published file, all activity types (CSV)</a></p>
+</section>
+<section id="historical-staffing-by-occupation" class="cta-section" aria-labelledby="ar1p-title">
+  <style>
+    #historical-staffing-by-occupation{border-top:2px solid #b23844;padding-top:1rem;min-width:0}
+    #historical-staffing-by-occupation .ar1p-controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:1rem}
+    #historical-staffing-by-occupation label{flex:1 1 12rem;min-width:0}
+    #historical-staffing-by-occupation select{display:block;width:100%;max-width:100%}
+    #historical-staffing-by-occupation table{width:100%;table-layout:fixed}
+    #historical-staffing-by-occupation td,#historical-staffing-by-occupation th{overflow-wrap:anywhere}
+    #historical-staffing-by-occupation td:last-child,#historical-staffing-by-occupation thead th:last-child{text-align:right;width:35%}
+    #historical-staffing-by-occupation button{margin-top:.65rem}
+  </style>
+  <h2 id="ar1p-title"><span lang="en" class="gce-next-en">Historical staffing by occupational group</span><span lang="fr" class="gce-next-fr">Historique de la dotation par groupe professionnel</span></h2>
+  <p lang="en" class="gce-next-en">See how many external appointments, promotions, acting appointments, or lateral and downward moves the Public Service Commission recorded for each occupational group. This table has overall counts from fiscal years 2015–16 to 2017–18. It does not break them down by region.</p>
+  <p lang="fr" class="gce-next-fr">Voyez combien de nominations externes, de promotions, de nominations intérimaires et de mutations latérales ou régressives la Commission de la fonction publique a enregistrées pour chaque groupe professionnel. Ce tableau présente les nombres globaux de 2015–2016 à 2017–2018, sans ventilation par région.</p>
+  <p lang="en" class="gce-next-en">These are counts of activities, not people or rates. They cover term and indeterminate staffing, not casual or student hires. Acting appointments shorter than four months are excluded. Lateral and downward moves include deployments; the source cannot separate them. A group without a published result does not mean zero.</p>
+  <p lang="fr" class="gce-next-fr">Il s’agit de nombres d’activités, et non de personnes ou de taux. Ils couvrent la dotation à durée déterminée ou indéterminée, mais pas l’embauche de personnel occasionnel ni d’étudiants. Les nominations intérimaires de moins de quatre mois sont exclues. La source ne permet pas de distinguer les mutations des autres mouvements latéraux ou régressifs. L’absence d’un résultat publié ne signifie pas zéro.</p>
+  <p lang="en" class="gce-next-en">The original file lists two counts for Executive promotions in 2015–16 under identical labels. This table does not choose or combine them.</p>
+  <p lang="fr" class="gce-next-fr">Le fichier original contient deux nombres de promotions dans le groupe de la direction pour 2015–2016 sous le même libellé. Le tableau ne retient ni ne combine ces nombres.</p>
+  <div data-ar1p-reader data-no-visual></div>
+  <p>GC-0199: <a href="data/open-canada-2026-11/psc-hiring-staffing-ar1-legacy/psc-ar1p-staffing-activities-by-type-and-occupational-group-to-2018.csv" download><span lang="en" class="gce-next-en">Download the full published file (CSV)</span><span lang="fr" class="gce-next-fr">Télécharger le fichier publié au complet (CSV)</span></a> · <a lang="en" class="gce-next-en" href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html">Publisher methodology</a><a lang="fr" class="gce-next-fr" href="https://www.canada.ca/fr/commission-fonction-publique/services/publications/activites-embauche-dotation-loi-emploi-fonction-publique.html">Méthode de la source</a></p>
+</section>
+<section id="appointments-by-type-and-equity-group" class="cta-section" aria-labelledby="gc0303-title">
+  <style>
+    #appointments-by-type-and-equity-group{border-top:2px solid #b23844;padding-top:1rem;min-width:0}
+    #appointments-by-type-and-equity-group :is(th,td){overflow-wrap:anywhere;text-align:start}
+    #appointments-by-type-and-equity-group table{width:100%;table-layout:fixed}
+    #appointments-by-type-and-equity-group select{display:block;width:100%;max-width:30rem}
+    #appointments-by-type-and-equity-group .gc0303-table{overflow:auto;margin-block:1rem}
+    html[lang^="fr"] #appointments-by-type-and-equity-group .gc0303-en,
+    html:not([lang^="fr"]) #appointments-by-type-and-equity-group .gc0303-fr{display:none}
+  </style>
+  <h2 id="gc0303-title"><span lang="en" class="gc0303-en">Who received advertised and non-advertised appointments?</span><span lang="fr" class="gc0303-fr">Qui a obtenu une nomination annoncée ou non annoncée?</span></h2>
+  <p lang="en" class="gc0303-en">See what share of appointments went to each group through advertised and non-advertised processes from 2013–14 to 2022–23. Each percentage uses all appointments of that type as its base. The shares are not promotion rates or percentages of a group’s workforce.</p>
+  <p lang="fr" class="gc0303-fr">Consultez la part des nominations annoncées et non annoncées attribuées à chaque groupe de 2013-2014 à 2022-2023. Chaque pourcentage est calculé sur l’ensemble des nominations du même type. Il ne s’agit ni de taux de promotion ni de pourcentages de l’effectif d’un groupe.</p>
+  <p lang="en" class="gc0303-en">The study covers organizations that use the Commission’s appointment authority under the Public Service Employment Act. It excludes separate agencies, terms shorter than three months and training programs. Subgroup counts combine both appointment types and count appointments, not people. The source suppresses subgroup results with fewer than 10 observations.</p>
+  <p lang="fr" class="gc0303-fr">L’étude porte sur les organisations qui utilisent le pouvoir de nomination de la Commission en vertu de la Loi sur l’emploi dans la fonction publique. Elle exclut les organismes distincts, les emplois de moins de trois mois et les programmes de formation. Les nombres par sous-groupe regroupent les deux types de nominations et comptent les nominations, non les personnes. La source supprime les résultats des sous-groupes comptant moins de 10 observations.</p>
+  <p lang="en" class="gc0303-en">One subgroup is not included because the English and French source tables name different groups for the same figures.</p>
+  <p lang="fr" class="gc0303-fr">Un sous-groupe est exclu parce que les tableaux sources en anglais et en français attribuent les mêmes chiffres à des groupes différents.</p>
+  <div data-gc0303-reader data-no-visual></div>
+  <p><span lang="en" class="gc0303-en"><a href="https://www.canada.ca/en/public-service-commission/services/publications/open-info/non-advertised-appointments-employment-equity-group-fiscal-years-2013-2023.html">Original Public Service Commission study (GC-0303)</a> · <a href="data/psc-appointments-by-type/gc-0303-appointments-by-type.csv" download>Download extracted results (CSV, bilingual)</a></span><span lang="fr" class="gc0303-fr"><a href="https://www.canada.ca/fr/commission-fonction-publique/services/publications/open-info/nominations-non-annoncees-selon-groupe-equite-matiere-emploi-exercices-financiers-2013-2023.html">Étude originale de la Commission de la fonction publique (GC-0303)</a> · <a href="data/psc-appointments-by-type/gc-0303-appointments-by-type.csv" download>Télécharger les résultats extraits (CSV bilingue)</a></span></p>
+  <script defer src="assets/gc-0303-appointments-by-type.js"></script>
+</section>
 <section id="wave3-psc" class="gce-wave-mount" data-gce-wave="wave3" data-gce-views="psc_ar1_org_activities,psc_dashboard_org_flows,psc_ar1_separations_and_ex_lang,psc_priority_vha_drf,psc_ar6_applicants_and_audits,psc_special_studies_ee">
   <p><a href="data/wave3-psc-staffing-2026-12/psc-ar1-staffing-activities-and-org-flows.csv">Download verified PSC staffing CSV dataset / Télécharger le fichier CSV vérifié de la CFP</a></p>
 </section>
 
+<section id="snps-2025-barriers-participation" class="gce-2025-survey-detail" aria-labelledby="snps-2025-barriers-participation-title">
+  <style>
+    html[lang^="fr"] :is(a[href="#snps-2025-barriers-participation"],#snps-2025-barriers-participation-title) .snps-detail-en,
+    html:not([lang^="fr"]) :is(a[href="#snps-2025-barriers-participation"],#snps-2025-barriers-participation-title) .snps-detail-fr{display:none}
+  </style>
+  <h2 id="snps-2025-barriers-participation-title"><span lang="en" class="snps-detail-en">Staffing survey: barriers and participation</span><span lang="fr" class="snps-detail-fr">Sondage sur la dotation : obstacles et participation</span></h2>
+<section id="snps-2025-staffing-barrier-stages" class="cta-section" data-no-visual aria-labelledby="snps-stages-title">
+  <style>
+        #snps-2025-staffing-barrier-stages{border-top:2px solid #b23844;padding-top:1rem;min-width:0}
+        #snps-2025-staffing-barrier-stages label,#snps-2025-staffing-barrier-stages select{display:block}
+        #snps-2025-staffing-barrier-stages select{max-width:100%;margin-bottom:.55rem}
+        #snps-2025-staffing-barrier-stages table{width:100%;table-layout:fixed}
+        #snps-2025-staffing-barrier-stages :is(th,td){overflow-wrap:anywhere}
+        #snps-2025-staffing-barrier-stages th[scope=row]{text-align:start}
+        #snps-2025-staffing-barrier-stages td{text-align:end}
+        html[lang^=fr] #snps-2025-staffing-barrier-stages [lang=en],html:not([lang^=fr]) #snps-2025-staffing-barrier-stages [lang=fr]{display:none}
+      </style>
+      <h2 id="snps-stages-title"><span lang="en">Where were staffing barriers reported?</span><span lang="fr">À quelles étapes a-t-on signalé des obstacles à la dotation?</span></h2>
+  <p><span lang="en">2025 Staffing and Non-Partisanship Survey. These results describe federal public service respondents who said they experienced biases or barriers in a staffing process. They could select more than one stage. Percentages do not add to 100%.</span><span lang="fr">Sondage sur la dotation et l’impartialité politique de 2025. Ces résultats concernent les répondants de la fonction publique fédérale qui ont indiqué avoir subi des préjugés ou des obstacles dans un processus de dotation. Ils pouvaient choisir plusieurs étapes. Les pourcentages ne s’additionnent pas à 100 %.</span></p>
+  <p><span lang="en">Weighted bases are not headcounts. These are survey responses, not rates for all candidates. An unpublished result is not zero.</span><span lang="fr">Les bases pondérées ne sont pas des nombres de personnes. Il s’agit de réponses au sondage, non de taux pour l’ensemble des candidats. Un résultat non publié ne signifie pas zéro.</span></p>
+  <div data-snps-stages-view></div>
+  <p><a href="data/snps-2025-staffing-barrier-stages.csv" download><span lang="en">Download all stages and groups (bilingual CSV)</span><span lang="fr">Télécharger toutes les étapes et tous les groupes (CSV bilingue)</span></a></p>
+  <p><a lang="en" href="https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22">Public Service Commission datasets</a><a lang="fr" href="https://ouvert.canada.ca/data/fr/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22">Jeux de données de la Commission de la fonction publique</a></p>
+</section>
+<section id="snps-2025-promotion-reasons" class="cta-section" aria-labelledby="snps-promotion-title">
+  <style>
+    #snps-2025-promotion-reasons{border-top:2px solid #b23844;padding-top:1rem;min-width:0}
+    html:not([lang^="fr"]) #snps-2025-promotion-reasons .spr-fr,html[lang^="fr"] #snps-2025-promotion-reasons .spr-en{display:none}
+    #snps-2025-promotion-reasons [data-spr-controls]{display:flex;flex-wrap:wrap;gap:.75rem;margin-block:1rem}
+    #snps-2025-promotion-reasons [data-spr-controls]>div{flex:1 1 16rem;min-width:0}
+    #snps-2025-promotion-reasons [data-spr-controls] label{display:block}
+    #snps-2025-promotion-reasons select{display:block;width:100%;max-width:100%}
+    #snps-2025-promotion-reasons table{width:100%;table-layout:fixed}
+    #snps-2025-promotion-reasons td,#snps-2025-promotion-reasons th{overflow-wrap:anywhere}
+    #snps-2025-promotion-reasons td:not(:first-child){text-align:right}
+    #snps-2025-promotion-reasons button{margin-block:.6rem}
+  </style>
+  <h2 id="snps-promotion-title"><span lang="en" class="spr-en">Why employees did not take part in advertised promotion processes</span><span lang="fr" class="spr-fr">Pourquoi des employés n’ont pas participé à des processus annoncés de promotion</span></h2>
+  <p><span lang="en" class="spr-en">Choose a breakdown and a reason to compare published survey responses across the federal public service. The survey asked employees who said they did not take part in an advertised promotion process between April 1, 2024, and March 31, 2025.</span><span lang="fr" class="spr-fr">Choisissez une ventilation et une raison pour comparer les réponses publiées dans l’ensemble de la fonction publique fédérale. La question s’adressait aux employés ayant déclaré ne pas avoir participé à un processus annoncé de promotion du 1er avril 2024 au 31 mars 2025.</span></p>
+  <p><span lang="en" class="spr-en">Respondents could select more than one reason. Do not add the percentages. Groups can overlap. A published 0% can reflect rounding. These results do not show why a person received or did not receive a promotion. The weighted base applies to this question; it is not a count of people.</span><span lang="fr" class="spr-fr">Les répondants pouvaient choisir plusieurs raisons. Il ne faut pas additionner les pourcentages. Les groupes peuvent se chevaucher. Un résultat publié de 0 % peut être dû à l’arrondissement. Ces résultats n’expliquent pas pourquoi une personne a obtenu ou non une promotion. La base pondérée porte sur cette question; elle ne correspond pas à un nombre de personnes.</span></p>
+  <div data-spr-app data-no-visual></div>
+  <noscript><p><span lang="en" class="spr-en">Use the full results download below.</span><span lang="fr" class="spr-fr">Téléchargez le fichier complet ci-dessous.</span></p></noscript>
+  <p>
+    <a href="assets/snps-2025-promotion-reasons.csv" download><span lang="en" class="spr-en">Download all published results in this view (CSV)</span><span lang="fr" class="spr-fr">Télécharger tous les résultats publiés de cette section (CSV)</span></a>
+    <span aria-hidden="true"> · </span>
+    <a href="https://www.canada.ca/en/public-service-commission/services/staffing-and-non-partisanship-survey/2025-staffing-non-partisanship-survey.html" lang="en" class="spr-en">2025 survey questions and eligibility</a><a href="https://www.canada.ca/fr/commission-fonction-publique/services/sondage-dotation-et-impartialite-politique/sondage-dotation-impartialite-politique-2025.html" lang="fr" class="spr-fr">Questions et admissibilité au sondage de 2025</a>
+  </p>
+</section>
+<section id="snps-2025-assessment-accommodation-disability" class="cta-section" aria-labelledby="snad-title" data-no-visual>
+  <style>
+    #snps-2025-assessment-accommodation-disability {border-top:2px solid #b23844;padding-top:1rem;min-width:0}
+    #snps-2025-assessment-accommodation-disability label,#snps-2025-assessment-accommodation-disability select {display:block}
+    #snps-2025-assessment-accommodation-disability select {max-width:100%;margin-bottom:.65rem}
+    #snps-2025-assessment-accommodation-disability table {width:100%;table-layout:fixed}
+    #snps-2025-assessment-accommodation-disability :is(th,td) {overflow-wrap:anywhere}
+    #snps-2025-assessment-accommodation-disability th[scope=row] {text-align:start}
+    #snps-2025-assessment-accommodation-disability td {text-align:end}
+    html[lang^=fr] #snps-2025-assessment-accommodation-disability [data-snad-en],html:not([lang^=fr]) #snps-2025-assessment-accommodation-disability [data-snad-fr] {display:none}
+  </style>
+  <h3 id="snad-title"><span data-snad-en lang="en">Why employees did not ask for assessment accommodation</span><span data-snad-fr lang="fr">Pourquoi des employés n’ont pas demandé de mesures d’adaptation en matière d’évaluation</span></h3>
+  <p><span data-snad-en lang="en">The 2025 survey asked federal employees why they did not ask for assessment accommodation they needed between April 1, 2024, and March 31, 2025. This covers staffing processes and second language evaluations. Choose a disability status or type to see the published reasons.</span><span data-snad-fr lang="fr">Le sondage de 2025 a demandé aux employés fédéraux pourquoi ils n’avaient pas demandé les mesures d’adaptation en matière d’évaluation dont ils avaient besoin entre le 1er avril 2024 et le 31 mars 2025. Cela concerne les processus de dotation et les évaluations de langue seconde. Choisissez une situation ou un type de handicap pour voir les raisons publiées.</span></p>
+  <p><span data-snad-en lang="en">Respondents could choose more than one reason. Some disability groups overlap. Do not add the percentages. The weighted base accounts for non-response and is not a headcount. These results do not show how often requests were refused or describe general workplace accommodation.</span><span data-snad-fr lang="fr">Les personnes répondantes pouvaient choisir plus d’une raison. Certains groupes liés au handicap se recoupent. N’additionnez pas les pourcentages. La base pondérée tient compte de la non-réponse et ne correspond pas à un nombre de personnes. Les résultats ne montrent pas à quelle fréquence les demandes ont été refusées et ne décrivent pas les mesures d’adaptation générales en milieu de travail.</span></p>
+  <div data-snad-app data-no-visual><noscript><p><span data-snad-en lang="en">Download the published results below.</span><span data-snad-fr lang="fr">Téléchargez les résultats publiés ci-dessous.</span></p></noscript></div>
+  <p>
+    <a href="assets/snps-2025-assessment-accommodation-disability.csv" download><span data-snad-en lang="en">Download all disability results (bilingual CSV)</span><span data-snad-fr lang="fr">Télécharger tous les résultats sur le handicap (CSV bilingue)</span></a>
+    <span aria-hidden="true"> · </span>
+    <a data-snad-en lang="en" href="https://www.canada.ca/en/public-service-commission/services/staffing-and-non-partisanship-survey/2025-staffing-non-partisanship-survey.html">2025 survey questions</a><a data-snad-fr lang="fr" href="https://www.canada.ca/fr/commission-fonction-publique/services/sondage-dotation-et-impartialite-politique/sondage-dotation-impartialite-politique-2025.html">Questions du sondage de 2025</a>
+    <span aria-hidden="true"> · </span>
+    <a data-snad-en lang="en" href="https://www.canada.ca/en/public-service-commission/services/publications/2025-staffing-non-partisanship-survey.html">Public Service Commission report (Table 15)</a><a data-snad-fr lang="fr" href="https://www.canada.ca/fr/commission-fonction-publique/services/publications/sondage-dotation-impartialite-politique-2025.html">Rapport de la Commission de la fonction publique (tableau 15)</a>
+  </p>
+</section>
+</section>
 <section id="wave6-hist" class="gce-wave-mount" data-gce-wave="wave6" data-gce-views="snps2025_contextual_cuts,snps_historical_2017_2025,snps2021_and_adai_annex_d">
   <p><a href="data/wave6-historical-2026-12/snps-2025-contextual-demographics-fol-region-age-tenure-education-family-religion.csv">Download verified historical CSV dataset / Télécharger le fichier CSV vérifié</a></p>
 </section>
 <section id="wave8-pses-data" class="gce-wave-mount" data-gce-wave="wave8" data-gce-views="snps_2023_vs_2025_subgroups,snps2025_occ_groups">
   <p><a href="data/wave8-pses-data-2026-12/snps-2023-vs-2025-vm-subgroups-and-disability-trends.csv">Download verified Wave 8 CSV dataset / Télécharger le fichier CSV vérifié (vague 8)</a></p>
 </section>
+<!-- gce-placements:start (generated by scripts/apply-view-placements.py from data/placements; edit those files, not this block) -->
+<div class="gce-placed-group">
+<section class="gce-wave-mount gce-placed" id="gce-placed-staffing-equity-funnel" data-gce-placement="staffing-equity-funnel" data-gce-wave="wave3" data-gce-views="psc_ar4_equity_funnel,psc_ar1_students_youth">
+  <p><strong>PSC AR4: Applicants, appointments and student hiring by employment equity group</strong></p>
+  <p><a href="data/wave3-psc-staffing-2026-12/psc-ar4-equity-funnel-cross-placed.csv">Download the published table (CSV) / Télécharger le tableau publié (CSV)</a> · <a href="https://www.canada.ca/en/public-service-commission/services/publications/employment-equity-designated-groups-public-service-employment-act.html">Publisher source / Source de l’éditeur</a></p>
+</section>
+</div>
+<!-- gce-placements:end -->
+
 </main>
-<script src="staffing.js?v=20261207-student-shares"></script>
-<script src="gc-ar1-staffing.js" defer></script>
+<script src="staffing.js?v=20261210-advertisements-scope"></script>
+<script src="assets/gc-ar1t-historical-recruitment.js" defer></script>
+<script src="assets/gc-ar1aa-regional-transitions.js" defer></script>
+<script src="assets/gc-ar1p-historical-occupations.js" defer></script>
+<script src="gc-ar1-staffing.js?v=20261211-activity-units" defer></script>
+<script src="assets/gc-ar1q-staffing.js" defer></script>
+<script src="assets/gc-ar1b-hiring-population.js" defer></script>
+<script src="assets/gc-ar1dd-staffing-language.js" defer></script>
+<script src="assets/gc-ar1ee-staffing-position-language.js" defer></script>
+<script src="assets/gc-ar1bb-acting-occupations.js" defer></script>
+<script src="assets/gc-ar1bb-lateral-moves.js" defer></script>
+<script src="assets/gc-ar1bb-hiring-promotions.js" defer></script>
 <script src="assets/snps-2021-question-lookup.js" defer></script>
 <script src="assets/snps-wave1-subgroups.js?v=20261207" defer></script>
 <script src="gc-workspace.js?v=20261206-one-header"></script>
 <script defer src="assets/gc-waves-evidence.js"></script>
+<script src="assets/snps-2025-staffing-barrier-stages.js" defer></script>
+<script defer src="assets/snps-2025-promotion-reasons.js"></script>
+<script defer src="assets/snps-2025-assessment-accommodation-disability.js"></script>
 </body>
 </html>

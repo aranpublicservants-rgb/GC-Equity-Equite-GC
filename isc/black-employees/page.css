@@ -46,3 +46,98 @@ html[data-theme="contrast"] .isc-black-evidence a{color:#ff0}
 .isc-black-evidence #main .page-heading > .isc-overview-stat {
   font-size: 1rem;
 }
+
+/* Hide the duplicate sibling only while the shared language button is installed. Keep its client rectangle for the shared handler. */
+.isc-black-evidence:has(.gce-global-language:not([hidden])) .isc-black-native-language{visibility:hidden}
+
+/* Cross-source time series: staffing activity and survey answers on one axis. */
+.isc-trend-figure {
+  margin: 1.1rem 0 1.4rem;
+  padding: 0;
+  border: 0;
+}
+.isc-trend-figure > figcaption {
+  font-weight: 700;
+  margin: 0 0 .5rem;
+}
+.isc-trend-panels {
+  display: grid;
+  gap: .8rem;
+}
+@media (min-width: 900px) {
+  .isc-trend-panels { grid-template-columns: 1fr 1fr; }
+}
+.isc-trend-panel {
+  --isc-trend-primary: #173044;
+  --isc-trend-secondary: #2D6099;
+  --isc-trend-grid: #e3e9ed;
+  --isc-trend-axis: #486174;
+  border: 1px solid #c2d0d5;
+  border-radius: 8px;
+  background: #fff;
+  padding: .7rem .8rem .55rem;
+}
+@media (width < 900px) {
+  .isc-trend-panel + .isc-trend-panel {
+    border-block-start: 2px solid var(--gc-equity-red,#b23844);
+  }
+}
+.isc-black-evidence .isc-trend-panel > :is(.isc-trend-title,.isc-trend-note) {
+  display: block;
+}
+.isc-black-evidence .isc-trend-panel > .isc-trend-legend {
+  display: flex;
+}
+.isc-trend-title {
+  margin: 0 0 .45rem;
+  font-weight: 600;
+  font-size: .95rem;
+  line-height: 1.3;
+}
+.isc-trend-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.isc-trend-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .9rem;
+  margin: .35rem 0 0;
+  font-size: .82rem;
+}
+.isc-trend-key {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+.isc-trend-key i {
+  display: inline-block;
+  width: 1.5rem;
+  border-top-width: 3px;
+  border-top-style: solid;
+}
+.isc-trend-note,
+.isc-trend-caption {
+  font-size: .82rem;
+  line-height: 1.4;
+  margin: .45rem 0 0;
+}
+html[data-theme="dark"] .isc-trend-panel {
+  --isc-trend-primary: #cfe4f7;
+  --isc-trend-secondary: #7fb8e8;
+  --isc-trend-grid: #34505f;
+  --isc-trend-axis: #b9cede;
+  background: #172631;
+  border-color: #3d5c72;
+}
+html[data-theme="contrast"] .isc-trend-panel {
+  --isc-trend-primary: #fff;
+  --isc-trend-secondary: #ff0;
+  --isc-trend-grid: #9aa4ab;
+  --isc-trend-axis: #fff;
+  background: #000;
+  border-color: #fff;
+  border-width: 2px;
+}
+[data-content="trends"] tbody :is(th,td):first-child { white-space: nowrap; }

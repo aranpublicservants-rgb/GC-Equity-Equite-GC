@@ -118,6 +118,8 @@ for org,rec in series['orgs'].items():
 assert all(set(q)<=set(snps['questions']) and all(isinstance(x,int) and 0<=x<=100 for x in q.values()) for rec in snps['orgs'].values() for g,q in rec.items() if g!='fr')
 # Public Service Commission files: each CSV matches the inventory checksum and the derived JSON files are current.
 subprocess.run(['python3','scripts/build-psc-data.py','--check'],cwd=ROOT,check=True,capture_output=True)
+# The compact acting cut is generated data, not an original PSC publisher file.
+subprocess.run(['python3','scripts/build-gc0210-acting-occupations.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['python3','scripts/build-staffing-static.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['python3','scripts/build-sources-static.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['python3','scripts/build-executive-population.py','--check'],cwd=ROOT,check=True)
@@ -221,6 +223,9 @@ for name in ['gc-workspace.js','gc-workspace.css','gc-dashboard.css','gc-dashboa
         assert phrase not in text.lower(),f'internal wording: {name}'
 # Where the data agree: recalculate the links between sources from the published files and fail if the page data differ.
 subprocess.run(['python3','scripts/build-where-data-agree.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/apply-view-placements.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/build-source-page-coverage.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/apply-table-switches.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['node','scripts/check-workspace.mjs'],cwd=ROOT,check=True)
 subprocess.run(['node','scripts/check-findings.js'],cwd=ROOT,check=True)
 print(f'PASS: all published pages, local assets, JavaScript, published-data checksums, {meta["totalRows"]:,} branch rows, {len(index["docs"])} search entries, {len(orgs)} Call to Action records with {len(findings)} findings checked against the data, {len(pcat['files'])} Public Service Commission files, and snapshot provenance')
@@ -240,6 +245,7 @@ subprocess.run(['python3','scripts/check-nov22-department-fixes.py'],cwd=ROOT,ch
 # Bilingual source-linked review catalogue, privacy and formula-safe exports.
 subprocess.run(["node","--check","assets/evidence-review.js"],cwd=ROOT,check=True)
 subprocess.run(["node","--test","tests/evidence-review.test.cjs"],cwd=ROOT,check=True)
+subprocess.run(["node","--test","tests/plain-search.test.cjs"],cwd=ROOT,check=True)
 # New supplementary official employer datasets: publisher scope, publication and local files.
 subprocess.run(["node","--check","assets/employer-equity-csv-viewer.js"],cwd=ROOT,check=True)
 subprocess.run(["node","--test","tests/employer-equity-sources.test.cjs"],cwd=ROOT,check=True)

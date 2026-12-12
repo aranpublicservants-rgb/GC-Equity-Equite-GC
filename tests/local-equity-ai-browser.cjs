@@ -71,8 +71,20 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
   await p.goto(base+'branch-equity.html?lang='+lang+'#q65-comparisons',{waitUntil:'domcontentloaded'});
   const comparisons=p.locator('#q65-comparisons');await comparisons.locator('#q65-gap-group').waitFor({state:'visible'});
   await comparisons.locator('#q65-gap-group').selectOption('Racialized');await comparisons.locator('#q65-gap-organization').selectOption('isc');
-  const firstLink=comparisons.locator('tbody a').first();await firstLink.waitFor({state:'visible'});const linked=new URL(await firstLink.getAttribute('href'));assert.equal(linked.searchParams.get('brorg'),'isc');assert.equal(linked.searchParams.get('brq'),'Q65');assert.equal(linked.searchParams.get('brpair'),'Racialized');
-  assert.ok(await comparisons.locator('tbody tr').count()>0);
+  const firstLink=comparisons.locator('tbody a').first();await firstLink.waitFor({state:'visible'});const linked=new URL(await firstLink.getAttribute('href'));
+  // ISC uses the dedicated exact-branch comparison link; verify the destination,
+  // selected group, department and branch, not the retired generic link format.
+  assert.ok(linked.pathname.endsWith('/branch-equity.html'));assert.equal(linked.hash,'#q65-comparisons');
+  assert.equal(linked.searchParams.get('q65org'),'isc');assert.equal(linked.searchParams.get('q65group'),'Racialized');assert.ok(linked.searchParams.get('q65branch'));assert.equal(linked.searchParams.get('lang'),lang);
+  const branchName=(await firstLink.innerText()).trim();assert.ok(branchName);
+  await p.goto(linked.href,{waitUntil:'domcontentloaded'});await comparisons.locator('#q65-gap-group').waitFor({state:'visible'});
+  assert.equal(await comparisons.locator('#q65-gap-organization').inputValue(),'isc');assert.equal(await comparisons.locator('#q65-gap-group').inputValue(),'Racialized');
+  await comparisons.locator('#q65-gap-selected-branch').getByRole('button').waitFor({state:'visible'});
+  assert.ok((await comparisons.locator('#q65-gap-selected-branch').innerText()).includes(branchName));assert.ok(await comparisons.locator('tbody tr').count()>0);
+  // Other departments retain the generic branch-reader contract.
+  await comparisons.locator('#q65-gap-organization').selectOption('dfo');
+  const dfoLink=comparisons.locator('tbody a').first();await dfoLink.waitFor({state:'visible'});const generic=new URL(await dfoLink.getAttribute('href'));
+  assert.equal(generic.searchParams.get('brorg'),'dfo');assert.equal(generic.searchParams.get('brq'),'Q65');assert.equal(generic.searchParams.get('brpair'),'Racialized');assert.ok(generic.searchParams.get('brunit'));assert.equal(generic.hash,'#branch-results');
   await p.goto(base+'accessibility-inclusion/?lang='+lang,{waitUntil:'domcontentloaded'});await p.waitForURL(u=>u.pathname.endsWith('/duty-to-accommodate/')&&u.hash==='#accessibility');await p.waitForFunction(l=>document.documentElement.lang===l,lang);await p.locator('h1').waitFor({state:'visible'});assert.match(await p.locator('h1').innerText(),lang==='fr'?/Accessibilité et obligation d’adaptation/:/Accessibility and the duty to accommodate/);
   const visible=await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2);assert.ok(visible,'Accessibility landing page horizontally overflows');
   assert.deepEqual(errors,[],lang+' '+width+' JS errors');

@@ -29,6 +29,29 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('.review-item').count(),50,'all 50 checks must render');
    assert.equal(await page.locator('.review-group').count(),5,'five areas must render');
    assert.equal(await page.locator('.review-item .item-number').first().innerText(),'01');
+   // Keep optional learning guides separate from the full 50 checks.
+   await page.locator('#review-role-guide > summary').click();
+   assert.equal(await page.locator('#review-role-guide > details').count(),4);
+   for(const id of ['employee','manager','hr','champion']){
+     const role=page.locator('#role-'+id);
+     await role.locator('summary').click();
+     assert.equal(await role.locator('h3').count(),4);
+     assert.equal(await role.locator('ul').first().locator('li').count(),3);
+     assert.ok(await role.locator('a').count()>=3);
+     await role.locator('summary').click();
+   }
+   await page.locator('#review-role-guide > summary').click();
+   await page.locator('#review-explainers > summary').click();
+   assert.equal(await page.locator('#review-explainers > details').count(),5);
+   await page.locator('#review-explainers > summary').click();
+   await page.locator('#review-quiz > summary').click();
+   assert.equal(await page.locator('#review-quiz fieldset').count(),3);
+   await page.locator('#review-quiz-q1 input[value="1"]').check();
+   assert.match(await page.locator('#review-quiz-feedback-1').innerText(),mode.lang==='fr'?/Une autre façon/:/Another way/);
+   await page.locator('#review-quiz-q1 input[value="0"]').check();
+   await page.locator('#review-quiz-q2 input[value="0"]').check();
+   await page.locator('#review-quiz-q3 input[value="1"]').check();
+   assert.match(await page.locator('#review-quiz-progress').innerText(),mode.lang==='fr'?/3 sur 3/:/3 of 3/);
    await page.selectOption('#review-group','survey');
    assert.equal(await page.locator('.review-item').count(),10,'one area has ten reviews');
    await page.selectOption('#review-group','all');
@@ -37,6 +60,8 @@ const server=http.createServer((req,res)=>{
    await note.fill('=1+2');
    assert.match(await page.locator('#review-count').innerText(),/1/);
    await page.locator('#gce-global-shell .gce-global-language').click();
+   assert.equal(await page.locator('#review-quiz-q3 input[value="1"]').isChecked(),true,'quiz choices survive language switch');
+   assert.match(await page.locator('#review-quiz-progress').innerText(),mode.lang==='en'?/3 sur 3/:/3 of 3/);
    assert.equal(await page.locator('#state-01').inputValue(),'followup','language switch must not erase selections');
    assert.equal(await page.locator('#note-01').inputValue(),'=1+2','language switch must not erase notes');
    assert.equal(await page.locator('html').getAttribute('lang'),mode.lang==='en'?'fr':'en');
@@ -50,6 +75,10 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('.review-item').count(),50);
    await page.reload();
    await page.locator('.review-item').first().waitFor();
+   assert.equal(await page.locator('#review-quiz input:checked').count(),0,'quiz answers must not persist after reload');
+   await page.locator('#review-quiz > summary').click();
+   assert.match(await page.locator('#review-quiz-progress').innerText(),mode.lang==='en'?/0 sur 3/:/0 of 3/);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+2),false,'learning aids must reflow');
    assert.equal(await page.locator('#state-01').inputValue(),'unreviewed','review status cannot persist after reload');
    assert.equal(await page.locator('#note-01').inputValue(),'','private notes cannot persist after reload');
    assert.deepEqual(errors,[],'browser JS errors: '+errors.join(' | '));

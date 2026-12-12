@@ -1,0 +1,18 @@
+year,department_en,department_fr,gc0102_code,gc0102_name_en,universe_en,universe_fr,total_population,total_calculated,non_executives,ex_01,ex_02,ex_03,ex_04,ex_05,executives,executives_calculated,exec_share_pct,exec_share_calculated,row_status
+2010,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,17711,yes,17510,83,80,27,9,2,201,,1.13,yes,published
+2011,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,18289,yes,18085,82,80,30,10,2,204,,1.12,yes,published
+2012,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,19012,yes,18809,86,79,27,9,2,203,,1.07,yes,published
+2013,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,18501,yes,18316,78,71,24,11,1,185,,1.0,yes,published
+2014,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,18259,yes,18088,71,65,23,10,2,171,,0.94,yes,published
+2015,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,17639,yes,17478,62,64,23,11,1,161,,0.91,yes,published
+2016,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,17172,yes,17015,52,73,21,10,1,157,,0.91,yes,published
+2017,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,17109,yes,16955,53,67,23,10,1,154,,0.9,yes,published
+2018,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,Not published,,17001,47,66,22,10,Not published,145,,Not published,,partially published
+2019,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,17482,yes,17329,48,66,27,11,1,153,,0.88,yes,published
+2020,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,17818,yes,17653,59,67,27,11,1,165,,0.93,yes,published
+2021,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,17904,yes,17735,62,66,29,11,1,169,,0.94,yes,published
+2022,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,17925,yes,17743,70,70,29,12,1,182,,1.02,yes,published
+2023,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,18527,yes,18334,70,87,24,11,1,193,,1.04,yes,published
+2024,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,18990,yes,18799,71,86,22,11,1,191,,1.01,yes,published
+2025,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,18902,yes,18713,67,84,25,12,1,189,,1.0,yes,published
+2026,Correctional Service Canada,Service correctionnel Canada,004,Correctional Service Canada,CPA,APC,18846,yes,18655,73,79,25,13,1,191,,1.01,yes,published

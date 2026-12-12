@@ -11,7 +11,8 @@ permissions:
 jobs:
   deployment:
     if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages')
-    runs-on: ubuntu-latest
+    # Keep Playwright system dependencies on a stable runner; see issue #697.
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4

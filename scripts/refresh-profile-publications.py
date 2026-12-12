@@ -43,7 +43,17 @@ for rec in REG['organizations']:
         end=original.index('id="lang-fr"') if not fr else len(original)
         ids=set(re.findall(r'\bid="([^"]+)"',original[start:end]))
         own='https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/'+rec['path'].rstrip('/')+'/'
+        # Keep these verified publisher editions in French on the CSIS profile.
+        csis_french_sources = {
+            "https://www.canada.ca/en/security-intelligence-service/corporate/publications/csis-public-report-20232/people-focused.html":
+                "https://www.canada.ca/fr/service-renseignement-securite/organisation/publications/rapport-public-du-scrs-2023/centre-avant-tout-sur-les-personnes.html",
+            "https://www.canada.ca/en/security-intelligence-service/corporate/publications/addressing-misconduct-and-wrongdoing-at-csis-2023-2024.html":
+                "https://www.canada.ca/fr/service-renseignement-securite/organisation/publications/traiter-les-cas-dinconduite-et-dactes-reprehensibles-au-scrs-2023-2024.html",
+            "https://open.canada.ca/data/en/dataset/e7db3b72-e459-44a6-a749-5d64b57dc3d9":
+                "https://ouvert.canada.ca/data/fr/dataset/e7db3b72-e459-44a6-a749-5d64b57dc3d9",
+        } if fr and slug == "canadian-security-intelligence-service" else {}
         def local_source(u,t):
+            u = csis_french_sources.get(u, u)
             parsed=urlsplit(urljoin(own,html.unescape(u)))
             here=urlsplit(own)
             if (parsed.scheme,parsed.netloc,parsed.path)==(here.scheme,here.netloc,here.path) and parsed.fragment:
