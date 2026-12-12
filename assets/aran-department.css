@@ -1,0 +1,99 @@
+/* ARAN design layer for department pages (body.gce-aran-dept).
+   Values from aranpublicservants-rgb/aran-raar at ff32cecfcdc9e15aa537452a4ae6c79a4263f04d
+   (styles.css, enhancements.css, site-v3.css, working-draft.html). Tokens come from aran-design.css.
+   Layout only: no data, tables, controls or text are changed. Explicit dark and contrast remain. */
+@media screen {
+  body.gce-aran-dept {--aran-width:min(1190px,calc(100% - 2.2rem));background:#fff}
+
+  /* Opening section: ARAN hero gradient, open title, proof line */
+  body.gce-aran-dept .gce-aran-quicklinks {width:var(--aran-width);margin:0 auto;padding:8px 0;display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;font-size:.88rem}
+  body.gce-aran-dept .gce-aran-quicklinks > * {display:contents!important}
+  body.gce-aran-dept .gce-aran-quicklinks a {min-height:44px;display:inline-flex;align-items:center;color:var(--aran-blue);background:none!important;border:0!important;padding:0!important;margin:0!important}
+  body.gce-aran-dept .page-heading {background:linear-gradient(120deg,#eaf3fb,#fff 64%)!important;border:0!important;padding:clamp(2rem,5vw,3.6rem) 0 clamp(1.6rem,4vw,2.6rem)!important;margin:0!important}
+  body.gce-aran-dept .gce-dept-hero-inner {width:var(--aran-width);max-width:none!important;margin:0 auto!important;padding:0!important}
+  body.gce-aran-dept .page-heading .eyebrow {color:#9c3442!important;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .9rem}
+  body.gce-aran-dept #main .page-heading h1, body.gce-aran-dept #main .page-heading h1.gce-page-title {
+    background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0 0 1rem!important;
+    font-size:clamp(2.05rem,5vw,3.6rem)!important;font-weight:650!important;line-height:1.23!important;letter-spacing:-.025em;color:var(--aran-ink)!important;max-width:22ch;
+  }
+  body.gce-aran-dept .page-heading h1 + p {font-size:1.13rem;color:#2d4d65;max-width:62ch;margin:0 0 .8rem}
+  body.gce-aran-dept .page-heading .gce-global-note {display:block;margin:1rem 0 0!important;padding:0 0 0 16px!important;border:0!important;border-inline-start:3px solid #9b532c!important;background:none!important;font-size:.83rem;color:var(--aran-muted)!important;max-width:62ch}
+
+  /* Chart explorer as an ARAN open details row */
+  body.gce-aran-dept #lang-en > details.dv-explorer, body.gce-aran-dept #lang-fr > details.dv-explorer {
+    width:var(--aran-width);margin:24px auto 0!important;border:0!important;border-top:1px solid var(--aran-line)!important;border-bottom:1px solid var(--aran-line)!important;
+    border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important;
+  }
+  body.gce-aran-dept details.dv-explorer > summary {color:var(--aran-blue)!important;font-weight:600;font-size:.96rem;padding:16px 0!important;background:none!important}
+
+  /* Page grid: ARAN contents rail and open document */
+  body.gce-aran-dept .page-grid {gap:clamp(1.5rem,4vw,3.5rem)!important;grid-template-columns:230px minmax(0,1fr)}
+  body.gce-aran-dept nav.contents {
+    border:0!important;border-inline-start:2px solid var(--aran-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0 0 0 20px!important;
+  }
+  body.gce-aran-dept nav.contents :is(details,ol,ul,li) {background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-inline:0!important;margin-inline:0!important}
+  body.gce-aran-dept nav.contents summary {font-size:.85rem;font-weight:650;color:var(--aran-ink);padding:.4rem 0!important;min-height:44px;display:flex;align-items:center}
+  body.gce-aran-dept nav.contents :is(a,summary,.nav-title,.gce-dept-topic-title) {background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  body.gce-aran-dept nav.contents a {color:var(--aran-ink)!important;font-size:.85rem;min-height:44px;display:flex;align-items:center;padding:.35rem 0!important;text-decoration:underline;text-underline-offset:3px}
+  body.gce-aran-dept nav.contents a:is([aria-current],.active,.is-current) {font-weight:650;text-decoration-thickness:3px;color:#083c6b!important}
+  body.gce-aran-dept nav.contents .gce-dept-topic-title {font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9c3442!important;margin:1rem 0 .2rem}
+
+  body.gce-aran-dept article > section {padding:0 0 8px!important;margin:0 0 40px!important;border:0!important;background:none!important;box-shadow:none!important;scroll-margin-top:170px}
+  body.gce-aran-dept article > section + section {border-top:1px solid var(--aran-red)!important;padding-top:32px!important}
+  body.gce-aran-dept article > section > h2 {
+    font-size:1.6rem!important;font-weight:650!important;line-height:1.23!important;letter-spacing:-.02em;color:var(--aran-ink)!important;
+    margin:0 0 18px!important;padding:0!important;border:0!important;background:none!important;
+  }
+  body.gce-aran-dept article > section h3 {font-size:1.25rem;font-weight:650;line-height:1.23;margin:28px 0 12px}
+  body.gce-aran-dept article > section .lead {font-size:1.06rem;color:#2d4d65}
+  body.gce-aran-dept :is(.source,p.source) {font-size:.83rem;color:var(--aran-muted)}
+
+  /* Cards, figures and tables */
+  body.gce-aran-dept .stat-grid > * {background:#fff!important;border:1px solid var(--aran-line)!important;border-top:1px solid var(--aran-line)!important;border-radius:.75rem!important;box-shadow:none!important}
+  body.gce-aran-dept :is(.table-scroll,.dv-widget,.dp-library > *,.recourse-cross-reference,.gap-check-2025) {border-radius:.75rem}
+  body.gce-aran-dept .table-scroll {border:1px solid var(--aran-line)!important}
+  body.gce-aran-dept article details:not(.dv-explorer) {border:0!important;border-bottom:1px solid var(--aran-line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0 0 4px!important;margin:0 0 14px!important}
+  body.gce-aran-dept article details:not(.dv-explorer) > summary {color:var(--aran-blue)!important;font-weight:600;font-size:.96rem;padding:14px 0!important;background:none!important;border:0!important}
+  body.gce-aran-dept :is(article,#gce-local-tools,.gce-depth,.gce-wv-block) :is(button,.button):not(.gce-local-table-toggle):not([role=tab]) {
+    border:1px solid #84909a!important;border-radius:.48rem!important;background:#fff!important;color:var(--aran-blue)!important;box-shadow:none!important;font-weight:600;min-height:44px;
+  }
+  body.gce-aran-dept :is(article,#gce-local-tools,.gce-depth,.gce-wv-block) :is(button,.button):not(.gce-local-table-toggle):hover {border-color:var(--aran-blue)!important;background:#f1f6f9!important}
+
+  /* Sections after the document: open ARAN blocks */
+  body.gce-aran-dept #main > :is(section,#gce-local-tools,.gce-return-to-start) {width:var(--aran-width);margin-inline:auto!important}
+  body.gce-aran-dept #gce-local-tools > section {border:0!important;border-top:1px solid var(--aran-red)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:32px 0 8px!important;margin:0 0 40px!important}
+  body.gce-aran-dept #gce-local-tools > section > h2 {font-size:1.6rem!important;font-weight:650;line-height:1.23;margin:0 0 18px;border:0!important;background:none!important;padding:0!important}
+  body.gce-aran-dept .site-footer {background:#f1f6f9!important;border-top:1px solid var(--aran-line)!important;color:var(--aran-muted)}
+
+  /* Light mode stays ARAN light */
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gce-aran-dept {
+    color-scheme:light;color:var(--aran-ink);
+    & a {color:var(--aran-blue)}
+    & :focus-visible {outline:3px solid #ffbf47!important;outline-offset:2px}
+  }
+  /* Explicit dark: keep the ARAN layout on dark surfaces */
+  html:is([data-theme=dark],[data-gce-display-theme=dark]) body.gce-aran-dept {
+    & .page-heading {background:#16283a!important}
+    & #main .page-heading h1, & #main article > section > h2, & #main #gce-local-tools > section > h2 {color:#f3f7fa!important}
+    & #main :is(details > summary, nav.contents summary, nav.contents a) {color:#cfe6f8!important}
+    & .page-heading h1 + p, & .page-heading .gce-global-note {color:#d8e3ec!important}
+    & .page-heading .eyebrow {color:#f0a3ad!important}
+    & nav.contents a {color:#d8e3ec!important}
+    & .stat-grid > *, & :is(article,#gce-local-tools,.gce-depth,.gce-wv-block) :is(button,.button):not(.gce-local-table-toggle) {background:transparent!important;color:#edf4f8!important}
+    & .site-footer {background:#13212d!important;color:#d8e3ec}
+  }
+  html:is([data-theme=contrast],[data-gce-display-theme=contrast]) body.gce-aran-dept {
+    & .page-heading {background:#fff!important}
+    & .page-heading h1 {color:#000!important}
+  }
+}
+@media screen and (max-width:720px) {
+  body.gce-aran-dept {--aran-width:calc(100% - 36px)}
+  body.gce-aran-dept .page-grid {grid-template-columns:minmax(0,1fr)!important}
+  body.gce-aran-dept nav.contents {border-inline-start:0!important;padding:0!important}
+  body.gce-aran-dept article > section > h2, body.gce-aran-dept #gce-local-tools > section > h2 {font-size:1.45rem!important}
+}
+@media (forced-colors:active) {
+}
+@media print {
+}
