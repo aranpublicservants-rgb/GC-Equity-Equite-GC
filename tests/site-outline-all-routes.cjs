@@ -29,6 +29,7 @@ const isRacializedReader=route=>canonical(route)==='racialized-racises/';
 const isSogiReader=route=>canonical(route)==='pride-fierte/';
 const iscIndigenousRoutes=['isc/indigenous-employees/','isc/indigenous-employees/fr.html'];
 const batchTwoMarkers={
+ 'barrier-comparisons/':'barrier-aran',
  ...Object.fromEntries(iscIndigenousRoutes.map(route=>[route,'isc-ind-aran'])),
  'communities/black/':'black-aran',
  'communities/indigenous/':'indigenous-aran',
@@ -101,6 +102,7 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
       const batchTwoRoute=t.route.split(/[?#]/)[0].replace(/index\.html$/,'');
       const iscIndigenous=['isc/indigenous-employees/','isc/indigenous-employees/fr.html'].includes(batchTwoRoute);
       const batchTwoAran={
+       'barrier-comparisons/':{prefix:'barrier-aran',ready:'barrierAranReady',hero:'#gce-global-main > article > .hero',cta:'.barrier-aran-action a',anchor:'#barrier-measure',height:50,access:'.barrier-aran-access > summary',search:'.barrier-aran-page-search,#gcw-search-button',openHeading:'article:not([hidden]) > section > h2'},
        ...(iscIndigenous?{[batchTwoRoute]:{prefix:'isc-ind',marker:'isc-ind-aran-pilot',ready:'iscIndAranReady',hero:'#main > .isc-ind-hero',cta:':scope > .actions a.primary',anchor:'#gt-survey-gaps',height:50,access:'.isc-ind-utility-button',openHeading:'#rights > h2'}}:{}),
        'communities/black/':{prefix:'black-aran',ready:'blackAranReady',hero:'#content > .black-aran-hero',cta:':scope > .actions a.primary',anchor:'#first-overview',height:50,access:'.black-aran-utility-button'},
        'communities/indigenous/':{prefix:'indigenous',marker:'indigenous-aran-pilot',ready:'indigenousAranReady',hero:'main > .indigenous-hero',cta:':scope > .actions a.primary',anchor:'#view-experience',height:50,access:'.indigenous-utility-button'},
