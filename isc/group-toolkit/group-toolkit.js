@@ -841,6 +841,51 @@
   // Keep the existing section order and expose the group for scoped reader styles.
   const mainReader=document.querySelector('main');
   if(mainReader)mainReader.dataset.iscAranReader=group;
+  // ISC ARAN reader pilot: move the existing evidence nodes, never clone or
+  // regenerate them. Preserve every ID, table, download, listener and control.
+  // Fail closed if a page changes its section contract.
+  const readerOrders = {
+    disability: ['representation','gt-representation-compare','disability-groups','staffing','staffing-2021','workplace','accommodation','gt-survey-gaps','gt-question-view','branches','gt-branch-gaps','gt-evidence-gaps','sources'],
+    racialized: ['representation','gt-representation-compare','staffing','gt-staffing-pipeline','snps','gt-staffing-compare','staffing-2021','pses','gt-survey-gaps','gt-question-view','branches','gt-branch-gaps','coverage','gt-evidence-gaps','sources','downloads'],
+  };
+  function applyReaderOrder() {
+    const order=readerOrders[group], main=document.querySelector('main');
+    if(!order||!main)return;
+    const targets=order.map(id=>document.getElementById(id));
+    const parent=targets[0]?.parentElement;
+    if(!parent||!main.contains(parent)||targets.some(n=>!n||!main.contains(n)||!n.matches('section,details')))return;
+    // Historical staffing sections can be nested inside their staffing block
+    // or inside an existing one-section wrapper. Move the whole parent block.
+    const nodes=[];
+    for(const target of targets){
+      let node=target;
+      while(node.parentElement&&node.parentElement!==parent)node=node.parentElement;
+      if(node.parentElement!==parent)return;
+      if(!nodes.includes(node))nodes.push(node);
+    }
+    const existing=[...parent.children].filter(n=>nodes.includes(n));
+    if(existing.length!==nodes.length)return;
+    // Leave unrelated siblings in place, including introductory and support sections.
+    const slots=existing.map(n=>{const slot=document.createComment('isc reader section');n.before(slot);return slot;});
+    nodes.forEach((n,i)=>slots[i].replaceWith(n));
+    main.dataset.iscAranReader=group;
+    targets.forEach(n=>n.classList.add('isc-aran-topic'));
+    const rank=new Map(order.map((id,i)=>[id,i]));
+    // Keep existing native contents links in the same sequence as the evidence.
+    // Preserve any links not included in the topic map.
+    const containers=[...document.querySelectorAll('main nav.toc ul,main nav.toc ol,.gce-section-menu nav ul,.gce-section-menu nav ol')];
+    for(const list of containers){
+      const entries=[...list.children].filter(li=>li.matches('li')&&li.querySelector(':scope > a[href^="#"]'));
+      const selected=entries.filter(li=>rank.has(li.querySelector(':scope > a').hash.slice(1)));
+      if(selected.length<2)continue;
+      const sorted=[...selected].sort((a,b)=>rank.get(a.querySelector(':scope > a').hash.slice(1))-rank.get(b.querySelector(':scope > a').hash.slice(1)));
+      const places=selected.map(li=>{const s=document.createComment('isc menu position');li.before(s);return s;});
+      sorted.forEach((li,i)=>places[i].replaceWith(li));
+    }
+    document.querySelectorAll('.gce-section-menu nav').forEach(n=>n.dispatchEvent(new Event('gce:menu-updated')));
+  }
+  // Preserve the already reviewed Indigenous and Black reading paths.
+  if(group==='disability'||group==='racialized')applyReaderOrder();
   // Use the one existing shared top assistant, with the verified ISC scope.
   const assistantGroup={indigenous:'i',disability:'d',racialized:'v',black:'b'}[group];
   function scopeTopAssistant(){

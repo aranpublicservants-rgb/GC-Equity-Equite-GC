@@ -169,3 +169,16 @@ html[data-theme="contrast"] .gt-root :is(.bt-heat-n3, .bt-heat-n2, .bt-heat-n1, 
     overflow-wrap: anywhere;
   }
 }
+
+/* ARAN reading pilot: existing topic nodes, not new evidence cards. */
+@media screen {
+  main[data-isc-aran-reader] .isc-aran-topic{min-inline-size:0;max-inline-size:100%;margin-block:0 clamp(1.5rem,3vw,2.75rem);padding-block-start:.8rem}
+  main[data-isc-aran-reader] .isc-aran-topic>h2{font-family:var(--rec-font,system-ui,-apple-system,"Segoe UI",Arial,sans-serif)!important;font-size:clamp(1.45rem,2.6vw,2rem);font-weight:650;line-height:1.23;letter-spacing:-.015em;margin-block:.3rem .85rem;overflow-wrap:anywhere}
+  main[data-isc-aran-reader] .isc-aran-topic>p{max-inline-size:83ch;line-height:1.65}
+  main[data-isc-aran-reader] .isc-aran-topic :is(select,input:not([type=checkbox]):not([type=radio]),button){max-inline-size:100%;min-inline-size:0}
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body:not(.dark,.hc,.high-contrast,.contrast,[data-theme=dark],[data-theme=contrast]) main[data-isc-aran-reader] .isc-aran-topic>h2{background:transparent;color:#173044;border-radius:0;padding:.15rem 0 .5rem;border-block-end:1px solid #b9cad8}
+  @media(max-width:720px){
+    main[data-isc-aran-reader] .isc-aran-topic{margin-block-end:1.5rem}
+    main[data-isc-aran-reader] .isc-aran-topic>h2{font-size:clamp(1.35rem,5.5vw,1.65rem)}
+  }
+}
