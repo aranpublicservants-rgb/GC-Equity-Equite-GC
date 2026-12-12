@@ -57,6 +57,9 @@
 #snps-groups .psx-controls select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
 
 html:not([lang^="fr"]) .gce-acting-fr, html[lang^="fr"] .gce-acting-en{display:none}
+#psc-acting-appointments .gce-acting-group-picker {display:block;max-inline-size:100%;margin-block:.7rem}
+#psc-acting-appointments .gce-acting-group-picker select {display:block;inline-size:min(100%,32rem);min-inline-size:0;min-block-size:44px;margin-block-start:.3rem;font:inherit}
+#psc-acting-appointments :is(.gce-acting-group-picker[hidden],:is(.gce-acting-en,.gce-acting-fr)>details[hidden]) {display:none!important}
 html:not([lang^="fr"]) .gce-next-fr, html[lang^="fr"] .gce-next-en{display:none}
 #psc-acting-appointments details{margin:.55rem 0}
 #staffing-volumes{border-top:2px solid #b23844;padding-top:1rem;scroll-margin-top:5rem}
@@ -919,5 +922,6 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
 <script src="assets/snps-2025-staffing-barrier-stages.js" defer></script>
 <script defer src="assets/snps-2025-promotion-reasons.js"></script>
 <script defer src="assets/snps-2025-assessment-accommodation-disability.js"></script>
+<script defer src="assets/gc-acting-appointment-groups.js?v=20261212"></script>
 </body>
 </html>

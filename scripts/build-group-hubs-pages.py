@@ -140,6 +140,44 @@ PL = {'lesbian': ('lesbian respondents', 'répondantes lesbiennes'), 'gay': ('ga
 # =====================================================================================
 # PRIDE
 # =====================================================================================
+def associate_pride_workplace_table(markup):
+    """Associate the t3 measure/column/topic labels with the existing result cells."""
+    pattern = r'(<table id="t3" class="data wide">)(.*?)(</table>)'
+    match, = re.finditer(pattern, markup, re.S)
+    contents = match[2]
+    head, body = contents.split('<tbody>', 1)
+    assert body.endswith('</tbody>') and body.count('<tr class="grp">') == 6
+    col = re.findall(r'<th scope="col"[^>]*>', head)
+    assert len(col) == 5 and len(re.findall(r'<tr>', body)) == 31
+    # Enumerate by match occurrence: identical header starts are normal.
+    ids = iter(range(1, 6))
+    head = re.sub(r'<th scope="col"[^>]*>', lambda m: m[0][:-1]+f' id="t3-col-{next(ids)}">', head)
+    groups = re.split(r'(?=<tr class="grp">)', body[:-len('</tbody>')])
+    lead, groups = groups[0], groups[1:]
+    assert not lead.strip() and len(groups) == 6
+    output = []
+    row_count = 0
+    for i, group in enumerate(groups, 1):
+        group_id=f't3-topic-{i}'
+        prior='<th colspan="5" scope="colgroup">'
+        assert group.count(prior)==1
+        group=group.replace(prior,f'<th colspan="5" scope="rowgroup" id="{group_id}">',1)
+        def data_row(m):
+            nonlocal row_count
+            row_count+=1
+            row_id=f't3-measure-{row_count}'
+            row=m[0]
+            assert row.count('<th scope="row">')==1
+            row=row.replace('<th scope="row">',f'<th scope="row" id="{row_id}" headers="{group_id}">',1)
+            cols=list(re.finditer(r'<td(?: [^>]*)?>',row))
+            assert len(cols)==4 and all('headers=' not in c[0] for c in cols)
+            ix=iter(range(2,6))
+            return re.sub(r'<td(?: [^>]*)?>',lambda c:c[0][:-1]+f' headers="{group_id} {row_id} t3-col-{next(ix)}">',row)
+        output.append('<tbody>'+re.sub(r'<tr>.*?</tr>',data_row,group,flags=re.S)+'</tbody>')
+    assert row_count==31
+    return markup[:match.start(2)]+head+lead+''.join(output)+markup[match.end(2):]
+
+
 def build_pride():
     hub = 'pride-fierte'
     HD = ROOT / hub
@@ -282,6 +320,7 @@ def build_pride():
                     note=('Row labels are short summaries written for this site. The full wording of every question is in the question explorer below. “Not 2SLGBTQIA+” means respondents who answered no to the 2SLGBTQIA+ question.',
                           'Les libellés des lignes sont de courts résumés rédigés pour ce site. Le libellé complet de chaque question se trouve dans l’explorateur de questions ci-dessous. « Non 2ELGBTQIA+ » désigne les répondants qui ont répondu non à la question 2ELGBTQIA+.'),
                     csv_name='pses2024-2slgbtqia-key-measures.csv', csv_header=['Question', 'Measure', 'Mesure', 'Better direction', '2SLGBTQIA+ (%)', 'Not 2SLGBTQIA+ (%)', 'All respondents (%)'], csv_rows=csvr)
+    exp_t = associate_pride_workplace_table(exp_t)
     worse = [q for q in keyq if q['dir'] != 'neutral' and vv(q['id']) is not None and vv(q['id'], O) is not None and ((vv(q['id']) < vv(q['id'], O)) if q['dir'] == 'higher' else (vv(q['id']) > vv(q['id'], O)))]
     better = [q for q in keyq if q['dir'] != 'neutral' and vv(q['id']) is not None and vv(q['id'], O) is not None and ((vv(q['id']) > vv(q['id'], O)) if q['dir'] == 'higher' else (vv(q['id']) < vv(q['id'], O)))]
     nd = len([q for q in keyq if q['dir'] != 'neutral'])
