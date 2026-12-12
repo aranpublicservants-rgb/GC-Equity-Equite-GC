@@ -17,6 +17,8 @@ Before any change, read [the GC Equity design and change standard](docs/DESIGN-S
 
 The standard also makes the earlier presentation details explicit: three homepage cards without a left-hand contents menu; left navigation on substantive pages; one top-left bilingual Site assistant; the public labels Racialized and 2SLGBTQIA+; no “What the data tells us” departmental heading; relevant data directly after the introduction; and separate Duty to Accommodate and Recourse destinations. These instructions take precedence over conflicting older display labels and menu descriptions below. Preserve original publication titles, source definitions, data and old routes.
 
+Organize data by plain-language theme, not by file or upload wave. Consolidate related charts and tables into one evidence block with a labelled selector where useful. Preserve each original result, source, download and bookmark; calculate comparisons only when source definitions and populations support them. Keep practical guides focused on steps and help, with links to evidence where useful.
+
 Complete the standard review in each pull request, with evidence and reasons for checks that are not applicable. The latest standard replaces conflicting older design proposals. Existing source safeguards and the tested release process remain in force. Do not treat the written rule as proof that all existing pages already meet it.
 
 ## Owner clarification — 2026-12-03: evidence review
