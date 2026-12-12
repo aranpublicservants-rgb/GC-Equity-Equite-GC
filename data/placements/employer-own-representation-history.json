@@ -1,0 +1,50 @@
+{
+ "about": "Employer-published employment equity representation series, placed on each employer's own profile only. Each view holds that employer's rows alone. Built by scripts/build-wave9-departmental-ee.py from the hosted open data files.",
+ "owner": "Shared placement mechanism (AI 1, December 2026)",
+ "pageAnchors": {
+  "canadian-security-intelligence-service/index.html": {
+   "before": "hiring",
+   "beforeFr": "embauche"
+  },
+  "communications-security-establishment/index.html": {
+   "before": "hiring",
+   "beforeFr": "embauche"
+  },
+  "canada-school-of-public-service/index.html": {
+   "before": "hiring",
+   "beforeFr": "embauche"
+  }
+ },
+ "placements": [
+  {
+   "id": "csis-ee-representation-1989-2019",
+   "views": [
+    "wave9:csis_ee_representation_1989_2019"
+   ],
+   "pages": [
+    "canadian-security-intelligence-service/index.html"
+   ],
+   "why": "CSIS's own representation series, 1988-1989 to 2018-2019 (GC-0389)"
+  },
+  {
+   "id": "cse-ee-representation-2010-2020",
+   "views": [
+    "wave9:cse_ee_representation_2010_2020"
+   ],
+   "pages": [
+    "communications-security-establishment/index.html"
+   ],
+   "why": "CSE's own representation series, 2010 to 2020 (GC-0384)"
+  },
+  {
+   "id": "csps-ee-representation-2019-2025",
+   "views": [
+    "wave9:csps_ee_representation_2019_2025"
+   ],
+   "pages": [
+    "canada-school-of-public-service/index.html"
+   ],
+   "why": "The School's own representation series, 2018-2019 to 2024-2025 (GC-0395 to GC-0402)"
+  }
+ ]
+}
