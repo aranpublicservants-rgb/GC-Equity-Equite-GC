@@ -1,0 +1,77 @@
+/* Scoped Career masthead using the exact shared ARAN tokens.
+   Reference: aranpublicservants-rgb/aran-raar@ff32cecfcdc9e15aa537452a4ae6c79a4263f04d. */
+@media screen {
+ body.career-aran-page{--career-aran-width:min(1190px,calc(100% - 1.5rem))}
+ body.career-aran-page #gce-global-shell[data-career-aran-ready]{padding:0;border-inline:0;font-family:var(--aran-font)}
+ body.career-aran-page #gce-global-shell[data-career-aran-ready] :is(.gce-global-language,[hidden]){display:none!important}
+ body.career-aran-page #gce-global-shell .gce-global-inner{display:block;width:var(--career-aran-width);margin-inline:auto;padding:0}
+ body.career-aran-page .career-aran-band-inner{display:flex;align-items:center;justify-content:space-between;min-height:50px;gap:.55rem;width:var(--career-aran-width);margin-inline:auto}
+ body.career-aran-page .career-aran-utilities{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:0 .6rem;min-width:0}
+ body.career-aran-page .career-aran-access{position:relative}
+ body.career-aran-page .career-aran-access-panel{position:absolute;inset-block-start:100%;inset-inline-end:0;z-index:50;padding:.75rem;border:1px solid currentColor;border-radius:.48rem;background:var(--gce-paper,#fff);color:var(--gce-ink,#173044);max-width:calc(100vw - 1.5rem);min-width:min(21rem,calc(100vw - 1.5rem))}
+ body.career-aran-page .career-aran-native-display{display:flex;gap:.35rem;flex-wrap:wrap;padding-top:.45rem}
+ body.career-aran-page .career-aran-native-display button{white-space:normal;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+ body.career-aran-page .career-aran-native-display svg{width:1em;height:1em}
+ body.career-aran-page #gce-global-shell :is(.gce-global-brand,#lang,.career-aran-access-label){display:inline-flex;align-items:center;text-align:start;min-width:0;min-height:44px;max-width:100%;padding:8px 2px;overflow-wrap:anywhere;white-space:normal}
+ body.career-aran-page #gce-global-shell :is(#lang,.career-aran-access-label){text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+ body.career-aran-page .career-aran-product{display:flex;align-items:center;justify-content:space-between;gap:.55rem;min-height:64px}
+ body.career-aran-page .career-aran-scope{min-inline-size:0;overflow-wrap:anywhere;font-weight:650}
+ body.career-aran-page #gce-global-shell .career-aran-product .gce-global-ai-guide{display:inline-flex;align-items:center;min-inline-size:0;min-height:44px;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;padding:8px 12px}
+ body.career-aran-page #gce-global-shell .career-aran-product .gce-global-ai-guide>span:last-child{min-width:0;flex-shrink:1;white-space:normal;overflow-wrap:anywhere}
+ body.career-aran-page #gce-global-shell .career-aran-menu:not([open]) nav{display:none}
+ body.career-aran-page #gce-global-shell .career-aran-menu nav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.35rem 1.7rem;min-width:0;margin-block:0 .4rem}
+ body.career-aran-page #gce-global-shell .career-aran-menu nav a{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ body.career-aran-page .career-aran-menu-label{margin-inline-start:auto;width:max-content;max-width:100%;min-height:44px;padding:.5rem .8rem;border:1px solid currentColor;border-radius:.48rem;cursor:pointer}
+ body.career-aran-page #app>.site-header{position:static;z-index:auto}
+ body.career-aran-page #app .career-aran-contents{display:none}
+ @media(max-width:850px){
+  body.career-aran-page #app .career-aran-contents{display:block;width:var(--career-aran-width);margin-inline:auto;border-block-start:1px solid var(--aran-line)}
+  body.career-aran-page #app .career-aran-contents>summary{min-height:44px;padding:.55rem 0;cursor:pointer;font-weight:650;overflow-wrap:anywhere}
+  body.career-aran-page #app .career-aran-contents[open]>.mobile-toc{display:block;min-inline-size:0;background:transparent;padding:0 0 .5rem}
+  body.career-aran-page #app .career-aran-contents #section-jump{display:block;width:100%;max-width:100%;min-width:0}
+ }
+ body.career-aran-page #app>.utility[hidden],body.career-aran-page #app>.skip-link[hidden]{display:none!important}
+ body.career-aran-page #app #main-content>.hero .hero-inner{display:block}
+ body.career-aran-page #app #main-content>.hero h1{font:650 clamp(2.05rem,5vw,3.6rem)/1.23 var(--aran-font);letter-spacing:-.015em;overflow-wrap:anywhere;max-inline-size:800px}
+ body.career-aran-page #app #main-content>.hero :is(.hero-lead,.hero-body,.hero-note){max-inline-size:610px}
+ body.career-aran-page #main-content .desktop-toc>.toc-inner{border:0;border-inline-start:2px solid var(--aran-line);border-radius:0;box-shadow:none}
+ body.career-aran-page #main-content .content-section{border:0;border-block-start:1px solid var(--aran-red);border-radius:0;box-shadow:none}
+ body.career-aran-page #main-content .content-section h2{font-family:var(--aran-font);font-weight:650;line-height:1.23;letter-spacing:-.015em}
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.career-aran-page{
+  color-scheme:light;background:#fff;color:var(--aran-ink)
+ }
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.career-aran-page #gce-global-shell[data-career-aran-ready]{background:#fff;border-block-start:5px solid var(--aran-red)}
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.career-aran-page .career-aran-band{background:var(--aran-primary);color:#fff}
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.career-aran-page #gce-global-shell .career-aran-band :is(.gce-global-brand,#lang,.career-aran-access-label){background:transparent!important;color:#fff!important;border:0;border-radius:0;box-shadow:none}
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.career-aran-page #gce-global-shell .career-aran-product .gce-global-ai-guide{background:#fff;color:var(--aran-blue)!important;border:1px solid var(--aran-blue)}
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.career-aran-page #app #main-content>.hero{background:linear-gradient(120deg,#eaf3fb,#fff 64%);border-block-end:1px solid #d3e1ed;color:var(--aran-ink)}
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.career-aran-page #app #main-content>.hero :is(h1,.hero-lead,.hero-body,.hero-note){color:var(--aran-ink);background:transparent!important;border:0}
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.career-aran-page #app #main-content>.hero .eyebrow{color:var(--aran-copper)}
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.career-aran-page #app #main-content>.hero .actions .light{background:var(--aran-primary);color:#fff;border-color:var(--aran-primary)}
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.career-aran-page #app #main-content>.hero .actions .ghost{background:#fff;color:var(--aran-blue);border-color:var(--aran-blue)}
+ @media(min-width:721px){body.career-aran-page .career-aran-menu-label{display:none}html:has(body.career-aran-page){scroll-padding-top:calc(var(--career-aran-header-height,0px) + 10px)}}
+ @media(max-width:720px){body.career-aran-page #gce-global-shell[data-career-aran-ready]{position:static}}
+ @media(max-width:380px){
+  body.career-aran-page .career-aran-band-inner{flex-wrap:wrap}
+  body.career-aran-page .career-aran-access{position:static}
+  body.career-aran-page .career-aran-access-panel{inset-inline:.75rem;inset-block-start:auto}
+  body.career-aran-page .career-aran-product{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;padding-block:.5rem}
+ }
+}
+@media print{body.career-aran-page #gce-global-shell[data-career-aran-ready]{display:none!important}}
+@media screen and (max-width:380px) {
+  body.career-aran-page #gce-global-shell .career-aran-band{position:relative}
+  body.career-aran-page #gce-global-shell .career-aran-access{position:static}
+  body.career-aran-page #gce-global-shell .career-aran-access-panel{
+    box-sizing:border-box;inline-size:auto;min-inline-size:0;
+  }
+  body.career-aran-page #gce-global-shell .career-aran-access-panel .gce-display-controls{
+    display:grid;grid-template-columns:minmax(0,1fr);min-inline-size:0;
+  }
+  body.career-aran-page #gce-global-shell .career-aran-access-panel .gce-display-controls :is(label,select){
+    min-inline-size:0;max-inline-size:100%;width:100%;white-space:normal;overflow-wrap:anywhere;
+  }
+  body.career-aran-page #gce-global-shell .career-aran-product .gce-global-ai-guide{
+    min-inline-size:0!important;box-sizing:border-box;flex-shrink:1!important;
+  }
+}
