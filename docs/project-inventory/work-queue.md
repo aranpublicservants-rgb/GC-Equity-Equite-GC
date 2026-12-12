@@ -970,3 +970,9 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 - Adds eight questions to the existing occupational-group reader in Compare Workplace Barriers. The source publishes 739 results across 121 occupational groups. The 229 suppressed slots remain nonnumeric; three published zeros remain 0%. The earlier four questions and their downloads are unchanged.
 - Uses the published agreement measure except on whether accommodation measures were put in place, which uses the published Yes response. Keeps separate groups of respondents for racism concerns, accommodation requests and satisfaction. No ranking, trend, or pooled score.
 - One selector and in-page tables keep the results and downloads together. Both languages passed six local phone and desktop checks against the exact CSV files, including keyboard downloads. Release checks and independent public verification are tracked on the pull request.
+
+
+### W-015 — homepage exception and open topic links (2026-12-11)
+
+- Candidate based on `8c2186b6f8070f0bf241bba81f2d5b4a9a6fdb86`: remove the desktop homepage contents rail from view only; preserve the three entry columns, all existing links, descriptions, scripts, phone navigation and the detailed-view sidebar. Reuse the narrow homepage intent in PR #842 without carrying its stale shared-shell or documentation edits. Open the link groups with ARAN typography and thin separators; retain the approved cloud hero and card palette.
+- Change the two contradictory homepage-only test expectations to assert no desktop sidebar and full-width content. All other assertions, including the detailed-view sticky sidebar, remain. No data, route or script changes. Browser checks and deployment are pending on this candidate; no live claim.

@@ -400,6 +400,41 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
 #gc-dashboard #gce-home-hub .gce-public-lane li a{font-size:.95rem;line-height:1.55}
 #gc-dashboard #gce-home-hub .gce-home-link-note{line-height:1.55}
 </style><noscript><style>#gc-dashboard #gce-home-hub{display:block!important}</style></noscript>
+<style id="gce-aran-home-standard">
+/* Homepage only: preserve the three entry columns and every existing link.
+   ARAN reference ff32cecf; detailed views keep their existing contents rail. */
+@media screen {
+ #gc-dashboard[data-home-view="home"] .gce-home-layout{display:block;min-height:0}
+ #gc-dashboard[data-home-view="home"] .gce-home-content{min-inline-size:0;max-inline-size:100%}
+ @media(min-width:721px){
+  #gc-dashboard[data-home-view="home"] #gce-home-sidebar{display:none!important}
+ }
+ #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro h1{
+  font:650 clamp(1.85rem,4vw,3.25rem)/1.23 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  letter-spacing:-.015em;max-inline-size:30ch;overflow-wrap:anywhere
+ }
+ #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro .gcw-lede{line-height:1.65}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-card h2{
+  font-weight:650;line-height:1.23;overflow-wrap:anywhere
+ }
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-card .gce-hub-description{line-height:1.65}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-public-lane{
+  padding:.85rem 0 1rem;margin:0;border:0;border-block-start:1px solid var(--gc-equity-red,#b23844);
+  border-radius:0;background:transparent;box-shadow:none
+ }
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-public-lane h3{font-weight:650;font-size:1.15rem;line-height:1.3}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-public-lane li a{line-height:1.55;overflow-wrap:anywhere}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-public-links-stack{gap:1rem}
+ @media(max-width:380px){
+  #gc-dashboard[data-home-view="home"] .gce-home-actions{min-inline-size:0;max-inline-size:100%}
+  #gc-dashboard[data-home-view="home"] #gce-home-ai-guide{
+   min-inline-size:0;max-inline-size:100%;white-space:normal
+  }
+  #gc-dashboard[data-home-view="home"] #gce-home-ai-guide>span:last-child{min-inline-size:0;overflow-wrap:anywhere}
+  #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-card-heading{min-inline-size:0}
+ }
+}
+</style>
 </head>
 <body class="gcw-page">
 <main id="gcw-home" class="gcw-frame gcw-landing">
