@@ -7,18 +7,14 @@
   const el = (tag, parent, text = '') => {const x=document.createElement(tag);x.textContent=text;parent.append(x);return x;};
   const link = (p, url, text, down=false) => {const a=el('a',p,text);a.href=url;if(down)a.download='';return a;};
   const source='https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-4-sous-ensemble-4_hist.csv';
-  const localFile='pses-gc-0070-historical-occupation.csv';
+  const localFile='../data/pses-gc-0070-historical-occupation.csv';
   const labels={
     Q42:L('Feeling able to start formal recourse','Sentiment de pouvoir amorcer un recours officiel'),
     Q58:L('Experienced harassment at work','Harcèlement vécu au travail'),
     Q65:L('Experienced discrimination at work','Discrimination vécue au travail')
   };
   const cycles={'2019':'2019','2020':'2020','2022':L('2022–23','2022–2023')};
-  const supporting={
-    '2019':'../data/open-canada-2026-11/pses-supporting-documentation/pses2019-supporting-documentation.xlsx',
-    '2020':'../data/open-canada-2026-11/pses-supporting-documentation/pses2020-supporting-documentation.xlsx',
-    '2022':'../data/ee-reports/pses2022-23-supporting-documentation.xlsx'
-  };
+  const supporting=Object.fromEntries([...document.getElementById('gc0070-docs').content.querySelectorAll('a[data-cycle]')].map(a=>[a.dataset.cycle,a.getAttribute('href')]));
   el('p',root,L('Read federal public service results for one survey cycle and one question. The survey publisher’s occupational group codes identify groups, not ranks. The 2024 results are in the separate comparison above.','Consultez les résultats pour la fonction publique fédérale pour un cycle et une question. Les codes de groupes professionnels de l’éditeur désignent des groupes, et non des rangs. Les résultats de 2024 figurent dans la comparaison distincte ci-dessus.'));
   el('p',root,L('The published rounded response count is not the number of incidents or the exact denominator. A published 0% is different from a result that was not published. Occupations and respondent groups may change between surveys. The table does not calculate changes across cycles.','Le nombre de réponses publié et arrondi ne correspond ni au nombre d’incidents ni au dénominateur exact. Un résultat publié de 0 % diffère d’un résultat non publié. Les groupes professionnels et les groupes de répondants peuvent changer d’un sondage à l’autre. Le tableau ne calcule pas de variations entre les cycles.'));
   el('p',root,L('Some groups are not shown because their English and French labels differ across the available source files. Their records remain in the original source.','Certains groupes ne sont pas affichés parce que leurs libellés français et anglais diffèrent selon les fichiers sources disponibles. Leurs données restent dans la source originale.'));
@@ -52,7 +48,7 @@
   const download=el('button',el('p',root),L('Download this table (CSV)','Télécharger ce tableau (CSV)'));
   download.type='button';download.className='gcw-btn';
   const files=el('p',root);
-  link(files,'../data/'+localFile,L('Download all historical results shown here (bilingual CSV)','Télécharger tous les résultats historiques présentés ici (CSV bilingue)'),true);
+  link(files,localFile,L('Download all historical results shown here (bilingual CSV)','Télécharger tous les résultats historiques présentés ici (CSV bilingue)'),true);
   const primary=el('p',root,L('Treasury Board of Canada Secretariat sources: ','Sources du Secrétariat du Conseil du Trésor du Canada : '));
   link(primary,source,L('Historical occupational source (bilingual CSV)','Source historique sur les groupes professionnels (CSV bilingue)'));
   primary.append(' · ');

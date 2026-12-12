@@ -11,18 +11,18 @@
  },
  "eligibleTotals": {
   "Integrated": 151,
-  "Integrated (dedicated)": 74,
+  "Integrated (dedicated)": 75,
   "Download only": 59,
-  "Citation only": 78,
+  "Citation only": 77,
   "Not integrated": 12,
   "Held or excluded": 8,
   "eligible": 382
  },
  "allTotals": {
   "Integrated": 151,
-  "Integrated (dedicated)": 74,
+  "Integrated (dedicated)": 75,
   "Download only": 59,
-  "Citation only": 78,
+  "Citation only": 77,
   "Not integrated": 12,
   "Held or excluded": 164
  },
@@ -589,6 +589,9 @@
    "pages": {
     "Integrated (dedicated)": [
      "equity-history/index.html"
+    ],
+    "Download only": [
+     "barrier-comparisons/index.html"
     ]
    }
   },
@@ -762,6 +765,7 @@
      "equity-history/index.html"
     ],
     "Download only": [
+     "barrier-comparisons/index.html",
      "public-service-employee-survey/index.html"
     ]
    }
@@ -1003,6 +1007,7 @@
    "departmentProfiles": 0,
    "pages": {
     "Download only": [
+     "barrier-comparisons/index.html",
      "reports.html"
     ]
    }
@@ -1439,10 +1444,13 @@
    "name": "PSES 2024",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "barrier-comparisons/index.html"
+    ],
     "Citation only": [
      "register-copies.html",
      "source-access.html"

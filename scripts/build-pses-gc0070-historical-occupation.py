@@ -23,6 +23,7 @@ def place_on_page(s,payload):
  section=f'''<section id="{ID}" aria-labelledby="gc0070-title" style="border-top:2px solid #a52b32;padding-top:1rem">
 <h2 id="gc0070-title"><span lang="en">Historical workplace results by occupational group</span><span class="barrier-locale-separator"> / </span><span lang="fr">Résultats historiques sur le milieu de travail selon le groupe professionnel</span></h2>
 <div id="gc0070-reader"></div>
+<template id="gc0070-docs"><a data-cycle="2019" href="../data/open-canada-2026-11/pses-supporting-documentation/pses2019-supporting-documentation.xlsx"></a><a data-cycle="2020" href="../data/open-canada-2026-11/pses-supporting-documentation/pses2020-supporting-documentation.xlsx"></a><a data-cycle="2022" href="../data/ee-reports/pses2022-23-supporting-documentation.xlsx"></a></template>
 <noscript><p><a download href="../{CSV}">Download these historical results (bilingual CSV) / Télécharger les résultats historiques (CSV bilingue)</a></p></noscript>
 <script type="application/json" id="gc0070-data">{payload}</script>
 </section>
