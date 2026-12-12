@@ -24,6 +24,35 @@ const route='barrier-comparisons/';
   for(const lang of ['en','fr'])for(const width of [390,1280]){
    const page=await browser.newPage({viewport:{width,height:850},acceptDownloads:true,ignoreHTTPSErrors:!!live});
    if(live)page.on('response',r=>{if(r.status()===429&&new URL(r.url()).host===new URL(base).host){console.error('HTTP 429',r.url(),r.headers()['retry-after']);process.exit(29);}});
+   await page.goto(new URL(route+'?lang='+lang,base).href,{waitUntil:'load'});
+   const defaultChoice=page.locator('#barrier-measure');
+   await defaultChoice.waitFor();
+   const visibleQuestionTables=()=>page.locator('article:not([hidden]) :is(section[id$="-q72"],section[id$="-q86"],section[id$="-q87"],section[id$="-q88"]) table:visible').count();
+   A.equal(await defaultChoice.inputValue(),'q72','default opens one question');
+   A.equal(await visibleQuestionTables(),1);
+   A.equal(await page.locator('#'+lang+'-occupational-barriers').isVisible(),true,'distinct occupation evidence remains visible');
+   await page.locator('#barrier-organization').fill('statistics');
+   const sentinel=async k=>page.locator('#'+lang+'-'+k+' tbody tr:not([hidden])').allTextContents();
+   const baseline=await sentinel('q72');
+   A.equal(baseline.length,1);
+   for(const k of ['q86','q87','q88']){
+    await defaultChoice.selectOption(k);
+    A.equal(await visibleQuestionTables(),1);
+    A.equal(await page.locator('#barrier-organization').inputValue(),'statistics');
+    const values=await sentinel(k);
+    A.equal(values.length,1);
+    A.notDeepEqual(values,baseline,'switch shows the selected question’s original values');
+   }
+   await page.locator('.bc-nav a[data-bc-section="q86"]').click();
+   A.equal(await defaultChoice.inputValue(),'q86','section link switches directly to its question');
+   A.equal(await visibleQuestionTables(),1,'opening a named question does not reveal duplicate tables');
+   A.equal(await page.locator('#barrier-organization').inputValue(),'statistics');
+   if(!await defaultChoice.isVisible())await page.locator('.gce-barrier-filter-menu > details > summary').click();
+   await defaultChoice.selectOption('all');
+   A.equal(await visibleQuestionTables(),4,'readers can still see all question tables');
+   await page.locator('.barrier-reset').click();
+   A.equal(await defaultChoice.inputValue(),'q72');
+   A.equal(await page.locator('#barrier-organization').inputValue(),'');
    const response=await page.goto(new URL(route+'?lang='+lang+'&measure=q72',base).href,{waitUntil:'load'});
    A.equal(response.status(),200);
    const menu=page.locator('.gce-barrier-filter-menu');

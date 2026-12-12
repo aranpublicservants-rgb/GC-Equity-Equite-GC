@@ -7,7 +7,7 @@ const ps={q72:['11','5,110'],q86:['71','37,260'],q87:['77','26,610'],q88:['79','
 const b=await chromium.launch({executablePath:process.env.GCE_TEST_CHROMIUM});
 try{for(const lang of['en','fr'])for(const width of[390,1440]){
  const p=await b.newPage({viewport:{width,height:900},acceptDownloads:true});const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.goto(base+'barrier-comparisons/?lang='+lang,{waitUntil:'load'});await p.locator('#barrier-measure').waitFor();
+ await p.goto(base+'barrier-comparisons/?lang='+lang+'&measure=all',{waitUntil:'load'});await p.locator('#barrier-measure').waitFor();
  A.equal(await p.locator('.dv-local-options summary:visible').count(),0,'no collapsed View chart panels');
  for(const k of['q72','q86','q87','q88','rep-w','rep-i','rep-d','rep-v']){
   const s=p.locator('#'+lang+'-'+k);
@@ -18,7 +18,10 @@ try{for(const lang of['en','fr'])for(const width of[390,1440]){
   A.equal(await s.locator('.bc-read').innerText().then(t=>/causes?\b|significan|proves? /i.test(t.replace(/proof of|nor établir|ne peut pas|en est la cause/g,''))),false,k+' no causal or significance wording');
  }
  for(const k of Object.keys(ps))A.match(await p.locator('#'+lang+'-'+k+' .bc-ps .bc-val').innerText(),new RegExp('^'+ps[k][0]+(lang==='fr'?'\\s%':'%')));
- A.equal(await p.locator('.gce-barrier-filter-menu .bc-nav a').count(),10);
+ const links=await p.locator('.gce-barrier-filter-menu .bc-nav a').evaluateAll(items=>items.map(a=>[a.dataset.bcSection,Boolean(document.getElementById(a.hash.slice(1)))]));
+ A.equal(links.length,new Set(links.map(([id])=>id)).size,'section links are unique');
+ A.ok(links.every(([,valid])=>valid),'section links keep their existing targets');
+ for(const id of ['q72','q86','q87','q88','rep','rep-w','rep-i','rep-d','rep-v','action'])A.ok(links.some(([key])=>key===id),id+' remains in the page menu');
  A.equal(await p.locator('#barrier-organization').count(),1);
  await p.locator('#barrier-measure').selectOption('q72');
  await p.locator('.bc-nav a[data-bc-section="q88"]').click();
