@@ -5,15 +5,18 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
 const pages=['index.html','website-directory/','companion-sites/','isc/','dfo/','dnd/','cra/','esdc/','recourse/','duty-to-accommodate/','career-development/','systemic-change/','resource-library/','racism-hazard-prevention/','evidence-review.html','staffing.html'];
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+prefix;const browser=await chromium.launch({headless:true,...(process.env.GCE_CHROMIUM_EXECUTABLE?{executablePath:process.env.GCE_CHROMIUM_EXECUTABLE}:{})});try{
 for(const width of [1280,390]){const ctx=await browser.newContext({viewport:{width,height:900}});const page=await ctx.newPage();for(const route of pages){
-await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:90000});const shell=page.locator('#gce-global-shell');await shell.waitFor({state:'visible',timeout:30000});assert.equal(await shell.count(),1,route);const links=await shell.locator('nav a').evaluateAll(a=>a.map(x=>new URL(x.href).pathname+new URL(x.href).hash));assert.deepEqual(links,[prefix+'index.html#department-data',prefix+'index.html#equity-groups',prefix+'index.html#equity-data']);assert.equal(await shell.evaluate(e=>e.scrollWidth>e.clientWidth+2),false,'Shared header must reflow: '+route+' '+width);
+await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:90000});const shell=page.locator('#gce-global-shell');await shell.waitFor({state:'visible',timeout:30000});assert.equal(await shell.count(),1,route);if(route==='career-development/')await shell.locator(':scope > .career-aran-band #lang').waitFor({state:'visible',timeout:10000});const links=await shell.locator('nav a').evaluateAll(a=>a.map(x=>new URL(x.href).pathname+new URL(x.href).hash));assert.deepEqual(links,[prefix+'index.html#department-data',prefix+'index.html#equity-groups',prefix+'index.html#equity-data']);assert.equal(await shell.evaluate(e=>e.scrollWidth>e.clientWidth+2),false,'Shared header must reflow: '+route+' '+width);
 if(['index.html','isc/','companion-sites/','duty-to-accommodate/','racism-hazard-prevention/'].includes(route)){const lang=await page.locator('html').getAttribute('lang');await shell.locator(route==='index.html'?'#gcw-lang':'.gce-global-language').click({timeout:30000});await page.waitForFunction(old=>document.documentElement.lang.slice(0,2)!==old.slice(0,2),lang);await page.waitForFunction(()=>document.querySelector('#gce-global-shell nav a')?.href.includes('lang='+document.documentElement.lang.slice(0,2)));}
 const identityBand={'duty-to-accommodate/':'dta','racism-hazard-prevention/':'hazard'}[route];
-if(identityBand){
+if(route==='career-development/'){
+ const band=shell.locator(':scope > .career-aran-band');
+ assert.equal(await band.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(45, 96, 153)','ARAN identity band: '+route);
+}else if(identityBand){
  const band=shell.locator(':scope > .'+identityBand+'-identity-line');
  await band.locator('.gce-global-brand').waitFor({state:'visible'});
  assert.equal(await band.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(45, 96, 153)','ARAN identity band: '+route);
 }
-const reference=await page.evaluate(()=>({stylesheet:[...document.querySelectorAll('link[rel="stylesheet"]')].some(el=>el.href.includes('gc-shared-shell.css?v=20261130-recourse-2')),ink:getComputedStyle(document.querySelector('#gce-global-shell .gce-global-brand')).backgroundColor}));assert.equal(reference.stylesheet,true,'recourse stylesheet missing or stale: '+route);assert.equal(reference.ink,route==='index.html'?'rgb(45, 96, 153)':identityBand?'rgba(0, 0, 0, 0)':'rgb(234, 243, 251)','reference identity treatment: '+route);
+const reference=await page.evaluate(()=>({stylesheet:[...document.querySelectorAll('link[rel="stylesheet"]')].some(el=>el.href.includes('gc-shared-shell.css?v=20261130-recourse-2')),ink:getComputedStyle(document.querySelector('#gce-global-shell .gce-global-brand')).backgroundColor}));assert.equal(reference.stylesheet,true,'recourse stylesheet missing or stale: '+route);assert.equal(reference.ink,route==='index.html'?'rgb(45, 96, 153)':(identityBand||route==='career-development/')?'rgba(0, 0, 0, 0)':'rgb(234, 243, 251)','reference identity treatment: '+route);
 if(route==='index.html'){
  const home=page.locator('#gc-dashboard'),menu=page.locator('#gce-home-sidebar'),toggle=page.locator('#gce-home-menu-toggle');
  assert.equal(await home.getAttribute('data-home-view'),'home');
@@ -46,6 +49,46 @@ if(route==='index.html'){
  else{assert.equal(await menu.isVisible(),true);assert.equal(await menu.evaluate(e=>getComputedStyle(e).position),'sticky');assert.ok(await page.evaluate(()=>document.getElementById('gce-home-sidebar').getBoundingClientRect().right<document.querySelector('.gce-home-content').getBoundingClientRect().left));}
  await menu.locator('a[href="#equity-groups"]').click();assert.equal(await page.locator('#equity-groups').isVisible(),true);assert.equal(await page.locator('#department-data').isVisible(),false);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3),false);
+}
+if(route==='career-development/'){
+ const checkContents=async()=>{
+  assert.equal(await page.locator('.career-aran-contents:visible, .desktop-toc:visible, .gce-section-menu:visible, .gce-legacy-mobile-menu:visible').count(),1);
+  assert.equal(await page.locator('.career-aran-contents').isVisible(),width<=850);
+  assert.equal(await page.locator('.desktop-toc').isVisible(),width>850);
+  assert.equal(await shell.locator('.gce-global-ai-guide:visible').count(),1);
+  assert.equal(await shell.locator('.gce-global-language:visible').count(),0);
+  assert.equal(await shell.locator('#lang:visible').count(),1);
+ };
+ await page.goto(base+route+'?lang=en#plan',{waitUntil:'domcontentloaded'});
+ const native=shell.locator('.career-aran-band #lang');
+ await native.waitFor({state:'visible'});
+ await checkContents();
+ await native.press('Enter');
+ await page.waitForFunction(()=>document.documentElement.lang==='fr'&&document.activeElement?.id==='lang');
+ assert.equal(new URL(page.url()).hash,'#plan');
+ await checkContents();
+ const access=shell.locator('.career-aran-access > summary');
+ await access.press('Enter');
+ for(const [id,cls] of [['text-size','large-text'],['contrast','high-contrast']]){
+  const button=shell.locator('.career-aran-access #'+id);
+  assert.ok(await button.isVisible());
+  const initial=(await button.getAttribute('aria-pressed'))==='true';
+  await button.press('Space');
+  assert.equal(await button.getAttribute('aria-pressed'),String(!initial));
+  assert.equal(await page.locator('html').evaluate((e,c)=>e.classList.contains(c),cls),!initial);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3),false);
+  await button.press('Space');
+  assert.equal(await button.getAttribute('aria-pressed'),String(initial));
+ }
+ await access.press('Enter');
+ assert.equal(await shell.locator('#contrast').isVisible(),false);
+ if(width<=850){
+  await page.locator('.career-aran-contents > summary').press('Enter');
+  const picker=page.locator('#section-jump');
+  if(await picker.inputValue()==='applications')await picker.selectOption('pathways');
+  await picker.selectOption('applications');
+  await page.waitForFunction(()=>document.activeElement?.id==='applications');
+ }
 }
 console.log('PASS shared header',width,route);
 }
