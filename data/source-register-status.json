@@ -8,7 +8,7 @@
   "hosted": 382,
   "downloadable": 382,
   "searchable": 243,
-  "departmental": 195,
+  "departmental": 196,
   "analysis": 254,
   "excluded": 156,
   "noEvidence": 0
@@ -279,7 +279,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 0,
+   "departmental": 2,
    "analysis": [],
    "excluded": null
   },
@@ -1560,6 +1560,7 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [
+    "scripts/build-pses-2024-gc0072-public-service-roles.py",
     "systemic-change/department-evidence.js"
    ],
    "excluded": null,
@@ -1702,7 +1703,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 79,
+   "departmental": 80,
    "analysis": [
     "assets/department-page.js"
    ],
@@ -1800,6 +1801,7 @@
    "searchable": false,
    "departmental": 0,
    "analysis": [
+    "scripts/build-pses-2024-foldv-q52-q53-bilingual-regions.py",
     "scripts/build-wave8-pses-data-branch.py"
    ],
    "excluded": null

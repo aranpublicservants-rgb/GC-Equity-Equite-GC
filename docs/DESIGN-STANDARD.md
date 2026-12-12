@@ -2,6 +2,17 @@
 
 Owner's standing instruction, updated December 11, 2026.
 
+## Mandatory owner instruction — December 11, 2026: ARAN is the definitive design template
+
+**This instruction takes precedence over every conflicting earlier visual/layout instruction in this repository, including the Recourse reference, DFO visual reference, boxed title panels and legacy header or palette rules.** Department-specific evidence contracts and functional requirements still apply. "Standardize", "continue standardization", "same as ARAN", and equivalent requests mean replicate the actual ARAN design system, not an ARAN-inspired approximation.
+
+- Live reference: https://aranpublicservants-rgb.github.io/aran-raar/ (English) and https://aranpublicservants-rgb.github.io/aran-raar/fr.html (French).
+- Authoritative source: https://github.com/aranpublicservants-rgb/aran-raar . Retrieve the current source HTML, linked CSS in cascade order (including styles.css, enhancements.css and site-v3.css), and relevant JavaScript before editing. Record the reference commit and inspect the rendered reference; do not substitute another GC Equity site.
+- Match actual ARAN colour scheme, type hierarchy, two-tier header/navigation structure, white and pale-blue surfaces, hero, open sections, cards, subtle borders, buttons, links, icons, spacing and mobile/desktop layout. Adapt labels, branding and controls to GC Equity without copying unrelated ARAN content or implying affiliation with government. The current reference tokens include primary blue #2D6099, navy #173044, link blue #0A5795, red #B23844, soft #F1F6F9, hero #EAF3FB to white, white cards, heading weight 650, heading line-height 1.23 and body line-height 1.65. Verify against current source, not this snapshot alone.
+- Default light mode must remain visually consistent even on a device set to dark; preserve explicit dark/high-contrast and text-size choices, keyboard access, bilingual functionality, one contextual Site Assistant, desktop left navigation (except homepage), phone equivalent, three homepage entry cards and existing data/tools. No dark cards or turquoise links in default light mode. Preserve all evidence, downloads, controls, original series and deep links; organize related evidence by reader task, not import order. No changes to source values, scope or statistical definitions.
+- **Pilot gate:** first fully publish ONE reference page through the tested PR process. Compare rendered ARAN and candidate side by side in both languages, at 320/390/1280px and enlarged text, including OS dark preference with default light selected, explicit dark/contrast and keyboard use. Save comparable screenshots with the reference and candidate commits, and confirm public deployment. Obtain the owner's visual acceptance of the pilot before publishing the wider design rollout; preparation may continue without publication. Subsequent verified routine changes within that accepted template follow the existing release policy.
+- Passing technical checks, copying colours or merging a PR is not proof of visual equivalence or deployment. If reference access, browser rendering or deployment cannot be verified, report the specific blocker and do not claim completion or publish a visually unverified rollout. Never bypass existing checks.
+
 ## Read this before every change
 
 This is the shared standard for everyone changing GC Equity, including human contributors, AI assistants and automated tools. Read it before editing and use the review checklist before publishing. Apply it to pending changes as well as new work.
@@ -10,37 +21,11 @@ The site must feel like one coherent, user-friendly resource. Write and design f
 
 This update replaces conflicting earlier design proposals. Existing source safeguards, privacy rules, approved exclusions and the tested pull-request release policy in [AGENTS.md](../AGENTS.md) still apply. Writing this standard does not establish that every existing page already meets it.
 
-## Canonical ARAN visual reference — December 11, 2026
+## ARAN reference for the site-wide design review
 
-The owner's corrected and authoritative visual reference is the [ARAN homepage](https://aranpublicservants-rgb.github.io/aran-raar/), not the GC Equity Data Sources page. Use the English and French ARAN pages and the final cascade of [styles.css](https://github.com/aranpublicservants-rgb/aran-raar/blob/main/styles.css), [enhancements.css](https://github.com/aranpublicservants-rgb/aran-raar/blob/main/enhancements.css) and [site-v3.css](https://github.com/aranpublicservants-rgb/aran-raar/blob/main/site-v3.css). The later recourse-reference media block overrides earlier cream, green and copper colours. ARAN is the primary design reference; copy its visual grammar, not its branding, contact details, network content or navigation destinations.
+The [ARAN site](https://aranpublicservants-rgb.github.io/aran-raar/) is the reference for the reading order and visual rhythm. Use the actual rendered English and French pages, not an earlier stylesheet rule hidden by later rules. In the default display, ARAN uses white paper, navy text (`#173044`), a light-blue to white hero (`#EAF3FB` to `#FFFFFF`), soft blue-gray section surfaces (`#F1F6F9`), and system fonts. Its body text has 1.65 line spacing; headings use weight 650 and roughly 1.23 line spacing.
 
-### Visual grammar
-
-| Feature | ARAN reference / GC Equity application |
-| --- | --- |
-| Paper and text | White, navy `#173044`, secondary `#486174` |
-| Identity | Blue `#2D6099`, red top rule `#B23844`, white text |
-| Hero | 120-degree gradient from `#EAF3FB` to white at 64%; retain GC Equity's approved homepage cloud treatment and pale-blue title panel |
-| Topic surfaces | Alternate white and `#F1F6F9` for major reader sections where useful, not for each table or paragraph |
-| Links and primary action | `#0A5795`, primary blue `#2D6099`, hover `#083C6B` |
-| Accent and borders | `#9C3442` for optional eyebrow accents, `#B9CAD8` for ordinary boundaries; retain the GC Equity thin red evidence divider `#B23844` |
-| Type | System UI, Apple system font, Segoe UI, Arial, sans-serif; default 1rem, body line-height 1.65 |
-| Headings | Weight 650, line-height 1.23, letter-spacing -0.015em; reference H1 clamp(2.05rem,5vw,3.6rem), H2 clamp(1.55rem,3vw,2.15rem), H3 1.25rem; dense data headings may be smaller where needed |
-| Reading width | ARAN container up to 1190px; preserve the wider GC Equity data/department layouts and keep prose to a readable measure |
-| Spacing | ARAN has generous section padding (78px desktop and 32px on small screens); adapt this rhythm to data pages rather than adding blank space between every chart |
-| Cards | Selective white task cards with modest 0.75rem radius, 1px border and useful heading; responsive columns, single column on narrow screens |
-
-### Page flow and divisions
-
-Use a compact identity/navigation area, one prominent title, a short purpose statement, and meaningful topic sections. Each topic starts with an open, left-aligned heading and concise explanation followed by the relevant content. Use full-width evidence blocks, small related-card groups for discrete visitor tasks, and optional disclosures for supporting details. Avoid a grid of cards for ordinary paragraphs, nested boxes, competing calls to action and repetitive section banners. Follow the ARAN examples of a three-card task group, a split heading/explanation on wide screens where appropriate, and clearly separated resource groups. Stack those layouts on phones.
-
-Adapt the design to evidence-rich pages: preserve the existing GC Equity title panel, three homepage cards, left contents menu on substantive pages, bilingual assistant, downloads and 2px red evidence separators. Do not copy ARAN's logo, contact details, network content or dark promotional sections. Do not change chart values, scales, data definitions or source fidelity. Preserve light, dark and high-contrast modes. Keep primary evidence visible and use the established page section contract.
-
-### Migration acceptance
-
-Use the shared shell and reusable components first. Review homepage, source/library and topic hubs, departmental templates and all profiles, equity-group and intersectional pages, comparisons, history, recourse, accommodation and specialist tools. Preserve redirects, separately managed network sites, original source archives and every valid dataset, control, language variant and route.
-
-For every visitor-facing route, record its family, rendered English/French review, deviations/fixes, evidence/download preservation and phone/computer/theme results. Verify 320/390/1280px, enlarged text at 200%, both languages, affected display modes and all relevant site/data/browser checks before merge. Verify the published deployment separately. A shared stylesheet change does not establish that every page is migrated.
+Apply these treatments with the existing GC Equity shell. Keep the GC Equity title panel, landing cards, left contents menu, red evidence divider and accessible display options. Do not copy ARAN branding or alter chart scales, sources or values. Use roomier section spacing when it clarifies the reading order; do not put a second heading or two dividers around the same table. A shared style update does not verify the reading order or usability of every page.
 
 ## Page structure
 
@@ -54,56 +39,6 @@ For every visitor-facing route, record its family, rendered English/French revie
 - Use the canonical organization registry in [assets/department-pages.json](../assets/department-pages.json). Department profiles retain their section contract in [data/department-page-template.json](../data/department-page-template.json), department-specific exceptions, existing content and bookmarks. Use the current reviewed evidence-first presentation within that contract.
 - Preserve old routes, unique tools, published data and both languages. Consolidate duplicate controls only after an equivalent is working and verified.
 - The separately managed network resource at `racialized-executives/` retains its existing navigation boundary. This rule does not authorize a competing site, a new route or an unsafe whole-page regeneration.
-
-## Mandatory topic-led evidence architecture — owner clarification, December 11, 2026
-
-The supplied mobile ARAN screenshots are the visual acceptance reference: compact blue/red identity strip and white navigation; open navy headings, readable prose, white and pale blue-grey major sections, restrained cards, short supporting descriptions, clear link treatments, generous spacing, and phone-first single-column flow. Preserve GC Equity's existing top accessibility fields and their full functionality, including language, text size, light/dark/high contrast and other available settings; do not replace them with ARAN's control arrangement.
-
-**Organize around the visitor's question, never the order in which datasets were acquired.** A page must not read like a sequence of unrelated dataset imports. Place PSES, PSC Staffing and Non-Partisanship Survey, other PSC staffing evidence, employer representation, and other verified sources under the relevant substantive topic. Keep multiple years of the same comparable measure together in chronological order. Do not scatter additional results for the same topic after unrelated topics merely because the data arrived later.
-
-### Required content map before layout edits
-
-For every substantive page, inventory each evidence block and its current anchor, population, source, survey/question or measure, period, filters, downloads and bilingual equivalent. Assign one primary topic based on its actual meaning; retain links from other relevant topics and retain all eligible underlying data. Distinct source measures stay clearly labelled within the topic, and reused underlying datasets must not be counted as independent confirmation. Where a source serves multiple topics, use verified relevant subsets or cross-links, not an unlabelled repeated dump. New datasets must be placed into the existing topic sequence, not appended at the bottom. No invented values, reclassification from ambiguous labels, or hidden data.
-
-### Recommended reader sequence
-
-| Reader question | Evidence to group when available |
-| --- | --- |
-| Who is represented? | Workforce, executive and occupational representation, appropriate availability benchmarks |
-| Who gets hired and advances? | Recruitment, appointments, promotions, staffing perceptions and barriers |
-| How do employees experience work? | Inclusion, belonging, respect, leadership and engagement |
-| What barriers do people report? | Discrimination, harassment, racism, accessibility and accommodation; distinct subsections when needed |
-| Who stays or leaves? | Departures, retention, intention to leave and comparable trends |
-| What is being done and what is missing? | Plans, commitments, reported outcomes, recourse, evidence gaps and practical actions |
-| Where can I verify or download evidence? | Sources, methods, definitions and the complete relevant data library |
-
-Apply this sequence flexibly to the page's purpose, preserving the established department section IDs/contract and specialized topics. Do not force empty sections or hide source-specific methodological distinctions. Keep the department profile topic map, group hubs and public-service-wide topics aligned; the source inventory itself may be organized by source where that is its purpose.
-
-Within a topic: use a short plain-language introduction, then the primary evidence, comparable historical trends, related evidence from other sources, and a factual explanation of agreement, difference or limitations. Each chart/table keeps its own population, period, question wording, response base, methodology and direct download. Use one thin red divider between distinct evidence blocks. Never pool unrelated measures or imply causal findings from converging descriptive data.
-
-### Mandatory contextual navigation assistant
-
-Every substantive GC Equity page, including departmental, equity-group, intersectional, comparison, research, resource and specialist pages, must expose one clearly visible, bilingual Site assistant / Assistant du site entry at the top, in the shared navigation near the existing accessibility fields. The homepage is included. Preserve the language selector, display/theme and text-size settings and all other existing accessibility functionality. The assistant must never obscure them or the page title on a phone, and must be keyboard usable. Keep one entry, not several competing icons or tools.
-
-Reuse the existing free browser-based data guide and shared assistant infrastructure. Make the current page's department, employee group, topic, language and valid filters available to the guide where applicable. Public-service-wide views must not accidentally inherit a departmental scope. Provide plain-language paths to the relevant sections, related evidence, comparisons, sources, downloads and missing-data requests. Distinguish current-page and wider-site results, and never fabricate an answer, link, source or unsupported comparison. Retain specialized assistant features; do not add paid AI services or claim generative AI capabilities for a retrieval-and-arithmetic tool.
-
-For each route, verify that the single top assistant entry is visible and functional in both languages on phone and desktop, that contextual destinations are accurate, that a visitor can navigate to the relevant evidence, and that accessibility controls remain independently usable. Record the outcome in the same route-level coherence audit.
-
-### Lossless simplification and quick data navigation — owner clarification, December 11, 2026
-
-Simplify the experience, not the evidence. Preserve all existing substantive content, historical results, tables, charts' underlying series, sources, methods, caveats, comparisons, downloads, translations, specialized functionality and old destinations. Reorganizing a page does not authorize deleting evidence or dropping an existing selection. Existing approved publication exclusions still apply.
-
-**Plain-language navigation.** Use short, descriptive bilingual topic headings and familiar reader questions, e.g. "Who works here?", "Who gets hired and promoted?", "Do employees experience discrimination?", and "Who stays or leaves?". Introduce survey names in full with acronyms in context, not as unexplained headings. Avoid vague labels such as "Additional datasets", internal codes, import-wave names and headings generated solely from filenames. Preserve official terminology and original question wording beside the actual evidence. Keep the desktop section menu and phone equivalent in the same order as the page, with direct section links. The contextual Site assistant must lead to these same topics and evidence. Preserve top accessibility controls.
-
-**Consolidate graphs only when lossless and methodologically valid.** Inventory each existing graph, its exact values and available selections before changing it. When measures, definitions, scope and reporting periods permit, consolidate redundant views into one interactive evidence block with a useful default and a small set of task-relevant controls (e.g. employee group, year, comparator, branch). Keep every eligible original series and selection reachable, including less common years and groups. Do not collapse distinct questions, weighted populations, incompatible definitions or different measures onto a single scale to save space. Instead use aligned, clearly labelled panels, with source-specific scope and periods; no misleading aggregate barrier score. Make missing, suppressed and not-applicable results distinguishable.
-
-**Fast access to underlying datasets.** Put a simple labelled chart/table switch or adjacent exact-values table, source link, direct download and any necessary methodology next to the relevant evidence. Retain original files, existing full and filtered exports and chart-image export where available. Provide a direct path from each topic to its relevant dataset(s), not only the central catalogue. Advanced selections can be secondary, but must remain discoverable and usable; do not force users through repeated dropdowns, accordion layers or unrelated sections before seeing primary evidence. Default filters must show useful verified results and display their scope; preserve valid choices across compatible views and languages.
-
-**Acceptance requires demonstrated equivalence.** Record old-to-new mapping for each evidence block and every old anchor, content item, series, filter, source and download. Compare exact data and metadata, all available selections, English/French labels, original routes and functional behavior before and after. Validate that each old deep link reaches its equivalent evidence and that a visitor can quickly reach a relevant dataset and export it from its topic on both phones and computers. If equivalence cannot be verified, retain the original view until it can. Do not claim migration complete on the basis of a smaller chart count, a stylesheet change or a passing structural test alone.
-
-### Acceptance: coherence is a functional requirement
-
-Before changing a page, map all existing evidence to topics and record any repeated or misplaced block. After changing it, compare the full before/after inventory (values, sources, labels, controls, exports, translations, anchor destinations). Check the rendered order in English and French on phones and desktop: related topics should be contiguous, links and controls work, primary evidence is visible, and the reader can move naturally to the next question. An accessibility or data-preservation failure blocks publication. A stylesheet-only change, source catalogue link or structural lint pass is not evidence that the page is coherent. Maintain a route-level audit with topic order, deviations, resolution, data preservation and browser results. Reconcile overlapping changes before merge.
 
 ## Evidence-first page flow
 
@@ -149,6 +84,16 @@ Use the shared GC Equity styles and design tokens:
 The homepage retains exactly three primary cards, light-blue heading bands and white content/link panels. Keep the approved dark and high-contrast modes. Do not introduce greenery, flags, external decorative photography or Government of Canada branding.
 
 Use the shared system sans-serif type, readable text sizes, consistent spacing and existing focus styles. Do not create a separate font, card treatment or palette for each dataset.
+
+## Organize data by theme and consolidate repeated views
+
+Before moving evidence, map each existing block to a reader question, recording its anchor, source, population, measure, period, filters, download and English/French equivalent. Confirm these remain available afterwards; preserve the original view where equivalence cannot be established. The existing shared Site Assistant should use the verified canonical employer or group context when available; public-service-wide pages must not acquire an unrelated employer from a visitor URL. Apply the definitive ARAN pilot gate above before wider publication.
+
+- On data pages, group results under short, bilingual headings that describe what readers came to find. Examples include Representation, Hiring and promotion, Workplace experience, and Pay. Use the same labels in the page's contents menu. Within a theme, show the most useful result first and put the survey name, period and source beside the result rather than using file names or upload waves as the page structure.
+- If related charts or tables answer the same reader question, use one shared evidence block. Show a useful default and, when readers need to switch, offer one labelled control for the dataset, group, measure or period. Keep the selected chart and matching table together. Do not create another page or repeated chart just to show a different view of the same evidence.
+- Combine values into a chart, trend or calculated comparison only when the source definitions, measures, units, populations, reference groups and periods support that comparison. If the measures answer related but different questions, use separate views within the theme or clearly labelled side-by-side panels. Do not imply they are directly comparable.
+- Keep each original figure, series, caption, note, source, suppression label, download and bookmarked entry point. The selected chart and table must stay in step, with the matching source and export clearly identified. Preserve a way to read every original table when JavaScript is unavailable or when printing where the existing reader supports it. Display each caption across its table's available width on a phone.
+- When a page is a practical guide rather than a data reader, put the steps or help first. Link to the relevant evidence theme when it helps the reader. Do not add a data section merely because a related dataset exists.
 
 ## Tables and charts
 
@@ -260,7 +205,9 @@ The author and reviewer must record PASS, FAIL or NOT APPLICABLE with a reason a
 - Does it follow the shared layout, palette, page order and navigation, including the homepage menu exception?
 - Are the approved group labels, single top-left bilingual assistant and departmental headings used?
 - Are the relevant results inline, with one thin red separator between evidence blocks?
-- Are the default visuals useful and the controls limited to the task?
+- Can visitors find data by a plain-language theme from the contents menu?
+- Are related charts and tables consolidated where useful, with a clear default and minimal labelled controls?
+- Can each original series still be found, compared only where valid, and downloaded from its view?
 - Are exact tables, sources, distinct missing-value labels and direct downloads preserved?
 - Are related datasets compared with their populations, measures and limitations kept clear?
 - Does the data appear on every applicable group, department and public-service topic page?

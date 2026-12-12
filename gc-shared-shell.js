@@ -60,24 +60,19 @@ function mount(){
  let extra=null;const extraTarget=document.getElementById('org-search')||document.getElementById('trk-search');
  if(extraTarget){extra=el('a','');extra.className='gce-global-skip';extra.dataset.gceSkipExtra='1';extra.href='#'+extraTarget.id;}
  const note=el('p','',bar);note.className='gce-global-note';
+ let departmentAssistant=null;
  function refresh(){
   brand.textContent=L('GC Equity / Équité-GC','Équité-GC / GC Equity');brand.href=route('index.html');brand.setAttribute('aria-label',L('GC Equity / Équité-GC home page','Équité-GC / GC Equity, page d’accueil'));
   if(guide){
    guide.lastElementChild.textContent=L('Site Assistant','Assistant du site');
    const youthPath=new URL('youth-and-students/',base).pathname;
    const isYouthTopic=location.pathname===youthPath||location.pathname===youthPath+'index.html';
-   guide.href=route('index.html',isYouthTopic?'gce-assistant-question':'gce-supporting-tools');
-   // Reuse a page-authored, scoped assistant destination, or the
-   // canonical department link populated from the organization registry.
-   // Never carry an organization from an unrelated visitor's URL.
-   const scoped=[...document.querySelectorAll('main a[href*="gcaScope=org"],[role="main"] a[href*="gcaScope=org"]')].map(a=>{
-    try{return new URL(a.href);}catch{return null;}
-   }).filter(u=>u&&u.origin===location.origin&&u.pathname===new URL('index.html',base).pathname&&u.hash==='#data-assistant'&&u.searchParams.get('gcaScope')==='org'&&u.searchParams.get('gcaOrg')&&!u.searchParams.has('gcaDataset'));
-   const distinct=new Map(scoped.map(u=>[JSON.stringify([u.searchParams.get('gcaOrg'),u.searchParams.get('gcaGroup')||'']),u]));
-   if(distinct.size===1){
-    const u=new URL(distinct.values().next().value.href);
-    u.searchParams.set('lang',fr()?'fr':'en');guide.href=u.href;
-   }
+   // Use the canonical employer only when the registry has matched this page.
+   // Do not infer an employer from query parameters or links on public-service-wide pages.
+   const destination=departmentAssistant?new URL(route('index.html','data-assistant')):null;
+   if(destination){destination.searchParams.set('gcaScope','org');destination.searchParams.set('gcaOrg',departmentAssistant);}
+   const href=destination?.href||route('index.html',isYouthTopic?'gce-assistant-question':'gce-supporting-tools');
+   if(guide.href!==href)guide.href=href;
   }
   nav.setAttribute('aria-label',L('GC Equity site navigation','Navigation du site Équité-GC'));
   for(let i=0;i<items.length;i++){const [path,hash,en,f]=items[i],a=links[i];a.textContent=L(en,f);a.href=route(path,hash);const u=new URL(a.href);const current=location.pathname.replace(/index\.html$/,'');const next=u.pathname.replace(/index\.html$/,'');if(next===current&&hash===location.hash.slice(1))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
@@ -101,6 +96,8 @@ function mount(){
   fetch(new URL('assets/department-pages.json',base)).then(r=>r.ok?r.json():null).then(reg=>{
    const org=reg?.organizations?.find(o=>o.id===slug||o.path?.replace(/\/$/,'')===slug);
    if(!org)return;
+   departmentAssistant=org.en;
+   refresh();
    const paragraph=el('p'),a=el('a','',paragraph);a.id='gce-department-datasets';
    const label=()=>{
     a.textContent=L('Browse datasets for this department','Parcourir les jeux de données de cet organisme');
@@ -108,7 +105,6 @@ function mount(){
     const u=new URL(route('index.html','data-assistant'));u.searchParams.set('gcaScope','org');u.searchParams.set('gcaOrg',org.en);a.href=u.href;
    };
    label();
-   if(guide)guide.href=a.href;
    const title=main.querySelector(':scope > h1,:scope > header:has(h1)');
    const tools=main.querySelector('[data-gce-profile-tools]');
    if(tools)tools.append(paragraph);else if(title)title.after(paragraph);else main.prepend(paragraph);
@@ -289,7 +285,8 @@ refreshLabels();
 const main=document.querySelector('main,[role="main"]');
 if(!main)return;
 const home=main.id==='gcw-home';
-const equityGroupOutline=/(?:^|\/)(?:women-femmes\/(?:index\.html)?|racialized-racises\/(?:index\.html|asian\/(?:index\.html|fr\.html)?)?|pride-fierte\/(?:index\.html)?|communities\/(?:black|filipino)\/(?:index\.html)?|accessibility-inclusion\/disability-data\.html)$/.test(location.pathname);
+const iscEquityGroupOutline=/(?:^|\/)isc\/(?:(?:black-employees|indigenous-employees)\/(?:index\.html|fr\.html)?|(?:racialized-employees|employees-with-disabilities)\/(?:index\.html)?)$/.test(location.pathname);
+const equityGroupOutline=iscEquityGroupOutline||/(?:^|\/)(?:women-femmes\/(?:index\.html)?|racialized-racises\/(?:index\.html|asian\/(?:index\.html|fr\.html)?)?|pride-fierte\/(?:index\.html)?|communities\/(?:black|filipino)\/(?:index\.html)?|accessibility-inclusion\/disability-data\.html)$/.test(location.pathname);
 
 /* Department profiles: one predictable topic menu for both rich and sparse profiles.
    Existing sections, links, tables and their event listeners remain intact. */
@@ -507,7 +504,8 @@ function wireEquityGroupOutline(layout,menu,details,nav){
  const summary=details.querySelector('summary');
  const h1=[...main.querySelectorAll('h1')].find(h=>!h.closest('[hidden],[aria-hidden="true"]')&&h.getClientRects().length)
   ||[...document.querySelectorAll('header h1')].find(h=>!bar.contains(h)&&h.getClientRects().length);
- const intro=main.querySelector(':scope > .hero,:scope > .page-heading');
+ const intro=main.querySelector(':scope > .hero,:scope > .page-heading')
+  ||(iscEquityGroupOutline?main.querySelector(':scope > .wrap > .hero'):null);
  const target=intro||h1||main;
  if(!target.id)target.id='gce-group-overview';
  const overview=document.createElement('a');
