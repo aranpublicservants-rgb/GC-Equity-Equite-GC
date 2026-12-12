@@ -58,16 +58,22 @@ const base=process.env.GCE_TEST_LIVE_BASE || 'http://127.0.0.1:8392/';
    const all=await p.request.get(new URL(route.replace(/fr\.html$/,'')+'staffing-barriers-organizations.csv',base).href);
    assert.equal(all.status(),200);
    assert.equal((await all.text()).trim().split(/\r?\n/).length,85);
-   const languageLink=p.locator('.asian-language');
-   await languageLink.click();
+   const alternate=p.locator('main a.asian-language');
+   const languageButton=p.getByRole('button',{name:fr?'Read this page in English':'Lire cette page en français',exact:true});
+   await languageButton.waitFor({state:'visible'});
+   assert.equal(await languageButton.count(),1);
+   assert.equal(await alternate.getAttribute('aria-hidden'),'true');
+   assert.equal(await alternate.getAttribute('tabindex'),'-1');
    const otherRoute='racialized-racises/asian/'+(fr?'':'fr.html');
+   await languageButton.click();
+   await p.waitForURL(u=>u.pathname===new URL(otherRoute,base).pathname);
    assert.equal(new URL(p.url()).pathname,new URL(otherRoute,base).pathname);
    // With no organization, take the reader to the same section in the other language.
    for (const section of ['#leadership','#department-results','#representation']) {
     const original=new URL(route+section,base);
     await p.goto(original.href,{waitUntil:'domcontentloaded'});
     await p.waitForFunction(section=>new URL(document.querySelector('.asian-language').href).hash===section,section);
-    await languageLink.click();
+    await languageButton.click();
     await p.waitForURL(u=>u.pathname===new URL(otherRoute,base).pathname&&u.hash===section&&!u.searchParams.has('organization'));
     assert.equal(await p.locator('html').getAttribute('lang'),fr?'en-CA':'fr-CA');
     assert.equal(await p.locator(section).count(),1);
@@ -96,8 +102,8 @@ const base=process.env.GCE_TEST_LIVE_BASE || 'http://127.0.0.1:8392/';
     assert.equal(await picker.inputValue(),agency);
     assert.equal(await p.locator('#department-output tbody tr').count(),count);
     assert.equal(await p.locator('#staffing-comparison-scope').isVisible(),true);
-    await p.locator('.asian-language').click();
-    await p.waitForURL(u=>u.hash==='#department-results'&&u.searchParams.get('organization')===agency);
+    await languageButton.click();
+    await p.waitForURL(u=>u.pathname===new URL(otherRoute,base).pathname&&u.hash==='#department-results'&&u.searchParams.get('organization')===agency);
     assert.equal(await picker.inputValue(),agency);
     assert.equal(await p.locator('html').getAttribute('lang'),fr?'en-CA':'fr-CA');
    }

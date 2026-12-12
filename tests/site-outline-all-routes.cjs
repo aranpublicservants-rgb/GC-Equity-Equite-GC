@@ -10,7 +10,7 @@ const server=http.createServer((req,res)=>{
  if(f!==root&&!f.startsWith(root+path.sep)){res.writeHead(403);return res.end();}
  try{if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');res.writeHead(200,{'content-type':mime[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);}catch{res.writeHead(404);res.end();}
 });
-const langVariants={'communities/indigenous/':'communities/indigenous/fr.html','career-development/':'career-development/index-fr.html','racism-hazard-prevention/':'racism-hazard-prevention/index-fr.html'};
+const langVariants={'communities/indigenous/':'communities/indigenous/fr.html','racialized-racises/asian/':'racialized-racises/asian/fr.html','career-development/':'career-development/index-fr.html','racism-hazard-prevention/':'racism-hazard-prevention/index-fr.html'};
 const localSelectors=['.gce-section-menu','.gce-legacy-mobile-menu','.gce-reference-contents','.gce-home-contents','.gce-evidence-contents','.systemic-hub-contents','.contents','.desktop-toc','nav.toc','nav.jump','nav.tabs','nav#secnav','nav[aria-label="On this page"]','nav[aria-label="Dans cette page"]','nav[aria-label="Sur cette page"]','.mobile-jump select','#section-jump','#barrier-measure','nav.report-nav','nav.period-nav','nav#tabbar'];
 const pageRoutes=registry.map(r=>r.path);
 const tracked=require('node:child_process').execFileSync('git',['ls-files','-z','--','*.html'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean);
@@ -27,10 +27,14 @@ const homeRoute=registry.some(r=>r.path==='index.html'||r.path==='')?[]:[{path:'
 const allRoutes=[...homeRoute,...registry,...extra];
 const isRacializedReader=route=>canonical(route)==='racialized-racises/';
 const isSogiReader=route=>canonical(route)==='pride-fierte/';
+const iscIndigenousRoutes=['isc/indigenous-employees/','isc/indigenous-employees/fr.html'];
 const batchTwoMarkers={
+ ...Object.fromEntries(iscIndigenousRoutes.map(route=>[route,'isc-ind-aran'])),
  'communities/black/':'black-aran',
  'communities/indigenous/':'indigenous-aran',
  'accessibility-inclusion/disability-data.html':'pwd-aran',
+ 'racialized-racises/asian/':'asian-aran',
+ 'communities/filipino/':'filipino-aran',
 };
 const batchTwoMarker=route=>batchTwoMarkers[canonical(route)];
 const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(r.path)||isSogiReader(r.path)||batchTwoMarker(r.path))?[1280,390,320]:[1280,390]).map(width=>({route:r.path,group:r.group,lang,width}))));
@@ -66,6 +70,10 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
      if(batchTwo){
       if(t.width===320)await page.evaluate(()=>document.documentElement.style.setProperty('font-size','200%','important'));
       await page.locator('#gce-global-shell[data-'+batchTwo+'-ready]').waitFor({state:'visible',timeout:5000}).catch(()=>{});
+      if(t.width===320&&(batchTwo==='asian-aran'||batchTwo==='filipino-aran'||batchTwo==='isc-ind-aran')){
+       // These hero widths update after the phone text scale changes.
+       await page.waitForFunction(()=>{const r=document.querySelector('main > .hero')?.getBoundingClientRect();return r&&Math.abs(r.left)<=1&&Math.abs(r.right-innerWidth)<=1;},{},{timeout:3000}).catch(()=>{});
+      }
      }
      const result=await page.evaluate(({localSelectors,t,prefix})=>{
       const visible=e=>!!e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('[hidden]');
@@ -89,12 +97,16 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
       // These individually migrated equity pages follow the published ARaN masthead,
       // not the previous individual pale-blue identity chip. Exact reference:
       // aranpublicservants-rgb/aran-raar@ff32cecfcdc9e15aa537452a4ae6c79a4263f04d.
-      // Batch two keeps each page's original controls and entry point.
+      // The enrolled group pages keep their original controls and entry points.
       const batchTwoRoute=t.route.split(/[?#]/)[0].replace(/index\.html$/,'');
+      const iscIndigenous=['isc/indigenous-employees/','isc/indigenous-employees/fr.html'].includes(batchTwoRoute);
       const batchTwoAran={
+       ...(iscIndigenous?{[batchTwoRoute]:{prefix:'isc-ind',marker:'isc-ind-aran-pilot',ready:'iscIndAranReady',hero:'#main > .isc-ind-hero',cta:':scope > .actions a.primary',anchor:'#gt-survey-gaps',height:50,access:'.isc-ind-utility-button',openHeading:'#rights > h2'}}:{}),
        'communities/black/':{prefix:'black-aran',ready:'blackAranReady',hero:'#content > .black-aran-hero',cta:':scope > .actions a.primary',anchor:'#first-overview',height:50,access:'.black-aran-utility-button'},
        'communities/indigenous/':{prefix:'indigenous',marker:'indigenous-aran-pilot',ready:'indigenousAranReady',hero:'main > .indigenous-hero',cta:':scope > .actions a.primary',anchor:'#view-experience',height:50,access:'.indigenous-utility-button'},
-       'accessibility-inclusion/disability-data.html':{prefix:'pwd-aran',ready:'pwdAranReady',hero:'#main > .hero',cta:'.pwd-top-tasks a[href="#representation"]',anchor:'#representation',height:44,access:'.pwd-aran-access > summary',search:'.pwd-aran-page-search'}
+       'accessibility-inclusion/disability-data.html':{prefix:'pwd-aran',ready:'pwdAranReady',hero:'#main > .hero',cta:'.pwd-top-tasks a[href="#representation"]',anchor:'#representation',height:44,access:'.pwd-aran-access > summary',search:'.pwd-aran-page-search'},
+       'racialized-racises/asian/':{prefix:'asian-aran',ready:'asianAranReady',hero:'#main > .first-asian-hero',cta:':scope > .actions a.primary',anchor:'#representation',height:50,access:'.asian-aran-utility-button'},
+       'communities/filipino/':{prefix:'filipino',marker:'filipino-aran-pilot',ready:'filipinoAranReady',hero:'#main > .filipino-page-hero',cta:'.hero-copy .actions a.primary[href="#explorer"]',anchor:'#explorer',height:50,access:'.filipino-access > summary',search:'.filipino-page-search,#gcw-search-button'}
       }[batchTwoRoute];
       const womenAran=t.route.split(/[?#]/)[0].replace(/index\.html$/,'')==='women-femmes/';
       const racializedAran=t.route.split(/[?#]/)[0].replace(/index\.html$/,'')==='racialized-racises/';
@@ -119,7 +131,7 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
        const utility=band&&[brand,band.querySelector('.gce-global-language'),band.querySelector(access),...(search?[band.querySelector(search)]:[])];
        if(!document.body.classList.contains(marker)||shell?.dataset[ready]!=='1'||!band||!visible(band)||Math.abs(r.left)>1||Math.abs(r.right-innerWidth)>1||r.height<44||
           bandStyle.backgroundColor!=='rgb(45, 96, 153)'||barStyle.backgroundColor!=='rgb(255, 255, 255)'||barStyle.borderTopWidth!=='5px'||barStyle.borderTopColor!=='rgb(178, 56, 68)'||
-          utility.some(e=>!e||!band.contains(e)||!visible(e)||e.getBoundingClientRect().height<44||getComputedStyle(e).color!=='rgb(255, 255, 255)'||getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)'))findings.push('identity-blue');
+          utility.some(e=>!e||!band.contains(e)||!visible(e)||e.getBoundingClientRect().height<44||getComputedStyle(e).color!=='rgb(255, 255, 255)'||getComputedStyle(e).backgroundColor!==(iscIndigenous&&e.matches(access)?'rgb(45, 96, 153)':'rgba(0, 0, 0, 0)')))findings.push('identity-blue');
       }else if(shellAran){
        // Pages on the shared ARAN header (assets/aran-shell.css and aran-shell.js): identity line, product row, navigation row.
        const band=shell?.querySelector(':scope > .gce-aran-identity'),barStyle=shell&&getComputedStyle(shell),bandStyle=band&&getComputedStyle(band),r=band?.getBoundingClientRect();
@@ -177,9 +189,10 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
            !document.getElementById(batchTwoAran.anchor.slice(1))||cta.getBoundingClientRect().height<batchTwoAran.height||ctaStyle.backgroundColor!=='rgb(45, 96, 153)'||
            ctaStyle.borderTopColor!=='rgb(45, 96, 153)'||ctaStyle.color!=='rgb(255, 255, 255)')findings.push('interior-title-palette');
         const expectedTitle=t.width===1280?'57.6px':t.width===320?'65.6px':'32.8px';
-        if(title.fontSize!==expectedTitle||!title.fontFamily.includes('system-ui')||title.fontWeight!=='650'||Math.abs(parseFloat(title.lineHeight)/parseFloat(title.fontSize)-1.23)>.02)findings.push('aran-reader-title-type');
+        const resolvedTitle=iscIndigenous?Math.abs(parseFloat(title.fontSize)-parseFloat(getComputedStyle(document.documentElement).fontSize)*(t.width===1280?3.6:2.05))<.02:title.fontSize===expectedTitle;
+        if(!resolvedTitle||!title.fontFamily.includes('system-ui')||title.fontWeight!=='650'||Math.abs(parseFloat(title.lineHeight)/parseFloat(title.fontSize)-1.23)>.02)findings.push('aran-reader-title-type');
         if(!hero||heroStyle.backgroundImage!=='linear-gradient(120deg, rgb(234, 243, 251), rgb(255, 255, 255) 64%)')findings.push('aran-reader-hero');
-        const openHeading=content.querySelector(batchTwoRoute==='communities/black/'?'h2[id^="first-"]:not(#first-overview)':batchTwoRoute==='communities/indigenous/'?'#view-experience > h2':'#representation > h2');
+        const openHeading=content.querySelector(batchTwoAran.openHeading||(batchTwoRoute==='communities/black/'?'h2[id^="first-"]:not(#first-overview)':batchTwoRoute==='communities/indigenous/'?'#view-experience > h2':'#representation > h2'));
         const openSection=openHeading?.closest('section');
         const frame=openSection||openHeading;
         const frameCSS=frame&&getComputedStyle(frame);
