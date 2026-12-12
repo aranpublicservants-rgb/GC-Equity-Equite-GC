@@ -189,6 +189,16 @@ header,nav,main,footer{width:100%;box-sizing:border-box}
 <script src="../assets/department-compare.js?v=20261211-positive-responses" data-group="disability" data-src="data/disability-department-compare.json" data-after="#rankings" data-nav-after="#disability-section-nav a[href='#rankings']" defer></script>
 <link rel="stylesheet" href="../assets/aran-design.css?v=20261211-1">
 <link rel="stylesheet" href="disability-aran-reader.css?v=20261211-open-aran"><script defer src="disability-aran-reader.js?v=20261211-one-banner"></script>
+<style id="pwd-pses-theme-style">
+@media screen {
+#pses-theme-control{display:flex;align-items:flex-start;flex-wrap:wrap;gap:.45rem .8rem;margin:1rem 0}
+#pses-theme-control label{font-weight:650}
+#pses-theme-control select{font:inherit;min-height:44px;min-width:0;max-width:100%}
+#pses-theme-control [role=status]{flex-basis:100%;margin:0}
+#pses :is(table:has(#table-caption-35),table:has(#table-caption-36)) tr[data-pwd-theme-off]{display:none!important}
+}
+@media print {#pses-theme-control{display:none!important}}
+</style>
 </head>
 <body id="top" class="pwd-aran-pilot gce-aran">
 <a class="skip skip-link" href="#main"><span class="en">Skip to main content</span><span class="fr" lang="fr-CA">Passer au contenu principal</span></a>
@@ -804,5 +814,50 @@ function exRender(sfx){var ds=$("exDs"+sfx); if(!ds) return; var set=exSets()[ds
 <script src="../assets/snps-wave1-subgroups.js?v=20261207" defer></script>
 <aside id="equity-related-static" style="max-width:70rem;margin:2rem auto;padding:1rem;border-top:1px solid currentColor"><h2>Related resources / Ressources connexes</h2><p>Independent resource created by ARAN. / Ressource indépendante créée par le RAAR.</p><ul><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/">GC Equity / Équité-GC</a></li><li><a href="https://aranpublicservants-rgb.github.io/aran-raar/">ARAN / RAAR</a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/equity-history/">Equity history / Histoire de l’équité</a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/">Indigenous public servants / Fonctionnaires autochtones</a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/">Black public servants / Fonctionnaires noirs</a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/organizations.html#static-org-directory">Find survey results by department and team / Résultats du sondage par ministère et équipe</a></li></ul></aside><script defer src="../assets/gc-waves-evidence.js"></script>
 <script defer src="../assets/gc-ar4-region-share.js"></script>
+<script id="pwd-pses-theme-script">
+(function(){
+  "use strict";
+  var sec=document.getElementById("pses");
+  if(!sec)return;
+  var sets=["table-caption-35","table-caption-36"].map(function(id){
+    var cap=document.getElementById(id), table=cap&&cap.closest("table"), groups=[];
+    if(!table||!sec.contains(table))return groups;
+    Array.from(table.tBodies[0].rows).forEach(function(row){
+      if(row.classList.contains("theme"))groups.push({label:row.cells[0].textContent.trim(),rows:[row]});
+      else if(groups.length)groups[groups.length-1].rows.push(row);
+    });
+    return groups;
+  });
+  var expected="3,6,3,2,8,4,5,4";
+  if(sets.some(function(set){return set.map(function(x){return x.rows.length-1;}).join(",")!==expected;}))return;
+  var ui=document.createElement("div"), label=document.createElement("label"), pick=document.createElement("select"), status=document.createElement("p");
+  ui.id="pses-theme-control"; pick.id="pses-theme"; label.htmlFor=pick.id;
+  status.setAttribute("role","status"); status.setAttribute("aria-atomic","true");
+  ui.append(label,pick,status);
+  var first=sec.querySelector(":scope > .body.en");
+  if(!first)return;
+  sec.insertBefore(ui,first);
+  var current=-1, announced=false, localized=-1;
+  function render(){
+    var fr=document.documentElement.lang.toLowerCase().startsWith("fr"), langIndex=fr?1:0;
+    if(localized!==langIndex){
+      label.textContent=fr?"Thème du sondage":"Survey theme";
+      pick.replaceChildren(new Option(fr?"Tous les thèmes":"All themes","-1"));
+      sets[langIndex].forEach(function(group,i){pick.add(new Option(group.label,String(i)));});
+      pick.value=String(current);localized=langIndex;
+    }
+    sets.forEach(function(groups){groups.forEach(function(group,i){group.rows.forEach(function(row){
+      row.toggleAttribute("data-pwd-theme-off",current!==-1&&current!==i);
+    });});});
+    if(announced){
+      var n=current===-1?35:sets[langIndex][current].rows.length-1;
+      status.textContent=fr?n+" questions affichées":n+" questions shown";
+    }
+  }
+  pick.addEventListener("change",function(){current=Number(pick.value);announced=true;render();});
+  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  render();
+})();
+</script>
 </body>
 </html>
