@@ -85,6 +85,14 @@ The homepage retains exactly three primary cards, light-blue heading bands and w
 
 Use the shared system sans-serif type, readable text sizes, consistent spacing and existing focus styles. Do not create a separate font, card treatment or palette for each dataset.
 
+## Organize data by theme and consolidate repeated views
+
+- On data pages, group results under short, bilingual headings that describe what readers came to find. Examples include Representation, Hiring and promotion, Workplace experience, and Pay. Use the same labels in the page's contents menu. Within a theme, show the most useful result first and put the survey name, period and source beside the result rather than using file names or upload waves as the page structure.
+- If related charts or tables answer the same reader question, use one shared evidence block. Show a useful default and, when readers need to switch, offer one labelled control for the dataset, group, measure or period. Keep the selected chart and matching table together. Do not create another page or repeated chart just to show a different view of the same evidence.
+- Combine values into a chart, trend or calculated comparison only when the source definitions, measures, units, populations, reference groups and periods support that comparison. If the measures answer related but different questions, use separate views within the theme or clearly labelled side-by-side panels. Do not imply they are directly comparable.
+- Keep each original figure, series, caption, note, source, suppression label, download and bookmarked entry point. The selected chart and table must stay in step, with the matching source and export clearly identified. Preserve a way to read every original table when JavaScript is unavailable or when printing where the existing reader supports it. Display each caption across its table's available width on a phone.
+- When a page is a practical guide rather than a data reader, put the steps or help first. Link to the relevant evidence theme when it helps the reader. Do not add a data section merely because a related dataset exists.
+
 ## Tables and charts
 
 ### One consistent evidence block
@@ -195,7 +203,9 @@ The author and reviewer must record PASS, FAIL or NOT APPLICABLE with a reason a
 - Does it follow the shared layout, palette, page order and navigation, including the homepage menu exception?
 - Are the approved group labels, single top-left bilingual assistant and departmental headings used?
 - Are the relevant results inline, with one thin red separator between evidence blocks?
-- Are the default visuals useful and the controls limited to the task?
+- Can visitors find data by a plain-language theme from the contents menu?
+- Are related charts and tables consolidated where useful, with a clear default and minimal labelled controls?
+- Can each original series still be found, compared only where valid, and downloaded from its view?
 - Are exact tables, sources, distinct missing-value labels and direct downloads preserved?
 - Are related datasets compared with their populations, measures and limitations kept clear?
 - Does the data appear on every applicable group, department and public-service topic page?

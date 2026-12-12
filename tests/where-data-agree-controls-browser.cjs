@@ -110,6 +110,13 @@ async function download(page, click, what) {
 
       // Theme: exercise the single visible shared display control, not the hidden legacy selector.
       const theme = page.locator('#gce-display-theme');
+      const access = page.locator('#gce-global-shell .gce-aran-access');
+      if (await access.count()) {
+        const summary = access.locator(':scope > summary');
+        assert.ok(await summary.isVisible(), 'Accessibility disclosure is visible');
+        if (!await access.evaluate(el => el.open)) { await summary.focus(); await page.keyboard.press('Enter'); }
+        assert.equal(await access.evaluate(el => el.open), true, 'Accessibility opens by keyboard');
+      }
       assert.equal(await theme.isVisible(), true);
       assert.equal(await page.locator('#gcw-theme').isVisible(), false);
       for (const [value, expect] of [['dark', 'dark'], ['contrast', 'contrast']]) {
@@ -118,6 +125,7 @@ async function download(page, click, what) {
       }
       await theme.selectOption('light');
       assert.ok([null, 'light'].includes(await page.locator('html').getAttribute('data-theme')), 'light theme restored');
+      if (await access.count()) { await page.keyboard.press('Escape'); assert.equal(await access.evaluate(el => el.open), false, 'Accessibility closes by keyboard'); }
       ok(mode.name + ': theme choices');
 
       // Save table and Table sources open something and do not raise errors.
