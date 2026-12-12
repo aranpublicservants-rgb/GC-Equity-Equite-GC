@@ -60,13 +60,19 @@ function mount(){
  let extra=null;const extraTarget=document.getElementById('org-search')||document.getElementById('trk-search');
  if(extraTarget){extra=el('a','');extra.className='gce-global-skip';extra.dataset.gceSkipExtra='1';extra.href='#'+extraTarget.id;}
  const note=el('p','',bar);note.className='gce-global-note';
+ let departmentAssistant=null;
  function refresh(){
   brand.textContent=L('GC Equity / Équité-GC','Équité-GC / GC Equity');brand.href=route('index.html');brand.setAttribute('aria-label',L('GC Equity / Équité-GC home page','Équité-GC / GC Equity, page d’accueil'));
   if(guide){
    guide.lastElementChild.textContent=L('Site Assistant','Assistant du site');
    const youthPath=new URL('youth-and-students/',base).pathname;
    const isYouthTopic=location.pathname===youthPath||location.pathname===youthPath+'index.html';
-   guide.href=route('index.html',isYouthTopic?'gce-assistant-question':'gce-supporting-tools');
+   // Use the canonical employer only when the registry has matched this page.
+   // Do not infer an employer from query parameters or links on public-service-wide pages.
+   const destination=departmentAssistant?new URL(route('index.html','data-assistant')):null;
+   if(destination){destination.searchParams.set('gcaScope','org');destination.searchParams.set('gcaOrg',departmentAssistant);}
+   const href=destination?.href||route('index.html',isYouthTopic?'gce-assistant-question':'gce-supporting-tools');
+   if(guide.href!==href)guide.href=href;
   }
   nav.setAttribute('aria-label',L('GC Equity site navigation','Navigation du site Équité-GC'));
   for(let i=0;i<items.length;i++){const [path,hash,en,f]=items[i],a=links[i];a.textContent=L(en,f);a.href=route(path,hash);const u=new URL(a.href);const current=location.pathname.replace(/index\.html$/,'');const next=u.pathname.replace(/index\.html$/,'');if(next===current&&hash===location.hash.slice(1))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
@@ -90,6 +96,8 @@ function mount(){
   fetch(new URL('assets/department-pages.json',base)).then(r=>r.ok?r.json():null).then(reg=>{
    const org=reg?.organizations?.find(o=>o.id===slug||o.path?.replace(/\/$/,'')===slug);
    if(!org)return;
+   departmentAssistant=org.en;
+   refresh();
    const paragraph=el('p'),a=el('a','',paragraph);a.id='gce-department-datasets';
    const label=()=>{
     a.textContent=L('Browse datasets for this department','Parcourir les jeux de données de cet organisme');
