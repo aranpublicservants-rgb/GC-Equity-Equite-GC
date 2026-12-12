@@ -197,8 +197,23 @@ async function download(page, click, what) {
         ok(mode.name + ': chart downloads');
       }
 
-      // Search button opens the search and accepts a query.
-      await page.getByRole('button', { name: 'Search', exact: true }).first().click();
+      // On the ARAN phone layout the existing workspace tools live inside the
+      // Menu disclosure. Exercise the real visitor path, then the same search.
+      const shell = page.locator('#gce-global-shell');
+      const menu = shell.locator('.gce-aran-menu');
+      if (await menu.count() && await menu.isVisible()) {
+        const summary = menu.locator(':scope > summary');
+        assert.ok(await summary.isVisible(), 'Mobile Menu is visible');
+        if (!await menu.evaluate(el => el.open)) {
+          await summary.focus();
+          await page.keyboard.press('Enter');
+        }
+        assert.equal(await menu.evaluate(el => el.open), true, 'Mobile Menu opens by keyboard');
+      }
+      const search = shell.getByRole('button', { name: 'Search', exact: true });
+      assert.equal(await search.count(), 1, 'one visible shared Search control');
+      assert.ok(await search.isVisible(), 'Search is reachable in the shared navigation');
+      await search.click();
       await page.waitForTimeout(300);
       await page.fill('#gcw-query', 'harassment');
       await page.press('#gcw-query', 'Enter');
