@@ -306,7 +306,7 @@ html[data-theme=contrast] #gce-home-hub .gce-hub-number{color:inherit}
  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]){
   --home-heading:#eaf3fb;--home-cloud-heading:#e2eff9;--home-outline:#b23844;--home-text:#173044
  }
- html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) :is(.gce-global-shell .gce-global-brand,#gc-dashboard #gce-home-back){
+ html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gc-dashboard #gce-home-back{
   background:var(--home-heading);color:var(--home-text)!important;border:1px solid var(--home-outline)
  }
  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) :is(.gce-global-shell .gce-global-language,.gce-display-controls select,#gce-home-ai-guide,#gce-home-menu-toggle){
@@ -447,8 +447,8 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
   html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gce-global-shell {
    background:#2D6099;color:#fff;border-top:5px solid #B23844;border-bottom:1px solid #b9cad8
   }
-  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gce-global-shell .gce-global-brand {
-   background:#2D6099;color:#fff!important;border:1px solid transparent;border-radius:0;box-shadow:none;text-decoration:none;font-weight:650
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gcw-page:has(#gc-dashboard[data-home-view="home"]):not(.dark,.hc,.high-contrast,[data-theme=dark],[data-theme=contrast]) #gce-global-shell .gce-global-brand {
+   background:#2D6099!important;color:#fff!important;border:1px solid transparent;border-radius:0;box-shadow:none;text-decoration:none;font-weight:650
   }
   html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gce-global-shell :is(.gce-global-note,.gce-display-controls label) {color:#fff}
   html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page:has(#gc-dashboard[data-home-view="home"]) #gce-global-shell #gcw-lang {
