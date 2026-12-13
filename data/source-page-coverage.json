@@ -11,18 +11,18 @@
  },
  "eligibleTotals": {
   "Integrated": 231,
-  "Integrated (dedicated)": 71,
+  "Integrated (dedicated)": 72,
   "Download only": 0,
-  "Citation only": 52,
+  "Citation only": 51,
   "Not integrated": 0,
   "Held or excluded": 28,
   "eligible": 382
  },
  "allTotals": {
   "Integrated": 231,
-  "Integrated (dedicated)": 71,
+  "Integrated (dedicated)": 72,
   "Download only": 0,
-  "Citation only": 52,
+  "Citation only": 51,
   "Not integrated": 0,
   "Held or excluded": 184
  },
@@ -887,10 +887,13 @@
    "name": "PSES 2022-23",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "barrier-comparisons/index.html"
+    ],
     "Citation only": [
      "source-access.html"
     ]

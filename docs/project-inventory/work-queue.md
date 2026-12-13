@@ -1041,3 +1041,10 @@ The first public verification for #1064 stopped before browser startup: [job 151
 ### W-008: Restore published Black workforce flow shares
 
 On signed `741b076bd32730612f816a1c665319754ecda7ca`, the Black option requested `b` while the original 2024-25 GC-0355 core public administration workforce share series uses `black`. The dashboard therefore labelled all four Black metrics as unpublished. The view now maps only that option to the original series. Published shares are 5.1% of the workforce as of March 31, 2025, plus 6.4% of hires, 5.8% of promotions and 4.0% of separations in fiscal year 2024-25. These are shares, not rates or counts. The aggregate racialized series and all other groups remain separate and unchanged. Signed source comparison and the detached rendering and CSV functions passed; real bilingual browser, exact CI and same-release production checks remain pending.
+
+
+### W-008: Priority 18 B08 national occupation discrimination snapshot
+
+A scoped 2022 to 2023 Q64 table adds the approved current-cycle GC-0056 occupation excerpt to Compare Workplace Barriers. The 113 confirmed groups include 84 published results, six of which are genuine zeros, and 29 unpublished results. Three direct source groups were left outside this excerpt; all unresolved archive mappings and raw GC-0070 stay held. This is not a trend or a merge with the existing 2024 occupation reader. The exact local release v2.0.0 normalized data check returned zero errors and zero warnings. Current-head rendered and live checks remain pending.
+
+The initial dedicated loopback browser job `151157761929` passed the six bilingual rendered and two no-JavaScript cases. The updated test also exercises the exact live case through the same local fixtures. A separate one-shot workflow checks the first exact signed public deployment under the existing serial lock, reading only the CSV response required by the reader itself. It never activates a native download or fetches the CSV separately. Live checks remain pending.
