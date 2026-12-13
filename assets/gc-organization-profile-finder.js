@@ -111,12 +111,16 @@
     history.replaceState(history.state, '', url);
     render();
   });
-  form.addEventListener('submit', event => {
+  function openMatchingProfile(event) {
     event.preventDefault();
     if (!normalize(input.value)) return;
     const choice = exact.length === 1 ? exact[0] : matches.length === 1 ? matches[0] : null;
     if (choice) location.assign(choice.a.href);
     else if (matches.length) matches[0].a.focus();
+  }
+  form.addEventListener('submit', openMatchingProfile);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing) openMatchingProfile(event);
   });
   function openLetter(hash, focus = false) {
     if (legacyHashes.has(hash)) {

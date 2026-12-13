@@ -90,8 +90,12 @@ async function verifyOrganizationFinder({page,base,lang='en',width,noJS=false,ke
   if(follow){
     await field.fill('ISC');await visible().first().waitFor({state:'visible'});
     const expected=new URL('isc/?lang='+(keyboard?other:lang),base).href;
+    assert.equal(await visible().getAttribute('href'),expected);
     const opening=page.waitForURL(expected,{waitUntil:'domcontentloaded'});
-    await field.press('Enter');await opening;
+    try{
+      if(width===390)await visible().click();else await field.press('Enter');
+      await opening;
+    }catch(error){error.message+='; actual URL during activation: '+page.url();throw error;}
     assert.equal(page.url(),expected);
     assert.match(await page.title(),/Equity at ISC|Équité à SAC|Indigenous Services Canada|Services aux Autochtones Canada/i);
     assert.equal(await page.locator('#lang-'+(keyboard?other:lang)).count(),1);
