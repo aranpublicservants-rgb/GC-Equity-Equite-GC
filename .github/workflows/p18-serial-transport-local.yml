@@ -27,3 +27,4 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
           node tests/p18-serial-local/serial-transport-localproof.cjs
+          node tests/p18-serial-local/split-acceptance-local.cjs
