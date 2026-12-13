@@ -128,7 +128,7 @@ tableExports();setLanguage(lang,false);anchor();
 (()=>{if(document.querySelector('script[data-gce-depth]'))return;const here=document.currentScript;const base=here?.src?new URL('.',here.src):new URL('../assets/',location.href);const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('department-depth.css?v=20261122-1',base).href;document.head.append(css);const s=document.createElement('script');s.src=new URL('department-depth.js?v=20261210-placements',base).href;s.dataset.gceDepth='true';s.defer=true;document.head.append(s)})();
 
 /* The generated page template keeps full evidence areas visible when no source is matched. */
-(()=>{if(document.querySelector('script[data-gce-coverage]'))return;const here=document.currentScript;const base=here?.src?new URL('.',here.src):new URL('../assets/',location.href);const el=document.createElement('script');el.src=new URL('department-completeness.js?v=20261122-2',base).href;el.dataset.gceCoverage='true';el.defer=true;document.head.append(el)})();
+(()=>{if(document.querySelector('script[data-gce-coverage]'))return;const here=document.currentScript;const base=here?.src?new URL('.',here.src):new URL('../assets/',location.href);const el=document.createElement('script');el.src=new URL('department-completeness.js?v=20261212-std1',base).href;el.dataset.gceCoverage='true';el.defer=true;document.head.append(el)})();
 
 /* First-visit shortcuts shared by full bilingual department profiles. Links appear only when the corresponding section exists. */
 (()=>{'use strict';
@@ -259,9 +259,42 @@ const pilot=pilotFlow()||thinSurveyFlow();
 /* Keep menu wording clear without altering source labels, section IDs or official titles. */
 (()=>{const labels={"Organizational units":"Teams and branches","Unités organisationnelles":"Équipes et directions","Recourse and decisions":"Workplace complaints and decisions","Recours et décisions":"Plaintes au travail et décisions","Evidence gaps":"What data are missing","Lacunes dans les données":"Quelles données manquent","Turn evidence into action":"Use data to improve the workplace","Passer des données à l’action":"Utiliser les données pour améliorer le milieu de travail"};for(const n of document.querySelectorAll('.contents a,.mobile-jump option,article>section>h2')){const value=labels[n.textContent.trim()];if(value)n.textContent=value;}})();
 
+/* GC Equity department standard (P3-04): the existing sections fall under the standard headings.
+   Nothing is removed. Every existing section, table, chart, note, download and tool stays in its section;
+   a standard heading is placed before the first section of each group, and the group's own section headings
+   move one level down with aria-level, so IDs, links, menus and scripts keep working. Sections outside the
+   standard stay where they are. */
+(()=>{const fr={'at-a-glance':'apercu','data-guide':'guide-donnees','who-works':'qui-travaille',experience:'experience-fr',harassment:'harcelement',accommodation:'mesures-adaptation',hiring:'embauche',branches:'unites',promised:'engagements',planned:'plans','accessibility-plan':'plan-accessibilite',recourse:'recours',missing:'lacunes','data-library':'bibliotheque',publications:'publications-fr',requests:'demandes',actions:'agir',sources:'sources-fr'};
+const groups=[['workforce',['who-works'],'Who works here: Representation and executives','Qui travaille ici : Représentation et cadres'],
+ ['experience',['experience','harassment','accommodation'],'Employee experience in the workplace','Expérience des employés en milieu de travail'],
+ ['staffing',['hiring','branches'],'Hiring, staffing, and advancement','Embauche, dotation et avancement'],
+ ['commitments',['promised','planned','accessibility-plan','recourse','missing'],'Commitments, accessibility plans, and evidence gaps','Engagements, plans d’accessibilité et lacunes dans les données'],
+ ['sources',['data-library','publications','requests','actions','sources'],'Sources, methods, and related pages','Sources, méthodes et pages connexes']];
+const ready=[];
+for(const l of ['en','fr']){const root=document.getElementById('lang-'+l),article=root?.querySelector('.page-grid > article'),list=root?.querySelector('.page-grid > nav.contents > ol'),jump=root?.querySelector('.mobile-jump select');if(!article||!list)return;
+ const id=x=>l==='fr'?fr[x]:x,sec=x=>article.querySelector(':scope > section[aria-labelledby="'+id(x)+'"]');
+ // Pages with their own reviewed layout (other section IDs) are left as they are.
+ const found=groups.map(g=>[g,g[1].map(sec).filter(Boolean)]);if(found.filter(([,m])=>m.length).length<4||!sec('at-a-glance'))return;
+ ready.push([l,article,list,jump,found,sec]);}
+const item=(list,h)=>[...list.children].find(li=>li.querySelector(':scope > a')?.hash==='#'+h);
+for(const [l,article,list,jump,found,sec] of ready){const F=l==='fr';
+ // Workforce tables come before the topic picker; on pages where the picker leads, it moves after staffing.
+ const guide=sec('data-guide'),work=found[0][1][0],staffing=found[2][1];
+ if(guide&&work&&guide.compareDocumentPosition(work)&Node.DOCUMENT_POSITION_FOLLOWING){const after=staffing[staffing.length-1]||found[1][1].at(-1)||work;after.after(guide);const gi=item(list,guide.getAttribute('aria-labelledby')),ai=item(list,after.getAttribute('aria-labelledby'));if(gi&&ai)ai.after(gi);const go=jump&&[...jump.options].find(o=>o.value===guide.getAttribute('aria-labelledby')),ao=jump&&[...jump.options].find(o=>o.value===after.getAttribute('aria-labelledby'));if(go&&ao)ao.after(go);}
+ for(const [[key,,en,frl],members] of found){if(!members.length)continue;
+  // Each standard heading sits directly before its first section, so section IDs, order and menus stay as they were.
+  const gid='standard-'+key+(F?'-fr':''),h=document.createElement('div');
+  h.className='dp-standard-heading';h.setAttribute('role','heading');h.setAttribute('aria-level','2');h.id=gid;h.tabIndex=-1;h.textContent=F?frl:en;
+  const first=members[0],lead=first.previousElementSibling?.matches('.dp-selectors')?first.previousElementSibling:first;lead.before(h);
+  members.forEach((m,i)=>{m.classList.add('dp-standard-member');if(i===0)m.classList.add('dp-standard-first');});
+  for(const m of members)for(const n of m.querySelectorAll('h2,h3,h4,h5')){const lv=Number(n.getAttribute('aria-level')||n.tagName[1]);n.setAttribute('role','heading');n.setAttribute('aria-level',String(Math.min(lv+1,6)));n.classList.add('dp-standard-sub');}
+  if(key==='commitments')for(const m of members)for(const d of m.querySelectorAll('details'))d.open=true;
+ }
+ document.querySelector('main')?.setAttribute('data-department-standard','p3-04');}
+})();
 /* ARAN design layer for department pages: loads the shared ARAN stylesheets and header script.
    aran-shell.js maps the GC Equity shell into ARAN's header; this file only adds the department quick links row. */
-(()=>{if(document.body.classList.contains('gce-aran'))return;const base=new URL('../assets/',document.currentScript?.src||location.href),v='?v=20261211-shell1';
+(()=>{if(document.body.classList.contains('gce-aran'))return;const base=new URL('../assets/',document.currentScript?.src||location.href),v='?v=20261212-std1';
 const css=f=>{if(document.querySelector(`link[data-gce-aran="${f}"]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=new URL(f+v,base).href;l.dataset.gceAran=f;document.head.append(l);};
 css('aran-design.css');css('aran-shell.css');css('aran-department.css');document.body.classList.add('gce-aran','gce-aran-shell','gce-aran-dept');
 if(!document.querySelector('script[data-gce-aran-shell]')){const s=document.createElement('script');s.src=new URL('aran-shell.js'+v,base).href;s.dataset.gceAranShell='js';document.head.append(s);}
