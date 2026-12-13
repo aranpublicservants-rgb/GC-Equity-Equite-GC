@@ -17,3 +17,5 @@
 }
 /* The header note keeps the shared shell's line height, so ARAN's longer body line height does not push the page title down. */
 body.gce-aran-pages #gce-global-shell .gce-global-note {line-height:1.5}
+/* Pages with their own sticky top bar: the ARAN header is the one sticky header, so the page's bar scrolls with the page and never covers the header controls. */
+body.gce-aran-pages header.topbar {position:relative!important;top:auto!important}
