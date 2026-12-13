@@ -2,7 +2,8 @@
  "pages": {
   "accessibility-inclusion/disability-data.html": [
    "wave7:tbs_2013_14_ee_baseline",
-   "wave4:tbs_ex_2025_equity_levels"
+   "wave4:tbs_ex_2025_equity_levels",
+   "pses2022ee:pses2022_ee_orgs"
   ],
   "branch-equity.html": [
    "wave5:branch_q65_org_coverage"
@@ -16,21 +17,28 @@
   "career-development/index-fr.html": [
    "wave2:pses_2019_2024_trends",
    "pses2022ee:pses2022_ee_fps",
-   "wave3:psc_ar4_equity_funnel"
+   "wave3:psc_ar4_equity_funnel",
+   "wave8:snps2025_occ_groups"
   ],
   "career-development/index.html": [
    "wave2:pses_2019_2024_trends",
    "pses2022ee:pses2022_ee_fps",
-   "wave3:psc_ar4_equity_funnel"
+   "wave3:psc_ar4_equity_funnel",
+   "wave8:snps2025_occ_groups"
   ],
   "communications-security-establishment/index.html": [
    "wave9:cse_ee_representation_2010_2020"
   ],
+  "communities/black/index.html": [
+   "pses2022ee:pses2022_ee_orgs"
+  ],
   "communities/indigenous/fr.html": [
-   "wave7:tbs_2013_14_ee_baseline"
+   "wave7:tbs_2013_14_ee_baseline",
+   "pses2022ee:pses2022_ee_orgs"
   ],
   "communities/indigenous/index.html": [
-   "wave7:tbs_2013_14_ee_baseline"
+   "wave7:tbs_2013_14_ee_baseline",
+   "pses2022ee:pses2022_ee_orgs"
   ],
   "duty-to-accommodate/index.html": [
    "wave5:dta_intersectional_depts",
@@ -44,7 +52,14 @@
    "wave3:psc_ar4_equity_funnel",
    "wave2:pses_2019_2024_trends",
    "wave2:pses_2019_2020_di",
-   "wave5:infobase_historical_fiscal_fte"
+   "wave5:infobase_historical_fiscal_fte",
+   "wave4:tbs_dept_women_2025"
+  ],
+  "equity.html": [
+   "wave3:psc_ar4_equity_funnel",
+   "wave3:psc_special_studies_ee",
+   "wave2:pses2024_ex_levels",
+   "wave5:racialized_exec_subgroups"
   ],
   "organizations.html": [
    "wave2:pses2024_hrinfo_orgs",
@@ -81,7 +96,8 @@
    "wave5:racialized_exec_subgroups"
   ],
   "racialized-racises/index.html": [
-   "wave7:tbs_2013_14_ee_baseline"
+   "wave7:tbs_2013_14_ee_baseline",
+   "pses2022ee:pses2022_ee_orgs"
   ],
   "racism-hazard-prevention/index-fr.html": [
    "wave2:pses_2019_2024_trends",
@@ -99,19 +115,24 @@
    "pses2022ee:pses2022_ee_fps",
    "wave7:html_tbs_accessibility_chrc"
   ],
+  "reports.html": [
+   "wave5:racialized_exec_subgroups"
+  ],
   "staffing.html": [
    "wave3:psc_ar4_equity_funnel",
    "wave3:psc_ar1_students_youth"
   ],
   "women-femmes/index.html": [
    "wave7:tbs_2013_14_ee_baseline",
-   "wave4:tbs_ex_2025_equity_levels"
+   "wave4:tbs_ex_2025_equity_levels",
+   "wave4:tbs_dept_women_2025",
+   "pses2022ee:pses2022_ee_orgs"
   ],
   "youth-and-students/index.html": [
    "wave5:tbs_march_2026_population_safe",
    "wave4:employers_separate_and_dept_ee"
   ]
  },
- "placements": 37,
+ "placements": 49,
  "skippedAlreadyMounted": []
 }

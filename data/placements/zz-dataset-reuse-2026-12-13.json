@@ -1,0 +1,134 @@
+{
+ "about": "Reuse verified views on relevant equity-group and thematic readers. Focus is a starting point, not a population restriction.",
+ "owner": "GC Equity dataset reuse, 2026-12-13",
+ "placements": [
+  {
+   "id": "reuse-women-department-representation",
+   "views": [
+    "wave4:tbs_dept_women_2025"
+   ],
+   "pages": [
+    "women-femmes/index.html"
+   ],
+   "why": "Women-specific departmental representation and workforce availability."
+  },
+  {
+   "id": "reuse-women-department-survey",
+   "views": [
+    "pses2022ee:pses2022_ee_orgs"
+   ],
+   "pages": [
+    "women-femmes/index.html"
+   ],
+   "focus": "Woman,Femme",
+   "why": "Women respondent comparisons across organizations."
+  },
+  {
+   "id": "reuse-black-department-survey",
+   "views": [
+    "pses2022ee:pses2022_ee_orgs"
+   ],
+   "pages": [
+    "communities/black/index.html"
+   ],
+   "focus": "Black employees,Fonctionnaires noirs",
+   "why": "Black respondent comparisons across organizations."
+  },
+  {
+   "id": "reuse-first-nation-department-survey",
+   "views": [
+    "pses2022ee:pses2022_ee_orgs"
+   ],
+   "pages": [
+    "communities/indigenous/index.html",
+    "communities/indigenous/fr.html"
+   ],
+   "focus": "First Nation Employees,Fonctionnaires des Premières Nations",
+   "why": "First Nations respondent comparisons, not a proxy for all Indigenous respondents."
+  },
+  {
+   "id": "reuse-disability-department-survey",
+   "views": [
+    "pses2022ee:pses2022_ee_orgs"
+   ],
+   "pages": [
+    "accessibility-inclusion/disability-data.html"
+   ],
+   "focus": "Persons with a mental health condition,Personnes ayant un problème de santé mentale",
+   "why": "Published mental-health condition and intersectional cuts, not all disability respondents."
+  },
+  {
+   "id": "reuse-racialized-department-survey",
+   "views": [
+    "pses2022ee:pses2022_ee_orgs"
+   ],
+   "pages": [
+    "racialized-racises/index.html"
+   ],
+   "focus": "Racialized,Fonctionnaire racisé",
+   "why": "Racialized respondent comparisons across organizations."
+  },
+  {
+   "id": "reuse-equity-staffing-shares",
+   "views": [
+    "wave3:psc_ar4_equity_funnel",
+    "wave3:psc_special_studies_ee"
+   ],
+   "pages": [
+    "equity.html"
+   ],
+   "why": "National staffing shares and distinct PSC studies; not conversion rates."
+  },
+  {
+   "id": "reuse-equity-experience-ex-level",
+   "views": [
+    "wave2:pses2024_ex_levels"
+   ],
+   "pages": [
+    "equity.html"
+   ],
+   "why": "Executive workplace experience by level, distinct from representation."
+  },
+  {
+   "id": "reuse-equity-executive-subgroups",
+   "views": [
+    "wave5:racialized_exec_subgroups"
+   ],
+   "pages": [
+    "equity.html"
+   ],
+   "why": "Executive subgroup representation and distinct audit evidence."
+  },
+  {
+   "id": "reuse-career-occupation-staffing",
+   "views": [
+    "wave8:snps2025_occ_groups"
+   ],
+   "pages": [
+    "career-development/index.html",
+    "career-development/index-fr.html"
+   ],
+   "why": "Staffing barriers by occupational level."
+  },
+  {
+   "id": "reuse-history-department-women",
+   "views": [
+    "wave4:tbs_dept_women_2025"
+   ],
+   "pages": [
+    "equity-history/index.html"
+   ],
+   "why": "Women representation snapshot in historical context."
+  },
+  {
+   "id": "reuse-reports-executive-subgroups",
+   "views": [
+    "wave5:racialized_exec_subgroups"
+   ],
+   "pages": [
+    "reports.html"
+   ],
+   "why": "Official executive representation and distinct audit evidence."
+  }
+ ]
+}
