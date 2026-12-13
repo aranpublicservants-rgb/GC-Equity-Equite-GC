@@ -9,7 +9,7 @@
   "downloadable": 382,
   "searchable": 243,
   "departmental": 197,
-  "analysis": 255,
+  "analysis": 262,
   "excluded": 156,
   "noEvidence": 0
  },
@@ -130,7 +130,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave16-pses-history-questionnaires.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -480,7 +482,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave16-pses-history-questionnaires.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -524,7 +528,9 @@
    "downloadable": true,
    "searchable": true,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave16-pses-history-questionnaires.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -675,7 +681,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave16-pses-history-questionnaires.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -1349,7 +1357,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave16-pses-history-questionnaires.py"
+   ],
    "excluded": null,
    "verifiedDrivePaths": [
     {
@@ -1425,6 +1435,7 @@
     "scripts/build-group-hubs-pages.py",
     "scripts/build-pses-level1-map.py",
     "scripts/build-pses-trend.py",
+    "scripts/build-wave16-pses-history-questionnaires.py",
     "scripts/build-wave2-pses.py"
    ],
    "excluded": null,
@@ -2995,7 +3006,8 @@
    "departmental": 9,
    "analysis": [
     "scripts/build-isc-group-toolkits.py",
-    "scripts/build-snps-wave1-subgroups.py"
+    "scripts/build-snps-wave1-subgroups.py",
+    "scripts/build-wave16-snps-departments.py"
    ],
    "excluded": null
   },
@@ -3208,7 +3220,8 @@
    "analysis": [
     "scripts/build-isc-group-toolkits.py",
     "scripts/build-snps-wave1-subgroups.py",
-    "scripts/build-wave12-snps-groups.py"
+    "scripts/build-wave12-snps-groups.py",
+    "scripts/build-wave16-snps-departments.py"
    ],
    "excluded": null
   },
@@ -7799,7 +7812,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave16-psc-reports.py"
+   ],
    "excluded": null
   },
   {
@@ -7955,7 +7970,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-wave16-psc-reports.py"
+   ],
    "excluded": null
   },
   {

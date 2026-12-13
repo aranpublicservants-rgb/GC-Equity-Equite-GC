@@ -22,6 +22,13 @@
   "wave15vm": "data/wave15-sos-snps-2026-12/wave15vm-summary.json",
   "wave15ind": "data/wave15-sos-snps-2026-12/wave15ind-summary.json",
   "wave15rel": "data/wave15-sos-snps-2026-12/wave15rel-summary.json",
-  "wave15fam": "data/wave15-sos-snps-2026-12/wave15fam-summary.json"
+  "wave15fam": "data/wave15-sos-snps-2026-12/wave15fam-summary.json",
+  "wave16p19": "data/wave16-pses-history-2026-12/wave16p19-summary.json",
+  "wave16p20": "data/wave16-pses-history-2026-12/wave16p20-summary.json",
+  "wave16p22": "data/wave16-pses-history-2026-12/wave16p22-summary.json",
+  "wave16p24": "data/wave16-pses-history-2026-12/wave16p24-summary.json",
+  "wave16q": "data/wave16-pses-history-2026-12/wave16q-summary.json",
+  "wave16snps": "data/wave16-pses-history-2026-12/wave16snps-summary.json",
+  "wave16r": "data/wave16-pses-history-2026-12/wave16r-summary.json"
  }
 }
