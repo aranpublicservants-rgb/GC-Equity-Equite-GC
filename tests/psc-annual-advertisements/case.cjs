@@ -38,6 +38,10 @@ async function verifyAds({page,base,lang,width,native=false}){
  assert.equal(await box.locator('table:visible').count(),1);
  assert.equal(await box.locator('#st-annual-year').count(),0);
  assert.equal(await type.inputValue(),'all');
+ if(width===320){
+   const size=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
+   assert.ok(size.s<=size.w+3,'Staffing must not scroll sideways: '+JSON.stringify(size));
+ }
  assert.match(await box.locator('#st-annual-edition-note').innerText(),lang==='fr'?/Fichier partiel/:/Partial 2026 to 2027 fiscal-year file/);
  assert.match(await box.locator('#st-dashboard-coverage').innerText(),/1[\s,]?405/);
  const loc=lang==='fr'?2:1;
