@@ -36,7 +36,7 @@ jobs:
           if test "$(git rev-parse HEAD^)" = "ab4bd1c82d76cbac0d2d5f3507ae3dc8b9d00c03" \
             && ! git cat-file -e "HEAD^:$script" 2>/dev/null \
             && test "$(git rev-parse "HEAD:$script")" = "cdd1f6bdc2f84d818df4ae6acce5176e0ba7a97f" \
-            && test "$(git rev-parse HEAD:tests/p18-occupation-local/live-case.cjs)" = "be55be3c2e39e171275df81510137ace0196edc8" \
+            && test "$(git rev-parse HEAD:tests/p18-occupation-local/live-case.cjs)" = "c36c3a3dfd1b920ccddb6d0e97e100abfbc36443" \
             && test "$(git rev-parse HEAD:tests/p18-isc-indigenous-local/receipt.cjs)" = "8567cf0e21a094683c6bd5319f3c568bee2fb053" \
             && test "$(git rev-parse HEAD:barrier-comparisons/index.html)" = "1e528f41695fa525fd930e1999a0918d436a4c62" \
             && test "$(git rev-parse HEAD:barrier-comparisons/gc-0056-q64-occupations.js)" = "991540200d1c41ea015a59296143d118c02c0523" \

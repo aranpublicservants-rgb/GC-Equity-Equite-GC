@@ -34,9 +34,19 @@ async function verifyGc0056Live({base,page,lang,width,touch,assertNoRateLimit}) 
      assert.equal(r.request().method(),'GET');
      assert.equal(r.request().resourceType(),key==='js'?'script':'fetch');
      assert.equal(r.status(),200); assert.equal(r.fromServiceWorker(),false);
-     const bytes=await r.body(); assert.equal(git(bytes),pins[key]);
-     if(key==='csv'){assert.equal(bytes.length,7202);assert.equal(digest(bytes),pins.sha);}
-     return bytes;
+     const bytes=await r.body();
+     if(key==='js'){
+       assert.equal(git(bytes),pins.js);
+       return {bytes,bodyBom:null};
+     }
+     // Chromium's decoded text response can omit the UTF-8 BOM. Accept only
+     // the exact repository bytes or the exact same bytes minus that marker.
+     const stripped=git(bytes)==='774d71234d13461dd19817774bad113a70b3f616';
+     const canonical=stripped?Buffer.concat([Buffer.from([0xef,0xbb,0xbf]),bytes]):bytes;
+     assert.equal(canonical.length,7202);
+     assert.equal(git(canonical),pins.csv);
+     assert.equal(digest(canonical),pins.sha);
+     return {bytes:canonical,bodyBom:stripped?'omitted-by-browser-response':'retained'};
    })();
    proof.catch(()=>{}); observed[key].push(proof);
  };
@@ -59,7 +69,8 @@ async function verifyGc0056Live({base,page,lang,width,touch,assertNoRateLimit}) 
    const full=box.locator('a[download]:visible');assert.equal(await full.count(),1);
    assert.equal(await full.evaluate(a=>a.href),wantedCSV.href);
    assert.equal(observed.js.length,1);assert.equal(observed.csv.length,1);
-   const [,body]=await Promise.all([observed.js[0],observed.csv[0]]);
+   const [,csvProof]=await Promise.all([observed.js[0],observed.csv[0]]);
+   const body=csvProof.bytes;
    const sourceRows=body.toString('utf8').replace(/^\uFEFF/,'').trimEnd().split('\r\n').slice(1);
    const sourceValues=sourceRows.map(row=>{
      const start=/^GC-0056,2022-23,Q64,Q105A = (\d{3}),\d+,/.exec(row);
@@ -104,7 +115,7 @@ async function verifyGc0056Live({base,page,lang,width,touch,assertNoRateLimit}) 
    await select.selectOption('all'); assert.equal(await box.locator('tbody tr').count(),113);
    assert.equal(new URL(page.url()).searchParams.has('gc0056occupation'),false);
    assertNoRateLimit();assert.equal(downloads.length,0);assert.equal(observed.csv.length,1);
-   return {htmlBlob:pins.html,readerBlob:pins.js,csvSha256:pins.sha,csvBytes:7202,readerCsvRequests:1,rows:113,published:84,notPublished:29,publishedZeros:6,scope:'GC-0056/Q64/Q105A federal 2022-23 only',earlier2024HeadingPresent:true,wave6NotePresent:true,filteredExportControlPresent:true,nativeDownloadScope:'not-activated',layout};
+   return {htmlBlob:pins.html,readerBlob:pins.js,canonicalCsvSha256:pins.sha,canonicalCsvBytes:7202,browserResponseBom:csvProof.bodyBom,readerCsvRequests:1,rows:113,published:84,notPublished:29,publishedZeros:6,scope:'GC-0056/Q64/Q105A federal 2022-23 only',earlier2024HeadingPresent:true,wave6NotePresent:true,filteredExportControlPresent:true,nativeDownloadScope:'not-activated',layout};
  } finally {page.off('response',onResponse);page.off('download',onDownload);}
 }
 module.exports={assets,verifyGc0056Live};
