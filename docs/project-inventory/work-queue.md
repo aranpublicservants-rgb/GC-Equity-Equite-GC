@@ -738,8 +738,6 @@ The Racialized employees, Black employees and Employees with disabilities subpag
 
 - **Update 2026-12-07 (directory entry fix, W-024):** the master website directory builder had no French label or language-variant rule for `isc/indigenous-employees/`, so the refresh job's link check failed with two broken references. `scripts/build-website-directory.py` now lists the page with EN and FR labels and excludes `fr.html` as a language variant, as it already does for the Black page. Rebuilt `website-directory/routes.json` (310 direct links). Verification: `scripts/check-site.py` exit 0; `scripts/check-internal-links.py`: 356 pages, 0 broken references. Limitation: the refresh workflow has not yet run on this change.
 
-- **Update 2026-12-12 (Priority 18, PR #983):** `isc/indigenous-employees/index.html` and `fr.html` add a scoped Indigenous-subgroup workplace-survey comparison for Indigenous women and Indigenous executives. `p18-intersections.js` preserves the two static tables, provides a keyboard-operable selector and updates a group-specific CSV download and URL selection. The English and French rows preserve published values and four suppressed executive results as Not published / Non publié. Candidate: `225ad9b5a096d1115331495bbef18f71ae9cebb6`; base: current verified `main` after reconciliation. Verification: `python3 scripts/check-site.py` passes, with 28 subgroup values and 4 suppressions retained by the existing exact-source review. Browser recheck at 390px and 1280px confirms English/French rendering and no horizontal page overflow. Remaining: fresh GitHub check jobs, public Pages deployment and human visual/accessibility review.
-
 
 ### W-008 / W-025: French executive table labels, December 7, 2026
 
