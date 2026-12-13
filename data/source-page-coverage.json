@@ -26,11 +26,7 @@
   "Not integrated": 0,
   "Held or excluded": 175
  },
-<<<<<<< HEAD
- "pagesWithIntegratedEvidence": 310,
-=======
- "pagesWithIntegratedEvidence": 279,
->>>>>>> origin/main
+ "pagesWithIntegratedEvidence": 275,
  "sourceCatalogsNotCounted": [
   "assets/added-sources.json",
   "assets/assistant-catalogue.json",
@@ -979,11 +975,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 310,
-=======
-   "integratedPages": 279,
->>>>>>> origin/main
+   "integratedPages": 275,
    "departmentProfiles": 62,
    "pages": {
     "Integrated": [
@@ -1187,11 +1179,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -1216,11 +1203,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 310,
-=======
-   "integratedPages": 279,
->>>>>>> origin/main
+   "integratedPages": 275,
    "departmentProfiles": 62,
    "pages": {
     "Integrated": [
@@ -1424,11 +1407,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -1511,11 +1489,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 309,
-=======
-   "integratedPages": 278,
->>>>>>> origin/main
+   "integratedPages": 274,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -1772,11 +1746,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -2226,11 +2195,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 309,
-=======
-   "integratedPages": 278,
->>>>>>> origin/main
+   "integratedPages": 274,
    "departmentProfiles": 66,
    "pages": {
     "Integrated": [
@@ -2429,11 +2394,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -3669,11 +3629,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -3929,11 +3885,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -4032,11 +3983,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -4292,11 +4239,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -4330,11 +4272,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -4590,11 +4528,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -5061,11 +4994,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -5321,11 +5250,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -5386,11 +5310,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -5646,11 +5566,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -6145,11 +6060,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -6405,11 +6316,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -6440,11 +6346,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -6700,11 +6602,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -9419,11 +9316,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -9679,11 +9572,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -9714,11 +9602,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -9974,11 +9858,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -10481,11 +10360,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 309,
-=======
-   "integratedPages": 278,
->>>>>>> origin/main
+   "integratedPages": 274,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -10744,11 +10619,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -10779,11 +10649,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -11039,11 +10905,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -11074,11 +10935,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 309,
-=======
-   "integratedPages": 278,
->>>>>>> origin/main
+   "integratedPages": 274,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -11337,11 +11194,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -12539,11 +12391,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -12733,11 +12581,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -12762,11 +12605,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -13022,11 +12861,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -13057,11 +12891,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -13252,11 +13082,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -13281,11 +13106,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -13541,11 +13362,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -13594,11 +13410,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -13789,11 +13601,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -13818,11 +13625,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -14013,11 +13816,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -14042,11 +13840,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -14236,11 +14030,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -14265,11 +14054,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -14459,11 +14244,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -14505,11 +14285,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -14699,11 +14475,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -14800,11 +14571,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -15062,11 +14829,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -15097,11 +14859,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15357,11 +15115,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -15396,11 +15149,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15656,11 +15405,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -15695,11 +15439,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15955,11 +15695,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -15994,11 +15729,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16254,11 +15985,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -16293,11 +16019,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16553,11 +16275,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -16592,11 +16309,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16852,11 +16565,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -16891,11 +16599,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -17151,11 +16855,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -17190,11 +16889,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -17450,11 +17145,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -17489,11 +17179,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -17751,11 +17437,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -17786,11 +17467,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -18046,11 +17723,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -18847,11 +18519,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 86,
    "pages": {
     "Integrated": [
@@ -19029,11 +18697,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -19058,11 +18721,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 308,
-=======
-   "integratedPages": 277,
->>>>>>> origin/main
+   "integratedPages": 273,
    "departmentProfiles": 86,
    "pages": {
     "Integrated": [
@@ -19240,11 +18899,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -20216,11 +19870,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 309,
-=======
-   "integratedPages": 278,
->>>>>>> origin/main
+   "integratedPages": 274,
    "departmentProfiles": 68,
    "pages": {
     "Integrated": [
@@ -20418,11 +20068,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -20446,11 +20091,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated (dedicated)",
-<<<<<<< HEAD
-   "integratedPages": 309,
-=======
-   "integratedPages": 278,
->>>>>>> origin/main
+   "integratedPages": 274,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -20707,11 +20348,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -20742,11 +20378,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 309,
-=======
-   "integratedPages": 278,
->>>>>>> origin/main
+   "integratedPages": 274,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -21006,11 +20638,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -21082,11 +20709,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 309,
-=======
-   "integratedPages": 278,
->>>>>>> origin/main
+   "integratedPages": 274,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -21345,11 +20968,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -21380,11 +20998,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 309,
-=======
-   "integratedPages": 278,
->>>>>>> origin/main
+   "integratedPages": 274,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -21643,11 +21257,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
@@ -21722,11 +21331,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-<<<<<<< HEAD
-   "integratedPages": 309,
-=======
-   "integratedPages": 278,
->>>>>>> origin/main
+   "integratedPages": 274,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -21985,11 +21590,6 @@
      "systemic-change/global-public-service-equity/index.html",
      "systemic-change/index.html",
      "systemic-change/invisible-work-project/index.html",
-<<<<<<< HEAD
-     "tax-court-of-canada/index.html",
-=======
-     "systemic-change/managers-equity-toolkit/index.html",
->>>>>>> origin/main
      "taxpayers-ombudsperson-office-of-the/index.html",
      "telefilm-canada/index.html",
      "the-national-battlefields-commission/index.html",
