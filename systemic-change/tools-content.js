@@ -153,7 +153,7 @@ window.GCE_TOOLS = {
    ]
   },
   "hr-process-toolkit": {
-   "href": "hr-process-toolkit/",
+   "href": "decision-tools/?tool=hr-process-toolkit",
    "title": [
     "Make hiring and workplace processes fairer",
     "Rendre les processus d’embauche et de travail plus équitables"
@@ -164,7 +164,7 @@ window.GCE_TOOLS = {
    ]
   },
   "managers-equity-toolkit": {
-   "href": "managers-equity-toolkit/",
+   "href": "decision-tools/?tool=managers-equity-toolkit",
    "title": [
     "Help managers remove barriers",
     "Aider les gestionnaires à éliminer les obstacles"
@@ -175,7 +175,7 @@ window.GCE_TOOLS = {
    ]
   },
   "decision-equity-check": {
-   "href": "decision-equity-check/",
+   "href": "decision-tools/?tool=decision-equity-check",
    "title": [
     "Check whether a decision is fair",
     "Vérifier si une décision est équitable"
@@ -186,7 +186,7 @@ window.GCE_TOOLS = {
    ]
   },
   "commitments-tracker": {
-   "href": "commitments-tracker/",
+   "href": "../call-to-action.html#commitments-tracker",
    "title": [
     "Track promised changes and results",
     "Suivre les changements promis et les résultats"
@@ -3038,7 +3038,7 @@ window.GCE_TOOLS = {
   };
   const items = group.items.map(it => { const k = it.id.replace(/^decision-/, ""); return Object.assign({}, it, { id: "sim-" + k, links: LINKS[k] }); });
   T.tools["equity-impact-simulator"] = {
-    href: "equity-impact-simulator/",
+    href: "decision-tools/?tool=equity-impact-simulator",
     title: ["Compare the possible effects of decisions", "Comparer les effets possibles des décisions"],
     intro: [
       "Compare two options for a workplace decision. For each scenario, record your concerns and what you would do to reduce the risk. The tool does not predict outcomes or score risk.",
@@ -3081,3 +3081,13 @@ window.GCE_TOOLS = {
     ]
   };
 })(window.GCE_TOOLS);
+/* One page holds the four tools for reviewing decisions and processes, one tab each. */
+window.GCE_TOOLS.tabPages = {
+  "decision-tools": {
+    title: ["Tools to review decisions and processes", "Outils pour examiner les décisions et les processus"],
+    intro: [
+      "Four tools in one place: check whether a decision is fair, compare two options, help managers respond to common situations, and review hiring and workplace processes. Choose a tab. What you type stays in this browser tab.",
+      "Quatre outils au même endroit : vérifier si une décision est équitable, comparer deux options, aider les gestionnaires à réagir aux situations courantes et examiner les processus d’embauche et de travail. Choisissez un onglet. Ce que vous saisissez reste dans cet onglet du navigateur."
+    ]
+  }
+};
