@@ -1,0 +1,188 @@
+{
+ "about": "Wave 14: Treasury Board Secretariat Employment Equity Demographic Snapshots 2023-2024 and 2024-2025, every table except the department table, which repeats the department series already on department profiles. Each mount lists the 2024-25 table first and the 2023-24 table after it.",
+ "owner": "Shared placement mechanism (AI 1, December 2026)",
+ "placements": [
+  {
+   "id": "equity-ee-snapshot-overview",
+   "views": [
+    "wave14:ee2425_rep_wfa_lma",
+    "wave14:ee2324_rep_wfa_lma",
+    "wave14:ee2425_rep_2010_vs",
+    "wave14:ee2324_rep_2010_vs",
+    "wave14:ee2425_salary_groups",
+    "wave14:ee2324_salary_groups",
+    "wave14:ee2425_exec_levels",
+    "wave14:ee2324_exec_levels",
+    "wave14:ee2425_app_by_year",
+    "wave14:ee2324_app_by_year",
+    "wave14:ee2425_app_wfa",
+    "wave14:ee2324_app_wfa"
+   ],
+   "pages": [
+    "equity.html"
+   ],
+   "why": "Representation of the four designated groups against workforce and labour market availability, by year since 1998, by salary range and by executive level, from the 2023-24 and 2024-25 employment equity snapshots"
+  },
+  {
+   "id": "organizations-ee-snapshot-workforce",
+   "views": [
+    "wave14:ee2425_fol",
+    "wave14:ee2324_fol",
+    "wave14:ee2425_bilingual",
+    "wave14:ee2324_bilingual",
+    "wave14:ee2425_app_region",
+    "wave14:ee2324_app_region",
+    "wave14:ee2425_app_occ_groups",
+    "wave14:ee2324_app_occ_groups",
+    "wave14:ee2425_app_occ_category",
+    "wave14:ee2324_app_occ_category",
+    "wave14:ee2425_app_salary",
+    "wave14:ee2324_app_salary",
+    "wave14:ee2425_app_age",
+    "wave14:ee2324_app_age"
+   ],
+   "pages": [
+    "organizations.html"
+   ],
+   "why": "Designated groups by region of work, occupational group, salary range, age range, first official language and bilingual position status, from the 2023-24 and 2024-25 employment equity snapshots"
+  },
+  {
+   "id": "staffing-ee-snapshot-actions",
+   "views": [
+    "wave14:ee2425_actions_num",
+    "wave14:ee2324_actions_num",
+    "wave14:ee2425_actions_rate",
+    "wave14:ee2324_actions_rate",
+    "wave14:ee2425_exec_actions_num",
+    "wave14:ee2324_exec_actions_num",
+    "wave14:ee2425_exec_actions_rate",
+    "wave14:ee2324_exec_actions_rate",
+    "wave14:ee2425_app_actions",
+    "wave14:ee2324_app_actions"
+   ],
+   "pages": [
+    "staffing.html"
+   ],
+   "why": "Hires, promotions and separations by designated group, for all employees and for executives, from the 2023-24 and 2024-25 employment equity snapshots"
+  },
+  {
+   "id": "women-ee-snapshot",
+   "views": [
+    "wave14:ee2425_women_trend_pct",
+    "wave14:ee2324_women_trend_pct",
+    "wave14:ee2425_women_trend_num",
+    "wave14:ee2324_women_trend_num",
+    "wave14:ee2425_women_salary",
+    "wave14:ee2324_women_salary"
+   ],
+   "pages": [
+    "women-femmes/index.html"
+   ],
+   "why": "Representation of women since 2017, in number and share, and their salary ranges, from the 2023-24 and 2024-25 employment equity snapshots"
+  },
+  {
+   "id": "indigenous-ee-snapshot",
+   "views": [
+    "wave14:ee2425_ind_sub_rep",
+    "wave14:ee2324_ind_sub_rep",
+    "wave14:ee2425_ind_sub_dist",
+    "wave14:ee2324_ind_sub_dist",
+    "wave14:ee2425_ind_salary",
+    "wave14:ee2324_ind_salary",
+    "wave14:ee2425_ind_age",
+    "wave14:ee2324_ind_age",
+    "wave14:ee2425_ind_trend_pct",
+    "wave14:ee2324_ind_trend_pct",
+    "wave14:ee2425_ind_sub_trend_num",
+    "wave14:ee2324_ind_sub_trend_num",
+    "wave14:ee2425_ind_sub_trend_pct",
+    "wave14:ee2324_ind_sub_trend_pct"
+   ],
+   "pages": [
+    "communities/indigenous/index.html",
+    "communities/indigenous/fr.html"
+   ],
+   "why": "Indigenous representation by subgroup (First Nations, Inuit, Métis), trends, salary ranges and age, from the 2023-24 and 2024-25 employment equity snapshots"
+  },
+  {
+   "id": "disability-ee-snapshot",
+   "views": [
+    "wave14:ee2425_dis_sub_rep",
+    "wave14:ee2324_dis_sub_rep",
+    "wave14:ee2425_dis_sub_dist",
+    "wave14:ee2324_dis_sub_dist",
+    "wave14:ee2425_dis_multi",
+    "wave14:ee2324_dis_multi",
+    "wave14:ee2425_dis_salary",
+    "wave14:ee2324_dis_salary",
+    "wave14:ee2425_dis_age",
+    "wave14:ee2324_dis_age",
+    "wave14:ee2425_dis_trend_pct",
+    "wave14:ee2324_dis_trend_pct",
+    "wave14:ee2425_dis_sub_trend_num",
+    "wave14:ee2324_dis_sub_trend_num",
+    "wave14:ee2425_dis_sub_trend_pct",
+    "wave14:ee2324_dis_sub_trend_pct"
+   ],
+   "pages": [
+    "accessibility-inclusion/disability-data.html"
+   ],
+   "why": "Representation of persons with disabilities by type of disability, trends, salary ranges and age, from the 2023-24 and 2024-25 employment equity snapshots"
+  },
+  {
+   "id": "racialized-ee-snapshot",
+   "views": [
+    "wave14:ee2425_vm_sub_rep",
+    "wave14:ee2324_vm_sub_rep",
+    "wave14:ee2425_vm_sub_dist",
+    "wave14:ee2324_vm_sub_dist",
+    "wave14:ee2425_vm_salary",
+    "wave14:ee2324_vm_salary",
+    "wave14:ee2425_vm_age",
+    "wave14:ee2324_vm_age",
+    "wave14:ee2425_vm_trend_pct",
+    "wave14:ee2324_vm_trend_pct",
+    "wave14:ee2425_vm_sub_trend_num",
+    "wave14:ee2324_vm_sub_trend_num",
+    "wave14:ee2425_vm_sub_trend_pct",
+    "wave14:ee2324_vm_sub_trend_pct"
+   ],
+   "pages": [
+    "racialized-racises/index.html"
+   ],
+   "why": "Representation of members of visible minorities by subgroup, trends, salary ranges and age, from the 2023-24 and 2024-25 employment equity snapshots"
+  },
+  {
+   "id": "black-ee-snapshot",
+   "views": [
+    "wave14:ee2425_black_trend_pct",
+    "wave14:ee2324_black_trend_pct",
+    "wave14:ee2425_black_trend_num",
+    "wave14:ee2324_black_trend_num",
+    "wave14:ee2425_black_salary",
+    "wave14:ee2324_black_salary",
+    "wave14:ee2425_vm_sub_rep",
+    "wave14:ee2324_vm_sub_rep",
+    "wave14:ee2425_vm_sub_trend_num",
+    "wave14:ee2324_vm_sub_trend_num",
+    "wave14:ee2425_vm_sub_trend_pct",
+    "wave14:ee2324_vm_sub_trend_pct"
+   ],
+   "pages": [
+    "communities/black/index.html"
+   ],
+   "why": "Representation of Black employees since 2017 and their salary ranges, with the visible minority subgroup tables that include Black employees, from the 2023-24 and 2024-25 employment equity snapshots"
+  },
+  {
+   "id": "youth-ee-snapshot-age",
+   "views": [
+    "wave14:ee2425_app_age",
+    "wave14:ee2324_app_age"
+   ],
+   "pages": [
+    "youth-and-students/index.html"
+   ],
+   "why": "Designated groups by age range, including employees under 20 and 20 to 24, from the 2023-24 and 2024-25 employment equity snapshots"
+  }
+ ]
+}

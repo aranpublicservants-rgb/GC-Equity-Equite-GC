@@ -13825,15 +13825,33 @@ GC-0354,TBS-EE-reports,windsor-detroit-bridge-authority/index.html,Citation only
 GC-0354,TBS-EE-reports,women-and-gender-equality-canada/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
 GC-0354,TBS-EE-reports,women-femmes/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
 GC-0354,TBS-EE-reports,youth/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
+GC-0355,TBS-EE-reports,accessibility-inclusion/disability-data.html,Integrated,wave14:ee2425_dis_age; wave14:ee2425_dis_multi; wave14:ee2425_dis_salary; wave14:ee2425_dis_sub_dist; wave14:ee2425_dis_sub_rep; wave14:ee2425_dis_sub_trend_num
+GC-0355,TBS-EE-reports,communities/black/index.html,Integrated,wave14:ee2425_black_salary; wave14:ee2425_black_trend_num; wave14:ee2425_black_trend_pct; wave14:ee2425_vm_sub_rep; wave14:ee2425_vm_sub_trend_num; wave14:ee2425_vm_sub_trend_pct
+GC-0355,TBS-EE-reports,communities/indigenous/fr.html,Integrated,wave14:ee2425_ind_age; wave14:ee2425_ind_salary; wave14:ee2425_ind_sub_dist; wave14:ee2425_ind_sub_rep; wave14:ee2425_ind_sub_trend_num; wave14:ee2425_ind_sub_trend_pct
+GC-0355,TBS-EE-reports,communities/indigenous/index.html,Integrated,wave14:ee2425_ind_age; wave14:ee2425_ind_salary; wave14:ee2425_ind_sub_dist; wave14:ee2425_ind_sub_rep; wave14:ee2425_ind_sub_trend_num; wave14:ee2425_ind_sub_trend_pct
 GC-0355,TBS-EE-reports,dfo/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html
 GC-0355,TBS-EE-reports,dnd/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html
+GC-0355,TBS-EE-reports,equity.html,Integrated,wave14:ee2425_app_by_year; wave14:ee2425_app_wfa; wave14:ee2425_exec_levels; wave14:ee2425_rep_2010_vs; wave14:ee2425_rep_wfa_lma; wave14:ee2425_salary_groups
 GC-0355,TBS-EE-reports,explorer.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html
 GC-0355,TBS-EE-reports,isc/equity-explorer/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html
+GC-0355,TBS-EE-reports,organizations.html,Integrated,wave14:ee2425_app_age; wave14:ee2425_app_occ_category; wave14:ee2425_app_occ_groups; wave14:ee2425_app_region; wave14:ee2425_app_salary; wave14:ee2425_bilingual
 GC-0355,TBS-EE-reports,racialized-racises/asian/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html
-GC-0355,TBS-EE-reports,racialized-racises/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html
+GC-0355,TBS-EE-reports,racialized-racises/index.html,Integrated,wave14:ee2425_vm_age; wave14:ee2425_vm_salary; wave14:ee2425_vm_sub_dist; wave14:ee2425_vm_sub_rep; wave14:ee2425_vm_sub_trend_num; wave14:ee2425_vm_sub_trend_pct
 GC-0355,TBS-EE-reports,register-copies.html,Download only,data/register-gaps-2026-11/u-f41f92403c25158d/page-snapshot.html.gz
-GC-0355,TBS-EE-reports,women-femmes/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html
+GC-0355,TBS-EE-reports,staffing.html,Integrated,wave14:ee2425_actions_num; wave14:ee2425_actions_rate; wave14:ee2425_app_actions; wave14:ee2425_exec_actions_num; wave14:ee2425_exec_actions_rate
+GC-0355,TBS-EE-reports,women-femmes/index.html,Integrated,wave14:ee2425_women_salary; wave14:ee2425_women_trend_num; wave14:ee2425_women_trend_pct
+GC-0355,TBS-EE-reports,youth-and-students/index.html,Integrated,wave14:ee2425_app_age
+GC-0356,TBS-EE-reports,accessibility-inclusion/disability-data.html,Integrated,wave14:ee2324_dis_age; wave14:ee2324_dis_multi; wave14:ee2324_dis_salary; wave14:ee2324_dis_sub_dist; wave14:ee2324_dis_sub_rep; wave14:ee2324_dis_sub_trend_num
+GC-0356,TBS-EE-reports,communities/black/index.html,Integrated,wave14:ee2324_black_salary; wave14:ee2324_black_trend_num; wave14:ee2324_black_trend_pct; wave14:ee2324_vm_sub_rep; wave14:ee2324_vm_sub_trend_num; wave14:ee2324_vm_sub_trend_pct
+GC-0356,TBS-EE-reports,communities/indigenous/fr.html,Integrated,wave14:ee2324_ind_age; wave14:ee2324_ind_salary; wave14:ee2324_ind_sub_dist; wave14:ee2324_ind_sub_rep; wave14:ee2324_ind_sub_trend_num; wave14:ee2324_ind_sub_trend_pct
+GC-0356,TBS-EE-reports,communities/indigenous/index.html,Integrated,wave14:ee2324_ind_age; wave14:ee2324_ind_salary; wave14:ee2324_ind_sub_dist; wave14:ee2324_ind_sub_rep; wave14:ee2324_ind_sub_trend_num; wave14:ee2324_ind_sub_trend_pct
+GC-0356,TBS-EE-reports,equity.html,Integrated,wave14:ee2324_app_by_year; wave14:ee2324_app_wfa; wave14:ee2324_exec_levels; wave14:ee2324_rep_2010_vs; wave14:ee2324_rep_wfa_lma; wave14:ee2324_salary_groups
+GC-0356,TBS-EE-reports,organizations.html,Integrated,wave14:ee2324_app_age; wave14:ee2324_app_occ_category; wave14:ee2324_app_occ_groups; wave14:ee2324_app_region; wave14:ee2324_app_salary; wave14:ee2324_bilingual
+GC-0356,TBS-EE-reports,racialized-racises/index.html,Integrated,wave14:ee2324_vm_age; wave14:ee2324_vm_salary; wave14:ee2324_vm_sub_dist; wave14:ee2324_vm_sub_rep; wave14:ee2324_vm_sub_trend_num; wave14:ee2324_vm_sub_trend_pct
 GC-0356,TBS-EE-reports,register-copies.html,Download only,data/register-gaps-2026-11/u-7ec946b33539dbfa/page-snapshot.html.gz
+GC-0356,TBS-EE-reports,staffing.html,Integrated,wave14:ee2324_actions_num; wave14:ee2324_actions_rate; wave14:ee2324_app_actions; wave14:ee2324_exec_actions_num; wave14:ee2324_exec_actions_rate
+GC-0356,TBS-EE-reports,women-femmes/index.html,Integrated,wave14:ee2324_women_salary; wave14:ee2324_women_trend_num; wave14:ee2324_women_trend_pct
+GC-0356,TBS-EE-reports,youth-and-students/index.html,Integrated,wave14:ee2324_app_age
 GC-0357,TBS-EE-reports,register-copies.html,Download only,data/register-gaps-2026-11/u-e09c20f6b9ab5d32/page-snapshot.html.gz
 GC-0358,InfoBase,accessibility-standards-canada/index.html,Integrated,wave5:employment_only_fte_pbo_infobase (department profile)
 GC-0358,InfoBase,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave5:employment_only_fte_pbo_infobase (department profile)
