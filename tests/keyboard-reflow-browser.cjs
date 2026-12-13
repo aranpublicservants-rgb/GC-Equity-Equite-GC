@@ -133,18 +133,38 @@ async function targets(page) {
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const base = 'http://127.0.0.1:' + server.address().port + prefix, browser = await chromium.launch({headless: true}), report = {};
-  const open = async (ctx, p, lang) => { const page = await ctx.newPage(); await page.goto(base + p.replace(/index\.html$/, '') + '?lang=' + lang, {waitUntil: 'load', timeout: 60000}); await page.waitForTimeout(1200); return page; };
+  const inspect = async (ctx, p, lang, check) => {
+    const page = await ctx.newPage();
+    try {
+      await page.goto(base + p.replace(/index\.html$/, '') + '?lang=' + lang, {waitUntil: 'load', timeout: 60000});
+      await page.waitForTimeout(1200);
+      return await check(page);
+    } finally {
+      await page.close();
+    }
+  };
   for (const lang of ['en', 'fr']) {
     const desk = await browser.newContext({viewport: {width: 1280, height: 900}}), narrow = await browser.newContext({viewport: {width: 320, height: 640}}),
           phone = await browser.newContext({...devices['Pixel 5']});
     for (const p of pages) {
       const k = p + ' ' + lang, r = report[k] = {};
-      try {
-        let page = await open(desk, p, lang); r.keyboard = await keyboard(page); r.structure = await structure(page); await page.close();
-        page = await open(narrow, p, lang); r.reflow320 = await page.evaluate(() => ({sidewaysScroll: document.documentElement.scrollWidth > document.documentElement.clientWidth + 3,
-          widest: [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 3 && !e.closest('[hidden]') && !e.closest('table, pre, [class*=scroll], [style*=overflow]')).slice(0, 3).map(e => e.tagName + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : ''))})); await page.close();
-        page = await open(phone, p, lang); r.targets = await targets(page); await page.close();
-      } catch (e) { r.error = String(e.message).slice(0, 200); }
+      // Bound concurrency to one page per isolated viewport. Even on a failure,
+      // finish and close all three before reusing the contexts for the next route.
+      const results = await Promise.allSettled([
+        inspect(desk, p, lang, async page => ({
+          keyboard: await keyboard(page),
+          structure: await structure(page)
+        })),
+        inspect(narrow, p, lang, async page => ({reflow320: await page.evaluate(() => ({sidewaysScroll: document.documentElement.scrollWidth > document.documentElement.clientWidth + 3,
+          widest: [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 3 && !e.closest('[hidden]') && !e.closest('table, pre, [class*=scroll], [style*=overflow]')).slice(0, 3).map(e => e.tagName + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : ''))}))})),
+        inspect(phone, p, lang, async page => ({targets: await targets(page)}))
+      ]);
+      const errors = [];
+      for (const [i, result] of results.entries()) {
+        if (result.status === 'fulfilled') Object.assign(r, result.value);
+        else errors.push(['desktop', '320px', 'phone'][i] + ': ' + String(result.reason?.message ?? result.reason).slice(0, 200));
+      }
+      if (errors.length) r.error = errors.join('; ');
       console.log(k, JSON.stringify({reach: r.keyboard && `${r.keyboard.reached}/${r.keyboard.tabbable}`, trap: r.keyboard?.trap, skip: r.keyboard?.skipLinkInFirstFiveStops,
         noFocus: r.keyboard?.noFocusIndicator, reflow: r.reflow320?.sidewaysScroll, smallFail: r.targets?.failing, h1: r.structure?.h1, skips: r.structure?.headingSkips?.length,
         chartsNoAlt: r.structure?.chartsWithoutTextAlternative, err: r.error}));
