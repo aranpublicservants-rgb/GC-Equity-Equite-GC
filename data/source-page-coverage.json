@@ -10,18 +10,18 @@
   "Held or excluded": "Excluded in the source register, or held with a documented reason in data/source-page-holds.json."
  },
  "eligibleTotals": {
-  "Integrated": 215,
+  "Integrated": 217,
   "Integrated (dedicated)": 71,
-  "Download only": 25,
+  "Download only": 23,
   "Citation only": 52,
   "Not integrated": 12,
   "Held or excluded": 7,
   "eligible": 382
  },
  "allTotals": {
-  "Integrated": 215,
+  "Integrated": 217,
   "Integrated (dedicated)": 71,
-  "Download only": 25,
+  "Download only": 23,
   "Citation only": 52,
   "Not integrated": 12,
   "Held or excluded": 163
@@ -15648,10 +15648,22 @@
    "name": "Employment Equity Demographic Snapshot 2024-2025",
    "family": "TBS-EE-reports",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 10,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
+     "equity.html",
+     "organizations.html",
+     "racialized-racises/index.html",
+     "staffing.html",
+     "women-femmes/index.html",
+     "youth-and-students/index.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
@@ -15660,9 +15672,7 @@
      "dnd/index.html",
      "explorer.html",
      "isc/equity-explorer/index.html",
-     "racialized-racises/asian/index.html",
-     "racialized-racises/index.html",
-     "women-femmes/index.html"
+     "racialized-racises/asian/index.html"
     ]
    }
   },
@@ -15671,10 +15681,22 @@
    "name": "Employment Equity Demographic Snapshot 2023-2024",
    "family": "TBS-EE-reports",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 10,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
+     "equity.html",
+     "organizations.html",
+     "racialized-racises/index.html",
+     "staffing.html",
+     "women-femmes/index.html",
+     "youth-and-students/index.html"
+    ],
     "Download only": [
      "register-copies.html"
     ]
