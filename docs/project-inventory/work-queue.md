@@ -986,3 +986,19 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 - Homepage reference verification: add pinned ARAN source checkout and paired browser screenshots for both languages, 320/390/1280 widths, OS dark, largest native display, high contrast and GC Equity explicit dark. Preserve the cloud hero and all existing navigation. Match ARAN h1 size and summary ink; the capture report is evidence for review, not proof of visual acceptance or public deployment.
 
 - Reviewed the generated paired ARAN screenshots and measurement report for #909 (run 48942594317, artifact 16603535785). The prior candidate still showed a white identity bar, boxed hero and undersized title owing to higher-specificity legacy selectors. Scope a blue identity band, white identity text, open cloud hero and ARAN title scale to the homepage only. Keep visible display controls, one Site Assistant, all three cards and existing content. Require the exact homepage identity colours in the existing route check; do not change other route assertions. Fresh rendering, checks and owner acceptance are required.
+
+### W-008 / CAP-001 — Homepage navigation pilot, 2026-12-13
+
+Candidate 4d6af7e8dfd7feafcf05b439f05c214c95f5a0d3 against ARAN ff32cecfcdc9e15aa537452a4ae6c79a4263f04d. The bilingual landing page groups the link description control with a prompt above the three existing choices, highlights focused cards and uses the reference hero gradient. All card markup, IDs, hrefs and scripts preserved.
+
+Local checks passed with scripts/check-site.py, tests/home-entry-navigation.cjs and tests/home-aran-reference.cjs (40 captures, English and French, 320/390/1280, keyboard and display variants). Deployment and owner visual review remain pending. No wider rollout.
+
+Follow-up d4d95e5f20a8661af265cd4aaac8c08191da5514 brings the lists closer to each heading and adds mobile shortcuts. Verified 60 visible list links in both languages at 320, 390 and 1280 pixels and focus transfer on all three phone shortcuts. The site checks, homepage entry navigation and ARAN comparison passed again. Publication and visual acceptance remain pending.
+
+### W-008 — Publishing check runtime (2026-12-13)
+
+Candidate 19d8349d0386e34d7b4af2d8443aa24014cd5373 overlaps desktop, 320 px and phone checks for one route at a time. Each keeps its isolated context, waits, assertions and failure reporting. Only source presence queries stop early. Counts and sorted paths still include every match.
+
+Local English and French homepage and directory reports were byte-identical at 31.8 seconds versus 40.0 before. An injected narrow viewport failure returned exit code 1 and both languages reported the error. A 1,000-case comparison preserved source flags, counts and sorted lists. This sample does not predict total queue or deployment time. Full release checks remain required.
+
+**W-008 readiness correction for 1bd112a1c84ece9b4ec7dd2dd8a854ea0c41d7ad.** The first trial caught an incomplete organization directory. Keep the 1.2 second minimum and also wait for network idle and a rendered directory row. This supersedes the earlier timing. The corrected bilingual homepage and directory sample produced byte-identical reports in 33.17 seconds versus 38.35 seconds on the original runner. Site validation confirmed that the generated register was byte-identical. GitHub run timings and queue delays can vary.
