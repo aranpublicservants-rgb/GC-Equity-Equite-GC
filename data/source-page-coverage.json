@@ -10,20 +10,20 @@
   "Held or excluded": "Excluded in the source register, or held with a documented reason in data/source-page-holds.json."
  },
  "eligibleTotals": {
-  "Integrated": 217,
+  "Integrated": 219,
   "Integrated (dedicated)": 71,
-  "Download only": 23,
+  "Download only": 22,
   "Citation only": 52,
-  "Not integrated": 12,
+  "Not integrated": 11,
   "Held or excluded": 7,
   "eligible": 382
  },
  "allTotals": {
-  "Integrated": 217,
+  "Integrated": 219,
   "Integrated (dedicated)": 71,
-  "Download only": 23,
+  "Download only": 22,
   "Citation only": 52,
-  "Not integrated": 12,
+  "Not integrated": 11,
   "Held or excluded": 163
  },
  "pagesWithIntegratedEvidence": 314,
@@ -2867,6 +2867,9 @@
      "workbook-browser.html",
      "youth-and-students/index.html",
      "youth/index.html"
+    ],
+    "Citation only": [
+     "equity.html"
     ]
    }
   },
@@ -2888,9 +2891,16 @@
     ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
-     "pride-fierte/index.html"
+     "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html"
     ]
    }
   },
@@ -2911,9 +2921,16 @@
      "register-copies.html"
     ],
     "Citation only": [
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "women-femmes/index.html"
     ]
    }
@@ -3240,6 +3257,9 @@
      "workbook-browser.html",
      "youth-and-students/index.html",
      "youth/index.html"
+    ],
+    "Citation only": [
+     "equity.html"
     ]
    }
   },
@@ -3565,6 +3585,9 @@
      "workbook-browser.html",
      "youth-and-students/index.html",
      "youth/index.html"
+    ],
+    "Citation only": [
+     "equity.html"
     ]
    }
   },
@@ -3585,9 +3608,16 @@
     ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "women-femmes/index.html"
     ]
    }
@@ -3603,9 +3633,16 @@
    "pages": {
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "register-copies.html",
      "staffing.html",
      "women-femmes/index.html"
@@ -3626,9 +3663,16 @@
     ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "staffing.html",
      "women-femmes/index.html"
     ]
@@ -3671,9 +3715,16 @@
     ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "women-femmes/index.html"
     ]
    }
@@ -3695,9 +3746,16 @@
     ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "women-femmes/index.html"
     ]
    }
@@ -3707,10 +3765,20 @@
    "name": "SNPS 2023 - Data Visualization Dataset",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
+     "equity.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
+     "staffing.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
@@ -3719,7 +3787,6 @@
      "dfo/index.html",
      "explorer.html",
      "pride-fierte/index.html",
-     "staffing.html",
      "women-femmes/index.html"
     ]
    }
@@ -3739,9 +3806,16 @@
     ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "staffing.html",
      "women-femmes/index.html"
     ]
@@ -3766,8 +3840,15 @@
      "register-copies.html"
     ],
     "Citation only": [
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
-     "explorer.html"
+     "equity.html",
+     "explorer.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html"
     ]
    }
   },
@@ -3790,8 +3871,15 @@
      "register-copies.html"
     ],
     "Citation only": [
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
-     "explorer.html"
+     "equity.html",
+     "explorer.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html"
     ]
    }
   },
@@ -3806,9 +3894,16 @@
    "pages": {
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "register-copies.html",
      "staffing.html",
      "women-femmes/index.html"
@@ -3826,9 +3921,16 @@
    "pages": {
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "register-copies.html",
      "staffing.html",
      "women-femmes/index.html"
@@ -3853,8 +3955,15 @@
     ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "women-femmes/index.html"
     ]
    }
@@ -3870,9 +3979,16 @@
    "pages": {
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "register-copies.html",
      "staffing.html",
      "women-femmes/index.html"
@@ -3891,9 +4007,15 @@
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
      "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "register-copies.html",
      "staffing.html",
      "women-femmes/index.html"
@@ -4222,6 +4344,9 @@
      "workbook-browser.html",
      "youth-and-students/index.html",
      "youth/index.html"
+    ],
+    "Citation only": [
+     "equity.html"
     ]
    }
   },
@@ -4236,9 +4361,16 @@
    "pages": {
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "register-copies.html",
      "staffing.html",
      "women-femmes/index.html"
@@ -11080,10 +11212,15 @@
    "name": "Survey of Staffing 2017 - Summary of Results by Organization",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Not integrated",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
-   "pages": {}
+   "status": "Integrated",
+   "integratedPages": 36,
+   "departmentProfiles": 34,
+   "pages": {
+    "Integrated": [
+     "organizations.html",
+     "staffing.html"
+    ]
+   }
   },
   {
    "id": "GC-0173",
@@ -11109,7 +11246,12 @@
    "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {},
+   "pages": {
+    "Citation only": [
+     "organizations.html",
+     "staffing.html"
+    ]
+   },
    "reason": "not approved in the source register"
   },
   {
@@ -11120,7 +11262,12 @@
    "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {},
+   "pages": {
+    "Citation only": [
+     "organizations.html",
+     "staffing.html"
+    ]
+   },
    "reason": "not approved in the source register"
   },
   {
@@ -11131,7 +11278,12 @@
    "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {},
+   "pages": {
+    "Citation only": [
+     "organizations.html",
+     "staffing.html"
+    ]
+   },
    "reason": "not approved in the source register"
   },
   {
