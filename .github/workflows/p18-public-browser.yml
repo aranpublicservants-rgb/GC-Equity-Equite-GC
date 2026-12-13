@@ -1,0 +1,84 @@
+name: Priority 18 public browser verification
+on:
+  workflow_run:
+    workflows: ["Verify public website deployment"]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: gc-equity-p18-public-browser
+  cancel-in-progress: false
+jobs:
+  verify-once:
+    if: >-
+      github.repository == 'aranpublicservants-rgb/GC-Equity-Equite-GC' &&
+      github.event.workflow_run.event == 'deployment_status' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GCE_DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
+      GCE_PRIOR_CHECK_ID: ${{ github.event.workflow_run.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Select the one release that introduces this check
+        id: scope
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GCE_DEPLOYED_SHA"
+          git rev-parse --verify HEAD^ >/dev/null
+          script=tests/p18-public-browser.cjs
+          if test -f "$script" && ! git cat-file -e "HEAD^:$script" 2>/dev/null; then
+            echo "verify=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "verify=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Require the exact signed current main and successful Pages release
+        if: steps.scope.outputs.verify == 'true'
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const sha = process.env.GCE_DEPLOYED_SHA;
+          const earlier = process.env.GCE_PRIOR_CHECK_ID;
+          assert.match(sha, /^[0-9a-f]{40}$/);
+          assert.match(earlier, /^[1-9][0-9]{0,17}$/);
+          const repo = 'https://api.github.com/repos/aranpublicservants-rgb/GC-Equity-Equite-GC/';
+          async function get(path) {
+            const res = await fetch(repo+path,{redirect:'error',signal:AbortSignal.timeout(15000),
+              headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});
+            if (res.status === 429) throw Error('HTTP 429; stop; Retry-After: '+(res.headers.get('retry-after')||'not supplied'));
+            assert.equal(res.status,200,path);
+            return await res.json();
+          }
+          (async()=>{
+            const main = await get('commits/main');
+            const earlierRun = await get('actions/runs/'+earlier);
+            assert.equal(main.sha,sha);
+            assert.equal(main.commit.verification.verified,true);
+            assert.equal(earlierRun.head_sha,sha);
+            assert.equal(earlierRun.event,'deployment_status');
+            assert.equal(earlierRun.path,'.github/workflows/verify-public-deployment.yml');
+            assert.equal(earlierRun.status,'completed');
+            assert.equal(earlierRun.conclusion,'success');
+            const result = await get('actions/runs?head_sha='+sha+'&per_page=60');
+            const pages = result.workflow_runs.find(r=>r.path==='dynamic/pages/pages-build-deployment'&&r.head_sha===sha);
+            assert.ok(pages);
+            assert.equal(pages.status,'completed');
+            assert.equal(pages.conclusion,'success');
+            console.log(JSON.stringify({main:sha,exactPagesRun:pages.id,pagesAttempt:pages.run_attempt,earlierPublicCheck:earlier}));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - name: Install the tested Chromium runner
+        if: steps.scope.outputs.verify == 'true'
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Test both bilingual readers in phone and desktop layouts
+        if: steps.scope.outputs.verify == 'true'
+        run: node tests/p18-public-browser.cjs
