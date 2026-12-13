@@ -992,3 +992,5 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 Candidate 4d6af7e8dfd7feafcf05b439f05c214c95f5a0d3 against ARAN ff32cecfcdc9e15aa537452a4ae6c79a4263f04d. The bilingual landing page groups the link description control with a prompt above the three existing choices, highlights focused cards and uses the reference hero gradient. All card markup, IDs, hrefs and scripts preserved.
 
 Local checks passed with scripts/check-site.py, tests/home-entry-navigation.cjs and tests/home-aran-reference.cjs (40 captures, English and French, 320/390/1280, keyboard and display variants). Deployment and owner visual review remain pending. No wider rollout.
+
+Follow-up d4d95e5f20a8661af265cd4aaac8c08191da5514 brings the lists closer to each heading and adds mobile shortcuts. Verified 60 visible list links in both languages at 320, 390 and 1280 pixels and focus transfer on all three phone shortcuts. The site checks, homepage entry navigation and ARAN comparison passed again. Publication and visual acceptance remain pending.
