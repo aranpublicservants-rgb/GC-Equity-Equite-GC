@@ -1081,3 +1081,9 @@ This release also rechecks the unchanged GC-0252 advertisement reader from #1076
 The Branch Equity page now separates the discrimination comparison, other branch survey results and information on where comparisons are available. The existing source data, downloads and links are preserved. The comparison uses department, group and branch filters, with optional response counts and sorting. Result text states who reported a higher percentage. The availability table does not describe discrimination rates.
 
 The Organizations directory now has one finder. Search by name or known acronym, then open a profile to read the sources. The directory no longer shows a second list with coverage details. It keeps 233 canonical profile entries, 13 searchable redirect aliases, existing letter links and the separate analytical sections. Early source checks preserve all original targets. Focused and site-wide browser checks remain release gates.
+
+### Staffing by first official language
+
+GC-0232 now has one shared Staffing table. The picker uses the existing, approved Commission file, with 2,432 organization observations and 32 separate publisher-provided federal observations across 16 fiscal years. Users can switch years or search organizations. The latest year is incomplete and its exact cutoff is not in the file. The table preserves published zeros and keeps absent results distinct from zero. The original file and selected published rows remain downloadable. No new raw copy, derived national total, or assumption about a bilingual position is added.
+
+The exact scoped 2,464-record bundle passed the released v2 validation with zero errors and zero warnings. Existing inline, staffing, and department data stay in place. Bilingual browser checks and separate production verification are required.
