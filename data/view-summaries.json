@@ -9,6 +9,12 @@
   "pses2022ee": "data/pses-2022-23-equity-2026-12/pses-2022-23-equity-summary.json",
   "wave7": "data/wave7-pdfs-html-2026-12/wave7-summary.json",
   "wave8": "data/wave8-pses-data-2026-12/wave8-summary.json",
-  "wave9": "data/wave9-departmental-ee-2026-12/wave9-summary.json"
+  "wave9": "data/wave9-departmental-ee-2026-12/wave9-summary.json",
+  "wave11": "data/wave11-psc-series-2026-12/wave11-summary.json",
+  "wave11dash": "data/wave11-psc-series-2026-12/wave11dash-summary.json",
+  "wave12snps23": "data/wave12-snps-groups-2026-12/wave12snps23-summary.json",
+  "wave12snps25": "data/wave12-snps-groups-2026-12/wave12snps25-summary.json",
+  "wave12snps23b": "data/wave12-snps-groups-2026-12/wave12snps23b-summary.json",
+  "wave13": "data/wave13-fps-population-2026-12/wave13-summary.json"
  }
 }

@@ -2,7 +2,11 @@
  "pages": {
   "accessibility-inclusion/disability-data.html": [
    "wave7:tbs_2013_14_ee_baseline",
-   "wave4:tbs_ex_2025_equity_levels"
+   "wave4:tbs_ex_2025_equity_levels",
+   "wave11:psc_ar4d_appointments_group_sex",
+   "wave11:psc_ar4e_appointments_group_region",
+   "wave12snps25:snps2025_disability",
+   "wave12snps23:snps2023_disability"
   ],
   "branch-equity.html": [
    "wave5:branch_q65_org_coverage"
@@ -27,10 +31,14 @@
    "wave9:cse_ee_representation_2010_2020"
   ],
   "communities/indigenous/fr.html": [
-   "wave7:tbs_2013_14_ee_baseline"
+   "wave7:tbs_2013_14_ee_baseline",
+   "wave11:psc_ar4d_appointments_group_sex",
+   "wave11:psc_ar4e_appointments_group_region"
   ],
   "communities/indigenous/index.html": [
-   "wave7:tbs_2013_14_ee_baseline"
+   "wave7:tbs_2013_14_ee_baseline",
+   "wave11:psc_ar4d_appointments_group_sex",
+   "wave11:psc_ar4e_appointments_group_region"
   ],
   "duty-to-accommodate/index.html": [
    "wave5:dta_intersectional_depts",
@@ -46,6 +54,14 @@
    "wave2:pses_2019_2020_di",
    "wave5:infobase_historical_fiscal_fte"
   ],
+  "equity.html": [
+   "wave13:fps_pop_province",
+   "wave13:fps_pop_province_tenure",
+   "wave13:fps_pop_ncr",
+   "wave13:fps_pop_tenure",
+   "wave13:fps_pop_fol",
+   "wave13:fps_pop_age"
+  ],
   "organizations.html": [
    "wave2:pses2024_hrinfo_orgs",
    "wave2:pses_2019_2024_trends",
@@ -54,7 +70,16 @@
    "wave3:psc_ar1_org_activities",
    "wave3:psc_dashboard_org_flows",
    "wave8:pses2024_foldv",
-   "wave6:snps_historical_2017_2025"
+   "wave6:snps_historical_2017_2025",
+   "wave13:fps_pop_province",
+   "wave13:fps_pop_province_tenure",
+   "wave13:fps_pop_ncr",
+   "wave13:fps_pop_tenure",
+   "wave13:fps_pop_fol",
+   "wave13:fps_pop_age"
+  ],
+  "pride-fierte/index.html": [
+   "wave12snps23:snps2023_2slgbtqia"
   ],
   "public-service-employee-survey/index.html": [
    "wave2:pses2024_ee_intersectional",
@@ -81,7 +106,9 @@
    "wave5:racialized_exec_subgroups"
   ],
   "racialized-racises/index.html": [
-   "wave7:tbs_2013_14_ee_baseline"
+   "wave7:tbs_2013_14_ee_baseline",
+   "wave11:psc_ar4d_appointments_group_sex",
+   "wave11:psc_ar4e_appointments_group_region"
   ],
   "racism-hazard-prevention/index-fr.html": [
    "wave2:pses_2019_2024_trends",
@@ -101,17 +128,49 @@
   ],
   "staffing.html": [
    "wave3:psc_ar4_equity_funnel",
-   "wave3:psc_ar1_students_youth"
+   "wave3:psc_ar1_students_youth",
+   "wave11:psc_ar1a_hiring_by_tenure",
+   "wave11:psc_ar1c_indeterminate_appointments",
+   "wave11:psc_ar1f_new_indeterminate",
+   "wave11:psc_ar1m_recruitment_mechanism",
+   "wave11:psc_ar1hh_recruitment_programs",
+   "wave11:psc_dash_hiring_age_ps",
+   "wave11:psc_dash_hiring_group_ps",
+   "wave11:psc_dash_hiring_region_ps",
+   "wave11:psc_ar1d_staffing_activities",
+   "wave11:psc_ar1g_internal_staffing",
+   "wave11:psc_ar1h_internal_staffing_type",
+   "wave11:psc_ar1n_staffing_by_tenure",
+   "wave11:psc_ar1o_tenure_transition",
+   "wave11:psc_ar1j_language_requirements",
+   "wave11:psc_ar1r_first_official_language",
+   "wave11:psc_ar1s_appointment_language",
+   "wave11:psc_ar1x_appointment_language_profile",
+   "wave11:psc_ar1y_language_and_region",
+   "wave11:psc_ar4d_appointments_group_sex",
+   "wave11:psc_ar4e_appointments_group_region",
+   "wave12snps25:snps2025_gender",
+   "wave12snps25:snps2025_disability",
+   "wave12snps23:snps2023_gender",
+   "wave12snps23:snps2023_disability",
+   "wave12snps23:snps2023_2slgbtqia",
+   "wave12snps23b:snps2023_first_official_language",
+   "wave12snps23b:snps2023_years_of_service",
+   "wave12snps23b:snps2023_tenure"
   ],
   "women-femmes/index.html": [
    "wave7:tbs_2013_14_ee_baseline",
-   "wave4:tbs_ex_2025_equity_levels"
+   "wave4:tbs_ex_2025_equity_levels",
+   "wave11:psc_ar4e_appointments_group_region",
+   "wave12snps25:snps2025_gender",
+   "wave12snps23:snps2023_gender"
   ],
   "youth-and-students/index.html": [
    "wave5:tbs_march_2026_population_safe",
-   "wave4:employers_separate_and_dept_ee"
+   "wave4:employers_separate_and_dept_ee",
+   "wave13:fps_pop_age"
   ]
  },
- "placements": 37,
+ "placements": 54,
  "skippedAlreadyMounted": []
 }

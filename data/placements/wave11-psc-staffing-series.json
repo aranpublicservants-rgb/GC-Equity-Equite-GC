@@ -1,0 +1,101 @@
+{
+ "about": "Wave 11: Public Service Commission staffing open data files that were hosted but not shown. National series go on the staffing page as one switchable set; appointment shares by employment equity group also go on each group's page, starting on that group. Department rows reach department profiles only through data/waves-dept-index.json.",
+ "owner": "Shared placement mechanism (AI 1, December 2026)",
+ "placements": [
+  {
+   "id": "staffing-psc-hiring-series",
+   "views": [
+    "wave11:psc_ar1a_hiring_by_tenure",
+    "wave11:psc_ar1c_indeterminate_appointments",
+    "wave11:psc_ar1f_new_indeterminate",
+    "wave11:psc_ar1m_recruitment_mechanism",
+    "wave11:psc_ar1hh_recruitment_programs",
+    "wave11:psc_dash_hiring_age_ps",
+    "wave11:psc_dash_hiring_group_ps",
+    "wave11:psc_dash_hiring_region_ps"
+   ],
+   "pages": [
+    "staffing.html"
+   ],
+   "why": "Hiring into the public service: tenure, new indeterminate employees, recruitment programs, and Staffing Dashboard hiring by age, occupational group and region"
+  },
+  {
+   "id": "staffing-psc-internal-moves-language",
+   "views": [
+    "wave11:psc_ar1d_staffing_activities",
+    "wave11:psc_ar1g_internal_staffing",
+    "wave11:psc_ar1h_internal_staffing_type",
+    "wave11:psc_ar1n_staffing_by_tenure",
+    "wave11:psc_ar1o_tenure_transition",
+    "wave11:psc_ar1j_language_requirements",
+    "wave11:psc_ar1r_first_official_language",
+    "wave11:psc_ar1s_appointment_language",
+    "wave11:psc_ar1x_appointment_language_profile",
+    "wave11:psc_ar1y_language_and_region"
+   ],
+   "pages": [
+    "staffing.html"
+   ],
+   "why": "Promotions, lateral moves and acting appointments, tenure changes, and official language requirements of appointments"
+  },
+  {
+   "id": "staffing-psc-appointment-shares",
+   "views": [
+    "wave11:psc_ar4d_appointments_group_sex",
+    "wave11:psc_ar4e_appointments_group_region"
+   ],
+   "pages": [
+    "staffing.html"
+   ],
+   "why": "Share of appointments by employment equity group, sex and province or territory"
+  },
+  {
+   "id": "women-psc-appointment-shares",
+   "views": [
+    "wave11:psc_ar4e_appointments_group_region"
+   ],
+   "focus": "Women",
+   "pages": [
+    "women-femmes/index.html"
+   ],
+   "why": "Women's share of appointments by province or territory"
+  },
+  {
+   "id": "disability-psc-appointment-shares",
+   "views": [
+    "wave11:psc_ar4d_appointments_group_sex",
+    "wave11:psc_ar4e_appointments_group_region"
+   ],
+   "focus": "disabilit,handicap",
+   "pages": [
+    "accessibility-inclusion/disability-data.html"
+   ],
+   "why": "Persons with disabilities' share of appointments by sex and by province or territory"
+  },
+  {
+   "id": "racialized-psc-appointment-shares",
+   "views": [
+    "wave11:psc_ar4d_appointments_group_sex",
+    "wave11:psc_ar4e_appointments_group_region"
+   ],
+   "focus": "visible minorit,minorités visibles",
+   "pages": [
+    "racialized-racises/index.html"
+   ],
+   "why": "Visible minority share of appointments by sex and by province or territory"
+  },
+  {
+   "id": "indigenous-psc-appointment-shares",
+   "views": [
+    "wave11:psc_ar4d_appointments_group_sex",
+    "wave11:psc_ar4e_appointments_group_region"
+   ],
+   "focus": "Indigenous,Autochtones",
+   "pages": [
+    "communities/indigenous/index.html",
+    "communities/indigenous/fr.html"
+   ],
+   "why": "Indigenous share of appointments by sex and by province or territory"
+  }
+ ]
+}
