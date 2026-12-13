@@ -1023,3 +1023,7 @@ PR #972: preserve the reviewed bilingual CSIS 2017–18 age-range and CTA 2011 s
 - Re-pinned to signed main `83fb5fcfa39ea8c5fe29d6671caa0c6f27bbb3a7` after #982. The Disability Data page changed, but its complete bilingual intersectional section and the two original reprisal CSVs are unchanged. Fresh exact loopback and PR checks required before release.
 
 - Re-pinned after Wave 13 to signed `294510b7dfe719ee520d4acdb4b6dedcd1bc6205`. The complete disability reprisal section and CSVs are unchanged. The Compare Workplace Barriers page and Wave 6 data are unchanged; the shared renderer now restores keyboard focus after a redraw. Fresh loopback and full PR checks required.
+
+### W-008: Priority 18 B04 Duty to Accommodate split proof
+
+The existing national Duty to Accommodate Q84 to Q88 reader from #1003 keeps eight racial groups and the older six-group summary distinct. On signed `ab23fb45d610df97f48c3be6972b7f279f7ed1bc`, the detached fixture matched all 13 scoped assets and both original CSV digests. This change adds a PR-only Chromium loopback check for English and Canadian French at 390px touch and 1280px. It changes no website pages or data. Real loopback CI and separate live verification under EXC-06 remain pending. Recourse is outside this check.
