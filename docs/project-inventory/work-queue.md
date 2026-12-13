@@ -1034,3 +1034,29 @@ The dedicated DTA loopback job `151127915952` on `95f8a5171cf0bbe11a1b71c60bfe18
 ### W-008: Priority 18 B06 Indigenous workplace results at ISC
 
 The existing #983 publication displays 28 source-verified results and four not-published results across two Indigenous groups at ISC. This verification-only change pins the bilingual pages and targeted assets on signed `171a1fc4bc6cf382341c1a547d3c8ba9e6225756`. Local and separately guarded exact public cases check both group bookmarks and generated export contents without following a source link or activating a download. No data or website page is changed. Rendered tests and EXC-06 publication evidence are pending.
+
+The first public verification for #1064 stopped before browser startup: [job 151143560068](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/49134001033/job/151143560068) received HTTP 403 from the unauthenticated GitHub metadata request. This follow-up uses the job's read-only GitHub token for the exact repository metadata step only, stops on any non-200 response, and preserves the original browser checks and one-shot release scope. No site data or reader page changes. Production evidence remains pending.
+
+
+### W-008: Restore published Black workforce flow shares
+
+On signed `741b076bd32730612f816a1c665319754ecda7ca`, the Black option requested `b` while the original 2024-25 GC-0355 core public administration workforce share series uses `black`. The dashboard therefore labelled all four Black metrics as unpublished. The view now maps only that option to the original series. Published shares are 5.1% of the workforce as of March 31, 2025, plus 6.4% of hires, 5.8% of promotions and 4.0% of separations in fiscal year 2024-25. These are shares, not rates or counts. The aggregate racialized series and all other groups remain separate and unchanged. Signed source comparison and the detached rendering and CSV functions passed; real bilingual browser, exact CI and same-release production checks remain pending.
+
+
+### W-008: Priority 18 B08 national occupation discrimination snapshot
+
+A scoped 2022 to 2023 Q64 table adds the approved current-cycle GC-0056 occupation excerpt to Compare Workplace Barriers. The 113 confirmed groups include 84 published results, six of which are genuine zeros, and 29 unpublished results. Three direct source groups were left outside this excerpt; all unresolved archive mappings and raw GC-0070 stay held. This is not a trend or a merge with the existing 2024 occupation reader. The exact local release v2.0.0 normalized data check returned zero errors and zero warnings. Current-head rendered and live checks remain pending.
+
+The initial dedicated loopback browser job `151157761929` passed the six bilingual rendered and two no-JavaScript cases. The updated test also exercises the exact live case through the same local fixtures. A separate one-shot workflow checks the first exact signed public deployment under the existing serial lock, reading only the CSV response required by the reader itself. It never activates a native download or fetches the CSV separately. Live checks remain pending.
+
+
+### W-008: Priority 18 B08 national staffing barriers by age
+
+The 2023 Staffing and Non-Partisanship Survey national age excerpt adds one accessible table and one contents link on Staffing. The signed GC-0129 publisher partition matches all 40 source records for the nine original age bands and the national reference. The weighted base comes from the explicit all-respondents record for each band, not a count inferred from the Yes share. A single selector updates the rows and CSV together. The 2018, 2021 and 2025 survey views and quarterly staffing evidence are unchanged. This is not a national age trend. The wider GC-0129 inventory hold is unchanged; no departmental rows or new raw downloads are added to the repository. The released validator returned zero errors and zero warnings on the exact candidate. PR browser, current-head CI and live production checks remain pending.
+
+
+### W-008: Shared organization staffing counts and new annual mobility data
+
+Staffing now compares organization-level hiring and staffing activities by age and occupational group in one reader. All 7,255 exact published source rows (GC-0230 and GC-0233) and 1,671 true zeros are unchanged; missing occupation rows are not zero. The active fiscal year is partial. The raw sources, national views and profile placements remain unchanged; the undocumented regional category is not added. The released validator returned zero errors and zero warnings on the actual two-view bundle.
+
+The same page adds a separate, source-traced annual report table and two localized CSVs for the Public Service Commission's Annex 5. All 20 counts match both publisher languages. No rates, personal details or new source-register ID are inferred. The browser tests cover the new table and selector. A pinned public check also verifies the unchanged #1071 staffing-age section that did not receive a public receipt after the earlier Pages deploy timeout. Exact live proof remains pending.

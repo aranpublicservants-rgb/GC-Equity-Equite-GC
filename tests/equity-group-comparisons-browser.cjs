@@ -14,6 +14,41 @@ const rate=v=>has(v)?Number(v):null;
 const outputRate=text=>/^-?\d+(?:[.,]\d+)?\s*%$/.test(text)?Number(text.replace('%','').replace(',','.').trim()):null;
 const question=label=>label.split(' · ')[0];
 const tuples=rows=>rows.map(row=>JSON.stringify(row)).sort();
+async function checkBlackFlow(page, origin, language) {
+  const assert = require('node:assert/strict');
+  const fs = require('node:fs/promises');
+  const fr = language === 'fr';
+  const values = fr ? ['5,1 %','6,4 %','5,8 %','4 %'] : ['5.1%','6.4%','5.8%','4%'];
+  const blackLabel = fr ? 'Employés noirs' : 'Black employees';
+  const url = new URL('index.html?topic=workforce&lang='+language+'#equity-data', origin);
+  await page.goto(url.href, {waitUntil:'domcontentloaded'});
+  const card = page.locator('section#public-workforce-flow');
+  await card.locator('tbody tr').last().waitFor({state:'visible'});
+  const group = page.locator('#public-group-picker');
+  const read = () => card.locator('tbody tr').evaluateAll(rr => rr.map(r => Array.from(r.cells, c => c.textContent.trim())));
+  const csv = async () => {
+    const button = card.locator('button.gce-download[data-file="public-workforce-flow"]');
+    const [file] = await Promise.all([page.waitForEvent('download'), button.press('Enter')]);
+    assert.equal(file.suggestedFilename(), 'public-workforce-flow.csv');
+    return (await fs.readFile(await file.path(),'utf8')).replace(/^\uFEFF/, '').split('\r\n');
+  };
+  assert.equal(await group.inputValue(),'all');
+  assert.deepEqual(model.FLOW25.black,{rep:5.1,h:6.4,p:5.8,s:4});
+  assert.notDeepEqual(model.FLOW25.v,model.FLOW25.black);
+  const all = await read();
+  assert.equal(all.length,5);
+  assert.deepEqual(all[4],[blackLabel,...values]);
+  assert.equal((await csv())[6], all[4].map(v => '"'+v+'"').join(','));
+  await group.selectOption('b');
+  assert.deepEqual(await read(),[[blackLabel,...values]]);
+  assert.deepEqual((await csv()).slice(2),[all[4].map(v => '"'+v+'"').join(',')]);
+  await group.selectOption('v');
+  assert.deepEqual(await read(),[all[3]]);
+  assert.notDeepEqual(all[3].slice(1),all[4].slice(1));
+  assert.equal(await page.locator('#public-topic-picker').inputValue(),'workforce');
+  assert.equal(new URL(page.url()).hash,'#equity-data');
+}
+
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+prefix,browser=await chromium.launch({headless:true});try{
  for(const [width,lang] of [[1280,'en'],[390,'fr']]){
   const ctx=await browser.newContext({viewport:{width,height:900},acceptDownloads:true});const page=await ctx.newPage();
@@ -69,5 +104,18 @@ const tuples=rows=>rows.map(row=>JSON.stringify(row)).sort();
   for(const c of ['recommended','psc','women','tbs','derived','restored'])assert.ok(categories.includes(c));
   await collections.selectOption('restored');assert.ok(await page.locator('#gce-raw-file option').count()>0);
   await ctx.close();
+ }
+ for(const lang of ['en','fr'])for(const width of [390,1280]){
+  const touch=width===390;
+  const ctx=await browser.newContext({viewport:{width,height:900},isMobile:touch,hasTouch:touch,acceptDownloads:true,serviceWorkers:'block'});
+  try{
+   const host=new URL(base).origin;
+   await ctx.route('**/*',r=>{
+    const u=new URL(r.request().url());
+    return u.origin===host&&(u.protocol==='blob:'||['GET','HEAD'].includes(r.request().method()))?r.continue():r.abort();
+   });
+   await checkBlackFlow(await ctx.newPage(),base,lang);
+   console.log('PASS Black workforce flow, both filters and CSVs',lang,width);
+  }finally{await ctx.close()}
  }
 }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exit(1)});
