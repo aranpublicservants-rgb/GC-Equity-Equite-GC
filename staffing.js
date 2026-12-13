@@ -165,7 +165,7 @@ function renderFiles(){
  const annual='data/open-canada-2026-11/psc-advertisements-by-year/psc-advertisements-2026-2027.csv';
  const annualSource='https://open.canada.ca/data/'+(fr()?'fr':'en')+'/dataset/e61c8587-2cc9-4775-b34e-f1041ad00410/resource/7df1073a-d291-4ca8-a863-8b171d1fc322';
  const dashboardSource='https://open.canada.ca/data/'+(fr()?'fr':'en')+'/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c/resource/e41a2a80-1af8-47d6-b993-c051686bc1fa';
- const annualNote='<div id="st-annual-advertisements"><h3>'+esc(tr('2026–27 job advertisements file','Fichier des annonces d’emploi de 2026–2027'))+'</h3><p id="st-annual-coverage">'+
+ const annualNote='<div id="st-annual-advertisements"><h3>'+esc(tr('2026 to 2027 job advertisements file','Fichier des annonces d’emploi de 2026 à 2027'))+'</h3>'+annualAdsControls()+'<p id="st-annual-coverage">'+
   esc(tr('The published fiscal-year file contains 2,429 distinct advertisement IDs. October 30, 2026 is the latest opening date in the file, not a formal reporting cutoff. A complete applications total is unavailable: some counts are suppressed and some advertisements are still open. Missing counts do not mean zero.',
     'Le fichier publié pour l’exercice contient 2 429 identifiants d’annonces distincts. Le 30 octobre 2026 est la date d’ouverture la plus récente dans le fichier, et non une date limite officielle. Le total des candidatures n’est pas disponible : certains nombres sont supprimés et certaines annonces sont toujours ouvertes. Une valeur non disponible ne signifie pas zéro.'))+'</p><p>'+
   '<a href="'+annual+'" download aria-describedby="st-annual-coverage st-dashboard-coverage">'+esc(tr('Download the 2026–27 advertisements CSV','Télécharger le CSV des annonces de 2026–2027'))+'</a> · <a href="'+annualSource+'">'+esc(tr('Original source','Source originale'))+'</a> · <a href="staffing-advertisement-source-notes.txt" download>'+esc(tr('Download the source notes (TXT)','Télécharger les notes sur les sources (TXT)'))+'</a></p><p id="st-dashboard-coverage">'+
@@ -177,6 +177,7 @@ function renderFiles(){
    f.years?esc(range(f.years[0],f.years[1])):'',esc(num(f.rows,0)),esc(size(f.bytes)),
    '<a href="'+esc(f.path)+'" download aria-label="'+esc(tr('Download ','Télécharger ')+f.file)+'">'+esc(tr('Download','Télécharger'))+'</a><br>'+
    '<a href="'+esc(f.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(tr('Official source for ','Source officielle de ')+f.file)+'">'+esc(tr('Official source','Source officielle'))+'</a>']),{text:true,cls:'st-files'});
+ initAnnualAds($('st-annual-reader'));
  const snps=C.snps.filter(match);
  $('st-snps').innerHTML=table('st-snps-t',tr('Staffing and Non-Partisanship Survey files, linked to their official source','Fichiers du Sondage sur la dotation et l’impartialité politique, liés à leur source officielle'),
   [tr('File','Fichier'),tr('Contents','Contenu'),tr('Survey','Sondage'),tr('Size','Taille'),tr('Link','Lien')],
@@ -305,6 +306,126 @@ function installRecruitmentPicker(){
  document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(!a)return;const target=$(a.hash.slice(1));if(!target)return;const view=recruitmentViews.filter(x=>x[0]!=='all').find(([id])=>$(id).contains(target));if(view&&recruitmentView!=='all')applyRecruitmentView(view[0]);});
  const print=document.createElement('style');print.textContent='@media print{#st-recruitment-picker{display:none!important}#applicants[hidden],#students[hidden],#detail[hidden],#organizations[hidden]{display:block!important}}';document.head.append(print);
 }
+
+const ANNUAL_ADS_DATA='data/psc/annual-advertisement-counts-by-organization.json';
+const AD_EDITION={
+ '2026-2027':{id:'GC-0252',groups:116,orgs:69,total:2429,types:[1869,372,188]}
+};
+const AD_TYPES=[
+ ['Regular Advertisement','Affiche regulier'],
+ ['Inventory Advertisement','Affiche de repertoire'],
+ ['Alternate Recruitment Advertisement','Autres annonces de recrutement']
+];
+const AD_TYPES_FR=['Annonce régulière','Affiche de répertoire','Autres annonces de recrutement'];
+const AD_ALL=['All advertisement types','Tous les types d’annonces'];
+function sumAllAnnualTypes(rows){
+ const result=new Map();
+ for(const [code,en,fr,,,count] of rows){
+  if(!result.has(code))result.set(code,[code,en,fr,...AD_ALL,0]);
+  result.get(code)[5]+=count;
+ }
+ return Array.from(result.values());
+}
+const ANNUAL_YEAR='2026-2027';
+const annualState={kind:'all',query:''};
+let annualDataRequest;
+function checkAnnualAds(input){
+ if(!input||Object.keys(input).sort().join(',')!=='version,years'||input.version!==1||
+    !Array.isArray(input.years)||input.years.map(x=>x[0]).join()!=='2026-2027')throw Error('Unexpected editions');
+ const out=new Map();
+ for(const [year,rows] of input.years){
+  const expected=AD_EDITION[year], orgs=new Map(), unique=new Set(), totals=[0,0,0];
+  if(!Array.isArray(rows)||rows.length!==expected.groups)throw Error('Unexpected group count');
+  for(const row of rows){
+   if(!Array.isArray(row)||row.length!==6)throw Error('Unexpected row shape');
+   const [code,en,fr,typeEn,typeFr,n]=row;
+   if(![code,en,fr,typeEn,typeFr].every(x=>typeof x==='string'&&x.trim()===x&&x&&!/^[=+@-]|[\r\n\t]/.test(x))
+      || !Number.isSafeInteger(n)||n<1)throw Error('Invalid published group');
+   const t=AD_TYPES.findIndex(([a,b])=>a===typeEn&&b===typeFr);
+   if(t<0||unique.has(code+'\0'+t))throw Error('Unexpected advertisement type');
+   if(orgs.has(code)&&orgs.get(code)!==en+'\0'+fr)throw Error('Organization label conflict');
+   orgs.set(code,en+'\0'+fr);unique.add(code+'\0'+t);totals[t]+=n;
+  }
+  if(orgs.size!==expected.orgs||totals.join()!==expected.types.join()||
+     totals.reduce((a,b)=>a+b,0)!==expected.total)throw Error('Edition does not reconcile');
+  out.set(year,rows);
+ }
+ return out;
+}
+function initAnnualAds(host){
+ if(!host)return;
+ if(!annualDataRequest)annualDataRequest=fetch(new URL(ANNUAL_ADS_DATA,location.href),{credentials:'same-origin',redirect:'error'})
+  .then(r=>{if(r.status!==200)throw Error('Annual data unavailable');return r.json();}).then(checkAnnualAds);
+ const ready=host.querySelector('[data-annual-ready]'),status=host.querySelector('[data-annual-status]');
+ annualDataRequest.then(data=>{
+  if(!host.isConnected)return;
+  const kind=host.querySelector('#st-annual-type'),search=host.querySelector('#st-annual-org');
+  const exportButton=host.querySelector('#st-annual-download'),table=host.querySelector('table'),body=table.tBodies[0];
+  const summary=host.querySelector('#st-annual-edition-note');
+  const locale=fr()?'fr-CA':'en-CA', note=(e,f)=>fr()?f:e, number=new Intl.NumberFormat(locale);
+  const searchKey=x=>x.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase(locale);
+  const order=new Intl.Collator(locale,{numeric:true});
+  let shown=[];
+  const csvCell=v=>'"'+String(v).replaceAll('"','""')+'"';
+  kind.replaceChildren(new Option(AD_ALL[fr()?1:0],'all'),
+   ...AD_TYPES.map((t,i)=>new Option(fr()?AD_TYPES_FR[i]:t[0],String(i))));
+  kind.value=annualState.kind;search.value=annualState.query;
+  const renderRows=()=>{
+   const q=searchKey(annualState.query.trim()),orgAt=fr()?2:1,typeAt=fr()?4:3,edition=AD_EDITION[ANNUAL_YEAR];
+   const matches=data.get(ANNUAL_YEAR).filter(row=>
+    (annualState.kind==='all'||row[3]===AD_TYPES[Number(annualState.kind)][0]) &&
+    (!q||[row[0],row[1],row[2]].some(x=>searchKey(x).includes(q))));
+   shown=(annualState.kind==='all'?sumAllAnnualTypes(matches):matches)
+    .sort((a,b)=>order.compare(a[orgAt],b[orgAt])||order.compare(a[typeAt],b[typeAt]));
+   const total=shown.reduce((sum,row)=>sum+row[5],0), frag=document.createDocumentFragment();
+   for(const row of shown){
+    const tr=document.createElement('tr');
+    [row[orgAt],fr()&&annualState.kind!=='all'?AD_TYPES_FR[Number(annualState.kind)]:row[typeAt],number.format(row[5])].forEach((value,i)=>{
+     const cell=document.createElement(i===0?'th':'td');if(i===0)cell.scope='row';
+     cell.textContent=value;tr.append(cell);
+    });
+    frag.append(tr);
+   }
+   body.replaceChildren(frag);
+   table.hidden=shown.length===0;
+   exportButton.disabled=shown.length===0;
+   summary.textContent=note('Partial 2026 to 2027 fiscal-year file ('+edition.id+'): '+number.format(edition.total)+' distinct advertisements in this published file. This is not a final annual total.',
+    'Fichier partiel de l’exercice 2026 à 2027 ('+edition.id+') : '+number.format(edition.total)+' annonces distinctes dans ce fichier publié. Il ne s’agit pas d’un total annuel définitif.');
+   status.textContent=shown.length===0
+    ?note('No published rows match these filters. This does not mean zero advertisements.',
+          'Aucune ligne publiée ne correspond à ces filtres. Cela ne signifie pas qu’il n’y a eu aucune annonce.')
+    :note('Rows shown: '+number.format(shown.length)+'. Advertisements in these rows: '+number.format(total)+'.',
+          'Lignes affichées : '+number.format(shown.length)+'. Annonces dans ces lignes : '+number.format(total)+'.');
+  };
+  kind.addEventListener('change',()=>{annualState.kind=kind.value;renderRows();});
+  search.addEventListener('input',()=>{annualState.query=search.value;renderRows();});
+  exportButton.addEventListener('click',()=>{
+   if(!shown.length)return;
+   const sourceId=AD_EDITION[ANNUAL_YEAR].id;
+   const lines=[['source_id','fiscal_year','organization_code','organization_en','organization_fr','advertisement_type_en','advertisement_type_fr','distinct_advertisements','coverage_en','coverage_fr'].join(','),
+    ...shown.map(r=>[sourceId,ANNUAL_YEAR,...r,'Partial fiscal-year file','Fichier partiel de l’exercice'].map(csvCell).join(','))];
+   const href=URL.createObjectURL(new Blob(['\uFEFF',lines.join('\r\n'),'\r\n'],{type:'text/csv;charset=utf-8'}));
+   const link=document.createElement('a');link.href=href;link.download=sourceId+'-advertisement-counts-'+ANNUAL_YEAR+'.csv';
+   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);
+  });
+  ready.hidden=false;renderRows();
+ }).catch(()=>{if(host.isConnected){ready.hidden=true;status.textContent=tr('The advertisement table could not load. The source links are below.','Le tableau des annonces n’a pas pu être chargé. Les liens aux sources figurent ci-dessous.');}});
+}
+function annualAdsControls(){
+ return '<div id="st-annual-reader"><style>#st-annual-reader{margin-block:1rem}#st-annual-reader [data-annual-controls]{display:flex;gap:1rem;flex-wrap:wrap;margin-block:1rem}#st-annual-reader label{display:block}#st-annual-reader input,#st-annual-reader select{max-width:100%;font:inherit}#st-annual-reader [data-annual-table-wrap]{max-width:100%;overflow:auto;margin-block:1rem}#st-annual-reader table{width:100%}#st-annual-reader :is(th,td){text-align:start;overflow-wrap:anywhere}</style>'+
+  '<p>'+esc(tr('See counts of distinct advertisements in this published file by organization and advertisement type. All types shows one row per organization, summing the types reported in that file. These are advertisements, not jobs filled or applications. An inventory can recur in more than one fiscal year, so do not add totals across years.',
+   'Consultez le nombre d’annonces distinctes dans ce fichier publié selon l’organisation et le type d’annonce. Le choix de tous les types affiche une ligne par organisation et additionne les types publiés dans le fichier. Il s’agit d’annonces, et non de postes pourvus ou de candidatures. Une affiche de répertoire peut figurer dans plusieurs exercices. N’additionnez donc pas les totaux entre exercices.'))+'</p>'+
+  '<div data-annual-ready hidden><div data-annual-controls>'+
+  '<div><label for="st-annual-type">'+esc(tr('Advertisement type','Type d’annonce'))+'</label><select id="st-annual-type"></select></div>'+
+  '<div><label for="st-annual-org">'+esc(tr('Find an organization','Rechercher une organisation'))+'</label><input id="st-annual-org" type="search"></div></div>'+
+  '<p id="st-annual-edition-note"></p>'+
+  '<div data-annual-table-wrap role="region" tabindex="0" aria-labelledby="st-annual-table-caption"><table data-no-visual data-gce-local="opt-out">'+
+  '<caption id="st-annual-table-caption">'+esc(tr('Distinct advertisements by organization and type','Annonces distinctes selon l’organisation et le type'))+'</caption><thead><tr>'+
+  ['Organization','Advertisement type','Distinct advertisements'].map((en,i)=>'<th scope="col">'+esc(tr(en,['Organisation','Type d’annonce','Annonces distinctes'][i]))+'</th>').join('')+
+  '</tr></thead><tbody></tbody></table></div><button id="st-annual-download" type="button">'+esc(tr('Download the rows shown (CSV)','Télécharger les lignes affichées (CSV)'))+'</button></div>'+
+  '<p data-annual-status role="status" aria-live="polite"></p></div>';
+}
+
 function bind(){
  const on=(id,key,fn)=>$(id).addEventListener('change',e=>{state[key]=e.target.value;fn();});
  on('st-group','group',renderFunnel);on('st-sgroup','sgroup',renderDetail);on('st-year','year',renderDetail);on('st-stgroup','stgroup',renderStudents);on('st-org','org',renderOrg);
