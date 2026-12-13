@@ -57,6 +57,9 @@
 #snps-groups .psx-controls select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
 
 html:not([lang^="fr"]) .gce-acting-fr, html[lang^="fr"] .gce-acting-en{display:none}
+#psc-acting-appointments .gce-acting-group-picker {display:block;max-inline-size:100%;margin-block:.7rem}
+#psc-acting-appointments .gce-acting-group-picker select {display:block;inline-size:min(100%,32rem);min-inline-size:0;min-block-size:44px;margin-block-start:.3rem;font:inherit}
+#psc-acting-appointments :is(.gce-acting-group-picker[hidden],:is(.gce-acting-en,.gce-acting-fr)>details[hidden]) {display:none!important}
 html:not([lang^="fr"]) .gce-next-fr, html[lang^="fr"] .gce-next-en{display:none}
 #psc-acting-appointments details{margin:.55rem 0}
 #staffing-volumes{border-top:2px solid #b23844;padding-top:1rem;scroll-margin-top:5rem}
@@ -64,8 +67,8 @@ html:not([lang^="fr"]) .gce-next-fr, html[lang^="fr"] .gce-next-en{display:none}
 #staffing-volumes .ar1-controls input{box-sizing:border-box;max-width:100%}
 html[lang^="fr"] #staffing-ar6-context [lang="en"],html:not([lang^="fr"]) #staffing-ar6-context [lang="fr"]{display:none}
 </style>
-<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><link rel="stylesheet" href="./assets/pses-explorer.css"><script defer data-gce-extension="gc-staffing-explorer.js" src="./gc-staffing-explorer.js?v=20261203-1"></script><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><script defer src="./gc-staffing-indicators.js?v=1"></script></head>
-<body class="gcw-page">
+<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><link rel="stylesheet" href="./assets/pses-explorer.css"><script defer data-gce-extension="gc-staffing-explorer.js" src="./gc-staffing-explorer.js?v=20261203-1"></script><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="assets/aran-shell.css?v=20261211-shell1" data-gce-aran="aran-shell.css"><link rel="stylesheet" href="assets/aran-workspace.css?v=20261211-ws1" data-gce-aran="aran-workspace.css"><script src="assets/aran-shell.js?v=20261211-shell1" defer data-gce-aran-shell="js"></script><script defer src="./gc-staffing-indicators.js?v=1"></script></head>
+<body class="gce-aran-workspace gcw-page">
 <main id="main" class="gcw-frame cta">
 <p class="gcw-eyebrow" data-i18n="eyebrow">Public Service Commission of Canada · Open data</p>
 <h1 data-i18n="title">Hiring and staffing data from the Public Service Commission</h1>
@@ -919,5 +922,6 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
 <script src="assets/snps-2025-staffing-barrier-stages.js" defer></script>
 <script defer src="assets/snps-2025-promotion-reasons.js"></script>
 <script defer src="assets/snps-2025-assessment-accommodation-disability.js"></script>
+<script defer src="assets/gc-acting-appointment-groups.js?v=20261212"></script>
 </body>
 </html>
