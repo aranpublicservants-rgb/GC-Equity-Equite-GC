@@ -15,3 +15,5 @@
     }
   }
 }
+/* The header note keeps the shared shell's line height, so ARAN's longer body line height does not push the page title down. */
+body.gce-aran-pages #gce-global-shell .gce-global-note {line-height:1.5}
