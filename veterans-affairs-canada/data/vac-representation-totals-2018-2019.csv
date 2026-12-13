@@ -1,0 +1,9 @@
+group_en,group_fr,date_en,date_fr,all_employees,representation_pct,workforce_availability_pct,variance_pct,gap_fte,source_file
+Women,Femmes,"December 31, 2018",31 décembre 2018,3064,74.2,69.3,+4.9,+149,vac-ee-women-2018-12-31.csv
+Women,Femmes,"March 31, 2019",31 mars 2019,2879,72.6,69.4,+3.2,+91,vac-ee-women-2019-03-31.csv
+Aboriginal Peoples,Autochtones,"December 31, 2018",31 décembre 2018,3064,4.1,2.6,+1.5,+46,vac-ee-aboriginal-peoples-2018-12-31.csv
+Aboriginal Peoples,Autochtones,"March 31, 2019",31 mars 2019,2879,3.6,2.9,+0.7,+19,vac-ee-aboriginal-peoples-2019-03-31.csv
+Persons with disabilities,Personnes handicapées,"December 31, 2018",31 décembre 2018,3064,7.7,4.2,+3.5,+108,vac-ee-persons-with-disabilities-2018-12-31.csv
+Persons with disabilities,Personnes handicapées,"March 31, 2019",31 mars 2019,2879,7.1,4.1,+3.0,+86,vac-ee-persons-with-disabilities-2019-03-31.csv
+Visible minorities,Minorités visibles,"December 31, 2018",31 décembre 2018,3064,8.4,7.3,+1.1,+108,vac-ee-visible-minorities-2018-12-31.csv
+Visible minorities,Minorités visibles,"March 31, 2019",31 mars 2019,2879,8.4,7.1,+1.3,+38.0,vac-ee-visible-minorities-2019-03-31.csv
