@@ -1167,6 +1167,8 @@ moveTools();const mo=new MutationObserver(()=>{if($('gce-local-tools')){moveTool
   /* Pages on this site open in the language the reader is using. Data files and links that name their own language are left alone. */
   function samePage(a){
     if(a.hasAttribute('download')||a.hasAttribute('hreflang')||a.hasAttribute('lang'))return null;
+    /* The Site Assistant builds its own links with the right language. */
+    if(a.closest('#data-assistant,.gce-data-assistant,[data-dataset]'))return null;
     var raw=a.getAttribute('href');if(!raw||raw.charAt(0)==='#'||/^(mailto|tel|javascript):/i.test(raw))return null;
     var u;try{u=new URL(raw,location.href);}catch(e){return null;}
     if(u.origin!==location.origin)return null;
