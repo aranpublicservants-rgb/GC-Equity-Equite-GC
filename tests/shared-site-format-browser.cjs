@@ -16,7 +16,9 @@ if(route==='career-development/'){
  await band.locator('.gce-global-brand').waitFor({state:'visible'});
  assert.equal(await band.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(45, 96, 153)','ARAN identity band: '+route);
 }
-const reference=await page.evaluate(()=>({stylesheet:[...document.querySelectorAll('link[rel="stylesheet"]')].some(el=>el.href.includes('gc-shared-shell.css?v=20261130-recourse-2')),ink:getComputedStyle(document.querySelector('#gce-global-shell .gce-global-brand')).backgroundColor}));assert.equal(reference.stylesheet,true,'recourse stylesheet missing or stale: '+route);assert.equal(reference.ink,route==='index.html'?'rgb(45, 96, 153)':(identityBand||route==='career-development/')?'rgba(0, 0, 0, 0)':'rgb(234, 243, 251)','reference identity treatment: '+route);
+const reference=await page.evaluate(()=>({stylesheet:[...document.querySelectorAll('link[rel="stylesheet"]')].some(el=>el.href.includes('gc-shared-shell.css?v=20261130-recourse-2')),ink:getComputedStyle(document.querySelector('#gce-global-shell .gce-global-brand')).backgroundColor,aran:document.body.classList.contains('gce-aran-shell'),identity:(el=>el&&getComputedStyle(el).backgroundColor)(document.querySelector('#gce-global-shell .gce-aran-identity'))}));assert.equal(reference.stylesheet,true,'recourse stylesheet missing or stale: '+route);// Pages on the shared ARAN header (assets/aran-shell.js) show ARAN's blue identity line in place of the older brand badge.
+if(reference.aran)assert.equal(reference.identity,'rgb(45, 96, 153)','ARAN identity line: '+route);
+else assert.equal(reference.ink,route==='index.html'?'rgb(45, 96, 153)':(identityBand||route==='career-development/')?'rgba(0, 0, 0, 0)':'rgb(234, 243, 251)','reference identity treatment: '+route);
 if(route==='index.html'){
  const home=page.locator('#gc-dashboard'),menu=page.locator('#gce-home-sidebar'),toggle=page.locator('#gce-home-menu-toggle');
  assert.equal(await home.getAttribute('data-home-view'),'home');
@@ -172,6 +174,8 @@ assert.equal(await page.locator('#tab-experience').getAttribute('aria-current'),
 console.log('PASS Indigenous direct links and continuous evidence',width);
 // Organization and employee group selections carry from one tool to the next.
 await page.goto(base+'where-data-agree.html?lang=en&group=black&org=Fisheries%20and%20Oceans%20Canada',{waitUntil:'domcontentloaded',timeout:90000});
+// On phones the ARAN header keeps the site navigation behind its Menu button, as a reader would open it.
+const aranMenu=page.locator('#gce-global-shell .gce-aran-menu-toggle');if(await aranMenu.isVisible())await aranMenu.click();
 await page.locator('#gce-global-shell nav a').first().click();
 // The home page receives both values, then opens the dedicated department page with the group kept.
 await page.waitForURL(u=>/\/dfo\/$/.test(new URL(u).pathname),{timeout:120000});
@@ -179,6 +183,7 @@ assert.equal(new URL(page.url()).searchParams.get('group'),'b','employee group c
 console.log('PASS selections carried',width);
 // An explicit public-service-wide navigation choice must not inherit the selected employer.
 await page.goto(base+'where-data-agree.html?lang=en&group=black&org=Fisheries%20and%20Oceans%20Canada',{waitUntil:'domcontentloaded',timeout:90000});
+if(await page.locator('#gce-global-shell .gce-aran-menu-toggle').isVisible())await page.locator('#gce-global-shell .gce-aran-menu-toggle').click();
 await page.locator('#gce-global-shell nav a').nth(2).click();
 await page.waitForURL(u=>new URL(u).pathname===prefix+'index.html'&&new URL(u).hash==='#equity-data',{timeout:30000});
 assert.equal(new URL(page.url()).searchParams.has('org'),false,'public view must not carry a department');

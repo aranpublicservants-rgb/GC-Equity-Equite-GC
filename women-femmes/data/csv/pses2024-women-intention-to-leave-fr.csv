@@ -1,0 +1,5 @@
+﻿"Groupe","Oui (%)","Réponses (nombre arrondi)","Code de question","Question du sondage","Filtre du groupe","Code du groupe du fichier source","Source"
+"Femmes en situation de handicap","41","18540","D57_1","Question 57_1. Avez-vous l'intention de quitter votre poste actuel au cours des deux prochaines années?","EEDV_89 = 1","2111","https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv"
+"Femmes autochtones","37","4720","D57_1","Question 57_1. Avez-vous l'intention de quitter votre poste actuel au cours des deux prochaines années?","EEDV_90 = 1","2113","https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv"
+"Femmes racisées","41","23990","D57_1","Question 57_1. Avez-vous l'intention de quitter votre poste actuel au cours des deux prochaines années?","EEDV_91 = 1","2115","https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv"
+"Femmes cadres","46","3045","D57_1","Question 57_1. Avez-vous l'intention de quitter votre poste actuel au cours des deux prochaines années?","EEDV_92 = 1","2117","https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv"

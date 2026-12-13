@@ -122,7 +122,7 @@ The historical capability inventory and work records below remain intact for tra
 | CAP-007 | Executive representation EX-01 to EX-05 | [organizations.html](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/organizations.html) | Existing national executive reference; not department-specific or actual promotion rates. |
 | CAP-008 | Hiring pipeline, group/sex/region appointments and student hiring | [staffing.html](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/staffing.html) | Existing; not a new project. Annual TBS report series recovery is separate. |
 | CAP-009 | Intersectional women, staffing, pay, executive and promotion trends | [women-femmes/](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/women-femmes/) | Existing; women’s hires/promotions/separations 2016–17 to 2024–25, intersectional promotion study 2010–2023. |
-| CAP-010 | Indigenous public servants | [communities/indigenous/](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/) | Existing dedicated hub. |
+| CAP-010 | Indigenous public servants | [communities/indigenous/](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/) | Existing dedicated hub. Generator maintenance: [#1027](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/pull/1027) preserves the French survey source note from #1020. Exact generator commit `1fafaf578c7913ea1908333c2ab89067f56da229`. On 17 signed inputs, the generator check failed before and passed after; regeneration reproduces the signed French page byte for byte. No public HTML or data change. Live bilingual checks for #1020 remain open in EXC-06. |
 | CAP-011 | Black public servants | [communities/black/](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/) | Existing dedicated hub. |
 | CAP-012 | Youth and student evidence | [youth-and-students/](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/youth-and-students/) | Existing; older youth address is not a second project. |
 | CAP-013 | Disability representation and accessibility | [accessibility-inclusion/](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/accessibility-inclusion/) | Existing accessibility audit, disability evidence and publication finder. |
@@ -738,6 +738,8 @@ The Racialized employees, Black employees and Employees with disabilities subpag
 
 - **Update 2026-12-07 (directory entry fix, W-024):** the master website directory builder had no French label or language-variant rule for `isc/indigenous-employees/`, so the refresh job's link check failed with two broken references. `scripts/build-website-directory.py` now lists the page with EN and FR labels and excludes `fr.html` as a language variant, as it already does for the Black page. Rebuilt `website-directory/routes.json` (310 direct links). Verification: `scripts/check-site.py` exit 0; `scripts/check-internal-links.py`: 356 pages, 0 broken references. Limitation: the refresh workflow has not yet run on this change.
 
+- **Update 2026-12-12 (Priority 18, PR #983):** `isc/indigenous-employees/index.html` and `fr.html` add a scoped Indigenous-subgroup workplace-survey comparison for Indigenous women and Indigenous executives. `p18-intersections.js` preserves the two static tables, provides a keyboard-operable selector and updates a group-specific CSV download and URL selection. The English and French rows preserve published values and four suppressed executive results as Not published / Non publié. Candidate: `225ad9b5a096d1115331495bbef18f71ae9cebb6`; base: current verified `main` after reconciliation. Verification: `python3 scripts/check-site.py` passes, with 28 subgroup values and 4 suppressions retained by the existing exact-source review. Browser recheck at 390px and 1280px confirms English/French rendering and no horizontal page overflow. Remaining: fresh GitHub check jobs, public Pages deployment and human visual/accessibility review.
+
 
 ### W-008 / W-025: French executive table labels, December 7, 2026
 
@@ -971,6 +973,10 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 - Uses the published agreement measure except on whether accommodation measures were put in place, which uses the published Yes response. Keeps separate groups of respondents for racism concerns, accommodation requests and satisfaction. No ranking, trend, or pooled score.
 - One selector and in-page tables keep the results and downloads together. Both languages passed six local phone and desktop checks against the exact CSV files, including keyboard downloads. Release checks and independent public verification are tracked on the pull request.
 
+### CAP-001 / W-008 — ARAN workspace mobile Search verification (PR #896)
+
+- Corrective candidate `a60aeb232a47dbfb782321b522a7bd9008161fcb` passed 20 of 21 PR workflows, including full site validation, guided assistant, outline and accessibility checks. The remaining smoke run 48912978575 passed desktop Search and phone chart/download checks but timed out attempting to select Search without opening the new collapsed navigation.
+- The existing shared shell moves the workspace Search button into the ARAN Menu disclosure on phones, not a duplicate or replacement. Update the smoke journey to open that visible disclosure by keyboard, assert it opens, require exactly one visible shared Search button, and retain the original search query/result and script-error assertions. No visitor code, evidence or checksums changed in this test adjustment. Fresh exact-candidate browser and repository checks, current-base reconciliation and visual/release gate remain outstanding.
 
 ### W-015 — homepage exception and open topic links (2026-12-11)
 
@@ -982,3 +988,19 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 - Homepage reference verification: add pinned ARAN source checkout and paired browser screenshots for both languages, 320/390/1280 widths, OS dark, largest native display, high contrast and GC Equity explicit dark. Preserve the cloud hero and all existing navigation. Match ARAN h1 size and summary ink; the capture report is evidence for review, not proof of visual acceptance or public deployment.
 
 - Reviewed the generated paired ARAN screenshots and measurement report for #909 (run 48942594317, artifact 16603535785). The prior candidate still showed a white identity bar, boxed hero and undersized title owing to higher-specificity legacy selectors. Scope a blue identity band, white identity text, open cloud hero and ARAN title scale to the homepage only. Keep visible display controls, one Site Assistant, all three cards and existing content. Require the exact homepage identity colours in the existing route check; do not change other route assertions. Fresh rendering, checks and owner acceptance are required.
+
+### W-008 / CAP-001 — Homepage navigation pilot, 2026-12-13
+
+Candidate 4d6af7e8dfd7feafcf05b439f05c214c95f5a0d3 against ARAN ff32cecfcdc9e15aa537452a4ae6c79a4263f04d. The bilingual landing page groups the link description control with a prompt above the three existing choices, highlights focused cards and uses the reference hero gradient. All card markup, IDs, hrefs and scripts preserved.
+
+Local checks passed with scripts/check-site.py, tests/home-entry-navigation.cjs and tests/home-aran-reference.cjs (40 captures, English and French, 320/390/1280, keyboard and display variants). Deployment and owner visual review remain pending. No wider rollout.
+
+Follow-up d4d95e5f20a8661af265cd4aaac8c08191da5514 brings the lists closer to each heading and adds mobile shortcuts. Verified 60 visible list links in both languages at 320, 390 and 1280 pixels and focus transfer on all three phone shortcuts. The site checks, homepage entry navigation and ARAN comparison passed again. Publication and visual acceptance remain pending.
+
+### W-008 — Publishing check runtime (2026-12-13)
+
+Candidate 19d8349d0386e34d7b4af2d8443aa24014cd5373 overlaps desktop, 320 px and phone checks for one route at a time. Each keeps its isolated context, waits, assertions and failure reporting. Only source presence queries stop early. Counts and sorted paths still include every match.
+
+Local English and French homepage and directory reports were byte-identical at 31.8 seconds versus 40.0 before. An injected narrow viewport failure returned exit code 1 and both languages reported the error. A 1,000-case comparison preserved source flags, counts and sorted lists. This sample does not predict total queue or deployment time. Full release checks remain required.
+
+**W-008 readiness correction for 1bd112a1c84ece9b4ec7dd2dd8a854ea0c41d7ad.** The first trial caught an incomplete organization directory. Keep the 1.2 second minimum and also wait for network idle and a rendered directory row. This supersedes the earlier timing. The corrected bilingual homepage and directory sample produced byte-identical reports in 33.17 seconds versus 38.35 seconds on the original runner. Site validation confirmed that the generated register was byte-identical. GitHub run timings and queue delays can vary.

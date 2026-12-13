@@ -782,8 +782,8 @@ body[data-gc-group] #view-publicintro{order:-3!important}
 body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-indigenous,body[data-gc-group="first_nations"] #view-indigenous,body[data-gc-group="metis"] #view-indigenous,body[data-gc-group="inuit"] #view-indigenous,body[data-gc-group="pwd"] #view-intersect{order:-2!important}
 </style>
 <link rel="stylesheet" href="gc-workspace.css?v=20261116-2">
-<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
-<body>
+<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="assets/aran-shell.css?v=20261211-shell1" data-gce-aran="aran-shell.css"><link rel="stylesheet" href="assets/aran-workspace.css?v=20261211-ws1" data-gce-aran="aran-workspace.css"><script src="assets/aran-shell.js?v=20261211-shell1" defer data-gce-aran-shell="js"></script></head>
+<body class="gce-aran-workspace">
 
 <noscript>
   <style>
@@ -5556,7 +5556,7 @@ const DEPT_WFA_SOURCES={"w":"https://www.canada.ca/en/treasury-board-secretariat
    const fix=function(){if(moved||parse().tab!==t)return;const top=el.getBoundingClientRect().top;
      const displacedShortcut=shortcut&&top>0&&shortcut.getBoundingClientRect().bottom>window.innerHeight;
      const topLimit=shortcut?140:Math.min(window.innerHeight*0.6,480);
-     if(displacedShortcut||top>topLimit||top<-48){try{el.scrollIntoView({block:"start",behavior:"instant"});}catch(e){try{el.scrollIntoView(true);}catch(e2){}}}};
+     if(displacedShortcut||top>topLimit||top<(shortcut?0:-48)){try{el.scrollIntoView({block:"start",behavior:"instant"});}catch(e){try{el.scrollIntoView(true);}catch(e2){}}}};
    let ro=null;if(window.ResizeObserver){ro=new ResizeObserver(fix);ro.observe(document.body);}
    const stopObserving=function(){if(ro)ro.disconnect();};
    [500,1300,2600].forEach(function(ms){setTimeout(fix,ms);});

@@ -71,6 +71,24 @@ const batchTwoMarkers={
 };
 const batchTwoMarker=route=>canonical(route)==='racism-hazard-prevention/index-fr.html'?'hazard-aran':batchTwoMarkers[canonical(route)];
 const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(r.path)||isSogiReader(r.path)||batchTwoMarker(r.path))?[1280,390,320]:[1280,390]).map(width=>({route:r.path,group:r.group,lang,width}))));
+async function auditAranAccessibility(page){
+ const disclosure=page.locator('#gce-global-shell details.gce-aran-access');
+ const summary=disclosure.locator(':scope > summary.gce-aran-utility-button');
+ const theme=disclosure.locator(':scope > .gce-aran-access-panel #gce-display-theme');
+ const size=disclosure.locator(':scope > .gce-aran-access-panel #gce-display-size');
+ await summary.waitFor({state:'visible',timeout:12000});
+ if(await disclosure.evaluate(e=>e.open))throw Error('Accessibility disclosure must start closed');
+ try{
+  await summary.press('Enter');
+  if(!await disclosure.evaluate(e=>e.open))throw Error('Enter did not open the Accessibility disclosure');
+  await Promise.all([theme.waitFor({state:'visible',timeout:12000}),size.waitFor({state:'visible',timeout:12000})]);
+  if(!await theme.isEnabled()||!await size.isEnabled())throw Error('Accessibility display control is disabled');
+ }finally{
+  if(await disclosure.evaluate(e=>e.open))await summary.press('Enter');
+ }
+ if(await disclosure.evaluate(e=>e.open))throw Error('Enter did not close the Accessibility disclosure');
+ await Promise.all([theme.waitFor({state:'hidden',timeout:12000}),size.waitFor({state:'hidden',timeout:12000})]);
+}
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const base='http://127.0.0.1:'+server.address().port+prefix;
@@ -93,7 +111,15 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
      if(alias)await page.waitForURL(alias.href,{waitUntil:'domcontentloaded',timeout:12000});
      const rendered=alias?{...t,route:'duty-to-accommodate/'}:t;
      await page.locator('#gce-global-shell').waitFor({state:'visible',timeout:12000}).catch(()=>{});
-     await page.locator('#gce-display-theme').waitFor({state:'visible',timeout:12000}).catch(()=>{});
+     // Shared ARAN pages place these controls in a native, default-closed disclosure.
+     // Test the same controls through the keyboard, then restore the closed layout.
+     let aranAccessibilityPassed=null;
+     if(await page.locator('body.gce-aran-shell, script[data-gce-aran-shell]').count()){
+      try{await auditAranAccessibility(page);aranAccessibilityPassed=true;}
+      catch(e){aranAccessibilityPassed=false;errors.push('ARAN Accessibility: '+String(e.message).slice(0,215));}
+     }else{
+      await page.locator('#gce-display-theme').waitFor({state:'visible',timeout:12000}).catch(()=>{});
+     }
      if(isRacializedReader(t.route)){
       if(t.width===320)await page.evaluate(()=>document.documentElement.style.setProperty('font-size','200%','important'));
       await page.locator('#gce-global-shell[data-racialized-aran-ready] .racialized-identity-line #gcw-search-button').waitFor({state:'visible',timeout:5000}).catch(()=>{});
@@ -111,7 +137,7 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
        await page.waitForFunction(()=>{const r=document.querySelector('main > .hero')?.getBoundingClientRect();return r&&Math.abs(r.left)<=1&&Math.abs(r.right-innerWidth)<=1;},{},{timeout:3000}).catch(()=>{});
       }
      }
-     const result=await page.evaluate(({localSelectors,t,prefix})=>{
+     const result=await page.evaluate(({localSelectors,t,prefix,aranAccessibilityPassed})=>{
       const visible=e=>!!e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('[hidden]');
       const shell=document.querySelector('#gce-global-shell');
       const nav=Array.from(shell?.querySelectorAll('nav a')||[]).map(a=>new URL(a.href).pathname+new URL(a.href).hash);
@@ -157,6 +183,9 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
       const aranPrefix=racializedAran?'racialized':sogiAran?'sogi':'women';
       const aranMarker=racializedAran?'racialized-aran-reader':sogiAran?'sogi-aran-pilot':'women-aran-pilot';
       const aranReady=aranPrefix+'AranReady';
+      const deptAran=document.body.classList.contains('gce-aran-dept');
+      // Pages that load assets/aran-shell.js (department pages and Data Explorer) share one ARAN header.
+      const shellAran=deptAran||document.body.classList.contains('gce-aran-shell');
       if(womenAran||racializedAran||sogiAran){
        const band=shell?.querySelector(`:scope > .${aranPrefix}-identity-line`),barStyle=shell&&getComputedStyle(shell);
        const bandStyle=band&&getComputedStyle(band),r=band?.getBoundingClientRect();
@@ -172,9 +201,21 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
        if(!document.body.classList.contains(marker)||shell?.dataset[ready]!=='1'||!band||!visible(band)||Math.abs(r.left)>1||Math.abs(r.right-innerWidth)>1||r.height<44||
           bandStyle.backgroundColor!=='rgb(45, 96, 153)'||barStyle.backgroundColor!=='rgb(255, 255, 255)'||barStyle.borderTopWidth!=='5px'||barStyle.borderTopColor!=='rgb(178, 56, 68)'||
           utility.some(e=>!e||!band.contains(e)||!visible(e)||e.getBoundingClientRect().height<44||getComputedStyle(e).color!=='rgb(255, 255, 255)'||getComputedStyle(e).backgroundColor!==((iscIndigenous||dtaAran)&&e.matches(access)?'rgb(45, 96, 153)':'rgba(0, 0, 0, 0)')))findings.push('identity-blue');
+      }else if(shellAran){
+       // Pages on the shared ARAN header (assets/aran-shell.css and aran-shell.js): identity line, product row, navigation row.
+       const band=shell?.querySelector(':scope > .gce-aran-identity'),barStyle=shell&&getComputedStyle(shell),bandStyle=band&&getComputedStyle(band),r=band?.getBoundingClientRect();
+       const utility=band&&[band.querySelector('.gce-global-language'),band.querySelector('.gce-aran-utility-button')];
+       if(shell?.dataset.aranReady!=='1'||!band||!visible(band)||Math.abs(r.left)>1||Math.abs(r.right-innerWidth)>1||r.height<44||
+          bandStyle.backgroundColor!=='rgb(45, 96, 153)'||barStyle.backgroundColor!=='rgb(255, 255, 255)'||barStyle.borderTopWidth!=='5px'||barStyle.borderTopColor!=='rgb(178, 56, 68)'||
+          !brand||!shell.querySelector('.gce-aran-product')?.contains(brand)||
+          utility.some(e=>!e||!visible(e)||e.getBoundingClientRect().height<44||getComputedStyle(e).color!=='rgb(255, 255, 255)'||getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)'))findings.push('identity-blue');
       }else if(landing){if(!brand||!shell||getComputedStyle(shell).backgroundColor!=='rgb(45, 96, 153)'||getComputedStyle(shell).borderTopColor!=='rgb(178, 56, 68)'||getComputedStyle(brand).color!=='rgb(255, 255, 255)'||getComputedStyle(brand).backgroundColor!=='rgb(45, 96, 153)')findings.push('identity-blue');}else if(!brand||getComputedStyle(brand).backgroundColor!=='rgb(234, 243, 251)')findings.push('identity-blue');
-      if((careerAran?(!theme?.closest('.career-aran-access')||!size?.closest('.career-aran-access')):(!theme||!visible(theme)||!size||!visible(size)))||
-         theme?.options.length!==3||size?.options.length!==4)findings.push('display-controls');
+      const invalidDisplayControls=careerAran
+        ? !theme?.closest('.career-aran-access')||!size?.closest('.career-aran-access')
+        : shellAran
+          ? aranAccessibilityPassed!==true||!theme?.closest('.gce-aran-access-panel')||!size?.closest('.gce-aran-access-panel')
+          : !theme||!visible(theme)||!size||!visible(size);
+      if(invalidDisplayControls||theme?.options.length!==3||size?.options.length!==4)findings.push('display-controls');
       if(landing){const cards=[...landing.querySelectorAll('#gce-home-hub .gce-hub-card')],blue="rgb(234, 243, 251)",red="rgb(178, 56, 68)";if(cards.length!==3||cards.some(c=>!visible(c)||getComputedStyle(c).backgroundColor!=="rgb(255, 255, 255)"||getComputedStyle(c).borderTopColor!==red||!c.querySelector(".gce-hub-card-heading")||getComputedStyle(c.querySelector(".gce-hub-card-heading")).backgroundColor!==blue))findings.push('homepage-cards');const hero=landing.querySelector('.gce-home-headline'),sidebar=landing.querySelector('#gce-home-sidebar'),toggle=landing.querySelector('#gce-home-menu-toggle');if(!hero||getComputedStyle(hero).backgroundColor!=='rgb(226, 239, 249)'||!getComputedStyle(hero).backgroundImage.includes('radial-gradient'))findings.push('homepage-sky');if(t.width===1280&&(!sidebar||visible(sidebar)||Math.abs(landing.querySelector('.gce-home-content').getBoundingClientRect().width-landing.querySelector('.gce-home-layout').getBoundingClientRect().width)>2))findings.push('homepage-sidebar');if(t.width===390&&(!toggle||!visible(toggle)))findings.push('homepage-mobile-menu');}
       if(landing){
        const guide=landing.querySelector('#gce-home-ai-guide'), actions=guide?.closest('.gce-home-actions');
@@ -235,6 +276,13 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
            !openHeading||!visible(openHeading)||openCSS.fontWeight!=='650'||!frameCSS||
            frameCSS.borderRadius!=='0px'||frameCSS.boxShadow!=='none')findings.push('aran-reader-open-section');
         if(!outline||!outline.closest(careerAran?'#gce-global-shell .career-aran-product':'#gce-global-shell .'+batchTwoAran.prefix+'-product-row')||outline.getBoundingClientRect().height<44||
+           assistant.backgroundColor!=='rgb(255, 255, 255)'||assistant.color!=='rgb(10, 87, 149)'||
+           ['Top','Right','Bottom','Left'].some(side=>assistant['border'+side+'Width']!=='1px'||assistant['border'+side+'Color']!=='rgb(10, 87, 149)'))findings.push('interior-assistant-palette');
+       }else if(shellAran){
+        // Department pages open with the ARAN gradient section; Data Explorer's open title sits on the ARAN page gradient.
+        const hero=deptAran?h1[0].closest('.page-heading'):h1[0],outline=guides[0];
+        if(!hero||!visible(hero)||title.backgroundColor!=='rgba(0, 0, 0, 0)'||title.borderBottomWidth!=='0px'||title.color!=='rgb(23, 48, 68)'||!/linear-gradient\(120deg, rgb\(234, 243, 251\)/.test(getComputedStyle(deptAran?hero:(document.querySelector('.gce-page-layout')||document.body)).backgroundImage))findings.push('interior-title-palette');
+        if(!outline||!outline.closest('#gce-global-shell .gce-aran-product')||outline.getBoundingClientRect().height<44||
            assistant.backgroundColor!=='rgb(255, 255, 255)'||assistant.color!=='rgb(10, 87, 149)'||
            ['Top','Right','Bottom','Left'].some(side=>assistant['border'+side+'Width']!=='1px'||assistant['border'+side+'Color']!=='rgb(10, 87, 149)'))findings.push('interior-assistant-palette');
        }else{
@@ -343,7 +391,7 @@ const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(
       // Complex evidence pages should have an identifiable local navigation.
       if(!landing&&mains[0]&&[...mains[0].querySelectorAll('h2')].filter(visible).length>=5&&!menus.length)findings.push('long-page-no-local-menu');
       return {title:document.title,finalPath:location.pathname+location.search+location.hash,heading:h1.map(h=>h.innerText.slice(0,200)),language:document.documentElement.lang,menus:menus.map(m=>({className:String(m.className),links:m.querySelectorAll('a[href^="#"]').length,position:getComputedStyle(m).position})),targets,findings,overflowDetails};
-     },{localSelectors,t:rendered,prefix});
+     },{localSelectors,t:rendered,prefix,aranAccessibilityPassed});
      results.push({...t,status:response?.status(),...result,errors});
     }catch(e){results.push({...t,findings:['load-failed'],error:String(e.message).slice(0,300)});}
     finally{await page.close();}
