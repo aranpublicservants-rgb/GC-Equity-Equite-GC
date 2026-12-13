@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GC Equity | Federal public service equity data</title>
 <meta name="description" content="Published federal equity data, organizational tables, workforce trends, employee surveys, staffing, departmental plans and public service-wide comparisons on one page.">
+<!-- Discover the navigation assets before the dashboard scripts without changing execution order. -->
+<link rel="preload" href="gc-shared-shell.css?v=20261130-recourse-2" as="style">
+<link rel="preload" href="gc-shared-shell.js?v=20261203-assistant" as="script" fetchpriority="high">
+<link rel="preload" href="gc-site-topics.js?v=20261208-topic-accommodation-employee-steps" as="script" fetchpriority="high">
 <link rel="canonical" href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/">
 <meta property="og:title" content="GC Equity | Federal public service equity data">
 <meta property="og:description" content="Published federal equity data, organizational tables, workforce trends, employee surveys, staffing, departmental plans and public service-wide comparisons on one page.">
@@ -319,7 +323,7 @@ html[data-theme=contrast] #gce-home-hub .gce-hub-number{color:inherit}
   padding:0;background:#fff;color:var(--home-text);border:1px solid var(--home-outline);box-shadow:none;overflow:hidden
  }
  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-headline{
-  padding:clamp(1.1rem,4vw,2.75rem);background-color:var(--home-cloud-heading);
+  padding:1.25rem clamp(1.1rem,3vw,2rem) .65rem;background-color:var(--home-cloud-heading);
   background-image:radial-gradient(ellipse 23% 14% at 88% 28%,rgba(255,255,255,.92),transparent 100%),radial-gradient(ellipse 18% 14% at 97% 36%,rgba(255,255,255,.82),transparent 100%),radial-gradient(ellipse 25% 13% at 93% 72%,rgba(255,255,255,.85),transparent 100%),linear-gradient(108deg,#e2eff9 54%,#bedff2)
  }
  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro .gcw-lede{
@@ -461,10 +465,10 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
    border-color:#0a5795;color:#0a5795;border-radius:.48rem;box-shadow:none
   }
   html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro {
-   border:0;border-bottom:1px solid #d3e1ed;border-radius:0;background:#e2eff9;box-shadow:none
+   border:0;border-bottom:1px solid #d3e1ed;border-radius:0;background:linear-gradient(120deg,#eaf3fb,#fff 64%);box-shadow:none
   }
   html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro .gcw-lede {
-   border:0;background:#e2eff9;color:#2d4d65;line-height:1.65;padding-block:0 1.4rem;max-width:none
+   border:0;background:transparent;color:#2d4d65;line-height:1.65;padding:0 clamp(1.1rem,3vw,2rem) 1rem;max-width:96ch
   }
   html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-brand {
    color:#9c3442;font-weight:700;letter-spacing:.16em
@@ -473,6 +477,44 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
    outline:3px solid #ffbf47;outline-offset:3px
   }
  }
+@media screen {
+ #gc-dashboard[data-home-view="home"] .gce-hub-tools {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:.6rem 1rem;margin-block:.8rem .35rem
+ }
+ #gc-dashboard .gce-hub-tools p {margin:0;font-size:1.3rem;font-weight:650;line-height:1.23}
+ #gc-dashboard .gce-hub-tools #gce-home-note-toggle {margin:0;white-space:normal;max-width:100%}
+ #gc-dashboard:not([data-home-view="home"]) .gce-hub-tools {display:none}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-card:is(:hover,:focus-visible) {
+  outline:3px solid currentColor;outline-offset:3px
+ }
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast]) #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-card {
+  border-color:var(--home-outline);border-radius:.75rem;color:#173044
+ }
+ html:not([data-theme=dark],[data-theme=contrast]) #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-card-heading {
+  background:var(--home-heading);border-bottom:1px solid #d3e1ed;color:#0a5795
+ }
+}
+@media screen {
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-card {min-height:0;scroll-margin-top:7rem}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-column {row-gap:0}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-public-lane:first-child {border-top:0;padding-top:.25rem}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-public-lane li a::before {
+  content:"";flex:none;width:.36rem;height:.36rem;border-block-start:2px solid;
+  border-inline-end:2px solid;transform:rotate(45deg);margin-inline:.1rem .75rem
+ }
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast]) #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-public-lane li a {
+  color:#0a5795
+ }
+ #gc-dashboard .gce-hub-jumps {display:none}
+ @media(max-width:820px){
+  #gc-dashboard .gce-hub-jumps {display:flex;flex-wrap:wrap;gap:.4rem;width:100%}
+  #gc-dashboard .gce-hub-jumps button {
+   font:inherit;color:inherit;background:transparent;border:1px solid currentColor;
+   border-radius:.45rem;min-height:44px;padding:.35rem .6rem;cursor:pointer;overflow-wrap:anywhere
+  }
+ }
+}
 </style>
 </head>
 <body class="gcw-page">
@@ -490,7 +532,11 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
 <p class="gcw-lede" data-gce-en="Compare representation, employee experiences and workplace practices using published federal public service data." data-gce-fr="Comparez la représentation, l’expérience du personnel et les pratiques en milieu de travail à partir des données publiées sur la fonction publique fédérale.">Compare representation, employee experiences and workplace practices using published federal public service data.</p>
 
 
-</header><button type="button" id="gce-home-note-toggle" hidden aria-expanded="false" aria-controls="gce-home-hub" data-gce-en="Show link descriptions" data-gce-fr="Afficher la description des liens">Show link descriptions</button>
+</header>
+<div class="gce-hub-tools">
+<p data-gce-en="Explore the links below" data-gce-fr="Explorez les liens ci-dessous">Explore the links below</p>
+<button type="button" id="gce-home-note-toggle" hidden aria-expanded="false" aria-controls="gce-home-hub" data-gce-en="Show link descriptions" data-gce-fr="Afficher la description des liens">Show link descriptions</button>
+</div>
 <nav id="gce-home-hub" aria-label="Explore GC Equity" data-gce-aria-en="Explore GC Equity" data-gce-aria-fr="Explorer Équité-GC"><div class="gce-hub-grid"><article class="gce-hub-column gce-hub-departments"><a class="gce-hub-card" href="#department-data"><div class="gce-hub-card-heading"><svg class="gce-hub-icon" data-gcw-ready="yes" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16M6 22V4h12v18M10 22v-4h4v4M9 8h1m4 0h1m-6 4h1m4 0h1" /></svg><h2  data-gce-en="Departments and agencies" data-gce-fr="Ministères et organismes">Departments and agencies</h2><span class="gce-hub-arrow" aria-hidden="true">→</span></div><span class="gce-hub-enter" data-gce-en="Explore section" data-gce-fr="Explorer la section">Explore section</span><p class="gce-hub-description"  data-gce-en="Find your organization and explore its workforce, employee experiences and commitments." data-gce-fr="Trouvez votre organisme et explorez son effectif, l’expérience des employés et ses engagements.">Find your organization and explore its workforce, employee experiences and commitments.</p></a>
 <div class="gce-public-links-stack">
 <section class="gce-public-lane" aria-labelledby="gce-home-lane-dept-find">
@@ -1064,5 +1110,24 @@ const moveTools=()=>{const tools=$('gce-local-tools'),front=$('gce-front-door');
 };
 moveTools();const mo=new MutationObserver(()=>{if($('gce-local-tools')){moveTools();mo.disconnect();}});if(!$('gce-local-tools'))mo.observe(root,{childList:true,subtree:true});
 })();
-</script><script id="gce-home-link-description-control">(()=>{const b=document.getElementById('gce-home-note-toggle'),h=document.getElementById('gce-home-hub');if(!b||!h)return;b.hidden=false;b.addEventListener('click',()=>{const shown=h.toggleAttribute('data-show-notes');b.setAttribute('aria-expanded',String(shown));b.dataset.gceEn=shown?'Hide link descriptions':'Show link descriptions';b.dataset.gceFr=shown?'Masquer la description des liens':'Afficher la description des liens';b.textContent=document.documentElement.lang.startsWith('fr')?b.dataset.gceFr:b.dataset.gceEn;});})();</script></body>
+</script><script id="gce-home-link-description-control">(()=>{const b=document.getElementById('gce-home-note-toggle'),h=document.getElementById('gce-home-hub');if(!b||!h)return;b.hidden=false;b.addEventListener('click',()=>{const shown=h.toggleAttribute('data-show-notes');b.setAttribute('aria-expanded',String(shown));b.dataset.gceEn=shown?'Hide link descriptions':'Show link descriptions';b.dataset.gceFr=shown?'Masquer la description des liens':'Afficher la description des liens';b.textContent=document.documentElement.lang.startsWith('fr')?b.dataset.gceFr:b.dataset.gceEn;});})();</script><script type="module">
+ // On narrow screens visitors can skip long lists without opening a section.
+ const hubTools = document.querySelector('.gce-hub-tools');
+ const jumps = document.createElement('div');
+ jumps.className = 'gce-hub-jumps';
+ document.querySelectorAll('#gce-home-hub .gce-hub-card').forEach(card => {
+   const button = document.createElement('button');
+   button.type = 'button';
+   const title = card.querySelector('h2');
+   button.dataset.gceEn = title.dataset.gceEn;
+   button.dataset.gceFr = title.dataset.gceFr;
+   button.textContent = title.textContent;
+   button.addEventListener('click', () => {
+     card.focus({preventScroll:true});
+     card.scrollIntoView({block:'start'});
+   });
+   jumps.append(button);
+ });
+ hubTools.querySelector('p').after(jumps);
+</script></body>
 </html>

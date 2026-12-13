@@ -175,8 +175,11 @@ def keys_for(entry, hosted_paths):
     return keys
 
 
-def found_in(group, keys):
-    return sorted(f for f, t in group.items() if any(k in t for k in keys))
+def matching_files(group, keys):
+    """Yield each matching path once so presence checks can stop at the first hit."""
+    for path, text in group.items():
+        if any(key in text for key in keys):
+            yield path
 
 
 def main():
@@ -422,10 +425,10 @@ def main():
         status = {
             'verified': verified or False,
             'hosted': hosted,
-            'downloadable': bool(hosted) and bool(found_in(groups['visitor'], keys)),
-            'searchable': found_in(groups['assistant'], search_keys) != [],
-            'departmental': len(found_in(groups['departmental'], link_keys)),
-            'analysis': found_in(groups['analysis'], keys),
+            'downloadable': bool(hosted) and next(matching_files(groups['visitor'], keys), None) is not None,
+            'searchable': next(matching_files(groups['assistant'], search_keys), None) is not None,
+            'departmental': sum(1 for _ in matching_files(groups['departmental'], link_keys)),
+            'analysis': sorted(matching_files(groups['analysis'], keys)),
             'excluded': None,
         }
         # A multi-file entry may be partially verified; disclose per-file evidence
