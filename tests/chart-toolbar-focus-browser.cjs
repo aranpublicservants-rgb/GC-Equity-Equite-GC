@@ -28,7 +28,10 @@ async function run(page, origin, lang) {
   await page.goto(origin + prefix + 'veterans-affairs-canada/?lang=' + lang);
   const section = page.locator('#lang-' + lang);
   await section.locator('.table-scroll').first().scrollIntoViewIfNeeded();
-  const csv = section.getByRole('button', {name: labels[lang], exact: true}).first();
+  // The page's first table sits in a collapsed-by-default table view, so this test targets
+  // the first chart that opens beside its table (a reading chart), where CSV is a visible action.
+  const reading = section.locator('.dv-widget:has(.dv-reading-options)');
+  const csv = reading.getByRole('button', {name: labels[lang], exact: true}).first();
   await csv.waitFor();
   await csv.focus();
   await page.keyboard.press('Shift+Tab');
@@ -69,7 +72,7 @@ async function run(page, origin, lang) {
   assert.equal(await page.evaluate(() => document.activeElement === window.fixture.outside), true);
 
   // Two published rows with the same category make an unfiltered bar chart unavailable.
-  const host = section.locator('.dv-widget').filter({has:page.getByRole('button', {name: labels[lang], exact:true})}).first();
+  const host = reading.filter({has:page.getByRole('button', {name: labels[lang], exact:true})}).first();
   const options = host.locator('.dv-reading-options > summary');
   await options.click();
   const svg = host.getByRole('button', {name:/\(SVG\)$/});
