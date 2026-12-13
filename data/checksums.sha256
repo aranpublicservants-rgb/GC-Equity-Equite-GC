@@ -231,6 +231,7 @@ d6fe2abec05498066cfc2305457d4d1c4b9796893095915513189cafd056e456  assets/gc-0069
 e38eab38bc73a2b059bbdef95d12ac1651306c17c86661716bb551b66692bd42  assets/gc-0072-public-service-roles.js
 e4e1211193f648104a4d82f59da174965321fdc9d187d0f8166d2dac564de4c7  assets/gc-0072-q42-position-language-en.svg
 421ad5b710d08711844cd1c2da666113c245cd6ca4ecc216bce000f74793f301  assets/gc-0072-q42-position-language-fr.svg
+656f4d8018999b4c7b02a4e54ca0edf2b7a011dccbb491c24882bb25d94d60d5  assets/gc-0236-outflow-quarter.js
 6933179eea69b4ec99ef876dc88cf2252fed2b999f0664314ff6a58109606302  assets/gc-0303-appointments-by-type.js
 0a0b0c1ccdb0a703fd788bd377f7373d75ba4c56c07a17b86b13d7015f3f2a87  assets/gc-acting-appointment-groups.js
 f489bc852eee33593b845a4021c05336f04d5c469c6277dd70ba059c1ed84b2f  assets/gc-ar1-breakdowns.js
@@ -258,7 +259,7 @@ c0754d37d79a8eeae8da41fa6a94b80dd138cf1b25c929c8cf19681cf1d4b726  assets/gce-tab
 063c0d8bb90e9ef350aaf73615e76a98913877f6cb7360f4ed0471c3b9cb846e  assets/group-comparison-links.js
 60d72858255d02f1166a6fe2ac09a59463310c01cb9c6fd62dde5fdb3d3072f2  assets/hosted-datasets.json
 b537bb81cbeec1347c2962c1f210ca505200da47d162305849225146e9caca42  assets/library-documents.json
-2d401ce1cdbbc7da14138d12e8ff7356b1eaa38d7fc029b262bab9cc4f356e52  assets/local-search-pages.json
+0005cd411bde4d40d2f1db48aeb2c2722a1f6137b051a105e67390a6a316caf3  assets/local-search-pages.json
 fc2f4481f58ce0ee24a05b76ad0b75dfaa8569e8d9a9403e5ad1198985d2877e  assets/org-workforce-tbs.js
 eb54fff4465d5d90cd62e9c3b8f1c8e06a10453a2d16b453c046e8a5593c5cfb  assets/organization-acronyms.json
 fdda9d7745c35258109fb867e86ba28c9c987627d3ee5010481e97c943629955  assets/organization-source-scopes.json
@@ -798,6 +799,7 @@ c0e322029d06a654a594150e1818b8d38aa31d0e184b6911f6c2e78652d187a9  data/psc-actin
 b4b6307f4e3cca35fdfd4b631014c7123753da2c3dac8ed4166aaee1512679f5  data/psc-appointments-by-type/gc-0303-appointments-by-type.csv
 c29540766607340d2d249baf0528165e23d0e32592cad6f8e7c9045c9ab62160  data/psc-appointments-by-type/gc-0303-appointments-by-type.json
 f33c125bb7aef7efed85f63096b1bfe808ed58c25dd22d3cdcc2232624a2f5c0  data/psc-derived/ar1bb-acting-occupations.csv
+73b3e0cf00724ca01c1261c1871a637e85b7e024c559a28bcc79a4752546eaab  data/psc-editions/outflow-q2-captured-2026-12-13.csv
 69d3fc582857d4bf7e3cf24c606b1718b6aff0e4bc9ba335246ba6f7349a5714  data/psc-separations-2022-23/published-departures-en.csv
 658a7beb473f382887f2380b3c181f072ab796bd7836049794698cf429605986  data/psc-separations-2022-23/published-departures-fr.csv
 33326c319e153f4460514703750348641b0029e548858e5d396573fced167012  data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
@@ -998,7 +1000,7 @@ a8286909e21046b030463eba5db8010054a18a84b214d99dc1e2a9df329e6300  data/public-so
 fa6d03cd5d7779eae560189af72300768c618b71b2d0a08102915b14984c7698  data/qa/fswep-browser.json
 9091829cedfc1390ecc3f9374b73a9ac8361581c7dc96a84eaf20e9832bf1721  data/recourse-case-index-2026-11.json
 b97545898a5bb50ac85c9eff07ae773c3d351d0bc55eaf2d61d0ebc67156aaef  data/register-analysis-review-2026-11-30.json
-190bfe0eee115774a3af5fe92ac492cac753b84144b41786ff756c7ae14fb765  data/register-gap-triage.json
+367206262fbe0b55ba8e3918a62ca2aaae35b094bd81a00d2a41caab8821cf31  data/register-gap-triage.json
 1371becec38266e3c95b7c105754386f067b56888fd8b09f3bff5107aa27d43e  data/register-gaps-2026-11/u-01e56443a278f399/dsad-6002-analysis-part-3-fra.docx.gz
 e6c5600798a78dc923356d733c340930212877329877c638e7a40b52eee711f7  data/register-gaps-2026-11/u-02b6a6a4e9c7c458/cfppsc_snps09-1.csv.gz
 bafe77aa927494eed64edbc2862ffa871db37394530d2e7c366d1d400150c9d4  data/register-gaps-2026-11/u-03cafef72bc8c2b7/vha_3.csv.gz
@@ -4237,8 +4239,8 @@ a2fb74679d63ea4cede06456aaddea95e99c9b9e135b52134696d1d90af116bd  data/snps-wave
 05c695e90faa5691d3bcd546d549e1b0ffc07379a9e55d6da871b882e268066c  data/snps-wave1-2026-12/snps-2025-visible-minority-subgroups.csv
 0c781d110fbfc2722dae39631a3120bbf551f8e08ff0ace57175169a1a2b40e1  data/snps-wave1-2026-12/snps-wave1-summary.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
-b054b277ab1a51de7462898ec82dc618e0f670b52ef2e8293c26c37fbbd945fa  data/source-page-coverage.csv
-af9ecc035f80ec430dc3fb96791f7ec76e80c11205f4a075fc50445f9872a75e  data/source-page-coverage.json
+337479fbf91bf2c1a1ea5c0eefb3c800da11ca165205f029836b47dc8869cc17  data/source-page-coverage.csv
+dbfa0f1ad1d533e3c2541df375d444c26c1203acd58c9093995b2f411df8f2d9  data/source-page-coverage.json
 27a49d527e9ca1fbf9b2ce3eee7a678e0524ba04aa79ee13b81d9f33b8e10406  data/source-page-holds.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
 b578366aa7729b77785b88f7f683cf14720e19923caf0169e393cef6bf9a3292  data/source-register-status.json
@@ -4676,6 +4678,7 @@ a1510bb8d0de49ef51e51a288ad9dd8cc898c272c015392445f4d6fb1e58e418  dnd/data/dnd-c
 f207235e20ecf96ef51392844c3b309579a87913568ed8b7a1bb58798dc9ee94  dnd/data/dnd-caf-recruiting2026-table3.csv.gz.b64
 3fa4f72701b2a21c66c83d5e9484fa22c6ee081bc102cc34f87ac4250c56b1bd  dnd/data/dnd-caf-recruiting2026-table4.csv.gz.b64
 4d21b82ae84bb23dbb499d6b01c449bce92817363eb923dbbbe0f536d614922e  dnd/data/dnd-caf-selfid-2021-2022.csv.gz.b64
+cb9f201d24f46529fa36a727cdde439370ce2032f0259e286adae05066e3d06c  dnd/data/dnd-civilian-results-indicators-2019-2022.csv
 7ad93224891a3449bfe8548b1f5d1b66bfbf0430847a5c6bdc6e29a16600d2e8  dnd/data/dnd-extra-civilianstaffingaudit2026-1.csv.gz.b64
 fcc44bc5ea49682b94703a5584e6ede847550f772a222af2597c1f0ca87b827a  dnd/data/dnd-extra-civilianstaffingaudit2026-2.csv.gz.b64
 f570b6ceb2a293288dda8c9cb5c747d7e134e6246b5ea143b835860cc2eb5abe  dnd/data/dnd-extra-civilianstaffingaudit2026-3.csv.gz.b64
@@ -5382,6 +5385,8 @@ ae2098d5ea2beff6427fc8900ab0c83353cc18d1ce6d86e7ceec0caac9aed3b6  women-femmes/d
 4d179876eb9e19d888f2e749ffbcfa9c88d9cbc1958838235ca89837469dadfe  women-femmes/data/csv/pses2022-women-with-disability.csv
 8378c50818e3c1219ddbd5393e5d0c28fbc95268f4720a29c350c7ac538ef092  women-femmes/data/csv/pses2022-women.csv
 e73c4dabcc91c6ea00e05772da51d55eee92443ac24be1fef20bb806a97eb8a8  women-femmes/data/csv/pses2024-groups.csv
+11d3df005c01b1ed24f4f447a3dcd9a591da57c0d23a17c8537801670771f85b  women-femmes/data/csv/pses2024-women-intention-to-leave-en.csv
+00a077e34e4cdd98d45365952530be07c20683049d5a47605cebb4e7bff72aa2  women-femmes/data/csv/pses2024-women-intention-to-leave-fr.csv
 329fb1afcb829d3dae5587957c779176a949a814bf741c50acd7fef03854c921  women-femmes/data/csv/pses2024-women-men.csv
 e1fed68a5618b301b61a2a8ecd529fb364b2ec17fd12683701f5f76d803e8691  women-femmes/data/csv/pses2024-women-with-disabilities.csv
 f88cb7f50427fa1b6a89c563e01114eb6b4353dfa6738e9ed40b0d48fd81b8e6  women-femmes/data/csv/salary-distribution-by-group-2025.csv
