@@ -10,21 +10,21 @@
   "Held or excluded": "Excluded in the source register, or held with a documented reason in data/source-page-holds.json."
  },
  "eligibleTotals": {
-  "Integrated": 219,
+  "Integrated": 231,
   "Integrated (dedicated)": 71,
-  "Download only": 11,
+  "Download only": 0,
   "Citation only": 52,
-  "Not integrated": 3,
-  "Held or excluded": 26,
+  "Not integrated": 0,
+  "Held or excluded": 28,
   "eligible": 382
  },
  "allTotals": {
-  "Integrated": 219,
+  "Integrated": 231,
   "Integrated (dedicated)": 71,
-  "Download only": 11,
+  "Download only": 0,
   "Citation only": 52,
-  "Not integrated": 3,
-  "Held or excluded": 182
+  "Not integrated": 0,
+  "Held or excluded": 184
  },
  "pagesWithIntegratedEvidence": 314,
  "sourceCatalogsNotCounted": [
@@ -122,10 +122,14 @@
    "name": "PSES 2011",
    "family": "PSES",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "equity-history/index.html",
+     "public-service-employee-survey/index.html"
+    ],
     "Download only": [
      "data-catalogue.html"
     ]
@@ -374,12 +378,13 @@
    "name": "PSES 2017",
    "family": "PSES",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
-    "Download only": [
-     "equity-history/index.html"
+    "Integrated": [
+     "equity-history/index.html",
+     "public-service-employee-survey/index.html"
     ],
     "Citation only": [
      "source-access.html"
@@ -405,10 +410,14 @@
    "name": "PSEAS 2017",
    "family": "PSES",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "equity-history/index.html",
+     "public-service-employee-survey/index.html"
+    ],
     "Download only": [
      "data-catalogue.html"
     ]
@@ -503,20 +512,29 @@
    "name": "PSES 2018",
    "family": "PSES",
    "eligible": true,
-   "status": "Not integrated",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
-   "pages": {}
+   "pages": {
+    "Integrated": [
+     "equity-history/index.html",
+     "public-service-employee-survey/index.html"
+    ]
+   }
   },
   {
    "id": "GC-0033",
    "name": "PSES 2019",
    "family": "PSES",
    "eligible": true,
-   "status": "Not integrated",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
-   "pages": {}
+   "status": "Integrated",
+   "integratedPages": 59,
+   "departmentProfiles": 58,
+   "pages": {
+    "Integrated": [
+     "equity-history/index.html"
+    ]
+   }
   },
   {
    "id": "GC-0034",
@@ -639,10 +657,12 @@
    "name": "PSES 2020",
    "family": "PSES",
    "eligible": true,
-   "status": "Not integrated",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
-   "pages": {}
+   "status": "Integrated",
+   "integratedPages": 61,
+   "departmentProfiles": 61,
+   "pages": {
+    "Integrated": []
+   }
   },
   {
    "id": "GC-0042",
@@ -810,10 +830,11 @@
    "name": "PSES 2022-23",
    "family": "PSES",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 62,
+   "departmentProfiles": 62,
    "pages": {
+    "Integrated": [],
     "Download only": [
      "reports.html"
     ]
@@ -1008,10 +1029,14 @@
    "name": "PSES 2022-23",
    "family": "PSES",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "equity-history/index.html",
+     "public-service-employee-survey/index.html"
+    ],
     "Download only": [
      "reports.html"
     ]
@@ -1783,10 +1808,14 @@
    "name": "PSES 2024",
    "family": "PSES",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 68,
+   "departmentProfiles": 66,
    "pages": {
+    "Integrated": [
+     "equity-history/index.html",
+     "public-service-employee-survey/index.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
@@ -3654,10 +3683,13 @@
    "name": "SNPS 2023 - By department and by Occupational group",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 70,
+   "departmentProfiles": 69,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
@@ -3673,7 +3705,6 @@
      "racialized-racises/asian/fr.html",
      "racialized-racises/asian/index.html",
      "racialized-racises/index.html",
-     "staffing.html",
      "women-femmes/index.html"
     ]
    }
@@ -3827,8 +3858,8 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 4,
-   "departmentProfiles": 0,
+   "integratedPages": 73,
+   "departmentProfiles": 69,
    "pages": {
     "Integrated": [
      "accessibility-inclusion/disability-data.html",
@@ -11351,13 +11382,18 @@
    "name": "Staffing Support Division Annual Questionnaire Results 2021",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
     "Download only": [
      "register-copies.html"
     ]
+   },
+   "reason": "The 2021 client satisfaction survey of staffing support services is a slide deck whose results are drawn as charts; the values cannot be read reliably from the hosted file, and it holds no employment equity data. It stays a hosted download.",
+   "hold": {
+    "status": "unnecessary",
+    "reason": "The 2021 client satisfaction survey of staffing support services is a slide deck whose results are drawn as charts; the values cannot be read reliably from the hosted file, and it holds no employment equity data. It stays a hosted download."
    }
   },
   {
@@ -14327,10 +14363,13 @@
    "name": "Results of the 2018-2019 Organizational Reporting for the Appointment Delegation and Accountability Instrument (ADAI) - Annex D",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "staffing.html"
+    ],
     "Download only": [
      "register-copies.html"
     ]
@@ -14470,10 +14509,14 @@
    "name": "Review of the Priority Entitlements Program",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "accessibility-inclusion/disability-data.html",
+     "staffing.html"
+    ],
     "Download only": [
      "register-copies.html"
     ]
@@ -17674,13 +17717,18 @@
    "name": "Better Accommodation Project report (published 2025-09-29)",
    "family": "accessibility",
    "eligible": true,
-   "status": "Download only",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
     "Download only": [
      "register-copies.html"
     ]
+   },
+   "reason": "The hosted copy is only the Government of Canada web archive notice page, not the report itself, and has no tables to show. It stays listed until a copy of the report is hosted.",
+   "hold": {
+    "status": "held",
+    "reason": "The hosted copy is only the Government of Canada web archive notice page, not the report itself, and has no tables to show. It stays listed until a copy of the report is hosted."
    }
   },
   {
