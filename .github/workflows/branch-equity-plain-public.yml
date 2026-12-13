@@ -41,9 +41,9 @@ jobs:
             && test "$(git rev-parse HEAD:tests/p18-serial-local/serial-browser.cjs)" = "0dab5281f25af575722c6fb2f23dce03cd5148d4" \
             && test "$(git rev-parse HEAD:branch-equity.html)" = "86a030b84be4e83386f11235f3cc36994af1f144" \
             && test "$(git rev-parse HEAD:assets/branch-q65-gaps.js)" = "71d307e9edc538c7720769cf92742c8b51cd1845" \
-            && test "$(git rev-parse HEAD:organizations.html)" = "5308c0b03f01c8a86bc3154151d7d60dd1fce596" \
-            && test "$(git rev-parse HEAD:assets/gc-organization-profile-finder.js)" = "79cdd44f28cbc830b7fb49afb0119000eef117a5" \
-            && test "$(git rev-parse HEAD:tests/branch-equity-plain/organizations.cjs)" = "34344ed5dcc1407cb45ce30b69fd2abdcff4adfa" \
+            && test "$(git rev-parse HEAD:organizations.html)" = "52a91ec940cbf685c05aa47d2cfaff6ecce3cbbf" \
+            && test "$(git rev-parse HEAD:assets/gc-organization-profile-finder.js)" = "0d7076c099a153ea63390b45650228a7486811cb" \
+            && test "$(git rev-parse HEAD:tests/branch-equity-plain/organizations.cjs)" = "6cf546d194b59fd3c86147003c5f6682185d3d51" \
             && test "$(git rev-parse HEAD:assets/department-pages.json)" = "140f6330b96e1f829214a9eb6e2d43d5df2fbe47" \
             && test "$(git rev-parse HEAD:assets/organization-acronyms.json)" = "0787494d2d985611d6b8a9fbad4d6a10af7dee51" \
             && test "$(git rev-parse HEAD:assets/branch-q65-gaps.json)" = "822febc55b68564378ed1ef4a13a816284eb019d"; then

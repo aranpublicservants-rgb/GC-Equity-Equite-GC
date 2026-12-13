@@ -107,7 +107,10 @@
   }
   input.addEventListener('input', () => {
     const url = new URL(location.href), value = input.value.trim();
-    if (value) url.searchParams.set('q', value); else url.searchParams.delete('q');
+    if (value) {
+      url.searchParams.set('q', value);
+      if (/^#org-alpha-[A-Z]$/.test(url.hash)) url.hash = 'static-org-directory';
+    } else url.searchParams.delete('q');
     history.replaceState(history.state, '', url);
     render();
   });
@@ -122,7 +125,7 @@
   input.addEventListener('keydown', event => {
     if (event.key === 'Enter' && !event.isComposing) openMatchingProfile(event);
   });
-  function openLetter(hash, focus = false) {
+  function openLetter(hash, focus = false, activated = false) {
     if (legacyHashes.has(hash)) {
       const url = new URL(location.href); url.hash = 'static-org-directory';
       history.replaceState(history.state, '', url);
@@ -133,6 +136,9 @@
     const panel = document.getElementById(hash.slice(1));
     if (!groups.includes(panel)) return;
     if (panel.hidden) {
+      // Only an explicit alphabet link can replace a search the reader typed.
+      // A delayed hashchange event must not clear a newer search on phones.
+      if (!activated) return;
       input.value = '';
       input.dispatchEvent(new Event('input'));
     }
@@ -142,7 +148,7 @@
   index.addEventListener('click', event => {
     if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const a = event.target.closest('a[href^="#org-alpha-"]');
-    if (a) openLetter(a.hash, true);
+    if (a) openLetter(a.hash, true, true);
   });
   window.addEventListener('hashchange', () => openLetter(location.hash));
   window.addEventListener('popstate', () => { readQuery(); render(); openLetter(location.hash); });

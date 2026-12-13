@@ -88,7 +88,13 @@ async function verifyOrganizationFinder({page,base,lang='en',width,noJS=false,ke
     assert.ok(size.finder<=width+1&&size.document<=width+2,JSON.stringify(size));
   }
   if(follow){
-    await field.fill('ISC');await visible().first().waitFor({state:'visible'});
+    await field.fill('ISC');
+    await page.waitForFunction(()=> {
+      const input=document.querySelector('#static-org-directory input');
+      const shown=[...document.querySelectorAll('#org-profile-groups li:not([data-directory-alias])>a')].filter(a=>a.getClientRects().length);
+      return input.value==='ISC'&&shown.length===1&&new URL(shown[0].href).pathname.endsWith('/isc/');
+    });
+    assert.equal(new URL(page.url()).hash,hash);
     const expected=new URL('isc/?lang='+(keyboard?other:lang),base).href;
     assert.equal(await visible().getAttribute('href'),expected);
     const opening=page.waitForURL(expected,{waitUntil:'domcontentloaded'});
