@@ -1,0 +1,71 @@
+{
+  "branch": "pses-data",
+  "commit": "4fb600a96c8985976cb3630b7fc86be3ed9ece2e",
+  "tree": "43182a76fcaa3575cc5613a94dff264ebfde1d03",
+  "tree_truncated": false,
+  "collections": [
+    {
+      "year": "2018",
+      "files": 261,
+      "partitions": 260,
+      "compressed_bytes": 109608529
+    },
+    {
+      "year": "2019",
+      "files": 335,
+      "partitions": 334,
+      "compressed_bytes": 236791721
+    },
+    {
+      "year": "2020",
+      "files": 475,
+      "partitions": 474,
+      "compressed_bytes": 251997303
+    },
+    {
+      "year": "2022-2023",
+      "files": 622,
+      "partitions": 621,
+      "compressed_bytes": 374933439
+    },
+    {
+      "year": "2024",
+      "files": 717,
+      "partitions": 716,
+      "compressed_bytes": 560042925
+    }
+  ],
+  "verification": "Current GitHub branch and complete tree read. Partition path and size comparison follows in the audit note. This is not a fresh hash or decompression audit of all partitions.",
+  "manifest_comparison": {
+    "main_manifest": "data/pses-large-manifest.json",
+    "collections": [
+      {
+        "folder": "pses-2018",
+        "sources": 4,
+        "partitions": 260
+      },
+      {
+        "folder": "pses-2019",
+        "sources": 5,
+        "partitions": 334
+      },
+      {
+        "folder": "pses-2020",
+        "sources": 7,
+        "partitions": 474
+      },
+      {
+        "folder": "pses-2022-2023",
+        "sources": 10,
+        "partitions": 621
+      },
+      {
+        "folder": "pses-2024",
+        "sources": 11,
+        "partitions": 716
+      }
+    ],
+    "missing_paths": 0,
+    "size_mismatches": 0
+  }
+}

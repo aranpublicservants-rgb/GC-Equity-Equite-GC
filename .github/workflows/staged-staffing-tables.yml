@@ -1,0 +1,23 @@
+name: Staged staffing and representation source cells
+on:
+  pull_request:
+    paths:
+      - 'docs/staged-data/staffing-representation/batch-01/**'
+      - 'scripts/check-staged-staffing-batch.py'
+      - 'data/open-canada-2026-11/tbs-ee-annual-report-2013-2014/**'
+      - 'data/open-canada-2026-11/tbs-executives-wfa-2019/**'
+      - '.github/workflows/staged-staffing-tables.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-cells:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install xlrd==2.0.1 openpyxl==3.1.5
+      - name: Compare exact CSV bytes, source cells, bilingual labels and scope
+        run: python scripts/check-staged-staffing-batch.py
