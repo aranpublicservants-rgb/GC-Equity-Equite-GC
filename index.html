@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GC Equity | Federal public service equity data</title>
 <meta name="description" content="Published federal equity data, organizational tables, workforce trends, employee surveys, staffing, departmental plans and public service-wide comparisons on one page.">
+<!-- Discover the navigation assets before the dashboard scripts without changing execution order. -->
+<link rel="preload" href="gc-shared-shell.css?v=20261130-recourse-2" as="style">
+<link rel="preload" href="gc-shared-shell.js?v=20261203-assistant" as="script" fetchpriority="high">
+<link rel="preload" href="gc-site-topics.js?v=20261208-topic-accommodation-employee-steps" as="script" fetchpriority="high">
 <link rel="canonical" href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/">
 <meta property="og:title" content="GC Equity | Federal public service equity data">
 <meta property="og:description" content="Published federal equity data, organizational tables, workforce trends, employee surveys, staffing, departmental plans and public service-wide comparisons on one page.">
@@ -319,7 +323,8 @@ html[data-theme=contrast] #gce-home-hub .gce-hub-number{color:inherit}
   padding:0;background:#fff;color:var(--home-text);border:1px solid var(--home-outline);box-shadow:none;overflow:hidden
  }
  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-headline{
-  padding:1.25rem clamp(1.1rem,3vw,2rem) .65rem;background:transparent
+  padding:1.25rem clamp(1.1rem,3vw,2rem) .65rem;background-color:var(--home-cloud-heading);
+  background-image:radial-gradient(ellipse 23% 14% at 88% 28%,rgba(255,255,255,.92),transparent 100%),radial-gradient(ellipse 18% 14% at 97% 36%,rgba(255,255,255,.82),transparent 100%),radial-gradient(ellipse 25% 13% at 93% 72%,rgba(255,255,255,.85),transparent 100%),linear-gradient(108deg,#e2eff9 54%,#bedff2)
  }
  html:not([data-theme=dark]):not([data-theme=contrast]) body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro .gcw-lede{
   max-width:none;padding:.85rem clamp(1.1rem,4vw,2.75rem);border-top:1px solid var(--home-outline);background:#fff
@@ -484,10 +489,10 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
   outline:3px solid currentColor;outline-offset:3px
  }
  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast]) #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-card {
-  border-color:#b9cad8;border-radius:.75rem;color:#173044
+  border-color:var(--home-outline);border-radius:.75rem;color:#173044
  }
  html:not([data-theme=dark],[data-theme=contrast]) #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-card-heading {
-  background:white;border-bottom:1px solid #d3e1ed;color:#0a5795
+  background:var(--home-heading);border-bottom:1px solid #d3e1ed;color:#0a5795
  }
 }
 @media screen {
