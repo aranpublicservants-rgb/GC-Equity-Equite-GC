@@ -121,6 +121,33 @@ async function verifyBranch({page,base,lang,width,fsx,native=false,noJS=false}){
  assert.equal(await agency.inputValue(),'');assert.equal(await group.inputValue(),'');
  assert.equal(new URL(page.url()).searchParams.has('q65org'),false);
  assert.equal(new URL(page.url()).searchParams.has('q65branch'),false);
+
+ // Use the same results table for ranked and complete views. A single branch cannot qualify a department.
+ const explorer=page.locator('#branch-chart-options #gce-chart-explorer');
+ await explorer.waitFor({state:'attached'});
+ assert.equal(await page.locator('#gce-chart-explorer').count(),1);
+ assert.equal(await explorer.evaluate(e=>e.open),false);
+ const mode=filters('view');
+ await mode.selectOption('top');
+ assert.equal(await block.locator('tbody tr').count(),0);
+ assert.equal(await download.isEnabled(),false);
+ assert.equal(await branch.isVisible(),false);
+ assert.equal(new URL(page.url()).searchParams.get('q65view'),'top');
+ await group.selectOption('Black');
+ const qualifying=Object.entries(fsx.orgs).flatMap(([slug,o])=>{
+  const eligible=o.rows.filter(r=>r[1]==='Black'&&r[4]>=20&&r[5]>=20);
+  return new Set(eligible.map(r=>r[0])).size<4?[]:eligible.filter(r=>r[6]!==0).map(r=>({slug,id:r[0],gap:r[6]}));
+ }).sort((a,b)=>Math.abs(b.gap)-Math.abs(a.gap)||a.slug.localeCompare(b.slug)||a.id.localeCompare(b.id)).slice(0,15);
+ assert.equal(qualifying.length,15);
+ assert.equal(await block.locator('tbody tr').count(),15);
+ assert.deepEqual(await block.locator('tbody th a').evaluateAll(els=>els.map(a=>{const u=new URL(a.href);return [u.searchParams.get('q65org')??u.searchParams.get('brorg'),u.searchParams.get('q65branch')??u.searchParams.get('brunit')]})),qualifying.map(r=>[r.slug,r.id]));
+ await agency.selectOption('isc');
+ assert.equal(await block.locator('tbody tr').count(),0);
+ assert.equal(await download.isEnabled(),false);
+ await mode.selectOption('all');
+ assert.equal(await branch.isVisible(),true);
+ assert.equal(await block.locator('tbody tr').count(),3);
+ await filters('reset').click();
  const first=fsx.orgs.dfo.rows.find(r=>r[1]==='Black');
  assert.ok(first);
  await agency.selectOption('dfo');await group.selectOption('Black');await branch.selectOption(first[0]);
