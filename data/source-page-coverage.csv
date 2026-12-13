@@ -495,7 +495,6 @@ GC-0061,PSES,equity-history/employee-networks/support-tracker/index.html,Integra
 GC-0061,PSES,equity-history/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,equity.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0061,PSES,esdc/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
-GC-0061,PSES,evidence-review.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,explorer.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,export-development-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,farm-credit-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
@@ -613,7 +612,6 @@ GC-0061,PSES,rcmp-external-review-committee/index.html,Integrated (dedicated),da
 GC-0061,PSES,rcmp/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
 GC-0061,PSES,recourse/cases/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,recourse/cases/static.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
-GC-0061,PSES,recourse/companion/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,recourse/fr/index.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0061,PSES,recourse/index.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0061,PSES,register-copies.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
@@ -806,7 +804,6 @@ GC-0062,PSES,equity-history/employee-networks/support-tracker/index.html,Integra
 GC-0062,PSES,equity-history/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,equity.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0062,PSES,esdc/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
-GC-0062,PSES,evidence-review.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,explorer.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,export-development-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,farm-credit-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
@@ -924,7 +921,6 @@ GC-0062,PSES,rcmp-external-review-committee/index.html,Integrated (dedicated),da
 GC-0062,PSES,rcmp/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
 GC-0062,PSES,recourse/cases/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,recourse/cases/static.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
-GC-0062,PSES,recourse/companion/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,recourse/fr/index.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0062,PSES,recourse/index.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0062,PSES,register-copies.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
@@ -1198,7 +1194,6 @@ GC-0066,PSES,equity-history/employee-networks/support-tracker/index.html,Integra
 GC-0066,PSES,equity-history/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,equity.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,esdc/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
-GC-0066,PSES,evidence-review.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,explorer.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,export-development-canada/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,farm-credit-canada/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
@@ -1316,7 +1311,6 @@ GC-0066,PSES,rcmp-external-review-committee/index.html,Integrated (dedicated),as
 GC-0066,PSES,rcmp/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,recourse/cases/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,recourse/cases/static.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
-GC-0066,PSES,recourse/companion/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,recourse/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,register-copies.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
@@ -1873,7 +1867,6 @@ GC-0080,PSES,equity-history/employee-networks/support-tracker/index.html,Integra
 GC-0080,PSES,equity-history/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,equity.html,Integrated,wave2:pses2024_hrinfo_fps
 GC-0080,PSES,esdc/index.html,Integrated,wave2:pses2024_hrinfo_orgs (department profile)
-GC-0080,PSES,evidence-review.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,explorer.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,export-development-canada/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,farm-credit-canada/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
@@ -1991,7 +1984,6 @@ GC-0080,PSES,rcmp-external-review-committee/index.html,Integrated (dedicated),da
 GC-0080,PSES,rcmp/index.html,Integrated,wave2:pses2024_hrinfo_orgs (department profile)
 GC-0080,PSES,recourse/cases/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,recourse/cases/static.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
-GC-0080,PSES,recourse/companion/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,recourse/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,register-copies.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave2:pses2024_hrinfo_orgs (department profile)
@@ -2965,7 +2957,6 @@ GC-0121,PSC-surveys,equity-history/employee-networks/support-tracker/index.html,
 GC-0121,PSC-surveys,equity-history/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0121,PSC-surveys,esdc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0121,PSC-surveys,evidence-review.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,explorer.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,export-development-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,farm-credit-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -3083,7 +3074,6 @@ GC-0121,PSC-surveys,rcmp-external-review-committee/index.html,Integrated (dedica
 GC-0121,PSC-surveys,rcmp/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,recourse/cases/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,recourse/cases/static.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0121,PSC-surveys,recourse/companion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,recourse/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,register-copies.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -3306,7 +3296,6 @@ GC-0124,PSC-surveys,equity-history/employee-networks/support-tracker/index.html,
 GC-0124,PSC-surveys,equity-history/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0124,PSC-surveys,esdc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0124,PSC-surveys,evidence-review.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,explorer.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,export-development-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,farm-credit-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -3424,7 +3413,6 @@ GC-0124,PSC-surveys,rcmp-external-review-committee/index.html,Integrated (dedica
 GC-0124,PSC-surveys,rcmp/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,recourse/cases/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,recourse/cases/static.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0124,PSC-surveys,recourse/companion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,recourse/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,register-copies.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -3616,7 +3604,6 @@ GC-0125,PSC-surveys,equity-history/employee-networks/support-tracker/index.html,
 GC-0125,PSC-surveys,equity-history/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0125,PSC-surveys,esdc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0125,PSC-surveys,evidence-review.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,explorer.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,export-development-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,farm-credit-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -3734,7 +3721,6 @@ GC-0125,PSC-surveys,rcmp-external-review-committee/index.html,Integrated (dedica
 GC-0125,PSC-surveys,rcmp/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,recourse/cases/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,recourse/cases/static.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0125,PSC-surveys,recourse/companion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,recourse/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,register-copies.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -4451,7 +4437,6 @@ GC-0141,PSC-surveys,equity-history/employee-networks/support-tracker/index.html,
 GC-0141,PSC-surveys,equity-history/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0141,PSC-surveys,esdc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0141,PSC-surveys,evidence-review.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,explorer.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,export-development-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,farm-credit-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -4569,7 +4554,6 @@ GC-0141,PSC-surveys,rcmp-external-review-committee/index.html,Integrated (dedica
 GC-0141,PSC-surveys,rcmp/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,recourse/cases/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,recourse/cases/static.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0141,PSC-surveys,recourse/companion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,recourse/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,register-copies.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -4650,6 +4634,7 @@ GC-0143,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),da
 GC-0143,PSC-surveys,accessibility-standards-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0143,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0143,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -4774,7 +4759,6 @@ GC-0143,PSC-surveys,equity-history/employee-networks/index.html,Integrated (dedi
 GC-0143,PSC-surveys,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,equity-history/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,esdc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0143,PSC-surveys,evidence-review.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,explorer.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,export-development-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,farm-credit-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -4892,7 +4876,6 @@ GC-0143,PSC-surveys,rcmp-external-review-committee/index.html,Integrated (dedica
 GC-0143,PSC-surveys,rcmp/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,recourse/cases/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,recourse/cases/static.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0143,PSC-surveys,recourse/companion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,recourse/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,register-copies.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -4954,6 +4937,7 @@ GC-0144,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,h
 GC-0144,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0144,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -5042,6 +5026,7 @@ GC-0144,PSC-surveys,correctional-service-canada/index.html,Citation only,https:/
 GC-0144,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,courts-administration-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0144,PSC-surveys,data-coverage.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -5057,7 +5042,6 @@ GC-0144,PSC-surveys,environment-and-climate-change-canada/index.html,Citation on
 GC-0144,PSC-surveys,environmental-protection-review-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,esdc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0144,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,farm-credit-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -5204,6 +5188,7 @@ GC-0145,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated,wave
 GC-0145,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0145,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -5292,6 +5277,7 @@ GC-0145,PSC-surveys,correctional-service-canada/index.html,Citation only,https:/
 GC-0145,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,courts-administration-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0145,PSC-surveys,data-coverage.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -5307,7 +5293,6 @@ GC-0145,PSC-surveys,environment-and-climate-change-canada/index.html,Citation on
 GC-0145,PSC-surveys,environmental-protection-review-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,esdc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0145,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,farm-credit-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -5459,6 +5444,7 @@ GC-0146,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),da
 GC-0146,PSC-surveys,accessibility-standards-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0146,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0146,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -5583,7 +5569,6 @@ GC-0146,PSC-surveys,equity-history/employee-networks/index.html,Integrated (dedi
 GC-0146,PSC-surveys,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,equity-history/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,esdc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0146,PSC-surveys,evidence-review.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,explorer.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,export-development-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,farm-credit-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -5701,7 +5686,6 @@ GC-0146,PSC-surveys,rcmp-external-review-committee/index.html,Integrated (dedica
 GC-0146,PSC-surveys,rcmp/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,recourse/cases/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,recourse/cases/static.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0146,PSC-surveys,recourse/companion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,recourse/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,register-copies.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -5768,6 +5752,7 @@ GC-0147,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),da
 GC-0147,PSC-surveys,accessibility-standards-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0147,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0147,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -5892,7 +5877,6 @@ GC-0147,PSC-surveys,equity-history/employee-networks/index.html,Integrated (dedi
 GC-0147,PSC-surveys,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,equity-history/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,esdc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0147,PSC-surveys,evidence-review.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,explorer.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,export-development-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,farm-credit-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -6010,7 +5994,6 @@ GC-0147,PSC-surveys,rcmp-external-review-committee/index.html,Integrated (dedica
 GC-0147,PSC-surveys,rcmp/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,recourse/cases/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,recourse/cases/static.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0147,PSC-surveys,recourse/companion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,recourse/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,register-copies.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -6072,6 +6055,7 @@ GC-0148,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,h
 GC-0148,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0148,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6163,6 +6147,7 @@ GC-0148,PSC-surveys,correctional-service-canada/index.html,Citation only,https:/
 GC-0148,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,courts-administration-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0148,PSC-surveys,data-coverage.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6178,7 +6163,6 @@ GC-0148,PSC-surveys,environment-and-climate-change-canada/index.html,Citation on
 GC-0148,PSC-surveys,environmental-protection-review-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,esdc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0148,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,farm-credit-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6326,6 +6310,7 @@ GC-0149,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,h
 GC-0149,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0149,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6417,6 +6402,7 @@ GC-0149,PSC-surveys,correctional-service-canada/index.html,Citation only,https:/
 GC-0149,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,courts-administration-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0149,PSC-surveys,data-coverage.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6432,7 +6418,6 @@ GC-0149,PSC-surveys,environment-and-climate-change-canada/index.html,Citation on
 GC-0149,PSC-surveys,environmental-protection-review-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,esdc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0149,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,farm-credit-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6580,6 +6565,7 @@ GC-0150,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,h
 GC-0150,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0150,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6668,6 +6654,7 @@ GC-0150,PSC-surveys,correctional-service-canada/index.html,Citation only,https:/
 GC-0150,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,courts-administration-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0150,PSC-surveys,data-coverage.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6684,7 +6671,6 @@ GC-0150,PSC-surveys,environmental-protection-review-canada/index.html,Citation o
 GC-0150,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,equity.html,Integrated,wave8:snps2025_occ_groups
 GC-0150,PSC-surveys,esdc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0150,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,farm-credit-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6840,6 +6826,7 @@ GC-0152,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,h
 GC-0152,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0152,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6931,6 +6918,7 @@ GC-0152,PSC-surveys,correctional-service-canada/index.html,Citation only,https:/
 GC-0152,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,courts-administration-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0152,PSC-surveys,data-coverage.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6946,7 +6934,6 @@ GC-0152,PSC-surveys,environment-and-climate-change-canada/index.html,Citation on
 GC-0152,PSC-surveys,environmental-protection-review-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,esdc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0152,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,farm-credit-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -7094,6 +7081,7 @@ GC-0153,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,h
 GC-0153,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0153,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -7185,6 +7173,7 @@ GC-0153,PSC-surveys,correctional-service-canada/index.html,Citation only,https:/
 GC-0153,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,courts-administration-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0153,PSC-surveys,data-coverage.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -7200,7 +7189,6 @@ GC-0153,PSC-surveys,environment-and-climate-change-canada/index.html,Citation on
 GC-0153,PSC-surveys,environmental-protection-review-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,esdc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0153,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,farm-credit-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -7348,6 +7336,7 @@ GC-0154,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,h
 GC-0154,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0154,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -7436,6 +7425,7 @@ GC-0154,PSC-surveys,correctional-service-canada/index.html,Citation only,https:/
 GC-0154,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,courts-administration-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0154,PSC-surveys,data-coverage.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -7452,7 +7442,6 @@ GC-0154,PSC-surveys,environmental-protection-review-canada/index.html,Citation o
 GC-0154,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,equity.html,Integrated,wave8:snps2025_occ_groups
 GC-0154,PSC-surveys,esdc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0154,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,farm-credit-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -7599,6 +7588,7 @@ GC-0155,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,h
 GC-0155,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0155,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -7687,6 +7677,7 @@ GC-0155,PSC-surveys,correctional-service-canada/index.html,Citation only,https:/
 GC-0155,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,courts-administration-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0155,PSC-surveys,data-coverage.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -7703,7 +7694,6 @@ GC-0155,PSC-surveys,environmental-protection-review-canada/index.html,Citation o
 GC-0155,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,equity.html,Integrated,wave8:snps2025_occ_groups
 GC-0155,PSC-surveys,esdc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0155,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,farm-credit-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -7850,6 +7840,7 @@ GC-0156,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,h
 GC-0156,PSC-surveys,accessibility-standards-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0156,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -7938,6 +7929,7 @@ GC-0156,PSC-surveys,correctional-service-canada/index.html,Integrated,wave12snps
 GC-0156,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,courts-administration-service/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,data-coverage.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -7953,7 +7945,6 @@ GC-0156,PSC-surveys,environment-and-climate-change-canada/index.html,Integrated,
 GC-0156,PSC-surveys,environmental-protection-review-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,esdc/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
-GC-0156,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,farm-credit-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -8100,6 +8091,7 @@ GC-0157,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated,wave
 GC-0157,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0157,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -8188,6 +8180,7 @@ GC-0157,PSC-surveys,correctional-service-canada/index.html,Citation only,https:/
 GC-0157,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,courts-administration-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0157,PSC-surveys,data-coverage.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -8203,7 +8196,6 @@ GC-0157,PSC-surveys,environment-and-climate-change-canada/index.html,Citation on
 GC-0157,PSC-surveys,environmental-protection-review-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,esdc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0157,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,farm-credit-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -8350,6 +8342,7 @@ GC-0158,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated,wave
 GC-0158,PSC-surveys,accessibility-standards-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
+GC-0158,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -8438,6 +8431,7 @@ GC-0158,PSC-surveys,correctional-service-canada/index.html,Integrated,wave12snps
 GC-0158,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,courts-administration-service/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,data-coverage.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -8453,7 +8447,6 @@ GC-0158,PSC-surveys,environment-and-climate-change-canada/index.html,Integrated,
 GC-0158,PSC-surveys,environmental-protection-review-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,esdc/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
-GC-0158,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,farm-credit-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -8600,6 +8593,7 @@ GC-0159,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,h
 GC-0159,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0159,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -8691,6 +8685,7 @@ GC-0159,PSC-surveys,correctional-service-canada/index.html,Citation only,https:/
 GC-0159,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,courts-administration-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0159,PSC-surveys,data-coverage.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -8706,7 +8701,6 @@ GC-0159,PSC-surveys,environment-and-climate-change-canada/index.html,Citation on
 GC-0159,PSC-surveys,environmental-protection-review-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,esdc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0159,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,farm-credit-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -8854,6 +8848,7 @@ GC-0160,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,h
 GC-0160,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0160,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -8945,6 +8940,7 @@ GC-0160,PSC-surveys,correctional-service-canada/index.html,Citation only,https:/
 GC-0160,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,courts-administration-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0160,PSC-surveys,data-coverage.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -8960,7 +8956,6 @@ GC-0160,PSC-surveys,environment-and-climate-change-canada/index.html,Citation on
 GC-0160,PSC-surveys,environmental-protection-review-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,esdc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0160,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,farm-credit-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -9113,6 +9108,7 @@ GC-0161,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),da
 GC-0161,PSC-surveys,accessibility-standards-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0161,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0161,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9237,7 +9233,6 @@ GC-0161,PSC-surveys,equity-history/employee-networks/index.html,Integrated (dedi
 GC-0161,PSC-surveys,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,equity-history/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,esdc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0161,PSC-surveys,evidence-review.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,explorer.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,export-development-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,farm-credit-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9355,7 +9350,6 @@ GC-0161,PSC-surveys,rcmp-external-review-committee/index.html,Integrated (dedica
 GC-0161,PSC-surveys,rcmp/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,recourse/cases/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,recourse/cases/static.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0161,PSC-surveys,recourse/companion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,recourse/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,register-copies.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9422,6 +9416,7 @@ GC-0162,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),da
 GC-0162,PSC-surveys,accessibility-standards-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0162,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0162,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9546,7 +9541,6 @@ GC-0162,PSC-surveys,equity-history/employee-networks/index.html,Integrated (dedi
 GC-0162,PSC-surveys,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,equity-history/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,esdc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0162,PSC-surveys,evidence-review.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,explorer.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,export-development-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,farm-credit-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9664,7 +9658,6 @@ GC-0162,PSC-surveys,rcmp-external-review-committee/index.html,Integrated (dedica
 GC-0162,PSC-surveys,rcmp/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,recourse/cases/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,recourse/cases/static.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0162,PSC-surveys,recourse/companion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,recourse/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,register-copies.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9726,6 +9719,7 @@ GC-0163,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,h
 GC-0163,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0163,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -9817,6 +9811,7 @@ GC-0163,PSC-surveys,correctional-service-canada/index.html,Citation only,https:/
 GC-0163,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,courts-administration-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0163,PSC-surveys,data-coverage.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -9832,7 +9827,6 @@ GC-0163,PSC-surveys,environment-and-climate-change-canada/index.html,Citation on
 GC-0163,PSC-surveys,environmental-protection-review-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,esdc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0163,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,farm-credit-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -9980,6 +9974,7 @@ GC-0164,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,h
 GC-0164,PSC-surveys,accessibility-standards-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0164,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -10071,6 +10066,7 @@ GC-0164,PSC-surveys,correctional-service-canada/index.html,Citation only,https:/
 GC-0164,PSC-surveys,court-martial-appeal-court-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,courts-administration-service/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,cra/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0164,PSC-surveys,data-coverage.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,defence-construction-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,defence-investment-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,defence-research-and-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -10086,7 +10082,6 @@ GC-0164,PSC-surveys,environment-and-climate-change-canada/index.html,Citation on
 GC-0164,PSC-surveys,environmental-protection-review-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,environmental-protection-tribunal-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,esdc/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
-GC-0164,PSC-surveys,evidence-review.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,export-development-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,farm-credit-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -10239,6 +10234,7 @@ GC-0165,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),da
 GC-0165,PSC-surveys,accessibility-standards-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0165,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0165,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -10364,7 +10360,6 @@ GC-0165,PSC-surveys,equity-history/employee-networks/support-tracker/index.html,
 GC-0165,PSC-surveys,equity-history/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,equity.html,Integrated,wave8:snps_2023_vs_2025_subgroups
 GC-0165,PSC-surveys,esdc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0165,PSC-surveys,evidence-review.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,explorer.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,export-development-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,farm-credit-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -10482,7 +10477,6 @@ GC-0165,PSC-surveys,rcmp-external-review-committee/index.html,Integrated (dedica
 GC-0165,PSC-surveys,rcmp/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,recourse/cases/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,recourse/cases/static.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0165,PSC-surveys,recourse/companion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,recourse/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,register-copies.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -10549,6 +10543,7 @@ GC-0166,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),da
 GC-0166,PSC-surveys,accessibility-standards-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0166,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0166,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -10673,7 +10668,6 @@ GC-0166,PSC-surveys,equity-history/employee-networks/index.html,Integrated (dedi
 GC-0166,PSC-surveys,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,equity-history/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,esdc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0166,PSC-surveys,evidence-review.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,explorer.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,export-development-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,farm-credit-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -10791,7 +10785,6 @@ GC-0166,PSC-surveys,rcmp-external-review-committee/index.html,Integrated (dedica
 GC-0166,PSC-surveys,rcmp/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,recourse/cases/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,recourse/cases/static.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0166,PSC-surveys,recourse/companion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,recourse/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,register-copies.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -10858,6 +10851,7 @@ GC-0167,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),da
 GC-0167,PSC-surveys,accessibility-standards-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0167,PSC-surveys,assets/evidence-review-section.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0167,PSC-surveys,assisted-human-reproduction-agency-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,atlantic-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -10983,7 +10977,6 @@ GC-0167,PSC-surveys,equity-history/employee-networks/support-tracker/index.html,
 GC-0167,PSC-surveys,equity-history/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,equity.html,Integrated,wave8:snps_2023_vs_2025_subgroups
 GC-0167,PSC-surveys,esdc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0167,PSC-surveys,evidence-review.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,explorer.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,export-development-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,farm-credit-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -11101,7 +11094,6 @@ GC-0167,PSC-surveys,rcmp-external-review-committee/index.html,Integrated (dedica
 GC-0167,PSC-surveys,rcmp/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,recourse/cases/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,recourse/cases/static.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0167,PSC-surveys,recourse/companion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,recourse/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,register-copies.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -11964,7 +11956,6 @@ GC-0228,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0228,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,esdc/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
-GC-0228,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -12082,7 +12073,6 @@ GC-0228,PSC-staffing,rcmp-external-review-committee/index.html,Integrated,wave3:
 GC-0228,PSC-staffing,rcmp/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0228,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0228,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
@@ -12273,7 +12263,6 @@ GC-0229,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0229,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,esdc/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0229,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -12391,7 +12380,6 @@ GC-0229,PSC-staffing,rcmp-external-review-committee/index.html,Integrated (dedic
 GC-0229,PSC-staffing,rcmp/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0229,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -12582,7 +12570,6 @@ GC-0230,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0230,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,esdc/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
-GC-0230,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -12700,7 +12687,6 @@ GC-0230,PSC-staffing,rcmp-external-review-committee/index.html,Integrated,wave11
 GC-0230,PSC-staffing,rcmp/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
 GC-0230,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0230,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
@@ -12891,7 +12877,6 @@ GC-0231,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0231,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,esdc/index.html,Integrated (dedicated),data/psc/demo_ee.csv
-GC-0231,PSC-staffing,evidence-review.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,explorer.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/psc/demo_ee.csv
@@ -13009,7 +12994,6 @@ GC-0231,PSC-staffing,rcmp-external-review-committee/index.html,Integrated (dedic
 GC-0231,PSC-staffing,rcmp/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/psc/demo_ee.csv
-GC-0231,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,recourse/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,register-copies.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/psc/demo_ee.csv
@@ -13203,7 +13187,6 @@ GC-0233,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0233,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,esdc/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
-GC-0233,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -13321,7 +13304,6 @@ GC-0233,PSC-staffing,rcmp-external-review-committee/index.html,Integrated,wave11
 GC-0233,PSC-staffing,rcmp/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
 GC-0233,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0233,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
@@ -13512,7 +13494,6 @@ GC-0234,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0234,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,esdc/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
-GC-0234,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -13630,7 +13611,6 @@ GC-0234,PSC-staffing,rcmp-external-review-committee/index.html,Integrated,wave11
 GC-0234,PSC-staffing,rcmp/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
 GC-0234,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0234,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
@@ -13821,7 +13801,6 @@ GC-0235,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0235,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,esdc/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
-GC-0235,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -13939,7 +13918,6 @@ GC-0235,PSC-staffing,rcmp-external-review-committee/index.html,Integrated,wave3:
 GC-0235,PSC-staffing,rcmp/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0235,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0235,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
@@ -14130,7 +14108,6 @@ GC-0236,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0236,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,esdc/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
-GC-0236,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -14248,7 +14225,6 @@ GC-0236,PSC-staffing,rcmp-external-review-committee/index.html,Integrated,wave3:
 GC-0236,PSC-staffing,rcmp/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0236,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0236,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
@@ -14441,7 +14417,6 @@ GC-0238,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0238,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,esdc/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
-GC-0238,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -14559,7 +14534,6 @@ GC-0238,PSC-staffing,rcmp-external-review-committee/index.html,Integrated,wave3:
 GC-0238,PSC-staffing,rcmp/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0238,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0238,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
@@ -14762,7 +14736,6 @@ GC-0243,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0243,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,esdc/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0243,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -14880,7 +14853,6 @@ GC-0243,PSC-staffing,rcmp-external-review-committee/index.html,Integrated (dedic
 GC-0243,PSC-staffing,rcmp/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0243,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15071,7 +15043,6 @@ GC-0244,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0244,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,esdc/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0244,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15189,7 +15160,6 @@ GC-0244,PSC-staffing,rcmp-external-review-committee/index.html,Integrated (dedic
 GC-0244,PSC-staffing,rcmp/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0244,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15380,7 +15350,6 @@ GC-0245,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0245,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,esdc/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0245,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15498,7 +15467,6 @@ GC-0245,PSC-staffing,rcmp-external-review-committee/index.html,Integrated (dedic
 GC-0245,PSC-staffing,rcmp/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0245,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15689,7 +15657,6 @@ GC-0246,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0246,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,esdc/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0246,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15807,7 +15774,6 @@ GC-0246,PSC-staffing,rcmp-external-review-committee/index.html,Integrated (dedic
 GC-0246,PSC-staffing,rcmp/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0246,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15998,7 +15964,6 @@ GC-0247,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0247,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,esdc/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0247,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -16116,7 +16081,6 @@ GC-0247,PSC-staffing,rcmp-external-review-committee/index.html,Integrated (dedic
 GC-0247,PSC-staffing,rcmp/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0247,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -16307,7 +16271,6 @@ GC-0248,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0248,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,esdc/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0248,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -16425,7 +16388,6 @@ GC-0248,PSC-staffing,rcmp-external-review-committee/index.html,Integrated (dedic
 GC-0248,PSC-staffing,rcmp/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0248,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -16616,7 +16578,6 @@ GC-0249,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0249,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,esdc/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0249,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -16734,7 +16695,6 @@ GC-0249,PSC-staffing,rcmp-external-review-committee/index.html,Integrated (dedic
 GC-0249,PSC-staffing,rcmp/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0249,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -16925,7 +16885,6 @@ GC-0250,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0250,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,esdc/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0250,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -17043,7 +17002,6 @@ GC-0250,PSC-staffing,rcmp-external-review-committee/index.html,Integrated (dedic
 GC-0250,PSC-staffing,rcmp/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0250,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -17234,7 +17192,6 @@ GC-0251,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0251,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,esdc/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0251,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -17352,7 +17309,6 @@ GC-0251,PSC-staffing,rcmp-external-review-committee/index.html,Integrated (dedic
 GC-0251,PSC-staffing,rcmp/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0251,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -17543,7 +17499,6 @@ GC-0252,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0252,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,esdc/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0252,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -17661,7 +17616,6 @@ GC-0252,PSC-staffing,rcmp-external-review-committee/index.html,Integrated (dedic
 GC-0252,PSC-staffing,rcmp/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0252,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -17852,7 +17806,6 @@ GC-0253,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0253,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,esdc/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0253,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,explorer.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -17970,7 +17923,6 @@ GC-0253,PSC-staffing,rcmp-external-review-committee/index.html,Integrated (dedic
 GC-0253,PSC-staffing,rcmp/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0253,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -19404,7 +19356,6 @@ GC-0295,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0295,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,esdc/index.html,Integrated,wave4:tbs_ex_by_department (department profile)
-GC-0295,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,explorer.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -19522,7 +19473,6 @@ GC-0295,PSC-staffing,rcmp-external-review-committee/index.html,Integrated,wave4:
 GC-0295,PSC-staffing,rcmp/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0295,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave4:tbs_ex_by_department (department profile)
@@ -19713,7 +19663,6 @@ GC-0296,PSC-staffing,equity-history/employee-networks/index.html,Integrated (ded
 GC-0296,PSC-staffing,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,equity-history/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,esdc/index.html,Integrated,wave4:tbs_ex_by_department (department profile)
-GC-0296,PSC-staffing,evidence-review.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,explorer.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,export-development-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,farm-credit-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -19831,7 +19780,6 @@ GC-0296,PSC-staffing,rcmp-external-review-committee/index.html,Integrated,wave4:
 GC-0296,PSC-staffing,rcmp/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,recourse/cases/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,recourse/cases/static.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0296,PSC-staffing,recourse/companion/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,recourse/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,register-copies.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave4:tbs_ex_by_department (department profile)
@@ -20398,7 +20346,6 @@ GC-0342,TBS-EE-reports,equity-history/employee-networks/support-tracker/index.ht
 GC-0342,TBS-EE-reports,equity-history/index.html,Integrated,wave4:tbs_dept_ee_2017_2025
 GC-0342,TBS-EE-reports,equity.html,Integrated,wave4:tbs_dept_ee_2017_2025
 GC-0342,TBS-EE-reports,esdc/index.html,Integrated,wave4:tbs_dept_ee_2017_2025 (department profile)
-GC-0342,TBS-EE-reports,evidence-review.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,explorer.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,export-development-canada/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,farm-credit-canada/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
@@ -20516,7 +20463,6 @@ GC-0342,TBS-EE-reports,rcmp-external-review-committee/index.html,Integrated,wave
 GC-0342,TBS-EE-reports,rcmp/index.html,Integrated,wave4:tbs_dept_ee_2017_2025 (department profile)
 GC-0342,TBS-EE-reports,recourse/cases/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,recourse/cases/static.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
-GC-0342,TBS-EE-reports,recourse/companion/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,recourse/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,register-copies.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave4:tbs_dept_ee_2017_2025 (department profile)
@@ -20708,7 +20654,6 @@ GC-0343,TBS-EE-reports,equity-history/employee-networks/support-tracker/index.ht
 GC-0343,TBS-EE-reports,equity-history/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,equity.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,esdc/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
-GC-0343,TBS-EE-reports,evidence-review.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,explorer.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,export-development-canada/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,farm-credit-canada/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
@@ -20826,7 +20771,6 @@ GC-0343,TBS-EE-reports,rcmp-external-review-committee/index.html,Integrated (ded
 GC-0343,TBS-EE-reports,rcmp/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,recourse/cases/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,recourse/cases/static.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
-GC-0343,TBS-EE-reports,recourse/companion/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,recourse/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,register-copies.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
@@ -21018,7 +20962,6 @@ GC-0344,TBS-EE-reports,equity-history/employee-networks/support-tracker/index.ht
 GC-0344,TBS-EE-reports,equity-history/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,equity.html,Integrated,wave4:tbs_ex_2025_equity_levels
 GC-0344,TBS-EE-reports,esdc/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0344,TBS-EE-reports,evidence-review.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,explorer.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,export-development-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,farm-credit-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -21136,7 +21079,6 @@ GC-0344,TBS-EE-reports,rcmp-external-review-committee/index.html,Integrated (ded
 GC-0344,TBS-EE-reports,rcmp/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,recourse/cases/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,recourse/cases/static.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0344,TBS-EE-reports,recourse/companion/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,recourse/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,register-copies.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -21336,7 +21278,6 @@ GC-0347,TBS-EE-reports,equity-history/employee-networks/support-tracker/index.ht
 GC-0347,TBS-EE-reports,equity-history/index.html,Integrated,wave4:tbs_ex_region_province_fol
 GC-0347,TBS-EE-reports,equity.html,Integrated,wave4:tbs_ex_region_province_fol
 GC-0347,TBS-EE-reports,esdc/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0347,TBS-EE-reports,evidence-review.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,explorer.html,Integrated (dedicated),data/executive-population-2010-2026.json; data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,export-development-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,farm-credit-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -21454,7 +21395,6 @@ GC-0347,TBS-EE-reports,rcmp-external-review-committee/index.html,Integrated (ded
 GC-0347,TBS-EE-reports,rcmp/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,recourse/cases/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,recourse/cases/static.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0347,TBS-EE-reports,recourse/companion/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,recourse/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,register-copies.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -21646,7 +21586,6 @@ GC-0348,TBS-EE-reports,equity-history/employee-networks/support-tracker/index.ht
 GC-0348,TBS-EE-reports,equity-history/index.html,Integrated,wave4:tbs_ex_region_province_fol
 GC-0348,TBS-EE-reports,equity.html,Integrated,wave4:tbs_ex_region_province_fol
 GC-0348,TBS-EE-reports,esdc/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0348,TBS-EE-reports,evidence-review.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,explorer.html,Integrated (dedicated),data/executive-population-2010-2026.json; data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,export-development-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,farm-credit-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -21764,7 +21703,6 @@ GC-0348,TBS-EE-reports,rcmp-external-review-committee/index.html,Integrated (ded
 GC-0348,TBS-EE-reports,rcmp/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,recourse/cases/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,recourse/cases/static.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0348,TBS-EE-reports,recourse/companion/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,recourse/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,register-copies.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -21963,7 +21901,6 @@ GC-0351,TBS-EE-reports,equity-history/employee-networks/support-tracker/index.ht
 GC-0351,TBS-EE-reports,equity-history/index.html,Integrated,wave4:tbs_ex_region_province_fol
 GC-0351,TBS-EE-reports,equity.html,Integrated,wave4:tbs_ex_region_province_fol
 GC-0351,TBS-EE-reports,esdc/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0351,TBS-EE-reports,evidence-review.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,explorer.html,Integrated (dedicated),data/executive-population-2010-2026.json; data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,export-development-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,farm-credit-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -22081,7 +22018,6 @@ GC-0351,TBS-EE-reports,rcmp-external-review-committee/index.html,Integrated (ded
 GC-0351,TBS-EE-reports,rcmp/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,recourse/cases/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,recourse/cases/static.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0351,TBS-EE-reports,recourse/companion/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,recourse/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,register-copies.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,registrar-of-the-supreme-court-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
