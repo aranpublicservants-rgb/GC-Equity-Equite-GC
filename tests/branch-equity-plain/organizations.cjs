@@ -38,11 +38,11 @@ async function verifyOrganizationFinder({page,base,lang='en',width,noJS=false,ke
   await field.fill('Fisheries Oceans');
   assert.equal(await visible().count(),1);
   assert.equal(await visible().getAttribute('href'),new URL('dfo/?lang='+lang,base).href);
-  for(const acronym of ['ISC','SAC','CSTC','ATSSC']){
+  for(const acronym of ['ISC','SAC','CSE','CST','ATSSC']){
     await field.fill(acronym);
     await visible().first().waitFor({state:'visible'});
     assert.equal(await visible().count(),1);
-    assert.equal(await visible().getAttribute('href'),new URL(({ISC:'isc',SAC:'isc',CSTC:'communications-security-establishment',ATSSC:'administrative-tribunals-support-service-of-canada'})[acronym]+'/?lang='+lang,base).href);
+    assert.equal(await visible().getAttribute('href'),new URL(({ISC:'isc',SAC:'isc',CSE:'communications-security-establishment',CST:'communications-security-establishment',ATSSC:'administrative-tribunals-support-service-of-canada'})[acronym]+'/?lang='+lang,base).href);
   }
   await field.fill('Commissioner of Lobbying of Canada (Office of the)');
   await visible().first().waitFor({state:'visible'});

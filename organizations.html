@@ -14,6 +14,31 @@ header{border-bottom:1px solid var(--line);background:#fff}main,header>div,foote
 <script src="assets/gc-organization-profile-finder.js" defer></script>
 <link rel="stylesheet" href="gc-workspace.css?v=20261116-2"><script src="gc-workspace.js?v=20261206-one-header" defer></script>
 <link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="assets/aran-shell.css?v=20261211-shell1" data-gce-aran="aran-shell.css"><link rel="stylesheet" href="assets/aran-workspace.css?v=20261211-ws1" data-gce-aran="aran-workspace.css"><script src="assets/aran-shell.js?v=20261211-shell1" defer data-gce-aran-shell="js"></script><style>
+
+@media screen and (max-width:600px){
+ body.gce-aran-workspace:has(#static-org-directory) #gce-global-shell :is(.gce-global-inner,.gce-aran-product,.gce-aran-product-actions,.gce-aran-nav-row){
+  flex-wrap:wrap;min-inline-size:0;max-inline-size:100%;
+ }
+ body.gce-aran-workspace:has(#static-org-directory) #gce-global-shell .gce-aran-product-actions{
+  flex:0 1 auto;box-sizing:border-box;
+ }
+ body.gce-aran-workspace:has(#static-org-directory) #gce-global-shell .gce-aran-product-actions :is(.gce-global-ai-guide,.gce-aran-menu,.gce-aran-menu-toggle){
+  min-inline-size:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;
+ }
+ body.gce-aran-workspace:has(#static-org-directory) #gce-global-shell .gcw-header.gce-workspace-tools{
+  flex:0 0 100%;inline-size:100%;min-inline-size:0;max-inline-size:100%;
+  flex-wrap:wrap;justify-content:flex-start;margin-inline:0!important;
+ }
+ body.gce-aran-workspace:has(#static-org-directory) #gce-global-shell .gce-workspace-tools :is(.gcw-top,.gcw-utilities,.gcw-nav,.gcw-tools-menu,.gcw-tools-menu>summary){
+  box-sizing:border-box;min-inline-size:0;max-inline-size:100%;
+ }
+ body.gce-aran-workspace:has(#static-org-directory) #gce-global-shell .gce-workspace-tools .gcw-tools-menu>summary{
+  white-space:normal;overflow-wrap:anywhere;
+ }
+ body.gce-aran-workspace:has(#static-org-directory) #gce-global-shell .gce-workspace-tools .gcw-tools-menu>ul{
+  position:static;inline-size:min(310px,100%);min-inline-size:0;max-inline-size:100%;
+ }
+}
 #static-org-directory{border-top:2px solid var(--gc-equity-red,#b23844);padding-block-start:1rem;margin-block:1rem 2rem;min-inline-size:0}
 #static-org-directory [hidden],#static-org-directory [data-directory-empty-letter]:not(:target){display:none!important}
 html:not([lang^="fr"]) #static-org-directory [lang="fr"],html[lang^="fr"] #static-org-directory [lang="en"]{display:none}
