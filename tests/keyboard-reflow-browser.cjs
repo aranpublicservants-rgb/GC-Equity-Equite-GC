@@ -137,7 +137,13 @@ async function targets(page) {
     const page = await ctx.newPage();
     try {
       await page.goto(base + p.replace(/index\.html$/, '') + '?lang=' + lang, {waitUntil: 'load', timeout: 60000});
-      await page.waitForTimeout(1200);
+      // Keep the existing settling period and allow slower data requests to
+      // finish before taking the keyboard, layout or touch-target snapshot.
+      await Promise.all([
+        page.waitForTimeout(1200),
+        page.waitForLoadState('networkidle', {timeout: 60000})
+      ]);
+      if (p === 'organizations.html') await page.locator('#rows tr').first().waitFor({state: 'visible'});
       return await check(page);
     } finally {
       await page.close();
@@ -155,8 +161,15 @@ async function targets(page) {
           keyboard: await keyboard(page),
           structure: await structure(page)
         })),
-        inspect(narrow, p, lang, async page => ({reflow320: await page.evaluate(() => ({sidewaysScroll: document.documentElement.scrollWidth > document.documentElement.clientWidth + 3,
-          widest: [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 3 && !e.closest('[hidden]') && !e.closest('table, pre, [class*=scroll], [style*=overflow]')).slice(0, 3).map(e => e.tagName + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : ''))}))})),
+        inspect(narrow, p, lang, async page => ({
+          reflow320: await page.evaluate(() => ({
+            sidewaysScroll: document.documentElement.scrollWidth > document.documentElement.clientWidth + 3,
+            widest: [...document.querySelectorAll('body *')]
+              .filter(e => e.getBoundingClientRect().right > innerWidth + 3 && !e.closest('[hidden]') && !e.closest('table, pre, [class*=scroll], [style*=overflow]'))
+              .slice(0, 3)
+              .map(e => e.tagName + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : ''))
+          }))
+        })),
         inspect(phone, p, lang, async page => ({targets: await targets(page)}))
       ]);
       const errors = [];
