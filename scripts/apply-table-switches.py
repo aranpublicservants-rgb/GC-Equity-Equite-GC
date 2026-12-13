@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Group tables that share a structure behind one selector, without changing any table.
 
-Reads data/table-switches.json. For each group, the tables' wrappers (div.tblwrap, or div.wrap labelled by a caption id) and the
+Reads data/table-switches.json. For each group, the tables' wrappers (div.tblwrap, or div.wrap or div.table-scroll labelled by a caption id) and the
 notes, download links and source lines that belong to each table are wrapped in
 div.gce-switch-item, and the whole group in div.gce-switch. Nothing inside is edited, so
 every value, suppression mark, note, source and download stays exactly as it was.
@@ -15,11 +15,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / 'data' / 'table-switches.json'
-JS = 'gce-table-switch.js?v=20261211-1'
+JS = 'gce-table-switch.js?v=20261212-1'
 CSS = 'gce-table-switch.css?v=20261211-1'
 # What belongs to a table after it: its notes and download link (any table), and for a
 # table that is not the last of its group, its source line and plain paragraphs about it.
-NOTES = re.compile(r'\s*<p class="(?:(?:en|fr) )?(?:tnote|dl)(?: (?:en|fr))?"[^>]*>.*?</p>', re.S)
+NOTES = re.compile(r'\s*<p class="(?:(?:en|fr) )?(?:tnote|dl)(?: (?:en|fr))?"[^>]*>.*?</p>|\s*<p class="source">.*?</p>', re.S)
 MORE = re.compile(r'\s*<p class="(?:(?:en|fr) )?srcline"[^>]*>.*?</p>|\s*<p class="(?:en|fr)" lang="(?:en|fr)-CA">.*?</p>', re.S)
 END_DIV = re.compile(r'</table>\s*</div>', re.S)
 # What leads into a table: its own subheading and the sorting hint.
@@ -27,13 +27,14 @@ LEAD = re.compile(r'<h[34] id="[^"]+">(?:(?!</h[34]>).)*</h[34]>(?:<p class="(?:
 
 
 def wrap_start(s, tid):
-    # A table is named by its own id, or, where it has none, by the caption id that
-    # its scrolling wrapper (div.wrap) is labelled by.
+    # A table is named by its own id, or, where it has none, by its caption id: the one
+    # its scrolling wrapper (div.wrap or div.table-scroll) is labelled by, or the one it holds.
     t = re.escape(tid)
     m = (re.search(r'<div class="(?:tblwrap|wrap)"[^>]*>\s*<table id="%s"' % t, s)
-         or re.search(r'<div class="wrap"[^>]*aria-labelledby="%s"[^>]*>\s*<table\b' % t, s))
+         or re.search(r'<div class="(?:wrap|table-scroll)"[^>]*aria-labelledby="%s"[^>]*>\s*<table\b' % t, s)
+         or re.search(r'<div class="table-scroll"[^>]*>\s*<table[^>]*>\s*<caption id="%s"' % t, s))
     if not m:
-        raise SystemExit(f'table {tid}: no div.tblwrap or div.wrap wrapper found')
+        raise SystemExit(f'table {tid}: no div.tblwrap, div.wrap or div.table-scroll wrapper found')
     return m.start()
 
 
