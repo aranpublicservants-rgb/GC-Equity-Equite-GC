@@ -28,6 +28,7 @@ async function verifyOrganizationFinder({page,base,lang='en',width,noJS=false,ke
   await field.waitFor({state:'visible'});
   assert.equal(await page.locator('html').getAttribute('lang'),lang);
   assert.equal(await visible().count(),233);
+  assert.equal(await root.locator('a[href="#org-alpha-Y"]').isVisible(),false);
   const expectedHrefs=await links.evaluateAll(list=>list.map(a=>a.href));
   assert.equal(new Set(expectedHrefs).size,233);
   assert.ok(expectedHrefs.every(href=>new URL(href).searchParams.get('lang')===lang));
@@ -35,6 +36,7 @@ async function verifyOrganizationFinder({page,base,lang='en',width,noJS=false,ke
   assert.equal(await visible().count(),1);
   assert.equal(await visible().locator('span:visible').textContent(),lang==='fr'?'Services aux Autochtones Canada':'Indigenous Services Canada');
   assert.equal(await visible().getAttribute('href'),new URL('isc/?lang='+lang,base).href);
+  assert.deepEqual(await root.locator('.org-alpha-index a:visible').evaluateAll(links=>links.map(a=>a.hash)),['#org-alpha-I']);
   await field.fill('Fisheries Oceans');
   assert.equal(await visible().count(),1);
   assert.equal(await visible().getAttribute('href'),new URL('dfo/?lang='+lang,base).href);

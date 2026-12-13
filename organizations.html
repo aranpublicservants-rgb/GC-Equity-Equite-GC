@@ -46,7 +46,7 @@ html:not([lang^="fr"]) #static-org-directory [lang="fr"],html[lang^="fr"] #stati
 #static-org-directory input[type=search]{max-inline-size:100%;width:100%;color:var(--gce-text,var(--ink));background:var(--gce-card,var(--white))}
 #static-org-directory a{overflow-wrap:anywhere}
 #static-org-directory .org-alpha-index{gap:.2rem}
-#static-org-directory .org-alpha-index a{display:inline-flex!important;align-items:center;justify-content:center;min-inline-size:44px;min-block-size:44px}
+#static-org-directory .org-alpha-index a:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;min-inline-size:44px;min-block-size:44px}
 #static-org-directory [data-directory-empty-letter]:target{display:block!important}
 .org-related-tools{border:1px solid var(--gce-page-line,#b9cad8);border-radius:.5rem;padding:.8rem;margin:1rem 0}
 .org-related-tools summary{cursor:pointer;font-weight:650;line-height:1.5}
