@@ -3084,6 +3084,7 @@ window.GCE_TOOLS = {
 /* One page holds the four tools for reviewing decisions and processes, one tab each. */
 window.GCE_TOOLS.tabPages = {
   "decision-tools": {
+    tabs: ["decision-equity-check", "equity-impact-simulator", "managers-equity-toolkit", "hr-process-toolkit"],
     title: ["Tools to review decisions and processes", "Outils pour examiner les décisions et les processus"],
     intro: [
       "Four tools in one place: check whether a decision is fair, compare two options, help managers respond to common situations, and review hiring and workplace processes. Choose a tab. What you type stays in this browser tab.",
@@ -3091,3 +3092,5 @@ window.GCE_TOOLS.tabPages = {
     ]
   }
 };
+/* Tools shown as a section of another page of the site (address from the site root). */
+window.GCE_TOOLS.embeddedIn = { "commitments-tracker": "call-to-action.html" };
