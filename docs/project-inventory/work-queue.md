@@ -1053,3 +1053,10 @@ The initial dedicated loopback browser job `151157761929` passed the six bilingu
 ### W-008: Priority 18 B08 national staffing barriers by age
 
 The 2023 Staffing and Non-Partisanship Survey national age excerpt adds one accessible table and one contents link on Staffing. The signed GC-0129 publisher partition matches all 40 source records for the nine original age bands and the national reference. The weighted base comes from the explicit all-respondents record for each band, not a count inferred from the Yes share. A single selector updates the rows and CSV together. The 2018, 2021 and 2025 survey views and quarterly staffing evidence are unchanged. This is not a national age trend. The wider GC-0129 inventory hold is unchanged; no departmental rows or new raw downloads are added to the repository. The released validator returned zero errors and zero warnings on the exact candidate. PR browser, current-head CI and live production checks remain pending.
+
+
+### W-008: Shared organization staffing counts and new annual mobility data
+
+Staffing now compares organization-level hiring and staffing activities by age and occupational group in one reader. All 7,255 exact published source rows (GC-0230 and GC-0233) and 1,671 true zeros are unchanged; missing occupation rows are not zero. The active fiscal year is partial. The raw sources, national views and profile placements remain unchanged; the undocumented regional category is not added. The released validator returned zero errors and zero warnings on the actual two-view bundle.
+
+The same page adds a separate, source-traced annual report table and two localized CSVs for the Public Service Commission's Annex 5. All 20 counts match both publisher languages. No rates, personal details or new source-register ID are inferred. The browser tests cover the new table and selector. A pinned public check also verifies the unchanged #1071 staffing-age section that did not receive a public receipt after the earlier Pages deploy timeout. Exact live proof remains pending.

@@ -10923,7 +10923,7 @@ GC-0230,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/d
 GC-0230,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
 GC-0230,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
 GC-0230,PSC-staffing,shared-services-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
-GC-0230,PSC-staffing,staffing.html,Integrated,wave11:psc_dash_hiring_age_ps
+GC-0230,PSC-staffing,staffing.html,Integrated,wave11:psc_dash_hiring_age_ps; wave11dash:psc_dash_hiring_age_org
 GC-0230,PSC-staffing,statistics-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
 GC-0230,PSC-staffing,transport-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
 GC-0230,PSC-staffing,transportation-safety-board-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
@@ -11313,7 +11313,7 @@ GC-0233,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/d
 GC-0233,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
 GC-0233,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
 GC-0233,PSC-staffing,shared-services-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
-GC-0233,PSC-staffing,staffing.html,Integrated,wave11:psc_dash_hiring_group_ps
+GC-0233,PSC-staffing,staffing.html,Integrated,wave11:psc_dash_hiring_group_ps; wave11dash:psc_dash_hiring_group_org
 GC-0233,PSC-staffing,statistics-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
 GC-0233,PSC-staffing,transport-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
 GC-0233,PSC-staffing,transportation-safety-board-of-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)

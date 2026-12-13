@@ -17,6 +17,7 @@ exclude:
   - tests/p18-isc-indigenous-local
   - tests/p18-occupation-local
   - tests/p18-staffing-age
+  - tests/psc-staffing-evidence
   # Retain these historical originals for repository audit only; do not publish them in Pages.
   - data/open-canada-2026-11/esdc-wfa-benchmarks
   - data/open-canada-2026-11/harassment-violence-occurrences

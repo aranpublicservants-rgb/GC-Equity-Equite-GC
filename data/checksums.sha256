@@ -741,6 +741,8 @@ cc5d615442c408c8403d1c0a788e7bb82ca21f26f1b41b3fd45eb998122182fe  data/placement
 00697facf29a57cf1fca6d3f166192d4244369463f9fcfeb37127f5e392c538f  data/placements/wave15-sos-snps.json
 062d127ce1b9d39fbf0b30cc3c95fcbe1a3e1d69b708039a9485af67541c9451  data/placements/wave16-pses-history.json
 90002b725dcb6643a288627b78175ee62763404c392ede057cf3430cdc55cf48  data/placements-applied.json
+385c77b4d83a1f773509d577d47c111529c5d4960e9af1f0bf23bb8c889a7cd0  data/psc-annual-report-2025-26/psc-annual-report-2025-26-annex5-internal-mobility-en.csv
+bd786530ffd9936754b59f0915a7a54b2916d6f2f255bad84d321019e0e19776  data/psc-annual-report-2025-26/psc-annual-report-2025-26-annex5-internal-mobility-fr.csv
 32358ae80152c1558027ddb61312b9b0ccdcfd73d31fae06ec4cc936f9073fe7  data/psc/CFPPSC_AR1CC.csv
 871aff9aa75472194a0716c8b5b835e98c66275a0322672a293ed7b25fe76d96  data/psc/CFPPSC_AR1D.csv
 9747933ccdac3187dad1bdc021b0828cac2e06020b31e18c3883b21818641f88  data/psc/CFPPSC_AR1E.csv
