@@ -43,6 +43,12 @@ jobs:
             && test "$(git rev-parse HEAD:organizations.html)" = "54d79de27ecad259c8567ea4d3418fc29c972aac" \
             && test "$(git rev-parse HEAD:assets/gc-organization-profile-finder.js)" = "58da23240260ab441d02a30cd8820a02ff3106e4" \
             && test "$(git rev-parse HEAD:assets/organization-acronyms.json)" = "0787494d2d985611d6b8a9fbad4d6a10af7dee51" \
+            && test "$(git rev-parse HEAD:branch-equity.html)" = "fb62090e5b25e90838fca4b980c3115c0439a505" \
+            && test "$(git rev-parse HEAD:assets/branch-q65-gaps.js)" = "78c1a17fd34cbba569cf5d1f612276e9854c1174" \
+            && test "$(git rev-parse HEAD:assets/branch-q65-gaps.json)" = "822febc55b68564378ed1ef4a13a816284eb019d" \
+            && test "$(git rev-parse HEAD:assets/data-visuals.js)" = "61d8c3eb95cc2a3cb507c47e3d20eaf8bdcef700" \
+            && test "$(git rev-parse HEAD:tests/branch-equity-plain/case.cjs)" = "b58fc216e64a65b6431b8a7d2598368de8ae2439" \
+            && test "$(git rev-parse HEAD:tests/branch-equity-plain/ranked-public.cjs)" = "cd433d680fdd7144e3473294f4052132b947482c" \
             && test "$(git rev-parse HEAD:assets/department-pages.json)" = "b2ec5c0b8cec323189b1c7a05253a25c3379262e"; then
             echo "verify=true" >> "$GITHUB_OUTPUT"
           else
@@ -78,5 +84,7 @@ jobs:
         run: |
           npm install --no-save --ignore-scripts playwright@1.57.0
           npx playwright install --with-deps chromium
+      - name: Verify the live branch rankings on this same signed release
+        run: node tests/branch-equity-plain/ranked-public.cjs
       - name: Verify the exact live department suggestions
         run: node tests/organization-typeahead/public.cjs
