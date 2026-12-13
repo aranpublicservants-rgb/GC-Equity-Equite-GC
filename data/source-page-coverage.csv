@@ -13130,6 +13130,7 @@ GC-0231,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/p
 GC-0231,PSC-staffing,youth/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0232,PSC-staffing,index.html,Integrated (dedicated),data/psc/demo_fol.csv
 GC-0232,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c
+GC-0232,PSC-staffing,staffing.html,Integrated (dedicated),data/psc/demo_fol.csv
 GC-0233,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
