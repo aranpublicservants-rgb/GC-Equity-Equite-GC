@@ -1,0 +1,18 @@
+year,department_en,department_fr,gc0102_code,gc0102_name_en,universe_en,universe_fr,total_population,total_calculated,non_executives,ex_01,ex_02,ex_03,ex_04,ex_05,executives,executives_calculated,exec_share_pct,exec_share_calculated,row_status
+2010,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,4951,yes,4793,88,33,28,5,4,158,yes,3.19,yes,published
+2011,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,4937,yes,4782,78,36,32,5,4,155,yes,3.14,yes,published
+2012,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,4659,yes,4500,74,39,35,7,4,159,yes,3.41,yes,published
+2013,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,4361,yes,4216,67,35,33,8,2,145,yes,3.32,yes,published
+2014,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,4231,yes,4081,70,34,34,10,2,150,yes,3.55,yes,published
+2015,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,4149,yes,4001,71,34,35,6,2,148,yes,3.57,yes,published
+2016,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,4191,yes,4047,60,40,35,6,3,144,yes,3.44,yes,published
+2017,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,4264,yes,4112,64,42,37,5,4,152,yes,3.56,yes,published
+2018,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,4358,yes,4220,56,41,33,4,4,138,yes,3.17,yes,published
+2019,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,4551,yes,4399,59,39,43,6,5,152,yes,3.34,yes,published
+2020,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,4574,yes,4434,54,40,35,5,6,140,yes,3.06,yes,published
+2021,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,4685,yes,4533,69,38,35,5,5,152,yes,3.24,yes,published
+2022,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,4737,yes,4574,73,40,39,6,5,163,yes,3.44,yes,published
+2023,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,5302,yes,5121,80,50,42,6,3,181,yes,3.41,yes,published
+2024,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,5751,yes,5546,93,55,38,17,2,205,yes,3.56,yes,published
+2025,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,6044,yes,5850,87,55,39,8,5,194,yes,3.21,yes,published
+2026,Natural Resources Canada,Ressources naturelles Canada,015,Natural Resources Canada,CPA,APC,5626,yes,5435,85,52,43,6,5,191,yes,3.39,yes,published
