@@ -57,6 +57,7 @@ function exactNavigationMap(reg,rows){
   ['racism-hazard-prevention/index-fr.html','Racism and discrimination as workplace hazards (French page)','Le racisme et la discrimination comme risques professionnels'],
   ['equity.html','Equity across the public service','Équité dans l’ensemble de la fonction publique'],
   ['duty-to-accommodate/','Workplace accommodation: evidence and employee guidance','Mesures d’adaptation au travail : données et conseils aux employés'],
+  ['isc/employees-with-disabilities/','Employees with disabilities at Indigenous Services Canada','Personnel en situation de handicap à Services aux Autochtones Canada'],
   ['accessibility-inclusion/','Accessibility and inclusion','Accessibilité et inclusion'],
   ['duty-to-accommodate/accessibility.html','Accessibility and plain-language statement','Déclaration sur l’accessibilité et le langage clair']
  ]){const d={id:'legacy-exact-'+path,url:path,en,fr:frLabel,guide:true};add(en,d);add(frLabel,d)}
