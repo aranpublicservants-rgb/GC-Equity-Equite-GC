@@ -13309,7 +13309,7 @@ GC-0234,PSC-staffing,social-security-tribunal-of-canada/index.html,Integrated (d
 GC-0234,PSC-staffing,source-access.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,source-table.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,sources.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0234,PSC-staffing,staffing.html,Integrated,wave11:psc_dash_hiring_region_ps
+GC-0234,PSC-staffing,staffing.html,Integrated,wave11:psc_dash_hiring_region_ps; wave11dash:psc_dash_hiring_region_org
 GC-0234,PSC-staffing,standards-council-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,statistics-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
 GC-0234,PSC-staffing,status-of-women-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
