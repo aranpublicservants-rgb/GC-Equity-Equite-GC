@@ -8498,7 +8498,8 @@
     "scripts/build-wave4-tbs-and-employers.py",
     "scripts/build-workspace.mjs",
     "systemic-change/austerity-enhancements.js",
-    "systemic-change/department-evidence.js"
+    "systemic-change/department-evidence.js",
+    "systemic-change/equity-under-austerity/index.html"
    ],
    "excluded": null,
    "verifiedDrivePaths": [
