@@ -23,9 +23,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Verify the first screen, section menu, and original CSV content
         run: |
-          git show "${{ github.event.pull_request.base.sha }}:isc/racialized-employees/index.html" >/tmp/isc-racialized-baseline.html
-          git show "${{ github.event.pull_request.base.sha }}:gc-shared-shell.js" >/tmp/isc-racialized-baseline-shell.js
-          git show "${{ github.event.pull_request.base.sha }}:gc-shared-shell.css" >/tmp/isc-racialized-baseline-shell.css
+          git show "HEAD^1:isc/racialized-employees/index.html" >/tmp/isc-racialized-baseline.html
+          git show "HEAD^1:gc-shared-shell.js" >/tmp/isc-racialized-baseline-shell.js
+          git show "HEAD^1:gc-shared-shell.css" >/tmp/isc-racialized-baseline-shell.css
           export GCE_ISC_RACIALIZED_BASELINE=/tmp/isc-racialized-baseline.html
           export GCE_ISC_RACIALIZED_BASELINE_SHELL=/tmp/isc-racialized-baseline-shell.js
           export GCE_ISC_RACIALIZED_BASELINE_STYLE=/tmp/isc-racialized-baseline-shell.css
