@@ -253,6 +253,7 @@ cf732e6ffb1756c56c2823dc0ea3899e35b67417f57340c341d6e3aae558bc53  assets/gc-marc
 c5eb8e2e3ae136625433dfa58252942a0d5c7cde17471e8abb8194c1491b915e  assets/gc-pbo-monthly-employment.js
 513afb5cc0d89b470b69ae783cb4ad9a2e479fabfd0b4bde9c10b21ad992784f  assets/gc-pbo-quarterly-employment.js
 eb1b74901f327eab1328013484e1c1d08a2449589c6670ea4fbe1d5ef2bae6a2  assets/gc-psc-departure-tenure.js
+cf2326c068b2a158f23f5a79f33517d10ba23b5c01d2b3944dba34eb11d771ca  assets/gc-psc-hiring-organizations.js
 aad36ddbb415ad94948d92e1015b48265b4b5464103d734c5aed98bbc90c3631  assets/gc-waves-evidence.js
 18ea831d43382b505d8aef14beba56655fd5223a49ace1b6f363a13984a04c3b  assets/gce-table-switch.css
 c599858349862a5deb37536f5cb50d465dc8c718b0c0494006a43067b33ca9e1  assets/gce-table-switch.js
@@ -803,6 +804,8 @@ d8e758f94ed623809f97e5f703612af104e9deecc73ba7bc1b5b193cc9beb2e6  data/psc/vha_1
 d3005edf5eb58242fb9d86144d3c2cd702583aae95bab1727422e2d3332c33af  data/psc/vha_3.csv
 de2c2fa6e3d0f50b3a413eb1d81ae6ebd657eba23f204816828b1db2fca7cfb5  data/psc-acting-appointments-2026-12/annual-groups.csv
 c0e322029d06a654a594150e1818b8d38aa31d0e184b6911f6c2e78652d187a9  data/psc-acting-appointments-2026-12/overall.csv
+385c77b4d83a1f773509d577d47c111529c5d4960e9af1f0bf23bb8c889a7cd0  data/psc-annual-report-2025-26/psc-annual-report-2025-26-annex5-internal-mobility-en.csv
+bd786530ffd9936754b59f0915a7a54b2916d6f2f255bad84d321019e0e19776  data/psc-annual-report-2025-26/psc-annual-report-2025-26-annex5-internal-mobility-fr.csv
 b4b6307f4e3cca35fdfd4b631014c7123753da2c3dac8ed4166aaee1512679f5  data/psc-appointments-by-type/gc-0303-appointments-by-type.csv
 c29540766607340d2d249baf0528165e23d0e32592cad6f8e7c9045c9ab62160  data/psc-appointments-by-type/gc-0303-appointments-by-type.json
 f33c125bb7aef7efed85f63096b1bfe808ed58c25dd22d3cdcc2232624a2f5c0  data/psc-derived/ar1bb-acting-occupations.csv
@@ -4246,7 +4249,7 @@ a2fb74679d63ea4cede06456aaddea95e99c9b9e135b52134696d1d90af116bd  data/snps-wave
 05c695e90faa5691d3bcd546d549e1b0ffc07379a9e55d6da871b882e268066c  data/snps-wave1-2026-12/snps-2025-visible-minority-subgroups.csv
 0c781d110fbfc2722dae39631a3120bbf551f8e08ff0ace57175169a1a2b40e1  data/snps-wave1-2026-12/snps-wave1-summary.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
-aa975b5148871b7caa1b610352981fc074c24c9410f730c8937a620d0b00aded  data/source-page-coverage.csv
+b7be9a8793aa5b065e025286456ad8274a81f9dee10dc6ea4028c68e9d994e3e  data/source-page-coverage.csv
 adbb3c1064dcbc53571d883fb85324de9121a5d60df43a6403b0213c9540ddcb  data/source-page-coverage.json
 90f17070a3c4bebe5289bbe81e8c2e910f229f1a85d736e3ebf5f609abac95b7  data/source-page-holds.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
