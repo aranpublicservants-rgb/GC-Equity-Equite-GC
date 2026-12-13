@@ -5,11 +5,8 @@ on:
     types: [completed]
 permissions:
   contents: read
-concurrency:
-  group: gc-equity-p18-public-browser
-  cancel-in-progress: false
 jobs:
-  verify-once:
+  scope:
     if: >-
       github.repository == 'aranpublicservants-rgb/GC-Equity-Equite-GC' &&
       github.run_attempt == 1 &&
@@ -19,7 +16,9 @@ jobs:
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 4
+    outputs:
+      verify: ${{ steps.scope.outputs.verify }}
     env:
       GCE_DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
       GCE_PRIOR_CHECK_ID: ${{ github.event.workflow_run.id }}
@@ -41,8 +40,24 @@ jobs:
           else
             echo "verify=false" >> "$GITHUB_OUTPUT"
           fi
+  verify-once:
+    needs: scope
+    if: needs.scope.outputs.verify == 'true'
+    concurrency:
+      group: gc-equity-p18-public-browser
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GCE_DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
+      GCE_PRIOR_CHECK_ID: ${{ github.event.workflow_run.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+          persist-credentials: false
       - name: Require the exact signed current main and successful Pages release
-        if: steps.scope.outputs.verify == 'true'
         run: |
           node <<'JS'
           const assert = require('node:assert/strict');
@@ -79,11 +94,9 @@ jobs:
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
       - name: Install the tested Chromium runner
-        if: steps.scope.outputs.verify == 'true'
         run: |
           npm install --no-save --ignore-scripts playwright@1.57.0
           npx playwright install --with-deps chromium
       - name: Test staffing and survey links in phone and desktop layouts
-        if: steps.scope.outputs.verify == 'true'
         run: node tests/p18-staffing-survey-public.cjs
 
