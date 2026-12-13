@@ -51,6 +51,16 @@ async function verifyAds({page,base,lang,width,native=false}){
      return {w,s,tags,shell};
    });
    assert.ok(size.s<=size.w+3,'Staffing must not scroll sideways: '+JSON.stringify(size));
+   const tools=page.locator('#gce-global-shell .gce-workspace-tools .gcw-tools-menu>summary').first();
+   const menu=page.locator('#gce-global-shell .gce-aran-menu>summary:visible').first();
+   if(!await tools.isVisible()&&await menu.isVisible()){await menu.focus();await menu.press('Enter');}
+   await tools.waitFor({state:'visible'});
+   await tools.focus();await tools.press('Enter');
+   assert.equal(await tools.evaluate(e=>e.parentElement.open),true);
+   const menuWidth=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
+   assert.ok(menuWidth.s<=menuWidth.w+3,'An open Tools and guides menu must not scroll sideways: '+JSON.stringify(menuWidth));
+   await tools.press('Escape');
+   assert.equal(await tools.evaluate(e=>e.parentElement.open),false);
  }
  assert.match(await box.locator('#st-annual-edition-note').innerText(),lang==='fr'?/Fichier partiel/:/Partial 2026 to 2027 fiscal-year file/);
  assert.match(await box.locator('#st-dashboard-coverage').innerText(),/1[\s,]?405/);

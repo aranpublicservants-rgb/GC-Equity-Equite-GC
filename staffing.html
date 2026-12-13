@@ -69,11 +69,21 @@ html[lang^="fr"] #staffing-ar6-context [lang="en"],html:not([lang^="fr"]) #staff
 </style>
 <link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><link rel="stylesheet" href="./assets/pses-explorer.css"><script defer data-gce-extension="gc-staffing-explorer.js" src="./gc-staffing-explorer.js?v=20261203-1"></script><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="assets/aran-shell.css?v=20261211-shell1" data-gce-aran="aran-shell.css"><link rel="stylesheet" href="assets/aran-workspace.css?v=20261211-ws1" data-gce-aran="aran-workspace.css"><script src="assets/aran-shell.js?v=20261211-shell1" defer data-gce-aran-shell="js"></script><script defer src="./gc-staffing-indicators.js?v=1"></script><style data-staffing-tools-reflow>
 @media screen and (max-width:600px){
- body.gce-aran-workspace:has(#st-files) #gce-global-shell .gce-workspace-tools :is(.gcw-nav,.gcw-tools-menu,.gcw-tools-menu>summary){
+ body.gce-aran-workspace:has(#st-files) #gce-global-shell :is(.gce-global-inner,.gce-aran-nav-row){
+  flex-wrap:wrap;
+ }
+ body.gce-aran-workspace:has(#st-files) #gce-global-shell .gcw-header.gce-workspace-tools{
+  flex:0 0 100%;inline-size:100%;min-inline-size:0;max-inline-size:100%;
+  flex-wrap:wrap;justify-content:flex-start;margin-inline:0!important;
+ }
+ body.gce-aran-workspace:has(#st-files) #gce-global-shell .gce-workspace-tools :is(.gcw-top,.gcw-utilities,.gcw-nav,.gcw-tools-menu,.gcw-tools-menu>summary){
   box-sizing:border-box;min-inline-size:0;max-inline-size:100%;
  }
  body.gce-aran-workspace:has(#st-files) #gce-global-shell .gce-workspace-tools .gcw-tools-menu>summary{
   white-space:normal;overflow-wrap:anywhere;
+ }
+ body.gce-aran-workspace:has(#st-files) #gce-global-shell .gce-workspace-tools .gcw-tools-menu>ul{
+  position:static;inline-size:min(310px,100%);min-inline-size:0;max-inline-size:100%;
  }
  #st-annual-reader [data-annual-controls]>div,
  #st-annual-reader [data-annual-controls] :is(input,select){
