@@ -903,6 +903,17 @@
    "departmental": 234
   },
   {
+   "id": "GC-0367",
+   "family": "InfoBase",
+   "name": "GC InfoBase DPRR 2018-2021 (b15ee8d7): RBPO/RPPO expenditures and FTE 2018-2021, FR",
+   "period": "2018-2021",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 53
+  },
+  {
    "id": "GC-0330",
    "family": "TBS-EE-reports",
    "name": "Employment Equity in the Public Service of Canada, 2013-2014 tables (19 tables x EN/FR)",
@@ -1897,17 +1908,6 @@
    "family": "InfoBase",
    "name": "GC InfoBase open datasets (a35cf382): Performance information by program and organization 2020-21 to 2026-27, FR",
    "period": "2017-18 to 2026-27 (varies by file)",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0367",
-   "family": "InfoBase",
-   "name": "GC InfoBase DPRR 2018-2021 (b15ee8d7): RBPO/RPPO expenditures and FTE 2018-2021, FR",
-   "period": "2018-2021",
    "class": "substantive",
    "missing": [
     "searchable"
