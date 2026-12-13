@@ -73,7 +73,11 @@
     const acronym = term ? acronyms.get(term) : null;
     const exactName = term ? canonical.filter(row => row.names.has(term)) : [];
     exact = acronym ? [...acronym] : exactName;
-    matches = acronym ? [...acronym] : canonical.filter(row => !term || [...row.names].some(name => name.includes(term) || tokens.every(token => name.includes(token))));
+    const raw = input.value.trim();
+    const possibleAcronym = /^[A-ZÀ-ÖØ-Þ0-9][A-ZÀ-ÖØ-Þ0-9 .-]{1,12}$/.test(raw) || /^[a-z0-9]{2,4}$/i.test(raw);
+    // Until the approved acronym lookup is known, a short query must not suggest the wrong department.
+    if (!acronym && !exactName.length && possibleAcronym && (lookupPending || lookupFailed)) matches = [];
+    else matches = acronym ? [...acronym] : canonical.filter(row => !term || [...row.names].some(name => name.includes(term) || tokens.every(token => name.includes(token))));
     const shown = new Set(matches);
     const counts = new Map();
     for (const row of canonical) {
@@ -117,7 +121,7 @@
   function openMatchingProfile(event) {
     event.preventDefault();
     if (!normalize(input.value)) return;
-    const choice = exact.length === 1 ? exact[0] : matches.length === 1 ? matches[0] : null;
+    const choice = exact.length === 1 ? exact[0] : (!lookupPending && !lookupFailed && matches.length === 1) ? matches[0] : null;
     if (choice) location.assign(choice.a.href);
     else if (matches.length) matches[0].a.focus();
   }

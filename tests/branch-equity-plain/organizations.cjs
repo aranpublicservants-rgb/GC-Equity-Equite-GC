@@ -5,6 +5,11 @@ const profileSelector='#org-profile-groups li:not([data-directory-alias])>a';
 const analytics=['wave4-tbs','quarterly-federal-employment','monthly-federal-employment','wave5-silos','march-workplace-by-organization','work-location-tenure','workforce-size-employment','wave7-reports','gce-placed-orgs-pses','gce-placed-orgs-pses-2022','gce-placed-orgs-accommodation','gce-placed-orgs-staffing','gce-placed-orgs-official-languages','gce-placed-orgs-snps-history','gce-placed-organizations-fps-population-national','gce-placed-organizations-ee-snapshot-workforce','gce-placed-staffing-sos2017-organizations'];
 async function verifyOrganizationFinder({page,base,lang='en',width,noJS=false,keyboard=true,follow=false}){
   const current=new URL(route+'?lang='+lang+hash,base);
+  let release;
+  if(follow&&width===390&&!noJS){
+    const hold=new Promise(ok=>{release=ok;});
+    await page.route('**/assets/organization-acronyms.json',async route=>{await hold;await route.fallback();});
+  }
   const loaded=await page.goto(current.href,{waitUntil:'domcontentloaded'});
   assert.equal(loaded?.status(),200);
   const root=page.locator(hash), field=root.locator('input[type=search]');
@@ -26,6 +31,20 @@ async function verifyOrganizationFinder({page,base,lang='en',width,noJS=false,ke
     return {noJS:true,profiles:233,analytics:analytics.length};
   }
   await field.waitFor({state:'visible'});
+  if(release){
+    try{
+      await field.fill('MPO');
+      assert.equal(await visible().count(),0);
+      assert.match(await root.getByRole('status').innerText(),lang==='fr'?/Recherche dans les sigles/:/Checking acronyms/);
+      await field.press('Enter');
+      assert.equal(new URL(page.url()).pathname,current.pathname);
+    }finally{ release(); }
+    const dfo=visible().filter({hasText:'Fisheries and Oceans Canada'});
+    await dfo.waitFor({state:'visible'});
+    assert.equal(await visible().count(),1);
+    assert.equal(await dfo.getAttribute('href'),new URL('dfo/?lang='+lang,base).href);
+    await field.fill('');
+  }
   assert.equal(await page.locator('html').getAttribute('lang'),lang);
   assert.equal(await visible().count(),233);
   assert.equal(await root.locator('a[href="#org-alpha-Y"]').isVisible(),false);
