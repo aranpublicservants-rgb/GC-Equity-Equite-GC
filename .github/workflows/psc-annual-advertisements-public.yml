@@ -36,11 +36,11 @@ jobs:
           if test "$(git rev-parse HEAD^)" = "7426ede120f01fd54ab2ba246e8441c4f1cd4574" \
             && ! git cat-file -e "HEAD^:$script" 2>/dev/null \
             && test "$(git rev-parse HEAD:tests/psc-annual-advertisements/public.cjs)" = "19b0180c62c8886ee5e6589c4da0840978cda9d8" \
-            && test "$(git rev-parse HEAD:tests/psc-annual-advertisements/case.cjs)" = "50b0c38b1cd0c48fe942a0c5371ae647a01cd3da" \
+            && test "$(git rev-parse HEAD:tests/psc-annual-advertisements/case.cjs)" = "d850ca98ece19d5d0f55dfb0df415bd2543cc525" \
             && test "$(git rev-parse HEAD:tests/p18-isc-indigenous-local/receipt.cjs)" = "8567cf0e21a094683c6bd5319f3c568bee2fb053" \
             && test "$(git rev-parse HEAD:tests/p18-serial-local/serial-browser.cjs)" = "0dab5281f25af575722c6fb2f23dce03cd5148d4" \
             && test "$(git rev-parse HEAD:staffing.html)" = "4f651ffd1a1cc0b4e04d95ab654c1367b9ffc4dd" \
-            && test "$(git rev-parse HEAD:staffing.js)" = "a04e6cfc3d316125e5677ef232187181d6b46a61" \
+            && test "$(git rev-parse HEAD:staffing.js)" = "fdf5a4a805ad08dced6069f1ad8abbc9dc214604" \
             && test "$(git rev-parse HEAD:data/psc/annual-advertisement-counts-by-organization.json)" = "c0108fa991e9a40d81b38934a8c1d7fe97c2482c"; then
             echo "verify=true" >> "$GITHUB_OUTPUT"
           else

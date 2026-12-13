@@ -402,8 +402,8 @@ function initAnnualAds(host){
   exportButton.addEventListener('click',()=>{
    if(!shown.length)return;
    const sourceId=AD_EDITION[ANNUAL_YEAR].id;
-   const lines=[['source_id','fiscal_year','organization_code','organization_en','organization_fr','advertisement_type_en','advertisement_type_fr','distinct_advertisements'].join(','),
-    ...shown.map(r=>[sourceId,ANNUAL_YEAR,...r].map(csvCell).join(','))];
+   const lines=[['source_id','fiscal_year','organization_code','organization_en','organization_fr','advertisement_type_en','advertisement_type_fr','distinct_advertisements','coverage_en','coverage_fr'].join(','),
+    ...shown.map(r=>[sourceId,ANNUAL_YEAR,...r,'Partial fiscal-year file','Fichier partiel de l’exercice'].map(csvCell).join(','))];
    const href=URL.createObjectURL(new Blob(['\uFEFF',lines.join('\r\n'),'\r\n'],{type:'text/csv;charset=utf-8'}));
    const link=document.createElement('a');link.href=href;link.download=sourceId+'-advertisement-counts-'+ANNUAL_YEAR+'.csv';
    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);

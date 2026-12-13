@@ -74,8 +74,8 @@ async function verifyAds({page,base,lang,width,native=false}){
    for(const field of ['GC-0252','2026-2027',...xp[0]])assert.ok(csv[1].includes('"'+String(field).replaceAll('"','""')+'"'),String(field));
    assert.ok(csv[0].includes('source_id')&&csv[0].includes('distinct_advertisements'));
    const quote=v=>'"'+String(v).replaceAll('"','""')+'"';
-   assert.equal(bytes.toString('utf8'),'\ufeffsource_id,fiscal_year,organization_code,organization_en,organization_fr,advertisement_type_en,advertisement_type_fr,distinct_advertisements\r\n'+
-    ['GC-0252','2026-2027',...xp[0]].map(quote).join(',')+'\r\n');
+   assert.equal(bytes.toString('utf8'),'\ufeffsource_id,fiscal_year,organization_code,organization_en,organization_fr,advertisement_type_en,advertisement_type_fr,distinct_advertisements,coverage_en,coverage_fr\r\n'+
+    ['GC-0252','2026-2027',...xp[0],'Partial fiscal-year file','Fichier partiel de l’exercice'].map(quote).join(',')+'\r\n');
    filteredCsvSha256=sha(bytes);
    await download.delete();
  }
