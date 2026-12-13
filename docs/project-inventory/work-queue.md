@@ -1009,3 +1009,5 @@ Local English and French homepage and directory reports were byte-identical at 3
 
 - Scope: test browser requests on loopback only. No public workflow, page, dataset or publication status changes. Transport Git blob `0dab5281f25af575722c6fb2f23dce03cd5148d4`; loopback fixture `cd00d57cb06ea99885e5875b26011d55119c2ba1`.
 - Node syntax and simulated response checks passed. Exact Chromium job 150994706632 showed native CSV downloads bypass the browser request guard. The revised local split keeps native browser byte verification on loopback and checks response status, digest and rate limits through a separately guarded endpoint request. No direct public download or EXC-06 publication claim.
+
+- The loopback tests passed eight Chromium cases on the two routes at phone and desktop widths in both languages, including the exact native downloads. See [loopback evidence](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/49089749301/job/151003333538). Added a separate post-deployment check for rendered public links and guarded direct CSV endpoints only. It never triggers native live download clicks or closes EXC-06.
