@@ -14,6 +14,7 @@
     ['harassment', t('Harassment', 'Harcèlement')],
     ['discrimination', t('Discrimination', 'Discrimination')],
     ['raise-concerns', t('Feeling safe speaking about racism', 'Se sentir à l’aise de parler de racisme')],
+    ['accommodation-requested', t('Requesting workplace accommodation', 'Demander des mesures d’adaptation au travail')],
     ['formal-recourse-without-fear', t('Starting formal recourse without fear of reprisal', 'Amorcer un recours officiel sans crainte de représailles')],
     ['psychologically-healthy-workplace', t('Psychologically healthy workplace', 'Milieu de travail sain sur le plan psychologique')],
   ]);
@@ -34,7 +35,7 @@
     '2019': {sourceId: 'GC-0034', pair: 'isc-black-not-selected-vm', baseStatus: 'published-response-count', harassment: 'Q58', discrimination: 'Q66'},
     '2020': {sourceId: 'GC-0043', pair: 'isc-black-not-selected-vm', baseStatus: 'published-response-count', harassment: 'Q55', discrimination: 'Q62'},
     '2022–23': {sourceId: 'GC-0061', pair: 'isc-other-racialized', baseStatus: 'published-rounded-response-count', harassment: 'Q57', discrimination: 'Q64'},
-    '2024': {sourceId: 'GC-0077', pair: 'isc-not-black', baseStatus: 'published-rounded-response-count', harassment: 'Q58', discrimination: 'Q65', 'raise-concerns': 'Q24', 'psychologically-healthy-workplace': 'Q81', 'formal-recourse-without-fear': 'Q42'},
+    '2024': {sourceId: 'GC-0077', pair: 'isc-not-black', baseStatus: 'published-rounded-response-count', harassment: 'Q58', discrimination: 'Q65', 'raise-concerns': 'Q24', 'psychologically-healthy-workplace': 'Q81', 'formal-recourse-without-fear': 'Q42', 'accommodation-requested': 'Q84'},
   };
   const measures = {
     'published-yes': {
@@ -51,6 +52,8 @@
   const isPositiveTheme = theme => theme === 'raise-concerns' || theme === 'psychologically-healthy-workplace' || theme === 'formal-recourse-without-fear';
   const q42Description = t('These are published positive responses about whether people feel they can start a formal workplace recourse process without fear of reprisal. They do not measure actual reprisals, complaints filed or complaint outcomes.',
     'Ces données présentent les réponses positives publiées sur la possibilité perçue d’amorcer un recours officiel au travail sans crainte de représailles. Elles ne mesurent ni les représailles vécues, ni les plaintes déposées, ni leurs résultats.');
+  const q84Description = t('This is the published share of respondents who requested workplace accommodation in the past two years. It does not show whether measures were put in place or met their needs.',
+    'Il s’agit de la proportion publiée des personnes qui ont demandé des mesures d’adaptation au travail au cours des deux dernières années. Elle n’indique pas si des mesures ont été mises en place ou si elles ont répondu aux besoins.');
   const q81Description = t('These percentages show the published positive responses to whether people would describe their workplace as psychologically healthy. They describe perceptions, not diagnoses or causes.',
     'Ces pourcentages présentent les réponses positives publiées à l’énoncé sur la santé psychologique du milieu de travail. Ils décrivent des perceptions, pas des diagnostics ni des causes.');
   const localSource = (id, lang) => {
@@ -64,7 +67,7 @@
     return n;
   }
   function validate(rows) {
-    if (!Array.isArray(rows) || rows.length !== 33) throw Error('Invalid comparison data');
+    if (!Array.isArray(rows) || rows.length !== 36) throw Error('Invalid comparison data');
     const sets = new Map();
     for (const row of rows) {
       const {year, theme, q, en, fr: wordingFr, group, percent, n, sourceId, measure, baseStatus,
@@ -85,7 +88,7 @@
       if (set.q !== q || set.en !== en || set.fr !== wordingFr || set.rows.has(group)) throw Error('Ambiguous question or duplicate group');
       set.rows.set(group, row);
     }
-    if (sets.size !== 11) throw Error('Missing survey question set');
+    if (sets.size !== 12) throw Error('Missing survey question set');
     for (const set of sets.values()) {
       if (set.rows.size !== 3 || !set.rows.has('isc-black') || !set.rows.has(set.pair) || !set.rows.has('federal-black')) throw Error('Missing comparison group');
     }
@@ -306,7 +309,7 @@
       const displayMeasure = measures[active.measure];
       const title = el('p', output, active.q + ' · ' + (fr ? active.fr : active.en));
       title.className = 'mwc-question';
-      el('p', output, active.q === 'Q81' ? q81Description : active.q === 'Q42' ? q42Description : displayMeasure.description);
+      el('p', output, active.q === 'Q81' ? q81Description : active.q === 'Q42' ? q42Description : active.q === 'Q84' ? q84Description : displayMeasure.description);
       const scroll = el('div', output);
       scroll.className = 'scroll-table mwc-scroll';
       scroll.tabIndex = 0;
@@ -330,7 +333,7 @@
       }
       const isc=active.rows.get('isc-black').percent;
       const pair=active.rows.get(active.pair).percent;
-      if (isc !== null && pair !== null) {
+      if (active.q !== 'Q84' && isc !== null && pair !== null) {
         const difference=Math.round((isc-pair)*10)/10;
         const sign=difference>0?'+':'';
         el('p',output,t('Within ISC, Black respondents minus the comparison group: ',
@@ -365,7 +368,7 @@
     updateYears(initial?.year);
     renderSelection();
   }
-  fetch(new URL('../data/isc-black-matched-comparisons.json',script.src),{credentials:'same-origin'})
+  fetch(new URL('../data/isc-black-matched-comparisons.json?v=20261212-q84',script.src),{credentials:'same-origin'})
     .then(response=>{
       if(!response.ok) throw Error('Comparison data unavailable');
       return response.json();
