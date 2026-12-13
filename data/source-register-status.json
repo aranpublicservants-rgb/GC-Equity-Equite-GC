@@ -8,7 +8,7 @@
   "hosted": 382,
   "downloadable": 382,
   "searchable": 243,
-  "departmental": 197,
+  "departmental": 202,
   "analysis": 255,
   "excluded": 156,
   "noEvidence": 0
@@ -102,7 +102,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 34,
+   "departmental": 35,
    "analysis": [
     "scripts/build-wave7-pdfs-html-and-remaining.py"
    ],
@@ -8528,7 +8528,8 @@
     "scripts/build-wave4-tbs-and-employers.py",
     "scripts/build-workspace.mjs",
     "systemic-change/austerity-enhancements.js",
-    "systemic-change/department-evidence.js"
+    "systemic-change/department-evidence.js",
+    "systemic-change/equity-under-austerity/index.html"
    ],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -8906,7 +8907,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 53,
    "analysis": [
     "scripts/build-wave5-silos-and-fte.py"
    ],
@@ -8933,7 +8934,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 53,
    "analysis": [
     "scripts/build-wave5-silos-and-fte.py"
    ],
@@ -8988,7 +8989,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 53,
    "analysis": [
     "scripts/build-wave5-silos-and-fte.py"
    ],
@@ -9097,7 +9098,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 0,
+   "departmental": 53,
    "analysis": [
     "scripts/build-wave5-silos-and-fte.py"
    ],
@@ -9124,7 +9125,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 0,
+   "departmental": 53,
    "analysis": [
     "scripts/build-wave5-silos-and-fte.py"
    ],
