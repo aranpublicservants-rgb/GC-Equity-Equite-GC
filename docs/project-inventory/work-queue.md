@@ -1004,3 +1004,8 @@ Candidate 19d8349d0386e34d7b4af2d8443aa24014cd5373 overlaps desktop, 320 px and 
 Local English and French homepage and directory reports were byte-identical at 31.8 seconds versus 40.0 before. An injected narrow viewport failure returned exit code 1 and both languages reported the error. A 1,000-case comparison preserved source flags, counts and sorted lists. This sample does not predict total queue or deployment time. Full release checks remain required.
 
 **W-008 readiness correction for 1bd112a1c84ece9b4ec7dd2dd8a854ea0c41d7ad.** The first trial caught an incomplete organization directory. Keep the 1.2 second minimum and also wait for network idle and a rendered directory row. This supersedes the earlier timing. The corrected bilingual homepage and directory sample produced byte-identical reports in 33.17 seconds versus 38.35 seconds on the original runner. Site validation confirmed that the generated register was byte-identical. GitHub run timings and queue delays can vary.
+
+### W-008: Priority 18 browser transport proof
+
+- Scope: test browser requests on loopback only. No public workflow, page, dataset or publication status changes. Transport Git blob `0dab5281f25af575722c6fb2f23dce03cd5148d4`; loopback fixture `cd00d57cb06ea99885e5875b26011d55119c2ba1`.
+- Node syntax and simulated response checks passed. Exact Chromium checks for native CSV interception, compressed content, redirect rejection and stopping after a single rate-limit response are required before any use on the public site. Neither this test nor its result verifies any EXC-06 publication.
