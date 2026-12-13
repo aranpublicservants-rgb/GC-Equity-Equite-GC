@@ -22,7 +22,8 @@
    "wave14:ee2425_dis_sub_trend_num",
    "wave14:ee2324_dis_sub_trend_num",
    "wave14:ee2425_dis_sub_trend_pct",
-   "wave14:ee2324_dis_sub_trend_pct"
+   "wave14:ee2324_dis_sub_trend_pct",
+   "wave16r:psc_priority_entitlements_review"
   ],
   "branch-equity.html": [
    "wave5:branch_q65_org_coverage"
@@ -113,7 +114,10 @@
    "wave3:psc_ar4_equity_funnel",
    "wave2:pses_2019_2024_trends",
    "wave2:pses_2019_2020_di",
-   "wave5:infobase_historical_fiscal_fte"
+   "wave5:infobase_historical_fiscal_fte",
+   "wave16p24:pses_departments_2019_2024",
+   "wave16p19:pses_departments_2008_2019",
+   "wave16q:pses_questionnaires_2011_2022"
   ],
   "equity.html": [
    "wave13:fps_pop_province",
@@ -181,7 +185,9 @@
    "wave2:pses_2019_2024_trends",
    "wave2:pses_2019_2020_di",
    "wave6:pses_historical_2008_2017",
-   "wave7:pses_2011_departmental"
+   "wave7:pses_2011_departmental",
+   "wave16p24:pses_departments_2019_2024",
+   "wave16q:pses_questionnaires_2011_2022"
   ],
   "racialized-racises/asian/fr.html": [
    "wave2:pses2024_ee_intersectional",
@@ -278,7 +284,10 @@
    "wave14:ee2324_app_actions",
    "wave15sos:sos2017_by_organization",
    "wave15:sos2017_public_service",
-   "wave15:snps2023_ee_status"
+   "wave15:snps2023_ee_status",
+   "wave16snps:snps2023_departments_bias_merit",
+   "wave16r:psc_priority_entitlements_review",
+   "wave16r:psc_adai_annex_d_2018_2019"
   ],
   "women-femmes/index.html": [
    "wave7:tbs_2013_14_ee_baseline",
@@ -301,6 +310,6 @@
    "wave14:ee2324_app_age"
   ]
  },
- "placements": 70,
+ "placements": 76,
  "skippedAlreadyMounted": []
 }
