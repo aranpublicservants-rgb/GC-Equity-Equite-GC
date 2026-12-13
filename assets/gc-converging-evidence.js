@@ -445,7 +445,7 @@
       ".gce-ce-btn.secondary{background:#FFFFFF;color:#0A5795;border-color:#0A5795}",
       ".gce-ce-btn:focus-visible,.gce-ce select:focus-visible,.gce-ce summary:focus-visible,.gce-ce a:focus-visible{outline:3px solid var(--aran-focus,#ffbf47);outline-offset:3px}",
       ".gce-ce details{margin-top:1.4rem}.gce-ce summary{cursor:pointer;font-weight:650;color:#173044;min-height:44px;display:flex;align-items:center}",
-      "@container (width < 560px){.gce-ce-table,.gce-ce-table thead,.gce-ce-table tbody,.gce-ce-table tr,.gce-ce-table th,.gce-ce-table td{display:block}.gce-ce-table thead{display:none}.gce-ce-table tr{border:1px solid #C9D8E8;border-radius:4px;margin:.5rem}.gce-ce-table td{text-align:left!important;white-space:normal}.gce-ce-table td::before{content:attr(data-label) ': ';font-weight:600;color:#2D6099}}",
+      "@container (width < 560px){.gce-ce-table,.gce-ce-table thead,.gce-ce-table tbody,.gce-ce-table tr,.gce-ce-table th,.gce-ce-table td{display:block}.gce-ce-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.gce-ce-table tr{border:1px solid #C9D8E8;border-radius:4px;margin:.5rem}.gce-ce-table td{text-align:left!important;white-space:normal}.gce-ce-table td::before{content:attr(data-label) ': ';font-weight:600;color:#2D6099}}",
       "@media (max-width:640px){.gce-ce-bar{grid-template-columns:1fr auto}.gce-ce-track{grid-column:1/-1}}",
       "html[data-theme='dark'] .gce-ce,html.dark .gce-ce{background:#121A24;color:#E6EEF7;border-color:#35506B;border-top-color:#D95C68}",
       "html[data-theme='dark'] .gce-ce h2,html.dark .gce-ce h2,html[data-theme='dark'] .gce-ce h3,html.dark .gce-ce h3,html[data-theme='dark'] .gce-ce h4,html.dark .gce-ce h4,html[data-theme='dark'] .gce-ce summary,html.dark .gce-ce summary{color:#9CC4EC}",
@@ -460,15 +460,15 @@
 
   /* ---------- Rendering ---------- */
   const table = (caption, cols, rows, fr) => {
-    let h = '<div class="gce-ce-scroll" role="region" tabindex="0" aria-label="' + esc(caption) + '"><table class="gce-ce-table"><caption>' + esc(caption) + "</caption><thead><tr>";
-    for (const c of cols) h += '<th scope="col"' + (c[2] !== "text" ? ' class="gce-ce-num"' : "") + ">" + esc(fr ? c[1] : c[0]) + "</th>";
-    h += "</tr></thead><tbody>";
+    let h = '<div class="gce-ce-scroll" role="region" tabindex="0" aria-label="' + esc(caption) + '"><table class="gce-ce-table" role="table"><caption>' + esc(caption) + "</caption><thead role=\"rowgroup\"><tr role=\"row\">";
+    for (const c of cols) h += '<th scope="col" role="columnheader"' + (c[2] !== "text" ? ' class="gce-ce-num"' : "") + ">" + esc(fr ? c[1] : c[0]) + "</th>";
+    h += "</tr></thead><tbody role=\"rowgroup\">";
     for (const r of rows) {
-      h += "<tr>";
+      h += "<tr role=\"row\">";
       r.forEach((v, i) => {
         const c = cols[i];
         const miss = v === "__held__" || blank(v);
-        h += "<td data-label=\"" + esc(fr ? c[1] : c[0]) + '"' + (c[2] !== "text" ? ' class="gce-ce-num' + (miss ? " gce-ce-miss" : "") + '"' : "") + ">" + esc(c[2] === "text" && !miss ? v : fmt(v, c[2], fr)) + "</td>";
+        h += "<td role=\"cell\" data-label=\"" + esc(fr ? c[1] : c[0]) + '"' + (c[2] !== "text" ? ' class="gce-ce-num' + (miss ? " gce-ce-miss" : "") + '"' : "") + ">" + esc(c[2] === "text" && !miss ? v : fmt(v, c[2], fr)) + "</td>";
       });
       h += "</tr>";
     }
