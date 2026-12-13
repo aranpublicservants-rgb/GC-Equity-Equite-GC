@@ -159,8 +159,10 @@ GC-0033,PSES,national-energy-board/index.html,Integrated,wave16p19:pses_departme
 GC-0033,PSES,national-film-board-of-canada/index.html,Integrated,wave16p19:pses_departments_2008_2019 (department profile)
 GC-0033,PSES,national-research-council-of-canada/index.html,Integrated,wave16p19:pses_departments_2008_2019 (department profile)
 GC-0033,PSES,natural-resources-canada/index.html,Integrated,wave16p19:pses_departments_2008_2019 (department profile)
+GC-0033,PSES,natural-sciences-and-engineering-research-council-of-canada/index.html,Citation only,GC-0033
 GC-0033,PSES,office-of-the-auditor-general-of-canada/index.html,Integrated,wave16p19:pses_departments_2008_2019 (department profile)
 GC-0033,PSES,office-of-the-commissioner-of-official-languages/index.html,Integrated,wave16p19:pses_departments_2008_2019 (department profile)
+GC-0033,PSES,office-of-the-information-commissioner-of-canada/index.html,Citation only,GC-0033
 GC-0033,PSES,office-of-the-privacy-commissioner-of-canada/index.html,Integrated,wave16p19:pses_departments_2008_2019 (department profile)
 GC-0033,PSES,office-of-the-secretary-to-the-governor-general/index.html,Integrated,wave16p19:pses_departments_2008_2019 (department profile)
 GC-0033,PSES,parks-canada/index.html,Integrated,wave16p19:pses_departments_2008_2019 (department profile)
@@ -243,6 +245,7 @@ GC-0041,PSES,natural-resources-canada/index.html,Integrated,wave16p20:pses_depar
 GC-0041,PSES,natural-sciences-and-engineering-research-council-of-canada/index.html,Integrated,wave16p20:pses_departments_2018_2020 (department profile)
 GC-0041,PSES,office-of-the-auditor-general-of-canada/index.html,Integrated,wave16p20:pses_departments_2018_2020 (department profile)
 GC-0041,PSES,office-of-the-commissioner-of-official-languages/index.html,Integrated,wave16p20:pses_departments_2018_2020 (department profile)
+GC-0041,PSES,office-of-the-information-commissioner-of-canada/index.html,Citation only,GC-0041
 GC-0041,PSES,office-of-the-secretary-to-the-governor-general/index.html,Integrated,wave16p20:pses_departments_2018_2020 (department profile)
 GC-0041,PSES,parks-canada/index.html,Integrated,wave16p20:pses_departments_2018_2020 (department profile)
 GC-0041,PSES,privy-council-office/index.html,Integrated,wave16p20:pses_departments_2018_2020 (department profile)
@@ -2194,6 +2197,7 @@ GC-0088,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-
 GC-0088,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0088,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0088,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS05.csv.gz
+GC-0089,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,GC-0089
 GC-0089,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0089,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0089,PSC-surveys,canada-economic-development-for-quebec-regions/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
@@ -2210,6 +2214,7 @@ GC-0089,PSC-surveys,courts-administration-service/index.html,Integrated,wave6:sn
 GC-0089,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS06.csv.gz
 GC-0089,PSC-surveys,department-of-finance-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0089,PSC-surveys,department-of-justice-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
+GC-0089,PSC-surveys,elections-canada/index.html,Citation only,GC-0089
 GC-0089,PSC-surveys,environment-and-climate-change-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0089,PSC-surveys,equity-history/index.html,Integrated,wave6:snps_historical_2017_2025
 GC-0089,PSC-surveys,esdc/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
@@ -2218,14 +2223,21 @@ GC-0089,PSC-surveys,health-canada/index.html,Integrated,wave6:snps_historical_20
 GC-0089,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0089,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0089,PSC-surveys,impact-assessment-agency-of-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
+GC-0089,PSC-surveys,indian-oil-and-gas-canada/index.html,Citation only,GC-0089
 GC-0089,PSC-surveys,innovation-science-and-economic-development-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0089,PSC-surveys,library-and-archives-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
+GC-0089,PSC-surveys,military-grievances-external-review-committee/index.html,Citation only,GC-0089
 GC-0089,PSC-surveys,natural-resources-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0089,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
+GC-0089,PSC-surveys,office-of-the-correctional-investigator/index.html,Citation only,GC-0089
+GC-0089,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Citation only,GC-0089
 GC-0089,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0089,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
+GC-0089,PSC-surveys,offices-of-the-information-and-privacy-commissioners-of-canada/index.html,Citation only,GC-0089
 GC-0089,PSC-surveys,organizations.html,Integrated,wave6:snps_historical_2017_2025
 GC-0089,PSC-surveys,parole-board-of-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
+GC-0089,PSC-surveys,patented-medicine-prices-review-board-canada/index.html,Citation only,GC-0089
+GC-0089,PSC-surveys,prairies-economic-development-canada/index.html,Citation only,GC-0089
 GC-0089,PSC-surveys,privy-council-office/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0089,PSC-surveys,public-health-agency-of-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0089,PSC-surveys,public-prosecution-service-of-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
@@ -2238,52 +2250,361 @@ GC-0089,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrat
 GC-0089,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0089,PSC-surveys,staffing.html,Integrated,wave6:snps_historical_2017_2025
 GC-0089,PSC-surveys,statistics-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
+GC-0089,PSC-surveys,status-of-women-canada/index.html,Citation only,GC-0089
 GC-0089,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS06.csv.gz
 GC-0089,PSC-surveys,transport-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0089,PSC-surveys,transportation-safety-board-of-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0089,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0089,PSC-surveys,veterans-affairs-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
+GC-0089,PSC-surveys,veterans-review-and-appeal-board/index.html,Citation only,GC-0089
+GC-0090,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,canada-school-of-public-service/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,canadian-heritage/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,canadian-human-rights-commission/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,correctional-service-canada/index.html,Citation only,GC-0090
 GC-0090,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS07.csv.gz
+GC-0090,PSC-surveys,department-of-finance-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,department-of-justice-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,elections-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,environment-and-climate-change-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,global-affairs-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,indian-oil-and-gas-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,military-grievances-external-review-committee/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,natural-resources-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,office-of-the-commissioner-of-lobbying-of-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,office-of-the-correctional-investigator/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,office-of-the-public-sector-integrity-commissioner-of-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,offices-of-the-information-and-privacy-commissioners-of-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,patented-medicine-prices-review-board-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,prairies-economic-development-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,privy-council-office/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,public-health-agency-of-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,public-prosecution-service-of-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,public-safety-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,public-services-and-procurement-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,rcmp/index.html,Citation only,GC-0090
 GC-0090,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0090,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
+GC-0090,PSC-surveys,statistics-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,status-of-women-canada/index.html,Citation only,GC-0090
 GC-0090,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS07.csv.gz
+GC-0090,PSC-surveys,transport-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,transportation-safety-board-of-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,veterans-affairs-canada/index.html,Citation only,GC-0090
+GC-0090,PSC-surveys,veterans-review-and-appeal-board/index.html,Citation only,GC-0090
+GC-0091,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,canada-school-of-public-service/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,canadian-heritage/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,canadian-human-rights-commission/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,correctional-service-canada/index.html,Citation only,GC-0091
 GC-0091,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS08.csv.gz
+GC-0091,PSC-surveys,department-of-finance-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,department-of-justice-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,elections-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,environment-and-climate-change-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,global-affairs-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,natural-resources-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,offices-of-the-information-and-privacy-commissioners-of-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,prairies-economic-development-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,privy-council-office/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,public-health-agency-of-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,public-prosecution-service-of-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,public-safety-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,public-services-and-procurement-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,rcmp/index.html,Citation only,GC-0091
 GC-0091,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0091,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
+GC-0091,PSC-surveys,statistics-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,status-of-women-canada/index.html,Citation only,GC-0091
 GC-0091,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS08.csv.gz
+GC-0091,PSC-surveys,transport-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,transportation-safety-board-of-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,veterans-affairs-canada/index.html,Citation only,GC-0091
+GC-0091,PSC-surveys,veterans-review-and-appeal-board/index.html,Citation only,GC-0091
+GC-0092,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,canada-school-of-public-service/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,canadian-heritage/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,canadian-human-rights-commission/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,correctional-service-canada/index.html,Citation only,GC-0092
 GC-0092,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS09.csv.gz
+GC-0092,PSC-surveys,department-of-finance-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,department-of-justice-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,elections-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,environment-and-climate-change-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,global-affairs-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,indian-oil-and-gas-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,natural-resources-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,offices-of-the-information-and-privacy-commissioners-of-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,prairies-economic-development-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,privy-council-office/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,public-health-agency-of-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,public-prosecution-service-of-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,public-safety-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,public-services-and-procurement-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,rcmp/index.html,Citation only,GC-0092
 GC-0092,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0092,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
+GC-0092,PSC-surveys,statistics-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,status-of-women-canada/index.html,Citation only,GC-0092
 GC-0092,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS09.csv.gz
+GC-0092,PSC-surveys,transport-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,transportation-safety-board-of-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,veterans-affairs-canada/index.html,Citation only,GC-0092
+GC-0092,PSC-surveys,veterans-review-and-appeal-board/index.html,Citation only,GC-0092
+GC-0093,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,canada-school-of-public-service/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,canadian-heritage/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,canadian-human-rights-commission/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,correctional-service-canada/index.html,Citation only,GC-0093
 GC-0093,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS10.csv.gz
+GC-0093,PSC-surveys,department-of-finance-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,department-of-justice-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,elections-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,environment-and-climate-change-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,global-affairs-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,indian-oil-and-gas-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,military-grievances-external-review-committee/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,natural-resources-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,office-of-the-commissioner-of-lobbying-of-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,offices-of-the-information-and-privacy-commissioners-of-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,patented-medicine-prices-review-board-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,prairies-economic-development-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,privy-council-office/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,public-health-agency-of-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,public-prosecution-service-of-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,public-safety-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,public-services-and-procurement-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,rcmp/index.html,Citation only,GC-0093
 GC-0093,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0093,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
+GC-0093,PSC-surveys,statistics-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,status-of-women-canada/index.html,Citation only,GC-0093
 GC-0093,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS10.csv.gz
+GC-0093,PSC-surveys,transport-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,transportation-safety-board-of-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,veterans-affairs-canada/index.html,Citation only,GC-0093
+GC-0093,PSC-surveys,veterans-review-and-appeal-board/index.html,Citation only,GC-0093
+GC-0094,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,canada-school-of-public-service/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,canadian-heritage/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,canadian-human-rights-commission/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,correctional-service-canada/index.html,Citation only,GC-0094
 GC-0094,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS11.csv.gz
+GC-0094,PSC-surveys,department-of-finance-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,department-of-justice-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,elections-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,environment-and-climate-change-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,global-affairs-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,indian-oil-and-gas-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,military-grievances-external-review-committee/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,natural-resources-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,office-of-the-commissioner-of-lobbying-of-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,office-of-the-correctional-investigator/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,office-of-the-public-sector-integrity-commissioner-of-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,offices-of-the-information-and-privacy-commissioners-of-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,patented-medicine-prices-review-board-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,prairies-economic-development-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,privy-council-office/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,public-health-agency-of-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,public-prosecution-service-of-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,public-safety-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,public-services-and-procurement-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,rcmp/index.html,Citation only,GC-0094
 GC-0094,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0094,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
+GC-0094,PSC-surveys,statistics-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,status-of-women-canada/index.html,Citation only,GC-0094
 GC-0094,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS11.csv.gz
+GC-0094,PSC-surveys,transport-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,transportation-safety-board-of-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,veterans-affairs-canada/index.html,Citation only,GC-0094
+GC-0094,PSC-surveys,veterans-review-and-appeal-board/index.html,Citation only,GC-0094
+GC-0095,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,canada-school-of-public-service/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,canadian-heritage/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,canadian-human-rights-commission/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,correctional-service-canada/index.html,Citation only,GC-0095
 GC-0095,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS12.csv.gz
+GC-0095,PSC-surveys,department-of-finance-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,department-of-justice-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,elections-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,environment-and-climate-change-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,global-affairs-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,indian-oil-and-gas-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,military-grievances-external-review-committee/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,natural-resources-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,office-of-the-commissioner-of-lobbying-of-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,office-of-the-correctional-investigator/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,office-of-the-public-sector-integrity-commissioner-of-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,offices-of-the-information-and-privacy-commissioners-of-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,patented-medicine-prices-review-board-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,prairies-economic-development-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,privy-council-office/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,public-health-agency-of-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,public-prosecution-service-of-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,public-safety-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,public-services-and-procurement-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,rcmp/index.html,Citation only,GC-0095
 GC-0095,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0095,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
+GC-0095,PSC-surveys,statistics-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,status-of-women-canada/index.html,Citation only,GC-0095
 GC-0095,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS12.csv.gz
+GC-0095,PSC-surveys,transport-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,transportation-safety-board-of-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,veterans-affairs-canada/index.html,Citation only,GC-0095
+GC-0095,PSC-surveys,veterans-review-and-appeal-board/index.html,Citation only,GC-0095
 GC-0096,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/snps-2018-organization-level-report-dataset.csv
 GC-0096,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0096,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0096,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/snps-2018-organization-level-report-dataset.csv
+GC-0097,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,canada-school-of-public-service/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,canadian-heritage/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,canadian-human-rights-commission/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,correctional-service-canada/index.html,Citation only,GC-0097
 GC-0097,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS14E.csv.gz
+GC-0097,PSC-surveys,department-of-finance-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,department-of-justice-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,elections-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,environment-and-climate-change-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,global-affairs-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,indian-oil-and-gas-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,military-grievances-external-review-committee/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,natural-resources-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,office-of-the-correctional-investigator/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,offices-of-the-information-and-privacy-commissioners-of-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,patented-medicine-prices-review-board-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,prairies-economic-development-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,privy-council-office/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,public-health-agency-of-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,public-prosecution-service-of-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,public-safety-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,public-services-and-procurement-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,rcmp/index.html,Citation only,GC-0097
 GC-0097,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0097,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
+GC-0097,PSC-surveys,statistics-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,status-of-women-canada/index.html,Citation only,GC-0097
 GC-0097,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS14E.csv.gz
+GC-0097,PSC-surveys,transport-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,transportation-safety-board-of-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,veterans-affairs-canada/index.html,Citation only,GC-0097
+GC-0097,PSC-surveys,veterans-review-and-appeal-board/index.html,Citation only,GC-0097
+GC-0098,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,canada-school-of-public-service/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,canadian-heritage/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,canadian-human-rights-commission/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,correctional-service-canada/index.html,Citation only,GC-0098
 GC-0098,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS14F.csv.gz
+GC-0098,PSC-surveys,department-of-finance-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,department-of-justice-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,elections-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,environment-and-climate-change-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,global-affairs-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,indian-oil-and-gas-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,military-grievances-external-review-committee/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,natural-resources-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,office-of-the-correctional-investigator/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,offices-of-the-information-and-privacy-commissioners-of-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,patented-medicine-prices-review-board-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,prairies-economic-development-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,privy-council-office/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,public-health-agency-of-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,public-prosecution-service-of-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,public-safety-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,public-services-and-procurement-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,rcmp/index.html,Citation only,GC-0098
 GC-0098,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0098,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
+GC-0098,PSC-surveys,statistics-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,status-of-women-canada/index.html,Citation only,GC-0098
 GC-0098,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS14F.csv.gz
+GC-0098,PSC-surveys,transport-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,transportation-safety-board-of-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,veterans-affairs-canada/index.html,Citation only,GC-0098
+GC-0098,PSC-surveys,veterans-review-and-appeal-board/index.html,Citation only,GC-0098
 GC-0099,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/snps-2018-by-first-official-language-and-region-v.csv
 GC-0099,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0099,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0099,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/snps-2018-by-first-official-language-and-region-v.csv
+GC-0100,PSC-surveys,canadian-environmental-assessment-agency/index.html,Citation only,GC-0100
+GC-0100,PSC-surveys,canadian-grain-commission/index.html,Citation only,GC-0100
 GC-0100,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/snps-2018-response-profile-data.csv
+GC-0100,PSC-surveys,department-of-finance-canada/index.html,Citation only,GC-0100
+GC-0100,PSC-surveys,department-of-justice-canada/index.html,Citation only,GC-0100
+GC-0100,PSC-surveys,natural-resources-canada/index.html,Citation only,GC-0100
 GC-0100,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0100,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0100,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/snps-2018-response-profile-data.csv
@@ -2297,12 +2618,15 @@ GC-0102,PSC-surveys,competition-bureau-canada/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/snps-2018-list-of-departments.csv
 GC-0102,PSC-surveys,elections-canada/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,environment-and-climate-change-canada/index.html,Citation only,GC-0102
+GC-0102,PSC-surveys,esdc/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,federal-economic-development-agency-for-southern-ontario/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,financial-consumer-agency-of-canada/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,global-affairs-canada/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,impact-assessment-agency-of-canada/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,innovation-science-and-economic-development-canada/index.html,Citation only,GC-0102
+GC-0102,PSC-surveys,natural-resources-canada/index.html,Citation only,GC-0102
+GC-0102,PSC-surveys,natural-sciences-and-engineering-research-council-of-canada/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,public-services-and-procurement-canada/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,rcmp/index.html,Citation only,GC-0102
@@ -2310,14 +2634,93 @@ GC-0102,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/da
 GC-0102,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Citation only,GC-0102
 GC-0102,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0102,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/snps-2018-list-of-departments.csv
+GC-0102,PSC-surveys,transport-canada/index.html,Citation only,GC-0102
+GC-0102,PSC-surveys,transportation-appeal-tribunal-of-canada/index.html,Citation only,GC-0102
+GC-0103,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,canada-school-of-public-service/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,canadian-heritage/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,canadian-human-rights-commission/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,correctional-service-canada/index.html,Citation only,GC-0103
 GC-0103,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS18.csv.gz
+GC-0103,PSC-surveys,department-of-finance-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,department-of-justice-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,elections-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,environment-and-climate-change-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,global-affairs-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,indian-oil-and-gas-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,military-grievances-external-review-committee/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,natural-resources-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,office-of-the-commissioner-of-lobbying-of-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,office-of-the-correctional-investigator/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,office-of-the-public-sector-integrity-commissioner-of-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,offices-of-the-information-and-privacy-commissioners-of-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,patented-medicine-prices-review-board-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,prairies-economic-development-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,privy-council-office/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,public-health-agency-of-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,public-prosecution-service-of-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,public-safety-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,public-services-and-procurement-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,rcmp/index.html,Citation only,GC-0103
 GC-0103,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0103,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
+GC-0103,PSC-surveys,statistics-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,status-of-women-canada/index.html,Citation only,GC-0103
 GC-0103,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS18.csv.gz
+GC-0103,PSC-surveys,transport-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,transportation-safety-board-of-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,veterans-affairs-canada/index.html,Citation only,GC-0103
+GC-0103,PSC-surveys,veterans-review-and-appeal-board/index.html,Citation only,GC-0103
+GC-0104,PSC-surveys,administrative-tribunals-support-service-of-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,agriculture-and-agri-food-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,canada-school-of-public-service/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,canadian-heritage/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,canadian-human-rights-commission/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,correctional-service-canada/index.html,Citation only,GC-0104
 GC-0104,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS19.csv.gz
+GC-0104,PSC-surveys,department-of-finance-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,department-of-justice-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,elections-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,environment-and-climate-change-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,global-affairs-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,immigration-refugees-and-citizenship-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,indian-oil-and-gas-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,military-grievances-external-review-committee/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,natural-resources-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,office-of-the-commissioner-of-official-languages/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,office-of-the-privacy-commissioner-of-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,office-of-the-secretary-to-the-governor-general/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,offices-of-the-information-and-privacy-commissioners-of-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,patented-medicine-prices-review-board-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,prairies-economic-development-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,privy-council-office/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,public-health-agency-of-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,public-prosecution-service-of-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,public-safety-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,public-services-and-procurement-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,rcmp/index.html,Citation only,GC-0104
 GC-0104,PSC-surveys,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
 GC-0104,PSC-surveys,reports.html,Citation only,https://open.canada.ca/data/en/dataset/060a017e-3c68-4754-a0c7-91cd031b4480
+GC-0104,PSC-surveys,statistics-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,status-of-women-canada/index.html,Citation only,GC-0104
 GC-0104,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2018/CFPPSC_SNPS19.csv.gz
+GC-0104,PSC-surveys,transport-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,transportation-safety-board-of-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,veterans-affairs-canada/index.html,Citation only,GC-0104
+GC-0104,PSC-surveys,veterans-review-and-appeal-board/index.html,Citation only,GC-0104
 GC-0105,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0105,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0105,PSC-surveys,canada-economic-development-for-quebec-regions/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
@@ -2755,6 +3158,7 @@ GC-0121,PSC-surveys,workbook-browser.html,Integrated (dedicated),data/snps-wave1
 GC-0121,PSC-surveys,youth-and-students/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,youth/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0122,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0122,PSC-surveys,canadian-environmental-assessment-agency/index.html,Citation only,GC-0122
 GC-0122,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0122,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0122,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
@@ -2769,6 +3173,8 @@ GC-0122,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-1
 GC-0122,PSC-surveys,staffing.html,Integrated,wave12snps23:snps2023_gender
 GC-0122,PSC-surveys,women-femmes/index.html,Integrated,wave12snps23:snps2023_gender
 GC-0123,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated,wave12snps23:snps2023_disability
+GC-0123,PSC-surveys,canadian-environmental-assessment-agency/index.html,Citation only,GC-0123
+GC-0123,PSC-surveys,canadian-grain-commission/index.html,Citation only,GC-0123
 GC-0123,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0123,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0123,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
