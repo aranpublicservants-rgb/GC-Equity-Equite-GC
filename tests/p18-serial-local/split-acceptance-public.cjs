@@ -12,7 +12,7 @@ const disability = require('./disability-case.cjs');
 const BASE = 'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/';
 const RELEASE = process.env.GCE_DEPLOYED_SHA || '';
 const DIS_ROUTE = 'accessibility-inclusion/disability-data.html';
-const DIS_BLOB = '67520f6f989566dba54ea3d9246848919cb47089';
+const DIS_BLOB = 'ae03fa1e3257912aabdaeacc32aa42c622970429';
 const COMMON = ['assets/aran-design.css','gc-shared-shell.css','gc-shared-shell.js'];
 const B08_ASSETS = new Set([
   'barrier-comparisons/','barrier-comparisons/barrier-aran-reader.css','barrier-comparisons/barrier-aran-reader.js',
@@ -47,6 +47,7 @@ function attest(u, expectedHash) {
   assert.equal(gitBlob(await fs.readFile('barrier-comparisons/index.html')), B08_BLOB);
   assert.equal(gitBlob(await fs.readFile(DIS_ROUTE)), DIS_BLOB);
   assert.equal(gitBlob(await fs.readFile('data/wave6-historical-2026-12/wave6-summary.json')), '7693b10c21f0e7d131e8884ebfad762c441be286');
+  assert.equal(gitBlob(await fs.readFile('assets/gc-waves-evidence.js')), 'f74e06a7193b16667e255819a69c2b2a2174dfa7');
   for(const [f,expect] of Object.entries(RAW)) {
     const bytes = await fs.readFile(f);
     assert.equal(bytes.length,expect.bytes);

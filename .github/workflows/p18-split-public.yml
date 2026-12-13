@@ -33,9 +33,9 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GCE_DEPLOYED_SHA"
           script=tests/p18-serial-local/split-acceptance-public.cjs
-          if test "$(git rev-parse HEAD^)" = "83fb5fcfa39ea8c5fe29d6671caa0c6f27bbb3a7" \
+          if test "$(git rev-parse HEAD^)" = "294510b7dfe719ee520d4acdb4b6dedcd1bc6205" \
             && ! git cat-file -e "HEAD^:$script" 2>/dev/null \
-            && test "$(git rev-parse "HEAD:$script")" = "1b19b03a626bb9d564ba42f4088d0f3350bd6e4d" \
+            && test "$(git rev-parse "HEAD:$script")" = "b5ffaa03c774392e70ae2457e26ad14f801e9000" \
             && test "$(git rev-parse HEAD:tests/p18-serial-local/serial-browser.cjs)" = "0dab5281f25af575722c6fb2f23dce03cd5148d4" \
             && test "$(git rev-parse HEAD:tests/p18-serial-local/csv-receipts.cjs)" = "6c2bb84ba9700dbae9c10906b183e031c58ea477" \
             && test "$(git rev-parse HEAD:tests/p18-serial-local/b08-case.cjs)" = "7b2a6b8e13982c49d0db4cfe618b04dc572da289" \

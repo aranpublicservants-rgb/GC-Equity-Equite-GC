@@ -1013,3 +1013,5 @@ Local English and French homepage and directory reports were byte-identical at 3
 - The loopback tests passed eight Chromium cases on the two routes at phone and desktop widths in both languages, including the exact native downloads. See [loopback evidence](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/49089749301/job/151003333538). Added a separate post-deployment check for rendered public links and guarded direct CSV endpoints only. It never triggers native live download clicks or closes EXC-06.
 
 - Re-pinned to signed main `83fb5fcfa39ea8c5fe29d6671caa0c6f27bbb3a7` after #982. The Disability Data page changed, but its complete bilingual intersectional section and the two original reprisal CSVs are unchanged. Fresh exact loopback and PR checks required before release.
+
+- Re-pinned after Wave 13 to signed `294510b7dfe719ee520d4acdb4b6dedcd1bc6205`. The complete disability reprisal section and CSVs are unchanged. The Compare Workplace Barriers page and Wave 6 data are unchanged; the shared renderer now restores keyboard focus after a redraw. Fresh loopback and full PR checks required.

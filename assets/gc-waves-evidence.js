@@ -648,6 +648,11 @@
       mount.className = "gce-wv-block";
       // Preserve the same AR1 detail controls and selection across parent renders.
       if (detailHost?.parentNode === mount) detailHost.remove();
+      // A keyboard user may be on a control inside this mount when it redraws (for example a download
+      // link in the placeholder when the data finishes loading). Remember it so focus is not dropped
+      // to the top of the page.
+      const hadFocus = mount.contains(document.activeElement) ? document.activeElement : null;
+      const hadFocusId = hadFocus && hadFocus.id && hadFocus.id.startsWith(uid + "-") ? hadFocus.id.slice(uid.length + 1) : "";
       mount.innerHTML =
         '<div class="gce-wv-head"><' +
         headingTag +
@@ -762,6 +767,15 @@
           focusAfterRender = "phone-more";
           render();
         });
+      }
+      if (!focusAfterRender && hadFocus && !mount.contains(document.activeElement)) {
+        const same = hadFocusId && document.getElementById(uid + "-" + hadFocusId);
+        if (same) {
+          same.focus({preventScroll: true});
+        } else {
+          const firstControl = mount.querySelector("select,button,a[href],input:not([type=hidden])");
+          if (firstControl) firstControl.focus({preventScroll: true});
+        }
       }
       if (focusAfterRender) {
         // Keep keyboard and screen reader users where they were after the table grows.
