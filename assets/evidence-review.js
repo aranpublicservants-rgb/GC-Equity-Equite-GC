@@ -48,9 +48,7 @@ function labels(){
  document.querySelectorAll('[data-placeholder-en][data-placeholder-fr]').forEach(el=>el.setAttribute('placeholder',el.dataset[fr()?'placeholderFr':'placeholderEn']));
  document.querySelectorAll('[data-home-en][data-home-fr]').forEach(el=>el.textContent=el.dataset[fr()?'homeFr':'homeEn']);
  document.querySelectorAll('.site-header a[href],footer a[href]').forEach(a=>{if(a.hostname===location.hostname||!a.hostname){if(a.id==='home-link'||a.id==='footer-home'||a.closest('nav'))a.href=localHref(new URL(a.href,location.href).pathname.split('/').pop()+(new URL(a.href,location.href).hash||''));}});
- $('language-switch').textContent=fr()?'English':'Français';
- $('language-switch').lang=fr()?'en':'fr';
- document.title=t('Evidence quality review: 50 checks | GC Equity','Examen de la qualité des données : 50 vérifications | Équité-GC');
+ const sw=$('language-switch');if(sw){sw.textContent=fr()?'English':'Français';sw.lang=fr()?'en':'fr';}
  learningLinks();quizRefresh();
 }
 function statusSelect(check){
@@ -165,7 +163,9 @@ async function load(){
   data=body;$('download-review').disabled=false;$('copy-review').disabled=false;render();
  }catch(e){$('review-list').replaceChildren(make('p','empty',S[lang()].retry));$('review-list').setAttribute('aria-busy','false');msg(S[lang()].retry);}
 }
-$('language-switch').addEventListener('click',switchLanguage);
+$('language-switch')?.addEventListener('click',switchLanguage);
+/* Inside data-coverage.html the page's own language switch changes the document language; follow it without losing selections or notes. */
+let shownLang=lang();new MutationObserver(()=>{if(lang()!==shownLang){shownLang=lang();labels();render();msg('');}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 $('review-query').addEventListener('input',render);
 $('review-group').addEventListener('change',render);
 $('review-status-filter').addEventListener('change',render);

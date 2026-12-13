@@ -129,7 +129,7 @@ def front_door(lang):
         ('Besoin d’aide au travail?', 'Assistant de recours', 'Mesures d’adaptation', 'Syndicat ou convention collective') if is_fr else
         ('Need help at work?', 'Recourse Assistant', 'Workplace accommodation', 'Union or collective agreement')
     )
-    routes = (f'../../recourse/companion/?lang={lang}', f'../../duty-to-accommodate/?lang={lang}#employees',
+    routes = (f'../../recourse/?lang={lang}#guided-support', f'../../duty-to-accommodate/?lang={lang}#employees',
               f'../../recourse/?lang={lang}#union')
     links = ' · '.join(f'<a href="{E(url)}">{E(label)}</a>' for label, url in zip(labels[1:], routes))
     return f'<p class="isc-help-first"><strong>{E(labels[0])}</strong> {links}</p>'

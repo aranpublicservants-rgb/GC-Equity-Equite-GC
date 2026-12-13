@@ -720,12 +720,6 @@
     "group": "departments"
   },
   {
-    "path": "evidence-review.html",
-    "en": "Evidence quality review: 50 checks",
-    "fr": "Examen de la qualité des données : 50 vérifications",
-    "group": "resources"
-  },
-  {
     "path": "explorer.html",
     "en": "Public Service Equity Data Explorer",
     "fr": "Explorateur des données sur l’équité dans la fonction publique",
@@ -1401,12 +1395,6 @@
     "path": "recourse/cases/static.html",
     "en": "Static decision library",
     "fr": "Bibliothèque de décisions (version statique)",
-    "group": "rights"
-  },
-  {
-    "path": "recourse/companion/",
-    "en": "Recourse Assistant",
-    "fr": "Assistant de recours",
     "group": "rights"
   },
   {

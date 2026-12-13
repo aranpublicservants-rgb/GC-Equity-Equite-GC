@@ -6,7 +6,8 @@ const vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
 const text=p=>fs.readFileSync(path.join(root,p),'utf8');
 const data=JSON.parse(text('data/evidence-review-50.json'));
-const html=text('evidence-review.html');
+const html=text('assets/evidence-review-section.html'); // folded into data-coverage.html on 2026-12-13
+const coverage=text('data-coverage.html');
 const script=text('assets/evidence-review.js');
 const css=text('assets/evidence-review.css');
 const dashboard=text('gc-dashboard.js');
@@ -36,13 +37,13 @@ for(const row of data.checks){
  if(anchor)assert.ok(text(filename).includes('id="'+anchor+'"'),'missing linked anchor: '+row.url);
  assert.ok(!/https?:\/\/|\b(?:personal|medical)\s+(?:email|address)\b/i.test(row.url));
 }
-for(const id of ['review-main','language-switch','review-query','review-group','review-status-filter','review-list','download-review','copy-review','clear-review','print-review','review-count','review-message']){
+assert.ok(coverage.includes('id="evidence-review"')&&coverage.includes('assets/evidence-review.js'),'review section missing from data-coverage.html');
+for(const id of ['review-query','review-group','review-status-filter','review-list','download-review','copy-review','clear-review','print-review','review-count','review-message']){
  assert.ok(html.includes('id="'+id+'"'),'missing UI control '+id);
 }
-assert.ok(homepage.includes('href="evidence-review.html"'),'main-page link absent');
-assert.ok(workspace.includes("localized('evidence-review.html')"),'sitewide link absent');
+assert.ok(homepage.includes('href="evidence-review.html"')||homepage.includes('data-coverage.html#evidence-review'),'main-page link absent');
+assert.ok(workspace.includes("localized('data-coverage.html#evidence-review')"),'sitewide link absent');
 assert.ok(html.includes('data-fr=')&&html.includes('data-en='),'static labels not bilingual');
-assert.ok(html.includes('data-aria-fr=')&&html.includes('data-aria-en='),'navigation aria labels not bilingual');
 assert.ok(html.includes('href="sources.html"'),'missing source fallback');
 assert.ok(script.includes("const selected=new Map(),notes=new Map()"),'review is not in memory');
 assert.ok(!/localStorage\.setItem|sessionStorage\.setItem|sendBeacon|fetch\(['"]https?:/.test(script),'review must not transmit or retain notes');
