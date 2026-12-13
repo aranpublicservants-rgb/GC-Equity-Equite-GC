@@ -39,7 +39,17 @@ async function verifyAds({page,base,lang,width,native=false}){
  assert.equal(await box.locator('#st-annual-year').count(),0);
  assert.equal(await type.inputValue(),'all');
  if(width===320){
-   const size=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
+   const size=await page.evaluate(()=>{
+     const doc=document.documentElement,w=doc.clientWidth,s=doc.scrollWidth;
+     const d=e=>{const a=getComputedStyle(e),r=e.getBoundingClientRect();
+       return [e.tagName,e.id,String(e.className).slice(0,140),Math.round(r.left),Math.round(r.right),
+        e.clientWidth,e.scrollWidth,a.whiteSpace,a.overflowX,a.minWidth,a.maxWidth];};
+     const tags=s>w+3?[...document.querySelectorAll('body *')]
+       .filter(e=>e instanceof HTMLElement&&!e.closest('[hidden],table,pre,[class*=scroll]')&&e.getBoundingClientRect().right>w+3)
+       .sort((x,y)=>y.getBoundingClientRect().right-x.getBoundingClientRect().right).slice(0,12).map(d):[];
+     const shell=s>w+3?[...document.querySelectorAll('#gcw-header, #gce-global-shell, .gce-workspace-tools .gcw-nav, .gce-workspace-tools .gcw-tools-menu>summary, #st-annual-reader')].map(d):[];
+     return {w,s,tags,shell};
+   });
    assert.ok(size.s<=size.w+3,'Staffing must not scroll sideways: '+JSON.stringify(size));
  }
  assert.match(await box.locator('#st-annual-edition-note').innerText(),lang==='fr'?/Fichier partiel/:/Partial 2026 to 2027 fiscal-year file/);
