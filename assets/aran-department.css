@@ -45,6 +45,13 @@
     margin:0 0 18px!important;padding:0!important;border:0!important;background:none!important;
   }
   body.gce-aran-dept article > section h3 {font-size:1.25rem;font-weight:650;line-height:1.23;margin:28px 0 12px}
+  /* Seven standard sections (department-page.js): a standard heading, then its existing sections one level down */
+  body.gce-aran-dept article > .dp-standard-heading {font-size:1.6rem;font-weight:650;line-height:1.23;letter-spacing:-.02em;color:var(--aran-ink);margin:0 0 20px;padding-top:32px;border-top:1px solid var(--aran-red);scroll-margin-top:170px}
+  body.gce-aran-dept article > .dp-standard-heading:first-child {border-top:0;padding-top:0}
+  body.gce-aran-dept article > .dp-standard-heading + section, body.gce-aran-dept article > .dp-standard-heading + .dp-selectors + section {border-top:0!important;padding-top:0!important}
+  body.gce-aran-dept article > section.dp-standard-member:not(.dp-standard-first) {border-top:1px solid var(--aran-line)!important;padding-top:24px!important;margin-bottom:28px!important}
+  body.gce-aran-dept article > section.dp-standard-member > h2 {font-size:1.2rem!important;margin:0 0 14px!important}
+  body.gce-aran-dept article > section.dp-standard-member h3 {font-size:1.08rem}
   body.gce-aran-dept article > section .lead {font-size:1.06rem;color:#2d4d65}
   body.gce-aran-dept :is(.source,p.source) {font-size:.83rem;color:var(--aran-muted)}
 
@@ -74,7 +81,7 @@
   /* Explicit dark: keep the ARAN layout on dark surfaces */
   html:is([data-theme=dark],[data-gce-display-theme=dark]) body.gce-aran-dept {
     & .page-heading {background:#16283a!important}
-    & #main .page-heading h1, & #main article > section > h2, & #main #gce-local-tools > section > h2 {color:#f3f7fa!important}
+    & #main .page-heading h1, & #main article > section > h2, & #main article > .dp-standard-heading, & #main #gce-local-tools > section > h2 {color:#f3f7fa!important}
     & #main :is(details > summary, nav.contents summary, nav.contents a) {color:#cfe6f8!important}
     & .page-heading h1 + p, & .page-heading .gce-global-note {color:#d8e3ec!important}
     & .page-heading .eyebrow {color:#f0a3ad!important}
@@ -92,6 +99,8 @@
   body.gce-aran-dept .page-grid {grid-template-columns:minmax(0,1fr)!important}
   body.gce-aran-dept nav.contents {border-inline-start:0!important;padding:0!important}
   body.gce-aran-dept article > section > h2, body.gce-aran-dept #gce-local-tools > section > h2 {font-size:1.45rem!important}
+  body.gce-aran-dept article > .dp-standard-heading {font-size:1.45rem}
+  body.gce-aran-dept article > section.dp-standard-member > h2 {font-size:1.15rem!important}
 }
 @media (forced-colors:active) {
 }
