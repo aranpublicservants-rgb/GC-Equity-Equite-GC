@@ -35,8 +35,8 @@ jobs:
           script=tests/branch-equity-plain/public.cjs
           if test "$(git rev-parse HEAD^)" = "c7acd06204dd5bd4f3d71ea47d466dfde480615a" \
             && ! git cat-file -e "HEAD^:$script" 2>/dev/null \
-            && test "$(git rev-parse HEAD:tests/branch-equity-plain/public.cjs)" = "c0c2915b3845c7c7b63e3037350170ed8914d381" \
-            && test "$(git rev-parse HEAD:tests/branch-equity-plain/case.cjs)" = "610a7a2e3cd01041a3f5c290b58fc9c8a36744b1" \
+            && test "$(git rev-parse HEAD:tests/branch-equity-plain/public.cjs)" = "62b68ddb613e9070ca5eb9a1d1bce3546326218d" \
+            && test "$(git rev-parse HEAD:tests/branch-equity-plain/case.cjs)" = "c7f474af38d0557c12e5779f5033248736dd079a" \
             && test "$(git rev-parse HEAD:tests/p18-isc-indigenous-local/receipt.cjs)" = "8567cf0e21a094683c6bd5319f3c568bee2fb053" \
             && test "$(git rev-parse HEAD:tests/p18-serial-local/serial-browser.cjs)" = "0dab5281f25af575722c6fb2f23dce03cd5148d4" \
             && test "$(git rev-parse HEAD:branch-equity.html)" = "86a030b84be4e83386f11235f3cc36994af1f144" \

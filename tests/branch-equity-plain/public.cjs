@@ -9,7 +9,7 @@ const release=process.env.GCE_DEPLOYED_SHA||'';
 async function main(){
  assert.match(release,/^[a-f0-9]{40}$/);
  const fsx=await fixtures();
- assert.equal(fsx.assets.size,21);
+ assert.equal(fsx.assets.size,22);
  await serialCases({base,chromium,release,cases:[{
   name:'Branch-equity-comparisons-and-availability',assets:fsx.assets,
   run:async opts=>{

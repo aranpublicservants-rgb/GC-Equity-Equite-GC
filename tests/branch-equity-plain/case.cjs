@@ -10,7 +10,7 @@ const coverage='#gce-placed-branch-q65-coverage';
 const dataAssets={manifest:dataPath,index:orgIndex,coverageCsv};
 const top='#q65-comparisons';
 const exact=new Set([route,'gc-workspace.css','gc-workspace.js','gc-shared-shell.css','gc-shared-shell.js',
- 'assets/aran-shell.css','assets/aran-workspace.css','assets/aran-shell.js','assets/gc-waves-evidence.js',
+ 'assets/aran-shell.css','assets/aran-workspace.css','assets/aran-shell.js','assets/gc-waves-evidence.js','assets/branch-q65-gaps.js',
  dataPath,orgIndex,coverageCsv,'data/view-summaries.json']);
 const srcDigest='822febc55b68564378ed1ef4a13a816284eb019d';
 const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
