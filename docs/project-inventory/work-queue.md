@@ -1034,3 +1034,8 @@ The dedicated DTA loopback job `151127915952` on `95f8a5171cf0bbe11a1b71c60bfe18
 ### W-008: Priority 18 B06 Indigenous workplace results at ISC
 
 The existing #983 publication displays 28 source-verified results and four not-published results across two Indigenous groups at ISC. This verification-only change pins the bilingual pages and targeted assets on signed `171a1fc4bc6cf382341c1a547d3c8ba9e6225756`. Local and separately guarded exact public cases check both group bookmarks and generated export contents without following a source link or activating a download. No data or website page is changed. Rendered tests and EXC-06 publication evidence are pending.
+
+
+### W-008: Restore published Black workforce flow shares
+
+On signed `741b076bd32730612f816a1c665319754ecda7ca`, the Black option requested `b` while the original 2024-25 GC-0355 core public administration workforce share series uses `black`. The dashboard therefore labelled all four Black metrics as unpublished. The view now maps only that option to the original series. Published shares are 5.1% of the workforce as of March 31, 2025, plus 6.4% of hires, 5.8% of promotions and 4.0% of separations in fiscal year 2024-25. These are shares, not rates or counts. The aggregate racialized series and all other groups remain separate and unchanged. Signed source comparison and the detached rendering and CSV functions passed; real bilingual browser, exact CI and same-release production checks remain pending.
