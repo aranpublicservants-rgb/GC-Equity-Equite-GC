@@ -41,7 +41,7 @@ async function verifyAds({page,base,lang,width,native=false}){
  assert.match(await box.locator('#st-annual-edition-note').innerText(),lang==='fr'?/Fichier partiel/:/Partial 2026 to 2027 fiscal-year file/);
  assert.match(await box.locator('#st-dashboard-coverage').innerText(),/1[\s,]?405/);
  const loc=lang==='fr'?2:1;
- const read=()=>box.locator('table tbody tr').evaluateAll(rs=>rs.map(r=>[r.cells[0].innerText.trim(),r.cells[2].innerText.trim()]));
+ const read=()=>box.locator('table tbody tr').evaluateAll(rs=>rs.map(r=>[r.cells[0].textContent.trim(),r.cells[2].innerText.trim()]));
  const compare=async expected=>{
    const current=await read();
    assert.equal(current.length,expected.length);
