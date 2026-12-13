@@ -53,7 +53,7 @@ async function verifyAds({page,base,lang,width,native=false}){
    assert.ok(size.s<=size.w+3,'Staffing must not scroll sideways: '+JSON.stringify(size));
    const tools=page.locator('#gce-global-shell .gce-workspace-tools .gcw-tools-menu>summary').first();
    const menu=page.locator('#gce-global-shell .gce-aran-menu>summary:visible').first();
-   if(!await tools.isVisible()&&await menu.isVisible()){await menu.focus();await menu.press('Enter');}
+   if(await menu.isVisible()&&!await menu.evaluate(e=>e.parentElement.open)){await menu.focus();await menu.press('Enter');}
    await tools.waitFor({state:'visible'});
    await tools.focus();await tools.press('Enter');
    assert.equal(await tools.evaluate(e=>e.parentElement.open),true);
