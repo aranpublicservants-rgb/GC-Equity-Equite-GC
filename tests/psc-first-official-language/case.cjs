@@ -66,7 +66,12 @@ async function verify({page,base,lang,width,native=false,noJS=false}){
  await f('find').fill('no approved employer matches this text');
  assert.equal(await p.locator('tbody tr').count(),0);
  assert.equal(await p.locator('[data-fol-filtered]').isVisible(),false);
- assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ const size=await page.evaluate(()=>{
+   const width=document.documentElement.clientWidth,total=document.documentElement.scrollWidth;
+   const outside=total>width+1?[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>width+1&&!e.closest('.cta-scroll, [hidden]')).slice(-9).map(e=>[e.tagName,e.id||e.className,Math.round(e.getBoundingClientRect().right)]):[];
+   return {width,total,viewport:innerWidth,outside};
+ });
+ assert.ok(size.total<=size.width+1,JSON.stringify(size));
  return {lang,width,originalSha:hash(raw),organizations:91,years:16,realZeroVerified:true,nativeCsv:csv};
 }
 module.exports={anchor,route,source,assets,verify};

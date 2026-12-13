@@ -36,11 +36,11 @@ jobs:
           if test "$(git rev-parse HEAD^)" = "652811d7f488d1a286d2d74e9f13f8b815e68281" \
             && ! git cat-file -e "HEAD^:$script" 2>/dev/null \
             && test "$(git rev-parse HEAD:tests/psc-first-official-language/public.cjs)" = "74afe1662065624a946e00f54f649477afb45b0c" \
-            && test "$(git rev-parse HEAD:tests/psc-first-official-language/case.cjs)" = "cb6b2bda1d6fe6b41272d9751e26122fea8cea7b" \
+            && test "$(git rev-parse HEAD:tests/psc-first-official-language/case.cjs)" = "8ea948faeb6904c4f82f7b995f75d69e3c2a929d" \
             && test "$(git rev-parse HEAD:tests/p18-isc-indigenous-local/receipt.cjs)" = "8567cf0e21a094683c6bd5319f3c568bee2fb053" \
             && test "$(git rev-parse HEAD:tests/p18-serial-local/serial-browser.cjs)" = "0dab5281f25af575722c6fb2f23dce03cd5148d4" \
-            && test "$(git rev-parse HEAD:staffing.html)" = "eb87a67baf78e142593ff4d5ddd9e8d76f2743c6" \
-            && test "$(git rev-parse HEAD:assets/gc-psc-first-official-language.js)" = "c94755bfe3fd85ae82f74a5813d0c23c77410720" \
+            && test "$(git rev-parse HEAD:staffing.html)" = "b273bd2dc087d81d315ee58c7fd8fff64c7c0e69" \
+            && test "$(git rev-parse HEAD:assets/gc-psc-first-official-language.js)" = "db1339281bbddd9dcda2a473a27d93c06377cb1e" \
             && test "$(git rev-parse HEAD:data/psc/demo_fol.csv)" = "fe1e4f8112c452fbfbd089b1c3864e18cbb61870"; then
             echo "verify=true" >> "$GITHUB_OUTPUT"
           else

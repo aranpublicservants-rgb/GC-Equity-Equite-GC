@@ -86,7 +86,7 @@ const localizedSources=link(source.methodologyEn,escape(copy.en.methods),{lang:'
 
 function template(){
  return '<section id="'+ID+'" class="cta-section" aria-labelledby="'+ID+'-title" data-no-visual>'+
- '<style>#'+ID+'{border-top:2px solid #B23844;padding-top:1rem;min-width:0}#'+ID+' [hidden]{display:none!important}:is(html[lang^="fr"] #'+ID+' .gce-next-en,html:not([lang^="fr"]) #'+ID+' .gce-next-fr){display:none}#'+ID+' [data-fol-filters]{display:flex;flex-wrap:wrap;gap:1rem;margin-block:1rem}#'+ID+' label{display:block}#'+ID+' :is(select,input){max-width:100%;min-height:2.75rem}#'+ID+' .cta-scroll{max-width:100%}#'+ID+' th{white-space:normal}#'+ID+' tbody td{text-align:end}#'+ID+' .num{white-space:nowrap}</style>'+
+ '<style>#'+ID+'{border-top:2px solid #B23844;padding-top:1rem;min-width:0}#'+ID+' [hidden]{display:none!important}:is(html[lang^="fr"] #'+ID+' .gce-next-en,html:not([lang^="fr"]) #'+ID+' .gce-next-fr){display:none}#'+ID+' [data-fol-filters]{display:flex;flex-wrap:wrap;gap:1rem;margin-block:1rem}#'+ID+' [data-fol-filters]>div{flex:1 1 12rem;min-inline-size:0;max-inline-size:100%}#'+ID+' label{display:block;overflow-wrap:anywhere}#'+ID+' :is(select,input){box-sizing:border-box;display:block;inline-size:100%;min-inline-size:0;max-inline-size:100%;min-height:2.75rem}#'+ID+' .cta-scroll{inline-size:100%;min-inline-size:0;max-inline-size:100%;overflow-x:auto}#'+ID+' th{white-space:normal}#'+ID+' tbody td{text-align:end}#'+ID+' .num{white-space:nowrap}</style>'+
  '<h2 id="'+ID+'-title">'+paired('title')+'</h2><p>'+paired('intro')+'</p><p>'+paired('note')+'</p>'+
  '<p data-fol-partial hidden>'+paired('partial')+'</p>'+
  '<div role="group" aria-labelledby="'+ID+'-filter-title" data-fol-filters hidden>'+
