@@ -9,7 +9,8 @@
  const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const missing=/^(?:x|\*|9999|suppressed.*|supprime.*|not published.*|non publie.*|not applicable.*|sans objet.*|unavailable.*|non disponible.*|no benchmark.*|aucun.*|n\/a|\.\.)$/i;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const isPeriod=s=>/^(?:year|annee|exercice|fiscal.?year|survey.?year|surveyr|period|periode|reporting period|reference period|month|mois|date|month_end_date|month_year_e)$/i.test(norm(s));
+ // A period heading may carry a reference date, for example "Year (March 31)" or "Au 31 mars".
+ const isPeriod=s=>{const t=norm(s).replace(/\s*\([^)]*\)$/,'');return /^(?:year|annee|exercice|fiscal.?year|survey.?year|surveyr|period|periode|reporting period|reference period|month|mois|date|month_end_date|month_year_e)$/i.test(t)||/^(?:as (?:at|of) march 31|au 31 mars)$/.test(t);};
  const difference=s=>/difference|ecart|percentage.point|points? de pourcentage/.test(norm(s));
  function numeric(v,lang='en',allowNegativeOne=false){
   if(v===null||v===undefined)return null;
@@ -254,14 +255,25 @@
   }
   // Keep dense extracts and reference tables as tables. Open concise, unambiguous
   // charts in the page flow without making readers open a chart or change a filter.
+  // Department profiles and every page built on the shared shell open the chart beside its table.
+  // Interactive tools that draw their own results keep the View chart control.
+  const sharedShell=()=>!!doc.querySelector('script[src*="gc-shared-shell.js"]');
   function departmentReading(table,p,state,older){
-   if(!doc.body.classList.contains('gce-department-standard')||
-      table.closest('details,.dp-data-view,.gce-data-block,.gce-org-source,.library,.branch-explorer,[data-no-visual]')||
+   if(!(doc.body.classList.contains('gce-department-standard')||sharedShell())||
+      table.closest('details,.dp-data-view,.gce-data-block,.gce-org-source,.library,.branch-explorer,.psx-output,#gce-branch-output,.wda-section,[data-gce-chart-toggle],[data-no-visual]')||
       older?.matches('.dp-bars,.isc-bars,.gce-profile-chart,.evidence-chart')||
-      state.kind!=='bars'||p.rows.length<2||p.rows.length>12)return false;
-   const pts=points(p,{...state,compare:''});
-   return pts.uniqueCategories&&pts.rows.every(r=>r.label.trim()&&r.label.length<=230)&&
-    pts.rows.filter(r=>r.values[0]!==null).length>=2&&pts.rows.every(r=>r.values[0]===null||r.values[0]>=0);
+      state.kind!=='bars'||p.rows.length<2)return false;
+   const pts=points(p,{...state,compare:'',limit:250});
+   if(!pts.uniqueCategories||!pts.rows.every(r=>r.label.trim()&&r.label.length<=230)||pts.rows.filter(r=>r.values[0]!==null).length<2)return false;
+   // Start from a published value, not a difference column, when the table has one.
+   const first=p.metrics.find(m=>m.index===Number(state.measure));
+   if(first?.kind==='points'){const plain=p.metrics.find(m=>m.kind!=='points');if(plain){state.measure=plain.index;state.compare='';}}
+   // Year columns (for example 2022 and 2024) open as the earliest and latest years side by side.
+   const years=periodColumns(p);
+   if(years.length>=2&&years.some(m=>m.index===Number(state.measure))){state.measure=years[0].index;state.yearCompare=years[years.length-1].index;}
+   // A table with one row per year or period opens as a line chart.
+   if(p.rows.length>=3&&p.rows.length<=60&&trendAllowed(p,pts)){state.kind='trend';if(p.rows.length>40)state.limit=100;return true;}
+   return p.rows.length<=40&&pts.rows.every(r=>r.values[0]===null||r.values[0]>=0);
   }
   function phoneBars(p,pts){
    const l=p.lang,m=pts.metrics[0],v=pts.rows.flatMap(r=>r.values).filter(finite),max=m.kind==='percent'?100:Math.max(1,...v);
@@ -286,6 +298,7 @@
    if(reading){
     host.classList.add('dv-reading');
     if(!representationGap(p))state.compare='';
+    if(state.yearCompare!=null){state.compare=state.yearCompare;delete state.yearCompare;}
     if(!doc.getElementById('prefer-tables')?.checked&&!doc.body.matches('.dp-tables-only,.prefer-tables'))state.view='both';
    }
    const w={table,host,wrapper,state,p,reading,signature:'',controls:null,dirty:false,optionsOpen:false};host._gceSourceTable=table;widgets.set(table,w);active.add(w);if(lazy)lazy.observe(host);build(w);return w;
@@ -298,7 +311,7 @@
    host.replaceChildren();const id='dv-'+(++sequence),toolbar=node('div','dv-toolbar'),group=node('div','dv-views');group.setAttribute('role','group');group.setAttribute('aria-label',L(l,'View this dataset','Afficher ce jeu de données'));
    const views={};for(const mode of ['table','chart','both']){const b=node('button','',L(l,{table:'Table',chart:'Chart',both:'Both'}[mode],{table:'Tableau',chart:'Graphique',both:'Les deux'}[mode]));b.type='button';b.dataset.dvAction='view-'+mode;b.setAttribute('aria-pressed',String(state.view===mode));b.addEventListener('click',()=>{state.view=mode;if(mode!=='table')closeOtherPlots(w);display(w);});group.append(b);views[mode]=b;}
    toolbar.append(group);
-   if(!w.central&&!w.reading){const open=node('button','dv-open-explorer',L(l,'Open in chart explorer','Ouvrir dans l’explorateur de graphiques'));open.type='button';open.dataset.dvAction='open-explorer';open.addEventListener('click',()=>{mountExplorer();if(explorer){w.state.view='table';display(w);explorer.panel.open=true;refreshExplorer(w.table);explorer.panel.scrollIntoView({block:'start'});explorer.dataset.focus();}});toolbar.append(open);}
+   if(!w.central){const open=node('button','dv-open-explorer',L(l,'Open in chart explorer','Ouvrir dans l’explorateur de graphiques'));open.type='button';open.dataset.dvAction='open-explorer';open.addEventListener('click',()=>{mountExplorer();if(explorer){if(!w.reading){w.state.view='table';display(w);}explorer.panel.open=true;refreshExplorer(w.table);explorer.panel.scrollIntoView({block:'start'});explorer.dataset.focus();}});toolbar.append(open);}
    let localOptions=null,localSummary=null;
    if(w.reading){
     localOptions=node('details','dv-reading-options');localOptions.open=!!w.optionsOpen;
@@ -360,7 +373,7 @@
    c.note.textContent=(p.scope==='displayed'?L(l,'This chart uses the currently displayed table rows. ','Ce graphique utilise les lignes affichées du tableau. '):L(l,'This chart uses matching source rows, including rows beyond the table’s current page. ','Ce graphique utilise les lignes correspondantes, y compris celles au-delà de la page du tableau. '))+L(l,'Plotting ','Affichage de ')+Math.min(pts.rows.length,pts.total).toLocaleString(l)+' / '+pts.total.toLocaleString(l)+L(l,' rows. Refine the filters or change the row limit.',' lignes. Précisez les filtres ou modifiez la limite.');
    if(reason){c.frame.append(node('p','dv-empty',reason));w.host.querySelectorAll('.dv-downloads button,.dv-reading-formats button').forEach(b=>b.disabled=!w.reading||!!b.closest('.dv-reading-formats')||!pts.rows.length);return;}
    w.host.querySelectorAll('.dv-downloads button,.dv-reading-formats button').forEach(b=>b.disabled=false);
-   if(w.reading&&state.kind==='bars'&&pts.rows.length<=12&&pts.rows.every(r=>r.values.every(v=>v===null||v>=0))){
+   if(w.reading&&state.kind==='bars'&&pts.rows.length<=40&&pts.rows.every(r=>r.values.every(v=>v===null||v>=0))){
     c.frame.append(phoneBars(p,pts));c.frame.classList.add('dv-responsive-bars');
    }else c.frame.classList.remove('dv-responsive-bars');
    c.frame.append(svgPlot(p,pts,state,c.details));
