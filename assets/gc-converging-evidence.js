@@ -422,6 +422,9 @@
       ".gce-ce select{padding:.44rem .55rem;border:1px solid #8EA7C2;border-radius:4px;background:#FFFFFF;color:#1B263B;font-size:.93rem;max-width:100%;min-height:44px;box-sizing:border-box}",
       ".gce-ce-note{font-size:.86rem;color:#3B4D61;margin:.35rem 0}",
       ".gce-ce-sum{width:100%;border-collapse:collapse;font-size:.88rem;margin:.5rem 0 0}",
+      ".gce-ce-sum th,.gce-ce-sum td{overflow-wrap:anywhere}",
+      ".gce-ce-sumwrap{border:0;max-block-size:none}",
+      ".gce-ce-scroll:focus-visible{outline:3px solid var(--aran-focus,#ffbf47);outline-offset:2px}",
       ".gce-ce-sum th,.gce-ce-sum td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #E2ECF5;vertical-align:top}",
       ".gce-ce-block{border-top:2px solid #B23844;margin-top:1.4rem;padding-top:1rem}",
       ".gce-ce-scope{font-size:.88rem;color:#26374A;margin:.2rem 0 .6rem}",
@@ -457,7 +460,7 @@
 
   /* ---------- Rendering ---------- */
   const table = (caption, cols, rows, fr) => {
-    let h = '<div class="gce-ce-scroll"><table class="gce-ce-table"><caption>' + esc(caption) + "</caption><thead><tr>";
+    let h = '<div class="gce-ce-scroll" role="region" tabindex="0" aria-label="' + esc(caption) + '"><table class="gce-ce-table"><caption>' + esc(caption) + "</caption><thead><tr>";
     for (const c of cols) h += '<th scope="col"' + (c[2] !== "text" ? ' class="gce-ce-num"' : "") + ">" + esc(fr ? c[1] : c[0]) + "</th>";
     h += "</tr></thead><tbody>";
     for (const r of rows) {
@@ -686,11 +689,11 @@
       const wide = orgBlocks.map((b) => evaluate(b, orgData, fr, g, isPs));
 
       // Availability summary
-      h += '<table class="gce-ce-sum"><caption class="gce-ce-note" style="text-align:left;font-weight:600">' + esc(t("summary", fr)) + '</caption><tbody>';
+      h += '<div class="gce-ce-scroll gce-ce-sumwrap" role="region" tabindex="0" aria-label="' + esc(t("summary", fr)) + '"><table class="gce-ce-sum"><caption class="gce-ce-note" style="text-align:left;font-weight:600">' + esc(t("summary", fr)) + '</caption><tbody>';
       const label = (s) => (s === "yes" ? t("yes", fr) : s === "noGroup" ? t("noGroup", fr) : s === "noOrg" ? t("noOrg", fr) : t("noYear", fr));
       for (const r of [...main, ...(isPs ? psCtx : [])]) h += '<tr><th scope="row">' + esc(fr ? r.b.title[1] : r.b.title[0]) + "</th><td>" + esc(label(r.status)) + "</td></tr>";
       if (!isPs) for (const r of psCtx) h += '<tr><th scope="row">' + esc(fr ? r.b.title[1] : r.b.title[0]) + "</th><td>" + esc(r.status === "yes" ? t("psOnly", fr) : label(r.status)) + "</td></tr>";
-      h += "</tbody></table>";
+      h += "</tbody></table></div>";
 
       for (const r of main) h += blockHtml(r, fr, g, isPs);
       if (isPs) for (const r of psCtx) h += blockHtml(r, fr, g, true);
