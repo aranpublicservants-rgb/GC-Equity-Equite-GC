@@ -50,7 +50,7 @@ const host = http.createServer(async (req, res) => {
  let b;
  try {
   assert.equal(gitBlob(await disk('barrier-comparisons/index.html')), B08_BLOB);
-  assert.equal(gitBlob(await disk(disabilityPath)), 'ae03fa1e3257912aabdaeacc32aa42c622970429');
+  assert.equal(gitBlob(await disk(disabilityPath)), '802bfdc06bd0cab06ab48ada6a0f286ad57341b7');
   assert.equal(gitBlob(await disk('assets/gc-waves-evidence.js')), 'f74e06a7193b16667e255819a69c2b2a2174dfa7');
   b = await chromium.launch({headless:true});
   for (const [name,run,csvNames] of [

@@ -1617,6 +1617,7 @@ GC-0121,PSC-surveys,equity-history/employee-networks/historical-research/index.h
 GC-0121,PSC-surveys,equity-history/employee-networks/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,equity-history/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0121,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0121,PSC-surveys,esdc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,evidence-review.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,explorer.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -1797,16 +1798,30 @@ GC-0121,PSC-surveys,workbook-browser.html,Integrated (dedicated),data/snps-wave1
 GC-0121,PSC-surveys,youth-and-students/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,youth/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0122,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0122,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0122,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0122,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0122,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0122,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0122,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0122,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0122,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0122,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0122,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0122,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-51b226e89a52fde2/cfppsc_snps02.csv.gz
 GC-0122,PSC-surveys,staffing.html,Integrated,wave12snps23:snps2023_gender
 GC-0122,PSC-surveys,women-femmes/index.html,Integrated,wave12snps23:snps2023_gender
 GC-0123,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated,wave12snps23:snps2023_disability
+GC-0123,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0123,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0123,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0123,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0123,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0123,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0123,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0123,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0123,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0123,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0123,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-455d64a8489771f5/cfppsc_snps03-1.csv.gz
 GC-0123,PSC-surveys,staffing.html,Integrated,wave12snps23:snps2023_disability
 GC-0123,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
@@ -1943,6 +1958,7 @@ GC-0124,PSC-surveys,equity-history/employee-networks/historical-research/index.h
 GC-0124,PSC-surveys,equity-history/employee-networks/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,equity-history/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0124,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0124,PSC-surveys,esdc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,evidence-review.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,explorer.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -2255,6 +2271,7 @@ GC-0125,PSC-surveys,equity-history/employee-networks/historical-research/index.h
 GC-0125,PSC-surveys,equity-history/employee-networks/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,equity-history/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0125,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0125,PSC-surveys,esdc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,evidence-review.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,explorer.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -2435,23 +2452,44 @@ GC-0125,PSC-surveys,workbook-browser.html,Integrated (dedicated),data/snps-wave1
 GC-0125,PSC-surveys,youth-and-students/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,youth/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0126,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0126,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0126,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0126,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0126,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0126,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0126,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0126,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0126,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0126,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0126,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0126,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-553a822927c964e0/cfppsc_snps06.csv.gz
 GC-0126,PSC-surveys,staffing.html,Integrated,wave12snps23b:snps2023_first_official_language
 GC-0126,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0127,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0127,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0127,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0127,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0127,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0127,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0127,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0127,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0127,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0127,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0127,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0127,PSC-surveys,register-copies.html,Citation only,GC-0127; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0127,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0127,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0128,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0128,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0128,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0128,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0128,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0128,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0128,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0128,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0128,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0128,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0128,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0128,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-d0648d99001ea5ae/cfppsc_snps08.csv.gz
 GC-0128,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0128,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
@@ -2503,25 +2541,46 @@ GC-0129,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Integrated,w
 GC-0129,PSC-surveys,veterans-affairs-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0129,PSC-surveys,youth-and-students/index.html,Citation only,GC-0129
 GC-0130,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0130,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0130,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0130,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0130,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0130,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0130,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0130,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0130,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0130,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0130,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0130,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-2a9619d2bee5c4df/cfppsc_snps10.csv.gz
 GC-0130,PSC-surveys,staffing.html,Integrated,wave12snps23b:snps2023_years_of_service
 GC-0130,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0131,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0131,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0131,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0131,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0131,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0131,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0131,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0131,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0131,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0131,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0131,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0131,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-2af941df918114fa/cfppsc_snps11.csv.gz
 GC-0131,PSC-surveys,staffing.html,Integrated,wave12snps23b:snps2023_tenure
 GC-0131,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0132,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0132,PSC-surveys,communities/black/index.html,Integrated,wave15vm:snps2023_visible_minorities
+GC-0132,PSC-surveys,communities/indigenous/fr.html,Integrated,wave15ind:snps2023_indigenous
+GC-0132,PSC-surveys,communities/indigenous/index.html,Integrated,wave15ind:snps2023_indigenous
 GC-0132,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0132,PSC-surveys,equity.html,Integrated,wave15:snps2023_ee_status; wave15fam:snps2023_dependants; wave15fam:snps2023_marital_status; wave15rel:snps2023_religion
 GC-0132,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0132,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0132,PSC-surveys,racialized-racises/asian/fr.html,Integrated,wave15vm:snps2023_visible_minorities
+GC-0132,PSC-surveys,racialized-racises/asian/index.html,Integrated,wave15vm:snps2023_visible_minorities
+GC-0132,PSC-surveys,racialized-racises/index.html,Integrated,wave15vm:snps2023_visible_minorities
 GC-0132,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-7fd6bf9510ce2264/cfppsc_snps12-1.csv.gz
-GC-0132,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0132,PSC-surveys,staffing.html,Integrated,wave15:snps2023_ee_status
 GC-0132,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0133,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0133,PSC-surveys,accessibility-standards-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
@@ -2542,6 +2601,9 @@ GC-0133,PSC-surveys,canadian-space-agency/index.html,Integrated,wave12snps23:snp
 GC-0133,PSC-surveys,canadian-transportation-agency/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0133,PSC-surveys,cirnac/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0133,PSC-surveys,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0133,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0133,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0133,PSC-surveys,copyright-board-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0133,PSC-surveys,correctional-service-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0133,PSC-surveys,courts-administration-service/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
@@ -2550,6 +2612,7 @@ GC-0133,PSC-surveys,department-of-justice-canada/index.html,Integrated,wave12snp
 GC-0133,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0133,PSC-surveys,elections-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0133,PSC-surveys,environment-and-climate-change-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0133,PSC-surveys,esdc/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0133,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0133,PSC-surveys,farm-products-council-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
@@ -2588,6 +2651,9 @@ GC-0133,PSC-surveys,public-prosecution-service-of-canada/index.html,Integrated,w
 GC-0133,PSC-surveys,public-safety-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0133,PSC-surveys,public-service-commission-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0133,PSC-surveys,public-services-and-procurement-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0133,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0133,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0133,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0133,PSC-surveys,rcmp-external-review-committee/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0133,PSC-surveys,rcmp/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0133,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-975f73dfeb181bb6/cfppsc_snps13.csv.gz
@@ -2603,9 +2669,16 @@ GC-0133,PSC-surveys,veterans-review-and-appeal-board/index.html,Integrated,wave1
 GC-0133,PSC-surveys,women-and-gender-equality-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0133,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0134,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated,wave12snps23:snps2023_disability
+GC-0134,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0134,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0134,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0134,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0134,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0134,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0134,PSC-surveys,pride-fierte/index.html,Integrated,wave12snps23:snps2023_2slgbtqia
+GC-0134,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0134,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0134,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0134,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-d12683cdd3834f52/cfppsc_snps14.csv.gz
 GC-0134,PSC-surveys,staffing.html,Integrated,wave12snps23:snps2023_2slgbtqia; wave12snps23:snps2023_disability; wave12snps23:snps2023_gender; wave12snps23b:snps2023_first_official_language; wave12snps23b:snps2023_tenure; wave12snps23b:snps2023_years_of_service
 GC-0134,PSC-surveys,women-femmes/index.html,Integrated,wave12snps23:snps2023_gender
@@ -2628,6 +2701,9 @@ GC-0135,PSC-surveys,canadian-space-agency/index.html,Integrated,wave12snps23:snp
 GC-0135,PSC-surveys,canadian-transportation-agency/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0135,PSC-surveys,cirnac/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0135,PSC-surveys,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0135,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0135,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0135,PSC-surveys,copyright-board-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0135,PSC-surveys,correctional-service-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0135,PSC-surveys,courts-administration-service/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
@@ -2636,6 +2712,7 @@ GC-0135,PSC-surveys,department-of-justice-canada/index.html,Integrated,wave12snp
 GC-0135,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0135,PSC-surveys,elections-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0135,PSC-surveys,environment-and-climate-change-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0135,PSC-surveys,esdc/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0135,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0135,PSC-surveys,farm-products-council-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
@@ -2674,6 +2751,9 @@ GC-0135,PSC-surveys,public-prosecution-service-of-canada/index.html,Integrated,w
 GC-0135,PSC-surveys,public-safety-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0135,PSC-surveys,public-service-commission-of-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0135,PSC-surveys,public-services-and-procurement-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
+GC-0135,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0135,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0135,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0135,PSC-surveys,rcmp-external-review-committee/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0135,PSC-surveys,rcmp/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0135,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-6e8d7c178a8025a0/cfppsc_snps15.csv.gz
@@ -2689,38 +2769,72 @@ GC-0135,PSC-surveys,veterans-review-and-appeal-board/index.html,Integrated,wave1
 GC-0135,PSC-surveys,women-and-gender-equality-canada/index.html,Integrated,wave12snps23:snps2023_response_profile_org (department profile)
 GC-0135,PSC-surveys,women-femmes/index.html,Integrated,wave12snps23:snps2023_gender
 GC-0136,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0136,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0136,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0136,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0136,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0136,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0136,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0136,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0136,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0136,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0136,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0136,PSC-surveys,register-copies.html,Citation only,GC-0136; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0136,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0136,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0137,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0137,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0137,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0137,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0137,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0137,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0137,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0137,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0137,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0137,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0137,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0137,PSC-surveys,register-copies.html,Citation only,GC-0137; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0137,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0137,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0138,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0138,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0138,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0138,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0138,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0138,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0138,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0138,PSC-surveys,pride-fierte/index.html,Integrated,wave12snps23:snps2023_2slgbtqia
+GC-0138,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0138,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0138,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0138,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-8a4016ff8d2c3856/cfppsc_snps18.csv.gz
 GC-0138,PSC-surveys,staffing.html,Integrated,wave12snps23:snps2023_2slgbtqia
 GC-0138,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0139,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0139,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0139,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0139,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0139,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0139,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0139,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0139,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0139,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0139,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0139,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0139,PSC-surveys,register-copies.html,Citation only,GC-0139; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0139,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0139,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
-GC-0140,PSC-surveys,communities/black/index.html,Citation only,GC-0140
+GC-0140,PSC-surveys,communities/black/index.html,Citation only,GC-0140; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0140,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0140,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0140,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0140,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0140,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0140,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,register-copies.html,Citation only,GC-0140; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
@@ -2857,6 +2971,7 @@ GC-0141,PSC-surveys,equity-history/employee-networks/historical-research/index.h
 GC-0141,PSC-surveys,equity-history/employee-networks/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,equity-history/employee-networks/support-tracker/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,equity-history/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0141,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0141,PSC-surveys,esdc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,evidence-review.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,explorer.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -3037,9 +3152,16 @@ GC-0141,PSC-surveys,workbook-browser.html,Integrated (dedicated),data/snps-wave1
 GC-0141,PSC-surveys,youth-and-students/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,youth/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0142,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,GC-0142; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0142,PSC-surveys,communities/black/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0142,PSC-surveys,communities/indigenous/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0142,PSC-surveys,communities/indigenous/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0142,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0142,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0142,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0142,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0142,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0142,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0142,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0142,PSC-surveys,register-copies.html,Citation only,GC-0142; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0142,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0142,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
@@ -9585,6 +9707,42 @@ GC-0167,PSC-surveys,women-femmes/index.html,Integrated (dedicated),data/snps-wav
 GC-0167,PSC-surveys,workbook-browser.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,youth-and-students/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,youth/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0172,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,canada-border-services-agency/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,canada-school-of-public-service/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,canadian-grain-commission/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,canadian-heritage/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,canadian-international-development-agency/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,canadian-radio-television-and-telecommunications-commission/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,canadian-space-agency/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,correctional-service-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,courts-administration-service/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,department-of-finance-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,department-of-justice-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,elections-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,esdc/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,health-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,immigration-and-refugee-board-of-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,library-and-archives-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,national-energy-board/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,natural-resources-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,office-of-the-superintendent-of-financial-institutions-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,organizations.html,Integrated,wave15sos:sos2017_by_organization
+GC-0172,PSC-surveys,parole-board-of-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,passport-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,privy-council-office/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,public-health-agency-of-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,public-prosecution-service-of-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,public-safety-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,public-service-commission-of-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,rcmp/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,shared-services-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,staffing.html,Integrated,wave15:sos2017_public_service; wave15sos:sos2017_by_organization
+GC-0172,PSC-surveys,statistics-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,transport-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
+GC-0172,PSC-surveys,veterans-affairs-canada/index.html,Integrated,wave15sos:sos2017_by_organization (department profile)
 GC-0173,PSC-surveys,agriculture-and-agri-food-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0173,PSC-surveys,atlantic-canada-opportunities-agency/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0173,PSC-surveys,canada-economic-development-for-quebec-regions/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
@@ -9630,6 +9788,12 @@ GC-0173,PSC-surveys,transport-canada/index.html,Integrated,wave6:snps_historical
 GC-0173,PSC-surveys,transportation-safety-board-of-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0173,PSC-surveys,treasury-board-of-canada-secretariat/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
 GC-0173,PSC-surveys,veterans-affairs-canada/index.html,Integrated,wave6:snps_historical_2017_2025 (department profile)
+GC-0174,PSC-surveys,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/a8d64d9c-db9a-4f71-8be4-f11eaf4d306d
+GC-0174,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/a8d64d9c-db9a-4f71-8be4-f11eaf4d306d
+GC-0175,PSC-surveys,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/a8d64d9c-db9a-4f71-8be4-f11eaf4d306d
+GC-0175,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/a8d64d9c-db9a-4f71-8be4-f11eaf4d306d
+GC-0176,PSC-surveys,organizations.html,Citation only,https://open.canada.ca/data/en/dataset/a8d64d9c-db9a-4f71-8be4-f11eaf4d306d
+GC-0176,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/a8d64d9c-db9a-4f71-8be4-f11eaf4d306d
 GC-0177,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated,wave6:snps2021_and_adai_annex_d
 GC-0177,PSC-surveys,equity-history/index.html,Integrated,wave6:snps2021_and_adai_annex_d
 GC-0177,PSC-surveys,register-copies.html,Download only,data/register-gaps-2026-11/u-cfdc7ebb5c6d7397/2021-snps-ee-thematic-report-fr.docx.gz; data/register-gaps-2026-11/u-f0663a2ca6c5c1c6/2021-snps-ee-thematic-report-en.docx.gz
@@ -13826,15 +13990,33 @@ GC-0354,TBS-EE-reports,windsor-detroit-bridge-authority/index.html,Citation only
 GC-0354,TBS-EE-reports,women-and-gender-equality-canada/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
 GC-0354,TBS-EE-reports,women-femmes/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
 GC-0354,TBS-EE-reports,youth/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
+GC-0355,TBS-EE-reports,accessibility-inclusion/disability-data.html,Integrated,wave14:ee2425_dis_age; wave14:ee2425_dis_multi; wave14:ee2425_dis_salary; wave14:ee2425_dis_sub_dist; wave14:ee2425_dis_sub_rep; wave14:ee2425_dis_sub_trend_num
+GC-0355,TBS-EE-reports,communities/black/index.html,Integrated,wave14:ee2425_black_salary; wave14:ee2425_black_trend_num; wave14:ee2425_black_trend_pct; wave14:ee2425_vm_sub_rep; wave14:ee2425_vm_sub_trend_num; wave14:ee2425_vm_sub_trend_pct
+GC-0355,TBS-EE-reports,communities/indigenous/fr.html,Integrated,wave14:ee2425_ind_age; wave14:ee2425_ind_salary; wave14:ee2425_ind_sub_dist; wave14:ee2425_ind_sub_rep; wave14:ee2425_ind_sub_trend_num; wave14:ee2425_ind_sub_trend_pct
+GC-0355,TBS-EE-reports,communities/indigenous/index.html,Integrated,wave14:ee2425_ind_age; wave14:ee2425_ind_salary; wave14:ee2425_ind_sub_dist; wave14:ee2425_ind_sub_rep; wave14:ee2425_ind_sub_trend_num; wave14:ee2425_ind_sub_trend_pct
 GC-0355,TBS-EE-reports,dfo/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html
 GC-0355,TBS-EE-reports,dnd/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html
+GC-0355,TBS-EE-reports,equity.html,Integrated,wave14:ee2425_app_by_year; wave14:ee2425_app_wfa; wave14:ee2425_exec_levels; wave14:ee2425_rep_2010_vs; wave14:ee2425_rep_wfa_lma; wave14:ee2425_salary_groups
 GC-0355,TBS-EE-reports,explorer.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html
 GC-0355,TBS-EE-reports,isc/equity-explorer/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html
+GC-0355,TBS-EE-reports,organizations.html,Integrated,wave14:ee2425_app_age; wave14:ee2425_app_occ_category; wave14:ee2425_app_occ_groups; wave14:ee2425_app_region; wave14:ee2425_app_salary; wave14:ee2425_bilingual
 GC-0355,TBS-EE-reports,racialized-racises/asian/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html
-GC-0355,TBS-EE-reports,racialized-racises/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html
+GC-0355,TBS-EE-reports,racialized-racises/index.html,Integrated,wave14:ee2425_vm_age; wave14:ee2425_vm_salary; wave14:ee2425_vm_sub_dist; wave14:ee2425_vm_sub_rep; wave14:ee2425_vm_sub_trend_num; wave14:ee2425_vm_sub_trend_pct
 GC-0355,TBS-EE-reports,register-copies.html,Download only,data/register-gaps-2026-11/u-f41f92403c25158d/page-snapshot.html.gz
-GC-0355,TBS-EE-reports,women-femmes/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html
+GC-0355,TBS-EE-reports,staffing.html,Integrated,wave14:ee2425_actions_num; wave14:ee2425_actions_rate; wave14:ee2425_app_actions; wave14:ee2425_exec_actions_num; wave14:ee2425_exec_actions_rate
+GC-0355,TBS-EE-reports,women-femmes/index.html,Integrated,wave14:ee2425_women_salary; wave14:ee2425_women_trend_num; wave14:ee2425_women_trend_pct
+GC-0355,TBS-EE-reports,youth-and-students/index.html,Integrated,wave14:ee2425_app_age
+GC-0356,TBS-EE-reports,accessibility-inclusion/disability-data.html,Integrated,wave14:ee2324_dis_age; wave14:ee2324_dis_multi; wave14:ee2324_dis_salary; wave14:ee2324_dis_sub_dist; wave14:ee2324_dis_sub_rep; wave14:ee2324_dis_sub_trend_num
+GC-0356,TBS-EE-reports,communities/black/index.html,Integrated,wave14:ee2324_black_salary; wave14:ee2324_black_trend_num; wave14:ee2324_black_trend_pct; wave14:ee2324_vm_sub_rep; wave14:ee2324_vm_sub_trend_num; wave14:ee2324_vm_sub_trend_pct
+GC-0356,TBS-EE-reports,communities/indigenous/fr.html,Integrated,wave14:ee2324_ind_age; wave14:ee2324_ind_salary; wave14:ee2324_ind_sub_dist; wave14:ee2324_ind_sub_rep; wave14:ee2324_ind_sub_trend_num; wave14:ee2324_ind_sub_trend_pct
+GC-0356,TBS-EE-reports,communities/indigenous/index.html,Integrated,wave14:ee2324_ind_age; wave14:ee2324_ind_salary; wave14:ee2324_ind_sub_dist; wave14:ee2324_ind_sub_rep; wave14:ee2324_ind_sub_trend_num; wave14:ee2324_ind_sub_trend_pct
+GC-0356,TBS-EE-reports,equity.html,Integrated,wave14:ee2324_app_by_year; wave14:ee2324_app_wfa; wave14:ee2324_exec_levels; wave14:ee2324_rep_2010_vs; wave14:ee2324_rep_wfa_lma; wave14:ee2324_salary_groups
+GC-0356,TBS-EE-reports,organizations.html,Integrated,wave14:ee2324_app_age; wave14:ee2324_app_occ_category; wave14:ee2324_app_occ_groups; wave14:ee2324_app_region; wave14:ee2324_app_salary; wave14:ee2324_bilingual
+GC-0356,TBS-EE-reports,racialized-racises/index.html,Integrated,wave14:ee2324_vm_age; wave14:ee2324_vm_salary; wave14:ee2324_vm_sub_dist; wave14:ee2324_vm_sub_rep; wave14:ee2324_vm_sub_trend_num; wave14:ee2324_vm_sub_trend_pct
 GC-0356,TBS-EE-reports,register-copies.html,Download only,data/register-gaps-2026-11/u-7ec946b33539dbfa/page-snapshot.html.gz
+GC-0356,TBS-EE-reports,staffing.html,Integrated,wave14:ee2324_actions_num; wave14:ee2324_actions_rate; wave14:ee2324_app_actions; wave14:ee2324_exec_actions_num; wave14:ee2324_exec_actions_rate
+GC-0356,TBS-EE-reports,women-femmes/index.html,Integrated,wave14:ee2324_women_salary; wave14:ee2324_women_trend_num; wave14:ee2324_women_trend_pct
+GC-0356,TBS-EE-reports,youth-and-students/index.html,Integrated,wave14:ee2324_app_age
 GC-0357,TBS-EE-reports,register-copies.html,Download only,data/register-gaps-2026-11/u-e09c20f6b9ab5d32/page-snapshot.html.gz
 GC-0358,InfoBase,accessibility-standards-canada/index.html,Integrated,wave5:employment_only_fte_pbo_infobase (department profile)
 GC-0358,InfoBase,administrative-tribunals-support-service-of-canada/index.html,Integrated,wave5:employment_only_fte_pbo_infobase (department profile)

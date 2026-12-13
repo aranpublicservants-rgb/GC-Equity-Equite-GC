@@ -12,7 +12,7 @@ const disability = require('./disability-case.cjs');
 const BASE = 'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/';
 const RELEASE = process.env.GCE_DEPLOYED_SHA || '';
 const DIS_ROUTE = 'accessibility-inclusion/disability-data.html';
-const DIS_BLOB = 'ae03fa1e3257912aabdaeacc32aa42c622970429';
+const DIS_BLOB = '802bfdc06bd0cab06ab48ada6a0f286ad57341b7';
 const COMMON = ['assets/aran-design.css','gc-shared-shell.css','gc-shared-shell.js'];
 const B08_ASSETS = new Set([
   'barrier-comparisons/','barrier-comparisons/barrier-aran-reader.css','barrier-comparisons/barrier-aran-reader.js',

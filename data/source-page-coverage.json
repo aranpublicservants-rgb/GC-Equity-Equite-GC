@@ -10,21 +10,21 @@
   "Held or excluded": "Excluded in the source register, or held with a documented reason in data/source-page-holds.json."
  },
  "eligibleTotals": {
-  "Integrated": 215,
+  "Integrated": 219,
   "Integrated (dedicated)": 71,
-  "Download only": 25,
+  "Download only": 11,
   "Citation only": 52,
-  "Not integrated": 12,
-  "Held or excluded": 7,
+  "Not integrated": 3,
+  "Held or excluded": 26,
   "eligible": 382
  },
  "allTotals": {
-  "Integrated": 215,
+  "Integrated": 219,
   "Integrated (dedicated)": 71,
-  "Download only": 25,
+  "Download only": 11,
   "Citation only": 52,
-  "Not integrated": 12,
-  "Held or excluded": 163
+  "Not integrated": 3,
+  "Held or excluded": 182
  },
  "pagesWithIntegratedEvidence": 314,
  "sourceCatalogsNotCounted": [
@@ -2867,6 +2867,9 @@
      "workbook-browser.html",
      "youth-and-students/index.html",
      "youth/index.html"
+    ],
+    "Citation only": [
+     "equity.html"
     ]
    }
   },
@@ -2888,9 +2891,16 @@
     ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
-     "pride-fierte/index.html"
+     "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html"
     ]
    }
   },
@@ -2911,9 +2921,16 @@
      "register-copies.html"
     ],
     "Citation only": [
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "women-femmes/index.html"
     ]
    }
@@ -3240,6 +3257,9 @@
      "workbook-browser.html",
      "youth-and-students/index.html",
      "youth/index.html"
+    ],
+    "Citation only": [
+     "equity.html"
     ]
    }
   },
@@ -3565,6 +3585,9 @@
      "workbook-browser.html",
      "youth-and-students/index.html",
      "youth/index.html"
+    ],
+    "Citation only": [
+     "equity.html"
     ]
    }
   },
@@ -3585,9 +3608,16 @@
     ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "women-femmes/index.html"
     ]
    }
@@ -3603,9 +3633,16 @@
    "pages": {
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "register-copies.html",
      "staffing.html",
      "women-femmes/index.html"
@@ -3626,9 +3663,16 @@
     ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "staffing.html",
      "women-femmes/index.html"
     ]
@@ -3671,9 +3715,16 @@
     ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "women-femmes/index.html"
     ]
    }
@@ -3695,9 +3746,16 @@
     ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "women-femmes/index.html"
     ]
    }
@@ -3707,10 +3765,20 @@
    "name": "SNPS 2023 - Data Visualization Dataset",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
+     "equity.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
+     "staffing.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
@@ -3719,7 +3787,6 @@
      "dfo/index.html",
      "explorer.html",
      "pride-fierte/index.html",
-     "staffing.html",
      "women-femmes/index.html"
     ]
    }
@@ -3739,9 +3806,16 @@
     ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "staffing.html",
      "women-femmes/index.html"
     ]
@@ -3766,8 +3840,15 @@
      "register-copies.html"
     ],
     "Citation only": [
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
-     "explorer.html"
+     "equity.html",
+     "explorer.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html"
     ]
    }
   },
@@ -3790,8 +3871,15 @@
      "register-copies.html"
     ],
     "Citation only": [
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
-     "explorer.html"
+     "equity.html",
+     "explorer.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html"
     ]
    }
   },
@@ -3806,9 +3894,16 @@
    "pages": {
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "register-copies.html",
      "staffing.html",
      "women-femmes/index.html"
@@ -3826,9 +3921,16 @@
    "pages": {
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "register-copies.html",
      "staffing.html",
      "women-femmes/index.html"
@@ -3853,8 +3955,15 @@
     ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "women-femmes/index.html"
     ]
    }
@@ -3870,9 +3979,16 @@
    "pages": {
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "register-copies.html",
      "staffing.html",
      "women-femmes/index.html"
@@ -3891,9 +4007,15 @@
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
      "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "register-copies.html",
      "staffing.html",
      "women-femmes/index.html"
@@ -4222,6 +4344,9 @@
      "workbook-browser.html",
      "youth-and-students/index.html",
      "youth/index.html"
+    ],
+    "Citation only": [
+     "equity.html"
     ]
    }
   },
@@ -4236,9 +4361,16 @@
    "pages": {
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
      "dfo/index.html",
+     "equity.html",
      "explorer.html",
      "pride-fierte/index.html",
+     "racialized-racises/asian/fr.html",
+     "racialized-racises/asian/index.html",
+     "racialized-racises/index.html",
      "register-copies.html",
      "staffing.html",
      "women-femmes/index.html"
@@ -11080,10 +11212,15 @@
    "name": "Survey of Staffing 2017 - Summary of Results by Organization",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Not integrated",
-   "integratedPages": 0,
-   "departmentProfiles": 0,
-   "pages": {}
+   "status": "Integrated",
+   "integratedPages": 36,
+   "departmentProfiles": 34,
+   "pages": {
+    "Integrated": [
+     "organizations.html",
+     "staffing.html"
+    ]
+   }
   },
   {
    "id": "GC-0173",
@@ -11109,7 +11246,12 @@
    "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {},
+   "pages": {
+    "Citation only": [
+     "organizations.html",
+     "staffing.html"
+    ]
+   },
    "reason": "not approved in the source register"
   },
   {
@@ -11120,7 +11262,12 @@
    "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {},
+   "pages": {
+    "Citation only": [
+     "organizations.html",
+     "staffing.html"
+    ]
+   },
    "reason": "not approved in the source register"
   },
   {
@@ -11131,7 +11278,12 @@
    "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {},
+   "pages": {
+    "Citation only": [
+     "organizations.html",
+     "staffing.html"
+    ]
+   },
    "reason": "not approved in the source register"
   },
   {
@@ -12760,80 +12912,120 @@
    "name": "Advertisements to the Public Service - FY2018-2019 (adv_2018_2019.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Not integrated",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {}
+   "pages": {},
+   "reason": "The 2018-2019 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page.",
+   "hold": {
+    "status": "held",
+    "reason": "The 2018-2019 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page."
+   }
   },
   {
    "id": "GC-0245",
    "name": "Advertisements to the Public Service - FY2019-2020 (adv_2019_2020.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Not integrated",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {}
+   "pages": {},
+   "reason": "The 2019-2020 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page.",
+   "hold": {
+    "status": "held",
+    "reason": "The 2019-2020 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page."
+   }
   },
   {
    "id": "GC-0246",
    "name": "Advertisements to the Public Service - FY2020-2021 (adv_2020_2021.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Not integrated",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {}
+   "pages": {},
+   "reason": "The 2020-2021 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page.",
+   "hold": {
+    "status": "held",
+    "reason": "The 2020-2021 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page."
+   }
   },
   {
    "id": "GC-0247",
    "name": "Advertisements to the Public Service - FY2021-2022 (adv_2021_2022.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Not integrated",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {}
+   "pages": {},
+   "reason": "The 2021-2022 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page.",
+   "hold": {
+    "status": "held",
+    "reason": "The 2021-2022 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page."
+   }
   },
   {
    "id": "GC-0248",
    "name": "Advertisements to the Public Service - FY2022-2023 (adv_2022_2023.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Not integrated",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {}
+   "pages": {},
+   "reason": "The 2022-2023 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page.",
+   "hold": {
+    "status": "held",
+    "reason": "The 2022-2023 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page."
+   }
   },
   {
    "id": "GC-0249",
    "name": "Advertisements to the Public Service - FY2023-2024 (adv_2023_2024.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Not integrated",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {}
+   "pages": {},
+   "reason": "The 2023-2024 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page.",
+   "hold": {
+    "status": "held",
+    "reason": "The 2023-2024 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page."
+   }
   },
   {
    "id": "GC-0250",
    "name": "Advertisements to the Public Service - FY2024-2025 (adv_2024_2025.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Not integrated",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {}
+   "pages": {},
+   "reason": "The 2024-2025 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page.",
+   "hold": {
+    "status": "held",
+    "reason": "The 2024-2025 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page."
+   }
   },
   {
    "id": "GC-0251",
    "name": "Advertisements to the Public Service - FY2025-2026 (adv_2025_2026-8.csv)",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Not integrated",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
-   "pages": {}
+   "pages": {},
+   "reason": "The 2025-2026 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page.",
+   "hold": {
+    "status": "held",
+    "reason": "The 2025-2026 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page."
+   }
   },
   {
    "id": "GC-0252",
@@ -12880,7 +13072,7 @@
    "name": "FSWEP Requests for Referrals - snapshot 2026-10-02",
    "family": "PSC-staffing",
    "eligible": true,
-   "status": "Download only",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
@@ -12890,6 +13082,11 @@
     "Citation only": [
      "fswep-browser.html"
     ]
+   },
+   "reason": "The FSWEP referrals file lists individual student job requests and referrals, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download, searchable in the FSWEP browser.",
+   "hold": {
+    "status": "held",
+    "reason": "The FSWEP referrals file lists individual student job requests and referrals, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download, searchable in the FSWEP browser."
    }
   },
   {
@@ -14397,7 +14594,7 @@
    "name": "Employment Equity in the Public Service of Canada, 2014-2015 annual report tables",
    "family": "TBS-EE-reports",
    "eligible": true,
-   "status": "Download only",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
@@ -14407,6 +14604,11 @@
     "Citation only": [
      "accessibility-inclusion/disability-data.html"
     ]
+   },
+   "reason": "The hosted copy for the 2014-2015 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages.",
+   "hold": {
+    "status": "held",
+    "reason": "The hosted copy for the 2014-2015 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages."
    }
   },
   {
@@ -14414,7 +14616,7 @@
    "name": "Employment Equity in the Public Service of Canada, 2015-2016 annual report tables",
    "family": "TBS-EE-reports",
    "eligible": true,
-   "status": "Download only",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
@@ -14424,6 +14626,11 @@
     "Citation only": [
      "accessibility-inclusion/disability-data.html"
     ]
+   },
+   "reason": "The hosted copy for the 2015-2016 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages.",
+   "hold": {
+    "status": "held",
+    "reason": "The hosted copy for the 2015-2016 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages."
    }
   },
   {
@@ -14431,7 +14638,7 @@
    "name": "Employment Equity in the Public Service of Canada, 2016-2017 annual report tables",
    "family": "TBS-EE-reports",
    "eligible": true,
-   "status": "Download only",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
@@ -14441,6 +14648,11 @@
     "Citation only": [
      "accessibility-inclusion/disability-data.html"
     ]
+   },
+   "reason": "The hosted copy for the 2016-2017 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages.",
+   "hold": {
+    "status": "held",
+    "reason": "The hosted copy for the 2016-2017 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages."
    }
   },
   {
@@ -14448,7 +14660,7 @@
    "name": "Employment Equity in the Public Service of Canada, 2017-2018 annual report tables",
    "family": "TBS-EE-reports",
    "eligible": true,
-   "status": "Download only",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
@@ -14458,6 +14670,11 @@
     "Citation only": [
      "accessibility-inclusion/disability-data.html"
     ]
+   },
+   "reason": "The hosted copy for the 2017-2018 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages.",
+   "hold": {
+    "status": "held",
+    "reason": "The hosted copy for the 2017-2018 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages."
    }
   },
   {
@@ -14465,7 +14682,7 @@
    "name": "Employment Equity in the Public Service of Canada, 2018-2019 annual report tables",
    "family": "TBS-EE-reports",
    "eligible": true,
-   "status": "Download only",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
@@ -14475,6 +14692,11 @@
     "Citation only": [
      "accessibility-inclusion/disability-data.html"
     ]
+   },
+   "reason": "The hosted copy for the 2018-2019 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages.",
+   "hold": {
+    "status": "held",
+    "reason": "The hosted copy for the 2018-2019 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages."
    }
   },
   {
@@ -14482,7 +14704,7 @@
    "name": "Employment Equity in the Public Service of Canada, 2019-2020 annual report tables",
    "family": "TBS-EE-reports",
    "eligible": true,
-   "status": "Download only",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
@@ -14492,6 +14714,11 @@
     "Citation only": [
      "accessibility-inclusion/disability-data.html"
     ]
+   },
+   "reason": "The hosted copy for the 2019-2020 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages.",
+   "hold": {
+    "status": "held",
+    "reason": "The hosted copy for the 2019-2020 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages."
    }
   },
   {
@@ -14499,7 +14726,7 @@
    "name": "Employment Equity in the Public Service of Canada, 2020-2021 annual report tables",
    "family": "TBS-EE-reports",
    "eligible": true,
-   "status": "Download only",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
@@ -14509,6 +14736,11 @@
     "Citation only": [
      "accessibility-inclusion/disability-data.html"
     ]
+   },
+   "reason": "The hosted copy for the 2020-2021 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages.",
+   "hold": {
+    "status": "held",
+    "reason": "The hosted copy for the 2020-2021 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages."
    }
   },
   {
@@ -14516,7 +14748,7 @@
    "name": "Employment Equity in the Public Service of Canada, 2021-2022 annual report tables",
    "family": "TBS-EE-reports",
    "eligible": true,
-   "status": "Download only",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
@@ -14526,6 +14758,11 @@
     "Citation only": [
      "accessibility-inclusion/disability-data.html"
     ]
+   },
+   "reason": "The hosted copy for the 2021-2022 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages.",
+   "hold": {
+    "status": "held",
+    "reason": "The hosted copy for the 2021-2022 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages."
    }
   },
   {
@@ -14533,7 +14770,7 @@
    "name": "Employment Equity in the Public Service of Canada, 2022-2023 annual report tables",
    "family": "TBS-EE-reports",
    "eligible": true,
-   "status": "Download only",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
@@ -14543,6 +14780,11 @@
     "Citation only": [
      "accessibility-inclusion/disability-data.html"
     ]
+   },
+   "reason": "The hosted copy for the 2022-2023 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages.",
+   "hold": {
+    "status": "held",
+    "reason": "The hosted copy for the 2022-2023 employment equity annual report is the Treasury Board index page that links to the annual reports. It has no tables, and the report itself is not in the repository. The 2023-24 and 2024-25 snapshot tables are shown on ten pages."
    }
   },
   {
@@ -15323,7 +15565,7 @@
    "name": "TBS executive and non-executive statistics, by sex (EN+FR)",
    "family": "TBS-EE-reports",
    "eligible": true,
-   "status": "Download only",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
@@ -15334,6 +15576,11 @@
     "Citation only": [
      "youth-and-students/index.html"
     ]
+   },
+   "reason": "This source is the \"about the data\" document for the executive and non-executive statistics. It explains definitions and has no figures to show. It stays as a download beside the statistics it describes.",
+   "hold": {
+    "status": "held",
+    "reason": "This source is the \"about the data\" document for the executive and non-executive statistics. It explains definitions and has no figures to show. It stays as a download beside the statistics it describes."
    }
   },
   {
@@ -15648,10 +15895,22 @@
    "name": "Employment Equity Demographic Snapshot 2024-2025",
    "family": "TBS-EE-reports",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 10,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
+     "equity.html",
+     "organizations.html",
+     "racialized-racises/index.html",
+     "staffing.html",
+     "women-femmes/index.html",
+     "youth-and-students/index.html"
+    ],
     "Download only": [
      "register-copies.html"
     ],
@@ -15660,9 +15919,7 @@
      "dnd/index.html",
      "explorer.html",
      "isc/equity-explorer/index.html",
-     "racialized-racises/asian/index.html",
-     "racialized-racises/index.html",
-     "women-femmes/index.html"
+     "racialized-racises/asian/index.html"
     ]
    }
   },
@@ -15671,10 +15928,22 @@
    "name": "Employment Equity Demographic Snapshot 2023-2024",
    "family": "TBS-EE-reports",
    "eligible": true,
-   "status": "Download only",
-   "integratedPages": 0,
+   "status": "Integrated",
+   "integratedPages": 10,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "accessibility-inclusion/disability-data.html",
+     "communities/black/index.html",
+     "communities/indigenous/fr.html",
+     "communities/indigenous/index.html",
+     "equity.html",
+     "organizations.html",
+     "racialized-racises/index.html",
+     "staffing.html",
+     "women-femmes/index.html",
+     "youth-and-students/index.html"
+    ],
     "Download only": [
      "register-copies.html"
     ]
