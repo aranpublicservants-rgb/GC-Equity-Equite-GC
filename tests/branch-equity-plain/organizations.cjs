@@ -78,6 +78,7 @@ async function verifyOrganizationFinder({page,base,lang='en',width,noJS=false,ke
   await field.fill('');
   assert.equal(await visible().count(),233);
   const goto=root.locator('.org-alpha-index a[href="#org-alpha-D"]');
+  assert.ok(await goto.evaluate(a=>{const r=a.getBoundingClientRect();return r.width>=44&&r.height>=44;}));
   await goto.focus();await goto.press('Enter');
   assert.equal(new URL(page.url()).hash,'#org-alpha-D');
   assert.equal(await root.locator('#org-alpha-D').getAttribute('open'),'');
@@ -92,7 +93,8 @@ async function verifyOrganizationFinder({page,base,lang='en',width,noJS=false,ke
     const opening=page.waitForURL(expected,{waitUntil:'domcontentloaded'});
     await field.press('Enter');await opening;
     assert.equal(page.url(),expected);
-    assert.ok((await page.title()).match(/Indigenous Services Canada|Services aux Autochtones Canada/i));
+    assert.match(await page.title(),/Equity at ISC|Équité à SAC|Indigenous Services Canada|Services aux Autochtones Canada/i);
+    assert.equal(await page.locator('#lang-'+(keyboard?other:lang)).count(),1);
   }
   return {profiles:233,legacyRedirectLinks:13,legacyLetters:21,analytics:analytics.length,keyboard,localizedAcronyms:true};
 }
