@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check the deployment receipt gate without external requests
+        run: node tests/p18-isc-indigenous-local/receipt-test.cjs
       - name: Install the pinned Chromium test runner
         run: |
           npm install --no-save --ignore-scripts playwright@1.57.0
