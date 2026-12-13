@@ -516,6 +516,14 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
  }
 }
 </style>
+<style id="gce-home-aran-links">
+/* Homepage columns: every link uses ARAN's link blue (#0a5795, aranpublicservants-rgb/aran-raar site-v3.css a{color:var(--blue)}),
+   visited and hover included, in the light display. Dark and high contrast keep their own palettes. */
+@media screen {
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast)
+  #gc-dashboard #gce-home-hub .gce-hub-column a:not(.gce-hub-card):is(:link,:visited,:hover,:active) {color:#0a5795}
+}
+</style>
 </head>
 <body class="gcw-page">
 <main id="gcw-home" class="gcw-frame gcw-landing">

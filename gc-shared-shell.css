@@ -582,3 +582,6 @@ figure:has(>svg.yap-chart[role="img"]),
  .gce-global-shell.gce-has-workspace-tools .gce-display-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
  .gce-global-shell.gce-has-workspace-tools .gce-display-controls select{min-width:0}
 }
+
+/* Phones: table cells wrap between whole words only, so a heading such as "representation" is never split letter by letter. Wide tables scroll sideways inside their own frame. Long links still wrap if they would overflow. */
+@media (max-width: 760px){html body :is(th,td){overflow-wrap:normal!important;word-break:normal!important;hyphens:manual}html body :is(th,td) a{overflow-wrap:break-word!important;word-break:normal!important}}
