@@ -1,0 +1,118 @@
+name: Priority 18 source table, executive representation and Women survey verification
+on:
+  workflow_run:
+    workflows: ["Verify public website deployment"]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  scope:
+    if: >-
+      github.repository == 'aranpublicservants-rgb/GC-Equity-Equite-GC' &&
+      github.run_attempt == 1 &&
+      github.event.workflow_run.run_attempt == 1 &&
+      github.event.workflow_run.event == 'deployment_status' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    outputs:
+      verify: ${{ steps.scope.outputs.verify }}
+    env:
+      GCE_DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
+      GCE_PRIOR_CHECK_ID: ${{ github.event.workflow_run.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Select the one release that corrects the cancelled queue run
+        id: scope
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GCE_DEPLOYED_SHA"
+          git rev-parse --verify HEAD^ >/dev/null
+          workflow=.github/workflows/p18-executive-source-table-public.yml
+          if test "$(git rev-parse HEAD^)" = "7a928bd63d7c3e227e53bd5f0b1a114444ae9131" \
+            && test "$(git rev-parse "HEAD^:$workflow")" = "5015aa396123c019775fa0d814cf5caf476d94b7" \
+            && test "$(git rev-parse "HEAD:$workflow")" != "5015aa396123c019775fa0d814cf5caf476d94b7" \
+            && test "$(git rev-parse "HEAD:tests/p18-executive-source-table-public.cjs")" = "8d350f12a768166188d69ececcf1ad94fa04dee4" \
+            && test "$(git rev-parse "HEAD:tests/p18-black-executive-public-case.cjs")" = "86680474f8e1ce9a4531b3315c13cb35820693cc" \
+            && test "$(git rev-parse "HEAD:tests/p18-women-public-case.cjs")" = "2a6387b617075fabc1c9dd4054a5ba6a66bdcda5" && test "$(git rev-parse HEAD^:tests/p18-executive-source-table-public.cjs)" = "8d350f12a768166188d69ececcf1ad94fa04dee4"; then
+            echo "verify=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "verify=false" >> "$GITHUB_OUTPUT"
+          fi
+  verify-once:
+    needs: scope
+    if: needs.scope.outputs.verify == 'true'
+    concurrency:
+      group: gc-equity-p18-public-browser
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GCE_DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
+      GCE_PRIOR_CHECK_ID: ${{ github.event.workflow_run.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Require the exact signed current main and successful Pages release
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          assert.equal(process.env.GITHUB_RUN_ATTEMPT, '1');
+          const sha = process.env.GCE_DEPLOYED_SHA;
+          const earlier = process.env.GCE_PRIOR_CHECK_ID;
+          assert.match(sha, /^[0-9a-f]{40}$/);
+          assert.match(earlier, /^[1-9][0-9]{0,17}$/);
+          const repo = 'https://api.github.com/repos/aranpublicservants-rgb/GC-Equity-Equite-GC/';
+          async function get(path) {
+            const res = await fetch(repo+path,{redirect:'error',signal:AbortSignal.timeout(15000),
+              headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});
+            if (res.status === 429) throw Error('HTTP 429; stop; Retry-After: '+(res.headers.get('retry-after')||'not supplied'));
+            assert.equal(res.status,200,path);
+            return await res.json();
+          }
+          (async()=>{
+            const cancelled = await get('actions/runs/49078124820/attempts/1');
+            const queuedJobs = await get('actions/runs/49078124820/attempts/1/jobs');
+            assert.equal(cancelled.head_sha,'7a928bd63d7c3e227e53bd5f0b1a114444ae9131');
+            assert.equal(cancelled.run_attempt,1);
+            assert.equal(cancelled.event,'workflow_run');
+            assert.equal(cancelled.workflow_id,451993167);
+            assert.equal(cancelled.path,'.github/workflows/p18-executive-source-table-public.yml');
+            assert.equal(cancelled.conclusion,'cancelled');
+            assert.equal(queuedJobs.total_count,0);
+            const main = await get('commits/main');
+            const earlierRun = await get('actions/runs/'+earlier);
+            assert.equal(main.sha,sha);
+            assert.equal(main.commit.verification.verified,true);
+            assert.equal(earlierRun.head_sha,sha);
+            assert.equal(earlierRun.event,'deployment_status');
+            assert.equal(earlierRun.path,'.github/workflows/verify-public-deployment.yml');
+            assert.equal(earlierRun.status,'completed');
+            assert.equal(earlierRun.run_attempt,1);
+            assert.equal(earlierRun.conclusion,'success');
+            const result = await get('actions/runs?head_sha='+sha+'&per_page=60');
+            const matches = result.workflow_runs.filter(r=>r.path==='dynamic/pages/pages-build-deployment'&&r.head_sha===sha);
+            assert.equal(matches.length,1);
+            const [pages] = matches;
+            assert.equal(pages.run_attempt,1);
+            assert.equal(pages.status,'completed');
+            assert.equal(pages.conclusion,'success');
+            console.log(JSON.stringify({main:sha,exactPagesRun:pages.id,pagesAttempt:pages.run_attempt,earlierPublicCheck:earlier}));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - name: Install the tested Chromium runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Verify the localized source table, executive year and Women survey readers
+        run: node tests/p18-executive-source-table-public.cjs
+

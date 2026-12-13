@@ -264,3 +264,14 @@
     background:transparent!important;color:var(--gce-page-ink, #000)!important;box-shadow:none!important;
   }
 }
+
+/* Keep one subgroup table on screen and both tables available in print. */
+#experience-intersections .isc-ind-intersection-controls:not([hidden]) {display:flex;flex-wrap:wrap;gap:.5rem .85rem;align-items:center;margin-block:1rem}
+#experience-intersections .isc-ind-intersection-controls label {font-weight:650}
+#experience-intersections .isc-ind-intersection-controls select {font:inherit;min-block-size:44px;max-inline-size:100%}
+#experience-intersections [data-p18-download] {display:inline-flex;align-items:center;min-block-size:44px}
+#experience-intersections .table-scroll {margin-block:1rem;overflow:auto;max-inline-size:100%}
+#experience-intersections table {min-inline-size:34rem}
+#experience-intersections [tabindex="0"]:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+@media screen {#experience-intersections [data-p18-inactive]{display:none!important}}
+@media print {#experience-intersections [data-p18-controls]{display:none!important}}
