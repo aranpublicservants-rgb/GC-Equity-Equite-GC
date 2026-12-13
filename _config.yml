@@ -20,6 +20,7 @@ exclude:
   - tests/psc-staffing-evidence
   - tests/psc-annual-advertisements
   - tests/psc-region-annex3
+  - tests/branch-equity-plain
   # Retain these historical originals for repository audit only; do not publish them in Pages.
   - data/open-canada-2026-11/esdc-wfa-benchmarks
   - data/open-canada-2026-11/harassment-violence-occurrences

@@ -1075,3 +1075,9 @@ Add 18 new, source-traced ratios from the Public Service Commission's 2025-26 an
 The exact regional v2 validation passed with zero errors and zero warnings. Source-cell checks for the new Annex reproduced both official languages. Browser checks on the exact staged and public releases remain separate gates.
 
 This release also rechecks the unchanged GC-0252 advertisement reader from #1076 after its exact GitHub Pages deployment was superseded. The table and source model remain unchanged; public verification is still pending.
+
+### Branch comparisons and department profile finder
+
+The Branch Equity page now separates the discrimination comparison, other branch survey results and information on where comparisons are available. The existing source data, downloads and links are preserved. The comparison uses department, group and branch filters, with optional response counts and sorting. Result text states who reported a higher percentage. The availability table does not describe discrimination rates.
+
+The Organizations directory now has one finder. Search by name or known acronym, then open a profile to read the sources. The directory no longer shows a second list with coverage details. It keeps 233 canonical profile entries, 13 searchable redirect aliases, existing letter links and the separate analytical sections. Early source checks preserve all original targets. Focused and site-wide browser checks remain release gates.
