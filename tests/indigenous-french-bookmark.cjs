@@ -64,16 +64,27 @@ const server=http.createServer((req,res)=>{
      const input=fs.readFileSync(path.join(root,route,'fr.html'),'utf8');
      A.equal(input.split(expected).length,2);
      const body=input.replace(expected,expected.replace(' gce-placed',''));
-     await p.route(base+route+'fr.html',r=>r.fulfill({contentType:'text/html; charset=utf-8',body}));
-     await p.goto(base+route+'fr.html'+mount,{waitUntil:'domcontentloaded'});
-     const section=p.locator(mount);
-     const picker=section.locator('select[id$="-view"]');
-     await picker.waitFor({state:'visible',timeout:15000});
-     for(const step of ['0','1']){
-      if(await picker.inputValue()!==step)await picker.selectOption(step);
-      A.equal(await section.locator('a[href$="'+datasetId+'"]').getAttribute('href'),'https://open.canada.ca/data/en/dataset/'+datasetId);
-     }
-     console.log('PASS non-generated mount retains the original publisher');
+     // A fresh page guarantees a document response, not a same-page fragment change.
+     const negative=await b.newPage({viewport:{width,height:844}});
+     try{
+      let served=0;
+      const frPath=new URL(base+route+'fr.html');
+      await negative.route(u=>u.origin===frPath.origin&&u.pathname===frPath.pathname,r=>{
+       served++;
+       return r.fulfill({contentType:'text/html; charset=utf-8',body});
+      });
+      await negative.goto(base+route+'fr.html'+mount,{waitUntil:'domcontentloaded'});
+      A.equal(served,1,'the non-generated fixture was served once');
+      const section=negative.locator(mount);
+      const picker=section.locator('select[id$="-view"]');
+      await picker.waitFor({state:'visible',timeout:15000});
+      A.equal(await section.getAttribute('data-gce-source-url-fr'),'https://ouvert.canada.ca/data/fr/dataset/'+datasetId);
+      for(const step of ['0','1']){
+       if(await picker.inputValue()!==step)await picker.selectOption(step);
+       A.equal(await section.locator('a[href$="'+datasetId+'"]').getAttribute('href'),'https://open.canada.ca/data/en/dataset/'+datasetId);
+      }
+      console.log('PASS non-generated mount retains the original publisher');
+     }finally{await negative.close()}
     }
    }finally{await p.close()}
   }
