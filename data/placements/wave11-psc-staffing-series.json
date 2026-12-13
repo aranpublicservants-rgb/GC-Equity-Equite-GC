@@ -91,6 +91,10 @@
     "wave11:psc_ar4e_appointments_group_region"
    ],
    "focus": "Indigenous,Autochtones",
+   "sourceLinkOverride": {
+    "match": "https://open.canada.ca/data/en/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a",
+    "fr": "https://ouvert.canada.ca/data/fr/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a"
+   },
    "pages": [
     "communities/indigenous/index.html",
     "communities/indigenous/fr.html"

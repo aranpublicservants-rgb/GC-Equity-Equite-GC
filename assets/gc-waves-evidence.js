@@ -115,6 +115,28 @@
     }
   };
 
+  function placementSourceHref(mount, view, fr) {
+    // Only opt-in generated placements can localize a matching generic source.
+    const { gcePlacement, gceSourceUrlMatch, gceSourceUrlFr } = mount.dataset;
+    if (!fr || !mount.classList.contains("gce-placed") || !gcePlacement
+        || !gceSourceUrlMatch || view.sourceUrl !== gceSourceUrlMatch) {
+      return safeHref(view.sourceUrl);
+    }
+    const absoluteHttps = (value) => {
+      if (typeof value !== "string" || !value.startsWith("https://")
+          || /[\s\x00-\x1f\x7f\\]/.test(value)) return false;
+      try {
+        const url = new URL(value);
+        return Boolean(url.hostname && !url.username && !url.password && (!url.port || url.port === "443"));
+      } catch {
+        return false;
+      }
+    };
+    if (!absoluteHttps(gceSourceUrlMatch) || !absoluteHttps(gceSourceUrlFr)
+        || gceSourceUrlMatch === gceSourceUrlFr) return safeHref(view.sourceUrl);
+    return safeHref(gceSourceUrlFr);
+  }
+
   const SUMMARY_REGISTRY_PATH = "data/view-summaries.json";
   let registryPromise = null;
   // Summaries added to data/view-summaries.json become available without editing this file.
@@ -533,7 +555,7 @@
       const title = fr ? view.titleFr : view.titleEn;
       const subtitle = fr ? view.subtitleFr : view.subtitleEn;
       const csvHref = safeHref(view.csvPath);
-      const srcHref = safeHref(view.sourceUrl);
+      const srcHref = placementSourceHref(mount, view, fr);
       const srcLabel = fr ? (view.sourceLabelFr || "Source officielle publiée") : (view.sourceLabelEn || "Official published source");
       const publishedLink = (href, label) => '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
       const directSources = (Array.isArray(view.sourceLinks) ? view.sourceLinks : []).map((item) => {

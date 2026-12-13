@@ -58,7 +58,8 @@
    "wave14:ee2425_vm_sub_trend_num",
    "wave14:ee2324_vm_sub_trend_num",
    "wave14:ee2425_vm_sub_trend_pct",
-   "wave14:ee2324_vm_sub_trend_pct"
+   "wave14:ee2324_vm_sub_trend_pct",
+   "wave15vm:snps2023_visible_minorities"
   ],
   "communities/indigenous/fr.html": [
    "wave7:tbs_2013_14_ee_baseline",
@@ -77,7 +78,8 @@
    "wave14:ee2425_ind_sub_trend_num",
    "wave14:ee2324_ind_sub_trend_num",
    "wave14:ee2425_ind_sub_trend_pct",
-   "wave14:ee2324_ind_sub_trend_pct"
+   "wave14:ee2324_ind_sub_trend_pct",
+   "wave15ind:snps2023_indigenous"
   ],
   "communities/indigenous/index.html": [
    "wave7:tbs_2013_14_ee_baseline",
@@ -96,7 +98,8 @@
    "wave14:ee2425_ind_sub_trend_num",
    "wave14:ee2324_ind_sub_trend_num",
    "wave14:ee2425_ind_sub_trend_pct",
-   "wave14:ee2324_ind_sub_trend_pct"
+   "wave14:ee2324_ind_sub_trend_pct",
+   "wave15ind:snps2023_indigenous"
   ],
   "duty-to-accommodate/index.html": [
    "wave5:dta_intersectional_depts",
@@ -130,7 +133,11 @@
    "wave14:ee2425_app_by_year",
    "wave14:ee2324_app_by_year",
    "wave14:ee2425_app_wfa",
-   "wave14:ee2324_app_wfa"
+   "wave14:ee2324_app_wfa",
+   "wave15:snps2023_ee_status",
+   "wave15rel:snps2023_religion",
+   "wave15fam:snps2023_dependants",
+   "wave15fam:snps2023_marital_status"
   ],
   "organizations.html": [
    "wave2:pses2024_hrinfo_orgs",
@@ -160,7 +167,8 @@
    "wave14:ee2425_app_salary",
    "wave14:ee2324_app_salary",
    "wave14:ee2425_app_age",
-   "wave14:ee2324_app_age"
+   "wave14:ee2324_app_age",
+   "wave15sos:sos2017_by_organization"
   ],
   "pride-fierte/index.html": [
    "wave12snps23:snps2023_2slgbtqia"
@@ -180,14 +188,16 @@
    "wave2:pses_2019_2020_di",
    "pses2022ee:pses2022_ee_fps",
    "wave8:snps_2023_vs_2025_subgroups",
-   "wave5:racialized_exec_subgroups"
+   "wave5:racialized_exec_subgroups",
+   "wave15vm:snps2023_visible_minorities"
   ],
   "racialized-racises/asian/index.html": [
    "wave2:pses2024_ee_intersectional",
    "wave2:pses_2019_2020_di",
    "pses2022ee:pses2022_ee_fps",
    "wave8:snps_2023_vs_2025_subgroups",
-   "wave5:racialized_exec_subgroups"
+   "wave5:racialized_exec_subgroups",
+   "wave15vm:snps2023_visible_minorities"
   ],
   "racialized-racises/index.html": [
    "wave7:tbs_2013_14_ee_baseline",
@@ -206,7 +216,8 @@
    "wave14:ee2425_vm_sub_trend_num",
    "wave14:ee2324_vm_sub_trend_num",
    "wave14:ee2425_vm_sub_trend_pct",
-   "wave14:ee2324_vm_sub_trend_pct"
+   "wave14:ee2324_vm_sub_trend_pct",
+   "wave15vm:snps2023_visible_minorities"
   ],
   "racism-hazard-prevention/index-fr.html": [
    "wave2:pses_2019_2024_trends",
@@ -264,7 +275,10 @@
    "wave14:ee2425_exec_actions_rate",
    "wave14:ee2324_exec_actions_rate",
    "wave14:ee2425_app_actions",
-   "wave14:ee2324_app_actions"
+   "wave14:ee2324_app_actions",
+   "wave15sos:sos2017_by_organization",
+   "wave15:sos2017_public_service",
+   "wave15:snps2023_ee_status"
   ],
   "women-femmes/index.html": [
    "wave7:tbs_2013_14_ee_baseline",
@@ -287,6 +301,6 @@
    "wave14:ee2324_app_age"
   ]
  },
- "placements": 63,
+ "placements": 70,
  "skippedAlreadyMounted": []
 }
