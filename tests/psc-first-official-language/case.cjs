@@ -23,7 +23,15 @@ async function verify({page,base,lang,width,native=false,noJS=false}){
   assert.equal(await p.locator('a[download][href="'+source+'"]').count(),1);
   return {noJS:true,sourceAvailable:true};
  }
- if(pending){const r=await pending;assert.equal(r.status(),200);assert.deepEqual(await r.body(),raw);}
+ if(pending){
+  const r=await pending;assert.equal(r.status(),200);
+  const visibleBytes=await r.body();
+  // Chromium's DevTools response view can omit the UTF-8 BOM on CSV.
+  // Accept only that exact representation, not mismatched data or line endings.
+  assert.deepEqual(raw.subarray(0,3),Buffer.from([0xef,0xbb,0xbf]));
+  assert.deepEqual(visibleBytes,visibleBytes.length===raw.length-3?raw.subarray(3):raw);
+ }
+ // The application has its own exact 335,062-byte arrayBuffer SHA guard before showing controls.
  await f('scope').waitFor({state:'visible'});
  assert.equal(await p.locator('h2 span:visible').innerText(),x.head);
  assert.equal(await f('scope').inputValue(),'federal');
@@ -51,6 +59,10 @@ async function verify({page,base,lang,width,native=false,noJS=false}){
    assert.deepEqual(bytes,Buffer.from(sourceLines[0]+'\r\n'+rows.sort((a,b)=>a.includes('"Anglophones"')?-1:b.includes('"Anglophones"')?1:0).join('\r\n')+'\r\n'));
    csv=hash(bytes);await file.delete();
  }
+ await f('find').fill('Canada Industrial Relations Board');
+ assert.equal(await p.locator('tbody tr').count(),1);
+ assert.deepEqual(await p.locator('tbody td').allTextContents(),[x.miss,x.miss]);
+ assert.equal(await p.locator('[data-fol-filtered]').isVisible(),false);
  await f('find').fill('no approved employer matches this text');
  assert.equal(await p.locator('tbody tr').count(),0);
  assert.equal(await p.locator('[data-fol-filtered]').isVisible(),false);

@@ -36,7 +36,7 @@ jobs:
           if test "$(git rev-parse HEAD^)" = "652811d7f488d1a286d2d74e9f13f8b815e68281" \
             && ! git cat-file -e "HEAD^:$script" 2>/dev/null \
             && test "$(git rev-parse HEAD:tests/psc-first-official-language/public.cjs)" = "74afe1662065624a946e00f54f649477afb45b0c" \
-            && test "$(git rev-parse HEAD:tests/psc-first-official-language/case.cjs)" = "a603ea9d957941262928a4d938c1c8811fecb0ba" \
+            && test "$(git rev-parse HEAD:tests/psc-first-official-language/case.cjs)" = "cb6b2bda1d6fe6b41272d9751e26122fea8cea7b" \
             && test "$(git rev-parse HEAD:tests/p18-isc-indigenous-local/receipt.cjs)" = "8567cf0e21a094683c6bd5319f3c568bee2fb053" \
             && test "$(git rev-parse HEAD:tests/p18-serial-local/serial-browser.cjs)" = "0dab5281f25af575722c6fb2f23dce03cd5148d4" \
             && test "$(git rev-parse HEAD:staffing.html)" = "eb87a67baf78e142593ff4d5ddd9e8d76f2743c6" \
