@@ -9,6 +9,10 @@
     & .gce-page-layout {background:linear-gradient(180deg,#fff0 12rem,#fff 26rem) no-repeat 0 0/100% 26rem,linear-gradient(120deg,#eaf3fb,#fff 64%) no-repeat 0 0/100% 26rem!important}
     /* Reading charts keep the approved red top rule (#B23844, docs/DESIGN-STANDARD.md) over ARAN's card line. */
     & #main .dv-widget.dv-reading {border-top-color:#B23844}
+    /* Dark tool headers (Systemic change tools) become ARAN's open light header, so the open title keeps its contrast. */
+    &>header.site-header, & #app>header.site-header {background:transparent!important;color:#173044!important;border-block-end:1px solid #b9cad8}
+    &>header.site-header a, & #app>header.site-header a {color:#0a5795!important}
+    &>header.site-header .lang, & #app>header.site-header .lang {border-color:#b9cad8!important}
     & h1:not(#gce-global-shell *) {
       background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-inline:0!important;
       color:#173044!important;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;font-weight:650!important;line-height:1.23!important;letter-spacing:-.015em;
