@@ -1,5 +1,5 @@
 <section id="evidence-review" class="evidence-review-section" aria-labelledby="evidence-review-title">
-<!-- Evidence quality review: 50 checks. Folded in from evidence-review.html on 2026-12-13. Edit this file, then run scripts/build-data-coverage.py. -->
+<!-- Evidence quality review: 50 checks. Folded in from evidence-review.html on 2026-12-13. Edit this file (assets/evidence-review-section.inc), then run scripts/build-data-coverage.py. -->
 <section class="hero" aria-labelledby="evidence-review-title">
 <p class="eyebrow">GC Equity · <span lang="fr">Équité-GC</span></p>
 <h2 id="evidence-review-title" data-en="Evidence quality review: 50 checks" data-fr="Examen de la qualité des données : 50 vérifications">Evidence quality review: 50 checks</h2>

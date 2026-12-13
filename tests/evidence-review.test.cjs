@@ -6,7 +6,7 @@ const vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
 const text=p=>fs.readFileSync(path.join(root,p),'utf8');
 const data=JSON.parse(text('data/evidence-review-50.json'));
-const html=text('assets/evidence-review-section.html'); // folded into data-coverage.html on 2026-12-13
+const html=text('assets/evidence-review-section.inc'); // folded into data-coverage.html on 2026-12-13
 const coverage=text('data-coverage.html');
 const script=text('assets/evidence-review.js');
 const css=text('assets/evidence-review.css');

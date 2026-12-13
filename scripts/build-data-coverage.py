@@ -243,7 +243,7 @@ def block(lang):
 
 
 # The evidence quality review (formerly evidence-review.html) is kept as an editable fragment and placed after the coverage tables.
-EVIDENCE = (ROOT / 'assets/evidence-review-section.html').read_text(encoding='utf-8')
+EVIDENCE = (ROOT / 'assets/evidence-review-section.inc').read_text(encoding='utf-8')
 
 page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
