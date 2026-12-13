@@ -1137,5 +1137,57 @@ moveTools();const mo=new MutationObserver(()=>{if($('gce-local-tools')){moveTool
    jumps.append(button);
  });
  hubTools.querySelector('p').after(jumps);
-</script></body>
+</script><script id="gce-home-link-language">
+/* Homepage: in French, links to Government of Canada pages open the French version of the same page.
+   Pairs are taken from French links already used elsewhere on GC Equity. Unknown pages are left as they are. */
+(function(){
+  var T='https://www.canada.ca/en/treasury-board-secretariat/services/innovation/',TF='https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/';
+  var PAIRS={};
+  PAIRS[T+'human-resources-statistics/diversity-inclusion-statistics.html']=TF+'statistiques-ressources-humaines/statistiques-diversite-inclusion.html';
+  PAIRS[T+'human-resources-statistics/diversity-inclusion-statistics/employment-equity-public-service-representation-women-department-agency-departmental-workforce-availability-estimates.html']=TF+'statistiques-ressources-humaines/statistiques-diversite-inclusion/representation-femmes-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active.html';
+  PAIRS[T+'public-service-employee-survey.html']=TF+'sondage-fonctionnaires-federaux.html';
+  PAIRS[T+'public-service-employee-survey/2024-25.html']=TF+'sondage-fonctionnaires-federaux/2024-25.html';
+  PAIRS['https://www.canada.ca/en/public-service-commission.html']='https://www.canada.ca/fr/commission-fonction-publique.html';
+  PAIRS['https://www.canada.ca/en/government/dept.html']='https://www.canada.ca/fr/gouvernement/min.html';
+  function french(u){
+    if(PAIRS[u])return PAIRS[u];
+    var m=/^https:\/\/open\.canada\.ca\/data\/en\/dataset\/([0-9a-f-]{36})\/?$/.exec(u);
+    return m?'https://open.canada.ca/data/fr/dataset/'+m[1]:null;
+  }
+  function apply(){
+    var fr=(document.documentElement.lang||'').slice(0,2)==='fr';
+    document.querySelectorAll('a[href^="https://"]').forEach(function(a){
+      var en=a.getAttribute('data-gce-href-en')||a.getAttribute('href'),f=french(en);
+      if(!f)return;
+      if(!a.hasAttribute('data-gce-href-en'))a.setAttribute('data-gce-href-en',en);
+      var want=fr?f:en;if(a.getAttribute('href')!==want)a.setAttribute('href',want);
+    });
+    applyInternal(fr?'fr':'en');
+  }
+  /* Pages on this site open in the language the reader is using. Data files and links that name their own language are left alone. */
+  function samePage(a){
+    if(a.hasAttribute('download')||a.hasAttribute('hreflang')||a.hasAttribute('lang'))return null;
+    var raw=a.getAttribute('href');if(!raw||raw.charAt(0)==='#'||/^(mailto|tel|javascript):/i.test(raw))return null;
+    var u;try{u=new URL(raw,location.href);}catch(e){return null;}
+    if(u.origin!==location.origin)return null;
+    if(!/(\/|\.html)$/.test(u.pathname))return null;
+    return u;
+  }
+  function applyInternal(lang){
+    document.querySelectorAll('a[href]').forEach(function(a){
+      var u=samePage(a);if(!u)return;
+      if(u.pathname===location.pathname&&!u.search)return;
+      if(u.searchParams.get('lang')===lang)return;
+      u.searchParams.set('lang',lang);
+      var raw=a.getAttribute('href'),rel=/^https?:/i.test(raw)?u.href:u.href.slice(location.origin.length);
+      if(!/^https?:|^\//i.test(raw)){var base=location.pathname.replace(/[^\/]*$/,'');if(rel.indexOf(base)===0)rel=rel.slice(base.length);}
+      a.setAttribute('href',rel);
+    });
+  }
+  var queued=false;function soon(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;apply();});}
+  function start(){apply();new MutationObserver(soon).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['lang']});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+</body>
 </html>
