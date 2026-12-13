@@ -50,7 +50,7 @@ const host = http.createServer(async (req, res) => {
  let b;
  try {
   assert.equal(gitBlob(await disk('barrier-comparisons/index.html')), B08_BLOB);
-  assert.equal(gitBlob(await disk(disabilityPath)), 'af71e63ba59bde7c41f0e1206466104cb73f605a');
+  assert.equal(gitBlob(await disk(disabilityPath)), '67520f6f989566dba54ea3d9246848919cb47089');
   b = await chromium.launch({headless:true});
   for (const [name,run,csvNames] of [
     ['B08-methodology',verifyB08NativeLoopback,FULL_ALLOWED],
