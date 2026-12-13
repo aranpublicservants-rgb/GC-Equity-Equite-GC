@@ -102,7 +102,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 35,
+   "departmental": 36,
    "analysis": [
     "scripts/build-wave7-pdfs-html-and-remaining.py"
    ],
@@ -4919,7 +4919,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 3,
+   "departmental": 6,
    "analysis": [
     "scripts/build-wave3-psc-staffing.py"
    ],
@@ -5111,7 +5111,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 3,
+   "departmental": 6,
    "analysis": [
     "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"

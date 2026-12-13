@@ -533,6 +533,10 @@
    "pages": {
     "Integrated": [
      "equity-history/index.html"
+    ],
+    "Citation only": [
+     "natural-sciences-and-engineering-research-council-of-canada/index.html",
+     "office-of-the-information-commissioner-of-canada/index.html"
     ]
    }
   },
@@ -661,7 +665,10 @@
    "integratedPages": 61,
    "departmentProfiles": 61,
    "pages": {
-    "Integrated": []
+    "Integrated": [],
+    "Citation only": [
+     "office-of-the-information-commissioner-of-canada/index.html"
+    ]
    }
   },
   {
@@ -2059,6 +2066,8 @@
      "canadian-heritage/index.html",
      "canadian-human-rights-commission/index.html",
      "correctional-service-canada/index.html",
+     "department-of-finance-canada/index.html",
+     "department-of-justice-canada/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
      "global-affairs-canada/index.html",
@@ -2066,6 +2075,7 @@
      "immigration-refugees-and-citizenship-canada/index.html",
      "indian-oil-and-gas-canada/index.html",
      "military-grievances-external-review-committee/index.html",
+     "natural-resources-canada/index.html",
      "office-of-the-commissioner-of-lobbying-of-canada/index.html",
      "office-of-the-commissioner-of-official-languages/index.html",
      "office-of-the-correctional-investigator/index.html",
@@ -2086,6 +2096,7 @@
      "reports.html",
      "statistics-canada/index.html",
      "status-of-women-canada/index.html",
+     "transport-canada/index.html",
      "transportation-safety-board-of-canada/index.html",
      "treasury-board-of-canada-secretariat/index.html",
      "veterans-affairs-canada/index.html",
@@ -2114,11 +2125,14 @@
      "canadian-heritage/index.html",
      "canadian-human-rights-commission/index.html",
      "correctional-service-canada/index.html",
+     "department-of-finance-canada/index.html",
+     "department-of-justice-canada/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
      "global-affairs-canada/index.html",
      "immigration-and-refugee-board-of-canada/index.html",
      "immigration-refugees-and-citizenship-canada/index.html",
+     "natural-resources-canada/index.html",
      "office-of-the-commissioner-of-official-languages/index.html",
      "office-of-the-privacy-commissioner-of-canada/index.html",
      "office-of-the-superintendent-of-financial-institutions-canada/index.html",
@@ -2134,6 +2148,7 @@
      "reports.html",
      "statistics-canada/index.html",
      "status-of-women-canada/index.html",
+     "transport-canada/index.html",
      "transportation-safety-board-of-canada/index.html",
      "treasury-board-of-canada-secretariat/index.html",
      "veterans-affairs-canada/index.html",
@@ -2162,12 +2177,15 @@
      "canadian-heritage/index.html",
      "canadian-human-rights-commission/index.html",
      "correctional-service-canada/index.html",
+     "department-of-finance-canada/index.html",
+     "department-of-justice-canada/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
      "global-affairs-canada/index.html",
      "immigration-and-refugee-board-of-canada/index.html",
      "immigration-refugees-and-citizenship-canada/index.html",
      "indian-oil-and-gas-canada/index.html",
+     "natural-resources-canada/index.html",
      "office-of-the-commissioner-of-official-languages/index.html",
      "office-of-the-privacy-commissioner-of-canada/index.html",
      "office-of-the-secretary-to-the-governor-general/index.html",
@@ -2184,6 +2202,7 @@
      "reports.html",
      "statistics-canada/index.html",
      "status-of-women-canada/index.html",
+     "transport-canada/index.html",
      "transportation-safety-board-of-canada/index.html",
      "treasury-board-of-canada-secretariat/index.html",
      "veterans-affairs-canada/index.html",
@@ -2212,6 +2231,8 @@
      "canadian-heritage/index.html",
      "canadian-human-rights-commission/index.html",
      "correctional-service-canada/index.html",
+     "department-of-finance-canada/index.html",
+     "department-of-justice-canada/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
      "global-affairs-canada/index.html",
@@ -2219,6 +2240,7 @@
      "immigration-refugees-and-citizenship-canada/index.html",
      "indian-oil-and-gas-canada/index.html",
      "military-grievances-external-review-committee/index.html",
+     "natural-resources-canada/index.html",
      "office-of-the-commissioner-of-lobbying-of-canada/index.html",
      "office-of-the-commissioner-of-official-languages/index.html",
      "office-of-the-privacy-commissioner-of-canada/index.html",
@@ -2237,6 +2259,7 @@
      "reports.html",
      "statistics-canada/index.html",
      "status-of-women-canada/index.html",
+     "transport-canada/index.html",
      "transportation-safety-board-of-canada/index.html",
      "treasury-board-of-canada-secretariat/index.html",
      "veterans-affairs-canada/index.html",
@@ -2265,6 +2288,8 @@
      "canadian-heritage/index.html",
      "canadian-human-rights-commission/index.html",
      "correctional-service-canada/index.html",
+     "department-of-finance-canada/index.html",
+     "department-of-justice-canada/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
      "global-affairs-canada/index.html",
@@ -2272,6 +2297,7 @@
      "immigration-refugees-and-citizenship-canada/index.html",
      "indian-oil-and-gas-canada/index.html",
      "military-grievances-external-review-committee/index.html",
+     "natural-resources-canada/index.html",
      "office-of-the-commissioner-of-lobbying-of-canada/index.html",
      "office-of-the-commissioner-of-official-languages/index.html",
      "office-of-the-correctional-investigator/index.html",
@@ -2292,6 +2318,7 @@
      "reports.html",
      "statistics-canada/index.html",
      "status-of-women-canada/index.html",
+     "transport-canada/index.html",
      "transportation-safety-board-of-canada/index.html",
      "treasury-board-of-canada-secretariat/index.html",
      "veterans-affairs-canada/index.html",
@@ -2320,6 +2347,8 @@
      "canadian-heritage/index.html",
      "canadian-human-rights-commission/index.html",
      "correctional-service-canada/index.html",
+     "department-of-finance-canada/index.html",
+     "department-of-justice-canada/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
      "global-affairs-canada/index.html",
@@ -2327,6 +2356,7 @@
      "immigration-refugees-and-citizenship-canada/index.html",
      "indian-oil-and-gas-canada/index.html",
      "military-grievances-external-review-committee/index.html",
+     "natural-resources-canada/index.html",
      "office-of-the-commissioner-of-lobbying-of-canada/index.html",
      "office-of-the-commissioner-of-official-languages/index.html",
      "office-of-the-correctional-investigator/index.html",
@@ -2347,6 +2377,7 @@
      "reports.html",
      "statistics-canada/index.html",
      "status-of-women-canada/index.html",
+     "transport-canada/index.html",
      "transportation-safety-board-of-canada/index.html",
      "treasury-board-of-canada-secretariat/index.html",
      "veterans-affairs-canada/index.html",
@@ -2394,6 +2425,8 @@
      "canadian-heritage/index.html",
      "canadian-human-rights-commission/index.html",
      "correctional-service-canada/index.html",
+     "department-of-finance-canada/index.html",
+     "department-of-justice-canada/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
      "global-affairs-canada/index.html",
@@ -2401,6 +2434,7 @@
      "immigration-refugees-and-citizenship-canada/index.html",
      "indian-oil-and-gas-canada/index.html",
      "military-grievances-external-review-committee/index.html",
+     "natural-resources-canada/index.html",
      "office-of-the-commissioner-of-official-languages/index.html",
      "office-of-the-correctional-investigator/index.html",
      "office-of-the-privacy-commissioner-of-canada/index.html",
@@ -2419,6 +2453,7 @@
      "reports.html",
      "statistics-canada/index.html",
      "status-of-women-canada/index.html",
+     "transport-canada/index.html",
      "transportation-safety-board-of-canada/index.html",
      "treasury-board-of-canada-secretariat/index.html",
      "veterans-affairs-canada/index.html",
@@ -2447,6 +2482,8 @@
      "canadian-heritage/index.html",
      "canadian-human-rights-commission/index.html",
      "correctional-service-canada/index.html",
+     "department-of-finance-canada/index.html",
+     "department-of-justice-canada/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
      "global-affairs-canada/index.html",
@@ -2454,6 +2491,7 @@
      "immigration-refugees-and-citizenship-canada/index.html",
      "indian-oil-and-gas-canada/index.html",
      "military-grievances-external-review-committee/index.html",
+     "natural-resources-canada/index.html",
      "office-of-the-commissioner-of-official-languages/index.html",
      "office-of-the-correctional-investigator/index.html",
      "office-of-the-privacy-commissioner-of-canada/index.html",
@@ -2472,6 +2510,7 @@
      "reports.html",
      "statistics-canada/index.html",
      "status-of-women-canada/index.html",
+     "transport-canada/index.html",
      "transportation-safety-board-of-canada/index.html",
      "treasury-board-of-canada-secretariat/index.html",
      "veterans-affairs-canada/index.html",
@@ -2512,6 +2551,11 @@
      "survey-file-browser.html"
     ],
     "Citation only": [
+     "canadian-environmental-assessment-agency/index.html",
+     "canadian-grain-commission/index.html",
+     "department-of-finance-canada/index.html",
+     "department-of-justice-canada/index.html",
+     "natural-resources-canada/index.html",
      "register-copies.html",
      "reports.html"
     ]
@@ -2554,18 +2598,23 @@
      "competition-bureau-canada/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
+     "esdc/index.html",
      "federal-economic-development-agency-for-southern-ontario/index.html",
      "financial-consumer-agency-of-canada/index.html",
      "global-affairs-canada/index.html",
      "immigration-refugees-and-citizenship-canada/index.html",
      "impact-assessment-agency-of-canada/index.html",
      "innovation-science-and-economic-development-canada/index.html",
+     "natural-resources-canada/index.html",
+     "natural-sciences-and-engineering-research-council-of-canada/index.html",
      "office-of-the-secretary-to-the-governor-general/index.html",
      "public-services-and-procurement-canada/index.html",
      "rcmp/index.html",
      "register-copies.html",
      "registrar-of-the-supreme-court-of-canada/index.html",
-     "reports.html"
+     "reports.html",
+     "transport-canada/index.html",
+     "transportation-appeal-tribunal-of-canada/index.html"
     ]
    }
   },
@@ -2590,6 +2639,8 @@
      "canadian-heritage/index.html",
      "canadian-human-rights-commission/index.html",
      "correctional-service-canada/index.html",
+     "department-of-finance-canada/index.html",
+     "department-of-justice-canada/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
      "global-affairs-canada/index.html",
@@ -2597,6 +2648,7 @@
      "immigration-refugees-and-citizenship-canada/index.html",
      "indian-oil-and-gas-canada/index.html",
      "military-grievances-external-review-committee/index.html",
+     "natural-resources-canada/index.html",
      "office-of-the-commissioner-of-lobbying-of-canada/index.html",
      "office-of-the-commissioner-of-official-languages/index.html",
      "office-of-the-correctional-investigator/index.html",
@@ -2617,6 +2669,7 @@
      "reports.html",
      "statistics-canada/index.html",
      "status-of-women-canada/index.html",
+     "transport-canada/index.html",
      "transportation-safety-board-of-canada/index.html",
      "treasury-board-of-canada-secretariat/index.html",
      "veterans-affairs-canada/index.html",
@@ -2645,6 +2698,8 @@
      "canadian-heritage/index.html",
      "canadian-human-rights-commission/index.html",
      "correctional-service-canada/index.html",
+     "department-of-finance-canada/index.html",
+     "department-of-justice-canada/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
      "global-affairs-canada/index.html",
@@ -2652,6 +2707,7 @@
      "immigration-refugees-and-citizenship-canada/index.html",
      "indian-oil-and-gas-canada/index.html",
      "military-grievances-external-review-committee/index.html",
+     "natural-resources-canada/index.html",
      "office-of-the-commissioner-of-official-languages/index.html",
      "office-of-the-privacy-commissioner-of-canada/index.html",
      "office-of-the-secretary-to-the-governor-general/index.html",
@@ -2669,6 +2725,7 @@
      "reports.html",
      "statistics-canada/index.html",
      "status-of-women-canada/index.html",
+     "transport-canada/index.html",
      "transportation-safety-board-of-canada/index.html",
      "treasury-board-of-canada-secretariat/index.html",
      "veterans-affairs-canada/index.html",
@@ -3273,6 +3330,7 @@
     ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
+     "canadian-environmental-assessment-agency/index.html",
      "communities/black/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
@@ -3303,6 +3361,8 @@
      "register-copies.html"
     ],
     "Citation only": [
+     "canadian-environmental-assessment-agency/index.html",
+     "canadian-grain-commission/index.html",
      "communities/black/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
@@ -13293,6 +13353,9 @@
     "Integrated": [
      "staffing.html",
      "systemic-change/equity-under-austerity/index.html"
+    ],
+    "Citation only": [
+     "esdc/index.html"
     ]
    }
   },
@@ -13469,6 +13532,7 @@
      "youth-and-students/index.html"
     ],
     "Citation only": [
+     "esdc/index.html",
      "fswep-browser.html"
     ]
    },
