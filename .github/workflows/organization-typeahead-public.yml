@@ -33,17 +33,17 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GCE_DEPLOYED_SHA"
           script=tests/organization-typeahead/public.cjs
-          if test "$(git rev-parse HEAD^)" = "cf5a2f526b3d1f2a2ca54b946c503e05b1565e1a" \
+          if test "$(git rev-parse HEAD^)" = "923c0a1a8223607b91f96b1fde419a9801057ed6" \
             && ! git cat-file -e "HEAD^:$script" 2>/dev/null \
             && test "$(git rev-parse HEAD:tests/organization-typeahead/public.cjs)" = "86c8e4e78d0cecd94f599e884e12b366a6a103a6" \
-            && test "$(git rev-parse HEAD:tests/organization-typeahead/case.cjs)" = "4c368f1aa4c201627d7b1769ba0efde4e3da5f3a" \
+            && test "$(git rev-parse HEAD:tests/organization-typeahead/case.cjs)" = "ea8ee430aded0fc712058b97adab957c4d92be18" \
             && test "$(git rev-parse HEAD:tests/p18-isc-indigenous-local/receipt.cjs)" = "8567cf0e21a094683c6bd5319f3c568bee2fb053" \
             && test "$(git rev-parse HEAD:tests/p18-serial-local/serial-browser.cjs)" = "0dab5281f25af575722c6fb2f23dce03cd5148d4" \
-            && test "$(git rev-parse HEAD:index.html)" = "bc8cf868ae5061bafd41c9d24c0c884069ec27c9" \
-            && test "$(git rev-parse HEAD:organizations.html)" = "59dbda52bac67ce7aa6c82f6d6c3a8ffa96963af" \
-            && test "$(git rev-parse HEAD:assets/gc-organization-profile-finder.js)" = "b11427388a1dd94e3bd0a85d07126c41204973a9" \
+            && test "$(git rev-parse HEAD:index.html)" = "81665dd63f8a72d764bceaa186e2454074ed185d" \
+            && test "$(git rev-parse HEAD:organizations.html)" = "54d79de27ecad259c8567ea4d3418fc29c972aac" \
+            && test "$(git rev-parse HEAD:assets/gc-organization-profile-finder.js)" = "58da23240260ab441d02a30cd8820a02ff3106e4" \
             && test "$(git rev-parse HEAD:assets/organization-acronyms.json)" = "0787494d2d985611d6b8a9fbad4d6a10af7dee51" \
-            && test "$(git rev-parse HEAD:assets/department-pages.json)" = "140f6330b96e1f829214a9eb6e2d43d5df2fbe47"; then
+            && test "$(git rev-parse HEAD:assets/department-pages.json)" = "b2ec5c0b8cec323189b1c7a05253a25c3379262e"; then
             echo "verify=true" >> "$GITHUB_OUTPUT"
           else
             echo "verify=false" >> "$GITHUB_OUTPUT"

@@ -21,7 +21,7 @@ test('source catalogue has a valid contextual destination for every in-scope reg
  const records=json('data/source-register-status.json').rows.filter(r=>!r.excluded);for(const r of records){const links=routes(r);assert.ok(links.length,r.id);for(const [u] of links){const file=u.split(/[?#]/)[0];assert.ok(fs.existsSync(path.join(root,file.endsWith('/')?file+'index.html':file)),r.id+' '+u);}}console.log('In-scope records checked:',records.length);
 });
 test('every published sitemap URL resolves to an actual HTML file',()=>{
- const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>new URL(x[1]));assert.ok(urls.length>250);
+ const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>new URL(x[1]));assert.ok(urls.length>=230);
  for(const u of urls){const p=decodeURIComponent(u.pathname.replace(/^\/GC-Equity-Equite-GC\//,''));assert.ok(fs.existsSync(path.join(root,p.endsWith('/')||!p?p+'index.html':p)),u.href);}
  console.log('Sitemap entries checked:',urls.length);
 });

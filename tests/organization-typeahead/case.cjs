@@ -52,6 +52,9 @@ async function verifyTypeahead({page,base,lang,width,native=false,noJS=false}){
  assert.equal(await items.count(),1);
  assert.equal(await items.first().getAttribute('href'),new URL('dfo/?lang='+lang,base).href);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'sideways scrolling at width '+width);
+ await field.fill(lang==='fr'?'GCC':'CCG');await box.waitFor({state:'visible'});
+ assert.equal(await items.count(),1);
+ assert.equal(await items.first().getAttribute('href'),new URL('dfo/?lang='+lang+'#unit-canadian-coast-guard',base).href);
  await field.fill(a.prefix);await box.waitFor({state:'visible'});
  if(native){
   const url=new URL('isc/?lang='+lang,base).href;

@@ -14,11 +14,14 @@
   const local = (en, fr) => document.documentElement.lang.startsWith('fr') ? fr : en;
   const displayNames = a => [...a.querySelectorAll('span[lang]')].map(span => span.textContent.trim());
   const shownName = row => row.a.querySelector('span[lang="'+local('en','fr')+'"]')?.textContent.trim() || row.a.textContent.trim();
-  const links = new Map();
+  const links = new Map(), unitLinks = new Map();
   const canonical = groups.flatMap(panel => [...panel.querySelectorAll('li:not([data-directory-alias])>a[href]')].map(a => {
     const path = a.getAttribute('href');
     const entry = {a, path, names:new Set(displayNames(a).map(normalize)), li:a.closest('li'), panel};
     links.set(path, entry);
+    // Newly consolidated units have an explicit anchor on their parent profile.
+    const unit = path.match(/#unit-([a-z0-9-]+)$/);
+    if (unit) unitLinks.set(unit[1], unitLinks.has(unit[1]) ? null : entry);
     return entry;
   }));
   for (const li of root.querySelectorAll('[data-directory-alias]')) {
@@ -239,7 +242,7 @@
   });
   get('assets/organization-acronyms.json').then(payload => {
     for (const [id, codes] of Object.entries(payload)) {
-      const entry = links.get(id + '/');
+      const entry = links.get(id + '/') || unitLinks.get(id);
       if (!entry || !Array.isArray(codes)) continue;
       for (const code of codes) {
         const key = normalize(code);
@@ -251,7 +254,7 @@
   }).catch(() => { lookupFailed = true; }).finally(() => { lookupPending = false; render(); });
   get('assets/department-pages.json').then(payload => {
     for (const org of payload.organizations) {
-      const entry = links.get(org.path);
+      const entry = links.get(org.path) || unitLinks.get(org.id);
       if (entry && Array.isArray(org.aliases)) for (const name of org.aliases) entry.names.add(normalize(name));
     }
     render();
