@@ -464,7 +464,7 @@ function svgFunnel(){
 // Export the exact displayed table; no reconstructed values or hidden source rows.
 function addLocalTableDownloads(scope){
   scope.querySelectorAll(".tblwrap").forEach(function(wrap){
-    if(wrap.closest("#black-staffing-2025")) return; // Exact bilingual CSV is already beside this table.
+    if(wrap.closest("#black-staffing-2025,#black-executive-levels")) return; // Exact bilingual CSV is already beside this table.
     var table=wrap.querySelector("table");
     if(!table || !table.tHead || !table.tHead.rows.length || !table.tBodies.length || !table.tBodies[0].rows.length) return;
     var headers=Array.from(table.tHead.rows[table.tHead.rows.length-1].cells);
@@ -757,13 +757,68 @@ function changeTable(){
   return dataTable(L("Black employees, the 2022 survey cycle compared with 2024, public-service-wide, using the same affirmative-response metric. Sorted to show the largest moves in the less favourable direction first.","Employ\u00e9s noirs, le cycle de sondage de 2022 compar\u00e9 \u00e0 2024, \u00e0 l'\u00e9chelle de la fonction publique, selon la m\u00eame mesure de r\u00e9ponses positives. Tri\u00e9 pour montrer d'abord les plus grands mouvements dans le sens le moins favorable."), head, tr);
 }
 
-function exLevelTable(){
-  var rows = DATA.exlev.labels.map(function(lab, i){
-    var v = DATA.exlev.black[i];
-    return '<tr><th scope="row">'+lab+'</th><td class="num">'+(v == null ? L("suppressed","supprim\u00e9") : pct(v))+'</td></tr>';
+var blackExLevelYear = "2025";
+var blackExLevelSources = {
+  "2024": [
+    "https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports/employment-equity-public-service-canada-2023-2024.html#toc6",
+    "https://www.canada.ca/fr/gouvernement/fonctionpublique/mieux-etre-inclusion-diversite-fonction-publique/diversite-equite-matiere-emploi/equite-emploi-rapports-annuel/equite-emploi-fonction-publique-canada-2023-2024.html#toc6"
+  ],
+  "2025": [
+    "https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html",
+    "https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/apercu-donnees-demographiques-equite-matiere-emploi-2024-2025.html"
+  ]
+};
+function blackExLevelRows(year){
+  var values = year === "2024" ? [3.4,2.7,2.3,null,null,3.0] : DATA.exlev.black;
+  return DATA.exlev.labels.map(function(level,i){
+    return [i === 5 ? L("All executives","Ensemble des cadres") : level, values[i]];
+  });
+}
+function blackExLevelSource(year){
+  var urls=blackExLevelSources[year];
+  return L(urls[0],urls[1]);
+}
+function blackExLevelShare(value){
+  if(value === null) return L("Not published","Non publié");
+  return dot(value.toFixed(1))+(lang === "fr" ? " %" : "%");
+}
+function blackExLevelTableView(){
+  var year=blackExLevelYear;
+  var rows=blackExLevelRows(year).map(function(r){
+    return '<tr><th scope="row">'+r[0]+'</th><td class="num">'+blackExLevelShare(r[1])+'</td></tr>';
   }).join("");
-  var head = '<th scope="col">'+L("Executive level","Niveau de cadre")+'</th><th scope="col" class="num">'+L("Black share","Part noire")+'</th>';
-  return dataTable(L("Black share of executives by level, March 31, 2025. \u201cSuppressed\u201d means the count is too small to report.","Part des cadres noirs par niveau, 31 mars 2025. \u00ab Supprim\u00e9 \u00bb signifie que le d\u00e9nombrement est trop faible pour \u00eatre publi\u00e9."), head, rows);
+  var head='<th scope="col">'+L("Executive level","Niveau de cadre")+'</th><th scope="col" class="num">'+L("Black share","Part des cadres noirs")+'</th>';
+  var caption=L("Black share of executives in the core public administration, March 31, "+year,"Part des cadres noirs dans l’administration publique centrale au 31 mars "+year);
+  return dataTable(caption,head,rows)+'<p class="note"><a href="'+blackExLevelSource(year)+'">'
+    + (year === "2024" ? L("Source: Treasury Board’s 2023-2024 annual report, Figure 1","Source : rapport annuel 2023-2024 du Conseil du Trésor, figure 1")
+       : L("Source: Treasury Board’s 2024-2025 employment equity snapshot","Source : aperçu démographique de l’équité en matière d’emploi de 2024-2025 du Conseil du Trésor"))
+    + '</a></p>';
+}
+function exLevelTable(){
+  return '<div id="black-executive-levels"><p><label for="black-executive-year">'+L("Year","Année")+'</label> '
+    + '<select id="black-executive-year" aria-controls="black-executive-table-view">'
+    + ["2025","2024"].map(function(y){return '<option value="'+y+'"'+(y === blackExLevelYear ? ' selected' : '')+'>'+y+'</option>';}).join("")
+    + '</select></p>'
+    + '<p class="note">'+L("Each year uses a separate Treasury Board publication. Figures marked Not published were suppressed to protect confidentiality.","Chaque année provient d’une publication distincte du Conseil du Trésor. Les chiffres marqués Non publié ont été supprimés pour protéger la confidentialité.")+'</p>'
+    + '<p id="black-executive-year-status" class="note" role="status"></p>'
+    + '<button type="button" class="black-table-download" id="black-executive-download">'+L("Download selected year (CSV)","Télécharger l’année sélectionnée (CSV)")+'</button>'
+    + '<div id="black-executive-table-view">'+blackExLevelTableView()+'</div><p class="note">'+L("The summary below describes the 2025 results.","Le résumé ci-dessous porte sur les résultats de 2025.")+'</p></div>';
+}
+function downloadBlackExecutiveYear(){
+  var year=blackExLevelYear;
+  var rows=[[L("Date","Date"),L("Executive level","Niveau de cadre"),L("Black share (%)","Part des cadres noirs (%)"),L("Publication status","État de publication"),L("Source","Source")]];
+  blackExLevelRows(year).forEach(function(r){
+    rows.push([year+"-03-31",r[0],r[1] === null ? "" : dot(r[1].toFixed(1)),
+      r[1] === null ? L("Not published","Non publié") : L("Published","Publié"),blackExLevelSource(year)]);
+  });
+  var csv="\ufeff"+rows.map(function(row){
+    return row.map(function(value){return '"'+String(value).replace(/"/g,'""')+'"';}).join(",");
+  }).join("\r\n")+"\r\n";
+  var url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");
+  a.href=url;
+  a.download="gc-equity-black-executives-by-level-"+year+"-"+lang+".csv";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},3000);
 }
 
 function salaryBandTable(){
@@ -1261,6 +1316,13 @@ function render(){
     + '<p class="src">Black employees \u00b7 '+L("standalone page","page autonome")+' \u00b7 Build 2026-06-29d</p>';
   wireBuilders();
   addLocalTableDownloads(document.getElementById("content"));
+  document.getElementById("black-executive-year").addEventListener("change",function(){
+    if(this.value !== "2024" && this.value !== "2025") return;
+    blackExLevelYear=this.value;
+    document.getElementById("black-executive-table-view").innerHTML=blackExLevelTableView();
+    document.getElementById("black-executive-year-status").textContent=L("Showing "+blackExLevelYear+" results.","Résultats de "+blackExLevelYear+" affichés.");
+  });
+  document.getElementById("black-executive-download").addEventListener("click",downloadBlackExecutiveYear);
   document.getElementById("black-staffing-2025-org").addEventListener("change",function(){
     blackStaff2025Selection=this.value;
     document.getElementById("black-staffing-2025-plot").innerHTML=blackStaff2025Chart();
