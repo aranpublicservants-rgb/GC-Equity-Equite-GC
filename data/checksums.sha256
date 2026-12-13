@@ -1005,6 +1005,7 @@ adfe7fb619a5349edfb6d81f2c990e087f3a0723918fdea32e537e0ffb3d6e61  data/pses-2022
 74bb0569979d480f6afcb9f00178e249a6b73f5c7144a7f8869fef5729e785d8  data/pses-2022-23-equity-2026-12/reader-orgs/94.json
 401e436b2df45e419f2ea45c46285f45a730aaf512f0af03bed28749de2785dd  data/pses-2022-23-equity-2026-12/reader-orgs/95.json
 1f105e05aa9d56b69512e26f8b0a49025f1c9f2c07be322a95a72887d951ed9e  data/pses-2022-23-equity-2026-12/reader-orgs/index.json
+724e9f83f2b9103c9c3d88fe67059f616628557a99f351c2896db0ec18f59e09  data/pses-2022-23/workload-comparisons.json
 49cf1d7bf064862c47a7082dea2b21f567d320ab37d7c37c13ff8b8b3b2a4b68  data/pses-2024-branches/1.json.gz
 c078d4977f532593d19bf59115a6167f175435f1e3709a3612abe695aa94de3e  data/pses-2024-branches/10.json.gz
 c8b307710728a1421b031c3143bac4103bbbc5f32875ffcea969ac3858063720  data/pses-2024-branches/11.json.gz
@@ -4370,8 +4371,8 @@ a2fb74679d63ea4cede06456aaddea95e99c9b9e135b52134696d1d90af116bd  data/snps-wave
 05c695e90faa5691d3bcd546d549e1b0ffc07379a9e55d6da871b882e268066c  data/snps-wave1-2026-12/snps-2025-visible-minority-subgroups.csv
 0c781d110fbfc2722dae39631a3120bbf551f8e08ff0ace57175169a1a2b40e1  data/snps-wave1-2026-12/snps-wave1-summary.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
-ff4b49e78c50932477dfb6e6ae771de9aec415cf2a0793302c5940b18fc73182  data/source-page-coverage.csv
-91a9f070d7f61e697b1be58dfb23ea43e4b42ec5b7f3241622496725349f442f  data/source-page-coverage.json
+94197585e914253b6047a5cafe8766e83609620b91e3fc7b806e36b2379faddf  data/source-page-coverage.csv
+d490880aa786c7af3af23c283ab6b34d4edf1272ee614d15d0bd5d5fc9931471  data/source-page-coverage.json
 90f17070a3c4bebe5289bbe81e8c2e910f229f1a85d736e3ebf5f609abac95b7  data/source-page-holds.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
 e6a905b2ad98fa85b35c27ce8c895c6b7fd4ce6438ce6610ee074601db3044c7  data/source-register-status.json
@@ -5457,6 +5458,7 @@ ceb9c289eb4910ad849d32bf59fe4e03f5c04349eebda56898c8d476c9f4b47d  isc/data/sourc
 6d317824eb6b0c7e012743c651b476df7de2d2fd3fc9a151501f655323e7c07c  isc/data/survey-summary.json
 e8d3e90bdf11df027e4bc37e51fc23c3b2ca22f352884c216b7221d996df6200  isc/data/tbs-disability-subgroups-isc-2025-03-31.csv
 0a745a9beeb11c914bb1994ac7ce581cbaeb7ee97632787c88b6871bfae376a4  isc/data/women-representation-2021-2025.csv.gz
+52d037168483598a968910bfd1a9e3f7d1ee016bd72ff039566141a36afdec9c  public-service-employee-survey/gc-workload-comparisons.js
 e8ef059758ef074966865946ceadc051c6c437599ef9e70cf1a5db0b48155cbb  racism-hazard-prevention/data/racism-hazard-prevention-pses-2022-2024-trend.csv
 4d357ab29fb53f485bcee95b94a7eb018ece112b3f5b5d46752492a8c5a7d597  women-femmes/assets/early.js
 f57bb5b2dd7c13c994931d51190de1cfbca930d0a24db70bae80314f82a1e4cd  women-femmes/assets/gc-ai.js
