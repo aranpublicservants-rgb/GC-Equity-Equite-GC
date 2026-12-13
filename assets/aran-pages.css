@@ -1,0 +1,15 @@
+/* ARAN reading layer for the remaining GC Equity pages on the shared header (body.gce-aran-pages, with aran-shell.css/js).
+   Values from aranpublicservants-rgb/aran-raar at ff32cecfcdc9e15aa537452a4ae6c79a4263f04d: open page title
+   (no boxed panel) on ARAN's 120deg reference gradient. Light display only; dark and high contrast keep their own
+   palettes. Layout and colour only: tables, charts, downloads and tools are unchanged. */
+@media screen {
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast)
+  body.gce-aran-pages:not(.dark,.hc,.high-contrast,[data-theme=dark],[data-theme=contrast]) {
+    background:linear-gradient(180deg,#fff0 12rem,#fff 26rem) no-repeat 0 0/100% 26rem,linear-gradient(120deg,#eaf3fb,#fff 64%) no-repeat 0 0/100% 26rem,#fff!important;
+    & .gce-page-layout {background:linear-gradient(180deg,#fff0 12rem,#fff 26rem) no-repeat 0 0/100% 26rem,linear-gradient(120deg,#eaf3fb,#fff 64%) no-repeat 0 0/100% 26rem!important}
+    & h1:not(#gce-global-shell *) {
+      background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-inline:0!important;
+      color:#173044!important;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;font-weight:650!important;line-height:1.23!important;letter-spacing:-.015em;
+    }
+  }
+}
