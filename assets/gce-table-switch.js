@@ -9,6 +9,20 @@
     s.className = lang; s.lang = lang + '-CA'; s.textContent = text;
     return s;
   }
+  // On pages that hold each language in its own container (department pages use
+  // #lang-en and #lang-fr), a group shows its selector in that container's language only.
+  function own(box) {
+    var host = box.parentElement && box.parentElement.closest('[lang]');
+    if (!host || host === document.documentElement) return '';
+    var l = (host.getAttribute('lang') || '').slice(0, 2).toLowerCase();
+    return l === 'en' || l === 'fr' ? l : '';
+  }
+  function words(box, el, attrEn, attrFr, fallbackEn, fallbackFr) {
+    var l = own(box);
+    var en = el.getAttribute(attrEn) || fallbackEn, fr = el.getAttribute(attrFr) || fallbackFr;
+    if (l) return [document.createTextNode(l === 'fr' ? fr : en)];
+    return [span('en', en), span('fr', fr)];
+  }
   function init(box) {
     if (box.getAttribute('data-ready')) return;
     var items = Array.prototype.filter.call(box.children, function (c) { return c.classList.contains('gce-switch-item'); });
@@ -18,8 +32,7 @@
     var fs = document.createElement('fieldset');
     fs.className = 'gce-switch-ctl';
     var lg = document.createElement('legend');
-    lg.appendChild(span('en', box.getAttribute('data-legend-en') || 'Show'));
-    lg.appendChild(span('fr', box.getAttribute('data-legend-fr') || 'Afficher'));
+    words(box, box, 'data-legend-en', 'data-legend-fr', 'Show', 'Afficher').forEach(function (x) { lg.appendChild(x); });
     fs.appendChild(lg);
     var opts = document.createElement('div');
     opts.className = 'gce-switch-opts';
@@ -28,8 +41,7 @@
       var input = document.createElement('input');
       input.type = 'radio'; input.name = name; input.value = String(i);
       label.appendChild(input);
-      label.appendChild(span('en', item.getAttribute('data-label-en')));
-      label.appendChild(span('fr', item.getAttribute('data-label-fr')));
+      words(box, item, 'data-label-en', 'data-label-fr', '', '').forEach(function (x) { label.appendChild(x); });
       opts.appendChild(label);
       input.addEventListener('change', function () { if (input.checked) show(i); });
       return input;
