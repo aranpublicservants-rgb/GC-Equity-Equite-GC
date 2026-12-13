@@ -873,7 +873,14 @@
       if (org.id === "elections-canada") aliases.push("Office of the Chief Electoral Officer");
       const normAliases = new Set(aliases.map(nm));
       const matched = [];
+      // A view already placed on this page by an explicit mount is not listed a second time.
       const seenKey = new Set();
+      for (const m of document.querySelectorAll(".gce-wave-mount")) {
+        const waveAttr = (m.getAttribute("data-gce-wave") || "").trim();
+        for (const sp of (m.getAttribute("data-gce-views") || "").split(",").map((x) => x.trim()).filter(Boolean)) {
+          seenKey.add(sp.includes(":") ? sp : waveAttr + ":" + sp);
+        }
+      }
       for (const [normOrg, refs] of Object.entries(deptIdx.orgs || {})) {
         if (normAliases.has(normOrg)) {
           for (const ref of refs) {
@@ -939,6 +946,10 @@
 
       depthRoot.insertAdjacentElement("afterend", box);
       renderPrompt();
+      // Keep the prompt in the page language until the reader loads the tables, which follow the language themselves.
+      new MutationObserver(() => {
+        if (box.querySelector(".gce-wv-actions #gce-dept-waves-load:not([disabled])")) renderPrompt();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
       if (new URLSearchParams(location.search).get("waves") === "1") {
         loadAndShow();
       }
