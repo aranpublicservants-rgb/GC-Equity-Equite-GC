@@ -28,10 +28,18 @@ async function run(page, origin, lang) {
   await page.goto(origin + prefix + 'veterans-affairs-canada/?lang=' + lang);
   const section = page.locator('#lang-' + lang);
   await section.locator('.table-scroll').first().scrollIntoViewIfNeeded();
-  // The page's first table sits in a collapsed-by-default table view, so this test targets
-  // the first chart that opens beside its table (a reading chart), where CSV is a visible action.
+  // The page's first table starts in table view, with its chart actions closed, so this test
+  // targets the first chart that opens beside its table (a reading chart), where CSV is a
+  // visible action. Charts mount as tables near the screen, so scroll down table by table
+  // the way a reader would until that chart has mounted.
   const reading = section.locator('.dv-widget:has(.dv-reading-options)');
+  const tables = section.locator('.table-scroll');
+  for (let i = 0, n = await tables.count(); i < n && !(await reading.count()); i++) {
+    await tables.nth(i).evaluate(node => node.scrollIntoView({block: 'center'}));
+    await reading.first().waitFor({state: 'attached', timeout: 500}).catch(() => {});
+  }
   const csv = reading.getByRole('button', {name: labels[lang], exact: true}).first();
+  await csv.scrollIntoViewIfNeeded();
   await csv.waitFor();
   await csv.focus();
   await page.keyboard.press('Shift+Tab');
