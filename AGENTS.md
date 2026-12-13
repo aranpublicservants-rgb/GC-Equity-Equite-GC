@@ -87,6 +87,25 @@ Run `python scripts/check-dedicated-departments.py` and the existing checks for 
 
 Before proposing or implementing any work, read `docs/project-inventory/README.md`, `docs/project-inventory/work-queue.md`, the current registry and relevant implementation, and check open PRs and current main. Use stable capability/work IDs. Do not label a feature missing without checking its actual page, data dependencies and tests; do not duplicate the other session's work. Every completed change must update the corresponding inventory work/capability record in the same PR with exact commit, verification and remaining limitations. Run `python scripts/scan-project-inventory.py --output /tmp/gc-equity-inventory.json` for an up-to-date static inventory when needed. A baseline count is not a current count; a static route is not a functioning page. No new paid services, duplicate sites, or unverified completion claims.
 
+## Coordination note, December 13, 2026: releases in progress
+
+On December 13 Ali asked that any AI tool whose work delays releases be told so. These releases are in progress now:
+
+- Wave 5, SNPS 2018 staffing tables: PR #1065
+- Wave 10 part 2: merged as PR #1077
+- Wave 11 part 2: PR #1078
+- PSES, PSC and TBS tables for the rest of Waves 5, 10 and 11
+- TBS, PSES and PSC results side by side: PR #1063
+- ARAN design on the remaining pages: PR #1079
+
+Duplicate pull requests slow these releases. Every pull request that touches the same pages restarts the browser and accessibility checks, and each overlap means merging main and running the full checks again. Drafts #968 and #969, for example, repeated Waves 3 and 4, which were already in #895 and #897.
+
+Before you start a wave, a dataset placement or a page restyle:
+
+1. Check current main and the pull requests above, and search open pull requests for the same pages or datasets.
+2. If the work is already in one of them, do not open another pull request for it. Wait for it to merge, then build only what is still missing on top of main.
+3. Do not push to the branches of the pull requests above.
+
 ## Coordinated product structure and two authorized equity-group hubs (2026-11-30)
 
 The owner has explicitly requested that both sessions organize GC Equity around exactly three primary areas:
