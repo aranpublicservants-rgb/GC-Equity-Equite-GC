@@ -815,6 +815,30 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
   <p><a href="data/wave3-psc-staffing-2026-12/psc-ar1-staffing-activities-and-org-flows.csv">Download verified PSC staffing CSV dataset / Télécharger le fichier CSV vérifié de la CFP</a></p>
 </section>
 
+<section id="psc-outflow-quarter" class="cta-section" aria-labelledby="psc-outflow-quarter-title" data-no-visual>
+  <style>
+    #psc-outflow-quarter{border-top:2px solid #b23844;padding-top:1rem;min-width:0}
+    #psc-outflow-quarter :is(th,td){overflow-wrap:anywhere;text-align:start}
+    #psc-outflow-quarter table{width:100%;table-layout:fixed}
+    #psc-outflow-quarter select{display:block;width:100%;max-width:28rem;margin-bottom:.75rem}
+    #psc-outflow-quarter .outflow-table{overflow:auto;margin-block:1rem}
+    #psc-outflow-quarter .outflow-table th:first-child{width:63%}
+    html[lang^="fr"] #psc-outflow-quarter [data-outflow-locale="en"],
+    html:not([lang^="fr"]) #psc-outflow-quarter [data-outflow-locale="fr"]{display:none}
+  </style>
+  <h2 id="psc-outflow-quarter-title"><span lang="en-CA" data-outflow-locale="en">Moves and departures by organization</span><span lang="fr-CA" data-outflow-locale="fr">Mouvements et départs par organisation</span></h2>
+  <p lang="en-CA" data-outflow-locale="en">Quarterly counts from the Public Service Commission of Canada for organizations covered in whole or in part by the <cite>Public Service Employment Act</cite>. Outflow includes moves between organizations, moves outside the Act’s coverage, and departures from the public service. These are counts of reported activity, not departure rates or survey responses.</p>
+  <p lang="fr-CA" data-outflow-locale="fr">Dénombrements trimestriels de la Commission de la fonction publique du Canada pour les organisations assujetties en tout ou en partie à la <cite>Loi sur l’emploi dans la fonction publique</cite>. Les sorties comprennent les mouvements entre organisations, les mouvements hors du champ de la Loi et les départs de la fonction publique. Il s’agit de dénombrements d’activités déclarées, et non de taux de départ ou de réponses à un sondage.</p>
+  <p lang="en-CA" data-outflow-locale="en">Only the second quarter (Q2) is shown here. The Commission may revise its counts. Its public service total and five averages are shown separately. The four size averages are based on the publisher’s size categories; none of the averages should be added to organization counts.</p>
+  <p lang="fr-CA" data-outflow-locale="fr">Seul le deuxième trimestre (T2) est présenté ici. La Commission peut réviser ses chiffres. Le total de la fonction publique et les cinq moyennes sont présentés séparément. Les quatre moyennes par taille suivent les catégories de l’éditeur. Aucune moyenne ne doit être ajoutée aux dénombrements des organisations.</p>
+  <div data-outflow-reader>
+    <noscript><p lang="en-CA">The filters require JavaScript. Download the preserved publisher CSV below and use the <code>qtr_count</code> column for the selected quarter.</p><p lang="fr-CA">Les filtres nécessitent JavaScript. Téléchargez le fichier CSV de l’éditeur conservé ci-dessous et utilisez la colonne <code>qtr_count</code> pour le trimestre choisi.</p></noscript>
+  </div>
+  <p lang="en-CA" data-outflow-locale="en"><a data-outflow-original href="data/psc-editions/outflow-q2-captured-2026-12-13.csv" download>Download the preserved publisher edition (CSV)</a> · <a href="https://www.canada.ca/en/public-service-commission/services/publications/staffing-dashboard.html">Read the PSC dashboard definitions</a></p>
+  <p lang="fr-CA" data-outflow-locale="fr"><a href="data/psc-editions/outflow-q2-captured-2026-12-13.csv" download>Télécharger l’édition conservée de l’éditeur (CSV)</a> · <a href="https://www.canada.ca/fr/commission-fonction-publique/services/publications/tableau-de-bord-dotation.html">Consulter les définitions du tableau de bord de la CFP</a></p>
+  <script defer src="assets/gc-0236-outflow-quarter.js"></script>
+</section>
+
 <section id="snps-2025-barriers-participation" class="gce-2025-survey-detail" aria-labelledby="snps-2025-barriers-participation-title">
   <style>
     html[lang^="fr"] :is(a[href="#snps-2025-barriers-participation"],#snps-2025-barriers-participation-title) .snps-detail-en,

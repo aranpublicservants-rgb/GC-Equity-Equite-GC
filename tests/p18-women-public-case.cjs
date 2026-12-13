@@ -1,0 +1,61 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {createHash}=require('node:crypto');
+const fs=require('node:fs/promises');
+const ANCHOR='exp-2024-intention-to-leave';
+const BLOB='a6f8c82df668c4e2640d329bd594d4d45798a7e8';
+const hash={en:'11d3df005c01b1ed24f4f447a3dcd9a591da57c0d23a17c8537801670771f85b',fr:'00a077e34e4cdd98d45365952530be07c20683049d5a47605cebb4e7bff72aa2'};
+const groups={en:['Women with disabilities','Indigenous women','Racialized women','Women executives'],fr:['Femmes en situation de handicap','Femmes autochtones','Femmes racisées','Femmes cadres']};
+const values=[[41,18540],[37,4720],[41,23990],[46,3045]];
+const dictionary={
+ en:{scope:'People can belong to more than one group, so do not add the rows together. The question asks about intentions, not actual departures or plans to leave the public service.',publisher:'https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f'},
+ fr:{scope:'Une personne peut appartenir à plus d’un groupe. Il ne faut donc pas additionner les lignes. La question porte sur des intentions, et non sur les départs réels ou les projets de quitter la fonction publique.',publisher:'https://ouvert.canada.ca/data/fr/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f'}
+};
+async function verifyWomenB06({page,base,lang,width,touch,release,assertNoRateLimit}){
+ assert.equal(touch,width===390);assert([390,1280].includes(width));assert(Object.hasOwn(groups,lang));
+ const home=new URL('women-femmes/',base);home.searchParams.set('lang',lang);home.hash='experience';
+ const trigger=target=>touch?target.tap():target.press('Enter');
+ await assertNoRateLimit();
+ const response=await page.goto(home.href,{waitUntil:'load'});
+ await assertNoRateLimit();
+ assert.equal(response.status(),200);
+ assert.equal(new URL(response.url()).pathname,home.pathname);
+ const buf=await response.body();
+ assert.equal(createHash('sha1').update('blob '+buf.length+'\0').update(buf).digest('hex'),BLOB);
+ await page.locator('html[lang^="'+lang+'"]').waitFor({state:'attached'});
+ const section=page.locator('#p18-women-d57');
+ const entry=page.locator('#experience-paths a[href="#'+ANCHOR+'"]');
+ for(const id of ['#exp-2024','#exp-2024pwd','#exp-2022','#careers','#src-pses24ee','#'+ANCHOR])assert.equal(await page.locator(id).count(),1,id);
+ assert.equal(await entry.count(),1);
+ await trigger(entry);await page.waitForURL(u=>u.hash==='#'+ANCHOR);
+ const row=section.locator('tbody tr');
+ const data=await row.evaluateAll((rr,l)=>rr.map(r=>[r.dataset.bycond,...[...r.querySelectorAll('.'+l)].map(c=>c.textContent.trim())]),lang);
+ assert.deepEqual(data.map(r=>r[0]),[89,90,91,92].map(n=>'EEDV_'+n+' = 1'));
+ assert.deepEqual(data.map(r=>r[1]),groups[lang]);
+ assert.deepEqual(data.map(r=>r.slice(2).map(v=>Number(v.replace(/[^0-9]/g,'')))),values);
+ assert.equal(await row.locator('.'+lang+':visible').count(),12);
+ assert.equal(await row.locator('.'+(lang==='en'?'fr':'en')+':visible').count(),0);
+ assert.equal(await section.locator('[role="region"][aria-labelledby="'+ANCHOR+'-caption"]:visible').count(),1);
+ assert.equal(await section.getByText(dictionary[lang].scope,{exact:false}).filter({visible:true}).count(),1);
+ assert.equal(await section.locator('tfoot').count(),0);
+ const source=section.locator('a[href="#src-pses24ee"]');assert.equal(await source.count(),1);
+ await trigger(source);await page.waitForURL(u=>u.hash==='#src-pses24ee');
+ const publisher=page.locator('#src-pses24ee .'+lang+' a');
+ assert.equal(await publisher.getAttribute('href'),dictionary[lang].publisher);
+ await trigger(entry);await page.waitForURL(u=>u.hash==='#'+ANCHOR);
+ const download=section.locator('a.csvdl:visible');
+ assert.equal(await download.count(),1);
+ const file='pses2024-women-intention-to-leave-'+lang+'.csv';
+ assert.equal(await download.getAttribute('href'),'data/csv/'+file);
+ await assertNoRateLimit();
+ const [event]=await Promise.all([page.waitForEvent('download'),trigger(download)]);
+ assert.equal(event.suggestedFilename(),file);
+ assert.equal(event.url(),new URL('data/csv/'+file,home).href);
+ const bytes=await fs.readFile(await event.path());
+ await assertNoRateLimit();
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),hash[lang]);
+ const layout=await section.evaluate(e=>{const w=e.querySelector('.tblwrap');return [document.documentElement.clientWidth,document.documentElement.scrollWidth,e.getBoundingClientRect().right,w.clientWidth,w.scrollWidth];});
+ assert(layout[1]<=layout[0]+2&&layout[2]<=layout[0]+2&&layout[4]<=layout[3]+2,JSON.stringify(layout));
+ return {case:'B06-Women-D57',release,lang,width,touch,htmlGitBlob:BLOB,anchor:ANCHOR,source:dictionary[lang].publisher,rows:4,csv:file,csvSha256:hash[lang],layout};
+}
+module.exports={verifyWomenB06};
