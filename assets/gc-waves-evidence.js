@@ -115,10 +115,10 @@
     }
   };
 
-  function placementSourceHref(mount, view, fr) {
+  function placementSourceHref(mount, view, fr, generatedPlacement) {
     // Only opt-in generated placements can localize a matching generic source.
     const { gcePlacement, gceSourceUrlMatch, gceSourceUrlFr } = mount.dataset;
-    if (!fr || !mount.classList.contains("gce-placed") || !gcePlacement
+    if (!fr || !generatedPlacement || !gcePlacement
         || !gceSourceUrlMatch || view.sourceUrl !== gceSourceUrlMatch) {
       return safeHref(view.sourceUrl);
     }
@@ -306,6 +306,8 @@
   }
 
   function renderViewWidget(mount, viewEntries, opts) {
+    // Rendering replaces the initial mount classes. Capture its provenance once.
+    const generatedPlacement = mount.classList.contains("gce-placed");
     const uid = "gce-wv-" + ++uidCounter;
     const headingTag = opts.headingTag || "h2";
     const focusTerms = (opts.focus || "")
@@ -555,7 +557,7 @@
       const title = fr ? view.titleFr : view.titleEn;
       const subtitle = fr ? view.subtitleFr : view.subtitleEn;
       const csvHref = safeHref(view.csvPath);
-      const srcHref = placementSourceHref(mount, view, fr);
+      const srcHref = placementSourceHref(mount, view, fr, generatedPlacement);
       const srcLabel = fr ? (view.sourceLabelFr || "Source officielle publiée") : (view.sourceLabelEn || "Official published source");
       const publishedLink = (href, label) => '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
       const directSources = (Array.isArray(view.sourceLinks) ? view.sourceLinks : []).map((item) => {
