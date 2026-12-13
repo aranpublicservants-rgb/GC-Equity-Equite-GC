@@ -68,6 +68,7 @@
 
   /* Sections after the document: open ARAN blocks */
   body.gce-aran-dept #main > :is(section,#gce-local-tools,.gce-return-to-start) {width:var(--aran-width);margin-inline:auto!important}
+  body.gce-aran-dept #main .container {width:var(--aran-width)!important;max-width:none!important;margin-inline:auto!important}
   body.gce-aran-dept #gce-local-tools > section {border:0!important;border-top:1px solid var(--aran-red)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:32px 0 8px!important;margin:0 0 40px!important}
   body.gce-aran-dept #gce-local-tools > section > h2 {font-size:1.6rem!important;font-weight:650;line-height:1.23;margin:0 0 18px;border:0!important;background:none!important;padding:0!important}
   body.gce-aran-dept .site-footer {background:#f1f6f9!important;border-top:1px solid var(--aran-line)!important;color:var(--aran-muted)}
