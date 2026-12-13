@@ -1065,3 +1065,13 @@ The same page adds a separate, source-traced annual report table and two localiz
 ### W-008: Shared annual advertisement reader
 
 Staffing displays a single bilingual table for the approved GC-0252 file, with 2,429 distinct advertisements grouped into 116 observed organization and type pairs across 69 organizations. The default shows one row per organization. Switching type presents the observed rows and changes the aggregate CSV. Counts describe this partial fiscal-year file; they are not an official annual total, applications, appointments or the separate quarterly Dashboard measure. No personal details or absent zeros were added. The held GC-0251 file stays download-only and is not part of the model. The exact release validator passed with zero errors and zero warnings. Current-head and live browser tests are pending.
+
+### Staffing regions and 2025-26 applicants
+
+Add the eight named GC-0234 regional categories to the existing staffing activity selector. The shared model contributes 10,896 exact source rows, including 7,813 published zeros. The undocumented category stays out; the regional views are not a whole-activity total.
+
+Add 18 new, source-traced ratios from the Public Service Commission's 2025-26 annual report, Annex 3, in a separate applicant-only table. Four choices keep their original denominators separate. The seven Asian subgroup values already on their own page are linked, not repeated. No group counts or appointment outcomes are inferred.
+
+The exact regional v2 validation passed with zero errors and zero warnings. Source-cell checks for the new Annex reproduced both official languages. Browser checks on the exact staged and public releases remain separate gates.
+
+This release also rechecks the unchanged GC-0252 advertisement reader from #1076 after its exact GitHub Pages deployment was superseded. The table and source model remain unchanged; public verification is still pending.

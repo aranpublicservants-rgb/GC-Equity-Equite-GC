@@ -11,7 +11,19 @@
   const local = pair => pair[fr() ? 1 : 0];
   const norm = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const source = 'data/wave11-psc-series-2026-12/wave11dash-summary.json';
-  const views = {age:['psc_dash_hiring_age_org','GC-0230'], occupation:['psc_dash_hiring_group_org','GC-0233']};
+  const views = {
+    age:['psc_dash_hiring_age_org','GC-0230','Age group','35 years or more'],
+    occupation:['psc_dash_hiring_group_org','GC-0233','Occupational group','AS'],
+    region:['psc_dash_hiring_region_org','GC-0234','Region','National Capital Region (NCR)']
+  };
+  // Use only the eight geographic categories in the publisher's DEMO_REGION legend.
+  // The original's undocumented category is not interpreted, displayed or exported.
+  const regions = new Map([
+    ['Atlantic','Atlantique'], ['British Columbia','Colombie-Britannique'],
+    ['National Capital Region (NCR)','Région de la Capitale Nationale (RCN)'],
+    ['Ontario (except NCR)','Ontario (sauf RCN)'], ['Outside Canada','Extérieur Canada'],
+    ['Prairies','Prairies'], ['Quebec (except NCR)','Québec (sauf RCN)'], ['Territories','Territoires']
+  ]);
   const sessionKey = 'gce-staffing-hiring-organizations-v1';
   const state = {dimension:'age', year:'2025-2026', activity:'New Indeterminate', category:'', search:''};
   try {
@@ -25,14 +37,14 @@
 
   function decode(payload) {
     const pair = x => Array.isArray(x) && x.length === 2 && x.every(v => typeof v === 'string' && v.length);
-    return Object.fromEntries(Object.entries(views).map(([key, [id, sourceID]]) => {
+    return Object.fromEntries(Object.entries(views).map(([key, [id, sourceID, expectedCategory]]) => {
       const view = payload.views?.[id];
-      const expectedCategory = key === 'age' ? 'Age group' : 'Occupational group';
       if (view?.sourceIds?.length !== 1 || view.sourceIds[0] !== sourceID ||
           JSON.stringify(view.cols?.map(c => c.en)) !== JSON.stringify(['Organization','Fiscal year','Type of hire',expectedCategory,'Number']) ||
           !Array.isArray(view.rows) || !view.rows.length) throw new Error('Unexpected PSC view');
       const values = new Map(), roster = new Map(), availability = new Map();
       for (const row of view.rows) {
+        if (key === 'region' && (!regions.has(row?.[3]?.[0]) || regions.get(row[3][0]) !== row[3][1])) continue;
         if (!Array.isArray(row) || row.length !== 5 || ![row[0],row[2],row[3]].every(pair) ||
             !/^20\d{2}-20\d{2}$/.test(row[1]) || !Number.isSafeInteger(row[4]) || row[4] < 0) throw new Error('Unexpected PSC row');
         const [organization, year, type, category, count] = row;
@@ -46,6 +58,7 @@
         if (!yearMap.has(type[0])) yearMap.set(type[0], {pair:type, categories:new Map()});
         yearMap.get(type[0]).categories.set(category[0], category);
       }
+      if (!values.size) throw new Error('No eligible PSC rows');
       return [key,{values, roster, availability}];
     }));
   }
@@ -62,13 +75,13 @@
   const unpublished = () => t('Not published', 'Non publié');
 
   function render() {
-    options('dimension', [['age',t('Age','Âge')],['occupation',t('Occupational group','Groupe professionnel')]], 'age');
+    options('dimension', [['age',t('Age','Âge')],['occupation',t('Occupational group','Groupe professionnel')],['region',t('Region','Région')]], 'age');
     const data = sources[state.dimension];
     options('year', [...data.availability.keys()].sort().reverse().map(y => [y,yearLabel(y)]), '2025-2026');
     const year = data.availability.get(state.year);
     options('activity', choices([...year.values()].map(x => x.pair)), 'New Indeterminate');
     const activity = year.get(state.activity);
-    options('category', choices(activity.categories.values()), state.dimension === 'age' ? '35 years or more' : 'AS');
+    options('category', choices(activity.categories.values()), views[state.dimension][3]);
     const category = activity.categories.get(state.category);
     const search = norm(controls.search.value);
     const results = [...data.roster.values()]
@@ -76,6 +89,7 @@
       .sort((a,b) => local(a).localeCompare(local(b), lang()))
       .map(org => [local(org), data.values.get(JSON.stringify([state.year,state.activity,state.category,org[0]])) ?? null]);
     find('caption').textContent = [local(category),local(activity.pair),yearLabel(state.year)].join(' · ');
+    find('region-note').hidden = state.dimension !== 'region';
     find('period').hidden = state.year !== '2026-2027';
     const body = find('rows');
     body.replaceChildren(...results.map(([name,count]) => {
