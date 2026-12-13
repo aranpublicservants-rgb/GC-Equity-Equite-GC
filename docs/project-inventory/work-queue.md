@@ -1005,6 +1005,14 @@ Local English and French homepage and directory reports were byte-identical at 3
 
 **W-008 readiness correction for 1bd112a1c84ece9b4ec7dd2dd8a854ea0c41d7ad.** The first trial caught an incomplete organization directory. Keep the 1.2 second minimum and also wait for network idle and a rendered directory row. This supersedes the earlier timing. The corrected bilingual homepage and directory sample produced byte-identical reports in 33.17 seconds versus 38.35 seconds on the original runner. Site validation confirmed that the generated register was byte-identical. GitHub run timings and queue delays can vary.
 
+### CAP-016 / W-008 — Austerity representation evidence reconciliation (2026-12-13)
+
+PR #971: retain the reviewed bilingual 2017–2025 core public administration employment equity representation and separate workforce availability tables and their CSV, from GC-0342. The target HTML and source-register status on main `85e4a9f3de9735972039c95d963eb5a90979ffa6` match the original base `460247a5bd227c7d357a9b9f3ec9fa50dd75b660` byte-for-byte. Preserve candidate blobs from `3519465495384c99fb49c67b15ba075e2de47d62` and carry the register checksum change forward into the latest inventory. Reconcile again if another register-changing PR lands first. Fresh CI, browser and deployment verification pending; no publication claimed.
+
+### W-003 / CAP-002 — Wave 8 verified part 1 reconciliation (2026-12-13)
+
+PR #972: preserve the reviewed bilingual CSIS 2017–18 age-range and CTA 2011 survey tables and their downloads. The two HTML files and source-register status on main `85e4a9f3de9735972039c95d963eb5a90979ffa6` are byte-identical to the original base `460247a5bd227c7d357a9b9f3ec9fa50dd75b660`. Retain the exact candidate blobs from `048681ef4d88ab50f4b731381aefe6cd94847a6b` and carry forward the one register checksum change into the latest checksum inventory. Earlier workflow runs passed on the old head; the refreshed candidate requires fresh CI, source and browser checks. No deployment claimed. Remaining Wave 8 packs stay held as documented in #972.
+
 ### W-008: Priority 18 browser transport proof
 
 - Initial trial scope: test browser requests on loopback only. No public workflow, page, dataset or publication status changes. Transport Git blob `0dab5281f25af575722c6fb2f23dce03cd5148d4`; loopback fixture `cd00d57cb06ea99885e5875b26011d55119c2ba1`.
