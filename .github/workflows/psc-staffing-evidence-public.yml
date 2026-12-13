@@ -41,7 +41,7 @@ jobs:
             && test "$(git rev-parse HEAD:tests/p18-staffing-age/case.cjs)" = "8b702c3d5c4408b72acf58682670877f2191c268" \
             && test "$(git rev-parse HEAD:tests/p18-isc-indigenous-local/receipt.cjs)" = "8567cf0e21a094683c6bd5319f3c568bee2fb053" \
             && test "$(git rev-parse HEAD:tests/p18-serial-local/serial-browser.cjs)" = "0dab5281f25af575722c6fb2f23dce03cd5148d4" \
-            && test "$(git rev-parse HEAD:staffing.html)" = "63dce9dd553ae922afdd72caf557109052a86b18" \
+            && test "$(git rev-parse HEAD:staffing.html)" = "12d044894e3870bc54b31be6de76f30aaa2ba224" \
             && test "$(git rev-parse HEAD:assets/gc-psc-hiring-organizations.js)" = "fa4b7f6255b2d75ba3810fdf5a80044af0c6041e" \
             && test "$(git rev-parse HEAD:data/wave11-psc-series-2026-12/wave11dash-summary.json)" = "b7bfb9f482605779c8c3ff8f3084a4608e7abd94" \
             && test "$(git rev-parse HEAD:data/psc-annual-report-2025-26/psc-annual-report-2025-26-annex5-internal-mobility-en.csv)" = "acc0ce7b1e6cb78e18b19e1af7370688e9eb25e0" \
