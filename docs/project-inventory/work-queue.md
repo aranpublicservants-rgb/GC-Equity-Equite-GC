@@ -994,3 +994,9 @@ Candidate 4d6af7e8dfd7feafcf05b439f05c214c95f5a0d3 against ARAN ff32cecfcdc9e15a
 Local checks passed with scripts/check-site.py, tests/home-entry-navigation.cjs and tests/home-aran-reference.cjs (40 captures, English and French, 320/390/1280, keyboard and display variants). Deployment and owner visual review remain pending. No wider rollout.
 
 Follow-up d4d95e5f20a8661af265cd4aaac8c08191da5514 brings the lists closer to each heading and adds mobile shortcuts. Verified 60 visible list links in both languages at 320, 390 and 1280 pixels and focus transfer on all three phone shortcuts. The site checks, homepage entry navigation and ARAN comparison passed again. Publication and visual acceptance remain pending.
+
+### W-008 — Publishing check runtime (2026-12-13)
+
+Candidate 19d8349d0386e34d7b4af2d8443aa24014cd5373 overlaps desktop, 320 px and phone checks for one route at a time. Each keeps its isolated context, waits, assertions and failure reporting. Only source presence queries stop early. Counts and sorted paths still include every match.
+
+Local English and French homepage and directory reports were byte-identical at 31.8 seconds versus 40.0 before. An injected narrow viewport failure returned exit code 1 and both languages reported the error. A 1,000-case comparison preserved source flags, counts and sorted lists. This sample does not predict total queue or deployment time. Full release checks remain required.
