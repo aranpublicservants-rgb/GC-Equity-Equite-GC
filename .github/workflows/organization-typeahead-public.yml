@@ -33,7 +33,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GCE_DEPLOYED_SHA"
           script=tests/organization-typeahead/public.cjs
-          if test "$(git rev-parse HEAD^)" = "241ab340fe1eab7c4b5220faa834f3c9deb791f8" \
+          if test "$(git rev-parse HEAD^)" = "cf5a2f526b3d1f2a2ca54b946c503e05b1565e1a" \
             && ! git cat-file -e "HEAD^:$script" 2>/dev/null \
             && test "$(git rev-parse HEAD:tests/organization-typeahead/public.cjs)" = "86c8e4e78d0cecd94f599e884e12b366a6a103a6" \
             && test "$(git rev-parse HEAD:tests/organization-typeahead/case.cjs)" = "4c368f1aa4c201627d7b1769ba0efde4e3da5f3a" \

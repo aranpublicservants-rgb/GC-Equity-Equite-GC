@@ -1082,6 +1082,12 @@ The Branch Equity page now separates the discrimination comparison, other branch
 
 The Organizations directory now has one finder. Search by name or known acronym, then open a profile to read the sources. The directory no longer shows a second list with coverage details. It keeps 233 canonical profile entries, 13 searchable redirect aliases, existing letter links and the separate analytical sections. Early source checks preserve all original targets. Focused and site-wide browser checks remain release gates.
 
+### Staffing by first official language
+
+GC-0232 now has one shared Staffing table. The picker uses the existing, approved Commission file, with 2,432 organization observations and 32 separate publisher-provided federal observations across 16 fiscal years. Users can switch years or search organizations. The latest year is incomplete and its exact cutoff is not in the file. The table preserves published zeros and keeps absent results distinct from zero. The original file and selected published rows remain downloadable. No new raw copy, derived national total, or assumption about a bilingual position is added.
+
+The exact scoped 2,464-record bundle passed the released v2 validation with zero errors and zero warnings. Existing inline, staffing, and department data stay in place. Bilingual browser checks and separate production verification are required.
+
 ### Department suggestions and a direct home link
 
 The homepage opens the department finder directly from its Find heading. The workforce and survey comparison tables still have their own link and keep existing saved addresses. Employer publications are grouped with the data and report links, rather than with finding a department.
