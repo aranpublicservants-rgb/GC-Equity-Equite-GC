@@ -82,7 +82,9 @@ async function verifyAds({page,base,lang,width,native=false}){
  await search.fill('no published organization in this selection');
  assert.equal(await box.locator('tbody tr').count(),0);
  assert.equal(await save.isEnabled(),false);
- assert.match(await box.locator('[data-annual-status]').innerText(),/zero|zéro/);
+ assert.equal(await box.locator('[data-annual-status]').innerText(),lang==='fr'
+  ? 'Aucune ligne publiée ne correspond à ces filtres. Cela ne signifie pas qu’il n’y a eu aucune annonce.'
+  : 'No published rows match these filters. This does not mean zero advertisements.');
  assert.ok(await box.locator('[data-annual-table-wrap]').evaluate(el=>el.getBoundingClientRect().width)<=width+1);
  return {distinctAdvertisements:2429,sourceGroupRows:116,organizations:69,signedPayloadSha256:sha(input),nativeFilteredCsv:native,filteredCsvSha256};
 }
