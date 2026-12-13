@@ -6,11 +6,14 @@
   const form = root.querySelector('form');
   const input = root.querySelector('input');
   const status = root.querySelector('#count');
+  const popup = root.querySelector('#org-profile-suggestions');
+  let wantsSuggestions = false, active = -1, suggestionLinks = [];
   const index = root.querySelector('.org-alpha-index');
   const groups = [...root.querySelectorAll('#org-profile-groups>details')];
   const normalize = value => String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
   const local = (en, fr) => document.documentElement.lang.startsWith('fr') ? fr : en;
   const displayNames = a => [...a.querySelectorAll('span[lang]')].map(span => span.textContent.trim());
+  const shownName = row => row.a.querySelector('span[lang="'+local('en','fr')+'"]')?.textContent.trim() || row.a.textContent.trim();
   const links = new Map();
   const canonical = groups.flatMap(panel => [...panel.querySelectorAll('li:not([data-directory-alias])>a[href]')].map(a => {
     const path = a.getAttribute('href');
@@ -59,6 +62,7 @@
     const official = document.getElementById('official');
     if (official) official.href = local('https://www.canada.ca/en/government/dept.html','https://www.canada.ca/fr/gouvernement/min.html');
     index.setAttribute('aria-label', local('Alphabetical groups','Groupes alphabétiques'));
+    popup.setAttribute('aria-label', local('Matching departments and agencies','Ministères et organismes correspondants'));
     input.placeholder = local('e.g., ISC or Indigenous Services Canada','p. ex. SAC ou Services aux Autochtones Canada');
     for (const row of canonical) row.a.href = localizedPath(row.path);
     render();
@@ -66,6 +70,48 @@
   window.gcSetLang = next => setLanguage(next === 'fr' ? 'fr' : 'en', true);
   document.getElementById('lang')?.addEventListener('click', () => window.gcSetLang(local('fr','en')));
 
+  function paintActive() {
+    for (const [n,a] of suggestionLinks.entries()) a.setAttribute('aria-selected', String(n === active));
+    if (active >= 0 && suggestionLinks[active]) input.setAttribute('aria-activedescendant', suggestionLinks[active].id);
+    else input.removeAttribute('aria-activedescendant');
+  }
+  function closeSuggestions() {
+    wantsSuggestions = false;
+    active = -1;
+    popup.hidden = true;
+    input.setAttribute('aria-expanded','false');
+    paintActive();
+  }
+  function makeSuggestions(term) {
+    suggestionLinks = [];
+    popup.replaceChildren();
+    active = -1;
+    const show = wantsSuggestions && document.activeElement === input && term.length >= 2 && matches.length > 0;
+    popup.hidden = !show;
+    input.setAttribute('aria-expanded',String(show));
+    input.removeAttribute('aria-activedescendant');
+    if (!show) return;
+    const lang = local('en-CA','fr-CA');
+    function rank(row) {
+      const name = shownName(row);
+      if (normalize(name).startsWith(term)) return 0;
+      if ([...row.names].some(n=>n.startsWith(term))) return 1;
+      if (name.split(/\s+/).some(w=>normalize(w).startsWith(term))) return 2;
+      return 3;
+    }
+    const ordered=[...matches].sort((a,b)=>rank(a)-rank(b)||shownName(a).localeCompare(shownName(b),lang)).slice(0,8);
+    for (const [i,row] of ordered.entries()) {
+      const li=document.createElement('li'),a=document.createElement('a');
+      li.setAttribute('role','presentation');
+      a.id='org-profile-suggestion-'+i;
+      a.href=localizedPath(row.path);
+      a.setAttribute('role','option');
+      a.setAttribute('aria-selected','false');
+      a.tabIndex=-1;
+      a.textContent=shownName(row);
+      li.append(a);popup.append(li);suggestionLinks.push(a);
+    }
+  }
   function render() {
     const term = normalize(input.value), filtering = Boolean(term);
     if (filtering && !wasFiltering) savedDisclosure = new Map(groups.map(g => [g, g.open]));
@@ -76,7 +122,7 @@
     const raw = input.value.trim();
     const possibleAcronym = /^[A-ZÀ-ÖØ-Þ0-9][A-ZÀ-ÖØ-Þ0-9 .-]{1,12}$/.test(raw) || /^[a-z0-9]{2,4}$/i.test(raw);
     // Until the approved acronym lookup is known, a short query must not suggest the wrong department.
-    if (!acronym && !exactName.length && possibleAcronym && (lookupPending || lookupFailed)) matches = [];
+    if (!acronym && !exactName.length && possibleAcronym && (lookupPending || lookupFailed)) matches = canonical.filter(row => displayNames(row.a).some(name => normalize(name).startsWith(term)));
     else matches = acronym ? [...acronym] : canonical.filter(row => !term || [...row.names].some(name => name.includes(term) || tokens.every(token => name.includes(token))));
     const shown = new Set(matches);
     const counts = new Map();
@@ -95,6 +141,7 @@
       if (a) a.hidden = isEmptyLetter || !size;
     }
     wasFiltering = filtering;
+    makeSuggestions(term);
     status.hidden = !filtering;
     if (!filtering) return;
     if (matches.length === 0) {
@@ -111,6 +158,7 @@
   }
   input.addEventListener('input', () => {
     const url = new URL(location.href), value = input.value.trim();
+    wantsSuggestions = true;
     if (value) {
       url.searchParams.set('q', value);
       if (/^#org-alpha-[A-Z]$/.test(url.hash)) url.hash = 'static-org-directory';
@@ -121,14 +169,37 @@
   function openMatchingProfile(event) {
     event.preventDefault();
     if (!normalize(input.value)) return;
+    if (!popup.hidden && active >= 0 && suggestionLinks[active]) {
+      location.assign(suggestionLinks[active].href);
+      return;
+    }
     const choice = exact.length === 1 ? exact[0] : (!lookupPending && !lookupFailed && matches.length === 1) ? matches[0] : null;
     if (choice) location.assign(choice.a.href);
     else if (matches.length) matches[0].a.focus();
   }
   form.addEventListener('submit', openMatchingProfile);
+  input.addEventListener('focus', () => { wantsSuggestions = true; makeSuggestions(normalize(input.value)); });
   input.addEventListener('keydown', event => {
-    if (event.key === 'Enter' && !event.isComposing) openMatchingProfile(event);
+    if (event.isComposing) return;
+    if (event.key === 'Enter') { openMatchingProfile(event); return; }
+    if (event.key === 'Escape' && !popup.hidden) { event.preventDefault(); closeSuggestions(); return; }
+    if ((event.key === 'ArrowDown'||event.key === 'ArrowUp')&&normalize(input.value).length>=2&&matches.length) {
+      event.preventDefault();
+      if(popup.hidden){wantsSuggestions=true;makeSuggestions(normalize(input.value));}
+      const count=suggestionLinks.length;if(!count)return;
+      if(event.key==='ArrowDown')active=active<0?0:(active+1)%count;
+      else active=active<0?count-1:(active+count-1)%count;
+      paintActive();
+    }
   });
+  popup.addEventListener('pointerdown', event => {
+    // Keep keyboard focus in the input until the reader activates the option.
+    if(event.target.closest('[role="option"]')&&event.pointerType==='mouse')event.preventDefault();
+  });
+  form.addEventListener('focusout', event=>{
+    if(event.relatedTarget&&!form.contains(event.relatedTarget))closeSuggestions();
+  });
+  document.addEventListener('pointerdown',event=>{if(!form.contains(event.target))closeSuggestions();});
   function openLetter(hash, focus = false, activated = false) {
     if (legacyHashes.has(hash)) {
       const url = new URL(location.href); url.hash = 'static-org-directory';

@@ -1081,3 +1081,9 @@ This release also rechecks the unchanged GC-0252 advertisement reader from #1076
 The Branch Equity page now separates the discrimination comparison, other branch survey results and information on where comparisons are available. The existing source data, downloads and links are preserved. The comparison uses department, group and branch filters, with optional response counts and sorting. Result text states who reported a higher percentage. The availability table does not describe discrimination rates.
 
 The Organizations directory now has one finder. Search by name or known acronym, then open a profile to read the sources. The directory no longer shows a second list with coverage details. It keeps 233 canonical profile entries, 13 searchable redirect aliases, existing letter links and the separate analytical sections. Early source checks preserve all original targets. Focused and site-wide browser checks remain release gates.
+
+### Department suggestions and a direct home link
+
+The homepage opens the department finder directly from its Find heading. The workforce and survey comparison tables still have their own link and keep existing saved addresses. Employer publications are grouped with the data and report links, rather than with finding a department.
+
+The finder now offers up to eight suggestions after two characters. Names that start with the search come first, and approved acronyms still match. The full profile list remains below. Arrow keys, Enter, Escape and a tap can all be used in the chooser. Original names, links, data and analytical views are unchanged. Browser and public deployment checks remain required.
