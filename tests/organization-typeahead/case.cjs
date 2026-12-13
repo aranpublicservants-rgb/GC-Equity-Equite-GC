@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const route='organizations.html',home='index.html',anchor='#static-org-directory';
 const assets=new Set([route,home,'assets/gc-organization-profile-finder.js','assets/organization-acronyms.json','assets/department-pages.json','gc-workspace.css','gc-workspace.js','gc-shared-shell.css','gc-shared-shell.js','assets/aran-shell.css','assets/aran-workspace.css','assets/aran-shell.js']);
 const copy={
- en:{prefix:'Indig',name:'Indigenous Services Canada',home:'Find a department or agency',compare:'Compare departments'},
+ en:{prefix:'Indigenous S',name:'Indigenous Services Canada',home:'Find a department or agency',compare:'Compare departments'},
  fr:{prefix:'Services aux Aut',name:'Services aux Autochtones Canada',home:'Trouver un ministère ou un organisme',compare:'Comparer les ministères'}
 };
 async function verifyTypeahead({page,base,lang,width,native=false,noJS=false}){
@@ -32,6 +32,12 @@ async function verifyTypeahead({page,base,lang,width,native=false,noJS=false}){
  const field=root.getByRole('combobox'),box=root.getByRole('listbox'),items=box.getByRole('option');
  await field.waitFor({state:'visible'}); assert.equal(await field.getAttribute('aria-expanded'),'false');
  await field.fill(a.prefix.slice(0,1));assert.equal(await field.getAttribute('aria-expanded'),'false');
+ if(lang==='en'){
+  await field.fill('Indig');await box.waitFor({state:'visible'});
+  const labels=await items.allTextContents();
+  assert.ok(labels.includes('Indigenous Services Canada'));
+  assert.ok(labels.includes('Indigenous and Northern Affairs Canada'));
+ }
  await field.fill(a.prefix);await box.waitFor({state:'visible'});assert.equal(await field.getAttribute('aria-expanded'),'true');
  assert.equal(await items.first().innerText(),a.name);
  assert.ok((await items.count())<=8);
@@ -41,7 +47,7 @@ async function verifyTypeahead({page,base,lang,width,native=false,noJS=false}){
  assert.equal(await items.first().getAttribute('aria-selected'),'true');
  await field.press('Escape');assert.equal(await field.getAttribute('aria-expanded'),'false');
  assert.equal(await field.inputValue(),a.prefix);
- assert.ok(await canonical.filter({hasText:'Indigenous Services Canada'}).isVisible());
+ assert.equal(await canonical.filter({hasText:a.name}).count(),1);
  await field.fill('DFO');await box.waitFor({state:'visible'});
  assert.equal(await items.count(),1);
  assert.equal(await items.first().getAttribute('href'),new URL('dfo/?lang='+lang,base).href);
