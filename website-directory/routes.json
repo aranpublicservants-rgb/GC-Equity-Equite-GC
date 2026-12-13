@@ -666,12 +666,6 @@
     "group": "departments"
   },
   {
-    "path": "duty-to-accommodate/evidence.html",
-    "en": "DTA Evidence Library",
-    "fr": "Bibliothèque de données sur les mesures d’adaptation",
-    "group": "rights"
-  },
-  {
     "path": "duty-to-accommodate/",
     "en": "Accessibility and workplace accommodation: evidence and employee guidance",
     "fr": "Accessibilité et mesures d’adaptation au travail : données et conseils aux employés",
@@ -808,12 +802,6 @@
     "en": "Freshwater Fish Marketing Corporation",
     "fr": "Office de commercialisation du poisson d'eau douce",
     "group": "departments"
-  },
-  {
-    "path": "fswep-browser.html",
-    "en": "FSWEP public referral requests",
-    "fr": "Demandes de présentation de candidatures du PFETE",
-    "group": "equity"
   },
   {
     "path": "global-affairs-canada/",
@@ -1720,12 +1708,6 @@
     "en": "Western Economic Diversification Canada (incl. PacifiCan and PrairiesCan)",
     "fr": "Diversification de l'économie de l'Ouest Canada (y compris PacifiCan et PrairiesCan)",
     "group": "departments"
-  },
-  {
-    "path": "where-data-agree-guide.html",
-    "en": "How to use Where the data agree",
-    "fr": "Guide de l’outil Là où les données concordent",
-    "group": "comparisons"
   },
   {
     "path": "where-data-agree.html",
