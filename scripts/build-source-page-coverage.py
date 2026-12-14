@@ -209,19 +209,32 @@ BARRIER_DEDICATED_READERS = (
 )
 
 
+def named_region_markup(text, anchor):
+    """Return the named block without scanning into a neighboring table."""
+    start = re.search(
+        rf'<(div|section)\b[^>]*\bid="{re.escape(anchor)}"[^>]*>',
+        text, re.I,
+    )
+    if not start:
+        return None
+    tag = start.group(1).lower()
+    depth = 1
+    for token in re.finditer(rf'</?{tag}\b[^>]*>', text[start.end():], re.I):
+        depth += -1 if token.group().startswith("</") else 1
+        if depth == 0:
+            return text[start.end():start.end() + token.start()]
+    return None
+
+
 def barrier_dedicated_evidence(page, text):
     if page != "barrier-comparisons/index.html":
         return
     for sid, filename, anchors, script in BARRIER_DEDICATED_READERS:
         href = re.escape("../data/" + filename)
         for anchor in anchors:
-            section = re.search(
-                rf'<section\b[^>]*\bid="{re.escape(anchor)}"[^>]*>(.*?)</section>',
-                text, re.I | re.S,
-            )
-            if not section:
+            section_body = named_region_markup(text, anchor)
+            if section_body is None:
                 break
-            section_body = section.group(1)
             linked = re.search(rf'<a\b[^>]*\bhref="{href}"[^>]*>', section_body, re.I)
             if not linked:
                 break
