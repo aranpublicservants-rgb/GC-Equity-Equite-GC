@@ -28,10 +28,9 @@
   const isFr = (node) => {
     const host = node && node.closest && node.closest("[lang]");
     if (host && host !== document.documentElement) return (host.getAttribute("lang") || "").toLowerCase().startsWith("fr");
-    const qs = new URLSearchParams(location.search).get("lang");
-    if (qs === "fr") return true;
-    if (qs === "en") return false;
-    return (document.documentElement.lang || "").toLowerCase().startsWith("fr");
+    const page = (document.documentElement.lang || "").toLowerCase();
+    if (page) return page.startsWith("fr");
+    return new URLSearchParams(location.search).get("lang") === "fr";
   };
   const frTypo = (el) => {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);

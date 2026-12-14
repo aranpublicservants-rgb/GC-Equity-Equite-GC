@@ -1315,7 +1315,7 @@ function render(){
 
   var content = document.getElementById("content");
   // Keep the original evidence nodes attached when replacing this page's local content.
-  var evidence = new Set(content.querySelectorAll(":scope > section[data-gce-wave][data-gce-views]"));
+  var evidence = new Set(content.querySelectorAll(":scope > section[data-gce-wave][data-gce-views], :scope > section.gce-ce-mount"));
   evidence.forEach(function(mount){ mount.setAttribute("data-gce-lang", lang); });
   Array.from(content.childNodes).forEach(function(node){
     if(!evidence.has(node)) node.remove();
