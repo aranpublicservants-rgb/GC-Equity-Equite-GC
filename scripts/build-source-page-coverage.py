@@ -24,6 +24,7 @@ A source link alone is never counted as integrated.
 Run with --check to fail when the committed files are out of date.
 """
 import csv
+import hashlib
 import io
 import json
 import re
@@ -251,10 +252,10 @@ def barrier_dedicated_evidence(page, text):
 
 
 # This table is built inline, so it has no reader script for the crawler to find.
-WOMEN_EXECUTIVE_ARCHIVES = (
-    "data/register-gaps-2026-11/u-50e0f393a5c9dc1c/effectif-de-la-fonction-publique-federale-par-sexe-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
-    "data/register-gaps-2026-11/u-a6c880dd4b05d0eb/population-of-the-federal-public-service-by-sex-and-executive-level-march-2026.csv.gz",
-)
+WOMEN_EXECUTIVE_ARCHIVE_HASHES = {
+    "en": "f65980011853eaef007c555d8edf131c8a5022af7013e5ab6e2426cc19a05e5e",
+    "fr": "b42b97fcd6018719196a917c32b7ffa779de8989131098e864c1668dd732a2f4",
+}
 
 
 def women_executive_evidence(page, text):
@@ -263,18 +264,28 @@ def women_executive_evidence(page, text):
     block = named_region_markup(text, "women-gc0350-2026")
     if not block or not re.search(r'<table\b[^>]*\bid="women-gc0350-table"[^>]*>', block):
         return ()
-    for source in WOMEN_EXECUTIVE_ARCHIVES:
-        href = re.escape("../" + source)
-        if not re.search(rf'<a\b[^>]*\bhref="{href}"\s+download\b[^>]*>', block):
+    sources = []
+    for locale, expected in WOMEN_EXECUTIVE_ARCHIVE_HASHES.items():
+        # Read the archive link from the page. The catalogue code is not an
+        # analysis of the figures and should not claim use of the raw source.
+        line = re.search(rf'<span\b[^>]*\blang="{locale}-CA"[^>]*>[^<]*'
+                         r'<a\b[^>]*\bhref="(\.\./data/register-gaps-2026-11/'
+                         r'u-[a-f0-9]+/[^"/]+\.csv\.gz)"\s+download\b[^>]*>', block)
+        if not line:
             return ()
-    for locale in ("en", "fr"):
+        source = resolve(page, line.group(1))
+        if not source or not (ROOT / source).is_file():
+            return ()
+        if hashlib.sha256((ROOT / source).read_bytes()).hexdigest() != expected:
+            return ()
         if not re.search(
             rf'<a\b[^>]*\blang="{locale}-CA"[^>]*\bdownload="[^"]+\.csv"'
             r'[^>]*\bhref="data:text/csv;charset=utf-8;base64,[A-Za-z0-9+/]+=*"',
             block,
         ):
             return ()
-    return WOMEN_EXECUTIVE_ARCHIVES
+        sources.append(source)
+    return tuple(sorted(sources))
 
 
 def build():
@@ -344,10 +355,8 @@ def build():
             if (ROOT / data_path).is_file():
                 add(sid, page, "Integrated (dedicated)", data_path)
 
-        executive_sources = women_executive_evidence(page, text)
-        if executive_sources and all((ROOT / path).is_file() for path in executive_sources):
-            for path in executive_sources:
-                add("GC-0350", page, "Integrated (dedicated)", path)
+        for path in women_executive_evidence(page, text):
+            add("GC-0350", page, "Integrated (dedicated)", path)
 
         # Links: hosted files are downloads, publisher pages are citations.
         for href in HREF_RE.findall(text):
