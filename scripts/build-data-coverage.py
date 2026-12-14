@@ -254,7 +254,7 @@ page = f'''<!doctype html>
 <link rel="stylesheet" href="assets/aran-design.css?v=20261213-all1" data-gce-aran="aran-design.css">
 <link rel="stylesheet" href="assets/aran-pages.css?v=20261213-all1" data-gce-aran="aran-pages.css">
 <script src="assets/aran-shell.js?v=20261213-all1" defer data-gce-aran-shell="js"></script>
-<link rel="stylesheet" href="assets/evidence-review.css?v=20261213-fold">
+<link rel="stylesheet" href="assets/evidence-review.css?v=ed7d860ee">
 <script src="assets/evidence-review.js?v=20261213-fold" defer></script>
 </head>
 <body class="gce-aran gce-aran-pages"><main id="main">

@@ -24,11 +24,20 @@ const server=http.createServer((req,res)=>{
    const ctx=await browser.newContext({...mode.options,acceptDownloads:true});
    const page=await ctx.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
+   await page.emulateMedia({colorScheme:'dark'});
    await page.goto(base+'data-coverage.html?lang='+mode.lang+'#evidence-review');
    await page.locator('.review-item').first().waitFor();
    assert.equal(await page.locator('.review-item').count(),50,'all 50 checks must render');
    assert.equal(await page.locator('.review-group').count(),5,'five areas must render');
    assert.equal(await page.locator('.review-item .item-number').first().innerText(),'01');
+   const review=page.locator('#evidence-review'), primary=page.locator('#review-checklist');
+   assert.equal(await primary.isVisible(),true);
+   assert.equal(await page.evaluate(()=>Boolean(document.querySelector('#review-list').compareDocumentPosition(document.querySelector('#learn')) & Node.DOCUMENT_POSITION_FOLLOWING)),true,'show the checks before the optional guides');
+   assert.equal(await review.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)','OS dark preference alone must not darken the checklist');
+   assert.equal(await review.evaluate(e=>getComputedStyle(e).color),'rgb(23, 48, 68)');
+   assert.equal(await review.locator('#download-review').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(45, 96, 153)');
+   assert.equal(await review.locator('.review-group-header').first().evaluate(e=>getComputedStyle(e).borderBottomColor),'rgb(178, 56, 68)');
+   assert.equal(await review.evaluate(e=>{const h=document.documentElement,previous=h.getAttribute('data-gce-display-theme');h.setAttribute('data-gce-display-theme','dark');const dark=getComputedStyle(e).backgroundColor;h.setAttribute('data-gce-display-theme','contrast');const contrast=getComputedStyle(e).color;if(previous===null)h.removeAttribute('data-gce-display-theme');else h.setAttribute('data-gce-display-theme',previous);return dark+'|'+contrast}),'rgb(16, 24, 38)|rgb(0, 0, 0)','explicit themes still work');
    // Keep optional learning guides separate from the full 50 checks.
    await page.locator('#review-role-guide > summary').click();
    assert.equal(await page.locator('#review-role-guide > details').count(),4);
