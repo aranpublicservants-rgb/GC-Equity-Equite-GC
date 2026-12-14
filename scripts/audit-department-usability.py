@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import re
 from collections import Counter
 from pathlib import Path
 from html.parser import HTMLParser
@@ -50,10 +51,12 @@ def scan():
     for org in orgs:
         path = org['path']
         source = (ROOT/path/'index.html').read_text()
-        if org['id'] in aliases:
-            dest = aliases[org['id']] + '/'
+        # Some legacy topic routes retain a complete fallback profile after the redirect.
+        moved = re.search(r'''location[.]replace[(](?:new URL[(])?["']\.\./([a-z0-9-]+/)["']''', source)
+        if org['id'] in aliases or moved:
+            dest = aliases[org['id']] + '/' if org['id'] in aliases else moved[1]
             yield dict(route=path, language='both', kind='redirect', destination=dest,
-                       issue='' if (ROOT/dest/'index.html').is_file() and 'location.search+location.hash' in source
+                       issue='' if moved and moved[1] == dest and (ROOT/dest/'index.html').is_file() and 'location.search+location.hash' in source
                        and '/'+dest+'"' in source else 'Check redirect')
             continue
         for lang, other in [('en', 'fr'), ('fr', 'en')]:

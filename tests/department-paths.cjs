@@ -5,7 +5,15 @@ const assert = require('node:assert/strict');
 const registry = require('../assets/department-pages.json').organizations;
 const redirects = require('../data/department-duplicate-routes.json').routes;
 const base = process.env.GCE_TEST_BASE_URL || 'http://127.0.0.1:8381/';
-const profiles = registry.filter(o=>!redirects[o.id]);
+// Also detect topic redirects outside the duplicate-employer map (for example Youth).
+const routes=new Map();
+for(const org of registry){
+  const source=fs.readFileSync(require('node:path').join(__dirname,'..',org.path,'index.html'),'utf8');
+  const moved=source.match(/location\.replace\((?:new URL\()?["']\.\.\/([a-z0-9-]+\/)["']/);
+  if(redirects[org.id])assert.equal(moved?.[1],redirects[org.id]+'/',org.path);
+  if(moved)routes.set(org.path,moved[1]);
+}
+const profiles = registry.filter(o=>!routes.has(o.path));
 const sample = ['dnd','isc','dfo','health-canada',profiles.find(o=>o.sections.length===8).id];
 const chosen = profiles.filter(o=>process.argv.includes('--all') || sample.includes(o.id));
 const tasks = chosen.flatMap(o=>['en','fr'].map(lang=>({o,lang})));
@@ -62,6 +70,25 @@ async function inspect(page,o,lang) {
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.GCE_TEST_CHROMIUM});
   try{
+    // Check the browser follows the expected route and carries the original query and hash.
+    const redirectsPage=await browser.newPage();
+    let destination;
+    await redirectsPage.route('**/*',route=>{
+      const request=route.request();
+      if(!request.isNavigationRequest())return route.abort();
+      if(new URL(request.url()).pathname===destination.pathname)return route.fulfill({contentType:'text/html',body:'<main id="topic">Destination</main>'});
+      return route.continue();
+    });
+    for(const [from,to] of routes){
+      for(const lang of ['en','fr']){
+        const suffix='?lang='+lang+'&audit=1#topic';
+        destination=new URL(to+suffix,base);
+        await redirectsPage.goto(new URL(from+suffix,base).href,{waitUntil:'commit'});
+        await redirectsPage.waitForURL(destination.href,{timeout:5000,waitUntil:'domcontentloaded'});
+      }
+    }
+    await redirectsPage.close();
+    console.log('Redirects verified in both languages',routes.size);
     const worker=async()=>{
       const context=await browser.newContext({reducedMotion:'reduce',colorScheme:'dark'});
       while(tasks.length){

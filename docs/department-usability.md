@@ -8,7 +8,7 @@ The shared renderer uses the original contents list in each language. It only of
 
 ## Audit
 
-The registry in assets/department-pages.json and the redirect map in data/department-duplicate-routes.json define the scope. Count redirects separately. The first scan on b008ea0 covered 199 profiles in two languages and 48 redirects. In both languages 189 profiles put the guide before the first HTML table. On 86 English and 84 French profiles the source contained 100 or more links, form controls and disclosures. These counts describe page structure. They do not measure keyboard effort, user satisfaction or the number of visible controls. A long page can still be easy to use.
+The registry in assets/department-pages.json and the redirect map in data/department-duplicate-routes.json define the scope. Count redirects separately. The first scan on b008ea0 covered 198 profiles in two languages and 49 redirects, including the Youth topic redirect outside the duplicate-employer map. In both languages 188 profiles put the guide before the first HTML table. On 86 English and 84 French profiles the source contained 100 or more links, form controls and disclosures. These counts describe page structure. They do not measure keyboard effort, user satisfaction or the number of visible controls. A long page can still be easy to use.
 
 To rebuild the structural CSV run the following from the repository root.
 
