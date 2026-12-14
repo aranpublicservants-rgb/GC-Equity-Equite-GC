@@ -26,7 +26,7 @@
   "Not integrated": 0,
   "Held or excluded": 174
  },
- "pagesWithIntegratedEvidence": 273,
+ "pagesWithIntegratedEvidence": 274,
  "sourceCatalogsNotCounted": [
   "assets/added-sources.json",
   "assets/assistant-catalogue.json",
@@ -978,7 +978,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 273,
+   "integratedPages": 274,
    "departmentProfiles": 62,
    "pages": {
     "Integrated": [
@@ -1014,6 +1014,7 @@
      "atomic-energy-of-canada-limited/index.html",
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -1204,7 +1205,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 273,
+   "integratedPages": 274,
    "departmentProfiles": 62,
    "pages": {
     "Integrated": [
@@ -1240,6 +1241,7 @@
      "atomic-energy-of-canada-limited/index.html",
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -1488,7 +1490,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 272,
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -1507,6 +1509,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -2195,7 +2198,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 272,
+   "integratedPages": 273,
    "departmentProfiles": 66,
    "pages": {
     "Integrated": [
@@ -2218,6 +2221,7 @@
      "atomic-energy-of-canada-limited/index.html",
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -3627,7 +3631,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -3646,6 +3650,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -3979,7 +3984,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -3998,6 +4003,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -4266,7 +4272,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -4285,6 +4291,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -4986,7 +4993,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -5005,6 +5012,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -5300,7 +5308,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -5319,6 +5327,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -6048,7 +6057,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -6067,6 +6076,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -6332,7 +6342,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -6351,6 +6361,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -6616,7 +6627,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -6627,6 +6638,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -6852,7 +6866,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -6863,6 +6877,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -7319,7 +7336,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -7330,6 +7347,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "dfo/index.html",
@@ -7343,7 +7363,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -7354,6 +7374,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -7579,7 +7602,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -7590,6 +7613,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -8828,7 +8854,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -8839,6 +8865,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -9064,7 +9093,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -9075,6 +9104,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -9300,7 +9332,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -9319,6 +9351,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -9584,7 +9617,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -9603,6 +9636,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -9868,7 +9902,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -9879,6 +9913,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -10104,7 +10141,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -10115,6 +10152,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -10340,7 +10380,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 272,
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -10368,6 +10408,7 @@
      "atomic-energy-of-canada-limited/index.html",
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -10627,7 +10668,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -10646,6 +10687,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -10911,7 +10953,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 272,
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -10939,6 +10981,7 @@
      "atomic-energy-of-canada-limited/index.html",
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -12365,7 +12408,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -12385,6 +12428,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -12577,7 +12621,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -12596,6 +12640,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -12861,7 +12906,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -12879,6 +12924,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -13074,7 +13120,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -13093,6 +13139,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -13376,7 +13423,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -13394,6 +13441,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -13589,7 +13637,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -13607,6 +13655,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -13802,7 +13851,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -13822,6 +13871,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -14014,7 +14064,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -14034,6 +14084,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -14243,7 +14294,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -14263,6 +14314,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -14527,7 +14579,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -14550,6 +14602,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -14813,7 +14866,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -14832,6 +14885,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -15101,7 +15155,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15120,6 +15174,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -15389,7 +15444,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15408,6 +15463,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -15677,7 +15733,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15696,6 +15752,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -15965,7 +16022,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15984,6 +16041,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -16253,7 +16311,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16272,6 +16330,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -16541,7 +16600,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16560,6 +16619,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -16829,7 +16889,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16848,6 +16908,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -17117,7 +17178,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -17140,6 +17201,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -17403,7 +17465,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -17422,6 +17484,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -18453,7 +18516,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 86,
    "pages": {
     "Integrated": [
@@ -18473,6 +18536,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -18653,7 +18717,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 271,
+   "integratedPages": 272,
    "departmentProfiles": 86,
    "pages": {
     "Integrated": [
@@ -18673,6 +18737,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -19800,7 +19865,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 272,
+   "integratedPages": 273,
    "departmentProfiles": 68,
    "pages": {
     "Integrated": [
@@ -19824,6 +19889,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -20019,7 +20085,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 272,
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -20038,6 +20104,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -20304,7 +20371,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 272,
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20333,6 +20400,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -20633,7 +20701,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 272,
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20658,6 +20726,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -20920,7 +20989,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 272,
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20945,6 +21014,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -21248,7 +21318,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 272,
+   "integratedPages": 273,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -21273,6 +21343,7 @@
      "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",

@@ -377,6 +377,7 @@ GC-0061,PSES,atomic-energy-of-canada-limited/index.html,Integrated (dedicated),d
 GC-0061,PSES,bank-of-canada-museum/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,bank-of-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,barrier-comparisons/index.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0061,PSES,barrier-finder.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,blue-water-bridge-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,branch-equity.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,business-development-bank-of-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
@@ -650,6 +651,7 @@ GC-0062,PSES,atomic-energy-of-canada-limited/index.html,Integrated (dedicated),d
 GC-0062,PSES,bank-of-canada-museum/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,bank-of-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,barrier-comparisons/index.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0062,PSES,barrier-finder.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,blue-water-bridge-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,branch-equity.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,business-development-bank-of-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
@@ -1004,6 +1006,7 @@ GC-0066,PSES,atomic-energy-of-canada-limited/index.html,Integrated (dedicated),a
 GC-0066,PSES,bank-of-canada-museum/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,bank-of-canada/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,barrier-comparisons/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
+GC-0066,PSES,barrier-finder.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,blue-water-bridge-canada/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,branch-equity.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,business-development-bank-of-canada/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
@@ -1641,6 +1644,7 @@ GC-0080,PSES,atomic-energy-of-canada-limited/index.html,Integrated (dedicated),d
 GC-0080,PSES,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,bank-of-canada/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,barrier-comparisons/index.html,Integrated,wave2:pses2024_hrinfo_fps
+GC-0080,PSES,barrier-finder.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,branch-equity.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
@@ -2740,6 +2744,7 @@ GC-0121,PSC-surveys,atomic-energy-of-canada-limited/index.html,Integrated (dedic
 GC-0121,PSC-surveys,bank-of-canada-museum/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,barrier-comparisons/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0121,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,blue-water-bridge-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,branch-equity.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,business-development-bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -3043,6 +3048,7 @@ GC-0124,PSC-surveys,atomic-energy-of-canada-limited/index.html,Integrated (dedic
 GC-0124,PSC-surveys,bank-of-canada-museum/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,barrier-comparisons/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0124,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,blue-water-bridge-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,branch-equity.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,business-development-bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -3315,6 +3321,7 @@ GC-0125,PSC-surveys,atomic-energy-of-canada-limited/index.html,Integrated (dedic
 GC-0125,PSC-surveys,bank-of-canada-museum/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,barrier-comparisons/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0125,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,blue-water-bridge-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,branch-equity.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,business-development-bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -4112,6 +4119,7 @@ GC-0141,PSC-surveys,atomic-energy-of-canada-limited/index.html,Integrated (dedic
 GC-0141,PSC-surveys,bank-of-canada-museum/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,barrier-comparisons/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0141,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,blue-water-bridge-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,branch-equity.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,business-development-bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -4398,6 +4406,7 @@ GC-0143,PSC-surveys,atomic-energy-of-canada-limited/index.html,Integrated (dedic
 GC-0143,PSC-surveys,bank-of-canada-museum/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,barrier-comparisons/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0143,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,blue-water-bridge-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,branch-equity.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,business-development-bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -5099,6 +5108,7 @@ GC-0146,PSC-surveys,atomic-energy-of-canada-limited/index.html,Integrated (dedic
 GC-0146,PSC-surveys,bank-of-canada-museum/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,barrier-comparisons/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0146,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,blue-water-bridge-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,branch-equity.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,business-development-bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -5370,6 +5380,7 @@ GC-0147,PSC-surveys,atomic-energy-of-canada-limited/index.html,Integrated (dedic
 GC-0147,PSC-surveys,bank-of-canada-museum/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,barrier-comparisons/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0147,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,blue-water-bridge-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,branch-equity.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,business-development-bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -5637,6 +5648,7 @@ GC-0148,PSC-surveys,atomic-energy-of-canada-limited/index.html,Citation only,htt
 GC-0148,PSC-surveys,bank-of-canada-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,bank-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,barrier-comparisons/index.html,Integrated,wave6:snps2025_contextual_cuts
+GC-0148,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-2025-staffing-barrier-stages.csv; data/snps-2025-staffing-barrier-stages.json
 GC-0148,PSC-surveys,blue-water-bridge-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,business-development-bank-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0148,PSC-surveys,canada-agricultural-review-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -5856,6 +5868,7 @@ GC-0149,PSC-surveys,atomic-energy-of-canada-limited/index.html,Citation only,htt
 GC-0149,PSC-surveys,bank-of-canada-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,bank-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,barrier-comparisons/index.html,Integrated,wave6:snps2025_contextual_cuts
+GC-0149,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-2025-staffing-barrier-stages.csv; data/snps-2025-staffing-barrier-stages.json
 GC-0149,PSC-surveys,blue-water-bridge-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,business-development-bank-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0149,PSC-surveys,canada-agricultural-review-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6281,6 +6294,7 @@ GC-0150,PSC-surveys,women-and-gender-equality-canada/index.html,Citation only,ht
 GC-0150,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,youth/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0151,PSC-surveys,barrier-comparisons/index.html,Integrated,wave6:snps2025_contextual_cuts
+GC-0151,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-2025-staffing-barrier-stages.csv; data/snps-2025-staffing-barrier-stages.json
 GC-0151,PSC-surveys,career-development/index-fr.html,Integrated,wave6:snps2025_contextual_cuts
 GC-0151,PSC-surveys,career-development/index.html,Integrated,wave6:snps2025_contextual_cuts
 GC-0151,PSC-surveys,dfo/index.html,Download only,data/restored/org/73eebb45c8a6766ee0/fisheries-and-oceans-canada-c386b9ea.csv.gz
@@ -6300,6 +6314,7 @@ GC-0152,PSC-surveys,atomic-energy-of-canada-limited/index.html,Citation only,htt
 GC-0152,PSC-surveys,bank-of-canada-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,bank-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,barrier-comparisons/index.html,Integrated,wave6:snps2025_contextual_cuts
+GC-0152,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-2025-staffing-barrier-stages.csv; data/snps-2025-staffing-barrier-stages.json
 GC-0152,PSC-surveys,blue-water-bridge-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,business-development-bank-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0152,PSC-surveys,canada-agricultural-review-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6519,6 +6534,7 @@ GC-0153,PSC-surveys,atomic-energy-of-canada-limited/index.html,Citation only,htt
 GC-0153,PSC-surveys,bank-of-canada-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,bank-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,barrier-comparisons/index.html,Integrated,wave6:snps2025_contextual_cuts
+GC-0153,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-2025-staffing-barrier-stages.csv; data/snps-2025-staffing-barrier-stages.json
 GC-0153,PSC-surveys,blue-water-bridge-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,business-development-bank-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0153,PSC-surveys,canada-agricultural-review-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -7815,6 +7831,7 @@ GC-0159,PSC-surveys,atomic-energy-of-canada-limited/index.html,Citation only,htt
 GC-0159,PSC-surveys,bank-of-canada-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,bank-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,barrier-comparisons/index.html,Integrated,wave6:snps2025_contextual_cuts
+GC-0159,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-2025-staffing-barrier-stages.csv; data/snps-2025-staffing-barrier-stages.json
 GC-0159,PSC-surveys,blue-water-bridge-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,business-development-bank-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0159,PSC-surveys,canada-agricultural-review-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -8034,6 +8051,7 @@ GC-0160,PSC-surveys,atomic-energy-of-canada-limited/index.html,Citation only,htt
 GC-0160,PSC-surveys,bank-of-canada-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,bank-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,barrier-comparisons/index.html,Integrated,wave6:snps2025_contextual_cuts
+GC-0160,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-2025-staffing-barrier-stages.csv; data/snps-2025-staffing-barrier-stages.json
 GC-0160,PSC-surveys,blue-water-bridge-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,business-development-bank-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0160,PSC-surveys,canada-agricultural-review-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -8257,6 +8275,7 @@ GC-0161,PSC-surveys,atomic-energy-of-canada-limited/index.html,Integrated (dedic
 GC-0161,PSC-surveys,bank-of-canada-museum/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,barrier-comparisons/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0161,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,blue-water-bridge-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,branch-equity.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,business-development-bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -8528,6 +8547,7 @@ GC-0162,PSC-surveys,atomic-energy-of-canada-limited/index.html,Integrated (dedic
 GC-0162,PSC-surveys,bank-of-canada-museum/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,barrier-comparisons/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0162,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,blue-water-bridge-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,branch-equity.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,business-development-bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -8795,6 +8815,7 @@ GC-0163,PSC-surveys,atomic-energy-of-canada-limited/index.html,Citation only,htt
 GC-0163,PSC-surveys,bank-of-canada-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,bank-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,barrier-comparisons/index.html,Integrated,wave6:snps2025_contextual_cuts
+GC-0163,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-2025-staffing-barrier-stages.csv; data/snps-2025-staffing-barrier-stages.json
 GC-0163,PSC-surveys,blue-water-bridge-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,business-development-bank-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0163,PSC-surveys,canada-agricultural-review-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -9014,6 +9035,7 @@ GC-0164,PSC-surveys,atomic-energy-of-canada-limited/index.html,Citation only,htt
 GC-0164,PSC-surveys,bank-of-canada-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,bank-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,barrier-comparisons/index.html,Integrated,wave6:snps2025_contextual_cuts
+GC-0164,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-2025-staffing-barrier-stages.csv; data/snps-2025-staffing-barrier-stages.json
 GC-0164,PSC-surveys,blue-water-bridge-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,business-development-bank-of-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0164,PSC-surveys,canada-agricultural-review-tribunal/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -9237,6 +9259,7 @@ GC-0165,PSC-surveys,atomic-energy-of-canada-limited/index.html,Integrated (dedic
 GC-0165,PSC-surveys,bank-of-canada-museum/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,barrier-comparisons/index.html,Integrated,wave8:snps_2023_vs_2025_subgroups
+GC-0165,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-2025-staffing-barrier-stages.csv; data/snps-2025-staffing-barrier-stages.json; data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,blue-water-bridge-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,branch-equity.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,business-development-bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9509,6 +9532,7 @@ GC-0166,PSC-surveys,atomic-energy-of-canada-limited/index.html,Integrated (dedic
 GC-0166,PSC-surveys,bank-of-canada-museum/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,barrier-comparisons/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0166,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-2025-staffing-barrier-stages.csv; data/snps-2025-staffing-barrier-stages.json; data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,blue-water-bridge-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,branch-equity.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,business-development-bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9780,6 +9804,7 @@ GC-0167,PSC-surveys,atomic-energy-of-canada-limited/index.html,Integrated (dedic
 GC-0167,PSC-surveys,bank-of-canada-museum/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,barrier-comparisons/index.html,Integrated,wave8:snps_2023_vs_2025_subgroups
+GC-0167,PSC-surveys,barrier-finder.html,Integrated (dedicated),data/snps-2025-staffing-barrier-stages.csv; data/snps-2025-staffing-barrier-stages.json; data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,blue-water-bridge-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,branch-equity.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,business-development-bank-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -10721,6 +10746,7 @@ GC-0228,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0228,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0228,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -10992,6 +11018,7 @@ GC-0229,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0229,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0229,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -11263,6 +11290,7 @@ GC-0230,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0230,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0230,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -11534,6 +11562,7 @@ GC-0231,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0231,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/psc/demo_ee.csv
+GC-0231,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,branch-equity.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/psc/demo_ee.csv
@@ -11808,6 +11837,7 @@ GC-0233,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0233,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0233,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -12079,6 +12109,7 @@ GC-0234,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0234,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0234,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -12350,6 +12381,7 @@ GC-0235,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0235,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0235,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -12621,6 +12653,7 @@ GC-0236,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0236,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0236,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -12894,6 +12927,7 @@ GC-0238,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0238,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0238,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -13177,6 +13211,7 @@ GC-0243,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0243,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0243,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -13448,6 +13483,7 @@ GC-0244,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0244,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0244,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -13719,6 +13755,7 @@ GC-0245,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0245,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0245,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -13990,6 +14027,7 @@ GC-0246,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0246,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0246,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -14261,6 +14299,7 @@ GC-0247,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0247,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0247,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -14532,6 +14571,7 @@ GC-0248,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0248,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0248,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -14803,6 +14843,7 @@ GC-0249,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0249,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0249,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15074,6 +15115,7 @@ GC-0250,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0250,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0250,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15345,6 +15387,7 @@ GC-0251,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0251,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0251,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15616,6 +15659,7 @@ GC-0252,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0252,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0252,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15887,6 +15931,7 @@ GC-0253,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0253,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0253,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -17401,6 +17446,7 @@ GC-0295,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0295,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
+GC-0295,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -17672,6 +17718,7 @@ GC-0296,PSC-staffing,atomic-energy-of-canada-limited/index.html,Integrated (dedi
 GC-0296,PSC-staffing,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,bank-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,barrier-comparisons/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
+GC-0296,PSC-staffing,barrier-finder.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,branch-equity.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -18317,6 +18364,7 @@ GC-0342,TBS-EE-reports,atomic-energy-of-canada-limited/index.html,Integrated (de
 GC-0342,TBS-EE-reports,bank-of-canada-museum/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,bank-of-canada/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,barrier-comparisons/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
+GC-0342,TBS-EE-reports,barrier-finder.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,blue-water-bridge-canada/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,branch-equity.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,business-development-bank-of-canada/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
@@ -18589,6 +18637,7 @@ GC-0343,TBS-EE-reports,atomic-energy-of-canada-limited/index.html,Integrated (de
 GC-0343,TBS-EE-reports,bank-of-canada-museum/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,bank-of-canada/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,barrier-comparisons/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
+GC-0343,TBS-EE-reports,barrier-finder.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,blue-water-bridge-canada/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,branch-equity.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,business-development-bank-of-canada/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
@@ -18861,6 +18910,7 @@ GC-0344,TBS-EE-reports,atomic-energy-of-canada-limited/index.html,Integrated (de
 GC-0344,TBS-EE-reports,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,bank-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,barrier-comparisons/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
+GC-0344,TBS-EE-reports,barrier-finder.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,branch-equity.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -19141,6 +19191,7 @@ GC-0347,TBS-EE-reports,atomic-energy-of-canada-limited/index.html,Integrated (de
 GC-0347,TBS-EE-reports,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,bank-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,barrier-comparisons/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
+GC-0347,TBS-EE-reports,barrier-finder.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,branch-equity.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -19413,6 +19464,7 @@ GC-0348,TBS-EE-reports,atomic-energy-of-canada-limited/index.html,Integrated (de
 GC-0348,TBS-EE-reports,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,bank-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,barrier-comparisons/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
+GC-0348,TBS-EE-reports,barrier-finder.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,branch-equity.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -19692,6 +19744,7 @@ GC-0351,TBS-EE-reports,atomic-energy-of-canada-limited/index.html,Integrated (de
 GC-0351,TBS-EE-reports,bank-of-canada-museum/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,bank-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,barrier-comparisons/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
+GC-0351,TBS-EE-reports,barrier-finder.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,blue-water-bridge-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,branch-equity.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,business-development-bank-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv

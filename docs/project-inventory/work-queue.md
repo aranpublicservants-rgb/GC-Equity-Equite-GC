@@ -1110,3 +1110,12 @@ The exact scoped 2,464-record bundle passed the released v2 validation with zero
 The homepage opens the department finder directly from its Find heading. The workforce and survey comparison tables still have their own link and keep existing saved addresses. Employer publications are grouped with the data and report links, rather than with finding a department.
 
 The finder now offers up to eight suggestions after two characters. Names that start with the search come first, and approved acronyms still match. The full profile list remains below. Arrow keys, Enter, Escape and a tap can all be used in the chooser. Original names, links, data and analytical views are unchanged. Browser and public deployment checks remain required.
+
+### Find where barriers may be (2026-12-14)
+
+New page `barrier-finder.html`, linked from the home page data cluster, the "Compare departments, groups and data sources" panel, the workspace quick links and the sitemap. One group choice (women, Indigenous Peoples, persons with disabilities, racialized employees, Black employees) drives five views: step cards, the employee journey (availability, representation, hires, promotions, departures, executives), flow shares since 2016-17, an organization heat table, and a staffing-step heat table from the 2025 Staffing and Non-Partisanship Survey.
+
+- New data: `data/barrier-finder/journey-2024-25.json` and `.csv`, built by `scripts/build-barrier-finder-data.py` from the hosted English and French 2024-25 Treasury Board annual report (Tables 1, 2, 5, 6, 7 and the Black representation statement). The builder stops if the two languages disagree.
+- Every published value is shown as released. Differences are subtraction only, labelled as calculated, and each compares against its own reference (availability, executive availability, or the group's own share of the workforce). No score, no averaging across sources, no pooled respondents. Each year's organization comparison uses that year's availability, with the basis printed. Women's organization results are 2025 only. Black employees have no published availability, so no gap is shown for them. Asterisked Treasury Board values stay suppressed.
+- The organization table opens at 100 employees or more; All sizes is one choice away.
+- Checks: `scripts/check-site.py` passes; a Node run of the page script against the hosted files covers all groups in both languages, year and size parameters. Rendered browser screenshots at 1280px and 390px are still outstanding because no browser could be installed in the build workspace.

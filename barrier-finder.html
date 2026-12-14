@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find where barriers may be | GC Equity</title>
+<meta name="description" content="Follow one employee group through hiring, promotion, leadership and departures, see which organizations are furthest from workforce availability, and see where in staffing people report barriers. | Suivez un groupe d’employés de l’embauche aux départs, en passant par les promotions et la haute direction, voyez quelles organisations sont les plus éloignées de la disponibilité au sein de la population active et à quelles étapes de la dotation des obstacles sont signalés.">
+<script>
+(function(){try{var t=localStorage.getItem('gcEquityTheme');if(t==='dark'||t==='contrast')document.documentElement.dataset.theme=t;var p=new URLSearchParams(location.search).get('lang');document.documentElement.lang=(p==='fr'||p==='en')?p:(localStorage.getItem('gcEquityLang')==='fr'?'fr':'en');}catch(e){}})();
+</script>
+<link rel="stylesheet" href="gc-workspace.css?v=20261116-2">
+<style>
+.bf{max-width:1224px}
+.bf p,.bf li{max-width:80ch}
+.bf :is(h1,h2,h3){font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.23;letter-spacing:-.015em}
+.bf h2{font-size:clamp(1.45rem,2.6vw,1.9rem);margin:0 0 .6rem}
+.bf h3{font-size:1.15rem;margin:1.2rem 0 .5rem}
+.bf-section{margin-top:2.4rem;padding-top:1rem;border-top:2px solid #B23844;min-width:0}
+.bf-start{background:var(--gw-soft,#F1F6F9);border:1px solid var(--gw-line,#b9cad8);border-radius:.75rem;padding:1rem 1.2rem;margin:0 0 1.4rem}
+.bf-start fieldset{border:0;margin:0;padding:0;min-width:0}
+.bf-start legend{font-weight:650;font-size:1.05rem;margin-bottom:.6rem;padding:0}
+.bf-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.bf-chips label{position:relative;display:inline-flex}
+.bf-chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.bf-chips span{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .95rem;border:1px solid #84909a;border-radius:.48rem;background:var(--gw-card,#fff);color:var(--gw-ink,#173044);font-weight:600;line-height:1.3}
+.bf-chips input:checked+span{background:#2D6099;border-color:#2D6099;color:#fff}
+.bf-chips input:focus-visible+span{outline:3px solid #ffbf47;outline-offset:2px}
+.bf-jump{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;list-style:none;padding:0;margin:.9rem 0 0}
+.bf-glance{list-style:none;margin:.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.75rem}
+.bf-glance li{background:var(--gw-card,#fff);border:1px solid var(--gw-line,#b9cad8);border-radius:.75rem;padding:.8rem 1rem;max-width:none}
+.bf-glance li.bf-look{border-top:3px solid #B23844}
+.bf-glance b{display:block;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gw-muted,#486174);margin-bottom:.2rem}
+.bf-glance .bf-big{display:block;font-size:1.5rem;font-weight:650;line-height:1.2}
+.bf-tag{display:inline-block;margin-top:.35rem;font-size:.82rem;font-weight:650;border:1px solid currentColor;border-radius:.35rem;padding:0 .45rem}
+.bf-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem 1rem;margin:.8rem 0}
+.bf-controls>*{min-width:0}
+.bf-controls label{display:block;font-size:.9rem;font-weight:650;margin-bottom:.3rem}
+.bf-controls :is(select,input[type=search]){width:100%;min-height:44px;border:1px solid #84909a;border-radius:.4rem;padding:.4rem .6rem;background:var(--gw-card,#fff);color:var(--gw-ink,#173044);font:inherit}
+.bf-check{display:flex;align-items:center;gap:.5rem;min-height:44px;font-weight:600}
+.bf-check input{width:1.2rem;height:1.2rem}
+.bf-chart{margin:.8rem 0;overflow-x:auto}
+.bf-chart svg{display:block;max-width:100%;height:auto}
+.bf-chart svg text{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+:root[data-theme=dark] .bf-chart svg .bf-ink,:root[data-theme=contrast] .bf-chart svg .bf-ink{fill:var(--gw-ink,#fff)}
+:root[data-theme=dark] .bf-chart svg .bf-axis,:root[data-theme=contrast] .bf-chart svg .bf-axis{stroke:var(--gw-ink,#fff)}
+:root[data-theme=dark] .bf-chart svg .bf-bench,:root[data-theme=contrast] .bf-chart svg .bf-bench{fill:transparent}
+.bf-scroll{overflow-x:auto;border:1px solid var(--gw-line,#b9cad8);border-radius:.5rem;background:var(--gw-card,#fff);margin:.6rem 0}
+.bf-scroll:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.bf table{border-collapse:collapse;width:100%;font-size:.92rem}
+.bf caption{text-align:left;font-weight:650;padding:.7rem .8rem .5rem;max-width:min(60rem,calc(100vw - 3rem));position:sticky;left:0}
+.bf :is(th,td){padding:.45rem .6rem;border-bottom:1px solid var(--gw-line,#b9cad8);vertical-align:top;text-align:left}
+.bf thead th{background:var(--gw-soft,#F1F6F9);font-size:.85rem;line-height:1.3}
+.bf td.num,.bf th.num{text-align:right;font-variant-numeric:tabular-nums}
+.bf td.num{white-space:nowrap}
+.bf tbody th{font-weight:600}
+.bf-sub{display:block;font-size:.8rem;color:var(--gw-muted,#486174);font-weight:400}
+.bf-na{color:var(--gw-muted,#486174);font-size:.85rem}
+.bf-heat td.num{min-width:6.2rem}
+.bf-heat tr.bf-total th,.bf-heat tr.bf-total td{border-bottom:2px solid #2D6099}
+.bf-heat th.bf-sel,.bf-heat td.bf-sel{box-shadow:inset 2px 0 0 #2D6099,inset -2px 0 0 #2D6099}
+.bf-h-n3{background:#f4c9cd}.bf-h-n2{background:#f8dde0}.bf-h-n1{background:#fcf0f1}
+.bf-h-p1{background:#eef4fa}.bf-h-p2{background:#d9e7f4}.bf-h-p3{background:#bcd4ec}
+.bf-s1{background:#eef4fa}.bf-s2{background:#d9e7f4}.bf-s3{background:#bcd4ec}.bf-s4{background:#93b8de}
+.bf-heat .bf-top{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.bf-heat tr.bf-mine th{border-left:4px solid #B23844}
+:root[data-theme=dark] .bf :is([class*="bf-h-"],[class*="bf-s"]){color:#111}
+:root[data-theme=contrast] .bf :is([class*="bf-h-"],[class*="bf-s"]){background:transparent;color:inherit}
+.bf-legend{display:flex;flex-wrap:wrap;gap:.4rem .9rem;list-style:none;padding:0;margin:.4rem 0;font-size:.85rem}
+.bf-legend li{display:flex;align-items:center;gap:.35rem}
+.bf-legend i{display:inline-block;width:1.1rem;height:1.1rem;border:1px solid #84909a;border-radius:.2rem}
+.bf-btnrow{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.bf-note,.bf-small{font-size:.88rem;color:var(--gw-muted,#486174)}
+.bf-read{background:var(--gw-soft,#F1F6F9);border-left:4px solid #2D6099;padding:.7rem 1rem;margin:.8rem 0;border-radius:0 .5rem .5rem 0}
+.bf-read p{margin:.3rem 0}
+.bf-next{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem}
+.bf-next li{border:1px solid var(--gw-line,#b9cad8);border-radius:.75rem;padding:.8rem 1rem;background:var(--gw-card,#fff);max-width:none}
+.bf-next a{font-weight:650}
+.bf details>summary{cursor:pointer;font-weight:650;min-height:44px;display:list-item;padding:.5rem 0}
+@media (forced-colors:active){.bf-section{border-top-color:CanvasText}.bf-chips input:checked+span{border:3px solid Highlight}}
+@media print{.bf-btnrow,.bf-controls,.bf-start fieldset{display:none}}
+.bf-bars{display:grid;gap:.55rem;margin:.6rem 0}
+.bf-bar-row{display:grid;grid-template-columns:minmax(9rem,15rem) 1fr;gap:.3rem 1rem;align-items:center}
+.bf-bar-label{font-weight:600;font-size:.92rem;line-height:1.3}
+.bf-bar-track{position:relative;min-height:2rem;display:flex;align-items:center;gap:.5rem;border-left:1px solid #84909a}
+.bf-bar{height:1.4rem;background:#2D6099;border-radius:0 .25rem .25rem 0;flex:none}
+.bf-bar-bench{background:transparent;border:2px solid #2D6099;border-left:0}
+.bf-bar-value{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bf-bar-ref{position:absolute;top:-.2rem;bottom:-.2rem;width:0;border-left:2px dashed #B23844;pointer-events:none}
+@media (max-width:40rem){.bf-bar-row{grid-template-columns:1fr}.bf-bar-label{font-size:.88rem}}
+@media (forced-colors:active){.bf-bar{background:CanvasText}.bf-bar-bench{background:Canvas;border-color:CanvasText}.bf-bar-ref{border-left-color:Highlight}}
+</style>
+<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="assets/aran-shell.css?v=20261211-shell1" data-gce-aran="aran-shell.css"><link rel="stylesheet" href="assets/aran-workspace.css?v=20261211-ws1" data-gce-aran="aran-workspace.css"><script src="assets/aran-shell.js?v=20261211-shell1" defer data-gce-aran-shell="js"></script>
+</head>
+<body class="gce-aran-workspace gcw-page">
+<main id="main" class="gcw-frame bf">
+<p class="gcw-eyebrow" data-i18n="eyebrow">Equity across the public service</p>
+<h1 data-i18n="title">Find where barriers may be</h1>
+<p class="gcw-lede" data-i18n="lede">Choose an employee group. This page follows that group through the employee journey, from availability and hiring to promotion, leadership and departure, then shows which organizations are furthest from availability and at which staffing steps people report barriers. Each view uses published figures, says what it compares and where it comes from, and can be downloaded. A gap shows where to look first. It does not prove discrimination or explain its cause.</p>
+
+<p id="bf-loading" role="status" data-i18n="loading">Loading the data…</p>
+<noscript><p>This page needs JavaScript to draw its views. The data files are listed under Sources and can be downloaded directly. / Cette page a besoin de JavaScript pour afficher ses vues. Les fichiers de données sont indiqués sous Sources et peuvent être téléchargés directement.</p></noscript>
+
+<section id="start" class="bf-start" aria-labelledby="bf-start-title">
+<h2 id="bf-start-title" class="gcw-sr" data-i18n="startTitle">Choose a group</h2>
+<fieldset>
+<legend data-i18n="groupLegend">Which group do you want to look at?</legend>
+<div class="bf-chips" id="bf-groups"></div>
+</fieldset>
+<ul class="bf-jump">
+<li><a href="#glance" data-i18n="jumpGlance">At a glance</a></li>
+<li><a href="#journey" data-i18n="jumpJourney">Employee journey</a></li>
+<li><a href="#trend" data-i18n="jumpTrend">Since 2016</a></li>
+<li><a href="#departments" data-i18n="jumpDepartments">Organizations</a></li>
+<li><a href="#stages" data-i18n="jumpStages">Staffing steps</a></li>
+<li><a href="#next" data-i18n="jumpNext">What to check next</a></li>
+<li><a href="#method" data-i18n="jumpMethod">How this page works</a></li>
+</ul>
+</section>
+
+<section id="glance" class="bf-section" aria-labelledby="bf-glance-title">
+<h2 id="bf-glance-title" data-i18n="glanceTitle">At a glance</h2>
+<p id="bf-glance-intro" data-i18n="glanceIntro">Each card compares one step of the journey with the right reference. A red top border marks a direction worth a closer look: below availability, a smaller share of hires or promotions than of the workforce, or a larger share of departures.</p>
+<ul class="bf-glance" id="bf-glance" role="list"></ul>
+<p class="bf-note" data-i18n="glanceNote">Differences are in percentage points and are calculated by this site from the published percentages. They are not tests of statistical significance.</p>
+</section>
+
+<section id="journey" class="bf-section" aria-labelledby="bf-journey-title">
+<h2 id="bf-journey-title" data-i18n="journeyTitle">Follow the group through the employee journey</h2>
+<p data-i18n="journeyIntro">Core public administration, 2024 to 2025. Bars show the group’s share at each step. Outlined bars are benchmarks (workforce availability). The dashed line marks the group’s share of the whole workforce, so you can see at a glance whether it gets a smaller or larger share of hires, promotions and departures.</p>
+<div class="bf-chart" id="bf-journey-chart" aria-hidden="true"></div>
+<div class="bf-scroll" tabindex="0" role="region" aria-labelledby="bf-journey-caption">
+<table id="bf-journey-table"><caption id="bf-journey-caption"></caption><thead id="bf-journey-head"></thead><tbody id="bf-journey-body"></tbody></table>
+</div>
+<div class="bf-read" id="bf-journey-read"></div>
+<p class="bf-note" id="bf-journey-note"></p>
+<div class="bf-btnrow"><button type="button" class="gcw-btn" id="bf-journey-csv" data-i18n="downloadTable">Download this table (CSV)</button><button type="button" class="gcw-btn" id="bf-journey-svg" data-i18n="downloadChart">Download the chart (SVG)</button><a class="gcw-btn" href="data/barrier-finder/journey-2024-25.csv" download data-i18n="downloadAllGroups">All groups and years (CSV)</a></div>
+<p class="bf-small" id="bf-journey-source"></p>
+</section>
+
+<section id="trend" class="bf-section" aria-labelledby="bf-trend-title">
+<h2 id="bf-trend-title" data-i18n="trendTitle">Hires, promotions and departures since 2016 to 2017</h2>
+<p data-i18n="trendIntro">The group’s share of all hires, promotions and separations in each fiscal year, as published by Treasury Board. Look for steps where the lines move apart: for example, a rising share of hires with a flat share of promotions.</p>
+<div class="bf-chart" id="bf-trend-chart" aria-hidden="true"></div>
+<div class="bf-scroll" tabindex="0" role="region" aria-labelledby="bf-trend-caption">
+<table id="bf-trend-table"><caption id="bf-trend-caption"></caption><thead id="bf-trend-head"></thead><tbody id="bf-trend-body"></tbody></table>
+</div>
+<p class="bf-note" data-i18n="trendNote">Counts are the published numbers of hires, promotions or separations for the group. Treasury Board’s report gives representation only for March 31, 2024 and 2025, so earlier years have no matching workforce share in this table.</p>
+<div class="bf-btnrow"><button type="button" class="gcw-btn" id="bf-trend-csv" data-i18n="downloadTable">Download this table (CSV)</button><button type="button" class="gcw-btn" id="bf-trend-svg" data-i18n="downloadChart">Download the chart (SVG)</button></div>
+<p class="bf-small" id="bf-trend-source"></p>
+</section>
+
+<section id="departments" class="bf-section" aria-labelledby="bf-dept-title">
+<h2 id="bf-dept-title" data-i18n="deptTitle">Which organizations are furthest from workforce availability?</h2>
+<p data-i18n="deptIntro">Each cell is the group’s representation minus its workforce availability in that organization, in percentage points. Red cells are below availability and blue cells are at or above it. Read across a row to see whether one organization is below availability for several groups at once.</p>
+<div class="bf-controls">
+<div><label for="bf-dept-year" data-i18n="yearLabel">As of March 31</label><select id="bf-dept-year"></select></div>
+<div><label for="bf-dept-size" data-i18n="sizeLabel">Organization size</label><select id="bf-dept-size"></select></div>
+<div><label for="bf-dept-find" data-i18n="findLabel">Find an organization</label><input type="search" id="bf-dept-find" autocomplete="off"></div>
+<div><span class="bf-check"><input type="checkbox" id="bf-dept-below"><label for="bf-dept-below" data-i18n="belowLabel">Only rows below availability for the chosen group</label></span></div>
+</div>
+<p class="bf-small" id="bf-dept-basis"></p>
+<ul class="bf-legend" id="bf-dept-legend" aria-label="Colour key"></ul>
+<p id="bf-dept-status" class="bf-small" role="status" aria-live="polite"></p>
+<div class="bf-scroll" tabindex="0" role="region" aria-labelledby="bf-dept-caption">
+<table id="bf-dept-table" class="bf-heat"><caption id="bf-dept-caption"></caption><thead id="bf-dept-head"></thead><tbody id="bf-dept-body"></tbody></table>
+</div>
+<p class="bf-note" id="bf-dept-note"></p>
+<div class="bf-btnrow"><button type="button" class="gcw-btn" id="bf-dept-csv" data-i18n="downloadRows">Download the rows shown (CSV)</button><a class="gcw-btn" href="data/tbs-departmental-representation-2017-2025.json" download data-i18n="downloadDeptFile">Full Treasury Board file, 2017 to 2025 (JSON)</a></div>
+<p class="bf-small" id="bf-dept-source"></p>
+</section>
+
+<section id="stages" class="bf-section" aria-labelledby="bf-stage-title">
+<h2 id="bf-stage-title" data-i18n="stageTitle">At which staffing steps do people report barriers?</h2>
+<p data-i18n="stageIntro">2025 Staffing and Non-Partisanship Survey. These results describe federal public service respondents who said they experienced biases or barriers in a staffing process. They could select more than one step, so rows do not add to 100%. Darker cells are higher shares. The highest step in each row is underlined.</p>
+<p class="bf-small" id="bf-stage-scope"></p>
+<ul class="bf-legend" id="bf-stage-legend" aria-label="Colour key"></ul>
+<div class="bf-scroll" tabindex="0" role="region" aria-labelledby="bf-stage-caption">
+<table id="bf-stage-table" class="bf-heat"><caption id="bf-stage-caption"></caption><thead id="bf-stage-head"></thead><tbody id="bf-stage-body"></tbody></table>
+</div>
+<p class="bf-note" data-i18n="stageNote">Weighted bases are not headcounts. These are survey responses, not rates for all candidates. An unpublished result is not zero. The survey file does not split these answers by gender, so there is no view for women here.</p>
+<div class="bf-btnrow"><button type="button" class="gcw-btn" id="bf-stage-csv" data-i18n="downloadTable">Download this table (CSV)</button><a class="gcw-btn" href="data/snps-2025-staffing-barrier-stages.csv" download data-i18n="downloadStageFile">All steps and groups (bilingual CSV)</a></div>
+<p class="bf-small" id="bf-stage-source"></p>
+</section>
+
+<section id="next" class="bf-section" aria-labelledby="bf-next-title">
+<h2 id="bf-next-title" data-i18n="nextTitle">What to check next</h2>
+<p data-i18n="nextIntro">A gap in one view is a starting point. These pages let you test it against other sources for the same group.</p>
+<ul class="bf-next" role="list">
+<li><a data-bf-link="where-data-agree.html" href="where-data-agree.html" data-i18n="nextAgree">Where the data agree</a><span class="bf-sub" data-i18n="nextAgreeNote">See whether survey and staffing results point to the same organizations.</span></li>
+<li><a data-bf-link="barrier-comparisons/" href="barrier-comparisons/" data-i18n="nextBarrier">Compare workplace barriers</a><span class="bf-sub" data-i18n="nextBarrierNote">Workplace survey measures by group, age, occupation and work arrangement.</span></li>
+<li><a data-bf-link="staffing.html" href="staffing.html" data-i18n="nextStaffing">Staffing</a><span class="bf-sub" data-i18n="nextStaffingNote">Appointments, applications and staffing survey results in detail.</span></li>
+<li><a data-bf-link="explorer.html" href="explorer.html" data-i18n="nextExplorer">Data explorer</a><span class="bf-sub" data-i18n="nextExplorerNote">Every hosted dataset, with search, filters and downloads.</span></li>
+</ul>
+</section>
+
+<section id="method" class="bf-section" aria-labelledby="bf-method-title">
+<h2 id="bf-method-title" data-i18n="methodTitle">How this page works</h2>
+<ul>
+<li data-i18n="method1">Published figures are shown exactly as the publisher released them. Differences in percentage points are calculated by this site by subtracting one published percentage from another. No figure is estimated, rounded again or filled in.</li>
+<li data-i18n="method2">Each comparison uses a matching reference: representation is compared with workforce availability for the same population and date, executives with executive availability, and shares of hires, promotions and departures with the group’s share of the whole core public administration on March 31, 2025.</li>
+<li data-i18n="method3">Workforce availability changed in 2019 (2016 Census), 2022 (permanent residents added) and 2024 (2021 Census). The organization view compares each year only with that year’s benchmark and names the benchmark. Gaps from different benchmarks should not be read as a trend.</li>
+<li data-i18n="method4">A blank value was not published, usually to protect small numbers. It is shown as “Not published”, never as zero or as a percentage.</li>
+<li data-i18n="method5">Results from the three sources are shown side by side and are never added, averaged or combined into a score. Representation is based on voluntary self-identification. Survey results describe respondents, not all employees or candidates.</li>
+<li data-i18n="method6">The group labels follow each source. Treasury Board reports on members of visible minorities; this site calls that group racialized employees. Black employees are a subgroup with no published workforce availability.</li>
+</ul>
+</section>
+
+<section id="sources" class="bf-section" aria-labelledby="bf-sources-title">
+<h2 id="bf-sources-title" data-i18n="sourcesTitle">Sources and data files</h2>
+<ul id="bf-sources"></ul>
+</section>
+</main>
+<script src="barrier-finder.js?v=20261214-1"></script>
+<script src="gc-workspace.js?v=20261206-one-header"></script>
+</body>
+</html>
