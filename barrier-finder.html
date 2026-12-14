@@ -63,6 +63,7 @@
 .bf-s1{background:#eef4fa}.bf-s2{background:#d9e7f4}.bf-s3{background:#bcd4ec}.bf-s4{background:#93b8de}
 .bf-heat .bf-top{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .bf-heat tr.bf-mine th{border-left:4px solid #B23844}
+.bf :is(.bf-h-n3,.bf-h-n2,.bf-h-n1,.bf-h-p1,.bf-h-p2,.bf-h-p3,.bf-s1,.bf-s2,.bf-s3,.bf-s4) :is(.bf-sub,.bf-na,.bf-small){color:inherit}
 :root[data-theme=dark] .bf :is(.bf-h-n3,.bf-h-n2,.bf-h-n1,.bf-h-p1,.bf-h-p2,.bf-h-p3,.bf-s1,.bf-s2,.bf-s3,.bf-s4){color:#111}
 :root[data-theme=contrast] .bf :is(.bf-h-n3,.bf-h-n2,.bf-h-n1,.bf-h-p1,.bf-h-p2,.bf-h-p3,.bf-s1,.bf-s2,.bf-s3,.bf-s4){background:transparent;color:inherit}
 :root[data-theme=contrast] .bf-legend{display:none}
@@ -141,7 +142,7 @@
 <section id="trend" class="bf-section" aria-labelledby="bf-trend-title">
 <h2 id="bf-trend-title" data-i18n="trendTitle">Hires, promotions and departures since 2016 to 2017</h2>
 <p data-i18n="trendIntro">The group’s share of all hires, promotions and separations in each fiscal year, as published by Treasury Board. Look for steps where the lines move apart: for example, a rising share of hires with a flat share of promotions.</p>
-<div class="bf-chart" id="bf-trend-chart" aria-hidden="true"></div>
+<div class="bf-chart" id="bf-trend-chart"></div>
 <div class="bf-scroll" tabindex="0" role="region" aria-labelledby="bf-trend-caption">
 <table id="bf-trend-table" data-no-visual><caption id="bf-trend-caption"></caption><thead id="bf-trend-head"></thead><tbody id="bf-trend-body"></tbody></table>
 </div>
@@ -211,7 +212,7 @@
 <ul id="bf-sources"></ul>
 </section>
 </main>
-<script src="barrier-finder.js?v=20261214-2"></script>
+<script src="barrier-finder.js?v=20261214-3"></script>
 <script src="gc-workspace.js?v=20261206-one-header"></script>
 </body>
 </html>

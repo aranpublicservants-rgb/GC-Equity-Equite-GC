@@ -196,7 +196,7 @@ function trendSvg(forExport){
  const vals=FLOWS.flatMap(f=>years.map(y=>J.trends[f[0]][y][x.key][1]));
  const max=Math.ceil(Math.max(...vals)*1.15),min=0;
  const sx=i=>L+(W0-L-R)*i/(years.length-1),sy=v=>top+(H0-top-B)*(1-(v-min)/(max-min));
- let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W0} ${H0}" width="${W0}" height="${H0}" font-family="system-ui,Segoe UI,Arial,sans-serif" role="presentation">`;
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W0} ${H0}" width="${W0}" height="${H0}" font-family="system-ui,Segoe UI,Arial,sans-serif"${forExport?'':' aria-hidden="true" focusable="false"'}>`;
  if(forExport)s+=`<rect width="100%" height="100%" fill="#fff"/><text x="12" y="26" font-size="16" font-weight="650" fill="#173044">${esc($('bf-trend-caption').textContent)}</text>`;
  const step=max<=10?2:max<=30?5:10;
  for(let v=0;v<=max;v+=step)s+=`<line class="bf-axis" x1="${L}" x2="${W0-R}" y1="${sy(v)}" y2="${sy(v)}" stroke="#d5dee6"/><text class="bf-ink" x="${L-8}" y="${sy(v)+5}" font-size="14" text-anchor="end" fill="#173044">${v}</text>`;
