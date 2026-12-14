@@ -74,10 +74,10 @@ const shots=process.env.GCE_H04_SHOTS||'';
     const col=k=>heads.indexOf(norm(lang==='fr'?{AGREE:'Affirmatives (%)',ANSCOUNT:'Nombre de réponses'}[k]:{AGREE:'Affirmative (%)',ANSCOUNT:'Answer count'}[k]));
     A.ok(col('AGREE')>=0&&col('ANSCOUNT')>=0,'Affirmative and count columns: '+heads.join('|'));
     A.deepEqual(heads.filter(h=>/Neutr|Note|score/i.test(h)),[],'Rows with no respondents must not add columns the source does not publish');
-    let r=await rowCells(id.genuine,0);A.equal(r.state,'ok');A.equal(r.cells[col('AGREE')],norm(l.pct(0)));A.equal(r.cells[col('ANSCOUNT')],'25');
+    let r=await rowCells(id.genuine,0);A.equal(r.state,'ok');A.equal(r.cells[col('AGREE')],'0','A genuine 0 stays a published 0');A.equal(r.cells[col('ANSCOUNT')],'25');
     r=await rowCells(id.suppressed,0);A.equal(r.state,'suppressed');A.equal(r.cells[col('AGREE')],l.supp);A.equal(r.cells[col('ANSCOUNT')],l.supp);
     r=await rowCells(id.zero,0);A.equal(r.state,'zero');A.equal(r.cells[col('AGREE')],l.zero);A.equal(r.cells[col('ANSCOUNT')],'0');
-    r=await rowCells(id.ordinary,0);A.equal(r.state,'ok');A.equal(r.cells[col('AGREE')],norm(l.pct(15)));
+    r=await rowCells(id.ordinary,0);A.equal(r.state,'ok');A.equal(r.cells[col('AGREE')],'15');
     r=await rowCells(id.numericNoCount,0);A.equal(r.state,'suppressed');A.equal(r.cells[col('AGREE')],l.supp,'A percentage without a published count is suppressed');
     checks+=9;
     // Chart rows read by the shared chart tool: only genuine values are numbers.
