@@ -146,7 +146,7 @@
 <section id="pses-2022-23-equity" class="gce-wave-mount" data-gce-wave="pses2022ee" data-gce-views="pses2022_ee_fps" data-gce-focus="Black,Noir,noirs">
   <p><a href="../../data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv">Download verified 2022-23 PSES equity CSV / Télécharger le fichier CSV vérifié du SAFF 2022-2023 sur l’équité</a></p>
 </section>
-<p id="pses-2022-23-organization-link"><span class="en" lang="en-CA"><a href="../../public-service-employee-survey/index.html?lang=en#pses-2022-23-equity">Explore the 2022-23 employee survey by organization</a>. Switch to the departmental results, then choose one organization and the Black employees group to see the full questions and download those results.</span><span class="fr" lang="fr-CA"><a href="../../public-service-employee-survey/index.html?lang=fr#pses-2022-23-equity">Explorer le sondage de 2022-2023 auprès des fonctionnaires par organisme</a>. Passez aux résultats par organisme, puis choisissez un organisme et le groupe des fonctionnaires noirs pour consulter le texte intégral des questions et télécharger ces résultats.</span></p>
+<p id="pses-2022-23-organization-link"><span data-survey-link-lang="en" lang="en-CA"><a href="../../public-service-employee-survey/index.html?lang=en#pses-2022-23-equity">Explore the 2022-23 employee survey by organization</a>. Switch to the departmental results, then choose one organization and the Black employees group to see the full questions and download those results.</span><span data-survey-link-lang="fr" lang="fr-CA"><a href="../../public-service-employee-survey/index.html?lang=fr#pses-2022-23-equity">Explorer le sondage de 2022-2023 auprès des fonctionnaires par organisme</a>. Passez aux résultats par organisme, puis choisissez un organisme et le groupe des fonctionnaires noirs pour consulter le texte intégral des questions et télécharger ces résultats.</span></p>
 
 <section id="wave3-psc" class="gce-wave-mount" data-gce-wave="wave3" data-gce-views="psc_ar4_equity_funnel,psc_special_studies_ee" data-gce-focus="visible minorities,Black,Noir">
   <p><a href="../../data/wave3-psc-staffing-2026-12/psc-ar4-equity-funnel-cross-placed.csv">Download verified PSC staffing CSV dataset / Télécharger le fichier CSV vérifié de la CFP</a></p>
@@ -1316,7 +1316,9 @@ function render(){
 
   var content = document.getElementById("content");
   // Keep the original evidence nodes attached when replacing this page's local content.
-  var evidence = new Set(content.querySelectorAll(":scope > section[data-gce-wave][data-gce-views], :scope > section.gce-ce-mount"));
+  var evidence = new Set(content.querySelectorAll(":scope > section[data-gce-wave][data-gce-views], :scope > section.gce-ce-mount, :scope > #pses-2022-23-organization-link"));
+  var surveyLink = content.querySelector("#pses-2022-23-organization-link");
+  if(surveyLink)surveyLink.querySelectorAll("[data-survey-link-lang]").forEach(function(label){ label.hidden=label.dataset.surveyLinkLang!==lang; });
   evidence.forEach(function(mount){ mount.setAttribute("data-gce-lang", lang); });
   Array.from(content.childNodes).forEach(function(node){
     if(!evidence.has(node)) node.remove();
