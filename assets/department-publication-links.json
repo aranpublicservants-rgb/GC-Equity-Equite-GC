@@ -1,5 +1,5 @@
 {
-  "method": "Links read from each organization’s official 2026–27 plan. Same departmental namespace only. A link listing is not a substantive review or an exhaustive publication inventory. Links were screened for departmental workforce relevance and mismatched report/plan labels; older dated reports were excluded. Employment-equity reports were added from official publisher pages and Open Government records on November 20, 2026. Their editions and source populations are retained.",
+  "method": "Links read from each organization’s official 2026–27 plan. Same departmental namespace only. A link listing is not a substantive review or an exhaustive publication inventory. Links were screened for departmental workforce relevance and mismatched report/plan labels; older dated reports were excluded. Employment-equity reports were added from official publisher pages and Open Government records on November 20, 2026. Their editions and source populations are retained. Later organization-specific releases may be added after direct review; the release itself is recorded as the source.",
   "organizations": {
     "Accessibility Standards Canada": {
       "plan": "https://accessible.canada.ca/reports/departmental-plan-2026-2027",
@@ -663,6 +663,18 @@
           "url": "https://lobbycanada.gc.ca/en/reports-and-publications/gender-based-analysis-plus/",
           "source": "https://lobbycanada.gc.ca/en/reports-and-publications/departmental-plan-2026-27/",
           "lang": "en"
+        },
+        {
+          "title": "Accessible Canada Act – Progress Report 2026",
+          "url": "https://lobbycanada.gc.ca/en/reports-and-publications/accessible-canada-act-progress-report-2026/",
+          "source": "https://lobbycanada.gc.ca/en/reports-and-publications/accessible-canada-act-progress-report-2026/",
+          "lang": "en"
+        },
+        {
+          "title": "Loi canadienne sur l’accessibilité – Rapport d’étape 2026",
+          "url": "https://lobbycanada.gc.ca/fr/rapports-et-publications/loi-canadienne-sur-l-accessibilite-rapport-d-etape-2026/",
+          "source": "https://lobbycanada.gc.ca/fr/rapports-et-publications/loi-canadienne-sur-l-accessibilite-rapport-d-etape-2026/",
+          "lang": "fr"
         }
       ]
     },
