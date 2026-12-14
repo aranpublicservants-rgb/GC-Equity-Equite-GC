@@ -52,6 +52,12 @@ function exactNavigationMap(reg,rows){
  // Preserve reviewed legacy labels even when their duplicate directory rows have been retired.
  // Explicit French-page labels retain that language; the old public-service URL redirects to the consolidated page.
  for(const [path,en,frLabel] of [
+  // Tools now shown as tabs on systemic-change/decision-tools/ or as a section of call-to-action.html; the old address forwards there.
+  ['systemic-change/commitments-tracker/','Commitments and accountability tracker','Suivi des engagements et de la responsabilisation'],
+  ['systemic-change/decision-equity-check/','Decision equity check','Vérification de l’équité des décisions'],
+  ['systemic-change/equity-impact-simulator/','Equity impact simulator','Simulateur des effets sur l’équité'],
+  ['systemic-change/hr-process-toolkit/','HR process review toolkit','Outils d’examen des processus de ressources humaines'],
+  ['systemic-change/managers-equity-toolkit/','The Manager’s Equity Toolkit','Trousse d’équité pour les gestionnaires'],
   ['career-development/index-fr.html','Career development (French page)','Perfectionnement professionnel dans la fonction publique'],
   ['communities/indigenous/fr.html','Indigenous public servants: data and barriers (French page)','Fonctionnaires autochtones : données et obstacles'],
   ['racism-hazard-prevention/index-fr.html','Racism and discrimination as workplace hazards (French page)','Le racisme et la discrimination comme risques professionnels'],

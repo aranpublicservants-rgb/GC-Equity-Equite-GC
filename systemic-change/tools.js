@@ -3,16 +3,24 @@
 (function () {
   "use strict";
   const C = window.GCE_TOOLS;
-  const slug = document.documentElement.dataset.tool;
-  const P = C && C.pages[slug];
-  const simulator = slug === "equity-impact-simulator";
-  const app = document.getElementById("app");
-  if (!P || !app) return;
+  const app = document.getElementById("app") || document.getElementById("tool-embed");
+  if (!C || !app) return;
+  /* Three ways to show a tool: its own page; one tab of a page that holds several tools
+     (data-tool-tabs on <html>); or a part of another page (data-embed on #app). */
+  const tabs = (document.documentElement.dataset.toolTabs || "").split(/\s+/).filter(k => C.pages[k]);
+  const embed = app.dataset.embed || "";
+  const skip = new Set((app.dataset.skip || "").split(/\s+/).filter(Boolean));
+  const firstParams = new URLSearchParams(location.search);
+  let slug = tabs.length ? (tabs.includes(firstParams.get("tool")) ? firstParams.get("tool") : tabs[0]) : (app.dataset.tool || document.documentElement.dataset.tool);
+  let P = C.pages[slug];
+  let simulator = slug === "equity-impact-simulator";
+  if (!P) return;
+  if (tabs.length) document.documentElement.dataset.tool = slug;
   const script = document.currentScript;
   const root = new URL("./", script.src);
   const site = new URL("../", root);
   const params = new URLSearchParams(location.search);
-  let lang = params.get("lang") === "fr" ? "fr" : "en";
+  let lang = embed ? (document.documentElement.lang.toLowerCase().startsWith("fr") ? "fr" : "en") : params.get("lang") === "fr" ? "fr" : "en";
   const org = (params.get("org") || "").replace(/[^a-z0-9-]/gi, "");
   const ix = () => (lang === "fr" ? 1 : 0);
   const tr = a => (Array.isArray(a) ? (a[ix()] || a[0]) : (a || ""));
@@ -23,13 +31,16 @@
   const today = () => new Date().toISOString().slice(0, 10);
   const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
 
-  const st = {
+  const fresh = () => ({
     picked: new Set(), status: {}, statusB: {}, optA: "", optB: "", safeguards: {}, evidence: {}, hours: {}, query: {},
     notes: "", owner: "", due: "", measure: "", record: "",
     posting: "", flags: null, log: [], logDraft: { rec: "", fn: "", date: "", status: "0", ev: "" },
     ctaOrg: "", ctaData: null, ctaDir: null, ctaError: false,
     country: (params.get("country") || "ca").replace(/[^a-z]/g, ""), topic: (params.get("topic") || "all").replace(/[^a-z]/g, "")
-  };
+  });
+  let st = fresh();
+  const kept = {};
+  const visible = () => P.sections.filter(s => !skip.has(s.type));
 
   /* Address of another tool or page, keeping the language and the chosen department. */
   function href(target) {
@@ -60,8 +71,8 @@
       '<button type="button" class="lang" id="switch" lang="' + (lang === "en" ? "fr" : "en") + '">' + (lang === "en" ? "Français" : "English") + "</button></nav>" +
       '<p class="note">' + esc(L("Independent resource of the Anti-Racism Ambassadors Network (ARAN). Not an official Government of Canada website.",
         "Ressource indépendante du Réseau des ambassadeurs anti-racisme (RAAR). Ce n’est pas un site officiel du gouvernement du Canada.")) + "</p>" +
-      "<h1>" + esc(simulator ? L("Compare two workplace options", "Comparez deux options en milieu de travail") : tr(P.title)) +
-      '</h1><p class="intro">' + esc(simulator ? L(
+      "<h1>" + esc(tabs.length ? tr(tabPage().title) : simulator ? L("Compare two workplace options", "Comparez deux options en milieu de travail") : tr(P.title)) +
+      '</h1><p class="intro">' + esc(tabs.length ? tr(tabPage().intro) : simulator ? L(
         "Compare how two options could affect employees. Note what would reduce the risks. This tool does not predict outcomes or give a risk score.",
         "Comparez les effets possibles de deux options sur les employés. Notez les mesures qui réduiraient les risques. Cet outil ne prédit pas les résultats et ne donne pas de cote de risque."
       ) : tr(P.intro)) + "</p></header>";
@@ -348,7 +359,7 @@
   }
 
   function related() {
-    const others = C.order.filter(k => k !== slug && C.tools[k]);
+    const others = C.order.filter(k => k !== slug && C.tools[k] && !tabs.includes(k));
     if (slug === "hub") return "";
     return '<section aria-labelledby="related-title"><h2 id="related-title">' + esc(L("Other systemic change tools", "Autres outils de changement systémique")) + '</h2><ul>' +
       others.map(k => { const t = C.tools[k]; return '<li><a href="' + esc(t.external ? tr(t.href) : href(t.href)) + '">' + esc(tr(t.title)) + "</a></li>"; }).join("") + "</ul></section>";
@@ -460,16 +471,47 @@
     const msg = guide[slug];
     if (!msg) return "";
     const valid = new Set(["library","scanner","cta","global","log","explorer","record"]);
-    const links = P.sections.filter(s => valid.has(s.type) && (s.id || s.type === "record")).map(s =>
+    const links = visible().filter(s => valid.has(s.type) && (s.id || s.type === "record")).map(s =>
       '<li><a href="#' + esc(s.type === "record" ? "record" : s.id) + '">' + esc(tr(s.title || ["Create a record", "Produire une fiche"])) + '</a></li>').join("");
     return '<section class="notice" aria-label="' + esc(L("Start here","Par où commencer")) + '"><h2>' + esc(L("What you can do here","Ce que vous pouvez faire ici")) + '</h2><p>' + esc(tr(msg)) + '</p>' + (links ? '<ul>' + links + '</ul>' : '') + '<p><a href="' + esc(href("../website-directory/#browse")) + '">' + esc(L("Find another tool by what you need","Trouver un autre outil selon vos besoins")) + '</a></p></section>';
   }
 
+  /* Move every heading of a tool down one level when the tool sits under another heading. */
+  const lower = html => html.replace(/<(\/?)h5\b/g, "<$1h6").replace(/<(\/?)h4\b/g, "<$1h5").replace(/<(\/?)h3\b/g, "<$1h4").replace(/<(\/?)h2\b/g, "<$1h3");
+  const tabPage = () => (C.tabPages || {})[document.documentElement.dataset.toolTabsPage] || { title: ["Tools", "Outils"], intro: ["", ""] };
+  function tabList() {
+    return '<div class="tool-tabs" role="tablist" aria-label="' + esc(L("Choose a tool", "Choisir un outil")) + '">' + tabs.map(k => {
+      const on = k === slug, t = C.tools[k] || C.pages[k];
+      const u = new URL(location.href); u.searchParams.set("tool", k); u.hash = "";
+      return '<a role="tab" id="tab-' + esc(k) + '" href="' + esc(u.pathname + u.search) + '" data-tool-tab="' + esc(k) + '" aria-controls="tool-panel" aria-selected="' + on + '" tabindex="' + (on ? "0" : "-1") + '">' + esc(tr(t.title)) + "</a>";
+    }).join("") + "</div>";
+  }
+  function panelHead() {
+    return '<h2 id="tool-title">' + esc(simulator ? L("Compare two workplace options", "Comparez deux options en milieu de travail") : tr(P.title)) + '</h2><p class="intro">' + esc(simulator ? L(
+      "Compare how two options could affect employees. Note what would reduce the risks. This tool does not predict outcomes or give a risk score.",
+      "Comparez les effets possibles de deux options sur les employés. Notez les mesures qui réduiraient les risques. Cet outil ne prédit pas les résultats et ne donne pas de cote de risque."
+    ) : tr(P.intro)) + "</p>";
+  }
+  function switchTool(next, focus) {
+    if (next === slug || !tabs.includes(next)) return;
+    kept[slug] = st;
+    slug = next; P = C.pages[slug]; simulator = slug === "equity-impact-simulator";
+    st = kept[slug] || fresh();
+    document.documentElement.dataset.tool = slug;
+    const u = new URL(location.href);
+    u.searchParams.set("tool", slug); u.hash = "";
+    history.replaceState(null, "", u.pathname + u.search);
+    render(false);
+    if (focus) $("tab-" + slug).focus();
+  }
+
   function render(focusSwitch) {
-    document.documentElement.lang = lang;
-    document.title = tr(P.title) + " | " + L("GC Equity", "Équité-GC");
+    if (!embed) {
+      document.documentElement.lang = lang;
+      document.title = (tabs.length ? tr(P.title) + " | " + tr(tabPage().title) : tr(P.title)) + " | " + L("GC Equity", "Équité-GC");
+    }
     let main = "";
-    for (const sec of P.sections) {
+    for (const sec of visible()) {
       if (sec.type === "hub") main += hub(sec);
       else if (sec.type === "library") main += library(sec);
       else if (sec.type === "scanner") main += scanner(sec);
@@ -480,6 +522,17 @@
       else if (sec.type === "record") main += record(sec);
       else if (sec.type === "text") main += '<section aria-labelledby="' + esc(sec.id) + '-title"><h2 id="' + esc(sec.id) + '-title">' + esc(tr(sec.title)) + "</h2>" + tr(sec.paragraphs).map(p => "<p>" + esc(p) + "</p>").join("") + "</section>";
     }
+    if (embed) {
+      let part = lower(firstVisit() + main);
+      if (embed === "cta") part = part.replace(/id="record(-title)?"/g, 'id="tool-record$1"').replace(/aria-labelledby="record-title"/g, 'aria-labelledby="tool-record-title"').replace(/href="#record"/g, 'href="#tool-record"');
+      app.innerHTML = part;
+      for (const sec of visible()) if (sec.type === "library" && st.query[sec.id]) filter(sec.id);
+      app.dispatchEvent(new Event("gce:content-rendered", { bubbles: true }));
+      return;
+    }
+    const body = tabs.length
+      ? tabList() + '<div class="tool-panel" role="tabpanel" id="tool-panel" aria-labelledby="tab-' + esc(slug) + '">' + panelHead() + lower(firstVisit() + main) + "</div>" + related()
+      : firstVisit() + main + related();
     // Keep the main element and shared sidebar alive when an asynchronous
     // dataset load or a control change re-renders the tool.
     const currentMain = app.querySelector('main#main');
@@ -493,7 +546,7 @@
         if (currentHeader.querySelector('h1.gce-page-title')) newHeader.querySelector('h1')?.classList.add('gce-page-title');
         currentHeader.replaceWith(newHeader);
       }
-      currentMain.innerHTML = firstVisit() + main + related();
+      currentMain.innerHTML = body;
       currentMain.dispatchEvent(new Event('gce:content-rendered'));
       const footerTemplate = document.createElement('template');
       footerTemplate.innerHTML = footer();
@@ -501,10 +554,10 @@
       const newFooter = footerTemplate.content.querySelector('footer');
       if (currentFooter && newFooter) currentFooter.replaceWith(newFooter);
     } else {
-      app.innerHTML = header() + '<main id="main" tabindex="-1">' + firstVisit() + main + related() + "</main>" + footer();
+      app.innerHTML = header() + '<main id="main" tabindex="-1">' + body + "</main>" + footer();
     }
     for (const sec of P.sections) if (sec.type === "library" && st.query[sec.id]) filter(sec.id);
-    if (focusSwitch) $("switch").focus();
+    if (focusSwitch && $("switch")) $("switch").focus();
   }
 
   app.addEventListener("click", ev => {
@@ -607,7 +660,32 @@
     }
   });
 
+  if (tabs.length) {
+    app.addEventListener("click", ev => {
+      const t = ev.target.closest("[data-tool-tab]");
+      if (!t || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
+      ev.preventDefault();
+      switchTool(t.dataset.toolTab, true);
+    });
+    app.addEventListener("keydown", ev => {
+      const t = ev.target.closest("[data-tool-tab]");
+      if (!t) return;
+      const i = tabs.indexOf(t.dataset.toolTab);
+      const next = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[ev.key];
+      if (next === undefined) { if (ev.key === " ") { ev.preventDefault(); switchTool(t.dataset.toolTab, true); } return; }
+      ev.preventDefault();
+      switchTool(tabs[(next + tabs.length) % tabs.length], true);
+    });
+  }
+  if (embed && window.MutationObserver) new MutationObserver(() => {
+    const next = document.documentElement.lang.toLowerCase().startsWith("fr") ? "fr" : "en";
+    if (next === lang) return;
+    lang = next;
+    if (st.record) st.record = buildRecord();
+    render(false);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
   render(false);
-  if (P.sections.some(s => s.type === "cta")) loadCta();
+  if (visible().some(s => s.type === "cta")) loadCta();
   if (location.hash) { const target = document.getElementById(location.hash.slice(1)); if (target) target.scrollIntoView(); }
 })();

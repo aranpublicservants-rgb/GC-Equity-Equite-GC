@@ -19,12 +19,19 @@ const server = http.createServer((req, res) => {
 
 const EM_DASH = String.fromCharCode(8212);
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
-const TOOLS = ['hr-process-toolkit/', 'managers-equity-toolkit/', 'decision-equity-check/', 'equity-impact-simulator/', 'commitments-tracker/', 'invisible-work-project/', 'global-public-service-equity/'];
+/* The four review tools share one page with a tab each; the commitments tracker is a section of the Call to Action page. */
+const TOOLS = ['decision-tools/?tool=hr-process-toolkit', 'decision-tools/?tool=managers-equity-toolkit', 'decision-tools/?tool=decision-equity-check', 'decision-tools/?tool=equity-impact-simulator', '../call-to-action.html', 'invisible-work-project/', 'global-public-service-equity/'];
+const withLang = (t, lang) => t + (t.includes('?') ? '&' : '?') + 'lang=' + lang;
 /* Old addresses must keep working: each one opens the tool that replaced it. */
 const REDIRECTS = [
-  ['barrier-breaker/', 'hr-process-toolkit/', '#barriers'],
-  ['job-posting-barrier-scanner/', 'hr-process-toolkit/', '#posting'],
-  ['what-worked/', 'commitments-tracker/', '#practices'],
+  ['barrier-breaker/', 'decision-tools/?tool=hr-process-toolkit', '#barriers'],
+  ['job-posting-barrier-scanner/', 'decision-tools/?tool=hr-process-toolkit', '#posting'],
+  ['what-worked/', 'call-to-action.html', '#practices'],
+  ['hr-process-toolkit/', 'decision-tools/?tool=hr-process-toolkit', ''],
+  ['managers-equity-toolkit/', 'decision-tools/?tool=managers-equity-toolkit', ''],
+  ['decision-equity-check/', 'decision-tools/?tool=decision-equity-check', ''],
+  ['equity-impact-simulator/', 'decision-tools/?tool=equity-impact-simulator', ''],
+  ['commitments-tracker/', 'call-to-action.html', ''],
   ['federal-glass-ceiling/', 'department-evidence-explorer/', 'lens=career'],
   ['public-service-pay-gap-atlas/', 'department-evidence-explorer/', 'lens=pay']
 ];
@@ -62,7 +69,7 @@ async function common(page, label, lang, errors) {
         /* Hub: one link to each tool, in the page language. */
         await page.goto(base + '?lang=' + lang);
         await page.locator('#app h1').waitFor();
-        for (const t of ['department-evidence-explorer/', 'equity-under-austerity/', ...TOOLS]) assert.ok(await page.locator('#app a[href*="' + t + '"]').count() >= 1, 'Hub link missing: ' + t);
+        for (const t of ['department-evidence-explorer/', 'equity-under-austerity/', ...TOOLS]) assert.ok(await page.locator('#app a[href*="' + t.replace(/^\.\.\//, '') + '"]').count() >= 1, 'Hub link missing: ' + t);
         await common(page, where('hub'), lang, errors);
 
         /* Department evidence explorer: findings for one department, three topics and a brief. */
@@ -151,9 +158,15 @@ async function common(page, label, lang, errors) {
 
         /* The process tools, the hours tool and the global observatory. */
         for (const t of TOOLS) {
-          await page.goto(base + t + '?lang=' + lang);
-          await page.locator('#app h1').waitFor();
-          if (t === 'hr-process-toolkit/') {
+          await page.goto(base + withLang(t, lang));
+          if (t === '../call-to-action.html') await page.locator('#tool-embed #rec-build').waitFor({ timeout: 60000 });
+          else await page.locator('#app h1').waitFor();
+          if (t.startsWith('decision-tools/')) {
+            const tool = t.split('tool=')[1];
+            assert.equal(await page.locator('[role="tab"][aria-selected="true"]').getAttribute('data-tool-tab'), tool, 'Tab not selected: ' + tool);
+            assert.equal(await page.locator('[role="tab"]').count(), 4, 'The review tools page should have four tabs');
+          }
+          if (t === 'decision-tools/?tool=hr-process-toolkit') {
             await page.fill('#scan-text', lang === 'fr'
               ? 'Le candidat doit posséder un permis de conduire valide. Disponibilité pour faire des heures supplémentaires à court préavis.'
               : 'The candidate must have a valid driver’s licence. Must be available for overtime on short notice.');
@@ -171,7 +184,7 @@ async function common(page, label, lang, errors) {
             assert.equal(await page.locator('#compare article.item').count(), 2, 'Women dimension should show the country figure and the OECD average');
             assert.match(await page.locator('#compare').innerText(), lang === 'fr' ? /41,1/ : /41\.1%/);
           }
-          if (t === 'equity-impact-simulator/') {
+          if (t === 'decision-tools/?tool=equity-impact-simulator') {
             assert.equal(await page.locator('#scenarios select').count(), 8, 'Simulator should rate two options for four scenarios');
             assert.ok(await page.locator('#scenarios a[href*="department-evidence-explorer/?lens="]').count() >= 3, 'Simulator scenarios should link to the explorer');
             await page.fill('#opt-a', 'Option A test');
@@ -181,15 +194,13 @@ async function common(page, label, lang, errors) {
             const text = await page.locator('#rec-out').innerText();
             assert.ok(text.includes('Option A test') && text.includes('Option B'), 'Record should name both options');
           }
-          if (t === 'commitments-tracker/') {
-            await page.locator('#cta-org option[value="indigenous-services-canada"]').waitFor({ state: 'attached', timeout: 60000 });
-            await page.selectOption('#cta-org', 'indigenous-services-canada');
-            await page.locator('#department ol li').first().waitFor();
-            const menu = page.locator('.gce-section-menu');
-            await menu.waitFor({state:'visible', timeout:15000});
-            assert.equal(await menu.count(),1,'Tracker retains one shared section menu after loading data');
-            assert.ok(await menu.locator('a[href="#practices"]').count(),'Tracker menu links to practices');
-            assert.ok(await menu.locator('a[href="#responses"]').count(),'Tracker menu links to responses');
+          if (t === '../call-to-action.html') {
+            /* What each organization committed to is in the organization record; the tracker adds the local checks, practices and responses. */
+            for (const id of ['areas', 'practices', 'responses', 'tool-record']) assert.equal(await page.locator('#tool-embed #' + id).count(), 1, 'Tracker section missing: ' + id);
+            assert.equal(await page.locator('#tool-embed h2').count(), 0, 'Tracker headings sit under the section heading');
+            await page.fill('#log-rec', 'Test recommendation');
+            await page.click('#log-add');
+            await page.locator('#tool-embed table.log tbody tr').first().waitFor();
           }
           await page.click('#rec-build');
           assert.ok(await page.locator('#rec-out').isVisible(), 'Record missing on ' + t);
