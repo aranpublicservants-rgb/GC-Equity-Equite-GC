@@ -1,4 +1,5 @@
-/* Q65 comparisons, using only published affirmative responses in the branch extract. */
+/* Q65 comparisons, using only published affirmative responses in the branch extract.
+   A row with a blank or 0 answer count is never used as a percentage. */
 function q65Groups(meta){
  const by=new Map();
  for(const [i,d] of meta.demographics.entries()){
@@ -22,7 +23,10 @@ function buildQ65Organization(slug,record,meta,rows){
  for(const row of rows){if(Number(row[2])!==q)continue;const id=String(row[0]),g=Number(row[1]);if(!branches.has(id)||!meta.demographics[g])throw Error('Unexpected branch or group in '+slug);
   const v=pct(row[a]),check=pct(row[yes]);if(v!==null&&check!==null&&v!==check)throw Error('Q65 affirmative and Yes disagree in '+slug);
   const key=id+'|'+g;if(lookup.has(key))throw Error('Duplicate Q65 cell in '+slug);
-  lookup.set(key,{v,n:count(row[n])});
+  /* H04 gate: a percentage counts only when its row has a published answer count other than 0.
+     A blank count is suppressed and a count of 0 has no respondents; neither enters a comparison. */
+  const answered=count(row[n]);
+  lookup.set(key,{v:answered===null||answered===0?null:v,n:answered});
  }
  const groups=q65Groups(meta),result=[];
  for(const id of branches)for(const group of groups){

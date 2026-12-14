@@ -38,7 +38,7 @@ with tempfile.TemporaryDirectory() as tmp:
             assert (dest/'index.html').stat().st_size>1000, dst
             for p in dest.rglob('*'):
                 if p.is_file() and p.suffix in {'.html','.js','.css'}: rewrite(p)
-for name in ['index.html','companion-sites/index.html','website-directory/index.html','resource-library/index.html','isc/index.html']:
+for name in ['index.html','website-directory/index.html','resource-library/index.html','isc/index.html']:
     rewrite(Path(name))
 # Add new portal routes to the existing sitemap without dropping existing URLs.
 p=Path('sitemap.xml')

@@ -47,7 +47,7 @@
 <li><a href="decision-tools/?tool=decision-equity-check&amp;lang=en">Check whether a decision is fair</a></li>
 <li><a href="../call-to-action.html?lang=en#commitments-tracker">Track action on commitments</a></li>
 </ul>
-<p><a href="../companion-sites/?lang=en">See all websites and what they do</a></p>
+<p><a href="../website-directory/?lang=en#browse">See all websites and what they do</a></p>
 </section>
 <section id="systemic-start-fr" lang="fr" aria-labelledby="systemic-start-title-fr">
 <h2 id="systemic-start-title-fr">Choisir une tâche</h2>
@@ -58,7 +58,7 @@
 <li><a href="decision-tools/?tool=decision-equity-check&amp;lang=fr">Vérifier si une décision est équitable</a></li>
 <li><a href="../call-to-action.html?lang=fr#commitments-tracker">Suivre les mesures prises à la suite des engagements</a></li>
 </ul>
-<p><a href="../companion-sites/?lang=fr">Voir tous les sites et leur utilité</a></p>
+<p><a href="../website-directory/?lang=fr#browse">Voir tous les sites et leur utilité</a></p>
 </section>
 </main>
 </div>
@@ -68,7 +68,7 @@
 (() => {
   'use strict';
   const app = document.getElementById('app');
-  const directoryPath = new URL('../companion-sites/', location.href).pathname;
+  const directoryPath = new URL("../website-directory/", location.href).pathname;
   function prioritizeTasks() {
     const main = app.querySelector('#main');
     const cards = main && [...main.querySelectorAll(':scope > .cards')];
