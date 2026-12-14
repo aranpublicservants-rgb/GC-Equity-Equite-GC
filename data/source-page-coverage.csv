@@ -1349,10 +1349,10 @@ GC-0069,PSES,register-copies.html,Citation only,https://www.canada.ca/content/da
 GC-0069,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-4-sous-ensemble-4.csv
 GC-0070,PSES,register-copies.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-4-sous-ensemble-4_hist.csv
 GC-0070,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-4-sous-ensemble-4_hist.csv
-GC-0071,PSES,barrier-comparisons/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-5-sous-ensemble-5.csv
+GC-0071,PSES,barrier-comparisons/index.html,Integrated (dedicated),data/pses-2024-gc-0071-work-arrangement-discrimination.csv
 GC-0071,PSES,register-copies.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-5-sous-ensemble-5.csv
 GC-0071,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-5-sous-ensemble-5.csv
-GC-0072,PSES,barrier-comparisons/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-6-sous-ensemble-6.csv
+GC-0072,PSES,barrier-comparisons/index.html,Integrated (dedicated),data/pses-2024-gc-0072-meeting-language-choice.csv; data/pses-2024-gc-0072-public-service-roles.csv; data/pses-2024-gc-0072-q42-position-language.csv
 GC-0072,PSES,register-copies.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-6-sous-ensemble-6.csv
 GC-0072,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-6-sous-ensemble-6.csv
 GC-0073,PSES,register-copies.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-7-sous-ensemble-7.csv

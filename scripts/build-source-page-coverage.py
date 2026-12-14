@@ -195,6 +195,48 @@ class Reader:
         return ids
 
 
+# The named inline views show derived data even without a separate reader file.
+# Require both localized static sections, or a shared section with its model.
+BARRIER_DEDICATED_READERS = (
+    ("GC-0071", "pses-2024-gc-0071-work-arrangement-discrimination.csv",
+     ("en-pses-work-arrangements", "fr-pses-work-arrangements"), None),
+    ("GC-0072", "pses-2024-gc-0072-meeting-language-choice.csv",
+     ("en-pses-meeting-language", "fr-pses-meeting-language"), None),
+    ("GC-0072", "pses-2024-gc-0072-q42-position-language.csv",
+     ("en-pses-recourse-by-position-language", "fr-pses-recourse-by-position-language"), None),
+    ("GC-0072", "pses-2024-gc-0072-public-service-roles.csv",
+     ("public-service-roles-and-speaking-up",), "gc-0072-public-service-roles.js"),
+)
+
+
+def barrier_dedicated_evidence(page, text):
+    if page != "barrier-comparisons/index.html":
+        return
+    for sid, filename, anchors, script in BARRIER_DEDICATED_READERS:
+        href = re.escape("../data/" + filename)
+        for anchor in anchors:
+            section = re.search(
+                rf'<section\b[^>]*\bid="{re.escape(anchor)}"[^>]*>(.*?)</section>',
+                text, re.I | re.S,
+            )
+            if not section:
+                break
+            section_body = section.group(1)
+            linked = re.search(rf'<a\b[^>]*\bhref="{href}"[^>]*>', section_body, re.I)
+            if not linked:
+                break
+            if not script and not re.search(r'<table\b', section_body, re.I):
+                break
+            if script and (
+                'id="service-roles-body"' not in section_body
+                or not re.search(r'<script\b[^>]*\bid="service-roles-data"', text, re.I)
+                or not re.search(rf'<script\b[^>]*\bsrc="[^"]*/{re.escape(script)}(?:\?[^"]*)?"', text, re.I)
+            ):
+                break
+        else:
+            yield sid, "data/" + filename
+
+
 def build():
     register = json.loads(REGISTER.read_text(encoding="utf-8"))
     rows = register["rows"]
@@ -257,6 +299,10 @@ def build():
                 continue
             for sid in ids:
                 add(sid, page, "Integrated (dedicated)", d)
+
+        for sid, data_path in barrier_dedicated_evidence(page, text):
+            if (ROOT / data_path).is_file():
+                add(sid, page, "Integrated (dedicated)", data_path)
 
         # Links: hosted files are downloads, publisher pages are citations.
         for href in HREF_RE.findall(text):
@@ -322,11 +368,11 @@ def build():
 
     pages_with_new = sorted({p for (s, p), st in rel_map.items() if "Integrated" in st or "Integrated (dedicated)" in st})
     doc = {
-        "about": "Source-to-page register for GC Equity. Built by scripts/build-source-page-coverage.py from the source register, the shared view summaries, the department index and the public pages. A source link alone is never counted as integrated. 'Integrated (dedicated)' is detected from page code, not from a rendered page.",
+        "about": "Source-to-page register for GC Equity. Built by scripts/build-source-page-coverage.py from the source register, the shared view summaries, the department index and the public pages. A source link alone is never counted as integrated. 'Integrated (dedicated)' is determined from the page's reader code or an existing inline table and its named derived download.",
         "registerAsOf": register.get("asOf"),
         "statusLegend": {
             "Integrated": "Shown in a shared table or chart on the page (explicit mount, placement block, or department profile auto-mount).",
-            "Integrated (dedicated)": "A page-specific script reads the hosted file or a derived file that names the source. Code-level finding.",
+            "Integrated (dedicated)": "A page-specific script reads the source, or an existing inline reader displays a named derived file.",
             "Download only": "The page links to a hosted file but does not show its values.",
             "Citation only": "The page names the source or links the publisher page.",
             "Not integrated": "No page relationship found.",
