@@ -138,21 +138,9 @@
     "group": "departments"
   },
   {
-    "path": "canada-employment-insurance-commission/",
-    "en": "Canada Employment Insurance Commission",
-    "fr": "Commission de l'assurance-emploi du Canada",
-    "group": "departments"
-  },
-  {
     "path": "canada-energy-regulator/",
     "en": "Canada Energy Regulator",
     "fr": "Régie de l’énergie du Canada",
-    "group": "departments"
-  },
-  {
-    "path": "canada-firearms-centre/",
-    "en": "Canada Firearms Centre",
-    "fr": "Centre des armes à feu Canada",
     "group": "departments"
   },
   {
@@ -183,12 +171,6 @@
     "path": "canada-pension-plan-investment-board/",
     "en": "Canada Pension Plan Investment Board",
     "fr": "Office d'investissement du régime de pensions du Canada",
-    "group": "departments"
-  },
-  {
-    "path": "canada-pension-plan/",
-    "en": "Canada Pension Plan",
-    "fr": "Régime de pensions du Canada",
     "group": "departments"
   },
   {
@@ -228,12 +210,6 @@
     "group": "departments"
   },
   {
-    "path": "canadian-army/",
-    "en": "Canadian Army",
-    "fr": "Armée canadienne",
-    "group": "departments"
-  },
-  {
     "path": "canadian-artists-and-producers-professional-relations-tribunal/",
     "en": "Canadian Artists and Producers Professional Relations Tribunal",
     "fr": "Tribunal canadien des relations professionnelles artistes-producteurs",
@@ -252,21 +228,9 @@
     "group": "departments"
   },
   {
-    "path": "canadian-coast-guard/",
-    "en": "Canadian Coast Guard",
-    "fr": "Garde côtière canadienne",
-    "group": "departments"
-  },
-  {
     "path": "canadian-commercial-corporation/",
     "en": "Canadian Commercial Corporation",
     "fr": "Corporation commerciale canadienne",
-    "group": "departments"
-  },
-  {
-    "path": "canadian-conservation-institute/",
-    "en": "Canadian Conservation Institute",
-    "fr": "Institut canadien de conservation",
     "group": "departments"
   },
   {
@@ -294,21 +258,9 @@
     "group": "departments"
   },
   {
-    "path": "canadian-forces-housing-agency/",
-    "en": "Canadian Forces Housing Agency",
-    "fr": "Agence de logement des Forces canadiennes",
-    "group": "departments"
-  },
-  {
     "path": "canadian-grain-commission/",
     "en": "Canadian Grain Commission",
     "fr": "Commission canadienne des grains",
-    "group": "departments"
-  },
-  {
-    "path": "canadian-heritage-information-network/",
-    "en": "Canadian Heritage Information Network",
-    "fr": "Réseau canadien d'information sur le patrimoine",
     "group": "departments"
   },
   {
@@ -333,12 +285,6 @@
     "path": "canadian-institutes-of-health-research/",
     "en": "Canadian Institutes of Health Research",
     "fr": "Instituts de recherche en santé du Canada",
-    "group": "departments"
-  },
-  {
-    "path": "canadian-intellectual-property-office/",
-    "en": "Canadian Intellectual Property Office",
-    "fr": "Office de la propriété intellectuelle du Canada",
     "group": "departments"
   },
   {
@@ -408,12 +354,6 @@
     "group": "departments"
   },
   {
-    "path": "canadian-police-college/",
-    "en": "Canadian Police College",
-    "fr": "Collège canadien de police",
-    "group": "departments"
-  },
-  {
     "path": "canadian-race-relations-foundation/",
     "en": "Canadian Race Relations Foundation",
     "fr": "Fondation canadienne des relations raciales",
@@ -441,12 +381,6 @@
     "path": "canadian-special-operations-forces-command/",
     "en": "Canadian Special Operations Forces Command",
     "fr": "Commandement des Forces d’opérations spéciales du Canada",
-    "group": "departments"
-  },
-  {
-    "path": "canadian-trade-commissioner-service/",
-    "en": "Canadian Trade Commissioner Service",
-    "fr": "Service des délégués commerciaux du Canada",
     "group": "departments"
   },
   {
@@ -480,12 +414,6 @@
     "group": "departments"
   },
   {
-    "path": "chief-military-judge-office-of-the/",
-    "en": "Chief Military Judge (Office of the)",
-    "fr": "Le cabinet du juge militaire en chef",
-    "group": "departments"
-  },
-  {
     "path": "cirnac/",
     "en": "Crown-Indigenous Relations and Northern Affairs Canada",
     "fr": "Relations Couronne-Autochtones et Affaires du Nord Canada",
@@ -495,12 +423,6 @@
     "path": "civilian-review-and-complaints-commission-for-the-rcmp/",
     "en": "Civilian Review and Complaints Commission for the RCMP",
     "fr": "Commission civile d'examen et de traitement des plaintes relatives à la GRC",
-    "group": "departments"
-  },
-  {
-    "path": "communications-research-centre-canada/",
-    "en": "Communications Research Centre Canada",
-    "fr": "Centre de recherches sur les communications Canada",
     "group": "departments"
   },
   {
@@ -540,12 +462,6 @@
     "group": "departments"
   },
   {
-    "path": "competition-tribunal/",
-    "en": "Competition Tribunal",
-    "fr": "Tribunal de la concurrence",
-    "group": "departments"
-  },
-  {
     "path": "conflict-of-interest-and-ethics-commissioner-office-of-the/",
     "en": "Conflict of Interest and Ethics Commissioner (Office of the)",
     "fr": "Commissariat aux conflits d'intérêts et à l'éthique",
@@ -567,12 +483,6 @@
     "path": "correctional-service-canada/",
     "en": "Correctional Service Canada",
     "fr": "Service correctionnel Canada",
-    "group": "departments"
-  },
-  {
-    "path": "court-martial-appeal-court-of-canada/",
-    "en": "Court Martial Appeal Court of Canada",
-    "fr": "Cour d'appel de la cour martiale du Canada",
     "group": "departments"
   },
   {
@@ -603,18 +513,6 @@
     "path": "defence-construction-canada/",
     "en": "Defence Construction Canada",
     "fr": "Construction de Défense Canada",
-    "group": "departments"
-  },
-  {
-    "path": "defence-investment-agency/",
-    "en": "Defence Investment Agency",
-    "fr": "Agence Investissement Défense",
-    "group": "departments"
-  },
-  {
-    "path": "defence-research-and-development-canada/",
-    "en": "Defence Research and Development Canada",
-    "fr": "Recherche et développement pour la Défense Canada",
     "group": "departments"
   },
   {
@@ -651,12 +549,6 @@
     "path": "dfo/",
     "en": "Fisheries and Oceans Canada",
     "fr": "Pêches et Océans Canada",
-    "group": "departments"
-  },
-  {
-    "path": "digital-museums-canada/",
-    "en": "Digital Museums Canada",
-    "fr": "Musées numériques Canada",
     "group": "departments"
   },
   {
@@ -750,18 +642,6 @@
     "group": "departments"
   },
   {
-    "path": "federal-court-of-appeal/",
-    "en": "Federal Court of Appeal",
-    "fr": "Cour d'appel fédérale",
-    "group": "departments"
-  },
-  {
-    "path": "federal-court-of-canada/",
-    "en": "Federal Court of Canada",
-    "fr": "Cour fédérale",
-    "group": "departments"
-  },
-  {
     "path": "federal-economic-development-agency-for-northern-ontario/",
     "en": "Federal Economic Development Agency for Northern Ontario",
     "fr": "Agence fédérale de développement économique pour le Nord de l'Ontario",
@@ -801,12 +681,6 @@
     "path": "global-affairs-canada/",
     "en": "Global Affairs Canada",
     "fr": "Affaires mondiales Canada",
-    "group": "departments"
-  },
-  {
-    "path": "governor-general-of-canada/",
-    "en": "Governor General of Canada",
-    "fr": "Gouverneur général du Canada",
     "group": "departments"
   },
   {
@@ -900,12 +774,6 @@
     "group": "departments"
   },
   {
-    "path": "industrial-technologies-office/",
-    "en": "Industrial Technologies Office",
-    "fr": "Office des technologies industrielles",
-    "group": "departments"
-  },
-  {
     "path": "innovation-science-and-economic-development-canada/",
     "en": "Innovation, Science and Economic Development Canada",
     "fr": "Innovation, Sciences et Développement économique Canada",
@@ -984,12 +852,6 @@
     "group": "departments"
   },
   {
-    "path": "labour-program/",
-    "en": "Labour Program",
-    "fr": "Programme du travail",
-    "group": "departments"
-  },
-  {
     "path": "laurentian-pilotage-authority-canada/",
     "en": "Laurentian Pilotage Authority Canada",
     "fr": "Administration de pilotage des Laurentides Canada",
@@ -1026,12 +888,6 @@
     "group": "departments"
   },
   {
-    "path": "measurement-canada/",
-    "en": "Measurement Canada",
-    "fr": "Mesures Canada",
-    "group": "departments"
-  },
-  {
     "path": "military-grievances-external-review-committee/",
     "en": "Military Grievances External Review Committee",
     "fr": "Comité externe d'examen des griefs militaires",
@@ -1056,12 +912,6 @@
     "group": "departments"
   },
   {
-    "path": "national-energy-board/",
-    "en": "National Energy Board",
-    "fr": "Office national de l'énergie",
-    "group": "departments"
-  },
-  {
     "path": "national-film-board-of-canada/",
     "en": "National Film Board of Canada",
     "fr": "Office national du film du Canada",
@@ -1083,12 +933,6 @@
     "path": "national-security-and-intelligence-review-agency/",
     "en": "National Security and Intelligence Review Agency",
     "fr": "Office de surveillance des activités en matière de sécurité nationale et de renseignement",
-    "group": "departments"
-  },
-  {
-    "path": "national-seniors-council/",
-    "en": "National Seniors Council",
-    "fr": "Conseil national des aînés",
     "group": "departments"
   },
   {
@@ -1212,12 +1056,6 @@
     "group": "resources"
   },
   {
-    "path": "ombudsman-for-the-department-of-national-defence-and-the-canadian-armed-forces-office-of-the/",
-    "en": "Ombudsman for the Department of National Defence and the Canadian Armed Forces (Office of the)",
-    "fr": "Bureau de l'ombudsman de la Défense nationale et des Forces armées canadiennes",
-    "group": "departments"
-  },
-  {
     "path": "organizations.html",
     "en": "Federal organization directory",
     "fr": "Répertoire des organismes fédéraux",
@@ -1257,12 +1095,6 @@
     "path": "passport-canada/",
     "en": "Passport Canada",
     "fr": "Passeport Canada",
-    "group": "departments"
-  },
-  {
-    "path": "passport-program/",
-    "en": "Passport Program",
-    "fr": "Programme de passeport",
     "group": "departments"
   },
   {
@@ -1440,39 +1272,15 @@
     "group": "resources"
   },
   {
-    "path": "royal-canadian-air-force/",
-    "en": "Royal Canadian Air Force",
-    "fr": "Aviation royale canadienne",
-    "group": "departments"
-  },
-  {
     "path": "royal-canadian-mint/",
     "en": "Royal Canadian Mint",
     "fr": "Monnaie royale canadienne",
     "group": "departments"
   },
   {
-    "path": "royal-canadian-navy/",
-    "en": "Royal Canadian Navy",
-    "fr": "Marine royale canadienne",
-    "group": "departments"
-  },
-  {
-    "path": "royal-military-college-of-canada/",
-    "en": "Royal Military College of Canada",
-    "fr": "Collège militaire royal du Canada",
-    "group": "departments"
-  },
-  {
     "path": "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/",
     "en": "Secretariat of the National Security and Intelligence Committee of Parliamentarians",
     "fr": "Secrétariat du Comité des parlementaires sur la sécurité nationale et le renseignement",
-    "group": "departments"
-  },
-  {
-    "path": "service-canada/",
-    "en": "Service Canada",
-    "fr": "Service Canada",
     "group": "departments"
   },
   {
@@ -1527,12 +1335,6 @@
     "path": "statistics-canada/",
     "en": "Statistics Canada",
     "fr": "Statistique Canada",
-    "group": "departments"
-  },
-  {
-    "path": "status-of-women-canada/",
-    "en": "Status of Women Canada",
-    "fr": "Condition féminine Canada",
     "group": "departments"
   },
   {
@@ -1608,12 +1410,6 @@
     "group": "systemic"
   },
   {
-    "path": "tax-court-of-canada/",
-    "en": "Tax Court of Canada",
-    "fr": "Cour canadienne de l'impôt",
-    "group": "departments"
-  },
-  {
     "path": "taxpayers-ombudsperson-office-of-the/",
     "en": "Taxpayers' Ombudsperson (Office of the)",
     "fr": "Bureau de l'ombudsman des contribuables",
@@ -1629,12 +1425,6 @@
     "path": "the-national-battlefields-commission/",
     "en": "The National Battlefields Commission",
     "fr": "Commission des champs de bataille nationaux",
-    "group": "departments"
-  },
-  {
-    "path": "translation-bureau/",
-    "en": "Translation Bureau",
-    "fr": "Bureau de la traduction",
     "group": "departments"
   },
   {

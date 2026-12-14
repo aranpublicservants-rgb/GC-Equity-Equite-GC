@@ -554,7 +554,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 6,
    "analysis": [
     "scripts/build-department-survey-trends.py"
    ],
@@ -707,7 +707,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [
     "scripts/build-department-survey-trends.py"
    ],
@@ -888,7 +888,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 244,
+   "departmental": 209,
    "analysis": [
     "scripts/build-department-survey-trends.py"
    ],
@@ -1427,7 +1427,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 244,
+   "departmental": 209,
    "analysis": [
     "data/pses-trend-2019-2024.json",
     "scripts/build-department-profiles.py",
@@ -1866,7 +1866,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 3,
+   "departmental": 5,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used",
@@ -1892,7 +1892,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 7,
    "analysis": [
     "scripts/build-where-data-agree.py"
    ],
@@ -1920,7 +1920,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 7,
    "analysis": [
     "scripts/build-where-data-agree.py"
    ],
@@ -1948,7 +1948,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 7,
    "analysis": [
     "scripts/build-where-data-agree.py"
    ],
@@ -1976,7 +1976,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 7,
    "analysis": [
     "scripts/build-where-data-agree.py"
    ],
@@ -2004,7 +2004,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 7,
    "analysis": [
     "scripts/build-wave6-historical-context.py"
    ],
@@ -2031,7 +2031,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 7,
    "analysis": [
     "scripts/build-wave6-historical-context.py"
    ],
@@ -2058,7 +2058,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 6,
    "analysis": [
     "scripts/build-wave6-historical-context.py"
    ],
@@ -2085,7 +2085,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 7,
    "analysis": [
     "scripts/build-wave6-historical-context.py"
    ],
@@ -2112,7 +2112,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 7,
    "analysis": [
     "scripts/build-wave6-historical-context.py"
    ],
@@ -2139,7 +2139,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 7,
    "analysis": [
     "scripts/build-wave6-historical-context.py"
    ],
@@ -2166,7 +2166,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 6,
    "analysis": [
     "scripts/build-wave6-historical-context.py"
    ],
@@ -2193,7 +2193,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 6,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -2218,7 +2218,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 6,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -2243,7 +2243,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 6,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -2268,7 +2268,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 3,
+   "departmental": 5,
    "analysis": [
     "scripts/build-wave6-historical-context.py"
    ],
@@ -2295,7 +2295,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 6,
    "analysis": [
     "scripts/build-wave6-historical-context.py"
    ],
@@ -2322,7 +2322,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 3,
+   "departmental": 5,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -2347,7 +2347,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 3,
+   "departmental": 5,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -2372,7 +2372,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 6,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -2397,7 +2397,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 6,
    "analysis": [],
    "excluded": null,
    "verifiedDrivePaths": [
@@ -2422,7 +2422,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used",
@@ -2448,7 +2448,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 7,
    "analysis": [
     "scripts/build-where-data-agree.py"
    ],
@@ -2476,7 +2476,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 6,
    "analysis": [
     "scripts/build-where-data-agree.py"
    ],
@@ -2504,7 +2504,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 6,
    "analysis": [
     "scripts/build-where-data-agree.py"
    ],
@@ -2532,7 +2532,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 6,
    "analysis": [
     "scripts/build-where-data-agree.py"
    ],
@@ -2560,7 +2560,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 7,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used",
@@ -2586,7 +2586,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 7,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used",
@@ -2612,7 +2612,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 7,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used",
@@ -2638,7 +2638,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 7,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used",
@@ -2664,7 +2664,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 7,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used",
@@ -2690,7 +2690,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 7,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used",
@@ -2716,7 +2716,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used",
@@ -2742,7 +2742,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used",
@@ -2768,7 +2768,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used",
@@ -2794,7 +2794,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used",
@@ -2820,7 +2820,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used",
@@ -3421,7 +3421,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [
     "scripts/build-call-to-action-data.py",
     "scripts/build-isc-black-toolkit.py",
@@ -3450,7 +3450,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [
     "scripts/build-call-to-action-data.py",
     "scripts/build-isc-black-toolkit.py",
@@ -3479,7 +3479,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [
     "scripts/build-call-to-action-data.py",
     "scripts/build-isc-black-toolkit.py",
@@ -3510,7 +3510,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [
     "scripts/build-call-to-action-data.py",
     "scripts/build-isc-black-toolkit.py",
@@ -3538,7 +3538,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [
     "scripts/build-call-to-action-data.py",
     "scripts/build-isc-black-toolkit.py",
@@ -3566,7 +3566,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3586,7 +3586,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3606,7 +3606,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3724,7 +3724,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3744,7 +3744,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3764,7 +3764,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3784,7 +3784,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3804,7 +3804,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3824,7 +3824,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3844,7 +3844,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3864,7 +3864,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3884,7 +3884,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3904,7 +3904,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3924,7 +3924,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3944,7 +3944,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3964,7 +3964,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -3984,7 +3984,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [
     "scripts/build-call-to-action-data.py"
    ],
@@ -4006,7 +4006,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -4026,7 +4026,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 251,
+   "departmental": 216,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
@@ -4919,7 +4919,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 6,
+   "departmental": 8,
    "analysis": [
     "scripts/build-wave3-psc-staffing.py"
    ],
@@ -5111,7 +5111,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 6,
+   "departmental": 8,
    "analysis": [
     "scripts/build-wave11-psc-series.py",
     "scripts/build-wave3-psc-staffing.py"
@@ -5385,7 +5385,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 3,
+   "departmental": 5,
    "analysis": [
     "gc-dashboard.js"
    ],
@@ -5987,7 +5987,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 6,
    "analysis": [
     "scripts/build-wave3-psc-staffing.py"
    ],
@@ -6014,7 +6014,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 5,
+   "departmental": 6,
    "analysis": [
     "scripts/build-wave3-psc-staffing.py"
    ],
@@ -6041,7 +6041,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [
     "scripts/build-wave3-psc-staffing.py"
    ],
@@ -6068,7 +6068,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [
     "scripts/build-wave3-psc-staffing.py"
    ],
@@ -6095,7 +6095,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [
     "scripts/build-wave3-psc-staffing.py"
    ],
@@ -6122,7 +6122,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [
     "scripts/build-wave3-psc-staffing.py"
    ],
@@ -6149,7 +6149,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [
     "scripts/build-wave3-psc-staffing.py"
    ],
@@ -6176,7 +6176,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [
     "scripts/build-wave3-psc-staffing.py"
    ],
@@ -6203,7 +6203,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 4,
+   "departmental": 5,
    "analysis": [
     "scripts/build-wave3-psc-staffing.py"
    ],
@@ -6230,7 +6230,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 27,
+   "departmental": 28,
    "analysis": [
     "scripts/build-gc0252-department-snapshots.py",
     "scripts/build-wave3-psc-staffing.py"
@@ -8846,7 +8846,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 234,
+   "departmental": 201,
    "analysis": [],
    "excluded": null,
    "analysisReview": "not used"
