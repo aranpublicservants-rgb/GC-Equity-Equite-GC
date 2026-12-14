@@ -11,20 +11,20 @@
  },
  "eligibleTotals": {
   "Integrated": 231,
-  "Integrated (dedicated)": 85,
+  "Integrated (dedicated)": 86,
   "Download only": 0,
   "Citation only": 47,
   "Not integrated": 0,
-  "Held or excluded": 19,
+  "Held or excluded": 18,
   "eligible": 382
  },
  "allTotals": {
   "Integrated": 231,
-  "Integrated (dedicated)": 85,
+  "Integrated (dedicated)": 86,
   "Download only": 0,
   "Citation only": 47,
   "Not integrated": 0,
-  "Held or excluded": 175
+  "Held or excluded": 174
  },
  "pagesWithIntegratedEvidence": 273,
  "sourceCatalogsNotCounted": [
@@ -21227,22 +21227,19 @@
    "name": "TBS executive and non-executive statistics, by sex (EN+FR)",
    "family": "TBS-EE-reports",
    "eligible": true,
-   "status": "Held or excluded",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
-    "Download only": [
-     "register-copies.html",
+    "Integrated (dedicated)": [
      "women-femmes/index.html"
+    ],
+    "Download only": [
+     "register-copies.html"
     ],
     "Citation only": [
      "youth-and-students/index.html"
     ]
-   },
-   "reason": "This source is the \"about the data\" document for the executive and non-executive statistics. It explains definitions and has no figures to show. It stays as a download beside the statistics it describes.",
-   "hold": {
-    "status": "held",
-    "reason": "This source is the \"about the data\" document for the executive and non-executive statistics. It explains definitions and has no figures to show. It stays as a download beside the statistics it describes."
    }
   },
   {

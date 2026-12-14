@@ -250,6 +250,33 @@ def barrier_dedicated_evidence(page, text):
             yield sid, "data/" + filename
 
 
+# This table is built inline, so it has no reader script for the crawler to find.
+WOMEN_EXECUTIVE_ARCHIVES = (
+    "data/register-gaps-2026-11/u-50e0f393a5c9dc1c/effectif-de-la-fonction-publique-federale-par-sexe-et-niveau-de-cadres-superieurs-mars-2026.csv.gz",
+    "data/register-gaps-2026-11/u-a6c880dd4b05d0eb/population-of-the-federal-public-service-by-sex-and-executive-level-march-2026.csv.gz",
+)
+
+
+def women_executive_evidence(page, text):
+    if page != "women-femmes/index.html":
+        return ()
+    block = named_region_markup(text, "women-gc0350-2026")
+    if not block or not re.search(r'<table\b[^>]*\bid="women-gc0350-table"[^>]*>', block):
+        return ()
+    for source in WOMEN_EXECUTIVE_ARCHIVES:
+        href = re.escape("../" + source)
+        if not re.search(rf'<a\b[^>]*\bhref="{href}"\s+download\b[^>]*>', block):
+            return ()
+    for locale in ("en", "fr"):
+        if not re.search(
+            rf'<a\b[^>]*\blang="{locale}-CA"[^>]*\bdownload="[^"]+\.csv"'
+            r'[^>]*\bhref="data:text/csv;charset=utf-8;base64,[A-Za-z0-9+/]+=*"',
+            block,
+        ):
+            return ()
+    return WOMEN_EXECUTIVE_ARCHIVES
+
+
 def build():
     register = json.loads(REGISTER.read_text(encoding="utf-8"))
     rows = register["rows"]
@@ -316,6 +343,11 @@ def build():
         for sid, data_path in barrier_dedicated_evidence(page, text):
             if (ROOT / data_path).is_file():
                 add(sid, page, "Integrated (dedicated)", data_path)
+
+        executive_sources = women_executive_evidence(page, text)
+        if executive_sources and all((ROOT / path).is_file() for path in executive_sources):
+            for path in executive_sources:
+                add("GC-0350", page, "Integrated (dedicated)", path)
 
         # Links: hosted files are downloads, publisher pages are citations.
         for href in HREF_RE.findall(text):
