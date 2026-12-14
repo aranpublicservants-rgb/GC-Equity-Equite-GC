@@ -1,7 +1,9 @@
 /* Shared PSES branch results, for every department profile. No inferred or combined values.
    Results load when the section comes into view and open on a default comparison: question 65
    for racialized and non-racialized employees, falling back to the first group pair with
-   published values. Suppressed and missing values always display as unavailable, never as zero. */
+   published values. A percentage shows only when the row's answer count (ANSCOUNT) is published and
+   is not 0. Rows with no published count show as Suppressed; rows with a count of 0 show as
+   0 respondents • Not applicable. Neither is shown as a percentage, plotted or used in a gap. */
 (()=>{
 "use strict";
 const script=document.currentScript, base=new URL("../",script.src);
@@ -42,6 +44,9 @@ const defaultView=()=>slug==="isc"?"table":"comparison";
 const valid=(v,percent)=>!(v===null||v===undefined||v===""||String(v)==="9999"||!Number.isFinite(Number(v))||Number(v)<0||(percent&&Number(v)>100));
 const format=(v,percent)=>valid(v,percent)?Number(v).toLocaleString(fr()?"fr-CA":"en-CA",{maximumFractionDigits:1}):t("Unavailable","Indisponible");
 const field=name=>3+meta.schema.indexOf(name);
+/* H04 gate. The source publishes 0 in every measure for rows with no respondents (ANSCOUNT 0) and
+   leaves ANSCOUNT blank for suppressed rows. A value is a result only when it is numeric, not 9999,
+   not blank, and its row has a published ANSCOUNT other than 0. A missing ANSCOUNT counts as suppressed. */
 // Keep the count visible, but exclude undefined results before any ranking, chart or export.
 function branchResults(row){
  const n=field("ANSCOUNT"),count=row[n];
@@ -50,11 +55,19 @@ function branchResults(row){
  for(let i=3;i<3+meta.schema.length;i++)if(i!==n)copy[i]=null;
  return copy;
 }
-const missingResult=count=>valid(count,false)&&Number(count)===0
+// Raw count from the source row: undefined means no row, 0 means no respondents, blank or 9999 means suppressed.
+const missingResult=count=>count===undefined
+ ?t("Unavailable","Indisponible")
+ :valid(count,false)&&Number(count)===0
  ?t("0 respondents • Not applicable","0 répondant • Sans objet")
- :t("Unavailable","Indisponible");
+ :t("Suppressed","Supprimé");
+const rowState=r=>{if(!r)return "missing";const n=r[field("ANSCOUNT")];if(n===null||n===undefined||String(n).trim()===""||String(n)==="9999"||!Number.isFinite(Number(n))||Number(n)<0)return "suppressed";return Number(n)===0?"zero":"ok"};
+const shown=(r,name,percent)=>rowState(r)==="ok"&&valid(r[field(name)],percent);
+const stateLabel=r=>missingResult(r?r[field("ANSCOUNT")]:undefined);
+/* Text for one table cell. The answer count column keeps a published 0; every result column follows the gate. */
+const cellText=(r,name,percent)=>{const s=rowState(r);if(name==="ANSCOUNT"&&s==="zero")return format(0,false);if(s==="suppressed"||s==="zero")return stateLabel(r);return format(r?.[field(name)],percent)};
 const rank=code=>{const m=String(code).match(/=\s*(\d+)/);return m?Number(m[1]):99};
-const published=r=>!!r&&SUMMARY.some(([name,,,percent])=>valid(r[field(name)],percent));
+const published=r=>!!r&&SUMMARY.some(([name,,,percent])=>shown(r,name,percent));
 const autoLoad=()=>navigator.connection?.saveData!==true&&typeof IntersectionObserver==="function";
 function buildPairs(){
  const byCategory=new Map();
@@ -115,7 +128,7 @@ function render(){
  select("gce-branch-view",t("Display","Affichage"),s=>{const choices=[opt("comparison",t("Side-by-side comparison","Comparaison côte à côte")),opt("table",slug==="isc"?t("Branch chart and source table","Graphique par direction et tableau source"):t("Detailed source table","Tableau source détaillé"))];if(slug==="isc")choices.reverse();s.append(...choices,opt("heatmap",t("Branch-by-group heatmap","Carte thermique par direction et groupe")))},view,v=>view=v);
  root.append(controls);
  const share=el("button",t("Copy link to this view","Copier le lien vers cette vue"));share.type="button";share.style.cssText="margin:.65rem 0;padding:.6rem;font:inherit";const shareStatus=el("p");shareStatus.setAttribute("role","status");share.onclick=()=>shareView(shareStatus);root.append(share,shareStatus);
- root.append(el("p",t("Suppressed and missing values are shown as unavailable, never as zero. Columns the survey does not publish for the selected question are hidden. Affirmative means agree, yes or option selected, as grouped by the survey. Do not combine branches or overlapping groups, or use answer counts to reconstruct suppressed cells.","Les valeurs supprimées ou manquantes sont indiquées comme indisponibles, jamais comme zéro. Les colonnes que le sondage ne publie pas pour la question choisie sont masquées. Une réponse affirmative signifie d’accord, oui ou option choisie, selon le regroupement du sondage. Ne combinez pas les directions ni les groupes qui se chevauchent et ne reconstituez pas les cellules supprimées à partir des nombres de réponses.")));
+ root.append(el("p",t("Suppressed results are labelled Suppressed. Rows with no respondents are labelled 0 respondents • Not applicable. Neither is shown as a percentage or as zero. Columns the survey does not publish for the selected question are hidden. Affirmative means agree, yes or option selected, as grouped by the survey. Do not combine branches or overlapping groups, or use answer counts to reconstruct suppressed cells.","Les résultats supprimés portent la mention Supprimé. Les lignes sans répondant portent la mention 0 répondant • Sans objet. Aucun des deux n’est présenté comme un pourcentage ni comme zéro. Les colonnes que le sondage ne publie pas pour la question choisie sont masquées. Une réponse affirmative signifie d’accord, oui ou option choisie, selon le regroupement du sondage. Ne combinez pas les directions ni les groupes qui se chevauchent et ne reconstituez pas les cellules supprimées à partir des nombres de réponses.")));
  const status=el("p");status.id="gce-branch-status";status.setAttribute("role","status");root.append(status);
  const output=el("div");output.id="gce-branch-output";root.append(output);results();
 }
@@ -132,8 +145,9 @@ function comparison(p,chosen,lookup,columns,names,q){
  const label=q.id==="Q65"&&key==="AGREE"?t("Reported discrimination in the past 12 months (%)","Discrimination déclarée au cours des 12 derniers mois (%)"):t(col[1],col[2]);
  const groupNames=p.members.map(m=>t(meta.demographics[m].en,meta.demographics[m].fr).trim());
  const groupCodes=p.members.map(m=>meta.demographics[m].code);
- const value=(id,m)=>{const r=lookup.get(id+"|"+m);return valid(r?.[i],percent)?Number(r[i]):null};
- const answer=(id,m)=>{const r=lookup.get(id+"|"+m);return valid(r?.[n],false)?Number(r[n]):null};
+ const value=(id,m)=>{const r=lookup.get(id+"|"+m);return shown(r,key,percent)?Number(r[i]):null};
+ const answer=(id,m)=>{const r=lookup.get(id+"|"+m),s=rowState(r);return s==="zero"?0:s==="ok"&&valid(r[n],false)?Number(r[n]):null};
+ const missingText=(id,m)=>stateLabel(lookup.get(id+"|"+m));
  const gap=id=>{if(!two)return null;const a=value(id,p.members[0]),b=value(id,p.members[1]);return a===null||b===null?null:Math.round((a-b)*100)/100};
  const signed=v=>(v>0?"+":v<0?"−":"")+format(Math.abs(v),false);
  const unit=percent?t("pp","pp"):t("pts","pts");
@@ -158,16 +172,16 @@ function comparison(p,chosen,lookup,columns,names,q){
   for(const id of ordered){
    const tr=el("tr");tr.dataset.branchId=id;
    const th=el("th",names.get(id)||id);th.scope="row";th.style.cssText="font-weight:600;white-space:normal;overflow-wrap:anywhere;padding:.65rem .4rem;border-bottom:1px solid #9aabb9;text-align:left";tr.append(th);
-   for(const m of p.members){const v=value(id,m),a=answer(id,m),td=el("td");td.style.cssText="text-align:center;padding:.55rem .3rem;border-bottom:1px solid #9aabb9;white-space:normal;overflow-wrap:anywhere";td.dataset.value=v===null?"":String(v);td.dataset.answers=a===null?"":String(a);
-    const strong=el("strong",v===null?missingResult(a):format(v,percent)+(percent?t("%"," %"):" / 100"));strong.style.cssText="display:block;font-size:1.05em";td.append(strong);
-    const small=el("small",a===null?t("Count unavailable","Nombre indisponible"):t(format(a,false)+" answers",format(a,false)+" réponses"));small.style.cssText="display:block;font-size:.8em";td.append(small);tr.append(td)}
+   for(const m of p.members){const v=value(id,m),a=answer(id,m),td=el("td");td.style.cssText="text-align:center;padding:.55rem .3rem;border-bottom:1px solid #9aabb9;white-space:normal;overflow-wrap:anywhere";td.dataset.value=v===null?"":String(v);td.dataset.answers=a===null?"":String(a);td.dataset.state=rowState(lookup.get(id+"|"+m));
+    const strong=el("strong",v===null?missingText(id,m):format(v,percent)+(percent?t("%"," %"):" / 100"));strong.style.cssText="display:block;font-size:1.05em";td.append(strong);
+    if(v!==null){const small=el("small",a===null?t("Count unavailable","Nombre indisponible"):t(format(a,false)+" answers",format(a,false)+" réponses"));small.style.cssText="display:block;font-size:.8em";td.append(small)}tr.append(td)}
    if(two){const d=gap(id),td=el("td",d===null?t("Unavailable","Indisponible"):signed(d)+" "+unit);td.dataset.gap=d===null?"":String(d);td.style.cssText="font-weight:600;text-align:center;padding:.55rem .3rem;white-space:normal;overflow-wrap:anywhere;border-bottom:1px solid #9aabb9";tr.append(td)}
    body.append(tr);
   }
  }
  select.onchange=()=>{sort=select.value;draw()};
  dl.onclick=()=>{const header=[t("Department","Ministère"),t("Survey","Sondage"),t("Year","Année"),t("Branch","Direction"),t("Question number","Numéro de la question"),t("Question","Question"),t("Measure","Mesure"),...groupNames.flatMap(name=>[name+" · "+label,name+" · "+t("answer count","nombre de réponses")]),...(two?[t("Gap ("+unit+"): "+groupNames[0]+" minus "+groupNames[1],"Écart ("+unit+") : "+groupNames[0]+" moins "+groupNames[1])]:[]),t("Publisher branch ID","Identifiant de direction de l’éditeur"),t("Publisher measure field","Champ de mesure de l’éditeur"),...groupNames.map(name=>t("Publisher group filter: ","Filtre de groupe de l’éditeur : ")+name)];
-  const rows=ordered.map(id=>[t(record.en,record.fr),t("Public Service Employee Survey","Sondage auprès des fonctionnaires fédéraux"),"2024",names.get(id)||id,q.id,t(q.en,q.fr).trim(),label,...p.members.flatMap(m=>[value(id,m)??missingResult(answer(id,m)),answer(id,m)]),...(two?[gap(id)]:[]),id,key,...groupCodes]);
+  const rows=ordered.map(id=>[t(record.en,record.fr),t("Public Service Employee Survey","Sondage auprès des fonctionnaires fédéraux"),"2024",names.get(id)||id,q.id,t(q.en,q.fr).trim(),label,...p.members.flatMap(m=>{const v=value(id,m),a=answer(id,m);return [v===null?missingText(id,m):v,a===null?missingText(id,m):a]}),...(two?[gap(id)]:[]),id,key,...groupCodes]);
   const quote=x=>'"'+String(x===null?t("Unavailable","Indisponible"):x??"").replace(/"/g,'""')+'"';
   const csv="\ufeff"+[header,...rows].map(r=>r.map(quote).join(",")).join("\r\n");
   const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=el("a");a.href=url;a.download="gc-equity-"+slug+"-"+q.id+"-branch-comparison-"+(fr()?"fr":"en")+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -180,11 +194,11 @@ function heatmap(p,chosen,lookup,columns,names,q){
  const key=selectedMeasure(columns,q);
  if(!key){box.append(el("p",t("No comparable summary measure is published for this selection.","Aucune mesure sommaire comparable n’est publiée pour cette sélection.")));return box}
  const col=columns.find(c=>c[0]===key),i=field(key),n=field("ANSCOUNT"),percent=key!=="SCORE100",label=q.id==="Q65"&&key==="AGREE"?t("Yes, reported discrimination in the past 12 months (%)","Oui, discrimination déclarée au cours des 12 derniers mois (%)"):t(col[1],col[2]);
- box.append(el("p",label+". "+t("Darker blue means a larger value, not a better or worse workplace. The numbers and response counts are also shown. Missing or suppressed cells have no colour.","Un bleu plus foncé indique une valeur plus élevée, et non un meilleur ou un pire milieu de travail. Les valeurs et les nombres de réponses sont aussi affichés. Les cellules manquantes ou supprimées ne sont pas colorées.")));
+ box.append(el("p",label+". "+t("Darker blue means a larger value, not a better or worse workplace. The numbers and response counts are also shown. Suppressed cells, cells with no respondents and missing cells have no colour.","Un bleu plus foncé indique une valeur plus élevée, et non un meilleur ou un pire milieu de travail. Les valeurs et les nombres de réponses sont aussi affichés. Les cellules supprimées, sans répondant ou manquantes ne sont pas colorées.")));
  const wrap=el("div");wrap.className="table-scroll";wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label",t("Scrollable heatmap table","Tableau de la carte thermique avec défilement"));wrap.style.cssText="overflow-x:auto;max-width:100%";
  const table=el("table");table.style.cssText="border-collapse:collapse;width:100%;min-width:27rem";table.append(el("caption",label));const head=el("thead"),hr=el("tr");for(const label of [t("Branch","Direction"),...p.members.map(m=>t(meta.demographics[m].en,meta.demographics[m].fr).trim())]){const th=el("th",label);th.scope="col";hr.append(th)}head.append(hr);table.append(head);const body=el("tbody");
  for(const id of chosen){const tr=el("tr"),th=el("th",names.get(id)||id);th.scope="row";th.style.cssText="position:sticky;left:0;z-index:1;background:Canvas;color:CanvasText;min-width:9rem";tr.append(th);
-  for(const m of p.members){const row=lookup.get(id+"|"+m),v=row?.[i],ok=valid(v,true),td=el("td",ok?format(v,true)+(percent?t("%"," %"):" / 100"):missingResult(row?.[n]));td.style.cssText="text-align:center;padding:.6rem;min-width:7rem";if(ok){const colors=[["#EAF3FB","#142C46"],["#BCD2E8","#142C46"],["#88ACD0","#142C46"],["#2D6099","#fff"],["#143759","#fff"]],bin=Math.min(4,Math.floor(Number(v)/20));td.style.backgroundColor=colors[bin][0];td.style.color=colors[bin][1];const small=el("div",valid(row[n],false)?t("Responses: ","Réponses : ")+format(row[n],false):t("Count unavailable","Nombre indisponible"));small.style.fontSize=".82em";td.append(small)}tr.append(td)}body.append(tr)}
+  for(const m of p.members){const row=lookup.get(id+"|"+m),v=row?.[i],ok=shown(row,key,true),td=el("td",ok?format(v,true)+(percent?t("%"," %"):" / 100"):stateLabel(row));td.dataset.state=rowState(row);td.style.cssText="text-align:center;padding:.6rem;min-width:7rem";if(ok){const colors=[["#EAF3FB","#142C46"],["#BCD2E8","#142C46"],["#88ACD0","#142C46"],["#2D6099","#fff"],["#143759","#fff"]],bin=Math.min(4,Math.floor(Number(v)/20));td.style.backgroundColor=colors[bin][0];td.style.color=colors[bin][1];const small=el("div",valid(row[n],false)?t("Responses: ","Réponses : ")+format(row[n],false):t("Count unavailable","Nombre indisponible"));small.style.fontSize=".82em";td.append(small)}tr.append(td)}body.append(tr)}
  table.append(body);wrap.append(table);box.append(wrap);return box
 }
 /* ISC uses the same open branch visual as its three employee-group pages.
@@ -199,8 +213,8 @@ function showISCBranchChart(out,p,chosen,lookup,columns,names,q){
  const series=p.members.map(m=>t(meta.demographics[m].en,meta.demographics[m].fr).trim());
  const index=field(key);
  const data=chosen.map(id=>[names.get(id)||id,...p.members.map(m=>{
-  const value=lookup.get(id+"|"+m)?.[index];
-  return valid(value,col[3])&&Number(value)<=100?Number(value):null;
+  const row=lookup.get(id+"|"+m),value=row?.[index];
+  return shown(row,key,col[3])&&Number(value)<=100?Number(value):row&&rowState(row)!=="ok"?stateLabel(row):null;
  })]);
  window.iscBranchComparison(out,{fr:fr(),title:heading,series,rows:data,percent:col[3]});
 }
@@ -222,10 +236,10 @@ function results(){
  const p=pairs.find(x=>x.key===pair)||pairs[0],q=meta.questions[Number(question)];if(!p||!q)return;
  const forQuestion=rows.filter(r=>String(r[2])===question);
  /* Columns follow what the source publishes for this question anywhere in the department, so they stay stable when the group or branch changes. */
- let columns=MEASURES.filter(([name,,,percent])=>name==="ANSCOUNT"||forQuestion.some(r=>valid(r[field(name)],percent)));
+ let columns=MEASURES.filter(([name,,,percent])=>name==="ANSCOUNT"||forQuestion.some(r=>shown(r,name,percent)));
  if(columns.length===1){
   const answers=meta.schema.filter(f=>/^ANS\d$/.test(f));
-  if(forQuestion.some(r=>answers.some(f=>valid(r[field(f)],true)))){status.textContent=t("The survey publishes this question only as separate answer options, without summary percentages. Open the complete branch file in the data library on this page for those values.","Le sondage publie cette question uniquement par option de réponse, sans pourcentage sommaire. Consultez le fichier complet par direction dans la bibliothèque de données de cette page.");return}
+  if(forQuestion.some(r=>answers.some(f=>shown(r,f,true)))){status.textContent=t("The survey publishes this question only as separate answer options, without summary percentages. Open the complete branch file in the data library on this page for those values.","Le sondage publie cette question uniquement par option de réponse, sans pourcentage sommaire. Consultez le fichier complet par direction dans la bibliothèque de données de cette page.");return}
   columns=MEASURES.filter(([name])=>["MOSTPOS","MOSTNEG","AGREE","ANSCOUNT"].includes(name));
  }
  const names=new Map(record.branches.map(b=>[String(b.id),t(b.en,b.fr)]));
@@ -245,8 +259,9 @@ function results(){
    const tr=el("tr"),r=lookup.get(id+"|"+member),groupName=t(meta.demographics[member].en,meta.demographics[member].fr).trim();
    if(i===0){const th=el("th",names.get(id)||id);th.scope="rowgroup";th.rowSpan=p.members.length;th.style.cssText=sticky+"z-index:1;background:Canvas;color:CanvasText;min-width:9rem;overflow-wrap:anywhere;word-break:normal";tr.append(th)}
    const g=el("th",groupName);g.scope="row";g.style.cssText="min-width:7rem;overflow-wrap:normal;word-break:normal";tr.append(g);
-   const cells=columns.map(([name,,,percent])=>valid(r?.[field(name)],percent)?Number(r[field(name)]):missingResult(r?.[field("ANSCOUNT")]));
-   columns.forEach(([, , ,percent],j)=>{const cell=cells[j],td=el("td",typeof cell==="number"?format(cell,percent):cell);tr.append(td)});
+   const cells=columns.map(([name,,,percent])=>name==="ANSCOUNT"&&rowState(r)==="zero"?0:shown(r,name,percent)?Number(r[field(name)]):r?cellText(r,name,percent):format(null));
+   for(const [name,,,percent] of columns){const td=el("td",r?cellText(r,name,percent):format(null));td.style.whiteSpace=r&&rowState(r)!=="ok"&&name!=="ANSCOUNT"?"normal":"nowrap";tr.append(td)}
+   tr.dataset.state=rowState(r);
    visual.push([names.get(id)||id,groupName,...cells]);
    if(published(r))count++;
    body.append(tr);
@@ -265,7 +280,7 @@ function results(){
  }
  iscBranchDownload(out,table._gceVisualData.headers,visual,q);window.GCEquityVisuals?.update(table);
  const n=chosen.length,total=n*p.members.length;
- status.textContent=count?t(n+(n===1?" branch shown. ":" branches shown. ")+count+" of "+total+" group results are published.",n+(n===1?" direction affichée. ":" directions affichées. ")+count+" résultats de groupe publiés sur "+total+"."):t("No published values for this selection. Suppressed or missing results are shown as unavailable, not zero.","Aucune valeur publiée pour cette sélection. Les résultats supprimés ou manquants sont indiqués comme indisponibles, et non comme zéro.");
+ status.textContent=count?t(n+(n===1?" branch shown. ":" branches shown. ")+count+" of "+total+" group results are published.",n+(n===1?" direction affichée. ":" directions affichées. ")+count+" résultats de groupe publiés sur "+total+"."):t("No published values for this selection. Suppressed results and rows with no respondents are labelled, not shown as zero.","Aucune valeur publiée pour cette sélection. Les résultats supprimés et les lignes sans répondant sont indiqués comme tels, et non comme zéro.");
 }
 /* Descriptive findings for the selected question and groups: the range across branches for each group,
    and the largest gap between the two groups within one branch. Published values only; missing and
@@ -281,26 +296,26 @@ function findings(p,chosen,lookup,columns,names,q){
   const percent=key!=="SCORE100",i=field(key),n=field("ANSCOUNT");
   const noun={MOSTPOS:["most positive answers","réponses les plus positives"],MOSTNEG:["most negative answers","réponses les plus négatives"],AGREE:["affirmative answers","réponses affirmatives"],SCORE100:["average score out of 100","note moyenne sur 100"]}[key];
   const num=v=>format(v,percent)+(percent?t("%"," %"):"");
-  const answers=r=>valid(r[n],false)?t(format(r[n],false)+" answers",format(r[n],false)+" réponses"):t("answer count unavailable","nombre de réponses indisponible");
+  const answers=r=>rowState(r)==="ok"&&valid(r[n],false)?t(format(r[n],false)+" answers",format(r[n],false)+" réponses"):t("answer count unavailable","nombre de réponses indisponible");
   const unit=d=>format(d,false)+(percent?t(d===1?" percentage point":" percentage points",d<2?" point de pourcentage":" points de pourcentage"):t(d===1?" point":" points",d<2?" point":" points"));
   const branchName=id=>names.get(String(id))||String(id),member=m=>t(meta.demographics[m].en,meta.demographics[m].fr).trim();
-  const a=field("AGREE"),both=[...lookup.values()].filter(r=>valid(r[i],percent)&&valid(r[a],true));
+  const a=field("AGREE"),both=[...lookup.values()].filter(r=>shown(r,key,percent)&&shown(r,"AGREE",true));
   const affirmative=key!=="AGREE"&&both.length>0&&both.every(r=>Number(r[i])===Number(r[a]));
   lines.push(t("Measure: "+noun[0]+"."+(affirmative?" In this selection these are the answers the survey counts as affirmative (agree, yes or option selected).":""),"Mesure : "+noun[1]+"."+(affirmative?" Dans cette sélection, ce sont les réponses que le sondage compte comme affirmatives (d’accord, oui ou option choisie).":"")));
   for(const m of p.members){
-   const list=chosen.map(id=>lookup.get(id+"|"+m)).filter(r=>r&&valid(r[i],percent)).sort((a,b)=>Number(a[i])-Number(b[i]));
+   const list=chosen.map(id=>lookup.get(id+"|"+m)).filter(r=>shown(r,key,percent)).sort((a,b)=>Number(a[i])-Number(b[i]));
    if(list.length<2)continue;const low=list[0],high=list.at(-1),d=Math.round((Number(high[i])-Number(low[i]))*100)/100;if(!d)continue;
    lines.push(t(member(m)+": lowest in "+branchName(low[0])+" at "+num(low[i])+" ("+answers(low)+"), highest in "+branchName(high[0])+" at "+num(high[i])+" ("+answers(high)+"). Range of "+unit(d)+".",member(m)+" : valeur la plus basse dans "+branchName(low[0])+", soit "+num(low[i])+" ("+answers(low)+"), et la plus élevée dans "+branchName(high[0])+", soit "+num(high[i])+" ("+answers(high)+"). Étendue de "+unit(d)+"."));
   }
   if(p.members.length===2){
    let best=null;
-   for(const id of chosen){const a=lookup.get(id+"|"+p.members[0]),b=lookup.get(id+"|"+p.members[1]);if(!a||!b||!valid(a[i],percent)||!valid(b[i],percent))continue;const d=Math.round(Math.abs(Number(a[i])-Number(b[i]))*100)/100;if(d&&(!best||d>best.d))best={id,a,b,d}}
+   for(const id of chosen){const a=lookup.get(id+"|"+p.members[0]),b=lookup.get(id+"|"+p.members[1]);if(!shown(a,key,percent)||!shown(b,key,percent))continue;const d=Math.round(Math.abs(Number(a[i])-Number(b[i]))*100)/100;if(d&&(!best||d>best.d))best={id,a,b,d}}
    if(best)lines.push(t("Largest gap between the two groups in one branch: "+branchName(best.id)+", where the result is "+num(best.a[i])+" for "+member(p.members[0])+" and "+num(best.b[i])+" for "+member(p.members[1])+", a gap of "+unit(best.d)+".","Écart le plus important entre les deux groupes dans une direction : "+branchName(best.id)+", où le résultat est de "+num(best.a[i])+" pour "+member(p.members[0])+" et de "+num(best.b[i])+" pour "+member(p.members[1])+", soit un écart de "+unit(best.d)+"."));
   }
  }
  if(lines.length<2)box.append(el("p",t("No range or gap can be calculated from two distinct published values in this selection.","Aucune étendue ni aucun écart ne peut être calculé à partir de deux valeurs publiées distinctes dans cette sélection.")));
  else for(const line of lines)box.append(el("p",line));
- box.append(el("p",t("These are descriptive differences between published values, not significance or causation findings. Groups and branches may overlap; missing and suppressed values are excluded, never treated as zero.","Il s’agit d’écarts descriptifs entre des valeurs publiées, et non de résultats de signification ou de causalité. Les groupes et les directions peuvent se chevaucher; les valeurs manquantes ou supprimées sont exclues, jamais traitées comme nulles.")));
+ box.append(el("p",t("These are descriptive differences between published values, not significance or causation findings. Groups and branches may overlap. Suppressed results, rows with no respondents and missing values are left out of every range and gap, never treated as zero.","Il s’agit d’écarts descriptifs entre des valeurs publiées, et non de résultats de signification ou de causalité. Les groupes et les directions peuvent se chevaucher. Les résultats supprimés, les lignes sans répondant et les valeurs manquantes sont exclus de toutes les étendues et de tous les écarts, et ne sont jamais traités comme nuls.")));
  return box;
 }
 function watch(){
