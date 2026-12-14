@@ -141,16 +141,16 @@ function readOut(){
 }
 function renderJourney(){
  const x=g(),rows=journeyRows(),rep=stage('representation').values[x.key];
- const max=Math.max(...rows.map(r=>r.value||0),rep||0)*1.12||1;
+ const max=Math.max(...rows.map(r=>r.value||0),rep||0)||1;
  const chart=$('bf-journey-chart');chart.replaceChildren();
  const list=el('div',{class:'bf-bars'});
  for(const r of rows){
   const row=el('div',{class:'bf-bar-row'});
   row.append(el('div',{class:'bf-bar-label',text:r.label}));
   const track=el('div',{class:'bf-bar-track'});
-  if(r.value!=null){track.append(el('div',{class:'bf-bar'+(r.bench?' bf-bar-bench':''),style:'width:'+(r.value/max*100).toFixed(2)+'%'}));track.append(el('span',{class:'bf-bar-value',text:pct(r.value)}));}
+  if(r.value!=null){track.append(el('div',{class:'bf-bar'+(r.bench?' bf-bar-bench':''),style:'width:calc((100% - 4.5rem) * '+(r.value/max).toFixed(4)+')'}));track.append(el('span',{class:'bf-bar-value',text:pct(r.value)}));}
   else track.append(el('span',{class:'bf-bar-value bf-na',text:tr('Not published','Non publié')}));
-  if(rep!=null)track.append(el('div',{class:'bf-bar-ref',style:'left:'+(rep/max*100).toFixed(2)+'%'}));
+  if(rep!=null)track.append(el('div',{class:'bf-bar-ref',style:'left:calc((100% - 4.5rem) * '+(rep/max).toFixed(4)+')'}));
   row.append(track);list.append(row);
  }
  chart.append(list);

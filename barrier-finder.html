@@ -47,7 +47,7 @@
 .bf-scroll{overflow-x:auto;border:1px solid var(--gw-line,#b9cad8);border-radius:.5rem;background:var(--gw-card,#fff);margin:.6rem 0}
 .bf-scroll:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
 .bf table{border-collapse:collapse;width:100%;font-size:.92rem}
-.bf caption{text-align:left;font-weight:650;padding:.7rem .8rem .5rem;max-width:min(60rem,calc(100vw - 3rem));position:sticky;left:0}
+.bf caption{text-align:left;font-weight:650;padding:.7rem .8rem .5rem;max-width:min(60rem,calc(100vw - 5rem));position:sticky;left:0}
 .bf :is(th,td){padding:.45rem .6rem;border-bottom:1px solid var(--gw-line,#b9cad8);vertical-align:top;text-align:left}
 .bf thead th{background:var(--gw-soft,#F1F6F9);font-size:.85rem;line-height:1.3}
 .bf td.num,.bf th.num{text-align:right;font-variant-numeric:tabular-nums}
@@ -63,8 +63,9 @@
 .bf-s1{background:#eef4fa}.bf-s2{background:#d9e7f4}.bf-s3{background:#bcd4ec}.bf-s4{background:#93b8de}
 .bf-heat .bf-top{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .bf-heat tr.bf-mine th{border-left:4px solid #B23844}
-:root[data-theme=dark] .bf :is([class*="bf-h-"],[class*="bf-s"]){color:#111}
-:root[data-theme=contrast] .bf :is([class*="bf-h-"],[class*="bf-s"]){background:transparent;color:inherit}
+:root[data-theme=dark] .bf :is(.bf-h-n3,.bf-h-n2,.bf-h-n1,.bf-h-p1,.bf-h-p2,.bf-h-p3,.bf-s1,.bf-s2,.bf-s3,.bf-s4){color:#111}
+:root[data-theme=contrast] .bf :is(.bf-h-n3,.bf-h-n2,.bf-h-n1,.bf-h-p1,.bf-h-p2,.bf-h-p3,.bf-s1,.bf-s2,.bf-s3,.bf-s4){background:transparent;color:inherit}
+:root[data-theme=contrast] .bf-legend{display:none}
 .bf-legend{display:flex;flex-wrap:wrap;gap:.4rem .9rem;list-style:none;padding:0;margin:.4rem 0;font-size:.85rem}
 .bf-legend li{display:flex;align-items:center;gap:.35rem}
 .bf-legend i{display:inline-block;width:1.1rem;height:1.1rem;border:1px solid #84909a;border-radius:.2rem}
@@ -84,7 +85,7 @@
 .bf-bar-track{position:relative;min-height:2rem;display:flex;align-items:center;gap:.5rem;border-left:1px solid #84909a}
 .bf-bar{height:1.4rem;background:#2D6099;border-radius:0 .25rem .25rem 0;flex:none}
 .bf-bar-bench{background:transparent;border:2px solid #2D6099;border-left:0}
-.bf-bar-value{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bf-bar-value{position:relative;z-index:1;padding:0 .2rem;margin-left:.15rem;border-radius:.2rem;background:var(--gw-paper,#fff);font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bf-bar-ref{position:absolute;top:-.2rem;bottom:-.2rem;width:0;border-left:2px dashed #B23844;pointer-events:none}
 @media (max-width:40rem){.bf-bar-row{grid-template-columns:1fr}.bf-bar-label{font-size:.88rem}}
 @media (forced-colors:active){.bf-bar{background:CanvasText}.bf-bar-bench{background:Canvas;border-color:CanvasText}.bf-bar-ref{border-left-color:Highlight}}
@@ -129,7 +130,7 @@
 <p data-i18n="journeyIntro">Core public administration, 2024 to 2025. Bars show the group’s share at each step. Outlined bars are benchmarks (workforce availability). The dashed line marks the group’s share of the whole workforce, so you can see at a glance whether it gets a smaller or larger share of hires, promotions and departures.</p>
 <div class="bf-chart" id="bf-journey-chart" aria-hidden="true"></div>
 <div class="bf-scroll" tabindex="0" role="region" aria-labelledby="bf-journey-caption">
-<table id="bf-journey-table"><caption id="bf-journey-caption"></caption><thead id="bf-journey-head"></thead><tbody id="bf-journey-body"></tbody></table>
+<table id="bf-journey-table" data-no-visual><caption id="bf-journey-caption"></caption><thead id="bf-journey-head"></thead><tbody id="bf-journey-body"></tbody></table>
 </div>
 <div class="bf-read" id="bf-journey-read"></div>
 <p class="bf-note" id="bf-journey-note"></p>
@@ -142,7 +143,7 @@
 <p data-i18n="trendIntro">The group’s share of all hires, promotions and separations in each fiscal year, as published by Treasury Board. Look for steps where the lines move apart: for example, a rising share of hires with a flat share of promotions.</p>
 <div class="bf-chart" id="bf-trend-chart" aria-hidden="true"></div>
 <div class="bf-scroll" tabindex="0" role="region" aria-labelledby="bf-trend-caption">
-<table id="bf-trend-table"><caption id="bf-trend-caption"></caption><thead id="bf-trend-head"></thead><tbody id="bf-trend-body"></tbody></table>
+<table id="bf-trend-table" data-no-visual><caption id="bf-trend-caption"></caption><thead id="bf-trend-head"></thead><tbody id="bf-trend-body"></tbody></table>
 </div>
 <p class="bf-note" data-i18n="trendNote">Counts are the published numbers of hires, promotions or separations for the group. Treasury Board’s report gives representation only for March 31, 2024 and 2025, so earlier years have no matching workforce share in this table.</p>
 <div class="bf-btnrow"><button type="button" class="gcw-btn" id="bf-trend-csv" data-i18n="downloadTable">Download this table (CSV)</button><button type="button" class="gcw-btn" id="bf-trend-svg" data-i18n="downloadChart">Download the chart (SVG)</button></div>
@@ -162,7 +163,7 @@
 <ul class="bf-legend" id="bf-dept-legend" aria-label="Colour key"></ul>
 <p id="bf-dept-status" class="bf-small" role="status" aria-live="polite"></p>
 <div class="bf-scroll" tabindex="0" role="region" aria-labelledby="bf-dept-caption">
-<table id="bf-dept-table" class="bf-heat"><caption id="bf-dept-caption"></caption><thead id="bf-dept-head"></thead><tbody id="bf-dept-body"></tbody></table>
+<table id="bf-dept-table" data-no-visual class="bf-heat"><caption id="bf-dept-caption"></caption><thead id="bf-dept-head"></thead><tbody id="bf-dept-body"></tbody></table>
 </div>
 <p class="bf-note" id="bf-dept-note"></p>
 <div class="bf-btnrow"><button type="button" class="gcw-btn" id="bf-dept-csv" data-i18n="downloadRows">Download the rows shown (CSV)</button><a class="gcw-btn" href="data/tbs-departmental-representation-2017-2025.json" download data-i18n="downloadDeptFile">Full Treasury Board file, 2017 to 2025 (JSON)</a></div>
@@ -175,7 +176,7 @@
 <p class="bf-small" id="bf-stage-scope"></p>
 <ul class="bf-legend" id="bf-stage-legend" aria-label="Colour key"></ul>
 <div class="bf-scroll" tabindex="0" role="region" aria-labelledby="bf-stage-caption">
-<table id="bf-stage-table" class="bf-heat"><caption id="bf-stage-caption"></caption><thead id="bf-stage-head"></thead><tbody id="bf-stage-body"></tbody></table>
+<table id="bf-stage-table" data-no-visual class="bf-heat"><caption id="bf-stage-caption"></caption><thead id="bf-stage-head"></thead><tbody id="bf-stage-body"></tbody></table>
 </div>
 <p class="bf-note" data-i18n="stageNote">Weighted bases are not headcounts. These are survey responses, not rates for all candidates. An unpublished result is not zero. The survey file does not split these answers by gender, so there is no view for women here.</p>
 <div class="bf-btnrow"><button type="button" class="gcw-btn" id="bf-stage-csv" data-i18n="downloadTable">Download this table (CSV)</button><a class="gcw-btn" href="data/snps-2025-staffing-barrier-stages.csv" download data-i18n="downloadStageFile">All steps and groups (bilingual CSV)</a></div>
@@ -210,7 +211,7 @@
 <ul id="bf-sources"></ul>
 </section>
 </main>
-<script src="barrier-finder.js?v=20261214-1"></script>
+<script src="barrier-finder.js?v=20261214-2"></script>
 <script src="gc-workspace.js?v=20261206-one-header"></script>
 </body>
 </html>
