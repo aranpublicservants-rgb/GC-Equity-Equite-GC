@@ -10,7 +10,7 @@ for(const id of ['conflict','informal','ethics','wellbeing']){
 }
 const union=d.issues.find(x=>x.id==='union');assert.match(union.deadline,/188\(b\) and \(c\)/);assert.ok(union.refs.includes('s190'));
 assert.match(d.sources.reg62,/section-62\.html$/);assert.match(d.sources_fr.reg62,/article-62\.html$/);
-const guide=read('where-data-agree-guide.html'),js=read('where-data-agree.js');
+const guide=read('where-data-agree.html'),js=read('where-data-agree.js');
 assert.doesNotMatch(guide,/pattern across 10 organizations is weaker/);
 assert.doesNotMatch(js,/Most certain link|it would happen by chance less than 1 time/);
 assert.match(js,/A p-value is not the probability/);
