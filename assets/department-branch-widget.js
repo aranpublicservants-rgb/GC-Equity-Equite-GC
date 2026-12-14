@@ -42,6 +42,17 @@ const defaultView=()=>slug==="isc"?"table":"comparison";
 const valid=(v,percent)=>!(v===null||v===undefined||v===""||String(v)==="9999"||!Number.isFinite(Number(v))||Number(v)<0||(percent&&Number(v)>100));
 const format=(v,percent)=>valid(v,percent)?Number(v).toLocaleString(fr()?"fr-CA":"en-CA",{maximumFractionDigits:1}):t("Unavailable","Indisponible");
 const field=name=>3+meta.schema.indexOf(name);
+// Keep the count visible, but exclude undefined results before any ranking, chart or export.
+function branchResults(row){
+ const n=field("ANSCOUNT"),count=row[n];
+ if(valid(count,false)&&Number(count)>0)return row;
+ const copy=row.slice();
+ for(let i=3;i<3+meta.schema.length;i++)if(i!==n)copy[i]=null;
+ return copy;
+}
+const missingResult=count=>valid(count,false)&&Number(count)===0
+ ?t("0 respondents • Not applicable","0 répondant • Sans objet")
+ :t("Unavailable","Indisponible");
 const rank=code=>{const m=String(code).match(/=\s*(\d+)/);return m?Number(m[1]):99};
 const published=r=>!!r&&SUMMARY.some(([name,,,percent])=>valid(r[field(name)],percent));
 const autoLoad=()=>navigator.connection?.saveData!==true&&typeof IntersectionObserver==="function";
@@ -148,7 +159,7 @@ function comparison(p,chosen,lookup,columns,names,q){
    const tr=el("tr");tr.dataset.branchId=id;
    const th=el("th",names.get(id)||id);th.scope="row";th.style.cssText="font-weight:600;white-space:normal;overflow-wrap:anywhere;padding:.65rem .4rem;border-bottom:1px solid #9aabb9;text-align:left";tr.append(th);
    for(const m of p.members){const v=value(id,m),a=answer(id,m),td=el("td");td.style.cssText="text-align:center;padding:.55rem .3rem;border-bottom:1px solid #9aabb9;white-space:normal;overflow-wrap:anywhere";td.dataset.value=v===null?"":String(v);td.dataset.answers=a===null?"":String(a);
-    const strong=el("strong",v===null?t("Unavailable","Indisponible"):format(v,percent)+(percent?t("%"," %"):" / 100"));strong.style.cssText="display:block;font-size:1.05em";td.append(strong);
+    const strong=el("strong",v===null?missingResult(a):format(v,percent)+(percent?t("%"," %"):" / 100"));strong.style.cssText="display:block;font-size:1.05em";td.append(strong);
     const small=el("small",a===null?t("Count unavailable","Nombre indisponible"):t(format(a,false)+" answers",format(a,false)+" réponses"));small.style.cssText="display:block;font-size:.8em";td.append(small);tr.append(td)}
    if(two){const d=gap(id),td=el("td",d===null?t("Unavailable","Indisponible"):signed(d)+" "+unit);td.dataset.gap=d===null?"":String(d);td.style.cssText="font-weight:600;text-align:center;padding:.55rem .3rem;white-space:normal;overflow-wrap:anywhere;border-bottom:1px solid #9aabb9";tr.append(td)}
    body.append(tr);
@@ -156,7 +167,7 @@ function comparison(p,chosen,lookup,columns,names,q){
  }
  select.onchange=()=>{sort=select.value;draw()};
  dl.onclick=()=>{const header=[t("Department","Ministère"),t("Survey","Sondage"),t("Year","Année"),t("Branch","Direction"),t("Question number","Numéro de la question"),t("Question","Question"),t("Measure","Mesure"),...groupNames.flatMap(name=>[name+" · "+label,name+" · "+t("answer count","nombre de réponses")]),...(two?[t("Gap ("+unit+"): "+groupNames[0]+" minus "+groupNames[1],"Écart ("+unit+") : "+groupNames[0]+" moins "+groupNames[1])]:[]),t("Publisher branch ID","Identifiant de direction de l’éditeur"),t("Publisher measure field","Champ de mesure de l’éditeur"),...groupNames.map(name=>t("Publisher group filter: ","Filtre de groupe de l’éditeur : ")+name)];
-  const rows=ordered.map(id=>[t(record.en,record.fr),t("Public Service Employee Survey","Sondage auprès des fonctionnaires fédéraux"),"2024",names.get(id)||id,q.id,t(q.en,q.fr).trim(),label,...p.members.flatMap(m=>[value(id,m),answer(id,m)]),...(two?[gap(id)]:[]),id,key,...groupCodes]);
+  const rows=ordered.map(id=>[t(record.en,record.fr),t("Public Service Employee Survey","Sondage auprès des fonctionnaires fédéraux"),"2024",names.get(id)||id,q.id,t(q.en,q.fr).trim(),label,...p.members.flatMap(m=>[value(id,m)??missingResult(answer(id,m)),answer(id,m)]),...(two?[gap(id)]:[]),id,key,...groupCodes]);
   const quote=x=>'"'+String(x===null?t("Unavailable","Indisponible"):x??"").replace(/"/g,'""')+'"';
   const csv="\ufeff"+[header,...rows].map(r=>r.map(quote).join(",")).join("\r\n");
   const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=el("a");a.href=url;a.download="gc-equity-"+slug+"-"+q.id+"-branch-comparison-"+(fr()?"fr":"en")+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -173,7 +184,7 @@ function heatmap(p,chosen,lookup,columns,names,q){
  const wrap=el("div");wrap.className="table-scroll";wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label",t("Scrollable heatmap table","Tableau de la carte thermique avec défilement"));wrap.style.cssText="overflow-x:auto;max-width:100%";
  const table=el("table");table.style.cssText="border-collapse:collapse;width:100%;min-width:27rem";table.append(el("caption",label));const head=el("thead"),hr=el("tr");for(const label of [t("Branch","Direction"),...p.members.map(m=>t(meta.demographics[m].en,meta.demographics[m].fr).trim())]){const th=el("th",label);th.scope="col";hr.append(th)}head.append(hr);table.append(head);const body=el("tbody");
  for(const id of chosen){const tr=el("tr"),th=el("th",names.get(id)||id);th.scope="row";th.style.cssText="position:sticky;left:0;z-index:1;background:Canvas;color:CanvasText;min-width:9rem";tr.append(th);
-  for(const m of p.members){const row=lookup.get(id+"|"+m),v=row?.[i],ok=valid(v,true),td=el("td",ok?format(v,true)+(percent?t("%"," %"):" / 100"):t("Unavailable","Indisponible"));td.style.cssText="text-align:center;padding:.6rem;min-width:7rem";if(ok){const colors=[["#EAF3FB","#142C46"],["#BCD2E8","#142C46"],["#88ACD0","#142C46"],["#2D6099","#fff"],["#143759","#fff"]],bin=Math.min(4,Math.floor(Number(v)/20));td.style.backgroundColor=colors[bin][0];td.style.color=colors[bin][1];const small=el("div",valid(row[n],false)?t("Responses: ","Réponses : ")+format(row[n],false):t("Count unavailable","Nombre indisponible"));small.style.fontSize=".82em";td.append(small)}tr.append(td)}body.append(tr)}
+  for(const m of p.members){const row=lookup.get(id+"|"+m),v=row?.[i],ok=valid(v,true),td=el("td",ok?format(v,true)+(percent?t("%"," %"):" / 100"):missingResult(row?.[n]));td.style.cssText="text-align:center;padding:.6rem;min-width:7rem";if(ok){const colors=[["#EAF3FB","#142C46"],["#BCD2E8","#142C46"],["#88ACD0","#142C46"],["#2D6099","#fff"],["#143759","#fff"]],bin=Math.min(4,Math.floor(Number(v)/20));td.style.backgroundColor=colors[bin][0];td.style.color=colors[bin][1];const small=el("div",valid(row[n],false)?t("Responses: ","Réponses : ")+format(row[n],false):t("Count unavailable","Nombre indisponible"));small.style.fontSize=".82em";td.append(small)}tr.append(td)}body.append(tr)}
  table.append(body);wrap.append(table);box.append(wrap);return box
 }
 /* ISC uses the same open branch visual as its three employee-group pages.
@@ -234,8 +245,8 @@ function results(){
    const tr=el("tr"),r=lookup.get(id+"|"+member),groupName=t(meta.demographics[member].en,meta.demographics[member].fr).trim();
    if(i===0){const th=el("th",names.get(id)||id);th.scope="rowgroup";th.rowSpan=p.members.length;th.style.cssText=sticky+"z-index:1;background:Canvas;color:CanvasText;min-width:9rem;overflow-wrap:anywhere;word-break:normal";tr.append(th)}
    const g=el("th",groupName);g.scope="row";g.style.cssText="min-width:7rem;overflow-wrap:normal;word-break:normal";tr.append(g);
-   const cells=columns.map(([name,,,percent])=>valid(r?.[field(name)],percent)?Number(r[field(name)]):format(null));
-   for(const [name,,,percent] of columns){const td=el("td",format(r?.[field(name)],percent));td.style.whiteSpace="nowrap";tr.append(td)}
+   const cells=columns.map(([name,,,percent])=>valid(r?.[field(name)],percent)?Number(r[field(name)]):missingResult(r?.[field("ANSCOUNT")]));
+   columns.forEach(([, , ,percent],j)=>{const cell=cells[j],td=el("td",typeof cell==="number"?format(cell,percent):cell);tr.append(td)});
    visual.push([names.get(id)||id,groupName,...cells]);
    if(published(r))count++;
    body.append(tr);
@@ -299,7 +310,7 @@ function watch(){
  observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer?.disconnect();observer=null;load()}},{rootMargin:"200px 0px"});
  observer.observe(root);
 }
-async function load(){if(loading||rows||!record)return;observer?.disconnect();observer=null;loading=true;err=false;render();try{const [m,res]=await Promise.all([get("assets/department-branch-definitions.json"),fetch(new URL("data/pses-2024-branches/"+record.id+".json.gz",base))]);if(!res.ok)throw Error("Source unavailable");const bytes=await res.arrayBuffer();const view=new Uint8Array(bytes),gz=view[0]===31&&view[1]===139;if(gz&&typeof DecompressionStream!=="function")throw Error("Browser does not support gzip");const raw=gz?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text():new TextDecoder().decode(bytes);const data=JSON.parse(raw);if(!Array.isArray(data)||!data.every(r=>Array.isArray(r)&&r.length>=3+m.schema.length))throw Error("Unexpected source format");meta=m;rows=data;chooseDefaults()}catch(e){err=true;rows=undefined}finally{loading=false;render();if(rows&&location.hash==="#branch-results")root.scrollIntoView({block:"start"})}}
+async function load(){if(loading||rows||!record)return;observer?.disconnect();observer=null;loading=true;err=false;render();try{const [m,res]=await Promise.all([get("assets/department-branch-definitions.json"),fetch(new URL("data/pses-2024-branches/"+record.id+".json.gz",base))]);if(!res.ok)throw Error("Source unavailable");const bytes=await res.arrayBuffer();const view=new Uint8Array(bytes),gz=view[0]===31&&view[1]===139;if(gz&&typeof DecompressionStream!=="function")throw Error("Browser does not support gzip");const raw=gz?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text():new TextDecoder().decode(bytes);const data=JSON.parse(raw);if(!Array.isArray(data)||!data.every(r=>Array.isArray(r)&&r.length>=3+m.schema.length))throw Error("Unexpected source format");if(!m.schema.includes("ANSCOUNT"))throw Error("Missing answer count");meta=m;rows=data.map(branchResults);chooseDefaults()}catch(e){err=true;rows=undefined}finally{loading=false;render();if(rows&&location.hash==="#branch-results")root.scrollIntoView({block:"start"})}}
 window.addEventListener("hashchange",()=>{if(SECTION_IDS.includes(location.hash.slice(1)))load()});
 mount();render();get("assets/department-branch-index.json").then(d=>{record=d[slug];known=true;render()}).catch(()=>{known=true;root.replaceChildren(el("p",t("Branch coverage could not be checked. Reload the page to retry.","La couverture des données par direction n’a pas pu être vérifiée. Rechargez la page.")))});
 document.addEventListener("gce-department-coverage-updated",()=>{mount();render()});
