@@ -707,7 +707,11 @@ function publicTables(){
    L('Each percentage is the group’s share of the employees at that stage (workforce, hires, promotions or separations); the denominators differ. These are not individual promotion or separation rates.','Chaque pourcentage représente la part du groupe dans une population différente (effectif, embauches, promotions ou départs). Il ne s’agit pas de taux individuels de promotion ou de départ.'),
    table(L('Published employment cycle by equity group, 2024–25','Cycle de l’emploi publié selon le groupe, 2024-2025'),
    [L('Group','Groupe'),L('Workforce share (%)','Part de l’effectif (%)'),L('Share of hires (%)','Part des embauches (%)'),L('Share of promotions (%)','Part des promotions (%)'),L('Share of separations (%)','Part des départs (%)')],
-   k.map(g=>[groupWord(g),P(f[g]?.rep),P(f[g]?.h),P(f[g]?.p),P(f[g]?.s)]),'public-workforce-flow'),
+   k.map(g=>{
+    // The display key for Black employees differs from the published flow series key.
+    const flow=f[g==='b'?'black':g];
+    return [groupWord(g),P(flow?.rep),P(flow?.h),P(flow?.p),P(flow?.s)];
+   }),'public-workforce-flow'),
    L('Treasury Board 2024–25 Employment Equity demographic snapshot','Aperçu démographique de l’équité en matière d’emploi 2024-2025'),source.tbs);
  }
  // Public Service Employee Survey: group-specific responses with overall comparison.
@@ -879,12 +883,12 @@ function populatePicker(){
   const key=norm(name),canonical=D.cta.organizations.find(o=>rawNorm(o.name_en)===key)?.name_en;
   if(!unique.has(key))unique.set(key,canonical||name);
  }
- const names=(D.departmentPages?.organizations.filter(o=>o.id!=="youth"&&!D.departmentPages?.redirects?.[o.id]).map(o=>o.en)||[...unique.values()]).sort((a,b)=>deptName(a).localeCompare(deptName(b),lang()?'fr':'en'));
+ const names=(D.departmentPages?.organizations.filter(o=>o.id!=="youth"&&(!D.departmentPages?.redirects?.[o.id]||D.departmentPages?.folded?.[o.id])).map(o=>o.en)||[...unique.values()]).sort((a,b)=>deptName(a).localeCompare(deptName(b),lang()?'fr':'en'));
  organizationNames=names;
  const picker=$('org-picker'),params=new URL(location.href).searchParams;const requested=params.get('org')||params.get('dept')||'';const requestedPage=D.departmentPages?.organizations.find(o=>o.id===departmentLinkID(requested));const old=picker.value||selected||requestedPage?.en||requested;
  picker.innerHTML='<option value="">'+escape(L('Select a department or agency','Sélectionner un ministère ou organisme'))+'</option>'+names.map(n=>'<option value="'+escape(n)+'">'+escape(deptName(n))+'</option>').join('');
  const oldRecord=D.departmentPages?.organizations.find(o=>norm(o.en)===norm(old));
- const canonicalId=oldRecord&&D.departmentPages?.redirects?.[oldRecord.id];
+ const canonicalId=oldRecord&&!D.departmentPages?.folded?.[oldRecord.id]&&D.departmentPages?.redirects?.[oldRecord.id];
  const canonicalName=canonicalId?D.departmentPages.organizations.find(o=>o.id===canonicalId)?.en:old;
  const match=names.find(n=>norm(n)===norm(canonicalName));
  if(match){picker.value=match;selected=match;}
@@ -894,7 +898,7 @@ function organizationMatches(q){
  // Rank: 0 exact acronym or exact name, 1 name starts with the query, 2 query appears in a name.
  // Acronyms count only as whole exact matches so short codes add no noise.
  const formerlyBy=new Map();
- for(const [from,to] of Object.entries(D.departmentPages?.redirects||{})){const label=D.departmentPages.organizations.find(o=>o.id===from)?.en||from;if(!formerlyBy.has(to))formerlyBy.set(to,[]);formerlyBy.get(to).push(label);}
+ for(const [from,to] of Object.entries(D.departmentPages?.redirects||{})){if(D.departmentPages?.folded?.[from])continue;const label=D.departmentPages.organizations.find(o=>o.id===from)?.en||from;if(!formerlyBy.has(to))formerlyBy.set(to,[]);formerlyBy.get(to).push(label);}
  const ranked=[];
  organizationNames.forEach((n,index)=>{
   const profile=D.departmentPages?.organizations.find(o=>o.en===n),formerly=formerlyBy.get(profile?.id)||[];

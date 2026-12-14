@@ -18,6 +18,9 @@ function mount(){const bar=document.getElementById('gce-global-shell');if(!bar||
  const mq=matchMedia('(max-width:720px)');const place=()=>{if(mq.matches){menu.append(row);}else{menu.open=false;inner.append(row);}};mq.addEventListener('change',place);place();
  const words=()=>{const fr=document.documentElement.lang.startsWith('fr');accS.textContent=fr?'Accessibilité':'Accessibility';menuS.textContent='Menu';};words();
  new MutationObserver(words).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ // ARAN's identity line spans the window. On pages whose body is inset (a margin or a centred width), widen the header to the window.
+ let bled=false;const bleed=()=>{const st=bar.style;if(bled)for(const k of ['margin-left','width','max-width','box-sizing'])st.removeProperty(k);bled=false;const r=bar.getBoundingClientRect(),w=document.documentElement.clientWidth;if(Math.abs(r.left)<=1&&Math.abs(r.width-w)<=1)return;bled=true;st.setProperty('box-sizing','border-box','important');st.setProperty('max-width','none','important');st.setProperty('width',w+'px','important');st.setProperty('margin-left',(parseFloat(getComputedStyle(bar).marginLeft)-r.left)+'px','important');};
+ bleed();addEventListener('resize',()=>requestAnimationFrame(bleed));addEventListener('load',bleed);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){for(const d of [acc,menu])if(d.open){d.open=false;d.querySelector('summary').focus();}}});
  return true;}
 if(!mount()){const o=new MutationObserver(()=>{if(mount())o.disconnect();});o.observe(document.body,{childList:true,subtree:true});setTimeout(()=>o.disconnect(),10000);}

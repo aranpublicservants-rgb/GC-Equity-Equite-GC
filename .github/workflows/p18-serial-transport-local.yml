@@ -1,0 +1,31 @@
+name: Priority 18 local browser transport
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/p18-serial-transport-local.yml'
+      - 'tests/p18-serial-local/**'
+permissions:
+  contents: read
+jobs:
+  loopback:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the pinned Chromium runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Check native downloads, redirects and rate limits on loopback only
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          node tests/p18-serial-local/serial-transport-localproof.cjs
+          node tests/p18-serial-local/split-acceptance-local.cjs
+          node --check tests/p18-serial-local/split-acceptance-public.cjs
