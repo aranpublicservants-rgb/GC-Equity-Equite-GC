@@ -1,0 +1,1293 @@
+{
+  "source": "GC-0053",
+  "surveyPeriod": "2022-23",
+  "measures": {
+    "Q17": {
+      "publishedField": "AGREE",
+      "answerCodes": [
+        1,
+        2
+      ]
+    },
+    "Q72b": {
+      "publishedField": "AGREE",
+      "answerCodes": [
+        4,
+        5
+      ]
+    }
+  },
+  "federalReference": {
+    "publishedLevel1id": "0",
+    "name": [
+      "Federal public service",
+      "Fonction publique fédérale"
+    ],
+    "year": "2022-23",
+    "Q17": {
+      "publishedPercent": 73,
+      "publishedRoundedResponseCount": 189480
+    },
+    "Q72b": {
+      "publishedPercent": 27,
+      "publishedRoundedResponseCount": 188540
+    },
+    "suppliedSeparately": true
+  },
+  "rows": [
+    {
+      "organizationCode": 1,
+      "organizationName": [
+        "Canada Revenue Agency",
+        "Agence du revenu du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 82,
+        "publishedRoundedResponseCount": 35755,
+        "publicationStatus": "published",
+        "pubLevel1id": "1"
+      },
+      "Q72b": {
+        "publishedPercent": 21,
+        "publishedRoundedResponseCount": 35585,
+        "publicationStatus": "published",
+        "pubLevel1id": "1"
+      }
+    },
+    {
+      "organizationCode": 2,
+      "organizationName": [
+        "Employment and Social Development Canada",
+        "Emploi et Développement social Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 76,
+        "publishedRoundedResponseCount": 21240,
+        "publicationStatus": "published",
+        "pubLevel1id": "2"
+      },
+      "Q72b": {
+        "publishedPercent": 27,
+        "publishedRoundedResponseCount": 21130,
+        "publicationStatus": "published",
+        "pubLevel1id": "2"
+      }
+    },
+    {
+      "organizationCode": 3,
+      "organizationName": [
+        "Department of National Defence",
+        "Ministère de la Défense nationale"
+      ],
+      "Q17": {
+        "publishedPercent": 73,
+        "publishedRoundedResponseCount": 12675,
+        "publicationStatus": "published",
+        "pubLevel1id": "3"
+      },
+      "Q72b": {
+        "publishedPercent": 24,
+        "publishedRoundedResponseCount": 12615,
+        "publicationStatus": "published",
+        "pubLevel1id": "3"
+      }
+    },
+    {
+      "organizationCode": 4,
+      "organizationName": [
+        "Correctional Service of Canada",
+        "Service correctionnel du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 68,
+        "publishedRoundedResponseCount": 6690,
+        "publicationStatus": "published",
+        "pubLevel1id": "4"
+      },
+      "Q72b": {
+        "publishedPercent": 30,
+        "publishedRoundedResponseCount": 6665,
+        "publicationStatus": "published",
+        "pubLevel1id": "4"
+      }
+    },
+    {
+      "organizationCode": 5,
+      "organizationName": [
+        "Fisheries and Oceans Canada",
+        "Pêches et Océans Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 69,
+        "publishedRoundedResponseCount": 6765,
+        "publicationStatus": "published",
+        "pubLevel1id": "5"
+      },
+      "Q72b": {
+        "publishedPercent": 27,
+        "publishedRoundedResponseCount": 6730,
+        "publicationStatus": "published",
+        "pubLevel1id": "5"
+      }
+    },
+    {
+      "organizationCode": 6,
+      "organizationName": [
+        "Health Canada",
+        "Santé Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 71,
+        "publishedRoundedResponseCount": 5580,
+        "publicationStatus": "published",
+        "pubLevel1id": "6"
+      },
+      "Q72b": {
+        "publishedPercent": 30,
+        "publishedRoundedResponseCount": 5545,
+        "publicationStatus": "published",
+        "pubLevel1id": "6"
+      }
+    },
+    {
+      "organizationCode": 7,
+      "organizationName": [
+        "Public Services and Procurement Canada",
+        "Services publics et Approvisionnement Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 75,
+        "publishedRoundedResponseCount": 9505,
+        "publicationStatus": "published",
+        "pubLevel1id": "7"
+      },
+      "Q72b": {
+        "publishedPercent": 26,
+        "publishedRoundedResponseCount": 9465,
+        "publicationStatus": "published",
+        "pubLevel1id": "7"
+      }
+    },
+    {
+      "organizationCode": 8,
+      "organizationName": [
+        "Statistics Canada",
+        "Statistique Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 74,
+        "publishedRoundedResponseCount": 4330,
+        "publicationStatus": "published",
+        "pubLevel1id": "8"
+      },
+      "Q72b": {
+        "publishedPercent": 26,
+        "publishedRoundedResponseCount": 4305,
+        "publicationStatus": "published",
+        "pubLevel1id": "8"
+      }
+    },
+    {
+      "organizationCode": 9,
+      "organizationName": [
+        "Agriculture and Agri-Food Canada",
+        "Agriculture et Agroalimentaire Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 71,
+        "publishedRoundedResponseCount": 2960,
+        "publicationStatus": "published",
+        "pubLevel1id": "9"
+      },
+      "Q72b": {
+        "publishedPercent": 25,
+        "publishedRoundedResponseCount": 2945,
+        "publicationStatus": "published",
+        "pubLevel1id": "9"
+      }
+    },
+    {
+      "organizationCode": 10,
+      "organizationName": [
+        "Innovation, Science and Economic Development Canada",
+        "Innovation, Sciences et Développement économique Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 74,
+        "publishedRoundedResponseCount": 4005,
+        "publicationStatus": "published",
+        "pubLevel1id": "10"
+      },
+      "Q72b": {
+        "publishedPercent": 26,
+        "publishedRoundedResponseCount": 3990,
+        "publicationStatus": "published",
+        "pubLevel1id": "10"
+      }
+    },
+    {
+      "organizationCode": 11,
+      "organizationName": [
+        "Environment and Climate Change Canada",
+        "Environnement et Changement climatique Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 68,
+        "publishedRoundedResponseCount": 4490,
+        "publicationStatus": "published",
+        "pubLevel1id": "11"
+      },
+      "Q72b": {
+        "publishedPercent": 31,
+        "publishedRoundedResponseCount": 4470,
+        "publicationStatus": "published",
+        "pubLevel1id": "11"
+      }
+    },
+    {
+      "organizationCode": 12,
+      "organizationName": [
+        "Transport Canada",
+        "Transports Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 70,
+        "publishedRoundedResponseCount": 3730,
+        "publicationStatus": "published",
+        "pubLevel1id": "12"
+      },
+      "Q72b": {
+        "publishedPercent": 28,
+        "publishedRoundedResponseCount": 3715,
+        "publicationStatus": "published",
+        "pubLevel1id": "12"
+      }
+    },
+    {
+      "organizationCode": 13,
+      "organizationName": [
+        "Immigration, Refugee and Citizenship Canada",
+        "Immigration, Réfugiés et Citoyenneté Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 74,
+        "publishedRoundedResponseCount": 5285,
+        "publicationStatus": "published",
+        "pubLevel1id": "13"
+      },
+      "Q72b": {
+        "publishedPercent": 28,
+        "publishedRoundedResponseCount": 5260,
+        "publicationStatus": "published",
+        "pubLevel1id": "13"
+      }
+    },
+    {
+      "organizationCode": 14,
+      "organizationName": [
+        "Global Affairs Canada",
+        "Affaires mondiales Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 58,
+        "publishedRoundedResponseCount": 4375,
+        "publicationStatus": "published",
+        "pubLevel1id": "14"
+      },
+      "Q72b": {
+        "publishedPercent": 40,
+        "publishedRoundedResponseCount": 4355,
+        "publicationStatus": "published",
+        "pubLevel1id": "14"
+      }
+    },
+    {
+      "organizationCode": 15,
+      "organizationName": [
+        "Natural Resources Canada",
+        "Ressources naturelles Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 67,
+        "publishedRoundedResponseCount": 2915,
+        "publicationStatus": "published",
+        "pubLevel1id": "15"
+      },
+      "Q72b": {
+        "publishedPercent": 29,
+        "publishedRoundedResponseCount": 2900,
+        "publicationStatus": "published",
+        "pubLevel1id": "15"
+      }
+    },
+    {
+      "organizationCode": 16,
+      "organizationName": [
+        "Royal Canadian Mounted Police",
+        "Gendarmerie royale du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 72,
+        "publishedRoundedResponseCount": 4385,
+        "publicationStatus": "published",
+        "pubLevel1id": "16"
+      },
+      "Q72b": {
+        "publishedPercent": 26,
+        "publishedRoundedResponseCount": 4370,
+        "publicationStatus": "published",
+        "pubLevel1id": "16"
+      }
+    },
+    {
+      "organizationCode": 17,
+      "organizationName": [
+        "Indigenous Services Canada",
+        "Services aux autochtones Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 66,
+        "publishedRoundedResponseCount": 3210,
+        "publicationStatus": "published",
+        "pubLevel1id": "17"
+      },
+      "Q72b": {
+        "publishedPercent": 33,
+        "publishedRoundedResponseCount": 3195,
+        "publicationStatus": "published",
+        "pubLevel1id": "17"
+      }
+    },
+    {
+      "organizationCode": 18,
+      "organizationName": [
+        "Veterans Affairs Canada",
+        "Anciens Combattants Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 65,
+        "publishedRoundedResponseCount": 2030,
+        "publicationStatus": "published",
+        "pubLevel1id": "18"
+      },
+      "Q72b": {
+        "publishedPercent": 33,
+        "publishedRoundedResponseCount": 2010,
+        "publicationStatus": "published",
+        "pubLevel1id": "18"
+      }
+    },
+    {
+      "organizationCode": 19,
+      "organizationName": [
+        "Department of Justice",
+        "Ministère de la Justice"
+      ],
+      "Q17": {
+        "publishedPercent": 57,
+        "publishedRoundedResponseCount": 3045,
+        "publicationStatus": "published",
+        "pubLevel1id": "19"
+      },
+      "Q72b": {
+        "publishedPercent": 41,
+        "publishedRoundedResponseCount": 3035,
+        "publicationStatus": "published",
+        "pubLevel1id": "19"
+      }
+    },
+    {
+      "organizationCode": 20,
+      "organizationName": [
+        "Canadian Heritage",
+        "Patrimoine canadien"
+      ],
+      "Q17": {
+        "publishedPercent": 69,
+        "publishedRoundedResponseCount": 1280,
+        "publicationStatus": "published",
+        "pubLevel1id": "20"
+      },
+      "Q72b": {
+        "publishedPercent": 34,
+        "publishedRoundedResponseCount": 1275,
+        "publicationStatus": "published",
+        "pubLevel1id": "20"
+      }
+    },
+    {
+      "organizationCode": 21,
+      "organizationName": [
+        "Public Service Commission of Canada",
+        "Commission de la fonction publique du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 74,
+        "publishedRoundedResponseCount": 600,
+        "publicationStatus": "published",
+        "pubLevel1id": "21"
+      },
+      "Q72b": {
+        "publishedPercent": 28,
+        "publishedRoundedResponseCount": 595,
+        "publicationStatus": "published",
+        "pubLevel1id": "21"
+      }
+    },
+    {
+      "organizationCode": 22,
+      "organizationName": [
+        "Crown-Indigenous Relations and Northern Affairs",
+        "Relations Couronne-Autochtones et des Affaires du Nord"
+      ],
+      "Q17": {
+        "publishedPercent": 65,
+        "publishedRoundedResponseCount": 1135,
+        "publicationStatus": "published",
+        "pubLevel1id": "22"
+      },
+      "Q72b": {
+        "publishedPercent": 36,
+        "publishedRoundedResponseCount": 1125,
+        "publicationStatus": "published",
+        "pubLevel1id": "22"
+      }
+    },
+    {
+      "organizationCode": 23,
+      "organizationName": [
+        "Immigration and Refugee Board of Canada",
+        "Commission de l'immigration et du statut de réfugié du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 68,
+        "publishedRoundedResponseCount": 1205,
+        "publicationStatus": "published",
+        "pubLevel1id": "23"
+      },
+      "Q72b": {
+        "publishedPercent": 36,
+        "publishedRoundedResponseCount": 1195,
+        "publicationStatus": "published",
+        "pubLevel1id": "23"
+      }
+    },
+    {
+      "organizationCode": 24,
+      "organizationName": [
+        "Department of Finance Canada",
+        "Ministère des Finances Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 60,
+        "publishedRoundedResponseCount": 540,
+        "publicationStatus": "published",
+        "pubLevel1id": "24"
+      },
+      "Q72b": {
+        "publishedPercent": 37,
+        "publishedRoundedResponseCount": 535,
+        "publicationStatus": "published",
+        "pubLevel1id": "24"
+      }
+    },
+    {
+      "organizationCode": 25,
+      "organizationName": [
+        "Canadian Grain Commission",
+        "Commission canadienne des grains"
+      ],
+      "Q17": {
+        "publishedPercent": 77,
+        "publishedRoundedResponseCount": 330,
+        "publicationStatus": "published",
+        "pubLevel1id": "25"
+      },
+      "Q72b": {
+        "publishedPercent": 26,
+        "publishedRoundedResponseCount": 330,
+        "publicationStatus": "published",
+        "pubLevel1id": "25"
+      }
+    },
+    {
+      "organizationCode": 26,
+      "organizationName": [
+        "Treasury Board of Canada Secretariat",
+        "Secrétariat du Conseil du Trésor du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 66,
+        "publishedRoundedResponseCount": 1760,
+        "publicationStatus": "published",
+        "pubLevel1id": "26"
+      },
+      "Q72b": {
+        "publishedPercent": 31,
+        "publishedRoundedResponseCount": 1750,
+        "publicationStatus": "published",
+        "pubLevel1id": "26"
+      }
+    },
+    {
+      "organizationCode": 28,
+      "organizationName": [
+        "Privy Council Office",
+        "Bureau du Conseil privé"
+      ],
+      "Q17": {
+        "publishedPercent": 60,
+        "publishedRoundedResponseCount": 710,
+        "publicationStatus": "published",
+        "pubLevel1id": "28"
+      },
+      "Q72b": {
+        "publishedPercent": 31,
+        "publishedRoundedResponseCount": 710,
+        "publicationStatus": "published",
+        "pubLevel1id": "28"
+      }
+    },
+    {
+      "organizationCode": 30,
+      "organizationName": [
+        "Courts Administration Service",
+        "Service administratif des tribunaux judiciaires"
+      ],
+      "Q17": {
+        "publishedPercent": 69,
+        "publishedRoundedResponseCount": 325,
+        "publicationStatus": "published",
+        "pubLevel1id": "30"
+      },
+      "Q72b": {
+        "publishedPercent": 33,
+        "publishedRoundedResponseCount": 325,
+        "publicationStatus": "published",
+        "pubLevel1id": "30"
+      }
+    },
+    {
+      "organizationCode": 31,
+      "organizationName": [
+        "Canadian Radio-television and Telecommunications Commission",
+        "Conseil de la radiodiffusion et des télécommunications canadiennes"
+      ],
+      "Q17": {
+        "publishedPercent": 84,
+        "publishedRoundedResponseCount": 340,
+        "publicationStatus": "published",
+        "pubLevel1id": "31"
+      },
+      "Q72b": {
+        "publishedPercent": 21,
+        "publishedRoundedResponseCount": 340,
+        "publicationStatus": "published",
+        "pubLevel1id": "31"
+      }
+    },
+    {
+      "organizationCode": 32,
+      "organizationName": [
+        "Atlantic Canada Opportunities Agency",
+        "Agence de promotion économique du Canada atlantique"
+      ],
+      "Q17": {
+        "publishedPercent": 76,
+        "publishedRoundedResponseCount": 480,
+        "publicationStatus": "published",
+        "pubLevel1id": "32"
+      },
+      "Q72b": {
+        "publishedPercent": 23,
+        "publishedRoundedResponseCount": 475,
+        "publicationStatus": "published",
+        "pubLevel1id": "32"
+      }
+    },
+    {
+      "organizationCode": 33,
+      "organizationName": [
+        "Canadian Space Agency",
+        "Agence spatiale canadienne"
+      ],
+      "Q17": {
+        "publishedPercent": 64,
+        "publishedRoundedResponseCount": 540,
+        "publicationStatus": "published",
+        "pubLevel1id": "33"
+      },
+      "Q72b": {
+        "publishedPercent": 36,
+        "publishedRoundedResponseCount": 535,
+        "publicationStatus": "published",
+        "pubLevel1id": "33"
+      }
+    },
+    {
+      "organizationCode": 34,
+      "organizationName": [
+        "Canada Economic Development for Quebec Regions",
+        "Développement économique Canada pour les régions du Québec"
+      ],
+      "Q17": {
+        "publishedPercent": 65,
+        "publishedRoundedResponseCount": 310,
+        "publicationStatus": "published",
+        "pubLevel1id": "34"
+      },
+      "Q72b": {
+        "publishedPercent": 40,
+        "publishedRoundedResponseCount": 305,
+        "publicationStatus": "published",
+        "pubLevel1id": "34"
+      }
+    },
+    {
+      "organizationCode": 35,
+      "organizationName": [
+        "Canadian Institutes of Health Research",
+        "Instituts de recherche en santé du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 72,
+        "publishedRoundedResponseCount": 385,
+        "publicationStatus": "published",
+        "pubLevel1id": "35"
+      },
+      "Q72b": {
+        "publishedPercent": 32,
+        "publishedRoundedResponseCount": 380,
+        "publicationStatus": "published",
+        "pubLevel1id": "35"
+      }
+    },
+    {
+      "organizationCode": 36,
+      "organizationName": [
+        "Parole Board of Canada",
+        "Commission des libérations conditionnelles du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 68,
+        "publishedRoundedResponseCount": 350,
+        "publicationStatus": "published",
+        "pubLevel1id": "36"
+      },
+      "Q72b": {
+        "publishedPercent": 30,
+        "publishedRoundedResponseCount": 350,
+        "publicationStatus": "published",
+        "pubLevel1id": "36"
+      }
+    },
+    {
+      "organizationCode": 37,
+      "organizationName": [
+        "Shared Services Canada",
+        "Services Partagés Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 77,
+        "publishedRoundedResponseCount": 4260,
+        "publicationStatus": "published",
+        "pubLevel1id": "37"
+      },
+      "Q72b": {
+        "publishedPercent": 23,
+        "publishedRoundedResponseCount": 4230,
+        "publicationStatus": "published",
+        "pubLevel1id": "37"
+      }
+    },
+    {
+      "organizationCode": 39,
+      "organizationName": [
+        "Transportation Safety Board of Canada",
+        "Bureau de la sécurité des transports du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 72,
+        "publishedRoundedResponseCount": 170,
+        "publicationStatus": "published",
+        "pubLevel1id": "39"
+      },
+      "Q72b": {
+        "publishedPercent": 27,
+        "publishedRoundedResponseCount": 170,
+        "publicationStatus": "published",
+        "pubLevel1id": "39"
+      }
+    },
+    {
+      "organizationCode": 40,
+      "organizationName": [
+        "Office of the Chief Electoral Officer",
+        "Bureau du Directeur général des élections"
+      ],
+      "Q17": {
+        "publishedPercent": 82,
+        "publishedRoundedResponseCount": 630,
+        "publicationStatus": "published",
+        "pubLevel1id": "40"
+      },
+      "Q72b": {
+        "publishedPercent": 19,
+        "publishedRoundedResponseCount": 630,
+        "publicationStatus": "published",
+        "pubLevel1id": "40"
+      }
+    },
+    {
+      "organizationCode": 41,
+      "organizationName": [
+        "Canadian Human Rights Commission",
+        "Commission canadienne des droits de la personne"
+      ],
+      "Q17": {
+        "publishedPercent": 73,
+        "publishedRoundedResponseCount": 205,
+        "publicationStatus": "published",
+        "pubLevel1id": "41"
+      },
+      "Q72b": {
+        "publishedPercent": 33,
+        "publishedRoundedResponseCount": 205,
+        "publicationStatus": "published",
+        "pubLevel1id": "41"
+      }
+    },
+    {
+      "organizationCode": 42,
+      "organizationName": [
+        "Office of the Commissioner of Official Languages",
+        "Commissariat aux langues officielles"
+      ],
+      "Q17": {
+        "publishedPercent": 77,
+        "publishedRoundedResponseCount": 135,
+        "publicationStatus": "published",
+        "pubLevel1id": "42"
+      },
+      "Q72b": {
+        "publishedPercent": 26,
+        "publishedRoundedResponseCount": 135,
+        "publicationStatus": "published",
+        "pubLevel1id": "42"
+      }
+    },
+    {
+      "organizationCode": 46,
+      "organizationName": [
+        "Public Prosecution Service of Canada",
+        "Service des poursuites pénales du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 54,
+        "publishedRoundedResponseCount": 595,
+        "publicationStatus": "published",
+        "pubLevel1id": "46"
+      },
+      "Q72b": {
+        "publishedPercent": 42,
+        "publishedRoundedResponseCount": 590,
+        "publicationStatus": "published",
+        "pubLevel1id": "46"
+      }
+    },
+    {
+      "organizationCode": 47,
+      "organizationName": [
+        "Impact Assessment Agency of Canada",
+        "Agence d'évaluation d'impact du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 72,
+        "publishedRoundedResponseCount": 310,
+        "publicationStatus": "published",
+        "pubLevel1id": "47"
+      },
+      "Q72b": {
+        "publishedPercent": 32,
+        "publishedRoundedResponseCount": 310,
+        "publicationStatus": "published",
+        "pubLevel1id": "47"
+      }
+    },
+    {
+      "organizationCode": 50,
+      "organizationName": [
+        "National Research Council Canada (NRC)",
+        "Conseil national de recherches Canada (CNRC)"
+      ],
+      "Q17": {
+        "publishedPercent": 66,
+        "publishedRoundedResponseCount": 2715,
+        "publicationStatus": "published",
+        "pubLevel1id": "50"
+      },
+      "Q72b": {
+        "publishedPercent": 27,
+        "publishedRoundedResponseCount": 2700,
+        "publicationStatus": "published",
+        "pubLevel1id": "50"
+      }
+    },
+    {
+      "organizationCode": 52,
+      "organizationName": [
+        "Office of the Auditor General of Canada",
+        "Bureau du vérificateur général du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 61,
+        "publishedRoundedResponseCount": 540,
+        "publicationStatus": "published",
+        "pubLevel1id": "52"
+      },
+      "Q72b": {
+        "publishedPercent": 38,
+        "publishedRoundedResponseCount": 535,
+        "publicationStatus": "published",
+        "pubLevel1id": "52"
+      }
+    },
+    {
+      "organizationCode": 53,
+      "organizationName": [
+        "Public Safety Canada",
+        "Sécurité publique Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 62,
+        "publishedRoundedResponseCount": 930,
+        "publicationStatus": "published",
+        "pubLevel1id": "53"
+      },
+      "Q72b": {
+        "publishedPercent": 37,
+        "publishedRoundedResponseCount": 920,
+        "publicationStatus": "published",
+        "pubLevel1id": "53"
+      }
+    },
+    {
+      "organizationCode": 54,
+      "organizationName": [
+        "Canadian Transportation Agency",
+        "Office des transports du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 81,
+        "publishedRoundedResponseCount": 180,
+        "publicationStatus": "published",
+        "pubLevel1id": "54"
+      },
+      "Q72b": {
+        "publishedPercent": 25,
+        "publishedRoundedResponseCount": 180,
+        "publicationStatus": "published",
+        "pubLevel1id": "54"
+      }
+    },
+    {
+      "organizationCode": 56,
+      "organizationName": [
+        "Social Sciences and Humanities Research Council",
+        "Conseil de recherches en sciences humaines"
+      ],
+      "Q17": {
+        "publishedPercent": 74,
+        "publishedRoundedResponseCount": 230,
+        "publicationStatus": "published",
+        "pubLevel1id": "56"
+      },
+      "Q72b": {
+        "publishedPercent": 36,
+        "publishedRoundedResponseCount": 225,
+        "publicationStatus": "published",
+        "pubLevel1id": "56"
+      }
+    },
+    {
+      "organizationCode": 57,
+      "organizationName": [
+        "Financial Consumer Agency of Canada",
+        "Agence de la consommation en matière financière du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 72,
+        "publishedRoundedResponseCount": 165,
+        "publicationStatus": "published",
+        "pubLevel1id": "57"
+      },
+      "Q72b": {
+        "publishedPercent": 32,
+        "publishedRoundedResponseCount": 165,
+        "publicationStatus": "published",
+        "pubLevel1id": "57"
+      }
+    },
+    {
+      "organizationCode": 69,
+      "organizationName": [
+        "Canadian Nuclear Safety Commission",
+        "Commission canadienne de sûreté nucléaire"
+      ],
+      "Q17": {
+        "publishedPercent": 65,
+        "publishedRoundedResponseCount": 690,
+        "publicationStatus": "published",
+        "pubLevel1id": "69"
+      },
+      "Q72b": {
+        "publishedPercent": 33,
+        "publishedRoundedResponseCount": 685,
+        "publicationStatus": "published",
+        "pubLevel1id": "69"
+      }
+    },
+    {
+      "organizationCode": 70,
+      "organizationName": [
+        "Public Health Agency of Canada",
+        "Agence de la santé publique du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 69,
+        "publishedRoundedResponseCount": 2215,
+        "publicationStatus": "published",
+        "pubLevel1id": "70"
+      },
+      "Q72b": {
+        "publishedPercent": 31,
+        "publishedRoundedResponseCount": 2210,
+        "publicationStatus": "published",
+        "pubLevel1id": "70"
+      }
+    },
+    {
+      "organizationCode": 74,
+      "organizationName": [
+        "Library and Archives Canada",
+        "Bibliothèque et archives du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 77,
+        "publishedRoundedResponseCount": 675,
+        "publicationStatus": "published",
+        "pubLevel1id": "74"
+      },
+      "Q72b": {
+        "publishedPercent": 26,
+        "publishedRoundedResponseCount": 670,
+        "publicationStatus": "published",
+        "pubLevel1id": "74"
+      }
+    },
+    {
+      "organizationCode": 75,
+      "organizationName": [
+        "Canada Energy Regulatory",
+        "Régie de l’énergie du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 65,
+        "publishedRoundedResponseCount": 375,
+        "publicationStatus": "published",
+        "pubLevel1id": "75"
+      },
+      "Q72b": {
+        "publishedPercent": 32,
+        "publishedRoundedResponseCount": 370,
+        "publicationStatus": "published",
+        "pubLevel1id": "75"
+      }
+    },
+    {
+      "organizationCode": 76,
+      "organizationName": [
+        "Prairies Economic Development Canada",
+        "Développement économique Canada pour les Prairies"
+      ],
+      "Q17": {
+        "publishedPercent": 65,
+        "publishedRoundedResponseCount": 275,
+        "publicationStatus": "published",
+        "pubLevel1id": "76"
+      },
+      "Q72b": {
+        "publishedPercent": 36,
+        "publishedRoundedResponseCount": 275,
+        "publicationStatus": "published",
+        "pubLevel1id": "76"
+      }
+    },
+    {
+      "organizationCode": 78,
+      "organizationName": [
+        "Canada School of Public Service",
+        "École de la fonction publique du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 83,
+        "publishedRoundedResponseCount": 510,
+        "publicationStatus": "published",
+        "pubLevel1id": "78"
+      },
+      "Q72b": {
+        "publishedPercent": 23,
+        "publishedRoundedResponseCount": 510,
+        "publicationStatus": "published",
+        "pubLevel1id": "78"
+      }
+    },
+    {
+      "organizationCode": 80,
+      "organizationName": [
+        "Office of the Privacy Commissioner of Canada",
+        "Commissariat à la protection de la vie privée du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 71,
+        "publishedRoundedResponseCount": 155,
+        "publicationStatus": "published",
+        "pubLevel1id": "80"
+      },
+      "Q72b": {
+        "publishedPercent": 29,
+        "publishedRoundedResponseCount": 155,
+        "publicationStatus": "published",
+        "pubLevel1id": "80"
+      }
+    },
+    {
+      "organizationCode": 81,
+      "organizationName": [
+        "Natural Sciences and Engineering Research Council",
+        "Conseil de recherches en sciences naturelles et en génie"
+      ],
+      "Q17": {
+        "publishedPercent": 80,
+        "publishedRoundedResponseCount": 370,
+        "publicationStatus": "published",
+        "pubLevel1id": "81"
+      },
+      "Q72b": {
+        "publishedPercent": 24,
+        "publishedRoundedResponseCount": 365,
+        "publicationStatus": "published",
+        "pubLevel1id": "81"
+      }
+    },
+    {
+      "organizationCode": 82,
+      "organizationName": [
+        "Infrastructure Canada",
+        "Infrastructure Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 66,
+        "publishedRoundedResponseCount": 785,
+        "publicationStatus": "published",
+        "pubLevel1id": "82"
+      },
+      "Q72b": {
+        "publishedPercent": 34,
+        "publishedRoundedResponseCount": 780,
+        "publicationStatus": "published",
+        "pubLevel1id": "82"
+      }
+    },
+    {
+      "organizationCode": 83,
+      "organizationName": [
+        "Canada Border Services Agency",
+        "Agence des services frontaliers du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 72,
+        "publishedRoundedResponseCount": 7195,
+        "publicationStatus": "published",
+        "pubLevel1id": "83"
+      },
+      "Q72b": {
+        "publishedPercent": 28,
+        "publishedRoundedResponseCount": 7160,
+        "publicationStatus": "published",
+        "pubLevel1id": "83"
+      }
+    },
+    {
+      "organizationCode": 86,
+      "organizationName": [
+        "Canadian Food Inspection Agency",
+        "Agence canadienne d'inspection des aliments"
+      ],
+      "Q17": {
+        "publishedPercent": 73,
+        "publishedRoundedResponseCount": 3480,
+        "publicationStatus": "published",
+        "pubLevel1id": "86"
+      },
+      "Q72b": {
+        "publishedPercent": 26,
+        "publishedRoundedResponseCount": 3470,
+        "publicationStatus": "published",
+        "pubLevel1id": "86"
+      }
+    },
+    {
+      "organizationCode": 87,
+      "organizationName": [
+        "Financial Transactions and Reports Analysis Centre of Canada",
+        "Centre d'analyse des opérations et déclarations financières du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 67,
+        "publishedRoundedResponseCount": 365,
+        "publicationStatus": "published",
+        "pubLevel1id": "87"
+      },
+      "Q72b": {
+        "publishedPercent": 30,
+        "publishedRoundedResponseCount": 360,
+        "publicationStatus": "published",
+        "pubLevel1id": "87"
+      }
+    },
+    {
+      "organizationCode": 88,
+      "organizationName": [
+        "Parks Canada",
+        "Parcs Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 66,
+        "publishedRoundedResponseCount": 3130,
+        "publicationStatus": "published",
+        "pubLevel1id": "88"
+      },
+      "Q72b": {
+        "publishedPercent": 28,
+        "publishedRoundedResponseCount": 3115,
+        "publicationStatus": "published",
+        "pubLevel1id": "88"
+      }
+    },
+    {
+      "organizationCode": 89,
+      "organizationName": [
+        "Communications Security Establishment Canada",
+        "Centre de la sécurité des télécommunications Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 75,
+        "publishedRoundedResponseCount": 1455,
+        "publicationStatus": "published",
+        "pubLevel1id": "89"
+      },
+      "Q72b": {
+        "publishedPercent": 20,
+        "publishedRoundedResponseCount": 1450,
+        "publicationStatus": "published",
+        "pubLevel1id": "89"
+      }
+    },
+    {
+      "organizationCode": 90,
+      "organizationName": [
+        "Women and Gender Equality",
+        "Femmes et Égalité des genres"
+      ],
+      "Q17": {
+        "publishedPercent": 63,
+        "publishedRoundedResponseCount": 285,
+        "publicationStatus": "published",
+        "pubLevel1id": "90"
+      },
+      "Q72b": {
+        "publishedPercent": 34,
+        "publishedRoundedResponseCount": 280,
+        "publicationStatus": "published",
+        "pubLevel1id": "90"
+      }
+    },
+    {
+      "organizationCode": 91,
+      "organizationName": [
+        "Administrative Tribunals Support Service of Canada",
+        "Service canadien d'appui aux tribunaux administratifs"
+      ],
+      "Q17": {
+        "publishedPercent": 77,
+        "publishedRoundedResponseCount": 505,
+        "publicationStatus": "published",
+        "pubLevel1id": "91"
+      },
+      "Q72b": {
+        "publishedPercent": 25,
+        "publishedRoundedResponseCount": 500,
+        "publicationStatus": "published",
+        "pubLevel1id": "91"
+      }
+    },
+    {
+      "organizationCode": 92,
+      "organizationName": [
+        "National Film Board of Canada",
+        "Office national du film du Canada"
+      ],
+      "Q17": {
+        "publishedPercent": 67,
+        "publishedRoundedResponseCount": 265,
+        "publicationStatus": "published",
+        "pubLevel1id": "92"
+      },
+      "Q72b": {
+        "publishedPercent": 34,
+        "publishedRoundedResponseCount": 265,
+        "publicationStatus": "published",
+        "pubLevel1id": "92"
+      }
+    },
+    {
+      "organizationCode": 93,
+      "organizationName": [
+        "Federal Economic Development Agency for Southern Ontario",
+        "Agence fédérale de développement économique pour le Sud de l'Ontario"
+      ],
+      "Q17": {
+        "publishedPercent": 66,
+        "publishedRoundedResponseCount": 250,
+        "publicationStatus": "published",
+        "pubLevel1id": "93"
+      },
+      "Q72b": {
+        "publishedPercent": 31,
+        "publishedRoundedResponseCount": 250,
+        "publicationStatus": "published",
+        "pubLevel1id": "93"
+      }
+    },
+    {
+      "organizationCode": 94,
+      "organizationName": [
+        "Statistical Survey Operations",
+        "Direction de la collecte et des services régionaux"
+      ],
+      "Q17": {
+        "publishedPercent": 85,
+        "publishedRoundedResponseCount": 1030,
+        "publicationStatus": "published",
+        "pubLevel1id": "94"
+      },
+      "Q72b": {
+        "publishedPercent": 9,
+        "publishedRoundedResponseCount": 1025,
+        "publicationStatus": "published",
+        "pubLevel1id": "94"
+      }
+    }
+  ]
+}
