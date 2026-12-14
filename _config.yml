@@ -21,6 +21,7 @@ exclude:
   - tests/psc-annual-advertisements
   - tests/psc-region-annex3
   - tests/branch-equity-plain
+  - tests/organization-typeahead
   - tests/psc-first-official-language
   # Retain these historical originals for repository audit only; do not publish them in Pages.
   - data/open-canada-2026-11/esdc-wfa-benchmarks

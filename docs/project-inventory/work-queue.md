@@ -1099,3 +1099,9 @@ The exact scoped 2,464-record bundle passed the released v2 validation with zero
 ### Site Assistant named destinations after the department fold (2026-12-14)
 
 #1102 folded 35 unit and former-name department pages into their parent pages. The frozen named-destination fixture (`scripts/keyword-search-named-destinations-2026-11-30.json`) still pointed 68 English and French names at the old pages, so `tests/local-equity-ai.test.cjs` failed on main. Those 68 names now point at the parent page that the Site Assistant already opens (for example Canada Employment Insurance Commission to `esdc/`). The French name "Bureau de l’ombudsman de la Défense nationale et des Forces armées canadiennes" was ambiguous between two pages; one was folded into the other, so it moves from the ambiguous controls to the exact cases. No page, table, dataset or route changes. Owner approved this fix on 2026-12-14.
+
+### Department suggestions and a direct home link
+
+The homepage opens the department finder directly from its Find heading. The workforce and survey comparison tables still have their own link and keep existing saved addresses. Employer publications are grouped with the data and report links, rather than with finding a department.
+
+The finder now offers up to eight suggestions after two characters. Names that start with the search come first, and approved acronyms still match. The full profile list remains below. Arrow keys, Enter, Escape and a tap can all be used in the chooser. Original names, links, data and analytical views are unchanged. Browser and public deployment checks remain required.
