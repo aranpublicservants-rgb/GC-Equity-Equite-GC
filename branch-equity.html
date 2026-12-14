@@ -41,21 +41,48 @@
 }
 @media(max-width:600px){.branch-q65-table,.branch-q65-table tbody,.branch-q65-table caption{display:block;width:100%}.branch-q65-table thead{position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}.branch-q65-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .7rem;padding:.7rem 0;border-block-end:1px solid var(--aran-red,#9c0006)}.branch-q65-table tr>th,.branch-q65-difference{grid-column:1/-1}.branch-q65-table th,.branch-q65-table td{border:0;padding:0;min-width:0}}
 #q65-comparisons .table-scroll{overscroll-behavior-inline:contain}#q65-comparisons .table-scroll caption{max-width:calc(100vw - 4.5rem);position:sticky;left:0}@media(max-width:620px){.branch-guide dl{grid-template-columns:1fr}.branch-guide dt{border-bottom:0;padding-bottom:3px}.branch-guide dd{padding-top:3px}}
+
+#branch-survey{border-block-start:1px solid var(--aran-red,#B23844);padding-block-start:1rem;scroll-margin-top:6rem}
+.branch-survey-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.75rem;margin-block:1rem}
+.branch-survey-controls>div{min-width:0}
+.branch-survey-controls label{display:block;font-weight:650}
+.branch-survey-controls select{display:block;width:100%;min-width:0;min-height:44px;font:inherit;border:1px solid var(--gw-line);border-radius:.3rem;background:var(--gw-card);color:var(--gw-ink);padding:.35rem}
+.branch-survey-table{width:100%;border-collapse:collapse}
+.branch-survey-table th,.branch-survey-table td{padding:.55rem;text-align:start;vertical-align:top;border-block-end:1px solid var(--gw-line);overflow-wrap:anywhere}
+.branch-survey-caption{text-align:start;font-weight:650;padding:.5rem;overflow-wrap:anywhere}
+#branch-survey-tool button{min-height:44px;max-width:100%;white-space:normal}
+@media(max-width:620px){
+ .branch-survey-table,.branch-survey-table tbody,.branch-survey-table caption{display:block;width:100%}
+ .branch-survey-table thead{position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(50%);overflow:hidden}
+ .branch-survey-table tr{display:block;margin-block:.5rem;border-block-end:1px solid var(--gw-line)}
+ .branch-survey-table th,.branch-survey-table td{display:block;border-block-end:0;padding:.25rem .45rem}
+ .branch-survey-table td::before{content:attr(data-label) ": ";font-weight:650}
+}
 </style>
 <script src="assets/branch-q65-gaps.js?v=20261213-branch-rankings" defer></script>
+<script src="assets/branch-survey-themes.js" defer></script>
 <link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="assets/aran-shell.css?v=20261211-shell1" data-gce-aran="aran-shell.css"><link rel="stylesheet" href="assets/aran-workspace.css?v=20261211-ws1" data-gce-aran="aran-workspace.css"><script src="assets/aran-shell.js?v=20261211-shell1" defer data-gce-aran-shell="js"></script></head><body class="gce-aran-workspace gcw-page">
 <main id="main" class="gcw-frame branch-guide" data-gce-explorer-anchor="#branch-chart-options">
 <p class="gcw-eyebrow" data-fr="Équité-GC · Sondage auprès des fonctionnaires fédéraux de 2024">GC Equity · 2024 Public Service Employee Survey</p>
 <h1 data-fr="Résultats du sondage de 2024 par direction">2024 employee survey results by branch</h1>
-<p class="gcw-lede" data-fr="Une direction est une partie d’un ministère ou d’un organisme. Cette page vous aide à comparer la discrimination déclarée dans une même direction ou à trouver les réponses à d’autres questions du sondage.">A branch is part of a department or agency. Use this page to compare reports of discrimination within a branch or find answers to other survey questions.</p>
+<p class="gcw-lede" data-fr="Une direction est une partie d’un ministère ou d’un organisme. Comparez les réponses au sondage entre les directions, examinez les écarts par thème ou consultez le classement distinct des écarts de discrimination entre ministères.">A branch is part of a department or agency. Compare survey answers across branches, look at gaps by theme, or use the separate discrimination ranking across departments.</p>
 <nav aria-labelledby="branch-tools-title"><h2 id="branch-tools-title" data-fr="Outils de cette page">Tools on this page</h2>
 <ul class="branch-start">
+<li><a href="#branch-survey" data-fr="Explorer toutes les questions et les thèmes">Explore all questions and themes</a><span data-fr="Changez la question pour comparer les directions, ou consultez les écarts question par question dans un thème.">Switch questions to compare branches, or see the gaps question by question within a theme.</span></li>
 <li><a href="#q65-comparisons" data-fr="Comparer la discrimination déclarée">Compare reports of discrimination</a><span data-fr="Choisissez un ministère et deux groupes. Comparez leurs réponses à la même question dans une même direction.">Pick a department and two groups. Compare how they answered the same question within a branch.</span></li>
 <li><a class="branch-directory-link" href="organizations.html?lang=en#static-org-directory" data-fr="Trouver les résultats d’un ministère par direction">Find a department’s branch results</a><span data-fr="Ouvrez le profil d’un ministère pour consulter ses résultats par direction, s’ils sont disponibles, sur des sujets comme le respect et le bien-être.">Open a department profile to find branch results, where available, on topics such as respect and well-being.</span></li>
 <li><a href="#branch-availability" data-fr="Voir où les comparaisons sont disponibles">See where comparisons are available</a><span data-fr="Vérifiez quels ministères ont publié des résultats pour les deux groupes.">Check which departments have published results for both groups.</span></li>
 </ul></nav>
+<section id="branch-survey" aria-labelledby="branch-survey-title">
+<h2 id="branch-survey-title" data-fr="Résultats du sondage par question et par thème">Survey results by question and theme</h2>
+<p data-fr="Le Sondage auprès des fonctionnaires fédéraux de 2024 comprend 207 questions et sous-questions dans ces extraits par direction. Choisissez un organisme et deux groupes à comparer. Tous les résultats ne sont pas publiés pour chaque direction ou groupe.">These 2024 Public Service Employee Survey branch extracts include 207 questions and follow-up items. Choose an organization and two employee groups to compare. Not every branch or group has a published result for every question.</p>
+<p><a href="https://www.canada.ca/en/treasury-board-secretariat/services/innovation/public-service-employee-survey/2024-25/2024-25-public-service-employee-survey.html" id="branch-survey-questionnaire" data-href-fr="https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/sondage-fonctionnaires-federaux/2024-25/sondage-aupres-fonctionnaires-federaux-2024-25.html" data-fr="Questionnaire et thèmes du Conseil du Trésor">Treasury Board questionnaire and themes</a></p>
+<div id="branch-survey-tool"></div>
+<noscript><p lang="en">Enable JavaScript to filter the results, or <a href="https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f">open the original survey data</a>.</p><p lang="fr">Activez JavaScript pour filtrer les résultats, ou <a href="https://ouvert.canada.ca/data/fr/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f">consultez les données originales du sondage</a>.</p></noscript>
+</section>
+
 <section id="q65-comparisons" aria-label="Compare reports of discrimination / Comparer la discrimination déclarée"><h2 data-fr="Comparer la discrimination déclarée par direction">Compare reported discrimination by branch</h2><p data-fr="Activez JavaScript pour utiliser les filtres. Vous pouvez aussi consulter le tableau des comparaisons disponibles au bas de cette page.">Enable JavaScript to use the filters. You can also see the table of available comparisons at the end of this page.</p></section>
-<section id="first-visit-branch" aria-labelledby="branch-other-title"><h2 id="branch-other-title" data-fr="Autres questions du sondage">Other survey questions</h2>
+<section id="first-visit-branch" aria-labelledby="branch-other-title"><h2 id="branch-other-title" data-fr="Résultats dans les profils des ministères">Results in department profiles</h2>
 <p data-fr="Ouvrez le profil d’un ministère ou d’un organisme. Si le profil affiche des résultats par direction, choisissez la question et le groupe qui vous intéressent. Comparez ensuite les réponses à la même question entre les directions.">Open a department or agency profile. If it shows branch results, choose a survey question and an employee group. Compare answers to the same question across branches.</p>
 <p><a class="branch-directory-link gcw-btn" href="organizations.html?lang=en#static-org-directory" data-fr="Parcourir les profils des ministères">Browse department profiles</a></p>
 <p data-fr="Certains profils regroupent des questions par sujet. Ces résumés sont calculés à partir des réponses. Le sondage ne les publie pas comme indices officiels.">Some profiles group questions by topic. Those summaries use survey answers, but the survey does not publish them as official scores.</p></section>
