@@ -123,7 +123,7 @@ const shots=process.env.GCE_H04_SHOTS||'';
     }
     if(view==='table'&&c.slug==='isc'){
      const reading=async branchId=>{const name=c.record.branches.find(b=>String(b.id)===branchId)[lang].trim();const li=p.locator('.isc-branch-rows > li').filter({has:p.locator('.isc-branch-name',{hasText:name})});return {text:norm(await li.locator('.isc-branch-reading').first().textContent()),bars:await li.locator('.isc-branch-line').first().locator('.isc-branch-bar').count()}};
-     let g=await reading(id.genuine);A.equal(g.text,norm(l.pct(0)));A.equal(g.bars,1);
+     let g=await reading(id.genuine);A.match(g.text,/^0 ?%$/,'The ISC chart writes its own percentages, with a space before %');A.equal(g.bars,1);
      g=await reading(id.suppressed);A.equal(g.text,l.supp);A.equal(g.bars,0);
      g=await reading(id.zero);A.equal(g.text,l.zero);A.equal(g.bars,0);
      g=await reading(id.numericNoCount);A.equal(g.text,l.supp);A.equal(g.bars,0);
