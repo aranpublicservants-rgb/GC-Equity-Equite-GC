@@ -143,7 +143,10 @@ async function targets(page) {
         page.waitForTimeout(1200),
         page.waitForLoadState('networkidle', {timeout: 60000})
       ]);
-      if (p === 'organizations.html') await page.locator('#rows tr').first().waitFor({state: 'visible'});
+      if (p === 'organizations.html') {
+        await page.locator('#static-org-directory input[type=search]').waitFor({state: 'visible'});
+        await page.locator('#org-profile-groups li:not([data-directory-alias]) > a:visible').first().waitFor({state: 'visible'});
+      }
       return await check(page);
     } finally {
       await page.close();

@@ -1,0 +1,69 @@
+{
+ "about": "Wave 16: PSES department results over time from the 2019, 2020, 2022-23 and 2024 open data releases (respect, harassment, discrimination, inclusion, career, recourse, mental health and accommodation questions), and the PSES and PSEAS questionnaires with the publisher's rules for counting positive, neutral, negative and agree answers. The 2020 and 2022-23 releases reach each department's profile through the department box; the 2019 and 2024 releases are also shown on the survey and history pages. Also the Staffing and Non-Partisanship Survey 2023 department results on biases, barriers, merit and fairness, with question wording from the publisher's question list. Also data tables from two Public Service Commission reports: the Review of the Priority Entitlements Program, and the 2018-2019 Appointment Delegation and Accountability Instrument results (Annex D).",
+ "owner": "Shared placement mechanism (AI 1, December 2026)",
+ "placements": [
+  {
+   "id": "pses-departments-2019-2024",
+   "views": [
+    "wave16p24:pses_departments_2019_2024"
+   ],
+   "pages": [
+    "public-service-employee-survey/index.html",
+    "equity-history/index.html"
+   ],
+   "why": "Each department's 2019, 2020, 2022 and 2024 PSES results on respect, harassment, discrimination, anti-racism, career, mental health and accommodation, under the 2024 question numbers"
+  },
+  {
+   "id": "pses-departments-2008-2019",
+   "views": [
+    "wave16p19:pses_departments_2008_2019"
+   ],
+   "pages": [
+    "equity-history/index.html"
+   ],
+   "why": "Each department's PSES results from 2008 to 2019 on the same themes, under the 2019 question numbers: the longest department series the survey publishes"
+  },
+  {
+   "id": "pses-questionnaires",
+   "views": [
+    "wave16q:pses_questionnaires_2011_2022"
+   ],
+   "pages": [
+    "public-service-employee-survey/index.html",
+    "equity-history/index.html"
+   ],
+   "why": "Question wording in English and French for PSES 2011, 2017, 2018 and 2022-23 and PSEAS 2017, with the answers counted as positive, neutral, negative and agree"
+  },
+  {
+   "id": "staffing-snps2023-departments",
+   "views": [
+    "wave16snps:snps2023_departments_bias_merit"
+   ],
+   "pages": [
+    "staffing.html"
+   ],
+   "why": "2023 staffing survey answers for each of 74 departments on biases and barriers in hiring and on merit, fairness and transparency"
+  },
+  {
+   "id": "psc-priority-entitlements-review",
+   "views": [
+    "wave16r:psc_priority_entitlements_review"
+   ],
+   "pages": [
+    "staffing.html",
+    "accessibility-inclusion/disability-data.html"
+   ],
+   "why": "Satisfaction, qualification and appointment figures from the Priority Entitlements Program review, including appointments of members of visible minorities and of persons with a disability, and who answered its 2022 surveys"
+  },
+  {
+   "id": "psc-adai-annex-d-2018-2019",
+   "views": [
+    "wave16r:psc_adai_annex_d_2018_2019"
+   ],
+   "pages": [
+    "staffing.html"
+   ],
+   "why": "Exceptions to the national area of selection approved in 2018-2019, by organization, location and reason, and the investigations organizations reported"
+  }
+ ]
+}
