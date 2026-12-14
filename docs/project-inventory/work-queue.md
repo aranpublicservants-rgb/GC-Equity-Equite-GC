@@ -1105,3 +1105,7 @@ The exact scoped 2,464-record bundle passed the released v2 validation with zero
 The homepage opens the department finder directly from its Find heading. The workforce and survey comparison tables still have their own link and keep existing saved addresses. Employer publications are grouped with the data and report links, rather than with finding a department.
 
 The finder now offers up to eight suggestions after two characters. Names that start with the search come first, and approved acronyms still match. The full profile list remains below. Arrow keys, Enter, Escape and a tap can all be used in the chooser. Original names, links, data and analytical views are unchanged. Browser and public deployment checks remain required.
+
+### CAP-004 • Department branch results • 2026-12-14
+
+Base `847c254cfeb7a01e7b553d7a8c062686f8cc6b29`. In the department widget, require a positive published answer count before using a measure. Keep the count and original download intact. Distinguish no respondents from unavailable values in both languages. Local Node check (scripts/test-branch-counts.cjs) on 10.json.gz covers 51,543 rows, including 3,731 zero counts and 1,879 real AGREE zeros. Browser checks for Q72, Woman, unit 213 at ISED in both languages, CSV verification, review and deployment remain pending. Check the separate Explorer independently.
