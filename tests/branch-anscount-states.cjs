@@ -129,7 +129,7 @@ const shots=process.env.GCE_H04_SHOTS||'';
      g=await reading(id.numericNoCount);A.equal(g.text,l.supp);A.equal(g.bars,0);
      checks+=8;
     }
-    if(shots){fs.mkdirSync(shots,{recursive:true});await p.locator('#branch-results').screenshot({path:path.join(shots,c.slug+'-'+view+'-'+lang+'-'+width+'.png')})}
+    if(shots){fs.mkdirSync(shots,{recursive:true});await p.locator('#branch-results').evaluate(e=>e.scrollIntoView({block:'start'}));await p.screenshot({path:path.join(shots,c.slug+'-'+view+'-'+lang+'-'+width+'.png'),animations:'disabled'})}
    }
    // The page itself must not scroll sideways on a phone.
    if(width===390){const over=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);A.ok(over<=1,'Horizontal page overflow '+over+'px at 390px')}
