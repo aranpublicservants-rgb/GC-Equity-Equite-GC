@@ -47,7 +47,7 @@ const searchRegistry=()=>registryPromise??=getJSON('assets/department-pages.json
 function exactNavigationMap(reg,rows){
  const byId=new Map(reg.organizations.map(o=>[o.id,o])),matches=new Map;
  function add(label,d){const k=norm(label);if(!k||!allowed(d))return;const key=url(d.url).href;let m=matches.get(k);if(!m){m=new Map;matches.set(k,m)}if(!m.has(key))m.set(key,d);}
- for(const o of reg.organizations){const target=byId.get(reg.redirects?.[o.id]||o.id);if(!target)continue;const d=Object.hasOwn(reg.folded||{},o.id)?orgDoc(o):orgDoc(target);for(const label of [o.en,o.fr,...(o.aliases||[])])add(label,d)}
+ for(const o of reg.organizations){const target=byId.get(reg.redirects?.[o.id]||o.id);if(!target)continue;const d=orgDoc(target);for(const label of [o.en,o.fr,...(o.aliases||[])])add(label,d)}
  for(const r of rows){if(['departments','views'].includes(r.group)||r.path==='equity-history/employee-networks/historical-research/')continue;const d={id:'directory-exact-'+r.path,url:r.path,en:r.en,fr:r.fr,guide:true};add(r.en,d);add(r.fr,d)}
  // Preserve reviewed legacy labels even when their duplicate directory rows have been retired.
  // Explicit French-page labels retain that language; the old public-service URL redirects to the consolidated page.
