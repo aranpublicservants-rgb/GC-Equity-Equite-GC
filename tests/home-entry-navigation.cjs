@@ -54,7 +54,7 @@ async function verify(browser,lang,width){
     const destinations=specialized.map(p=>p.replace(/\/index\.html$/,'/').replace(/\/$/,''));
     const pages=destinations.filter(p=>p!==home.replace(/\/$/,''));
     assert.equal(new Set(pages).size,pages.length,'each actual page appears in only one homepage group');
-    assert.equal(pages.length,44,'all distinct specialized destinations are still visible');
+    assert.equal(pages.length,47,'all distinct specialized destinations are still visible');
     assert.ok(!pages.some(path=>path.includes('/isc/')||path.endsWith('/isc')),'ISC-specific pages are reached from the department profile');
     const matrix=page.locator('#gce-home-matrix');
     assert.equal(await matrix.count(),1,'one companion link, no duplicate card or link');
@@ -97,7 +97,7 @@ async function verify(browser,lang,width){
     const homeHub=page.locator('#gce-home-hub');
     const descriptionLinks=homeHub.locator('.gce-public-lane a');
     // The department shortcut has replaced one duplicate link in this inventory.
-    assert.equal(await descriptionLinks.count(),61);
+    assert.equal(await descriptionLinks.count(),60);
     const findDepartment=homeHub.locator('#gce-home-lane-dept-find a');
     await findDepartment.waitFor({state:'visible'});
     assert.equal(await findDepartment.evaluate(a=>new URL(a.href).pathname.endsWith('/organizations.html')&&new URL(a.href).hash==='#static-org-directory'),true);

@@ -60,10 +60,8 @@ const home = (lang, fragment = '') => new URL('?lang=' + lang + fragment, base).
 
         await page.locator('#gce-local-query').waitFor({ state: 'attached' });
         await scoped.waitFor();
-        assert.equal(await question.locator('#gce-local-query').isVisible(), false);
-        assert.equal(await scoped.locator('#gce-query').isVisible(), false);
-        await question.locator(':scope > summary').click();
         assert.equal(await question.locator('#gce-local-query').isVisible(), true);
+        assert.equal(await scoped.locator('#gce-query').isVisible(), false);
         assert.equal(await scoped.locator('#gce-query').isVisible(), false);
         await scoped.locator(':scope > summary').click();
         assert.equal(await scoped.locator('#gce-query').isVisible(), true);

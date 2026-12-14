@@ -32,7 +32,7 @@ if(route==='index.html'){
  assert.match(hero,/system-ui/,'shared typography');
  if(width===390){assert.equal(await menu.isVisible(),false,'mobile menu closed initially');assert.equal(await toggle.isVisible(),true,'mobile navigation available');await toggle.click();assert.equal(await menu.isVisible(),true);await page.keyboard.press('Escape');assert.equal(await menu.isVisible(),false);}else{assert.equal(await menu.isVisible(),false,'homepage exception: no desktop sidebar');assert.equal(await toggle.isVisible(),false);assert.ok(await page.evaluate(()=>Math.abs(document.querySelector('.gce-home-content').getBoundingClientRect().width-document.querySelector('.gce-home-layout').getBoundingClientRect().width)<2),'homepage uses full layout width');}
  assert.equal(await menu.locator('#gce-home-back').getAttribute('aria-current'),'page');
- const cards=page.locator('#gce-home-hub .gce-hub-card');assert.equal(await cards.count(),3);
+ const cards=page.locator('#gce-home-hub .gce-hub-card');assert.equal(await cards.count(),4);
  for(const card of await cards.all()){
   assert.ok(await card.isVisible());
   assert.equal(await card.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
@@ -43,7 +43,7 @@ if(route==='index.html'){
  assert.equal(await page.locator('.gce-home-headline').evaluate(e=>getComputedStyle(e).backgroundImage),'none','open ARAN hero, no boxed band');
  assert.match(await page.locator('#gc-dashboard .gce-home-content>.gce-intro').evaluate(e=>getComputedStyle(e).backgroundImage),/linear-gradient\(120deg/,'ARAN hero gradient');
  assert.equal(await page.locator('#gc-dashboard .gce-home-content>.gce-intro').evaluate(e=>getComputedStyle(e).borderTopWidth),'0px','hero is not boxed');
- assert.equal(await page.locator('.gce-hub-description:visible').count(),3);
+ assert.equal(await page.locator('.gce-hub-description:visible').count(),4);
  assert.equal(await page.locator('#gce-home-hub').evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(185, 202, 216)','ARAN divider between title panel and three cards');
  assert.equal(await page.locator('#gce-home-hub').evaluate(e=>parseFloat(getComputedStyle(e).borderTopWidth)),1,'visible divider');
  await shell.locator('.gce-aran-utility-button').click();await page.locator('#gce-display-theme').waitFor({state:'visible'});await page.locator('#gce-display-size').waitFor({state:'visible'});await page.keyboard.press('Escape');await page.locator('#gce-display-theme').waitFor({state:'hidden'});
