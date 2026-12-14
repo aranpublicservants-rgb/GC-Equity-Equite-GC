@@ -38,6 +38,8 @@ for(const n of [0,"0",null,undefined,"",9999,-1]) {
 }
 assert.match(missingResult(0)[0],/Not applicable/);
 assert.match(missingResult("0")[1],/Sans objet/);
-assert.deepEqual(missingResult(null),["Unavailable","Indisponible"]);
+// H04: a row whose count is blank or 9999 is suppressed; only a missing row is unavailable.
+for(const n of [null,"",9999,"9999"]) assert.deepEqual(missingResult(n),["Suppressed","Supprimé"]);
+assert.deepEqual(missingResult(undefined),["Unavailable","Indisponible"]);
 assert.ok(empty && zeros && hidden);
 console.log({rows:rows.length,empty,zeros,hidden});

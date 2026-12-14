@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   // Scope: only the ISC equity group branch charts. Tables and exports remain authoritative.
+  // A value that is text (for example Suppressed) is shown as that label with no bar.
   const create = (tag, parent, className, value) => {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -41,7 +42,7 @@
         if (valid) create('span', track, 'isc-branch-bar isc-branch-tone-' + i).style.width = value + '%';
         const label = create('span', line, 'isc-branch-number');
         if (series.length > 1) create('span', label, 'isc-branch-sr', seriesName + ': ');
-        create('span', label, 'isc-branch-reading', valid ? number.format(value) + suffix : t('Not published', 'Non publié'));
+        create('span', label, 'isc-branch-reading', valid ? number.format(value) + suffix : (typeof value === 'string' && value ? value : t('Not published', 'Non publié')));
       });
     });
   };
