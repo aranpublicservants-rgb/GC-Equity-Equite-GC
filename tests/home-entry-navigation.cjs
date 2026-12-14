@@ -54,8 +54,12 @@ async function verify(browser,lang,width){
     const destinations=specialized.map(p=>p.replace(/\/index\.html$/,'/').replace(/\/$/,''));
     const pages=destinations.filter(p=>p!==home.replace(/\/$/,''));
     assert.equal(new Set(pages).size,pages.length,'each actual page appears in only one homepage group');
-    assert.equal(pages.length,54,'all distinct specialized destinations are still visible');
+    assert.equal(pages.length,55,'all distinct specialized destinations are still visible');
     assert.ok(!pages.some(path=>path.includes('/isc/')||path.endsWith('/isc')),'ISC-specific pages are reached from the department profile');
+    const matrix=page.locator('#gce-home-matrix');
+    assert.equal(await matrix.count(),1,'one companion link, no duplicate card or link');
+    assert.equal(await matrix.getAttribute('href'),'https://aranpublicservants-rgb.github.io/Interactive-data-matrix/?lang='+lang);
+    assert.equal(await matrix.getAttribute('aria-describedby'),'gce-home-note-matrix');
     for(const [col,groups] of Object.entries(checks)){
       const card=page.locator('.gce-hub-'+col);
       assert.equal(await card.locator('details').count(),0,'specialized links must be visible without opening menus');
@@ -66,7 +70,8 @@ async function verify(browser,lang,width){
         assert.equal(await links.count(),rows.length);
         const got=await links.evaluateAll(nodes=>nodes.map(a=>{
           const url=new URL(a.href),base=new URL('.',location.href),params=new URLSearchParams(url.search),language=params.get('lang');params.delete('lang');
-          return {path:url.pathname.slice(base.pathname.length)+(params.size?'?'+params:''),hash:url.hash,language};
+          const path=a.id==='gce-home-matrix'?url.origin+url.pathname:url.pathname.slice(base.pathname.length);
+          return {path:path+(params.size?'?'+params:''),hash:url.hash,language};
         }));
         const wanted=rows.map(([href])=>{
           const [raw,frag]=href.split('#'),[pathname,query]=raw.split('?'),path=(lang==='fr'&&french[pathname]?french[pathname]:pathname)+(query?'?'+query:'');
@@ -92,7 +97,7 @@ async function verify(browser,lang,width){
     const homeHub=page.locator('#gce-home-hub');
     const descriptionLinks=homeHub.locator('.gce-public-lane a');
     // The department shortcut has replaced one duplicate link in this inventory.
-    assert.equal(await descriptionLinks.count(),67);
+    assert.equal(await descriptionLinks.count(),68);
     const findDepartment=homeHub.locator('#gce-home-lane-dept-find a');
     await findDepartment.waitFor({state:'visible'});
     assert.equal(await findDepartment.evaluate(a=>new URL(a.href).pathname.endsWith('/organizations.html')&&new URL(a.href).hash==='#static-org-directory'),true);
@@ -113,7 +118,7 @@ async function verify(browser,lang,width){
     const descriptions=page.locator('#gce-home-note-toggle');
     await descriptions.click();
     assert.equal(await descriptions.getAttribute('aria-expanded'),'true');
-    assert.equal(await homeHub.locator('.gce-home-link-note:visible').count(),67);
+    assert.equal(await homeHub.locator('.gce-home-link-note:visible').count(),68);
     await descriptions.click();
     assert.equal(await descriptions.getAttribute('aria-expanded'),'false');
     const dataLane=page.locator('#gce-public-lane-data').locator('..');
