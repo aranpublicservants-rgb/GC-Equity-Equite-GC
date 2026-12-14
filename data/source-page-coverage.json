@@ -26,7 +26,7 @@
   "Not integrated": 0,
   "Held or excluded": 174
  },
- "pagesWithIntegratedEvidence": 269,
+ "pagesWithIntegratedEvidence": 268,
  "sourceCatalogsNotCounted": [
   "assets/added-sources.json",
   "assets/assistant-catalogue.json",
@@ -978,7 +978,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 269,
+   "integratedPages": 268,
    "departmentProfiles": 62,
    "pages": {
     "Integrated": [
@@ -1060,7 +1060,6 @@
      "chief-accessibility-officer-office-of-the/index.html",
      "civilian-review-and-complaints-commission-for-the-rcmp/index.html",
      "communities/filipino/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -1200,7 +1199,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 269,
+   "integratedPages": 268,
    "departmentProfiles": 62,
    "pages": {
     "Integrated": [
@@ -1282,7 +1281,6 @@
      "chief-accessibility-officer-office-of-the/index.html",
      "civilian-review-and-complaints-commission-for-the-rcmp/index.html",
      "communities/filipino/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -1480,7 +1478,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 268,
+   "integratedPages": 267,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -1565,7 +1563,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -2183,7 +2180,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 268,
+   "integratedPages": 267,
    "departmentProfiles": 66,
    "pages": {
     "Integrated": [
@@ -2254,7 +2251,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -3611,7 +3607,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -3696,7 +3692,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -3959,7 +3954,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -4044,7 +4039,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -4242,7 +4236,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -4327,7 +4321,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -4958,7 +4951,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -5043,7 +5036,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -5268,7 +5260,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -5353,7 +5345,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -6012,7 +6003,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -6097,7 +6088,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -6292,7 +6282,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -6377,7 +6367,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -9256,7 +9245,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -9341,7 +9330,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -9536,7 +9524,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -9621,7 +9609,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -10288,7 +10275,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 268,
+   "integratedPages": 267,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -10380,7 +10367,6 @@
      "communications-security-establishment/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -10571,7 +10557,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -10656,7 +10642,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -10851,7 +10836,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 268,
+   "integratedPages": 267,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -10943,7 +10928,6 @@
      "communications-security-establishment/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -12301,7 +12285,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -12373,7 +12357,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "corcan/index.html",
@@ -12509,7 +12492,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -12594,7 +12577,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -12789,7 +12771,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -12859,7 +12841,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "corcan/index.html",
@@ -12998,7 +12979,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -13083,7 +13064,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -13296,7 +13276,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -13366,7 +13346,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "corcan/index.html",
@@ -13505,7 +13484,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -13575,7 +13554,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "corcan/index.html",
@@ -13714,7 +13692,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -13786,7 +13764,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "corcan/index.html",
@@ -13922,7 +13899,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -13994,7 +13971,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "corcan/index.html",
@@ -14147,7 +14123,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -14219,7 +14195,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "corcan/index.html",
@@ -14427,7 +14402,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -14516,7 +14491,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -14709,7 +14683,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -14794,7 +14768,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -14993,7 +14966,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15078,7 +15051,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -15277,7 +15249,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15362,7 +15334,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -15561,7 +15532,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15646,7 +15617,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -15845,7 +15815,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15930,7 +15900,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -16129,7 +16098,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16214,7 +16183,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -16413,7 +16381,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16498,7 +16466,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -16697,7 +16664,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16782,7 +16749,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -16981,7 +16947,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -17070,7 +17036,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -17263,7 +17228,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -17348,7 +17313,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -18309,7 +18273,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 86,
    "pages": {
     "Integrated": [
@@ -18374,7 +18338,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "corcan/index.html",
@@ -18505,7 +18468,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 86,
    "pages": {
     "Integrated": [
@@ -18570,7 +18533,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "corcan/index.html",
@@ -19648,7 +19610,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 268,
+   "integratedPages": 267,
    "departmentProfiles": 68,
    "pages": {
     "Integrated": [
@@ -19721,7 +19683,6 @@
      "chief-accessibility-officer-office-of-the/index.html",
      "communications-security-establishment/index.html",
      "communities/filipino/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "corcan/index.html",
@@ -19863,7 +19824,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 268,
+   "integratedPages": 267,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -19948,7 +19909,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -20144,7 +20104,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 268,
+   "integratedPages": 267,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20235,7 +20195,6 @@
      "communications-security-establishment/index.html",
      "communities/black/index.html",
      "communities/filipino/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -20469,7 +20428,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 268,
+   "integratedPages": 267,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20558,7 +20517,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -20752,7 +20710,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 268,
+   "integratedPages": 267,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20841,7 +20799,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
@@ -21076,7 +21033,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 268,
+   "integratedPages": 267,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -21165,7 +21122,6 @@
      "communities/filipino/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
-     "companion-sites/index.html",
      "competition-bureau-canada/index.html",
      "conflict-of-interest-and-ethics-commissioner-office-of-the/index.html",
      "copyright-board-canada/index.html",
