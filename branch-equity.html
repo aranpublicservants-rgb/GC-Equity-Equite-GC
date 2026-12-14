@@ -42,15 +42,16 @@
 @media(max-width:600px){.branch-q65-table,.branch-q65-table tbody,.branch-q65-table caption{display:block;width:100%}.branch-q65-table thead{position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}.branch-q65-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .7rem;padding:.7rem 0;border-block-end:1px solid var(--aran-red,#9c0006)}.branch-q65-table tr>th,.branch-q65-difference{grid-column:1/-1}.branch-q65-table th,.branch-q65-table td{border:0;padding:0;min-width:0}}
 #q65-comparisons .table-scroll{overscroll-behavior-inline:contain}#q65-comparisons .table-scroll caption{max-width:calc(100vw - 4.5rem);position:sticky;left:0}@media(max-width:620px){.branch-guide dl{grid-template-columns:1fr}.branch-guide dt{border-bottom:0;padding-bottom:3px}.branch-guide dd{padding-top:3px}}
 
-#branch-survey{border-block-start:1px solid var(--aran-red,#B23844);padding-block-start:1rem;scroll-margin-top:6rem}
+#branch-survey{border-block-start:1px solid var(--aran-red,#B23844);padding-block-start:1rem;scroll-margin-top:var(--gcw-anchor-offset,180px)}
 .branch-survey-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.75rem;margin-block:1rem}
 .branch-survey-controls>div{min-width:0}
 .branch-survey-controls label{display:block;font-weight:650}
 .branch-survey-controls select{display:block;width:100%;min-width:0;min-height:44px;font:inherit;border:1px solid var(--gw-line);border-radius:.3rem;background:var(--gw-card);color:var(--gw-ink);padding:.35rem}
-.branch-survey-table{width:100%;border-collapse:collapse}
+.branch-survey-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.branch-survey-table thead th:first-child{width:29%}
 .branch-survey-table th,.branch-survey-table td{padding:.55rem;text-align:start;vertical-align:top;border-block-end:1px solid var(--gw-line);overflow-wrap:anywhere}
 .branch-survey-caption{text-align:start;font-weight:650;padding:.5rem;overflow-wrap:anywhere}
-#branch-survey-tool button{min-height:44px;max-width:100%;white-space:normal}
+#branch-survey-tool button{min-height:44px;max-width:100%;white-space:normal;margin-block:.4rem .7rem}
 @media(max-width:620px){
  .branch-survey-table,.branch-survey-table tbody,.branch-survey-table caption{display:block;width:100%}
  .branch-survey-table thead{position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(50%);overflow:hidden}

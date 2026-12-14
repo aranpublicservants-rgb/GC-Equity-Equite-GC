@@ -109,6 +109,17 @@ const GROUP_LABELS = {
   "DDSB = 1":["Employees with disabilities","Employés en situation de handicap"],
   "DDSB = 2":["Employees without disabilities","Employés sans handicap"],
 };
+const PAIR_LABELS = {
+  Indigenous:["Indigenous / non-Indigenous","Autochtones / non autochtones"],
+  Black:["Black / not Black","Noirs / non noirs"],
+  Racialized:["Racialized / non-racialized","Racisés / non racisés"],
+  "Persons with disability":["With / without a disability","Avec / sans handicap"],
+  "2SLBGTQIA+":["2SLGBTQIA+ / not 2SLGBTQIA+","2ELGBTQIA+ / non 2ELGBTQIA+"],
+  Woman:["Women / employees who are not women","Femmes / autres employés"],
+  Executives:["Executives / non-executives","Cadres / non-cadres"],
+  "Middle Managers":["Middle managers / other employees","Gestionnaires intermédiaires / autres"],
+  "First official language":["English / French first official language","Première langue officielle : anglais / français"],
+};
 const make = (tag, txt) => {const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n;};
 const orderQuestions = (a,b) => meta.questions[a].id.localeCompare(meta.questions[b].id,"en",{numeric:true});
 const choice = (value,label) => {const o=make("option",label);o.value=String(value);return o;};
@@ -139,8 +150,8 @@ function draw(restore){
     const d=meta.demographics[i];
     return GROUP_LABELS[d.code]?t(...GROUP_LABELS[d.code]):localized(d).trim();
   };
-  selector("pair",t("Employee groups to compare","Groupes d’employés à comparer"),pairs.map(p=>choice(p.name,p.members.map(groupName).join(t(" / "," / ")))),state.pair,v=>{state.pair=v;state.measure="";draw("pair");});
-  selector("mode",t("View","Vue"),[choice("question",t("Compare branches for one question","Comparer les directions pour une question")),choice("theme",t("Assess gaps by theme","Évaluer les écarts par thème"))],state.mode,v=>{state.mode=v;if(v==="theme"&&state.theme==="all")state.theme=themeFor(meta.questions[state.q].id);draw("mode");});
+  selector("pair",t("Employee groups to compare","Groupes d’employés à comparer"),pairs.map(p=>choice(p.name,PAIR_LABELS[p.name]?t(...PAIR_LABELS[p.name]):p.members.map(groupName).join(" / "))),state.pair,v=>{state.pair=v;state.measure="";draw("pair");});
+  selector("mode",t("View","Vue"),[choice("question",t("By question","Par question")),choice("theme",t("By theme","Par thème"))],state.mode,v=>{state.mode=v;if(v==="theme"&&state.theme==="all")state.theme=themeFor(meta.questions[state.q].id);draw("mode");});
   const optTheme=THEMES.filter(([key])=>meta.questions.some(q=>themeFor(q.id)===key)).map(([key,,,en,ff])=>choice(key,t(en,ff)));
   if(state.mode==="question")optTheme.unshift(choice("all",t("All themes","Tous les thèmes")));
   selector("theme",t("Theme","Thème"),optTheme,state.theme,v=>{state.theme=v;state.measure="";draw("theme");});
@@ -173,9 +184,9 @@ function draw(restore){
     const headers=[t("Branch","Direction"),names[0],t("Responses","Réponses"),names[1],t("Responses","Réponses"),state.measure==="SCORE100"?t("Gap (score points)","Écart (points de note)"):t("Gap (percentage points)","Écart (points de pourcentage)")];
     const printed=rows.map(r=>[localized(r.branch),showValue(r.values[0]),showCount(r.values[0]),showValue(r.values[1]),showCount(r.values[1]),r.gap===null?t("Not published","Non publié"):num(r.gap)]);
     setStatus(t(rows.length+" branch rows shown.","Nombre de directions affichées : "+rows.length+"."));
-    outputTable(localized(q)+(state.measure?" ("+t(...LABELS[state.measure])+")":""),headers,printed);
     const raw=rows.map(r=>[localized(org),2024,q.id,localized(q),state.measure?t(...LABELS[state.measure]):"",localized(r.branch),...r.values.flatMap((v,i)=>[names[i],v.value??"",v.count??"",statusLabel(v)]),r.gap??""]);
     download("branch-"+state.org+"-"+q.id, [t("Organization","Organisme"),t("Survey year","Année du sondage"),t("Question code","Code de question"),t("Question","Question"),t("Measure","Mesure"),t("Branch","Direction"),t("First group","Premier groupe"),t("First group value","Valeur du premier groupe"),t("First group responses","Réponses du premier groupe"),t("First group status","État du premier groupe"),t("Second group","Second groupe"),t("Second group value","Valeur du second groupe"),t("Second group responses","Réponses du second groupe"),t("Second group status","État du second groupe"),t("Gap, first minus second","Écart, premier moins second")],raw);
+    outputTable(localized(q)+(state.measure?" ("+t(...LABELS[state.measure])+")":""),headers,printed);
   } else {
     const rows=themeRows(model,meta,org,pair,state.theme).sort((a,b)=>orderQuestions(a.i,b.i));
     note.textContent=t(
@@ -186,8 +197,8 @@ function draw(restore){
     const line=(r,fmt)=>[localized(r.q),r.key?t(...LABELS[r.key]):t("Not published","Non publié"),r.eligible,r.largest?localized(r.largest.branch):"",r.largest?fmt(r.largest.values[0].value):"",r.largest?fmt(r.largest.values[1].value):"",r.largest?fmt(r.largest.gap)+(r.key==="SCORE100"?t(" score points"," points de note"):t(" pp"," points de pourcentage")):t("Not enough comparable branches","Nombre insuffisant de directions comparables")];
     const comparable=rows.filter(r=>r.largest).length;
     setStatus(t(comparable+" of "+rows.length+" questions have enough comparable branches.",comparable+" questions sur "+rows.length+" comptent assez de directions comparables."));
-    outputTable(t("Question-by-question assessment","Évaluation par question"),heads,rows.map(r=>line(r,num)));
     download("branch-"+state.org+"-"+state.theme,[t("Organization","Organisme"),t("Survey year","Année du sondage"),t("Question code","Code de question"),...heads,t("Gap unit","Unité de l’écart"),t("First group responses","Réponses du premier groupe"),t("Second group responses","Réponses du second groupe")],rows.map(r=>[localized(org),2024,r.q.id,...line(r,v=>v).slice(0,6),r.largest?.gap??"",r.largest?(r.key==="SCORE100"?t("Score points","Points de note"):t("Percentage points","Points de pourcentage")):"",...(r.largest?r.largest.values.map(v=>v.count):["",""])]));
+    outputTable(t("Question-by-question assessment","Évaluation par question"),heads,rows.map(r=>line(r,num)));
   }
   const source=make("p"), a=make("a",t("Download the original branch extract (JSON.GZ)","Télécharger l’extrait original par direction (JSON.GZ)"));
   a.href=new URL("data/pses-2024-branches/"+org.id+".json.gz",base);a.download="";

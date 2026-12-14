@@ -70,6 +70,14 @@ async function main(){
         assert.equal(await sel('question').locator('option').count(),207);
         assert.equal(await sel('org').locator('option').count(),66);
         assert.equal(await page.locator('#q65-comparisons h2').count(),1);
+        if(width===1280){
+          const header=page.locator('#gce-global-shell');
+          if(await header.count()){
+            const heading=await section.locator('h2').boundingBox();
+            const bottom=await header.evaluate(e=>getComputedStyle(e).position==='sticky'?e.getBoundingClientRect().bottom:0);
+            assert.ok(heading.y>=bottom-1,'The sticky header must not cover the section title');
+          }
+        }
         assert.match(await section.locator('#branch-survey-questionnaire').getAttribute('href'),lang==='fr'?/canada\.ca\/fr\//:/canada\.ca\/en\//);
         await sel('pair').selectOption('Black');
         const results=expected('Q58');
