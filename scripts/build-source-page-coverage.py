@@ -397,6 +397,27 @@ def main():
     if check:
         stale = [p for p, t in ((OUT_JSON, out_json), (OUT_CSV, out_csv)) if not p.exists() or p.read_text(encoding="utf-8") != t]
         if stale:
+            if OUT_JSON in stale and OUT_JSON.exists():
+                old_doc = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+                new_doc = json.loads(out_json)
+                for key in sorted(set(old_doc) | set(new_doc)):
+                    if key != "sources" and old_doc.get(key) != new_doc.get(key):
+                        print(f"Catalogue field differs: {key}: {str(old_doc.get(key))[:300]} -> {str(new_doc.get(key))[:300]}")
+                old_sources = {r["id"]: r for r in old_doc["sources"]}
+                changes = [(r["id"], sorted(k for k in set(r) | set(old_sources.get(r["id"], {}))
+                            if r.get(k) != old_sources.get(r["id"], {}).get(k)))
+                           for r in new_doc["sources"] if r != old_sources.get(r["id"])]
+                print(f"Catalogue source rows differ ({len(changes)}): {changes[:20]}")
+            if OUT_CSV in stale and OUT_CSV.exists():
+                def relationships(content):
+                    return {tuple(r[:3]): r[3:] for r in csv.reader(io.StringIO(content))}
+
+                before = relationships(OUT_CSV.read_text(encoding="utf-8"))
+                after = relationships(out_csv)
+                differences = [(key, before.get(key), after.get(key))
+                               for key in sorted(set(before) | set(after))
+                               if before.get(key) != after.get(key)]
+                print(f"Catalogue relationships differ ({len(differences)}): {differences[:20]}")
             print("Source-to-page register is stale: " + ", ".join(rel(p) for p in stale) + ". Run scripts/build-source-page-coverage.py.")
             sys.exit(1)
         print("source-page coverage ok")
