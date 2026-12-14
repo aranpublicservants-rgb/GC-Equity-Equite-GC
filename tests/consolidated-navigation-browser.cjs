@@ -187,9 +187,14 @@ async function cellText(box,rowLocator,label){
    const black=all.filter(x=>x.group==='Black'&&x.na>=50&&x.nb>=50);await statusHas(black.length);
    assert.equal(await section.locator('tbody tr').count(),Math.min(25,black.length),lang+' rows with 50 or more responses in each group');
    await section.locator('#q65-gap-higher').selectOption('2');const second=black.filter(x=>x.gap<0);await statusHas(second.length);
-   const gaps=await section.locator('tbody tr td:last-child').allInnerTexts();assert.ok(gaps.length&&gaps.every(g=>/^[-−]/.test(g.trim())),lang+' group 2 higher means a negative gap');
+   const secondLabel=(await section.locator('#q65-gap-higher option[value="2"]').innerText()).trim();
+   const winners=await section.locator('tbody .branch-q65-difference div').allInnerTexts();
+   assert.equal(winners.length,Math.min(25,second.length),lang+' winner count');
+   assert.ok(winners.length&&winners.every(w=>w.trim()===secondLabel),lang+' each shown gap names the second group');
    const download=page.waitForEvent('download');await section.getByRole('button',{name:lang==='fr'?'Télécharger les résultats correspondants (CSV)':'Download matching results (CSV)'}).click();
    const csv=fs.readFileSync(await (await download).path(),'utf8');assert.equal(csv.trim().split(/\r\n/).length,second.length+1,lang+' filtered CSV rows');
+   const signedGaps=csv.trim().split(/\r\n/).slice(1).map(line=>Number([...line.matchAll(/"(?:[^"]|"")*"/g)][8]?.[0].slice(1,-1)));
+   assert.ok(signedGaps.length&&signedGaps.every(g=>Number.isFinite(g)&&g<0),lang+' exported gaps remain negative for the second group');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),lang+' Q65 table has no page-width overflow');
    assert.deepEqual(errors,[],lang+' Q65 page errors');await context.close();
   }
