@@ -1087,3 +1087,10 @@ The Organizations directory now has one finder. Search by name or known acronym,
 GC-0232 now has one shared Staffing table. The picker uses the existing, approved Commission file, with 2,432 organization observations and 32 separate publisher-provided federal observations across 16 fiscal years. Users can switch years or search organizations. The latest year is incomplete and its exact cutoff is not in the file. The table preserves published zeros and keeps absent results distinct from zero. The original file and selected published rows remain downloadable. No new raw copy, derived national total, or assumption about a bilingual position is added.
 
 The exact scoped 2,464-record bundle passed the released v2 validation with zero errors and zero warnings. Existing inline, staffing, and department data stay in place. Bilingual browser checks and separate production verification are required.
+
+### CAP-002 / CAP-008: OCL 2026 accessibility progress evidence (2026-12-13)
+
+- Adds the Office of the Commissioner of Lobbying of Canada’s December 2026 accessibility progress report to the bilingual organization profile and official-employer publication register. The profile separates the organization’s reported 2025 PSES indicators from the existing TBS 2024 PSES table.
+- Records the September 2026 consultation base of 26 employee respondents, just over 81% of an average workforce of 32, and the reported barriers involving form templates, an interview-room door, lighting and digital usability. It also records the reported 2026 staffing review and action-plan follow-up.
+- Keeps the report’s limits visible: no PSES question numbers or denominators, no respondent counts by disability or external-stakeholder status, different workforce figures of 36 and 32 that are not reconciled, and no published staffing-review instrument or outcome measures. The report is treated as an organizational self-report, not an independent audit.
+- Adds the English report page to the source-date watch at its verified December 8, 2026 modification date. The official English and French report pages are linked directly.
