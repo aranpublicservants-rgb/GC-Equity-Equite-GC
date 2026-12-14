@@ -1100,6 +1100,12 @@ The exact scoped 2,464-record bundle passed the released v2 validation with zero
 
 #1102 folded 35 unit and former-name department pages into their parent pages. The frozen named-destination fixture (`scripts/keyword-search-named-destinations-2026-11-30.json`) still pointed 68 English and French names at the old pages, so `tests/local-equity-ai.test.cjs` failed on main. Those 68 names now point at the parent page that the Site Assistant already opens (for example Canada Employment Insurance Commission to `esdc/`). The French name "Bureau de l’ombudsman de la Défense nationale et des Forces armées canadiennes" was ambiguous between two pages; one was folded into the other, so it moves from the ambiguous controls to the exact cases. No page, table, dataset or route changes. Owner approved this fix on 2026-12-14.
 
+### Department suggestions and a direct home link
+
+The homepage opens the department finder directly from its Find heading. The workforce and survey comparison tables still have their own link and keep existing saved addresses. Employer publications are grouped with the data and report links, rather than with finding a department.
+
+The finder now offers up to eight suggestions after two characters. Names that start with the search come first, and approved acronyms still match. The full profile list remains below. Arrow keys, Enter, Escape and a tap can all be used in the chooser. Original names, links, data and analytical views are unchanged. Browser and public deployment checks remain required.
+
 ### W-003 / CAP-002 — WAGE 2024 source discrepancy (P4 VER-014), 2026-12-13, rebuilt 2026-12-14
 
 PR #1031. Two bilingual source notes beside WAGE's commitments: the Call to Action self-assessment Figure 1 (women 85.3%, racialized 22.8%, disability 9.4%, Indigenous 3.9%, March 31, 2024) and the TBS 2023-2024 demographic snapshot Table 1 (84.1%, 25.5%, 12.3%, 5.3% of 416). Both rechecked on 2026-12-14: the self-assessment on the live PCO page, TBS in the hosted `data/wave14-ee-snapshots-2026-12/ee-demographic-snapshot-2023-2024-tables.csv`. The self-assessment gives no count; its figure notes describe its population as indeterminate employees and terms greater than 6 months. Rebuilt on main `2ccf5b7fdf71f2ae763beb52ff6c0b117cc6b5b8`: removing the two notes returns the page to main byte for byte; the source-to-page register and its checksums were regenerated with `scripts/build-source-page-coverage.py`. Fresh CI, browser checks and deployment verification pending.

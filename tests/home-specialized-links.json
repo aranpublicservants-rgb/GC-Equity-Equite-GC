@@ -2,32 +2,22 @@
   "departments": [
     [
       "dept-find",
-      "#department-data",
+      "organizations.html#static-org-directory",
       "Find a department or agency",
       "Trouver un ministère ou un organisme",
       [
         [
-          "organizations.html#static-org-directory",
-          "Department and agency directory (A–Z)",
-          "Répertoire des ministères et organismes (A à Z)"
-        ],
-        [
           "branch-equity.html",
           "Branch Equity",
           "Équité par direction générale"
-        ],
-        [
-          "official-employer-publications/",
-          "Official employer publications",
-          "Publications officielles des employeurs"
         ]
       ]
     ],
     [
       "dept-measures",
       "#department-data",
-      "Browse department data",
-      "Parcourir les données par ministère",
+      "Compare departments",
+      "Comparer les ministères",
       [
         [
           "?orgTopic=workforce#department-data",
@@ -58,6 +48,11 @@
           "?orgTopic=sources#department-data",
           "Departmental data and downloads",
           "Données ministérielles et téléchargements"
+        ],
+        [
+          "official-employer-publications/",
+          "Official employer publications",
+          "Publications officielles des employeurs"
         ]
       ]
     ]
