@@ -33,7 +33,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GCE_DEPLOYED_SHA"
           script=tests/pses-workload-local/public.cjs
-          if test "$(git rev-parse HEAD^)" = "c035273117dd0e8d68e596ffce2b5640d037aa5a" \
+          if test "$(git rev-parse HEAD^)" = "434fddf67f7246fc205e0e81f85999424562d5be" \
             && ! git cat-file -e "HEAD^:$script" 2>/dev/null \
             && test "$(git rev-parse HEAD:public-service-employee-survey/index.html)" = "b8c946ea3b8ea8c50b2c80db19b7bce20b17bcf8" \
             && test "$(git rev-parse HEAD:public-service-employee-survey/gc-workload-comparisons.js)" = "aea0fe80b76f34eb9d4eaa36cb44c0d370282d12" \
