@@ -1,5 +1,10 @@
 # Existing capabilities and coordinated work queue
 
+### CAP-004 • Branch survey counts • 2026-12-14
+
+Base 4e4a07c5e88893bf711bec8a8edf28673752bb17. Consolidates the local widget and Explorer fixes from #1134 and #1136. Require positive answer counts before using percentages, scores or ranges. Keep counts, source files and valid zeros intact. Regenerated the Assistant catalogue for the Explorer file size. Local Chromium component checks for English and French at 390 and 1280 pixels covered ISED Q72, employee group 17, the zero-response branch 213 and downloads. Run node scripts/test-branch-counts.cjs and python scripts/check-site.py. Independent checks and verification of the published pages remain pending.
+
+
 ## Current delivery priority — 2026-11-30 (owner instruction)
 
 **Temporary sequencing change, not a change to accessibility standards.** Prioritize a coherent, useful, interconnected product before dedicating further implementation batches to detailed accessibility, keyboard navigation, contrast, or screen-reader refinement. This instruction supersedes earlier delivery priorities wherever they conflict. Keep existing accessibility features, essential controls, bilingual content, data safeguards and tests intact. Do not disable checks, alter acceptance baselines to hide failures, or claim accessibility compliance without evidence. Address defects that prevent normal use of a tool; schedule the comprehensive accessibility pass once layouts, navigation and workflows are stable.

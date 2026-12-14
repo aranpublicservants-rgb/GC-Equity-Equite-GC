@@ -461,7 +461,7 @@
 
   /* ---------- Rendering ---------- */
   const table = (caption, cols, rows, fr) => {
-    let h = '<div class="gce-ce-scroll" role="region" tabindex="0" aria-label="' + esc(caption) + '"><table class="gce-ce-table" role="table"><caption>' + esc(caption) + "</caption><thead role=\"rowgroup\"><tr role=\"row\">";
+    let h = '<div class="gce-ce-scroll" role="region" tabindex="0" aria-label="' + esc(caption) + '"><table class="gce-ce-table" role="table" data-no-visual><caption>' + esc(caption) + "</caption><thead role=\"rowgroup\"><tr role=\"row\">";
     for (const c of cols) h += '<th scope="col" role="columnheader"' + (c[2] !== "text" ? ' class="gce-ce-num"' : "") + ">" + esc(fr ? c[1] : c[0]) + "</th>";
     h += "</tr></thead><tbody role=\"rowgroup\">";
     for (const r of rows) {
@@ -690,7 +690,7 @@
       const wide = orgBlocks.map((b) => evaluate(b, orgData, fr, g, isPs));
 
       // Availability summary
-      h += '<div class="gce-ce-scroll gce-ce-sumwrap" role="region" tabindex="0" aria-label="' + esc(t("summary", fr)) + '"><table class="gce-ce-sum"><caption class="gce-ce-note" style="text-align:left;font-weight:600">' + esc(t("summary", fr)) + '</caption><tbody>';
+      h += '<div class="gce-ce-scroll gce-ce-sumwrap" role="region" tabindex="0" aria-label="' + esc(t("summary", fr)) + '"><table class="gce-ce-sum" data-no-visual><caption class="gce-ce-note" style="text-align:left;font-weight:600">' + esc(t("summary", fr)) + '</caption><tbody>';
       const label = (s) => (s === "yes" ? t("yes", fr) : s === "noGroup" ? t("noGroup", fr) : s === "noOrg" ? t("noOrg", fr) : t("noYear", fr));
       for (const r of [...main, ...(isPs ? psCtx : [])]) h += '<tr><th scope="row">' + esc(fr ? r.b.title[1] : r.b.title[0]) + "</th><td>" + esc(label(r.status)) + "</td></tr>";
       if (!isPs) for (const r of psCtx) h += '<tr><th scope="row">' + esc(fr ? r.b.title[1] : r.b.title[0]) + "</th><td>" + esc(r.status === "yes" ? t("psOnly", fr) : label(r.status)) + "</td></tr>";

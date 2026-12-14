@@ -59,7 +59,13 @@ function exactNavigationMap(reg,rows){
   ['duty-to-accommodate/','Workplace accommodation: evidence and employee guidance','Mesures d’adaptation au travail : données et conseils aux employés'],
   ['isc/employees-with-disabilities/','Employees with disabilities at Indigenous Services Canada','Personnel en situation de handicap à Services aux Autochtones Canada'],
   ['accessibility-inclusion/','Accessibility and inclusion','Accessibilité et inclusion'],
-  ['duty-to-accommodate/accessibility.html','Accessibility and plain-language statement','Déclaration sur l’accessibilité et le langage clair']
+  ['duty-to-accommodate/accessibility.html','Accessibility and plain-language statement','Déclaration sur l’accessibilité et le langage clair'],
+  // Pages folded into a section of a main page; the old address forwards to that section.
+  ['duty-to-accommodate/evidence.html','DTA Evidence Library','Bibliothèque de données sur les mesures d’adaptation'],
+  ['evidence-review.html','Evidence quality review: 50 checks','Examen de la qualité des données : 50 vérifications'],
+  ['fswep-browser.html','FSWEP public referral requests','Demandes de présentation de candidatures du PFETE'],
+  ['recourse/companion/','Recourse Assistant','Assistant de recours'],
+  ['where-data-agree-guide.html','How to use Where the data agree','Guide de l’outil Là où les données concordent']
  ]){const d={id:'legacy-exact-'+path,url:path,en,fr:frLabel,guide:true};add(en,d);add(frLabel,d)}
  const unique=new Map;for(const [k,m] of matches)if(m.size===1)unique.set(k,m.values().next().value);return unique;
 }
