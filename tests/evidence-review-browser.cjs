@@ -36,11 +36,12 @@ const server=http.createServer((req,res)=>{
    await back.waitFor();
    assert.ok((await back.boundingBox()).height>=44,'back-to-top link must have a usable tap target');
    assert.equal(await page.evaluate(()=>Boolean(document.querySelector('#review-list').compareDocumentPosition(document.querySelector('#learn')) & Node.DOCUMENT_POSITION_FOLLOWING)),true,'show the checks before the optional guides');
-   assert.equal(await review.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)','OS dark preference alone must not darken the checklist');
+   // The open ARAN article wrapper is transparent. Test the white panel visitors see.
+   assert.equal(await primary.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)','OS dark preference alone must not darken the checklist panel');
    assert.equal(await review.evaluate(e=>getComputedStyle(e).color),'rgb(23, 48, 68)');
    assert.equal(await review.locator('#download-review').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(45, 96, 153)');
    assert.equal(await review.locator('.review-group-header').first().evaluate(e=>getComputedStyle(e).borderBottomColor),'rgb(178, 56, 68)');
-   assert.equal(await review.evaluate(e=>{const h=document.documentElement,previous=h.getAttribute('data-gce-display-theme');h.setAttribute('data-gce-display-theme','dark');const dark=getComputedStyle(e).backgroundColor;h.setAttribute('data-gce-display-theme','contrast');const contrast=getComputedStyle(e).color;if(previous===null)h.removeAttribute('data-gce-display-theme');else h.setAttribute('data-gce-display-theme',previous);return dark+'|'+contrast}),'rgb(16, 24, 38)|rgb(0, 0, 0)','explicit themes still work');
+   assert.equal(await primary.evaluate(e=>{const h=document.documentElement,previous=h.getAttribute('data-gce-display-theme');h.setAttribute('data-gce-display-theme','dark');const dark=getComputedStyle(e).backgroundColor;h.setAttribute('data-gce-display-theme','contrast');const contrast=getComputedStyle(e).color;if(previous===null)h.removeAttribute('data-gce-display-theme');else h.setAttribute('data-gce-display-theme',previous);return dark+'|'+contrast}),'rgb(26, 40, 58)|rgb(0, 0, 0)','explicit themes still work');
    // Keep optional learning guides separate from the full 50 checks.
    await page.locator('#review-role-guide > summary').click();
    assert.equal(await page.locator('#review-role-guide > details').count(),4);
