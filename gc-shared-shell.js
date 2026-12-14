@@ -290,7 +290,8 @@ const departmentTopics=[
  ['experience','Employee experience in the workplace','Expérience des employés en milieu de travail',['experience','harassment','accommodation']],
  ['careers','Hiring, staffing, and advancement','Embauche, dotation et avancement',['hiring','branches']],
  ['finder','Find data by topic','Trouver des données par sujet',['data-guide']],
- ['accountability','Commitments, accessibility plans, and evidence gaps','Engagements, plans d’accessibilité et lacunes dans les données',['caf','conduct','promised','planned','accessibility-plan','recourse','coast-guard','missing']],
+ ['military','Military service','Service militaire',['caf']],
+ ['accountability','Commitments, accessibility plans, and evidence gaps','Engagements, plans d’accessibilité et lacunes dans les données',['conduct','promised','planned','accessibility-plan','recourse','coast-guard','missing']],
  ['sources','Sources, methods, and related pages','Sources, méthodes et pages connexes',['data-library','publications','requests','actions','sources']]
 ];
 const departmentAliases={apercu:'at-a-glance','guide-donnees':'data-guide','qui-travaille':'who-works','effectif-civil':'who-works',identites:'identities','experience-fr':'experience',harcelement:'harassment','mesures-adaptation':'accommodation',embauche:'hiring',unites:'branches',secteurs:'branches',promesses:'promised',engagements:'promised',plans:'planned','plan-accessibilite':'accessibility-plan',recours:'recourse',fac:'caf',conduite:'conduct','garde-cotiere':'coast-guard',lacunes:'missing',manquant:'missing','donnees-manquantes':'missing',bibliotheque:'data-library','publications-fr':'publications',demandes:'requests',agir:'actions','sources-fr':'sources'};
@@ -302,6 +303,142 @@ const departmentLabels={
  'data-library':['All datasets','Tous les jeux de données'],
  'actions':['Use data to improve the workplace','Utiliser les données pour améliorer le milieu de travail']
 };
+// Pilot the same evidence paths on all registered templates without rewriting source pages.
+// Remove the preview condition for approved profiles only after the rendered pilot is accepted.
+function setupEvidencePaths(prepared){
+ const params=new URLSearchParams(location.search);
+ const defence=prepared.every(p=>p.rows.some(r=>r.key==='caf'));
+ if(!defence && params.get('departmentPreview')!=='1')return;
+ const views=[
+  ['workforce',defence?'Civilian employees':'Workforce',defence?'Personnel civil':'Effectif',
+   ['who-works','identities','hiring','branches']],
+  ['caf','Canadian Armed Forces','Forces armées canadiennes',['caf']],
+  ['experience','Workplace experiences','Expériences au travail',
+   ['experience','harassment','accommodation','conduct','recourse']],
+  ['evidence','Data and sources','Données et sources',['data-library','publications','missing','sources']]
+ ];
+ const chosen=params.get('deptView');
+ const tools=document.createElement('details');
+ tools.className='dept-path-tools';
+ const summary=document.createElement('summary');
+ tools.append(summary);
+ const slots=[];
+ for(const {profile,rows,fr} of prepared){
+  const T=(en,f)=>fr?f:en;
+  const title=profile.querySelector('.page-heading h1');
+  const nav=document.createElement('nav');
+  nav.className='dept-paths';
+  nav.setAttribute('aria-label',T('Choose a topic','Choisir un sujet'));
+  const links=[];
+  const urlFor=view=>{
+   const url=new URL(location.href);
+   url.hash='';
+   url.searchParams.set('lang',profile.lang);
+   if(view)url.searchParams.set('deptView',view);else url.searchParams.delete('deptView');
+   return url;
+  };
+  for(const [key,en,f,keys] of views){
+   const matches=rows.filter(r=>keys.includes(r.key)&&!document.getElementById(r.id)?.closest('.dp-coverage-gap'));
+   if(!matches.length||links.length===3)continue;
+   const a=document.createElement('a'),label=document.createElement('strong'),hint=document.createElement('span');
+   a.href=urlFor(key);
+   a.dataset.path=key;
+   label.textContent=T(en,f);
+   const defenceHints={
+    workforce:T('Representation, hiring and teams','Représentation, embauche et équipes'),
+    caf:T('Representation, goals and military surveys','Représentation, objectifs et sondages militaires'),
+    experience:T('Harassment, accommodation and complaints','Harcèlement, adaptation et plaintes')
+   };
+   hint.textContent=defenceHints[key]&&defence?defenceHints[key]:matches.slice(0,2).map(r=>r.a.textContent.trim()).join(' · ');
+   a.append(label,hint);
+   nav.append(a);
+   links.push({key,a,matches});
+  }
+  if(!links.length)continue;
+  const selected=links.find(link=>link.key===chosen);
+  const slot=document.createElement('div');
+  slots.push({profile,slot});
+  title.after(nav,slot);
+  if(!selected)continue;
+  // A permalink is a filtered view of the original document. No duplicate tables or handlers.
+  const keep=new Set(selected.matches.map(row=>row.id));
+  const back=document.createElement('a');
+  back.href=urlFor('');
+  back.className='dept-path-back';
+  back.textContent=T('All topics','Tous les sujets');
+  title.before(back);
+  const original=title.textContent;
+  title.textContent=selected.a.querySelector('strong').textContent;
+  const context=document.createElement('span');
+  context.className='dept-path-context';
+  context.textContent=original;
+  back.after(context);
+  nav.hidden=true;
+  // The coverage module may rebuild the menu with new evidence-gap notices.
+  const filterMenu=()=>{
+   for(const row of rows){
+    const section=document.getElementById(row.id)?.closest('section');
+    if(!section||!profile.contains(section)||keep.has(row.id))continue;
+    section.dataset.pathExcluded='';
+    row.li.dataset.pathExcluded='';
+   }
+   for(const group of profile.querySelectorAll('.gce-dept-topic')){
+    if(!group.querySelector('ol>li:not([data-path-excluded])'))group.dataset.pathExcluded='';
+   }
+  };
+  filterMenu();
+  document.addEventListener('gce-department-coverage-updated',event=>{
+   if(event.detail?.language===profile.lang)filterMenu();
+  });
+  // Give the military reader direct links to the published headings, including future additions.
+  if(selected.key==='caf'){
+   const section=document.getElementById(selected.matches[0].id).closest('section');
+   const list=profile.querySelector('.gce-dept-topic:not([data-path-excluded]) ol');
+   const h2=section.querySelector('h2');
+   h2.textContent=T('Representation and goals','Représentation et objectifs');
+   selected.matches[0].a.textContent=h2.textContent;
+   for(const [i,h] of [...section.querySelectorAll('h3')].entries()){
+    if(!h.id)h.id='dept-'+profile.lang+'-caf-'+i;
+    const item=document.createElement('li'),a=document.createElement('a');
+    a.href='#'+h.id;
+    a.textContent=h.textContent;
+    item.append(a);list.append(item);
+   }
+  }
+  profile.dataset.pathSelected=selected.key;
+  main.dataset.deptView=selected.key;
+ }
+ if(!slots.length)return;
+ main.classList.add('dept-path-reader');
+ const sync=()=>{
+  const active=slots.find(x=>!x.profile.hidden);
+  if(!active)return;
+  if(tools.parentElement!==active.slot)active.slot.append(tools);
+  summary.textContent=active.profile.lang==='fr'?'Autres outils et comparaisons':'More tools and comparisons';
+  if(active.profile.dataset.pathSelected){
+   document.title=active.profile.querySelector('h1').textContent+' | '+active.profile.querySelector('.dept-path-context').textContent;
+  }
+ };
+ sync();
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['lang']});
+ // Move the existing controls as they arrive, retaining their IDs, listeners and translations.
+ const collect=()=>{
+  for(const node of main.querySelectorAll(':scope > .gce-aran-quicklinks,:scope > .gce-profile-actions,:scope > p:has(#gce-department-datasets)'))tools.append(node);
+ };
+ collect();
+ new MutationObserver(collect).observe(main,{childList:true});
+ const follow=()=>{
+  if(!chosen||!location.hash)return;
+  let dest;try{dest=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch{return;}
+  if(!dest?.closest('[data-path-excluded], #gce-depth-root, #gce-dept-waves-root, #gce-ce-profile, #gce-local-tools'))return;
+  const full=new URL(location.href);
+  full.searchParams.delete('deptView');
+  location.replace(full.href);
+ };
+ window.addEventListener('hashchange',follow);
+ follow();
+}
+
 function setupDepartmentProfiles(){
  if(!isDepartment)return false;
  const prepared=departmentProfiles.map(profile=>{
@@ -349,7 +486,7 @@ function setupDepartmentProfiles(){
   };
   const refreshSectionLabel=(preferHash=false)=>{
    const linked=markerAtHash(),tracked=markerInMenu();
-   const active=(preferHash?linked||tracked:tracked||linked)||rows[0];
+   const active=([preferHash?linked:tracked,preferHash?tracked:linked,...rows]).find(row=>row&&!row.li.hasAttribute('data-path-excluded'));
    // Seed Overview and handle explicit fragments. Existing generic observers
    // remain in charge of which section is current during ordinary scrolling.
    if(!tracked||(preferHash&&linked&&linked!==tracked))markSection(active);
@@ -375,7 +512,7 @@ function setupDepartmentProfiles(){
     const offset=Math.max(110,bar.getBoundingClientRect().bottom+12);
     const padding=parseFloat(getComputedStyle(root).scrollPaddingTop)||0;
     const hashMarker=markerAtHash();
-    let active=rows[0],best=-Infinity;
+    let active=rows.find(row=>!row.li.hasAttribute('data-path-excluded')),best=-Infinity;
     for(const row of rows){
      const target=document.getElementById(row.id);
      if(!target||!profile.contains(target)||!target.getClientRects().length)continue;
@@ -443,6 +580,7 @@ function setupDepartmentProfiles(){
   }
  }
  document.body.classList.add('gce-department-standard');
+ setupEvidencePaths(prepared);
  return true;
 }
 
