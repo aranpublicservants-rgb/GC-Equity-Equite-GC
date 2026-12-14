@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Keep every public page address working.
+"""Keep the public page address list honest.
 
-data/public-addresses.json lists every page address the site has published. A change may add
-pages, but a listed address must keep a file: the page itself or a redirect page that sends
-visitors on. Redirect pages must point to a page that exists. Run by check-site.py.
+data/public-addresses.json lists every page address the site currently publishes. A listed
+address must keep a file: the page itself or a redirect page that sends visitors on, so an
+accidental deletion fails. A deliberate deletion approved by the owner is expressed by
+removing the address from the list in the same pull request: empty and entirely redundant
+pages are deleted altogether, not kept as redirects (Ali, December 14, 2026; the site has
+not been shared out, so bookmarks are not a concern). Move anything unique first and point
+internal links to the real page. Redirect pages must point to a page that exists. Run by
+check-site.py.
 
   python3 scripts/check-public-addresses.py            check (default)
-  python3 scripts/check-public-addresses.py --update   add new pages to the list (never removes)
+  python3 scripts/check-public-addresses.py --update   add new pages to the list (never removes; deliberate deletions remove entries in the same pull request)
   python3 scripts/check-public-addresses.py --live     also request every address on the public site
 """
 import json
@@ -51,7 +56,7 @@ def main():
     pages = current_pages()
     if '--update' in sys.argv or not listed:
         merged = sorted(set(listed) | pages)
-        LIST.write_text(json.dumps({'schema': 1, 'purpose': 'Every published page address. Addresses are only added; a retired page keeps a redirect file.',
+        LIST.write_text(json.dumps({'schema': 1, 'purpose': 'Every published page address. A deliberate deletion approved by the owner is expressed by removing the address in the same pull request; an accidental deletion still fails the check. Empty and entirely redundant pages are deleted altogether, not kept as redirects (Ali, December 14, 2026).',
                                     'addresses': merged}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
         print(f'Public addresses: {len(merged)} listed ({len(merged) - len(listed)} added).')
         listed = merged
@@ -73,7 +78,7 @@ def main():
     unlisted = sorted(pages - set(listed))
     print(f'Public addresses: {len(listed)} listed, {redirects} redirect pages, {len(missing)} missing, {len(broken)} broken redirects, {len(unlisted)} new pages not yet listed.')
     for a in missing:
-        print('MISSING (keep a page or a redirect file):', a or '(home)')
+        print('MISSING (restore the page, or remove the address in the same pull request if the deletion is deliberate and approved):', a or '(home)')
     for b in broken:
         print('BROKEN REDIRECT:', b)
     if '--live' in sys.argv:
