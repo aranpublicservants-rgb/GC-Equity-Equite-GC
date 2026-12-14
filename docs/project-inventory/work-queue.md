@@ -1,5 +1,10 @@
 # Existing capabilities and coordinated work queue
 
+### CAP-004 • Branch Explorer • 2026-12-14
+
+Base `4e4a07c5e88893bf711bec8a8edf28673752bb17`. Explorer now requires positive counts for every branch measure and the comparison range. The CSV uses the displayed cells. Local Chromium component checks on ISED Q72, group 17, covered 14 branches including five without respondents in English and French at 390 and 1280 pixels. Verify integrated routing, deployment and live downloads separately. The department widget is tracked in #1134.
+
+
 ## Current delivery priority — 2026-11-30 (owner instruction)
 
 **Temporary sequencing change, not a change to accessibility standards.** Prioritize a coherent, useful, interconnected product before dedicating further implementation batches to detailed accessibility, keyboard navigation, contrast, or screen-reader refinement. This instruction supersedes earlier delivery priorities wherever they conflict. Keep existing accessibility features, essential controls, bilingual content, data safeguards and tests intact. Do not disable checks, alter acceptance baselines to hide failures, or claim accessibility compliance without evidence. Address defects that prevent normal use of a tool; schedule the comprehensive accessibility pass once layouts, navigation and workflows are stable.
