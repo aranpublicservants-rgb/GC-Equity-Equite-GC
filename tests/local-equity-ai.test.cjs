@@ -73,3 +73,18 @@ test('Frozen exact named destinations: canonical paths, both languages, ambiguit
  for(const {q} of fixture.ambiguous)assert.equal(exact.get(a.norm(q)),undefined,q+' ambiguous');
  for(const q of fixture.negative)assert.equal(exact.get(a.norm(q)),undefined,q+' negative control');
 });
+
+test('Consolidated unit names retain their published redirect and section in both languages',()=>{
+ const a=api(),directory=json('website-directory/routes.json'),exact=a.exactNavigationMap(registry,directory);
+ for(const id of ['canada-employment-insurance-commission','canadian-coast-guard']){
+  const item=registry.organizations.find(o=>o.id===id);
+  const parent=registry.organizations.find(o=>o.id===registry.folded[id]);
+  assert.ok(item&&parent,id);
+  for(const label of [item.en,item.fr])assert.equal(exact.get(a.norm(label))?.url,item.path,label);
+  const stub=fs.readFileSync(path.join(root,item.path,'index.html'),'utf8');
+  assert.ok(stub.includes('href="../'+parent.path+'#unit-'+id+'"'),id+' default destination');
+  assert.ok(stub.includes('fr?"#unite-":"#unit-"'),id+' locale-aware destination');
+  const canonical=fs.readFileSync(path.join(root,parent.path,'index.html'),'utf8');
+  for(const hash of ['unit-','unite-'])assert.ok(canonical.includes('id="'+hash+id+'"'),id+' '+hash);
+ }
+});

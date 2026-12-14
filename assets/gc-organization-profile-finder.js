@@ -41,6 +41,7 @@
   function localizedPath(path) {
     const url = new URL(path, location.href);
     url.searchParams.set('lang', local('en','fr'));
+    if (/^#unit-[a-z0-9-]+$/.test(url.hash)) url.hash = local(url.hash,url.hash.replace(/^#unit-/,'#unite-'));
     return url.href;
   }
   function setLanguage(next, updateUrl = false) {
