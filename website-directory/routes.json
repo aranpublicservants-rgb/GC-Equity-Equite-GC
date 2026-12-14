@@ -66,6 +66,12 @@
     "group": "comparisons"
   },
   {
+    "path": "barrier-finder.html",
+    "en": "Find where barriers may be",
+    "fr": "Repérer où se situent les obstacles possibles",
+    "group": "comparisons"
+  },
+  {
     "path": "blue-water-bridge-canada/",
     "en": "Blue Water Bridge Canada",
     "fr": "Pont Blue Water Canada",
