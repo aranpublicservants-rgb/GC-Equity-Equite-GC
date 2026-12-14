@@ -1260,12 +1260,6 @@
     "group": "equity"
   },
   {
-    "path": "resource-library/",
-    "en": "Resource library",
-    "fr": "Bibliothèque de ressources",
-    "group": "resources"
-  },
-  {
     "path": "royal-canadian-mint/",
     "en": "Royal Canadian Mint",
     "fr": "Monnaie royale canadienne",

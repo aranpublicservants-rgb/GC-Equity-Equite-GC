@@ -48,7 +48,7 @@
     files: ['Dataset catalogue','Catalogue des jeux de données','data-catalogue.html'],
     finder: ['Filter datasets by organization, group or survey','Filtrer les jeux de données par organisation, groupe ou sondage','index.html?tool=guide#data-assistant'],
     reports: ['Reports and publications','Rapports et publications','reports.html'],
-    library: ['Resource library','Bibliothèque de ressources','resource-library/'],
+    library: ['Resource library','Bibliothèque de ressources','website-directory/#community-resources'],
     methods: ['Methodology and glossary','Méthodologie et glossaire','index.html#understand-data'],
     coverage: ['See which data are available','Voir quelles données sont disponibles','data-coverage.html']
   };
