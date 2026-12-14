@@ -104,7 +104,7 @@ const shots=process.env.GCE_H04_SHOTS||'';
      A.ok(!/(^|[^\d,.])7 ?%/.test(findings),'The suppressed 7% must not be used in any range or gap');
      checks+=2;
      // CSV export carries the labels, never a blank or 0 percentage for these rows.
-     const [download]=await Promise.all([p.waitForEvent('download'),p.locator('.gce-branch-comparison button').click()]);
+     const [download]=await Promise.all([p.waitForEvent('download'),p.locator('.gce-branch-comparison button').filter({hasText:lang==='fr'?'Télécharger':'Download comparison'}).first().click()]);
      const csv=fs.readFileSync(await download.path(),'utf8');
      const line=branchId=>csv.split('\r\n').find(x=>x.includes('"'+branchId+'","AGREE"'));
      A.match(line(id.suppressed),new RegExp('"'+l.supp+'","'+l.supp+'","20","60"'));
