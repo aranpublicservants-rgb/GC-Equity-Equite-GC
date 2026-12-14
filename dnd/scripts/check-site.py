@@ -50,13 +50,33 @@ class Page(HTMLParser):
   if tag=='script' and a.get('src'):self.assets.append(a['src'])
   if tag=='link' and a.get('rel')=='stylesheet':self.assets.append(a['href'])
   if tag=='section':self.sections+=1
-html=(R/'index.html').read_text();page=Page();page.feed(html);assert len(page.ids)==len(set(page.ids)) and page.sections==44
+html=(R/'index.html').read_text();page=Page();page.feed(html);assert len(page.ids)==len(set(page.ids)) and page.sections==46 and all('dnd-civilian-results-2019-2022-'+lang in page.ids for lang in ('en','fr'))
+# Check every displayed military row against the adjacent CSV, including flags.
+from html import unescape
+import re
+for lang in ('en','fr'):
+ block=html.split('<!-- caf-tables-'+lang+' -->')[1].split('<!-- /caf-tables -->')[0]
+ tables=re.findall(r'<table>(.*?)</table></div><p><a href="(data/caf/[^"]+)"',block,re.S)
+ assert len(tables)==len(set(path for _,path in tables))==17
+ count=0
+ for table,path in tables:
+  assert path.endswith('-'+lang+'.csv')
+  with (R/path).open(encoding='utf-8-sig',newline='') as stream:
+   data=list(csv.reader(stream))
+  cells=[[unescape(cell) for cell in re.findall(r'<t[hd][^>]*>(.*?)</t[hd]>',row)] for row in re.findall(r'<tr>(.*?)</tr>',table)]
+  assert cells==[row[:-3] for row in data],path
+  assert all(row[-3]==unescape(table.split('</caption>')[0].split('<caption>')[1]) and row[-2].startswith('https://') and row[-1] for row in data[1:])
+  if Path(path).stem.rsplit('-',1)[0] in ('goals','component','uniform','self-id'):
+   assert all(('Invalid data' if lang=='en' else 'Données non valides') in row[-1] for row in data[1:])
+  count+=len(data)-1
+ assert count==233
+ print(f'PASS: {lang} CAF tables, {count} rows, {len(tables)} downloads')
 for link in page.links:
  if link.startswith('#'):assert link[1:] in page.ids,link
  elif link and not link.startswith(('https:','http:','mailto:')):assert (R/link.split('?')[0]).exists(),link
-for file in page.assets:assert (R/file).exists(),file
+for file in page.assets:assert (R/file.split('?')[0]).exists(),file
 for p in list(R.glob('*.js'))+[R/'index.html']:
  text=p.read_text();assert not any(x in text for x in ['Indigenous Services Canada','ISC overall','SAC','13,924','8,389','kakyze','—']),p.name
  for anchor in ['qui-travaille','promesses','manquant']:assert ('#'+anchor) not in text,p.name+' stale anchor'
 subprocess.run(['node',str(R/'scripts/check-models.cjs')],cwd=R,check=True)
-print(f'PASS: {len(ids)} assets, {total:,} rows, {checked:,} direct department-group cells and {bchecked:,} branch cells; 44 bilingual sections.')
+print(f'PASS: {len(ids)} assets, {total:,} rows, {checked:,} direct department-group cells and {bchecked:,} branch cells; 44 main sections and 2 civilian source sections.')
