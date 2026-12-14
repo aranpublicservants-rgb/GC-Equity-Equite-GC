@@ -65,7 +65,8 @@ function exactNavigationMap(reg,rows){
   ['evidence-review.html','Evidence quality review: 50 checks','Examen de la qualité des données : 50 vérifications'],
   ['fswep-browser.html','FSWEP public referral requests','Demandes de présentation de candidatures du PFETE'],
   ['recourse/companion/','Recourse Assistant','Assistant de recours'],
-  ['where-data-agree-guide.html','How to use Where the data agree','Guide de l’outil Là où les données concordent']
+  ['where-data-agree-guide.html','How to use Where the data agree','Guide de l’outil Là où les données concordent'],
+  ['companion-sites/','Websites and tools','Sites Web et outils par thème']
  ]){const d={id:'legacy-exact-'+path,url:path,en,fr:frLabel,guide:true};add(en,d);add(frLabel,d)}
  const unique=new Map;for(const [k,m] of matches)if(m.size===1)unique.set(k,m.values().next().value);return unique;
 }

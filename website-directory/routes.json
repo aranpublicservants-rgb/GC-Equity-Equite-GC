@@ -450,12 +450,6 @@
     "group": "equity"
   },
   {
-    "path": "companion-sites/",
-    "en": "Websites and tools",
-    "fr": "Sites Web et outils par thème",
-    "group": "resources"
-  },
-  {
     "path": "competition-bureau-canada/",
     "en": "Competition Bureau Canada",
     "fr": "Bureau de la concurrence Canada",
@@ -1617,12 +1611,6 @@
     "path": "sources.html#source-navigation",
     "en": "Sources, methods and downloads",
     "fr": "Sources, méthodes et téléchargements",
-    "group": "views"
-  },
-  {
-    "path": "website-directory/#all-links",
-    "en": "Search all individual pages",
-    "fr": "Rechercher dans toutes les pages",
     "group": "views"
   }
 ]

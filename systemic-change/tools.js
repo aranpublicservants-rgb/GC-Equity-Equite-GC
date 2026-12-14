@@ -72,7 +72,7 @@
     out += '<section class="notice"><h2>' + esc(L("Find all websites and tools", "Trouver tous les sites et outils")) + '</h2><p>' +
       esc(L("The complete directory describes distinct sites, their outputs and how much input they need. Older tools that were combined are identified there too.",
       "Le répertoire complet décrit les sites distincts, leurs résultats et les renseignements nécessaires. Il indique aussi les outils qui ont été regroupés.")) +
-      ' <a href="' + esc(href("../companion-sites/")) + '">' + esc(L("See all websites and what they do", "Voir tous les sites et leur utilité")) + '</a>.</p></section>';
+      ' <a href="' + esc(href("../website-directory/#browse")) + '">' + esc(L("See all websites and what they do", "Voir tous les sites et leur utilité")) + '</a>.</p></section>';
     if (org) out += '<p class="notice">' + esc(L("The department you chose will be selected when you open the department evidence explorer, the equity under austerity tool and the commitments tracker.",
       "Le ministère choisi sera sélectionné à l’ouverture de l’explorateur des données ministérielles, de l’outil sur l’équité en période d’austérité et du suivi des engagements.")) + ' <a href="' + esc(new URL("./?lang=" + lang, root).href) + '">' +
       esc(L("Clear the department", "Retirer le ministère")) + "</a></p>";
@@ -462,7 +462,7 @@
     const valid = new Set(["library","scanner","cta","global","log","explorer","record"]);
     const links = P.sections.filter(s => valid.has(s.type) && (s.id || s.type === "record")).map(s =>
       '<li><a href="#' + esc(s.type === "record" ? "record" : s.id) + '">' + esc(tr(s.title || ["Create a record", "Produire une fiche"])) + '</a></li>').join("");
-    return '<section class="notice" aria-label="' + esc(L("Start here","Par où commencer")) + '"><h2>' + esc(L("What you can do here","Ce que vous pouvez faire ici")) + '</h2><p>' + esc(tr(msg)) + '</p>' + (links ? '<ul>' + links + '</ul>' : '') + '<p><a href="' + esc(href("../companion-sites/")) + '">' + esc(L("Find another tool by what you need","Trouver un autre outil selon vos besoins")) + '</a></p></section>';
+    return '<section class="notice" aria-label="' + esc(L("Start here","Par où commencer")) + '"><h2>' + esc(L("What you can do here","Ce que vous pouvez faire ici")) + '</h2><p>' + esc(tr(msg)) + '</p>' + (links ? '<ul>' + links + '</ul>' : '') + '<p><a href="' + esc(href("../website-directory/#browse")) + '">' + esc(L("Find another tool by what you need","Trouver un autre outil selon vos besoins")) + '</a></p></section>';
   }
 
   function render(focusSwitch) {
