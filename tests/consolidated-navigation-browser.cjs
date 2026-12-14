@@ -147,14 +147,16 @@ async function cellText(box,rowLocator,label){
   await box.locator('#gce-branch-group').selectOption('Black');await box.locator('#gce-branch-question').selectOption(String(row[2]));await box.locator('#gce-branch-unit').selectOption(String(row[0]));
   const blackRow=box.locator('#gce-branch-output tbody tr').nth(members('Black').indexOf(g));
   assert.equal(await cellText(box,blackRow,lang==='fr'?'Les plus positives (%)':'Most positive (%)'),fmt(row[f],lang),slug+' exact Black cell');
-  /* A suppressed or missing cell displays as unavailable, never as zero. */
+  /* A hidden cell is never zero. H04: a blank or 9999 answer count reads Suppressed, a count of 0 reads 0 respondents, and a published count with blank measures reads Unavailable. */
   const hidden=rows.find(r=>!published(r)&&rows.some(o=>o[2]===r[2]&&published(o)));
   if(hidden){
    const key=meta.demographics[hidden[1]].category;
    await box.locator('#gce-branch-group').selectOption(key);await box.locator('#gce-branch-question').selectOption(String(hidden[2]));await box.locator('#gce-branch-unit').selectOption(String(hidden[0]));
    const target=box.locator('#gce-branch-output tbody tr').nth(members(key).indexOf(hidden[1]));
    const values=(await target.locator('td').allInnerTexts()).slice(0,-1);
-   assert.ok(values.length&&values.every(v=>v===(lang==='fr'?'Indisponible':'Unavailable')),slug+' suppressed cell shown as unavailable: '+values.join('|'));
+   const n=hidden[F('ANSCOUNT')],fr=lang==='fr';
+   const expected=!ok(n,false)?(fr?'Supprimé':'Suppressed'):Number(n)===0?(fr?'0 répondant • Sans objet':'0 respondents • Not applicable'):(fr?'Indisponible':'Unavailable');
+   assert.ok(values.length&&values.every(v=>v===expected),slug+' hidden cell shown as '+expected+': '+values.join('|'));
   }
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),slug+' no page-width overflow');
   assert.deepEqual(errors,[],slug+' page errors');
