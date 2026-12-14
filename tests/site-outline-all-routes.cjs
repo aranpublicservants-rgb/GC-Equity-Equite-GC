@@ -232,7 +232,11 @@ async function auditAranAccessibility(page){
        if(cardGroups[0].length!==2||cardGroups[1].length!==2||!hasVisibleLinks([...cardGroups[0],...cardGroups[1]]))findings.push('home-topic-panels');
        if(cardGroups[2].length!==5||!hasVisibleLinks(cardGroups[2])||cardGroups[2][0]?.getAttribute('aria-labelledby')!=='gce-public-lane-systemic')findings.push('home-public-topic-group');
        const menuLinks=[...hub.querySelectorAll('.gce-public-lane a[href]')];
-       const routes=menuLinks.map(a=>new URL(a.href).pathname);
+       const targets=menuLinks.map(a=>new URL(a.href));
+       const external=targets.filter(url=>url.origin!==location.origin);
+       const matrix=new URL('https://aranpublicservants-rgb.github.io/Interactive-data-matrix/?lang='+t.lang);
+       if(external.length!==1||external[0].href!==matrix.href)findings.push('home-matrix-link');
+       const routes=targets.filter(url=>url.origin===location.origin).map(url=>url.pathname);
        const homePath=new URL('index.html',location.href).pathname.replace(/index\.html$/,'');
        const pages=routes.filter(p=>p!==homePath&&p!==homePath+'index.html').map(p=>p.replace(/\/index\.html$/,'/').replace(/\/$/,''));
        const essential=['barrier-comparisons/','duty-to-accommodate/',t.lang==='fr'?'recourse/fr/':'recourse/','equity-history/','systemic-change/'];
@@ -240,7 +244,7 @@ async function auditAranAccessibility(page){
        const data=[...hub.querySelectorAll('.gce-home-data-cluster')];
        if(data.length!==3||data.some((section,i)=>{
         const title=section.querySelector('h4');
-        return !title||!visible(title)||section.querySelectorAll('ul>li>a').length!==[5,2,3][i];
+        return !title||!visible(title)||section.querySelectorAll('ul>li>a').length!==[5,2,4][i];
        }))findings.push('home-public-categories');
 
       }

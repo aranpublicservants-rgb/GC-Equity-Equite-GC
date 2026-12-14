@@ -42,10 +42,10 @@ const server=http.createServer((req,res)=>{
     const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#download-guidance').click()]);
     assert.match(readFileSync(await download.path(),'utf8'),/https:\/\//);
     assert.ok(!requests.some(u=>u.includes('esm.run')||u.includes('huggingface')));
-    const other=lang==='fr'?'en':'fr';await page.locator('#switch-language').click();
+    const other=lang==='fr'?'en':'fr';await page.locator('#language').click();
     assert.equal(await page.locator('html').getAttribute('lang'),other);
     assert.equal((new URL(page.url()).searchParams.get('lang')==='fr'),other==='fr');
-    await page.locator('#clear').click();assert.equal(await page.locator('#draft-panel').isVisible(),false);assert.equal(await page.locator('#prepare-message').isEnabled(),false);
+    await page.locator('#companion-clear').click();assert.equal(await page.locator('#draft-panel').isVisible(),false);assert.equal(await page.locator('#prepare-message').isEnabled(),false);
     await page.goto(base+'cases/'+(lang==='fr'?'?lang=fr':''));
     await page.waitForFunction(()=>document.querySelectorAll('#body-decisions article').length===12);
     await page.locator('#next-page').click();assert.equal(await page.locator('#body-decisions article').count(),12);
@@ -69,7 +69,7 @@ const server=http.createServer((req,res)=>{
     assert.ok(await page.locator('#a2aj-results a').count()>=2);
     await page.locator('#a2aj-reset').click();assert.equal(await page.locator('#a2aj-language').inputValue(),lang);
     await page.unroute('https://api.a2aj.ca/**');
-    for(const url of [base+(lang==='fr'?'?lang=fr':''),base+'companion/'+(lang==='fr'?'?lang=fr':''),base+'cases/'+(lang==='fr'?'?lang=fr':'')]){
+    for(const url of [base+(lang==='fr'?'?lang=fr':''),base+'cases/'+(lang==='fr'?'?lang=fr':'')]){
      await page.goto(url);await page.waitForFunction(()=>!document.querySelector('#showing')||!document.querySelector('#showing').textContent.match(/Loading|Chargement/));
      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+2),false,'Viewport overflow '+url+' '+mode.name);
      if(new URL(url).pathname==='/recourse/'){await page.locator('.quick-form>summary').click();await page.locator('.directory-disclosure>summary').click();await page.locator('.research-disclosure>summary').click();await page.locator('.selected-examples>summary').click();}
