@@ -96,8 +96,12 @@ const shots=process.env.GCE_H04_SHOTS||'';
      checks+=11;
      // Findings: ranges and gaps leave out suppressed and no-respondent rows.
      const findings=norm(await p.locator('#gce-branch-output section').filter({has:p.locator('h4',{hasText:lang==='fr'?'Ce qui ressort':'What stands out'})}).textContent());
-     A.ok(!findings.includes(c.record.branches.find(b=>String(b.id)===id.zero)[lang].trim()),'No-respondent branch must not appear in findings');
-     A.ok(!findings.includes(c.record.branches.find(b=>String(b.id)===id.numericNoCount)[lang].trim()),'Suppressed branch must not appear in findings');
+     // A branch can still appear through its other group's published value, so check the racialized range itself.
+     const bname=b=>c.record.branches.find(x=>String(x.id)===b)[lang].trim();
+     const racialized=(findings.split(norm(meta.demographics[RAC][lang])+(lang==='fr'?' : ':': '))[1]||'').split(norm(meta.demographics[NON][lang]))[0];
+     A.ok(racialized.startsWith((lang==='fr'?'valeur la plus basse dans ':'lowest in ')+bname(id.genuine)),'Genuine 0% is the lowest racialized value: '+racialized.slice(0,120));
+     A.ok(racialized.includes(bname(id.ordinary)),'Ordinary 15% is the highest racialized value');
+     A.ok(!/(^|[^\d,.])7 ?%/.test(findings),'The suppressed 7% must not be used in any range or gap');
      checks+=2;
      // CSV export carries the labels, never a blank or 0 percentage for these rows.
      const [download]=await Promise.all([p.waitForEvent('download'),p.locator('.gce-branch-comparison button').click()]);
