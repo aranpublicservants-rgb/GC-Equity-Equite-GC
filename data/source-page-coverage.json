@@ -26,7 +26,7 @@
   "Not integrated": 0,
   "Held or excluded": 174
  },
- "pagesWithIntegratedEvidence": 268,
+ "pagesWithIntegratedEvidence": 267,
  "sourceCatalogsNotCounted": [
   "assets/added-sources.json",
   "assets/assistant-catalogue.json",
@@ -978,7 +978,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 268,
+   "integratedPages": 267,
    "departmentProfiles": 62,
    "pages": {
     "Integrated": [
@@ -1159,7 +1159,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "social-security-tribunal-of-canada/index.html",
@@ -1199,7 +1198,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 268,
+   "integratedPages": 267,
    "departmentProfiles": 62,
    "pages": {
     "Integrated": [
@@ -1380,7 +1379,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "social-security-tribunal-of-canada/index.html",
@@ -1478,7 +1476,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -1709,7 +1707,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -2180,7 +2177,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 66,
    "pages": {
     "Integrated": [
@@ -2356,7 +2353,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "social-security-tribunal-of-canada/index.html",
@@ -3607,7 +3603,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -3837,7 +3833,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -3954,7 +3949,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -4184,7 +4179,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -4236,7 +4230,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -4466,7 +4460,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -4951,7 +4944,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -5181,7 +5174,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -5260,7 +5252,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -5490,7 +5482,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -6003,7 +5994,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -6233,7 +6224,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -6282,7 +6272,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -6512,7 +6502,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -9245,7 +9234,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -9475,7 +9464,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -9524,7 +9512,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -9754,7 +9742,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -10275,7 +10262,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -10509,7 +10496,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -10557,7 +10543,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -10787,7 +10773,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -10836,7 +10821,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -11070,7 +11055,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -12285,7 +12269,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -12454,7 +12438,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "social-sciences-and-humanities-research-council/index.html",
      "social-security-tribunal-of-canada/index.html",
@@ -12492,7 +12475,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -12722,7 +12705,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -12771,7 +12753,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -12940,7 +12922,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "social-sciences-and-humanities-research-council/index.html",
      "social-security-tribunal-of-canada/index.html",
@@ -12979,7 +12960,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -13209,7 +13190,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -13276,7 +13256,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -13445,7 +13425,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "social-sciences-and-humanities-research-council/index.html",
      "social-security-tribunal-of-canada/index.html",
@@ -13484,7 +13463,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -13653,7 +13632,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "social-sciences-and-humanities-research-council/index.html",
      "social-security-tribunal-of-canada/index.html",
@@ -13692,7 +13670,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -13861,7 +13839,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "social-sciences-and-humanities-research-council/index.html",
      "social-security-tribunal-of-canada/index.html",
@@ -13899,7 +13876,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -14068,7 +14045,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "social-sciences-and-humanities-research-council/index.html",
      "social-security-tribunal-of-canada/index.html",
@@ -14123,7 +14099,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -14292,7 +14268,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "social-sciences-and-humanities-research-council/index.html",
      "social-security-tribunal-of-canada/index.html",
@@ -14402,7 +14377,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -14636,7 +14611,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -14683,7 +14657,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -14913,7 +14887,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -14966,7 +14939,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15196,7 +15169,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -15249,7 +15221,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15479,7 +15451,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -15532,7 +15503,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15762,7 +15733,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -15815,7 +15785,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16045,7 +16015,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -16098,7 +16067,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16328,7 +16297,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -16381,7 +16349,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16611,7 +16579,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -16664,7 +16631,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16894,7 +16861,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -16947,7 +16913,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -17181,7 +17147,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -17228,7 +17193,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -17458,7 +17423,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -18273,7 +18237,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 86,
    "pages": {
     "Integrated": [
@@ -18429,7 +18393,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "social-security-tribunal-of-canada/index.html",
      "source-access.html",
@@ -18468,7 +18431,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 86,
    "pages": {
     "Integrated": [
@@ -18624,7 +18587,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "social-security-tribunal-of-canada/index.html",
      "source-access.html",
@@ -19610,7 +19572,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 68,
    "pages": {
     "Integrated": [
@@ -19785,7 +19747,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "social-sciences-and-humanities-research-council/index.html",
      "social-security-tribunal-of-canada/index.html",
@@ -19824,7 +19785,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -20055,7 +20016,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -20104,7 +20064,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20338,7 +20298,6 @@
      "registrar-of-the-supreme-court-of-canada/index.html",
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -20428,7 +20387,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20661,7 +20620,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -20710,7 +20668,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20943,7 +20901,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
@@ -21033,7 +20990,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -21266,7 +21223,6 @@
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
      "reports.html",
-     "resource-library/index.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
