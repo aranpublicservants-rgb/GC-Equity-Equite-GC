@@ -91,12 +91,16 @@ async function verify(browser,lang,width){
     }
     const homeHub=page.locator('#gce-home-hub');
     const descriptionLinks=homeHub.locator('.gce-public-lane a');
-    assert.equal(await descriptionLinks.count(),68);
+    // The department shortcut has replaced one duplicate link in this inventory.
+    assert.equal(await descriptionLinks.count(),67);
+    const findDepartment=homeHub.locator('#gce-home-lane-dept-find a');
+    await findDepartment.waitFor({state:'visible'});
+    assert.equal(await findDepartment.evaluate(a=>new URL(a.href).pathname.endsWith('/organizations.html')&&new URL(a.href).hash==='#static-org-directory'),true);
     assert.ok(await descriptionLinks.evaluateAll(links=>links.every(a=>{
       const note=document.getElementById(a.getAttribute('aria-describedby'));
       return note&&note.textContent===note.dataset[document.documentElement.lang==='fr'?'gceFr':'gceEn']&&note.textContent.endsWith('.');
     })),'each navigation link has a localized sentence');
-    const sample=homeHub.locator('li a[href*="organizations.html"]').first();
+    const sample=findDepartment;
     const more=page.locator('#'+await sample.getAttribute('aria-describedby'));
     assert.equal(await more.isVisible(),false);
     await sample.hover();
@@ -109,7 +113,7 @@ async function verify(browser,lang,width){
     const descriptions=page.locator('#gce-home-note-toggle');
     await descriptions.click();
     assert.equal(await descriptions.getAttribute('aria-expanded'),'true');
-    assert.equal(await homeHub.locator('.gce-home-link-note:visible').count(),68);
+    assert.equal(await homeHub.locator('.gce-home-link-note:visible').count(),67);
     await descriptions.click();
     assert.equal(await descriptions.getAttribute('aria-expanded'),'false');
     const dataLane=page.locator('#gce-public-lane-data').locator('..');
