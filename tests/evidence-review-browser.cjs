@@ -32,6 +32,9 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('.review-item .item-number').first().innerText(),'01');
    const review=page.locator('#evidence-review'), primary=page.locator('#review-checklist');
    assert.equal(await primary.isVisible(),true);
+   const back=page.locator('#main>.gce-return-to-start>a');
+   await back.waitFor();
+   assert.ok((await back.boundingBox()).height>=44,'back-to-top link must have a usable tap target');
    assert.equal(await page.evaluate(()=>Boolean(document.querySelector('#review-list').compareDocumentPosition(document.querySelector('#learn')) & Node.DOCUMENT_POSITION_FOLLOWING)),true,'show the checks before the optional guides');
    assert.equal(await review.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)','OS dark preference alone must not darken the checklist');
    assert.equal(await review.evaluate(e=>getComputedStyle(e).color),'rgb(23, 48, 68)');
