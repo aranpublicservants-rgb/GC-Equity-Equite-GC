@@ -363,7 +363,6 @@ GC-0059,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/
 GC-0060,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%207%20-%202022_2023%20PSES%20open%20dataset%20-%20with%20labels_Sous-ensemble%207%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20du%20SAFF%20de%202022_23.csv
 GC-0061,PSES,accessibility-inclusion/disability-data.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0061,PSES,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
-GC-0061,PSES,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,accessibility-inclusion/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
@@ -672,7 +671,6 @@ GC-0061,PSES,youth-and-students/index.html,Integrated (dedicated),data/pses-2022
 GC-0061,PSES,youth/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0062,PSES,accessibility-inclusion/disability-data.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0062,PSES,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
-GC-0062,PSES,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,accessibility-inclusion/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
@@ -1062,7 +1060,6 @@ GC-0064,PSES,where-data-agree.html,Integrated,wave2:pses_2019_2024_trends
 GC-0064,PSES,women-and-gender-equality-canada/index.html,Integrated,wave2:pses_2019_2024_trends (department profile)
 GC-0066,PSES,accessibility-inclusion/disability-data.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
-GC-0066,PSES,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,accessibility-inclusion/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
@@ -1735,7 +1732,6 @@ GC-0079,PSES,veterans-review-and-appeal-board/index.html,Integrated,wave16p24:ps
 GC-0079,PSES,women-and-gender-equality-canada/index.html,Integrated,wave16p24:pses_departments_2019_2024 (department profile)
 GC-0080,PSES,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
-GC-0080,PSES,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,accessibility-inclusion/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
@@ -2825,7 +2821,6 @@ GC-0120,PSC-surveys,data-catalogue.html,Integrated (dedicated),data/open-canada-
 GC-0120,PSC-surveys,survey-file-browser.html,Integrated (dedicated),data/open-canada-2026-11/snps-2021/CFPPSC_SNPS16.csv.gz
 GC-0121,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0121,PSC-surveys,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -3164,7 +3159,6 @@ GC-0123,PSC-surveys,staffing.html,Integrated,wave12snps23:snps2023_disability
 GC-0123,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0124,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0124,PSC-surveys,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -3472,7 +3466,6 @@ GC-0124,PSC-surveys,youth-and-students/index.html,Integrated (dedicated),data/sn
 GC-0124,PSC-surveys,youth/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0125,PSC-surveys,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -4305,7 +4298,6 @@ GC-0140,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/d
 GC-0140,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0141,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0141,PSC-surveys,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -4627,7 +4619,6 @@ GC-0142,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/d
 GC-0142,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0143,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0143,PSC-surveys,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -5434,7 +5425,6 @@ GC-0145,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca
 GC-0145,PSC-surveys,youth/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0146,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0146,PSC-surveys,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -5741,7 +5731,6 @@ GC-0146,PSC-surveys,youth-and-students/index.html,Integrated (dedicated),data/sn
 GC-0146,PSC-surveys,youth/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0147,PSC-surveys,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9084,7 +9073,6 @@ GC-0160,PSC-surveys,youth-and-students/index.html,Integrated,wave6:snps2025_cont
 GC-0160,PSC-surveys,youth/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0161,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0161,PSC-surveys,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9391,7 +9379,6 @@ GC-0161,PSC-surveys,youth-and-students/index.html,Integrated (dedicated),data/sn
 GC-0161,PSC-surveys,youth/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0162,PSC-surveys,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -10206,7 +10193,6 @@ GC-0164,PSC-surveys,youth-and-students/index.html,Integrated,wave6:snps2025_cont
 GC-0164,PSC-surveys,youth/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0165,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated,wave8:snps_2023_vs_2025_subgroups
 GC-0165,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0165,PSC-surveys,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -10514,7 +10500,6 @@ GC-0165,PSC-surveys,youth-and-students/index.html,Integrated (dedicated),data/sn
 GC-0165,PSC-surveys,youth/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0166,PSC-surveys,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -10821,7 +10806,6 @@ GC-0166,PSC-surveys,youth-and-students/index.html,Integrated (dedicated),data/sn
 GC-0166,PSC-surveys,youth/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated,wave8:snps_2023_vs_2025_subgroups
 GC-0167,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0167,PSC-surveys,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,accessibility-inclusion/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -11801,7 +11785,6 @@ GC-0227,PSC-staffing,staffing.html,Integrated,wave11:psc_ar4e_appointments_group
 GC-0227,PSC-staffing,women-femmes/index.html,Integrated,wave11:psc_ar4e_appointments_group_region
 GC-0228,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0228,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -12108,7 +12091,6 @@ GC-0228,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0228,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0229,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -12415,7 +12397,6 @@ GC-0229,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0229,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0230,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -12722,7 +12703,6 @@ GC-0230,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0230,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0231,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/psc/demo_ee.csv
-GC-0231,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/psc/demo_ee.csv
@@ -13032,7 +13012,6 @@ GC-0232,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/d
 GC-0232,PSC-staffing,staffing.html,Integrated (dedicated),data/psc/demo_fol.csv
 GC-0233,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0233,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -13339,7 +13318,6 @@ GC-0233,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0233,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0234,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -13646,7 +13624,6 @@ GC-0234,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0234,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0235,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -13953,7 +13930,6 @@ GC-0235,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0235,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0236,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -14262,7 +14238,6 @@ GC-0237,PSC-staffing,index.html,Integrated (dedicated),data/psc/internal_mob.csv
 GC-0237,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c
 GC-0238,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0238,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -14581,7 +14556,6 @@ GC-0242,PSC-staffing,staffing.html,Integrated,wave3:psc_priority_vha_drf
 GC-0242,PSC-staffing,systemic-change/equity-under-austerity/index.html,Integrated,wave3:psc_priority_vha_drf
 GC-0243,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0243,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -14888,7 +14862,6 @@ GC-0243,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0243,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0244,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15195,7 +15168,6 @@ GC-0244,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0244,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0245,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15502,7 +15474,6 @@ GC-0245,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0245,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0246,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15809,7 +15780,6 @@ GC-0246,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0246,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0247,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -16116,7 +16086,6 @@ GC-0247,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0247,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0248,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -16423,7 +16392,6 @@ GC-0248,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0248,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0249,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -16730,7 +16698,6 @@ GC-0249,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0249,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0250,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -17037,7 +17004,6 @@ GC-0250,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0250,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0251,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -17344,7 +17310,6 @@ GC-0251,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0251,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0252,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -17651,7 +17616,6 @@ GC-0252,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0252,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0253,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -19201,7 +19165,6 @@ GC-0294,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/d
 GC-0294,PSC-staffing,youth-and-students/index.html,Integrated,wave13:fps_pop_age
 GC-0295,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0295,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -19508,7 +19471,6 @@ GC-0295,PSC-staffing,youth-and-students/index.html,Integrated (dedicated),data/w
 GC-0295,PSC-staffing,youth/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0296,PSC-staffing,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,accessibility-inclusion/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -20190,7 +20152,6 @@ GC-0341,TBS-EE-reports,veterans-review-and-appeal-board/index.html,Integrated,wa
 GC-0341,TBS-EE-reports,women-and-gender-equality-canada/index.html,Integrated,wave4:tbs_dept_women_2025 (department profile)
 GC-0342,TBS-EE-reports,accessibility-inclusion/disability-data.html,Integrated,wave4:tbs_dept_ee_2017_2025
 GC-0342,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
-GC-0342,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,accessibility-inclusion/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
@@ -20498,7 +20459,6 @@ GC-0342,TBS-EE-reports,youth-and-students/index.html,Integrated (dedicated),data
 GC-0342,TBS-EE-reports,youth/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0343,TBS-EE-reports,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
-GC-0343,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,accessibility-inclusion/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
@@ -20806,7 +20766,6 @@ GC-0343,TBS-EE-reports,youth-and-students/index.html,Integrated (dedicated),data
 GC-0343,TBS-EE-reports,youth/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0344,TBS-EE-reports,accessibility-inclusion/disability-data.html,Integrated,wave4:tbs_ex_2025_equity_levels
 GC-0344,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0344,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,accessibility-inclusion/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -21122,7 +21081,6 @@ GC-0346,TBS-EE-reports,women-femmes/index.html,Download only,data/register-gaps-
 GC-0346,TBS-EE-reports,youth-and-students/index.html,Citation only,https://open.canada.ca/data/en/dataset/3aeb9234-2cce-4495-970e-a177d23199ae
 GC-0347,TBS-EE-reports,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0347,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,accessibility-inclusion/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -21430,7 +21388,6 @@ GC-0347,TBS-EE-reports,youth-and-students/index.html,Integrated (dedicated),data
 GC-0347,TBS-EE-reports,youth/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0348,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,accessibility-inclusion/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -21745,7 +21702,6 @@ GC-0350,TBS-EE-reports,women-femmes/index.html,Download only,data/register-gaps-
 GC-0350,TBS-EE-reports,youth-and-students/index.html,Citation only,https://open.canada.ca/data/en/dataset/3aeb9234-2cce-4495-970e-a177d23199ae
 GC-0351,TBS-EE-reports,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0351,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/evidence.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,accessibility-inclusion/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
