@@ -541,7 +541,23 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
  /* Phones: the homepage keeps its own Menu button for the page's sections, so the header's second Menu is not shown here. */
  body.gce-aran-shell:has(#gce-home-menu-toggle) #gce-global-shell .gce-aran-menu {display:none!important}
 }
-</style></head>
+</style>
+<style id="gce-home-aran-polish">
+/* ARAN ff32cecf: align the cards and give each group room to scan. */
+@media screen {
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-grid{gap:clamp(.875rem,1.75vw,1.375rem)}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-column{row-gap:.9rem}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-card-heading{padding-inline:clamp(.9rem,1.6vw,1.35rem)}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-card h2{letter-spacing:-.015em}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-hub-card .gce-hub-description{padding:.85rem clamp(.9rem,1.6vw,1.35rem) 1rem}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-public-links-stack{gap:.75rem}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-public-lane{padding-block:.9rem .45rem}
+ #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-public-lane:first-child{padding-block-start:0}
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) #gc-dashboard[data-home-view="home"] #gce-home-hub .gce-public-lane:not(:first-child){border-block-start-color:#b23844}
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gcw-page #gc-dashboard[data-home-view="home"] .gce-home-content>.gce-intro .gcw-lede{margin-inline:clamp(1.1rem,3vw,2rem);padding:0 0 0 .85rem;max-inline-size:72ch;border-inline-start:3px solid #9c3442;margin-block-end:1rem}
+}
+</style>
+</head>
 <body class="gcw-page">
 <main id="gcw-home" class="gcw-frame gcw-landing">
 <div id="gc-dashboard">
