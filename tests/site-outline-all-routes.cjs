@@ -204,7 +204,9 @@ async function auditAranAccessibility(page){
       }else if(shellAran){
        // Pages on the shared ARAN header (assets/aran-shell.css and aran-shell.js): identity line, product row, navigation row.
        const band=shell?.querySelector(':scope > .gce-aran-identity'),barStyle=shell&&getComputedStyle(shell),bandStyle=band&&getComputedStyle(band),r=band?.getBoundingClientRect();
-       const utility=band&&[band.querySelector('.gce-global-language'),band.querySelector('.gce-aran-utility-button')];
+       // The homepage keeps its own language button (#gcw-lang), moved into the identity line; exactly one language button must show there.
+       const langs=band?[...band.querySelectorAll('.gce-global-language,#gcw-lang')].filter(visible):[];
+       const utility=band&&[langs.length===1?langs[0]:null,band.querySelector('.gce-aran-utility-button')];
        if(shell?.dataset.aranReady!=='1'||!band||!visible(band)||Math.abs(r.left)>1||Math.abs(r.right-innerWidth)>1||r.height<44||
           bandStyle.backgroundColor!=='rgb(45, 96, 153)'||barStyle.backgroundColor!=='rgb(255, 255, 255)'||barStyle.borderTopWidth!=='5px'||barStyle.borderTopColor!=='rgb(178, 56, 68)'||
           !brand||!shell.querySelector('.gce-aran-product')?.contains(brand)||
