@@ -4580,7 +4580,7 @@ e3a786e9a10e4f830e9e2943804844eac70199306055a89166a0c5c165e954ed  dfo/data/surve
 ab3f53863b2fd05755183e9965e1f3726b1373ec3ee7da966d699dccd71546d3  dfo/data/visuals.json
 2ced944e7d7a9a91b196c6c665bf240a9cfda957dddb716b62d454b6f63b77c9  dnd/data/administrative-context.json
 b84b0157a731a28660c2b7aa3c2d3a05e117730b1c878a6646607f76bd56c27b  dnd/data/branch-summary.json
-b543d0bf3672bdbfac3ec72e8632028bba44e237bf20e55aa8163bebd863098b  dnd/data/caf/README.md
+91d58bffb9d2afd73bc821c7bbead24173f87ef76794bc1a5f6bb92a98306d2b  dnd/data/caf/README.md
 e2c272ba6917a14141ddad16ddf7e5a7f84e9a4ba9c341a324352d4dc3c2b439  dnd/data/caf/attrition-regular-en.csv
 a9a4e7983c24f8b967f3d1ce26e6d55cff397431d67c32c1960dfbecf7758b1d  dnd/data/caf/attrition-regular-fr.csv
 40bbaee53cef43973aab601295f05b499753d2da7a43c690f96af7f371621dc3  dnd/data/caf/attrition-reserve-en.csv
@@ -4615,6 +4615,8 @@ b08c87a500b6c5589d0dc2004d587ba91290c0c3dafa2ecccd0def70985e4df6  dnd/data/caf/w
 c0c030be06d7a1e64c70e3bfc8ddd02a8ac35aad470558f1b7bee5b97c76352b  dnd/data/caf/women-component-fr.csv
 cc39085eb2e80345b32a6b9e794a5e9bd1816444086c73c2c5e4831a0260eb89  dnd/data/caf/women-environment-en.csv
 f6ea71c47d95b53fee5a72db77c96484259322788af478afb9052995fcf70261  dnd/data/caf/women-environment-fr.csv
+e72ea40e58c195c1d4a1a33a679bdd09f3b1bb742f012772ac3fd04f1e335944  dnd/data/caf/women-intake-en.csv
+16a952d9b36795c266d786769668c64731fceb5c3283b3b8fa18c0e04cb68fc1  dnd/data/caf/women-intake-fr.csv
 017eb81f229d2ae6c53a8382fd83adaa44dea1fcdca526b0d2c4b4093f02a84d  dnd/data/catalogue.json
 3e9384b5c4c8fc3c4e814ebcfa1d27b77e13bd5eb5fa49dfc86581cd2d14349e  dnd/data/compiled-black-dnd.dict.json.gz.b64
 a772a408a15cb30d298426e78685934246767311a908a9e6c9bcd3da9812ff19  dnd/data/compiled-call-to-action-comparison.dict.json.gz.b64

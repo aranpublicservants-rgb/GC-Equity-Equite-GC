@@ -1,10 +1,12 @@
 # Canadian Armed Forces tables | Tableaux des Forces armées canadiennes
 
-Extracted 2026-12-14. Each language has 17 CSVs and 233 data rows. Each CSV includes the population or table title, source URL and relevant cautions. These are separate from the civilian catalogue. No rates, suppressed values or counts were inferred.
+Extracted 2026-12-14. Each language has 18 CSVs and 262 data rows. Each CSV includes the population or table title, source URL and relevant cautions. These are separate from the civilian catalogue. No rates, suppressed values or counts were inferred.
 
-Chaque langue comprend 17 fichiers CSV et 233 lignes de données. Chaque fichier indique la source, le titre du tableau et les limites. Les données militaires sont distinctes des données civiles. Aucun taux ni effectif manquant n’a été estimé.
+Chaque langue comprend 18 fichiers CSV et 262 lignes de données. Chaque fichier indique la source, le titre du tableau et les limites. Les données militaires sont distinctes des données civiles. Aucun taux ni effectif manquant n’a été estimé.
 
 ## Reproduction notes
+
+* Women’s Regular Force intake, February 2026 edition. Transpose source records 2–7. Labels are fiscal year ends. All 29 sums and rounded percentages reproduce. The portal flags the file as invalid. Do not splice this series with the older strategy (for example, 2017–18 has 279 women officers in the intake file and 277 in the strategy).
 
 * Open Government dataset 8fd0f79b-2165-4206-aeda-d1477a97bfbe. Both downloaded files matched the decompressed repository files byte for byte. Parse as Windows-1252 with quoted newlines. In each 26-record block, use records 3, 5–15 and 17–25 (one-based) for goals, components and uniforms. Read the five Part A percentages separately from the right-hand columns in label order. The portal marks both files invalid without a cause. Matching the files and checking bilingual agreement does not resolve validation. Keep the warning with every extract.
 * Women in the CAF, December 2024. Both tables in source order.
@@ -21,3 +23,4 @@ Chaque langue comprend 17 fichiers CSV et 233 lignes de données. Chaque fichier
 * [state fr](https://www.canada.ca/fr/ministere-defense-nationale/organisation/structure-organisationnelle/commandement-personnel-militaire/etat-des-forces-armees-canadiennes.html) 7faf83892d05bb5ab11f8b07bce359c02f7b0dfe3d711840cdae3bef9a2e8942
 * [ret en](https://www.canada.ca/en/department-national-defence/corporate/reports-publications/caf-retention-strategy/annex-e-data-details.html) 8d29a35a441b90dfa95a7ec2228b9189c86a91b9a04085a5bee70f6f41491d2c
 * [ret fr](https://www.canada.ca/fr/ministere-defense-nationale/organisation/rapports-publications/strategie-de-maintein-des-effectifs/annexe-e-details-des-donnees.html) 83046c00d39bc12aa05fba528f609c592924b512d844404bf31c9866b4d8a606
+* [Women’s intake](https://open.canada.ca/data/en/dataset/b3443f6f-5eac-49f2-83b7-c1b747b060db) 67631a2263864dda042e65ad377be8c1c75d312d4cb9411897de88b9efa10f3d

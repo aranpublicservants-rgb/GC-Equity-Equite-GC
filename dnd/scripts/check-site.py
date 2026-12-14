@@ -57,7 +57,7 @@ import re
 for lang in ('en','fr'):
  block=html.split('<!-- caf-tables-'+lang+' -->')[1].split('<!-- /caf-tables -->')[0]
  tables=re.findall(r'<table>(.*?)</table></div><p><a href="(data/caf/[^"]+)"',block,re.S)
- assert len(tables)==len(set(path for _,path in tables))==17
+ assert len(tables)==len(set(path for _,path in tables))==18
  count=0
  for table,path in tables:
   assert path.endswith('-'+lang+'.csv')
@@ -66,10 +66,10 @@ for lang in ('en','fr'):
   cells=[[unescape(cell) for cell in re.findall(r'<t[hd][^>]*>(.*?)</t[hd]>',row)] for row in re.findall(r'<tr>(.*?)</tr>',table)]
   assert cells==[row[:-3] for row in data],path
   assert all(row[-3]==unescape(table.split('</caption>')[0].split('<caption>')[1]) and row[-2].startswith('https://') and row[-1] for row in data[1:])
-  if Path(path).stem.rsplit('-',1)[0] in ('goals','component','uniform','self-id'):
+  if Path(path).stem.rsplit('-',1)[0] in ('goals','component','uniform','self-id','women-intake'):
    assert all(('Invalid data' if lang=='en' else 'Données non valides') in row[-1] for row in data[1:])
   count+=len(data)-1
- assert count==233
+ assert count==262
  print(f'PASS: {lang} CAF tables, {count} rows, {len(tables)} downloads')
 for link in page.links:
  if link.startswith('#'):assert link[1:] in page.ids,link
