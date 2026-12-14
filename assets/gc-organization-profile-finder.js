@@ -200,10 +200,15 @@
     // Keep keyboard focus in the input until the reader activates the option.
     if(event.target.closest('[role="option"]')&&event.pointerType==='mouse')event.preventDefault();
   });
+  // Hiding the in-flow suggestions on pointerdown moves the filtered result
+  // before pointerup. Keep the tapped profile in place until it can open.
+  const profileLink = target => target instanceof Element && target.closest('#org-profile-groups li > a[href]');
   form.addEventListener('focusout', event=>{
-    if(event.relatedTarget&&!form.contains(event.relatedTarget))closeSuggestions();
+    if(event.relatedTarget&&!form.contains(event.relatedTarget)&&!profileLink(event.relatedTarget))closeSuggestions();
   });
-  document.addEventListener('pointerdown',event=>{if(!form.contains(event.target))closeSuggestions();});
+  document.addEventListener('pointerdown',event=>{
+    if(!form.contains(event.target)&&!profileLink(event.target))closeSuggestions();
+  });
   function openLetter(hash, focus = false, activated = false) {
     if (legacyHashes.has(hash)) {
       const url = new URL(location.href); url.hash = 'static-org-directory';

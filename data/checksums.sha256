@@ -17,6 +17,7 @@ fedc2dd4797b245171a98b0a5542f8d452f0fff275f7b09e4a68b4c8f9fd170d  assets/branch-
 378821867b2293e10e0f1e604099c54f430bb5a3e58af17bad1064f7a104d567  assets/branch-q65-gaps/part-06.json
 35b4094507565376f288d796258e725ea6764117647fac7be2911e68963b6ea8  assets/branch-q65-gaps.js
 c344964ba1144931cc98555d087262aae85f1695317293c76ce73b328995d3fd  assets/branch-q65-gaps.json
+629f22546a1bfcb34f86e5b5f8bd34f0b3ec684ce81418b0485cab8a01f83695  assets/branch-survey-themes.js
 0eca2492a60ee5f4a370ed078c7161ddce5ceaaaace0cb07556f9bb0a8e1b13c  assets/contextual-source-files.js
 7b8a5b7c086306483cd13be9e3f9bf51db59d906fa22c769f9903519357c1e20  assets/data-coverage-audit.json
 61fb9ee62e46f9cb041ed30e77391ed07014004b7d47ec0577f011ffc22fc16f  assets/data-visuals.css
@@ -253,7 +254,7 @@ fb3a6a54c54ded3998f855c784b140583f3da5d108f249eccd401a7552250044  assets/gc-ar4-
 250b04f9b2e424caa2a17678b430ae04cbe6163776ea0cc58f7da3c95135ce11  assets/gc-infobase-program-fte.js
 e638736db428d007f0032779c3c9f1e9f7005afa62e5f5e7b9c9ae686f191897  assets/gc-infobase-subprogram-2017.js
 cf732e6ffb1756c56c2823dc0ea3899e35b67417f57340c341d6e3aae558bc53  assets/gc-march-workplace-by-organization.js
-1153ca55798b860a1690a765371effda83d2d1a18fcc283627d0854b4af4223b  assets/gc-organization-profile-finder.js
+9c09db79df4901f1e936af18512ddc4582a2f1f69f454ac632e4f553b3c953de  assets/gc-organization-profile-finder.js
 c5eb8e2e3ae136625433dfa58252942a0d5c7cde17471e8abb8194c1491b915e  assets/gc-pbo-monthly-employment.js
 513afb5cc0d89b470b69ae783cb4ad9a2e479fabfd0b4bde9c10b21ad992784f  assets/gc-pbo-quarterly-employment.js
 eb1b74901f327eab1328013484e1c1d08a2449589c6670ea4fbe1d5ef2bae6a2  assets/gc-psc-departure-tenure.js
@@ -938,7 +939,7 @@ f33c125bb7aef7efed85f63096b1bfe808ed58c25dd22d3cdcc2232624a2f5c0  data/psc-deriv
 724e9f83f2b9103c9c3d88fe67059f616628557a99f351c2896db0ec18f59e09  data/pses-2022-23/workload-comparisons.json
 33326c319e153f4460514703750348641b0029e548858e5d396573fced167012  data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 47560f7c0a96fa7c3cb59e0abb0785be1d663ca35d042e1fadcf88d0420ff834  data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
-772f480fa656a20cf257ced85324b3c1f59049fc572775f33230bf20a00c9c9b  data/pses-2022-23-equity-2026-12/pses-2022-23-equity-summary.json
+0661b97701305ee26251668e40fbe4aed64fb2f08b8cf7fc9e233ea162cb4725  data/pses-2022-23-equity-2026-12/pses-2022-23-equity-summary.json
 be14ced47f38ce68c12f1f2000ef6d42a89a2b77d782ed6ac7f5ab59d2b083c1  data/pses-2022-23-equity-2026-12/reader-orgs/1.json
 6dd62de7ec97dca6d49eca1ebc2c7f4124e133408c603393df62330cc16bc362  data/pses-2022-23-equity-2026-12/reader-orgs/10.json
 72059a52fc0db84609478b77718ee6e2c6c9494089c636eeecc966ed40cb5278  data/pses-2022-23-equity-2026-12/reader-orgs/11.json
@@ -4373,9 +4374,9 @@ a2fb74679d63ea4cede06456aaddea95e99c9b9e135b52134696d1d90af116bd  data/snps-wave
 05c695e90faa5691d3bcd546d549e1b0ffc07379a9e55d6da871b882e268066c  data/snps-wave1-2026-12/snps-2025-visible-minority-subgroups.csv
 0c781d110fbfc2722dae39631a3120bbf551f8e08ff0ace57175169a1a2b40e1  data/snps-wave1-2026-12/snps-wave1-summary.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
-44d2d677be5cc9655ab2c7c70dda3b9659db5e75fe47f25323b526ff17e64558  data/source-page-coverage.csv
-c6c9c745efaaf8c142b3a29f817a81d4287130e96d5d7c23642ab6806dd25f27  data/source-page-coverage.json
-90f17070a3c4bebe5289bbe81e8c2e910f229f1a85d736e3ebf5f609abac95b7  data/source-page-holds.json
+c4d079475076e623301e8c369a9985acdf35dacb64dfe0334225745dc08621fc  data/source-page-coverage.csv
+650e3e17bf0393454e24bc0d244489b666e5e5f2c4859a2b446ed22f70b47cf9  data/source-page-coverage.json
+62d2739fb636b8fc319660db67c260349d0302cb67492215eaa4aeb9f2a8c07e  data/source-page-holds.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
 f13bca73a6b9854c68a1bfc1a0f034f32340c9efc4560cbb32d0bbcbc1fc5e60  data/source-register-status.json
 238366859e6e356d42506fbe16f88179f3bc8f3ef64c39cd8eaf128efae6de9e  data/table-switches.json
