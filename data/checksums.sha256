@@ -933,6 +933,7 @@ f33c125bb7aef7efed85f63096b1bfe808ed58c25dd22d3cdcc2232624a2f5c0  data/psc-deriv
 73b3e0cf00724ca01c1261c1871a637e85b7e024c559a28bcc79a4752546eaab  data/psc-editions/outflow-q2-captured-2026-12-13.csv
 69d3fc582857d4bf7e3cf24c606b1718b6aff0e4bc9ba335246ba6f7349a5714  data/psc-separations-2022-23/published-departures-en.csv
 658a7beb473f382887f2380b3c181f072ab796bd7836049794698cf429605986  data/psc-separations-2022-23/published-departures-fr.csv
+724e9f83f2b9103c9c3d88fe67059f616628557a99f351c2896db0ec18f59e09  data/pses-2022-23/workload-comparisons.json
 33326c319e153f4460514703750348641b0029e548858e5d396573fced167012  data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 47560f7c0a96fa7c3cb59e0abb0785be1d663ca35d042e1fadcf88d0420ff834  data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 772f480fa656a20cf257ced85324b3c1f59049fc572775f33230bf20a00c9c9b  data/pses-2022-23-equity-2026-12/pses-2022-23-equity-summary.json
@@ -4370,8 +4371,8 @@ a2fb74679d63ea4cede06456aaddea95e99c9b9e135b52134696d1d90af116bd  data/snps-wave
 05c695e90faa5691d3bcd546d549e1b0ffc07379a9e55d6da871b882e268066c  data/snps-wave1-2026-12/snps-2025-visible-minority-subgroups.csv
 0c781d110fbfc2722dae39631a3120bbf551f8e08ff0ace57175169a1a2b40e1  data/snps-wave1-2026-12/snps-wave1-summary.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
-ccc0586f81984b71abed827e462712bb1a9b316726a13ff554778f2cbf76d83f  data/source-page-coverage.csv
-7d86782312dddfb6bcd002ed5f2c585812e771305f56f8b3f9c9305e834e7ea6  data/source-page-coverage.json
+220f4f16a05be9938013cf8a947ee7e200b003c3393746580135e652e645b2b9  data/source-page-coverage.csv
+8c311a62e57a418f4b55146f0531a140054641adcd187f2183c8298cbfdb5aea  data/source-page-coverage.json
 90f17070a3c4bebe5289bbe81e8c2e910f229f1a85d736e3ebf5f609abac95b7  data/source-page-holds.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
 f13bca73a6b9854c68a1bfc1a0f034f32340c9efc4560cbb32d0bbcbc1fc5e60  data/source-register-status.json
