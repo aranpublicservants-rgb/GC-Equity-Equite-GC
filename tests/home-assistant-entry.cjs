@@ -32,8 +32,8 @@ const home = (lang, fragment = '') => new URL('?lang=' + lang + fragment, base).
         await entry.waitFor();
         assert.equal(await entry.innerText(), title);
         // Keep the pinned entry, without a second entry in the desktop or mobile sidebar.
-        assert.equal(await page.locator('.gce-home-contents a[href="#gce-supporting-tools"]').count(), 0);
-        assert.equal(await page.locator('a[href="#gce-supporting-tools"]').count(), 1);
+        assert.equal(await page.locator('.gce-home-contents a[href="#gce-assistant-question"]').count(), 0);
+        assert.equal(await page.locator('a[href="#gce-assistant-question"]').count(), 1);
         assert.equal(await page.locator('.gce-hub-footer a[href="#gce-more-home"]').count(), 1);
         const labels = await page.locator('a[data-gce-en][data-gce-fr]').evaluateAll(nodes =>
           nodes.filter(n => new URL(n.href).pathname.endsWith('/racialized-racises/')).map(n => n.textContent.trim()));
@@ -42,7 +42,7 @@ const home = (lang, fragment = '') => new URL('?lang=' + lang + fragment, base).
         await entry.click();
         await heading.waitFor();
         await page.waitForFunction(() => document.activeElement?.id === 'gce-topic-heading');
-        assert.equal(new URL(page.url()).hash, '#gce-supporting-tools');
+        assert.equal(new URL(page.url()).hash, '#gce-assistant-question');
         const groups = topic.locator('[data-topic-picker] [data-choice="groups"]');
         const asian = topic.locator('[data-topic-facets] [data-choice="asian"]');
         await groups.click();
