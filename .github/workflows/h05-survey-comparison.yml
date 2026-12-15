@@ -1,0 +1,35 @@
+name: H05 survey source comparison
+on:
+  pull_request:
+    paths:
+      - 'scripts/check-h05-survey-comparison.py'
+      - '.github/workflows/h05-survey-comparison.yml'
+      - 'data/wave2-pses-2026-12/pses-2024-ee-intersectional-and-subgroups*.csv'
+      - 'data/pses-large-manifest.json'
+      - 'assets/department-profile-index.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4fb600a96c8985976cb3630b7fc86be3ed9ece2e
+          path: partition-source
+          sparse-checkout: pses/pses-2024/EEINFODV/00-01.csv.gz
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify six comparisons against the original hashed partition
+        run: |
+          set -o pipefail
+          python scripts/check-h05-survey-comparison.py partition-source/pses/pses-2024/EEINFODV/00-01.csv.gz | tee h05-comparison-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h05-comparison-report
+          path: h05-comparison-report.json

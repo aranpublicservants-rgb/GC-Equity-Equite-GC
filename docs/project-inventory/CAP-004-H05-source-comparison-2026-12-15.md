@@ -1,0 +1,7 @@
+# CAP-004 H05 independent comparison check
+
+PR #1189 reconciled against main 19b9a815. Existing four non-manifest candidate blobs unchanged; current main checksum manifest preserves prior changes and receives only the two coverage substitutions and companion insertion. The prior workbook extract values for six cells and Q58 control were located in GC-0075; both Q87 workbook group and gap fields are blank. This is not an independent re-extraction of the original XLSX.
+
+New read-only source verification pins pses-data commit 4fb600a96c8985976cb3630b7fc86be3ed9ece2e and checks the original compressed national partition against its manifest SHA-256, bytes and row count. It checks exact public-service level/group/question/year identity, unique rows, respondent counts, the existing question-to-measure mapping, the six workbook/EEINFODV pairs, arithmetic, Black Q58 control and both Q87 workbook holds. No source values changed. The report does not prove that the publisher officially corrected the workbook or that the six differences exhaust every possible difference.
+
+The direct binary source could not be accessed in this session: local network DNS blocked and GitHub connector refused non-UTF-8 binary. Actual partition execution, verification and publication remain pending. Retain draft until source checks, independent review of wording and comparators, and bilingual browser checks pass. Coordinate with #1148 and #1036.

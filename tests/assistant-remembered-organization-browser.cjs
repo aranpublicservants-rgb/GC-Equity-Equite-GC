@@ -12,7 +12,7 @@ const ORG='Fisheries and Oceans Canada';
  const browser=await chromium.launch();
  async function toOrganizationStep(page,lang){
   await page.goto(base+'?lang='+lang);
-  await page.locator('#gce-home-ai-guide[href="#gce-supporting-tools"]').click();await page.locator('#gce-guided-finder > summary').click();
+  await page.locator('#gce-home-ai-guide[href="#gce-assistant-question"]').click();await page.locator('#gce-guided-finder > summary').click();
   await page.locator('#gca-choices [data-answer=org]').click();
   await page.locator('#gca-choices button[data-organization]').first().waitFor();
  }

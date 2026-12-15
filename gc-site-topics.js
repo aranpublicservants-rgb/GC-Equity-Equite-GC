@@ -49,7 +49,7 @@
     finder: ['Filter datasets by organization, group or survey','Filtrer les jeux de données par organisation, groupe ou sondage','index.html?tool=guide#data-assistant'],
     reports: ['Reports and publications','Rapports et publications','reports.html'],
     library: ['Resource library','Bibliothèque de ressources','resource-library/'],
-    methods: ['Methodology and glossary','Méthodologie et glossaire','index.html#understand-data'],
+    methods: ['Words we use and how the numbers were worked out','Les mots que nous utilisons et comment les chiffres ont été calculés','sources.html#understand-data'],
     coverage: ['See which data are available','Voir quelles données sont disponibles','data-coverage.html']
   };
   // Each subtopic is one facet of its parent, not a required step. The default
