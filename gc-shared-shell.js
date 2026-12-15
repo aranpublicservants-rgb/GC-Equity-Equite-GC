@@ -77,7 +77,9 @@ function mount(){
   const target=nativeLanguage();
   const nativePair='button#en[aria-pressed],button#fr[aria-pressed]';
   const staticPair='body > header:not(#gce-global-shell) a[href="?lang=en"],body > header:not(#gce-global-shell) a[href="?lang=fr"]';
-  const duplicates=target?.matches(nativePair)?[...document.querySelectorAll(nativePair)]:target?.matches(staticPair)?[...target.parentElement.querySelectorAll('a[href="?lang=en"],a[href="?lang=fr"]')]:[target];
+  const staticReaderPath=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
+  const hasStaticPair=staticReaderPath==='official-employer-publications/'||staticReaderPath==='recourse/cases/static.html';
+  const duplicates=target?.matches(nativePair)?[...document.querySelectorAll(nativePair)]:hasStaticPair&&target?.matches(staticPair)?[...target.parentElement.querySelectorAll('a[href="?lang=en"],a[href="?lang=fr"]')]:[target];
   for(const duplicate of duplicates){
    if(!duplicate||!(duplicate.tagName==='BUTTON'||duplicate.closest('header')))continue;
    duplicate.dataset.gceNativeLanguage='1';duplicate.tabIndex=-1;duplicate.setAttribute('aria-hidden','true');
