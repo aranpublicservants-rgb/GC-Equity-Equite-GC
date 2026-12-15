@@ -8,6 +8,33 @@ const clean=x=>String(x??'').replace(/\s+/g,' ').trim();
 const embedText=d=>'passage: '+clean([d.en,d.fr,d.text,d.textFr].join(' ')).slice(0,2200);
 const registry=await read('assets/department-pages.json'),idx=await read('assets/department-profile-index.json');
 const mode=process.argv[2]||'--all';
+// A scoped removal updates both search artefacts without reading unrelated model inputs
+// or re-embedding unchanged pages. The author-approved forward contract is required.
+if(mode==='--retire-directory-forward-only'){
+ const from='companion-sites/',to='website-directory/#browse',id='page-local-companion-sites/index.html';
+ const {forwardRetirements}=await read('scripts/keyword-search-named-destination-migrations-2026-12-15.json');
+ if(forwardRetirements?.length!==1||forwardRetirements[0].from!==from||forwardRetirements[0].to!==to)throw Error('Directory forward retirement is not declared');
+ let retiredExists=true;
+ try{await fs.access(from+'index.html')}catch(err){if(err.code!=='ENOENT')throw err;retiredExists=false}
+ if(retiredExists)throw Error('The retired directory forward still exists');
+ const sitemap=await fs.readFile('sitemap.xml','utf8');
+ if(sitemap.includes('/'+from+'</loc>')||!sitemap.includes('/website-directory/</loc>'))throw Error('The canonical sitemap has not been updated');
+ const directory=await fs.readFile('website-directory/index.html','utf8');
+ if(!/\bid="browse"/.test(directory))throw Error('The retained browse anchor is missing');
+ const p='assets/local-search-pages.json',s='assets/semantic-vectors.json',pages=await read(p),vectors=await read(s);
+ const counts=[[pages.docs,'public pages'],[vectors.rows,'vectors']].map(([entries,label])=>{
+  const exact=entries.filter(x=>x.id===id&&x.url===from).length;
+  if(exact>1||entries.filter(x=>x.id===id||x.url===from).length!==exact||
+     !entries.some(x=>x.url==='website-directory/'))throw Error('Unexpected directory forward rows in '+label);
+  return exact;
+ });
+ if(counts[0]!==counts[1])throw Error('Directory forward rows disagree across search artefacts');
+ if(counts[0]===0){console.log('Directory forward search rows already removed');process.exit(0)}
+ await write(p,{...pages,docs:pages.docs.filter(x=>x.id!==id)});
+ await write(s,{...vectors,rows:vectors.rows.filter(x=>x.id!==id)});
+ console.log('Preserved directory browse; removed exactly one retired page and its vector, no re-embedding');
+ process.exit(0);
+}
 if(!['--all','--findings-only','--pages-only','--vectors-only'].includes(mode))throw Error('Unknown build mode');
 if(mode==='--all'||mode==='--findings-only'){
  const {matchSource,buildFinding}=runInNewContext((await fs.readFile('scripts/equity-findings-core.js','utf8'))+'\n;({matchSource,buildFinding})');
