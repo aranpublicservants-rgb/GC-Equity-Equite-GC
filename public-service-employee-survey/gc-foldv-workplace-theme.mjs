@@ -22,8 +22,8 @@ const TXT={
 };
 function node(doc,tag,text){const e=doc.createElement(tag);if(text!==undefined)e.textContent=text;return e;}
 function option(doc,value,text){const e=node(doc,"option",text);e.value=value;return e;}
-const PUBLISHER={en:"https://open.canada.ca/data/en/dataset/a534300a-61e0-44f2-a309-d7441c137345",
- fr:"https://ouvert.canada.ca/data/fr/dataset/a534300a-61e0-44f2-a309-d7441c137345"};
+const PUBLISHER={en:"https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f",
+ fr:"https://open.canada.ca/data/fr/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f"};
 
 export function connectFoldvTheme(root,{load=loadFoldv,save=download}={}){
  const doc=root.ownerDocument;

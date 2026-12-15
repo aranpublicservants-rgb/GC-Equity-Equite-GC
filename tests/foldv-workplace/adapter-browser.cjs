@@ -34,6 +34,7 @@ async function run(){
     await originalHeading.waitFor();assert(!await detail.isVisible());assert.equal(sourceRequests,0);
     if(width===1280){await control.focus();await p.keyboard.press("Enter");}else await control.tap();
     await detail.waitFor();assert(!await old.isVisible());assert.equal(sourceRequests,1);
+    assert.equal(await detail.locator('a[href^="https://open.canada.ca/data/"]').getAttribute("href"),"https://open.canada.ca/data/"+locale+"/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f");
     if(width===1280)assert.equal(await org.evaluate(e=>e===document.activeElement),true);
     assert.equal(await org.locator("option").count(),71);
     assert.equal(await org.locator('option[value="00"]').count(),0);
