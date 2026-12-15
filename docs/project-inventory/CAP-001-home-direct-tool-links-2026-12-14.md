@@ -1,0 +1,17 @@
+# CAP-001 / CAP-034 — Direct homepage tool navigation (2026-12-14 ET)
+
+Base: e1001cd7f5474a623e747e8b0a598857cf61ace8. Implementation: 31159be2f097698406d4ab5a6459e8a2f96f5cb8.
+
+The four-area homepage (#1172) retained five forwarding URLs after tool consolidation (#1112). The current decision-tools page declares all four tab keys, and call-to-action.html contains the commitments-tracker section. Point the five links directly to their canonical destinations without changing reader labels, explanations, data, controls, old routes, or the homepage layout.
+
+| Previous path | Direct destination |
+| --- | --- |
+| systemic-change/hr-process-toolkit/ | systemic-change/decision-tools/?tool=hr-process-toolkit |
+| systemic-change/decision-equity-check/ | systemic-change/decision-tools/?tool=decision-equity-check |
+| systemic-change/equity-impact-simulator/ | systemic-change/decision-tools/?tool=equity-impact-simulator |
+| systemic-change/managers-equity-toolkit/ | systemic-change/decision-tools/?tool=managers-equity-toolkit |
+| systemic-change/commitments-tracker/ | call-to-action.html#commitments-tracker |
+
+Static verification: each old href occurred exactly once; reversing all five replacements restored the exact original homepage. Checked the five forwarding files, canonical tabs and target anchor on the base. Existing homepage language routing uses URL.searchParams.set('lang', ...) and retains other query parameters and fragments. Browser behavior, full site checks, and deployment remain unverified until CI and publication.
+
+Coordination: #1186 touches unrelated companion-directory hrefs in the homepage; do not overwrite those changes. No deletion of old routes here. Check main and exact candidate CI before merge. No visual redesign or data change; ARAN visual pilot gate is unaffected.
