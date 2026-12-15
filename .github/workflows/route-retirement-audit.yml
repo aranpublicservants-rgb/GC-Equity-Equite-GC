@@ -4,6 +4,8 @@ on:
     paths:
       - '**/*.html'
       - 'scripts/audit-route-retirement.py'
+      - 'scripts/discover-route-retirements.py'
+      - 'tests/test-discover-route-retirements.py'
       - 'tests/test-audit-route-retirement.py'
       - '.github/workflows/route-retirement-audit.yml'
 permissions:
@@ -15,7 +17,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Test static reference detection
-        run: python3 tests/test-audit-route-retirement.py
+        run: |
+          python3 tests/test-audit-route-retirement.py
+          python3 tests/test-discover-route-retirements.py
+      - name: Inventory forwarding candidates and evidence risks
+        run: |
+          python3 scripts/discover-route-retirements.py > route-discovery.json
+          python3 -c 'import json; d=json.load(open("route-discovery.json")); print({k:d[k] for k in ("html_scanned", "forwarding_candidates", "scan_errors")})'
       - name: Identify deleted routes and remaining references
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -27,4 +35,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: route-retirement-audit
-          path: route-retirement-audit.json
+          path: |
+            route-retirement-audit.json
+            route-discovery.json
