@@ -1909,7 +1909,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 17,
+   "integratedPages": 18,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -1931,7 +1931,8 @@
      "women-femmes/index.html"
     ],
     "Integrated (dedicated)": [
-     "data-catalogue.html"
+     "data-catalogue.html",
+     "workbook-browser.html"
     ],
     "Download only": [
      "reports.html",

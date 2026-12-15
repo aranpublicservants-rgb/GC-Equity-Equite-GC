@@ -1369,6 +1369,7 @@ GC-0075,PSES,reports.html,Download only,data/open-canada-2026-11/pses-2024/pses2
 GC-0075,PSES,source-access.html,Download only,data/open-canada-2026-11/pses-2024/pses2024-ee-results-tables.xlsx
 GC-0075,PSES,where-data-agree.html,Integrated,wave2:pses2024_ee_intersectional
 GC-0075,PSES,women-femmes/index.html,Integrated,wave2:pses2024_ee_intersectional
+GC-0075,PSES,workbook-browser.html,Integrated (dedicated),data/open-canada-2026-11/pses-2024/pses2024-ee-results-tables.xlsx
 GC-0076,PSES,register-copies.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/main-principal.csv
 GC-0076,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/main-principal.csv
 GC-0077,PSES,accessibility-inclusion/disability-data.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
