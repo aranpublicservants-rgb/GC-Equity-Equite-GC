@@ -13,7 +13,9 @@ Rules enforced here:
 - a view already mounted on a page outside the generated block is not repeated;
 - every placed view must exist in its summary and every page must exist;
 - the page loads the shared renderer (the script tag is added when missing);
-- content outside the generated block is never changed, apart from that script tag.
+- content outside the generated block is never changed, apart from that script tag;
+- a page with an English and a French copy can name an anchor for each (before, beforeFr)
+  and then gets one block in each copy.
 
 Usage: apply-view-placements.py [--check]
 """
@@ -22,6 +24,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PLACEMENTS_DIR = ROOT / "data/placements"
@@ -42,6 +45,26 @@ def load_summaries():
     return out
 
 
+def absolute_https_url(value):
+    if not isinstance(value, str) or not value.startswith("https://") or any(
+        ch.isspace() or ord(ch) < 32 or ord(ch) == 127 or ch == "\\" for ch in value
+    ):
+        return False
+    try:
+        parsed = urlsplit(value)
+        return bool(parsed.hostname and parsed.username is None and parsed.password is None
+                    and parsed.port in (None, 443))
+    except ValueError:
+        return False
+
+
+def validate_source_link_override(override, placement_id):
+    if (not isinstance(override, dict) or set(override) != {"match", "fr"}
+            or any(not absolute_https_url(value) for value in override.values())
+            or override["match"] == override["fr"]):
+        raise SystemExit(f"{placement_id}: sourceLinkOverride needs distinct absolute HTTPS match and fr URLs without credentials")
+
+
 def load_placements():
     entries = []
     anchors = {}
@@ -55,6 +78,8 @@ def load_placements():
             pid = p.get("id") or f"{f.stem}-{i + 1}"
             if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,60}", pid):
                 raise SystemExit(f"{f.name}: invalid placement id {pid!r}")
+            if "sourceLinkOverride" in p:
+                validate_source_link_override(p["sourceLinkOverride"], pid)
             entries.append({**p, "id": pid, "file": f.name})
     ids = [e["id"] for e in entries]
     dupes = {i for i in ids if ids.count(i) > 1}
@@ -91,14 +116,14 @@ def rel_prefix(page):
     return "../" * depth
 
 
-def render_mount(entry, page, fr, summaries, prefix):
+def render_mount(entry, page, fr, summaries, prefix, suffix=""):
     views = entry["views"]
     wave = views[0].split(":")[0]
     first = summaries[wave]["views"][views[0].split(":")[1]]
     spec = ",".join(v.split(":")[1] if v.split(":")[0] == wave else v for v in views)
     attrs = [
         'class="gce-wave-mount gce-placed"',
-        f'id="gce-placed-{entry["id"]}"',
+        f'id="gce-placed-{entry["id"]}{suffix}"',
         f'data-gce-placement="{entry["id"]}"',
         f'data-gce-wave="{html.escape(wave)}"',
         f'data-gce-views="{html.escape(spec)}"',
@@ -110,6 +135,14 @@ def render_mount(entry, page, fr, summaries, prefix):
     title = first.get("titleFr" if fr else "titleEn") or first.get("titleEn", "")
     csv = first.get("csvPath", "")
     src = first.get("sourceUrl", "")
+    override = entry.get("sourceLinkOverride")
+    if fr and override:
+        attrs.extend([
+            f'data-gce-source-url-match="{html.escape(override["match"])}"',
+            f'data-gce-source-url-fr="{html.escape(override["fr"])}"',
+        ])
+        if src == override["match"]:
+            src = override["fr"]
     if fr:
         links = [f'<a href="{prefix}{html.escape(csv)}">Télécharger le tableau publié (CSV)</a>'] if csv else []
         if src:
@@ -124,7 +157,7 @@ def render_mount(entry, page, fr, summaries, prefix):
 
 def insert_block(text, block, anchor):
     if anchor and anchor.get("before"):
-        m = re.search(r'<section\b[^>]*\bid="' + re.escape(anchor["before"]) + r'"', text)
+        m = re.search(r'<section\b[^>]*\b(?:id|aria-labelledby)="' + re.escape(anchor["before"]) + r'"', text)
         if not m:
             raise SystemExit(f"anchor section {anchor['before']!r} not found")
         return text[: m.start()] + "\n" + block + "\n" + text[m.start():]
@@ -152,11 +185,11 @@ def ensure_script(text, page):
 
 def page_placements(original, page, entries, anchors, summaries):
     """Return one canonical page's placed HTML, included views and skipped duplicates."""
-    base = BLOCK_RE.sub("", original, count=1) if "gce-placements:start" in original else original
+    base = BLOCK_RE.sub("", original) if "gce-placements:start" in original else original
     fr = is_french(base, page)
     prefix = rel_prefix(page)
     have = existing_mounts(base)
-    mounts, placed, skipped = [], [], []
+    mounts, placed, skipped, kept = [], [], [], []
     for e in entries:
         if page not in e.get("pages", []):
             continue
@@ -167,11 +200,19 @@ def page_placements(original, page, entries, anchors, summaries):
         if not keep:
             continue
         mounts.append(render_mount({**e, "views": keep}, page, fr, summaries, prefix))
+        kept.append((e, keep))
         placed.extend(keep)
         have.update(tuple(v.split(":", 1)) for v in keep)
     if mounts:
+        anchor = anchors.get(page) or {}
         block = START + "\n<div class=\"gce-placed-group\">\n" + "\n".join(mounts) + "\n</div>\n" + END
-        base = ensure_script(insert_block(base, block, anchors.get(page)), page)
+        if anchor.get("beforeFr"):
+            # A page that holds an English and a French copy gets one block in each,
+            # so each language shows the same views in its own words.
+            fr_mounts = [render_mount({**e, "views": v}, page, True, summaries, prefix, "-fr") for e, v in kept]
+            fr_block = START + "\n<div class=\"gce-placed-group\" lang=\"fr\">\n" + "\n".join(fr_mounts) + "\n</div>\n" + END
+            base = insert_block(base, fr_block, {"before": anchor["beforeFr"]})
+        base = ensure_script(insert_block(base, block, anchor or None), page)
     return base, placed, skipped
 
 

@@ -55,6 +55,11 @@ for folder,count in [('dfo',19),('dnd',22),('isc',18)]:
   # These evidence-first profiles put the specialist finder after the evidence and publications.
   expected.remove('data-guide')
   expected.insert(expected.index('publications')+1,'data-guide')
+ if folder=='isc':
+  # Put related workforce representation and hiring evidence together.
+  # Preserve the evidence library and publications before the optional finder.
+  expected.remove('hiring')
+  expected.insert(expected.index('who-works')+1,'hiring')
  assert [x[0] for x in heads[:count]]==expected,(folder,'English section order')
  # The app's paired IDs map translated deep links, not their visual position.
  app=(ROOT/folder/'app.js').read_text()

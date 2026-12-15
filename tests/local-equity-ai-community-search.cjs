@@ -35,7 +35,6 @@ const examples = [
         const response = await page.goto(new URL('?lang=' + lang, base).href, { waitUntil: 'domcontentloaded' });
         assert.equal(response.status(), 200);
         await page.locator('#gce-home-ai-guide').click();
-        await page.locator('#gce-assistant-question > summary').click();
         const input = page.locator('#gce-local-query');
         const best = page.locator('#gce-local-search [data-gce-assistant-best] > li > a:first-child');
         for (const example of examples) {

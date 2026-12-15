@@ -34,9 +34,9 @@ const server=http.createServer((req,res)=>{
    const page=await context.newPage();
    const errors=[];
    page.on('pageerror',e=>errors.push(e.message));
-   await page.goto(origin+'fswep-browser.html?lang=en');
-   assert.match(await page.locator('h1').innerText(),/FSWEP referral requests/);
-   assert.ok(await page.locator('a[download][href$=".gz"]').count());
+   await page.goto(origin+'staffing.html?lang=en#fswep-referral-requests');
+   assert.match(await page.locator('#fswep-referral-requests-title').innerText(),/FSWEP referral requests/);
+   assert.ok(await page.locator('#fswep-referral-requests a[download][href$=".gz"]').count());
    await page.locator('#fswep-load').click();
    await page.waitForFunction(()=>document.querySelector('#fswep-status').textContent.includes('72,822 of 72,822'),null,{timeout:120000});
    assert.equal(await page.locator('#fswep-body tr').count(),50);
@@ -51,8 +51,8 @@ const server=http.createServer((req,res)=>{
    await page.locator('#fswep-head th button').first().click();
    assert.equal(await page.locator('#fswep-head th').first().getAttribute('aria-sort'),'ascending');
    assert.equal(errors.length,0,errors.join('; '));
-   await page.goto(origin+'fswep-browser.html?lang=fr');
-   assert.match(await page.locator('h1').innerText(),/Demandes de présentation/);
+   await page.goto(origin+'staffing.html?lang=fr#fswep-referral-requests');
+   assert.match(await page.locator('#fswep-referral-requests-title').innerText(),/Demandes de présentation/);
    assert.equal(await page.locator('html').getAttribute('lang'),'fr');
    if(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+3)) {
      throw Error('Unexpected horizontal page overflow: '+variant.name);

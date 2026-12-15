@@ -115,6 +115,28 @@
     }
   };
 
+  function placementSourceHref(mount, view, fr, generatedPlacement) {
+    // Only opt-in generated placements can localize a matching generic source.
+    const { gcePlacement, gceSourceUrlMatch, gceSourceUrlFr } = mount.dataset;
+    if (!fr || !generatedPlacement || !gcePlacement
+        || !gceSourceUrlMatch || view.sourceUrl !== gceSourceUrlMatch) {
+      return safeHref(view.sourceUrl);
+    }
+    const absoluteHttps = (value) => {
+      if (typeof value !== "string" || !value.startsWith("https://")
+          || /[\s\x00-\x1f\x7f\\]/.test(value)) return false;
+      try {
+        const url = new URL(value);
+        return Boolean(url.hostname && !url.username && !url.password && (!url.port || url.port === "443"));
+      } catch {
+        return false;
+      }
+    };
+    if (!absoluteHttps(gceSourceUrlMatch) || !absoluteHttps(gceSourceUrlFr)
+        || gceSourceUrlMatch === gceSourceUrlFr) return safeHref(view.sourceUrl);
+    return safeHref(gceSourceUrlFr);
+  }
+
   const SUMMARY_REGISTRY_PATH = "data/view-summaries.json";
   let registryPromise = null;
   // Summaries added to data/view-summaries.json become available without editing this file.
@@ -284,6 +306,8 @@
   }
 
   function renderViewWidget(mount, viewEntries, opts) {
+    // Rendering replaces the initial mount classes. Capture its provenance once.
+    const generatedPlacement = mount.classList.contains("gce-placed");
     const uid = "gce-wv-" + ++uidCounter;
     const headingTag = opts.headingTag || "h2";
     const focusTerms = (opts.focus || "")
@@ -533,7 +557,7 @@
       const title = fr ? view.titleFr : view.titleEn;
       const subtitle = fr ? view.subtitleFr : view.subtitleEn;
       const csvHref = safeHref(view.csvPath);
-      const srcHref = safeHref(view.sourceUrl);
+      const srcHref = placementSourceHref(mount, view, fr, generatedPlacement);
       const srcLabel = fr ? (view.sourceLabelFr || "Source officielle publiée") : (view.sourceLabelEn || "Official published source");
       const publishedLink = (href, label) => '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
       const directSources = (Array.isArray(view.sourceLinks) ? view.sourceLinks : []).map((item) => {
@@ -648,6 +672,11 @@
       mount.className = "gce-wv-block";
       // Preserve the same AR1 detail controls and selection across parent renders.
       if (detailHost?.parentNode === mount) detailHost.remove();
+      // A keyboard user may be on a control inside this mount when it redraws (for example a download
+      // link in the placeholder when the data finishes loading). Remember it so focus is not dropped
+      // to the top of the page.
+      const hadFocus = mount.contains(document.activeElement) ? document.activeElement : null;
+      const hadFocusId = hadFocus && hadFocus.id && hadFocus.id.startsWith(uid + "-") ? hadFocus.id.slice(uid.length + 1) : "";
       mount.innerHTML =
         '<div class="gce-wv-head"><' +
         headingTag +
@@ -763,6 +792,15 @@
           render();
         });
       }
+      if (!focusAfterRender && hadFocus && !mount.contains(document.activeElement)) {
+        const same = hadFocusId && document.getElementById(uid + "-" + hadFocusId);
+        if (same) {
+          same.focus({preventScroll: true});
+        } else {
+          const firstControl = mount.querySelector("select,button,a[href],input:not([type=hidden])");
+          if (firstControl) firstControl.focus({preventScroll: true});
+        }
+      }
       if (focusAfterRender) {
         // Keep keyboard and screen reader users where they were after the table grows.
         const target = document.getElementById(uid + "-" + focusAfterRender) || document.getElementById(uid + "-more") || document.getElementById(uid + "-meta");
@@ -873,7 +911,14 @@
       if (org.id === "elections-canada") aliases.push("Office of the Chief Electoral Officer");
       const normAliases = new Set(aliases.map(nm));
       const matched = [];
+      // A view already placed on this page by an explicit mount is not listed a second time.
       const seenKey = new Set();
+      for (const m of document.querySelectorAll(".gce-wave-mount")) {
+        const waveAttr = (m.getAttribute("data-gce-wave") || "").trim();
+        for (const sp of (m.getAttribute("data-gce-views") || "").split(",").map((x) => x.trim()).filter(Boolean)) {
+          seenKey.add(sp.includes(":") ? sp : waveAttr + ":" + sp);
+        }
+      }
       for (const [normOrg, refs] of Object.entries(deptIdx.orgs || {})) {
         if (normAliases.has(normOrg)) {
           for (const ref of refs) {
@@ -939,6 +984,10 @@
 
       depthRoot.insertAdjacentElement("afterend", box);
       renderPrompt();
+      // Keep the prompt in the page language until the reader loads the tables, which follow the language themselves.
+      new MutationObserver(() => {
+        if (box.querySelector(".gce-wv-actions #gce-dept-waves-load:not([disabled])")) renderPrompt();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
       if (new URLSearchParams(location.search).get("waves") === "1") {
         loadAndShow();
       }

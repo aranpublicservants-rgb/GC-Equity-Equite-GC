@@ -29,6 +29,8 @@ try{await Promise.all([390,1280].flatMap(width=>['en','fr'].map(async l=>{
   A.deepEqual(select.filter(id=>order.includes(id)),order.filter(id=>select.includes(id)));
   A.deepEqual(nav.filter(id=>order.includes(id)),order.filter(id=>nav.includes(id)));
   A.ok(order.indexOf(who)<order.indexOf(guide));A.ok(order.indexOf(guide)>order.indexOf(l==='en'?'data-library':'bibliotheque'));
+  const hiring=l==='en'?'hiring':'embauche';
+  A.equal(order.indexOf(hiring),order.indexOf(who)+1,'Hiring follows workforce representation in both languages');
   const relatedIds=['equity-explorer/','racialized-employees/'];
   for(const id of relatedIds){
    const link=lang.locator('a[href*="/isc/'+id+'"]');

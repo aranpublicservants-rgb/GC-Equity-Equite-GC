@@ -782,8 +782,8 @@ body[data-gc-group] #view-publicintro{order:-3!important}
 body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-indigenous,body[data-gc-group="first_nations"] #view-indigenous,body[data-gc-group="metis"] #view-indigenous,body[data-gc-group="inuit"] #view-indigenous,body[data-gc-group="pwd"] #view-intersect{order:-2!important}
 </style>
 <link rel="stylesheet" href="gc-workspace.css?v=20261116-2">
-<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
-<body>
+<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="assets/aran-shell.css?v=20261211-shell1" data-gce-aran="aran-shell.css"><link rel="stylesheet" href="assets/aran-workspace.css?v=20261211-ws1" data-gce-aran="aran-workspace.css"><script src="assets/aran-shell.js?v=20261211-shell1" defer data-gce-aran-shell="js"></script></head>
+<body class="gce-aran-workspace">
 
 <noscript>
   <style>
@@ -5202,7 +5202,7 @@ const DEPT_WFA_SOURCES={"w":"https://www.canada.ca/en/treasury-board-secretariat
     <h4>${t('Compare specific survey questions across workplace topics','Comparer des questions précises dans différents sujets')}</h4>
     <div id="eqBranchTopicWrap"></div>
   </div>
-  <p class="eq-branch-small">${t('All percentages are original published results. Missing or suppressed figures appear as dashes. These are branch-level percentages and must not be added together to estimate departmental rates.','Tous les pourcentages proviennent des résultats publiés. Les valeurs non disponibles sont indiquées par un tiret. Les pourcentages des directions générales ne doivent pas être additionnés pour calculer un résultat ministériel.')}</p>
+  <p class="eq-branch-small">${t('All percentages are original published results. No percentage is shown when nobody answered. These are branch-level percentages and must not be added together to estimate departmental rates.','Tous les pourcentages proviennent des résultats publiés. Aucun pourcentage ne s’affiche si personne n’a répondu. Les pourcentages des directions générales ne doivent pas être additionnés pour calculer un résultat ministériel.')}</p>
 </div>`);
 
     checks.push(['eq-d-branches',t('Branch-level PSES','SAFF par direction générale')]);
@@ -5556,7 +5556,7 @@ const DEPT_WFA_SOURCES={"w":"https://www.canada.ca/en/treasury-board-secretariat
    const fix=function(){if(moved||parse().tab!==t)return;const top=el.getBoundingClientRect().top;
      const displacedShortcut=shortcut&&top>0&&shortcut.getBoundingClientRect().bottom>window.innerHeight;
      const topLimit=shortcut?140:Math.min(window.innerHeight*0.6,480);
-     if(displacedShortcut||top>topLimit||top<-48){try{el.scrollIntoView({block:"start",behavior:"instant"});}catch(e){try{el.scrollIntoView(true);}catch(e2){}}}};
+     if(displacedShortcut||top>topLimit||top<(shortcut?0:-48)){try{el.scrollIntoView({block:"start",behavior:"instant"});}catch(e){try{el.scrollIntoView(true);}catch(e2){}}}};
    let ro=null;if(window.ResizeObserver){ro=new ResizeObserver(fix);ro.observe(document.body);}
    const stopObserving=function(){if(ro)ro.disconnect();};
    [500,1300,2600].forEach(function(ms){setTimeout(fix,ms);});
@@ -5933,6 +5933,12 @@ document.addEventListener("click",function(e){
   const tr=(a,b)=>locale()==='fr'?b:a;
   const available=n=>typeof n==='number'&&Number.isFinite(n)&&n!==9999;
   const fmt=(n,suffix='%')=>available(n)?`${n}${suffix}`:tr('Not published','Non publié');
+  // The source can encode zero in every response field when nobody answered.
+  const hasAnswers=row=>available(row?.[15])&&row[15]>0;
+  function response(row,index,suffix='%'){
+    if(row?.[15]===0)return tr('0 respondents • Not applicable','0 répondant • Sans objet');
+    return fmt(hasAnswers(row)?row[index]:null,suffix);
+  }
   const scale={
     agree:{en:['Strongly agree','Somewhat agree','Neither agree nor disagree','Somewhat disagree','Strongly disagree','Don’t know','Not applicable'],fr:['Fortement d’accord','Plutôt d’accord','Ni d’accord ni en désaccord','Plutôt en désaccord','Fortement en désaccord','Ne sais pas','Ne s’applique pas']},
     freq:{en:['Always or almost always','Often','Sometimes','Rarely','Never or almost never','Don’t know','Not applicable'],fr:['Toujours ou presque toujours','Souvent','Parfois','Rarement','Jamais ou presque jamais','Ne sais pas','Ne s’applique pas']},
@@ -5983,8 +5989,8 @@ document.addEventListener("click",function(e){
     const table=document.createElement('table');table.className='eq-native-table';const caption=document.createElement('caption');caption.textContent=label(q)+' · '+label(group);table.append(caption);
     const th=document.createElement('thead'),head=document.createElement('tr');cols.forEach((name,i)=>{const cell=document.createElement('th');cell.textContent=name;cell.scope='col';if(i===chosen+1)cell.className='eq-highlight-cell';head.append(cell);});th.append(head);table.append(th);
     const body=document.createElement('tbody'),selected=[];let n=0;
-    for(const branch of state.dept.branches){const r=state.index.get(String(branch.id))?.get(state.q)?.get(state.group);const trEl=document.createElement('tr');const vals=[label(branch),...responseLabels.map((_,i)=>fmt(r?.[i+3])),fmt(r?.[10]),fmt(r?.[12]),fmt(r?.[11]),fmt(r?.[13]),fmt(r?.[14],'') ,fmt(r?.[15],'')];vals.forEach((val,i)=>{const cell=document.createElement(i===0?'th':'td');if(i===0)cell.scope='row';cell.textContent=val;if(i===chosen+1)cell.className='eq-highlight-cell';trEl.append(cell);});body.append(trEl);
-      if(available(r?.[chosen+3])){n++;selected.push({name:label(branch),v:r[chosen+3]});}}
+    for(const branch of state.dept.branches){const r=state.index.get(String(branch.id))?.get(state.q)?.get(state.group);const trEl=document.createElement('tr');const vals=[label(branch),...responseLabels.map((_,i)=>response(r,i+3)),response(r,10),response(r,12),response(r,11),response(r,13),response(r,14,'') ,fmt(r?.[15],'')];vals.forEach((val,i)=>{const cell=document.createElement(i===0?'th':'td');if(i===0)cell.scope='row';cell.textContent=val;if(i===chosen+1)cell.className='eq-highlight-cell';trEl.append(cell);});body.append(trEl);
+      if(hasAnswers(r)&&available(r[chosen+3])){n++;selected.push({name:label(branch),v:r[chosen+3]});}}
     table.append(body);
     const scroll=document.createElement('div');scroll.className='eq-native-table-wrap';scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label',tr('Branch survey response comparison. Swipe sideways to see the complete table.','Comparaison des réponses par direction générale. Balayez horizontalement pour voir le tableau complet.'));scroll.append(table);$('eqBranchTableWrap').replaceChildren(scroll);
     const header=document.createElement('p');header.className='eq-native-summary';header.textContent=tr(`${n} of ${state.dept.branches.length} branches have a published value for “${responseLabels[chosen]}”. The highlighted column shows your selected answer. Swipe sideways to see every response.`,`${n} directions sur ${state.dept.branches.length} ont une valeur publiée pour « ${responseLabels[chosen]} ». La colonne surlignée correspond à la réponse sélectionnée. Balayez horizontalement pour voir les autres réponses.`);
@@ -5994,10 +6000,10 @@ document.addEventListener("click",function(e){
   }
   const snapshots=[['Work and tools','Q01','pos'],['Work-unit relationships','Q20','pos'],['Supervisor','Q26','pos'],['Senior management','Q33','pos'],['Organization','Q38','pos'],['Mobility / retention','Q57_1','no'],['Harassment','Q58','no'],['Discrimination','Q65','no'],['Work-related stress','Q74','a1'],['Mental health','Q77','a1'],['Pay-system problems','Q89','no']];
   function renderTopicSnapshot(){const holder=$('eqBranchTopicWrap');holder.replaceChildren();if(!state.index||state.group===null)return;
-    const description=document.createElement('p');description.className='eq-branch-small';description.textContent=tr('Across topics: one named survey question per topic, not an official theme score. Values come from that question’s published response field. The column headings give the measure; a dash means unavailable. Swipe sideways to view other topics.','Par thème : une question précise par sujet, et non une note thématique officielle. Les valeurs proviennent du champ publié pour cette question. Un tiret signifie non disponible.');holder.append(description);
+    const description=document.createElement('p');description.className='eq-branch-small';description.textContent=tr('Across topics: one named survey question per topic, not an official theme score. Values come from that question’s published response field. The column headings give the measure; no percentage applies when nobody answered. Swipe sideways to view other topics.','Par thème : une question précise par sujet, et non une note thématique officielle. Les valeurs proviennent du champ publié pour cette question. Aucun pourcentage ne s’applique si personne n’a répondu.');holder.append(description);
     const table=document.createElement('table');table.className='eq-native-table';const caption=document.createElement('caption');caption.textContent=tr('Selected question across each topic and branch','Question sélectionnée pour chaque sujet et direction générale');table.append(caption);
     const head=document.createElement('thead'),hrow=document.createElement('tr');[tr('Branch','Direction générale'),...snapshots.map(([topic,q,kind])=>topic+' · '+q+' · '+(kind==='pos'?tr('positive answers','réponses positives'):kind==='no'?tr('No','Non'):tr('first answer','première réponse'))+' (%)')].forEach(t=>{const cell=document.createElement('th');cell.scope='col';cell.textContent=t;hrow.append(cell);});head.append(hrow);table.append(head);
-    const body=document.createElement('tbody');for(const branch of state.dept.branches){const row=document.createElement('tr'),cells=[label(branch)];for(const [topic,qid,kind] of snapshots){const qi=questionById.get(qid)?.index;const r=qi===undefined?null:state.index.get(String(branch.id))?.get(qi)?.get(state.group);cells.push(fmt(r?.[kind==='pos'?10:kind==='no'?4:3]));}cells.forEach((t,i)=>{const c=document.createElement(i===0?'th':'td');c.textContent=t;if(i===0)c.scope='row';row.append(c);});body.append(row);}table.append(body);
+    const body=document.createElement('tbody');for(const branch of state.dept.branches){const row=document.createElement('tr'),cells=[label(branch)];for(const [topic,qid,kind] of snapshots){const qi=questionById.get(qid)?.index;const r=qi===undefined?null:state.index.get(String(branch.id))?.get(qi)?.get(state.group);cells.push(response(r,kind==='pos'?10:kind==='no'?4:3));}cells.forEach((t,i)=>{const c=document.createElement(i===0?'th':'td');c.textContent=t;if(i===0)c.scope='row';row.append(c);});body.append(row);}table.append(body);
     const scroll=document.createElement('div');scroll.className='eq-native-table-wrap';scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label',tr('Branch-level topic snapshot table. Scroll horizontally to view all topics.','Tableau des sujets par direction générale. Faites défiler horizontalement pour voir tous les sujets.'));scroll.append(table);holder.append(scroll);
   }
   function csvExport(){const table=$('eqBranchTableWrap')?.querySelector('table');if(!table)return;const quote=x=>'"'+String(x).replaceAll('"','""')+'"';const rows=[...table.querySelectorAll('tr')].map(tr=>[...tr.children].map(x=>quote(x.textContent)).join(','));const header='\ufeff'+rows.join('\r\n');const link=document.createElement('a');const url=URL.createObjectURL(new Blob([header],{type:'text/csv;charset=utf-8'}));link.href=url;link.download='PSES-2024-branch-responses.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}

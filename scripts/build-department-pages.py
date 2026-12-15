@@ -479,7 +479,7 @@ for rec in cross['organizations']:
    assert len(original)==1 and len(re.findall(pattern,body))==1,(slug,key,'reviewed section missing or ambiguous')
    body=re.sub(pattern,lambda _:original[0],body,count=1)
  (folder/'index.html').write_text(body)
-registry={'schema':1,'generated':'2026-11-19','redirects':redirects,'selectorLabels':cross.get('selectorLabels',[]),'identityAliases':cross.get('identityAliases',[]),'organizations':registry,'coverage':counts,'method':'All organizations in the existing selector have a dedicated bilingual route. Source-specific labels and combined populations are preserved. Missing sources are described in Evidence gaps.'}
+registry={'schema':1,'generated':'2026-11-19','redirects':redirects,'folded':J('data/department-duplicate-routes.json').get('folded',{}),'selectorLabels':cross.get('selectorLabels',[]),'identityAliases':cross.get('identityAliases',[]),'organizations':registry,'coverage':counts,'method':'All organizations in the existing selector have a dedicated bilingual route. Source-specific labels and combined populations are preserved. Missing sources are described in Evidence gaps.'}
 (R/'assets/department-pages.json').write_text(json.dumps(registry,ensure_ascii=False,indent=2)+'\n')
 sitemap=R/'sitemap.xml';text=sitemap.read_text()
 for entry in registry['organizations']:

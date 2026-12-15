@@ -155,12 +155,11 @@ def table(l, caption, headers, rows, key):
 
 SECTIONS = [
  ('at-a-glance','apercu','Overview','Aperçu'),
- ('data-guide','guide-donnees','Ask about ISC data','Trouver des données sur SAC'),
  ('who-works','qui-travaille','Who works at ISC','L’effectif de SAC'),
+ ('hiring','embauche','Hiring and advancement','Embauche et avancement'),
  ('experience','experience-fr','Employee experience','Expérience des employés'),
  ('harassment','harcelement','Harassment and discrimination','Harcèlement et discrimination'),
  ('accommodation','mesures-adaptation','Workplace accommodation','Mesures d’adaptation'),
- ('hiring','embauche','Hiring and advancement','Embauche et avancement'),
  ('branches','unites','Organizational units','Unités organisationnelles'),
  ('promised','promesses','Commitments and employee networks','Engagements et réseaux d’employés'),
  ('planned','plans','Plans and reported results','Plans et résultats déclarés'),
@@ -169,6 +168,7 @@ SECTIONS = [
  ('missing','manquant','Evidence gaps','Lacunes dans les données'),
  ('data-library','bibliotheque','All ISC datasets','Tous les jeux de données de SAC'),
  ('publications','publications-fr','Official publications and surveys','Publications et sondages officiels'),
+ ('data-guide','guide-donnees','Ask about ISC data','Trouver des données sur SAC'),
  ('requests','demandes','Request or compare data','Demander ou comparer des données'),
  ('actions','agir','Turn evidence into action','Passer des données à l’action'),
  ('sources','sources-fr','Sources and definitions','Sources et définitions'),
