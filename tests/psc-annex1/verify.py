@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 NAME = 'psc-annual-regional-hiring-workforce'
-FILE = 'data/psc/annual-report-2025-2026-annex1.csv'
+FILE = 'data/psc-annual-report-2025-26/psc-annex1-regional-hiring-workforce.csv'
 SHA = 'ec6907105f58d9f5e678e1110973c56472378d56feb70cee9e6f7a6120a3d322'
 EN = 'https://www.canada.ca/en/public-service-commission/services/publications/annual-reports/annual-report-2025-2026.html#annex1'
 FR = 'https://www.canada.ca/fr/commission-fonction-publique/services/publications/rapports-annuels/rapport-annuel-2025-2026.html#annex1'

@@ -885,7 +885,6 @@ f5692f8d0d33f6358c8d0bff2aca7996f29fb94d27b10917694374049ba213e1  data/psc/CFPPS
 9214365991bdc9483989089c34435a53bc17a6410879146f9d789741bb0cb88b  data/psc/adv_type.csv
 19799254340f8bf131768609938fbd353718c44043880cc10bf6cb71d9b0f9b4  data/psc/advs.csv
 4ff8282d272430565fd4a5835a23fd4c76f0600e54639e9ed9227eb0009dbe6d  data/psc/annual-advertisement-counts-by-organization.json
-ec6907105f58d9f5e678e1110973c56472378d56feb70cee9e6f7a6120a3d322  data/psc/annual-report-2025-2026-annex1.csv
 9785718425c736cec13ec615c6b8eaba4301fb35097a7dae77f130bb35f1281b  data/psc/ar1a.csv
 e502f663fedbf5b341def2a663a6afe46025e21895f26b36db13ab0fdb6c5ec2  data/psc/ar1aa.csv
 08fbb0026e04460b81120fb9dc57380c4ea8e132132107865722f56b5dacc592  data/psc/ar1b.csv
@@ -931,6 +930,7 @@ d8e758f94ed623809f97e5f703612af104e9deecc73ba7bc1b5b193cc9beb2e6  data/psc/vha_1
 d3005edf5eb58242fb9d86144d3c2cd702583aae95bab1727422e2d3332c33af  data/psc/vha_3.csv
 de2c2fa6e3d0f50b3a413eb1d81ae6ebd657eba23f204816828b1db2fca7cfb5  data/psc-acting-appointments-2026-12/annual-groups.csv
 c0e322029d06a654a594150e1818b8d38aa31d0e184b6911f6c2e78652d187a9  data/psc-acting-appointments-2026-12/overall.csv
+ec6907105f58d9f5e678e1110973c56472378d56feb70cee9e6f7a6120a3d322  data/psc-annual-report-2025-26/psc-annex1-regional-hiring-workforce.csv
 74c7b9af2154ce508674de88d9859ddf9dd0ca3bedc41cb0f233fe0053bbdb47  data/psc-annual-report-2025-26/psc-annex3-external-applicant-shares.csv
 bc79c2a0fd85638299fc68ed3e7954f8ca09057f59866e8b6e07bcb3588d41ca  data/psc-annual-report-2025-26/psc-annex4-non-advertised-appointment-shares.csv
 385c77b4d83a1f773509d577d47c111529c5d4960e9af1f0bf23bb8c889a7cd0  data/psc-annual-report-2025-26/psc-annual-report-2025-26-annex5-internal-mobility-en.csv
