@@ -3,11 +3,19 @@
   const root = document.getElementById("tbs-age-employment-2024");
   if (!root) return;
   const editions = {
-    "2024": {len:5024, hash:"cd37f2ae2fbb6be4ee220ef73eb61b2fa0931cb508ac051b92de7b034619c899",
-      receipt:"e9999f46304391c3da6f5f765d116dfbca503f2d91feba7b994ecf2071dc646b",total:"266433"},
-    "2023": {len:5018, hash:"bf4dfaef3aa81664439c15b085b3cf087d25bf021ab7802a94b2031f2183861e",
-      receipt:"700575122b5b26e0ecab7998ffa98099127420baaea877f8f39ec6c71bbd16dc",total:"253411"}
+    "2024": {len:4995, hash:"5197dfc5fb25573bbb33a62015ff9210ae707f4f22cce84684e81a88b9cbb4ec",
+      receipt:"e9999f46304391c3da6f5f765d116dfbca503f2d91feba7b994ecf2071dc646b",total:"266433", bands:12, rows:[12,12], missing:36},
+    "2023": {len:4989, hash:"7e0d7c38c2301826a8748efb7b1f93a9dd46d43ee5a30c768464a81dc2e4edbc",
+      receipt:"700575122b5b26e0ecab7998ffa98099127420baaea877f8f39ec6c71bbd16dc",total:"253411", bands:12, rows:[12,12], missing:36},
+    "2022": {receipt:"64e7bfd06fa5f7d65a8f177fd3aa799a1da087ebb224fe7ba7ef8b3baaf6422b",total:"236133", bands:13, rows:[13,12], missing:36},
+    "2021": {receipt:"fb72a80e0c672d6c1d5ecf4be61edbe65445f322ac50a8308cf4a7b6a7f9a515",total:"228345", bands:13, rows:[13,12], missing:36},
+    "2020": {receipt:"4862220922864300bc568ebbf212afb1df77a11661bd4a052ddf49830d2964da",total:"214120", bands:13, rows:[13,12], missing:39},
+    "2019": {receipt:"af6350879a948de6bd31234b62aa26368f4f87cefa7174e7339f3c27ad07c00f",total:"203268", bands:12, rows:[12,11], missing:9},
+    "2018": {receipt:"bcfbfe09de66df941341f6fe122d88c12f4c8c7868b0cc1d0b194ef72b7bc54e",total:"192467", bands:12, rows:[12,12], missing:36},
+    "2017": {receipt:"ce4d66b93364068037e81d7adf8040912785358fa64c7bcd531614f68cabcc05",total:"185484", bands:12, rows:[12,12], missing:48}
   };
+  const historicYears = ["2022","2021","2020","2019","2018","2017"];
+  const historicFile = {len:21961, hash:"f93ad18a01100eaad7b9924cfee6a736d0bdf853847f021bc939aede6056b8d9"};
   const snapshots = new Map();
   const find = (q) => root.querySelector(q);
   const controls = find("[data-age-employment-controls]");
@@ -46,12 +54,14 @@
         JSON.stringify(entry.metric_order) !== JSON.stringify(fields) ||
         JSON.stringify(entry.groups?.map((x) => x[0])) !== JSON.stringify(byGroup) ||
         JSON.stringify(entry.tenures?.map((x) => x[0])) !== JSON.stringify(["indeterminate", "term"]) ||
-        entry.age_bands?.length !== 12 || entry.rows?.length !== 24) throw Error("Unverified scope");
+        entry.age_bands?.length !== spec.bands || entry.rows?.length !== spec.rows[0]+spec.rows[1]) throw Error("Unverified scope");
     const keys = new Set();
+    const sizes = [0,0];
     const vectors = [...entry.rows.map((row) => {
-      if (!Number.isInteger(row[0]) || row[0] < 0 || row[0] > 1 || !Number.isInteger(row[1]) || row[1] < 0 || row[1] > 11)
+      if (!Number.isInteger(row[0]) || row[0] < 0 || row[0] > 1 || !Number.isInteger(row[1]) || row[1] < 0 || row[1] >= spec.bands)
         throw Error("Unverified age and tenure");
       keys.add(row[0] + ":" + row[1]);
+      sizes[row[0]]++;
       return row[2];
     }), entry.published_total?.values];
     let suppressed = 0;
@@ -63,7 +73,7 @@
           throw Error("Unverified published cell");
       }
     }
-    if (keys.size !== 24 || suppressed !== 36 || entry.published_total.values[0] !== spec.total)
+    if (keys.size !== entry.rows.length || sizes.some((n,i) => n !== spec.rows[i]) || suppressed !== spec.missing || entry.published_total.values[0] !== spec.total)
       throw Error("Unverified observations");
   }
   function nameOfField(key) {
@@ -125,7 +135,7 @@
       const v = document.createElement("td"); v.textContent = surfaceValue(row[2][idx], measure.value);
       tr.append(h,v); return tr;
     }));
-    status.textContent = lang() ? "12 tranches d’âge affichées." : "12 age ranges shown.";
+    status.textContent = rows.length + (lang() ? " lignes affichées." : " rows shown.");
   }
   const fieldHead = ["snapshot", "scope_en", "scope_fr", "employment_type_en", "employment_type_fr", "age_en", "age_fr",
     "group_en", "group_fr", "measure_en", "measure_fr", "value", "unit", "publication_status_en", "publication_status_fr", "source_en", "source_fr"];
@@ -169,36 +179,55 @@
   tenure.addEventListener("change", () => render(false));
   measure.addEventListener("change", () => render(false));
   new MutationObserver(localized).observe(document.documentElement, {attributeFilter:["lang"]});
-  async function load(selectedYear) {
-    const spec = editions[selectedYear];
-    const response = await fetch("data/tbs-cpa-age-tenure-" + selectedYear + ".json", {credentials:"same-origin",redirect:"error"});
+  async function loadFile(filename, spec) {
+    const response = await fetch("data/tbs-cpa-age-tenure-" + filename + ".json", {credentials:"same-origin",redirect:"error"});
     if (!response.ok || !globalThis.crypto?.subtle) throw Error("Source inaccessible");
     const buffer = await response.arrayBuffer();
     if (buffer.byteLength !== spec.len) throw Error("Unverified length");
     const sha = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",buffer)), (b) => b.toString(16).padStart(2,"0")).join("");
     if (sha !== spec.hash) throw Error("Unverified checksum");
-    const parsed = JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(buffer));
-    verifyShape(parsed, selectedYear);
-    return parsed;
+    return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(buffer));
+  }
+  async function loadRecent(selectedYear) {
+    const entry = await loadFile(selectedYear, editions[selectedYear]);
+    verifyShape(entry, selectedYear);
+    return entry;
+  }
+  function sameScope(current, other) {
+    for (const key of ["groups","tenures","metric_order","population"]) {
+      if (JSON.stringify(current[key]) !== JSON.stringify(other[key])) throw Error("Snapshot scope changed");
+    }
+  }
+  async function loadHistory(current) {
+    const archive = await loadFile("history",historicFile);
+    if (archive.schema !== 3 || !Array.isArray(archive.snapshots) || archive.snapshots.length !== historicYears.length)
+      throw Error("Historical editions have changed");
+    sameScope(current, archive);
+    const {snapshots: older, ...shared} = archive;
+    return older.map((one, i) => {
+      const data = {...shared, ...one, schema:1};
+      verifyShape(data,historicYears[i]);
+      return [historicYears[i],data];
+    });
   }
   (async () => {
-    data = await load("2024");
+    data = await loadRecent("2024");
     const latest = data;
     snapshots.set("2024", latest);
     localized();
     controls.hidden = false;
     all.hidden = false;
-    try {
-      const earlier = await load("2023");
-      for (const key of ["groups","tenures","age_bands","metric_order","population"]) {
-        if (JSON.stringify(latest[key]) !== JSON.stringify(earlier[key])) throw Error("Snapshot scope changed");
-      }
-      snapshots.set("2023", earlier);
-      localized();
-      find("[data-age-employment-year-picker]").hidden = false;
-    } catch {
-      root.setAttribute("data-age-employment-history-unavailable","");
-    }
+    const [earlier, older] = await Promise.allSettled([loadRecent("2023").then((snapshot) => {
+      sameScope(latest, snapshot);
+      if (JSON.stringify(latest.age_bands) !== JSON.stringify(snapshot.age_bands)) throw Error("Recent age ranges changed");
+      return snapshot;
+    }), loadHistory(latest)]);
+    if (earlier.status === "fulfilled") snapshots.set("2023", earlier.value);
+    else root.setAttribute("data-age-employment-2023-unavailable","");
+    if (older.status === "fulfilled") for (const [year, snapshot] of older.value) snapshots.set(year,snapshot);
+    else root.setAttribute("data-age-employment-history-unavailable","");
+    fill(year, [...snapshots.keys()].map((v) => [v,v]), data.snapshot.slice(0,4));
+    find("[data-age-employment-year-picker]").hidden = snapshots.size < 2;
   })().catch(() => {
     root.setAttribute("data-age-employment-unavailable","");
   });
