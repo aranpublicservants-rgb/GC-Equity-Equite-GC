@@ -32,12 +32,12 @@ Apply these treatments with the existing GC Equity shell. Keep the GC Equity tit
 - Reuse the shared GC Equity layout, styles and components. Do not add a new visual system for an individual page or AI's contribution.
 - Keep the shared shell assets, declared page language, character set, mobile viewport, meaningful title, skip link and main landmark. Images need appropriate text alternatives. Existing structural checks in `scripts/check-design-standard.py` remain enabled.
 - Keep one site-wide header, one language switch, one shared display/settings group, one main page heading and one coherent footer. Preserve search, saved evidence, comparison and assistant functions within this layout.
-- Keep the three primary areas: Departments and agencies; Equity groups; Equity across the public service. Sources, archives and directories support these areas.
-- Keep one useful local contents menu on substantive pages, with a left-hand menu on computers and a clear phone equivalent. The homepage is the exception: use its three primary cards without a left-hand contents menu. Avoid repeated menus and lists of the same destinations.
+- Keep the four primary areas (Ali, December 14, 2026): Departments and agencies; Equity groups; The whole public service; Resources and tools, in two labelled parts (help for you at work; tools to fix wider problems). Duty to Accommodate is its own topic in Resources and tools, not under accessibility, separate from Recourse. Sources, archives and directories support these areas, one Sources page and one Directory page.
+- Keep one useful local contents menu on substantive pages, with a left-hand menu on computers and a clear phone equivalent. The homepage is the exception: use its four primary cards without a left-hand contents menu. Avoid repeated menus and lists of the same destinations.
 - Provide one assistant entry at the top left, labelled “Site assistant” in English and “Assistant du site” in French. Keep it usable on phones without covering the title or menu. Do not add competing assistant icons, an “AI guide” label or ChatGPT branding. Preserve the existing assistant functions.
 - Topic pages use the same evidence, comparison and download pattern as the group and department pages. Keep Duty to Accommodate and Recourse as separate destinations with their own purposes and useful cross-links.
 - Use the canonical organization registry in [assets/department-pages.json](../assets/department-pages.json). Department profiles retain their section contract in [data/department-page-template.json](../data/department-page-template.json), department-specific exceptions, existing content and bookmarks. Use the current reviewed evidence-first presentation within that contract.
-- Preserve old routes, unique tools, published data and both languages. Consolidate duplicate controls only after an equivalent is working and verified.
+- Preserve unique tools, published data and both languages. Empty and entirely redundant pages and shortcut addresses are deleted altogether after internal links point to the real page (Ali, December 14, 2026); move anything unique first. Consolidate duplicate controls only after an equivalent is working and verified.
 - The separately managed network resource at `racialized-executives/` retains its existing navigation boundary. This rule does not authorize a competing site, a new route or an unsafe whole-page regeneration.
 
 ## Evidence-first page flow
@@ -81,7 +81,7 @@ Use the shared GC Equity styles and design tokens:
 | Evidence separators and approved thin outlines | Red `#B23844` |
 | Charts | The existing coordinated blue chart palette, with readable labels and values |
 
-The homepage retains exactly three primary cards, light-blue heading bands and white content/link panels. Keep the approved dark and high-contrast modes. Do not introduce greenery, flags, external decorative photography or Government of Canada branding.
+The homepage retains exactly four primary cards, light-blue heading bands and white content/link panels. Keep the approved dark and high-contrast modes. Do not introduce greenery, flags, external decorative photography or Government of Canada branding.
 
 Use the shared system sans-serif type, readable text sizes, consistent spacing and existing focus styles. Do not create a separate font, card treatment or palette for each dataset.
 
