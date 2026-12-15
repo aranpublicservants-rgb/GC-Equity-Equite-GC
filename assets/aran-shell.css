@@ -98,3 +98,5 @@
 @media print {
   body.gce-aran-shell :is(.gce-aran-identity,.gce-aran-menu,.gce-aran-access) {display:none!important}
 }
+
+body.gce-aran-shell #gce-global-shell[data-aran-ready] > .gce-global-note{width:var(--aran-width);max-width:none!important;margin:4px auto 10px!important;padding:0!important;font-size:.8rem;line-height:1.4}
