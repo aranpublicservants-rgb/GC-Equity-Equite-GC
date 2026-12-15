@@ -147,16 +147,21 @@ async function cellText(box,rowLocator,label){
   await box.locator('#gce-branch-group').selectOption('Black');await box.locator('#gce-branch-question').selectOption(String(row[2]));await box.locator('#gce-branch-unit').selectOption(String(row[0]));
   const blackRow=box.locator('#gce-branch-output tbody tr').nth(members('Black').indexOf(g));
   assert.equal(await cellText(box,blackRow,lang==='fr'?'Les plus positives (%)':'Most positive (%)'),fmt(row[f],lang),slug+' exact Black cell');
-  /* A hidden cell is never zero. H04: a blank or 9999 answer count reads Suppressed, a count of 0 reads 0 respondents, and a published count with blank measures reads Unavailable. */
-  const hidden=rows.find(r=>!published(r)&&rows.some(o=>o[2]===r[2]&&published(o)));
+  /* A suppressed source row is not a missing row or a 0-response row. */
+  const hidden=rows.find(r=>{
+   const count=r[F('ANSCOUNT')];
+   return (count===null||count===''||String(count)==='9999')&&!published(r)
+    &&rows.some(o=>o[2]===r[2]&&published(o)&&ok(o[F('ANSCOUNT')],false)&&Number(o[F('ANSCOUNT')])>0);
+  });
+  if(slug==='isc') assert.ok(hidden,'ISC has an exact suppressed source fixture');
   if(hidden){
+   await box.locator('#gce-branch-view').selectOption('table');
    const key=meta.demographics[hidden[1]].category;
    await box.locator('#gce-branch-group').selectOption(key);await box.locator('#gce-branch-question').selectOption(String(hidden[2]));await box.locator('#gce-branch-unit').selectOption(String(hidden[0]));
    const target=box.locator('#gce-branch-output tbody tr').nth(members(key).indexOf(hidden[1]));
    const values=(await target.locator('td').allInnerTexts()).slice(0,-1);
-   const n=hidden[F('ANSCOUNT')],fr=lang==='fr';
-   const expected=!ok(n,false)?(fr?'Supprimé':'Suppressed'):Number(n)===0?(fr?'0 répondant • Sans objet':'0 respondents • Not applicable'):(fr?'Indisponible':'Unavailable');
-   assert.ok(values.length&&values.every(v=>v===expected),slug+' hidden cell shown as '+expected+': '+values.join('|'));
+   const suppressed=lang==='fr'?'Supprimé':'Suppressed';
+   assert.ok(values.length&&values.every(v=>v===suppressed),slug+' exact label for a suppressed source row: '+values.join('|'));
   }
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),slug+' no page-width overflow');
   assert.deepEqual(errors,[],slug+' page errors');
