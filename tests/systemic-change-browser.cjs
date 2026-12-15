@@ -22,18 +22,13 @@ const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 /* The four review tools share one page with a tab each; the commitments tracker is a section of the Call to Action page. */
 const TOOLS = ['decision-tools/?tool=hr-process-toolkit', 'decision-tools/?tool=managers-equity-toolkit', 'decision-tools/?tool=decision-equity-check', 'decision-tools/?tool=equity-impact-simulator', '../call-to-action.html', 'invisible-work-project/', 'global-public-service-equity/'];
 const withLang = (t, lang) => t + (t.includes('?') ? '&' : '?') + 'lang=' + lang;
-/* Old addresses must keep working: each one opens the tool that replaced it. */
+/* Remaining old addresses open the tool that replaced them. Deleted batch 1 addresses are not tested. */
 const REDIRECTS = [
-  ['barrier-breaker/', 'decision-tools/?tool=hr-process-toolkit', '#barriers'],
-  ['job-posting-barrier-scanner/', 'decision-tools/?tool=hr-process-toolkit', '#posting'],
-  ['what-worked/', 'call-to-action.html', '#practices'],
   ['hr-process-toolkit/', 'decision-tools/?tool=hr-process-toolkit', ''],
   ['managers-equity-toolkit/', 'decision-tools/?tool=managers-equity-toolkit', ''],
   ['decision-equity-check/', 'decision-tools/?tool=decision-equity-check', ''],
   ['equity-impact-simulator/', 'decision-tools/?tool=equity-impact-simulator', ''],
-  ['commitments-tracker/', 'call-to-action.html', ''],
-  ['federal-glass-ceiling/', 'department-evidence-explorer/', 'lens=career'],
-  ['public-service-pay-gap-atlas/', 'department-evidence-explorer/', 'lens=pay']
+  ['commitments-tracker/', 'call-to-action.html', '']
 ];
 
 async function audit(page, label) {
