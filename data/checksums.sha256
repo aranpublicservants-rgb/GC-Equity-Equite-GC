@@ -4583,7 +4583,7 @@ e3a786e9a10e4f830e9e2943804844eac70199306055a89166a0c5c165e954ed  dfo/data/surve
 ab3f53863b2fd05755183e9965e1f3726b1373ec3ee7da966d699dccd71546d3  dfo/data/visuals.json
 2ced944e7d7a9a91b196c6c665bf240a9cfda957dddb716b62d454b6f63b77c9  dnd/data/administrative-context.json
 b84b0157a731a28660c2b7aa3c2d3a05e117730b1c878a6646607f76bd56c27b  dnd/data/branch-summary.json
-91d58bffb9d2afd73bc821c7bbead24173f87ef76794bc1a5f6bb92a98306d2b  dnd/data/caf/README.md
+db96cf99527d431b1c1d4e986f4a12718020b7a2885fdbf96ff78dcf17630eb0  dnd/data/caf/README.md
 e2c272ba6917a14141ddad16ddf7e5a7f84e9a4ba9c341a324352d4dc3c2b439  dnd/data/caf/attrition-regular-en.csv
 a9a4e7983c24f8b967f3d1ce26e6d55cff397431d67c32c1960dfbecf7758b1d  dnd/data/caf/attrition-regular-fr.csv
 40bbaee53cef43973aab601295f05b499753d2da7a43c690f96af7f371621dc3  dnd/data/caf/attrition-reserve-en.csv
@@ -4601,7 +4601,7 @@ a9e6761f07475ab322d7e19e2ab2c6380ebcd0e3b50cec7f34a9a97815647208  dnd/data/caf/i
 5562c257761727d68e07dffb55db6300eee0a9fdbc8f0431e9fdae64ec474c1b  dnd/data/caf/ncm-en.csv
 3b73096f397dbd3172a37d4ac6efb7dfc768b21039c3b976f97973f0e7b793e9  dnd/data/caf/ncm-fr.csv
 e8cfba387a36beff6b2917b38bd51cae10177202fa9c8edfea3762fc82514437  dnd/data/caf/occupation-en.csv
-550f15d573547449201b65aa2f5be151d10906b92c392043e4dee07b9a5a376c  dnd/data/caf/occupation-fr.csv
+5091524face554088dcb9f6a65e204152c743d7ab606bb06d2b06cd8270edb26  dnd/data/caf/occupation-fr.csv
 1a38f795f078923c5676212aa6c40afb1dcd1d81012cdcf839167e7cb9eb089c  dnd/data/caf/officers-en.csv
 7433a4a83d51011c73530dd0580379346b0d607ec3fd9f579510db7c59c3add0  dnd/data/caf/officers-fr.csv
 d7efd18fd8c335ec840a9b8a3122d97ae584fc8c0a959aa7cab94943699d3ceb  dnd/data/caf/retention-regular-en.csv

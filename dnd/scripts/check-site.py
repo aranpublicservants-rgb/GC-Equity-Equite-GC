@@ -65,6 +65,8 @@ for lang in ('en','fr'):
    data=list(csv.reader(stream))
   cells=[[unescape(cell) for cell in re.findall(r'<t[hd][^>]*>(.*?)</t[hd]>',row)] for row in re.findall(r'<tr>(.*?)</tr>',table)]
   assert cells==[row[:-3] for row in data],path
+  if path == "data/caf/occupation-fr.csv":
+   assert data[-1][4] == "69 582", "French CAF headcount must use thousands spacing, not decimal comma"
   assert all(row[-3]==unescape(table.split('</caption>')[0].split('<caption>')[1]) and row[-2].startswith('https://') and row[-1] for row in data[1:])
   if Path(path).stem.rsplit('-',1)[0] in ('goals','component','uniform','self-id','women-intake'):
    assert all(('Invalid data' if lang=='en' else 'Données non valides') in row[-1] for row in data[1:])
