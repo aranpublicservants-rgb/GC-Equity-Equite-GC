@@ -48,12 +48,6 @@
     "group": "departments"
   },
   {
-    "path": "bank-of-canada-museum/",
-    "en": "Bank of Canada Museum",
-    "fr": "Musée de la Banque du Canada",
-    "group": "departments"
-  },
-  {
     "path": "bank-of-canada/",
     "en": "Bank of Canada",
     "fr": "Banque du Canada",
@@ -573,12 +567,6 @@
     "path": "environment-and-climate-change-canada/",
     "en": "Environment and Climate Change Canada",
     "fr": "Environnement et Changement climatique Canada",
-    "group": "departments"
-  },
-  {
-    "path": "environmental-protection-review-canada/",
-    "en": "Environmental Protection Review Canada",
-    "fr": "Révision de la protection de l'environnement Canada",
     "group": "departments"
   },
   {
