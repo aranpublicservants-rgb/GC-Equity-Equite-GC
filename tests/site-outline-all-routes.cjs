@@ -218,19 +218,19 @@ async function auditAranAccessibility(page){
           ? aranAccessibilityPassed!==true||!theme?.closest('.gce-aran-access-panel')||!size?.closest('.gce-aran-access-panel')
           : !theme||!visible(theme)||!size||!visible(size);
       if(invalidDisplayControls||theme?.options.length!==3||size?.options.length!==4)findings.push('display-controls');
-      if(landing){const cards=[...landing.querySelectorAll('#gce-home-hub .gce-hub-card')],blue="rgb(234, 243, 251)",line="rgb(185, 202, 216)";if(cards.length!==3||cards.some(c=>!visible(c)||getComputedStyle(c).backgroundColor!=="rgb(255, 255, 255)"||getComputedStyle(c).borderTopColor!==line||!c.querySelector(".gce-hub-card-heading")||getComputedStyle(c.querySelector(".gce-hub-card-heading")).backgroundColor!==blue))findings.push('homepage-cards');const hero=landing.querySelector('.gce-home-headline'),sidebar=landing.querySelector('#gce-home-sidebar'),toggle=landing.querySelector('#gce-home-menu-toggle');const intro=hero?.closest('.gce-intro');if(!hero||!intro||!getComputedStyle(intro).backgroundImage.includes('linear-gradient')||getComputedStyle(intro).borderBottomColor!=='rgb(211, 225, 237)'||getComputedStyle(intro).borderTopWidth!=='0px')findings.push('homepage-aran-hero');if(t.width===1280&&(!sidebar||visible(sidebar)||Math.abs(landing.querySelector('.gce-home-content').getBoundingClientRect().width-landing.querySelector('.gce-home-layout').getBoundingClientRect().width)>2))findings.push('homepage-sidebar');if(t.width===390&&(!toggle||!visible(toggle)))findings.push('homepage-mobile-menu');}
+      if(landing){const cards=[...landing.querySelectorAll('#gce-home-hub .gce-hub-card')],blue="rgb(234, 243, 251)",line="rgb(185, 202, 216)";if(cards.length!==4||cards.some(c=>!visible(c)||getComputedStyle(c).backgroundColor!=="rgb(255, 255, 255)"||getComputedStyle(c).borderTopColor!==line||!c.querySelector(".gce-hub-card-heading")||getComputedStyle(c.querySelector(".gce-hub-card-heading")).backgroundColor!==blue))findings.push('homepage-cards');const hero=landing.querySelector('.gce-home-headline'),sidebar=landing.querySelector('#gce-home-sidebar'),toggle=landing.querySelector('#gce-home-menu-toggle');const intro=hero?.closest('.gce-intro');if(!hero||!intro||!getComputedStyle(intro).backgroundImage.includes('linear-gradient')||getComputedStyle(intro).borderBottomColor!=='rgb(211, 225, 237)'||getComputedStyle(intro).borderTopWidth!=='0px')findings.push('homepage-aran-hero');if(t.width===1280&&(!sidebar||visible(sidebar)||Math.abs(landing.querySelector('.gce-home-content').getBoundingClientRect().width-landing.querySelector('.gce-home-layout').getBoundingClientRect().width)>2))findings.push('homepage-sidebar');if(t.width===390&&(!toggle||!visible(toggle)))findings.push('homepage-mobile-menu');}
       if(landing){
        const guide=landing.querySelector('#gce-home-ai-guide'), actions=guide?.closest('.gce-home-actions');
-       if(!guide||!visible(guide)||guide.getAttribute('href')!=='#gce-supporting-tools'||!actions||getComputedStyle(actions).position!=='sticky')findings.push('home-ai-guide');
+       if(!guide||!visible(guide)||guide.getAttribute('href')!=='#gce-assistant-question'||!actions||getComputedStyle(actions).position!=='sticky')findings.push('home-ai-guide');
        const hub=landing.querySelector('#gce-home-hub');
-       const cardGroups=['departments','groups','public'].map(name=>[...hub.querySelectorAll('.gce-hub-'+name+' .gce-public-lane')]);
+       const cardGroups=['departments','groups','public','resources'].map(name=>[...hub.querySelectorAll('.gce-hub-'+name+' .gce-public-lane')]);
        const hasVisibleLinks=groups=>groups.every(section=>{
         const heading=section.querySelector(':scope>h3');
         const links=[...section.querySelectorAll('ul>li>a')];
         return heading&&visible(heading)&&heading.id===section.getAttribute('aria-labelledby')&&links.length>0&&links.every(visible)&&!section.querySelector('details');
        });
        if(cardGroups[0].length!==2||cardGroups[1].length!==2||!hasVisibleLinks([...cardGroups[0],...cardGroups[1]]))findings.push('home-topic-panels');
-       if(cardGroups[2].length!==5||!hasVisibleLinks(cardGroups[2])||cardGroups[2][0]?.getAttribute('aria-labelledby')!=='gce-public-lane-systemic')findings.push('home-public-topic-group');
+       if(cardGroups[2].length!==3||cardGroups[3].length!==2||!hasVisibleLinks([...cardGroups[2],...cardGroups[3]])||cardGroups[2][0]?.getAttribute('aria-labelledby')!=='gce-public-lane-data'||cardGroups[3][1]?.getAttribute('aria-labelledby')!=='gce-public-lane-systemic')findings.push('home-public-topic-group');
        const menuLinks=[...hub.querySelectorAll('.gce-public-lane a[href]')];
        const targets=menuLinks.map(a=>new URL(a.href));
        const external=targets.filter(url=>url.origin!==location.origin);
@@ -238,13 +238,21 @@ async function auditAranAccessibility(page){
        if(external.length!==1||external[0].href!==matrix.href)findings.push('home-matrix-link');
        const routes=targets.filter(url=>url.origin===location.origin).map(url=>url.pathname);
        const homePath=new URL('index.html',location.href).pathname.replace(/index\.html$/,'');
-       const pages=routes.filter(p=>p!==homePath&&p!==homePath+'index.html').map(p=>p.replace(/\/index\.html$/,'/').replace(/\/$/,''));
+       // Only the four known tool tabs and the commitments section are distinct
+       // destinations within consolidated pages; arbitrary query strings are not.
+       const toolKeys=['decision-equity-check','equity-impact-simulator','managers-equity-toolkit','hr-process-toolkit'];
+       const pages=targets.filter(url=>url.origin===location.origin&&url.pathname!==homePath&&url.pathname!==homePath+'index.html').map(url=>{
+        const p=url.pathname.replace(/\/index\.html$/,'/').replace(/\/$/,'');
+        if(p===homePath+'systemic-change/decision-tools'&&toolKeys.includes(url.searchParams.get('tool')))return p+'?tool='+url.searchParams.get('tool');
+        if(p===homePath+'call-to-action.html'&&url.hash==='#commitments-tracker')return p+url.hash;
+        return p;
+       });
        const essential=['barrier-comparisons/','duty-to-accommodate/',t.lang==='fr'?'recourse/fr/':'recourse/','equity-history/','systemic-change/'];
-       if(pages.length!==54||new Set(pages).size!==54||pages.some(path=>path.includes('/isc/')||path.endsWith('/isc'))||essential.some(path=>!routes.includes(new URL(path,location.href).pathname)))findings.push('home-public-start');
+       if(pages.length!==47||new Set(pages).size!==47||pages.some(path=>path.includes('/isc/')||path.endsWith('/isc'))||essential.some(path=>!routes.includes(new URL(path,location.href).pathname)))findings.push('home-public-start');
        const data=[...hub.querySelectorAll('.gce-home-data-cluster')];
        if(data.length!==3||data.some((section,i)=>{
         const title=section.querySelector('h4');
-        return !title||!visible(title)||section.querySelectorAll('ul>li>a').length!==[5,2,4][i];
+        return !title||!visible(title)||section.querySelectorAll('ul>li>a').length!==[5,2,5][i];
        }))findings.push('home-public-categories');
 
       }

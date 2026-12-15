@@ -2,8 +2,8 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 
 const langs={
-  en:{cards:['Departments and agencies','Equity groups','Equity across the federal public service'],sections:['Browse topics for departments and agencies','Browse topics for equity groups'],assistant:'Site Assistant',accommodation:'Duty to Accommodate'},
-  fr:{cards:['Ministères et organismes','Groupes visés par l’équité','Équité dans l’ensemble de la fonction publique fédérale'],sections:['Parcourir les sujets pour les ministères et organismes','Parcourir les sujets pour les groupes visés par l’équité'],assistant:'Assistant du site',accommodation:'Obligation d’adaptation'}
+  en:{cards:['Departments and agencies','Equity groups','The whole public service','Resources and tools'],sections:['Browse topics for departments and agencies','Browse topics for equity groups'],assistant:'Site Assistant',accommodation:'Duty to Accommodate'},
+  fr:{cards:['Ministères et organismes','Groupes visés par l’équité','L’ensemble de la fonction publique','Ressources et outils'],sections:['Parcourir les sujets pour les ministères et organismes','Parcourir les sujets pour les groupes visés par l’équité'],assistant:'Assistant du site',accommodation:'Obligation d’adaptation'}
 };
 const base=process.env.GCE_TEST_BASE_URL||'http://127.0.0.1:8371/';
 async function verifyPublicDataEntry(page,lang){
@@ -41,20 +41,31 @@ async function verify(browser,lang,width){
     await page.waitForFunction(({lang,first})=>document.documentElement.lang.startsWith(lang)&&document.querySelector('#gce-home-hub .gce-hub-card h2')?.textContent===first,{lang,first:langs[lang].cards[0]});
     const cards=page.locator('#gce-home-hub .gce-hub-card');
     assert.deepEqual(await cards.locator('h2').allTextContents(),langs[lang].cards);
-    assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(x=>new URL(x.href).hash)),['#department-data','#equity-groups','#equity-data']);
+    assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(x=>new URL(x.href).hash)),['#department-data','#equity-groups','#equity-data','#resources-and-tools']);
     const checks=require('./home-specialized-links.json');
     const french={
       'racism-hazard-prevention/':'racism-hazard-prevention/index-fr.html','career-development/':'career-development/index-fr.html','recourse/':'recourse/fr/',
       'communities/indigenous/':'communities/indigenous/fr.html','racialized-racises/asian/':'racialized-racises/asian/fr.html',
       'isc/black-employees/':'isc/black-employees/fr.html','isc/indigenous-employees/':'isc/indigenous-employees/fr.html'
     };
-    // Ignore filters and anchors when counting actual pages. A home-section jump is not a separate page.
+    // Count distinct visitor destinations. Ignore arbitrary filters and fragments,
+    // except the four verified decision-tool tabs and the separate commitments section.
     const home=await page.evaluate(()=>new URL('.',location.href).pathname);
-    const specialized=await page.locator('#gce-home-hub .gce-public-lane a').evaluateAll(nodes=>nodes.map(a=>new URL(a.href).pathname));
-    const destinations=specialized.map(p=>p.replace(/\/index\.html$/,'/').replace(/\/$/,''));
+    const specialized=await page.locator('#gce-home-hub .gce-public-lane a').evaluateAll(nodes=>nodes.map(a=>a.href));
+    const toolKeys=['decision-equity-check','equity-impact-simulator','managers-equity-toolkit','hr-process-toolkit'];
+    const destinations=specialized.map(href=>{
+      const url=new URL(href),p=url.pathname.replace(/\/index\.html$/,'/').replace(/\/$/,'');
+      if(p===home+'systemic-change/decision-tools'){
+        const tool=url.searchParams.get('tool');
+        assert.ok(toolKeys.includes(tool),'each direct decision-tool link names a real tab');
+        return p+'?tool='+tool;
+      }
+      if(p===home+'call-to-action.html'&&url.hash==='#commitments-tracker')return p+url.hash;
+      return p;
+    });
     const pages=destinations.filter(p=>p!==home.replace(/\/$/,''));
-    assert.equal(new Set(pages).size,pages.length,'each actual page appears in only one homepage group');
-    assert.equal(pages.length,55,'all distinct specialized destinations are still visible');
+    assert.equal(new Set(pages).size,pages.length,'each specialized visitor destination appears only once');
+    assert.equal(pages.length,48,'all distinct specialized destinations are still visible');
     assert.ok(!pages.some(path=>path.includes('/isc/')||path.endsWith('/isc')),'ISC-specific pages are reached from the department profile');
     const matrix=page.locator('#gce-home-matrix');
     assert.equal(await matrix.count(),1,'one companion link, no duplicate card or link');
@@ -97,7 +108,7 @@ async function verify(browser,lang,width){
     const homeHub=page.locator('#gce-home-hub');
     const descriptionLinks=homeHub.locator('.gce-public-lane a');
     // The department shortcut has replaced one duplicate link in this inventory.
-    assert.equal(await descriptionLinks.count(),68);
+    assert.equal(await descriptionLinks.count(),61);
     const findDepartment=homeHub.locator('#gce-home-lane-dept-find a');
     await findDepartment.waitFor({state:'visible'});
     assert.equal(await findDepartment.evaluate(a=>new URL(a.href).pathname.endsWith('/organizations.html')&&new URL(a.href).hash==='#static-org-directory'),true);
@@ -118,20 +129,20 @@ async function verify(browser,lang,width){
     const descriptions=page.locator('#gce-home-note-toggle');
     await descriptions.click();
     assert.equal(await descriptions.getAttribute('aria-expanded'),'true');
-    assert.equal(await homeHub.locator('.gce-home-link-note:visible').count(),68);
+    assert.equal(await homeHub.locator('.gce-home-link-note:visible').count(),61);
     await descriptions.click();
     assert.equal(await descriptions.getAttribute('aria-expanded'),'false');
     const dataLane=page.locator('#gce-public-lane-data').locator('..');
     const dataGroups=[["Workforce, pay and staffing","Effectif, rémunération et dotation"],["Employee surveys and workplace barriers","Sondages auprès du personnel et obstacles en milieu de travail"],["Compare findings and check evidence","Comparer les résultats et évaluer les données probantes"]];
     assert.deepEqual(await dataLane.locator('.gce-home-data-cluster h4').allTextContents(),dataGroups.map(g=>g[lang==='fr'?1:0]));
-    assert.deepEqual(await dataLane.locator('.gce-home-data-cluster').evaluateAll(groups=>groups.map(g=>g.querySelectorAll('li>a').length)),[5,2,4]);
+    assert.deepEqual(await dataLane.locator('.gce-home-data-cluster').evaluateAll(groups=>groups.map(g=>g.querySelectorAll('li>a').length)),[5,2,5]);
     assert.equal(await page.locator('#gce-home-hub .gce-public-lane li a').filter({hasText:lang==='fr'?/appel à l’action/i:/call to action/i}).count(),1);
-    const publicCard=page.locator('.gce-hub-public');
+    const publicCard=page.locator('.gce-hub-resources');
     const accommodation=publicCard.getByRole('link',{name:langs[lang].accommodation,exact:true});
     assert.equal(await accommodation.count(),1);
     assert.equal(await accommodation.evaluate(x=>new URL(x.href).pathname.endsWith('/duty-to-accommodate/')),true);
     assert.equal(await accommodation.isVisible(),true);
-    assert.match(await publicCard.locator('.gce-public-independent').innerText(),lang==='fr'?/ressource indépendante/:/independent resource/);
+    assert.match(await page.locator('.gce-hub-resources .gce-public-independent').innerText(),lang==='fr'?/ressource indépendante/:/independent resource/);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'the updated third column does not introduce overflow');
     const assistant=page.locator('#gce-home-ai-guide');
     assert.equal((await assistant.textContent()).trim(),langs[lang].assistant);
@@ -158,6 +169,46 @@ async function verify(browser,lang,width){
   } finally {await page.close();}
 }
 
+async function verifyBarrierFinderNavigation(browser,lang,width){
+  const page=await browser.newPage({viewport:{width,height:850},isMobile:width===390,hasTouch:width===390});
+  try{
+    await page.goto(new URL('barrier-finder.html?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
+    const outline=page.locator('.gce-page-layout > .gce-section-menu');
+    await outline.waitFor({state:'visible'});
+    assert.equal(await outline.count(),1);
+    assert.equal(await page.locator('.bf-jump').isVisible(),false,'the redundant jump list is only a fallback');
+    const destinations=await outline.locator('a[href^="#"]').evaluateAll(links=>links.map(a=>a.hash));
+    for(const id of ['glance','journey','trend','departments','stages','next','method','sources'])assert.ok(destinations.includes('#'+id),id);
+    await page.locator('#bf-journey-body tr').first().waitFor();
+    console.log('Barrier Finder has one section menu:',lang,width);
+  }finally{await page.close();}
+}
+async function verifyConsolidatedDestinations(browser,lang,width){
+  const page=await browser.newPage({viewport:{width,height:850}});
+  try{
+    await page.goto(new URL('?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(l=>document.documentElement.lang===l,lang);
+    const hrefs=await page.locator('#gce-home-hub .gce-public-lane a').evaluateAll(nodes=>nodes.map(a=>a.href));
+    for(const key of ['hr-process-toolkit','decision-equity-check','equity-impact-simulator','managers-equity-toolkit']){
+      const matches=hrefs.filter(h=>{const u=new URL(h);return u.pathname.endsWith('/systemic-change/decision-tools/')&&u.searchParams.get('tool')===key;});
+      assert.equal(matches.length,1,key);
+      const u=new URL(matches[0]);assert.equal(u.searchParams.get('lang'),lang);
+      await page.goto(u.href,{waitUntil:'domcontentloaded'});
+      await page.locator('[data-tool-tab="'+key+'"][aria-selected="true"]').waitFor({state:'visible'});
+      await page.locator('#tool-panel').waitFor({state:'visible'});
+      assert.equal(await page.evaluate(()=>document.documentElement.lang),lang);
+      assert.equal(new URL(page.url()).searchParams.get('tool'),key);
+    }
+    const trackers=hrefs.filter(h=>{const u=new URL(h);return u.pathname.endsWith('/call-to-action.html')&&u.hash==='#commitments-tracker';});
+    assert.equal(trackers.length,1);
+    assert.equal(new URL(trackers[0]).searchParams.get('lang'),lang);
+    await page.goto(trackers[0],{waitUntil:'domcontentloaded'});
+    await page.locator('#commitments-tracker').waitFor({state:'visible'});
+    assert.equal(new URL(page.url()).hash,'#commitments-tracker');
+    assert.equal(await page.evaluate(()=>document.documentElement.lang),lang);
+    console.log('Four direct tool tabs and commitments section verified:',lang,width);
+  }finally{await page.close();}
+}
 async function verifyNoJavaScript(browser){
   const page=await browser.newPage({javaScriptEnabled:false});
   try {
@@ -167,6 +218,12 @@ async function verifyNoJavaScript(browser){
     assert.equal(await column.locator('.gce-public-lane li a').count(),require('./home-specialized-links.json').public.reduce((n,g)=>n+g[4].length,0));
     assert.equal(await column.locator('.gce-public-lane li a').first().isVisible(),true,'the third column subpages remain visible with JS off');
     console.log('Departments panel directory keeps the original link with JavaScript off');
+    await page.goto(new URL('barrier-finder.html#sources',base).href,{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('.bf-jump').isVisible(),true,'the fallback jump list survives without the shared shell');
+    assert.equal(await page.locator('#sources noscript a[download]:visible').count(),6,'three data downloads are listed in English and French without JavaScript');
+    const files=await page.locator('#sources noscript a[download]').evaluateAll(links=>[...new Set(links.map(a=>a.href))]);
+    assert.equal(files.length,3);
+    for(const url of files)assert.equal((await page.request.get(url)).ok(),true,url);
   } finally {await page.close();}
 }
 async function verifyTouchDescriptions(browser,lang){
@@ -187,6 +244,6 @@ async function verifyTouchDescriptions(browser,lang){
 }
 (async()=>{
   const b=await chromium.launch();
-  try {for(const lang of Object.keys(langs))for(const width of [390,1280])await verify(b,lang,width);await verifyNoJavaScript(b);for(const lang of Object.keys(langs))await verifyTouchDescriptions(b,lang);}
+  try {for(const lang of Object.keys(langs))for(const width of [390,1280]){await verify(b,lang,width);await verifyBarrierFinderNavigation(b,lang,width);await verifyConsolidatedDestinations(b,lang,width);}await verifyNoJavaScript(b);for(const lang of Object.keys(langs))await verifyTouchDescriptions(b,lang);}
   finally {await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

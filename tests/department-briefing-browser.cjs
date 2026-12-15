@@ -9,6 +9,8 @@ try{for(const [l,topicLabel,kind] of [['en','experience','txt'],['fr','experienc
  await page.goto(base+'agriculture-and-agri-food-canada/?lang='+l+'&group=Woman');
  const section=page.locator('#lang-'+l+' section[aria-labelledby="'+(l==='fr'?'guide-donnees':'data-guide')+'"]');
  await section.waitFor({state:'visible'});
+ await page.waitForFunction(l=>{const a=document.querySelector('#gce-global-shell .gce-global-ai-guide');if(!a)return false;const u=new URL(a.href);return u.hash==='#data-assistant'&&u.searchParams.get('gcaScope')==='org'&&u.searchParams.get('gcaOrg')==='Agriculture and Agri-Food Canada'&&u.searchParams.get('lang')===l;},l,{timeout:30000});
+ assert.equal(await page.locator('#gce-global-shell .gce-global-ai-guide').count(),1,'one contextual Site Assistant');
  const details=section.locator('details.gce-department-topic-finder');
  if(await details.count()){
   if(await details.getAttribute('open')===null)await details.locator(':scope > summary').click();
@@ -33,4 +35,28 @@ try{for(const [l,topicLabel,kind] of [['en','experience','txt'],['fr','experienc
  if(topicLabel==='workforce')assert.ok(await guide.locator('.gce-source-date').count()>0,'source date shown under the table');
  assert.equal(errors.length,0,errors.join('; '));
  console.log('PASS briefing note',l,topicLabel,kind,shown.length,'rows');await ctx.close();}
+for (const l of ['en','fr']) {
+ const ctx=await browser.newContext();
+ try {
+  const page=await ctx.newPage();
+  await ctx.route('**/*',route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort());
+  await page.route('**/assets/department-pages.json*',route=>route.fulfill({status:503,contentType:'application/json',body:'{}'}));
+  const registry=page.waitForResponse(r=>new URL(r.url()).pathname.endsWith('/assets/department-pages.json')&&r.status()===503);
+  const incoming=new URL('agriculture-and-agri-food-canada/',base);
+  incoming.search=new URLSearchParams({lang:l,gcaScope:'org',gcaOrg:'Fisheries and Oceans Canada',gcaGroup:'b'}).toString();
+  await page.goto(incoming.href,{waitUntil:'domcontentloaded'});
+  await (await registry).finished();
+  const guide=page.locator('#gce-global-shell .gce-global-ai-guide');
+  await guide.waitFor({state:'visible'});
+  assert.equal(await guide.count(),1,'one fallback Site Assistant when the registry cannot load');
+  assert.equal(await guide.innerText(),l==='fr'?'Assistant du site':'Site Assistant');
+  const dest=new URL(await guide.getAttribute('href'));
+  assert.equal(dest.origin,incoming.origin);
+  assert.equal(dest.pathname,new URL('index.html',base).pathname);
+  assert.equal(dest.hash,'#gce-supporting-tools');
+  assert.deepEqual([...dest.searchParams],[['lang',l]],'fallback preserves only language, never guesses employer or group');
+  assert.equal(await page.locator('#gce-department-datasets').count(),0);
+  console.log('PASS department assistant with unavailable registry',l);
+ } finally {await ctx.close();}
+}
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exit(1);});

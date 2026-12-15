@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "frozenFixtureSha256": "4c8e5b514c09754d6c33fbe872fd3e415b7f64dd8f4695923f140bb3b08ce4fa",
+  "reason": "Two retired duplicate profiles retain their publisher references and exact bilingual search names on approved canonical profiles.",
+  "retirements": [
+    {
+      "from": "bank-of-canada-museum/",
+      "to": "bank-of-canada/",
+      "queries": [
+        [
+          "en",
+          "Bank of Canada Museum"
+        ],
+        [
+          "fr",
+          "Musée de la Banque du Canada"
+        ]
+      ],
+      "publisherUrls": [
+        "https://www.bankofcanadamuseum.ca/",
+        "https://www.museedelabanqueducanada.ca/"
+      ]
+    },
+    {
+      "from": "environmental-protection-review-canada/",
+      "to": "environmental-protection-tribunal-of-canada/",
+      "queries": [
+        [
+          "en",
+          "Environmental Protection Review Canada"
+        ],
+        [
+          "fr",
+          "Révision de la protection de l'environnement Canada"
+        ]
+      ],
+      "publisherUrls": [
+        "https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/review.html",
+        "https://www.canada.ca/fr/environnement-changement-climatique/services/registre-environnemental-loi-canadienne-protection/examen.html"
+      ]
+    }
+  ],
+  "forwardRetirements": [
+    {
+      "from": "companion-sites/",
+      "to": "website-directory/#browse",
+      "queries": [
+        [
+          "en",
+          "Websites and tools"
+        ],
+        [
+          "fr",
+          "Sites Web et outils par thème"
+        ]
+      ]
+    }
+  ]
+}

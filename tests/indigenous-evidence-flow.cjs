@@ -11,6 +11,22 @@ const server=http.createServer((req,res)=>{
 });
 const en=['experience','representation','staffing','leadership','subgroups','compare','organization','linkages','scan','request','intro','sources'];
 const fr=['experience','representation','staff','subgroups','orgs','scan','request','sources'];
+async function assertRepresentationJumpStaysCurrent(p){
+ const menu=p.locator('nav.tabs #tabbar');
+ const choice=menu.locator('[data-tab=representation]');
+ if(!await choice.isVisible())await p.locator('details:has(nav.tabs)').first().locator(':scope>summary').click();
+ await choice.click();
+ A.equal(new URL(p.url()).hash,'#view-representation');
+ // Let the explicit jump hand back to ordinary scroll tracking, then check the announced location.
+ await p.evaluate(async()=>{
+  await new Promise(r=>setTimeout(r,300));
+  window.dispatchEvent(new Event('scroll'));
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+ });
+ A.equal(await menu.locator('button[aria-current=location]').count(),1);
+ A.equal(await choice.getAttribute('aria-current'),'location');
+ A.equal(await p.locator('html').evaluate(()=>document.activeElement.id),'view-representation');
+}
 (async()=>{
  if(!live)await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const base=live||'http://127.0.0.1:'+server.address().port+'/';
@@ -26,13 +42,7 @@ const fr=['experience','representation','staff','subgroups','orgs','scan','reque
     A.deepEqual(await p.locator('#main>section.view').evaluateAll(n=>n.map(e=>e.id.slice(5))),en);
     A.ok(await p.locator('#view-experience #pillarBlocks table').count()>0,'existing pillar tables still populate');
     A.equal(await p.locator('#view-experience #static-indigenous-data').count(),1);
-    const choice=nav.locator('[data-tab=representation]');
-    if(!await choice.isVisible()){
-     const disclosure=p.locator('details:has(nav.tabs)').first();
-     await disclosure.locator(':scope>summary').click();
-    }
-    await choice.click();
-    A.equal(new URL(p.url()).hash,'#view-representation');
+    await assertRepresentationJumpStaysCurrent(p);
     await p.locator('#repChart svg[role=img]').waitFor();
     A.ok(await p.locator('#subChart svg[role=img]').isVisible(),'other charts stay open');
     const before=await p.locator('#repSummary').textContent();
@@ -76,6 +86,7 @@ const fr=['experience','representation','staff','subgroups','orgs','scan','reque
     A.deepEqual(await p.locator('#tableaux-statiques .static-table-links[role="group"][aria-label="Sur cette page"]>a').evaluateAll(n=>n.map(e=>e.hash.slice(1))),fr);
     A.ok(await p.locator('#tableaux-statiques #representation table').count()>0);
     A.ok(await p.locator('#tableaux-statiques #orgs table').count()>0);
+    await assertRepresentationJumpStaysCurrent(p);
     console.log('PASS Indigenous evidence first EN/FR',width);
    }finally{await p.close()}
   }

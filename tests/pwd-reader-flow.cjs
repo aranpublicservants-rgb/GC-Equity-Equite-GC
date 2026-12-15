@@ -23,7 +23,7 @@ const server=http.createServer((req,res)=>{
     A.equal(await p.locator('.gce-section-menu').count(),1);
     const order=await p.locator('main > section[id]').evaluateAll(xs=>xs.map(x=>x.id));
     A.deepEqual(await menu.locator('a[href^="#"]').evaluateAll(xs=>xs.map(x=>x.hash.slice(1))),order);
-    A.deepEqual(order.slice(0,6),['home','representation','pses','pses-trends','barriers','accommodation']);
+    A.deepEqual(order.slice(0,7),['home','representation','pses','pses-trends','gc0055-workplace-health','barriers','accommodation']);
     A.equal(await p.locator('html').evaluate(x=>x.lang.slice(0,2)),lang);
     A.equal(await p.locator('#pwd-page-search').evaluate(x=>x.open),false);
     const first=p.locator('#representation .body.'+lang+' .wrap').first();
