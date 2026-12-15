@@ -116,6 +116,7 @@ html[lang^="fr"] #staffing-ar6-context [lang="en"],html:not([lang^="fr"]) #staff
 <li><a href="#gc0232-first-official-language"><span class="gce-next-en" lang="en">Staffing by first official language</span><span class="gce-next-fr" lang="fr">Dotation selon la première langue officielle</span></a></li>
 <li><a href="#psc-hiring-by-organization"><span lang="en" class="gce-next-en">Hiring and staffing activities by organization</span><span lang="fr" class="gce-next-fr">Embauche et activités de dotation par organisme</span></a></li>
 <li><a href="#snps-groups" data-i18n="jumpSnps">Staffing survey by group</a></li>
+<li id="psc-q2-fallback-jump"><a href="#psc-dashboard-2026-27-q2"><span lang="en" class="gce-next-en">Staffing activities through Q2 (2026 to 2027)</span><span lang="fr" class="gce-next-fr">Activités de dotation jusqu’au T2 (2026 à 2027)</span></a></li>
 <li><a href="#snps-2023-barriers-by-age"><span lang="en" class="gce-next-en">Staffing barriers by age (2023)</span><span lang="fr" class="gce-next-fr">Obstacles à la dotation selon l’âge (2023)</span></a></li>
 <li><a href="#snps-2025-barriers-participation"><span lang="en" class="snps-detail-en">Staffing survey: barriers and participation</span><span lang="fr" class="snps-detail-fr">Sondage sur la dotation : obstacles et participation</span></a></li>
 <li><a href="#staffing-volumes" data-ar1-en="Hiring and tenure" data-ar1-fr="Embauche et durée d’emploi">Hiring and tenure</a></li>
@@ -942,6 +943,26 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
 </section>
 
 
+<section id="psc-dashboard-2026-27-q2" class="cta-section" data-no-visual aria-labelledby="psc-dashboard-2026-27-q2-title">
+  <h2 id="psc-dashboard-2026-27-q2-title" data-q2="title"></h2>
+  <p data-q2="period"></p>
+  <p data-q2="intro"></p>
+  <p data-q2="status" role="status" aria-live="polite" aria-atomic="true"></p>
+  <div data-q2="controls" hidden>
+    <p><label data-q2="familyLabel" for="psc-q2-family"></label> <select id="psc-q2-family"></select></p>
+    <p><label data-q2="orgLabel" for="psc-q2-organization"></label> <select id="psc-q2-organization"></select></p>
+    <div data-q2="results"></div>
+    <button type="button" data-q2="download"></button>
+  </div>
+  <details>
+    <summary data-q2="sources"></summary>
+    <p data-q2="scope"></p>
+    <p data-q2="limits"></p>
+    <p><a data-q2="method"></a> · <a data-q2="raw"></a></p>
+  </details>
+  <noscript><p lang="en">The table needs JavaScript. See the <a href="https://www.canada.ca/en/public-service-commission/services/publications/staffing-dashboard.html">Public Service Commission staffing dashboard</a>.</p><p lang="fr">Le tableau nécessite JavaScript. Consultez le <a href="https://www.canada.ca/fr/commission-fonction-publique/services/publications/tableau-de-bord-dotation.html">Tableau de bord sur la dotation de la Commission de la fonction publique</a>.</p></noscript>
+</section><style>body:has(.gce-section-menu details[open] nav a[href="#psc-dashboard-2026-27-q2"]) #psc-q2-fallback-jump{display:none} @media (min-width:851px){body:has(.gce-section-menu nav a[href="#psc-dashboard-2026-27-q2"]) #psc-q2-fallback-jump{display:none}} #psc-dashboard-2026-27-q2{min-width:0} #psc-dashboard-2026-27-q2 select{max-inline-size:100%} #psc-dashboard-2026-27-q2 table{inline-size:100%;overflow-wrap:anywhere}</style>
+<script type="module" src="assets/psc-dashboard-2026-27-q2.js"></script>
 <section id="snps-2023-barriers-by-age" class="cta-section" aria-labelledby="snps-2023-barriers-by-age-title" data-no-visual>
 <style>
 #snps-2023-barriers-by-age {min-width:0;border-top:2px solid #b23844;padding-top:1rem}
