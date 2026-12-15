@@ -845,10 +845,12 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 62,
+   "integratedPages": 63,
    "departmentProfiles": 62,
    "pages": {
-    "Integrated": [],
+    "Integrated": [
+     "public-service-employee-survey/index.html"
+    ],
     "Download only": [
      "reports.html"
     ]
