@@ -300,6 +300,7 @@ e9aaea3388a44021135af231c5bd43076043a09e4223e1b7a6460b0166e30537  assets/snps-20
 333924438df139a0e3aec42fcdf31ce867f7c08747490a8a28e25d4464ff97f8  assets/snps-2025-staffing-barrier-stages.js
 b1a800493baf469faa5fd224ce06c72ca24b96fc46d077a1155c2d3ced4d84b7  assets/snps-wave1-subgroups.js
 08f3dbea912e1b245e7258298b559b4a3648fc95a0a88db4e8fd8ff9832a7d0a  assets/survey-file-browser.js
+96668f9e173bb47b938ab94c67476def3a4cdb2d59fad9b2ddd054a464b5a247  assets/tbs-language-requirements-2025.js
 29bd39b9e190bae7bfc8000b3aeca7ae7380f73d1912ace4b60402427c3bbae3  assets/workplace-compare.js
 4cc50e372c7e33fc7563246fcf4988459189e7ee6801fe09405104ffe3b36acc  assets/workplace-support-nav.js
 d401a8b85c040b4a888e8bea9777223977fa90db1c94ee2db42497ff717780f6  assets/workspace-data.json
@@ -4405,6 +4406,7 @@ e3a995d668633898d2247b51f6d1cd1b881e2373707edd189def637739b4b784  data/tbs-ee-an
 a73dd6ab9ec2d399d559aa531d1d37facf591b92389808161e64d520b29f0d7d  data/tbs-ee-annual-reports/2024-2025-fr.html.gz
 0e32e168474cdd09e301e490456882a08cb00bad3d8c04e0a3c149e29044bc89  data/tbs-ee-annual-reports/catalogue.json
 9a93dc5b31c79a21b6732db25217a9ec53a13fc65035a6d96eac274752bf05e8  data/tbs-ee-annual-reports/sources.json
+90beb226de3dfba103e963d8c883a9b9e4a95cbf32c5b6d279e1d44389bba174  data/tbs-language-requirements-2025.json
 7fbf8ecc8a7b7a94d4b281467dea5657077f4d642b1bcfe289f58881d1409f51  data/tbs-march-workplace/locations.json
 f89c7c748072e7e509332d3118d0288f0baf9e2423448b9fcbf6cbce20a3c884  data/tbs-source-pages-2026-11-30/rep-d-en.html.gz
 fe0b7a0fa5d843faf9a1f6d01fc96371acdb43259dfed84cbfb16483d126e37b  data/tbs-source-pages-2026-11-30/rep-d-fr.html.gz
