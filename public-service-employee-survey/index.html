@@ -56,7 +56,11 @@ html:not([lang|=fr]) :is(#h-federal-survey-comparisons,.pses-federal-scope) > [l
 <p><label for="family" data-t="family">Groups shown</label> <select id="family"></select></p><div id="groups-out"></div><p id="d115-link"><a href="#pses-ethnic-or-cultural-origin"><span lang="en" data-d115-lang="en">See discrimination results by ethnic or cultural origin</span><span lang="fr" data-d115-lang="fr">Voir les résultats sur la discrimination selon l’origine ethnique ou culturelle</span></a></p>
 <p id="d112-link"><a href="#pses-disability-types"><span lang="en" data-d112-lang="en">Compare workplace experiences by disability type</span><span lang="fr" data-d112-lang="fr">Comparer les expériences au travail selon le type de handicap</span></a></p></section>
 <section id="branches" aria-labelledby="h-branches"><h2 id="h-branches" data-t="branches">2024 results by branch</h2>
-<p><label><input type="checkbox" id="sub"> <span data-t="sub">Include smaller units inside each branch</span></label></p><div id="branches-out"></div></section>
+<p><label><input type="checkbox" id="sub"> <span data-t="sub">Include smaller units inside each branch</span></label></p><div id="branches-out"></div>
+<style>html:lang(en) #pses-unit-results-link [lang=fr],html:lang(fr) #pses-unit-results-link [lang=en]{display:none}</style>
+<noscript><style>#pses-unit-results-link [lang]{display:inline!important}#pses-unit-results-link [lang=fr]::before{content:" / "}</style></noscript>
+<p class="sub" id="pses-unit-results-link"><span lang="en"><a href="../systemic-change/department-evidence-explorer/?lang=en&amp;lens=groups&amp;groupType=units#dept-evidence-workspace">See 2024 survey results by branch, region or other work unit</a>. Choose an organization and question. Results are available only where the survey published them.</span><span lang="fr"><a href="../systemic-change/department-evidence-explorer/?lang=fr&amp;lens=groups&amp;groupType=units#dept-evidence-workspace">Voir les résultats du sondage de 2024 par secteur, région ou autre unité de travail</a>. Choisissez un organisme et une question. Seuls les résultats publiés sont disponibles.</span></p>
+</section>
 <section id="branch-groups" aria-labelledby="h-bg"><h2 id="h-bg" data-t="bg">2024 branch results by employee group</h2>
 <p><label for="bgroup" data-t="group">Employee group</label> <select id="bgroup"></select></p><div id="bg-out"></div></section>
 <section id="gaps" aria-labelledby="h-gaps"><h2 id="h-gaps" data-t="gaps">Biggest gaps</h2>
@@ -408,6 +412,7 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
 <li data-t="r3">A difference in percentage points describes two published results. It does not show a cause or statistical significance.</li>
 <li data-t="r4">Employee group definitions and some labels changed between survey years. History follows a question only where its wording stayed the same.</li>
 <li data-t="r5">Branch results by employee group are published for fewer organizations and groups than organization results.</li>
+
 </ul>
 <p><a id="src-data" href="https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f" data-t="src">2024 Public Service Employee Survey open data</a></p>
 <p><a id="src-method" href="../workbook-browser.html?dataset=ds-bc2dcd35f2ed&amp;lang=en" data-t="srcMethod">Read the original 2024 survey questions and response options</a></p>
