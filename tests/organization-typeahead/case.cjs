@@ -23,11 +23,14 @@ async function verifyTypeahead({page,base,lang,width,native=false,noJS=false}){
  assert.equal(response?.status(),200);
  const root=page.locator(anchor);
  const canonical=root.locator('#org-profile-groups li:not([data-directory-alias])>a');
- assert.equal(await canonical.count(),233);
+ for(const slug of ['bank-of-canada-museum','environmental-protection-review-canada']){
+  assert.equal(await root.locator('a[href*="'+slug+'/"]').count(),0);
+ }
+ assert.equal(await canonical.count(),231);
  if(noJS){
    assert.equal(await root.locator('input').isVisible(),false);
-   assert.equal(await root.locator('#org-profile-groups li:not([data-directory-alias])>a:visible').count(),233);
-   return {noJS:true,profiles:233};
+   assert.equal(await root.locator('#org-profile-groups li:not([data-directory-alias])>a:visible').count(),231);
+   return {noJS:true,profiles:231};
  }
  const field=root.getByRole('combobox'),box=root.getByRole('listbox'),items=box.getByRole('option');
  await field.waitFor({state:'visible'}); assert.equal(await field.getAttribute('aria-expanded'),'false');
@@ -63,6 +66,6 @@ async function verifyTypeahead({page,base,lang,width,native=false,noJS=false}){
   else{await field.press('ArrowDown');await field.press('Enter');}
   await nav;assert.equal(page.url(),url);assert.match(await page.title(),/Equity at ISC|Équité à SAC/i);
  }
- return {profiles:233,interactiveSuggestions:true,keyboardNavigation:true,acronymMatch:true,routeOpened:native};
+ return {profiles:231,interactiveSuggestions:true,keyboardNavigation:true,acronymMatch:true,routeOpened:native};
 }
 module.exports={route,home,anchor,assets,verifyTypeahead};
