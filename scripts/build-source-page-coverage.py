@@ -31,7 +31,7 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTER = ROOT / "data/source-register-status.json"
@@ -54,6 +54,8 @@ NOT_READERS = {
     "assets/department-pages.json",
     "data/source-page-coverage.json",
     "data/placements-applied.json",
+    # Shared script also loads on other sites that do not mount the 2023 view.
+    "data/snps-2023-subgroup-barriers.json",
     # Search indexes and download catalogs list sources without showing values.
     "assets/local-search-pages.json",
     "assets/semantic-vectors.json",
@@ -397,6 +399,55 @@ def pses_named_evidence(page, text, sources_by_id):
     return tuple((sid, path) for path in spec["inputs"])
 
 
+SNPS_2023_STAFFING_SUBGROUPS = {
+    "vmsub2023": ("GC-0140", "33809db95412f1d30e8b5052c91fde71f6fbdfbd5ab927b8aa3d6339e927dffe"),
+    "disability2023": ("GC-0142", "d96f1458e045eda0e167fe5390ba28898e67c7312584927f4b5282b5180dffe3"),
+}
+
+
+def snps_2023_staffing_evidence(page, text, sources_by_id):
+    """Count the exact historical options on Staffing, not links or other mounts."""
+    if page != "staffing.html":
+        return ()
+    markup = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    tag = re.search(r'<section\b[^>]*\bid="snps-wave1-subgroups"[^>]*>', markup)
+    if not tag or named_region_markup(markup, "snps-wave1-subgroups") is None:
+        return ()
+    views = re.search(r'\bdata-gce-w1-views="([^"]+)"', tag.group())
+    if views is None or not re.search(
+        r'<script\b[^>]*\bsrc="assets/snps-wave1-subgroups\.js(?:\?[^"]*)?"', markup
+    ):
+        return ()
+    active = set(views.group(1).split(","))
+    path = "data/snps-2023-subgroup-barriers.json"
+    digest = "8ef785a29e865169417b55e7d391024e931c3793efe298e84530fc2da1823c04"
+    try:
+        raw = (ROOT / path).read_bytes()
+        js = (ROOT / "assets/snps-wave1-subgroups.js").read_text(encoding="utf-8")
+        if hashlib.sha256(raw).hexdigest() != digest or not all(
+            token in js for token in (path, digest, "function renderHistorical()", "exportData(false)", "exportData(true)")
+        ):
+            return ()
+    except (OSError, UnicodeError):
+        return ()
+    witnessed = []
+    # This is a catalogue identity check, not an analysis of the raw survey.
+    # Match structured register fields rather than cite the common landing
+    # address as a source for every file in that release.
+    for view, (sid, expected_archive) in SNPS_2023_STAFFING_SUBGROUPS.items():
+        source = sources_by_id.get(sid, {})
+        address = urlsplit(source.get("source") or "")
+        archive_ids = {hashlib.sha256(h.encode()).hexdigest() for h in (source.get("hosted") or ())}
+        if (view in active and f'{view}: {{ kind: "history",' in js and source.get("approved") is True
+                and address.scheme == "https" and address.netloc == "open.canada.ca"
+                and address.path.split("/") == ["", "data", "en", "dataset", "88f45a5c-bc57-4483-bc85-2c19bc342039"]
+                and not address.query and not address.fragment
+                and source.get("verified") == "sha256-recorded-at-download" and not source.get("excluded")
+                and expected_archive in archive_ids):
+            witnessed.append((sid, path))
+    return tuple(witnessed)
+
+
 # This table is built inline, so it has no reader script for the crawler to find.
 WOMEN_EXECUTIVE_ARCHIVE_HASHES = {
     "en": "f65980011853eaef007c555d8edf131c8a5022af7013e5ab6e2426cc19a05e5e",
@@ -507,6 +558,9 @@ def build():
                 add(sid, page, "Integrated (dedicated)", data_path)
 
         for sid, data_path in pses_named_evidence(page, text, sources_by_id):
+            add(sid, page, "Integrated (dedicated)", data_path)
+
+        for sid, data_path in snps_2023_staffing_evidence(page, text, sources_by_id):
             add(sid, page, "Integrated (dedicated)", data_path)
 
         for path in women_executive_evidence(page, text):
