@@ -1,0 +1,45 @@
+name: Isolated PR 1173 source-register repair
+on:
+  push:
+    branches: ['repair/pr1173-source-register-2092087b']
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconcile signed main and regenerate in isolated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = repair/pr1173-source-register-2092087b
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = 19b9a815509bfbe0e496389d1ab464a1df776757
+          git merge --no-edit origin/main
+          git rm .github/workflows/pr1173-isolated-source-register-repair.yml
+          python scripts/build-assistant-catalogue.py
+          python scripts/build-register-copies.py
+          python scripts/reconcile-source-register.py
+          python scripts/classify-register-gaps.py
+          python scripts/build-data-coverage.py
+          python scripts/update-data-checksums.py
+          python scripts/reconcile-source-register.py --check
+          python scripts/build-data-coverage.py --check
+          git add assets/assistant-catalogue.json assets/assistant-catalogue.json.gz data/checksums.sha256 data/source-register-status.json data-coverage.html register-copies.html data/register-gap-triage.json docs/register-gap-triage.md
+          git diff --cached --stat
+          git diff --exit-code
+          git diff --exit-code 2092087b632931ec03cc8f98ca1125d6837af0cc -- scripts/keyword-search-named-destinations-2026-11-30.json
+          git commit -m 'Regenerate PR 1173 source indexes on reconciled main'
+          git push origin HEAD:refs/heads/repair/pr1173-source-register-2092087b
+          python scripts/check-site.py
