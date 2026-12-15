@@ -10,23 +10,23 @@
   "Held or excluded": "Excluded in the source register, or held with a documented reason in data/source-page-holds.json."
  },
  "eligibleTotals": {
-  "Integrated": 231,
-  "Integrated (dedicated)": 86,
+  "Integrated": 232,
+  "Integrated (dedicated)": 95,
   "Download only": 0,
-  "Citation only": 47,
+  "Citation only": 37,
   "Not integrated": 0,
   "Held or excluded": 18,
   "eligible": 382
  },
  "allTotals": {
-  "Integrated": 231,
-  "Integrated (dedicated)": 86,
+  "Integrated": 232,
+  "Integrated (dedicated)": 95,
   "Download only": 0,
-  "Citation only": 47,
+  "Citation only": 37,
   "Not integrated": 0,
   "Held or excluded": 174
  },
- "pagesWithIntegratedEvidence": 267,
+ "pagesWithIntegratedEvidence": 266,
  "sourceCatalogsNotCounted": [
   "assets/added-sources.json",
   "assets/assistant-catalogue.json",
@@ -714,10 +714,13 @@
    "name": "PSES 2020",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "public-service-employee-survey/index.html"
+    ],
     "Citation only": [
      "source-access.html"
     ]
@@ -845,10 +848,12 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 62,
+   "integratedPages": 63,
    "departmentProfiles": 62,
    "pages": {
-    "Integrated": [],
+    "Integrated": [
+     "public-service-employee-survey/index.html"
+    ],
     "Download only": [
      "reports.html"
     ]
@@ -859,10 +864,11 @@
    "name": "PSES 2022-23",
    "family": "PSES",
    "eligible": true,
-   "status": "Integrated (dedicated)",
-   "integratedPages": 1,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 52,
+   "departmentProfiles": 51,
    "pages": {
+    "Integrated": [],
     "Integrated (dedicated)": [
      "public-service-employee-survey/index.html"
     ],
@@ -890,10 +896,13 @@
    "name": "PSES 2022-23",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "accessibility-inclusion/disability-data.html"
+    ],
     "Citation only": [
      "source-access.html"
     ]
@@ -978,7 +987,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 62,
    "pages": {
     "Integrated": [
@@ -1012,8 +1021,8 @@
      "assisted-human-reproduction-agency-of-canada/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -1077,7 +1086,6 @@
      "dnd/index.html",
      "duty-to-accommodate/accessibility.html",
      "duty-to-accommodate/get-help.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -1198,7 +1206,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 62,
    "pages": {
     "Integrated": [
@@ -1232,8 +1240,8 @@
      "assisted-human-reproduction-agency-of-canada/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -1297,7 +1305,6 @@
      "dnd/index.html",
      "duty-to-accommodate/accessibility.html",
      "duty-to-accommodate/get-help.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -1476,7 +1483,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -1492,9 +1499,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -1586,7 +1593,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -1754,12 +1760,14 @@
    "name": "PSES 2024",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "barrier-comparisons/index.html"
+    ],
     "Citation only": [
-     "barrier-comparisons/index.html",
      "explorer.html",
      "register-copies.html",
      "source-access.html"
@@ -1799,10 +1807,13 @@
    "name": "PSES 2024",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "barrier-comparisons/index.html"
+    ],
     "Citation only": [
      "explorer.html",
      "register-copies.html",
@@ -1956,10 +1967,13 @@
    "name": "PSES 2024",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "isc/black-employees/index.html"
+    ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
      "accessibility-standards-canada/index.html",
@@ -2072,10 +2086,13 @@
    "name": "PSES 2024",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "branch-equity.html"
+    ],
     "Citation only": [
      "accessibility-standards-canada/index.html",
      "administrative-tribunals-support-service-of-canada/index.html",
@@ -2177,7 +2194,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 66,
    "pages": {
     "Integrated": [
@@ -2198,8 +2215,8 @@
      "assisted-human-reproduction-agency-of-canada/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -2266,7 +2283,6 @@
      "duty-to-accommodate/accessibility.html",
      "duty-to-accommodate/get-help.html",
      "duty-to-accommodate/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -3603,7 +3619,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -3619,9 +3635,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -3713,7 +3729,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -3949,7 +3964,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -3965,9 +3980,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -4059,7 +4074,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -4230,7 +4244,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -4246,9 +4260,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -4340,7 +4354,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -4541,10 +4554,13 @@
    "name": "SNPS 2023 - By department and by Region",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "staffing.html"
+    ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
      "communities/black/index.html",
@@ -4558,7 +4574,6 @@
      "racialized-racises/asian/index.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "staffing.html",
      "women-femmes/index.html"
     ]
    }
@@ -4889,10 +4904,13 @@
    "name": "SNPS 2023 - By department and by religion",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "staffing.html"
+    ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
      "communities/black/index.html",
@@ -4906,7 +4924,6 @@
      "racialized-racises/asian/index.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "staffing.html",
      "women-femmes/index.html"
     ]
    }
@@ -4916,10 +4933,13 @@
    "name": "SNPS 2023 - By department and by visible minority subgroup",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "staffing.html"
+    ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
      "communities/black/index.html",
@@ -4933,7 +4953,6 @@
      "racialized-racises/asian/index.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "staffing.html",
      "women-femmes/index.html"
     ]
    }
@@ -4944,7 +4963,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -4960,9 +4979,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -5054,7 +5073,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -5224,10 +5242,13 @@
    "name": "SNPS 2023 - By department and by type of disability",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "staffing.html"
+    ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
      "communities/black/index.html",
@@ -5241,7 +5262,6 @@
      "racialized-racises/asian/index.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "staffing.html",
      "women-femmes/index.html"
     ]
    }
@@ -5252,7 +5272,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -5268,9 +5288,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -5362,7 +5382,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -5549,7 +5568,6 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -5628,7 +5646,6 @@
      "dnd/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -5780,7 +5797,6 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -5859,7 +5875,6 @@
      "dnd/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -5994,7 +6009,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -6010,9 +6025,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -6104,7 +6119,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -6272,7 +6286,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -6288,9 +6302,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -6382,7 +6396,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -6550,7 +6563,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -6561,6 +6574,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -6574,7 +6590,6 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -6653,7 +6668,6 @@
      "dnd/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -6786,7 +6800,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -6797,6 +6811,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -6810,7 +6827,6 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -6889,7 +6905,6 @@
      "dnd/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -7038,7 +7053,6 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -7117,7 +7131,6 @@
      "dnd/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -7253,7 +7266,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -7264,6 +7277,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "dfo/index.html",
@@ -7277,7 +7293,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -7288,6 +7304,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -7301,7 +7320,6 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -7380,7 +7398,6 @@
      "dnd/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -7513,7 +7530,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -7524,6 +7541,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -7537,7 +7557,6 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -7616,7 +7635,6 @@
      "dnd/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -7765,7 +7783,6 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -7844,7 +7861,6 @@
      "dnd/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -7996,7 +8012,6 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -8075,7 +8090,6 @@
      "dnd/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -8223,7 +8237,6 @@
      "assisted-human-reproduction-agency-of-canada/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -8281,7 +8294,6 @@
      "dfo/index.html",
      "dnd/index.html",
      "elections-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -8389,7 +8401,6 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -8468,7 +8479,6 @@
      "dnd/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -8617,7 +8627,6 @@
      "assisted-human-reproduction-agency-of-canada/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -8675,7 +8684,6 @@
      "dfo/index.html",
      "dnd/index.html",
      "elections-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -8762,7 +8770,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -8773,6 +8781,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -8786,7 +8797,6 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -8865,7 +8875,6 @@
      "dnd/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -8998,7 +9007,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -9009,6 +9018,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -9022,7 +9034,6 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -9101,7 +9112,6 @@
      "dnd/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -9234,7 +9244,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -9250,9 +9260,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -9344,7 +9354,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -9512,7 +9521,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -9528,9 +9537,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -9622,7 +9631,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -9790,7 +9798,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -9801,6 +9809,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -9814,7 +9825,6 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -9893,7 +9903,6 @@
      "dnd/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -10026,7 +10035,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 7,
+   "integratedPages": 8,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -10037,6 +10046,9 @@
      "staffing.html",
      "women-femmes/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "barrier-finder.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -10050,7 +10062,6 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -10129,7 +10140,6 @@
      "dnd/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -10262,7 +10272,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -10288,8 +10298,8 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -10379,7 +10389,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -10543,7 +10552,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -10559,9 +10568,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -10653,7 +10662,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -10821,7 +10829,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -10847,8 +10855,8 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -10938,7 +10946,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -12269,7 +12276,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -12286,9 +12293,9 @@
      "assisted-human-reproduction-agency-of-canada/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -12359,7 +12366,6 @@
      "duty-to-accommodate/accessibility.html",
      "duty-to-accommodate/get-help.html",
      "duty-to-accommodate/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -12475,7 +12481,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -12491,9 +12497,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -12585,7 +12591,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -12753,7 +12758,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -12768,9 +12773,9 @@
      "assisted-human-reproduction-agency-of-canada/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -12841,7 +12846,6 @@
      "duty-to-accommodate/accessibility.html",
      "duty-to-accommodate/get-help.html",
      "duty-to-accommodate/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -12960,7 +12964,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -12976,9 +12980,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -13070,7 +13074,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -13256,7 +13259,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -13271,9 +13274,9 @@
      "assisted-human-reproduction-agency-of-canada/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -13344,7 +13347,6 @@
      "duty-to-accommodate/accessibility.html",
      "duty-to-accommodate/get-help.html",
      "duty-to-accommodate/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -13463,7 +13465,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -13478,9 +13480,9 @@
      "assisted-human-reproduction-agency-of-canada/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -13551,7 +13553,6 @@
      "duty-to-accommodate/accessibility.html",
      "duty-to-accommodate/get-help.html",
      "duty-to-accommodate/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -13670,7 +13671,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -13687,9 +13688,9 @@
      "assisted-human-reproduction-agency-of-canada/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -13760,7 +13761,6 @@
      "duty-to-accommodate/accessibility.html",
      "duty-to-accommodate/get-help.html",
      "duty-to-accommodate/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -13876,7 +13876,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -13893,9 +13893,9 @@
      "assisted-human-reproduction-agency-of-canada/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -13966,7 +13966,6 @@
      "duty-to-accommodate/accessibility.html",
      "duty-to-accommodate/get-help.html",
      "duty-to-accommodate/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -14099,7 +14098,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -14116,9 +14115,9 @@
      "assisted-human-reproduction-agency-of-canada/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -14189,7 +14188,6 @@
      "duty-to-accommodate/accessibility.html",
      "duty-to-accommodate/get-help.html",
      "duty-to-accommodate/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -14377,7 +14375,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -14397,9 +14395,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -14491,7 +14489,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -14657,7 +14654,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -14673,9 +14670,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -14767,7 +14764,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -14939,7 +14935,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -14955,9 +14951,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -15049,7 +15045,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -15221,7 +15216,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15237,9 +15232,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -15331,7 +15326,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -15503,7 +15497,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15519,9 +15513,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -15613,7 +15607,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -15785,7 +15778,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15801,9 +15794,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -15895,7 +15888,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -16067,7 +16059,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16083,9 +16075,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -16177,7 +16169,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -16349,7 +16340,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16365,9 +16356,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -16459,7 +16450,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -16631,7 +16621,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16647,9 +16637,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -16741,7 +16731,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -16913,7 +16902,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -16933,9 +16922,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -17027,7 +17016,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -17193,7 +17181,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -17209,9 +17197,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -17303,7 +17291,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -18237,7 +18224,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 86,
    "pages": {
     "Integrated": [
@@ -18254,9 +18241,9 @@
      "assisted-human-reproduction-agency-of-canada/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -18319,7 +18306,6 @@
      "duty-to-accommodate/accessibility.html",
      "duty-to-accommodate/get-help.html",
      "duty-to-accommodate/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -18431,7 +18417,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 86,
    "pages": {
     "Integrated": [
@@ -18448,9 +18434,9 @@
      "assisted-human-reproduction-agency-of-canada/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -18513,7 +18499,6 @@
      "duty-to-accommodate/accessibility.html",
      "duty-to-accommodate/get-help.html",
      "duty-to-accommodate/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -19572,7 +19557,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 68,
    "pages": {
     "Integrated": [
@@ -19593,9 +19578,9 @@
      "assisted-human-reproduction-agency-of-canada/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -19663,7 +19648,6 @@
      "duty-to-accommodate/accessibility.html",
      "duty-to-accommodate/get-help.html",
      "duty-to-accommodate/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -19785,7 +19769,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -19801,9 +19785,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -19895,7 +19879,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -20064,7 +20047,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20090,9 +20073,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -20180,7 +20163,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -20345,15 +20327,15 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 1,
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
-     "explorer.html"
+     "explorer.html",
+     "women-femmes/index.html"
     ],
     "Download only": [
-     "register-copies.html",
-     "women-femmes/index.html"
+     "register-copies.html"
     ],
     "Citation only": [
      "youth-and-students/index.html"
@@ -20387,7 +20369,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20409,9 +20391,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -20501,7 +20483,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -20668,7 +20649,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20690,9 +20671,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -20782,7 +20763,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -20990,7 +20970,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -21012,9 +20992,9 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "barrier-comparisons/index.html",
+     "barrier-finder.html",
      "blue-water-bridge-canada/index.html",
      "branch-equity.html",
      "business-development-bank-of-canada/index.html",
@@ -21104,7 +21084,6 @@
      "duty-to-accommodate/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
@@ -21308,7 +21287,6 @@
      "atlantic-canada-opportunities-agency/index.html",
      "atlantic-pilotage-authority-canada/index.html",
      "atomic-energy-of-canada-limited/index.html",
-     "bank-of-canada-museum/index.html",
      "bank-of-canada/index.html",
      "blue-water-bridge-canada/index.html",
      "business-development-bank-of-canada/index.html",
@@ -21385,7 +21363,6 @@
      "dnd/index.html",
      "elections-canada/index.html",
      "environment-and-climate-change-canada/index.html",
-     "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/index.html",
      "esdc/index.html",

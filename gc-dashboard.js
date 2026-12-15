@@ -334,10 +334,12 @@ async function renderAdditionalOrgData(name){
   const orgMoves=mobility.filter(x=>norm(x.department_e)===norm(name)&&x.quarter==='Q1');
   if(orgMoves.length){
    const fy=[...new Set(orgMoves.map(x=>x.fiscal_year))].sort().at(-1),moves=orgMoves.filter(x=>x.fiscal_year===fy);
-   if(moves.length)html+=sCard('org-psc-mobility',L('Staffing movements recorded in ','Mouvements de dotation déclarés dans ')+fy,
+   const isPartialQ1=fy==='2026-2027';
+   const period=isPartialQ1?fy+' '+L('through Q1 (partial year)','cumul au T1 (exercice partiel)'):fy;
+   if(moves.length)html+=sCard('org-psc-mobility',L('Staffing movements recorded in ','Mouvements de dotation déclarés dans ')+period,
     L('The Public Service Commission publishes separate counts of acting appointments, promotions and lateral/downward movements. These are staffing events, not necessarily unique people, and cannot be treated as equity-group promotion rates.','La Commission de la fonction publique publie des nombres distincts de nominations intérimaires, de promotions et de mouvements latéraux ou régressifs. Il s’agit d’activités de dotation, pas nécessairement de personnes distinctes; ces nombres ne sont pas des taux de promotion selon le groupe visé par l’équité.'),
-    table(L('Reported staffing movements: ','Mouvements de dotation déclarés : ')+deptName(name)+' ('+fy+')',
-    [L('Movement type','Type de mouvement'),L('Published annual count','Nombre annuel publié')],
+    table(L('Reported staffing movements: ','Mouvements de dotation déclarés : ')+deptName(name)+' ('+period+')',
+    [L('Movement type','Type de mouvement'),isPartialQ1?L('Published count through Q1 (partial year)','Nombre publié, cumul au T1 (exercice partiel)'):L('Published annual count','Nombre annuel publié')],
     moves.map(x=>[lang()?x.mob_type_f||x.mob_type_e:x.mob_type_e,N(x.count)]),'organization-psc-mobility'),
     L('Public Service Commission staffing dashboard, internal mobility','Commission de la fonction publique, tableau de bord de la dotation, mobilité interne'),'data/psc/internal_mob.csv');
   }
