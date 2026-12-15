@@ -257,6 +257,12 @@ class Reader:
 # The named inline views show derived data even without a separate reader file.
 # Require both localized static sections, or a shared section with its model.
 BARRIER_DEDICATED_READERS = (
+    ("GC-0067", "pses-2024-gc-0067-age-experiences.csv",
+     ("en-pses-age", "fr-pses-age"), None),
+    ("GC-0069", "pses-2024-gc-0069-occupation/occupation-barriers.csv",
+     ("en-occupational-barriers", "fr-occupational-barriers"), None),
+    ("GC-0069", "pses-2024-gc-0069-occupation/occupation-barriers-additional.csv",
+     ("en-occupational-barriers", "fr-occupational-barriers"), None),
     ("GC-0071", "pses-2024-gc-0071-work-arrangement-discrimination.csv",
      ("en-pses-work-arrangements", "fr-pses-work-arrangements"), None),
     ("GC-0072", "pses-2024-gc-0072-meeting-language-choice.csv",
