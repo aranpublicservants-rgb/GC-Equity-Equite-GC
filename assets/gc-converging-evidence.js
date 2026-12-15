@@ -28,10 +28,9 @@
   const isFr = (node) => {
     const host = node && node.closest && node.closest("[lang]");
     if (host && host !== document.documentElement) return (host.getAttribute("lang") || "").toLowerCase().startsWith("fr");
-    const qs = new URLSearchParams(location.search).get("lang");
-    if (qs === "fr") return true;
-    if (qs === "en") return false;
-    return (document.documentElement.lang || "").toLowerCase().startsWith("fr");
+    const page = (document.documentElement.lang || "").toLowerCase();
+    if (page) return page.startsWith("fr");
+    return new URLSearchParams(location.search).get("lang") === "fr";
   };
   const frTypo = (el) => {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -423,7 +422,7 @@
       ".gce-ce-note{font-size:.86rem;color:#3B4D61;margin:.35rem 0}",
       ".gce-ce-sum{width:100%;border-collapse:collapse;font-size:.88rem;margin:.5rem 0 0}",
       ".gce-ce-sum th,.gce-ce-sum td{overflow-wrap:anywhere}",
-      ".gce-ce-sumwrap{border:0;max-block-size:none}",
+      ".gce-ce-scroll.gce-ce-sumwrap{border:0;max-block-size:none}",
       ".gce-ce-scroll:focus-visible{outline:3px solid var(--aran-focus,#ffbf47);outline-offset:2px}",
       ".gce-ce-sum th,.gce-ce-sum td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #E2ECF5;vertical-align:top}",
       ".gce-ce-block{border-top:2px solid #B23844;margin-top:1.4rem;padding-top:1rem}",
@@ -431,7 +430,7 @@
       ".gce-ce-bars{display:flex;flex-direction:column;gap:.35rem;margin:.6rem 0}",
       ".gce-ce-bar{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) auto;gap:.5rem;align-items:center;font-size:.86rem}",
       ".gce-ce-track{height:14px;background:#E8F0F8;border-radius:3px;overflow:hidden}",
-      ".gce-ce-fill{height:100%;background:#2D6099}",
+      ".gce-ce-fill{display:block;height:100%;background:#2D6099}",
       ".gce-ce-val{font-variant-numeric:tabular-nums;white-space:nowrap}",
       ".gce-ce-scroll{overflow:auto;max-block-size:min(480px,70vh);border:1px solid #D4E4F4;border-radius:4px;margin:.6rem 0;container-type:inline-size}",
       ".gce-ce-table{width:100%;border-collapse:separate;border-spacing:0;font-size:.88rem}",
@@ -445,7 +444,7 @@
       ".gce-ce-btn.secondary{background:#FFFFFF;color:#0A5795;border-color:#0A5795}",
       ".gce-ce-btn:focus-visible,.gce-ce select:focus-visible,.gce-ce summary:focus-visible,.gce-ce a:focus-visible{outline:3px solid var(--aran-focus,#ffbf47);outline-offset:3px}",
       ".gce-ce details{margin-top:1.4rem}.gce-ce summary{cursor:pointer;font-weight:650;color:#173044;min-height:44px;display:flex;align-items:center}",
-      "@container (width < 560px){.gce-ce-table,.gce-ce-table thead,.gce-ce-table tbody,.gce-ce-table tr,.gce-ce-table th,.gce-ce-table td{display:block}.gce-ce-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.gce-ce-table tr{border:1px solid #C9D8E8;border-radius:4px;margin:.5rem}.gce-ce-table td{text-align:left!important;white-space:normal}.gce-ce-table td::before{content:attr(data-label) ': ';font-weight:600;color:#2D6099}}",
+      "@container (width < 560px){.gce-ce-table,.gce-ce-table thead,.gce-ce-table tbody,.gce-ce-table tr,.gce-ce-table th,.gce-ce-table td{display:block}.gce-ce-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.gce-ce-table tr{border:1px solid #C9D8E8;border-radius:4px;margin:.5rem}.gce-ce-table td{text-align:left!important;white-space:normal}.gce-ce-table td::before{content:attr(data-label) ': ';font-weight:600;color:#2D6099}.gce-ce-table caption{display:block}}",
       "@media (max-width:640px){.gce-ce-bar{grid-template-columns:minmax(0,1fr) auto}.gce-ce-track{grid-column:1/-1}.gce-ce-val{white-space:normal;text-align:right}}",
       ".gce-ce-bar>span{min-width:0;overflow-wrap:anywhere}",
       ".gce-ce-bars{max-width:100%;min-width:0}",
@@ -462,7 +461,7 @@
 
   /* ---------- Rendering ---------- */
   const table = (caption, cols, rows, fr) => {
-    let h = '<div class="gce-ce-scroll" role="region" tabindex="0" aria-label="' + esc(caption) + '"><table class="gce-ce-table" role="table"><caption>' + esc(caption) + "</caption><thead role=\"rowgroup\"><tr role=\"row\">";
+    let h = '<div class="gce-ce-scroll" role="region" tabindex="0" aria-label="' + esc(caption) + '"><table class="gce-ce-table" role="table" data-no-visual><caption>' + esc(caption) + "</caption><thead role=\"rowgroup\"><tr role=\"row\">";
     for (const c of cols) h += '<th scope="col" role="columnheader"' + (c[2] !== "text" ? ' class="gce-ce-num"' : "") + ">" + esc(fr ? c[1] : c[0]) + "</th>";
     h += "</tr></thead><tbody role=\"rowgroup\">";
     for (const r of rows) {
@@ -691,7 +690,7 @@
       const wide = orgBlocks.map((b) => evaluate(b, orgData, fr, g, isPs));
 
       // Availability summary
-      h += '<div class="gce-ce-scroll gce-ce-sumwrap" role="region" tabindex="0" aria-label="' + esc(t("summary", fr)) + '"><table class="gce-ce-sum"><caption class="gce-ce-note" style="text-align:left;font-weight:600">' + esc(t("summary", fr)) + '</caption><tbody>';
+      h += '<div class="gce-ce-scroll gce-ce-sumwrap" role="region" tabindex="0" aria-label="' + esc(t("summary", fr)) + '"><table class="gce-ce-sum" data-no-visual><caption class="gce-ce-note" style="text-align:left;font-weight:600">' + esc(t("summary", fr)) + '</caption><tbody>';
       const label = (s) => (s === "yes" ? t("yes", fr) : s === "noGroup" ? t("noGroup", fr) : s === "noOrg" ? t("noOrg", fr) : t("noYear", fr));
       for (const r of [...main, ...(isPs ? psCtx : [])]) h += '<tr><th scope="row">' + esc(fr ? r.b.title[1] : r.b.title[0]) + "</th><td>" + esc(label(r.status)) + "</td></tr>";
       if (!isPs) for (const r of psCtx) h += '<tr><th scope="row">' + esc(fr ? r.b.title[1] : r.b.title[0]) + "</th><td>" + esc(r.status === "yes" ? t("psOnly", fr) : label(r.status)) + "</td></tr>";

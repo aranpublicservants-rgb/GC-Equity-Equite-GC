@@ -111,6 +111,7 @@ html[lang^="fr"] #staffing-ar6-context [lang="en"],html:not([lang^="fr"]) #staff
 <li><a href="#detail" data-i18n="jumpDetail">By sex and region</a></li>
 <li><a href="#students" data-i18n="jumpStudents">Students</a></li>
 <li><a href="#historical-recruitment-by-region"><span lang="en" class="gce-next-en">Historical recruitment by region</span><span lang="fr" class="gce-next-fr">Historique du recrutement par région</span></a></li>
+<li><a href="#fswep-referral-requests" data-en="Student referral requests (FSWEP)" data-fr="Demandes de présentation d’étudiants (PFETÉ)">Student referral requests (FSWEP)</a></li>
 <li><a href="#organizations" data-i18n="jumpOrg">By organization</a></li>
 <li><a href="#gc0232-first-official-language"><span class="gce-next-en" lang="en">Staffing by first official language</span><span class="gce-next-fr" lang="fr">Dotation selon la première langue officielle</span></a></li>
 <li><a href="#psc-hiring-by-organization"><span lang="en" class="gce-next-en">Hiring and staffing activities by organization</span><span lang="fr" class="gce-next-fr">Embauche et activités de dotation par organisme</span></a></li>
@@ -127,6 +128,7 @@ html[lang^="fr"] #staffing-ar6-context [lang="en"],html:not([lang^="fr"]) #staff
 <li><a href="#hiring-promotions-by-occupation"><span lang="en" class="gce-next-en">Hiring and promotions by occupation</span><span lang="fr" class="gce-next-fr">Embauche et promotions par groupe professionnel</span></a></li>
 <li><a href="#historical-staffing-by-occupation"><span lang="en" class="gce-next-en">Historical staffing by occupation</span><span lang="fr" class="gce-next-fr">Historique de la dotation par groupe professionnel</span></a></li>
   <li><a href="#appointments-by-type-and-equity-group"><span lang="en" class="gce-next-en">Appointment shares by equity group</span><span lang="fr" class="gce-next-fr">Part des nominations par groupe d’équité</span></a></li>
+  <li><a href="#psc-non-advertised-appointment-shares-2024-25"><span lang="en" class="gce-next-en">Non-advertised appointments (2024-25)</span><span lang="fr" class="gce-next-fr">Nominations non annoncées (2024-2025)</span></a></li>
 <li><a href="#staffing-performance" data-en="Staffing indicators" data-fr="Indicateurs de dotation">Staffing indicators</a></li>
 <li><a href="#st-static-title" data-en="Published tables without filters" data-fr="Tableaux publiés sans filtres">Published tables without filters</a></li>
 <li><a href="#files" data-i18n="jumpFiles">All data files</a></li>
@@ -295,6 +297,45 @@ html[lang^="fr"] #staffing-ar6-context [lang="en"],html:not([lang^="fr"]) #staff
     <noscript><p>Use the published file below. / Utilisez le fichier publié ci-dessous.</p></noscript>
     <p>GC-0203: <a href="data/psc/CFPPSC_AR1T.csv" download><span lang="en" class="gce-next-en">Download the full published file (CSV)</span><span lang="fr" class="gce-next-fr">Télécharger le fichier publié au complet (CSV)</span></a> · <a lang="en" class="gce-next-en" href="https://www.canada.ca/en/public-service-commission/services/publications/hiring-staffing-activities-public-service-employment-act.html">Publisher methodology</a><a lang="fr" class="gce-next-fr" href="https://www.canada.ca/fr/commission-fonction-publique/services/publications/activites-embauche-dotation-loi-emploi-fonction-publique.html">Méthode de la source</a></p>
   </details>
+</section>
+
+<section id="fswep-referral-requests" class="cta-section" aria-labelledby="fswep-referral-requests-title">
+<style>
+#fswep-referral-requests{border-top:2px solid #b23844;padding-top:1rem;scroll-margin-top:5rem;min-width:0}
+#fswep-referral-requests .warning{border-left:4px solid #58708d;padding:.65rem 1rem;background:color-mix(in srgb,Canvas 94%,#58708d)}
+#fswep-referral-requests .controls{display:flex;flex-wrap:wrap;gap:.85rem;align-items:end;margin:1.2rem 0}
+#fswep-referral-requests .controls label{display:block;font-weight:650;margin-bottom:.2rem}
+#fswep-referral-requests button,#fswep-referral-requests input{font:inherit;padding:.55rem .7rem}
+#fswep-referral-requests button{cursor:pointer}
+#fswep-referral-requests button[disabled]{cursor:not-allowed;opacity:.6}
+#fswep-search{min-width:min(88vw,340px)}
+#fswep-table-wrap{max-width:100%;overflow:auto;border:1px solid #98a1ae;border-radius:.4rem}
+#fswep-referral-requests table{border-collapse:separate;border-spacing:0;min-width:100%;font-size:.91rem}
+#fswep-referral-requests th,#fswep-referral-requests td{border-bottom:1px solid #a2adb9;padding:.55rem .65rem;text-align:left;vertical-align:top;white-space:normal;min-width:120px}
+#fswep-referral-requests th{background:Canvas;position:sticky;top:0;z-index:1}
+#fswep-referral-requests th button{border:0;padding:0;text-align:left;font-weight:700;background:transparent;color:inherit}
+#fswep-referral-requests th button:focus-visible,#fswep-referral-requests a:focus-visible{outline:3px solid #c47c04;outline-offset:3px}
+#fswep-referral-requests td{overflow-wrap:anywhere}
+#fswep-page{font-variant-numeric:tabular-nums}
+#fswep-referral-requests .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media print{#fswep-referral-requests .controls{display:none}#fswep-table-wrap{overflow:visible}#fswep-referral-requests table{font-size:8pt}}
+</style>
+<h2 id="fswep-referral-requests-title" data-en="FSWEP referral requests: public source browser" data-fr="Demandes de présentation du PFETÉ : consultation de la source publique">FSWEP referral requests: public source browser</h2>
+<p data-en="Public Service Commission data, snapshot November 5, 2026. The complete public file contains 72,822 request records. The original source columns and values are kept unchanged in this browser." data-fr="Données de la Commission de la fonction publique, version du 5 novembre 2026. Le fichier public complet contient 72 822 demandes. Les colonnes et les valeurs originales sont conservées dans cette consultation.">Public Service Commission data, snapshot November 5, 2026. The complete public file contains 72,822 request records. The original source columns and values are kept unchanged in this browser.</p>
+<div class="warning" role="note"><strong data-en="Interpretation limit" data-fr="Limite d’interprétation">Interpretation limit</strong><p data-en="These are departmental requests for referrals to the Federal Student Work Experience Program. They are not counts of hires, offers, unique applicants or employment-equity representation. Do not infer suppressed counts or combine them with employee survey results." data-fr="Il s’agit des demandes ministérielles de présentation au Programme fédéral d’expérience de travail étudiant. Ce ne sont pas des nombres d’embauches, d’offres, de personnes candidates uniques ni de représentation des groupes d’équité en matière d’emploi. Ne déduisez pas de chiffres supprimés et ne les combinez pas aux résultats des sondages auprès du personnel.">These are departmental requests for referrals to the Federal Student Work Experience Program. They are not counts of hires, offers, unique applicants or employment-equity representation. Do not infer suppressed counts or combine them with employee survey results.</p></div>
+<p><a id="student-hiring-evidence-link" href="youth-and-students/?lang=en#student-hiring-activity" data-en="Looking for hires instead? See published student hiring activity by program." data-fr="Vous cherchez les embauches? Consultez les activités d’embauche d’étudiants publiées par programme.">Looking for hires instead? See published student hiring activity by program.</a></p>
+<p><a href="https://open.canada.ca/data/en/dataset/3fe41e48-850e-4df2-81db-9df16d3c56a5" target="_blank" rel="noopener noreferrer" data-en="Read the official dataset and documentation" data-fr="Consulter le jeu de données et la documentation officiels">Read the official dataset and documentation</a> · <a download href="data/open-canada-2026-11/psc-fswep-referrals/fswep_depts_ads_referrals_opengov-as-of-november-5-2026-single-tab.csv.gz" data-en="Download the complete archived CSV (GZIP)" data-fr="Télécharger le fichier CSV intégral archivé (GZIP)">Download the complete archived CSV (GZIP)</a></p>
+<div class="controls">
+<section id="fswep-snapshot-comparison" data-fswep-snapshots style="border-top:2px solid #b23844;margin:1.2rem 0;padding-top:.8rem"></section><button type="button" id="fswep-load" data-en="Load public records" data-fr="Charger les données publiques">Load public records</button>
+<div><label for="fswep-search" data-en="Search all source columns" data-fr="Rechercher dans toutes les colonnes">Search all source columns</label><input id="fswep-search" type="search" autocomplete="off" disabled></div>
+<button id="fswep-clear" type="button" disabled data-en="Clear filter" data-fr="Effacer le filtre">Clear filter</button>
+</div>
+<p id="fswep-status" role="status" aria-live="polite" data-en="The file loads only when requested. Your search stays in this browser." data-fr="Le fichier se charge seulement sur demande. Votre recherche demeure dans ce navigateur.">The file loads only when requested. Your search stays in this browser.</p>
+<div id="fswep-table-wrap" hidden><table><caption class="sr-only" data-en="Original Public Service Commission referral request rows" data-fr="Lignes originales des demandes de présentation de la Commission de la fonction publique">Original Public Service Commission referral request rows</caption><thead><tr id="fswep-head"></tr></thead><tbody id="fswep-body"></tbody></table></div>
+<div class="controls" id="fswep-pages" hidden>
+<button id="fswep-prev" type="button" data-en="Previous page" data-fr="Page précédente">Previous page</button><span id="fswep-page" aria-live="polite"></span><button id="fswep-next" type="button" data-en="Next page" data-fr="Page suivante">Next page</button>
+</div>
+<p data-en="The archived file is pinned to 30,887,309 original bytes and SHA-256 382602926e4dc69f6333817d402c6a58cfe7f768f5d79e93dda6fc19b84a8fdd. The browser is an exploration aid, not a source of calculated equity indicators." data-fr="Le fichier archivé correspond à 30 887 309 octets originaux et à la somme SHA-256 382602926e4dc69f6333817d402c6a58cfe7f768f5d79e93dda6fc19b84a8fdd. Cet outil aide à consulter les données, sans calculer d’indicateurs d’équité.">The archived file is pinned to 30,887,309 original bytes and SHA-256 382602926e4dc69f6333817d402c6a58cfe7f768f5d79e93dda6fc19b84a8fdd. The browser is an exploration aid, not a source of calculated equity indicators.</p>
 </section>
 
 <section id="organizations" class="cta-section st-after" aria-labelledby="org-title" hidden>
@@ -846,6 +887,32 @@ html:not([lang^="fr"]) #snps-2021-wording [data-snps21-lang="fr"],html[lang^="fr
   <p><span lang="en" class="gc0303-en"><a href="https://www.canada.ca/en/public-service-commission/services/publications/open-info/non-advertised-appointments-employment-equity-group-fiscal-years-2013-2023.html">Original Public Service Commission study (GC-0303)</a> · <a href="data/psc-appointments-by-type/gc-0303-appointments-by-type.csv" download>Download extracted results (CSV, bilingual)</a></span><span lang="fr" class="gc0303-fr"><a href="https://www.canada.ca/fr/commission-fonction-publique/services/publications/open-info/nominations-non-annoncees-selon-groupe-equite-matiere-emploi-exercices-financiers-2013-2023.html">Étude originale de la Commission de la fonction publique (GC-0303)</a> · <a href="data/psc-appointments-by-type/gc-0303-appointments-by-type.csv" download>Télécharger les résultats extraits (CSV bilingue)</a></span></p>
   <script defer src="assets/gc-0303-appointments-by-type.js"></script>
 </section>
+<section id="psc-non-advertised-appointment-shares-2024-25" class="cta-section" aria-labelledby="psc-non-advertised-appointment-shares-2024-25-title" data-no-visual>
+  <style>
+    #psc-non-advertised-appointment-shares-2024-25{border-top:2px solid #B23844;padding-top:1rem;min-width:0}
+    #psc-non-advertised-appointment-shares-2024-25 .cta-scroll{max-width:100%}
+    #psc-non-advertised-appointment-shares-2024-25 table{width:100%;table-layout:fixed}
+    #psc-non-advertised-appointment-shares-2024-25 :is(th,td){white-space:normal;overflow-wrap:anywhere}
+    #psc-non-advertised-appointment-shares-2024-25 td{text-align:end}
+  </style>
+  <noscript><style>#psc-non-advertised-appointment-shares-2024-25 .gce-next-fr,#psc-non-advertised-appointment-shares-2024-25 .gce-next-en{display:block!important}</style></noscript>
+  <h2 id="psc-non-advertised-appointment-shares-2024-25-title"><span lang="en" class="gce-next-en">Non-advertised appointments by equity group (2024-25)</span><span lang="fr" class="gce-next-fr">Nominations non annoncées par groupe visé par l’équité (2024-2025)</span></h2>
+  <p><span lang="en" class="gce-next-en">This table shows each employment equity group’s share of non-advertised external hires, promotions and acting appointments of four months or more. It does not show the share of each group’s appointments that were non-advertised. The groups can overlap.</span><span lang="fr" class="gce-next-fr">Ce tableau montre la part de chaque groupe dans les embauches externes, les promotions et les nominations intérimaires de quatre mois ou plus issues de processus non annoncés. Il ne montre pas la part des nominations de chaque groupe qui étaient non annoncées. Les groupes peuvent se chevaucher.</span></p>
+  <p><span lang="en" class="gce-next-en">The benchmark is the Public Service Commission’s published workforce availability for the same fiscal year. It is not a count of employees. The report does not yet publish 2025-26 group shares because the self-identification data was still being checked.</span><span lang="fr" class="gce-next-fr">Le point de comparaison est la disponibilité dans la population active publiée par la Commission de la fonction publique pour le même exercice. Ce n’est pas un dénombrement du personnel. Le rapport ne publie pas encore les parts de 2025-2026, car les données d’auto-identification étaient toujours en cours de validation.</span></p>
+  <div class="cta-scroll" role="region" tabindex="0" aria-labelledby="psc-non-advertised-appointment-shares-2024-25-title">
+    <table><caption><span lang="en" class="gce-next-en">Published shares and workforce availability</span><span lang="fr" class="gce-next-fr">Parts publiées et disponibilité dans la population active</span></caption>
+      <thead><tr><th scope="col"><span lang="en" class="gce-next-en">Employment equity group</span><span lang="fr" class="gce-next-fr">Groupe visé par l’équité en matière d’emploi</span></th><th scope="col"><span lang="en" class="gce-next-en">Share of non-advertised appointments</span><span lang="fr" class="gce-next-fr">Part des nominations non annoncées</span></th><th scope="col"><span lang="en" class="gce-next-en">Workforce availability benchmark</span><span lang="fr" class="gce-next-fr">Disponibilité dans la population active</span></th></tr></thead>
+      <tbody>
+<tr><th scope="row"><span lang="en" class="gce-next-en">Indigenous Peoples</span><span lang="fr" class="gce-next-fr">Autochtones</span></th><td><span lang="en" class="gce-next-en">5.6%</span><span lang="fr" class="gce-next-fr">5,6 %</span></td><td><span lang="en" class="gce-next-en">4.0%</span><span lang="fr" class="gce-next-fr">4,0 %</span></td></tr>
+<tr><th scope="row"><span lang="en" class="gce-next-en">Persons with disabilities</span><span lang="fr" class="gce-next-fr">Personnes en situation de handicap</span></th><td><span lang="en" class="gce-next-en">9.3%</span><span lang="fr" class="gce-next-fr">9,3 %</span></td><td><span lang="en" class="gce-next-en">12.0%</span><span lang="fr" class="gce-next-fr">12,0 %</span></td></tr>
+<tr><th scope="row"><span lang="en" class="gce-next-en">Members of visible minorities</span><span lang="fr" class="gce-next-fr">Minorités visibles</span></th><td><span lang="en" class="gce-next-en">24.4%</span><span lang="fr" class="gce-next-fr">24,4 %</span></td><td><span lang="en" class="gce-next-en">22.7%</span><span lang="fr" class="gce-next-fr">22,7 %</span></td></tr>
+<tr><th scope="row"><span lang="en" class="gce-next-en">Women</span><span lang="fr" class="gce-next-fr">Femmes</span></th><td><span lang="en" class="gce-next-en">61.7%</span><span lang="fr" class="gce-next-fr">61,7 %</span></td><td><span lang="en" class="gce-next-en">54.9%</span><span lang="fr" class="gce-next-fr">54,9 %</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><a href="data/psc-annual-report-2025-26/psc-annex4-non-advertised-appointment-shares.csv" download><span lang="en" class="gce-next-en">Download this table (bilingual CSV)</span><span lang="fr" class="gce-next-fr">Télécharger ce tableau (CSV bilingue)</span></a></p>
+  <p><a lang="en" class="gce-next-en" href="https://www.canada.ca/en/public-service-commission/services/publications/annual-reports/annual-report-2025-2026.html#annex4">Public Service Commission annual report, Annex 4</a><a lang="fr" class="gce-next-fr" href="https://www.canada.ca/fr/commission-fonction-publique/services/publications/rapports-annuels/rapport-annuel-2025-2026.html#annex4">Rapport annuel de la Commission de la fonction publique, annexe 4</a></p>
+</section>
 <section id="wave3-psc" class="gce-wave-mount" data-gce-wave="wave3" data-gce-views="psc_ar1_org_activities,psc_dashboard_org_flows,psc_ar1_separations_and_ex_lang,psc_priority_vha_drf,psc_ar6_applicants_and_audits,psc_special_studies_ee">
   <p><a href="data/wave3-psc-staffing-2026-12/psc-ar1-staffing-activities-and-org-flows.csv">Download verified PSC staffing CSV dataset / Télécharger le fichier CSV vérifié de la CFP</a></p>
 </section>
@@ -1176,5 +1243,7 @@ html[lang^="fr"] #snps-2023-barriers-by-age[data-age-active] [data-age-locale="e
 <script defer src="assets/snps-2025-promotion-reasons.js"></script>
 <script defer src="assets/snps-2025-assessment-accommodation-disability.js"></script>
 <script defer src="assets/gc-acting-appointment-groups.js?v=20261212"></script>
+<script src="assets/fswep-browser.js?v=staffing-20261213" defer></script>
+<script src="./gc-fswep-snapshot-summary.js?v=1" defer></script>
 </body>
 </html>

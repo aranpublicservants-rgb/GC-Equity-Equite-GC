@@ -52,6 +52,12 @@ function exactNavigationMap(reg,rows){
  // Preserve reviewed legacy labels even when their duplicate directory rows have been retired.
  // Explicit French-page labels retain that language; the old public-service URL redirects to the consolidated page.
  for(const [path,en,frLabel] of [
+  // Tools now shown as tabs on systemic-change/decision-tools/ or as a section of call-to-action.html; the old address forwards there.
+  ['systemic-change/commitments-tracker/','Commitments and accountability tracker','Suivi des engagements et de la responsabilisation'],
+  ['systemic-change/decision-equity-check/','Decision equity check','Vérification de l’équité des décisions'],
+  ['systemic-change/equity-impact-simulator/','Equity impact simulator','Simulateur des effets sur l’équité'],
+  ['systemic-change/hr-process-toolkit/','HR process review toolkit','Outils d’examen des processus de ressources humaines'],
+  ['systemic-change/managers-equity-toolkit/','The Manager’s Equity Toolkit','Trousse d’équité pour les gestionnaires'],
   ['career-development/index-fr.html','Career development (French page)','Perfectionnement professionnel dans la fonction publique'],
   ['communities/indigenous/fr.html','Indigenous public servants: data and barriers (French page)','Fonctionnaires autochtones : données et obstacles'],
   ['racism-hazard-prevention/index-fr.html','Racism and discrimination as workplace hazards (French page)','Le racisme et la discrimination comme risques professionnels'],
@@ -59,7 +65,14 @@ function exactNavigationMap(reg,rows){
   ['duty-to-accommodate/','Workplace accommodation: evidence and employee guidance','Mesures d’adaptation au travail : données et conseils aux employés'],
   ['isc/employees-with-disabilities/','Employees with disabilities at Indigenous Services Canada','Personnel en situation de handicap à Services aux Autochtones Canada'],
   ['accessibility-inclusion/','Accessibility and inclusion','Accessibilité et inclusion'],
-  ['duty-to-accommodate/accessibility.html','Accessibility and plain-language statement','Déclaration sur l’accessibilité et le langage clair']
+  ['duty-to-accommodate/accessibility.html','Accessibility and plain-language statement','Déclaration sur l’accessibilité et le langage clair'],
+  // Pages folded into a section of a main page; the old address forwards to that section.
+  ['duty-to-accommodate/evidence.html','DTA Evidence Library','Bibliothèque de données sur les mesures d’adaptation'],
+  ['evidence-review.html','Evidence quality review: 50 checks','Examen de la qualité des données : 50 vérifications'],
+  ['fswep-browser.html','FSWEP public referral requests','Demandes de présentation de candidatures du PFETE'],
+  ['recourse/companion/','Recourse Assistant','Assistant de recours'],
+  ['where-data-agree-guide.html','How to use Where the data agree','Guide de l’outil Là où les données concordent'],
+  ['companion-sites/','Websites and tools','Sites Web et outils par thème']
  ]){const d={id:'legacy-exact-'+path,url:path,en,fr:frLabel,guide:true};add(en,d);add(frLabel,d)}
  const unique=new Map;for(const [k,m] of matches)if(m.size===1)unique.set(k,m.values().next().value);return unique;
 }

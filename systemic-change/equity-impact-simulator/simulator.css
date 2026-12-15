@@ -28,7 +28,7 @@ html[data-tool="equity-impact-simulator"] .site-header h1 {
 html[data-tool="equity-impact-simulator"] .site-header .intro {margin:0;max-width:74ch;}
 html[data-tool="equity-impact-simulator"] .site-header .note {font-size:.86rem;line-height:1.42;}
 html[data-tool="equity-impact-simulator"] .sim-step {margin-block:0 1.55rem;min-width:0;}
-html[data-tool="equity-impact-simulator"] .sim-step>h2 {
+html[data-tool="equity-impact-simulator"] .sim-step>:is(h2,h3) {
   margin-block:0 .65rem;padding:.56rem .75rem;background:var(--sim-heading);color:var(--sim-ink);
   border:1px solid var(--sim-red);border-radius:.35rem;font-size:clamp(1.18rem,2.2vw,1.5rem);line-height:1.35;
 }
@@ -43,7 +43,7 @@ html[data-tool="equity-impact-simulator"] #scenarios-list>.item {
   border-block-start:2px solid var(--sim-red);border-radius:.42rem;margin-block:.85rem;
   padding:clamp(.65rem,2vw,1rem);overflow-wrap:anywhere;
 }
-html[data-tool="equity-impact-simulator"] #scenarios-list>.item h3 {
+html[data-tool="equity-impact-simulator"] #scenarios-list>.item :is(h3,h4) {
   background:var(--sim-heading);color:var(--sim-ink);padding:.45rem .65rem;border-radius:.3rem;line-height:1.3;
 }
 html[data-tool="equity-impact-simulator"] #scenarios-list .sources {margin-block:.5rem .1rem;font-size:.88rem;color:var(--sim-ink);}
@@ -76,8 +76,8 @@ html[data-tool="equity-impact-simulator"] #rec-out:not([hidden]) {
 }
 @media print{
   html[data-tool="equity-impact-simulator"] .site-header,
-  html[data-tool="equity-impact-simulator"] .sim-step>h2,
-  html[data-tool="equity-impact-simulator"] #scenarios-list>.item h3,
+  html[data-tool="equity-impact-simulator"] .sim-step>:is(h2,h3),
+  html[data-tool="equity-impact-simulator"] #scenarios-list>.item :is(h3,h4),
   html[data-tool="equity-impact-simulator"] .site-header h1 {background:#fff!important;color:#000!important;}
 }
 

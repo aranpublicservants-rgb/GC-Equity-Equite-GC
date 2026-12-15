@@ -43,9 +43,20 @@ function walk(node, where) {
 }
 walk(T.pages, 'pages');
 walk(T.tools, 'tools');
+/* A tool has its own page, a tab on a page that holds several tools, or a section of another page. */
+const tabHome = {};
+for (const [key, tp] of Object.entries(T.tabPages || {})) {
+  pair(tp.title, 'tab page ' + key); pair(tp.intro, 'tab page ' + key);
+  const shell = path.join(dir, key, 'index.html');
+  assert.ok(fs.existsSync(shell), 'tab page missing: ' + key);
+  assert.ok(read(shell).includes('data-tool-tabs="' + tp.tabs.join(' ') + '"') && read(shell).includes('data-tool-tabs-page="' + key + '"'), 'tab page lists other tools: ' + key);
+  for (const slug of tp.tabs) { assert.ok(T.pages[slug], 'tab for a missing tool: ' + slug); tabHome[slug] = key; }
+}
 for (const [slug, page] of Object.entries(T.pages)) {
   pair(page.title, slug + '.title');
-  const shell = path.join(dir, slug === 'hub' ? '' : slug, 'index.html');
+  if (tabHome[slug]) continue;
+  const embedded = (T.embeddedIn || {})[slug];
+  const shell = embedded ? path.join(dir, '..', embedded) : path.join(dir, slug === 'hub' ? '' : slug, 'index.html');
   assert.ok(fs.existsSync(shell), 'page shell missing: ' + slug);
   assert.ok(read(shell).includes('data-tool="' + slug + '"'), 'page shell names another tool: ' + slug);
   const ids = page.sections.map(s => s.id).filter(Boolean);
@@ -53,7 +64,8 @@ for (const [slug, page] of Object.entries(T.pages)) {
 }
 for (const [key, tool] of Object.entries(T.tools)) {
   if (tool.external) continue;
-  assert.ok(fs.existsSync(path.join(dir, tool.href, 'index.html')), 'hub links to a missing tool: ' + key);
+  const target = tool.href.replace(/[?#].*$/, '');
+  assert.ok(fs.existsSync(target.endsWith('.html') ? path.join(dir, target) : path.join(dir, target, 'index.html')), 'hub links to a missing tool: ' + key);
 }
 for (const k of ['equity-under-austerity', 'global-public-service-equity']) assert.ok(T.tools[k] && T.order.includes(k), 'tool missing from the tools page: ' + k);
 assert.ok(read(path.join(dir, 'equity-under-austerity', 'index.html')).includes('department-evidence.js'), 'the austerity page runs on department-evidence.js');
@@ -69,10 +81,10 @@ let redirects = 0;
 for (const name of fs.readdirSync(dir)) {
   const f = path.join(dir, name, 'index.html');
   if (!fs.existsSync(f)) continue;
-  const html = read(f), m = html.match(/http-equiv="refresh" content="0; url=([^"#?]+)/);
+  const html = read(f), m = html.match(/http-equiv="refresh" content="0; ?url=([^"#?]+)/);
   if (!m) continue;
   redirects++;
-  assert.ok(fs.existsSync(path.join(dir, name, m[1], 'index.html')), 'redirect target missing: ' + name);
+  assert.ok(fs.existsSync(m[1].endsWith('.html') ? path.join(dir, name, m[1]) : path.join(dir, name, m[1], 'index.html')), 'redirect target missing: ' + name);
   assert.ok(/searchParams|location\.search/.test(html), 'redirect must keep the language and department: ' + name);
 }
 

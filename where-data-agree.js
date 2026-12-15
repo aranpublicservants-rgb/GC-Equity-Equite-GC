@@ -101,7 +101,7 @@ const TEXT={
  startGroup:['Employee group','Groupe d’employés'],
  jumpFindings:['What stands out','Ce qui ressort'], jumpAgree:['Where both surveys agree','Là où les deux sondages concordent'],
  jumpGaps:['Is the gap growing?','L’écart se creuse-t-il?'], jumpLinks:['Every link we checked','Tous les liens vérifiés'],
- jumpMethod:['How to read this page','Comment lire cette page'], jumpSources:['Sources and data files','Sources et fichiers de données'],
+ jumpMethod:['How to read this page','Comment lire cette page'],jumpGuide:['How to use this page','Comment utiliser cette page'], jumpSources:['Sources and data files','Sources et fichiers de données'],
  statsLabel:['Summary','Résumé'], loading:['Loading the data…','Chargement des données…'],
  findingsTitle:['What stands out','Ce qui ressort'],
  findingsIntro:['These patterns come from comparing results across federal organizations. Each one says how many organizations it covers, how strong it is and whether it could be chance.',

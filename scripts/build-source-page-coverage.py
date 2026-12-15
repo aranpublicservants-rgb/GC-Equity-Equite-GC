@@ -24,6 +24,7 @@ A source link alone is never counted as integrated.
 Run with --check to fail when the committed files are out of date.
 """
 import csv
+import hashlib
 import io
 import json
 import re
@@ -195,6 +196,98 @@ class Reader:
         return ids
 
 
+# The named inline views show derived data even without a separate reader file.
+# Require both localized static sections, or a shared section with its model.
+BARRIER_DEDICATED_READERS = (
+    ("GC-0071", "pses-2024-gc-0071-work-arrangement-discrimination.csv",
+     ("en-pses-work-arrangements", "fr-pses-work-arrangements"), None),
+    ("GC-0072", "pses-2024-gc-0072-meeting-language-choice.csv",
+     ("en-pses-meeting-language", "fr-pses-meeting-language"), None),
+    ("GC-0072", "pses-2024-gc-0072-q42-position-language.csv",
+     ("en-pses-recourse-by-position-language", "fr-pses-recourse-by-position-language"), None),
+    ("GC-0072", "pses-2024-gc-0072-public-service-roles.csv",
+     ("public-service-roles-and-speaking-up",), "gc-0072-public-service-roles.js"),
+)
+
+
+def named_region_markup(text, anchor):
+    """Return the named block without scanning into a neighboring table."""
+    start = re.search(
+        rf'<(div|section)\b[^>]*\bid="{re.escape(anchor)}"[^>]*>',
+        text, re.I,
+    )
+    if not start:
+        return None
+    tag = start.group(1).lower()
+    depth = 1
+    for token in re.finditer(rf'</?{tag}\b[^>]*>', text[start.end():], re.I):
+        depth += -1 if token.group().startswith("</") else 1
+        if depth == 0:
+            return text[start.end():start.end() + token.start()]
+    return None
+
+
+def barrier_dedicated_evidence(page, text):
+    if page != "barrier-comparisons/index.html":
+        return
+    for sid, filename, anchors, script in BARRIER_DEDICATED_READERS:
+        href = re.escape("../data/" + filename)
+        for anchor in anchors:
+            section_body = named_region_markup(text, anchor)
+            if section_body is None:
+                break
+            linked = re.search(rf'<a\b[^>]*\bhref="{href}"[^>]*>', section_body, re.I)
+            if not linked:
+                break
+            if not script and not re.search(r'<table\b', section_body, re.I):
+                break
+            if script and (
+                'id="service-roles-body"' not in section_body
+                or not re.search(r'<script\b[^>]*\bid="service-roles-data"', text, re.I)
+                or not re.search(rf'<script\b[^>]*\bsrc="[^"]*/{re.escape(script)}(?:\?[^"]*)?"', text, re.I)
+            ):
+                break
+        else:
+            yield sid, "data/" + filename
+
+
+# This table is built inline, so it has no reader script for the crawler to find.
+WOMEN_EXECUTIVE_ARCHIVE_HASHES = {
+    "en": "f65980011853eaef007c555d8edf131c8a5022af7013e5ab6e2426cc19a05e5e",
+    "fr": "b42b97fcd6018719196a917c32b7ffa779de8989131098e864c1668dd732a2f4",
+}
+
+
+def women_executive_evidence(page, text):
+    if page != "women-femmes/index.html":
+        return ()
+    block = named_region_markup(text, "women-gc0350-2026")
+    if not block or not re.search(r'<table\b[^>]*\bid="women-gc0350-table"[^>]*>', block):
+        return ()
+    sources = []
+    for locale, expected in WOMEN_EXECUTIVE_ARCHIVE_HASHES.items():
+        # Read the archive link from the page. The catalogue code is not an
+        # analysis of the figures and should not claim use of the raw source.
+        line = re.search(rf'<span\b[^>]*\blang="{locale}-CA"[^>]*>[^<]*'
+                         r'<a\b[^>]*\bhref="(\.\./data/register-gaps-2026-11/'
+                         r'u-[a-f0-9]+/[^"/]+\.csv\.gz)"\s+download\b[^>]*>', block)
+        if not line:
+            return ()
+        source = resolve(page, line.group(1))
+        if not source or not (ROOT / source).is_file():
+            return ()
+        if hashlib.sha256((ROOT / source).read_bytes()).hexdigest() != expected:
+            return ()
+        if not re.search(
+            rf'<a\b[^>]*\blang="{locale}-CA"[^>]*\bdownload="[^"]+\.csv"'
+            r'[^>]*\bhref="data:text/csv;charset=utf-8;base64,[A-Za-z0-9+/]+=*"',
+            block,
+        ):
+            return ()
+        sources.append(source)
+    return tuple(sorted(sources))
+
+
 def build():
     register = json.loads(REGISTER.read_text(encoding="utf-8"))
     rows = register["rows"]
@@ -257,6 +350,13 @@ def build():
                 continue
             for sid in ids:
                 add(sid, page, "Integrated (dedicated)", d)
+
+        for sid, data_path in barrier_dedicated_evidence(page, text):
+            if (ROOT / data_path).is_file():
+                add(sid, page, "Integrated (dedicated)", data_path)
+
+        for path in women_executive_evidence(page, text):
+            add("GC-0350", page, "Integrated (dedicated)", path)
 
         # Links: hosted files are downloads, publisher pages are citations.
         for href in HREF_RE.findall(text):
@@ -322,11 +422,11 @@ def build():
 
     pages_with_new = sorted({p for (s, p), st in rel_map.items() if "Integrated" in st or "Integrated (dedicated)" in st})
     doc = {
-        "about": "Source-to-page register for GC Equity. Built by scripts/build-source-page-coverage.py from the source register, the shared view summaries, the department index and the public pages. A source link alone is never counted as integrated. 'Integrated (dedicated)' is detected from page code, not from a rendered page.",
+        "about": "Source-to-page register for GC Equity. Built by scripts/build-source-page-coverage.py from the source register, the shared view summaries, the department index and the public pages. A source link alone is never counted as integrated. 'Integrated (dedicated)' is determined from the page's reader code or an existing inline table and its named derived download.",
         "registerAsOf": register.get("asOf"),
         "statusLegend": {
             "Integrated": "Shown in a shared table or chart on the page (explicit mount, placement block, or department profile auto-mount).",
-            "Integrated (dedicated)": "A page-specific script reads the hosted file or a derived file that names the source. Code-level finding.",
+            "Integrated (dedicated)": "A page-specific script reads the source, or an existing inline reader displays a named derived file.",
             "Download only": "The page links to a hosted file but does not show its values.",
             "Citation only": "The page names the source or links the publisher page.",
             "Not integrated": "No page relationship found.",
@@ -351,6 +451,27 @@ def main():
     if check:
         stale = [p for p, t in ((OUT_JSON, out_json), (OUT_CSV, out_csv)) if not p.exists() or p.read_text(encoding="utf-8") != t]
         if stale:
+            if OUT_JSON in stale and OUT_JSON.exists():
+                old_doc = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+                new_doc = json.loads(out_json)
+                for key in sorted(set(old_doc) | set(new_doc)):
+                    if key != "sources" and old_doc.get(key) != new_doc.get(key):
+                        print(f"Catalogue field differs: {key}: {str(old_doc.get(key))[:300]} -> {str(new_doc.get(key))[:300]}")
+                old_sources = {r["id"]: r for r in old_doc["sources"]}
+                changes = [(r["id"], sorted(k for k in set(r) | set(old_sources.get(r["id"], {}))
+                            if r.get(k) != old_sources.get(r["id"], {}).get(k)))
+                           for r in new_doc["sources"] if r != old_sources.get(r["id"])]
+                print(f"Catalogue source rows differ ({len(changes)}): {changes[:20]}")
+            if OUT_CSV in stale and OUT_CSV.exists():
+                def relationships(content):
+                    return {tuple(r[:3]): r[3:] for r in csv.reader(io.StringIO(content))}
+
+                before = relationships(OUT_CSV.read_text(encoding="utf-8"))
+                after = relationships(out_csv)
+                differences = [(key, before.get(key), after.get(key))
+                               for key in sorted(set(before) | set(after))
+                               if before.get(key) != after.get(key)]
+                print(f"Catalogue relationships differ ({len(differences)}): {differences[:20]}")
             print("Source-to-page register is stale: " + ", ".join(rel(p) for p in stale) + ". Run scripts/build-source-page-coverage.py.")
             sys.exit(1)
         print("source-page coverage ok")
