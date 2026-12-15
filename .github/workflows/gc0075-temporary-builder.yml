@@ -1,11 +1,16 @@
 name: Temporary GC-0075 generated catalogue verification
 on:
-  push:
-    branches: [h05-gc0075-workbook-provenance-companion]
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/gc0075-temporary-builder.yml'
+      - 'data/wave2-pses-2026-12/pses-2024-ee-intersectional-and-subgroups-corrections.csv'
+      - 'workbook-browser.html'
 permissions:
   contents: read
 jobs:
   generate:
+    if: github.event.pull_request.number == 1189 && github.head_ref == 'h05-gc0075-workbook-provenance-companion' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
