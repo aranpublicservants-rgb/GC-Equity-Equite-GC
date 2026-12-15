@@ -394,7 +394,7 @@ const defaultMeasure='q72';
 const make=(tag,txt,parent)=>{const el=document.createElement(tag);if(txt)el.textContent=txt;if(parent)parent.append(el);return el;};
 const controls=make('div');controls.className='barrier-controls';nav.after(controls);
 const row=make('div',null,controls);row.className='barrier-filter-row';
-const measureBox=make('div',null,row),measureLabel=make('label',L('Survey question or measure','Question du sondage ou mesure'),measureBox),measure=make('select',null,measureBox);measure.id='barrier-measure';measureLabel.htmlFor=measure.id;
+const measureBox=make('div',null,row),measureLabel=make('label',L('Survey question or measure','Question du sondage ou mesure'),measureBox),measure=make('select',null,measureBox);measure.id='barrier-measure';measure.autocomplete='off';measureLabel.htmlFor=measure.id;
 for(const [id,en,frText] of choices){const option=make('option',L(en,frText),measure);option.value=id;}
 const searchBox=make('div',null,row),searchLabel=make('label',L('Find an organization','Trouver un organisme'),searchBox),search=make('input',null,searchBox);search.type='search';search.id='barrier-organization';search.autocomplete='off';searchLabel.htmlFor=search.id;search.placeholder=L('Type an organization name','Saisissez le nom d’un organisme');
 const reset=make('button',L('Clear filters','Effacer les filtres'),row);reset.type='button';reset.className='barrier-reset';
