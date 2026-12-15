@@ -13,7 +13,7 @@ async function main(){
    name:'Department-typeahead-and-list',assets:allowed,
    run:async opts=>{
     const result=await verifyTypeahead({...opts,native:false});
-    assert.equal(result.profiles,233);
+    assert.equal(result.profiles,231);
     return result;
    }
  }]});

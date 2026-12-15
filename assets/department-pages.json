@@ -39,10 +39,6 @@
       "fr": "Banque du Canada"
     },
     {
-      "en": "Bank of Canada Museum",
-      "fr": "Musée de la Banque du Canada"
-    },
-    {
       "en": "Blue Water Bridge Canada",
       "fr": "Pont Blue Water Canada"
     },
@@ -433,10 +429,6 @@
     {
       "en": "Environment and Climate Change Canada",
       "fr": "Environnement et Changement climatique Canada"
-    },
-    {
-      "en": "Environmental Protection Review Canada",
-      "fr": "Révision de la protection de l'environnement Canada"
     },
     {
       "en": "Environmental Protection Tribunal of Canada",
@@ -1267,28 +1259,6 @@
       "aliases": [
         "Bank of Canada",
         "Banque du Canada"
-      ],
-      "sections": [
-        "at-a-glance",
-        "data-guide",
-        "missing",
-        "data-library",
-        "publications",
-        "requests",
-        "actions",
-        "sources"
-      ],
-      "specialized": false,
-      "catalogueCount": 0
-    },
-    {
-      "id": "bank-of-canada-museum",
-      "en": "Bank of Canada Museum",
-      "fr": "Musée de la Banque du Canada",
-      "path": "bank-of-canada-museum/",
-      "aliases": [
-        "Bank of Canada Museum",
-        "Musée de la Banque du Canada"
       ],
       "sections": [
         "at-a-glance",
@@ -3727,28 +3697,6 @@
       ],
       "specialized": false,
       "catalogueCount": 111
-    },
-    {
-      "id": "environmental-protection-review-canada",
-      "en": "Environmental Protection Review Canada",
-      "fr": "Révision de la protection de l'environnement Canada",
-      "path": "environmental-protection-review-canada/",
-      "aliases": [
-        "Environmental Protection Review Canada",
-        "Révision de la protection de l'environnement Canada"
-      ],
-      "sections": [
-        "at-a-glance",
-        "data-guide",
-        "missing",
-        "data-library",
-        "publications",
-        "requests",
-        "actions",
-        "sources"
-      ],
-      "specialized": false,
-      "catalogueCount": 0
     },
     {
       "id": "environmental-protection-tribunal-of-canada",
@@ -7441,7 +7389,7 @@
     "surveys": 92,
     "staffing": 75,
     "plans": 90,
-    "noReadingFigures": 151
+    "noReadingFigures": 149
   },
   "method": "All organizations in the existing selector have a dedicated bilingual route. Source-specific labels and combined populations are preserved. Missing sources are described in Evidence gaps.",
   "redirects": {

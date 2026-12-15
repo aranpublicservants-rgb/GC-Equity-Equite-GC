@@ -232,22 +232,6 @@
       "officialUrlFr": "https://www.banqueducanada.ca/"
     },
     {
-      "en": "Bank of Canada Museum",
-      "fr": "Musée de la Banque du Canada",
-      "frenchSource": "https://www.canada.ca/fr/gouvernement/min.html",
-      "datasetNames": [
-        "Bank of Canada Museum",
-        "Musée de la Banque du Canada"
-      ],
-      "sources": {
-        "directory": [
-          "Bank of Canada Museum"
-        ]
-      },
-      "officialUrl": "https://www.bankofcanadamuseum.ca/",
-      "officialUrlFr": "https://www.museedelabanqueducanada.ca/"
-    },
-    {
       "en": "Blue Water Bridge Canada",
       "fr": "Pont Blue Water Canada",
       "frenchSource": "https://www.canada.ca/fr/gouvernement/min.html",
@@ -2432,22 +2416,6 @@
       },
       "officialUrl": "https://www.canada.ca/en/environment-climate-change.html",
       "officialUrlFr": "https://www.canada.ca/fr/environnement-changement-climatique.html"
-    },
-    {
-      "en": "Environmental Protection Review Canada",
-      "fr": "Révision de la protection de l'environnement Canada",
-      "frenchSource": "https://www.canada.ca/fr/gouvernement/min.html",
-      "datasetNames": [
-        "Environmental Protection Review Canada",
-        "Révision de la protection de l'environnement Canada"
-      ],
-      "sources": {
-        "directory": [
-          "Environmental Protection Review Canada"
-        ]
-      },
-      "officialUrl": "https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/review.html",
-      "officialUrlFr": "https://www.eptc-tpec.gc.ca/fr/index.html"
     },
     {
       "en": "Environmental Protection Tribunal of Canada",
@@ -6035,10 +6003,6 @@
       "fr": "Banque du Canada"
     },
     {
-      "en": "Bank of Canada Museum",
-      "fr": "Musée de la Banque du Canada"
-    },
-    {
       "en": "Blue Water Bridge Canada",
       "fr": "Pont Blue Water Canada"
     },
@@ -6429,10 +6393,6 @@
     {
       "en": "Environment and Climate Change Canada",
       "fr": "Environnement et Changement climatique Canada"
-    },
-    {
-      "en": "Environmental Protection Review Canada",
-      "fr": "Révision de la protection de l'environnement Canada"
     },
     {
       "en": "Environmental Protection Tribunal of Canada",
@@ -7059,6 +7019,56 @@
       "alias": "Auditor General of Canada (Office of the)",
       "canonical": "Office of the Auditor General of Canada",
       "evidence": "Reordered directory title."
+    }
+  ],
+  "retiredProfileIdentities": [
+    {
+      "originalRoute": "bank-of-canada-museum/",
+      "retainedReader": "bank-of-canada/",
+      "selectorLabel": {
+        "en": "Bank of Canada Museum",
+        "fr": "Musée de la Banque du Canada"
+      },
+      "identity": {
+        "en": "Bank of Canada Museum",
+        "fr": "Musée de la Banque du Canada",
+        "frenchSource": "https://www.canada.ca/fr/gouvernement/min.html",
+        "datasetNames": [
+          "Bank of Canada Museum",
+          "Musée de la Banque du Canada"
+        ],
+        "sources": {
+          "directory": [
+            "Bank of Canada Museum"
+          ]
+        },
+        "officialUrl": "https://www.bankofcanadamuseum.ca/",
+        "officialUrlFr": "https://www.museedelabanqueducanada.ca/"
+      }
+    },
+    {
+      "originalRoute": "environmental-protection-review-canada/",
+      "retainedReader": "environmental-protection-tribunal-of-canada/",
+      "selectorLabel": {
+        "en": "Environmental Protection Review Canada",
+        "fr": "Révision de la protection de l'environnement Canada"
+      },
+      "identity": {
+        "en": "Environmental Protection Review Canada",
+        "fr": "Révision de la protection de l'environnement Canada",
+        "frenchSource": "https://www.canada.ca/fr/gouvernement/min.html",
+        "datasetNames": [
+          "Environmental Protection Review Canada",
+          "Révision de la protection de l'environnement Canada"
+        ],
+        "sources": {
+          "directory": [
+            "Environmental Protection Review Canada"
+          ]
+        },
+        "officialUrl": "https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/review.html",
+        "officialUrlFr": "https://www.eptc-tpec.gc.ca/fr/index.html"
+      }
     }
   ]
 }
