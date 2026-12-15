@@ -49,9 +49,17 @@ async function verify(browser,lang,width){
       assert.equal(new URL(fresh.url()).searchParams.get('lang'),lang);
     } finally {await fresh.close();}
     assert.equal(await page.locator('.org-alpha-index a').count(),21);
-    assert.equal(await page.locator('#static-org-directory details li a').count(),242);
-    assert.equal(await page.locator('#static-org-directory details li:not([data-directory-alias]) a').count(),229);
+    assert.equal(await page.locator('#static-org-directory details li a').count(),244);
+    assert.equal(await page.locator('#static-org-directory details li:not([data-directory-alias]) a').count(),231);
     assert.equal(await page.locator('a[href="youth/"]').count(),1);
+    for(const slug of ['bank-of-canada-museum','environmental-protection-review-canada']){
+      assert.equal(await page.locator('#static-org-directory a[href*="'+slug+'/"]').count(),0);
+    }
+    for (const letter of ['B','E']) {
+      const group=page.locator('#org-alpha-'+letter);
+      const count=await group.locator('li:not([hidden]) a').count();
+      assert.equal((await group.locator('summary').innerText()).match(/\d+$/)[0],String(count));
+    }
     await page.locator('.org-alpha-index a[href="#org-alpha-I"]').click();
     const isc=page.locator('#org-alpha-I li a').filter({hasText:'Indigenous Services Canada'});
     assert.equal(await isc.count(),1);

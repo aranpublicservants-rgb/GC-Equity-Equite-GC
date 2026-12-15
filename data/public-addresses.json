@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "purpose": "Every published page address. A deliberate deletion approved by the owner is expressed by removing the address in the same pull request; an accidental deletion still fails the check. Empty and entirely redundant pages are deleted altogether, not kept as redirects (Ali, December 14, 2026).",
+ "purpose": "Every published page address. Addresses are only added; a retired page keeps a redirect file.",
  "addresses": [
   "",
   "404.html",
@@ -149,6 +149,7 @@
   "equity-history/employee-networks/support-tracker/",
   "equity.html",
   "esdc/",
+  "evidence-review.html",
   "explorer.html",
   "export-development-canada/",
   "farm-credit-canada/",
@@ -171,6 +172,7 @@
   "health-canada/",
   "historic-sites-and-monuments-board-of-canada/",
   "housing-infrastructure-and-communities-canada/",
+  "human-rights-tribunal-of-canada/",
   "immigration-and-refugee-board-of-canada/",
   "immigration-refugees-and-citizenship-canada/",
   "impact-assessment-agency-of-canada/",
@@ -179,6 +181,7 @@
   "indian-oil-and-gas-canada/",
   "indian-residential-schools-truth-and-reconciliation-commission-secretariat/",
   "indian-residential-schools-truth-and-reconciliation-commission/",
+  "indigenous-and-northern-affairs-canada/",
   "industrial-technologies-office/",
   "information-commissioner-office-of-the/",
   "innovation-science-and-economic-development-canada/",
@@ -354,6 +357,7 @@
   "women-and-gender-equality-canada/",
   "women-femmes/",
   "workbook-browser.html",
-  "youth-and-students/"
+  "youth-and-students/",
+  "youth/"
  ]
 }
