@@ -25,6 +25,7 @@
 .bf-chips span{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .95rem;border:1px solid #84909a;border-radius:.48rem;background:var(--gw-card,#fff);color:var(--gw-ink,#173044);font-weight:600;line-height:1.3}
 .bf-chips input:checked+span{background:#2D6099;border-color:#2D6099;color:#fff}
 .bf-chips input:focus-visible+span{outline:3px solid #ffbf47;outline-offset:2px}
+.gce-page-layout > .gce-section-menu + main.bf .bf-jump{display:none}
 .bf-jump{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;list-style:none;padding:0;margin:.9rem 0 0}
 .bf-glance{list-style:none;margin:.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.75rem}
 .bf-glance li{background:var(--gw-card,#fff);border:1px solid var(--gw-line,#b9cad8);border-radius:.75rem;padding:.8rem 1rem;max-width:none}
@@ -210,6 +211,13 @@
 <section id="sources" class="bf-section" aria-labelledby="bf-sources-title">
 <h2 id="bf-sources-title" data-i18n="sourcesTitle">Sources and data files</h2>
 <ul id="bf-sources"></ul>
+<noscript>
+<ul>
+<li><a href="data/barrier-finder/journey-2024-25.csv" download lang="en">Employee journey data (CSV)</a> / <a href="data/barrier-finder/journey-2024-25.csv" download lang="fr">Données sur le parcours d’emploi (CSV)</a></li>
+<li><a href="data/tbs-departmental-representation-2017-2025.json" download lang="en">Representation by organization (JSON)</a> / <a href="data/tbs-departmental-representation-2017-2025.json" download lang="fr">Représentation par organisme (JSON)</a></li>
+<li><a href="data/snps-2025-staffing-barrier-stages.csv" download lang="en">Staffing barriers by step (CSV)</a> / <a href="data/snps-2025-staffing-barrier-stages.csv" download lang="fr">Obstacles à chaque étape de la dotation (CSV)</a></li>
+</ul>
+</noscript>
 </section>
 </main>
 <script src="barrier-finder.js?v=20261214-3"></script>

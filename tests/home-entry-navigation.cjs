@@ -158,6 +158,20 @@ async function verify(browser,lang,width){
   } finally {await page.close();}
 }
 
+async function verifyBarrierFinderNavigation(browser,lang,width){
+  const page=await browser.newPage({viewport:{width,height:850},isMobile:width===390,hasTouch:width===390});
+  try{
+    await page.goto(new URL('barrier-finder.html?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
+    const outline=page.locator('.gce-page-layout > .gce-section-menu');
+    await outline.waitFor({state:'visible'});
+    assert.equal(await outline.count(),1);
+    assert.equal(await page.locator('.bf-jump').isVisible(),false,'the redundant jump list is only a fallback');
+    const destinations=await outline.locator('a[href^="#"]').evaluateAll(links=>links.map(a=>a.hash));
+    for(const id of ['glance','journey','trend','departments','stages','next','method','sources'])assert.ok(destinations.includes('#'+id),id);
+    await page.locator('#bf-journey-body tr').first().waitFor();
+    console.log('Barrier Finder has one section menu:',lang,width);
+  }finally{await page.close();}
+}
 async function verifyNoJavaScript(browser){
   const page=await browser.newPage({javaScriptEnabled:false});
   try {
@@ -167,6 +181,12 @@ async function verifyNoJavaScript(browser){
     assert.equal(await column.locator('.gce-public-lane li a').count(),require('./home-specialized-links.json').public.reduce((n,g)=>n+g[4].length,0));
     assert.equal(await column.locator('.gce-public-lane li a').first().isVisible(),true,'the third column subpages remain visible with JS off');
     console.log('Departments panel directory keeps the original link with JavaScript off');
+    await page.goto(new URL('barrier-finder.html#sources',base).href,{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('.bf-jump').isVisible(),true,'the fallback jump list survives without the shared shell');
+    assert.equal(await page.locator('#sources noscript a[download]:visible').count(),6,'three data downloads are listed in English and French without JavaScript');
+    const files=await page.locator('#sources noscript a[download]').evaluateAll(links=>[...new Set(links.map(a=>a.href))]);
+    assert.equal(files.length,3);
+    for(const url of files)assert.equal((await page.request.get(url)).ok(),true,url);
   } finally {await page.close();}
 }
 async function verifyTouchDescriptions(browser,lang){
@@ -187,6 +207,6 @@ async function verifyTouchDescriptions(browser,lang){
 }
 (async()=>{
   const b=await chromium.launch();
-  try {for(const lang of Object.keys(langs))for(const width of [390,1280])await verify(b,lang,width);await verifyNoJavaScript(b);for(const lang of Object.keys(langs))await verifyTouchDescriptions(b,lang);}
+  try {for(const lang of Object.keys(langs))for(const width of [390,1280]){await verify(b,lang,width);await verifyBarrierFinderNavigation(b,lang,width);}await verifyNoJavaScript(b);for(const lang of Object.keys(langs))await verifyTouchDescriptions(b,lang);}
   finally {await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
