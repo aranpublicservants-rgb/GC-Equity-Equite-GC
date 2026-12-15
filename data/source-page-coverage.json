@@ -11,18 +11,18 @@
  },
  "eligibleTotals": {
   "Integrated": 232,
-  "Integrated (dedicated)": 89,
+  "Integrated (dedicated)": 91,
   "Download only": 0,
-  "Citation only": 43,
+  "Citation only": 41,
   "Not integrated": 0,
   "Held or excluded": 18,
   "eligible": 382
  },
  "allTotals": {
   "Integrated": 232,
-  "Integrated (dedicated)": 89,
+  "Integrated (dedicated)": 91,
   "Download only": 0,
-  "Citation only": 43,
+  "Citation only": 41,
   "Not integrated": 0,
   "Held or excluded": 174
  },
@@ -1970,10 +1970,13 @@
    "name": "PSES 2024",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "isc/black-employees/index.html"
+    ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
      "accessibility-standards-canada/index.html",
@@ -2086,10 +2089,13 @@
    "name": "PSES 2024",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "branch-equity.html"
+    ],
     "Citation only": [
      "accessibility-standards-canada/index.html",
      "administrative-tribunals-support-service-of-canada/index.html",

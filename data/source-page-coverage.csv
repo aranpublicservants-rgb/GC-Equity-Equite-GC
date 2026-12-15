@@ -1473,6 +1473,7 @@ GC-0077,PSES,indian-oil-and-gas-canada/index.html,Citation only,https://www.cana
 GC-0077,PSES,innovation-science-and-economic-development-canada/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
 GC-0077,PSES,international-joint-commission/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
 GC-0077,PSES,invest-in-canada/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
+GC-0077,PSES,isc/black-employees/index.html,Integrated (dedicated),isc/data/isc-black-matched-comparisons.json
 GC-0077,PSES,isc/employees-with-disabilities/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
 GC-0077,PSES,isc/equity-explorer/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
 GC-0077,PSES,isc/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
@@ -1527,6 +1528,7 @@ GC-0078,PSES,accessibility-standards-canada/index.html,Citation only,GC-0078; ht
 GC-0078,PSES,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
 GC-0078,PSES,agriculture-and-agri-food-canada/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
 GC-0078,PSES,atlantic-canada-opportunities-agency/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
+GC-0078,PSES,branch-equity.html,Integrated (dedicated),assets/department-branch-definitions.json; assets/department-branch-index.json; data/pses-2024-branches/17.json.gz
 GC-0078,PSES,canada-border-services-agency/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
 GC-0078,PSES,canada-economic-development-for-quebec-regions/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
 GC-0078,PSES,canada-energy-regulator/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv

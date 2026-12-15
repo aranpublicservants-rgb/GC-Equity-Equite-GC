@@ -2,10 +2,16 @@
   "use strict";
   const root = document.getElementById("tbs-age-employment-2024");
   if (!root) return;
-  const expectedBytes = 5029;
-  const expectedHash = "5616d282756127a947de4edcd2d24d011b658d1fdf78a6dd295fd1db30b5182b";
+  const editions = {
+    "2024": {len:5024, hash:"cd37f2ae2fbb6be4ee220ef73eb61b2fa0931cb508ac051b92de7b034619c899",
+      receipt:"e9999f46304391c3da6f5f765d116dfbca503f2d91feba7b994ecf2071dc646b",total:"266433"},
+    "2023": {len:5018, hash:"bf4dfaef3aa81664439c15b085b3cf087d25bf021ab7802a94b2031f2183861e",
+      receipt:"700575122b5b26e0ecab7998ffa98099127420baaea877f8f39ec6c71bbd16dc",total:"253411"}
+  };
+  const snapshots = new Map();
   const find = (q) => root.querySelector(q);
   const controls = find("[data-age-employment-controls]");
+  const year = find("#tbs-age-employment-year");
   const group = find("#tbs-age-employment-group");
   const tenure = find("#tbs-age-employment-tenure");
   const measure = find("#tbs-age-employment-measure");
@@ -32,10 +38,11 @@
   const measureKeys = (g) => g === "all" ? ["count", "all_share"] : ["count", "cohort_share", "group_share"];
   const label = (entry) => of(common[entry[0]] || entry.slice(1));
   let data;
-  function verifyShape(entry) {
+  function verifyShape(entry, selectedYear) {
+    const spec = editions[selectedYear];
     if (entry?.schema !== 1 || entry.publication !== "TBS-CPA-EE-AGE-TENURE" ||
-        entry.snapshot !== "2024-03-31" || entry.edition !== "2026-06-24" ||
-        entry.numeric_receipt_sha256 !== "e9999f46304391c3da6f5f765d116dfbca503f2d91feba7b994ecf2071dc646b" ||
+        entry.snapshot !== selectedYear + "-03-31" || entry.edition !== "2026-06-24" ||
+        entry.numeric_receipt_sha256 !== spec.receipt ||
         JSON.stringify(entry.metric_order) !== JSON.stringify(fields) ||
         JSON.stringify(entry.groups?.map((x) => x[0])) !== JSON.stringify(byGroup) ||
         JSON.stringify(entry.tenures?.map((x) => x[0])) !== JSON.stringify(["indeterminate", "term"]) ||
@@ -56,7 +63,7 @@
           throw Error("Unverified published cell");
       }
     }
-    if (keys.size !== 24 || suppressed !== 36 || entry.published_total.values[0] !== "266433")
+    if (keys.size !== 24 || suppressed !== 36 || entry.published_total.values[0] !== spec.total)
       throw Error("Unverified observations");
   }
   function nameOfField(key) {
@@ -90,6 +97,15 @@
   }
   function localized() {
     if (!data) return;
+    const selectedYear = data.snapshot.slice(0,4);
+    fill(year, [...snapshots.keys()].map((v) => [v,v]), selectedYear);
+    for (const el of root.querySelectorAll("[data-age-employment-total]"))
+      el.textContent = new Intl.NumberFormat(el.lang === "fr" ? "fr-CA" : "en-CA").format(Number(data.published_total.values[0]));
+    for (const el of root.querySelectorAll("[data-age-employment-year-label]")) el.textContent = selectedYear;
+    for (const el of root.querySelectorAll("[data-age-employment-source]")) {
+      el.href = data.source_urls[el.lang];
+      el.textContent = el.lang === "fr" ? "Tableau de " + selectedYear + " du Conseil du Trésor" : "Treasury Board’s " + selectedYear + " table";
+    }
     fill(group, data.groups.map((g) => [g[0], label(g)]), group.value);
     fill(tenure, data.tenures.map((t) => [t[0], label(t)]), tenure.value);
     render(true);
@@ -100,7 +116,7 @@
     const idx = fieldIndex(group.value, measure.value);
     const rows = selectedRows();
     table.caption.textContent = group.selectedOptions[0].textContent + " · " +
-      tenure.selectedOptions[0].textContent + " · " + (lang() ? "31 mars 2024" : "March 31, 2024");
+      tenure.selectedOptions[0].textContent + " · " + (lang() ? "31 mars " : "March 31, ") + data.snapshot.slice(0,4);
     table.tHead.rows[0].cells[0].textContent = lang() ? "Tranche d’âge" : "Age range";
     table.tHead.rows[0].cells[1].textContent = name;
     table.tBodies[0].replaceChildren(...rows.map((row) => {
@@ -136,31 +152,53 @@
     if (!data) return;
     const g = data.groups.find((x) => x[0] === group.value);
     makeCsv(selectedRows().map((r) => csvLine(r,g,fieldIndex(group.value,measure.value))),
-      "tbs-cpa-age-employment-2024-" + group.value + "-" + tenure.value + "-" + measure.value + ".csv");
+      "tbs-cpa-age-employment-" + data.snapshot.slice(0,4) + "-" + group.value + "-" + tenure.value + "-" + measure.value + ".csv");
   });
   all.addEventListener("click", () => {
     if (!data) return;
     const lines = [...data.rows, null].flatMap((r) => data.groups.flatMap((g) =>
       measureKeys(g[0]).map((k) => csvLine(r,g,fieldIndex(g[0],k)))));
-    makeCsv(lines,"tbs-cpa-age-employment-2024-all-published-and-unavailable.csv");
+    makeCsv(lines,"tbs-cpa-age-employment-" + data.snapshot.slice(0,4) + "-all-results.csv");
+  });
+  year.addEventListener("change", () => {
+    if (!snapshots.has(year.value)) return;
+    data = snapshots.get(year.value);
+    localized();
   });
   group.addEventListener("change", () => render(true));
   tenure.addEventListener("change", () => render(false));
   measure.addEventListener("change", () => render(false));
   new MutationObserver(localized).observe(document.documentElement, {attributeFilter:["lang"]});
-  (async () => {
-    const response = await fetch("data/tbs-cpa-age-tenure-2024.json", {credentials:"same-origin",redirect:"error"});
+  async function load(selectedYear) {
+    const spec = editions[selectedYear];
+    const response = await fetch("data/tbs-cpa-age-tenure-" + selectedYear + ".json", {credentials:"same-origin",redirect:"error"});
     if (!response.ok || !globalThis.crypto?.subtle) throw Error("Source inaccessible");
     const buffer = await response.arrayBuffer();
-    if (buffer.byteLength !== expectedBytes) throw Error("Unverified length");
+    if (buffer.byteLength !== spec.len) throw Error("Unverified length");
     const sha = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",buffer)), (b) => b.toString(16).padStart(2,"0")).join("");
-    if (sha !== expectedHash) throw Error("Unverified checksum");
-    const object = JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(buffer));
-    verifyShape(object);
-    data = object;
+    if (sha !== spec.hash) throw Error("Unverified checksum");
+    const parsed = JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(buffer));
+    verifyShape(parsed, selectedYear);
+    return parsed;
+  }
+  (async () => {
+    data = await load("2024");
+    const latest = data;
+    snapshots.set("2024", latest);
     localized();
     controls.hidden = false;
     all.hidden = false;
+    try {
+      const earlier = await load("2023");
+      for (const key of ["groups","tenures","age_bands","metric_order","population"]) {
+        if (JSON.stringify(latest[key]) !== JSON.stringify(earlier[key])) throw Error("Snapshot scope changed");
+      }
+      snapshots.set("2023", earlier);
+      localized();
+      find("[data-age-employment-year-picker]").hidden = false;
+    } catch {
+      root.setAttribute("data-age-employment-history-unavailable","");
+    }
   })().catch(() => {
     root.setAttribute("data-age-employment-unavailable","");
   });
