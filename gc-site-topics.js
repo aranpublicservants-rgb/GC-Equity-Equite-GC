@@ -11,7 +11,7 @@
     snps: ['Staffing and Non-Partisanship Survey','Sondage sur la dotation et l’impartialité politique','staffing.html#st-snps'],
     career: ['Career development tools','Outils de développement de carrière','career-development/','career-development/index-fr.html'],
     executive: ['Compare executive representation by level, 2025','Comparer la représentation des cadres par niveau, 2025','index.html?topic=workforce#public-executives'],
-    joblab: ['Equitable hiring and promotion tools','Outils d’embauche et de promotion équitables','systemic-change/equitable-staffing-lab/'],
+    joblab: ['Equitable hiring and promotion tools','Outils d’embauche et de promotion équitables','systemic-change/decision-tools/?tool=hr-process-toolkit#stages'],
     youth: ['Youth and student employment data','Données sur l’emploi des jeunes et des étudiants','youth-and-students/'],
     pay: ['Compare published salary ranges by group','Comparer les échelles salariales publiées par groupe','index.html?topic=pay#public-salary-bands'],
     women: ['Women in the public service','Femmes dans la fonction publique','women-femmes/'],
