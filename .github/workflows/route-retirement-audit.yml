@@ -1,0 +1,30 @@
+name: Route retirement audit
+on:
+  pull_request:
+    paths:
+      - '**/*.html'
+      - 'scripts/audit-route-retirement.py'
+      - 'tests/test-audit-route-retirement.py'
+      - '.github/workflows/route-retirement-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test static reference detection
+        run: python3 tests/test-audit-route-retirement.py
+      - name: Identify deleted routes and remaining references
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          python3 scripts/audit-route-retirement.py --base "$BASE_SHA" > route-retirement-audit.json
+          python3 -c 'import json; d=json.load(open("route-retirement-audit.json")); print({k:v for k,v in d.items() if k!="findings"})'
+      - name: Save reference report
+        uses: actions/upload-artifact@v4
+        with:
+          name: route-retirement-audit
+          path: route-retirement-audit.json
