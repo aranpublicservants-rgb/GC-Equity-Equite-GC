@@ -45,11 +45,16 @@ function indexRows(raw, meta, org) {
   }
   return { fields, questionMaps };
 }
+// H04 gate: the answer count decides the state before any measure is read.
+// No row: unavailable. Blank, 9999 or invalid count: suppressed.
+// Count of 0: no respondents. Count above 0 with a blank measure: not published.
 function result(row,fields,measure) {
-  const n=row?.[fields.ANSCOUNT], p=row?.[fields[measure]];
+  if (!Array.isArray(row)) return { value:null, count:null, status:"unavailable" };
+  const n=row[fields.ANSCOUNT], p=row[fields[measure]];
   const count=isNumber(n,Number.MAX_SAFE_INTEGER)?Number(n):null;
+  if (count===null) return { value:null, count, status:"suppressed" };
   if (count===0) return { value:null, count, status:"no-responses" };
-  if (count===null || !isNumber(p,100)) return { value:null, count, status:"not-published" };
+  if (!isNumber(p,100)) return { value:null, count, status:"not-published" };
   return { value:Number(p), count, status:"published" };
 }
 function buildPairs(meta) {
@@ -164,9 +169,14 @@ function draw(restore){
   if(!model||cachedSlug!==state.org){if(restore)document.getElementById("branch-survey-"+restore)?.focus();return;}
   setStatus(t("Branch results loaded for "+localized(org)+".","Résultats par direction chargés pour "+localized(org)+"."));
   const note=make("p");
-  const showValue=v=>v.status==="published"?num(v.value):v.status==="no-responses"?t("Not applicable","Sans objet"):t("Not published","Non publié");
-  const showCount=v=>v.count===null?t("Not published","Non publié"):num(v.count);
-  const statusLabel=v=>v.status==="published"?t("Published","Publié"):v.status==="no-responses"?t("Not applicable","Sans objet"):t("Not published","Non publié");
+  const stateText=v=>({
+    "no-responses":t("0 respondents • Not applicable","0 répondant • Sans objet"),
+    suppressed:t("Suppressed","Supprimé"),
+    unavailable:t("Unavailable","Indisponible"),
+  })[v.status]||t("Not published","Non publié");
+  const showValue=v=>({text:v.status==="published"?num(v.value):stateText(v),state:v.status});
+  const showCount=v=>({text:v.count===null?stateText(v):num(v.count),state:v.status});
+  const statusLabel=v=>v.status==="published"?t("Published","Publié"):stateText(v);
   const names=pair.members.map(groupName);
   if(state.mode==="question"){
     const q=meta.questions[state.q];
@@ -176,13 +186,13 @@ function draw(restore){
     if(measures.length)selector("measure",t("Published measure","Mesure publiée"),measures.map(k=>choice(k,t(...LABELS[k]))),state.measure,v=>{state.measure=v;draw("measure");});
     const rows=questionRows(model,org,state.q,pair,state.measure,state.branch);
     note.textContent=t(
-      "Each row is one branch. The gap is the first group’s result minus the second group’s. Positive or negative does not always mean better or worse. A zero in the response-count column is not a zero result.",
-      "Chaque ligne correspond à une direction. L’écart correspond au résultat du premier groupe moins celui du second. Un écart positif ou négatif n’indique pas toujours un meilleur ou un moins bon résultat. Un nombre de réponses de zéro n’est pas un résultat de zéro.");
+      "Each row is one branch. The gap is the first group’s result minus the second group’s. Positive or negative does not always mean better or worse. Suppressed means the publisher withheld the result to protect privacy. 0 respondents means no one in the group answered, so no result applies. Neither is a zero result.",
+      "Chaque ligne correspond à une direction. L’écart correspond au résultat du premier groupe moins celui du second. Un écart positif ou négatif n’indique pas toujours un meilleur ou un moins bon résultat. Supprimé signifie que la source a retenu le résultat pour protéger la confidentialité. 0 répondant signifie que personne du groupe n’a répondu; aucun résultat ne s’applique. Aucun des deux n’est un résultat de zéro.");
     regions.output.append(note);
     if(/^ANS\d/.test(state.measure)) regions.output.append(make("p",t("The branch file identifies these answers by option number only. No response wording has been inferred.","Le fichier par direction identifie ces réponses par leur numéro d’option seulement. Aucun libellé de réponse n’a été déduit.")));
     if(!rows.some(r=>r.values.some(v=>v.value!==null)))regions.output.append(make("p",t("No published comparable results for this selection. Try another question or employee group.","Aucun résultat comparable publié pour cette sélection. Essayez une autre question ou un autre groupe d’employés.")));
     const headers=[t("Branch","Direction"),names[0],t("Responses","Réponses"),names[1],t("Responses","Réponses"),state.measure==="SCORE100"?t("Gap (score points)","Écart (points de note)"):t("Gap (percentage points)","Écart (points de pourcentage)")];
-    const printed=rows.map(r=>[localized(r.branch),showValue(r.values[0]),showCount(r.values[0]),showValue(r.values[1]),showCount(r.values[1]),r.gap===null?t("Not published","Non publié"):num(r.gap)]);
+    const printed=rows.map(r=>[localized(r.branch),showValue(r.values[0]),showCount(r.values[0]),showValue(r.values[1]),showCount(r.values[1]),r.gap===null?{text:t("Unavailable","Indisponible"),state:"unavailable"}:num(r.gap)]);
     setStatus(t(rows.length+" branch rows shown.","Nombre de directions affichées : "+rows.length+"."));
     const raw=rows.map(r=>[localized(org),2024,q.id,localized(q),state.measure?t(...LABELS[state.measure]):"",localized(r.branch),...r.values.flatMap((v,i)=>[names[i],v.value??"",v.count??"",statusLabel(v)]),r.gap??""]);
     download("branch-"+state.org+"-"+q.id, [t("Organization","Organisme"),t("Survey year","Année du sondage"),t("Question code","Code de question"),t("Question","Question"),t("Measure","Mesure"),t("Branch","Direction"),t("First group","Premier groupe"),t("First group value","Valeur du premier groupe"),t("First group responses","Réponses du premier groupe"),t("First group status","État du premier groupe"),t("Second group","Second groupe"),t("Second group value","Valeur du second groupe"),t("Second group responses","Réponses du second groupe"),t("Second group status","État du second groupe"),t("Gap, first minus second","Écart, premier moins second")],raw);
@@ -214,7 +224,9 @@ function outputTable(caption, headers, rows){
   for(const row of rows){
     const r=make("tr");
     for(let i=0;i<row.length;i++){
-      const cell=make(i?"td":"th",row[i]);if(i)cell.dataset.label=headers[i];else cell.scope="row";r.append(cell);
+      const x=row[i], cell=make(i?"td":"th",x&&typeof x==="object"?x.text:x);
+      if(x&&typeof x==="object"&&x.state)cell.dataset.state=x.state;
+      if(i)cell.dataset.label=headers[i];else cell.scope="row";r.append(cell);
     }
     body.append(r);
   }

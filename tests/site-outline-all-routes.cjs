@@ -149,7 +149,7 @@ async function auditAranAccessibility(page){
       const targets=menus.flatMap(m=>m.tagName==='SELECT'&&m.matches('.mobile-jump select,#section-jump')?[...m.options].filter(o=>o.value).map(o=>({href:'#'+o.value,exists:!!document.getElementById(o.value.replace(/^#/,''))})):Array.from(m.querySelectorAll('a[href^="#"]')).filter(visible).map(a=>({href:a.hash,exists:!!document.getElementById(decodeURIComponent(a.hash.slice(1)))})));
       const href=decodeURIComponent(location.hash.slice(1));
       const secondary=[...document.querySelectorAll('[data-gce-section-navigation] a[href^="#"]')].map(a=>({href:a.hash,exists:!!document.getElementById(decodeURIComponent(a.hash.slice(1)))}));
-      const findings=[];
+      const findings=[]; let identityDetails;
       if(document.querySelectorAll('#gce-global-shell').length!==1)findings.push('shared-header-count');
       const guides=[...document.querySelectorAll('#gce-home-ai-guide,.gce-global-ai-guide')].filter(visible);
       if(guides.length!==1)findings.push('site-guide-count');
@@ -210,7 +210,11 @@ async function auditAranAccessibility(page){
        if(shell?.dataset.aranReady!=='1'||!band||!visible(band)||Math.abs(r.left)>1||Math.abs(r.right-innerWidth)>1||r.height<44||
           bandStyle.backgroundColor!=='rgb(45, 96, 153)'||barStyle.backgroundColor!=='rgb(255, 255, 255)'||barStyle.borderTopWidth!=='5px'||barStyle.borderTopColor!=='rgb(178, 56, 68)'||
           !brand||!shell.querySelector('.gce-aran-product')?.contains(brand)||
-          utility.some(e=>!e||!visible(e)||e.getBoundingClientRect().height<44||getComputedStyle(e).color!=='rgb(255, 255, 255)'||getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)'))findings.push('identity-blue');
+          utility.some(e=>!e||!visible(e)||e.getBoundingClientRect().height<44||getComputedStyle(e).color!=='rgb(255, 255, 255)'||getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)')){
+        findings.push('identity-blue');
+        const detail=e=>{if(!e)return null;const rect=e.getBoundingClientRect(),cs=getComputedStyle(e);return {tag:e.tagName,id:e.id,className:String(e.className),visible:visible(e),left:rect.left,right:rect.right,height:rect.height,width:rect.width,background:cs.backgroundColor,color:cs.color,borderTopWidth:cs.borderTopWidth,borderTopColor:cs.borderTopColor,display:cs.display,position:cs.position,margin:cs.margin,padding:cs.padding};};
+        identityDetails={viewport:innerWidth,clientWidth:document.documentElement.clientWidth,ready:shell?.dataset.aranReady,body:detail(document.body),shell:detail(shell),band:detail(band),brand:detail(brand),brandInProduct:!!shell?.querySelector('.gce-aran-product')?.contains(brand),visibleLanguageCount:langs.length,utility:utility?.map(detail)};
+       }
       }else if(landing){if(!brand||!shell||getComputedStyle(shell).backgroundColor!=='rgb(45, 96, 153)'||getComputedStyle(shell).borderTopColor!=='rgb(178, 56, 68)'||getComputedStyle(brand).color!=='rgb(255, 255, 255)'||getComputedStyle(brand).backgroundColor!=='rgb(45, 96, 153)')findings.push('identity-blue');}else if(!brand||getComputedStyle(brand).backgroundColor!=='rgb(234, 243, 251)')findings.push('identity-blue');
       const invalidDisplayControls=careerAran
         ? !theme?.closest('.career-aran-access')||!size?.closest('.career-aran-access')
@@ -396,7 +400,7 @@ async function auditAranAccessibility(page){
       }
       // Complex evidence pages should have an identifiable local navigation.
       if(!landing&&mains[0]&&[...mains[0].querySelectorAll('h2')].filter(visible).length>=5&&!menus.length)findings.push('long-page-no-local-menu');
-      return {title:document.title,finalPath:location.pathname+location.search+location.hash,heading:h1.map(h=>h.innerText.slice(0,200)),language:document.documentElement.lang,menus:menus.map(m=>({className:String(m.className),links:m.querySelectorAll('a[href^="#"]').length,position:getComputedStyle(m).position})),targets,findings,overflowDetails};
+      return {title:document.title,finalPath:location.pathname+location.search+location.hash,heading:h1.map(h=>h.innerText.slice(0,200)),language:document.documentElement.lang,menus:menus.map(m=>({className:String(m.className),links:m.querySelectorAll('a[href^="#"]').length,position:getComputedStyle(m).position})),targets,findings,overflowDetails,identityDetails};
      },{localSelectors,t:rendered,prefix,aranAccessibilityPassed});
      results.push({...t,status:response?.status(),...result,errors});
     }catch(e){results.push({...t,findings:['load-failed'],error:String(e.message).slice(0,300)});}
@@ -413,6 +417,7 @@ async function auditAranAccessibility(page){
  console.log(JSON.stringify({...report,results:undefined}));
  for(const r of results.filter(r=>r.findings.length||r.errors?.length||r.status!==200))console.log(r.route,r.lang,r.width,r.status||'',r.findings.join(','),r.errors?.join('; ')||r.error||'');
  for(const r of results.filter(r=>r.overflowDetails))console.log('Overflow details',r.route,r.lang,r.width,JSON.stringify(r.overflowDetails));
+ for(const r of results.filter(r=>r.identityDetails))console.log('Identity details',r.route,r.lang,r.width,JSON.stringify(r.identityDetails));
  // Fail if any rendered route has an exception; do not equate a generated report with verification.
  if(results.length!==tasks.length||report.verifiedWithoutFindings!==results.length)process.exitCode=1;
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

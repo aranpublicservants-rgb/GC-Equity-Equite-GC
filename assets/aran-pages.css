@@ -25,3 +25,17 @@
 body.gce-aran-pages #gce-global-shell .gce-global-note {line-height:1.5}
 /* Pages with their own sticky top bar: the ARAN header is the one sticky header, so the page's bar scrolls with the page and never covers the header controls. */
 body.gce-aran-pages header.topbar {position:relative!important;top:auto!important}
+
+/* The six late-migration pages keep the Site Assistant at the left on desktop.
+   The existing mobile order, navigation and keyboard order remain unchanged. */
+@media screen and (min-width:721px) {
+  body.gce-aran-late-route #gce-global-shell[data-aran-ready] .gce-aran-product {
+    justify-content:flex-start; gap:12px;
+  }
+  body.gce-aran-late-route #gce-global-shell[data-aran-ready] .gce-aran-product .gce-global-brand {
+    flex:0 1 auto!important;
+  }
+  body.gce-aran-late-route #gce-global-shell[data-aran-ready] .gce-aran-product-actions {
+    margin-inline-start:0; flex:0 1 auto;
+  }
+}

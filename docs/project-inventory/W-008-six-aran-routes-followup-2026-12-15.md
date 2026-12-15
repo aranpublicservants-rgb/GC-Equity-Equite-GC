@@ -1,0 +1,5 @@
+# W-008 / CAP-001 — six ARAN routes follow-up
+
+PR #1182. Current main 19b9a815 includes #1181. Prior exact-head checks: 8/10 workflows passed. Desktop site guide test failed on employee networks because the flex brand consumed the available row width and the Site Assistant was pushed right. Scope the desktop flex correction to the six candidate pages only; no new controls, content, routes or data, and no change to mobile or DOM order. ARAN source reference ff32cecfcdc9e15aa537452a4ae6c79a4263f04d retrieved again; actual rendered comparison not performed here. CSS SHA-256 checked against the previous manifest and updated. Six HTML edits independently reversible.
+
+The outline audit reported 12 identity-blue findings at official-employer-publications and both decision-library pages across languages and widths. Added computed-style and bounding-rectangle diagnostics to the existing unchanged failing assertion. The precise remaining cause requires rendered evidence. No claim these twelve findings are fixed. Full exact-head CI, desktop/mobile/keyboard checks, and owner visual acceptance required. No deployment claim.
