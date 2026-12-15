@@ -1,5 +1,7 @@
 # Existing capabilities and coordinated work queue
 
+**Current coordination override — December 14, 2026 (CAP-001/034/036, W-008):** follow the four primary areas now specified in [AGENTS.md](../../AGENTS.md) and [DESIGN-STANDARD.md](../DESIGN-STANDARD.md): Departments and agencies; Equity groups; The whole public service; Resources and tools (help for you at work / tools to fix wider problems). Actual ARAN is the visual reference, not Recourse. Verified empty/redundant routes may be deleted only after unique material is moved and internal links are repointed, with explicit documentation and required verification. Historical November 30 priorities and implementation notes below are not current design or retirement instructions. The homepage change is merged in #1172. No new site or data change is authorized by this clarification.
+
 ### CAP-004 • Branch survey counts • 2026-12-14
 
 Base 4e4a07c5e88893bf711bec8a8edf28673752bb17. Consolidates the local widget and Explorer fixes from #1134 and #1136. Require positive answer counts before using percentages, scores or ranges. Keep counts, source files and valid zeros intact. Regenerated the Assistant catalogue for the Explorer file size. Local Chromium component checks for English and French at 390 and 1280 pixels covered ISED Q72, employee group 17, the zero-response branch 213 and downloads. Run node scripts/test-branch-counts.cjs and python scripts/check-site.py. Independent checks and verification of the published pages remain pending.
