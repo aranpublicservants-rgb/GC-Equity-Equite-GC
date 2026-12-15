@@ -362,7 +362,7 @@ GC-0057,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/
 GC-0058,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%205%20-%202022_2023%20PSES%20open%20dataset%20-%20with%20labels_Sous-ensemble%205%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20du%20SAFF%20de%202022_23.csv
 GC-0059,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%206%20-%202022_2023%20PSES%20open%20dataset%20-%20with%20labels_Sous-ensemble%206%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20du%20SAFF%20de%202022_23.csv
 GC-0060,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%207%20-%202022_2023%20PSES%20open%20dataset%20-%20with%20labels_Sous-ensemble%207%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20du%20SAFF%20de%202022_23.csv
-GC-0061,PSES,accessibility-inclusion/disability-data.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0061,PSES,accessibility-inclusion/disability-data.html,Integrated,pses2022ee:pses2022_ee_fps; pses2022ee:pses2022_ee_orgs
 GC-0061,PSES,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
@@ -440,10 +440,10 @@ GC-0061,PSES,chief-accessibility-officer-office-of-the/index.html,Integrated (de
 GC-0061,PSES,cirnac/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
 GC-0061,PSES,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,communications-security-establishment/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
-GC-0061,PSES,communities/black/index.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0061,PSES,communities/black/index.html,Integrated,pses2022ee:pses2022_ee_fps; pses2022ee:pses2022_ee_orgs
 GC-0061,PSES,communities/filipino/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
-GC-0061,PSES,communities/indigenous/fr.html,Integrated,pses2022ee:pses2022_ee_fps
-GC-0061,PSES,communities/indigenous/index.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0061,PSES,communities/indigenous/fr.html,Integrated,pses2022ee:pses2022_ee_fps; pses2022ee:pses2022_ee_orgs
+GC-0061,PSES,communities/indigenous/index.html,Integrated,pses2022ee:pses2022_ee_fps; pses2022ee:pses2022_ee_orgs
 GC-0061,PSES,competition-bureau-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,conflict-of-interest-and-ethics-commissioner-office-of-the/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,copyright-board-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
@@ -577,7 +577,7 @@ GC-0061,PSES,public-service-labour-relations-and-employment-board/index.html,Int
 GC-0061,PSES,public-services-and-procurement-canada/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
 GC-0061,PSES,racialized-racises/asian/fr.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0061,PSES,racialized-racises/asian/index.html,Integrated,pses2022ee:pses2022_ee_fps
-GC-0061,PSES,racialized-racises/index.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0061,PSES,racialized-racises/index.html,Integrated,pses2022ee:pses2022_ee_fps; pses2022ee:pses2022_ee_orgs
 GC-0061,PSES,racism-hazard-prevention/index-fr.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0061,PSES,racism-hazard-prevention/index.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0061,PSES,rcmp-external-review-committee/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
@@ -627,11 +627,11 @@ GC-0061,PSES,western-economic-diversification-canada-incl-pacifican-and-prairies
 GC-0061,PSES,where-data-agree.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,windsor-detroit-bridge-authority/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,women-and-gender-equality-canada/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
-GC-0061,PSES,women-femmes/index.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0061,PSES,women-femmes/index.html,Integrated,pses2022ee:pses2022_ee_fps; pses2022ee:pses2022_ee_orgs
 GC-0061,PSES,workbook-browser.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,youth-and-students/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,youth/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
-GC-0062,PSES,accessibility-inclusion/disability-data.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0062,PSES,accessibility-inclusion/disability-data.html,Integrated,pses2022ee:pses2022_ee_fps; pses2022ee:pses2022_ee_orgs
 GC-0062,PSES,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,accessibility-inclusion/duty-to-accommodate/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
@@ -709,10 +709,10 @@ GC-0062,PSES,chief-accessibility-officer-office-of-the/index.html,Integrated (de
 GC-0062,PSES,cirnac/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
 GC-0062,PSES,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,communications-security-establishment/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
-GC-0062,PSES,communities/black/index.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0062,PSES,communities/black/index.html,Integrated,pses2022ee:pses2022_ee_fps; pses2022ee:pses2022_ee_orgs
 GC-0062,PSES,communities/filipino/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
-GC-0062,PSES,communities/indigenous/fr.html,Integrated,pses2022ee:pses2022_ee_fps
-GC-0062,PSES,communities/indigenous/index.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0062,PSES,communities/indigenous/fr.html,Integrated,pses2022ee:pses2022_ee_fps; pses2022ee:pses2022_ee_orgs
+GC-0062,PSES,communities/indigenous/index.html,Integrated,pses2022ee:pses2022_ee_fps; pses2022ee:pses2022_ee_orgs
 GC-0062,PSES,competition-bureau-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,conflict-of-interest-and-ethics-commissioner-office-of-the/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,copyright-board-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
@@ -846,7 +846,7 @@ GC-0062,PSES,public-service-labour-relations-and-employment-board/index.html,Int
 GC-0062,PSES,public-services-and-procurement-canada/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
 GC-0062,PSES,racialized-racises/asian/fr.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0062,PSES,racialized-racises/asian/index.html,Integrated,pses2022ee:pses2022_ee_fps
-GC-0062,PSES,racialized-racises/index.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0062,PSES,racialized-racises/index.html,Integrated,pses2022ee:pses2022_ee_fps; pses2022ee:pses2022_ee_orgs
 GC-0062,PSES,racism-hazard-prevention/index-fr.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0062,PSES,racism-hazard-prevention/index.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0062,PSES,rcmp-external-review-committee/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
@@ -896,7 +896,7 @@ GC-0062,PSES,western-economic-diversification-canada-incl-pacifican-and-prairies
 GC-0062,PSES,where-data-agree.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,windsor-detroit-bridge-authority/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,women-and-gender-equality-canada/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
-GC-0062,PSES,women-femmes/index.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0062,PSES,women-femmes/index.html,Integrated,pses2022ee:pses2022_ee_fps; pses2022ee:pses2022_ee_orgs
 GC-0062,PSES,workbook-browser.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,youth-and-students/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,youth/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
@@ -1358,7 +1358,7 @@ GC-0075,PSES,communities/filipino/index.html,Integrated,wave2:pses2024_ee_inters
 GC-0075,PSES,communities/indigenous/fr.html,Integrated,wave2:pses2024_ee_intersectional
 GC-0075,PSES,communities/indigenous/index.html,Integrated,wave2:pses2024_ee_intersectional
 GC-0075,PSES,data-catalogue.html,Integrated (dedicated),data/open-canada-2026-11/pses-2024/pses2024-ee-results-tables.xlsx
-GC-0075,PSES,equity.html,Integrated,wave2:pses2024_ee_intersectional
+GC-0075,PSES,equity.html,Integrated,wave2:pses2024_ee_intersectional; wave2:pses2024_ex_levels
 GC-0075,PSES,pride-fierte/index.html,Integrated,wave2:pses2024_ee_intersectional
 GC-0075,PSES,public-service-employee-survey/index.html,Integrated,wave2:pses2024_ee_intersectional; wave2:pses2024_ex_levels
 GC-0075,PSES,racialized-racises/asian/fr.html,Integrated,wave2:pses2024_ee_intersectional
@@ -4681,6 +4681,8 @@ GC-0144,PSC-surveys,canadian-space-agency/index.html,Citation only,https://open.
 GC-0144,PSC-surveys,canadian-special-operations-forces-command/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,canadian-transportation-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,canadian-war-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0144,PSC-surveys,career-development/index-fr.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0144,PSC-surveys,career-development/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,cbc-radio-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,chief-accessibility-officer-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0144,PSC-surveys,cirnac/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -4896,6 +4898,8 @@ GC-0145,PSC-surveys,canadian-space-agency/index.html,Citation only,https://open.
 GC-0145,PSC-surveys,canadian-special-operations-forces-command/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,canadian-transportation-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,canadian-war-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0145,PSC-surveys,career-development/index-fr.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0145,PSC-surveys,career-development/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,cbc-radio-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,chief-accessibility-officer-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0145,PSC-surveys,cirnac/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6085,6 +6089,8 @@ GC-0150,PSC-surveys,canadian-space-agency/index.html,Citation only,https://open.
 GC-0150,PSC-surveys,canadian-special-operations-forces-command/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,canadian-transportation-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,canadian-war-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0150,PSC-surveys,career-development/index-fr.html,Integrated,wave8:snps2025_occ_groups
+GC-0150,PSC-surveys,career-development/index.html,Integrated,wave8:snps2025_occ_groups
 GC-0150,PSC-surveys,cbc-radio-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,chief-accessibility-officer-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0150,PSC-surveys,cirnac/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6751,6 +6757,8 @@ GC-0154,PSC-surveys,canadian-space-agency/index.html,Citation only,https://open.
 GC-0154,PSC-surveys,canadian-special-operations-forces-command/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,canadian-transportation-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,canadian-war-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0154,PSC-surveys,career-development/index-fr.html,Integrated,wave8:snps2025_occ_groups
+GC-0154,PSC-surveys,career-development/index.html,Integrated,wave8:snps2025_occ_groups
 GC-0154,PSC-surveys,cbc-radio-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,chief-accessibility-officer-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0154,PSC-surveys,cirnac/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -6967,6 +6975,8 @@ GC-0155,PSC-surveys,canadian-space-agency/index.html,Citation only,https://open.
 GC-0155,PSC-surveys,canadian-special-operations-forces-command/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,canadian-transportation-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,canadian-war-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0155,PSC-surveys,career-development/index-fr.html,Integrated,wave8:snps2025_occ_groups
+GC-0155,PSC-surveys,career-development/index.html,Integrated,wave8:snps2025_occ_groups
 GC-0155,PSC-surveys,cbc-radio-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,chief-accessibility-officer-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0155,PSC-surveys,cirnac/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -7183,6 +7193,8 @@ GC-0156,PSC-surveys,canadian-space-agency/index.html,Integrated,wave12snps23:snp
 GC-0156,PSC-surveys,canadian-special-operations-forces-command/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,canadian-transportation-agency/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0156,PSC-surveys,canadian-war-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,career-development/index-fr.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0156,PSC-surveys,career-development/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,cbc-radio-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,chief-accessibility-officer-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0156,PSC-surveys,cirnac/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
@@ -7398,6 +7410,8 @@ GC-0157,PSC-surveys,canadian-space-agency/index.html,Citation only,https://open.
 GC-0157,PSC-surveys,canadian-special-operations-forces-command/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,canadian-transportation-agency/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,canadian-war-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0157,PSC-surveys,career-development/index-fr.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0157,PSC-surveys,career-development/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,cbc-radio-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,chief-accessibility-officer-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0157,PSC-surveys,cirnac/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
@@ -7613,6 +7627,8 @@ GC-0158,PSC-surveys,canadian-space-agency/index.html,Integrated,wave12snps23:snp
 GC-0158,PSC-surveys,canadian-special-operations-forces-command/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,canadian-transportation-agency/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
 GC-0158,PSC-surveys,canadian-war-museum/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,career-development/index-fr.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
+GC-0158,PSC-surveys,career-development/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,cbc-radio-canada/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,chief-accessibility-officer-office-of-the/index.html,Citation only,https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22
 GC-0158,PSC-surveys,cirnac/index.html,Integrated,wave12snps23:snps2025_response_profile_org (department profile)
@@ -10613,6 +10629,7 @@ GC-0223,PSC-staffing,communities/black/index.html,Integrated,wave3:psc_ar4_equit
 GC-0223,PSC-staffing,communities/indigenous/fr.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0223,PSC-staffing,communities/indigenous/index.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0223,PSC-staffing,equity-history/index.html,Integrated,wave3:psc_ar4_equity_funnel
+GC-0223,PSC-staffing,equity.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0223,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0223,PSC-staffing,staffing.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0223,PSC-staffing,women-femmes/index.html,Integrated,wave3:psc_ar4_equity_funnel
@@ -10624,6 +10641,7 @@ GC-0224,PSC-staffing,communities/black/index.html,Integrated,wave3:psc_ar4_equit
 GC-0224,PSC-staffing,communities/indigenous/fr.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0224,PSC-staffing,communities/indigenous/index.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0224,PSC-staffing,equity-history/index.html,Integrated,wave3:psc_ar4_equity_funnel
+GC-0224,PSC-staffing,equity.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0224,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0224,PSC-staffing,staffing.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0224,PSC-staffing,women-femmes/index.html,Integrated,wave3:psc_ar4_equity_funnel
@@ -10635,6 +10653,7 @@ GC-0225,PSC-staffing,communities/black/index.html,Integrated,wave3:psc_ar4_equit
 GC-0225,PSC-staffing,communities/indigenous/fr.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0225,PSC-staffing,communities/indigenous/index.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0225,PSC-staffing,equity-history/index.html,Integrated,wave3:psc_ar4_equity_funnel
+GC-0225,PSC-staffing,equity.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0225,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0225,PSC-staffing,staffing.html,Integrated,wave3:psc_ar4_equity_funnel
 GC-0225,PSC-staffing,women-femmes/index.html,Integrated,wave3:psc_ar4_equity_funnel
@@ -17791,6 +17810,7 @@ GC-0297,PSC-staffing,career-development/index.html,Integrated,wave3:psc_special_
 GC-0297,PSC-staffing,communities/black/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0297,PSC-staffing,communities/indigenous/fr.html,Integrated,wave3:psc_special_studies_ee
 GC-0297,PSC-staffing,communities/indigenous/index.html,Integrated,wave3:psc_special_studies_ee
+GC-0297,PSC-staffing,equity.html,Integrated,wave3:psc_special_studies_ee
 GC-0297,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0297,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-34e2d91ff058e7c4/d-i-package-spring-2024-ee-separation-trends-dsad7106-fr-1.docx.gz; data/register-gaps-2026-11/u-ef32657e34ff6fcd/d-i-package-spring-2024-ee-separation-trends-dsad7106-en-1.docx.gz
 GC-0297,PSC-staffing,reports.html,Integrated,wave3:psc_special_studies_ee
@@ -17802,6 +17822,7 @@ GC-0298,PSC-staffing,career-development/index.html,Integrated,wave3:psc_special_
 GC-0298,PSC-staffing,communities/black/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0298,PSC-staffing,communities/indigenous/fr.html,Integrated,wave3:psc_special_studies_ee
 GC-0298,PSC-staffing,communities/indigenous/index.html,Integrated,wave3:psc_special_studies_ee
+GC-0298,PSC-staffing,equity.html,Integrated,wave3:psc_special_studies_ee
 GC-0298,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0298,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-3109e12246ea48d3/separation-trends-for-emloyment-equity-designated-groups-psea-organisatiosn-2020-2021-fr.docx.gz; data/register-gaps-2026-11/u-6d3a207ec5ca5547/separation-trends-for-emloyment-equity-designated-groups-psea-organisations-2020-2021-en.docx.gz
 GC-0298,PSC-staffing,reports.html,Integrated,wave3:psc_special_studies_ee
@@ -17813,6 +17834,7 @@ GC-0299,PSC-staffing,career-development/index.html,Integrated,wave3:psc_special_
 GC-0299,PSC-staffing,communities/black/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0299,PSC-staffing,communities/indigenous/fr.html,Integrated,wave3:psc_special_studies_ee
 GC-0299,PSC-staffing,communities/indigenous/index.html,Integrated,wave3:psc_special_studies_ee
+GC-0299,PSC-staffing,equity.html,Integrated,wave3:psc_special_studies_ee
 GC-0299,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0299,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-1fa25bf59c0927e9/ee-promotion-rate-accessible-version-fr.docx.gz; data/register-gaps-2026-11/u-38298981196c224c/ee-promotion-rate-deck-fr.pptx.gz; data/register-gaps-2026-11/u-81218c9689f775eb/ee-promotion-rate-study-deck-en-.docx.pptx.gz; data/register-gaps-2026-11/u-af04fb001cd721ec/ee-promotion-rate-accessible-version-en.docx.gz
 GC-0299,PSC-staffing,reports.html,Integrated,wave3:psc_special_studies_ee
@@ -17824,6 +17846,7 @@ GC-0300,PSC-staffing,career-development/index.html,Integrated,wave3:psc_special_
 GC-0300,PSC-staffing,communities/black/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0300,PSC-staffing,communities/indigenous/fr.html,Integrated,wave3:psc_special_studies_ee
 GC-0300,PSC-staffing,communities/indigenous/index.html,Integrated,wave3:psc_special_studies_ee
+GC-0300,PSC-staffing,equity.html,Integrated,wave3:psc_special_studies_ee
 GC-0300,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0300,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-5ecbdf180b0ce6c3/employment-equity-promotion-rate-study-three-year-update-fr-2022.docx.gz; data/register-gaps-2026-11/u-a68440d313c2d0b0/employment-equity-promotion-rate-study-three-year-update-en-2022.docx.gz
 GC-0300,PSC-staffing,reports.html,Integrated,wave3:psc_special_studies_ee
@@ -17836,6 +17859,7 @@ GC-0301,PSC-staffing,communities/black/index.html,Integrated,wave3:psc_special_s
 GC-0301,PSC-staffing,communities/indigenous/fr.html,Integrated,wave3:psc_special_studies_ee
 GC-0301,PSC-staffing,communities/indigenous/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0301,PSC-staffing,data-catalogue.html,Citation only,GC-0301
+GC-0301,PSC-staffing,equity.html,Integrated,wave3:psc_special_studies_ee
 GC-0301,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0301,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-18d24b67f4cc2ba1/employment-equity-promotion-rate-study-five-year-update-2024-fr.docx.gz; data/register-gaps-2026-11/u-4863d2acd0ba3616/employment-equity-promotion-rate-study-five-year-update-2024-en-1.docx.gz
 GC-0301,PSC-staffing,reports.html,Integrated,wave3:psc_special_studies_ee
@@ -17847,6 +17871,7 @@ GC-0302,PSC-staffing,career-development/index.html,Integrated,wave3:psc_special_
 GC-0302,PSC-staffing,communities/black/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0302,PSC-staffing,communities/indigenous/fr.html,Integrated,wave3:psc_special_studies_ee
 GC-0302,PSC-staffing,communities/indigenous/index.html,Integrated,wave3:psc_special_studies_ee
+GC-0302,PSC-staffing,equity.html,Integrated,wave3:psc_special_studies_ee
 GC-0302,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0302,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-786953b8f8e0be82/non-advertised-appointments-by-employment-equity-designated-group-2020-2021_fr.docx.gz; data/register-gaps-2026-11/u-fcb850c75593d3da/non-advertised-appointments-by-employment-equity-designated-group-2020-2021_en.docx.gz
 GC-0302,PSC-staffing,reports.html,Integrated,wave3:psc_special_studies_ee
@@ -17858,6 +17883,7 @@ GC-0303,PSC-staffing,career-development/index.html,Integrated,wave3:psc_special_
 GC-0303,PSC-staffing,communities/black/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0303,PSC-staffing,communities/indigenous/fr.html,Integrated,wave3:psc_special_studies_ee
 GC-0303,PSC-staffing,communities/indigenous/index.html,Integrated,wave3:psc_special_studies_ee
+GC-0303,PSC-staffing,equity.html,Integrated,wave3:psc_special_studies_ee
 GC-0303,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0303,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-67bba186c8e0aa20/non-advertised-appointments-by-ee-group-2013-14-to-2022-23_en.docx.gz; data/register-gaps-2026-11/u-87e1bf1b22244616/non-advertised-appointments-by-ee-group-2013-14-to-2022-23_fr.docx.gz
 GC-0303,PSC-staffing,reports.html,Integrated,wave3:psc_special_studies_ee
@@ -17877,6 +17903,7 @@ GC-0306,PSC-staffing,career-development/index.html,Integrated,wave3:psc_special_
 GC-0306,PSC-staffing,communities/black/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0306,PSC-staffing,communities/indigenous/fr.html,Integrated,wave3:psc_special_studies_ee
 GC-0306,PSC-staffing,communities/indigenous/index.html,Integrated,wave3:psc_special_studies_ee
+GC-0306,PSC-staffing,equity.html,Integrated,wave3:psc_special_studies_ee
 GC-0306,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0306,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-4fd159d573f41aec/ee-representation-in-acting-appointments-en.docx.gz; data/register-gaps-2026-11/u-d7e50a4fba74d8e2/ee-representation-in-acting-appointments-fr-1.docx.gz
 GC-0306,PSC-staffing,reports.html,Integrated,wave3:psc_special_studies_ee
@@ -17888,6 +17915,7 @@ GC-0307,PSC-staffing,career-development/index.html,Integrated,wave3:psc_special_
 GC-0307,PSC-staffing,communities/black/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0307,PSC-staffing,communities/indigenous/fr.html,Integrated,wave3:psc_special_studies_ee
 GC-0307,PSC-staffing,communities/indigenous/index.html,Integrated,wave3:psc_special_studies_ee
+GC-0307,PSC-staffing,equity.html,Integrated,wave3:psc_special_studies_ee
 GC-0307,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0307,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-714b3285affd6e53/barrier-indigenous-recruitment-consultation-results-recommendations-fra.docx.gz; data/register-gaps-2026-11/u-a8010bafe9616cf6/barrier-indigenous-recruitment-consultation-results-recommendations-eng.docx.gz
 GC-0307,PSC-staffing,reports.html,Integrated,wave3:psc_special_studies_ee
@@ -17899,6 +17927,7 @@ GC-0308,PSC-staffing,career-development/index.html,Integrated,wave3:psc_special_
 GC-0308,PSC-staffing,communities/black/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0308,PSC-staffing,communities/indigenous/fr.html,Integrated,wave3:psc_special_studies_ee
 GC-0308,PSC-staffing,communities/indigenous/index.html,Integrated,wave3:psc_special_studies_ee
+GC-0308,PSC-staffing,equity.html,Integrated,wave3:psc_special_studies_ee
 GC-0308,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0308,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-1576c4e92dad7541/di-package-citizenship-analysis-2022-2023_en-1.docx.gz; data/register-gaps-2026-11/u-e5c852e23c7620d6/di-package-citizenship-analysis-2022-2023_fr-1.docx.gz
 GC-0308,PSC-staffing,reports.html,Integrated,wave3:psc_special_studies_ee
@@ -17910,6 +17939,7 @@ GC-0309,PSC-staffing,career-development/index.html,Integrated,wave3:psc_special_
 GC-0309,PSC-staffing,communities/black/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0309,PSC-staffing,communities/indigenous/fr.html,Integrated,wave3:psc_special_studies_ee
 GC-0309,PSC-staffing,communities/indigenous/index.html,Integrated,wave3:psc_special_studies_ee
+GC-0309,PSC-staffing,equity.html,Integrated,wave3:psc_special_studies_ee
 GC-0309,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0309,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-46eac694d7ee7576/citizenship-of-applicants-and-external-appointments-period-of-2015-16-to-2020-21_en.docx.gz; data/register-gaps-2026-11/u-ef61d2129eee0ad4/citizenship-of-applicants-and-external-appointments-period-of-2015-16-to-2020-21__fr.docx.gz
 GC-0309,PSC-staffing,reports.html,Integrated,wave3:psc_special_studies_ee
@@ -17956,6 +17986,7 @@ GC-0318,PSC-staffing,career-development/index.html,Integrated,wave3:psc_special_
 GC-0318,PSC-staffing,communities/black/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0318,PSC-staffing,communities/indigenous/fr.html,Integrated,wave3:psc_special_studies_ee
 GC-0318,PSC-staffing,communities/indigenous/index.html,Integrated,wave3:psc_special_studies_ee
+GC-0318,PSC-staffing,equity.html,Integrated,wave3:psc_special_studies_ee
 GC-0318,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0318,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-060279e95b3d4d1f/staffing-update-report-april-september-2022-fr-opengov.docx.gz; data/register-gaps-2026-11/u-c54647fcdc14423a/staffing-update-report-april-september-2022-en-opengov.docx.gz
 GC-0318,PSC-staffing,reports.html,Integrated,wave3:psc_special_studies_ee
@@ -17967,6 +17998,7 @@ GC-0319,PSC-staffing,career-development/index.html,Integrated,wave3:psc_special_
 GC-0319,PSC-staffing,communities/black/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0319,PSC-staffing,communities/indigenous/fr.html,Integrated,wave3:psc_special_studies_ee
 GC-0319,PSC-staffing,communities/indigenous/index.html,Integrated,wave3:psc_special_studies_ee
+GC-0319,PSC-staffing,equity.html,Integrated,wave3:psc_special_studies_ee
 GC-0319,PSC-staffing,racialized-racises/index.html,Integrated,wave3:psc_special_studies_ee
 GC-0319,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-78e2664a59e1eacb/accessible-22022-staffing-update-report-october-2021-march-2022-en.docx.gz; data/register-gaps-2026-11/u-a5272e9150861486/accessible-22022-staffing-update-report-october-2021-march-2022-fr.docx.gz
 GC-0319,PSC-staffing,reports.html,Integrated,wave3:psc_special_studies_ee
@@ -18113,7 +18145,8 @@ GC-0341,TBS-EE-reports,department-of-finance-canada/index.html,Integrated,wave4:
 GC-0341,TBS-EE-reports,department-of-justice-canada/index.html,Integrated,wave4:tbs_dept_women_2025 (department profile)
 GC-0341,TBS-EE-reports,elections-canada/index.html,Integrated,wave4:tbs_dept_women_2025 (department profile)
 GC-0341,TBS-EE-reports,environment-and-climate-change-canada/index.html,Integrated,wave4:tbs_dept_women_2025 (department profile)
-GC-0341,TBS-EE-reports,equity.html,Integrated,wave4:tbs_dept_women_2025
+GC-0341,TBS-EE-reports,equity-history/index.html,Integrated,wave4:tbs_dept_women_2025
+GC-0341,TBS-EE-reports,equity.html,Integrated,wave4:tbs_dept_women_2025; wave5:racialized_exec_subgroups
 GC-0341,TBS-EE-reports,esdc/index.html,Integrated,wave4:tbs_dept_women_2025 (department profile)
 GC-0341,TBS-EE-reports,federal-economic-development-agency-for-northern-ontario/index.html,Integrated,wave4:tbs_dept_women_2025 (department profile)
 GC-0341,TBS-EE-reports,federal-economic-development-agency-for-southern-ontario/index.html,Integrated,wave4:tbs_dept_women_2025 (department profile)
@@ -18150,6 +18183,7 @@ GC-0341,TBS-EE-reports,racialized-racises/index.html,Integrated,wave5:racialized
 GC-0341,TBS-EE-reports,rcmp-external-review-committee/index.html,Integrated,wave4:tbs_dept_women_2025 (department profile)
 GC-0341,TBS-EE-reports,register-copies.html,Download only,data/register-gaps-2026-11/u-95b4efef52e43578/page-snapshot.html.gz
 GC-0341,TBS-EE-reports,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave4:tbs_dept_women_2025 (department profile)
+GC-0341,TBS-EE-reports,reports.html,Integrated,wave5:racialized_exec_subgroups
 GC-0341,TBS-EE-reports,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated,wave4:tbs_dept_women_2025 (department profile)
 GC-0341,TBS-EE-reports,shared-services-canada/index.html,Integrated,wave4:tbs_dept_women_2025 (department profile)
 GC-0341,TBS-EE-reports,statistics-canada/index.html,Integrated,wave4:tbs_dept_women_2025 (department profile)
@@ -18159,6 +18193,7 @@ GC-0341,TBS-EE-reports,treasury-board-of-canada-secretariat/index.html,Integrate
 GC-0341,TBS-EE-reports,veterans-affairs-canada/index.html,Integrated,wave4:tbs_dept_women_2025 (department profile)
 GC-0341,TBS-EE-reports,veterans-review-and-appeal-board/index.html,Integrated,wave4:tbs_dept_women_2025 (department profile)
 GC-0341,TBS-EE-reports,women-and-gender-equality-canada/index.html,Integrated,wave4:tbs_dept_women_2025 (department profile)
+GC-0341,TBS-EE-reports,women-femmes/index.html,Integrated,wave4:tbs_dept_women_2025
 GC-0342,TBS-EE-reports,accessibility-inclusion/disability-data.html,Integrated,wave4:tbs_dept_ee_2017_2025
 GC-0342,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,accessibility-inclusion/duty-to-accommodate/get-help.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
@@ -19870,6 +19905,7 @@ GC-0354,TBS-EE-reports,environment-and-climate-change-canada/index.html,Citation
 GC-0354,TBS-EE-reports,environmental-protection-review-canada/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
 GC-0354,TBS-EE-reports,environmental-protection-tribunal-of-canada/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
 GC-0354,TBS-EE-reports,equity-history/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
+GC-0354,TBS-EE-reports,equity.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
 GC-0354,TBS-EE-reports,esdc/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
 GC-0354,TBS-EE-reports,explorer.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
 GC-0354,TBS-EE-reports,export-development-canada/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
@@ -19964,6 +20000,7 @@ GC-0354,TBS-EE-reports,register-copies.html,Download only,data/register-gaps-202
 GC-0354,TBS-EE-reports,registrar-of-the-supreme-court-of-canada/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
 GC-0354,TBS-EE-reports,registry-of-the-competition-tribunal/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
 GC-0354,TBS-EE-reports,registry-of-the-specific-claims-tribunal-of-canada/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
+GC-0354,TBS-EE-reports,reports.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
 GC-0354,TBS-EE-reports,royal-canadian-mint/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
 GC-0354,TBS-EE-reports,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html
 GC-0354,TBS-EE-reports,shared-services-canada/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html

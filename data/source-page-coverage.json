@@ -5622,6 +5622,8 @@
      "canadian-special-operations-forces-command/index.html",
      "canadian-transportation-agency/index.html",
      "canadian-war-museum/index.html",
+     "career-development/index-fr.html",
+     "career-development/index.html",
      "cbc-radio-canada/index.html",
      "chief-accessibility-officer-office-of-the/index.html",
      "cirnac/index.html",
@@ -5853,6 +5855,8 @@
      "canadian-special-operations-forces-command/index.html",
      "canadian-transportation-agency/index.html",
      "canadian-war-museum/index.html",
+     "career-development/index-fr.html",
+     "career-development/index.html",
      "cbc-radio-canada/index.html",
      "chief-accessibility-officer-office-of-the/index.html",
      "cirnac/index.html",
@@ -7050,10 +7054,12 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 2,
+   "integratedPages": 4,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
+     "career-development/index-fr.html",
+     "career-development/index.html",
      "equity.html",
      "staffing.html"
     ],
@@ -7786,10 +7792,12 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 2,
+   "integratedPages": 4,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
+     "career-development/index-fr.html",
+     "career-development/index.html",
      "equity.html",
      "staffing.html"
     ],
@@ -8017,10 +8025,12 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 2,
+   "integratedPages": 4,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
+     "career-development/index-fr.html",
+     "career-development/index.html",
      "equity.html",
      "staffing.html"
     ],
@@ -8302,6 +8312,8 @@
      "canadian-security-intelligence-service/index.html",
      "canadian-special-operations-forces-command/index.html",
      "canadian-war-museum/index.html",
+     "career-development/index-fr.html",
+     "career-development/index.html",
      "cbc-radio-canada/index.html",
      "chief-accessibility-officer-office-of-the/index.html",
      "communications-security-establishment/index.html",
@@ -8481,6 +8493,8 @@
      "canadian-special-operations-forces-command/index.html",
      "canadian-transportation-agency/index.html",
      "canadian-war-museum/index.html",
+     "career-development/index-fr.html",
+     "career-development/index.html",
      "cbc-radio-canada/index.html",
      "chief-accessibility-officer-office-of-the/index.html",
      "cirnac/index.html",
@@ -8696,6 +8710,8 @@
      "canadian-security-intelligence-service/index.html",
      "canadian-special-operations-forces-command/index.html",
      "canadian-war-museum/index.html",
+     "career-development/index-fr.html",
+     "career-development/index.html",
      "cbc-radio-canada/index.html",
      "chief-accessibility-officer-office-of-the/index.html",
      "communications-security-establishment/index.html",
@@ -12216,7 +12232,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 11,
+   "integratedPages": 12,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -12227,6 +12243,7 @@
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
      "equity-history/index.html",
+     "equity.html",
      "racialized-racises/index.html",
      "staffing.html",
      "women-femmes/index.html",
@@ -12240,7 +12257,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 11,
+   "integratedPages": 12,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -12251,6 +12268,7 @@
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
      "equity-history/index.html",
+     "equity.html",
      "racialized-racises/index.html",
      "staffing.html",
      "women-femmes/index.html",
@@ -12264,7 +12282,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 11,
+   "integratedPages": 12,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -12275,6 +12293,7 @@
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
      "equity-history/index.html",
+     "equity.html",
      "racialized-racises/index.html",
      "staffing.html",
      "women-femmes/index.html",
@@ -18728,7 +18747,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 10,
+   "integratedPages": 11,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -18738,6 +18757,7 @@
      "communities/black/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
+     "equity.html",
      "racialized-racises/index.html",
      "reports.html",
      "staffing.html",
@@ -18754,7 +18774,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 10,
+   "integratedPages": 11,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -18764,6 +18784,7 @@
      "communities/black/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
+     "equity.html",
      "racialized-racises/index.html",
      "reports.html",
      "staffing.html",
@@ -18780,7 +18801,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 10,
+   "integratedPages": 11,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -18790,6 +18811,7 @@
      "communities/black/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
+     "equity.html",
      "racialized-racises/index.html",
      "reports.html",
      "staffing.html",
@@ -18806,7 +18828,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 10,
+   "integratedPages": 11,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -18816,6 +18838,7 @@
      "communities/black/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
+     "equity.html",
      "racialized-racises/index.html",
      "reports.html",
      "staffing.html",
@@ -18832,7 +18855,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 10,
+   "integratedPages": 11,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -18842,6 +18865,7 @@
      "communities/black/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
+     "equity.html",
      "racialized-racises/index.html",
      "reports.html",
      "staffing.html",
@@ -18861,7 +18885,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 10,
+   "integratedPages": 11,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -18871,6 +18895,7 @@
      "communities/black/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
+     "equity.html",
      "racialized-racises/index.html",
      "reports.html",
      "staffing.html",
@@ -18887,7 +18912,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 10,
+   "integratedPages": 11,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -18897,6 +18922,7 @@
      "communities/black/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
+     "equity.html",
      "racialized-racises/index.html",
      "reports.html",
      "staffing.html",
@@ -18951,7 +18977,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 10,
+   "integratedPages": 11,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -18961,6 +18987,7 @@
      "communities/black/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
+     "equity.html",
      "racialized-racises/index.html",
      "reports.html",
      "staffing.html",
@@ -18977,7 +19004,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 10,
+   "integratedPages": 11,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -18987,6 +19014,7 @@
      "communities/black/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
+     "equity.html",
      "racialized-racises/index.html",
      "reports.html",
      "staffing.html",
@@ -19003,7 +19031,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 10,
+   "integratedPages": 11,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -19013,6 +19041,7 @@
      "communities/black/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
+     "equity.html",
      "racialized-racises/index.html",
      "reports.html",
      "staffing.html",
@@ -19029,7 +19058,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 10,
+   "integratedPages": 11,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -19039,6 +19068,7 @@
      "communities/black/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
+     "equity.html",
      "racialized-racises/index.html",
      "reports.html",
      "staffing.html",
@@ -19212,7 +19242,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 10,
+   "integratedPages": 11,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -19222,6 +19252,7 @@
      "communities/black/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
+     "equity.html",
      "racialized-racises/index.html",
      "reports.html",
      "staffing.html",
@@ -19238,7 +19269,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 10,
+   "integratedPages": 11,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -19248,6 +19279,7 @@
      "communities/black/index.html",
      "communities/indigenous/fr.html",
      "communities/indigenous/index.html",
+     "equity.html",
      "racialized-racises/index.html",
      "reports.html",
      "staffing.html",
@@ -19647,7 +19679,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 74,
+   "integratedPages": 77,
    "departmentProfiles": 65,
    "pages": {
     "Integrated": [
@@ -19655,11 +19687,14 @@
      "career-development/index.html",
      "communities/black/index.html",
      "communities/filipino/index.html",
+     "equity-history/index.html",
      "equity.html",
      "organizations.html",
      "racialized-racises/asian/fr.html",
      "racialized-racises/asian/index.html",
-     "racialized-racises/index.html"
+     "racialized-racises/index.html",
+     "reports.html",
+     "women-femmes/index.html"
     ],
     "Download only": [
      "register-copies.html"
@@ -21503,6 +21538,7 @@
      "environmental-protection-review-canada/index.html",
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/index.html",
+     "equity.html",
      "esdc/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -21596,6 +21632,7 @@
      "registrar-of-the-supreme-court-of-canada/index.html",
      "registry-of-the-competition-tribunal/index.html",
      "registry-of-the-specific-claims-tribunal-of-canada/index.html",
+     "reports.html",
      "royal-canadian-mint/index.html",
      "secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html",
      "shared-services-canada/index.html",
