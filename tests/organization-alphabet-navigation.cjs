@@ -19,9 +19,13 @@ async function verify(browser,lang,width){
     const alpha=page.locator('.org-alpha-index a[href="#org-alpha-A"]');
     const first=page.locator('#org-alpha-A');
     const second=page.locator('#org-alpha-C');
+    assert.equal(await first.evaluate(x=>x.open),true,'profile names are visible without first choosing a letter');
+    assert.equal(await second.evaluate(x=>x.open),true);
+    assert.equal(await first.locator('li a').first().isVisible(),true);
+    await first.locator('summary').click();
+    await second.locator('summary').click();
     assert.equal(await first.evaluate(x=>x.open),false);
     assert.equal(await second.evaluate(x=>x.open),false);
-    assert.equal(await first.locator('li a').first().isVisible(),false);
     const size=await alpha.boundingBox();
     assert.ok(size&&size.width>=44&&size.height>=44,'A–Z links must have mobile-size targets');
     await alpha.focus();
@@ -41,11 +45,13 @@ async function verify(browser,lang,width){
       await fresh.goto(direct.href,{waitUntil:'domcontentloaded'});
       await fresh.locator('#org-alpha-C li a').first().waitFor();
       assert.equal(await fresh.locator('#org-alpha-C').evaluate(x=>x.open),true);
-      assert.equal(await fresh.locator('#org-alpha-A').evaluate(x=>x.open),false,'on a fresh visit only the bookmarked group opens');
+      assert.equal(await fresh.locator('#org-alpha-A').evaluate(x=>x.open),true,'the default list is visible even on a fresh letter bookmark');
       assert.equal(new URL(fresh.url()).searchParams.get('lang'),lang);
     } finally {await fresh.close();}
     assert.equal(await page.locator('.org-alpha-index a').count(),21);
-    assert.equal(await page.locator('#static-org-directory details li a').count(),247);
+    assert.equal(await page.locator('#static-org-directory details li a').count(),246);
+    assert.equal(await page.locator('#static-org-directory details li:not([data-directory-alias]) a').count(),233);
+    assert.equal(await page.locator('a[href="youth/"]').count(),1);
     await page.locator('.org-alpha-index a[href="#org-alpha-I"]').click();
     const isc=page.locator('#org-alpha-I li a').filter({hasText:'Indigenous Services Canada'});
     assert.equal(await isc.count(),1);

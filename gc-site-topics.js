@@ -38,10 +38,10 @@
     cases: ['Decisions and case examples','Décisions et exemples de cas','recourse/cases/'],
     call: ['Clerk’s Call to Action','Appel à l’action du greffier','call-to-action.html'],
     plans: ['Departmental plans and commitments','Plans et engagements ministériels','departmental-plans-2026-27/'],
-    tracker: ['Track departmental commitments','Suivre les engagements ministériels','systemic-change/commitments-tracker/'],
+    tracker: ['Track departmental commitments','Suivre les engagements ministériels','call-to-action.html#commitments-tracker'],
     change: ['Systemic change tools','Outils de changement systémique','systemic-change/'],
-    decisions: ['Check a decision for equity impacts','Vérifier les effets d’une décision sur l’équité','systemic-change/decision-equity-check/'],
-    leaders: ['Manager’s equity toolkit','Trousse d’équité pour les gestionnaires','systemic-change/managers-equity-toolkit/'],
+    decisions: ['Check a decision for equity impacts','Vérifier les effets d’une décision sur l’équité','systemic-change/decision-tools/?tool=decision-equity-check'],
+    leaders: ['Manager’s equity toolkit','Trousse d’équité pour les gestionnaires','systemic-change/decision-tools/?tool=managers-equity-toolkit'],
     history: ['Federal public service equity history','Histoire de l’équité dans la fonction publique fédérale','equity-history/'],
     networks: ['History of employee networks','Histoire des réseaux d’employés','equity-history/employee-networks/'],
     networkGovernance: ['Changes in network governance','Évolution de la gouvernance des réseaux','equity-history/employee-networks/#governance'],
@@ -49,7 +49,7 @@
     finder: ['Filter datasets by organization, group or survey','Filtrer les jeux de données par organisation, groupe ou sondage','index.html?tool=guide#data-assistant'],
     reports: ['Reports and publications','Rapports et publications','reports.html'],
     library: ['Resource library','Bibliothèque de ressources','resource-library/'],
-    methods: ['Methodology and glossary','Méthodologie et glossaire','index.html#understand-data'],
+    methods: ['Words we use and how the numbers were worked out','Les mots que nous utilisons et comment les chiffres ont été calculés','sources.html#understand-data'],
     coverage: ['See which data are available','Voir quelles données sont disponibles','data-coverage.html']
   };
   // Each subtopic is one facet of its parent, not a required step. The default
