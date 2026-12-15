@@ -9,6 +9,8 @@ try{for(const [l,topicLabel,kind] of [['en','experience','txt'],['fr','experienc
  await page.goto(base+'agriculture-and-agri-food-canada/?lang='+l+'&group=Woman');
  const section=page.locator('#lang-'+l+' section[aria-labelledby="'+(l==='fr'?'guide-donnees':'data-guide')+'"]');
  await section.waitFor({state:'visible'});
+ await page.waitForFunction(l=>{const a=document.querySelector('#gce-global-shell .gce-global-ai-guide');if(!a)return false;const u=new URL(a.href);return u.hash==='#data-assistant'&&u.searchParams.get('gcaScope')==='org'&&u.searchParams.get('gcaOrg')==='Agriculture and Agri-Food Canada'&&u.searchParams.get('lang')===l;},l,{timeout:30000});
+ assert.equal(await page.locator('#gce-global-shell .gce-global-ai-guide').count(),1,'one contextual Site Assistant');
  const details=section.locator('details.gce-department-topic-finder');
  if(await details.count()){
   if(await details.getAttribute('open')===null)await details.locator(':scope > summary').click();
