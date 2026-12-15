@@ -20343,15 +20343,15 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 1,
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
-     "explorer.html"
+     "explorer.html",
+     "women-femmes/index.html"
     ],
     "Download only": [
-     "register-copies.html",
-     "women-femmes/index.html"
+     "register-copies.html"
     ],
     "Citation only": [
      "youth-and-students/index.html"
