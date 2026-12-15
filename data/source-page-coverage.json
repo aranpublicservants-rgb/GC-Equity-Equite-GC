@@ -10,8 +10,8 @@
   "Held or excluded": "Excluded in the source register, or held with a documented reason in data/source-page-holds.json."
  },
  "eligibleTotals": {
-  "Integrated": 231,
-  "Integrated (dedicated)": 86,
+  "Integrated": 232,
+  "Integrated (dedicated)": 85,
   "Download only": 0,
   "Citation only": 47,
   "Not integrated": 0,
@@ -19,8 +19,8 @@
   "eligible": 382
  },
  "allTotals": {
-  "Integrated": 231,
-  "Integrated (dedicated)": 86,
+  "Integrated": 232,
+  "Integrated (dedicated)": 85,
   "Download only": 0,
   "Citation only": 47,
   "Not integrated": 0,
@@ -859,10 +859,11 @@
    "name": "PSES 2022-23",
    "family": "PSES",
    "eligible": true,
-   "status": "Integrated (dedicated)",
-   "integratedPages": 1,
-   "departmentProfiles": 0,
+   "status": "Integrated",
+   "integratedPages": 52,
+   "departmentProfiles": 51,
    "pages": {
+    "Integrated": [],
     "Integrated (dedicated)": [
      "public-service-employee-survey/index.html"
     ],

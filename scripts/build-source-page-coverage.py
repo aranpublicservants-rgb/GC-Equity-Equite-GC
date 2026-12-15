@@ -49,6 +49,7 @@ CATALOG_MIN_IDS = 40
 NOT_READERS = {
     "data/source-register-status.json",
     "data/view-summaries.json",
+    "data/pses-2022-23/workload-organization-routing.json",
     "data/waves-dept-index.json",
     "assets/department-pages.json",
     "data/source-page-coverage.json",
@@ -119,6 +120,63 @@ def load_summaries():
     for key, path in reg.items():
         views = json.loads((ROOT / path).read_text(encoding="utf-8")).get("views", {})
         out[key] = {"path": path, "views": {vid: v.get("sourceIds") or [] for vid, v in views.items()}}
+    return out
+
+
+WORKLOAD_ROUTE_REL = "data/pses-2022-23/workload-organization-routing.json"
+WORKLOAD_VALUE_REL = "data/pses-2022-23/workload-comparisons.json"
+
+
+def workload_profile_mounts():
+    """Count only actual canonical GC-0053 profile mounts, never every loader."""
+    route_bytes = (ROOT / WORKLOAD_ROUTE_REL).read_bytes()
+    route = json.loads(route_bytes)
+    value_bytes = (ROOT / WORKLOAD_VALUE_REL).read_bytes()
+    value = json.loads(value_bytes)
+    depth = (ROOT / "assets/department-depth.js").read_text(encoding="utf-8")
+    page_loader = (ROOT / "assets/department-page.js").read_text(encoding="utf-8")
+    reader = (ROOT / "public-service-employee-survey/gc-workload-comparisons.js").read_text(encoding="utf-8")
+    if not (hashlib.sha256(route_bytes).hexdigest() in depth and
+            WORKLOAD_ROUTE_REL in depth and "gc-workload-comparisons.js" in depth and
+            WORKLOAD_VALUE_REL in reader and hashlib.sha256(value_bytes).hexdigest() in reader and
+            "mountDepartmentWorkload" in reader):
+        raise ValueError("GC-0053 canonical route or reader identity has changed")
+    if any(d.get("source") != "GC-0053" or d.get("surveyPeriod") != "2022-23"
+           for d in (route, value)):
+        raise ValueError("GC-0053 has an unexpected source or period")
+    route_map = route["byPath"]
+    source_rows = value["rows"]
+    roster = {r["organizationCode"]: r for r in source_rows}
+    if len(roster) != len(source_rows) or len(set(route_map.values())) != len(route_map):
+        raise ValueError("GC-0053 repeats a publisher or canonical route assignment")
+    norm = lambda x: unicodedata.normalize("NFC", x).replace("’", "'").replace("‘", "'").replace("\u00a0", " ").strip().casefold()
+    profiles = json.loads(DEPT_PAGES.read_text(encoding="utf-8"))["organizations"]
+    canonical = {o["path"]: o for o in profiles}
+    crosswalk = json.loads((ROOT / "data/department-identity-crosswalk.json").read_text(encoding="utf-8"))["organizations"]
+    out = set()
+    for path, code in route_map.items():
+        if not re.fullmatch(r"[a-z0-9-]+/", path) or path not in canonical or type(code) is not int or code <= 0 or code not in roster:
+            raise ValueError(f"GC-0053 route has no canonical publisher row: {path}")
+        row, org = roster[code], canonical[path]
+        name_en, name_fr = map(norm, row["organizationName"])
+        exact = (name_en, name_fr) == (norm(org["en"]), norm(org["fr"]))
+        # CSE's explicit existing published PSES name is supported by the crosswalk.
+        cse = (code == 89 and org["id"] == "communications-security-establishment" and
+               sum(x["en"] == org["en"] and norm(x["fr"]) == name_fr and
+                   name_en in map(norm, x.get("sources", {}).get("psesDetailed", []))
+                   for x in crosswalk) == 1)
+        if not (exact or cse) or any(row[q]["pubLevel1id"] != str(code) for q in ("Q17", "Q72b")):
+            raise ValueError(f"GC-0053 publisher identity does not match {path}")
+        filename = path + "index.html"
+        html = (ROOT / filename).read_text(encoding="utf-8")
+        includes = {resolve(filename, s) for s in SCRIPT_SRC_RE.findall(html)}
+        if not ("assets/department-depth.js" in includes or
+                ("assets/department-page.js" in includes and "department-depth.js" in page_loader)):
+            raise ValueError(f"GC-0053 profile loader not found: {filename}")
+        for heading in ("experience", "experience-fr"):
+            if len(re.findall(r'<h2\b[^>]*\bid="' + heading + '"[^>]*>', html, re.I)) != 1:
+                raise ValueError(f"GC-0053 expected one {heading} section heading: {filename}")
+        out.add(filename)
     return out
 
 
@@ -307,6 +365,7 @@ def build():
 
     reader = Reader([s["path"] for s in summaries.values()])
     dept_views = dept_auto_views()
+    workload_mounts = workload_profile_mounts()
     catalogs = set()
     rel_map = {}  # (source, page) -> {status: [evidence]}
 
@@ -333,6 +392,9 @@ def build():
             for w, v in dept_views[page]:
                 for sid in view_sources.get((w, v), []):
                     add(sid, page, "Integrated", f"{w}:{v} (department profile)")
+
+        if page in workload_mounts:
+            add("GC-0053", page, "Integrated", WORKLOAD_VALUE_REL + " (department profile)")
 
         # Dedicated readers: page scripts and inline code.
         data_refs = {m.group(1) for m in DATA_REF_RE.finditer(re.sub(r"\bhref=\"[^\"]*\"", "", text))}
