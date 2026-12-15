@@ -315,6 +315,88 @@ def barrier_dedicated_evidence(page, text):
             yield sid, "data/" + filename
 
 
+# Compact, checked witnesses for two existing 2024 PSES readers. The publisher
+# shards are not read here; unrelated reader pages are not candidates.
+PSES_NAMED_READERS = {
+    "isc/black-employees/index.html": {
+        "id": "GC-0077", "anchor": "matched-workplace-comparisons",
+        "mount": r'<div\b[^>]*\bdata-mwc-output(?=[\s=>])',
+        "src": "matched-comparisons.js",
+        "script": "isc/black-employees/matched-comparisons.js",
+        "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv",
+        "hosted": "pses-data:pses/pses-2024/EEINFODV",
+        "tokens": (
+            "'GC-0077': ['7f625e97-9d02-4c12-a756-1ddebb50e69f', 'fa2dc381-0d55-44d8-8d1d-3fb2f7f2b9f8'",
+            "sourceId !== config.sourceId", "baseStatus !== config.baseStatus",
+            "fetch(new URL('../data/isc-black-matched-comparisons.json?",
+            "download(active,selected)", "response.json()",
+        ),
+        "inputs": {
+            "isc/data/isc-black-matched-comparisons.json":
+                "8b43f2bc8cc7ee36934f024bb5562b5f72b36f2ea069d1233d6e798847a1a018",
+        },
+    },
+    "branch-equity.html": {
+        "id": "GC-0078", "anchor": "branch-survey",
+        "mount": r'<div\b[^>]*\bid="branch-survey-tool"',
+        "src": "assets/branch-survey-themes.js",
+        "script": "assets/branch-survey-themes.js",
+        "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv",
+        "hosted": "pses-data:pses/pses-2024/EELEVEL2ID",
+        "tokens": (
+            'document.getElementById("branch-survey-tool")',
+            'req("assets/department-branch-index.json")',
+            'req("assets/department-branch-definitions.json")',
+            'req("data/pses-2024-branches/"+org.id+".json.gz",controller.signal)',
+            'download("branch-"+state.org+"-"+q.id',
+            'a.download=name+"-"+t("en","fr")+".csv"',
+        ),
+        "inputs": {
+            "assets/department-branch-definitions.json":
+                "1703bc9fff9286fcbe1f26eb34511e4a820303ad894406e391efa1c1ae65a0e0",
+            "assets/department-branch-index.json":
+                "137aec9804ddc9fda5cdd4d7a5b8a27c410048b18fa95e2426866dfebdba1bbd",
+            "data/pses-2024-branches/17.json.gz":
+                "adb11061e1e15232cc961d2a6c12857d83d51dd9e49039b62e71b8d3266ad687",
+        },
+    },
+}
+
+
+def pses_named_evidence(page, text, sources_by_id):
+    spec = PSES_NAMED_READERS.get(page)
+    if spec is None:
+        return ()
+    sid = spec["id"]
+
+    def unverified(reason):
+        print(f"{sid} {page}: named reader not counted ({reason}); "
+              "existing catalogue checks still apply", file=sys.stderr)
+        return ()
+
+    record = sources_by_id.get(sid, {})
+    if (record.get("source") != spec["source"] or record.get("approved") is not True
+            or record.get("verified") != "partition-manifest-hash" or record.get("excluded")
+            or spec["hosted"] not in (record.get("hosted") or ())):
+        return unverified("publisher source or verified register scope changed")
+    markup = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    block = named_region_markup(markup, spec["anchor"])
+    if block is None or not re.search(spec["mount"], block):
+        return unverified("named section or reader mount missing")
+    if not re.search(rf'<script\b[^>]*\bsrc="{re.escape(spec["src"])}(?:\?[^"]*)?"', markup):
+        return unverified("dedicated reader not included")
+    try:
+        reader = (ROOT / spec["script"]).read_text(encoding="utf-8")
+        if not all(token in reader for token in spec["tokens"]):
+            return unverified("reader data or scoped CSV path changed")
+        for path, digest in spec["inputs"].items():
+            if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
+                return unverified(f"derived witness changed: {path}")
+    except (OSError, UnicodeError) as exc:
+        return unverified(f"reader or derived witness unavailable: {getattr(exc, 'filename', None) or 'invalid UTF-8'}")
+    return tuple((sid, path) for path in spec["inputs"])
+
+
 # This table is built inline, so it has no reader script for the crawler to find.
 WOMEN_EXECUTIVE_ARCHIVE_HASHES = {
     "en": "f65980011853eaef007c555d8edf131c8a5022af7013e5ab6e2426cc19a05e5e",
@@ -355,6 +437,7 @@ def women_executive_evidence(page, text):
 def build():
     register = json.loads(REGISTER.read_text(encoding="utf-8"))
     rows = register["rows"]
+    sources_by_id = {r["id"]: r for r in rows}
     holds = json.loads(HOLDS.read_text(encoding="utf-8")).get("holds", {}) if HOLDS.exists() else {}
     summaries = load_summaries()
     view_sources = {(k, vid): ids for k, s in summaries.items() for vid, ids in s["views"].items()}
@@ -422,6 +505,9 @@ def build():
         for sid, data_path in barrier_dedicated_evidence(page, text):
             if (ROOT / data_path).is_file():
                 add(sid, page, "Integrated (dedicated)", data_path)
+
+        for sid, data_path in pses_named_evidence(page, text, sources_by_id):
+            add(sid, page, "Integrated (dedicated)", data_path)
 
         for path in women_executive_evidence(page, text):
             add("GC-0350", page, "Integrated (dedicated)", path)
