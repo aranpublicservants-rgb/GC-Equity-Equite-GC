@@ -71,7 +71,7 @@ test('Frozen exact named destinations: canonical paths, both languages, ambiguit
  const a=api(),directory=json('website-directory/routes.json');
  const {fixture,resolve}=loadNamedDestinationContract(root,registry,directory);
  const exact=a.exactNavigationMap(registry,directory);
- for(const [lang,q,frozen] of fixture.cases){const expected=resolve(lang,q,frozen)?.to??frozen;const d=exact.get(a.norm(q));assert.ok(d,lang+': '+q);assert.equal(d.url,expected,q);assert.ok(a.allowed(d),q);assert.ok(fs.existsSync(path.join(root,expected.endsWith('/')?expected+'index.html':expected)),q+' missing route');assert.equal(a.preferExact([{url:'index.html'}],d)[0].url,expected,q);}
+ for(const [lang,q,frozen] of fixture.cases){const expected=resolve(lang,q,frozen)?.to??frozen;const d=exact.get(a.norm(q));assert.ok(d,lang+': '+q);assert.equal(d.url,expected,q);assert.ok(a.allowed(d),q);const route=expected.split(/[?#]/,1)[0];assert.ok(fs.existsSync(path.join(root,route.endsWith('/')?route+'index.html':route)),q+' missing route');assert.equal(a.preferExact([{url:'index.html'}],d)[0].url,expected,q);}
  for(const {q} of fixture.ambiguous)assert.equal(exact.get(a.norm(q)),undefined,q+' ambiguous');
  for(const q of fixture.negative)assert.equal(exact.get(a.norm(q)),undefined,q+' negative control');
 });

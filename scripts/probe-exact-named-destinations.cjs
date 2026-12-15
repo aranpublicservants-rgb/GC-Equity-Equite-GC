@@ -38,7 +38,7 @@ const named=fixture.cases.map(([lang,q,want])=>{
  }
  return {lang,q,want:expected,before,after};
 });
-assert.equal(migrated.length,4);
+assert.equal(migrated.length,6);
 for(const {q,paths} of fixture.ambiguous)assert(!exact.has(a.norm(q)),'Ambiguous reviewed query became an exact override: '+q+' ('+paths.join(', ')+')');
 for(const q of fixture.negative)assert(!exact.has(a.norm(q)),'Negative control became an exact override: '+q);
 const old=new Function(probe.slice(probe.indexOf('const A='),probe.indexOf('const idx='))+'return [Q,Q2];')();

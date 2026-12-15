@@ -7,8 +7,14 @@
       "from": "bank-of-canada-museum/",
       "to": "bank-of-canada/",
       "queries": [
-        ["en", "Bank of Canada Museum"],
-        ["fr", "Musée de la Banque du Canada"]
+        [
+          "en",
+          "Bank of Canada Museum"
+        ],
+        [
+          "fr",
+          "Musée de la Banque du Canada"
+        ]
       ],
       "publisherUrls": [
         "https://www.bankofcanadamuseum.ca/",
@@ -19,12 +25,34 @@
       "from": "environmental-protection-review-canada/",
       "to": "environmental-protection-tribunal-of-canada/",
       "queries": [
-        ["en", "Environmental Protection Review Canada"],
-        ["fr", "Révision de la protection de l'environnement Canada"]
+        [
+          "en",
+          "Environmental Protection Review Canada"
+        ],
+        [
+          "fr",
+          "Révision de la protection de l'environnement Canada"
+        ]
       ],
       "publisherUrls": [
         "https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/review.html",
         "https://www.canada.ca/fr/environnement-changement-climatique/services/registre-environnemental-loi-canadienne-protection/examen.html"
+      ]
+    }
+  ],
+  "forwardRetirements": [
+    {
+      "from": "companion-sites/",
+      "to": "website-directory/#browse",
+      "queries": [
+        [
+          "en",
+          "Websites and tools"
+        ],
+        [
+          "fr",
+          "Sites Web et outils par thème"
+        ]
       ]
     }
   ]

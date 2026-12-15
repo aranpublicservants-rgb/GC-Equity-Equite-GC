@@ -35,7 +35,25 @@ function loadNamedDestinationContract(root,reg,dir){
    migrations.set(key,{from,to});
   }
  }
- assert.equal(migrations.size,4);
+ const forwards=contract.forwardRetirements??[];
+ assert(forwards.length<=1,'This contract permits one approved directory forward retirement');
+ for(const {from,to,queries} of forwards){
+  assert.equal(from,'companion-sites/');
+  assert.equal(to,'website-directory/#browse');
+  assert(!froms.has(from)&&!tos.has(to));
+  assert(!fs.existsSync(path.join(root,from,'index.html')),'Retired forward file is still present');
+  assert(!reg.organizations.some(o=>o.path===from)&&!dir.some(r=>r.path===from),'Retired forward remains indexed');
+  assert(dir.some(r=>r.path==='website-directory/'),'The directory root stopped being discoverable');
+  assert(/\bid="browse"/.test(read('website-directory/index.html')),'Missing canonical directory browse anchor');
+  assert.deepEqual(queries,[['en','Websites and tools'],['fr','Sites Web et outils par thème']]);
+  for(const [lang,q] of queries){
+   const key=tupleKey(lang,q,from);
+   assert(!migrations.has(key)&&fixture.cases.filter(x=>tupleKey(...x)===key).length===1,'Forward migration must match one frozen case');
+   migrations.set(key,{from,to});
+  }
+  froms.add(from);tos.add(to);
+ }
+ assert.equal(migrations.size,4+2*forwards.length);
  for(const from of froms)assert(!tos.has(from),'Chained or circular migrations are not in scope');
  return {fixture, resolve(lang,q,want){return migrations.get(tupleKey(lang,q,want));}};
 }
