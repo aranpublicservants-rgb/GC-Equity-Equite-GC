@@ -9,6 +9,21 @@
 <link rel="stylesheet" href="../tools.css?v=20261122-2">
 <script>if(new URLSearchParams(location.search).get("lang")==="fr")document.documentElement.lang="fr";</script>
 <link rel="stylesheet" href="../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><script src="../../assets/workplace-support-nav.js?v=20261202-1" defer data-gce-support-nav></script><link rel="stylesheet" href="../../assets/aran-shell.css?v=20261214-shell2" data-gce-aran="aran-shell.css"><link rel="stylesheet" href="../../assets/aran-design.css?v=20261214-shell2" data-gce-aran="aran-design.css"><link rel="stylesheet" href="../../assets/aran-pages.css?v=20261214-shell2" data-gce-aran="aran-pages.css"><script src="../../assets/aran-shell.js?v=20261214-shell2" defer data-gce-aran-shell="js"></script>
+<style>
+/* Match the site’s default light palette even when the device prefers dark.
+   Leave deliberate dark and high-contrast selections to the shared controls. */
+html[data-tool="invisible-work-project"]:not([data-theme="dark"],[data-theme="contrast"],[data-gce-display-theme="dark"],[data-gce-display-theme="contrast"],[data-contrast="on"],.dark,.hc,.high-contrast) body:not([data-theme="dark"],[data-theme="contrast"],.dark,.hc,.high-contrast) #app{
+  color-scheme:light;
+  --bg:#fff;--panel:#fff;--text:#173044;--muted:#486174;--line:#b9cad8;
+  --accent:#0a5795;--head:#eaf3fb;--soft:#eaf3fb;
+}
+html[data-tool="invisible-work-project"]:not([data-theme="dark"],[data-theme="contrast"],[data-gce-display-theme="dark"],[data-gce-display-theme="contrast"],[data-contrast="on"],.dark,.hc,.high-contrast) body:not([data-theme="dark"],[data-theme="contrast"],.dark,.hc,.high-contrast) #app>.site-header{
+  background:var(--head);color:var(--text);
+}
+html[data-tool="invisible-work-project"]:not([data-theme="dark"],[data-theme="contrast"],[data-gce-display-theme="dark"],[data-gce-display-theme="contrast"],[data-contrast="on"],.dark,.hc,.high-contrast) body:not([data-theme="dark"],[data-theme="contrast"],.dark,.hc,.high-contrast) #app>.site-header a{
+  color:var(--accent);
+}
+</style>
 </head>
 <body class="gce-aran gce-aran-pages">
 <div id="app">
