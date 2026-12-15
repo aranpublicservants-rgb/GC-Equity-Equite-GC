@@ -9,6 +9,10 @@ on:
       - tests/branch-anscount-states.cjs
       - tests/branch-anscount-dashboard.test.cjs
       - scripts/test-branch-counts.cjs
+      - assets/branch-survey-themes.js
+      - branch-equity.html
+      - tests/branch-equity-page-states.cjs
+      - tests/branch-survey-themes.test.cjs
       - .github/workflows/branch-anscount-states.yml
 permissions:
   contents: read
@@ -36,6 +40,12 @@ jobs:
         env:
           GCE_H04_SHOTS: ${{ runner.temp }}/h04-shots
         run: node tests/branch-anscount-states.cjs
+      - name: Branch equity page states in English and French at 390px and 1280px
+        env:
+          GCE_H04_SHOTS: ${{ runner.temp }}/h04-shots
+        run: |
+          node --test tests/branch-survey-themes.test.cjs
+          node tests/branch-equity-page-states.cjs
       - name: Keep screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4
