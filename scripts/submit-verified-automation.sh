@@ -22,7 +22,7 @@ fi
 # Full derived-index generators need not open a PR for failed candidates.
 # Other workflows can contain distinct source changes; retain their review history.
 generated_only=false
-case "$kind" in source-checksums|page-search|neural-search) generated_only=true ;; esac
+case "$kind" in source-checksums|page-search|neural-search|findings) generated_only=true ;; esac
 pr=''
 open_candidate() {
   git push origin "HEAD:refs/heads/$branch"
@@ -63,7 +63,7 @@ if "$generated_only"; then
       add[] | select(.number < $newest and .title == $title)
       | select(.head.ref | startswith($prefix))
       | select(.head.repo.full_name == $repo)
-      | select(.user.login == "app/github-actions" or .user.login == "github-actions[bot]")
+      | select(.user.login == "app/github-actions" or .user.login == "github-actions[bot]" or .user.login == "github-actions")
       | [.number,.head.ref,.head.sha] | @tsv')"
   while IFS=$(printf '\t') read -r number old_branch old_sha; do
     [[ -n "$number" ]] || continue
@@ -78,7 +78,7 @@ if "$generated_only"; then
     safe=true
     while IFS= read -r path; do
       case "$kind:$path" in
-        page-search:assets/local-search-pages.json|page-search:data/checksums.sha256|neural-search:assets/semantic-vectors.json|neural-search:data/checksums.sha256|source-checksums:assets/assistant-catalogue.json|source-checksums:assets/assistant-catalogue.json.gz|source-checksums:data/checksums.sha256|source-checksums:data/source-register-status.json|source-checksums:data-coverage.html|source-checksums:register-copies.html|source-checksums:data/register-gap-triage.json|source-checksums:docs/register-gap-triage.md) ;;
+        findings:assets/department-key-findings.json|findings:assets/department-key-findings/*|findings:data/checksums.sha256|page-search:assets/local-search-pages.json|page-search:data/checksums.sha256|neural-search:assets/semantic-vectors.json|neural-search:data/checksums.sha256|source-checksums:assets/assistant-catalogue.json|source-checksums:assets/assistant-catalogue.json.gz|source-checksums:data/checksums.sha256|source-checksums:data/source-register-status.json|source-checksums:data-coverage.html|source-checksums:register-copies.html|source-checksums:data/register-gap-triage.json|source-checksums:docs/register-gap-triage.md) ;;
         *) safe=false ;;
       esac
     done <<< "$old_paths"
