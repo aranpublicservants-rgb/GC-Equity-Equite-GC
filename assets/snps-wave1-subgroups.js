@@ -103,6 +103,23 @@
     return dataPromise;
   }
 
+  let historicalPromise = null;
+  function loadHistorical() {
+    if (!historicalPromise) {
+      historicalPromise = fetch(new URL("data/snps-2023-subgroup-barriers.json", BASE)).then(async response => {
+        if (!response.ok) throw new Error("Historical staffing survey unavailable");
+        const raw = await response.arrayBuffer();
+        const bytes = [...new Uint8Array(await crypto.subtle.digest("SHA-256", raw))];
+        if (raw.byteLength !== 27922 || bytes.map(n => n.toString(16).padStart(2, "0")).join("") !==
+          "8ef785a29e865169417b55e7d391024e931c3793efe298e84530fc2da1823c04") {
+          throw new Error("Historical staffing survey did not match verified source");
+        }
+        return JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(raw));
+      });
+    }
+    return historicalPromise;
+  }
+
   function downloadCsv(filename, headers, rows) {
     const body = "\ufeff" + [headers, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n");
     const blob = new Blob([body], { type: "text/csv;charset=utf-8" });
@@ -126,10 +143,19 @@
       view: allowedViews[0] || "vmsub",
       org: FPS,
       measure: "STA_14A",
+      historyAnswer: 0,
     };
 
+    const queryView = new URLSearchParams(location.search).get('staffing-subgroup');
+    if (mount.id === "snps-wave1-subgroups" && ["vmsub2023", "disability2023"].includes(queryView) && allowedViews.includes(queryView)) {
+      state.view = queryView;
+    }
     const viewCatalog = {
       vmsub: { kind: "dim", en: "Visible minority subgroups (SNPS 2025, GC-0165)", fr: "Sous-groupes de minorités visibles (SDIP 2025, GC-0165)" },
+      vmsub2023: { kind: "history", family: "racialized",
+        en: "Staffing barriers by racialized subgroup (2023)", fr: "Obstacles à la dotation par sous-groupe racisé (2023)" },
+      disability2023: { kind: "history", family: "disability",
+        en: "Staffing barriers by disability response (2023)", fr: "Obstacles à la dotation selon les réponses à la question sur le handicap (2023)" },
       indsub: { kind: "dim", en: "Indigenous subgroups (SNPS 2025, GC-0166)", fr: "Sous-groupes autochtones (SDIP 2025, GC-0166)" },
       disability: { kind: "dim", en: "Type of disability (SNPS 2025, GC-0167)", fr: "Type d'incapacité (SDIP 2025, GC-0167)" },
       orient: { kind: "dim", en: "Sexual orientation (SNPS 2025, GC-0161)", fr: "Orientation sexuelle (SDIP 2025, GC-0161)" },
@@ -138,7 +164,154 @@
       ind_trend: { kind: "trend", en: "Indigenous and Indigenous subgroups: 2023 vs 2025 (GC-0125, GC-0141, GC-0147, GC-0166)", fr: "Autochtones et sous-groupes autochtones : 2023 contre 2025 (GC-0125, GC-0141, GC-0147, GC-0166)" },
     };
 
+    function viewField(fr, uid) {
+      return allowedViews.length > 1
+        ? '<div class="gce-w1-field"><label for="' + uid + '-view">' + (fr ? "Série de données" : "Dataset cut") + '</label><select id="' + uid + '-view">' + allowedViews.map((v) => '<option value="' + esc(v) + '"' + (v === state.view ? " selected" : "") + ">" + esc(fr ? viewCatalog[v].fr : viewCatalog[v].en) + "</option>").join("") + "</select></div>"
+        : "";
+    }
+
+    function connectView(uid) {
+      const control = mount.querySelector("#" + uid + "-view");
+      if (control) control.addEventListener("change", () => {
+        state.view = control.value;
+        render();
+        document.getElementById(uid + "-view")?.focus({preventScroll:true});
+      });
+    }
+
+    const historyLabels = {
+      racialized: {
+        en: "Staffing barriers by racialized subgroup (2023)",
+        fr: "Obstacles à la dotation par sous-groupe racisé (2023)"
+      },
+      disability: {
+        en: "Staffing barriers by disability response (2023)",
+        fr: "Obstacles à la dotation selon les réponses à la question sur le handicap (2023)"
+      }
+    };
+    function renderHistorical() {
+      const expectedView = state.view;
+      const family = viewCatalog[expectedView].family;
+      const fr = isFr(mount);
+      const lang = fr ? 1 : 0;
+      const uid = mount.id;
+      const text = (en, french) => fr ? french : en;
+      const title = historyLabels[family][fr ? "fr" : "en"];
+      const source = text(
+        "https://www.canada.ca/en/public-service-commission/services/staffing-and-non-partisanship-survey/2023-staffing-non-partisanship-survey.html",
+        "https://www.canada.ca/fr/commission-fonction-publique/services/sondage-dotation-et-impartialite-politique/sondage-dotation-impartialite-politique-2023.html"
+      );
+      const report = text(
+        "https://www.canada.ca/en/public-service-commission/services/publications/2023-staffing-non-partisanship-survey-report-results-federal-public-service.html",
+        "https://www.canada.ca/fr/commission-fonction-publique/services/publications/sondage-dotation-impartialite-politique-2023-rapport-fonction-publique-federale.html"
+      );
+      const resource = text(
+        "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039",
+        "https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039"
+      );
+      const notPublished = text("Not published", "Non publié");
+      const status = mount.querySelector('[data-w1-history-status]');
+      let target = status;
+      if (!status || status.dataset.w1HistoryStatus !== expectedView || status.dataset.lang !== String(lang)) {
+        mount.className = "gce-w1-block";
+        mount.innerHTML =
+          '<div class="gce-w1-head"><' + headingTag + '>' + esc(title) + '</' + headingTag + '><p>' +
+          esc(text(
+            "People who took part in an advertised staffing process from September 16, 2022 to September 15, 2023 were asked whether bias or barriers put them at a disadvantage.",
+            "On a demandé aux personnes qui ont participé à un processus de dotation annoncé du 16 septembre 2022 au 15 septembre 2023 si des préjugés ou des obstacles les avaient désavantagées."
+          )) + '</p></div><div class="gce-w1-controls">' + viewField(fr, uid) +
+          '</div><div data-w1-history-status="' + esc(expectedView) + '" data-lang="' + lang + '"><p role="status">' +
+          esc(text("Loading published results…", "Chargement des résultats publiés…")) + '</p></div>';
+        connectView(uid);
+        target = mount.querySelector('[data-w1-history-status]');
+      }
+      loadHistorical().then((bundle) => {
+        if (state.view !== expectedView || isFr(mount) !== fr || !target.isConnected) return;
+        const view = bundle.families[family];
+        const allOrgs = bundle.organizations;
+        // Use the literal public-service label in this source, without renaming any employer.
+        const national = "Federal public service";
+        const all = allOrgs.map((org, index) => [org, index]);
+        const order = [...all].sort((a, b) => a[0][0] === national ? -1 : b[0][0] === national ? 1 : a[0][lang].localeCompare(b[0][lang], fr ? 'fr-CA' : 'en-CA'));
+        const selected = all.find(([org]) => org[0] === state.org) || all.find(([org]) => org[0] === national);
+        const groupLabel = text(family === "disability" ? "Disability response" : "Subgroup",
+          family === "disability" ? "Réponse sur le handicap" : "Sous-groupe");
+        const baseLabel = text("Weighted total for the question", "Total pondéré pour la question");
+        const weightLabel = text("Weighted total for this answer", "Total pondéré pour cette réponse");
+        const pctLabel = text("Share who gave this answer", "Proportion ayant choisi cette réponse");
+        const groupN = view.groups.length;
+        const measurement = (entry, asCSV) => entry === null ? (asCSV ? "" : notPublished) :
+          (asCSV ? String(entry / 10) : (entry / 10).toLocaleString(fr ? "fr-CA" : "en-CA",
+            { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + (fr ? " %" : "%"));
+        const weight = (entry) => entry === null ? notPublished : entry.toLocaleString(fr ? "fr-CA" : "en-CA");
+        const answer = state.historyAnswer;
+        const selection = (o) => view.groups.map((pair, index) => [pair, view.rows[o * groupN + index]]);
+        const rows = selection(selected[1]).map(([group, entry]) =>
+          '<tr><th scope="row">' + esc(group[lang]) + '</th><td class="gce-w1-num">' + esc(measurement(entry && entry[answer], false)) +
+          '</td><td class="gce-w1-num">' + esc(weight(entry && entry[4 + answer])) + '</td><td class="gce-w1-num">' +
+          esc(weight(entry && entry[3])) + '</td></tr>').join("");
+        const statusLabel = text("Publication status", "État de publication");
+        const organization = text("Organization", "Organisation");
+        const answerLabel = text("Answer", "Réponse");
+        const accessibleTitle = title + ": " + selected[0][lang] + ", " + bundle.answer_labels[answer][lang];
+        const focusedId = target.contains(document.activeElement) ? document.activeElement.id : "";
+        target.innerHTML =
+          '<div class="gce-w1-controls"><div class="gce-w1-field"><label for="' + uid + '-hist-org">' + esc(organization) +
+          '</label><select id="' + uid + '-hist-org">' + order.map(([g, i]) =>
+            '<option value="' + i + '"' + (i === selected[1] ? " selected" : "") + '>' + esc(g[lang]) + '</option>').join("") +
+          '</select></div><div class="gce-w1-field"><label for="' + uid + '-hist-answer">' + esc(answerLabel) +
+          '</label><select id="' + uid + '-hist-answer">' + bundle.answer_labels.slice(0,3).map((g, i) =>
+            '<option value="' + i + '"' + (i === answer ? " selected" : "") + '>' + esc(g[lang]) + '</option>').join('') +
+          '</select></div></div><div class="gce-w1-scroll" tabindex="0" role="region" aria-label="' + esc(accessibleTitle) +
+          '"><table class="gce-w1-table"><caption>' + esc(accessibleTitle) +
+          '</caption><thead><tr><th scope="col">' + esc(groupLabel) + '</th><th scope="col">' + esc(pctLabel) +
+          '</th><th scope="col">' + esc(weightLabel) + '</th><th scope="col">' + esc(baseLabel) +
+          '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+          '<div class="gce-w1-actions"><button type="button" class="gce-w1-btn" data-w1-hist-download>' +
+          esc(text("Download displayed results (CSV)", "Télécharger les résultats affichés (CSV)")) +
+          '</button><button type="button" class="gce-w1-btn secondary" data-w1-hist-all>' +
+          esc(text("Download all 2023 results in this view (CSV)", "Télécharger tous les résultats de 2023 de cette vue (CSV)")) + '</button></div>' +
+          '<p class="gce-w1-note">' + esc(text(
+            "Weights are used to calculate survey results. Weighted totals are not counts of people. Groups can overlap, so do not add them together. These are survey answers, not complaint or hiring outcomes. A result may not be published for a group.",
+            "Les résultats du sondage sont pondérés. Les totaux pondérés ne sont pas des nombres de personnes. Les groupes peuvent se chevaucher, alors ne les additionnez pas. Il s’agit de réponses au sondage, et non de décisions d’embauche ou de résultats de plaintes. Un résultat peut ne pas être publié pour un groupe."
+          )) + '</p><p class="gce-w1-note">' +
+          '<a href="' + esc(source) + '">' + esc(text("2023 survey questions", "Questions du sondage de 2023")) + '</a> · ' +
+          '<a href="' + esc(report) + '">' + esc(text("2023 survey report", "Rapport du sondage de 2023")) + '</a> · ' +
+          '<a href="' + esc(resource) + '">' + esc(text("Original published data", "Données originales publiées")) + '</a> (' + esc(view.source) + ').</p>';
+        if (fr) frTypo(target);
+        document.getElementById(uid + '-hist-org').addEventListener('change', (e) => {
+          state.org = allOrgs[Number(e.target.value)][0]; renderHistorical();
+        });
+        document.getElementById(uid + '-hist-answer').addEventListener('change', (e) => {
+          state.historyAnswer = Number(e.target.value); renderHistorical();
+        });
+        if (focusedId) document.getElementById(focusedId)?.focus({preventScroll:true});
+        const exportData = (complete) => {
+          const sourceId = text("Source ID", "Identifiant de la source");
+          const headers = [organization, groupLabel, answerLabel, pctLabel, weightLabel, baseLabel, statusLabel, sourceId,
+            text("Survey year", "Année du sondage"), text("Reference period starts", "Début de la période de référence"),
+            text("Reference period ends", "Fin de la période de référence")];
+          const groups = complete ? order : [selected];
+          const answers = complete ? [0, 1, 2] : [answer];
+          const selectedRows = groups.flatMap(([o, i]) => selection(i).flatMap(([g, entry]) =>
+            answers.map(a => [o[lang], g[lang], bundle.answer_labels[a][lang],
+              measurement(entry && entry[a], true), entry ? entry[4 + a] : '', entry ? entry[3] : '',
+              entry ? text("Published", "Publié") : notPublished, view.source, 2023, bundle.period_start, bundle.period_end])));
+          downloadCsv("gc-equity-staffing-barriers-2023-" + family + "-" + (complete ? "all" : "selected") + "-" + (fr ? "fr" : "en") + ".csv", headers, selectedRows);
+        };
+        target.querySelector('[data-w1-hist-download]').onclick = () => exportData(false);
+        target.querySelector('[data-w1-hist-all]').onclick = () => exportData(true);
+      }).catch(() => {
+        if (state.view !== expectedView || isFr(mount) !== fr || !target.isConnected) return;
+        target.innerHTML = '<p role="status">' + esc(text(
+          "The 2023 table is unavailable right now. You can still open the original survey data.",
+          "Le tableau de 2023 n’est pas accessible pour le moment. Vous pouvez toujours consulter les données originales du sondage."
+        )) + '</p><p><a href="' + esc(resource) + '">' + esc(text("Open published data", "Ouvrir les données publiées")) + '</a></p>';
+      });
+    }
+
     function render() {
+      if (viewCatalog[state.view]?.kind === "history") return renderHistorical();
       const fr = isFr(mount);
       const spec = viewCatalog[state.view] || viewCatalog.vmsub;
       const isTrend = spec.kind === "trend";
@@ -223,9 +396,7 @@
       const src23Href = isTrend ? (fr ? obj.source2023Fr : obj.source2023En) : null;
       const uid = mount.id || ("gce-w1-" + Math.random().toString(36).slice(2, 8));
 
-      const viewControl = allowedViews.length > 1
-        ? '<div class="gce-w1-field"><label for="' + uid + '-view">' + (fr ? "Série de données" : "Dataset cut") + '</label><select id="' + uid + '-view">' + allowedViews.map((v) => '<option value="' + esc(v) + '"' + (v === state.view ? " selected" : "") + ">" + esc(fr ? viewCatalog[v].fr : viewCatalog[v].en) + "</option>").join("") + "</select></div>"
-        : "";
+      const viewControl = viewField(fr, uid);
 
       const orgControl = '<div class="gce-w1-field"><label for="' + uid + '-org">' + (fr ? "Organisme (" + orgList.length + " publiés)" : "Organization (" + orgList.length + " published)") + '</label><select id="' + uid + '-org">' + orgList.map((o) => '<option value="' + esc(o) + '"' + (o === state.org ? " selected" : "") + ">" + esc(fr ? (data.orgLabelsFr[o] || o) : o) + "</option>").join("") + "</select></div>";
 
@@ -257,8 +428,7 @@
           " (" + esc(obj.registerId || obj.registerIds) + ").</p>";
       if (fr) frTypo(mount);
 
-      const vSel = mount.querySelector("#" + uid + "-view");
-      if (vSel) vSel.addEventListener("change", () => { state.view = vSel.value; render(); });
+      connectView(uid);
       const oSel = mount.querySelector("#" + uid + "-org");
       if (oSel) oSel.addEventListener("change", () => { state.org = oSel.value; render(); });
       const qSel = mount.querySelector("#" + uid + "-q");
