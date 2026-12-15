@@ -15,3 +15,7 @@ The four-area homepage (#1172) retained five forwarding URLs after tool consolid
 Static verification: each old href occurred exactly once; reversing all five replacements restored the exact original homepage. Checked the five forwarding files, canonical tabs and target anchor on the base. Existing homepage language routing uses URL.searchParams.set('lang', ...) and retains other query parameters and fragments. Browser behavior, full site checks, and deployment remain unverified until CI and publication.
 
 Coordination: #1186 touches unrelated companion-directory hrefs in the homepage; do not overwrite those changes. No deletion of old routes here. Check main and exact candidate CI before merge. No visual redesign or data change; ARAN visual pilot gate is unaffected.
+
+## Follow-up: homepage browser regression
+
+The exact previous candidate failed run 49451654235 with 44 physical pages versus 48 specialized destinations because four tools now use one canonical page and the commitments tracker is a section of Call to Action. Retain the 48-destination and no-duplicate assertions, recognizing only the four known decision-tool keys and commitments anchor as intentional distinct destinations. Update the exact bilingual link fixture; additionally open each of the four selected tabs and tracker from the actual home href in both languages at both widths. No other duplicate exception and no change to existing layout, keyboard, tooltip, directory, no-JS or Barrier Finder checks. Fresh rendered verification required; not published.
