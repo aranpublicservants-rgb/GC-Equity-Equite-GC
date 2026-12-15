@@ -131,7 +131,7 @@ async function verify(browser,lang,width){
     assert.equal(await accommodation.count(),1);
     assert.equal(await accommodation.evaluate(x=>new URL(x.href).pathname.endsWith('/duty-to-accommodate/')),true);
     assert.equal(await accommodation.isVisible(),true);
-    assert.match(await page.locator('.gce-hub-public .gce-public-independent').innerText(),lang==='fr'?/ressource indépendante/:/independent resource/);
+    assert.match(await page.locator('.gce-hub-resources .gce-public-independent').innerText(),lang==='fr'?/ressource indépendante/:/independent resource/);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'the updated third column does not introduce overflow');
     const assistant=page.locator('#gce-home-ai-guide');
     assert.equal((await assistant.textContent()).trim(),langs[lang].assistant);

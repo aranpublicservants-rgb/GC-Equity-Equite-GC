@@ -95,10 +95,15 @@ jobs:
                 if(!await page.locator('#public-topic-picker option').count()||!await page.locator('#org-topic-picker option').count())throw Error('Topic selectors missing');
                 if(!await page.locator('#public-organization-comparison table').count())throw Error('Department comparisons must be available on the main page');
                 await page.locator('#gce-supporting-tools > summary').click();
-                await page.locator('#understand-data summary').click();
-                if(!await page.locator('#understand-data table').isVisible())throw Error('The introductory source guide must open without leaving the page');
-                if(!/Staffing and Non-Partisanship Survey/.test(await page.locator('#understand-data').innerText()))throw Error('Survey abbreviations must be explained');
-                await page.locator('#understand-data summary').click();
+                const wordsLink=page.locator('.gce-words-link a[href*="sources.html#understand-data"]');
+                if(await wordsLink.count()!==1||!await wordsLink.isVisible())throw Error('The homepage must keep one short link to the source guide on the Sources page');
+                const guidePage=await ctx.newPage();
+                await guidePage.goto(addr+'sources.html?lang=en#understand-data');
+                const movedGuide=guidePage.locator('#understand-data');
+                if(!await movedGuide.evaluate(el=>el.open))await movedGuide.locator(':scope > summary').click();
+                if(!await movedGuide.locator('table').first().isVisible())throw Error('The introductory source guide must open on the Sources page');
+                if(!/Staffing and Non-Partisanship Survey/.test(await movedGuide.innerText()))throw Error('Survey abbreviations must be explained');
+                await guidePage.close();
                 await page.locator('#org-search').fill('Fisheries');
                 if(await page.locator('#org-picker option').count()!==2)throw Error('Organization search must narrow the list without selecting an employer');
                 if(await page.locator('#org-picker').inputValue())throw Error('Searching alone must not select an employer');
@@ -156,12 +161,11 @@ jobs:
                 await page.selectOption('#public-topic-picker','sources');
                 if(await page.locator('#public-topic-picker').inputValue()!=='sources'||!await page.locator('#public-data-library').isVisible())throw Error('Source topic navigation failed');
                 await page.selectOption('#public-topic-picker','all');
-                // Retain a real one-click topic-navigation check via the source guide's surviving staffing link.
-                if(!await supportingTools.evaluate(el=>el.open))await supportingTools.locator(':scope > summary').click();
-                const sourceGuide=page.locator('#understand-data');
-                if(!await sourceGuide.evaluate(el=>el.open))await sourceGuide.locator(':scope > summary').click();
-                await sourceGuide.locator('a[data-gce-scope="public"][data-gce-topic="staffing"]').click();
-                if(await page.locator('#public-topic-picker').inputValue()!=='staffing')throw Error('One-click topic navigation failed');
+                // Retain a real one-click topic-navigation check via the surviving workforce link.
+                const barrierStart=page.locator('#barrier-start');
+                if(!await barrierStart.evaluate(el=>el.open))await barrierStart.locator(':scope > summary').click();
+                await barrierStart.locator('a[data-gce-scope="public"][data-gce-topic="workforce"]').click();
+                if(await page.locator('#public-topic-picker').inputValue()!=='workforce')throw Error('One-click topic navigation failed');
                 await page.selectOption('#public-topic-picker','all');
 
                 await page.selectOption('#public-group-picker','i');
