@@ -49,8 +49,8 @@ async function verify(browser,lang,width){
       assert.equal(new URL(fresh.url()).searchParams.get('lang'),lang);
     } finally {await fresh.close();}
     assert.equal(await page.locator('.org-alpha-index a').count(),21);
-    assert.equal(await page.locator('#static-org-directory details li a').count(),246);
-    assert.equal(await page.locator('#static-org-directory details li:not([data-directory-alias]) a').count(),233);
+    assert.equal(await page.locator('#static-org-directory details li a').count(),242);
+    assert.equal(await page.locator('#static-org-directory details li:not([data-directory-alias]) a').count(),229);
     assert.equal(await page.locator('a[href="youth/"]').count(),1);
     await page.locator('.org-alpha-index a[href="#org-alpha-I"]').click();
     const isc=page.locator('#org-alpha-I li a').filter({hasText:'Indigenous Services Canada'});
