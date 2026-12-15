@@ -5,21 +5,26 @@ import gzip
 import hashlib
 import json
 import re
+from decimal import Decimal
 from collections import defaultdict
 from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--snps21', required=True, type=Path, help='Verified gzip archive of CFPPSC_SNPS21')
 parser.add_argument('--snps23', required=True, type=Path, help='Verified gzip archive of CFPPSC_SNPS23')
+parser.add_argument('--snps07', required=True, type=Path, help='Verified gzip archive of CFPPSC_SNPS07')
+parser.add_argument('--snps20', required=True, type=Path, help='Verified gzip archive of CFPPSC_SNPS20')
 parser.add_argument('--output', default=Path(__file__).resolve().parent.parent / 'data/snps-2023-subgroup-barriers.json', type=Path)
 args = parser.parse_args()
-raw_inputs = {21: args.snps21, 23: args.snps23}
+raw_inputs = {21: args.snps21, 23: args.snps23, 7: args.snps07, 20: args.snps20}
 if not __debug__:
     raise RuntimeError("Do not disable source verification")
 
 specs = {
     'racialized': ('GC-0140', 21, 'pg_05', 451308, '1629080d8cd47f081d555d671640adc82b7515cabcb4e3358d6590676e55ca2d', 11, 202),
     'disability': ('GC-0142', 23, 'dis_01', 533364, '5a3b7442cbc7cb26506ff9169c3d48e331f659dbf88aed6808672f01bd7696ae', 13, 289),
+    'region': ('GC-0127', 7, 'region1', 328224, '4582fdd68c2c411d3d987094acad36c148d5f77ad318cca0113e87959029fad5', 8, 428),
+    'religion': ('GC-0139', 20, 'pg_08', 492336, 'aaae1f4a03254e280a614ca57174340a264cd3a8d8513f5fa934dfceec3812e0', 12, 464),
 }
 answer_labels = (
     ('Yes', 'Oui'),
@@ -49,9 +54,9 @@ for family, (source, number, dim, count, digest, group_count, publication_count)
             assert index not in cells
             p, w = row['shr_w_resp'].strip(), row['total_w_resp'].strip()
             if p or w:
-                assert re.fullmatch(r'(?:0\.\d{3}|1\.000)', p)
+                assert re.fullmatch(r'(?:0(?:\.\d{1,3})?|1(?:\.0{1,3})?)', p)
                 assert re.fullmatch(r'(?:0|[1-9]\d*)', w)
-                cells[index] = [int(p.replace('.', '')), int(w)]
+                cells[index] = [int(Decimal(p) * 1000), int(w)]
             else:
                 cells[index] = None
         assert n == count
@@ -66,6 +71,11 @@ for family, (source, number, dim, count, digest, group_count, publication_count)
             values = seen[o,g]
             if values[0] is None:
                 payload.append(None)
+                continue
+            if values[3][1] == 0:
+                assert family in ('region', 'religion') and all(v == [0, 0] for v in values.values())
+                # Published literal zero weights, but a percentage has no base.
+                payload.append([0] * 7)
                 continue
             assert values[3][0]==1000 and values[3][1] > 0
             assert 998<=sum(values[a][0] for a in (0,1,2))<=1002

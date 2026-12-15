@@ -110,8 +110,8 @@
         if (!response.ok) throw new Error("Historical staffing survey unavailable");
         const raw = await response.arrayBuffer();
         const bytes = [...new Uint8Array(await crypto.subtle.digest("SHA-256", raw))];
-        if (raw.byteLength !== 27922 || bytes.map(n => n.toString(16).padStart(2, "0")).join("") !==
-          "8ef785a29e865169417b55e7d391024e931c3793efe298e84530fc2da1823c04") {
+        if (raw.byteLength !== 54296 || bytes.map(n => n.toString(16).padStart(2, "0")).join("") !==
+          "e5f888911412dcb370265ceaa38ed5d34bfa642a19e41d9b9694c8f84ab81346") {
           throw new Error("Historical staffing survey did not match verified source");
         }
         return JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(raw));
@@ -147,7 +147,7 @@
     };
 
     const queryView = new URLSearchParams(location.search).get('staffing-subgroup');
-    if (mount.id === "snps-wave1-subgroups" && ["vmsub2023", "disability2023"].includes(queryView) && allowedViews.includes(queryView)) {
+    if (mount.id === "snps-wave1-subgroups" && ["vmsub2023", "disability2023", "region2023", "religion2023"].includes(queryView) && allowedViews.includes(queryView)) {
       state.view = queryView;
     }
     const viewCatalog = {
@@ -156,6 +156,10 @@
         en: "Staffing barriers by racialized subgroup (2023)", fr: "Obstacles à la dotation par sous-groupe racisé (2023)" },
       disability2023: { kind: "history", family: "disability",
         en: "Staffing barriers by disability response (2023)", fr: "Obstacles à la dotation selon les réponses à la question sur le handicap (2023)" },
+      region2023: { kind: "history", family: "region",
+        en: "Staffing barriers by official work region (2023)", fr: "Obstacles à la dotation selon la région officielle de travail (2023)" },
+      religion2023: { kind: "history", family: "religion",
+        en: "Staffing barriers by religion response (2023)", fr: "Obstacles à la dotation selon la réponse sur la religion (2023)" },
       indsub: { kind: "dim", en: "Indigenous subgroups (SNPS 2025, GC-0166)", fr: "Sous-groupes autochtones (SDIP 2025, GC-0166)" },
       disability: { kind: "dim", en: "Type of disability (SNPS 2025, GC-0167)", fr: "Type d'incapacité (SDIP 2025, GC-0167)" },
       orient: { kind: "dim", en: "Sexual orientation (SNPS 2025, GC-0161)", fr: "Orientation sexuelle (SDIP 2025, GC-0161)" },
@@ -179,16 +183,6 @@
       });
     }
 
-    const historyLabels = {
-      racialized: {
-        en: "Staffing barriers by racialized subgroup (2023)",
-        fr: "Obstacles à la dotation par sous-groupe racisé (2023)"
-      },
-      disability: {
-        en: "Staffing barriers by disability response (2023)",
-        fr: "Obstacles à la dotation selon les réponses à la question sur le handicap (2023)"
-      }
-    };
     function renderHistorical() {
       const expectedView = state.view;
       const family = viewCatalog[expectedView].family;
@@ -196,7 +190,7 @@
       const lang = fr ? 1 : 0;
       const uid = mount.id;
       const text = (en, french) => fr ? french : en;
-      const title = historyLabels[family][fr ? "fr" : "en"];
+      const title = viewCatalog[expectedView][fr ? "fr" : "en"];
       const source = text(
         "https://www.canada.ca/en/public-service-commission/services/staffing-and-non-partisanship-survey/2023-staffing-non-partisanship-survey.html",
         "https://www.canada.ca/fr/commission-fonction-publique/services/sondage-dotation-et-impartialite-politique/sondage-dotation-impartialite-politique-2023.html"
@@ -210,6 +204,14 @@
         "https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039"
       );
       const notPublished = text("Not published", "Non publié");
+      const noWeightedResponses = text("No weighted responses", "Aucune réponse pondérée");
+      const scope = family === "region" ? text(
+        "The official work region is where respondents officially report for work, whether or not they physically work there. It is not where the staffing process took place.",
+        "La région indiquée est celle du bureau de travail officiel des répondants, même s’ils travaillent physiquement ailleurs. Elle n’indique pas où le processus de dotation s’est déroulé."
+      ) : family === "religion" ? text(
+        "The categories reflect how people answered the survey question about religion. The results do not show that religion caused the reported barriers.",
+        "Les catégories reflètent les réponses à la question du sondage sur la religion. Les résultats ne montrent pas que la religion a causé les obstacles signalés."
+      ) : "";
       const status = mount.querySelector('[data-w1-history-status]');
       let target = status;
       if (!status || status.dataset.w1HistoryStatus !== expectedView || status.dataset.lang !== String(lang)) {
@@ -219,7 +221,7 @@
           esc(text(
             "People who took part in an advertised staffing process from September 16, 2022 to September 15, 2023 were asked whether bias or barriers put them at a disadvantage.",
             "On a demandé aux personnes qui ont participé à un processus de dotation annoncé du 16 septembre 2022 au 15 septembre 2023 si des préjugés ou des obstacles les avaient désavantagées."
-          )) + '</p></div><div class="gce-w1-controls">' + viewField(fr, uid) +
+          )) + '</p>' + (scope ? '<p>' + esc(scope) + '</p>' : '') + '</div><div class="gce-w1-controls">' + viewField(fr, uid) +
           '</div><div data-w1-history-status="' + esc(expectedView) + '" data-lang="' + lang + '"><p role="status">' +
           esc(text("Loading published results…", "Chargement des résultats publiés…")) + '</p></div>';
         connectView(uid);
@@ -234,8 +236,13 @@
         const all = allOrgs.map((org, index) => [org, index]);
         const order = [...all].sort((a, b) => a[0][0] === national ? -1 : b[0][0] === national ? 1 : a[0][lang].localeCompare(b[0][lang], fr ? 'fr-CA' : 'en-CA'));
         const selected = all.find(([org]) => org[0] === state.org) || all.find(([org]) => org[0] === national);
-        const groupLabel = text(family === "disability" ? "Disability response" : "Subgroup",
-          family === "disability" ? "Réponse sur le handicap" : "Sous-groupe");
+        const familyLabels = {
+          disability: ["Disability response", "Réponse sur le handicap"],
+          region: ["Official work region", "Région officielle de travail"],
+          religion: ["Religion response", "Réponse sur la religion"],
+          racialized: ["Subgroup", "Sous-groupe"]
+        };
+        const groupLabel = familyLabels[family][lang];
         const baseLabel = text("Weighted total for the question", "Total pondéré pour la question");
         const weightLabel = text("Weighted total for this answer", "Total pondéré pour cette réponse");
         const pctLabel = text("Share who gave this answer", "Proportion ayant choisi cette réponse");
@@ -247,7 +254,7 @@
         const answer = state.historyAnswer;
         const selection = (o) => view.groups.map((pair, index) => [pair, view.rows[o * groupN + index]]);
         const rows = selection(selected[1]).map(([group, entry]) =>
-          '<tr><th scope="row">' + esc(group[lang]) + '</th><td class="gce-w1-num">' + esc(measurement(entry && entry[answer], false)) +
+          '<tr><th scope="row">' + esc(group[lang]) + '</th><td class="gce-w1-num">' + esc(entry && entry[3] === 0 ? noWeightedResponses : measurement(entry && entry[answer], false)) +
           '</td><td class="gce-w1-num">' + esc(weight(entry && entry[4 + answer])) + '</td><td class="gce-w1-num">' +
           esc(weight(entry && entry[3])) + '</td></tr>').join("");
         const statusLabel = text("Publication status", "État de publication");
@@ -274,7 +281,10 @@
           '<p class="gce-w1-note">' + esc(text(
             "Weights are used to calculate survey results. Weighted totals are not counts of people. Groups can overlap, so do not add them together. These are survey answers, not complaint or hiring outcomes. A result may not be published for a group.",
             "Les résultats du sondage sont pondérés. Les totaux pondérés ne sont pas des nombres de personnes. Les groupes peuvent se chevaucher, alors ne les additionnez pas. Il s’agit de réponses au sondage, et non de décisions d’embauche ou de résultats de plaintes. Un résultat peut ne pas être publié pour un groupe."
-          )) + '</p><p class="gce-w1-note">' +
+          )) + (family === "region" || family === "religion" ? ' ' + esc(text(
+            "When the weighted total is zero, no percentage can be interpreted. This is different from a result the publisher did not release.",
+            "Lorsque le total pondéré est nul, le pourcentage ne peut pas être interprété. Ce cas est distinct d’un résultat que la source n’a pas publié."
+          )) : '') + '</p><p class="gce-w1-note">' +
           '<a href="' + esc(source) + '">' + esc(text("2023 survey questions", "Questions du sondage de 2023")) + '</a> · ' +
           '<a href="' + esc(report) + '">' + esc(text("2023 survey report", "Rapport du sondage de 2023")) + '</a> · ' +
           '<a href="' + esc(resource) + '">' + esc(text("Original published data", "Données originales publiées")) + '</a> (' + esc(view.source) + ').</p>';
@@ -295,8 +305,8 @@
           const answers = complete ? [0, 1, 2] : [answer];
           const selectedRows = groups.flatMap(([o, i]) => selection(i).flatMap(([g, entry]) =>
             answers.map(a => [o[lang], g[lang], bundle.answer_labels[a][lang],
-              measurement(entry && entry[a], true), entry ? entry[4 + a] : '', entry ? entry[3] : '',
-              entry ? text("Published", "Publié") : notPublished, view.source, 2023, bundle.period_start, bundle.period_end])));
+              entry && entry[3] === 0 ? '' : measurement(entry && entry[a], true), entry ? entry[4 + a] : '', entry ? entry[3] : '',
+              entry ? (entry[3] === 0 ? noWeightedResponses : text("Published", "Publié")) : notPublished, view.source, 2023, bundle.period_start, bundle.period_end])));
           downloadCsv("gc-equity-staffing-barriers-2023-" + family + "-" + (complete ? "all" : "selected") + "-" + (fr ? "fr" : "en") + ".csv", headers, selectedRows);
         };
         target.querySelector('[data-w1-hist-download]').onclick = () => exportData(false);
