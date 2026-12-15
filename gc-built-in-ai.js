@@ -62,7 +62,7 @@ function exactNavigationMap(reg,rows){
   ['duty-to-accommodate/accessibility.html','Accessibility and plain-language statement','Déclaration sur l’accessibilité et le langage clair'],
   // Pages folded into a section of a main page; the old address forwards to that section.
   ['duty-to-accommodate/evidence.html','DTA Evidence Library','Bibliothèque de données sur les mesures d’adaptation'],
-  ['evidence-review.html','Evidence quality review: 50 checks','Examen de la qualité des données : 50 vérifications'],
+  ['data-coverage.html#evidence-review','Evidence quality review: 50 checks','Examen de la qualité des données : 50 vérifications'],
   ['fswep-browser.html','FSWEP public referral requests','Demandes de présentation de candidatures du PFETE'],
   ['recourse/companion/','Recourse Assistant','Assistant de recours'],
   ['where-data-agree-guide.html','How to use Where the data agree','Guide de l’outil Là où les données concordent']
