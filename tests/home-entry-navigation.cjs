@@ -2,8 +2,8 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 
 const langs={
-  en:{cards:['Departments and agencies','Equity groups','Equity across the federal public service'],sections:['Browse topics for departments and agencies','Browse topics for equity groups'],assistant:'Site Assistant',accommodation:'Duty to Accommodate'},
-  fr:{cards:['Ministères et organismes','Groupes visés par l’équité','Équité dans l’ensemble de la fonction publique fédérale'],sections:['Parcourir les sujets pour les ministères et organismes','Parcourir les sujets pour les groupes visés par l’équité'],assistant:'Assistant du site',accommodation:'Obligation d’adaptation'}
+  en:{cards:['Departments and agencies','Equity groups','The whole public service','Resources and tools'],sections:['Browse topics for departments and agencies','Browse topics for equity groups'],assistant:'Site Assistant',accommodation:'Duty to Accommodate'},
+  fr:{cards:['Ministères et organismes','Groupes visés par l’équité','L’ensemble de la fonction publique','Ressources et outils'],sections:['Parcourir les sujets pour les ministères et organismes','Parcourir les sujets pour les groupes visés par l’équité'],assistant:'Assistant du site',accommodation:'Obligation d’adaptation'}
 };
 const base=process.env.GCE_TEST_BASE_URL||'http://127.0.0.1:8371/';
 async function verifyPublicDataEntry(page,lang){
@@ -41,7 +41,7 @@ async function verify(browser,lang,width){
     await page.waitForFunction(({lang,first})=>document.documentElement.lang.startsWith(lang)&&document.querySelector('#gce-home-hub .gce-hub-card h2')?.textContent===first,{lang,first:langs[lang].cards[0]});
     const cards=page.locator('#gce-home-hub .gce-hub-card');
     assert.deepEqual(await cards.locator('h2').allTextContents(),langs[lang].cards);
-    assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(x=>new URL(x.href).hash)),['#department-data','#equity-groups','#equity-data']);
+    assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(x=>new URL(x.href).hash)),['#department-data','#equity-groups','#equity-data','#resources-and-tools']);
     const checks=require('./home-specialized-links.json');
     const french={
       'racism-hazard-prevention/':'racism-hazard-prevention/index-fr.html','career-development/':'career-development/index-fr.html','recourse/':'recourse/fr/',
@@ -54,7 +54,7 @@ async function verify(browser,lang,width){
     const destinations=specialized.map(p=>p.replace(/\/index\.html$/,'/').replace(/\/$/,''));
     const pages=destinations.filter(p=>p!==home.replace(/\/$/,''));
     assert.equal(new Set(pages).size,pages.length,'each actual page appears in only one homepage group');
-    assert.equal(pages.length,56,'all distinct specialized destinations are still visible');
+    assert.equal(pages.length,48,'all distinct specialized destinations are still visible');
     assert.ok(!pages.some(path=>path.includes('/isc/')||path.endsWith('/isc')),'ISC-specific pages are reached from the department profile');
     const matrix=page.locator('#gce-home-matrix');
     assert.equal(await matrix.count(),1,'one companion link, no duplicate card or link');
@@ -97,7 +97,7 @@ async function verify(browser,lang,width){
     const homeHub=page.locator('#gce-home-hub');
     const descriptionLinks=homeHub.locator('.gce-public-lane a');
     // The department shortcut has replaced one duplicate link in this inventory.
-    assert.equal(await descriptionLinks.count(),69);
+    assert.equal(await descriptionLinks.count(),61);
     const findDepartment=homeHub.locator('#gce-home-lane-dept-find a');
     await findDepartment.waitFor({state:'visible'});
     assert.equal(await findDepartment.evaluate(a=>new URL(a.href).pathname.endsWith('/organizations.html')&&new URL(a.href).hash==='#static-org-directory'),true);
@@ -118,7 +118,7 @@ async function verify(browser,lang,width){
     const descriptions=page.locator('#gce-home-note-toggle');
     await descriptions.click();
     assert.equal(await descriptions.getAttribute('aria-expanded'),'true');
-    assert.equal(await homeHub.locator('.gce-home-link-note:visible').count(),69);
+    assert.equal(await homeHub.locator('.gce-home-link-note:visible').count(),61);
     await descriptions.click();
     assert.equal(await descriptions.getAttribute('aria-expanded'),'false');
     const dataLane=page.locator('#gce-public-lane-data').locator('..');
@@ -126,12 +126,12 @@ async function verify(browser,lang,width){
     assert.deepEqual(await dataLane.locator('.gce-home-data-cluster h4').allTextContents(),dataGroups.map(g=>g[lang==='fr'?1:0]));
     assert.deepEqual(await dataLane.locator('.gce-home-data-cluster').evaluateAll(groups=>groups.map(g=>g.querySelectorAll('li>a').length)),[5,2,5]);
     assert.equal(await page.locator('#gce-home-hub .gce-public-lane li a').filter({hasText:lang==='fr'?/appel à l’action/i:/call to action/i}).count(),1);
-    const publicCard=page.locator('.gce-hub-public');
+    const publicCard=page.locator('.gce-hub-resources');
     const accommodation=publicCard.getByRole('link',{name:langs[lang].accommodation,exact:true});
     assert.equal(await accommodation.count(),1);
     assert.equal(await accommodation.evaluate(x=>new URL(x.href).pathname.endsWith('/duty-to-accommodate/')),true);
     assert.equal(await accommodation.isVisible(),true);
-    assert.match(await publicCard.locator('.gce-public-independent').innerText(),lang==='fr'?/ressource indépendante/:/independent resource/);
+    assert.match(await page.locator('.gce-hub-resources .gce-public-independent').innerText(),lang==='fr'?/ressource indépendante/:/independent resource/);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'the updated third column does not introduce overflow');
     const assistant=page.locator('#gce-home-ai-guide');
     assert.equal((await assistant.textContent()).trim(),langs[lang].assistant);
