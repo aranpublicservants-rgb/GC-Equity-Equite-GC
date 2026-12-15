@@ -307,22 +307,22 @@
           "Explorateur des données ministérielles"
         ],
         [
-          "systemic-change/hr-process-toolkit/",
+          "systemic-change/decision-tools/?tool=hr-process-toolkit",
           "HR Process Toolkit: job ads, hiring and language requirements",
           "Trousse sur les processus de RH : annonces, embauche et exigences linguistiques"
         ],
         [
-          "systemic-change/decision-equity-check/",
+          "systemic-change/decision-tools/?tool=decision-equity-check",
           "Check a decision for equity",
           "Examiner une décision sous l’angle de l’équité"
         ],
         [
-          "systemic-change/equity-impact-simulator/",
+          "systemic-change/decision-tools/?tool=equity-impact-simulator",
           "Equity Impact Simulator",
           "Simulateur d’incidence sur l’équité"
         ],
         [
-          "systemic-change/managers-equity-toolkit/",
+          "systemic-change/decision-tools/?tool=managers-equity-toolkit",
           "Manager’s Equity Toolkit",
           "Trousse d’équité pour les gestionnaires"
         ],
@@ -332,7 +332,7 @@
           "Projet sur le travail invisible"
         ],
         [
-          "systemic-change/commitments-tracker/",
+          "call-to-action.html#commitments-tracker",
           "Commitments and Accountability Tracker",
           "Suivi des engagements et de la responsabilisation"
         ],
