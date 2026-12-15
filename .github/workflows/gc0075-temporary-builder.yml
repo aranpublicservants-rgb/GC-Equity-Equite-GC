@@ -1,0 +1,22 @@
+name: Temporary GC-0075 generated catalogue verification
+on:
+  push:
+    branches: [h05-gc0075-workbook-provenance-companion]
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run repository builders and verify outputs
+        run: |
+          python scripts/build-source-page-coverage.py
+          python scripts/update-data-checksums.py
+          python scripts/build-source-page-coverage.py --check
+          python scripts/update-data-checksums.py --check
+          git diff --numstat
+          git diff --no-ext-diff -- data/source-page-coverage.json data/source-page-coverage.csv data/checksums.sha256
