@@ -57,7 +57,11 @@ import re
 for lang in ('en','fr'):
  block=html.split('<!-- caf-tables-'+lang+' -->')[1].split('<!-- /caf-tables -->')[0]
  tables=re.findall(r'<table>(.*?)</table></div><p><a href="(data/caf/[^"]+)"',block,re.S)
- assert len(tables)==len(set(path for _,path in tables))==18
+ assert len(tables)==len(set(path for _,path in tables))==13
+ expected = ["women-component","women-environment","strength","intake","enrolment","occupation","officers","ncm","attrition-regular","attrition-reserve","exit","retention-regular","retention-reserve"]
+ assert {path for _,path in tables} == {f'data/caf/{name}-{lang}.csv' for name in expected}
+ for name in ('goals','component','uniform','self-id','women-intake'):
+  assert not (R/f'data/caf/{name}-{lang}.csv').exists(), 'Publisher-warning extract belongs on held branch'
  count=0
  for table,path in tables:
   assert path.endswith('-'+lang+'.csv')
@@ -71,7 +75,7 @@ for lang in ('en','fr'):
   if Path(path).stem.rsplit('-',1)[0] in ('goals','component','uniform','self-id','women-intake'):
    assert all(('Invalid data' if lang=='en' else 'Données non valides') in row[-1] for row in data[1:])
   count+=len(data)-1
- assert count==262
+ assert count==186
  print(f'PASS: {lang} CAF tables, {count} rows, {len(tables)} downloads')
 for link in page.links:
  if link.startswith('#'):assert link[1:] in page.ids,link
