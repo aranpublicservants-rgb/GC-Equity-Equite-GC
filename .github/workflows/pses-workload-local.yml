@@ -5,6 +5,12 @@ on:
       - 'public-service-employee-survey/index.html'
       - 'public-service-employee-survey/gc-workload-comparisons.js'
       - 'data/pses-2022-23/workload-comparisons.json'
+      - 'assets/department-depth.js'
+      - 'assets/department-page.js'
+      - 'dfo/index.html'
+      - 'isc/index.html'
+      - 'data/pses-2022-23/workload-organization-routing.json'
+      - 'tests/pses-workload-local/department-loopback.cjs'
       - 'tests/pses-workload-local/loopback.cjs'
       - '.github/workflows/pses-workload-local.yml'
 permissions:
@@ -23,3 +29,6 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Verify two workload questions and the original reader anchors
         run: node tests/pses-workload-local/loopback.cjs
+
+      - name: Verify scoped bilingual department workload tables and CSV
+        run: node tests/pses-workload-local/department-loopback.cjs
