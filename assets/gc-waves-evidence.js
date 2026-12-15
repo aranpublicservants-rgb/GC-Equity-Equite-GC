@@ -381,6 +381,9 @@
       const fr = isFr(mount);
       const entry = viewEntries[state.viewIdx] || viewEntries[0];
       const view = entry.view;
+      const q1InflowView = entry.id === "psc_dashboard_org_flows";
+      const isPartialQ1Inflow = (row) => q1InflowView && row[1] === "2026-2027" && row[4] === "GC-0235";
+      const q1InflowLabel = fr ? "cumul au T1 (exercice partiel)" : "through Q1 (partial year)";
       const baseRows = fixedOrgAliases ? view.rows.filter((r) => matchesFixedOrg(r, view)) : view.rows;
 
       const org22 = entry.id === "pses2022_ee_orgs" && opts.org22;
@@ -529,7 +532,9 @@
                   const held = hold && r[idx] == null && hold.columns.includes(idx)
                     && cellText(r[0], false) === hold.group
                     && cellText(r[1], false).split(":")[0].trim() === hold.question;
-                  const txt = held ? (fr ? hold.fr : hold.en) : fmtCell(r[idx], c.type, fr);
+                  const txt = held ? (fr ? hold.fr : hold.en) : idx === 1 && isPartialQ1Inflow(r)
+                    ? fmtCell(r[idx], c.type, fr) + " · " + q1InflowLabel
+                    : fmtCell(r[idx], c.type, fr);
                   const isNum = c.type === "pct" || c.type === "num" || c.type === "pp" || c.type === "currency";
                   if (idx === labelIdx) {
                     return '<th scope="row">' + esc(txt) + "</th>";
@@ -555,7 +560,10 @@
           "</td></tr>";
 
       const title = fr ? view.titleFr : view.titleEn;
-      const subtitle = fr ? view.subtitleFr : view.subtitleEn;
+      const subtitle = q1InflowView ? (fr
+        ? "Les périodes varient selon la source. Pour 2026 à 2027, les embauches et les mouvements vers les organismes sont comptés du début de l’exercice à la fin du premier trimestre. Il s’agit d’activités de dotation, et non d’un nombre de personnes."
+        : "Reporting periods vary by source. For 2026 to 2027, hiring and moves into organizations are counted from the start of the fiscal year through the first quarter. These are staffing activities, not counts of people."
+      ) : (fr ? view.subtitleFr : view.subtitleEn);
       const csvHref = safeHref(view.csvPath);
       const srcHref = placementSourceHref(mount, view, fr, generatedPlacement);
       const srcLabel = fr ? (view.sourceLabelFr || "Source officielle publiée") : (view.sourceLabelEn || "Official published source");
@@ -815,7 +823,15 @@
         dlEl.addEventListener("click", () => {
           const rowsOut = filtered.map((r) => view.cols.map((_, idx) => rawExportVal(r[idx], fr)));
           const fname = "GC-Equity-" + entry.id + "-" + (fr ? "fr" : "en") + ".csv";
-          downloadCsv(fname, colHeaders, rowsOut);
+          if (filtered.some(isPartialQ1Inflow)) {
+            const periodHeader = fr ? "Période des données" : "Reporting period";
+            const qualified = rowsOut.map((row, idx) => [
+              ...row, isPartialQ1Inflow(filtered[idx]) ? q1InflowLabel : ""
+            ]);
+            downloadCsv(fname, [...colHeaders, periodHeader], qualified);
+          } else {
+            downloadCsv(fname, colHeaders, rowsOut);
+          }
         });
       }
     }
