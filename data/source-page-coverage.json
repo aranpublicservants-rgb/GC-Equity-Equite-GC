@@ -11,18 +11,18 @@
  },
  "eligibleTotals": {
   "Integrated": 232,
-  "Integrated (dedicated)": 93,
+  "Integrated (dedicated)": 95,
   "Download only": 0,
-  "Citation only": 39,
+  "Citation only": 37,
   "Not integrated": 0,
   "Held or excluded": 18,
   "eligible": 382
  },
  "allTotals": {
   "Integrated": 232,
-  "Integrated (dedicated)": 93,
+  "Integrated (dedicated)": 95,
   "Download only": 0,
-  "Citation only": 39,
+  "Citation only": 37,
   "Not integrated": 0,
   "Held or excluded": 174
  },
@@ -4561,10 +4561,13 @@
    "name": "SNPS 2023 - By department and by Region",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "staffing.html"
+    ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
      "communities/black/index.html",
@@ -4578,7 +4581,6 @@
      "racialized-racises/asian/index.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "staffing.html",
      "women-femmes/index.html"
     ]
    }
@@ -4909,10 +4911,13 @@
    "name": "SNPS 2023 - By department and by religion",
    "family": "PSC-surveys",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "staffing.html"
+    ],
     "Citation only": [
      "accessibility-inclusion/disability-data.html",
      "communities/black/index.html",
@@ -4926,7 +4931,6 @@
      "racialized-racises/asian/index.html",
      "racialized-racises/index.html",
      "register-copies.html",
-     "staffing.html",
      "women-femmes/index.html"
     ]
    }

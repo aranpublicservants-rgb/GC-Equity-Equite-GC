@@ -400,6 +400,8 @@ def pses_named_evidence(page, text, sources_by_id):
 
 
 SNPS_2023_STAFFING_SUBGROUPS = {
+    "region2023": ("GC-0127", "da13eb88b53a378dcace546ab441cf9bafb52b1d5a9c4fca74de436f50b38e61"),
+    "religion2023": ("GC-0139", "8acfef7da2dcb1eadbc80e44183bfe5786b5c8b955ad73d572e49c7880c97c22"),
     "vmsub2023": ("GC-0140", "33809db95412f1d30e8b5052c91fde71f6fbdfbd5ab927b8aa3d6339e927dffe"),
     "disability2023": ("GC-0142", "d96f1458e045eda0e167fe5390ba28898e67c7312584927f4b5282b5180dffe3"),
 }
@@ -420,7 +422,7 @@ def snps_2023_staffing_evidence(page, text, sources_by_id):
         return ()
     active = set(views.group(1).split(","))
     path = "data/snps-2023-subgroup-barriers.json"
-    digest = "8ef785a29e865169417b55e7d391024e931c3793efe298e84530fc2da1823c04"
+    digest = "e5f888911412dcb370265ceaa38ed5d34bfa642a19e41d9b9694c8f84ab81346"
     try:
         raw = (ROOT / path).read_bytes()
         js = (ROOT / "assets/snps-wave1-subgroups.js").read_text(encoding="utf-8")
