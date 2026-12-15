@@ -1091,6 +1091,21 @@ html[lang^="fr"] #snps-2023-barriers-by-age[data-age-active] [data-age-locale="e
   <div data-snps-stages-view></div>
   <p><a href="data/snps-2025-staffing-barrier-stages.csv" download><span lang="en">Download all stages and groups (bilingual CSV)</span><span lang="fr">Télécharger toutes les étapes et tous les groupes (CSV bilingue)</span></a></p>
   <p><a lang="en" href="https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22">Public Service Commission datasets</a><a lang="fr" href="https://ouvert.canada.ca/data/fr/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22">Jeux de données de la Commission de la fonction publique</a></p>
+<details id="snps-2025-reported-staffing-grounds">
+  <summary><span lang="en">Grounds respondents cited</span><span lang="fr">Motifs indiqués par les répondants</span></summary>
+  <p lang="en">These 2025 survey results cover respondents who reported disadvantages in a staffing process. Respondents could choose more than one ground. The percentages do not add to 100%. The weighted base is not a headcount. These are survey responses, not complaints, confirmed cases, or rates for all applicants.</p>
+  <p lang="fr">Ces résultats du sondage de 2025 concernent les répondants qui ont indiqué avoir subi un désavantage dans un processus de dotation. Ils pouvaient choisir plusieurs motifs. Les pourcentages ne totalisent pas 100 %. La base pondérée ne représente pas un nombre de personnes. Il s’agit de réponses au sondage, et non de plaintes, de cas confirmés ou de taux pour l’ensemble des candidats.</p>
+  <div data-grounds-controls hidden>
+    <label for="grounds-dept" data-grounds-text="department"></label><select id="grounds-dept"></select>
+    <label for="grounds-language" data-grounds-text="language"></label><select id="grounds-language"></select>
+    <div data-grounds-results></div>
+    <button class="gcw-btn" type="button" data-grounds-download data-grounds-text="download"></button>
+  </div>
+  <p role="status" aria-live="polite" data-grounds-status></p>
+  <p lang="en">This view does not include the federal total, National Defence or the Royal Canadian Mounted Police because this source does not separate all survey respondents in those results.</p>
+  <p lang="fr">Cette vue ne comprend pas le total fédéral, la Défense nationale ni la Gendarmerie royale du Canada, puisque la source ne distingue pas tous les répondants à l’intérieur de ces résultats.</p>
+  <p><a lang="en" href="https://open.canada.ca/data/en/info/8766bf91-d14c-423b-a5d1-ac47f5b4dd22/resource/aae3c25b-c61d-425a-9a1e-ed0deb7865b1">Publisher’s first official language data</a><a lang="fr" href="https://ouvert.canada.ca/data/fr/info/8766bf91-d14c-423b-a5d1-ac47f5b4dd22/resource/aae3c25b-c61d-425a-9a1e-ed0deb7865b1">Données de la première langue officielle de la source</a></p>
+</details>
 </section>
 <section id="snps-2025-promotion-reasons" class="cta-section" aria-labelledby="snps-promotion-title">
   <style>
@@ -1312,6 +1327,7 @@ html[lang^="fr"] #snps-2023-barriers-by-age[data-age-active] [data-age-locale="e
 <script src="assets/snps-wave1-subgroups.js?v=20261207" defer></script>
 <script src="gc-workspace.js?v=20261206-one-header"></script>
 <script defer src="assets/gc-waves-evidence.js"></script>
+<script type="module" src="assets/snps-2025-reported-staffing-grounds.js"></script>
 <script src="assets/snps-2025-staffing-barrier-stages.js" defer></script>
 <script defer src="assets/snps-2025-promotion-reasons.js"></script>
 <script defer src="assets/snps-2025-assessment-accommodation-disability.js"></script>
