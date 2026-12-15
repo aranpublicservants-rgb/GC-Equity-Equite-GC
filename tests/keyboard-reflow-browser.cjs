@@ -25,7 +25,7 @@ const server = http.createServer((req, res) => {
 const MAIN = ['index.html', 'explorer.html', 'staffing.html', 'organizations.html', 'veterans-affairs-canada/index.html', 'women-femmes/index.html',
   'communities/indigenous/index.html', 'communities/black/index.html', 'youth-and-students/index.html',
   'accessibility-inclusion/disability-data.html', 'duty-to-accommodate/index.html', 'recourse/index.html', 'where-data-agree.html', 'call-to-action.html',
-  'systemic-change/index.html', 'systemic-change/commitments-tracker/index.html', 'systemic-change/department-evidence-explorer/index.html',
+  'systemic-change/index.html', 'systemic-change/decision-tools/index.html', 'systemic-change/department-evidence-explorer/index.html',
   'branch-equity.html', 'racism-hazard-prevention/index.html', 'career-development/index.html', 'equity-history/index.html', 'data-catalogue.html',
   'data-coverage.html', 'reports.html', 'website-directory/index.html'];
 const pages = process.argv.slice(3).length ? process.argv.slice(3) : MAIN.filter(p => fs.existsSync(path.join(root, p)));
@@ -143,7 +143,10 @@ async function targets(page) {
         page.waitForTimeout(1200),
         page.waitForLoadState('networkidle', {timeout: 60000})
       ]);
-      if (p === 'organizations.html') await page.locator('#rows tr').first().waitFor({state: 'visible'});
+      if (p === 'organizations.html') {
+        await page.locator('#static-org-directory input[type=search]').waitFor({state: 'visible'});
+        await page.locator('#org-profile-groups li:not([data-directory-alias]) > a:visible').first().waitFor({state: 'visible'});
+      }
       return await check(page);
     } finally {
       await page.close();

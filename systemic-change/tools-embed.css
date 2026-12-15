@@ -1,0 +1,80 @@
+/* The commitments tracker as a section of the Call to Action page. Generated from tools.css with every rule limited to #tool-embed, then given the page's own colours. */
+#tool-embed{color-scheme:light dark;--bg:#f5f7fa;--panel:#fff;--text:#162b39;--muted:#475966;--line:#c7d3da;--accent:#005b64;--head:#103747;--soft:#e4f2f2;--focus:#c77700}
+@media (prefers-color-scheme:dark){#tool-embed{--bg:#101b24;--panel:#172733;--text:#edf5f9;--muted:#bdcbd3;--line:#4b6575;--accent:#86dce0;--head:#152e3c;--soft:#263b48}}
+html[data-theme=dark] #tool-embed,html[data-gce-display-theme=dark] #tool-embed{--bg:#101b24;--panel:#172733;--text:#edf5f9;--muted:#bdcbd3;--line:#4b6575;--accent:#86dce0;--head:#152e3c;--soft:#263b48}
+#tool-embed,#tool-embed *{box-sizing:border-box}
+#tool-embed{margin:0;font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+#tool-embed a{color:var(--accent);text-underline-offset:3px}
+#tool-embed a:focus-visible,#tool-embed button:focus-visible,#tool-embed input:focus-visible,#tool-embed select:focus-visible,#tool-embed textarea:focus-visible,#tool-embed summary:focus-visible,#tool-embed [tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#tool-embed .skip{position:absolute;left:-10000px}
+#tool-embed .skip:focus{left:1rem;top:1rem;background:#fff;color:#000;padding:.5rem;z-index:10}
+#tool-embed .site-header{background:var(--head);color:#fff;padding:1.2rem max(1rem,calc((100% - 1100px)/2)) 1.8rem}
+#tool-embed .site-header a{color:#fff}
+#tool-embed .site-header nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center}
+#tool-embed .site-header .lang{margin-left:auto;font:inherit;font-weight:650;background:#fff;color:#103747;border:1px solid #fff;border-radius:.35rem;padding:.45rem .8rem;cursor:pointer}
+#tool-embed .site-header .note{margin:.7rem 0 0;font-size:.95rem}
+#tool-embed .site-header h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.15;margin:.5rem 0}
+#tool-embed .site-header .intro{max-width:72ch;margin:.4rem 0 0}
+#tool-embed main,#tool-embed .site-footer{max-width:1100px;margin:auto;padding:1rem}
+#tool-embed .site-footer{border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+#tool-embed h2{font-size:1.45rem;line-height:1.3;margin:1.6rem 0 .6rem}
+#tool-embed h3{font-size:1.15rem;line-height:1.35;margin:0 0 .4rem}
+#tool-embed .panel select+h3,#tool-embed .panel ol+h3,#tool-embed .panel ul+h3,#tool-embed .panel p+h3{margin-top:1.25rem}
+#tool-embed .panel{background:var(--panel);border:1px solid var(--line);border-radius:.7rem;padding:1rem;margin:1rem 0;min-width:0}
+#tool-embed .item{background:var(--panel);border:1px solid var(--line);border-radius:.7rem;padding:1rem;margin:.8rem 0;scroll-margin-top:1rem}
+#tool-embed .item dl{margin:.4rem 0}
+#tool-embed .item dt{font-weight:700;margin-top:.6rem}
+#tool-embed .item dd{margin:0}
+#tool-embed .sources{font-size:.95rem;color:var(--muted)}
+#tool-embed .badge{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.02em;border:1px solid var(--line);border-radius:1rem;padding:.05rem .55rem;margin-left:.4rem;vertical-align:middle;color:var(--muted)}
+#tool-embed .muted,#tool-embed .small{color:var(--muted)}
+#tool-embed .small{font-size:.92rem}
+#tool-embed label{display:block;font-weight:650;margin:.6rem 0 .25rem}
+#tool-embed input,#tool-embed select,#tool-embed textarea,#tool-embed button{font:inherit;border:1px solid var(--line);border-radius:.35rem;padding:.55rem;background:var(--panel);color:var(--text);max-width:100%}
+#tool-embed input[type=text],#tool-embed input[type=search],#tool-embed input[type=date],#tool-embed input[type=url],#tool-embed input[type=number],#tool-embed select,#tool-embed textarea{width:100%}
+#tool-embed input[type=checkbox]{width:1.15rem;height:1.15rem;margin:0}
+#tool-embed textarea{min-height:6rem}
+#tool-embed button{cursor:pointer;font-weight:650}
+#tool-embed button.primary{background:#005b64;color:#fff;border-color:#005b64}
+@media (prefers-color-scheme:dark){#tool-embed button.primary{background:#86dce0;color:#0b1b22;border-color:#86dce0}}
+html[data-theme=dark] #tool-embed button.primary,html[data-gce-display-theme=dark] #tool-embed button.primary{background:#86dce0;color:#0b1b22;border-color:#86dce0}
+#tool-embed button:hover{text-decoration:underline}
+#tool-embed .check{display:flex;gap:.55rem;align-items:center;font-weight:600;margin:.6rem 0 0}
+#tool-embed .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+#tool-embed .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
+#tool-embed .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem;margin:.6rem 0 1.4rem}
+#tool-embed .card{background:var(--panel);border:1px solid var(--line);border-radius:.7rem;padding:1rem}
+#tool-embed .card h3 a{text-decoration:none}
+#tool-embed .card h3 a:hover{text-decoration:underline}
+#tool-embed .notice{border-left:4px solid var(--accent);background:var(--soft);padding:.6rem 1rem;border-radius:.3rem}
+#tool-embed .flag{border-left:4px solid var(--accent);padding:.2rem 0 .2rem .8rem;margin:.8rem 0}
+#tool-embed output,#tool-embed pre.out{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:1rem;border-radius:.4rem;font:inherit}
+#tool-embed .log{width:100%;border-collapse:collapse}
+#tool-embed .log th,#tool-embed .log td{text-align:left;padding:.5rem;border-bottom:1px solid var(--line);vertical-align:top}
+#tool-embed .scroll,#tool-embed .dew-scroll{overflow-x:auto;overscroll-behavior-inline:contain}
+#tool-embed details>summary{cursor:pointer;font-weight:650}
+@media print{#tool-embed .site-header{background:#fff;color:#000}
+#tool-embed .site-header a{color:#000}
+#tool-embed .lang,#tool-embed .skip,#tool-embed button,#tool-embed .no-print,#tool-embed input[type=search]{display:none}
+#tool-embed{background:#fff;color:#000}
+#tool-embed .item,#tool-embed .panel{break-inside:avoid;border-color:#999}
+#tool-embed a{color:#000}}
+#tool-embed .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+#tool-embed .big{font-size:1.7rem;font-weight:700;margin:.2rem 0}
+#tool-embed .table-wrap{overflow-x:auto;overscroll-behavior-inline:contain;margin:.6rem 0}
+#tool-embed .scroll caption,#tool-embed .table-wrap caption,#tool-embed .dew-scroll caption,#tool-embed [role="region"] caption{max-width:calc(100vw - 5rem);position:sticky;left:0}
+#tool-embed table{border-collapse:collapse;width:100%;font-size:.95rem}
+#tool-embed caption{text-align:left;font-weight:650;padding:.3rem 0}
+#tool-embed th,#tool-embed td{border:1px solid var(--line);padding:.4rem .55rem;text-align:left;vertical-align:top}
+#tool-embed thead th{background:var(--soft)}
+#tool-embed ol.steps li{margin:.45rem 0}
+@media screen and (max-width:850px){#tool-embed #app main>.notice:first-child ul{padding-inline-start:1.2rem;display:grid;gap:.25rem}
+#tool-embed #app main>.notice:first-child a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;white-space:normal;box-sizing:border-box}}
+@media screen{#tool-embed html:not([data-theme=dark],#tool-embed [data-theme=contrast],#tool-embed [data-gce-display-theme=dark],#tool-embed [data-gce-display-theme=contrast],#tool-embed [data-contrast=on],#tool-embed .dark,#tool-embed .hc,#tool-embed .high-contrast)[data-tool=hub] body:has(.gce-global-shell) #app>.site-header{
+  background:#fff;color:#173044;border-block-end:1px solid #b7858b;
+ }
+#tool-embed html:not([data-theme=dark],#tool-embed [data-theme=contrast],#tool-embed [data-gce-display-theme=dark],#tool-embed [data-gce-display-theme=contrast],#tool-embed [data-contrast=on],#tool-embed .dark,#tool-embed .hc,#tool-embed .high-contrast)[data-tool=hub] body:has(.gce-global-shell) #app>.site-header a{color:#173044}}
+html #tool-embed.gce-tool-embed{--bg:transparent;--panel:var(--gw-card);--text:var(--gw-ink);--muted:var(--gw-muted);--line:var(--gw-line);--accent:var(--gw-teal);--soft:var(--gw-soft);--focus:var(--gw-focus);font:inherit;background:none;color:inherit}
+html #tool-embed.gce-tool-embed h3{font-size:clamp(1.2rem,2vw,1.4rem);line-height:1.3;margin:1.6rem 0 .6rem}
+html #tool-embed.gce-tool-embed h4{font-size:1.05rem;line-height:1.35;margin:0 0 .4rem}
+html #tool-embed.gce-tool-embed button.primary{background:var(--gw-teal);border-color:var(--gw-teal);color:var(--gw-card)}

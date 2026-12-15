@@ -24,7 +24,7 @@ const server=http.createServer((req,res)=>{
    const ctx=await browser.newContext({...mode.options,acceptDownloads:true});
    const page=await ctx.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
-   await page.goto(base+'evidence-review.html?lang='+mode.lang);
+   await page.goto(base+'data-coverage.html?lang='+mode.lang+'#evidence-review');
    await page.locator('.review-item').first().waitFor();
    assert.equal(await page.locator('.review-item').count(),50,'all 50 checks must render');
    assert.equal(await page.locator('.review-group').count(),5,'five areas must render');

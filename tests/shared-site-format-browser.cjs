@@ -2,11 +2,11 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
 const root=path.resolve(__dirname,'..'),prefix='/GC-Equity-Equite-GC/';
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.csv':'text/csv','.gz':'application/gzip'};
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost');if(!u.pathname.startsWith(prefix)){res.writeHead(404);return res.end()}let f=path.resolve(root,decodeURIComponent(u.pathname.slice(prefix.length)));if(f!==root&&!f.startsWith(root+path.sep)){res.writeHead(403);return res.end()}try{if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');res.writeHead(200,{'content-type':mime[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res)}catch{res.writeHead(404);res.end()}});
-const pages=['index.html','website-directory/','companion-sites/','isc/','dfo/','dnd/','cra/','esdc/','recourse/','duty-to-accommodate/','career-development/','systemic-change/','resource-library/','racism-hazard-prevention/','evidence-review.html','staffing.html'];
+const pages=['index.html','website-directory/','isc/','dfo/','dnd/','cra/','esdc/','recourse/','duty-to-accommodate/','career-development/','systemic-change/','resource-library/','racism-hazard-prevention/','data-coverage.html','staffing.html'];
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+prefix;const browser=await chromium.launch({headless:true,...(process.env.GCE_CHROMIUM_EXECUTABLE?{executablePath:process.env.GCE_CHROMIUM_EXECUTABLE}:{})});try{
 for(const width of [1280,390]){const ctx=await browser.newContext({viewport:{width,height:900}});const page=await ctx.newPage();for(const route of pages){
 await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:90000});const shell=page.locator('#gce-global-shell');await shell.waitFor({state:'visible',timeout:30000});assert.equal(await shell.count(),1,route);if(route==='career-development/')await shell.locator(':scope > .career-aran-band #lang').waitFor({state:'visible',timeout:10000});const links=await shell.locator('nav a').evaluateAll(a=>a.map(x=>new URL(x.href).pathname+new URL(x.href).hash));assert.deepEqual(links,[prefix+'index.html#department-data',prefix+'index.html#equity-groups',prefix+'index.html#equity-data']);assert.equal(await shell.evaluate(e=>e.scrollWidth>e.clientWidth+2),false,'Shared header must reflow: '+route+' '+width);
-if(['index.html','isc/','companion-sites/','duty-to-accommodate/','racism-hazard-prevention/'].includes(route)){const lang=await page.locator('html').getAttribute('lang');await shell.locator(route==='index.html'?'#gcw-lang':'.gce-global-language').click({timeout:30000});await page.waitForFunction(old=>document.documentElement.lang.slice(0,2)!==old.slice(0,2),lang);await page.waitForFunction(()=>document.querySelector('#gce-global-shell nav a')?.href.includes('lang='+document.documentElement.lang.slice(0,2)));}
+if(['index.html','isc/','duty-to-accommodate/','racism-hazard-prevention/'].includes(route)){const lang=await page.locator('html').getAttribute('lang');await shell.locator(route==='index.html'?'#gcw-lang':'.gce-global-language').click({timeout:30000});await page.waitForFunction(old=>document.documentElement.lang.slice(0,2)!==old.slice(0,2),lang);await page.waitForFunction(()=>document.querySelector('#gce-global-shell nav a')?.href.includes('lang='+document.documentElement.lang.slice(0,2)));}
 const identityBand={'duty-to-accommodate/':'dta','racism-hazard-prevention/':'hazard'}[route];
 if(route==='career-development/'){
  const band=shell.locator(':scope > .career-aran-band');
@@ -26,25 +26,27 @@ if(route==='index.html'){
  assert.equal(await page.locator('#equity-groups').isVisible(),false,'no group cards on landing');
  assert.equal(await page.locator('#equity-data').isVisible(),false,'no public tables on landing');
  assert.equal(await page.locator('#gce-supporting-tools').isVisible(),false,'no help panels on landing');
- assert.equal(await shell.locator('nav').isVisible(),false,'no duplicate primary menu');
+ // ARAN header (assets/aran-shell.js): the three-area navigation row shows on computers and sits behind the phone menu; the homepage keeps its own phone Menu, so the header's Menu is hidden there.
+ if(width===390){assert.equal(await shell.locator('nav').isVisible(),false,'no duplicate primary menu on phones');assert.equal(await shell.locator('.gce-aran-menu').isVisible(),false,'one Menu button on phones');}else assert.equal(await shell.locator('.gce-aran-nav-row nav').isVisible(),true,'ARAN navigation row');
  const hero=await page.locator('#gc-dashboard .gce-intro h1').evaluate(el=>getComputedStyle(el).fontFamily);
  assert.match(hero,/system-ui/,'shared typography');
  if(width===390){assert.equal(await menu.isVisible(),false,'mobile menu closed initially');assert.equal(await toggle.isVisible(),true,'mobile navigation available');await toggle.click();assert.equal(await menu.isVisible(),true);await page.keyboard.press('Escape');assert.equal(await menu.isVisible(),false);}else{assert.equal(await menu.isVisible(),false,'homepage exception: no desktop sidebar');assert.equal(await toggle.isVisible(),false);assert.ok(await page.evaluate(()=>Math.abs(document.querySelector('.gce-home-content').getBoundingClientRect().width-document.querySelector('.gce-home-layout').getBoundingClientRect().width)<2),'homepage uses full layout width');}
  assert.equal(await menu.locator('#gce-home-back').getAttribute('aria-current'),'page');
- const cards=page.locator('#gce-home-hub .gce-hub-card');assert.equal(await cards.count(),3);
+ const cards=page.locator('#gce-home-hub .gce-hub-card');assert.equal(await cards.count(),4);
  for(const card of await cards.all()){
   assert.ok(await card.isVisible());
   assert.equal(await card.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
-  assert.equal(await card.evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(178, 56, 68)');
+  assert.equal(await card.evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(185, 202, 216)','ARAN card line');
   assert.equal(await card.locator('.gce-hub-card-heading').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(234, 243, 251)');
   assert.equal(await card.locator('svg[aria-hidden=true]').count(),1);
  }
- assert.equal(await page.locator('.gce-home-headline').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(226, 239, 249)');
- assert.match(await page.locator('.gce-home-headline').evaluate(e=>getComputedStyle(e).backgroundImage),/radial-gradient/,'clouds rendered with local CSS');
- assert.equal(await page.locator('.gce-hub-description:visible').count(),3);
- assert.equal(await page.locator('#gce-home-hub').evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(178, 56, 68)','red divider between title panel and three cards');
- assert.equal(await page.locator('#gce-home-hub').evaluate(e=>parseFloat(getComputedStyle(e).borderTopWidth)),3,'visible divider');
- await page.locator('#gce-display-theme').waitFor({state:'visible'});await page.locator('#gce-display-size').waitFor({state:'visible'});
+ assert.equal(await page.locator('.gce-home-headline').evaluate(e=>getComputedStyle(e).backgroundImage),'none','open ARAN hero, no boxed band');
+ assert.match(await page.locator('#gc-dashboard .gce-home-content>.gce-intro').evaluate(e=>getComputedStyle(e).backgroundImage),/linear-gradient\(120deg/,'ARAN hero gradient');
+ assert.equal(await page.locator('#gc-dashboard .gce-home-content>.gce-intro').evaluate(e=>getComputedStyle(e).borderTopWidth),'0px','hero is not boxed');
+ assert.equal(await page.locator('.gce-hub-description:visible').count(),4);
+ assert.equal(await page.locator('#gce-home-hub').evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(185, 202, 216)','ARAN divider between title panel and three cards');
+ assert.equal(await page.locator('#gce-home-hub').evaluate(e=>parseFloat(getComputedStyle(e).borderTopWidth)),1,'visible divider');
+ await shell.locator('.gce-aran-utility-button').click();await page.locator('#gce-display-theme').waitFor({state:'visible'});await page.locator('#gce-display-size').waitFor({state:'visible'});await page.keyboard.press('Escape');await page.locator('#gce-display-theme').waitFor({state:'hidden'});
  await cards.first().click();await page.locator('#org-picker').waitFor({state:'visible'});
  assert.equal(await home.getAttribute('data-home-view'),'departments');assert.equal(await page.locator('#equity-data').isVisible(),false);
  if(width===390){assert.equal(await menu.isVisible(),false);await toggle.click();assert.equal(await menu.isVisible(),true);assert.ok(await menu.evaluate(e=>Math.abs(e.getBoundingClientRect().left)<2));}

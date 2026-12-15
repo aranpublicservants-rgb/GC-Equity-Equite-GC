@@ -1,0 +1,33 @@
+{
+ "about": "Wave 13: Treasury Board Secretariat federal public service population files, March 2010 to March 2026, with French labels from the French editions. National tables go on public service pages; department tables reach department profiles only through data/waves-dept-index.json.",
+ "owner": "Shared placement mechanism (AI 1, December 2026)",
+ "placements": [
+  {
+   "id": "organizations-fps-population-national",
+   "views": [
+    "wave13:fps_pop_province",
+    "wave13:fps_pop_province_tenure",
+    "wave13:fps_pop_ncr",
+    "wave13:fps_pop_tenure",
+    "wave13:fps_pop_fol",
+    "wave13:fps_pop_age"
+   ],
+   "pages": [
+    "organizations.html",
+    "equity.html"
+   ],
+   "why": "Federal public service population by province or territory of work, tenure, first official language and age band, 2010 to 2026"
+  },
+  {
+   "id": "youth-fps-population-age",
+   "views": [
+    "wave13:fps_pop_age"
+   ],
+   "focus": "20-24",
+   "pages": [
+    "youth-and-students/index.html"
+   ],
+   "why": "Number of federal public servants in each age band, March 2010 to March 2026"
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "about": "Wave 15: Survey of Staffing 2017 results by organization (cycles 2011 to 2013), and Staffing and Non-Partisanship Survey 2023 federal results for the populations that Wave 12 does not already show: members of visible minorities, Indigenous status, religion, dependants, marital status and employment equity status.",
+ "owner": "Shared placement mechanism (AI 1, December 2026)",
+ "placements": [
+  {
+   "id": "staffing-sos2017-organizations",
+   "views": [
+    "wave15sos:sos2017_by_organization"
+   ],
+   "pages": [
+    "staffing.html",
+    "organizations.html"
+   ],
+   "why": "Survey of Staffing results for 45 organizations, 2011 to 2013 cycles: testing, satisfaction with hires, perceptions of fairness, elapsed time to staff"
+  },
+  {
+   "id": "staffing-sos2017-snps-ee",
+   "views": [
+    "wave15:sos2017_public_service",
+    "wave15:snps2023_ee_status"
+   ],
+   "pages": [
+    "staffing.html"
+   ],
+   "why": "Survey of Staffing public service and size group averages, and 2023 staffing survey answers by employment equity status"
+  },
+  {
+   "id": "equity-snps2023-ee-status",
+   "views": [
+    "wave15:snps2023_ee_status"
+   ],
+   "pages": [
+    "equity.html"
+   ],
+   "why": "2023 staffing survey answers by employment equity status: members of at least one group, of multiple groups, and of none"
+  },
+  {
+   "id": "racialized-snps2023",
+   "views": [
+    "wave15vm:snps2023_visible_minorities"
+   ],
+   "pages": [
+    "racialized-racises/index.html",
+    "communities/black/index.html",
+    "racialized-racises/asian/index.html",
+    "racialized-racises/asian/fr.html"
+   ],
+   "why": "2023 staffing survey answers for members of visible minorities and each published subgroup, including Black, Chinese, South Asian and Southeast Asian respondents"
+  },
+  {
+   "id": "indigenous-snps2023",
+   "views": [
+    "wave15ind:snps2023_indigenous"
+   ],
+   "pages": [
+    "communities/indigenous/index.html",
+    "communities/indigenous/fr.html"
+   ],
+   "why": "2023 staffing survey answers for Indigenous, First Nations, Inuit and Metis respondents"
+  },
+  {
+   "id": "equity-snps2023-religion",
+   "views": [
+    "wave15rel:snps2023_religion"
+   ],
+   "pages": [
+    "equity.html"
+   ],
+   "why": "2023 staffing survey answers by religion"
+  },
+  {
+   "id": "equity-snps2023-family",
+   "views": [
+    "wave15fam:snps2023_dependants",
+    "wave15fam:snps2023_marital_status"
+   ],
+   "pages": [
+    "equity.html"
+   ],
+   "why": "2023 staffing survey answers by dependants and by marital status"
+  }
+ ]
+}

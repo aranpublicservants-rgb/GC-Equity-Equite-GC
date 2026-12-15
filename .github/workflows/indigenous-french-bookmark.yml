@@ -4,6 +4,7 @@ on:
     paths:
       - 'communities/indigenous/index.html'
       - 'communities/indigenous/fr.html'
+      - 'assets/gc-waves-evidence.js'
       - 'tests/indigenous-french-bookmark.cjs'
       - '.github/workflows/indigenous-french-bookmark.yml'
   workflow_dispatch:
