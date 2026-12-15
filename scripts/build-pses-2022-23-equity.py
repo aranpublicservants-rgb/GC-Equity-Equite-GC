@@ -202,15 +202,15 @@ def extract_pses22_ee(ref):
                     "2022-23", lvl1, oe, of, dcode, ge, gf, q, te, tf,
                     meas_en, meas_fr, val, v_pos, v_neg, v_agr, v_a1, ansc, reg_id,
                 ]
-                q_lbl_en = f"{q}: {te[:95]}"
-                q_lbl_fr = f"{q} : {tf[:95]}"
+                q_lbl_en = f"{q}: {te}"
+                q_lbl_fr = f"{q} : {tf}"
                 if is_fps:
                     fps_csv_rows.append(csv_row)
                     fps_compact.append([[ge, gf], [q_lbl_en, q_lbl_fr], [meas_en, meas_fr], val, ansc, reg_id])
                 else:
                     org_csv_rows.append(csv_row)
                     if q in ORG_VIEW_Q and dcode in ORG_VIEW_DEMS and val is not None:
-                        org_compact.append([[oe, of], [ge, gf], [f"{q}: {te[:78]}", f"{q} : {tf[:78]}"], [meas_en, meas_fr], val, ansc, reg_id])
+                        org_compact.append([[oe, of], [ge, gf], [f"{q}: {te}", f"{q} : {tf}"], [meas_en, meas_fr], val, ansc, reg_id])
 
     return fps_csv_rows, org_csv_rows, fps_compact, org_compact
 

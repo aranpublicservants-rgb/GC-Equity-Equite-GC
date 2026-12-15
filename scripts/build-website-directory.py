@@ -11,6 +11,7 @@ OUT=ROOT/'website-directory/routes.json'
 old=json.loads(OUT.read_text())
 previous={r['path']:r for r in old}
 CURATED_LABELS={
+  'systemic-change/decision-tools/': ('Tools to review decisions and processes', 'Outils pour examiner les décisions et les processus', 'systemic'),
   'communities/filipino/': ('Filipino public servants in the federal public service', 'Fonctionnaires philippins dans la fonction publique fédérale', 'groups'),
   'public-service-employee-survey/': ('Public Service Employee Survey', 'Sondage auprès des fonctionnaires fédéraux', 'equity'),
   'racialized-racises/asian/': ('Asian public servants', 'Fonctionnaires asiatiques', 'groups'),
@@ -68,7 +69,7 @@ NOT_LISTED=('racialized-executives/',)
 LANGUAGE_VARIANTS={'racialized-racises/asian/fr.html','isc/black-employees/fr.html','isc/indigenous-employees/fr.html','communities/indigenous/fr.html','career-development/index-fr.html','racism-hazard-prevention/index-fr.html'}
 RETIRED_ROUTES={'youth/','equity-history/employee-networks/historical-research/','equity.html'}
 rows=[entry(p) for p in sorted(paths) if p!='404.html' and p not in RETIRED_FILES and p not in LANGUAGE_VARIANTS and not redirect_only(p) and not p.startswith(NOT_LISTED)]
-links=Links();links.feed((ROOT/'companion-sites/index.html').read_text())
+links=Links();links.feed((ROOT/'website-directory/index.html').read_text())
 known={r['path'] for r in rows}
 for r in links.rows:
     if r['path'] not in known and urlsplit(r['path']).path not in RETIRED_ROUTES and urlsplit(r['path']).path not in LANGUAGE_VARIANTS:
