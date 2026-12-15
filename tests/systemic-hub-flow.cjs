@@ -11,12 +11,14 @@ const prefix = '/GC-Equity-Equite-GC/';
 const hub = 'systemic-change/index.html';
 const tree = process.env.GCE_SYSTEMIC_BASE_SHA;
 const repository = process.env.GCE_SYSTEMIC_GIT_TREE || root;
-const tasks = ['department-evidence-explorer/', 'hr-process-toolkit/', 'decision-equity-check/', 'commitments-tracker/'];
+const tasks = ['department-evidence-explorer/', 'decision-tools/?tool=hr-process-toolkit', 'decision-tools/?tool=decision-equity-check', '../call-to-action.html'];
+/* Address of a task link in the no-JavaScript list; the tracker link opens its section of the Call to Action page. */
+const taskHref = (task, lang, base) => new URL('systemic-change/' + task + (task.includes('?') ? '&' : '?') + 'lang=' + lang + (task.endsWith('call-to-action.html') ? '#commitments-tracker' : ''), base).href;
 const assetTypes = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.json':'application/json','.svg':'image/svg+xml'};
 const assetCache = new Map();
 const assetPaths = new Set([hub,'systemic-change/tools.css','systemic-change/tools-content.js','systemic-change/tools.js',
-  'gc-shared-shell.css','gc-shared-shell.js','gc-built-in-ai.js','assets/workplace-support-nav.js','companion-sites/index.html',
-  ...tasks.map(task => 'systemic-change/'+task+'index.html')]);
+  'gc-shared-shell.css','gc-shared-shell.js','gc-built-in-ai.js','assets/workplace-support-nav.js','website-directory/index.html',
+  'systemic-change/department-evidence-explorer/index.html','systemic-change/decision-tools/index.html','call-to-action.html']);
 
 async function load(file, baseline){
   if (assetCache.has(file+'|'+baseline)) return assetCache.get(file+'|'+baseline);
@@ -31,7 +33,7 @@ async function snapshot(p) {
     const children=[...main.children];
     const cards=[...main.querySelectorAll(':scope > .cards')];
     const listings=children.filter(n => n.matches('section.notice') &&
-      [...n.querySelectorAll('a[href]')].some(a=>a.pathname.endsWith('/companion-sites/')));
+      [...n.querySelectorAll('a[href]')].some(a=>a.pathname.endsWith('/website-directory/')));
     const context=children.find(n=>n.matches('p.notice'));
     return {
       first:children[0]?.tagName,
@@ -57,7 +59,7 @@ function ordered(now, locale, org) {
   if(org)assert.ok(now.context>Math.max(...now.cardIndexes) && now.context<now.directory[0],'clear department notice remains after tasks');
   else assert.equal(now.context,-1,'no unneeded context notice');
   assert.ok(now.taskLinks.length>=10);
-  for(const endpoint of ['department-evidence-explorer/','equity-under-austerity/','commitments-tracker/']){
+  for(const endpoint of ['department-evidence-explorer/','equity-under-austerity/','call-to-action.html']){
     const selected=now.taskLinks.filter(a=>new URL(a).pathname.endsWith('/'+endpoint));
     assert.equal(selected.length,1,'one preserved '+endpoint);
     const u=new URL(selected[0]);
@@ -135,8 +137,8 @@ function ordered(now, locale, org) {
     await fallback.getByRole('heading',{name:lang==='fr'?'Choisir une tâche':'Choose a task'}).waitFor();
     assert.equal(await fallback.getByRole('link').count(),5);
     const hrefs=await fallback.locator('a').evaluateAll(links=>links.map(a=>a.href));
-    assert.deepEqual(hrefs.slice(0,-1),tasks.map(task=>new URL('systemic-change/'+task+'?lang='+lang,base).href));
-    assert.equal(hrefs.at(-1),new URL('companion-sites/?lang='+lang,base).href);
+    assert.deepEqual(hrefs.slice(0,-1),tasks.map(task=>taskHref(task,lang,base)));
+    assert.equal(hrefs.at(-1),new URL('website-directory/?lang='+lang+'#browse',base).href);
     assert.equal((await p.request.get(hrefs[0])).status(),200,'first task destination exists');
     assert.equal((await p.request.get(hrefs.at(-1))).status(),200,'complete directory destination exists');
    }finally{await off.close();}

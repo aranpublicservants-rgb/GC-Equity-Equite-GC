@@ -61,7 +61,7 @@ assert all(f'href="#{area}"' in home_html and f'id="{area}"' in home_html for ar
 assert 'Browse below' not in home_html and 'Open the second page' not in home_html, 'navigation instructions leaked onto visitor page'
 assert home_html.count('href="systemic-change/"')==1, 'the home page keeps one link to the systemic change tools'
 
-for name in ['gc-workspace.js','gc-dashboard.js','gc-org-sources.js','gc-added-sources.js','gc-data-library.js','gc-ai.js','gc-equity-additions.js','gc-tools.js','assets/fswep-browser.js','call-to-action.js','where-data-agree.js','staffing.js','women-femmes/assets/site.js','pride-fierte/assets/hub.js','racialized-racises/assets/hub.js','lib/pptxgen.bundle.js']:
+for name in ['gc-workspace.js','gc-dashboard.js','gc-org-sources.js','gc-added-sources.js','gc-data-library.js','gc-ai.js','gc-equity-additions.js','gc-tools.js','assets/fswep-browser.js','call-to-action.js','where-data-agree.js','barrier-finder.js','staffing.js','women-femmes/assets/site.js','pride-fierte/assets/hub.js','racialized-racises/assets/hub.js','lib/pptxgen.bundle.js']:
     subprocess.run(['node','--check',str(ROOT/name)],check=True,capture_output=True)
 for line in (ROOT/'data/checksums.sha256').read_text().splitlines():
     if line.strip():

@@ -240,11 +240,11 @@ async function auditAranAccessibility(page){
        const homePath=new URL('index.html',location.href).pathname.replace(/index\.html$/,'');
        const pages=routes.filter(p=>p!==homePath&&p!==homePath+'index.html').map(p=>p.replace(/\/index\.html$/,'/').replace(/\/$/,''));
        const essential=['barrier-comparisons/','duty-to-accommodate/',t.lang==='fr'?'recourse/fr/':'recourse/','equity-history/','systemic-change/'];
-       if(pages.length!==46||new Set(pages).size!==46||pages.some(path=>path.includes('/isc/')||path.endsWith('/isc'))||essential.some(path=>!routes.includes(new URL(path,location.href).pathname)))findings.push('home-public-start');
+       if(pages.length!==47||new Set(pages).size!==47||pages.some(path=>path.includes('/isc/')||path.endsWith('/isc'))||essential.some(path=>!routes.includes(new URL(path,location.href).pathname)))findings.push('home-public-start');
        const data=[...hub.querySelectorAll('.gce-home-data-cluster')];
        if(data.length!==3||data.some((section,i)=>{
         const title=section.querySelector('h4');
-        return !title||!visible(title)||section.querySelectorAll('ul>li>a').length!==[5,2,4][i];
+        return !title||!visible(title)||section.querySelectorAll('ul>li>a').length!==[5,2,5][i];
        }))findings.push('home-public-categories');
 
       }

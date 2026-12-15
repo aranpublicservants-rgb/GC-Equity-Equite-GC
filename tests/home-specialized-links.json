@@ -168,6 +168,11 @@
           "Matrice de données interactive"
         ],
         [
+          "barrier-finder.html",
+          "Find where barriers may be",
+          "Repérer où se situent les obstacles possibles"
+        ],
+        [
           "where-data-agree.html",
           "Compare findings from different sources",
           "Comparer les constats de différentes sources"

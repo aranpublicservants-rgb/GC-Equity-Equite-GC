@@ -54,7 +54,7 @@ async function verify(browser,lang,width){
     const destinations=specialized.map(p=>p.replace(/\/index\.html$/,'/').replace(/\/$/,''));
     const pages=destinations.filter(p=>p!==home.replace(/\/$/,''));
     assert.equal(new Set(pages).size,pages.length,'each actual page appears in only one homepage group');
-    assert.equal(pages.length,47,'all distinct specialized destinations are still visible');
+    assert.equal(pages.length,48,'all distinct specialized destinations are still visible');
     assert.ok(!pages.some(path=>path.includes('/isc/')||path.endsWith('/isc')),'ISC-specific pages are reached from the department profile');
     const matrix=page.locator('#gce-home-matrix');
     assert.equal(await matrix.count(),1,'one companion link, no duplicate card or link');
@@ -97,7 +97,7 @@ async function verify(browser,lang,width){
     const homeHub=page.locator('#gce-home-hub');
     const descriptionLinks=homeHub.locator('.gce-public-lane a');
     // The department shortcut has replaced one duplicate link in this inventory.
-    assert.equal(await descriptionLinks.count(),60);
+    assert.equal(await descriptionLinks.count(),61);
     const findDepartment=homeHub.locator('#gce-home-lane-dept-find a');
     await findDepartment.waitFor({state:'visible'});
     assert.equal(await findDepartment.evaluate(a=>new URL(a.href).pathname.endsWith('/organizations.html')&&new URL(a.href).hash==='#static-org-directory'),true);
@@ -118,13 +118,13 @@ async function verify(browser,lang,width){
     const descriptions=page.locator('#gce-home-note-toggle');
     await descriptions.click();
     assert.equal(await descriptions.getAttribute('aria-expanded'),'true');
-    assert.equal(await homeHub.locator('.gce-home-link-note:visible').count(),60);
+    assert.equal(await homeHub.locator('.gce-home-link-note:visible').count(),61);
     await descriptions.click();
     assert.equal(await descriptions.getAttribute('aria-expanded'),'false');
     const dataLane=page.locator('#gce-public-lane-data').locator('..');
     const dataGroups=[["Workforce, pay and staffing","Effectif, rémunération et dotation"],["Employee surveys and workplace barriers","Sondages auprès du personnel et obstacles en milieu de travail"],["Compare findings and check evidence","Comparer les résultats et évaluer les données probantes"]];
     assert.deepEqual(await dataLane.locator('.gce-home-data-cluster h4').allTextContents(),dataGroups.map(g=>g[lang==='fr'?1:0]));
-    assert.deepEqual(await dataLane.locator('.gce-home-data-cluster').evaluateAll(groups=>groups.map(g=>g.querySelectorAll('li>a').length)),[5,2,4]);
+    assert.deepEqual(await dataLane.locator('.gce-home-data-cluster').evaluateAll(groups=>groups.map(g=>g.querySelectorAll('li>a').length)),[5,2,5]);
     assert.equal(await page.locator('#gce-home-hub .gce-public-lane li a').filter({hasText:lang==='fr'?/appel à l’action/i:/call to action/i}).count(),1);
     const publicCard=page.locator('.gce-hub-resources');
     const accommodation=publicCard.getByRole('link',{name:langs[lang].accommodation,exact:true});
@@ -158,6 +158,20 @@ async function verify(browser,lang,width){
   } finally {await page.close();}
 }
 
+async function verifyBarrierFinderNavigation(browser,lang,width){
+  const page=await browser.newPage({viewport:{width,height:850},isMobile:width===390,hasTouch:width===390});
+  try{
+    await page.goto(new URL('barrier-finder.html?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
+    const outline=page.locator('.gce-page-layout > .gce-section-menu');
+    await outline.waitFor({state:'visible'});
+    assert.equal(await outline.count(),1);
+    assert.equal(await page.locator('.bf-jump').isVisible(),false,'the redundant jump list is only a fallback');
+    const destinations=await outline.locator('a[href^="#"]').evaluateAll(links=>links.map(a=>a.hash));
+    for(const id of ['glance','journey','trend','departments','stages','next','method','sources'])assert.ok(destinations.includes('#'+id),id);
+    await page.locator('#bf-journey-body tr').first().waitFor();
+    console.log('Barrier Finder has one section menu:',lang,width);
+  }finally{await page.close();}
+}
 async function verifyNoJavaScript(browser){
   const page=await browser.newPage({javaScriptEnabled:false});
   try {
@@ -167,6 +181,12 @@ async function verifyNoJavaScript(browser){
     assert.equal(await column.locator('.gce-public-lane li a').count(),require('./home-specialized-links.json').public.reduce((n,g)=>n+g[4].length,0));
     assert.equal(await column.locator('.gce-public-lane li a').first().isVisible(),true,'the third column subpages remain visible with JS off');
     console.log('Departments panel directory keeps the original link with JavaScript off');
+    await page.goto(new URL('barrier-finder.html#sources',base).href,{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('.bf-jump').isVisible(),true,'the fallback jump list survives without the shared shell');
+    assert.equal(await page.locator('#sources noscript a[download]:visible').count(),6,'three data downloads are listed in English and French without JavaScript');
+    const files=await page.locator('#sources noscript a[download]').evaluateAll(links=>[...new Set(links.map(a=>a.href))]);
+    assert.equal(files.length,3);
+    for(const url of files)assert.equal((await page.request.get(url)).ok(),true,url);
   } finally {await page.close();}
 }
 async function verifyTouchDescriptions(browser,lang){
@@ -187,6 +207,6 @@ async function verifyTouchDescriptions(browser,lang){
 }
 (async()=>{
   const b=await chromium.launch();
-  try {for(const lang of Object.keys(langs))for(const width of [390,1280])await verify(b,lang,width);await verifyNoJavaScript(b);for(const lang of Object.keys(langs))await verifyTouchDescriptions(b,lang);}
+  try {for(const lang of Object.keys(langs))for(const width of [390,1280]){await verify(b,lang,width);await verifyBarrierFinderNavigation(b,lang,width);}await verifyNoJavaScript(b);for(const lang of Object.keys(langs))await verifyTouchDescriptions(b,lang);}
   finally {await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
