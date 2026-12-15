@@ -25,7 +25,9 @@ test('every indexed organization and all 207 published question items can be exp
 });
 test('only published results with a response count can be compared',()=>{
   const fields={ANSCOUNT:0,AGREE:1};
-  for(const x of [undefined,[null,44],[9999,12],[29,9999],[29,''],[29,' ']]) assert.equal(model.result(x,fields,'AGREE').status,'not-published');
+  assert.deepEqual(model.result(undefined,fields,'AGREE'),{value:null,count:null,status:'unavailable'});
+  for(const x of [[null,44],[9999,12],['',12],['9999',0],[' ',5]]) assert.deepEqual(model.result(x,fields,'AGREE'),{value:null,count:null,status:'suppressed'});
+  for(const x of [[29,9999],[29,''],[29,' '],[29,null]]) assert.equal(model.result(x,fields,'AGREE').status,'not-published');
   assert.deepEqual(model.result([0,88],fields,'AGREE'),{value:null,count:0,status:'no-responses'});
   assert.deepEqual(model.result([20,0],fields,'AGREE'),{value:0,count:20,status:'published'});
 });
