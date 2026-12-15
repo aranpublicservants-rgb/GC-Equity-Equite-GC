@@ -40,8 +40,13 @@ const home = (lang, fragment = '') => new URL('?lang=' + lang + fragment, base).
         assert.deepEqual(labels, Array(2).fill(lang === 'fr' ? 'Personnes racisées' : 'Racialized'));
 
         await entry.click();
+        const summary = question.locator(':scope > summary');
+        await summary.waitFor();
+        await page.waitForFunction(() => document.activeElement === document.querySelector('#gce-assistant-question > summary'));
+        assert.equal(await area.evaluate(node => node.open), true);
+        assert.equal(await question.evaluate(node => node.open), true);
+        assert.equal(await page.locator('#gce-guided-finder').evaluate(node => node.open), false);
         await heading.waitFor();
-        await page.waitForFunction(() => document.activeElement?.id === 'gce-topic-heading');
         assert.equal(new URL(page.url()).hash, '#gce-assistant-question');
         const groups = topic.locator('[data-topic-picker] [data-choice="groups"]');
         const asian = topic.locator('[data-topic-facets] [data-choice="asian"]');
@@ -61,7 +66,6 @@ const home = (lang, fragment = '') => new URL('?lang=' + lang + fragment, base).
         await page.locator('#gce-local-query').waitFor({ state: 'attached' });
         await scoped.waitFor();
         assert.equal(await question.locator('#gce-local-query').isVisible(), true);
-        assert.equal(await scoped.locator('#gce-query').isVisible(), false);
         assert.equal(await scoped.locator('#gce-query').isVisible(), false);
         await scoped.locator(':scope > summary').click();
         assert.equal(await scoped.locator('#gce-query').isVisible(), true);
