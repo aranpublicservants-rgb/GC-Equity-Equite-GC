@@ -23,6 +23,7 @@
  function missingLabel(v,lang='en'){
   const raw=String(v??'').trim(),fr=lang.startsWith('fr');
   if(/^(?:x|\*|-1)$/i.test(raw)||/suppressed|supprime/.test(norm(raw)))return fr?'Supprimé':'Suppressed';
+  if(/^0 (?:respondents?|repondants?) /.test(norm(raw)))return raw;
   if(raw==='9999'||/not applicable|sans objet/.test(norm(raw)))return fr?'Sans objet':'Not applicable';
   if(!raw)return fr?'Non publié':'Not published';
   return raw;
