@@ -79,6 +79,20 @@ async function cellText(box,rowLocator,label){
   const page=await browser.newPage();await page.goto(base+'departments/'+alias+'/?lang=fr&group=b#'+(target==='dfo'?'harcelement':'harcelement'),{waitUntil:'domcontentloaded'});await page.waitForURL(u=>u.pathname==='/'+target+'/');
   const actual=new URL(page.url());assert.equal(actual.searchParams.get('lang'),'fr',alias);assert.equal(actual.searchParams.get('group'),'b',alias);assert.equal(actual.hash,'#harcelement',alias);await page.close();
  }
+ // Canonical bookmarks replace the retired long-form aliases, retaining the actual visible section.
+ for(const slug of ['dfo','dnd'])for(const lang of ['en','fr'])for(const width of [390,1366]){
+  const anchor=lang==='fr'?'harcelement':'harassment';
+  const context=await browser.newContext({viewport:{width,height:850}}),page=await context.newPage();
+  try{
+   const response=await page.goto(base+slug+'/?lang='+lang+'&group=b#'+anchor,{waitUntil:'domcontentloaded'});
+   assert.equal(response.status(),200,slug+' canonical profile');
+   await page.locator('#'+anchor).waitFor({state:'visible',timeout:30000});
+   await page.waitForFunction(l=>document.documentElement.lang===l,lang);
+   const actual=new URL(page.url());
+   assert.equal(actual.pathname,'/'+slug+'/');assert.equal(actual.searchParams.get('lang'),lang);
+   assert.equal(actual.searchParams.get('group'),'b');assert.equal(actual.hash,'#'+anchor);
+  }finally{await context.close();}
+ }
  // Selecting a topic before a department must open the requested section in the current language.
  for(const [name,slug,language,topic,anchor,width] of [
   ['Indigenous Services Canada','isc','en','branches','branches',1366],

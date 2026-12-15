@@ -1,0 +1,3 @@
+# CAP-001: canonical browser coverage for PR 1187
+
+Based on draft c0571d8a3ad7fe6c3b2852c8ac28aa438799b613. Replace lost legacy-redirect coverage with direct canonical tests: DFO and DND French and English harassment bookmarks at 390/1366 px (8 cases); 13 distinct systemic destinations (4 tool/anchor pairs, 6 explorer lenses, 3 Call to Action anchors) at the existing phone/desktop and EN/FR settings (52 cases). Retained redirect assertions remain. No source files, routes, visitor code, existing tests or checks disabled. Static target identifiers verified; full browser execution pending after #1173 merges and this draft is reconciled to current main. Use the merged route retirement audit and review any remaining references. No deployment claimed.

@@ -22,7 +22,7 @@ const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 /* The four review tools share one page with a tab each; the commitments tracker is a section of the Call to Action page. */
 const TOOLS = ['decision-tools/?tool=hr-process-toolkit', 'decision-tools/?tool=managers-equity-toolkit', 'decision-tools/?tool=decision-equity-check', 'decision-tools/?tool=equity-impact-simulator', '../call-to-action.html', 'invisible-work-project/', 'global-public-service-equity/'];
 const withLang = (t, lang) => t + (t.includes('?') ? '&' : '?') + 'lang=' + lang;
-/* Remaining old addresses open the tool that replaced them. Deleted batch 1 addresses are not tested. */
+/* Remaining old addresses open the tool that replaced them. Retired batch 1 shortcuts are covered by canonical destination checks below. */
 const REDIRECTS = [
   ['hr-process-toolkit/', 'decision-tools/?tool=hr-process-toolkit', ''],
   ['managers-equity-toolkit/', 'decision-tools/?tool=managers-equity-toolkit', ''],
@@ -202,6 +202,38 @@ async function common(page, label, lang, errors) {
           const [file] = await Promise.all([page.waitForEvent('download'), page.click('#rec-download')]);
           assert.ok(fs.readFileSync(await file.path(), 'utf8').length > 40, 'Downloaded record is empty: ' + t);
           await common(page, where(t), lang, errors);
+        }
+
+        /* Direct canonical destinations replacing retired shortcuts: actual selected tab/lens and visible target.
+           Build query before fragment, so language is not accidentally appended inside the hash. */
+        for (const [tool, anchor] of [['hr-process-toolkit','barriers'],['hr-process-toolkit','posting'],['hr-process-toolkit','stages'],['decision-equity-check','system']]) {
+          const target = new URL('decision-tools/',base);
+          target.searchParams.set('tool',tool); target.searchParams.set('lang',lang); target.hash=anchor;
+          const response=await page.goto(target.href);
+          assert.equal(response.status(),200,where(tool));
+          await page.locator('#'+anchor).waitFor({state:'visible',timeout:60000});
+          assert.equal(await page.locator('[role="tab"][aria-selected="true"]').getAttribute('data-tool-tab'),tool);
+          assert.equal(await page.locator('html').getAttribute('lang'),lang);
+          assert.equal(new URL(page.url()).hash,'#'+anchor);
+        }
+        for(const lens of ['accom','career','safety','pay','regions','workforce']){
+          const target=new URL('department-evidence-explorer/',base);
+          target.searchParams.set('lens',lens);target.searchParams.set('org','isc');target.searchParams.set('lang',lang);
+          const response=await page.goto(target.href);
+          assert.equal(response.status(),200,where(lens));
+          await page.locator('[data-lens="'+lens+'"][aria-pressed="true"]').waitFor({timeout:60000});
+          assert.equal(await page.locator('#dew-org').inputValue(),'isc');
+          assert.equal(await page.locator('html').getAttribute('lang'),lang);
+          assert.equal(new URL(page.url()).searchParams.get('lens'),lens);
+        }
+        for(const anchor of ['record','practices','responses']){
+          const target=new URL('../call-to-action.html',base);
+          target.searchParams.set('lang',lang);target.hash=anchor;
+          const response=await page.goto(target.href);
+          assert.equal(response.status(),200,where(anchor));
+          await page.locator('#'+anchor).waitFor({state:'visible',timeout:60000});
+          assert.equal(await page.locator('html').getAttribute('lang'),lang);
+          assert.equal(new URL(page.url()).hash,'#'+anchor);
         }
 
         /* Old addresses. */
