@@ -17,7 +17,7 @@ const taskHref = (task, lang, base) => new URL('systemic-change/' + task + (task
 const assetTypes = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.json':'application/json','.svg':'image/svg+xml'};
 const assetCache = new Map();
 const assetPaths = new Set([hub,'systemic-change/tools.css','systemic-change/tools-content.js','systemic-change/tools.js',
-  'gc-shared-shell.css','gc-shared-shell.js','gc-built-in-ai.js','assets/workplace-support-nav.js','companion-sites/index.html',
+  'gc-shared-shell.css','gc-shared-shell.js','gc-built-in-ai.js','assets/workplace-support-nav.js','website-directory/index.html',
   'systemic-change/department-evidence-explorer/index.html','systemic-change/decision-tools/index.html','call-to-action.html']);
 
 async function load(file, baseline){
@@ -33,7 +33,7 @@ async function snapshot(p) {
     const children=[...main.children];
     const cards=[...main.querySelectorAll(':scope > .cards')];
     const listings=children.filter(n => n.matches('section.notice') &&
-      [...n.querySelectorAll('a[href]')].some(a=>a.pathname.endsWith('/companion-sites/')));
+      [...n.querySelectorAll('a[href]')].some(a=>a.pathname.endsWith('/website-directory/')));
     const context=children.find(n=>n.matches('p.notice'));
     return {
       first:children[0]?.tagName,
@@ -138,7 +138,7 @@ function ordered(now, locale, org) {
     assert.equal(await fallback.getByRole('link').count(),5);
     const hrefs=await fallback.locator('a').evaluateAll(links=>links.map(a=>a.href));
     assert.deepEqual(hrefs.slice(0,-1),tasks.map(task=>taskHref(task,lang,base)));
-    assert.equal(hrefs.at(-1),new URL('companion-sites/?lang='+lang,base).href);
+    assert.equal(hrefs.at(-1),new URL('website-directory/?lang='+lang+'#browse',base).href);
     assert.equal((await p.request.get(hrefs[0])).status(),200,'first task destination exists');
     assert.equal((await p.request.get(hrefs.at(-1))).status(),200,'complete directory destination exists');
    }finally{await off.close();}

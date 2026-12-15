@@ -161,10 +161,10 @@ function renderJourney(){
  const cmp=Object.fromEntries(comparisons().map(o=>[o.code,o]));
  for(const r of rows){
   const c=cmp[r.code];
-  body.append(el('tr',{},el('th',{scope:'row'},r.label,el('span',{class:'bf-sub',text:r.basis})),el('td',{text:r.period}),el('td',{class:'num',text:pct(r.value)}),el('td',{class:'num',text:c&&c.ref!=null?c.refLabel+' '+pct(c.ref):'–'}),el('td',{class:'num',text:c&&c.d!=null?pts(c.d):'–'})));
+  body.append(el('tr',{},el('th',{scope:'row'},r.label,el('span',{class:'bf-sub',text:r.basis})),el('td',{text:r.period}),el('td',{class:'num',text:pct(r.value)}),el('td',{class:'num',text:c&&c.ref!=null?c.refLabel+' '+pct(c.ref):tr('Not applicable','Sans objet')}),el('td',{class:'num',text:c&&c.d!=null?pts(c.d):tr('Not applicable','Sans objet')})));
  }
  const ev=cmp.executive_vs_all;
- body.append(el('tr',{},el('th',{scope:'row'},ev.label,el('span',{class:'bf-sub',text:tr('Table 2 and Table 1','Tableau 2 et tableau 1')})),el('td',{text:tr('March 31, 2025','31 mars 2025')}),el('td',{class:'num',text:pct(ev.value)}),el('td',{class:'num',text:ev.ref!=null?ev.refLabel+' '+pct(ev.ref):'–'}),el('td',{class:'num',text:ev.d!=null?pts(ev.d):'–'})));
+ body.append(el('tr',{},el('th',{scope:'row'},ev.label,el('span',{class:'bf-sub',text:tr('Table 2 and Table 1','Tableau 2 et tableau 1')})),el('td',{text:tr('March 31, 2025','31 mars 2025')}),el('td',{class:'num',text:pct(ev.value)}),el('td',{class:'num',text:ev.ref!=null?ev.refLabel+' '+pct(ev.ref):tr('Not applicable','Sans objet')}),el('td',{class:'num',text:ev.d!=null?pts(ev.d):tr('Not applicable','Sans objet')})));
  const read=$('bf-journey-read');read.replaceChildren(el('p',{},el('strong',{text:tr('How to read it','Comment le lire')})),...readOut().map(t=>el('p',{text:t})));
  $('bf-journey-note').textContent=J.notes.map(n=>tr(n.en,n.fr)).join(' ')+(x.srcEn?' '+tr(x.srcEn,x.srcFr)+'.':'');
  const src=$('bf-journey-source');src.replaceChildren(tr('Source: Treasury Board of Canada Secretariat, ','Source : Secrétariat du Conseil du Trésor du Canada, '),el('a',{href:J.urls[fr()?'fr':'en'],text:tr(J.report,J.report_fr)}),tr(', Tables 1, 2, 5, 6 and 7. ',', tableaux 1, 2, 5, 6 et 7. '),el('a',{href:'data/barrier-finder/journey-2024-25.json',text:tr('Data file used on this page (JSON)','Fichier de données utilisé sur cette page (JSON)')}),'.');
@@ -236,13 +236,14 @@ function deptCell(name,code,year){
  return {rep,wfa,gap:diff(rep,wfa),count:rec[1],pop:rec[0],noBench:code==='b'};
 }
 function band(gap){if(gap==null)return '';if(gap<=-5)return 'bf-h-n3';if(gap<=-2)return 'bf-h-n2';if(gap<0)return 'bf-h-n1';if(gap<2)return 'bf-h-p1';if(gap<5)return 'bf-h-p2';return 'bf-h-p3';}
+const canFilterBelow=(code,year)=>code!=='b'&&(code!=='w'||year==='2025');
 function deptRows(){
  const x=g(),code=x.dept,year=state.year,q=state.find.trim().toLowerCase();
  const names=Object.keys(T.orgs).filter(n=>n!=='Public Service');
  let rows=names.map(n=>{const info=orgInfo(n);const cells=Object.fromEntries(DEPT_GROUPS.map(c=>[c,deptCell(n,c,year)]));const pop=['i','d','v','b'].map(c=>T.orgs[n]?.[c]?.[year]?.[0]).find(v=>v!=null);return {name:n,info,cells,pop};}).filter(r=>r.pop!=null);
  if(state.size)rows=rows.filter(r=>r.pop>=state.size);
  if(q)rows=rows.filter(r=>r.info.label.toLowerCase().includes(q)||r.name.toLowerCase().includes(q));
- if(state.below)rows=rows.filter(r=>r.cells[code].gap!=null&&r.cells[code].gap<0);
+ if(state.below&&canFilterBelow(code,year))rows=rows.filter(r=>r.cells[code].gap!=null&&r.cells[code].gap<0);
  const coll=new Intl.Collator(loc());
  if(code==='b')rows.sort((a,b)=>coll.compare(a.info.label,b.info.label));
  else rows.sort((a,b)=>{const ga=a.cells[code].gap,gb=b.cells[code].gap;if(ga==null&&gb==null)return coll.compare(a.info.label,b.info.label);if(ga==null)return 1;if(gb==null)return -1;return ga-gb||coll.compare(a.info.label,b.info.label);});
@@ -254,7 +255,8 @@ function renderDepartments(){
  const ys=$('bf-dept-year');const years=Object.keys(T.wfa_basis).sort().reverse();
  ys.replaceChildren(...years.map(y=>el('option',{value:y,text:y})));ys.value=state.year;
  const ss=$('bf-dept-size');ss.replaceChildren(...SIZES.map(([v,en,frl])=>el('option',{value:String(v),text:tr(en,frl)})));ss.value=String(state.size);
- $('bf-dept-find').value=state.find;$('bf-dept-below').checked=state.below;$('bf-dept-below').disabled=code==='b'||(code==='w'&&state.year!=='2025');
+ $('bf-dept-find').value=state.find;const allowBelow=canFilterBelow(code,state.year);
+ $('bf-dept-below').checked=allowBelow&&state.below;$('bf-dept-below').disabled=!allowBelow;
  const basis=T.wfa_basis[state.year];
  $('bf-dept-basis').textContent=tr('Workforce availability for '+state.year+': ','Disponibilité au sein de la population active pour '+state.year+' : ')+tr(basis.en,basis.fr)+'.'+(code==='w'?tr(' Women’s results are on this site for 2025 only.',' Les résultats des femmes ne figurent sur ce site que pour 2025.'):'');
  const legend=$('bf-dept-legend');legend.setAttribute('aria-label',tr('Colour key','Légende des couleurs'));
@@ -282,7 +284,12 @@ function renderDepartments(){
  $('bf-dept-status').textContent=code==='b'?tr(`${rows.length} organizations shown, in alphabetical order. Black employees have no published workforce availability, so there is no gap to sort by.`,`${rows.length} organisations affichées, par ordre alphabétique. Il n’existe pas de disponibilité publiée pour les employés noirs; il n’y a donc pas d’écart pour trier.`):(code==='w'&&state.year!=='2025')?tr(`${rows.length} organizations shown. Choose 2025 to sort by women’s results.`,`${rows.length} organisations affichées. Choisissez 2025 pour trier selon les résultats des femmes.`):tr(`${rows.length} organizations shown. ${below} are below availability for ${gname(x)}, sorted from the furthest below.`,`${rows.length} organisations affichées. ${below} sont sous la disponibilité pour le groupe ${gname(x)}, triées de la plus éloignée à la moins éloignée.`);
  $('bf-dept-note').textContent=T.notes.map(n=>tr(n.en,n.fr)).join(' ')+' '+tr('Each cell shows the calculated difference, then representation / availability as published. Small organizations can move several points with a few employees, so check the number of employees before drawing conclusions.','Chaque cellule présente l’écart calculé, puis la représentation et la disponibilité publiées. Dans les petites organisations, quelques employés peuvent faire varier le résultat de plusieurs points; vérifiez donc le nombre d’employés avant de tirer des conclusions.');
  const src=$('bf-dept-source');src.replaceChildren(tr('Source: Treasury Board of Canada Secretariat, representation by department or agency with departmental workforce availability: ','Source : Secrétariat du Conseil du Trésor du Canada, représentation par ministère ou organisme avec la disponibilité propre à chaque organisation : '));
- [['i',T.pages.i.url],['d',T.pages.d.url],['v',T.pages.v.url],['w',W.source]].forEach(([c,u],i)=>{if(i)src.append(', ');src.append(el('a',{href:fr()?u.replace('/en/','/fr/'):u,text:gname(groupByDept(c))}));});
+ const frBase='https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/';
+ const frSlugs={i:'representation-autochtones-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active',d:'representation-personnes-handicapees-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active',v:'representation-membres-minorites-visibles-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active',b:'repartition-employes-fonction-publique-canada-sous-groupe-designe-ministere-membres-minorites-visibles',w:'representation-femmes-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active'};
+ [['i',T.pages.i.url],['d',T.pages.d.url],['v',T.pages.v.url],['b',T.pages.b.url],['w',W.source]].forEach(([c,u],i)=>{
+  if(i)src.append(', ');
+  src.append(el('a',{href:fr()?frBase+frSlugs[c]+'.html':u,text:gname(groupByDept(c))}));
+ });
  src.append('. ',el('a',{href:'data/tbs-women-departmental-2025.json',text:tr('Women, 2025 (JSON)','Femmes, 2025 (JSON)')}),'.');
 }
 function deptCsv(){
