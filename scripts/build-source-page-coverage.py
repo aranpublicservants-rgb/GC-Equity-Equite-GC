@@ -31,7 +31,7 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTER = ROOT / "data/source-register-status.json"
@@ -400,8 +400,8 @@ def pses_named_evidence(page, text, sources_by_id):
 
 
 SNPS_2023_STAFFING_SUBGROUPS = {
-    "vmsub2023": ("GC-0140", "pses-data:register-gaps/u-4dca8a9366771c85"),
-    "disability2023": ("GC-0142", "pses-data:register-gaps/u-7821202043c22a2d"),
+    "vmsub2023": ("GC-0140", "33809db95412f1d30e8b5052c91fde71f6fbdfbd5ab927b8aa3d6339e927dffe"),
+    "disability2023": ("GC-0142", "d96f1458e045eda0e167fe5390ba28898e67c7312584927f4b5282b5180dffe3"),
 }
 
 
@@ -431,12 +431,19 @@ def snps_2023_staffing_evidence(page, text, sources_by_id):
     except (OSError, UnicodeError):
         return ()
     witnessed = []
-    for view, (sid, hosted) in SNPS_2023_STAFFING_SUBGROUPS.items():
+    # This is a catalogue identity check, not an analysis of the raw survey.
+    # Match structured register fields rather than cite the common landing
+    # address as a source for every file in that release.
+    for view, (sid, expected_archive) in SNPS_2023_STAFFING_SUBGROUPS.items():
         source = sources_by_id.get(sid, {})
+        address = urlsplit(source.get("source") or "")
+        archive_ids = {hashlib.sha256(h.encode()).hexdigest() for h in (source.get("hosted") or ())}
         if (view in active and f'{view}: {{ kind: "history",' in js and source.get("approved") is True
-                and source.get("source") == "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039"
+                and address.scheme == "https" and address.netloc == "open.canada.ca"
+                and address.path.split("/") == ["", "data", "en", "dataset", "88f45a5c-bc57-4483-bc85-2c19bc342039"]
+                and not address.query and not address.fragment
                 and source.get("verified") == "sha256-recorded-at-download" and not source.get("excluded")
-                and hosted in (source.get("hosted") or ())):
+                and expected_archive in archive_ids):
             witnessed.append((sid, path))
     return tuple(witnessed)
 
