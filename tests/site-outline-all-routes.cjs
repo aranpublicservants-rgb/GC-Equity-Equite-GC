@@ -238,7 +238,15 @@ async function auditAranAccessibility(page){
        if(external.length!==1||external[0].href!==matrix.href)findings.push('home-matrix-link');
        const routes=targets.filter(url=>url.origin===location.origin).map(url=>url.pathname);
        const homePath=new URL('index.html',location.href).pathname.replace(/index\.html$/,'');
-       const pages=routes.filter(p=>p!==homePath&&p!==homePath+'index.html').map(p=>p.replace(/\/index\.html$/,'/').replace(/\/$/,''));
+       // Only the four known tool tabs and the commitments section are distinct
+       // destinations within consolidated pages; arbitrary query strings are not.
+       const toolKeys=['decision-equity-check','equity-impact-simulator','managers-equity-toolkit','hr-process-toolkit'];
+       const pages=targets.filter(url=>url.origin===location.origin&&url.pathname!==homePath&&url.pathname!==homePath+'index.html').map(url=>{
+        const p=url.pathname.replace(/\/index\.html$/,'/').replace(/\/$/,'');
+        if(p===homePath+'systemic-change/decision-tools'&&toolKeys.includes(url.searchParams.get('tool')))return p+'?tool='+url.searchParams.get('tool');
+        if(p===homePath+'call-to-action.html'&&url.hash==='#commitments-tracker')return p+url.hash;
+        return p;
+       });
        const essential=['barrier-comparisons/','duty-to-accommodate/',t.lang==='fr'?'recourse/fr/':'recourse/','equity-history/','systemic-change/'];
        if(pages.length!==47||new Set(pages).size!==47||pages.some(path=>path.includes('/isc/')||path.endsWith('/isc'))||essential.some(path=>!routes.includes(new URL(path,location.href).pathname)))findings.push('home-public-start');
        const data=[...hub.querySelectorAll('.gce-home-data-cluster')];
