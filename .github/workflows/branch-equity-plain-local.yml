@@ -4,6 +4,10 @@ on:
     paths:
       - '.github/workflows/branch-equity-plain-local.yml'
       - 'tests/branch-equity-plain/**'
+      - 'tests/branch-equity-plain-all.cjs'
+      - 'tests/branch-survey-themes.test.cjs'
+      - 'branch-equity.html'
+      - 'assets/branch-survey-themes.js'
 permissions:
   contents: read
 jobs:
@@ -24,3 +28,8 @@ jobs:
           npx --no-install playwright install --with-deps chromium
       - name: Test branch comparisons and the profile finder on localhost
         run: node tests/branch-equity-plain/loopback.cjs
+
+      - name: Check all-question coverage and same-measure theme assessments
+        run: node --test tests/branch-survey-themes.test.cjs
+      - name: Test all questions and thematic assessments on phone and desktop
+        run: node tests/branch-equity-plain-all.cjs
