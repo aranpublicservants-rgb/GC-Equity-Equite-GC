@@ -249,6 +249,7 @@ subprocess.run(["node","--test","tests/plain-search.test.cjs"],cwd=ROOT,check=Tr
 # New supplementary official employer datasets: publisher scope, publication and local files.
 subprocess.run(["node","--check","assets/employer-equity-csv-viewer.js"],cwd=ROOT,check=True)
 subprocess.run(["node","--test","tests/employer-equity-sources.test.cjs"],cwd=ROOT,check=True)
+subprocess.run(["python3","tests/test-source-register-drift.py"],cwd=ROOT,check=True)
 subprocess.run(["python3","scripts/reconcile-source-register.py","--check"],cwd=ROOT,check=True)
 subprocess.run(["python3","scripts/build-data-coverage.py","--check"],cwd=ROOT,check=True)
 subprocess.run(["python3","scripts/check-internal-links.py"],cwd=ROOT,check=True)
