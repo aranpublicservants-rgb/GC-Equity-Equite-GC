@@ -53,7 +53,8 @@ function serve(root,prefix) {
             if(mode==='largest-native') await p.locator('#gce-display-size').selectOption('largest');
             if(mode==='contrast'||mode==='explicit-dark') await p.locator('#gce-display-theme').selectOption(mode==='contrast'?'contrast':'dark');
             await closeDisplay(p);
-            assert.equal(await p.locator('#gce-home-hub .gce-hub-card:visible').count(),3);
+            const entryCards=p.locator('#gce-home-hub .gce-hub-card:visible');
+            assert.deepEqual(await entryCards.evaluateAll(cards=>cards.map(card=>card.hash)),['#department-data','#equity-groups','#equity-data','#resources-and-tools']);
           } else if(mode==='largest-native'||mode==='contrast'){
             await p.locator('[data-open-access]').first().click();
             if(mode==='largest-native') await p.locator('#text-size').selectOption('2');

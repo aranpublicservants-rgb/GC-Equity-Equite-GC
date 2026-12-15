@@ -66,6 +66,12 @@
     "group": "comparisons"
   },
   {
+    "path": "barrier-finder.html",
+    "en": "Find where barriers may be",
+    "fr": "Repérer où se situent les obstacles possibles",
+    "group": "comparisons"
+  },
+  {
     "path": "blue-water-bridge-canada/",
     "en": "Blue Water Bridge Canada",
     "fr": "Pont Blue Water Canada",
@@ -448,12 +454,6 @@
     "en": "Indigenous Federal Public Servants: Representation and Workplace Experience",
     "fr": "Fonctionnaires autochtones : représentation et expérience au travail",
     "group": "equity"
-  },
-  {
-    "path": "companion-sites/",
-    "en": "Websites and tools",
-    "fr": "Sites Web et outils par thème",
-    "group": "resources"
   },
   {
     "path": "competition-bureau-canada/",
@@ -1623,12 +1623,6 @@
     "path": "sources.html#source-navigation",
     "en": "Sources, methods and downloads",
     "fr": "Sources, méthodes et téléchargements",
-    "group": "views"
-  },
-  {
-    "path": "website-directory/#all-links",
-    "en": "Search all individual pages",
-    "fr": "Rechercher dans toutes les pages",
     "group": "views"
   }
 ]
