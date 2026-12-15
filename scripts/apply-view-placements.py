@@ -24,6 +24,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PLACEMENTS_DIR = ROOT / "data/placements"
@@ -44,6 +45,26 @@ def load_summaries():
     return out
 
 
+def absolute_https_url(value):
+    if not isinstance(value, str) or not value.startswith("https://") or any(
+        ch.isspace() or ord(ch) < 32 or ord(ch) == 127 or ch == "\\" for ch in value
+    ):
+        return False
+    try:
+        parsed = urlsplit(value)
+        return bool(parsed.hostname and parsed.username is None and parsed.password is None
+                    and parsed.port in (None, 443))
+    except ValueError:
+        return False
+
+
+def validate_source_link_override(override, placement_id):
+    if (not isinstance(override, dict) or set(override) != {"match", "fr"}
+            or any(not absolute_https_url(value) for value in override.values())
+            or override["match"] == override["fr"]):
+        raise SystemExit(f"{placement_id}: sourceLinkOverride needs distinct absolute HTTPS match and fr URLs without credentials")
+
+
 def load_placements():
     entries = []
     anchors = {}
@@ -57,6 +78,8 @@ def load_placements():
             pid = p.get("id") or f"{f.stem}-{i + 1}"
             if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,60}", pid):
                 raise SystemExit(f"{f.name}: invalid placement id {pid!r}")
+            if "sourceLinkOverride" in p:
+                validate_source_link_override(p["sourceLinkOverride"], pid)
             entries.append({**p, "id": pid, "file": f.name})
     ids = [e["id"] for e in entries]
     dupes = {i for i in ids if ids.count(i) > 1}
@@ -112,6 +135,14 @@ def render_mount(entry, page, fr, summaries, prefix, suffix=""):
     title = first.get("titleFr" if fr else "titleEn") or first.get("titleEn", "")
     csv = first.get("csvPath", "")
     src = first.get("sourceUrl", "")
+    override = entry.get("sourceLinkOverride")
+    if fr and override:
+        attrs.extend([
+            f'data-gce-source-url-match="{html.escape(override["match"])}"',
+            f'data-gce-source-url-fr="{html.escape(override["fr"])}"',
+        ])
+        if src == override["match"]:
+            src = override["fr"]
     if fr:
         links = [f'<a href="{prefix}{html.escape(csv)}">Télécharger le tableau publié (CSV)</a>'] if csv else []
         if src:

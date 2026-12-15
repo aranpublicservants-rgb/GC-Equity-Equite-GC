@@ -242,22 +242,33 @@ def block(lang):
     return '\n'.join(o)
 
 
+# The evidence quality review (formerly evidence-review.html) is kept as an editable fragment and placed after the coverage tables.
+EVIDENCE = (ROOT / 'assets/evidence-review-section.inc').read_text(encoding='utf-8')
+
 page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Data coverage and limitations | GC Equity</title>
 <meta name="description" content="Which evidence each organization page contains and what this site holds for each source in the public source register.">
 <style>body{{margin:0;font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#173848;background:#fff}}main{{max-width:72rem;margin:auto;padding:1rem}}.cov-table{{overflow:auto;max-width:100%;border:1px solid #c2d0d5;margin:.5rem 0}}table{{border-collapse:collapse;min-width:100%}}th,td{{padding:.45rem .6rem;border:1px solid #c2d0d5;text-align:start;vertical-align:top}}thead th{{background:#eef4f5}}tfoot th,tfoot td{{font-weight:700;background:#f6f9f9}}td{{font-variant-numeric:tabular-nums}}dt{{font-weight:700;margin-top:.5rem}}dd{{margin:0 0 .25rem 0}}.cov-source{{font-size:.92rem}}a{{color:#0b5c8c}}a:focus-visible,summary:focus-visible,.cov-table:focus-visible{{outline:3px solid #ba7900;outline-offset:2px}}summary{{cursor:pointer;padding:.4rem 0}}@media print{{details{{display:block}}.cov-table{{overflow:visible}}}}.cov-table tr[hidden]{{display:none!important}}select[data-cov-filter]{{font:inherit;max-width:100%;min-height:44px;color:inherit;background:var(--gw-card,Canvas);border:1px solid currentColor;padding:.3rem;box-sizing:border-box}}select[data-cov-filter]:focus-visible{{outline:3px solid currentColor;outline-offset:2px}}</style>
-<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
-<body><main id="main">
-<p><a id="lang-switch" href="?lang=fr" hreflang="fr" lang="fr">Français</a></p>
+<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="assets/aran-shell.css?v=20261213-all1" data-gce-aran="aran-shell.css">
+<link rel="stylesheet" href="assets/aran-design.css?v=20261213-all1" data-gce-aran="aran-design.css">
+<link rel="stylesheet" href="assets/aran-pages.css?v=20261213-all1" data-gce-aran="aran-pages.css">
+<script src="assets/aran-shell.js?v=20261213-all1" defer data-gce-aran-shell="js"></script>
+<link rel="stylesheet" href="assets/evidence-review.css?v=20261213-fold">
+<script src="assets/evidence-review.js?v=20261213-fold" defer></script>
+</head>
+<body class="gce-aran gce-aran-pages"><main id="main">
+<p><a id="lang-switch" href="?lang=fr" hreflang="fr" lang="fr">Français</a> · <a href="#evidence-review" data-en="Evidence quality review: 50 checks" data-fr="Examen de la qualité des données : 50 vérifications">Evidence quality review: 50 checks</a></p>
 {block("en")}
 {block("fr")}
-</main>
+{EVIDENCE}</main>
 <script>
 (function(){{var fr=new URLSearchParams(location.search).get('lang')==='fr'||(!new URLSearchParams(location.search).get('lang')&&(function(){{try{{return localStorage.getItem('gcEquityLang')==='fr'}}catch(e){{return false}}}})());
-document.documentElement.lang=fr?'fr':'en';document.title=fr?'Couverture des données et limites | Équité-GC':'Data coverage and limitations | GC Equity';
+var s=document.getElementById('lang-switch');
+function applyLang(){{document.documentElement.lang=fr?'fr':'en';document.title=fr?'Couverture des données et limites | Équité-GC':'Data coverage and limitations | GC Equity';
 document.querySelectorAll('[data-cov-lang]').forEach(function(b){{b.hidden=b.getAttribute('data-cov-lang')!==(fr?'fr':'en')}});
-var s=document.getElementById('lang-switch');s.textContent=fr?'English':'Français';s.href=fr?'?lang=en':'?lang=fr';s.hreflang=fr?'en':'fr';s.lang=fr?'en':'fr';
+s.textContent=fr?'English':'Français';s.href=fr?'?lang=en':'?lang=fr';s.hreflang=fr?'en':'fr';s.lang=fr?'en':'fr';}}
+applyLang();
 var selected=new URLSearchParams(location.search).get('gap')||'';
 function applyGap(value,open){{var valid=[...document.querySelectorAll('[data-cov-filter] option')].some(function(o){{return o.value===value;}});selected=valid?value:'';
 document.querySelectorAll('[data-cov-lang]').forEach(function(b){{var pick=b.querySelector('[data-cov-filter]'),rows=[...b.querySelectorAll('[data-cov-gaps]')],count=0;pick.value=selected;
@@ -268,7 +279,8 @@ var u=new URL(location.href);if(selected)u.searchParams.set('gap',selected);else
 var other=new URL(u);other.searchParams.set('lang',fr?'en':'fr');s.href=other.href;
 }}
 document.querySelectorAll('[data-cov-filter]').forEach(function(pick){{pick.addEventListener('change',function(){{applyGap(pick.value,true);}});}});applyGap(selected,false);
-s.addEventListener('click',function(){{try{{localStorage.setItem('gcEquityLang',fr?'en':'fr')}}catch(e){{}}}});}})();
+// Switch in place so the evidence quality review keeps its selections and notes.
+s.addEventListener('click',function(ev){{ev.preventDefault();fr=!fr;try{{localStorage.setItem('gcEquityLang',fr?'fr':'en')}}catch(e){{}}var cur=new URL(location.href);if(fr)cur.searchParams.set('lang','fr');else cur.searchParams.set('lang','en');history.replaceState(history.state,'',cur.href);applyLang();applyGap(selected,false);}});}})();
 </script></body></html>
 '''
 

@@ -15,3 +15,7 @@ Base: 83fb5fcfa39ea8c5fe29d6671caa0c6f27bbb3a7. Owner request: reuse every eligi
 - women-femmes/index.html: 2 additional existing views
 
 Verification: each target and view fetched at the base; duplicate mounts rejected; existing generated blocks preserved; source references retained. Full placement regeneration, site check, browser checks in EN/FR, downloads and deployment remain to be verified by PR CI. Reconcile overlapping changes before release. No visual redesign. This is not a claim of full source-register coverage.
+
+## December 15 UTC reconciliation
+
+Rebuilt 14 placement blocks (15 view-route pairs) on base `02672efe009d7562e57d68b553dd5b95229c3cf1`; retained every existing mount and all content outside each generated block. Current view metadata supplied all fallback titles, publisher links and download paths. Rejected duplicate view keys and checked the existing block insertion point against the generator algorithm on all 11 routes. Incremental placement and source-page coverage regeneration from the current register and added mounts/links: 29 source records affected, 51 relationship updates; no source values or holds changed. Original historical queue files remain a dated baseline, not a current completion count. Full Python generator checks, site checks, rendered bilingual verification and deployment remain outstanding.

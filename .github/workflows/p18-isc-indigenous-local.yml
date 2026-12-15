@@ -1,0 +1,28 @@
+name: Priority 18 Indigenous employees at ISC loopback proof
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/p18-isc-indigenous-local.yml'
+      - 'tests/p18-isc-indigenous-local/**'
+permissions:
+  contents: read
+jobs:
+  loopback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the deployment receipt gate without external requests
+        run: node tests/p18-isc-indigenous-local/receipt-test.cjs
+      - name: Install the pinned Chromium test runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx --no-install playwright install --with-deps chromium
+      - name: Verify only the signed Indigenous at ISC fixtures
+        run: node tests/p18-isc-indigenous-local/loopback.cjs

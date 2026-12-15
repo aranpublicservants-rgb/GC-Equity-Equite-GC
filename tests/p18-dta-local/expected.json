@@ -1,0 +1,467 @@
+{
+  "html": "838d58e9805ea51c6f56f07a9c37bab4d858c85106dd0edf4f1a22db2402164e",
+  "js": "c336320299e20872112e1951390ce34f3abdd2fccc1a1de53a87b1b4d6076479",
+  "summary": "adae48631743bef04e034ec244baff719c38a9adbaf925d543fa3d76154cbb8f",
+  "locales": {
+    "en": {
+      "all": "84d45e551f8718dd026e914ff8e9848cee7f83e283f2d483d857bc8c17fa6615",
+      "questions": {
+        "Q84": {
+          "sha": "a1d827aa6e1273defe129185735e6cc2889cde8285521e42d33de01dcd1971ea",
+          "rows": [
+            [
+              "East Asian",
+              14,
+              9080
+            ],
+            [
+              "Southeast Asian",
+              16,
+              4220
+            ],
+            [
+              "Latin American",
+              18,
+              3200
+            ],
+            [
+              "Arab",
+              20,
+              4495
+            ],
+            [
+              "South Asian",
+              20,
+              9065
+            ],
+            [
+              "West Asian",
+              22,
+              1460
+            ],
+            [
+              "White",
+              19,
+              126425
+            ],
+            [
+              "Another racial group",
+              26,
+              2945
+            ]
+          ]
+        },
+        "Q85": {
+          "sha": "84dd7330fa2bb857e755e3aad7f87e2c5243ffce2c7b87d98156dd81cc9a2d9d",
+          "rows": [
+            [
+              "East Asian",
+              52,
+              1340
+            ],
+            [
+              "Southeast Asian",
+              53,
+              700
+            ],
+            [
+              "Latin American",
+              54,
+              595
+            ],
+            [
+              "Arab",
+              48,
+              950
+            ],
+            [
+              "South Asian",
+              50,
+              1870
+            ],
+            [
+              "West Asian",
+              55,
+              350
+            ],
+            [
+              "White",
+              65,
+              25165
+            ],
+            [
+              "Another racial group",
+              64,
+              775
+            ]
+          ]
+        },
+        "Q86": {
+          "sha": "31278a5e0c3625b76d90d50da5b9f5b57678eb699b058604c900f9b34940f6a8",
+          "rows": [
+            [
+              "East Asian",
+              68,
+              1340
+            ],
+            [
+              "Southeast Asian",
+              69,
+              700
+            ],
+            [
+              "Latin American",
+              71,
+              600
+            ],
+            [
+              "Arab",
+              68,
+              950
+            ],
+            [
+              "South Asian",
+              67,
+              1870
+            ],
+            [
+              "West Asian",
+              66,
+              350
+            ],
+            [
+              "White",
+              72,
+              25160
+            ],
+            [
+              "Another racial group",
+              67,
+              775
+            ]
+          ]
+        },
+        "Q87": {
+          "sha": "7601bf253c2eafac67c87d3c2279805ee8eef21548f452c32d67f88349cc0910",
+          "rows": [
+            [
+              "East Asian",
+              76,
+              925
+            ],
+            [
+              "Southeast Asian",
+              81,
+              480
+            ],
+            [
+              "Latin American",
+              81,
+              425
+            ],
+            [
+              "Arab",
+              80,
+              645
+            ],
+            [
+              "South Asian",
+              77,
+              1270
+            ],
+            [
+              "West Asian",
+              71,
+              230
+            ],
+            [
+              "White",
+              77,
+              18390
+            ],
+            [
+              "Another racial group",
+              74,
+              525
+            ]
+          ]
+        },
+        "Q88": {
+          "sha": "7490c8e5333ab3c4a7baf1b6ada32873ac1224402998da9c022fd14c9b66270a",
+          "rows": [
+            [
+              "East Asian",
+              78,
+              9075
+            ],
+            [
+              "Southeast Asian",
+              80,
+              4210
+            ],
+            [
+              "Latin American",
+              78,
+              3205
+            ],
+            [
+              "Arab",
+              77,
+              4500
+            ],
+            [
+              "South Asian",
+              77,
+              9050
+            ],
+            [
+              "West Asian",
+              74,
+              1460
+            ],
+            [
+              "White",
+              80,
+              126410
+            ],
+            [
+              "Another racial group",
+              74,
+              2945
+            ]
+          ]
+        }
+      }
+    },
+    "fr": {
+      "all": "ee1d4f837f3291300c2b926b1ac73059a35182f483448201fa5b2118d30b6f99",
+      "questions": {
+        "Q84": {
+          "sha": "27effa1332a7ddbb5eb85097523a3e888b8f859be85bccb357abab725d4d8366",
+          "rows": [
+            [
+              "Est-asiatique",
+              14,
+              9080
+            ],
+            [
+              "Asiatique du Sud-Est",
+              16,
+              4220
+            ],
+            [
+              "Latino-Américain",
+              18,
+              3200
+            ],
+            [
+              "Arabe",
+              20,
+              4495
+            ],
+            [
+              "Asiatique du Sud",
+              20,
+              9065
+            ],
+            [
+              "Asiatique de l'Ouest",
+              22,
+              1460
+            ],
+            [
+              "Blanc",
+              19,
+              126425
+            ],
+            [
+              "Autre groupe racial",
+              26,
+              2945
+            ]
+          ]
+        },
+        "Q85": {
+          "sha": "07ca623f9f819aa5b58503b2052153f1a8618900d9d9aea6990802e74e851fcc",
+          "rows": [
+            [
+              "Est-asiatique",
+              52,
+              1340
+            ],
+            [
+              "Asiatique du Sud-Est",
+              53,
+              700
+            ],
+            [
+              "Latino-Américain",
+              54,
+              595
+            ],
+            [
+              "Arabe",
+              48,
+              950
+            ],
+            [
+              "Asiatique du Sud",
+              50,
+              1870
+            ],
+            [
+              "Asiatique de l'Ouest",
+              55,
+              350
+            ],
+            [
+              "Blanc",
+              65,
+              25165
+            ],
+            [
+              "Autre groupe racial",
+              64,
+              775
+            ]
+          ]
+        },
+        "Q86": {
+          "sha": "9a4c2627af1de2a0d1e4150780f35adde7764144d7173bd70d76435f135942ef",
+          "rows": [
+            [
+              "Est-asiatique",
+              68,
+              1340
+            ],
+            [
+              "Asiatique du Sud-Est",
+              69,
+              700
+            ],
+            [
+              "Latino-Américain",
+              71,
+              600
+            ],
+            [
+              "Arabe",
+              68,
+              950
+            ],
+            [
+              "Asiatique du Sud",
+              67,
+              1870
+            ],
+            [
+              "Asiatique de l'Ouest",
+              66,
+              350
+            ],
+            [
+              "Blanc",
+              72,
+              25160
+            ],
+            [
+              "Autre groupe racial",
+              67,
+              775
+            ]
+          ]
+        },
+        "Q87": {
+          "sha": "4582b5524f820d8d4378b06c0fdfe8ad2dbee056c873ad089a039c1feaa59174",
+          "rows": [
+            [
+              "Est-asiatique",
+              76,
+              925
+            ],
+            [
+              "Asiatique du Sud-Est",
+              81,
+              480
+            ],
+            [
+              "Latino-Américain",
+              81,
+              425
+            ],
+            [
+              "Arabe",
+              80,
+              645
+            ],
+            [
+              "Asiatique du Sud",
+              77,
+              1270
+            ],
+            [
+              "Asiatique de l'Ouest",
+              71,
+              230
+            ],
+            [
+              "Blanc",
+              77,
+              18390
+            ],
+            [
+              "Autre groupe racial",
+              74,
+              525
+            ]
+          ]
+        },
+        "Q88": {
+          "sha": "3a339a15b5cde9ad556f0f40c1b1094a273972770509d1e35bae89a2bf9a9432",
+          "rows": [
+            [
+              "Est-asiatique",
+              78,
+              9075
+            ],
+            [
+              "Asiatique du Sud-Est",
+              80,
+              4210
+            ],
+            [
+              "Latino-Américain",
+              78,
+              3205
+            ],
+            [
+              "Arabe",
+              77,
+              4500
+            ],
+            [
+              "Asiatique du Sud",
+              77,
+              9050
+            ],
+            [
+              "Asiatique de l'Ouest",
+              74,
+              1460
+            ],
+            [
+              "Blanc",
+              80,
+              126410
+            ],
+            [
+              "Autre groupe racial",
+              74,
+              2945
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

@@ -44,7 +44,8 @@ assert.ok(missing.includes('new CustomEvent('));
 assert.ok(page.includes('department-completeness.js'));
 assert.ok(!missing.includes('localStorage')&&!missing.includes('sessionStorage'),'no private form history');
 const generated=registry.organizations.filter(x=>!x.specialized&&!registry.redirects?.[x.id]);
-assert.ok(generated.length>220);
+// December 13, 2026: 35 unit and former-name pages were folded into their parent profiles and now redirect there.
+assert.ok(generated.length>=190);
 for(const x of generated){
  const html=read(x.path+'index.html');
  assert.ok(html.includes('assets/department-page.js'),'missing shared module '+x.path);
