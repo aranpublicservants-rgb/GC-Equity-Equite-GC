@@ -674,11 +674,16 @@ function trackIndigenousSection(){
     const header=document.getElementById("gce-global-shell");
     const threshold=header?.dataset.indigenousAranReady==="1"&&getComputedStyle(header).position==="sticky"
       ? Math.max(110,header.getBoundingClientRect().bottom+32) : 110;
+    // Match the offsets the browser applies to an explicit section jump.
+    const scrollPadding=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
     let id=SECTIONS[0][0];
     for(const [key] of SECTIONS){
       const panel=document.getElementById("view-"+key);
-      if(panel&&panel.getBoundingClientRect().top<=threshold)id=key;
-      else if(panel)break;
+      if(!panel)continue;
+      const scrollMargin=parseFloat(getComputedStyle(panel).scrollMarginTop)||0;
+      const activeLine=Math.max(threshold,scrollPadding+scrollMargin+2);
+      if(panel.getBoundingClientRect().top<=activeLine)id=key;
+      else break;
     }
     highlightIndigenousSection(id);
   });
