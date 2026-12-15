@@ -19,3 +19,7 @@ Coordination: #1186 touches unrelated companion-directory hrefs in the homepage;
 ## Follow-up: homepage browser regression
 
 The exact previous candidate failed run 49451654235 with 44 physical pages versus 48 specialized destinations because four tools now use one canonical page and the commitments tracker is a section of Call to Action. Retain the 48-destination and no-duplicate assertions, recognizing only the four known decision-tool keys and commitments anchor as intentional distinct destinations. Update the exact bilingual link fixture; additionally open each of the four selected tabs and tracker from the actual home href in both languages at both widths. No other duplicate exception and no change to existing layout, keyboard, tooltip, directory, no-JS or Barrier Finder checks. Fresh rendered verification required; not published.
+
+## Site-wide outline audit follow-up
+
+Run 49454298532: 1,160 of 1,168 rendered attempts had no findings. All eight findings were home-public-start on the two home addresses, both languages and widths. Apply the same narrow canonical destination identity rule to the all-routes audit; retain 47 internal specialized destinations, all essential routes and no-duplicate checks. The exact bilingual route fixture and direct tool-tab checks remain unchanged. JavaScript syntax checked; fresh browser checks required. Reconcile H04 main 19b9a815 without changing its eight files.
