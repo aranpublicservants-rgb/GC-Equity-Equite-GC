@@ -34,6 +34,15 @@ async function verifyTypeahead({page,base,lang,width,native=false,noJS=false}){
  }
  const field=root.getByRole('combobox'),box=root.getByRole('listbox'),items=box.getByRole('option');
  await field.waitFor({state:'visible'}); assert.equal(await field.getAttribute('aria-expanded'),'false');
+ // The desktop contents rail must clear the full sticky header in either locale.
+ if(width===1280){
+  await page.waitForFunction(()=>document.body.dataset.gceStickyReader==='fit'&&document.querySelector('aside.gce-section-menu'));
+  const geometry=await page.evaluate(()=>{const h=document.getElementById('gce-global-shell'),m=document.querySelector('aside.gce-section-menu'),s=getComputedStyle(m);
+    return {header:h.getBoundingClientRect().height,top:parseFloat(s.top),maxHeight:parseFloat(s.maxHeight),viewport:innerHeight,position:s.position};});
+  assert.equal(geometry.position,'sticky');
+  assert.ok(geometry.top>=geometry.header,'contents rail must clear sticky header');
+  assert.ok(geometry.top+geometry.maxHeight<=geometry.viewport+1,'contents rail must fit below header');
+ }
  await field.fill(a.prefix.slice(0,1));assert.equal(await field.getAttribute('aria-expanded'),'false');
  if(lang==='en'){
   await field.fill('Indig');await box.waitFor({state:'visible'});
