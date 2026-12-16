@@ -289,7 +289,11 @@ async function verifyResourcesBookmarks(browser,lang,width){
       await credit.waitFor({state:'visible'});
       assert.equal(await credit.innerText(),lang==='fr'?'Présenté par le Réseau des ambassadeurs de lutte contre le racisme':'Presented by the Anti-Racism Ambassadors Network');
       assert.equal(new URL(await credit.getAttribute('href'),base).pathname,lang==='fr'?'/aran-raar/fr.html':'/aran-raar/');
-      assert.equal(await page.locator('#gc-dashboard .gce-launch-independent').isVisible(),true);
+      const notice=page.locator('#equity-related-static .gce-launch-independent');
+      assert.equal(await notice.isVisible(),true);
+      assert.equal(await notice.innerText(),lang==='fr'?'Équité-GC est une ressource indépendante, et non un site officiel du gouvernement du Canada.':'GC Equity is an independent resource, not an official Government of Canada website.');
+      assert.equal(await page.locator('.gce-launch-independent:visible').count(),1);
+      assert.equal(await page.locator('#gce-home-launch .gce-launch-independent').count(),0);
       assert.equal(await page.locator('body .gce-global-note:visible').count(),0);
       const panel=page.locator('#resources-and-tools.gce-launch-tools');
       assert.equal(await panel.locator('h2').innerText(),lang==='fr'?'Outils et ressources':'Tools and resources');
