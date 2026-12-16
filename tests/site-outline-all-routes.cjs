@@ -222,6 +222,7 @@ async function auditAranAccessibility(page){
           ? aranAccessibilityPassed!==true||!theme?.closest('.gce-aran-access-panel')||!size?.closest('.gce-aran-access-panel')
           : !theme||!visible(theme)||!size||!visible(size);
       if(invalidDisplayControls||theme?.options.length!==3||size?.options.length!==4)findings.push('display-controls');
+      if(landing){const secondary=landing.querySelector('#gce-legacy-home-links'),launchCards=[...landing.querySelectorAll('#gce-home-launch .gce-launch-entry')];if(!secondary||secondary.open||launchCards.length!==3||!launchCards.every(visible)||[...secondary.querySelectorAll('.gce-hub-card')].some(visible))findings.push('homepage-single-entry');if(secondary)secondary.open=true;}
       if(landing){const cards=[...landing.querySelectorAll('#gce-home-hub .gce-hub-card')],blue="rgb(234, 243, 251)",line="rgb(185, 202, 216)";if(cards.length!==4||cards.some(c=>!visible(c)||getComputedStyle(c).backgroundColor!=="rgb(255, 255, 255)"||getComputedStyle(c).borderTopColor!==line||!c.querySelector(".gce-hub-card-heading")||getComputedStyle(c.querySelector(".gce-hub-card-heading")).backgroundColor!==blue))findings.push('homepage-cards');const hero=landing.querySelector('.gce-home-headline'),sidebar=landing.querySelector('#gce-home-sidebar'),toggle=landing.querySelector('#gce-home-menu-toggle');const intro=hero?.closest('.gce-intro');if(!hero||!intro||!getComputedStyle(intro).backgroundImage.includes('linear-gradient')||getComputedStyle(intro).borderBottomColor!=='rgb(211, 225, 237)'||getComputedStyle(intro).borderTopWidth!=='0px')findings.push('homepage-aran-hero');if(t.width===1280&&(!sidebar||visible(sidebar)||Math.abs(landing.querySelector('.gce-home-content').getBoundingClientRect().width-landing.querySelector('.gce-home-layout').getBoundingClientRect().width)>2))findings.push('homepage-sidebar');if(t.width===390&&(!toggle||!visible(toggle)))findings.push('homepage-mobile-menu');}
       if(landing){
        const guide=landing.querySelector('#gce-home-ai-guide'), actions=guide?.closest('.gce-home-actions');
@@ -231,9 +232,17 @@ async function auditAranAccessibility(page){
        const hasVisibleLinks=groups=>groups.every(section=>{
         const heading=section.querySelector(':scope>h3');
         const links=[...section.querySelectorAll('ul>li>a')];
-        return heading&&visible(heading)&&heading.id===section.getAttribute('aria-labelledby')&&links.length>0&&links.every(visible)&&!section.querySelector('details');
+        const finder=heading?.id==='gce-home-lane-dept-find'?heading.querySelector('a[href]'):null;
+        const finderUrl=finder?new URL(finder.href):null;
+        const hasNavigation=finder?visible(finder)&&finderUrl.pathname.endsWith('/organizations.html')&&finderUrl.hash==='#static-org-directory'&&links.length===0:links.length>0;
+        return heading&&visible(heading)&&heading.id===section.getAttribute('aria-labelledby')&&hasNavigation&&links.every(visible)&&!section.querySelector('details');
        });
-       if(cardGroups[0].length!==2||cardGroups[1].length!==2||!hasVisibleLinks([...cardGroups[0],...cardGroups[1]]))findings.push('home-topic-panels');
+       const deptLinks=[...hub.querySelectorAll('.gce-hub-departments a[href]')];
+       const branchLinks=deptLinks.filter(a=>new URL(a.href).pathname.endsWith('/branch-equity.html'));
+       const branchLink=branchLinks[0];
+       const branchLabel=t.lang==='fr'?'Résultats du sondage auprès du personnel par direction':'Employee survey results by branch';
+       const branchNavigation=branchLinks.length===1&&visible(branchLink)&&branchLink.textContent.trim()===branchLabel&&branchLink.closest('.gce-public-lane')?.getAttribute('aria-labelledby')==='gce-home-lane-dept-measures'&&!deptLinks.some(a=>new URL(a.href).searchParams.get('orgTopic')==='branches');
+       if(cardGroups[0].length!==2||cardGroups[1].length!==2||!hasVisibleLinks([...cardGroups[0],...cardGroups[1]])||!branchNavigation)findings.push('home-topic-panels');
        if(cardGroups[2].length!==3||cardGroups[3].length!==2||!hasVisibleLinks([...cardGroups[2],...cardGroups[3]])||cardGroups[2][0]?.getAttribute('aria-labelledby')!=='gce-public-lane-data'||cardGroups[3][1]?.getAttribute('aria-labelledby')!=='gce-public-lane-systemic')findings.push('home-public-topic-group');
        const menuLinks=[...hub.querySelectorAll('.gce-public-lane a[href]')];
        const targets=menuLinks.map(a=>new URL(a.href));
