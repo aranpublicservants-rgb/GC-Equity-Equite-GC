@@ -82,7 +82,9 @@ const home = (lang, fragment = '') => new URL('?lang=' + lang + fragment, base).
         await sources.locator(':scope > summary').waitFor();
         assert.equal(await sources.evaluate(node => node.open), true);
         assert.equal(await page.locator('#gc-dashboard').getAttribute('data-home-view'), 'home');
-        await sources.locator('a[href*="tool=guide"]').waitFor();
+        const guide = sources.getByRole('link', { name: title, exact: true });
+        await guide.waitFor();
+        assert.equal(await guide.evaluate(link => new URL(link.href).searchParams.get('tool')), 'guide');
         await sources.getByRole('button', { name: lang === 'fr' ? 'Voir les extraits clés' : 'Show key excerpts', exact: true }).waitFor();
         assert.equal(await sources.locator('a[href*="tool=changes"]').count(), 0);
         console.log('PASS', lang, width);
