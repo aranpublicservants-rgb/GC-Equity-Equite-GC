@@ -1,0 +1,318 @@
+{
+  "source": "GC-0055",
+  "period": "2022-23",
+  "scope": "Federal public service",
+  "partGit": "c222e3d5fd5aa88316ae93e1ba2cc97fe3084eca",
+  "format": "Published AGREE and rounded ANSCOUNT",
+  "questions": {
+    "Q78": {
+      "wording": [
+        "Question 78. I would feel comfortable sharing concerns with my immediate supervisor about my mental health.",
+        "Question 78. Je me sentirais à l'aise de faire part à mon (ma) superviseur(e) immédiat(e) de mes préoccupations à propos de ma santé mentale."
+      ],
+      "label": [
+        "Sharing mental health concerns",
+        "Parler de ses préoccupations liées à la santé mentale"
+      ],
+      "rows": [
+        [
+          "1090",
+          "Persons with a disability (total)",
+          "Personnes en situation de handicap (totale)",
+          67,
+          23990
+        ],
+        [
+          "1113",
+          "Not a person with a disability",
+          "Pas personnes en situation de handicap",
+          75,
+          154925
+        ],
+        [
+          "1091",
+          "Persons with a disability, seeing disability",
+          "Personnes en situation de handicap, trouble de la vision",
+          65,
+          1690
+        ],
+        [
+          "1093",
+          "Persons with a disability, hearing disability",
+          "Personnes en situation de handicap, trouble de l’audition",
+          69,
+          2990
+        ],
+        [
+          "1095",
+          "Persons with a disability, speech disability",
+          "Personnes en situation de handicap, trouble de la parole",
+          65,
+          380
+        ],
+        [
+          "1097",
+          "Persons with a disability, mobility disability",
+          "Personnes en situation de handicap, problème de mobilité",
+          67,
+          3425
+        ],
+        [
+          "1099",
+          "Persons with a disability, challenges with flexibility or dexterity",
+          "Personnes en situation de handicap, problème de flexibilité ou de dextérité",
+          65,
+          2510
+        ],
+        [
+          "1101",
+          "Persons with a disability, mental health disability",
+          "Personnes en situation de handicap, problème de santé mentale",
+          66,
+          10070
+        ],
+        [
+          "1103",
+          "Persons with a disability, sensory or environmental disability",
+          "Personnes en situation de handicap, trouble sensoriel ou lié à l’environnement",
+          64,
+          2715
+        ],
+        [
+          "1105",
+          "Persons with a disability, chronic health condition or pain",
+          "Personnes en situation de handicap, maladie ou douleur chroniques",
+          66,
+          7785
+        ],
+        [
+          "1107",
+          "Persons with a disability, cognitive disability",
+          "Personnes en situation de handicap, trouble cognitif",
+          68,
+          5750
+        ],
+        [
+          "1109",
+          "Persons with a disability, intellectual disability",
+          "Personnes en situation de handicap, handicap intellectuel",
+          66,
+          810
+        ],
+        [
+          "1111",
+          "Persons with a disability, other disability",
+          "Personnes en situation de handicap, autre handicap",
+          58,
+          325
+        ]
+      ]
+    },
+    "Q79": {
+      "wording": [
+        "Question 79. I would feel comfortable sharing concerns with my immediate supervisor about my physical health and safety.",
+        "Question 79. Je me sentirais à l'aise de faire part à mon (ma) superviseur(e) immédiat(e) de mes préoccupations à propos de ma santé physique et ma sécurité."
+      ],
+      "label": [
+        "Sharing physical health and safety concerns",
+        "Parler de ses préoccupations liées à la santé et à la sécurité physiques"
+      ],
+      "rows": [
+        [
+          "1090",
+          "Persons with a disability (total)",
+          "Personnes en situation de handicap (totale)",
+          78,
+          24000
+        ],
+        [
+          "1113",
+          "Not a person with a disability",
+          "Pas personnes en situation de handicap",
+          85,
+          154965
+        ],
+        [
+          "1091",
+          "Persons with a disability, seeing disability",
+          "Personnes en situation de handicap, trouble de la vision",
+          76,
+          1690
+        ],
+        [
+          "1093",
+          "Persons with a disability, hearing disability",
+          "Personnes en situation de handicap, trouble de l’audition",
+          79,
+          2990
+        ],
+        [
+          "1095",
+          "Persons with a disability, speech disability",
+          "Personnes en situation de handicap, trouble de la parole",
+          77,
+          380
+        ],
+        [
+          "1097",
+          "Persons with a disability, mobility disability",
+          "Personnes en situation de handicap, problème de mobilité",
+          78,
+          3430
+        ],
+        [
+          "1099",
+          "Persons with a disability, challenges with flexibility or dexterity",
+          "Personnes en situation de handicap, problème de flexibilité ou de dextérité",
+          76,
+          2510
+        ],
+        [
+          "1101",
+          "Persons with a disability, mental health disability",
+          "Personnes en situation de handicap, problème de santé mentale",
+          77,
+          10075
+        ],
+        [
+          "1103",
+          "Persons with a disability, sensory or environmental disability",
+          "Personnes en situation de handicap, trouble sensoriel ou lié à l’environnement",
+          76,
+          2720
+        ],
+        [
+          "1105",
+          "Persons with a disability, chronic health condition or pain",
+          "Personnes en situation de handicap, maladie ou douleur chroniques",
+          77,
+          7785
+        ],
+        [
+          "1107",
+          "Persons with a disability, cognitive disability",
+          "Personnes en situation de handicap, trouble cognitif",
+          80,
+          5750
+        ],
+        [
+          "1109",
+          "Persons with a disability, intellectual disability",
+          "Personnes en situation de handicap, handicap intellectuel",
+          76,
+          810
+        ],
+        [
+          "1111",
+          "Persons with a disability, other disability",
+          "Personnes en situation de handicap, autre handicap",
+          75,
+          325
+        ]
+      ]
+    },
+    "Q80": {
+      "wording": [
+        "Question 80. I would describe my workplace as being psychologically healthy.",
+        "Question 80. Je dirais que mon milieu de travail est sain sur le plan psychologique."
+      ],
+      "label": [
+        "Psychologically healthy workplace",
+        "Milieu de travail sain sur le plan psychologique"
+      ],
+      "rows": [
+        [
+          "1090",
+          "Persons with a disability (total)",
+          "Personnes en situation de handicap (totale)",
+          57,
+          23980
+        ],
+        [
+          "1113",
+          "Not a person with a disability",
+          "Pas personnes en situation de handicap",
+          71,
+          154870
+        ],
+        [
+          "1091",
+          "Persons with a disability, seeing disability",
+          "Personnes en situation de handicap, trouble de la vision",
+          56,
+          1690
+        ],
+        [
+          "1093",
+          "Persons with a disability, hearing disability",
+          "Personnes en situation de handicap, trouble de l’audition",
+          61,
+          2990
+        ],
+        [
+          "1095",
+          "Persons with a disability, speech disability",
+          "Personnes en situation de handicap, trouble de la parole",
+          55,
+          380
+        ],
+        [
+          "1097",
+          "Persons with a disability, mobility disability",
+          "Personnes en situation de handicap, problème de mobilité",
+          58,
+          3425
+        ],
+        [
+          "1099",
+          "Persons with a disability, challenges with flexibility or dexterity",
+          "Personnes en situation de handicap, problème de flexibilité ou de dextérité",
+          53,
+          2505
+        ],
+        [
+          "1101",
+          "Persons with a disability, mental health disability",
+          "Personnes en situation de handicap, problème de santé mentale",
+          53,
+          10065
+        ],
+        [
+          "1103",
+          "Persons with a disability, sensory or environmental disability",
+          "Personnes en situation de handicap, trouble sensoriel ou lié à l’environnement",
+          49,
+          2715
+        ],
+        [
+          "1105",
+          "Persons with a disability, chronic health condition or pain",
+          "Personnes en situation de handicap, maladie ou douleur chroniques",
+          55,
+          7785
+        ],
+        [
+          "1107",
+          "Persons with a disability, cognitive disability",
+          "Personnes en situation de handicap, trouble cognitif",
+          56,
+          5745
+        ],
+        [
+          "1109",
+          "Persons with a disability, intellectual disability",
+          "Personnes en situation de handicap, handicap intellectuel",
+          51,
+          810
+        ],
+        [
+          "1111",
+          "Persons with a disability, other disability",
+          "Personnes en situation de handicap, autre handicap",
+          52,
+          325
+        ]
+      ]
+    }
+  }
+}

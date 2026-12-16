@@ -655,6 +655,63 @@ html[lang=en] .org-related-tools summary [lang=fr],html[lang=fr] .org-related-to
 </section>
 <script src="assets/org-workforce-tbs.js" defer></script>
 
+<section id="tbs-age-employment-2024" data-no-visual aria-labelledby="tbs-age-employment-title">
+  <style>
+    #tbs-age-employment-2024{min-width:0;border-block-start:2px solid var(--aran-red,#B23844);padding-block-start:1rem;margin-block-start:1.5rem}
+    #tbs-age-employment-2024 [hidden]{display:none!important}
+    html[lang^=fr] #tbs-age-employment-2024 [lang=en],html:not([lang^=fr]) #tbs-age-employment-2024 [lang=fr]{display:none!important}
+    #tbs-age-employment-2024 .tbs-age-employment-filters{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}
+    #tbs-age-employment-2024 .tbs-age-employment-filters div{min-width:0;max-inline-size:100%}
+    #tbs-age-employment-2024 label{display:block}
+    #tbs-age-employment-2024 select{max-inline-size:100%;min-block-size:44px}
+    #tbs-age-employment-2024 .tbs-age-employment-table{max-inline-size:100%;overflow:auto}
+    #tbs-age-employment-2024 table{table-layout:fixed;width:100%;overflow-wrap:anywhere}
+    #tbs-age-employment-2024 button{max-inline-size:100%;white-space:normal;min-block-size:44px}
+    #tbs-age-employment-2024 [data-age-employment-unavailable-message],#tbs-age-employment-2024 [data-age-employment-2023-message],#tbs-age-employment-2024 [data-age-employment-history-message]{display:none}
+    #tbs-age-employment-2024[data-age-employment-unavailable] [data-age-employment-unavailable-message],#tbs-age-employment-2024[data-age-employment-2023-unavailable] [data-age-employment-2023-message],#tbs-age-employment-2024[data-age-employment-history-unavailable] [data-age-employment-history-message]{display:block}
+  </style>
+  <h2 id="tbs-age-employment-title"><span lang="en">Age and employment type by equity group</span><span lang="fr">Âge et type d’emploi par groupe visé par l’équité</span></h2>
+  <p lang="en">Treasury Board reported <span lang="en" data-age-employment-total>266,433</span> employees in the core public administration on March 31, <span lang="en" data-age-employment-year-label>2024</span>. The table shows permanent and term employees by age and equity group across the core public administration, not by department. It does not show hires, applicants or students.</p>
+  <p lang="fr">Le Conseil du Trésor a dénombré <span lang="fr" data-age-employment-total>266 433</span> personnes dans l’administration publique centrale au 31 mars <span lang="fr" data-age-employment-year-label>2024</span>. Le tableau présente le personnel de durée indéterminée et de durée déterminée par tranche d’âge et par groupe visé par l’équité dans l’ensemble de cette administration, et non par ministère. Il ne présente aucune donnée sur les embauches, les candidatures ou la population étudiante.</p>
+  <p data-age-employment-unavailable-message><span lang="en">The interactive table is unavailable. You can open the publisher’s table below.</span><span lang="fr">Le tableau interactif n’est pas disponible. Vous pouvez consulter le tableau de la source ci-dessous.</span></p>
+  <noscript><p><span lang="en">Open the publisher’s table below to view the data without JavaScript.</span><span lang="fr">Consultez le tableau de la source ci-dessous pour voir les données sans JavaScript.</span></p></noscript>
+  <div data-age-employment-controls hidden>
+    <div class="tbs-age-employment-filters">
+      <div data-age-employment-year-picker hidden><label for="tbs-age-employment-year"><span lang="en">Year</span><span lang="fr">Année</span></label><select id="tbs-age-employment-year"></select></div>
+      <div><label for="tbs-age-employment-group"><span lang="en">Employee group</span><span lang="fr">Groupe</span></label><select id="tbs-age-employment-group"></select></div>
+      <div><label for="tbs-age-employment-tenure"><span lang="en">Employment type</span><span lang="fr">Type d’emploi</span></label><select id="tbs-age-employment-tenure"></select></div>
+      <div><label for="tbs-age-employment-measure"><span lang="en">Measure</span><span lang="fr">Mesure</span></label><select id="tbs-age-employment-measure"></select></div>
+    </div>
+    <p role="status" aria-live="polite" data-age-employment-status></p>
+    <div class="tbs-age-employment-table" role="group" tabindex="0" aria-labelledby="tbs-age-employment-caption">
+      <!-- This reader supplies its own accessible headings, sources and scoped downloads. -->
+      <table data-gcw-ready="yes" data-gce-local="1">
+        <caption id="tbs-age-employment-caption"></caption>
+        <thead><tr><th scope="col"></th><th scope="col"></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p><button type="button" class="gcw-btn" data-age-employment-download><span lang="en">Download this selection (CSV)</span><span lang="fr">Télécharger cette sélection (CSV)</span></button></p>
+  </div>
+  <p><a data-age-employment-source lang="en" href="https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/distribution-public-service-canada-employees-designated-group-tenure-employment-type-age-range.html#toc2024">Treasury Board’s 2024 table</a><a data-age-employment-source lang="fr" href="https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/repartition-employes-fonction-publique-canada-groupe-designe-duree-emploi-tranche-age.html#toc2024">Tableau de 2024 du Conseil du Trésor</a></p>
+  <p data-age-employment-2023-message><span lang="en">The interactive view for 2023 is unavailable. You can still open <a href="https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/distribution-public-service-canada-employees-designated-group-tenure-employment-type-age-range.html#toc2023">Treasury Board’s 2023 table</a>.</span><span lang="fr">La vue interactive de 2023 n’est pas disponible. Vous pouvez consulter <a href="https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/repartition-employes-fonction-publique-canada-groupe-designe-duree-emploi-tranche-age.html#toc2023">le tableau de 2023 du Conseil du Trésor</a>.</span></p>
+  <p data-age-employment-history-message><span lang="en">The interactive results for 2017 to 2022 are unavailable. You can still open <a href="https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/distribution-public-service-canada-employees-designated-group-tenure-employment-type-age-range.html#toc2022">Treasury Board’s earlier tables</a>.</span><span lang="fr">Les résultats interactifs de 2017 à 2022 ne sont pas disponibles. Vous pouvez consulter <a href="https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/repartition-employes-fonction-publique-canada-groupe-designe-duree-emploi-tranche-age.html#toc2022">les tableaux antérieurs du Conseil du Trésor</a>.</span></p>
+  <details>
+    <summary><span lang="en">How to read the figures</span><span lang="fr">Comment lire les chiffres</span></summary>
+    <p lang="en">For all employees, the share compares each row with the published total for the selected year. A group’s share of an age range and employment type uses all employees in that age range and employment type as the comparison. A share of the selected equity group uses all employees in that equity group as the comparison. For example, it shows what share of all women in the core public administration are term employees aged 20 to 24.</p>
+    <p lang="fr">Pour l’ensemble du personnel, la part de chaque ligne est calculée par rapport au total publié pour l’année sélectionnée. La part d’un groupe dans une tranche d’âge et un type d’emploi se calcule par rapport à l’ensemble du personnel de cette tranche d’âge et de ce type d’emploi. La part du groupe visé par l’équité sélectionné se calcule par rapport à l’ensemble du personnel de ce groupe. Par exemple, elle indique la part de l’ensemble des femmes de l’administration publique centrale qui occupent un emploi à durée déterminée et sont âgées de 20 à 24 ans.</p>
+    <p lang="en">Terms of less than three months are excluded. The source does not show separate seasonal rows. The total above is the figure published by Treasury Board. The equity groups can overlap. Treasury Board calls the racialized group “members of visible minorities” and uses voluntary self-identification for that group, Indigenous Peoples and persons with disabilities. “Not published” means the publisher withheld a figure to protect privacy. A published 0.0% is a rounded percentage, not a count of zero people.</p>
+    <p lang="fr">Les emplois à durée déterminée de moins de trois mois sont exclus. La source ne présente pas de lignes distinctes pour le personnel saisonnier. Le total ci-dessus est le chiffre publié par le Conseil du Trésor. Les groupes visés par l’équité peuvent se chevaucher. Le Conseil du Trésor emploie le terme « membres des minorités visibles » pour le personnel racisé et utilise l’auto-identification volontaire pour ce groupe, les Autochtones et les personnes en situation de handicap. « Non publié » signifie que la source a masqué un chiffre pour protéger la vie privée. Un résultat publié de 0,0 % est un pourcentage arrondi et ne veut pas dire qu’il n’y a personne.</p>
+    <p lang="en">Age groups differ by year. From 2017 to 2019, the publisher used one group for people aged 65 or older. Some earlier tables have an “Unknown” age group. That is a group in the source, not the same as a value marked “Not published.”</p>
+    <p lang="fr">Les tranches d’âge varient selon l’année. De 2017 à 2019, la source regroupait les personnes de 65 ans et plus dans une seule tranche. Certains tableaux antérieurs ont une catégorie d’âge « Inconnu ». Il s’agit d’une catégorie de la source, et non d’une valeur indiquée comme « Non publié ».</p>
+    <p lang="en">This view does not show 2025 because some published percentages for Indigenous employees differ between the two official language versions.</p>
+    <p lang="fr">L’année 2025 ne figure pas ici, car certains pourcentages publiés pour le personnel autochtone diffèrent entre les deux versions linguistiques de la source.</p>
+    <p><button type="button" class="gcw-btn" data-age-employment-full-download hidden><span lang="en">Download all figures and publication status for this year (CSV)</span><span lang="fr">Télécharger tous les chiffres et leur état de publication pour cette année (CSV)</span></button></p>
+  </details>
+</section>
+<script src="assets/tbs-cpa-age-tenure-2024.js?v=f91e3ef" defer></script>
+
+
 <section id="wave7-reports" class="gce-wave-mount" data-gce-wave="wave7" data-gce-views="tbs_2013_14_ee_baseline,pses_2011_departmental">
   <p><a href="data/wave7-pdfs-html-2026-12/tbs-2013-14-ee-baseline-and-ali-rulings.csv">Download verified CSV dataset / Télécharger le fichier CSV vérifié</a></p>
 </section>
