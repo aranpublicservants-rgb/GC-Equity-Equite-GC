@@ -599,6 +599,7 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
 #gce-home-launch .gce-launch-tools li>a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
 #gce-home-launch :is(a,button,input):focus-visible{outline:3px solid currentColor;outline-offset:3px}
 #gce-legacy-home-links{margin-block:1.2rem}
+#gc-dashboard #gce-legacy-home-links:not([open]) > :is(#gce-home-hub,.gce-hub-tools){display:none}
 #gce-legacy-home-links>summary{min-height:44px;display:list-item;padding:.65rem 0;cursor:pointer;font-weight:700}
 #gce-legacy-home-links>summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 #gc-dashboard[data-home-view]:not([data-home-view=home]):not([data-home-view=all]) #gce-legacy-home-links{display:none}
@@ -1176,7 +1177,7 @@ moveTools();const mo=new MutationObserver(()=>{if($('gce-local-tools')){moveTool
    });
    jumps.append(button);
  });
- hubTools.querySelector('p').after(jumps);
+ hubTools.querySelector('#gce-home-note-toggle')?.before(jumps);
 </script><script id="gce-home-link-language">
 /* Homepage: in French, links to Government of Canada pages open the French version of the same page.
    Pairs are taken from French links already used elsewhere on GC Equity. Unknown pages are left as they are. */

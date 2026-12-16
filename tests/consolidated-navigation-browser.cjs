@@ -89,6 +89,7 @@ async function cellText(box,rowLocator,label){
  ]){
   const context=await browser.newContext({viewport:{width,height:850}}),page=await context.newPage();
   await page.goto(base+'?lang='+language,{waitUntil:'domcontentloaded'});
+  await page.locator('#gce-legacy-home-links > summary').click();
   await page.locator('#gce-home-hub .gce-hub-card[href="#department-data"]').click();
   await page.locator('#org-topic-picker').waitFor({state:'visible'});
   await page.waitForFunction(name=>Array.from(document.querySelector('#org-picker').options).some(o=>o.value===name),name,{timeout:60000});
@@ -239,6 +240,7 @@ async function cellText(box,rowLocator,label){
  await directoryBranch.click();
  await page.waitForURL(u=>u.pathname.endsWith('/branch-equity.html')&&u.hash==='#q65-comparisons');
  await page.goto(base+'?lang=fr',{waitUntil:'domcontentloaded'});
+ await page.locator('#gce-legacy-home-links > summary').click();
  const branchEntry=page.locator('#gce-home-hub .gce-hub-departments a[href*="orgTopic=branches"]');
  await branchEntry.waitFor({state:'visible'});
  assert.equal(new URL(await branchEntry.getAttribute('href')).searchParams.get('lang'),'fr');
