@@ -156,6 +156,14 @@ async function targets(page) {
           '#gce-placed-staffing-sos2017-organizations .gce-wv-head'
         ].map(selector => page.locator(selector).first().waitFor({state: 'visible', timeout: 60000})));
       }
+      if (p === 'staffing.html') {
+        // Wait for actual Staffing widgets before taking focus and layout snapshots.
+        await Promise.all([
+          '#wave3-psc .gce-wv-head',
+          '#gce-placed-staffing-snps-2023-2025-by-characteristic-2023b .gce-wv-head',
+          '#gce-placed-psc-adai-annex-d-2018-2019 .gce-wv-head'
+        ].map(selector => page.locator(selector).first().waitFor({state: 'visible', timeout: 60000})));
+      }
       return await check(page);
     } finally {
       await page.close();
