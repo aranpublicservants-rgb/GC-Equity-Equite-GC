@@ -588,6 +588,9 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
 #gce-home-launch .gce-launch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
 #gce-home-launch .gce-launch-entry{display:flex;align-items:center;gap:.65rem;min-width:0;min-height:68px;padding:.65rem .75rem;border:1px solid var(--gw-line,#b9cad8);border-radius:.55rem;background:var(--gw-soft,#edf5fb);color:inherit;text-decoration:none}
 #gce-home-launch .gce-launch-entry:hover{border-color:currentColor}
+#gce-home-launch .gce-launch-card{min-width:0}
+#gce-home-launch .gce-launch-links{margin:.4rem 0 0;padding-inline-start:1.25rem}
+#gce-home-launch .gce-launch-links li>a{display:inline-flex;align-items:center;min-height:44px;line-height:1.35;overflow-wrap:anywhere;text-underline-offset:.18em}
 #gce-home-launch .gce-launch-entry svg{width:1.25rem;height:1.25rem;flex:none}
 #gce-home-launch .gce-launch-copy{display:grid;gap:.2rem;flex:1;min-width:0;overflow-wrap:anywhere}
 #gce-home-launch .gce-launch-copy>span{font-size:.875rem;line-height:1.35}
@@ -660,9 +663,37 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
 <form class="gce-launch-search" action="index.html" method="get" role="search" data-gce-aria-en="Search GC Equity" data-gce-aria-fr="Rechercher dans Équité-GC"><input type="hidden" name="lang" value="en"><input type="hidden" name="tool" value="search"><input type="search" name="q" required maxlength="160" placeholder="Search GC Equity" data-gce-en="Search GC Equity" data-gce-fr="Rechercher dans Équité-GC" data-gce-aria-en="Search GC Equity" data-gce-aria-fr="Rechercher dans Équité-GC"><button type="submit" data-gce-en="Search" data-gce-fr="Rechercher">Search</button></form>
 <h2 id="gce-launch-browse" data-gce-en="Browse GC Equity" data-gce-fr="Explorer Équité-GC">Browse GC Equity</h2>
 <div class="gce-launch-grid" aria-labelledby="gce-launch-browse">
+<div class="gce-launch-card">
 <a class="gce-launch-entry" href="website-directory/?lang=en#data"><svg aria-hidden="true" focusable="false" data-gcw-ready="yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M6 21V8h12v13M9 12h1m4 0h1m-2 9v-4h-2v4"/></svg><span class="gce-launch-copy"><strong data-gce-en="Departments and agencies" data-gce-fr="Ministères et organismes">Departments and agencies</strong><span data-gce-en="Find a department, compare organizations or see survey results by branch." data-gce-fr="Trouvez un ministère, comparez les organismes ou consultez les résultats du sondage par direction.">Find a department, compare organizations or see survey results by branch.</span></span><span aria-hidden="true">›</span></a>
+<ul class="gce-launch-links">
+<li><a href="organizations.html#static-org-directory" data-gce-en="A–Z directory of departments and agencies" data-gce-fr="Répertoire de A à Z des ministères et organismes">A–Z directory of departments and agencies</a></li>
+</ul>
+</div>
+<div class="gce-launch-card">
 <a class="gce-launch-entry" href="website-directory/?lang=en#groups"><svg aria-hidden="true" focusable="false" data-gcw-ready="yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20v-2a5 5 0 0 1 10 0v2m1-6a5 5 0 0 1 7 4v2"/></svg><span class="gce-launch-copy"><strong data-gce-en="Equity groups" data-gce-fr="Groupes visés par l’équité">Equity groups</strong><span data-gce-en="Explore representation, hiring and workplace experiences by employee group." data-gce-fr="Explorez la représentation, l’embauche et les expériences en milieu de travail par groupe.">Explore representation, hiring and workplace experiences by employee group.</span></span><span aria-hidden="true">›</span></a>
+<ul class="gce-launch-links">
+<li><a href="women-femmes/" data-gce-en="Women" data-gce-fr="Femmes">Women</a></li>
+<li><a href="communities/indigenous/" data-gce-en="Indigenous employees" data-gce-fr="Employés autochtones">Indigenous employees</a></li>
+<li><a href="accessibility-inclusion/disability-data.html" data-gce-en="Employees with disabilities" data-gce-fr="Employés en situation de handicap">Employees with disabilities</a></li>
+<li><a href="racialized-racises/" data-gce-en="Racialized employees" data-gce-fr="Employés racisés">Racialized employees</a></li>
+<li><a href="communities/black/" data-gce-en="Black employees" data-gce-fr="Employés noirs">Black employees</a></li>
+<li><a href="racialized-racises/asian/" data-gce-en="Asian employees" data-gce-fr="Employés asiatiques">Asian employees</a></li>
+<li><a href="communities/filipino/" data-gce-en="Filipino employees" data-gce-fr="Employés philippins">Filipino employees</a></li>
+<li><a href="pride-fierte/" data-gce-en="2SLGBTQIA+ employees" data-gce-fr="Employés 2ELGBTQIA+">2SLGBTQIA+ employees</a></li>
+<li><a href="racialized-executives/" data-gce-en="Racialized executives" data-gce-fr="Cadres racisés">Racialized executives</a></li>
+</ul>
+</div>
+<div class="gce-launch-card">
 <a class="gce-launch-entry" href="website-directory/?lang=en#comparisons"><svg aria-hidden="true" focusable="false" data-gcw-ready="yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20h16M7 18v-7m5 7V5m5 13v-9"/></svg><span class="gce-launch-copy"><strong data-gce-en="Public service-wide data" data-gce-fr="Données à l’échelle de la fonction publique">Public service-wide data</strong><span data-gce-en="Explore workforce trends, employee surveys, hiring and staffing across government." data-gce-fr="Explorez les tendances de l’effectif, les sondages auprès du personnel, l’embauche et la dotation.">Explore workforce trends, employee surveys, hiring and staffing across government.</span></span><span aria-hidden="true">›</span></a>
+<ul class="gce-launch-links">
+<li><a href="?topic=workforce#equity-data" data-gce-en="Workforce representation and availability" data-gce-fr="Représentation et disponibilité de l’effectif">Workforce representation and availability</a></li>
+<li><a href="public-service-employee-survey/" data-gce-en="Public Service Employee Survey" data-gce-fr="Sondage auprès des fonctionnaires fédéraux">Public Service Employee Survey</a></li>
+<li><a href="staffing.html" data-gce-en="Hiring, promotions and departures" data-gce-fr="Embauche, promotions et départs">Hiring, promotions and departures</a></li>
+<li><a href="explorer.html" data-gce-en="Equity Data Explorer" data-gce-fr="Explorateur des données sur l’équité">Equity Data Explorer</a></li>
+<li><a href="barrier-comparisons/" data-gce-en="Compare workplace barriers" data-gce-fr="Comparer les obstacles au travail">Compare workplace barriers</a></li>
+<li><a href="youth-and-students/" data-gce-en="Youth and students" data-gce-fr="Jeunes et étudiants">Youth and students</a></li>
+</ul>
+</div>
 </div>
 <section id="resources-and-tools" class="gce-launch-tools" aria-labelledby="gce-launch-tools-heading"><div id="resources-and-tools-title" class="gce-launch-tools-title"><h2 id="gce-launch-tools-heading" data-gce-en="Tools and resources" data-gce-fr="Outils et ressources">Tools and resources</h2><a class="gce-launch-all" href="website-directory/?lang=en#resources-and-tools" data-gce-en="Browse all tools" data-gce-fr="Parcourir tous les outils">Browse all tools</a></div>
 <p data-gce-en="Practical guides, data tools and ways to improve workplaces." data-gce-fr="Guides pratiques, outils de données et pistes pour améliorer les milieux de travail.">Practical guides, data tools and ways to improve workplaces.</p>
