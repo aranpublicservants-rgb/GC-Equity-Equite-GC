@@ -54,12 +54,18 @@ function serve(root,prefix) {
             if(mode==='contrast'||mode==='explicit-dark') await p.locator('#gce-display-theme').selectOption(mode==='contrast'?'contrast':'dark');
             await closeDisplay(p);
             const secondary=p.locator('#gce-legacy-home-links');
-            assert.equal(await secondary.evaluate(d=>d.open),false);
+            assert.equal(await secondary.evaluate(d=>d.open),width>=1050);
             assert.equal(await p.locator('#gce-home-launch .gce-launch-entry:visible').count(),3);
             assert.equal(await p.locator('#gce-home-hub .gce-hub-card:visible').count(),0);
-            await secondary.locator(':scope > summary').click();
-            const entryCards=p.locator('#gce-home-hub .gce-hub-card:visible');
-            assert.deepEqual(await entryCards.evaluateAll(cards=>cards.map(card=>card.hash)),['#department-data','#equity-groups','#equity-data','#resources-and-tools']);
+            if(!await secondary.evaluate(d=>d.open))await secondary.locator(':scope > summary').click();
+            const hashes=[];
+            for(const theme of await secondary.locator('.gce-sidebar-theme').all()){
+             await theme.locator(':scope > summary').click();
+             const card=theme.locator('.gce-hub-card:visible');assert.equal(await card.count(),1);
+             hashes.push(await card.evaluate(a=>a.hash));
+             assert.equal(await secondary.locator('.gce-sidebar-theme[open]').count(),1);
+            }
+            assert.deepEqual(hashes,['#department-data','#equity-groups','#equity-data','#resources-and-tools']);
           } else if(mode==='largest-native'||mode==='contrast'){
             await p.locator('[data-open-access]').first().click();
             if(mode==='largest-native') await p.locator('#text-size').selectOption('2');
