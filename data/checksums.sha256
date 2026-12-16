@@ -943,6 +943,8 @@ bd786530ffd9936754b59f0915a7a54b2916d6f2f255bad84d321019e0e19776  data/psc-annua
 b4b6307f4e3cca35fdfd4b631014c7123753da2c3dac8ed4166aaee1512679f5  data/psc-appointments-by-type/gc-0303-appointments-by-type.csv
 c29540766607340d2d249baf0528165e23d0e32592cad6f8e7c9045c9ab62160  data/psc-appointments-by-type/gc-0303-appointments-by-type.json
 f33c125bb7aef7efed85f63096b1bfe808ed58c25dd22d3cdcc2232624a2f5c0  data/psc-derived/ar1bb-acting-occupations.csv
+198f170cef7317a218c0c1444e47c835ca128b51f5c9696c353fedb6b3d7a6f6  data/psc-derived/sle-equity-pass-rates-2015-2020.csv
+e09f0165d8e809105396364336ae06c03a72b65771fcc33dc54c1ff59068b3d2  data/psc-derived/sle-pass-rates-2022-2025.csv
 73b3e0cf00724ca01c1261c1871a637e85b7e024c559a28bcc79a4752546eaab  data/psc-editions/outflow-q2-captured-2026-12-13.csv
 69d3fc582857d4bf7e3cf24c606b1718b6aff0e4bc9ba335246ba6f7349a5714  data/psc-separations-2022-23/published-departures-en.csv
 658a7beb473f382887f2380b3c181f072ab796bd7836049794698cf429605986  data/psc-separations-2022-23/published-departures-fr.csv
