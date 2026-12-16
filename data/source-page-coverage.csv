@@ -267,6 +267,7 @@ GC-0041,PSES,women-and-gender-equality-canada/index.html,Integrated,wave16p20:ps
 GC-0042,PSES,source-access.html,Citation only,https://open.canada.ca/data/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/12d848dd-568d-41b6-8a78-09d898541f07/download/subset-2-sous-ensemble-2.csv
 GC-0043,PSES,equity-history/index.html,Integrated (dedicated),data/pses-history/pses-2020-confirmed-equity-results.json
 GC-0043,PSES,source-access.html,Citation only,https://open.canada.ca/data/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/63f972a8-8bf2-4584-a735-e5d0c07a9eb6/download/subset-3-sous-ensemble-3.csv
+GC-0044,PSES,public-service-employee-survey/index.html,Integrated (dedicated),data/pses-history/respect-by-occupation-gc0044.json
 GC-0044,PSES,source-access.html,Citation only,https://open.canada.ca/data/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/39f42f93-8ea4-4de2-b4d2-174b6b31e412/download/subset-4-sous-ensemble-4.csv
 GC-0045,PSES,source-access.html,Citation only,https://open.canada.ca/data/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/56d0ebe0-4353-493f-889a-b9ab36259751/download/subset-5-sous-ensemble-5.csv
 GC-0046,PSES,source-access.html,Citation only,https://open.canada.ca/data/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/b9363aab-8906-45b3-91b5-c91cae5a9327/download/subset-6-sous-ensemble-6.csv
@@ -407,6 +408,7 @@ GC-0053,PSES,transportation-safety-board-of-canada/index.html,Integrated,data/ps
 GC-0053,PSES,treasury-board-of-canada-secretariat/index.html,Integrated,data/pses-2022-23/workload-comparisons.json (department profile)
 GC-0053,PSES,veterans-affairs-canada/index.html,Integrated,data/pses-2022-23/workload-comparisons.json (department profile)
 GC-0054,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%202%20-%202022_2023%20PSES%20open%20dataset%20-%20with%20labels_Sous-ensemble%202%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20du%20SAFF%20de%202022_23.csv
+GC-0055,PSES,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/pses-2022-23/disability-workplace-gc0055.json
 GC-0055,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%203%20-%202022_2023%20PSES%20open%20dataset%20-%20with%20labels_Sous-ensemble%203%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20du%20SAFF%20de%202022_23.csv
 GC-0056,PSES,barrier-comparisons/index.html,Integrated (dedicated),data/gc-0056-national-q64-by-occupation-2022-23.csv
 GC-0056,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%204%20-%202022_2023%20PSES%20open%20dataset%20-%20with%20labels_Sous-ensemble%204%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20du%20SAFF%20de%202022_23.csv
@@ -641,7 +643,6 @@ GC-0061,PSES,registrar-of-the-supreme-court-of-canada/index.html,Integrated (ded
 GC-0061,PSES,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,reports.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
-GC-0061,PSES,resource-library/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,royal-canadian-mint/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,shared-services-canada/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
@@ -908,7 +909,6 @@ GC-0062,PSES,registrar-of-the-supreme-court-of-canada/index.html,Integrated (ded
 GC-0062,PSES,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,reports.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
-GC-0062,PSES,resource-library/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,royal-canadian-mint/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,shared-services-canada/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
@@ -1255,7 +1255,6 @@ GC-0066,PSES,registrar-of-the-supreme-court-of-canada/index.html,Integrated (ded
 GC-0066,PSES,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,reports.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
-GC-0066,PSES,resource-library/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,royal-canadian-mint/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,shared-services-canada/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
@@ -1295,7 +1294,7 @@ GC-0066,PSES,women-femmes/index.html,Integrated (dedicated),assets/department-ke
 GC-0066,PSES,workbook-browser.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,youth-and-students/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,youth/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
-GC-0067,PSES,barrier-comparisons/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-2-sous-ensemble-2.csv
+GC-0067,PSES,barrier-comparisons/index.html,Integrated (dedicated),data/pses-2024-gc-0067-age-experiences.csv
 GC-0067,PSES,explorer.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-2-sous-ensemble-2.csv
 GC-0067,PSES,register-copies.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-2-sous-ensemble-2.csv
 GC-0067,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-2-sous-ensemble-2.csv
@@ -1378,6 +1377,7 @@ GC-0068,PSES,veterans-affairs-canada/index.html,Integrated,wave5:branch_q65_org_
 GC-0068,PSES,veterans-review-and-appeal-board/index.html,Integrated,wave5:branch_q65_org_coverage (department profile); wave5:dta_intersectional_depts (department profile)
 GC-0068,PSES,women-and-gender-equality-canada/index.html,Integrated,wave5:branch_q65_org_coverage (department profile); wave5:dta_intersectional_depts (department profile)
 GC-0068,PSES,women-femmes/index.html,Integrated,wave5:dta_intersectional_depts
+GC-0069,PSES,barrier-comparisons/index.html,Integrated (dedicated),data/pses-2024-gc-0069-occupation/occupation-barriers-additional.csv; data/pses-2024-gc-0069-occupation/occupation-barriers.csv
 GC-0069,PSES,explorer.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-4-sous-ensemble-4.csv
 GC-0069,PSES,register-copies.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-4-sous-ensemble-4.csv
 GC-0069,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-4-sous-ensemble-4.csv
@@ -1470,6 +1470,7 @@ GC-0077,PSES,indian-oil-and-gas-canada/index.html,Citation only,https://www.cana
 GC-0077,PSES,innovation-science-and-economic-development-canada/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
 GC-0077,PSES,international-joint-commission/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
 GC-0077,PSES,invest-in-canada/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
+GC-0077,PSES,isc/black-employees/index.html,Integrated (dedicated),isc/data/isc-black-matched-comparisons.json
 GC-0077,PSES,isc/employees-with-disabilities/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
 GC-0077,PSES,isc/equity-explorer/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
 GC-0077,PSES,isc/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv
@@ -1524,6 +1525,7 @@ GC-0078,PSES,accessibility-standards-canada/index.html,Citation only,GC-0078; ht
 GC-0078,PSES,administrative-tribunals-support-service-of-canada/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
 GC-0078,PSES,agriculture-and-agri-food-canada/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
 GC-0078,PSES,atlantic-canada-opportunities-agency/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
+GC-0078,PSES,branch-equity.html,Integrated (dedicated),assets/department-branch-definitions.json; assets/department-branch-index.json; data/pses-2024-branches/17.json.gz
 GC-0078,PSES,canada-border-services-agency/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
 GC-0078,PSES,canada-economic-development-for-quebec-regions/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
 GC-0078,PSES,canada-energy-regulator/index.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv
@@ -1886,7 +1888,6 @@ GC-0080,PSES,registrar-of-the-supreme-court-of-canada/index.html,Integrated,wave
 GC-0080,PSES,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,reports.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
-GC-0080,PSES,resource-library/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,royal-canadian-mint/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,shared-services-canada/index.html,Integrated,wave2:pses2024_hrinfo_orgs (department profile)
@@ -2979,7 +2980,6 @@ GC-0121,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrat
 GC-0121,PSC-surveys,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,reports.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0121,PSC-surveys,resource-library/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,royal-canadian-mint/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,shared-services-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -3276,7 +3276,6 @@ GC-0124,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrat
 GC-0124,PSC-surveys,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,reports.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0124,PSC-surveys,resource-library/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,royal-canadian-mint/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,shared-services-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -3542,7 +3541,6 @@ GC-0125,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrat
 GC-0125,PSC-surveys,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,reports.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0125,PSC-surveys,resource-library/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,royal-canadian-mint/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,shared-services-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -3608,7 +3606,7 @@ GC-0127,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.
 GC-0127,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0127,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0127,PSC-surveys,register-copies.html,Citation only,GC-0127; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
-GC-0127,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0127,PSC-surveys,staffing.html,Integrated (dedicated),data/snps-2023-subgroup-barriers.json
 GC-0127,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0128,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0128,PSC-surveys,accessibility-standards-canada/index.html,Integrated,wave16snps:snps2023_departments_bias_merit (department profile)
@@ -4091,7 +4089,7 @@ GC-0139,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.
 GC-0139,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0139,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0139,PSC-surveys,register-copies.html,Citation only,GC-0139; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
-GC-0139,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0139,PSC-surveys,staffing.html,Integrated (dedicated),data/snps-2023-subgroup-barriers.json
 GC-0139,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,accessibility-inclusion/disability-data.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,communities/black/index.html,Citation only,GC-0140; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
@@ -4105,7 +4103,7 @@ GC-0140,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.
 GC-0140,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,register-copies.html,Citation only,GC-0140; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
-GC-0140,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0140,PSC-surveys,staffing.html,Integrated (dedicated),data/snps-2023-subgroup-barriers.json
 GC-0140,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0141,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -4333,7 +4331,6 @@ GC-0141,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrat
 GC-0141,PSC-surveys,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,reports.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0141,PSC-surveys,resource-library/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,royal-canadian-mint/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,shared-services-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -4385,7 +4382,7 @@ GC-0142,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.
 GC-0142,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0142,PSC-surveys,racialized-racises/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0142,PSC-surveys,register-copies.html,Citation only,GC-0142; https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
-GC-0142,PSC-surveys,staffing.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0142,PSC-surveys,staffing.html,Integrated (dedicated),data/snps-2023-subgroup-barriers.json
 GC-0142,PSC-surveys,women-femmes/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0143,PSC-surveys,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,accessibility-inclusion/duty-to-accommodate/accessibility.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -4612,7 +4609,6 @@ GC-0143,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrat
 GC-0143,PSC-surveys,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,reports.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0143,PSC-surveys,resource-library/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,royal-canadian-mint/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,shared-services-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -5303,7 +5299,6 @@ GC-0146,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrat
 GC-0146,PSC-surveys,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,reports.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0146,PSC-surveys,resource-library/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,royal-canadian-mint/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,shared-services-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -5568,7 +5563,6 @@ GC-0147,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrat
 GC-0147,PSC-surveys,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,reports.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0147,PSC-surveys,resource-library/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,royal-canadian-mint/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,shared-services-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -8432,7 +8426,6 @@ GC-0161,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrat
 GC-0161,PSC-surveys,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,reports.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0161,PSC-surveys,resource-library/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,royal-canadian-mint/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,shared-services-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -8697,7 +8690,6 @@ GC-0162,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrat
 GC-0162,PSC-surveys,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,reports.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0162,PSC-surveys,resource-library/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,royal-canadian-mint/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,shared-services-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9399,7 +9391,6 @@ GC-0165,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrat
 GC-0165,PSC-surveys,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,reports.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0165,PSC-surveys,resource-library/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,royal-canadian-mint/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,shared-services-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9664,7 +9655,6 @@ GC-0166,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrat
 GC-0166,PSC-surveys,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,reports.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0166,PSC-surveys,resource-library/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,royal-canadian-mint/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,shared-services-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9930,7 +9920,6 @@ GC-0167,PSC-surveys,registrar-of-the-supreme-court-of-canada/index.html,Integrat
 GC-0167,PSC-surveys,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,reports.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0167,PSC-surveys,resource-library/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,royal-canadian-mint/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,shared-services-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -10864,7 +10853,6 @@ GC-0228,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0228,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0228,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0228,PSC-staffing,shared-services-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
@@ -11129,7 +11117,6 @@ GC-0229,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0229,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0229,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,shared-services-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -11394,7 +11381,6 @@ GC-0230,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0230,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0230,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
 GC-0230,PSC-staffing,shared-services-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
@@ -11659,7 +11645,6 @@ GC-0231,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0231,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,reports.html,Integrated (dedicated),data/psc/demo_ee.csv
-GC-0231,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,shared-services-canada/index.html,Integrated (dedicated),data/psc/demo_ee.csv
@@ -11927,7 +11912,6 @@ GC-0233,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0233,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0233,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
 GC-0233,PSC-staffing,shared-services-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
@@ -12192,7 +12176,6 @@ GC-0234,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0234,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0234,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
 GC-0234,PSC-staffing,shared-services-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
@@ -12457,7 +12440,6 @@ GC-0235,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0235,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0235,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0235,PSC-staffing,shared-services-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
@@ -12722,7 +12704,6 @@ GC-0236,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0236,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0236,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0236,PSC-staffing,shared-services-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
@@ -12989,7 +12970,6 @@ GC-0238,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0238,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0238,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0238,PSC-staffing,shared-services-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
@@ -13266,7 +13246,6 @@ GC-0243,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0243,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0243,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,shared-services-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -13531,7 +13510,6 @@ GC-0244,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0244,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0244,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,shared-services-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -13796,7 +13774,6 @@ GC-0245,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0245,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0245,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,shared-services-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -14061,7 +14038,6 @@ GC-0246,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0246,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0246,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,shared-services-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -14326,7 +14302,6 @@ GC-0247,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0247,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0247,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,shared-services-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -14591,7 +14566,6 @@ GC-0248,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0248,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0248,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,shared-services-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -14856,7 +14830,6 @@ GC-0249,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0249,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0249,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,shared-services-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15121,7 +15094,6 @@ GC-0250,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0250,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0250,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,shared-services-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15386,7 +15358,6 @@ GC-0251,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0251,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0251,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,shared-services-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15651,7 +15622,6 @@ GC-0252,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0252,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0252,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,shared-services-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15916,7 +15886,6 @@ GC-0253,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0253,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,reports.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
-GC-0253,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,shared-services-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -17424,7 +17393,6 @@ GC-0295,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0295,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,reports.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0295,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated,wave4:tbs_ex_by_department (department profile)
 GC-0295,PSC-staffing,shared-services-canada/index.html,Integrated,wave4:tbs_ex_by_department (department profile)
@@ -17689,7 +17657,6 @@ GC-0296,PSC-staffing,registrar-of-the-supreme-court-of-canada/index.html,Integra
 GC-0296,PSC-staffing,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,reports.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0296,PSC-staffing,resource-library/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,royal-canadian-mint/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated,wave4:tbs_ex_by_department (department profile)
 GC-0296,PSC-staffing,shared-services-canada/index.html,Integrated,wave4:tbs_ex_by_department (department profile)
@@ -18329,7 +18296,6 @@ GC-0342,TBS-EE-reports,registrar-of-the-supreme-court-of-canada/index.html,Integ
 GC-0342,TBS-EE-reports,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,reports.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
-GC-0342,TBS-EE-reports,resource-library/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,royal-canadian-mint/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated,wave4:tbs_dept_ee_2017_2025 (department profile)
 GC-0342,TBS-EE-reports,shared-services-canada/index.html,Integrated,wave4:tbs_dept_ee_2017_2025 (department profile)
@@ -18595,7 +18561,6 @@ GC-0343,TBS-EE-reports,registrar-of-the-supreme-court-of-canada/index.html,Integ
 GC-0343,TBS-EE-reports,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,reports.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
-GC-0343,TBS-EE-reports,resource-library/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,royal-canadian-mint/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,shared-services-canada/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
@@ -18861,7 +18826,6 @@ GC-0344,TBS-EE-reports,registrar-of-the-supreme-court-of-canada/index.html,Integ
 GC-0344,TBS-EE-reports,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,reports.html,Integrated,wave4:tbs_ex_2025_equity_levels
-GC-0344,TBS-EE-reports,resource-library/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,royal-canadian-mint/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,shared-services-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -19135,7 +19099,6 @@ GC-0347,TBS-EE-reports,registrar-of-the-supreme-court-of-canada/index.html,Integ
 GC-0347,TBS-EE-reports,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,reports.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0347,TBS-EE-reports,resource-library/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,royal-canadian-mint/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,shared-services-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -19401,7 +19364,6 @@ GC-0348,TBS-EE-reports,registrar-of-the-supreme-court-of-canada/index.html,Integ
 GC-0348,TBS-EE-reports,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,reports.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0348,TBS-EE-reports,resource-library/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,royal-canadian-mint/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,shared-services-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -19674,7 +19636,6 @@ GC-0351,TBS-EE-reports,registrar-of-the-supreme-court-of-canada/index.html,Integ
 GC-0351,TBS-EE-reports,registry-of-the-competition-tribunal/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,registry-of-the-specific-claims-tribunal-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,reports.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
-GC-0351,TBS-EE-reports,resource-library/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,royal-canadian-mint/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,secretariat-of-the-national-security-and-intelligence-committee-of-parliamentarians/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,shared-services-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv

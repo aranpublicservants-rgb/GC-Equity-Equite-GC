@@ -49,7 +49,9 @@ async function verify(browser,lang,width){
       'isc/black-employees/':'isc/black-employees/fr.html','isc/indigenous-employees/':'isc/indigenous-employees/fr.html'
     };
     // Count distinct visitor destinations. Ignore arbitrary filters and fragments,
-    // except the four verified decision-tool tabs and the separate commitments section.
+    // except the four verified decision-tool tabs and the sections that replaced
+    // separate pages when those pages were folded into a larger one.
+    const foldedSections=['call-to-action.html#commitments-tracker','staffing.html#fswep-referral-requests','where-data-agree.html#guide','duty-to-accommodate#evidence-library','website-directory#community-resources'];
     const home=await page.evaluate(()=>new URL('.',location.href).pathname);
     const specialized=await page.locator('#gce-home-hub .gce-public-lane a').evaluateAll(nodes=>nodes.map(a=>a.href));
     const toolKeys=['decision-equity-check','equity-impact-simulator','managers-equity-toolkit','hr-process-toolkit'];
@@ -60,7 +62,7 @@ async function verify(browser,lang,width){
         assert.ok(toolKeys.includes(tool),'each direct decision-tool link names a real tab');
         return p+'?tool='+tool;
       }
-      if(p===home+'call-to-action.html'&&url.hash==='#commitments-tracker')return p+url.hash;
+      if(foldedSections.includes(p.slice(home.length)+url.hash))return p+url.hash;
       return p;
     });
     const pages=destinations.filter(p=>p!==home.replace(/\/$/,''));

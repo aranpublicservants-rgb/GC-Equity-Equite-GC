@@ -42,7 +42,11 @@ function mount(){
   const other=fr()?'en':'fr',pair=fr()?['#enLang','#enBtn','button#en[aria-pressed]']:['#frLang','#frBtn','button#fr[aria-pressed]'];
   const readerHub=document.querySelector('main[data-gce-reader-hub="racialized"]');
   const hubLanguage=readerHub?'button[data-lang-btn="'+other+'"]':null;
-  const selectors=[...(hubLanguage?[hubLanguage]:[]),...pair,'#gcw-lang','#lang-switch','#language','#switch-language','#language-switch','#langbtn','#switch','#lang','a[hreflang="'+other+'"]'];
+  // These ARAN readers already have native language controls; adopt their exact existing controls.
+  const pagePath=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
+  const staticLanguage=pagePath==='official-employer-publications/'||pagePath==='recourse/cases/static.html';
+  const readerLanguage=pagePath==='recourse/cases/'?['#site-language']:staticLanguage?['body > header:not(#gce-global-shell) a[href="?lang='+other+'"]']:[];
+  const selectors=[...readerLanguage,...(hubLanguage?[hubLanguage]:[]),...pair,'#gcw-lang','#lang-switch','#language','#switch-language','#language-switch','#langbtn','#switch','#lang','a[hreflang="'+other+'"]'];
   for(const sel of selectors){for(const candidate of document.querySelectorAll(sel)){if((bar.contains(candidate)&&!candidate.closest('#gcw-header'))||!candidate.matches('button,a[href]')||candidate.closest('[hidden]')||(!candidate.getClientRects().length&&!candidate.matches('#gcw-lang')&&!(hubLanguage&&candidate.matches(hubLanguage)))||candidate.disabled)continue;
    const declared=candidate.getAttribute('hreflang')||candidate.getAttribute('lang');
    if(declared&&declared.toLowerCase().slice(0,2)!==other)continue;
@@ -78,7 +82,10 @@ function mount(){
   for(let i=0;i<items.length;i++){const [path,hash,en,f]=items[i],a=links[i];a.textContent=L(en,f);a.href=route(path,hash);const u=new URL(a.href);const current=location.pathname.replace(/index\.html$/,'');const next=u.pathname.replace(/index\.html$/,'');if(next===current&&hash===location.hash.slice(1))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   const target=nativeLanguage();
   const nativePair='button#en[aria-pressed],button#fr[aria-pressed]';
-  const duplicates=target?.matches(nativePair)?[...document.querySelectorAll(nativePair)]:[target];
+  const staticPair='body > header:not(#gce-global-shell) a[href="?lang=en"],body > header:not(#gce-global-shell) a[href="?lang=fr"]';
+  const staticReaderPath=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
+  const hasStaticPair=staticReaderPath==='official-employer-publications/'||staticReaderPath==='recourse/cases/static.html';
+  const duplicates=target?.matches(nativePair)?[...document.querySelectorAll(nativePair)]:hasStaticPair&&target?.matches(staticPair)?[...target.parentElement.querySelectorAll('a[href="?lang=en"],a[href="?lang=fr"]')]:[target];
   for(const duplicate of duplicates){
    if(!duplicate||!(duplicate.tagName==='BUTTON'||duplicate.closest('header')))continue;
    duplicate.dataset.gceNativeLanguage='1';duplicate.tabIndex=-1;duplicate.setAttribute('aria-hidden','true');
