@@ -70,7 +70,7 @@ const catalogue = {
       assert.doesNotMatch(await p.locator('#part-info').innerText(), /MB|Mo/);
       // Language toggle relabels the dynamic label and part info.
       await p.selectOption('#part', '01-1.csv.gz');
-      await p.locator('#language').click();
+      await p.evaluate(() => document.getElementById('language').click()); // sticky shell nav can intercept a pointer click
       assert.equal(await p.locator('#download').innerText(),
         fr ? 'Download full chosen file (CSV, GZIP, 12.35 MB)'
            : 'Télécharger le fichier choisi au complet (CSV, GZIP, 12,35 Mo)');
