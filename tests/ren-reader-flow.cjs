@@ -31,13 +31,13 @@ if(original){
      expected=expected.replace('</head>',railHook+'</head>');
    }
    // Allow only the exact owner-authorized link and its utility strip styles.
-   const homeLink="<a class=\"topbar-home\" href=\"https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/?lang=en\" data-en=\"GC Equity home\" data-fr=\"Accueil d’Équité-GC\" data-href-en=\"https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/?lang=en\" data-href-fr=\"https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/?lang=fr\">GC Equity home</a>";
-   const homeStyle=".topbar .wrap{align-items:center;flex-wrap:wrap;column-gap:15px;row-gap:2px}.topbar-home{display:inline-flex;align-items:center;min-height:24px;margin-inline-start:auto;color:inherit;text-decoration:underline;text-underline-offset:2px}.topbar-home:focus-visible{outline:2px solid currentColor;outline-offset:2px}";
+   const homeLink="<a class=\"topbar-home\" href=\"https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/?lang=en\" data-en=\"Back to GC Equity\" data-fr=\"Retour à Équité-GC\" data-href-en=\"https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/?lang=en\" data-href-fr=\"https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/?lang=fr\">Back to GC Equity</a>";
+   const homeStyle=".topbar .wrap{align-items:center;flex-wrap:wrap;column-gap:15px;row-gap:2px}.topbar-home{display:inline-flex;align-items:center;min-height:24px;margin-inline-end:auto;color:inherit;text-decoration:underline;text-underline-offset:2px}.topbar-home:focus-visible{outline:2px solid currentColor;outline-offset:2px}";
    const topBar="<div class=\"topbar\"><div class=\"wrap\"><span data-en=\"Canada’s federal public service\" data-fr=\"Fonction publique fédérale du Canada\" >Canada’s federal public service</span><span data-en=\"Employee network\" data-fr=\"Réseau d’employés\" >Employee network</span></div></div>";
    if(!prior.includes(homeLink)){
      const oldMobile='.topbar .wrap>span:last-child{display:none}';
      for(const marker of [topBar,oldMobile,'</style>'])assert.equal(expected.split(marker).length,2);
-     expected=expected.replace(topBar,topBar.replace('</div></div>',homeLink+'</div></div>'))
+     expected=expected.replace(topBar,topBar.replace('<div class="topbar"><div class="wrap">','<div class="topbar"><div class="wrap">'+homeLink))
        .replace(oldMobile,'.topbar .wrap>span:nth-of-type(2){display:none}')
        .replace('</style>',homeStyle+'</style>');
    }
@@ -55,10 +55,14 @@ const base=process.env.REN_TEST_BASE||'http://127.0.0.1:8377/';
    assert.equal(await home.count(),1);
    async function checkHome(locale){
      assert.equal(await home.isVisible(),true);
-     assert.equal(await home.innerText(),locale==='fr'?'Accueil d’Équité-GC':'GC Equity home');
+     assert.equal(await home.innerText(),locale==='fr'?'Retour à Équité-GC':'Back to GC Equity');
      assert.equal(await home.getAttribute('href'),'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/?lang='+locale);
    }
    await checkHome(lang);
+   assert.equal(await home.evaluate(el=>{
+     const wrap=el.parentElement;
+     return wrap.firstElementChild===el && Math.abs(el.getBoundingClientRect().left-wrap.getBoundingClientRect().left)<1;
+   }),true,'The GC Equity link is first at the left edge of the top strip');
    await p.locator('body > a.skip').focus();
    await p.keyboard.press('Tab');
    assert.equal(await home.evaluate(e=>e===document.activeElement),true);
