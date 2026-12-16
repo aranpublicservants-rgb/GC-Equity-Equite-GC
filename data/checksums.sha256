@@ -261,7 +261,7 @@ c5eb8e2e3ae136625433dfa58252942a0d5c7cde17471e8abb8194c1491b915e  assets/gc-pbo-
 eb1b74901f327eab1328013484e1c1d08a2449589c6670ea4fbe1d5ef2bae6a2  assets/gc-psc-departure-tenure.js
 375ae3360ad7240e9255dc3289afc441f24be38002a9d52ae55082ddd84ea950  assets/gc-psc-first-official-language.js
 e354b77ed227fa0a98d205152787ef4138c75d8972038d1d302cf7c4c2ecd92d  assets/gc-psc-hiring-organizations.js
-ee9656e7fb6b4a32db759bf2aa2e8a8589782b5449b7db38d16dac393eebfb15  assets/gc-waves-evidence.js
+8b96213dfa877c3d41b25b1900f55e4c774b12f0c458e5abdd630a6a83a16d83  assets/gc-waves-evidence.js
 18ea831d43382b505d8aef14beba56655fd5223a49ace1b6f363a13984a04c3b  assets/gce-table-switch.css
 c599858349862a5deb37536f5cb50d465dc8c718b0c0494006a43067b33ca9e1  assets/gce-table-switch.js
 063c0d8bb90e9ef350aaf73615e76a98913877f6cb7360f4ed0471c3b9cb846e  assets/group-comparison-links.js
@@ -1092,6 +1092,8 @@ e8067283729e72ef4b4569814197433fc692a6656e604dd0fb7450db3f57663a  data/pses-2024
 64a948bd9ee6209610fff03a4ac9db351c614e5fd30a2aa1794708d69ba1af3b  data/pses-2024-branches/93.json.gz
 f494f48a5687d23b5bb1f26c9255201be227a8755863f92cb01b5520469bf3fe  data/pses-2024-branches/95.json.gz
 bb35df379cedb7634c9d9c8ae73d2e92be34c4c755285ab8e3adac18b1316019  data/pses-2024-gc-0067-age-experiences.csv
+03f6d80b51fe4917d30ac243ee6718ce31730ec6a5ede0892f495b1b4318ece0  data/pses-2024-gc-0067-career-by-service.csv
+85ccc71c80b02a01b5ce8c3c4c5d2ce6e20bf68f3a19ebefc152c3307ad1942d  data/pses-2024-gc-0067-career-by-service.json
 f2081fa5562101156273de664b22ab7c953a54ed4a544229a130b6f9635f37d9  data/pses-2024-gc-0068-d112-q24.csv
 c09c734e358d41d29fef87d8d92a29fe1b1cd3365d9c4cc7be8aaec8404f815e  data/pses-2024-gc-0068-d112-q42.csv
 011824d7f37b3f69e4189f8d8e6744b72d751feb37b4a000faf6a1c5e0112ebe  data/pses-2024-gc-0068-d112-q58.csv
