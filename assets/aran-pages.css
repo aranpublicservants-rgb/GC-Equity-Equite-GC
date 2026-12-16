@@ -33,8 +33,7 @@ body.gce-aran-pages header.topbar {position:relative!important;top:auto!importan
 @media screen {
   body.recourse-shell.gce-aran-pages:has(.gce-global-language:not([hidden])) > .recourse-topbar {
     position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
-    overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;
-  }
+    overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;visibility:hidden!important}
   html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast)
   body.recourse-shell.gce-aran-pages:not(.dark,.hc,.high-contrast,[data-theme=dark],[data-theme=contrast]) > .shared-nav {
     background:#fff!important;border:0!important;border-bottom:1px solid var(--aran-line,#b9cad8)!important;box-shadow:none!important;
