@@ -21,12 +21,18 @@ on:
       - 'data/department-profiles/**'
       - 'accessibility-inclusion/index.html'
       - 'scripts/equity-findings-core.js'
+      - 'scripts/department-section-search.mjs'
+      - 'tests/department-section-search.test.mjs'
       - 'tests/local-equity-ai*'
       - 'tests/local-search-weak-match-browser.cjs'
       - 'index.html'
       - '.github/workflows/local-equity-ai-tests.yml'
   pull_request:
     paths:
+      - 'scripts/build-local-equity-ai.mjs'
+      - 'scripts/department-section-search.mjs'
+      - 'tests/department-section-search.test.mjs'
+      - '.github/workflows/local-equity-ai-tests.yml'
       - 'gc-built-in-ai.js'
       - 'assets/department-*.js'
       - 'tests/local-equity-ai*'
@@ -48,6 +54,10 @@ jobs:
           node-version: '22'
       - name: Verify exact source cells and bilingual routing
         run: node --test tests/local-equity-ai.test.cjs tests/branch-q65-gaps.test.cjs
+      - name: Verify bilingual department-section search index
+        run: |
+          npm install --no-save --no-package-lock cheerio@1.0.0
+          node --test tests/department-section-search.test.mjs
       - name: Install browser test dependencies
         run: |
           npm install --no-save --no-package-lock playwright@1.55.0
