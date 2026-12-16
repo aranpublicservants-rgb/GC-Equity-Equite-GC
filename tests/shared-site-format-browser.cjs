@@ -32,7 +32,12 @@ if(route==='index.html'){
  assert.match(hero,/system-ui/,'shared typography');
  if(width===390){assert.equal(await menu.isVisible(),false,'mobile menu closed initially');assert.equal(await toggle.isVisible(),true,'mobile navigation available');await toggle.click();assert.equal(await menu.isVisible(),true);await page.keyboard.press('Escape');assert.equal(await menu.isVisible(),false);}else{assert.equal(await menu.isVisible(),false,'homepage exception: no desktop sidebar');assert.equal(await toggle.isVisible(),false);assert.ok(await page.evaluate(()=>Math.abs(document.querySelector('.gce-home-content').getBoundingClientRect().width-document.querySelector('.gce-home-layout').getBoundingClientRect().width)<2),'homepage uses full layout width');}
  assert.equal(await menu.locator('#gce-home-back').getAttribute('aria-current'),'page');
+ const launch=page.locator('#gce-home-launch');
+ assert.equal(await launch.locator('.gce-launch-entry:visible').count(),3,'Three primary entries by default');
+ assert.equal(await launch.locator('.gce-launch-tools:visible').count(),1,'Tools and resources available by default');
  const cards=page.locator('#gce-home-hub .gce-hub-card');assert.equal(await cards.count(),4);
+ assert.equal(await page.locator('#gce-home-hub .gce-hub-card:visible').count(),0,'Legacy directory not duplicated on landing');
+ await page.locator('#gce-legacy-home-links > summary').click();
  for(const card of await cards.all()){
   assert.ok(await card.isVisible());
   assert.equal(await card.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
