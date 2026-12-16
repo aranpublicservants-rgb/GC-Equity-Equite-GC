@@ -30,7 +30,18 @@ if(original){
      assert.equal(expected.split('</head>').length,2);
      expected=expected.replace('</head>',railHook+'</head>');
    }
-   assert.equal(result,expected,'Only exact authorized navigation, neutral response and rail hook changes are permitted');
+   // Allow only the exact owner-authorized link and its utility strip styles.
+   const homeLink="<a class=\"topbar-home\" href=\"https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/?lang=en\" data-en=\"GC Equity home\" data-fr=\"Accueil d’Équité-GC\" data-href-en=\"https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/?lang=en\" data-href-fr=\"https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/?lang=fr\">GC Equity home</a>";
+   const homeStyle=".topbar .wrap{align-items:center;flex-wrap:wrap;column-gap:15px;row-gap:2px}.topbar-home{display:inline-flex;align-items:center;min-height:24px;margin-inline-start:auto;color:inherit;text-decoration:underline;text-underline-offset:2px}.topbar-home:focus-visible{outline:2px solid currentColor;outline-offset:2px}";
+   const topBar="<div class=\"topbar\"><div class=\"wrap\"><span data-en=\"Canada’s federal public service\" data-fr=\"Fonction publique fédérale du Canada\" >Canada’s federal public service</span><span data-en=\"Employee network\" data-fr=\"Réseau d’employés\" >Employee network</span></div></div>";
+   if(!prior.includes(homeLink)){
+     const oldMobile='.topbar .wrap>span:last-child{display:none}';
+     for(const marker of [topBar,oldMobile,'</style>'])assert.equal(expected.split(marker).length,2);
+     expected=expected.replace(topBar,topBar.replace('</div></div>',homeLink+'</div></div>'))
+       .replace(oldMobile,'.topbar .wrap>span:nth-of-type(2){display:none}')
+       .replace('</style>',homeStyle+'</style>');
+   }
+   assert.equal(result,expected,'Only exact authorized navigation, neutral response, rail hook and home link changes are permitted');
 }
 const base=process.env.REN_TEST_BASE||'http://127.0.0.1:8377/';
 (async()=>{
@@ -40,6 +51,21 @@ const base=process.env.REN_TEST_BASE||'http://127.0.0.1:8377/';
    await p.goto(new URL('racialized-executives/?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
    await p.waitForFunction(lang=>document.documentElement.lang.startsWith(lang),lang);
    assert.equal(await p.locator('main h1').innerText(),lang==='fr'?'Réseau des cadres racialisés':'Racialized Executives Network');
+   const home=p.locator('.topbar a.topbar-home');
+   assert.equal(await home.count(),1);
+   async function checkHome(locale){
+     assert.equal(await home.isVisible(),true);
+     assert.equal(await home.innerText(),locale==='fr'?'Accueil d’Équité-GC':'GC Equity home');
+     assert.equal(await home.getAttribute('href'),'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/?lang='+locale);
+   }
+   await checkHome(lang);
+   await p.locator('body > a.skip').focus();
+   await p.keyboard.press('Tab');
+   assert.equal(await home.evaluate(e=>e===document.activeElement),true);
+   await p.locator('#language').click();
+   await checkHome(lang==='fr'?'en':'fr');
+   await p.locator('#language').click();
+   await checkHome(lang);
    const index=p.locator('main nav.contribution-section-links');
    assert.equal(await index.count(),1);
    assert.equal(await index.getAttribute('aria-label'),lang==='fr'?'Sur cette page':'On this page');
