@@ -21,6 +21,7 @@
 <script src="gc-ai.js?v=20261126-privacy-1" defer></script>
 <script src="gc-plain-search.js?v=20261208" defer></script>
 <script src="gc-workspace.js?v=20261208-plain-search" defer></script>
+<script src="gc-built-in-ai.js?v=20261216-home-excerpts" defer data-gce-built-in="true"></script>
 <script src="gc-data-library.js?v=20261203-group-sources" defer></script>
 <script src="gc-org-sources.js?v=20261116-2" defer></script>
 <script src="gc-restored-sources.js?v=20261116-2" defer></script>
@@ -837,6 +838,7 @@ html:not([data-theme=dark]):not([data-theme=contrast]) #gc-dashboard .gce-public
 
 
 
+<li><a href="sources.html" data-gce-en="Sources and methods" data-gce-fr="Sources et méthodes">Sources and methods</a></li>
 <li><a href="index.html?tool=guide"  data-gce-en="Data guide" data-gce-fr="Guide des données">Data guide</a></li>
 <li><a href="website-directory/"  data-gce-en="Search the website and tool directory" data-gce-fr="Rechercher dans le répertoire des sites et outils">Search the website and tool directory</a></li>
 
@@ -1099,10 +1101,15 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)
 const moveTools=()=>{const tools=$('gce-local-tools'),front=$('gce-front-door');if(!tools||!front||front.contains(tools))return;
  const panels=[...tools.querySelectorAll(':scope > .gce-local-panel')],search=$('gce-local-search');
  if(search){const secondary=document.createElement('details');secondary.id='gce-secondary-search';const sum=document.createElement('summary');const label=()=>{sum.textContent=document.documentElement.lang.startsWith('fr')?'Recherche ciblée par ministère ou groupe':'Targeted department or group search'};label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});secondary.append(sum,$('gce-quick-search'),$('gce-quick-status'),$('gce-quick-results'),$('gce-plain-pointers'));$('gce-assistant-question').append(search);front.append(secondary);}
- // Existing action links and source-excerpt functions are retained in the
- // relevant supporting areas. No duplicate prominent introductory panels.
- const more=$('gce-more-home')?.querySelector('.gce-primer-body');
- for(const panel of panels){if(panel!==search)(more||front).append(panel);}
+ const excerpts=panels.find(panel=>panel.hasAttribute('data-gce-page-excerpts'));
+ const assistant=$('gce-assistant-question');
+ if(excerpts&&assistant){
+  const optional=document.createElement('details');optional.id='gce-local-excerpts';
+  const trigger=document.createElement('summary');
+  const label=()=>{trigger.textContent=L('Page excerpts and summary','Extraits et résumé de la page');};
+  label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  optional.append(trigger,excerpts);assistant.append(optional);
+ }
  front.append(tools);
  // Keep direct legacy links to the individual search/results and summary panels functional.
  const addressed=$(location.hash.slice(1));

@@ -23,8 +23,21 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
   assert.match(await p.locator('#gce-local-search ol a').first().getAttribute('href'),lang==='fr'?/communities\/black\//:/elections-canada\//);
 
   assert.equal(await p.locator('details#gce-safe-ai').count(),0);
-  await p.locator('#gce-more-home > summary').click();await p.getByRole('button',{name:lang==='fr'?'Voir les extraits clés':'Show key excerpts',exact:true}).click();
-  assert.ok(await p.locator('#gce-more-home .gce-local-panel li').count()>0);
+  await p.goto(base+'?lang='+lang+'#gce-more-home',{waitUntil:'domcontentloaded'});
+  const sources=p.locator('#gce-more-home');
+  await sources.locator('a[href*="sources.html"]').waitFor({state:'visible'});
+  assert.equal(await sources.locator('[data-gce-page-excerpts]').count(),0);
+  assert.equal(await p.getByRole('heading',{name:lang==='fr'?'Passer des données à l’action':'Turn evidence into action',exact:true}).count(),0);
+  await p.locator('#gce-home-ai-guide[href="#gce-assistant-question"]').click();
+  const excerpts=p.locator('#gce-assistant-question #gce-local-excerpts');
+  await excerpts.locator('summary').click();
+  await excerpts.getByRole('button',{name:lang==='fr'?'Voir les extraits clés':'Show key excerpts',exact:true}).click();
+  assert.ok(await excerpts.locator('[data-gce-page-excerpts] li').count()>0);
+  assert.equal(await p.locator('[data-gce-page-excerpts]').count(),1);
+  await p.goto(base+'website-directory/?lang='+lang,{waitUntil:'domcontentloaded'});
+  const directoryAction=p.locator('#gce-local-tools .gce-local-panel').filter({has:p.getByRole('heading',{name:lang==='fr'?'Passer des données à l’action':'Turn evidence into action',exact:true})});
+  await directoryAction.locator('a[href*="tool=changes"]').waitFor({state:'attached'});
+  assert.deepEqual(await directoryAction.locator('a').evaluateAll((nodes,language)=>nodes.map(n=>{const u=new URL(n.href);u.searchParams.delete('lang');return u.pathname.replace(/^.*?\/GC-Equity-Equite-GC\//,'')+u.search;}),lang),['organizations.html','barrier-comparisons/','systemic-change/',lang==='fr'?'recourse/fr/':'recourse/','index.html?tool=changes']);
   await p.goto(base+'isc/?lang='+lang,{waitUntil:'domcontentloaded'});
   const findings=p.locator('#gce-key-findings');await findings.locator('select').waitFor({state:'visible'});
   const choices=await findings.locator('select option').count();assert.ok(choices>1);
