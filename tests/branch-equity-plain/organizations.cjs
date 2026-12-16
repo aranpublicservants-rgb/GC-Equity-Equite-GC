@@ -16,7 +16,10 @@ async function verifyOrganizationFinder({page,base,lang='en',width,noJS=false,ke
   const links=root.locator(profileSelector), visible=()=>root.locator(profileSelector+':visible');
   assert.equal(await root.count(),1);
   assert.equal(await page.locator('#org-profile-groups details[id^="org-alpha-"]').count(),21);
-  assert.equal(await links.count(),233);
+  assert.equal(await links.count(),231);
+  for(const slug of ['bank-of-canada-museum','environmental-protection-review-canada']){
+    assert.equal(await root.locator('a[href*="'+slug+'/"]').count(),0);
+  }
   assert.equal(await root.locator('[data-directory-alias]').count(),13);
   assert.equal(await page.locator('a[href="youth/"]').count(),1);
   assert.equal(await page.locator('#category,#details,#rows,#org-directory-pager').count(),0);
@@ -25,10 +28,10 @@ async function verifyOrganizationFinder({page,base,lang='en',width,noJS=false,ke
   for(const id of analytics)assert.equal(await page.locator('#'+id).count(),1,id);
   if(noJS){
     assert.equal(await field.isVisible(),false);
-    assert.equal(await visible().count(),233);
-    assert.equal(await root.locator(profileSelector+' span[lang=fr]:visible').count(),233);
-    assert.equal(await root.locator(profileSelector+' span[lang=en]:visible').count(),233);
-    return {noJS:true,profiles:233,analytics:analytics.length};
+    assert.equal(await visible().count(),231);
+    assert.equal(await root.locator(profileSelector+' span[lang=fr]:visible').count(),231);
+    assert.equal(await root.locator(profileSelector+' span[lang=en]:visible').count(),231);
+    return {noJS:true,profiles:231,analytics:analytics.length};
   }
   await field.waitFor({state:'visible'});
   if(release){
@@ -46,10 +49,10 @@ async function verifyOrganizationFinder({page,base,lang='en',width,noJS=false,ke
     await field.fill('');
   }
   assert.equal(await page.locator('html').getAttribute('lang'),lang);
-  assert.equal(await visible().count(),233);
+  assert.equal(await visible().count(),231);
   assert.equal(await root.locator('a[href="#org-alpha-Y"]').isVisible(),false);
   const expectedHrefs=await links.evaluateAll(list=>list.map(a=>a.href));
-  assert.equal(new Set(expectedHrefs).size,233);
+  assert.equal(new Set(expectedHrefs).size,231);
   assert.ok(expectedHrefs.every(href=>new URL(href).searchParams.get('lang')===lang));
   await field.fill('Indigenous Services Canada');
   assert.equal(await visible().count(),1);
@@ -97,7 +100,7 @@ async function verifyOrganizationFinder({page,base,lang='en',width,noJS=false,ke
     assert.equal(await field.inputValue(),'SAC');
   }
   await field.fill('');
-  assert.equal(await visible().count(),233);
+  assert.equal(await visible().count(),231);
   const goto=root.locator('.org-alpha-index a[href="#org-alpha-D"]');
   assert.ok(await goto.evaluate(a=>{const r=a.getBoundingClientRect();return r.width>=44&&r.height>=44;}));
   await goto.focus();await goto.press('Enter');
@@ -127,7 +130,7 @@ async function verifyOrganizationFinder({page,base,lang='en',width,noJS=false,ke
     assert.match(await page.title(),/Equity at ISC|Équité à SAC|Indigenous Services Canada|Services aux Autochtones Canada/i);
     assert.equal(await page.locator('#lang-'+(keyboard?other:lang)).count(),1);
   }
-  return {profiles:233,legacyRedirectLinks:13,legacyLetters:21,analytics:analytics.length,keyboard,localizedAcronyms:true};
+  return {profiles:231,legacyRedirectLinks:13,legacyLetters:21,analytics:analytics.length,keyboard,localizedAcronyms:true};
 }
 const assets=new Set([route,'assets/gc-organization-profile-finder.js','assets/organization-acronyms.json','assets/department-pages.json','gc-workspace.css','gc-workspace.js','gc-shared-shell.css','gc-shared-shell.js','assets/aran-shell.css','assets/aran-workspace.css','assets/aran-shell.js']);
 module.exports={route,assets,verifyOrganizationFinder};

@@ -125,7 +125,7 @@ tableExports();setLanguage(lang,false);anchor();
 (()=>{const root=document.querySelector('.header-actions');if(!root||document.getElementById('systemic-change-link'))return;const a=document.createElement('a');a.id='systemic-change-link';root.prepend(a);const org=JSON.parse(document.getElementById('dp-data')?.textContent||'{}').id,base=new URL('../',location.href);if(!org)return;const refresh=()=>{const fr=document.documentElement.lang.startsWith('fr');a.textContent=fr?'Agir sur les obstacles':'Act on departmental barriers';const u=new URL('systemic-change/',base);u.searchParams.set('org',org);u.searchParams.set('lang',fr?'fr':'en');a.href=u.href};refresh();new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
 
 /* Shared deep evidence across department pages; loaded only once. */
-(()=>{if(document.querySelector('script[data-gce-depth]'))return;const here=document.currentScript;const base=here?.src?new URL('.',here.src):new URL('../assets/',location.href);const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('department-depth.css?v=20261122-1',base).href;document.head.append(css);const s=document.createElement('script');s.src=new URL('department-depth.js?v=20261210-placements',base).href;s.dataset.gceDepth='true';s.defer=true;document.head.append(s)})();
+(()=>{if(document.querySelector('script[data-gce-depth]'))return;const here=document.currentScript;const base=here?.src?new URL('.',here.src):new URL('../assets/',location.href);const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('department-depth.css?v=20261122-1',base).href;document.head.append(css);const s=document.createElement('script');s.src=new URL('department-depth.js?v=0523d298',base).href;s.dataset.gceDepth='true';s.defer=true;document.head.append(s)})();
 
 /* The generated page template keeps full evidence areas visible when no source is matched. */
 (()=>{if(document.querySelector('script[data-gce-coverage]'))return;const here=document.currentScript;const base=here?.src?new URL('.',here.src):new URL('../assets/',location.href);const el=document.createElement('script');el.src=new URL('department-completeness.js?v=20261212-std1',base).href;el.dataset.gceCoverage='true';el.defer=true;document.head.append(el)})();
@@ -294,7 +294,7 @@ for(const [l,article,list,jump,found,sec] of ready){const F=l==='fr';
 })();
 /* ARAN design layer for department pages: loads the shared ARAN stylesheets and header script.
    aran-shell.js maps the GC Equity shell into ARAN's header; this file only adds the department quick links row. */
-(()=>{if(document.body.classList.contains('gce-aran'))return;const base=new URL('../assets/',document.currentScript?.src||location.href),v='?v=20261213-std2';
+(()=>{if(document.body.classList.contains('gce-aran'))return;const base=new URL('../assets/',document.currentScript?.src||location.href),v='?v=20261216-polish1';
 const css=f=>{if(document.querySelector(`link[data-gce-aran="${f}"]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=new URL(f+v,base).href;l.dataset.gceAran=f;document.head.append(l);};
 css('aran-design.css');css('aran-shell.css');css('aran-department.css');document.body.classList.add('gce-aran','gce-aran-shell','gce-aran-dept');
 if(!document.querySelector('script[data-gce-aran-shell]')){const s=document.createElement('script');s.src=new URL('aran-shell.js'+v,base).href;s.dataset.gceAranShell='js';document.head.append(s);}
