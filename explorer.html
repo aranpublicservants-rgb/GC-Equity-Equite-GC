@@ -253,8 +253,8 @@ dd{margin-left:0;color:var(--ink-soft);font-size:14.5px}
 .home-about{margin:2px 0 16px;max-width:860px}
 .home-about>summary{cursor:pointer;font-weight:600;color:var(--ink);padding:8px 2px;list-style:none;font-size:14px;display:inline-block}
 .home-about>summary::-webkit-details-marker{display:none}
-.home-about>summary::before{content:"\25B8  ";color:var(--ink-soft)}
-.home-about[open]>summary::before{content:"\25BE  ";color:var(--ink-soft)}
+.home-about>summary::before{content:"\25B8  ";content:"\25B8  " / "";color:var(--ink-soft)}
+.home-about[open]>summary::before{content:"\25BE  ";content:"\25BE  " / "";color:var(--ink-soft)}
 .home-about>summary:hover{text-decoration:underline}
 .home-about-body{font-size:13.5px;color:var(--ink-soft);line-height:1.55;padding:2px 0 6px 16px}
 .home-about-body p{margin:6px 0}
@@ -262,8 +262,8 @@ dd{margin-left:0;color:var(--ink-soft);font-size:14.5px}
 .guide-sec>summary{cursor:pointer;list-style:none;padding:13px 2px;color:var(--ink)}
 .guide-sec>summary::-webkit-details-marker{display:none}
 .guide-sec>summary h3{display:inline;margin:0;font-size:15px}
-.guide-sec>summary::before{content:"\25B8  ";color:var(--ink-soft);font-weight:400}
-.guide-sec[open]>summary::before{content:"\25BE  "}
+.guide-sec>summary::before{content:"\25B8  ";content:"\25B8  " / "";color:var(--ink-soft);font-weight:400}
+.guide-sec[open]>summary::before{content:"\25BE  ";content:"\25BE  " / ""}
 .guide-sec>summary:hover h3{text-decoration:underline}
 .guide-sec[open]{padding-bottom:14px}
 @media(max-width:600px){
@@ -782,7 +782,7 @@ body[data-gc-group] #view-publicintro{order:-3!important}
 body[data-gc-group="black"] #view-black,body[data-gc-group="indigenous"] #view-indigenous,body[data-gc-group="first_nations"] #view-indigenous,body[data-gc-group="metis"] #view-indigenous,body[data-gc-group="inuit"] #view-indigenous,body[data-gc-group="pwd"] #view-intersect{order:-2!important}
 </style>
 <link rel="stylesheet" href="gc-workspace.css?v=20261116-2">
-<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="assets/aran-shell.css?v=20261211-shell1" data-gce-aran="aran-shell.css"><link rel="stylesheet" href="assets/aran-workspace.css?v=20261211-ws1" data-gce-aran="aran-workspace.css"><script src="assets/aran-shell.js?v=20261211-shell1" defer data-gce-aran-shell="js"></script></head>
+<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="assets/aran-shell.css?v=20261216-brand1" data-gce-aran="aran-shell.css"><link rel="stylesheet" href="assets/aran-workspace.css?v=20261211-ws1" data-gce-aran="aran-workspace.css"><script src="assets/aran-shell.js?v=20261216-brand1" defer data-gce-aran-shell="js"></script></head>
 <body class="gce-aran-workspace">
 
 <noscript>
@@ -2394,7 +2394,7 @@ function gapBar(name,val,bench,benchLab,max,color){
   return `<div class="gbar">
     <div class="lab"><span class="nm">${name}</span><span class="vals">${val==null?"supp.":val.toFixed(1)+"%"}${bench!=null?" &middot; benchmark "+bench.toFixed(1)+"%":""}</span></div>
     <div class="track"><div class="fill ${below?"below":""}" style="width:${wv}%;${color&&!below?"background:"+color:""}"></div>
-    ${wb!=null?`<div class="tick" style="left:${wb}%" data-lab="${benchLab}"></div>`:""}</div>${verdict}</div>`;
+    ${wb!=null?`<div class="tick" aria-hidden="true" style="left:${wb}%" data-lab="${benchLab}"></div>`:""}</div>${verdict}</div>`;
 }
 function lineChart(series,years,opts){
   const w=720,h=240,pl=44,pr=150,pt=14,pb=28;
