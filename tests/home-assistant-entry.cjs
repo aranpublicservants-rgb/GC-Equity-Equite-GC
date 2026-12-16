@@ -89,7 +89,7 @@ const home = (lang, fragment = '') => new URL('?lang=' + lang + fragment, base).
         await page.locator('#gce-local-tools').waitFor({ state: 'attached' });
         assert.equal(await page.getByRole('heading', { name: pageSummary, exact: true, includeHidden: true }).count(), 0);
         assert.equal(await sources.locator('a[href*="tool=changes"]').count(), 0);
-        const directory = await page.goto(new URL('website-directory/?lang=' + lang, base), { waitUntil: 'domcontentloaded' });
+        const directory = await page.goto(new URL('website-directory/?lang=' + lang, base).href, { waitUntil: 'domcontentloaded' });
         assert.equal(directory.status(), 200);
         await page.locator('#gce-local-tools').waitFor({ state: 'attached' });
         assert.equal(await page.getByRole('heading', { name: pageSummary, exact: true, includeHidden: true }).count(), 0);
