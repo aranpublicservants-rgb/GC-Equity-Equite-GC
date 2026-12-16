@@ -23,17 +23,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check changed JavaScript and JSON
+      - name: Test syntax preflight guards
+        run: python3 tests/test-preflight-syntax.py
+      - name: Check changed JavaScript, JSON, Python and shell scripts
         id: syntax
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           python3 - <<'PY'
-          import json
           import os
           from pathlib import Path
           import re
           import subprocess
+          import sys
+          sys.path.insert(0, str(Path.cwd() / 'scripts'))
+          from preflight_syntax import check_file
 
           root = Path.cwd().resolve()
           base = os.environ['BASE_SHA']
@@ -55,32 +59,17 @@ jobs:
               'scripts/patch-department-evidence-gap-key.py',
           }
 
-          def reject_non_json(value):
-              raise ValueError(f'non-JSON numeric constant: {value}')
-
           count = 0
           for relative in paths:
-              p = root / relative
-              ext = p.suffix.lower()
-              if ext not in {'.js', '.cjs', '.mjs', '.json'}:
-                  continue
-              if p.is_symlink() or not p.resolve().is_relative_to(root) or not p.is_file():
-                  raise SystemExit(f'Expected a tracked regular file: {relative!r}')
-              if ext == '.json':
-                  try:
-                      json.loads(p.read_text(encoding='utf-8'), parse_constant=reject_non_json)
-                  except (UnicodeError, ValueError) as exc:
-                      raise SystemExit(f'Invalid JSON in {relative!r}: {exc}') from exc
-              else:
-                  subprocess.run(['node', '--check', '--', str(p)], check=True)
-              count += 1
+              if check_file(root, relative):
+                  count += 1
 
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
               flag = bool(deep.intersection(paths)) or any(
                   p.startswith('data/department-profiles/') for p in paths
               )
               print(f'deep_department_audit={str(flag).lower()}', file=output)
-          print(f'Validated {count} changed JavaScript/JSON files.')
+          print(f'Validated {count} changed JavaScript/JSON/Python/shell files.')
           PY
       - name: Verify the rendered department-page contract
         run: python3 scripts/check-all-department-pages.py
