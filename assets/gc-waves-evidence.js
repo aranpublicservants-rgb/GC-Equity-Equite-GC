@@ -17,6 +17,7 @@
     wave4: "data/wave4-tbs-employers-2026-12/wave4-summary.json",
     wave5: "data/wave5-silos-fte-2026-12/wave5-summary.json",
     wave6: "data/wave6-historical-2026-12/wave6-summary.json",
+    pses2024careerService: "data/pses-2024-gc-0067-career-by-service.json",
     pses2022ee: "data/pses-2022-23-equity-2026-12/pses-2022-23-equity-summary.json",
     wave7: "data/wave7-pdfs-html-2026-12/wave7-summary.json",
     wave8: "data/wave8-pses-data-2026-12/wave8-summary.json",
@@ -643,7 +644,7 @@
           : "";
 
       const searchHtml =
-        (org22 ? rows1.length : baseRows.length) > 15
+        view.searchable !== false && (org22 ? rows1.length : baseRows.length) > 15
           ? '<div class="gce-wv-field"><label for="' +
             uid +
             '-q">' +
@@ -757,7 +758,7 @@
         sel1.addEventListener("change", () => {
           state.f1 = sel1.value;
           if (org22) focusAfterRender = "f1";
-          state.f2 = "__init__";
+          if (!view.preserveSecondFilter) state.f2 = "__init__";
           state.showAll = false;
           state.phoneRows = PHONE_ROWS;
           render();
@@ -825,7 +826,13 @@
         dlEl.addEventListener("click", () => {
           const rowsOut = filtered.map((r) => view.cols.map((_, idx) => rawExportVal(r[idx], fr)));
           const fname = "GC-Equity-" + entry.id + "-" + (fr ? "fr" : "en") + ".csv";
-          if (filtered.some(isQ1Flow)) {
+          if (view.filteredCsvBilingual === true) {
+            const headers = view.cols.flatMap(c => c.type === "text"
+              ? [c.en + " (EN)", c.fr + " (FR)"] : [c.en + " / " + c.fr]);
+            const bilingual = filtered.map(r => view.cols.flatMap((c, idx) => c.type === "text"
+              ? [rawExportVal(r[idx], false), rawExportVal(r[idx], true)] : [rawExportVal(r[idx], false)]));
+            downloadCsv("GC-Equity-" + entry.id + "-en-fr.csv", headers, bilingual);
+          } else if (filtered.some(isQ1Flow)) {
             const periodHeader = fr ? "Période des données" : "Reporting period";
             const qualified = rowsOut.map((row, idx) => [
               ...row, isQ1Flow(filtered[idx]) ? q1FlowLabel : ""
