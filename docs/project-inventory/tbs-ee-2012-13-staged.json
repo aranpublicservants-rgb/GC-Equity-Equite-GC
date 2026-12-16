@@ -11,7 +11,7 @@
     "title_fr": "L’équité en matière d’emploi dans la fonction publique du Canada 2012-2013",
     "url_en": "https://publications.gc.ca/collections/collection_2014/sct-tbs/BT1-28-2013-eng.pdf",
     "url_fr": "https://publications.gc.ca/collections/collection_2014/sct-tbs/BT1-28-2013-fra.pdf",
-    "french_verification": "Catalogue entry verified; direct PDF retrieval unsuccessful as of 2026-12-16. No bilingual numerical cross-check claimed.",
+    "french_verification": "Recovered 2026-12-16; all six tables visually inspected on printed pages 6–16, PDF pages 10–20. Original French organization/category labels transcribed. Visual inspection is not an independently automated cell-by-cell equality check.",
     "snapshot": "2013-03-31",
     "flows_start": "2012-04-01",
     "flows_end": "2013-03-31",
@@ -23,7 +23,13 @@
       "Members of a Visible Minority Group"
     ],
     "methodology_note": "Harmonized OCHRO/PSC methodology in 2012–13; historical comparability caution. EX and LC both included in executives since 2011–12.",
-    "french_catalogue": "https://www.publications.gc.ca/site/fra/9.503741/publication.html"
+    "french_catalogue": "https://publications.gc.ca/site/fra/9.503741/publication.html",
+    "original_group_labels_fr": [
+      "Femmes",
+      "Autochtones",
+      "Personnes handicapées",
+      "Membres des minorités visibles"
+    ]
   },
   "notes": [
     "Null represents source asterisk suppression; never reconstruct. Counts and percentages use distinct denominators.",
@@ -34,7 +40,8 @@
     "Table 4 nominal CAD salary bands, not spending or equal-work pay comparisons.",
     "Table 5 action share, not individual probability; separations are not necessarily layoffs.",
     "Table 6 age band and group shares are distinct.",
-    "Table 5 source note: promotions data are obtained from PSC and include departments and agencies falling under FAA schedules I and IV AND the Public Service Employment Act. Preserve action-specific scope; do not assume a common coverage universe for all actions."
+    "Table 5 source note: promotions data are obtained from PSC and include departments and agencies falling under FAA schedules I and IV AND the Public Service Employment Act. Preserve action-specific scope; do not assume a common coverage universe for all actions.",
+    "Stable source-row IDs and explicit subtotal/total types are staging metadata, not new observations. Never aggregate detail plus subtotal plus total; the national snapshot appears in five tables and must not be counted five times."
   ],
   "qa": {
     "department_count": 77,
@@ -43,7 +50,10 @@
     "rows_including_totals": 138,
     "arithmetic_pairs_checked": 581,
     "arithmetic_mismatches": 0,
-    "limitations": "No independent bilingual source comparison, source-register deduplication, canonical mapping, site tests or live deployment. English table images inspected. Existing national series partly overlaps. Do not expose as site data until reconciliation."
+    "limitations": "French report recovered; all statistical appendix pages inspected. Original French labels staged. No automated independent bilingual cell equality test, full source-register deduplication, confirmed current population mapping, site tests or live deployment. Existing national series partly overlaps. Do not expose as site data until reconciliation.",
+    "french_labels_added": 138,
+    "french_appendix_pages_inspected": 11,
+    "national_totals_confirmed_against": "https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports/employment-equity-public-service-canada-2021-2022.html"
   },
   "tables": [
     {
@@ -1079,6 +1089,398 @@
           23812,
           12.6
         ]
+      ],
+      "row_metadata": [
+        {
+          "id": "t1-r001",
+          "label_fr": "Défense nationale",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r002",
+          "label_fr": "Ressources humaines et Développement des compétences Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r003",
+          "label_fr": "Service correctionnel Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r004",
+          "label_fr": "Agence des services frontaliers du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r005",
+          "label_fr": "Travaux publics et Services gouvernementaux Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r006",
+          "label_fr": "Pêches et Océans Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r007",
+          "label_fr": "Santé Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r008",
+          "label_fr": "Gendarmerie royale du Canada (Personnel civil)",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r009",
+          "label_fr": "Environnement Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r010",
+          "label_fr": "Agriculture et Agroalimentaire Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r011",
+          "label_fr": "Services partagés Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r012",
+          "label_fr": "Affaires autochtones et Développement du Nord Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r013",
+          "label_fr": "Industrie Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r014",
+          "label_fr": "Transports Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r015",
+          "label_fr": "Ministère de la Justice Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r016",
+          "label_fr": "Statistique Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r017",
+          "label_fr": "Affaires étrangères et Commerce international Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r018",
+          "label_fr": "Citoyenneté et Immigration Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r019",
+          "label_fr": "Ressources naturelles Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r020",
+          "label_fr": "Anciens Combattants Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r021",
+          "label_fr": "Passeport Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r022",
+          "label_fr": "Agence de la santé publique du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r023",
+          "label_fr": "Secrétariat du Conseil du Trésor du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r024",
+          "label_fr": "Patrimoine canadien",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r025",
+          "label_fr": "Agence canadienne de développement international",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r026",
+          "label_fr": "Sécurité publique Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r027",
+          "label_fr": "Service des poursuites pénales du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r028",
+          "label_fr": "Bibliothèque et Archives Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r029",
+          "label_fr": "Commission de l’immigration et du statut de réfugié du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r030",
+          "label_fr": "Commission de la fonction publique du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r031",
+          "label_fr": "Ministère des Finances Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r032",
+          "label_fr": "Bureau du Conseil privé",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r033",
+          "label_fr": "École de la fonction publique du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r034",
+          "label_fr": "Agence spatiale canadienne",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r035",
+          "label_fr": "Commission canadienne des grains",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r036",
+          "label_fr": "Service administratif des tribunaux judiciaires",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r037",
+          "label_fr": "Agence de promotion économique du Canada atlantique",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r038",
+          "label_fr": "Bureau du directeur général des élections",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r039",
+          "label_fr": "Conseil de la radiodiffusion et des télécommunications canadiennes",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r040",
+          "label_fr": "Commission des libérations conditionnelles du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r041",
+          "label_fr": "Diversification de l’économie de l’Ouest Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r042",
+          "label_fr": "Infrastructure Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r043",
+          "label_fr": "Agence de développement économique du Canada pour les régions du Québec",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r044",
+          "label_fr": "Commissariats à l’information et à la protection de la vie privée au Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r045",
+          "label_fr": "Office des transports du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r046",
+          "label_fr": "Agence canadienne d’évaluation environnementale",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r047",
+          "label_fr": "Bureau de la sécurité des transports du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r048",
+          "label_fr": "Bureau du registraire de la Cour suprême du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r049",
+          "label_fr": "Commission canadienne des droits de la personne",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r050",
+          "label_fr": "Agence fédérale de développement économique pour le Sud de l’Ontario",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r051",
+          "label_fr": "Commissariat aux langues officielles",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r052",
+          "label_fr": "Bureau du secrétaire du gouverneur général",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r053",
+          "label_fr": "Condition féminine Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r054",
+          "label_fr": "Conseil canadien des relations industrielles",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r055",
+          "label_fr": "Tribunal canadien du commerce extérieur",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r056",
+          "label_fr": "Commissariat à la magistrature fédérale Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r057",
+          "label_fr": "Commission canadienne du lait",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r058",
+          "label_fr": "Commission des plaintes du public contre la Gendarmerie royale du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r059",
+          "label_fr": "Conseil d’examen du prix des médicaments brevetés Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r060",
+          "label_fr": "Comité des griefs des Forces canadiennes",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r061",
+          "label_fr": "Commissariat à l’intégrité du secteur public du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r062",
+          "label_fr": "Commission mixte internationale",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r063",
+          "label_fr": "Conseil de contrôle des renseignements relatifs aux matières dangereuses Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r064",
+          "label_fr": "Commissariat au lobbying du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r065",
+          "label_fr": "Tribunal de la dotation de la fonction publique",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r066",
+          "label_fr": "Commission de vérité et de réconciliation relative aux pensionnats indiens",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r067",
+          "label_fr": "Secrétariat des conférences intergouvernementales canadiennes",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r068",
+          "label_fr": "Tribunal des droits de la personne du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r069",
+          "label_fr": "Conseil des produits agricoles du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r070",
+          "label_fr": "Commission d’examen des plaintes concernant la police militaire du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r071",
+          "label_fr": "Commission du droit d’auteur Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r072",
+          "label_fr": "Greffe du Tribunal des revendications particulières du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r073",
+          "label_fr": "Bureau de la concurrence Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r074",
+          "label_fr": "Tribunal d’appel des transports du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r075",
+          "label_fr": "Tribunal de la protection des fonctionnaires divulgateurs Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r076",
+          "label_fr": "Comité externe d’examen de la Gendarmerie royale du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r077",
+          "label_fr": "Tribunal canadien des relations professionnelles artistes-producteurs",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t1-r078",
+          "label_fr": "Total",
+          "row_kind": "total"
+        }
       ]
     },
     {
@@ -1315,6 +1717,100 @@
           23812,
           12.6
         ]
+      ],
+      "row_metadata": [
+        {
+          "id": "t2-r001",
+          "label_fr": "Terre-Neuve-et-Labrador",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t2-r002",
+          "label_fr": "Île-du-Prince-Édouard",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t2-r003",
+          "label_fr": "Nouvelle-Écosse",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t2-r004",
+          "label_fr": "Nouveau-Brunswick",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t2-r005",
+          "label_fr": "Québec (sans la RCN)",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t2-r006",
+          "label_fr": "RCN (Québec)",
+          "row_kind": "detail",
+          "parent_subtotal": "NCR total"
+        },
+        {
+          "id": "t2-r007",
+          "label_fr": "RCN",
+          "row_kind": "subtotal"
+        },
+        {
+          "id": "t2-r008",
+          "label_fr": "Ontario (sans la RCN)",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t2-r009",
+          "label_fr": "RCN (Ontario)",
+          "row_kind": "detail",
+          "parent_subtotal": "NCR total"
+        },
+        {
+          "id": "t2-r010",
+          "label_fr": "Manitoba",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t2-r011",
+          "label_fr": "Saskatchewan",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t2-r012",
+          "label_fr": "Alberta",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t2-r013",
+          "label_fr": "Colombie-Britannique",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t2-r014",
+          "label_fr": "Yukon",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t2-r015",
+          "label_fr": "Territoires du Nord-Ouest",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t2-r016",
+          "label_fr": "Nunavut",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t2-r017",
+          "label_fr": "Extérieur du Canada",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t2-r018",
+          "label_fr": "Total",
+          "row_kind": "total"
+        }
       ]
     },
     {
@@ -1455,6 +1951,60 @@
           23812,
           12.6
         ]
+      ],
+      "row_metadata": [
+        {
+          "id": "t3-r001",
+          "label_fr": "Groupe de la direction",
+          "row_kind": "subtotal"
+        },
+        {
+          "id": "t3-r002",
+          "label_fr": "EX (Direction)",
+          "row_kind": "detail",
+          "parent_subtotal": "Executives"
+        },
+        {
+          "id": "t3-r003",
+          "label_fr": "LC (Gestion du droit)",
+          "row_kind": "detail",
+          "parent_subtotal": "Executives"
+        },
+        {
+          "id": "t3-r004",
+          "label_fr": "Scientifique et professionnelle",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t3-r005",
+          "label_fr": "Administration et service extérieur",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t3-r006",
+          "label_fr": "Technique",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t3-r007",
+          "label_fr": "Soutien administratif",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t3-r008",
+          "label_fr": "Exploitation",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t3-r009",
+          "label_fr": "Non déterminé",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t3-r010",
+          "label_fr": "Total",
+          "row_kind": "total"
+        }
       ]
     },
     {
@@ -1854,6 +2404,118 @@
           12.6,
           100
         ]
+      ],
+      "row_metadata": [
+        {
+          "id": "t4-r001",
+          "label_fr": "Moins de 5 000",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r002",
+          "label_fr": "5 000 à 9 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r003",
+          "label_fr": "10 000 à 14 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r004",
+          "label_fr": "15 000 à 19 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r005",
+          "label_fr": "20 000 à 24 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r006",
+          "label_fr": "25 000 à 29 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r007",
+          "label_fr": "30 000 à 34 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r008",
+          "label_fr": "35 000 à 39 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r009",
+          "label_fr": "40 000 à 44 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r010",
+          "label_fr": "45 000 à 49 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r011",
+          "label_fr": "50 000 à 54 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r012",
+          "label_fr": "55 000 à 59 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r013",
+          "label_fr": "60 000 à 64 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r014",
+          "label_fr": "65 000 à 69 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r015",
+          "label_fr": "70 000 à 74 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r016",
+          "label_fr": "75 000 à 79 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r017",
+          "label_fr": "80 000 à 84 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r018",
+          "label_fr": "85 000 à 89 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r019",
+          "label_fr": "90 000 à 94 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r020",
+          "label_fr": "95 000 à 99 999",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r021",
+          "label_fr": "100 000 et plus",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t4-r022",
+          "label_fr": "Total",
+          "row_kind": "total"
+        }
       ]
     },
     {
@@ -1910,6 +2572,23 @@
           1509,
           8.9
         ]
+      ],
+      "row_metadata": [
+        {
+          "id": "t5-r001",
+          "label_fr": "Embauches",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t5-r002",
+          "label_fr": "Promotions",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t5-r003",
+          "label_fr": "Cessations d’emploi",
+          "row_kind": "detail"
+        }
       ]
     },
     {
@@ -2054,6 +2733,43 @@
           12.6,
           100
         ]
+      ],
+      "row_metadata": [
+        {
+          "id": "t6-r001",
+          "label_fr": "Moins de 35",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t6-r002",
+          "label_fr": "35 à 39",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t6-r003",
+          "label_fr": "40 à 44",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t6-r004",
+          "label_fr": "45 à 49",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t6-r005",
+          "label_fr": "50 à 54",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t6-r006",
+          "label_fr": "55 et plus",
+          "row_kind": "detail"
+        },
+        {
+          "id": "t6-r007",
+          "label_fr": "Total",
+          "row_kind": "total"
+        }
       ]
     }
   ],
@@ -2108,7 +2824,9 @@
         ],
         "registry_french_label": "Défense nationale",
         "scope_warning": "Civilian scope only; do not join CAF population.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Défense nationale",
+        "historical_source_row_id": "t1-r001"
       },
       {
         "historical_name": "Human Resources and Skills Development Canada",
@@ -2117,7 +2835,9 @@
         "candidate_routes": [],
         "registry_french_label": null,
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Ressources humaines et Développement des compétences Canada",
+        "historical_source_row_id": "t1-r002"
       },
       {
         "historical_name": "Correctional Service Canada",
@@ -2133,7 +2853,9 @@
         ],
         "registry_french_label": "Service correctionnel Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Service correctionnel Canada",
+        "historical_source_row_id": "t1-r003"
       },
       {
         "historical_name": "Canada Border Services Agency",
@@ -2149,7 +2871,9 @@
         ],
         "registry_french_label": "Agence des services frontaliers du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Agence des services frontaliers du Canada",
+        "historical_source_row_id": "t1-r004"
       },
       {
         "historical_name": "Public Works and Government Services Canada",
@@ -2158,7 +2882,9 @@
         "candidate_routes": [],
         "registry_french_label": null,
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Travaux publics et Services gouvernementaux Canada",
+        "historical_source_row_id": "t1-r005"
       },
       {
         "historical_name": "Fisheries and Oceans Canada",
@@ -2174,7 +2900,9 @@
         ],
         "registry_french_label": "Pêches et Océans Canada",
         "scope_warning": "2013 includes Coast Guard; label historical coverage and do not assume later scopes match.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Pêches et Océans Canada",
+        "historical_source_row_id": "t1-r006"
       },
       {
         "historical_name": "Health Canada",
@@ -2190,7 +2918,9 @@
         ],
         "registry_french_label": "Santé Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Santé Canada",
+        "historical_source_row_id": "t1-r007"
       },
       {
         "historical_name": "Royal Canadian Mounted Police (Civilian Staff)",
@@ -2199,7 +2929,9 @@
         "candidate_routes": [],
         "registry_french_label": null,
         "scope_warning": "Keep separate from uniformed members and any other civilian population definition.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Gendarmerie royale du Canada (Personnel civil)",
+        "historical_source_row_id": "t1-r008"
       },
       {
         "historical_name": "Environment Canada",
@@ -2208,7 +2940,9 @@
         "candidate_routes": [],
         "registry_french_label": null,
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Environnement Canada",
+        "historical_source_row_id": "t1-r009"
       },
       {
         "historical_name": "Agriculture and Agri-Food Canada",
@@ -2224,7 +2958,9 @@
         ],
         "registry_french_label": "Agriculture et Agroalimentaire Canada",
         "scope_warning": "2013 includes Prairie Farm Rehabilitation Administration.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Agriculture et Agroalimentaire Canada",
+        "historical_source_row_id": "t1-r010"
       },
       {
         "historical_name": "Shared Services Canada",
@@ -2240,7 +2976,9 @@
         ],
         "registry_french_label": "Services partagés Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Services partagés Canada",
+        "historical_source_row_id": "t1-r011"
       },
       {
         "historical_name": "Aboriginal Affairs and Northern Development Canada",
@@ -2249,7 +2987,9 @@
         "candidate_routes": [],
         "registry_french_label": null,
         "scope_warning": "Predecessor population; never attribute to ISC or CIRNAC.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Affaires autochtones et Développement du Nord Canada",
+        "historical_source_row_id": "t1-r012"
       },
       {
         "historical_name": "Industry Canada",
@@ -2258,7 +2998,9 @@
         "candidate_routes": [],
         "registry_french_label": null,
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Industrie Canada",
+        "historical_source_row_id": "t1-r013"
       },
       {
         "historical_name": "Transport Canada",
@@ -2274,7 +3016,9 @@
         ],
         "registry_french_label": "Transports Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Transports Canada",
+        "historical_source_row_id": "t1-r014"
       },
       {
         "historical_name": "Department of Justice Canada",
@@ -2290,7 +3034,9 @@
         ],
         "registry_french_label": "Ministère de la Justice Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Ministère de la Justice Canada",
+        "historical_source_row_id": "t1-r015"
       },
       {
         "historical_name": "Statistics Canada",
@@ -2306,7 +3052,9 @@
         ],
         "registry_french_label": "Statistique Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Statistique Canada",
+        "historical_source_row_id": "t1-r016"
       },
       {
         "historical_name": "Foreign Affairs and International Trade Canada",
@@ -2315,7 +3063,9 @@
         "candidate_routes": [],
         "registry_french_label": null,
         "scope_warning": "Historical department, before CIDA integration; do not assume modern GAC scope.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Affaires étrangères et Commerce international Canada",
+        "historical_source_row_id": "t1-r017"
       },
       {
         "historical_name": "Citizenship and Immigration Canada",
@@ -2324,7 +3074,9 @@
         "candidate_routes": [],
         "registry_french_label": null,
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Citoyenneté et Immigration Canada",
+        "historical_source_row_id": "t1-r018"
       },
       {
         "historical_name": "Natural Resources Canada",
@@ -2340,7 +3092,9 @@
         ],
         "registry_french_label": "Ressources naturelles Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Ressources naturelles Canada",
+        "historical_source_row_id": "t1-r019"
       },
       {
         "historical_name": "Veterans Affairs Canada",
@@ -2356,7 +3110,9 @@
         ],
         "registry_french_label": "Anciens Combattants Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Anciens Combattants Canada",
+        "historical_source_row_id": "t1-r020"
       },
       {
         "historical_name": "Passport Canada",
@@ -2372,7 +3128,9 @@
         ],
         "registry_french_label": "Passeport Canada",
         "scope_warning": "Historical separate organization; do not backfill IRCC or ESDC.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Passeport Canada",
+        "historical_source_row_id": "t1-r021"
       },
       {
         "historical_name": "Public Health Agency of Canada",
@@ -2388,7 +3146,9 @@
         ],
         "registry_french_label": "Agence de la santé publique du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Agence de la santé publique du Canada",
+        "historical_source_row_id": "t1-r022"
       },
       {
         "historical_name": "Treasury Board of Canada Secretariat",
@@ -2404,7 +3164,9 @@
         ],
         "registry_french_label": "Secrétariat du Conseil du Trésor du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Secrétariat du Conseil du Trésor du Canada",
+        "historical_source_row_id": "t1-r023"
       },
       {
         "historical_name": "Canadian Heritage",
@@ -2420,7 +3182,9 @@
         ],
         "registry_french_label": "Patrimoine canadien",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Patrimoine canadien",
+        "historical_source_row_id": "t1-r024"
       },
       {
         "historical_name": "Canadian International Development Agency",
@@ -2436,7 +3200,9 @@
         ],
         "registry_french_label": "Agence canadienne de développement international",
         "scope_warning": "Separate historical organization; never add or backfill modern GAC automatically.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Agence canadienne de développement international",
+        "historical_source_row_id": "t1-r025"
       },
       {
         "historical_name": "Public Safety Canada",
@@ -2452,7 +3218,9 @@
         ],
         "registry_french_label": "Sécurité publique Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Sécurité publique Canada",
+        "historical_source_row_id": "t1-r026"
       },
       {
         "historical_name": "Public Prosecution Service of Canada",
@@ -2468,7 +3236,9 @@
         ],
         "registry_french_label": "Service des poursuites pénales du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Service des poursuites pénales du Canada",
+        "historical_source_row_id": "t1-r027"
       },
       {
         "historical_name": "Library and Archives Canada",
@@ -2484,7 +3254,9 @@
         ],
         "registry_french_label": "Bibliothèque et Archives Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Bibliothèque et Archives Canada",
+        "historical_source_row_id": "t1-r028"
       },
       {
         "historical_name": "Immigration and Refugee Board of Canada",
@@ -2500,7 +3272,9 @@
         ],
         "registry_french_label": "Commission de l'immigration et du statut de réfugié du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Commission de l’immigration et du statut de réfugié du Canada",
+        "historical_source_row_id": "t1-r029"
       },
       {
         "historical_name": "Public Service Commission of Canada",
@@ -2516,7 +3290,9 @@
         ],
         "registry_french_label": "Commission de la fonction publique du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Commission de la fonction publique du Canada",
+        "historical_source_row_id": "t1-r030"
       },
       {
         "historical_name": "Department of Finance Canada",
@@ -2532,7 +3308,9 @@
         ],
         "registry_french_label": "Ministère des Finances Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Ministère des Finances Canada",
+        "historical_source_row_id": "t1-r031"
       },
       {
         "historical_name": "Privy Council Office",
@@ -2548,7 +3326,9 @@
         ],
         "registry_french_label": "Bureau du Conseil privé",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Bureau du Conseil privé",
+        "historical_source_row_id": "t1-r032"
       },
       {
         "historical_name": "Canada School of Public Service",
@@ -2564,7 +3344,9 @@
         ],
         "registry_french_label": "École de la fonction publique du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "École de la fonction publique du Canada",
+        "historical_source_row_id": "t1-r033"
       },
       {
         "historical_name": "Canadian Space Agency",
@@ -2580,7 +3362,9 @@
         ],
         "registry_french_label": "Agence spatiale canadienne",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Agence spatiale canadienne",
+        "historical_source_row_id": "t1-r034"
       },
       {
         "historical_name": "Canadian Grain Commission",
@@ -2596,7 +3380,9 @@
         ],
         "registry_french_label": "Commission canadienne des grains",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Commission canadienne des grains",
+        "historical_source_row_id": "t1-r035"
       },
       {
         "historical_name": "Courts Administration Service",
@@ -2612,7 +3398,9 @@
         ],
         "registry_french_label": "Service administratif des tribunaux judiciaires",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Service administratif des tribunaux judiciaires",
+        "historical_source_row_id": "t1-r036"
       },
       {
         "historical_name": "Atlantic Canada Opportunities Agency",
@@ -2628,7 +3416,9 @@
         ],
         "registry_french_label": "Agence de promotion économique du Canada atlantique",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Agence de promotion économique du Canada atlantique",
+        "historical_source_row_id": "t1-r037"
       },
       {
         "historical_name": "Office of the Chief Electoral Officer",
@@ -2644,7 +3434,9 @@
         ],
         "registry_french_label": null,
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Bureau du directeur général des élections",
+        "historical_source_row_id": "t1-r038"
       },
       {
         "historical_name": "Canadian Radio-television and Telecommunications Commission",
@@ -2660,7 +3452,9 @@
         ],
         "registry_french_label": "Conseil de la radiodiffusion et des télécommunications canadiennes",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Conseil de la radiodiffusion et des télécommunications canadiennes",
+        "historical_source_row_id": "t1-r039"
       },
       {
         "historical_name": "Parole Board of Canada",
@@ -2676,7 +3470,9 @@
         ],
         "registry_french_label": "Commission des libérations conditionnelles du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Commission des libérations conditionnelles du Canada",
+        "historical_source_row_id": "t1-r040"
       },
       {
         "historical_name": "Western Economic Diversification Canada",
@@ -2692,7 +3488,9 @@
         ],
         "registry_french_label": "Diversification de l'économie de l'Ouest Canada",
         "scope_warning": "Historical population; do not distribute to successor agencies.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Diversification de l’économie de l’Ouest Canada",
+        "historical_source_row_id": "t1-r041"
       },
       {
         "historical_name": "Infrastructure Canada",
@@ -2708,7 +3506,9 @@
         ],
         "registry_french_label": null,
         "scope_warning": "Historical scope; modern HICC alias is not proof of population equivalence.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Infrastructure Canada",
+        "historical_source_row_id": "t1-r042"
       },
       {
         "historical_name": "Economic Development Agency of Canada for the Regions of Quebec",
@@ -2717,7 +3517,9 @@
         "candidate_routes": [],
         "registry_french_label": null,
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Agence de développement économique du Canada pour les régions du Québec",
+        "historical_source_row_id": "t1-r043"
       },
       {
         "historical_name": "Offices of the Information and Privacy Commissioners of Canada",
@@ -2733,7 +3535,9 @@
         ],
         "registry_french_label": "Commissariats à l'information et à la protection de la vie privée du Canada",
         "scope_warning": "Combined historical offices; never split.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Commissariats à l’information et à la protection de la vie privée au Canada",
+        "historical_source_row_id": "t1-r044"
       },
       {
         "historical_name": "Canadian Transportation Agency",
@@ -2749,7 +3553,9 @@
         ],
         "registry_french_label": "Office des transports du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Office des transports du Canada",
+        "historical_source_row_id": "t1-r045"
       },
       {
         "historical_name": "Canadian Environmental Assessment Agency",
@@ -2765,7 +3571,9 @@
         ],
         "registry_french_label": "Agence canadienne d'évaluation environnementale",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Agence canadienne d’évaluation environnementale",
+        "historical_source_row_id": "t1-r046"
       },
       {
         "historical_name": "Transportation Safety Board of Canada",
@@ -2781,7 +3589,9 @@
         ],
         "registry_french_label": "Bureau de la sécurité des transports du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Bureau de la sécurité des transports du Canada",
+        "historical_source_row_id": "t1-r047"
       },
       {
         "historical_name": "Registrar of the Supreme Court of Canada",
@@ -2797,7 +3607,9 @@
         ],
         "registry_french_label": "Bureau du registraire de la Cour suprême du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Bureau du registraire de la Cour suprême du Canada",
+        "historical_source_row_id": "t1-r048"
       },
       {
         "historical_name": "Canadian Human Rights Commission",
@@ -2813,7 +3625,9 @@
         ],
         "registry_french_label": "Commission canadienne des droits de la personne",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Commission canadienne des droits de la personne",
+        "historical_source_row_id": "t1-r049"
       },
       {
         "historical_name": "Federal Economic Development Agency for Southern Ontario",
@@ -2829,7 +3643,9 @@
         ],
         "registry_french_label": "Agence fédérale de développement économique pour le Sud de l'Ontario",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Agence fédérale de développement économique pour le Sud de l’Ontario",
+        "historical_source_row_id": "t1-r050"
       },
       {
         "historical_name": "Office of the Commissioner of Official Languages",
@@ -2845,7 +3661,9 @@
         ],
         "registry_french_label": "Commissariat aux langues officielles",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Commissariat aux langues officielles",
+        "historical_source_row_id": "t1-r051"
       },
       {
         "historical_name": "Office of the Governor General's Secretary",
@@ -2854,7 +3672,9 @@
         "candidate_routes": [],
         "registry_french_label": null,
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Bureau du secrétaire du gouverneur général",
+        "historical_source_row_id": "t1-r052"
       },
       {
         "historical_name": "Status of Women Canada",
@@ -2870,7 +3690,9 @@
         ],
         "registry_french_label": "Condition féminine Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Condition féminine Canada",
+        "historical_source_row_id": "t1-r053"
       },
       {
         "historical_name": "Canada Industrial Relations Board",
@@ -2886,7 +3708,9 @@
         ],
         "registry_french_label": "Conseil canadien des relations industrielles",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Conseil canadien des relations industrielles",
+        "historical_source_row_id": "t1-r054"
       },
       {
         "historical_name": "Canadian International Trade Tribunal",
@@ -2902,7 +3726,9 @@
         ],
         "registry_french_label": "Tribunal canadien du commerce extérieur",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Tribunal canadien du commerce extérieur",
+        "historical_source_row_id": "t1-r055"
       },
       {
         "historical_name": "Office of the Commissioner for Federal Judicial Affairs Canada",
@@ -2918,7 +3744,9 @@
         ],
         "registry_french_label": "Commissariat à la magistrature fédérale Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Commissariat à la magistrature fédérale Canada",
+        "historical_source_row_id": "t1-r056"
       },
       {
         "historical_name": "Canadian Dairy Commission",
@@ -2934,7 +3762,9 @@
         ],
         "registry_french_label": "Commission canadienne du lait",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Commission canadienne du lait",
+        "historical_source_row_id": "t1-r057"
       },
       {
         "historical_name": "Commission for Public Complaints Against the Royal Canadian Mounted Police",
@@ -2943,7 +3773,9 @@
         "candidate_routes": [],
         "registry_french_label": null,
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Commission des plaintes du public contre la Gendarmerie royale du Canada",
+        "historical_source_row_id": "t1-r058"
       },
       {
         "historical_name": "Patented Medicine Prices Review Board Canada",
@@ -2959,7 +3791,9 @@
         ],
         "registry_french_label": "Conseil d'examen du prix des médicaments brevetés Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Conseil d’examen du prix des médicaments brevetés Canada",
+        "historical_source_row_id": "t1-r059"
       },
       {
         "historical_name": "Canadian Forces Grievance Board",
@@ -2968,7 +3802,9 @@
         "candidate_routes": [],
         "registry_french_label": null,
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Comité des griefs des Forces canadiennes",
+        "historical_source_row_id": "t1-r060"
       },
       {
         "historical_name": "Office of the Public Sector Integrity Commissioner of Canada",
@@ -2984,7 +3820,9 @@
         ],
         "registry_french_label": "Commissariat à l'intégrité du secteur public du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Commissariat à l’intégrité du secteur public du Canada",
+        "historical_source_row_id": "t1-r061"
       },
       {
         "historical_name": "International Joint Commission",
@@ -3000,7 +3838,9 @@
         ],
         "registry_french_label": "Commission mixte internationale",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Commission mixte internationale",
+        "historical_source_row_id": "t1-r062"
       },
       {
         "historical_name": "Hazardous Materials Information Review Commission Canada",
@@ -3009,7 +3849,9 @@
         "candidate_routes": [],
         "registry_french_label": null,
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Conseil de contrôle des renseignements relatifs aux matières dangereuses Canada",
+        "historical_source_row_id": "t1-r063"
       },
       {
         "historical_name": "Office of the Commissioner of Lobbying of Canada",
@@ -3025,7 +3867,9 @@
         ],
         "registry_french_label": "Commissariat au lobbying du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Commissariat au lobbying du Canada",
+        "historical_source_row_id": "t1-r064"
       },
       {
         "historical_name": "Public Service Staffing Tribunal",
@@ -3034,7 +3878,9 @@
         "candidate_routes": [],
         "registry_french_label": null,
         "scope_warning": "Retain historical tribunal separately.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Tribunal de la dotation de la fonction publique",
+        "historical_source_row_id": "t1-r065"
       },
       {
         "historical_name": "Indian Residential Schools Truth and Reconciliation Commission",
@@ -3050,7 +3896,9 @@
         ],
         "registry_french_label": "Commission de vérité et de réconciliation relative aux pensionnats indiens",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Commission de vérité et de réconciliation relative aux pensionnats indiens",
+        "historical_source_row_id": "t1-r066"
       },
       {
         "historical_name": "Canadian Intergovernmental Conference Secretariat",
@@ -3066,7 +3914,9 @@
         ],
         "registry_french_label": "Secrétariat des conférences intergouvernementales canadiennes",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Secrétariat des conférences intergouvernementales canadiennes",
+        "historical_source_row_id": "t1-r067"
       },
       {
         "historical_name": "Human Rights Tribunal of Canada",
@@ -3082,7 +3932,9 @@
         ],
         "registry_french_label": "Tribunal des droits de la personne du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Tribunal des droits de la personne du Canada",
+        "historical_source_row_id": "t1-r068"
       },
       {
         "historical_name": "Farm Products Council of Canada",
@@ -3098,7 +3950,9 @@
         ],
         "registry_french_label": "Conseil des produits agricoles du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Conseil des produits agricoles du Canada",
+        "historical_source_row_id": "t1-r069"
       },
       {
         "historical_name": "Military Police Complaints Commission of Canada",
@@ -3114,7 +3968,9 @@
         ],
         "registry_french_label": "Commission d'examen des plaintes concernant la police militaire du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Commission d’examen des plaintes concernant la police militaire du Canada",
+        "historical_source_row_id": "t1-r070"
       },
       {
         "historical_name": "Copyright Board Canada",
@@ -3130,7 +3986,9 @@
         ],
         "registry_french_label": "Commission du droit d'auteur Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Commission du droit d’auteur Canada",
+        "historical_source_row_id": "t1-r071"
       },
       {
         "historical_name": "Registry of the Specific Claims Tribunal of Canada",
@@ -3146,7 +4004,9 @@
         ],
         "registry_french_label": "Greffe du Tribunal des revendications particulières du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Greffe du Tribunal des revendications particulières du Canada",
+        "historical_source_row_id": "t1-r072"
       },
       {
         "historical_name": "Competition Bureau Canada",
@@ -3162,7 +4022,9 @@
         ],
         "registry_french_label": "Bureau de la concurrence Canada",
         "scope_warning": "Preserve source population, not parent department.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Bureau de la concurrence Canada",
+        "historical_source_row_id": "t1-r073"
       },
       {
         "historical_name": "Transportation Appeal Tribunal of Canada",
@@ -3178,7 +4040,9 @@
         ],
         "registry_french_label": "Tribunal d'appel des transports du Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Tribunal d’appel des transports du Canada",
+        "historical_source_row_id": "t1-r074"
       },
       {
         "historical_name": "Public Servants Disclosure Protection Tribunal Canada",
@@ -3194,7 +4058,9 @@
         ],
         "registry_french_label": "Tribunal de la protection des fonctionnaires divulgateurs Canada",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Tribunal de la protection des fonctionnaires divulgateurs Canada",
+        "historical_source_row_id": "t1-r075"
       },
       {
         "historical_name": "RCMP External Review Committee",
@@ -3210,7 +4076,9 @@
         ],
         "registry_french_label": "Comité externe d'examen de la GRC",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Comité externe d’examen de la Gendarmerie royale du Canada",
+        "historical_source_row_id": "t1-r076"
       },
       {
         "historical_name": "Canadian Artists and Producers Professional Relations Tribunal",
@@ -3226,7 +4094,9 @@
         ],
         "registry_french_label": "Tribunal canadien des relations professionnelles artistes-producteurs",
         "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
-        "approved_for_merge": false
+        "approved_for_merge": false,
+        "historical_name_fr": "Tribunal canadien des relations professionnelles artistes-producteurs",
+        "historical_source_row_id": "t1-r077"
       }
     ]
   }
