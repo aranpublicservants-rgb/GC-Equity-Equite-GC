@@ -11,18 +11,19 @@
     "title_fr": "L’équité en matière d’emploi dans la fonction publique du Canada 2012-2013",
     "url_en": "https://publications.gc.ca/collections/collection_2014/sct-tbs/BT1-28-2013-eng.pdf",
     "url_fr": "https://publications.gc.ca/collections/collection_2014/sct-tbs/BT1-28-2013-fra.pdf",
-    "french_verification": "not retrieved",
+    "french_verification": "Catalogue entry verified; direct PDF retrieval unsuccessful as of 2026-12-16. No bilingual numerical cross-check claimed.",
     "snapshot": "2013-03-31",
     "flows_start": "2012-04-01",
     "flows_end": "2013-03-31",
-    "population": "CPA, FAA schedules I and IV, employment equity reporting scope, see printed pp.17–19",
+    "population": "CPA employment-equity scope: indeterminate, term >=3 months, and seasonal staff except seasonal staff on leave without pay at fiscal year-end; excludes students/casuals unless subsequently hired into covered categories, employees on unpaid leave, Governor in Council appointees, ministers' staff, judges, deputy ministers, and separate employers.",
     "original_group_labels": [
       "Women",
       "Aboriginal Peoples",
       "Persons with Disabilities",
       "Members of a Visible Minority Group"
     ],
-    "methodology_note": "Harmonized OCHRO/PSC methodology in 2012–13; historical comparability caution. EX and LC both included in executives since 2011–12."
+    "methodology_note": "Harmonized OCHRO/PSC methodology in 2012–13; historical comparability caution. EX and LC both included in executives since 2011–12.",
+    "french_catalogue": "https://www.publications.gc.ca/site/fra/9.503741/publication.html"
   },
   "notes": [
     "Null represents source asterisk suppression; never reconstruct. Counts and percentages use distinct denominators.",
@@ -32,7 +33,8 @@
     "Table 3 executives subtotal includes EX and LC.",
     "Table 4 nominal CAD salary bands, not spending or equal-work pay comparisons.",
     "Table 5 action share, not individual probability; separations are not necessarily layoffs.",
-    "Table 6 age band and group shares are distinct."
+    "Table 6 age band and group shares are distinct.",
+    "Table 5 source note: promotions data are obtained from PSC and include departments and agencies falling under FAA schedules I and IV AND the Public Service Employment Act. Preserve action-specific scope; do not assume a common coverage universe for all actions."
   ],
   "qa": {
     "department_count": 77,
@@ -2054,5 +2056,1178 @@
         ]
       ]
     }
-  ]
+  ],
+  "reconciliation": {
+    "date": "2026-12-16",
+    "registry": "assets/department-pages.json",
+    "crosswalk": "data/department-identity-crosswalk.json",
+    "registry_blob": "4defbc42a58260b340b80cc3b0004f638bc3680f",
+    "crosswalk_blob": "1f3716d11b0285c67904fe12ef66a5502a78d770",
+    "exact_registry_name_candidates": 61,
+    "alias_candidates": 2,
+    "unresolved_historical_names": 16,
+    "source_register": "data/public-source-register-2026-11-24.json",
+    "source_register_blob": "b77e723d03e6e3bdae9f54bc85e213f7c2f2ea81",
+    "source_identifier_hits": 0,
+    "known_overlaps": [
+      {
+        "path": "women-femmes/data/csv/ee13a-women-series-1998-2016-20261207.csv",
+        "date": "2013-03-31",
+        "count": 102124,
+        "percent": 54.2,
+        "denominator": 188342,
+        "action": "reuse existing national observation; GC-0330 Table 7"
+      },
+      {
+        "path": "accessibility-inclusion/data/ee13a-disabilities-series-1998-2016-20261207.csv",
+        "date": "2013-03-31",
+        "count": 10871,
+        "percent": 5.8,
+        "denominator": 188342,
+        "action": "reuse existing national observation; GC-0330 Table 7"
+      }
+    ],
+    "candidate_file_inventory": [
+      "data/register-gaps-2026-11/u-67bba186c8e0aa20/non-advertised-appointments-by-ee-group-2013-14-to-2022-23_en.docx.gz",
+      "data/register-gaps-2026-11/u-87e1bf1b22244616/non-advertised-appointments-by-ee-group-2013-14-to-2022-23_fr.docx.gz",
+      "data/tbs-departmental-representation-2017-2025.json"
+    ],
+    "inventory_limitation": "Historical baseline file list; not exhaustive current coverage. Exact report identifier absent in November source register, not proof of missing observations.",
+    "department_mapping": [
+      {
+        "historical_name": "National Defence",
+        "printed_page": 6,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "dnd",
+            "path": "dnd/",
+            "label_en": "National Defence",
+            "label_fr": "Défense nationale"
+          }
+        ],
+        "registry_french_label": "Défense nationale",
+        "scope_warning": "Civilian scope only; do not join CAF population.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Human Resources and Skills Development Canada",
+        "printed_page": 6,
+        "status": "historical_name_requires_evidence",
+        "candidate_routes": [],
+        "registry_french_label": null,
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Correctional Service Canada",
+        "printed_page": 6,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "correctional-service-canada",
+            "path": "correctional-service-canada/",
+            "label_en": "Correctional Service Canada",
+            "label_fr": "Service correctionnel Canada"
+          }
+        ],
+        "registry_french_label": "Service correctionnel Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Canada Border Services Agency",
+        "printed_page": 6,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "canada-border-services-agency",
+            "path": "canada-border-services-agency/",
+            "label_en": "Canada Border Services Agency",
+            "label_fr": "Agence des services frontaliers du Canada"
+          }
+        ],
+        "registry_french_label": "Agence des services frontaliers du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Public Works and Government Services Canada",
+        "printed_page": 6,
+        "status": "historical_name_requires_evidence",
+        "candidate_routes": [],
+        "registry_french_label": null,
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Fisheries and Oceans Canada",
+        "printed_page": 6,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "dfo",
+            "path": "dfo/",
+            "label_en": "Fisheries and Oceans Canada",
+            "label_fr": "Pêches et Océans Canada"
+          }
+        ],
+        "registry_french_label": "Pêches et Océans Canada",
+        "scope_warning": "2013 includes Coast Guard; label historical coverage and do not assume later scopes match.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Health Canada",
+        "printed_page": 6,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "health-canada",
+            "path": "health-canada/",
+            "label_en": "Health Canada",
+            "label_fr": "Santé Canada"
+          }
+        ],
+        "registry_french_label": "Santé Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Royal Canadian Mounted Police (Civilian Staff)",
+        "printed_page": 6,
+        "status": "historical_name_requires_evidence",
+        "candidate_routes": [],
+        "registry_french_label": null,
+        "scope_warning": "Keep separate from uniformed members and any other civilian population definition.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Environment Canada",
+        "printed_page": 6,
+        "status": "historical_name_requires_evidence",
+        "candidate_routes": [],
+        "registry_french_label": null,
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Agriculture and Agri-Food Canada",
+        "printed_page": 6,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "agriculture-and-agri-food-canada",
+            "path": "agriculture-and-agri-food-canada/",
+            "label_en": "Agriculture and Agri-Food Canada",
+            "label_fr": "Agriculture et Agroalimentaire Canada"
+          }
+        ],
+        "registry_french_label": "Agriculture et Agroalimentaire Canada",
+        "scope_warning": "2013 includes Prairie Farm Rehabilitation Administration.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Shared Services Canada",
+        "printed_page": 6,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "shared-services-canada",
+            "path": "shared-services-canada/",
+            "label_en": "Shared Services Canada",
+            "label_fr": "Services partagés Canada"
+          }
+        ],
+        "registry_french_label": "Services partagés Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Aboriginal Affairs and Northern Development Canada",
+        "printed_page": 6,
+        "status": "historical_name_requires_evidence",
+        "candidate_routes": [],
+        "registry_french_label": null,
+        "scope_warning": "Predecessor population; never attribute to ISC or CIRNAC.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Industry Canada",
+        "printed_page": 6,
+        "status": "historical_name_requires_evidence",
+        "candidate_routes": [],
+        "registry_french_label": null,
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Transport Canada",
+        "printed_page": 6,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "transport-canada",
+            "path": "transport-canada/",
+            "label_en": "Transport Canada",
+            "label_fr": "Transports Canada"
+          }
+        ],
+        "registry_french_label": "Transports Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Department of Justice Canada",
+        "printed_page": 6,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "department-of-justice-canada",
+            "path": "department-of-justice-canada/",
+            "label_en": "Department of Justice Canada",
+            "label_fr": "Ministère de la Justice Canada"
+          }
+        ],
+        "registry_french_label": "Ministère de la Justice Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Statistics Canada",
+        "printed_page": 6,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "statistics-canada",
+            "path": "statistics-canada/",
+            "label_en": "Statistics Canada",
+            "label_fr": "Statistique Canada"
+          }
+        ],
+        "registry_french_label": "Statistique Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Foreign Affairs and International Trade Canada",
+        "printed_page": 6,
+        "status": "historical_name_requires_evidence",
+        "candidate_routes": [],
+        "registry_french_label": null,
+        "scope_warning": "Historical department, before CIDA integration; do not assume modern GAC scope.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Citizenship and Immigration Canada",
+        "printed_page": 6,
+        "status": "historical_name_requires_evidence",
+        "candidate_routes": [],
+        "registry_french_label": null,
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Natural Resources Canada",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "natural-resources-canada",
+            "path": "natural-resources-canada/",
+            "label_en": "Natural Resources Canada",
+            "label_fr": "Ressources naturelles Canada"
+          }
+        ],
+        "registry_french_label": "Ressources naturelles Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Veterans Affairs Canada",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "veterans-affairs-canada",
+            "path": "veterans-affairs-canada/",
+            "label_en": "Veterans Affairs Canada",
+            "label_fr": "Anciens Combattants Canada"
+          }
+        ],
+        "registry_french_label": "Anciens Combattants Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Passport Canada",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "passport-canada",
+            "path": "passport-canada/",
+            "label_en": "Passport Canada",
+            "label_fr": "Passeport Canada"
+          }
+        ],
+        "registry_french_label": "Passeport Canada",
+        "scope_warning": "Historical separate organization; do not backfill IRCC or ESDC.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Public Health Agency of Canada",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "public-health-agency-of-canada",
+            "path": "public-health-agency-of-canada/",
+            "label_en": "Public Health Agency of Canada",
+            "label_fr": "Agence de la santé publique du Canada"
+          }
+        ],
+        "registry_french_label": "Agence de la santé publique du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Treasury Board of Canada Secretariat",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "treasury-board-of-canada-secretariat",
+            "path": "treasury-board-of-canada-secretariat/",
+            "label_en": "Treasury Board of Canada Secretariat",
+            "label_fr": "Secrétariat du Conseil du Trésor du Canada"
+          }
+        ],
+        "registry_french_label": "Secrétariat du Conseil du Trésor du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Canadian Heritage",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "canadian-heritage",
+            "path": "canadian-heritage/",
+            "label_en": "Canadian Heritage",
+            "label_fr": "Patrimoine canadien"
+          }
+        ],
+        "registry_french_label": "Patrimoine canadien",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Canadian International Development Agency",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "canadian-international-development-agency",
+            "path": "canadian-international-development-agency/",
+            "label_en": "Canadian International Development Agency",
+            "label_fr": "Agence canadienne de développement international"
+          }
+        ],
+        "registry_french_label": "Agence canadienne de développement international",
+        "scope_warning": "Separate historical organization; never add or backfill modern GAC automatically.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Public Safety Canada",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "public-safety-canada",
+            "path": "public-safety-canada/",
+            "label_en": "Public Safety Canada",
+            "label_fr": "Sécurité publique Canada"
+          }
+        ],
+        "registry_french_label": "Sécurité publique Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Public Prosecution Service of Canada",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "public-prosecution-service-of-canada",
+            "path": "public-prosecution-service-of-canada/",
+            "label_en": "Public Prosecution Service of Canada",
+            "label_fr": "Service des poursuites pénales du Canada"
+          }
+        ],
+        "registry_french_label": "Service des poursuites pénales du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Library and Archives Canada",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "library-and-archives-canada",
+            "path": "library-and-archives-canada/",
+            "label_en": "Library and Archives Canada",
+            "label_fr": "Bibliothèque et Archives Canada"
+          }
+        ],
+        "registry_french_label": "Bibliothèque et Archives Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Immigration and Refugee Board of Canada",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "immigration-and-refugee-board-of-canada",
+            "path": "immigration-and-refugee-board-of-canada/",
+            "label_en": "Immigration and Refugee Board of Canada",
+            "label_fr": "Commission de l'immigration et du statut de réfugié du Canada"
+          }
+        ],
+        "registry_french_label": "Commission de l'immigration et du statut de réfugié du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Public Service Commission of Canada",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "public-service-commission-of-canada",
+            "path": "public-service-commission-of-canada/",
+            "label_en": "Public Service Commission of Canada",
+            "label_fr": "Commission de la fonction publique du Canada"
+          }
+        ],
+        "registry_french_label": "Commission de la fonction publique du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Department of Finance Canada",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "department-of-finance-canada",
+            "path": "department-of-finance-canada/",
+            "label_en": "Department of Finance Canada",
+            "label_fr": "Ministère des Finances Canada"
+          }
+        ],
+        "registry_french_label": "Ministère des Finances Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Privy Council Office",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "privy-council-office",
+            "path": "privy-council-office/",
+            "label_en": "Privy Council Office",
+            "label_fr": "Bureau du Conseil privé"
+          }
+        ],
+        "registry_french_label": "Bureau du Conseil privé",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Canada School of Public Service",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "canada-school-of-public-service",
+            "path": "canada-school-of-public-service/",
+            "label_en": "Canada School of Public Service",
+            "label_fr": "École de la fonction publique du Canada"
+          }
+        ],
+        "registry_french_label": "École de la fonction publique du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Canadian Space Agency",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "canadian-space-agency",
+            "path": "canadian-space-agency/",
+            "label_en": "Canadian Space Agency",
+            "label_fr": "Agence spatiale canadienne"
+          }
+        ],
+        "registry_french_label": "Agence spatiale canadienne",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Canadian Grain Commission",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "canadian-grain-commission",
+            "path": "canadian-grain-commission/",
+            "label_en": "Canadian Grain Commission",
+            "label_fr": "Commission canadienne des grains"
+          }
+        ],
+        "registry_french_label": "Commission canadienne des grains",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Courts Administration Service",
+        "printed_page": 7,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "courts-administration-service",
+            "path": "courts-administration-service/",
+            "label_en": "Courts Administration Service",
+            "label_fr": "Service administratif des tribunaux judiciaires"
+          }
+        ],
+        "registry_french_label": "Service administratif des tribunaux judiciaires",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Atlantic Canada Opportunities Agency",
+        "printed_page": 8,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "atlantic-canada-opportunities-agency",
+            "path": "atlantic-canada-opportunities-agency/",
+            "label_en": "Atlantic Canada Opportunities Agency",
+            "label_fr": "Agence de promotion économique du Canada atlantique"
+          }
+        ],
+        "registry_french_label": "Agence de promotion économique du Canada atlantique",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Office of the Chief Electoral Officer",
+        "printed_page": 8,
+        "status": "registry_alias_candidate_scope_review",
+        "candidate_routes": [
+          {
+            "id": "elections-canada",
+            "path": "elections-canada/",
+            "label_en": "Elections Canada",
+            "label_fr": "Élections Canada"
+          }
+        ],
+        "registry_french_label": null,
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Canadian Radio-television and Telecommunications Commission",
+        "printed_page": 8,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "canadian-radio-television-and-telecommunications-commission",
+            "path": "canadian-radio-television-and-telecommunications-commission/",
+            "label_en": "Canadian Radio-television and Telecommunications Commission",
+            "label_fr": "Conseil de la radiodiffusion et des télécommunications canadiennes"
+          }
+        ],
+        "registry_french_label": "Conseil de la radiodiffusion et des télécommunications canadiennes",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Parole Board of Canada",
+        "printed_page": 8,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "parole-board-of-canada",
+            "path": "parole-board-of-canada/",
+            "label_en": "Parole Board of Canada",
+            "label_fr": "Commission des libérations conditionnelles du Canada"
+          }
+        ],
+        "registry_french_label": "Commission des libérations conditionnelles du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Western Economic Diversification Canada",
+        "printed_page": 8,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "western-economic-diversification-canada",
+            "path": "western-economic-diversification-canada/",
+            "label_en": "Western Economic Diversification Canada",
+            "label_fr": "Diversification de l'économie de l'Ouest Canada"
+          }
+        ],
+        "registry_french_label": "Diversification de l'économie de l'Ouest Canada",
+        "scope_warning": "Historical population; do not distribute to successor agencies.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Infrastructure Canada",
+        "printed_page": 8,
+        "status": "registry_alias_candidate_scope_review",
+        "candidate_routes": [
+          {
+            "id": "housing-infrastructure-and-communities-canada",
+            "path": "housing-infrastructure-and-communities-canada/",
+            "label_en": "Housing, Infrastructure and Communities Canada",
+            "label_fr": "Logement, Infrastructures et Collectivités Canada"
+          }
+        ],
+        "registry_french_label": null,
+        "scope_warning": "Historical scope; modern HICC alias is not proof of population equivalence.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Economic Development Agency of Canada for the Regions of Quebec",
+        "printed_page": 8,
+        "status": "historical_name_requires_evidence",
+        "candidate_routes": [],
+        "registry_french_label": null,
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Offices of the Information and Privacy Commissioners of Canada",
+        "printed_page": 8,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "offices-of-the-information-and-privacy-commissioners-of-canada",
+            "path": "offices-of-the-information-and-privacy-commissioners-of-canada/",
+            "label_en": "Offices of the Information and Privacy Commissioners of Canada",
+            "label_fr": "Commissariats à l'information et à la protection de la vie privée du Canada"
+          }
+        ],
+        "registry_french_label": "Commissariats à l'information et à la protection de la vie privée du Canada",
+        "scope_warning": "Combined historical offices; never split.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Canadian Transportation Agency",
+        "printed_page": 8,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "canadian-transportation-agency",
+            "path": "canadian-transportation-agency/",
+            "label_en": "Canadian Transportation Agency",
+            "label_fr": "Office des transports du Canada"
+          }
+        ],
+        "registry_french_label": "Office des transports du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Canadian Environmental Assessment Agency",
+        "printed_page": 8,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "canadian-environmental-assessment-agency",
+            "path": "canadian-environmental-assessment-agency/",
+            "label_en": "Canadian Environmental Assessment Agency",
+            "label_fr": "Agence canadienne d'évaluation environnementale"
+          }
+        ],
+        "registry_french_label": "Agence canadienne d'évaluation environnementale",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Transportation Safety Board of Canada",
+        "printed_page": 8,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "transportation-safety-board-of-canada",
+            "path": "transportation-safety-board-of-canada/",
+            "label_en": "Transportation Safety Board of Canada",
+            "label_fr": "Bureau de la sécurité des transports du Canada"
+          }
+        ],
+        "registry_french_label": "Bureau de la sécurité des transports du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Registrar of the Supreme Court of Canada",
+        "printed_page": 8,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "registrar-of-the-supreme-court-of-canada",
+            "path": "registrar-of-the-supreme-court-of-canada/",
+            "label_en": "Registrar of the Supreme Court of Canada",
+            "label_fr": "Bureau du registraire de la Cour suprême du Canada"
+          }
+        ],
+        "registry_french_label": "Bureau du registraire de la Cour suprême du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Canadian Human Rights Commission",
+        "printed_page": 8,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "canadian-human-rights-commission",
+            "path": "canadian-human-rights-commission/",
+            "label_en": "Canadian Human Rights Commission",
+            "label_fr": "Commission canadienne des droits de la personne"
+          }
+        ],
+        "registry_french_label": "Commission canadienne des droits de la personne",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Federal Economic Development Agency for Southern Ontario",
+        "printed_page": 8,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "federal-economic-development-agency-for-southern-ontario",
+            "path": "federal-economic-development-agency-for-southern-ontario/",
+            "label_en": "Federal Economic Development Agency for Southern Ontario",
+            "label_fr": "Agence fédérale de développement économique pour le Sud de l'Ontario"
+          }
+        ],
+        "registry_french_label": "Agence fédérale de développement économique pour le Sud de l'Ontario",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Office of the Commissioner of Official Languages",
+        "printed_page": 8,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "office-of-the-commissioner-of-official-languages",
+            "path": "office-of-the-commissioner-of-official-languages/",
+            "label_en": "Office of the Commissioner of Official Languages",
+            "label_fr": "Commissariat aux langues officielles"
+          }
+        ],
+        "registry_french_label": "Commissariat aux langues officielles",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Office of the Governor General's Secretary",
+        "printed_page": 8,
+        "status": "historical_name_requires_evidence",
+        "candidate_routes": [],
+        "registry_french_label": null,
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Status of Women Canada",
+        "printed_page": 8,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "status-of-women-canada",
+            "path": "status-of-women-canada/",
+            "label_en": "Status of Women Canada",
+            "label_fr": "Condition féminine Canada"
+          }
+        ],
+        "registry_french_label": "Condition féminine Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Canada Industrial Relations Board",
+        "printed_page": 9,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "canada-industrial-relations-board",
+            "path": "canada-industrial-relations-board/",
+            "label_en": "Canada Industrial Relations Board",
+            "label_fr": "Conseil canadien des relations industrielles"
+          }
+        ],
+        "registry_french_label": "Conseil canadien des relations industrielles",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Canadian International Trade Tribunal",
+        "printed_page": 9,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "canadian-international-trade-tribunal",
+            "path": "canadian-international-trade-tribunal/",
+            "label_en": "Canadian International Trade Tribunal",
+            "label_fr": "Tribunal canadien du commerce extérieur"
+          }
+        ],
+        "registry_french_label": "Tribunal canadien du commerce extérieur",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Office of the Commissioner for Federal Judicial Affairs Canada",
+        "printed_page": 9,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "office-of-the-commissioner-for-federal-judicial-affairs-canada",
+            "path": "office-of-the-commissioner-for-federal-judicial-affairs-canada/",
+            "label_en": "Office of the Commissioner for Federal Judicial Affairs Canada",
+            "label_fr": "Commissariat à la magistrature fédérale Canada"
+          }
+        ],
+        "registry_french_label": "Commissariat à la magistrature fédérale Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Canadian Dairy Commission",
+        "printed_page": 9,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "canadian-dairy-commission",
+            "path": "canadian-dairy-commission/",
+            "label_en": "Canadian Dairy Commission",
+            "label_fr": "Commission canadienne du lait"
+          }
+        ],
+        "registry_french_label": "Commission canadienne du lait",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Commission for Public Complaints Against the Royal Canadian Mounted Police",
+        "printed_page": 9,
+        "status": "historical_name_requires_evidence",
+        "candidate_routes": [],
+        "registry_french_label": null,
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Patented Medicine Prices Review Board Canada",
+        "printed_page": 9,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "patented-medicine-prices-review-board-canada",
+            "path": "patented-medicine-prices-review-board-canada/",
+            "label_en": "Patented Medicine Prices Review Board Canada",
+            "label_fr": "Conseil d'examen du prix des médicaments brevetés Canada"
+          }
+        ],
+        "registry_french_label": "Conseil d'examen du prix des médicaments brevetés Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Canadian Forces Grievance Board",
+        "printed_page": 9,
+        "status": "historical_name_requires_evidence",
+        "candidate_routes": [],
+        "registry_french_label": null,
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Office of the Public Sector Integrity Commissioner of Canada",
+        "printed_page": 9,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "office-of-the-public-sector-integrity-commissioner-of-canada",
+            "path": "office-of-the-public-sector-integrity-commissioner-of-canada/",
+            "label_en": "Office of the Public Sector Integrity Commissioner of Canada",
+            "label_fr": "Commissariat à l'intégrité du secteur public du Canada"
+          }
+        ],
+        "registry_french_label": "Commissariat à l'intégrité du secteur public du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "International Joint Commission",
+        "printed_page": 9,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "international-joint-commission",
+            "path": "international-joint-commission/",
+            "label_en": "International Joint Commission",
+            "label_fr": "Commission mixte internationale"
+          }
+        ],
+        "registry_french_label": "Commission mixte internationale",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Hazardous Materials Information Review Commission Canada",
+        "printed_page": 9,
+        "status": "historical_name_requires_evidence",
+        "candidate_routes": [],
+        "registry_french_label": null,
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Office of the Commissioner of Lobbying of Canada",
+        "printed_page": 9,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "office-of-the-commissioner-of-lobbying-of-canada",
+            "path": "office-of-the-commissioner-of-lobbying-of-canada/",
+            "label_en": "Office of the Commissioner of Lobbying of Canada",
+            "label_fr": "Commissariat au lobbying du Canada"
+          }
+        ],
+        "registry_french_label": "Commissariat au lobbying du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Public Service Staffing Tribunal",
+        "printed_page": 9,
+        "status": "historical_name_requires_evidence",
+        "candidate_routes": [],
+        "registry_french_label": null,
+        "scope_warning": "Retain historical tribunal separately.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Indian Residential Schools Truth and Reconciliation Commission",
+        "printed_page": 9,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "indian-residential-schools-truth-and-reconciliation-commission",
+            "path": "indian-residential-schools-truth-and-reconciliation-commission/",
+            "label_en": "Indian Residential Schools Truth and Reconciliation Commission",
+            "label_fr": "Commission de vérité et de réconciliation relative aux pensionnats indiens"
+          }
+        ],
+        "registry_french_label": "Commission de vérité et de réconciliation relative aux pensionnats indiens",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Canadian Intergovernmental Conference Secretariat",
+        "printed_page": 9,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "canadian-intergovernmental-conference-secretariat",
+            "path": "canadian-intergovernmental-conference-secretariat/",
+            "label_en": "Canadian Intergovernmental Conference Secretariat",
+            "label_fr": "Secrétariat des conférences intergouvernementales canadiennes"
+          }
+        ],
+        "registry_french_label": "Secrétariat des conférences intergouvernementales canadiennes",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Human Rights Tribunal of Canada",
+        "printed_page": 9,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "human-rights-tribunal-of-canada",
+            "path": "human-rights-tribunal-of-canada/",
+            "label_en": "Human Rights Tribunal of Canada",
+            "label_fr": "Tribunal des droits de la personne du Canada"
+          }
+        ],
+        "registry_french_label": "Tribunal des droits de la personne du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Farm Products Council of Canada",
+        "printed_page": 9,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "farm-products-council-of-canada",
+            "path": "farm-products-council-of-canada/",
+            "label_en": "Farm Products Council of Canada",
+            "label_fr": "Conseil des produits agricoles du Canada"
+          }
+        ],
+        "registry_french_label": "Conseil des produits agricoles du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Military Police Complaints Commission of Canada",
+        "printed_page": 9,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "military-police-complaints-commission-of-canada",
+            "path": "military-police-complaints-commission-of-canada/",
+            "label_en": "Military Police Complaints Commission of Canada",
+            "label_fr": "Commission d'examen des plaintes concernant la police militaire du Canada"
+          }
+        ],
+        "registry_french_label": "Commission d'examen des plaintes concernant la police militaire du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Copyright Board Canada",
+        "printed_page": 10,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "copyright-board-canada",
+            "path": "copyright-board-canada/",
+            "label_en": "Copyright Board Canada",
+            "label_fr": "Commission du droit d'auteur Canada"
+          }
+        ],
+        "registry_french_label": "Commission du droit d'auteur Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Registry of the Specific Claims Tribunal of Canada",
+        "printed_page": 10,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "registry-of-the-specific-claims-tribunal-of-canada",
+            "path": "registry-of-the-specific-claims-tribunal-of-canada/",
+            "label_en": "Registry of the Specific Claims Tribunal of Canada",
+            "label_fr": "Greffe du Tribunal des revendications particulières du Canada"
+          }
+        ],
+        "registry_french_label": "Greffe du Tribunal des revendications particulières du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Competition Bureau Canada",
+        "printed_page": 10,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "competition-bureau-canada",
+            "path": "competition-bureau-canada/",
+            "label_en": "Competition Bureau Canada",
+            "label_fr": "Bureau de la concurrence Canada"
+          }
+        ],
+        "registry_french_label": "Bureau de la concurrence Canada",
+        "scope_warning": "Preserve source population, not parent department.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Transportation Appeal Tribunal of Canada",
+        "printed_page": 10,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "transportation-appeal-tribunal-of-canada",
+            "path": "transportation-appeal-tribunal-of-canada/",
+            "label_en": "Transportation Appeal Tribunal of Canada",
+            "label_fr": "Tribunal d'appel des transports du Canada"
+          }
+        ],
+        "registry_french_label": "Tribunal d'appel des transports du Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Public Servants Disclosure Protection Tribunal Canada",
+        "printed_page": 10,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "public-servants-disclosure-protection-tribunal-canada",
+            "path": "public-servants-disclosure-protection-tribunal-canada/",
+            "label_en": "Public Servants Disclosure Protection Tribunal Canada",
+            "label_fr": "Tribunal de la protection des fonctionnaires divulgateurs Canada"
+          }
+        ],
+        "registry_french_label": "Tribunal de la protection des fonctionnaires divulgateurs Canada",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "RCMP External Review Committee",
+        "printed_page": 10,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "rcmp-external-review-committee",
+            "path": "rcmp-external-review-committee/",
+            "label_en": "RCMP External Review Committee",
+            "label_fr": "Comité externe d'examen de la GRC"
+          }
+        ],
+        "registry_french_label": "Comité externe d'examen de la GRC",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      },
+      {
+        "historical_name": "Canadian Artists and Producers Professional Relations Tribunal",
+        "printed_page": 10,
+        "status": "exact_registry_name_candidate",
+        "candidate_routes": [
+          {
+            "id": "canadian-artists-and-producers-professional-relations-tribunal",
+            "path": "canadian-artists-and-producers-professional-relations-tribunal/",
+            "label_en": "Canadian Artists and Producers Professional Relations Tribunal",
+            "label_fr": "Tribunal canadien des relations professionnelles artistes-producteurs"
+          }
+        ],
+        "registry_french_label": "Tribunal canadien des relations professionnelles artistes-producteurs",
+        "scope_warning": "Verify source-specific population before joining; name match is not a longitudinal identity determination.",
+        "approved_for_merge": false
+      }
+    ]
+  }
 }
