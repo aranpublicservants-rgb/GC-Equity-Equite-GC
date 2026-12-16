@@ -355,8 +355,8 @@
       viewIdx: opts.initialViewId
         ? Math.max(0, viewEntries.findIndex(entry => entry.id === opts.initialViewId))
         : 0,
-      f1: "__init__",
-      f2: "__init__",
+      f1: opts.initialGroup ? "__all__" : "__init__",
+      f2: opts.initialGroup || "__init__",
       search: "",
       showAll: false,
       phoneRows: PHONE_ROWS,
@@ -902,11 +902,16 @@
                 urlFr: "https://ouvert.canada.ca/data/fr/dataset/9f9501f3-8188-4386-87ba-50730a979044",
                 labelEn: "Public Service Employee Survey open data", labelFr: "Données ouvertes du Sondage auprès des fonctionnaires fédéraux"}]};
           }
+          const params = new URLSearchParams(location.search);
+          const initialViewId = orgEntry && m.id === "pses-2022-23-equity" &&
+            params.get("survey-view") === "organizations" ? orgEntry.id : undefined;
+          const groupSlug = params.get("survey-group");
+          const initialGroup = initialViewId && (groupSlug === "women" || groupSlug === "femmes")
+            ? "Woman" : undefined;
           renderViewWidget(m, entries, {
             org22,
-            initialViewId: orgEntry && m.id === "pses-2022-23-equity" &&
-              new URLSearchParams(location.search).get("survey-view") === "organizations"
-              ? orgEntry.id : undefined,
+            initialViewId,
+            initialGroup,
             headingTag: m.getAttribute("data-gce-heading") || "h2",
             focus: m.getAttribute("data-gce-focus") || "",
           });
