@@ -5,13 +5,7 @@
       "organizations.html#static-org-directory",
       "Find a department or agency",
       "Trouver un ministère ou un organisme",
-      [
-        [
-          "branch-equity.html",
-          "Branch Equity",
-          "Équité par direction générale"
-        ]
-      ]
+      []
     ],
     [
       "dept-measures",
@@ -30,9 +24,9 @@
           "Sondages et expériences du personnel"
         ],
         [
-          "?orgTopic=branches#department-data",
-          "Teams and branches",
-          "Équipes et directions générales"
+          "branch-equity.html",
+          "Employee survey results by branch",
+          "Résultats du sondage auprès du personnel par direction"
         ],
         [
           "?orgTopic=staffing#department-data",

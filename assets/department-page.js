@@ -294,7 +294,7 @@ for(const [l,article,list,jump,found,sec] of ready){const F=l==='fr';
 })();
 /* ARAN design layer for department pages: loads the shared ARAN stylesheets and header script.
    aran-shell.js maps the GC Equity shell into ARAN's header; this file only adds the department quick links row. */
-(()=>{if(document.body.classList.contains('gce-aran'))return;const base=new URL('../assets/',document.currentScript?.src||location.href),v='?v=20261213-std2';
+(()=>{if(document.body.classList.contains('gce-aran'))return;const base=new URL('../assets/',document.currentScript?.src||location.href),v='?v=20261216-polish1';
 const css=f=>{if(document.querySelector(`link[data-gce-aran="${f}"]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=new URL(f+v,base).href;l.dataset.gceAran=f;document.head.append(l);};
 css('aran-design.css');css('aran-shell.css');css('aran-department.css');document.body.classList.add('gce-aran','gce-aran-shell','gce-aran-dept');
 if(!document.querySelector('script[data-gce-aran-shell]')){const s=document.createElement('script');s.src=new URL('aran-shell.js'+v,base).href;s.dataset.gceAranShell='js';document.head.append(s);}

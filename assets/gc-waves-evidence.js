@@ -352,9 +352,11 @@
     }
 
     let state = {
-      viewIdx: 0,
-      f1: "__init__",
-      f2: "__init__",
+      viewIdx: opts.initialViewId
+        ? Math.max(0, viewEntries.findIndex(entry => entry.id === opts.initialViewId))
+        : 0,
+      f1: opts.initialGroup ? "__all__" : "__init__",
+      f2: opts.initialGroup || "__init__",
       search: "",
       showAll: false,
       phoneRows: PHONE_ROWS,
@@ -896,12 +898,20 @@
               subtitleFr: "Choisissez un organisme pour consulter tous ses résultats publiés de 2022-2023, ou tous les organismes pour des résultats sélectionnés.",
               noteEn: "Counts are responses to each question. Unpublished results are not listed. A published zero is shown as zero.",
               noteFr: "Les nombres correspondent aux réponses à chaque question. Les résultats non publiés ne sont pas affichés. Un zéro publié est affiché comme zéro.",
-              sourceLinks: [{urlEn: "https://open.canada.ca/data/en/dataset/a534300a-61e0-44f2-a309-d7441c137345",
-                urlFr: "https://ouvert.canada.ca/data/fr/dataset/a534300a-61e0-44f2-a309-d7441c137345",
+              sourceLinks: [{urlEn: "https://open.canada.ca/data/en/dataset/9f9501f3-8188-4386-87ba-50730a979044",
+                urlFr: "https://ouvert.canada.ca/data/fr/dataset/9f9501f3-8188-4386-87ba-50730a979044",
                 labelEn: "Public Service Employee Survey open data", labelFr: "Données ouvertes du Sondage auprès des fonctionnaires fédéraux"}]};
           }
+          const params = new URLSearchParams(location.search);
+          const initialViewId = orgEntry && m.id === "pses-2022-23-equity" &&
+            params.get("survey-view") === "organizations" ? orgEntry.id : undefined;
+          const groupSlug = params.get("survey-group");
+          const initialGroup = initialViewId && (groupSlug === "women" || groupSlug === "femmes")
+            ? "Woman" : undefined;
           renderViewWidget(m, entries, {
             org22,
+            initialViewId,
+            initialGroup,
             headingTag: m.getAttribute("data-gce-heading") || "h2",
             focus: m.getAttribute("data-gce-focus") || "",
           });
