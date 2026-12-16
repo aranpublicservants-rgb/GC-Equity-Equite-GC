@@ -277,6 +277,37 @@ async function verifyConsolidatedDestinations(browser,lang,width){
     console.log('Four direct tool tabs and commitments section verified:',lang,width);
   }finally{await page.close();}
 }
+async function verifyResourcesBookmarks(browser,lang,width){
+  const page=await browser.newPage({viewport:{width,height:850}});
+  try{
+    for(const id of ['resources-and-tools','resources-and-tools-title']){
+      await page.goto(new URL('?lang='+lang+'#'+id,base).href,{waitUntil:'domcontentloaded'});
+      assert.equal(await page.locator('#gc-dashboard').getAttribute('data-home-view'),'home');
+      assert.equal(await page.locator('#'+id).count(),1);
+      assert.equal(await page.locator('#'+id).isVisible(),true);
+      const credit=page.locator('#gcw-footer .gcw-credit a');
+      await credit.waitFor({state:'visible'});
+      assert.equal(await credit.innerText(),lang==='fr'?'Présenté par le Réseau des ambassadeurs de lutte contre le racisme':'Presented by the Anti-Racism Ambassadors Network');
+      assert.equal(new URL(await credit.getAttribute('href'),base).pathname,lang==='fr'?'/aran-raar/fr.html':'/aran-raar/');
+      assert.equal(await page.locator('#gc-dashboard .gce-launch-independent').isVisible(),true);
+      assert.equal(await page.locator('body .gce-global-note:visible').count(),0);
+      const panel=page.locator('#resources-and-tools.gce-launch-tools');
+      assert.equal(await panel.locator('h2').innerText(),lang==='fr'?'Outils et ressources':'Tools and resources');
+      assert.deepEqual(await panel.locator('.gce-launch-grid > section').evaluateAll(groups=>groups.map(section=>section.querySelectorAll('li > a').length)),[5,5,5]);
+      assert.equal(await panel.locator('a[href*="duty-to-accommodate/"]').count(),1);
+      assert.equal(await panel.locator('a[href*="recourse/"]').count(),1);
+    }
+    await page.goto(new URL('?lang='+lang+'#gce-prompts',base).href,{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('#gc-dashboard').getAttribute('data-home-view'),'home');
+    assert.equal(await page.locator('#gce-more-home').evaluate(panel=>panel.open),true);
+    assert.equal(await page.locator('#gce-more-home #gce-prompts').count(),1);
+    assert.equal(await page.locator('#gce-more-home #gce-prompts button').count(),0);
+    await page.goto(new URL('?lang='+lang+'#gce-supporting-tools',base).href,{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('#gc-dashboard').getAttribute('data-home-view'),'help');
+    assert.equal(await page.locator('#gce-supporting-tools').evaluate(panel=>panel.open),true);
+    assert.equal(await page.locator('#resources-and-tools').isVisible(),false);
+  }finally{await page.close();}
+}
 async function verifyLaunchSearchAndLegacyFragments(browser,lang,width){
   const page=await browser.newPage({viewport:{width,height:850}});
   try{
@@ -354,6 +385,6 @@ async function verifyTouchDescriptions(browser,lang){
 }
 (async()=>{
   const b=await chromium.launch();
-  try {for(const lang of Object.keys(langs))for(const width of [390,1280]){await verify(b,lang,width);await verifyBarrierFinderNavigation(b,lang,width);await verifyConsolidatedDestinations(b,lang,width);await verifyLaunchSearchAndLegacyFragments(b,lang,width);}await verifyNoJavaScript(b);for(const lang of Object.keys(langs))await verifyTouchDescriptions(b,lang);}
+  try {for(const lang of Object.keys(langs))for(const width of [390,1280]){await verify(b,lang,width);await verifyBarrierFinderNavigation(b,lang,width);await verifyConsolidatedDestinations(b,lang,width);await verifyLaunchSearchAndLegacyFragments(b,lang,width);await verifyResourcesBookmarks(b,lang,width);}await verifyNoJavaScript(b);for(const lang of Object.keys(langs))await verifyTouchDescriptions(b,lang);}
   finally {await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
