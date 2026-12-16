@@ -28,6 +28,9 @@ assert(base && /^(http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/)/.test(base), 'Set 
         assert.equal(await page.locator('#pses-2022-23-equity').count(),1);
         assert.equal(await page.locator('#pses-2022-23-organization-link').count(),1);
         assert.equal(await scope.locator('a[href*="pses-2022-23-ee-subgroups-by-department.csv"]').count(),1);
+        const source = scope.getByRole('link',{name:lang==='en'?'Open data':'Données ouvertes',exact:true});
+        assert.ok((await source.getAttribute('href')).startsWith('https://open.canada.ca/data/'+lang+'/dataset/9f9501f3-8188-4386-87ba-50730a979044'));
+
         const [file]=await Promise.all([page.waitForEvent('download'),scope.locator('button[id$="-dl"]').click()]);
         const csv=(await readFile(await file.path(),'utf8')).replace(/^\uFEFF/,'');
         const lines=csv.trim().split(/\r?\n/);

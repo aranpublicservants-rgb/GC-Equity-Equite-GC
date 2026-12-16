@@ -908,8 +908,14 @@
               titleFr: "Résultats du sondage auprès du personnel noir par organisme, 2022 à 2023",
               subtitleEn: "Choose an organization to see selected published survey results for Black employees. The full dataset includes other employee groups and questions.",
               subtitleFr: "Choisissez un organisme pour voir certains résultats publiés pour le personnel noir. Le jeu de données complet couvre d’autres groupes et questions.",
-              noteEn: "Counts are responses to each question, not employee headcounts. Only published results are shown.",
-              noteFr: "Les nombres correspondent aux réponses à chaque question, pas aux effectifs. Seuls les résultats publiés sont affichés.",
+              noteEn: "Counts are published responses to each question, not headcounts. Only those who requested measures were asked if any were put in place. Only those whose measures were put in place were asked if they were satisfied.",
+              noteFr: "Les nombres sont des réponses publiées pour chaque question, pas des effectifs. Seules les personnes ayant demandé des mesures ont indiqué si elles avaient été mises en place. Seules les personnes ayant obtenu des mesures ont indiqué si elles en étaient satisfaites.",
+              sourceLinks: [{
+                urlEn: "https://open.canada.ca/data/en/dataset/9f9501f3-8188-4386-87ba-50730a979044?res_page=2",
+                urlFr: "https://open.canada.ca/data/fr/dataset/9f9501f3-8188-4386-87ba-50730a979044?res_page=2&wbdisable=true",
+                labelEn: "Open data",
+                labelFr: "Données ouvertes"
+              }],
               filterAllowAll: false,
               barCol: null,
               noVisual: true
