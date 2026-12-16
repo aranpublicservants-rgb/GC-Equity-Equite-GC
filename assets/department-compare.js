@@ -167,23 +167,43 @@
       catch { status.textContent = t('The download could not start.', 'Le téléchargement n’a pas pu commencer.'); }
     });
     chartButton(t('Download chart (PNG)', 'Télécharger le graphique (PNG)'), () => {
+      // Draw synchronously in the click handler: an async image load loses the
+      // user-gesture chain and browsers can block the download as automatic.
       try {
-        const {svg, height} = buildSvg();
-        const href = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], {type: 'image/svg+xml;charset=utf-8'}));
-        const img = new Image();
-        img.onload = () => {
-          try {
-            const canvas = document.createElement('canvas');
-            canvas.width = 1800; canvas.height = height * 2;
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            URL.revokeObjectURL(href);
-            canvas.toBlob(blob => blob ? saveBlob(blob, group + '-' + name + '-' + lang + '.png', status) : status.textContent = t('The download could not start.', 'Le téléchargement n’a pas pu commencer.'), 'image/png');
-          } catch { URL.revokeObjectURL(href); status.textContent = t('The download could not start.', 'Le téléchargement n’a pas pu commencer.'); }
+        const wrap = value => {
+          const lines = []; let line = '';
+          for (const word of value.split(/\s+/u)) {
+            if (line && line.length + word.length + 1 > 83) { lines.push(line); line = ''; }
+            line += (line ? ' ' : '') + word;
+          }
+          if (line) lines.push(line);
+          return lines;
         };
-        img.onerror = () => { URL.revokeObjectURL(href); status.textContent = t('The download could not start.', 'Le téléchargement n’a pas pu commencer.'); };
-        img.src = href;
+        const heading = wrap(title), details = wrap(context);
+        const data = chartRows.map(x => ({...x, lines: wrap(x.label)}));
+        const height = 68 + (heading.length + details.length) * 22 + data.reduce((h, x) => h + x.lines.length * 20 + 34, 0);
+        const canvas = document.createElement('canvas');
+        canvas.width = 1800; canvas.height = height * 2;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(2, 2);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 900, height);
+        const text = (x, y, value, weight = 400) => { ctx.fillStyle = '#172f42'; ctx.font = weight + ' 16px system-ui,sans-serif'; ctx.fillText(value, x, y); };
+        let y = 30;
+        for (const line of heading) { text(24, y, line, 700); y += 22; }
+        for (const line of details) { text(24, y, line); y += 22; }
+        y += 12;
+        for (const item of data) {
+          for (const line of item.lines) { text(24, y, line, item.mark ? 700 : 400); y += 20; }
+          ctx.fillStyle = '#e6eef6'; ctx.fillRect(24, y - 10, 720, 13);
+          if (isPct(item.value)) { ctx.fillStyle = item.mark ? '#163b57' : '#346397'; ctx.fillRect(24, y - 10, 720 * item.value / 100, 13); }
+          text(765, y + 2, pct(item.value), 600);
+          y += 34;
+        }
+        const a = el('a', document.body);
+        a.href = canvas.toDataURL('image/png');
+        a.download = group + '-' + name + '-' + lang + '.png';
+        a.click(); a.remove();
+        status.textContent = t('Download started.', 'Téléchargement commencé.');
       } catch { status.textContent = t('The download could not start.', 'Le téléchargement n’a pas pu commencer.'); }
     });
     chartButton(t('Download chart rows (CSV)', 'Télécharger les lignes du graphique (CSV)'), () => {
