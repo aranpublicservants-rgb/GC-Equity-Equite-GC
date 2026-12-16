@@ -53,7 +53,8 @@
     "limitations": "French report recovered; all statistical appendix pages inspected. Original French labels staged. No automated independent bilingual cell equality test, full source-register deduplication, confirmed current population mapping, site tests or live deployment. Existing national series partly overlaps. Do not expose as site data until reconciliation.",
     "french_labels_added": 138,
     "french_appendix_pages_inspected": 11,
-    "national_totals_confirmed_against": "https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports/employment-equity-public-service-canada-2021-2022.html"
+    "national_totals_confirmed_against": "https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports/employment-equity-public-service-canada-2021-2022.html",
+    "french_verification_20261216": "French PDF printed pages 6–16 (zero-based PDF pages 9–19) visually reviewed again; table 5 and national totals match staged values. No automated independent all-cell test claimed."
   },
   "tables": [
     {
@@ -4098,6 +4099,17 @@
         "historical_name_fr": "Tribunal canadien des relations professionnelles artistes-producteurs",
         "historical_source_row_id": "t1-r077"
       }
-    ]
+    ],
+    "austerity_placement": {
+      "page": "systemic-change/equity-under-austerity/index.html",
+      "anchor": "tbs-2012-13-flows",
+      "download": "systemic-change/equity-under-austerity/data/tbs-equity-2012-13-workforce-and-flows.csv",
+      "source_tables": [
+        1,
+        5
+      ],
+      "scope": "National CPA historical table; no changes to modern workforce simulator. Existing 2017–2025 representation block retained.",
+      "status": "draft_pending_checks"
+    }
   }
 }
