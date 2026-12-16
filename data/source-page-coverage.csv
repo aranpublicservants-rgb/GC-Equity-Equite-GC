@@ -493,7 +493,7 @@ GC-0061,PSES,chief-accessibility-officer-office-of-the/index.html,Integrated (de
 GC-0061,PSES,cirnac/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
 GC-0061,PSES,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,communications-security-establishment/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
-GC-0061,PSES,communities/black/index.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0061,PSES,communities/black/index.html,Integrated,pses2022ee:pses2022_ee_fps; pses2022ee:pses2022_ee_orgs
 GC-0061,PSES,communities/filipino/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,communities/indigenous/fr.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0061,PSES,communities/indigenous/index.html,Integrated,pses2022ee:pses2022_ee_fps
@@ -759,7 +759,7 @@ GC-0062,PSES,chief-accessibility-officer-office-of-the/index.html,Integrated (de
 GC-0062,PSES,cirnac/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
 GC-0062,PSES,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,communications-security-establishment/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
-GC-0062,PSES,communities/black/index.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0062,PSES,communities/black/index.html,Integrated,pses2022ee:pses2022_ee_fps; pses2022ee:pses2022_ee_orgs
 GC-0062,PSES,communities/filipino/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,communities/indigenous/fr.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0062,PSES,communities/indigenous/index.html,Integrated,pses2022ee:pses2022_ee_fps
