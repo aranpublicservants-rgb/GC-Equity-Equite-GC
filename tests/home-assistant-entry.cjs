@@ -85,8 +85,15 @@ const home = (lang, fragment = '') => new URL('?lang=' + lang + fragment, base).
         const guide = sources.getByRole('link', { name: title, exact: true });
         await guide.waitFor();
         assert.equal(await guide.evaluate(link => new URL(link.href).searchParams.get('tool')), 'guide');
-        await sources.getByRole('button', { name: lang === 'fr' ? 'Voir les extraits clés' : 'Show key excerpts', exact: true }).waitFor();
+        const pageSummary = lang === 'fr' ? 'Résumer cette page' : 'Summarize this page';
+        await page.locator('#gce-local-tools').waitFor({ state: 'attached' });
+        assert.equal(await page.getByRole('heading', { name: pageSummary, exact: true, includeHidden: true }).count(), 0);
         assert.equal(await sources.locator('a[href*="tool=changes"]').count(), 0);
+        const directory = await page.goto(new URL('website-directory/?lang=' + lang, base), { waitUntil: 'domcontentloaded' });
+        assert.equal(directory.status(), 200);
+        await page.locator('#gce-local-tools').waitFor({ state: 'attached' });
+        assert.equal(await page.getByRole('heading', { name: pageSummary, exact: true, includeHidden: true }).count(), 0);
+        await page.locator('#route-query').waitFor({ state: 'attached' });
         console.log('PASS', lang, width);
       } finally {
         await ctx.close();
