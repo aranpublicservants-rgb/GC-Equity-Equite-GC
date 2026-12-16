@@ -36,7 +36,7 @@ class Page(HTMLParser):
         if tag=='script' and self.in_script:
             self.scripts.append(''.join(self.script));self.in_script=False
 
-for name in ['index.html','equity.html','branch-equity.html','explorer.html','sources.html','reports.html','source-access.html','fswep-browser.html','call-to-action.html','where-data-agree.html','where-data-agree-guide.html','staffing.html','departmental-plans-2026-27/index.html','women-femmes/index.html','pride-fierte/index.html','racialized-racises/index.html']:
+for name in ['index.html','equity.html','branch-equity.html','explorer.html','sources.html','reports.html','source-access.html','call-to-action.html','where-data-agree.html','staffing.html','departmental-plans-2026-27/index.html','women-femmes/index.html','pride-fierte/index.html','racialized-racises/index.html']:
     p=ROOT/name;html=p.read_text();page=Page();page.feed(html)
     assert len(page.ids)==len(set(page.ids)),f'duplicate static IDs: {name}'
     assert 'gc-workspace.js' in html and 'gc-workspace.css' in html,f'shared tools missing: {name}'
@@ -57,11 +57,11 @@ assert 'gc-dashboard.js' in home_html and 'gc-dashboard.css' in home_html, 'dash
 assert 'gc-org-sources.js' in home_html, 'department-only PSC source integration missing'
 assert 'gc-data-library.js' in home_html, 'public service-wide dataset browser missing'
 assert 'id="org-topic-picker"' in home_html and 'id="public-topic-picker"' in home_html, 'topic controls missing'
-assert all(f'href="#{area}"' in home_html and f'id="{area}"' in home_html for area in ('department-data','equity-groups','equity-data')), 'homepage three-area navigation broken'
+assert all(f'href="#{area}"' in home_html and f'id="{area}"' in home_html for area in ('department-data','equity-groups','equity-data','resources-and-tools')), 'homepage four-area navigation broken'
 assert 'Browse below' not in home_html and 'Open the second page' not in home_html, 'navigation instructions leaked onto visitor page'
 assert home_html.count('href="systemic-change/"')==1, 'the home page keeps one link to the systemic change tools'
 
-for name in ['gc-workspace.js','gc-dashboard.js','gc-org-sources.js','gc-added-sources.js','gc-data-library.js','gc-ai.js','gc-equity-additions.js','gc-tools.js','assets/fswep-browser.js','call-to-action.js','where-data-agree.js','staffing.js','women-femmes/assets/site.js','pride-fierte/assets/hub.js','racialized-racises/assets/hub.js','lib/pptxgen.bundle.js']:
+for name in ['gc-workspace.js','gc-dashboard.js','gc-org-sources.js','gc-added-sources.js','gc-data-library.js','gc-ai.js','gc-equity-additions.js','gc-tools.js','assets/fswep-browser.js','call-to-action.js','where-data-agree.js','barrier-finder.js','staffing.js','women-femmes/assets/site.js','pride-fierte/assets/hub.js','racialized-racises/assets/hub.js','lib/pptxgen.bundle.js']:
     subprocess.run(['node','--check',str(ROOT/name)],check=True,capture_output=True)
 for line in (ROOT/'data/checksums.sha256').read_text().splitlines():
     if line.strip():
@@ -118,6 +118,8 @@ for org,rec in series['orgs'].items():
 assert all(set(q)<=set(snps['questions']) and all(isinstance(x,int) and 0<=x<=100 for x in q.values()) for rec in snps['orgs'].values() for g,q in rec.items() if g!='fr')
 # Public Service Commission files: each CSV matches the inventory checksum and the derived JSON files are current.
 subprocess.run(['python3','scripts/build-psc-data.py','--check'],cwd=ROOT,check=True,capture_output=True)
+# The compact acting cut is generated data, not an original PSC publisher file.
+subprocess.run(['python3','scripts/build-gc0210-acting-occupations.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['python3','scripts/build-staffing-static.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['python3','scripts/build-sources-static.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['python3','scripts/build-executive-population.py','--check'],cwd=ROOT,check=True)
@@ -221,6 +223,9 @@ for name in ['gc-workspace.js','gc-workspace.css','gc-dashboard.css','gc-dashboa
         assert phrase not in text.lower(),f'internal wording: {name}'
 # Where the data agree: recalculate the links between sources from the published files and fail if the page data differ.
 subprocess.run(['python3','scripts/build-where-data-agree.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/apply-view-placements.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/build-source-page-coverage.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/apply-table-switches.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['node','scripts/check-workspace.mjs'],cwd=ROOT,check=True)
 subprocess.run(['node','scripts/check-findings.js'],cwd=ROOT,check=True)
 print(f'PASS: all published pages, local assets, JavaScript, published-data checksums, {meta["totalRows"]:,} branch rows, {len(index["docs"])} search entries, {len(orgs)} Call to Action records with {len(findings)} findings checked against the data, {len(pcat['files'])} Public Service Commission files, and snapshot provenance')
@@ -240,6 +245,7 @@ subprocess.run(['python3','scripts/check-nov22-department-fixes.py'],cwd=ROOT,ch
 # Bilingual source-linked review catalogue, privacy and formula-safe exports.
 subprocess.run(["node","--check","assets/evidence-review.js"],cwd=ROOT,check=True)
 subprocess.run(["node","--test","tests/evidence-review.test.cjs"],cwd=ROOT,check=True)
+subprocess.run(["node","--test","tests/plain-search.test.cjs"],cwd=ROOT,check=True)
 # New supplementary official employer datasets: publisher scope, publication and local files.
 subprocess.run(["node","--check","assets/employer-equity-csv-viewer.js"],cwd=ROOT,check=True)
 subprocess.run(["node","--test","tests/employer-equity-sources.test.cjs"],cwd=ROOT,check=True)

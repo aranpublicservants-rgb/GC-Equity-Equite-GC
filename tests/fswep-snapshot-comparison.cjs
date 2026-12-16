@@ -12,7 +12,7 @@ const server=http.createServer(async(req,res)=>{try{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const live=process.env.GCE_TEST_LIVE_BASE,base=live||'http://127.0.0.1:'+server.address().port+'/';
  const b=await chromium.launch({args:['--no-sandbox'],...(process.env.GCE_TEST_CHROMIUM?{executablePath:process.env.GCE_TEST_CHROMIUM}:{}),...(live&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});
  try{
-  for(const route of ['fswep-browser.html','youth-and-students/']){
+  for(const route of ['staffing.html','youth-and-students/']){
    await Promise.all([390,1280].map(async width=>{
     for(const lang of ['en','fr']){
      const p=await b.newPage({ignoreHTTPSErrors:true,viewport:{width,height:840}});try{

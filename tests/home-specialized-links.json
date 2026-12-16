@@ -1,0 +1,347 @@
+{
+  "departments": [
+    [
+      "dept-find",
+      "organizations.html#static-org-directory",
+      "Find a department or agency",
+      "Trouver un ministère ou un organisme",
+      [
+        [
+          "branch-equity.html",
+          "Branch Equity",
+          "Équité par direction générale"
+        ]
+      ]
+    ],
+    [
+      "dept-measures",
+      "#department-data",
+      "Compare departments",
+      "Comparer les ministères",
+      [
+        [
+          "?orgTopic=workforce#department-data",
+          "Workforce representation",
+          "Représentation de l’effectif"
+        ],
+        [
+          "?orgTopic=experience#department-data",
+          "Employee surveys and experiences",
+          "Sondages et expériences du personnel"
+        ],
+        [
+          "?orgTopic=branches#department-data",
+          "Teams and branches",
+          "Équipes et directions générales"
+        ],
+        [
+          "?orgTopic=staffing#department-data",
+          "Hiring, promotions and departures",
+          "Embauche, promotions et départs"
+        ],
+        [
+          "?orgTopic=plans#department-data",
+          "Departmental plans",
+          "Plans ministériels"
+        ],
+        [
+          "?orgTopic=sources#department-data",
+          "Departmental data and downloads",
+          "Données ministérielles et téléchargements"
+        ],
+        [
+          "official-employer-publications/",
+          "Official employer publications",
+          "Publications officielles des employeurs"
+        ]
+      ]
+    ]
+  ],
+  "groups": [
+    [
+      "group-home",
+      "#equity-groups",
+      "Find an equity group",
+      "Trouver un groupe visé par l’équité",
+      [
+        [
+          "women-femmes/",
+          "Women",
+          "Femmes"
+        ],
+        [
+          "communities/indigenous/",
+          "Indigenous employees",
+          "Personnel autochtone"
+        ],
+        [
+          "accessibility-inclusion/disability-data.html",
+          "Employees with disabilities",
+          "Personnel en situation de handicap"
+        ],
+        [
+          "racialized-racises/",
+          "Racialized",
+          "Personnes racisées"
+        ],
+        [
+          "communities/black/",
+          "Black employees",
+          "Personnel noir"
+        ],
+        [
+          "pride-fierte/",
+          "2SLGBTQIA+ employees",
+          "Personnel 2ELGBTQIA+"
+        ]
+      ]
+    ],
+    [
+      "group-special",
+      "",
+      "Specialized group pages",
+      "Pages spécialisées par groupe",
+      [
+        [
+          "racialized-racises/asian/",
+          "Asian public servants",
+          "Fonctionnaires asiatiques"
+        ],
+        [
+          "communities/filipino/",
+          "Filipino public servants",
+          "Fonctionnaires philippins"
+        ],
+        [
+          "racialized-executives/",
+          "Racialized executives",
+          "Cadres racisés"
+        ]
+      ]
+    ]
+  ],
+  "public": [
+    [
+      "data",
+      "#barrier-start",
+      "Compare workforce, hiring and survey data",
+      "Comparer les données sur l’effectif, l’embauche et les sondages",
+      [
+        [
+          "explorer.html",
+          "Equity Data Explorer",
+          "Explorateur des données sur l’équité"
+        ],
+        [
+          "?topic=workforce#equity-data",
+          "Workforce representation and availability",
+          "Représentation et disponibilité de l’effectif"
+        ],
+        [
+          "staffing.html",
+          "Public service hiring, promotions and departures",
+          "Embauche, promotions et départs dans la fonction publique"
+        ],
+        [
+          "staffing.html#fswep-referral-requests",
+          "Federal Student Work Experience Program data",
+          "Données du Programme fédéral d’expérience de travail étudiant"
+        ],
+        [
+          "?topic=pay#equity-data",
+          "Pay ranges and salary estimates",
+          "Échelles salariales et estimations de salaire"
+        ],
+        [
+          "public-service-employee-survey/",
+          "Public Service Employee Survey",
+          "Sondage auprès des fonctionnaires fédéraux"
+        ],
+        [
+          "barrier-comparisons/",
+          "Compare workplace barriers",
+          "Comparer les obstacles au travail"
+        ],
+        [
+          "https://aranpublicservants-rgb.github.io/Interactive-data-matrix/",
+          "Interactive Data Matrix",
+          "Matrice de données interactive"
+        ],
+        [
+          "barrier-finder.html",
+          "Find where barriers may be",
+          "Repérer où se situent les obstacles possibles"
+        ],
+        [
+          "where-data-agree.html",
+          "Compare findings from different sources",
+          "Comparer les constats de différentes sources"
+        ],
+        [
+          "where-data-agree.html#guide",
+          "How to compare data correctly",
+          "Comment bien comparer les données"
+        ],
+        [
+          "data-coverage.html#evidence-review",
+          "Evidence quality review",
+          "Examen de la qualité des données probantes"
+        ]
+      ]
+    ],
+    [
+      "progress",
+      "#public-accountability",
+      "Equity history, commitments and progress",
+      "Histoire de l’équité, engagements et progrès",
+      [
+        [
+          "equity-history/",
+          "History of equity",
+          "Histoire de l’équité"
+        ],
+        [
+          "equity-history/employee-networks/",
+          "History and research on employee advocacy and networks",
+          "Histoire et recherche sur la défense des intérêts et les réseaux du personnel"
+        ],
+        [
+          "equity-history/employee-networks/support-tracker/",
+          "Employee Network Support Tracker",
+          "Suivi du soutien aux réseaux d’employés"
+        ],
+        [
+          "call-to-action.html",
+          "Call to Action: commitments and results across the public service",
+          "Appel à l’action : engagements et résultats dans la fonction publique"
+        ],
+        [
+          "departmental-plans-2026-27/",
+          "Compare departmental plans",
+          "Comparer les plans ministériels"
+        ],
+        [
+          "reports.html",
+          "Employment equity reports and studies",
+          "Rapports et études sur l’équité en matière d’emploi"
+        ]
+      ]
+    ],
+    [
+      "sources",
+      "sources.html",
+      "Sources and directory",
+      "Sources et répertoire",
+      [
+        [
+          "website-directory/",
+          "Browse all pages and tools",
+          "Parcourir toutes les pages et tous les outils"
+        ]
+      ]
+    ]
+  ],
+  "resources": [
+    [
+      "resources",
+      "#guided-start",
+      "Help for you at work",
+      "Aide pour vous au travail",
+      [
+        [
+          "racism-hazard-prevention/",
+          "Racism and workplace hazard prevention",
+          "Racisme et prévention des risques au travail"
+        ],
+        [
+          "duty-to-accommodate/",
+          "Duty to Accommodate",
+          "Obligation d’adaptation"
+        ],
+        [
+          "duty-to-accommodate/#evidence-library",
+          "Accommodation Evidence Library",
+          "Bibliothèque des données sur l’obligation d’adaptation"
+        ],
+        [
+          "recourse/",
+          "Recourse, complaints and deadlines",
+          "Recours, plaintes et délais"
+        ],
+        [
+          "recourse/companion/",
+          "Recourse Assistant",
+          "Assistant aux recours"
+        ],
+        [
+          "recourse/cases/",
+          "Public service recourse decisions",
+          "Décisions sur les recours dans la fonction publique"
+        ],
+        [
+          "career-development/",
+          "Career development",
+          "Perfectionnement professionnel"
+        ],
+        [
+          "youth-and-students/",
+          "Youth and students",
+          "Jeunes et étudiants"
+        ],
+        [
+          "website-directory/#community-resources",
+          "Resource Library",
+          "Bibliothèque de ressources"
+        ]
+      ]
+    ],
+    [
+      "systemic",
+      "systemic-change/",
+      "Tools to fix wider problems",
+      "Outils pour corriger les problèmes plus larges",
+      [
+        [
+          "systemic-change/department-evidence-explorer/",
+          "Department Evidence Explorer",
+          "Explorateur des données ministérielles"
+        ],
+        [
+          "systemic-change/decision-tools/?tool=hr-process-toolkit",
+          "HR Process Toolkit: job ads, hiring and language requirements",
+          "Trousse sur les processus de RH : annonces, embauche et exigences linguistiques"
+        ],
+        [
+          "systemic-change/decision-tools/?tool=decision-equity-check",
+          "Check a decision for equity",
+          "Examiner une décision sous l’angle de l’équité"
+        ],
+        [
+          "systemic-change/decision-tools/?tool=equity-impact-simulator",
+          "Equity Impact Simulator",
+          "Simulateur d’incidence sur l’équité"
+        ],
+        [
+          "systemic-change/decision-tools/?tool=managers-equity-toolkit",
+          "Manager’s Equity Toolkit",
+          "Trousse d’équité pour les gestionnaires"
+        ],
+        [
+          "systemic-change/invisible-work-project/",
+          "Invisible Work Project",
+          "Projet sur le travail invisible"
+        ],
+        [
+          "call-to-action.html#commitments-tracker",
+          "Commitments and Accountability Tracker",
+          "Suivi des engagements et de la responsabilisation"
+        ],
+        [
+          "systemic-change/equity-under-austerity/",
+          "Equity under austerity",
+          "Équité en période d’austérité"
+        ]
+      ]
+    ]
+  ]
+}

@@ -78,7 +78,36 @@ def block(l):
                 copies.append(e(why))
             if item['failures']:
                 copies.append('<span class="small">' + e(T(f'{len(item["failures"])} file(s) not stored (too large for this batch or download failed).', f'{len(item["failures"])} fichier(s) non conservé(s) (trop volumineux pour ce lot ou téléchargement échoué).')) + '</span>')
-            out.append(f'<tr><th scope="row">{e(item["id"])} · {e(r["name"])}<br><span class="small">{e(r.get("period") or "")} · <a href="{e(item["source"])}">{e(T("Publisher page", "Page de l’éditeur"))}</a></span></th><td>{"<br>".join(copies)}</td><td>{"<br>".join(originals)}</td><td>{e(" ".join(sorted(set(d for d in dates if d))))}</td></tr>')
+            related = ''
+            if item['id'] == 'GC-0459':
+                href = T('racism-hazard-prevention/?lang=en#wave7-reports',
+                         'racism-hazard-prevention/index-fr.html?lang=fr#wave7-reports')
+                label = T('Find this report’s excerpts on the workplace racism page',
+                          'Voir les extraits de ce rapport sur la page sur le racisme au travail')
+                related = f'<br><a href="{e(href)}">{e(label)}</a>'
+            elif item['id'] in ('GC-0313', 'GC-0314', 'GC-0316'):
+                captions = {
+                    'GC-0313': ('Find the summary alongside other Annex D reports', 'Voir le résumé avec les autres rapports de l’annexe D'),
+                    'GC-0314': ('Find the summary alongside other Annex D reports', 'Voir le résumé avec les autres rapports de l’annexe D'),
+                    'GC-0316': ('Find the summary alongside other Annex D reports', 'Voir le résumé avec les autres rapports de l’annexe D'),
+                }
+                href = T('reports.html?lang=en#wave6-hist', 'reports.html?lang=fr#wave6-hist')
+                label = T(*captions[item['id']])
+                related = f'<br><a href="{e(href)}">{e(label)}</a>'
+            elif item['id'] in ('GC-0304', 'GC-0305', 'GC-0310', 'GC-0311', 'GC-0312', 'GC-0317', 'GC-0320'):
+                captions = {
+                    'GC-0304': ('Find table excerpts on advertised and non-advertised appointments', 'Voir les extraits des tableaux sur les nominations annoncées et non annoncées'),
+                    'GC-0305': ('Find excerpts from the recruitment equity audit', 'Voir les extraits de l’audit sur l’équité en matière de recrutement'),
+                    'GC-0310': ('Find excerpts on applicant citizenship and external appointments', 'Voir les extraits sur la citoyenneté des postulants et les nominations externes'),
+                    'GC-0311': ('Find excerpts from the diversity and inclusion data package', 'Voir les extraits de la trousse de données sur la diversité et l’inclusion'),
+                    'GC-0312': ('Find excerpts on federal employees applying to jobs open to the public', 'Voir les extraits sur les candidatures de fonctionnaires à des postes ouverts au public'),
+                    'GC-0317': ('Find excerpts with other federal staffing reports', 'Voir les extraits avec les autres rapports sur la dotation fédérale'),
+                    'GC-0320': ('Find excerpts with other federal staffing reports', 'Voir les extraits avec les autres rapports sur la dotation fédérale'),
+                }
+                href = T('reports.html?lang=en#wave7-reports', 'reports.html?lang=fr#wave7-reports')
+                label = T(*captions[item['id']])
+                related = f'<br><a href="{e(href)}">{e(label)}</a>'
+            out.append(f'<tr><th scope="row">{e(item["id"])} · {e(r["name"])}<br><span class="small">{e(r.get("period") or "")} · <a href="{e(item["source"])}">{e(T("Publisher page", "Page de l’éditeur"))}</a></span>{related}</th><td>{"<br>".join(copies)}</td><td>{"<br>".join(originals)}</td><td>{e(" ".join(sorted(set(d for d in dates if d))))}</td></tr>')
         out.append('</tbody></table></div>')
     out.append('</div>')
     return '\n'.join(out)
@@ -89,8 +118,12 @@ page = f'''<!doctype html>
 <title>Copies of public source register entries | GC Equity</title>
 <meta name="description" content="Files downloaded from their publishers for public source register entries that had no copy on this site, with checksums and retrieval dates.">
 <style>body{{margin:0;font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#173848;background:#fff}}main{{max-width:76rem;margin:auto;padding:1rem}}.cov-table{{overflow:auto;max-width:100%;border:1px solid #c2d0d5;margin:.5rem 0 1.5rem}}table{{border-collapse:collapse;min-width:100%}}th,td{{padding:.45rem .6rem;border:1px solid #c2d0d5;text-align:start;vertical-align:top}}thead th{{background:#eef4f5}}tbody th{{font-weight:600;max-width:28rem}}.small{{font-size:.88rem;font-weight:400}}code{{font-size:.85em}}a{{color:#0b5c8c}}a:focus-visible,.cov-table:focus-visible{{outline:3px solid #ba7900;outline-offset:2px}}</style>
-<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script></head>
-<body><main id="main">
+<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="assets/aran-shell.css?v=20261213-all1" data-gce-aran="aran-shell.css">
+<link rel="stylesheet" href="assets/aran-design.css?v=20261213-all1" data-gce-aran="aran-design.css">
+<link rel="stylesheet" href="assets/aran-pages.css?v=20261213-all1" data-gce-aran="aran-pages.css">
+<script src="assets/aran-shell.js?v=20261213-all1" defer data-gce-aran-shell="js"></script>
+</head>
+<body class="gce-aran gce-aran-pages"><main id="main">
 <p><a id="lang-switch" href="?lang=fr" hreflang="fr" lang="fr">Français</a></p>
 {block("en")}
 {block("fr")}

@@ -115,6 +115,45 @@
     }
   };
 
+  function placementSourceHref(mount, view, fr, generatedPlacement) {
+    // Only opt-in generated placements can localize a matching generic source.
+    const { gcePlacement, gceSourceUrlMatch, gceSourceUrlFr } = mount.dataset;
+    if (!fr || !generatedPlacement || !gcePlacement
+        || !gceSourceUrlMatch || view.sourceUrl !== gceSourceUrlMatch) {
+      return safeHref(view.sourceUrl);
+    }
+    const absoluteHttps = (value) => {
+      if (typeof value !== "string" || !value.startsWith("https://")
+          || /[\s\x00-\x1f\x7f\\]/.test(value)) return false;
+      try {
+        const url = new URL(value);
+        return Boolean(url.hostname && !url.username && !url.password && (!url.port || url.port === "443"));
+      } catch {
+        return false;
+      }
+    };
+    if (!absoluteHttps(gceSourceUrlMatch) || !absoluteHttps(gceSourceUrlFr)
+        || gceSourceUrlMatch === gceSourceUrlFr) return safeHref(view.sourceUrl);
+    return safeHref(gceSourceUrlFr);
+  }
+
+  const SUMMARY_REGISTRY_PATH = "data/view-summaries.json";
+  let registryPromise = null;
+  // Summaries added to data/view-summaries.json become available without editing this file.
+  function ensureSummaryPaths(keys) {
+    if (!keys.some((k) => !WAVE_PATHS[k])) return Promise.resolve();
+    if (!registryPromise) {
+      registryPromise = loadJson(SUMMARY_REGISTRY_PATH)
+        .then((reg) => {
+          for (const [k, p] of Object.entries((reg && reg.summaries) || {})) {
+            if (!WAVE_PATHS[k] && typeof p === "string" && /^data\/[A-Za-z0-9._\/-]+\.json$/.test(p)) WAVE_PATHS[k] = p;
+          }
+        })
+        .catch(() => {});
+    }
+    return registryPromise;
+  }
+
   const cache = new Map();
   function loadJson(relPath) {
     if (!cache.has(relPath)) {
@@ -163,6 +202,8 @@
       ".gce-wv-bar-row.is-focus .gce-wv-bar-fill{background:#1B4370}",
       ".gce-wv-bar-val{font-variant-numeric:tabular-nums;white-space:nowrap;color:#1B263B}",
       ".gce-wv-scroll{overflow:auto;max-inline-size:100%;max-block-size:min(540px,75vh);margin:0.75rem 0;border:1px solid #D4E4F4;border-radius:4px;container-type:inline-size}",
+      "@media (max-width:640px){.gce-wv-scroll{max-block-size:none;overflow-y:visible}}",
+      ".gce-wv-btn{min-block-size:24px}",
       ".gce-wv-table{width:100%;border-collapse:separate;border-spacing:0;font-size:0.89rem;background:#FFFFFF}",
       ".gce-wv-table caption{text-align:left;font-weight:600;padding:0.55rem 0.7rem;background:#F5F9FD;color:#1B263B;border-bottom:1px solid #D4E4F4}",
       ".gce-wv-table th,.gce-wv-table td{padding:0.48rem 0.62rem;border-bottom:1px solid #E2ECF5;text-align:left;vertical-align:top}",
@@ -196,7 +237,77 @@
 
   let uidCounter = 0;
 
+  let ar1Breakdowns;
+  function loadAr1Breakdowns() {
+    if (window.GCEAR1Breakdowns) return Promise.resolve(window.GCEAR1Breakdowns);
+    if (!ar1Breakdowns) {
+      ar1Breakdowns = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = new URL("assets/gc-ar1-breakdowns.js", BASE).href;
+        const failed = () => {
+          script.remove();
+          reject(new Error("AR1 detail reader unavailable"));
+        };
+        script.onload = () => window.GCEAR1Breakdowns ? resolve(window.GCEAR1Breakdowns) : failed();
+        script.onerror = failed;
+        document.head.append(script);
+      }).catch((error) => {
+        ar1Breakdowns = undefined;
+        throw error;
+      });
+    }
+    return ar1Breakdowns;
+  }
+
+  const ORG22_ROOT = "data/pses-2022-23-equity-2026-12/reader-orgs/";
+
+  async function readOrg22Json(name, integrity) {
+    const options = {signal: AbortSignal.timeout(15000)};
+    if (integrity) options.integrity = integrity;
+    const response = await fetch(new URL(ORG22_ROOT + name, BASE), options);
+    if (!response.ok) throw new Error("Organization data did not load");
+    return response.json();
+  }
+
+  async function prepareOrg22Reader() {
+    try {
+      const index = await readOrg22Json("index.json");
+      if (index.version !== 1 || index.rows !== 28977 || index.organizations.length !== 68)
+        throw new Error("Unexpected organization index");
+      return {index, labels: new Map(index.organizations.map(row => [row[1], row])), queues: new Map()};
+    } catch {
+      return {unavailable: true};
+    }
+  }
+
+  function loadOrg22Rows(reader, org, onReady) {
+    const id = org[0];
+    if (!/^[1-9][0-9]?$/.test(id)) return {error: true};
+    if (reader.queues.has(id)) return reader.queues.get(id);
+    const pending = {loading: true};
+    reader.queues.set(id, pending);
+    if (!/^sha256-[A-Za-z0-9+/]{43}=$/.test(org[5])) {
+      Object.assign(pending, {error: true, loading: false});
+      return pending;
+    }
+    readOrg22Json(id + ".json", org[5]).then(shard => {
+      if (shard.organization !== id || !Array.isArray(shard.rows) || shard.rows.length !== org[4])
+        throw new Error("Unexpected organization coverage");
+      const rows = shard.rows.map(([code, key, value, count]) => {
+        const group = shard.groups[code], labels = reader.index.questions[key];
+        if (!group || !labels || !Number.isInteger(value) || value < 0 || value > 100 ||
+            !Number.isInteger(count) || count <= 0) throw new Error("Unexpected survey row");
+        return [[org[1], org[2]], group, [key + ": " + labels[0], key + " : " + labels[1]],
+          labels.slice(2, 4), value, count, org[3]];
+      });
+      Object.assign(pending, {rows, loading: false});
+    }).catch(() => Object.assign(pending, {error: true, loading: false})).finally(onReady);
+    return pending;
+  }
+
   function renderViewWidget(mount, viewEntries, opts) {
+    // Rendering replaces the initial mount classes. Capture its provenance once.
+    const generatedPlacement = mount.classList.contains("gce-placed");
     const uid = "gce-wv-" + ++uidCounter;
     const headingTag = opts.headingTag || "h2";
     const focusTerms = (opts.focus || "")
@@ -205,6 +316,40 @@
       .filter(Boolean);
     const fixedOrgAliases = opts.fixedOrgAliases || null;
     const maxDisplay = opts.maxRows || 150;
+    // Phones: start with a short table and let readers add rows, instead of a
+    // scroll box nested inside the page. Every row stays available.
+    const PHONE_ROWS = 10, PHONE_STEP = 40;
+    const phoneQuery = window.matchMedia ? window.matchMedia("(max-width: 640px)") : null;
+    const isPhone = () => !!(phoneQuery && phoneQuery.matches);
+    let focusAfterRender = null;
+    if (phoneQuery && phoneQuery.addEventListener) phoneQuery.addEventListener("change", () => render());
+
+    const hasAr1 = viewEntries.some(({ id }) => id === "psc_ar1_org_activities");
+    const detailHost = hasAr1 ? document.createElement("div") : null;
+    let detailController;
+    let detailPending;
+
+    function renderAr1Detail(fr) {
+      mount.append(detailHost);
+      if (detailController) {
+        detailController.setLanguage(fr ? "fr" : "en");
+        return;
+      }
+      if (detailPending) return;
+      detailPending = loadAr1Breakdowns().then((reader) => {
+        if (detailHost.parentNode !== mount || !mount.isConnected) return;
+        detailHost.replaceChildren();
+        detailController = reader.mount(detailHost, {
+          organization: opts.fixedOrgEnglish || "",
+          fixedOrganization: Boolean(fixedOrgAliases),
+          lang: isFr(mount) ? "fr" : "en",
+        });
+      }).catch(() => {
+        detailHost.textContent = isFr(mount)
+          ? "La ventilation n’est pas disponible pour le moment."
+          : "Staffing breakdowns are temporarily unavailable.";
+      }).finally(() => { detailPending = undefined; });
+    }
 
     let state = {
       viewIdx: 0,
@@ -212,6 +357,7 @@
       f2: "__init__",
       search: "",
       showAll: false,
+      phoneRows: PHONE_ROWS,
     };
 
     function matchesFixedOrg(row, view) {
@@ -235,7 +381,20 @@
       const fr = isFr(mount);
       const entry = viewEntries[state.viewIdx] || viewEntries[0];
       const view = entry.view;
+      const flowPeriodView = entry.id === "psc_dashboard_org_flows";
+      const isQ1Flow = (row) => flowPeriodView && ["GC-0235", "GC-0236"].includes(row[4]);
+      const q1FlowLabel = fr ? "premier trimestre seulement" : "first quarter only";
       const baseRows = fixedOrgAliases ? view.rows.filter((r) => matchesFixedOrg(r, view)) : view.rows;
+
+      const org22 = entry.id === "pses2022_ee_orgs" && opts.org22;
+      let org22Status;
+      const refreshOrg = orgLabel => {
+        if (viewEntries[state.viewIdx] !== entry || state.f1 === "__all__" ||
+            (orgLabel && state.f1 !== orgLabel) || !mount.isConnected) return;
+        const focused = mount.contains(document.activeElement) ? document.activeElement.id : "";
+        if (focused.startsWith(uid + "-")) focusAfterRender = focused.slice(uid.length + 1);
+        render();
+      };
 
       let f1Opts = [];
       if (view.filterCol !== undefined && view.filterCol !== null && !(fixedOrgAliases && view.filterCol === view.orgCol)) {
@@ -243,6 +402,10 @@
         for (const r of baseRows) {
           const k = cellText(r[view.filterCol], false);
           if (k && !seen.has(k)) seen.set(k, cellText(r[view.filterCol], fr));
+        }
+        if (org22?.index) {
+          seen.clear();
+          for (const [, en, français] of org22.index.organizations) seen.set(en, fr ? français : en);
         }
         f1Opts = Array.from(seen.entries());
         if (state.f1 === "__init__" || (state.f1 !== "__all__" && !seen.has(state.f1))) {
@@ -260,6 +423,31 @@
       }
 
       let rows1 = state.f1 === "__all__" ? baseRows : baseRows.filter((r) => cellText(r[view.filterCol], false) === state.f1);
+
+      const org22All = org22 && state.f1 === "__all__";
+      const org22Notice = org22All ? (fr
+        ? "Cette vue présente 3 733 résultats sélectionnés. Choisissez un organisme pour consulter tous ses résultats publiés."
+        : "This view shows 3,733 selected results. Choose one organization for all its published results.") : "";
+      if (org22 && !org22All) {
+        if (!org22.started) {
+          org22.started = true;
+          org22.loading = true;
+          prepareOrg22Reader().then(data => {
+            Object.assign(org22, data, {loading: false});
+            refreshOrg();
+          });
+        }
+        const activeOrg = org22.labels?.get(state.f1);
+        const pending = activeOrg && loadOrg22Rows(org22, activeOrg, () => refreshOrg(activeOrg[1]));
+        rows1 = pending?.rows || [];
+        if (org22.loading || pending?.loading) {
+          org22Status = fr ? "Chargement des résultats…" : "Loading results…";
+        } else if (!pending || pending.error) {
+          org22Status = fr
+            ? "Les résultats ne se sont pas chargés. Téléchargez le fichier complet ci-dessous."
+            : "The results did not load. Download the complete file below.";
+        }
+      }
 
       let f2Opts = [];
       if (view.filter2Col !== undefined && view.filter2Col !== null && !(fixedOrgAliases && view.filter2Col === view.orgCol)) {
@@ -333,13 +521,20 @@
       const colHeaders = view.cols.map((c) => (fr ? c.fr : c.en));
       const labelIdx = view.labelCol !== undefined && view.labelCol !== null ? view.labelCol : 0;
 
-      const bodyRowsHtml = shown.length
-        ? shown
+      const tableRows = isPhone() && !state.showAll ? filtered.slice(0, Math.min(state.phoneRows, maxDisplay)) : shown;
+      const bodyRowsHtml = tableRows.length
+        ? tableRows
             .map((r) => {
               const focusCls = rowIsFocus(r) ? ' class="is-focus"' : "";
               const cells = view.cols
                 .map((c, idx) => {
-                  const txt = fmtCell(r[idx], c.type, fr);
+                  const hold = view.readerHold;
+                  const held = hold && r[idx] == null && hold.columns.includes(idx)
+                    && cellText(r[0], false) === hold.group
+                    && cellText(r[1], false).split(":")[0].trim() === hold.question;
+                  const txt = held ? (fr ? hold.fr : hold.en) : idx === 1 && isQ1Flow(r)
+                    ? fmtCell(r[idx], c.type, fr) + " · " + q1FlowLabel
+                    : fmtCell(r[idx], c.type, fr);
                   const isNum = c.type === "pct" || c.type === "num" || c.type === "pp" || c.type === "currency";
                   if (idx === labelIdx) {
                     return '<th scope="row">' + esc(txt) + "</th>";
@@ -365,10 +560,22 @@
           "</td></tr>";
 
       const title = fr ? view.titleFr : view.titleEn;
-      const subtitle = fr ? view.subtitleFr : view.subtitleEn;
+      const subtitle = flowPeriodView ? (fr
+        ? "Les entrées et les sorties (GC-0235 et GC-0236) couvrent le premier trimestre seulement, quel que soit l’exercice sélectionné. Il s’agit d’activités, et non d’un nombre de personnes. Les autres séries peuvent couvrir une période différente."
+        : "Inflow and outflow figures (GC-0235 and GC-0236) cover the first quarter only, regardless of the fiscal year selected. They count activities, not people. Other series may cover a different period."
+      ) : (fr ? view.subtitleFr : view.subtitleEn);
       const csvHref = safeHref(view.csvPath);
-      const srcHref = safeHref(view.sourceUrl);
+      const srcHref = placementSourceHref(mount, view, fr, generatedPlacement);
       const srcLabel = fr ? (view.sourceLabelFr || "Source officielle publiée") : (view.sourceLabelEn || "Official published source");
+      const publishedLink = (href, label) => '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
+      const directSources = (Array.isArray(view.sourceLinks) ? view.sourceLinks : []).map((item) => {
+        const href = safeHref(fr ? item?.urlFr : item?.urlEn);
+        const label = fr ? item?.labelFr : item?.labelEn;
+        return href && label ? publishedLink(href, label) : "";
+      }).filter(Boolean);
+      const sourceHtml = directSources.length
+        ? esc(srcLabel) + (fr ? " : " : ": ") + directSources.join(" · ")
+        : (srcHref ? publishedLink(srcHref, srcLabel) : esc(srcLabel));
       const note = fr ? view.noteFr : view.noteEn;
       const regIds = Array.isArray(view.sourceIds) ? view.sourceIds.join(", ") : String(view.sourceIds || "");
 
@@ -406,7 +613,8 @@
             uid +
             '-f1">' +
             (view.filterAllowAll !== false
-              ? '<option value="__all__"' + (state.f1 === "__all__" ? " selected" : "") + ">" + esc(fr ? "Toutes les valeurs" : "All values") + "</option>"
+              ? '<option value="__all__"' + (state.f1 === "__all__" ? " selected" : "") + ">" + esc(org22 ? (fr ? "Tous les organismes (résultats sélectionnés)" : "All organizations (selected results)") :
+                (fr ? "Toutes les valeurs" : "All values")) + "</option>"
               : "") +
             f1Opts
               .map(([k, lbl]) => '<option value="' + esc(k) + '"' + (k === state.f1 ? " selected" : "") + ">" + esc(lbl) + "</option>")
@@ -433,7 +641,7 @@
           : "";
 
       const searchHtml =
-        baseRows.length > 15
+        (org22 ? rows1.length : baseRows.length) > 15
           ? '<div class="gce-wv-field"><label for="' +
             uid +
             '-q">' +
@@ -447,17 +655,36 @@
             '"></div>'
           : "";
 
+      const phoneMore = isPhone() && !state.showAll && filtered.length > Math.min(state.phoneRows, maxDisplay) && state.phoneRows < maxDisplay;
       const moreBtn =
-        !state.showAll && filtered.length > maxDisplay
+        (phoneMore
           ? '<button type="button" class="gce-wv-btn secondary" id="' +
             uid +
-            '-more">' +
+            '-phone-more" aria-controls="' +
+            uid +
+            '-table">' +
+            esc(fr ? "Afficher plus de lignes" : "Show more rows") +
+            "</button>"
+          : "") +
+        (!state.showAll && (filtered.length > maxDisplay || phoneMore)
+          ? '<button type="button" class="gce-wv-btn secondary" id="' +
+            uid +
+            '-more" aria-controls="' +
+            uid +
+            '-table">' +
             esc(fr ? "Afficher les " + filtered.length + " lignes" : "Show all " + filtered.length + " rows") +
             "</button>"
-          : "";
+          : "");
 
       const capId = uid + "-cap";
       mount.className = "gce-wv-block";
+      // Preserve the same AR1 detail controls and selection across parent renders.
+      if (detailHost?.parentNode === mount) detailHost.remove();
+      // A keyboard user may be on a control inside this mount when it redraws (for example a download
+      // link in the placeholder when the data finishes loading). Remember it so focus is not dropped
+      // to the top of the page.
+      const hadFocus = mount.contains(document.activeElement) ? document.activeElement : null;
+      const hadFocusId = hadFocus && hadFocus.id && hadFocus.id.startsWith(uid + "-") ? hadFocus.id.slice(uid.length + 1) : "";
       mount.innerHTML =
         '<div class="gce-wv-head"><' +
         headingTag +
@@ -469,17 +696,17 @@
         (subtitle ? "<p>" + esc(subtitle) + "</p>" : "") +
         "</div>" +
         (viewSelHtml || f1Html || f2Html || searchHtml ? '<div class="gce-wv-controls">' + viewSelHtml + f1Html + f2Html + searchHtml + "</div>" : "") +
-        barsHtml +
-        '<p class="gce-wv-meta">' +
+        barsHtml + (org22Notice ? '<p class="gce-wv-note">' + esc(org22Notice) + "</p>" : "") +
+        '<p class="gce-wv-meta" id="' + uid + '-meta" aria-live="polite">' +
         esc(
-          fr
-            ? "Affichage de " + shown.length + " sur " + filtered.length + " lignes correspondantes."
-            : "Showing " + shown.length + " of " + filtered.length + " matching rows."
+          org22Status || (fr
+            ? "Affichage de " + tableRows.length + " sur " + filtered.length + " lignes correspondantes."
+            : "Showing " + tableRows.length + " of " + filtered.length + " matching rows.")
         ) +
         "</p>" +
-        '<div class="gce-wv-scroll" tabindex="0" role="region" aria-labelledby="' +
+        (org22Status ? "" : '<div class="gce-wv-scroll" tabindex="0" role="region" aria-labelledby="' +
         capId +
-        '"><table class="gce-wv-table"><caption id="' +
+        '"><table class="gce-wv-table"' + (view.noVisual === true ? " data-no-visual" : "") + ' id="' + uid + '-table"><caption id="' +
         capId +
         '">' +
         esc(title) +
@@ -487,36 +714,39 @@
         colHeaders.map((h) => '<th scope="col">' + esc(h) + "</th>").join("") +
         "</tr></thead><tbody>" +
         bodyRowsHtml +
-        "</tbody></table></div>" +
-        '<div class="gce-wv-actions"><button type="button" class="gce-wv-btn" id="' +
+        "</tbody></table></div>") +
+        '<div class="gce-wv-actions">' + (org22Status ? "" : '<button type="button" class="gce-wv-btn" id="' +
         uid +
         '-dl">' +
-        esc(fr ? "Télécharger les lignes affichées (CSV)" : "Download displayed rows (CSV)") +
-        "</button>" +
+        esc(fr ? "Télécharger les lignes filtrées (CSV)" : "Download filtered rows (CSV)") +
+        "</button>") +
         (csvHref
           ? '<a class="gce-wv-btn secondary" href="' +
             esc(csvHref) +
             '" download>' +
-            esc(fr ? "Télécharger le CSV complet vérifié" : "Download full verified CSV") +
+            esc(fr ? "Télécharger le jeu de données complet (CSV)" : "Download entire dataset (CSV)") +
             "</a>"
           : "") +
         moreBtn +
         "</div>" +
         '<p class="gce-wv-note">' +
         (note ? esc(note) + " " : "") +
-        (srcHref ? '<a href="' + esc(srcHref) + '" target="_blank" rel="noopener noreferrer">' + esc(srcLabel) + "</a>" : esc(srcLabel)) +
+        sourceHtml +
         (regIds ? " (" + esc(regIds) + ")." : ".") +
         "</p>";
       if (fr) frTypo(mount);
+      if (entry.id === "psc_ar1_org_activities") renderAr1Detail(fr);
 
       const selV = document.getElementById(uid + "-view");
       if (selV) {
         selV.addEventListener("change", () => {
           state.viewIdx = Number(selV.value) || 0;
+          if (opts.org22 && viewEntries[state.viewIdx]?.id === "pses2022_ee_orgs") focusAfterRender = "view";
           state.f1 = "__init__";
           state.f2 = "__init__";
           state.search = "";
           state.showAll = false;
+          state.phoneRows = PHONE_ROWS;
           render();
         });
       }
@@ -524,8 +754,10 @@
       if (sel1) {
         sel1.addEventListener("change", () => {
           state.f1 = sel1.value;
+          if (org22) focusAfterRender = "f1";
           state.f2 = "__init__";
           state.showAll = false;
+          state.phoneRows = PHONE_ROWS;
           render();
         });
       }
@@ -534,6 +766,7 @@
         sel2.addEventListener("change", () => {
           state.f2 = sel2.value;
           state.showAll = false;
+          state.phoneRows = PHONE_ROWS;
           render();
         });
       }
@@ -542,6 +775,7 @@
         qIn.addEventListener("input", () => {
           state.search = qIn.value;
           state.showAll = false;
+          state.phoneRows = PHONE_ROWS;
           render();
           const nextIn = document.getElementById(uid + "-q");
           if (nextIn) {
@@ -554,15 +788,50 @@
       if (moreEl) {
         moreEl.addEventListener("click", () => {
           state.showAll = true;
+          focusAfterRender = "meta";
           render();
         });
+      }
+      const phoneMoreEl = document.getElementById(uid + "-phone-more");
+      if (phoneMoreEl) {
+        phoneMoreEl.addEventListener("click", () => {
+          state.phoneRows += PHONE_STEP;
+          focusAfterRender = "phone-more";
+          render();
+        });
+      }
+      if (!focusAfterRender && hadFocus && !mount.contains(document.activeElement)) {
+        const same = hadFocusId && document.getElementById(uid + "-" + hadFocusId);
+        if (same) {
+          same.focus({preventScroll: true});
+        } else {
+          const firstControl = mount.querySelector("select,button,a[href],input:not([type=hidden])");
+          if (firstControl) firstControl.focus({preventScroll: true});
+        }
+      }
+      if (focusAfterRender) {
+        // Keep keyboard and screen reader users where they were after the table grows.
+        const target = document.getElementById(uid + "-" + focusAfterRender) || document.getElementById(uid + "-more") || document.getElementById(uid + "-meta");
+        focusAfterRender = null;
+        if (target) {
+          if (target.tagName === "P") target.setAttribute("tabindex", "-1");
+          target.focus({preventScroll: true});
+        }
       }
       const dlEl = document.getElementById(uid + "-dl");
       if (dlEl) {
         dlEl.addEventListener("click", () => {
           const rowsOut = filtered.map((r) => view.cols.map((_, idx) => rawExportVal(r[idx], fr)));
           const fname = "GC-Equity-" + entry.id + "-" + (fr ? "fr" : "en") + ".csv";
-          downloadCsv(fname, colHeaders, rowsOut);
+          if (filtered.some(isQ1Flow)) {
+            const periodHeader = fr ? "Période des données" : "Reporting period";
+            const qualified = rowsOut.map((row, idx) => [
+              ...row, isQ1Flow(filtered[idx]) ? q1FlowLabel : ""
+            ]);
+            downloadCsv(fname, [...colHeaders, periodHeader], qualified);
+          } else {
+            downloadCsv(fname, colHeaders, rowsOut);
+          }
         });
       }
     }
@@ -595,6 +864,7 @@
       });
       if (!pairs.length && waveAttr) waveKeys.add(waveAttr);
       try {
+        await ensureSummaryPaths(Array.from(waveKeys));
         const loaded = {};
         await Promise.all(
           Array.from(waveKeys)
@@ -616,7 +886,22 @@
           }
         }
         if (entries.length) {
+          let org22;
+          const orgEntry = m.hasAttribute("data-gce-full-pses2022-organizations") &&
+            entries.find(entry => entry.id === "pses2022_ee_orgs");
+          if (orgEntry) {
+            org22 = {};
+            orgEntry.view = {...orgEntry.view, barCol: null, noVisual: true,
+              subtitleEn: "Choose one organization for its full published 2022–23 results, or all organizations for selected results.",
+              subtitleFr: "Choisissez un organisme pour consulter tous ses résultats publiés de 2022-2023, ou tous les organismes pour des résultats sélectionnés.",
+              noteEn: "Counts are responses to each question. Unpublished results are not listed. A published zero is shown as zero.",
+              noteFr: "Les nombres correspondent aux réponses à chaque question. Les résultats non publiés ne sont pas affichés. Un zéro publié est affiché comme zéro.",
+              sourceLinks: [{urlEn: "https://open.canada.ca/data/en/dataset/a534300a-61e0-44f2-a309-d7441c137345",
+                urlFr: "https://ouvert.canada.ca/data/fr/dataset/a534300a-61e0-44f2-a309-d7441c137345",
+                labelEn: "Public Service Employee Survey open data", labelFr: "Données ouvertes du Sondage auprès des fonctionnaires fédéraux"}]};
+          }
           renderViewWidget(m, entries, {
+            org22,
             headingTag: m.getAttribute("data-gce-heading") || "h2",
             focus: m.getAttribute("data-gce-focus") || "",
           });
@@ -642,7 +927,14 @@
       if (org.id === "elections-canada") aliases.push("Office of the Chief Electoral Officer");
       const normAliases = new Set(aliases.map(nm));
       const matched = [];
+      // A view already placed on this page by an explicit mount is not listed a second time.
       const seenKey = new Set();
+      for (const m of document.querySelectorAll(".gce-wave-mount")) {
+        const waveAttr = (m.getAttribute("data-gce-wave") || "").trim();
+        for (const sp of (m.getAttribute("data-gce-views") || "").split(",").map((x) => x.trim()).filter(Boolean)) {
+          seenKey.add(sp.includes(":") ? sp : waveAttr + ":" + sp);
+        }
+      }
       for (const [normOrg, refs] of Object.entries(deptIdx.orgs || {})) {
         if (normAliases.has(normOrg)) {
           for (const ref of refs) {
@@ -684,6 +976,7 @@
           btn.textContent = isFr(box) ? "Chargement des données vérifiées..." : "Loading verified datasets...";
         }
         try {
+          await ensureSummaryPaths(Array.from(new Set(matched.map((x) => x[0]))));
           const waveKeys = Array.from(new Set(matched.map((x) => x[0]))).filter((k) => WAVE_PATHS[k]);
           const loaded = {};
           await Promise.all(
@@ -698,7 +991,7 @@
             }
           }
           if (entries.length) {
-            renderViewWidget(box, entries, { headingTag: "h2", fixedOrgAliases: aliases });
+            renderViewWidget(box, entries, { headingTag: "h2", fixedOrgAliases: aliases, fixedOrgEnglish: org.en });
           }
         } catch (_err) {
           renderPrompt();
@@ -707,6 +1000,10 @@
 
       depthRoot.insertAdjacentElement("afterend", box);
       renderPrompt();
+      // Keep the prompt in the page language until the reader loads the tables, which follow the language themselves.
+      new MutationObserver(() => {
+        if (box.querySelector(".gce-wv-actions #gce-dept-waves-load:not([disabled])")) renderPrompt();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
       if (new URLSearchParams(location.search).get("waves") === "1") {
         loadAndShow();
       }

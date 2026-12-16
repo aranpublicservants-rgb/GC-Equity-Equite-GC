@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -50,6 +50,7 @@ jobs:
               'assets/department-profile-index.json',
               'scripts/apply-shared-shell.py',
               'scripts/audit-department-builder-drift.py',
+              'scripts/compare-department-builder-drift.py',
               'scripts/build-department-pages.py',
               'scripts/patch-department-evidence-gap-key.py',
           }
@@ -83,6 +84,16 @@ jobs:
           PY
       - name: Verify the rendered department-page contract
         run: python3 scripts/check-all-department-pages.py
-      - name: Review legacy builder drift in an isolated checkout
+      - name: Review legacy builder drift against the base commit
         if: steps.syntax.outputs.deep_department_audit == 'true'
-        run: python3 scripts/audit-department-builder-drift.py --output "${RUNNER_TEMP}/department-builder-review.json"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          python3 scripts/compare-department-builder-drift.py --base "$BASE_SHA" --output-dir "${RUNNER_TEMP}/department-builder-review"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.syntax.outputs.deep_department_audit == 'true'
+        with:
+          name: department-builder-review
+          path: ${{ runner.temp }}/department-builder-review
+          if-no-files-found: warn

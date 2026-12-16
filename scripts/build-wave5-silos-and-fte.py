@@ -60,6 +60,7 @@ SRC_FETT_M = "data/public-source-archive-2026-11-24/fett-monthly-20260915.xlsx"
 SRC_DRR_FTE_EN = "data/public-source-archive-2026-11-24/drr-actual-fte-2017-18-en.csv"
 SRC_DRR_FTE_FR = "data/public-source-archive-2026-11-24/drr-actual-fte-2017-18-fr.csv"
 SRC_PROG_FTE = "data/public-source-archive-2026-11-24/federal-programs-actual-planned-employees.csv"
+NOT_PUBLISHED = ["Not published", "Non publié"]
 SRC_RBPO_20_EN = "data/public-source-archive-2026-11-24/rbpo-rppo-2020-21-to-2025-26-en.csv"
 SRC_RBPO_20_FR = "data/register-gaps-2026-11/u-985103c2cc5349e1/rbpo_rppo_fr.csv.gz"
 SRC_RBPO_18_EN = "data/public-source-archive-2026-11-24/rbpo-rppo-2018-to-2021-en.csv"
@@ -334,28 +335,42 @@ def build_employment_only_fte_and_tbs_pop():
     drr_en = read_csv_dicts(ROOT / SRC_DRR_FTE_EN)
     drr_fr = read_csv_dicts(ROOT / SRC_DRR_FTE_FR)
     _ = len(drr_fr)
-    org_fte_17 = defaultdict(lambda: [0.0, 0.0])
+    # [planned sum, actual sum, planned values seen, actual values seen]; a blank
+    # source cell is never added as 0 (an organization with no published value
+    # gets a blank cell, as in the source).
+    org_fte_17 = defaultdict(lambda: [0.0, 0.0, 0, 0])
     for r in drr_en:
         oe = clean_text(r.get("Name of the Organization"))
         pf = parse_num(r.get("2017-18 Planned FTE"))
         af = parse_num(r.get("2017-18 Actual FTE"))
         if oe:
-            org_fte_17[oe][0] += (pf or 0.0)
-            org_fte_17[oe][1] += (af or 0.0)
-    for oe, (pf, af) in sorted(org_fte_17.items()):
-        fte_full.append(["GC-0358/GC-0359", "InfoBase DRR FTE (2017-18)", "InfoBase RRM ETP (2017-2018)", oe, fr_map.get(oe, oe), "2017-2018", "Planned vs Actual FTE", "ETP prévus c. réels", round(pf, 1), round(af, 1)])
+            if pf is not None:
+                org_fte_17[oe][0] += pf
+                org_fte_17[oe][2] += 1
+            if af is not None:
+                org_fte_17[oe][1] += af
+                org_fte_17[oe][3] += 1
+    for oe, (pf, af, pn, an) in sorted(org_fte_17.items()):
+        fte_full.append(["GC-0358/GC-0359", "InfoBase DRR FTE (2017-18)", "InfoBase RRM ETP (2017-2018)", oe, fr_map.get(oe, oe), "2017-2018", "Planned vs Actual FTE", "ETP prévus c. réels", round(pf, 1) if pn else "", round(af, 1) if an else ""])
 
     # GC-0360 (federal-programs-actual-planned-employees.csv — FTEs only)
-    p_agg = defaultdict(lambda: [0.0, 0.0])
+    # The actual FTE column in programs_ftes.csv is named "fte" (there is no
+    # "fte_actual" column). Checked: for 2020 to 2024, its organization totals
+    # equal GC-0361 actual_ftes for the fiscal year starting in "year" (441 of 441).
+    p_agg = defaultdict(lambda: [0.0, 0.0, 0, 0])
     for r in read_csv_dicts(ROOT / SRC_PROG_FTE):
         yr, dc = clean_text(r.get("year")), clean_text(r.get("dept_code"))
-        pf, af = parse_num(r.get("fte_planned_1")), parse_num(r.get("fte_actual"))
+        pf, af = parse_num(r.get("fte_planned_1")), parse_num(r.get("fte"))
         if yr and dc and (pf is not None or af is not None):
-            p_agg[(yr, dc)][0] += (pf or 0.0)
-            p_agg[(yr, dc)][1] += (af or 0.0)
-    for (yr, dc), (pf, af) in sorted(p_agg.items()):
+            if pf is not None:
+                p_agg[(yr, dc)][0] += pf
+                p_agg[(yr, dc)][2] += 1
+            if af is not None:
+                p_agg[(yr, dc)][1] += af
+                p_agg[(yr, dc)][3] += 1
+    for (yr, dc), (pf, af, pn, an) in sorted(p_agg.items()):
         if yr >= "2015":
-            fte_full.append(["GC-0360", "InfoBase Program FTE", "InfoBase ETP par programme", dc, dc, yr, "Planned vs Actual FTE", "ETP prévus c. réels", round(pf, 1), round(af, 1)])
+            fte_full.append(["GC-0360", "InfoBase Program FTE", "InfoBase ETP par programme", dc, dc, yr, "Planned vs Actual FTE", "ETP prévus c. réels", round(pf, 1) if pn else "", round(af, 1) if an else ""])
 
     # GC-0361/0362 & GC-0366/0367 (RBPO/RPPO — STRICTLY planned_ftes_1 & actual_ftes ONLY! ZERO spending!)
     for reg_en, reg_fr, p_en, p_fr, fy_col in [
@@ -365,7 +380,10 @@ def build_employment_only_fte_and_tbs_pop():
         en_r = read_csv_dicts(ROOT / p_en)
         fr_r = read_csv_dicts(ROOT / p_fr)
         fr_org_by_id = {clean_text(x.get("organization_id")): clean_text(x.get("organization")) for x in fr_r if x.get("organization_id")}
-        rb_agg = defaultdict(lambda: [0.0, 0.0])
+        # [planned sum, actual sum, planned values seen, actual values seen].
+        # A blank source cell means "not published" (for example 2025-26 actuals,
+        # which are reported after the fiscal year ends). It is never added as 0.
+        rb_agg = defaultdict(lambda: [0.0, 0.0, 0, 0])
         rb_fr_name = {}
         for r in en_r:
             fy = clean_text(r.get(fy_col))
@@ -374,14 +392,22 @@ def build_employment_only_fte_and_tbs_pop():
             pf = parse_num(r.get("planned_ftes_1"))
             af = parse_num(r.get("actual_ftes"))
             if fy and oe and (pf is not None or af is not None):
-                rb_agg[(fy, oe)][0] += (pf or 0.0)
-                rb_agg[(fy, oe)][1] += (af or 0.0)
+                if pf is not None:
+                    rb_agg[(fy, oe)][0] += pf
+                    rb_agg[(fy, oe)][2] += 1
+                if af is not None:
+                    rb_agg[(fy, oe)][1] += af
+                    rb_agg[(fy, oe)][3] += 1
                 rb_fr_name[oe] = fr_org_by_id.get(oid) or fr_map.get(oe, oe)
-        for (fy, oe), (pf, af) in sorted(rb_agg.items()):
+        for (fy, oe), (pf, af, pn, an) in sorted(rb_agg.items()):
             of = rb_fr_name.get(oe, oe)
-            fte_full.append([f"{reg_en}/{reg_fr}", "InfoBase RBPO FTE only", "InfoBase RPPO ETP seulement", oe, of, fy, "Planned vs Actual FTE", "ETP prévus c. réels", round(pf, 1), round(af, 1)])
+            pf_full = round(pf, 1) if pn else ""
+            af_full = round(af, 1) if an else ""
+            fte_full.append([f"{reg_en}/{reg_fr}", "InfoBase RBPO FTE only", "InfoBase RPPO ETP seulement", oe, of, fy, "Planned vs Actual FTE", "ETP prévus c. réels", pf_full, af_full])
             if reg_en == "GC-0361" and fy >= "2022-2023":
-                fte_compact.append([[oe, of], fy, ["InfoBase Planned vs Actual FTE", "InfoBase ETP prévus c. réels"], round(pf, 1), round(af, 1), reg_en])
+                pf_view = round(pf, 1) if pn else NOT_PUBLISHED
+                af_view = round(af, 1) if an else NOT_PUBLISHED
+                fte_compact.append([[oe, of], fy, ["InfoBase Planned vs Actual FTE", "InfoBase ETP prévus c. réels"], pf_view, af_view, reg_en])
 
     # 4. Non-held TBS March 2026 FPS Population tables
     for reg_id, dim_e, dim_f, rel in TBS_POP_SAFE:
@@ -403,6 +429,79 @@ def build_employment_only_fte_and_tbs_pop():
                 tbs_compact.append([yr, [dim_e, dim_f], [cat or "Total FPS", cat or "Total FPF"], val, reg_id])
 
     return fte_full, fte_compact, tbs_full, tbs_compact
+
+
+def build_historical_infobase_fte_view(fte_full):
+    """Keep the available fiscal FTE rows and put the RCMP coverage notes in each export."""
+    periods = {"2018": "2018-2019", "2019": "2019-2020"}
+    rcmp = "Royal Canadian Mounted Police"
+    coverage = {
+        ("2018", rcmp): [
+            "Internal Services only. Not the RCMP total. Do not compare with 2019-20.",
+            "Services internes seulement. Ce n’est pas le total de la GRC. Ne pas comparer avec 2019-2020.",
+        ],
+        ("2019", rcmp): [
+            "The RCMP report lists 30,067 planned FTEs. The sum in InfoBase is 30,066. Both sources report 31,119 actual FTEs.",
+            "Le rapport de la GRC indique 30 067 ETP prévus. La somme dans InfoBase est de 30 066. Les deux sources indiquent 31 119 ETP réels.",
+        ],
+    }
+    rows = []
+    for row in fte_full:
+        if row[0] != "GC-0366/GC-0367" or row[5] not in periods:
+            continue
+        rows.append([
+            [row[3], row[4]], periods[row[5]],
+            float(row[8]) if row[8] not in ("", None) else None,
+            float(row[9]) if row[9] not in ("", None) else None,
+            coverage.get((row[5], row[3]), ["Available InfoBase rows", "Lignes disponibles dans InfoBase"]), row[0],
+        ])
+    return {
+        "noVisual": True,
+        "titleEn": "Older planned and actual FTEs by organization (2018-19 and 2019-20)",
+        "titleFr": "ETP prévus et réels par organisme (2018-2019 et 2019-2020)",
+        "subtitleEn": "Full-time equivalents (FTEs) calculated from available GC InfoBase rows. They measure work in full-time units, not the number of employees.",
+        "subtitleFr": "Équivalents temps plein (ETP) calculés à partir des lignes disponibles dans InfoBase du GC. Ils mesurent le travail en unités de temps plein, et non le nombre de personnes employées.",
+        "sourceIds": ["GC-0366", "GC-0367"],
+        "sourceLinks": [
+            {
+                "labelEn": "Treasury Board source and definitions",
+                "labelFr": "Source et définitions du Conseil du Trésor",
+                "urlEn": "https://open.canada.ca/data/en/dataset/b15ee8d7-2ac0-4656-8330-6c60d085cda8",
+                "urlFr": "https://ouvert.canada.ca/data/fr/dataset/b15ee8d7-2ac0-4656-8330-6c60d085cda8",
+            },
+            {
+                "labelEn": "RCMP 2018-19 results report: human resources",
+                "labelFr": "Rapport de la GRC 2018-2019 : ressources humaines",
+                "urlEn": "https://publications.gc.ca/collections/collection_2020/grc-rcmp/PS61-35-2019-eng.pdf#page=36",
+                "urlFr": "https://publications.gc.ca/collections/collection_2020/grc-rcmp/PS61-35-2019-fra.pdf#page=38",
+            },
+            {
+                "labelEn": "RCMP 2019-20 results report: human resources",
+                "labelFr": "Rapport de la GRC 2019-2020 : ressources humaines",
+                "urlEn": "https://publications.gc.ca/collections/collection_2020/grc-rcmp/PS61-35-2020-eng.pdf#page=43",
+                "urlFr": "https://publications.gc.ca/collections/collection_2020/grc-rcmp/PS61-35-2020-fra.pdf#page=49",
+            },
+        ],
+        "noteEn": "Planned FTEs are estimates. Actual FTEs are reported results. Check the coverage column before comparing years. Do not add these figures to monthly or quarterly PBO figures. Some organization names appear in English where the source file does not supply a French name. The filtered download includes the coverage notes.",
+        "noteFr": "Les ETP prévus sont des estimations. Les ETP réels sont les résultats déclarés. Vérifiez la colonne sur la portée des données avant de comparer les exercices. N’additionnez pas ces chiffres aux données mensuelles ou trimestrielles du DPB. Certains noms d’organisme s’affichent en anglais si le fichier source ne fournit pas de nom en français. Le téléchargement des résultats filtrés comprend les notes sur la portée.",
+        "csvPath": "data/wave5-silos-fte-2026-12/employment-only-fte-pbo-and-infobase.csv",
+        "filterCol": 1,
+        "filterDefault": "2018-2019",
+        "filterLabelEn": "Fiscal year",
+        "filterLabelFr": "Exercice",
+        "filter2Col": 0,
+        "filter2LabelEn": "Organization",
+        "filter2LabelFr": "Organisme",
+        "cols": [
+            {"en": "Organization", "fr": "Organisme", "type": "text"},
+            {"en": "Fiscal year", "fr": "Exercice", "type": "year"},
+            {"en": "Planned FTEs", "fr": "ETP prévus", "type": "num"},
+            {"en": "Actual FTEs", "fr": "ETP réels", "type": "num"},
+            {"en": "Coverage", "fr": "Portée des données", "type": "text"},
+            {"en": "Register IDs", "fr": "Identifiants du registre", "type": "text"},
+        ],
+        "rows": rows,
+    }
 
 
 def main():
@@ -606,8 +705,8 @@ def main():
                 "sourceLabelEn": "PBO Federal Employment Tracking Tool & GC InfoBase (FTE columns only)",
                 "sourceLabelFr": "Outil de suivi de l'emploi fédéral du DPB et InfoBase du GC (ETP seulement)",
                 "csvPath": "data/wave5-silos-fte-2026-12/employment-only-fte-pbo-and-infobase.csv",
-                "noteEn": "Strictly employment headcount and FTE metrics only. All spending/expenditure columns and GC-0515 are excluded by site policy.",
-                "noteFr": "Effectifs et ETP strictement. Toutes les colonnes de dépenses et GC-0515 sont exclus selon la politique du site.",
+                "noteEn": "Strictly employment headcount and FTE metrics only. All spending/expenditure columns and GC-0515 are excluded by site policy. \"Not published\" means the InfoBase results file used for these rows (GC-0361) leaves the actual FTE blank for 2025-26. It does not mean zero.",
+                "noteFr": "Effectifs et ETP strictement. Toutes les colonnes de dépenses et GC-0515 sont exclus selon la politique du site. «\u00a0Non publié\u00a0» signifie que le fichier de résultats d'InfoBase utilisé pour ces lignes (GC-0361) ne contient pas les ETP réels de 2025-2026. Cela ne signifie pas zéro.",
                 "orgCol": 0,
                 "filterCol": 0,
                 "filterLabelEn": "Organization",
@@ -657,6 +756,7 @@ def main():
                 ],
                 "rows": tbs_compact,
             },
+            "infobase_historical_fiscal_fte": build_historical_infobase_fte_view(fte_full),
         },
     }
 

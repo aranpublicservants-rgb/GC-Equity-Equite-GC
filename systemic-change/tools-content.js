@@ -153,7 +153,7 @@ window.GCE_TOOLS = {
    ]
   },
   "hr-process-toolkit": {
-   "href": "hr-process-toolkit/",
+   "href": "decision-tools/?tool=hr-process-toolkit",
    "title": [
     "Make hiring and workplace processes fairer",
     "Rendre les processus d’embauche et de travail plus équitables"
@@ -164,7 +164,7 @@ window.GCE_TOOLS = {
    ]
   },
   "managers-equity-toolkit": {
-   "href": "managers-equity-toolkit/",
+   "href": "decision-tools/?tool=managers-equity-toolkit",
    "title": [
     "Help managers remove barriers",
     "Aider les gestionnaires à éliminer les obstacles"
@@ -175,7 +175,7 @@ window.GCE_TOOLS = {
    ]
   },
   "decision-equity-check": {
-   "href": "decision-equity-check/",
+   "href": "decision-tools/?tool=decision-equity-check",
    "title": [
     "Check whether a decision is fair",
     "Vérifier si une décision est équitable"
@@ -186,7 +186,7 @@ window.GCE_TOOLS = {
    ]
   },
   "commitments-tracker": {
-   "href": "commitments-tracker/",
+   "href": "../call-to-action.html#commitments-tracker",
    "title": [
     "Track promised changes and results",
     "Suivre les changements promis et les résultats"
@@ -239,8 +239,8 @@ window.GCE_TOOLS = {
     "Outils pour rendre les milieux de travail plus équitables"
    ],
    "intro": [
-    "Nine tools for finding barriers in published data, reviewing HR processes and decisions, comparing with other countries, and following commitments in the federal public service.",
-    "Neuf outils pour repérer les obstacles dans les données publiées, examiner les processus et les décisions de RH, comparer avec d’autres pays et suivre les engagements dans la fonction publique fédérale."
+    "Find barriers in published data, review workplace processes and decisions, track commitments, record equity work and explore public service equity in Canada and other countries.",
+    "Repérez les obstacles dans les données publiées, examinez les processus et les décisions en milieu de travail, suivez les engagements, consignez le travail en matière d’équité et explorez l’équité dans les fonctions publiques du Canada et d’autres pays."
    ],
    "sections": [
     {
@@ -3038,11 +3038,11 @@ window.GCE_TOOLS = {
   };
   const items = group.items.map(it => { const k = it.id.replace(/^decision-/, ""); return Object.assign({}, it, { id: "sim-" + k, links: LINKS[k] }); });
   T.tools["equity-impact-simulator"] = {
-    href: "equity-impact-simulator/",
+    href: "decision-tools/?tool=equity-impact-simulator",
     title: ["Compare the possible effects of decisions", "Comparer les effets possibles des décisions"],
     intro: [
-      "Rate two options for a proposed decision side by side across four scenarios, and record the mitigation. It is a qualitative scenario assessment, not a prediction or a validated risk score.",
-      "Évaluer côte à côte deux options pour une décision proposée selon quatre scénarios, et consigner l’atténuation. C’est une évaluation qualitative de scénarios, non une prévision ni un score de risque validé."
+      "Compare two options for a workplace decision. For each scenario, record your concerns and what you would do to reduce the risk. The tool does not predict outcomes or score risk.",
+      "Comparez deux options pour une décision en milieu de travail. Pour chaque scénario, notez vos préoccupations et ce que vous feriez pour réduire le risque. L’outil ne prédit pas les résultats et ne calcule pas de cote de risque."
     ]
   };
   const at = T.order.indexOf("decision-equity-check") + 1;
@@ -3071,8 +3071,8 @@ window.GCE_TOOLS = {
       type: "record",
       title: ["Create a record", "Produire une fiche"],
       intro: [
-        "The record lists each scenario with the rating of each option, and the mitigation for scenarios you assessed.",
-        "La fiche présente chaque scénario avec l’évaluation de chaque option, et l’atténuation pour les scénarios évalués."
+        "The record lists both ratings for each scenario, along with any actions you entered to reduce the risk.",
+        "La fiche présente les deux évaluations pour chaque scénario, ainsi que les mesures que vous avez saisies pour réduire le risque."
       ]
     }],
     limits: [
@@ -3081,3 +3081,16 @@ window.GCE_TOOLS = {
     ]
   };
 })(window.GCE_TOOLS);
+/* One page holds the four tools for reviewing decisions and processes, one tab each. */
+window.GCE_TOOLS.tabPages = {
+  "decision-tools": {
+    tabs: ["decision-equity-check", "equity-impact-simulator", "managers-equity-toolkit", "hr-process-toolkit"],
+    title: ["Tools to review decisions and processes", "Outils pour examiner les décisions et les processus"],
+    intro: [
+      "Four tools in one place: check whether a decision is fair, compare two options, help managers respond to common situations, and review hiring and workplace processes. Choose a tab. What you type stays in this browser tab.",
+      "Quatre outils au même endroit : vérifier si une décision est équitable, comparer deux options, aider les gestionnaires à réagir aux situations courantes et examiner les processus d’embauche et de travail. Choisissez un onglet. Ce que vous saisissez reste dans cet onglet du navigateur."
+    ]
+  }
+};
+/* Tools shown as a section of another page of the site (address from the site root). */
+window.GCE_TOOLS.embeddedIn = { "commitments-tracker": "call-to-action.html" };

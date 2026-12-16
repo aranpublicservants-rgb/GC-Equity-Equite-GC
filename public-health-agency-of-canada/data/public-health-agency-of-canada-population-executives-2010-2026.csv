@@ -1,0 +1,18 @@
+year,department_en,department_fr,gc0102_code,gc0102_name_en,universe_en,universe_fr,total_population,total_calculated,non_executives,ex_01,ex_02,ex_03,ex_04,ex_05,executives,executives_calculated,exec_share_pct,exec_share_calculated,row_status
+2010,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,2800,yes,2730,36,20,11,2,1,70,,2.5,yes,published
+2011,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,2897,yes,2818,43,21,11,3,1,79,,2.73,yes,published
+2012,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,Not published,,2702,40,21,13,3,Not published,77,,Not published,,partially published
+2013,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,Not published,,2088,39,20,14,2,Not published,75,,Not published,,partially published
+2014,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,Not published,,2106,34,18,15,2,Not published,69,,Not published,,partially published
+2015,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,Not published,,2119,34,16,14,3,Not published,67,,Not published,,partially published
+2016,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,Not published,,2150,38,17,17,1,Not published,73,,Not published,,partially published
+2017,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,Not published,,2160,37,19,17,1,Not published,74,,Not published,,partially published
+2018,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,2159,yes,2092,38,11,16,1,1,67,,3.1,yes,published
+2019,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,2379,yes,2308,42,13,14,1,1,71,,2.98,yes,published
+2020,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,2340,yes,2269,38,15,13,3,2,71,,3.03,yes,published
+2021,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,3281,yes,3178,49,23,22,5,4,103,,3.14,yes,published
+2022,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,4254,yes,4133,51,30,29,10,1,121,,2.84,yes,published
+2023,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,4211,yes,4082,52,35,34,7,1,129,,3.06,yes,published
+2024,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,Not published,,4124,62,25,32,8,Not published,127,,Not published,,partially published
+2025,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,Not published,,3260,54,25,28,5,Not published,112,,Not published,,partially published
+2026,Public Health Agency of Canada,Agence de la santé publique du Canada,070,Public Health Agency of Canada,CPA,APC,2877,yes,2794,41,20,16,5,1,83,,2.88,yes,published

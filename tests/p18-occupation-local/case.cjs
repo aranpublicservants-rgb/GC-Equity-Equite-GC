@@ -1,0 +1,83 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const {createHash}=require('node:crypto');
+const route='barrier-comparisons/';
+const anchor='#occupation-discrimination-2022-23';
+const raw='data/gc-0056-national-q64-by-occupation-2022-23.csv';
+const html='1e528f41695fa525fd930e1999a0918d436a4c62';
+const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const receipt=b=>createHash('sha256').update(b).digest('hex');
+function loopback(base){
+ const url=new URL(base);
+ assert.equal(url.protocol,'http:');
+ assert.ok(['127.0.0.1','[::1]'].includes(url.hostname));
+ assert.equal(url.username+url.password+url.search+url.hash,'');
+ assert.ok(url.pathname.endsWith('/'));
+ return url;
+}
+async function verifyGC0056({page,base,width,lang,rawBytes}){
+ const root=loopback(base);
+ assert.ok([320,390,1280].includes(width));assert.ok(['en','fr'].includes(lang));
+ assert.equal(receipt(rawBytes),'83de2c76e85d188b6cf7e9ec4bbb1845565b34a1c5c054a08bf03ba99598d916');
+ const url=new URL(route,root);url.searchParams.set('lang',lang);url.hash=anchor;
+ const res=await page.goto(url.href);assert.equal(res.status(),200);assert.equal(blob(await res.body()),html);
+ const section=page.locator(anchor), select=section.locator('#gc0056-occupation');
+ await select.waitFor({state:'visible'});
+ const full=section.locator('a[download]:visible');
+ assert.equal((await full.innerText()).trim(),lang==='fr'?'Télécharger le tableau complet (CSV)':'Download this full table (CSV)');
+ assert.match(await section.innerText(),lang==='fr'?/113 groupes professionnels.*Trois groupes de la source ne sont pas inclus.*codes professionnels/s:/113 occupational groups.*Three groups from the source are not included.*occupational codes/s);
+ const rows=section.locator('tbody tr');
+ assert.equal(await rows.count(),113);
+ assert.equal(await select.locator('option').count(),114);
+ for (const code of ['094','096','102']) assert.equal(await select.locator('option[value="'+code+'"]').count(),0);
+ assert.equal(await page.locator('#'+lang+'-occupational-barriers:visible').count(),1);
+ assert.equal(await page.locator('#wave6-hist + #wave6-period-note').count(),1);
+ const link=section.locator('a[href="../'+raw+'"]');
+ assert.equal(await link.evaluate(a=>a.href),new URL(raw,root).href);
+ assert.equal(new URL(page.url()).hash,anchor);
+ // Native keyboard changes the control; selectOption targets reproducible source codes below.
+ await select.focus();await select.press('ArrowDown');
+ assert.notEqual(await select.inputValue(),'all');
+ await select.selectOption('002');
+ assert.equal(await rows.count(),1);
+ assert.deepEqual((await rows.locator('td').allTextContents()),Array(2).fill(lang==='fr'?'Non publié':'Not published'));
+ await select.selectOption('071');
+ assert.equal(await rows.count(),1);
+ assert.equal(await rows.locator('th').innerText(),lang==='fr'?'MGT (CCSN)':'MGT (CNSC)');
+ assert.match(await rows.locator('td').first().innerText(),/^0\s*%$/);
+ assert.equal(new URL(page.url()).searchParams.get('gc0056occupation'),'071');
+ const [file]=await Promise.all([page.waitForEvent('download'),section.locator('[data-gc0056-selected]').press('Enter')]);
+ assert.equal(file.suggestedFilename(),'GC-0056-Q64-2022-23-071.csv');
+ const exact=rawBytes.toString().split('\r\n');
+ assert.deepEqual(await fs.readFile(await file.path()),Buffer.from(exact[0]+'\r\n'+exact.find(x=>x.includes('Q105A = 071,'))+'\r\n'));
+ const alt=lang==='en'?'fr':'en';
+ const ctl=page.locator('.gce-global-language:visible');assert.equal(await ctl.count(),1);
+ const switched=page.waitForURL(u=>u.searchParams.get('lang')===alt&&u.hash===anchor);
+ await ctl.press('Enter');await switched;
+ await select.waitFor({state:'visible'});
+ assert.equal(await select.inputValue(),'071');
+ assert.equal(await rows.locator('th').innerText(),alt==='fr'?'MGT (CCSN)':'MGT (CNSC)');
+ await select.selectOption('115');
+ assert.equal(await rows.locator('th').innerText(),alt==='fr'?'AT':'TO');
+ const [vw,sw,cw]=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,document.documentElement.clientWidth]);
+ assert.equal(vw,width);assert.ok(sw<=cw+4);
+ await select.selectOption('all');
+ assert.equal(await rows.count(),113);
+ assert.equal(new URL(page.url()).searchParams.has('gc0056occupation'),false);
+ return {scope:'loopback only',width,lang,rows:113,matchedFilteredCsv:true,bookmarkPreserved:true,zeroAndBlankDistinct:true};
+}
+async function verifyGC0056NoJS({page,base,lang}){
+ const url=new URL(route,loopback(base));url.searchParams.set('lang',lang);url.hash=anchor;
+ const res=await page.goto(url.href);assert.equal(res.status(),200);assert.equal(blob(await res.body()),html);
+ const box=page.locator(anchor);
+ const link=box.locator('a[download]:visible');
+ assert.equal(await link.count(),1);
+ assert.match(await link.textContent(),/Download this full table \(CSV\)/);
+ assert.match(await link.textContent(),/Télécharger le tableau complet \(CSV\)/);
+ assert.match(await box.textContent(),/113 occupational groups.*Three groups from the source are not included/s);
+ assert.match(await box.textContent(),/113 groupes professionnels.*Trois groupes de la source ne sont pas inclus/s);
+ assert.equal(await box.locator('[data-gc0056-ready]').isVisible(),false);
+ return {scope:'loopback no JS',lang,fullSourceDownloadPresent:true};
+}
+module.exports={verifyGC0056,verifyGC0056NoJS};

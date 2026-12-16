@@ -69,7 +69,7 @@ const ui={
  poolBody:p('Confirm which qualifications were assessed, the pool’s scope and whom a manager can contact. A pool is not a job offer.','Confirmez les qualifications évaluées, la portée du bassin et la personne à contacter. Un bassin n’est pas une offre d’emploi.'),
  languages:p('Develop your official languages','Développer vos langues officielles'),
  languagesIntro:p('Start with the linguistic profile of the work you are interested in. Then plan practice, learning time and testing with your manager.','Partez du profil linguistique du travail qui vous intéresse. Planifiez ensuite la pratique, le temps de formation et les évaluations avec votre gestionnaire.'),
- langProfile:p('Read the profile','Comprendre le profil'),
+ langProfile:p('Read the language profile','Comprendre le profil linguistique'),
  langProfileBody:p('The three skills are reading, writing and oral interaction. Check the required levels in the actual job advertisement.','Les trois compétences sont la compréhension de l’écrit, l’expression écrite et l’interaction orale. Vérifiez les niveaux exigés dans l’offre d’emploi.'),
  langPractice:p('Plan regular practice','Prévoir une pratique régulière'),
  langPracticeBody:p('Use the School’s language tools and PSC self-assessments to identify what to practise. Self-assessments are not official test results.','Utilisez les outils de l’École et les autoévaluations de la CFP pour cibler la pratique. Les autoévaluations ne sont pas des résultats officiels.'),

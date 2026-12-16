@@ -44,10 +44,31 @@ assert.ok(missing.includes('new CustomEvent('));
 assert.ok(page.includes('department-completeness.js'));
 assert.ok(!missing.includes('localStorage')&&!missing.includes('sessionStorage'),'no private form history');
 const generated=registry.organizations.filter(x=>!x.specialized&&!registry.redirects?.[x.id]);
-assert.ok(generated.length>220);
+// December 13, 2026: 35 unit and former-name pages were folded into their parent profiles and now redirect there.
+assert.ok(generated.length>=190);
 for(const x of generated){
  const html=read(x.path+'index.html');
  assert.ok(html.includes('assets/department-page.js'),'missing shared module '+x.path);
  assert.ok(html.includes('id="dp-data"'),'missing source-isolated profile '+x.path);
+}
+// A source suppression sentinel must not erase a calculated one-point gap.
+const vm=require('node:vm');
+const formatterLines=['valid','fr','t','fmt','pp'].map(name=>{
+ const line=app.split('\n').find(s=>s.startsWith('const '+name+'='));
+ assert.ok(line,'missing formatter '+name);
+ return line;
+}).join('\n');
+for(const [lang,units,unavailable,notComparable] of [
+ ['en-CA','percentage points','Unavailable / suppressed','Not comparable'],
+ ['fr-CA','points de pourcentage','Indisponible / supprimé','Non comparable'],
+]){
+ const session=vm.runInNewContext(formatterLines+'\n;({valid,fmt,pp})',{document:{documentElement:{lang}}});
+ assert.equal(session.pp(-1),'-1 '+units,'display derived negative one-point gap');
+ assert.equal(session.pp(0),'0 '+units,'display true zero-point gap');
+ assert.equal(session.pp(5),'+5 '+units,'display positive gap');
+ assert.equal(session.pp(null),notComparable,'unavailable comparison has no signed gap');
+ assert.equal(session.valid(-1),false,'retain raw source suppression sentinel');
+ assert.equal(session.fmt(-1),unavailable,'retain localized suppression label');
+ assert.equal(session.valid(0),true,'retain published raw zero');
 }
 console.log('PASS: 176 source-linked cases, 2025 national EX counts, specialist 27-question extracts, 10 missing-evidence sections, '+generated.length+' generated pages and safe exports');

@@ -1,0 +1,35 @@
+name: Branch tools and department finder loopback
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/branch-equity-plain-local.yml'
+      - 'tests/branch-equity-plain/**'
+      - 'tests/branch-equity-plain-all.cjs'
+      - 'tests/branch-survey-themes.test.cjs'
+      - 'branch-equity.html'
+      - 'assets/branch-survey-themes.js'
+permissions:
+  contents: read
+jobs:
+  loopback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the pinned Chromium test runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx --no-install playwright install --with-deps chromium
+      - name: Test branch comparisons and the profile finder on localhost
+        run: node tests/branch-equity-plain/loopback.cjs
+
+      - name: Check all-question coverage and same-measure theme assessments
+        run: node --test tests/branch-survey-themes.test.cjs
+      - name: Test all questions and thematic assessments on phone and desktop
+        run: node tests/branch-equity-plain-all.cjs

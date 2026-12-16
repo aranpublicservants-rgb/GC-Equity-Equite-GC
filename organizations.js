@@ -83,6 +83,8 @@ function urlFor(k,m,item){
  return '';
 }
 function renderLang(){
+ const iscProfile=document.querySelector('#static-org-directory a[data-isc-profile]');
+ if(iscProfile){const u=new URL('isc/',location.href);u.searchParams.set('lang',lang);iscProfile.href=u.href;}
  document.documentElement.lang=lang;
  try{localStorage.setItem('gcEquityLang',lang);}catch{}
  const url=new URL(location.href);url.searchParams.set('lang',lang);if(url.href!==location.href)history.replaceState(history.state,'',url);

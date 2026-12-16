@@ -581,12 +581,30 @@
    "</span><span class=\"dew-bar\" aria-hidden=\"true\" style=\"width:" + v + "%\"></span></div>").join("") + "</details>"
  }
 
+ // History alone exposes publisher links next to its selected representation evidence.
+ function historyRepSources(d, keys) {
+  const frRoot = "https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/";
+  const suffix = "-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active.html";
+  const destinations = {
+   i: ["representation-autochtones" + suffix, L("Indigenous representation and availability", "Représentation et disponibilité des Autochtones")],
+   d: ["representation-personnes-handicapees" + suffix, L("Disability representation and availability", "Représentation et disponibilité des personnes en situation de handicap")],
+   v: ["representation-membres-minorites-visibles" + suffix, L("Visible minority representation and availability", "Représentation et disponibilité des membres des minorités visibles")],
+   b: ["repartition-employes-fonction-publique-canada-sous-groupe-designe-ministere-membres-minorites-visibles.html", L("Black employee representation (subgroup tables)", "Représentation des employés noirs (tableaux par sous-groupe)")]
+  };
+  const links = [...keys].map(k => {
+   if (k === "w") return link(WOMEN_PAGE(), L("Women’s representation and availability (2025)", "Représentation et disponibilité des femmes (2025)"));
+   const entry = destinations[k], en = d?.pages?.[k]?.url;
+   return entry && en ? link(L(en, frRoot + entry[0]), entry[1]) : "";
+  }).filter(Boolean);
+  return links.length ? '<p class="dew-small">' + e(L("Treasury Board sources for the displayed groups (years vary): ", "Sources du Conseil du Trésor pour les groupes affichés (les années varient) : ")) + links.join(SEP) + '</p>' : "";
+ }
+
  function repr(d, w, o, p) {
   const a = match(d?.orgs, o),
    b = match(d?.orgs, p),
    wa = findRow(w || [], o, "Organization"),
    wb = findRow(w || [], p, "Organization");
-  const rows = [],
+  const rows = [], sourceGroups = new Set(),
    years = year === "all" ? ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"] : [year];
   for (const k of Object.keys(groups)) {
    for (const y of years) {
@@ -595,6 +613,7 @@
      z = k === "w" ? (y === "2025" && wb ? [wb.Employees, null, wb["Women (%)"], wb["Departmental workforce availability for women (%)"]] : null) : b?.[k]?.[
      y];
     if (!x && !z) continue;
+    if (slug === "equity-history") sourceGroups.add(k);
     const gap = diff(x?.[2], x?.[3]);
     const s = k === "w" ? WOMEN_PAGE() : d?.pages?.[k]?.url || url(SRC.rep);
     rows.push([t(groups[k]), y, num(x?.[1]), pct(x?.[2]), pct(x?.[3]), pp(gap), ...(p ? [pct(z?.[2]), pp(diff(z?.[2], z?.[3]))] : [])]);
@@ -621,8 +640,8 @@
    "Figures as of March 31 of each year. Workforce availability estimates the qualified labour market; it is not a hiring target. Its basis changed in 2019, 2022 and 2024, so compare each year with its own estimate. No availability estimate is published for Black employees.",
    "Données au 31 mars de chaque année. La disponibilité estime le bassin de main-d’œuvre qualifiée; ce n’est pas une cible d’embauche. Sa base a changé en 2019, en 2022 et en 2024; comparer chaque année avec sa propre estimation. Aucune disponibilité n’est publiée pour les employés noirs."
    )) + '</p>' + renderBars(rows.map(r => [r[0] + SEP + r[1], r[3]]), 0, 1, L("Show representation as bars",
-   "Afficher la représentation en barres")) + table(headers, rows, L("Representation and workforce availability by year", "Représentation et disponibilité par année")) + sourceNote(SRC.rep, L("TBS representation and workforce availability by department",
-   "SCT, représentation et disponibilité par ministère")) + sourceNote(SRC.women, L("Women by organization (2025)", "Femmes selon l’organisme (2025)")) : missing()
+   "Afficher la représentation en barres")) + table(headers, rows, L("Representation and workforce availability by year", "Représentation et disponibilité par année")) + (slug === "equity-history" ? historyRepSources(d, sourceGroups) : sourceNote(SRC.rep, L("TBS representation and workforce availability by department",
+   "SCT, représentation et disponibilité par ministère")) + sourceNote(SRC.women, L("Women by organization (2025)", "Femmes selon l’organisme (2025)"))) : missing()
  }
 
  /* Change over time: the same published survey question, all respondents, 2019 to 2024. */
@@ -749,7 +768,7 @@
    units: true
   }],
   gstate = {
-   fam: "equity",
+   fam: params.get("lens") === "groups" && params.get("groupType") === "units" ? "units" : "equity",
    q: ""
   },
   gcache = new Map();
@@ -805,9 +824,17 @@
   throw last
  }
  /* Reads one gzip part and returns the department-level rows of the chosen variables. */
- async function readPart(path, vars, units) {
-  const res = await fetchPart(path),
-   reader = res.body.pipeThrough(new DecompressionStream("gzip")).getReader(),
+ async function readPart(path, vars, units, pin) {
+  const res = await fetchPart(path);
+  let stream = res.body;
+  if (units) {
+   if (!pin || !/^[a-f0-9]{64}$/.test(pin.sha256) || !Number.isSafeInteger(pin.bytes) || pin.bytes <= 0) throw Error("Survey archive manifest missing");
+   const compressed = await res.arrayBuffer();
+   const digest = [...new Uint8Array(await crypto.subtle.digest("SHA-256", compressed))].map(b => b.toString(16).padStart(2, "0")).join("");
+   if (digest !== pin.sha256 || compressed.byteLength !== pin.bytes) throw Error("Survey archive part did not match its source manifest");
+   stream = new Blob([compressed]).stream()
+  }
+  const reader = stream.pipeThrough(new DecompressionStream("gzip")).getReader(),
    dec = new TextDecoder("windows-1252"),
    rows = [];
   let buf = "",
@@ -876,7 +903,7 @@
    error: "noparts"
   };
   const k = o.en + "|" + fam.k;
-  if (!gcache.has(k)) gcache.set(k, Promise.all(parts.map(p => readPart("pses-2024/" + fam.dir + "/" + p.file, fam.vars, fam.units))).then(a => ({
+  if (!gcache.has(k)) gcache.set(k, Promise.all(parts.map(p => readPart("pses-2024/" + fam.dir + "/" + p.file, fam.vars, fam.units, p))).then(a => ({
    rows: a.flat()
   })));
   return gcache.get(k)
@@ -893,23 +920,28 @@
    '<div class="dew-controls"><label>' + e(L("Type of group", "Type de groupe")) + ' <select id="dew-gp-fam">' + options(GFAM.map(f => [f.k, L(f.en, f.fr)]), gstate.fam) + '</select></label> ' +
    '<label>' + e(L("Survey question", "Question du sondage")) + ' <select id="dew-gp-q"></select></label></div><div id="dew-gp-out" role="status" aria-live="polite"><p>' + e(L("Loading the survey subset…", "Chargement du sous-ensemble du sondage…")) + '</p></div>' + code
  }
+ let groupRenderRequest = 0;
  async function mountGroups(o) {
   const out = $("gp-out"),
    famSel = $("gp-fam"),
    qSel = $("gp-q");
   if (!out || !famSel || !qSel) return;
+  const request = ++groupRenderRequest;
+  const current = () => request === groupRenderRequest && $("gp-out") === out &&
+   $("gp-fam") === famSel && $("gp-q") === qSel;
   const fam = GFAM.find(f => f.k === gstate.fam) || GFAM[0],
    trend = await guard("trend").catch(() => null),
    orgTrend = trend ? match(trend.organizations, o) : null;
+  if (!current()) return;
   let data;
   const slow = setTimeout(() => {
-   const m = $("gp-out");
-   if (m && /…$/.test(m.innerText.trim())) m.innerHTML = "<p>" + e(L("Still loading. Large departments have large survey files, and the first load can take a few seconds.", "Chargement en cours. Les grands ministères ont de gros fichiers de sondage, et le premier chargement peut prendre quelques secondes.")) + "</p>"
+   if (current() && /…$/.test(out.innerText.trim())) out.innerHTML = "<p>" + e(L("Still loading. Large departments have large survey files, and the first load can take a few seconds.", "Chargement en cours. Les grands ministères ont de gros fichiers de sondage, et le premier chargement peut prendre quelques secondes.")) + "</p>"
   }, 8000);
   try {
    data = await groupRows(o, fam)
   } catch (x) {
    gcache.delete(o.en + "|" + fam.k);
+   if (!current()) return;
    out.innerHTML = '<p class="notice">' + e(L("The survey subset could not be loaded. Check the connection and try again.", "Le sous-ensemble du sondage n’a pas pu être chargé. Vérifier la connexion et réessayer.")) + '</p><button type="button" id="dew-gp-retry">' + e(L("Try again", "Réessayer")) + "</button>";
    $("gp-retry").onclick = () => {
     out.innerHTML = "<p>" + e(L("Loading the survey subset…", "Chargement du sous-ensemble du sondage…")) + "</p>";
@@ -919,7 +951,7 @@
   } finally {
    clearTimeout(slow)
   }
-  if (!$("gp-out")) return;
+  if (!current()) return;
   if (data.error) {
    out.innerHTML = '<p class="notice">' + e(data.error === "nocode" ? L("This organization is not listed separately in the 2024 survey subsets.", "Cet organisme n’est pas présenté séparément dans les sous-ensembles du sondage de 2024.") : L("No rows for this organization in this survey subset.", "Aucune ligne pour cet organisme dans ce sous-ensemble du sondage.")) + '</p>';
    qSel.innerHTML = "";
@@ -941,7 +973,8 @@
   const grp = (title, list) => list.length ? '<optgroup label="' + e(title) + '">' + options(list.map(q => [q, qname(q)]), gstate.q) + '</optgroup>' : "";
   qSel.innerHTML = grp(L("Questions used in the main findings", "Questions utilisées dans les principaux constats"), main) + grp(L("All other questions in this subset", "Toutes les autres questions de ce sous-ensemble"), rest);
   const q = gstate.q,
-   field = trend?.questions?.[q]?.field || (rows.some(r => r.q === q && gnum(r.pos) !== null) ? "pos" : "a1"),
+   field = fam.units && (q === "Q58" || q === "Q65") ? "ANSWER1" :
+    (trend?.questions?.[q]?.field || (rows.some(r => r.q === q && gnum(r.pos) !== null) ? "pos" : "a1")),
    fkey = {
     POSITIVE: "pos",
     NEGATIVE: "neg",
@@ -949,7 +982,7 @@
     pos: "pos",
     a1: "a1"
    } [field],
-   fname = {
+   fname = fam.units && (q === "Q58" || q === "Q65") ? L("Answered yes", "Réponse « Oui »") : {
     pos: L("Positive answers", "Réponses positives"),
     neg: L("Negative answers", "Réponses négatives"),
     a1: L("First answer option", "Première option de réponse")
@@ -2050,6 +2083,7 @@
     org,
     peer,
     lens,
+    groupType: lens === "groups" && gstate.fam === "units" ? "units" : "",
     sg: group,
     pg,
     year,
@@ -2168,6 +2202,7 @@
    const mount = () => mountGroups(o);
    $("gp-fam").onchange = ev => {
     gstate.fam = ev.target.value;
+    sync();
     $("gp-out").innerHTML = "<p>" + e(L("Loading the survey subset…", "Chargement du sous-ensemble du sondage…")) + "</p>";
     mount()
    };
@@ -2335,12 +2370,14 @@
    chosen.clear();
    extraNote = "";
    sync();
-   render()
+   render();
+   if (EXPLORER) $("org")?.focus({preventScroll:true})
   };
   $("peer").onchange = () => {
    peer = $("peer").value;
    sync();
-   render()
+   render();
+   if (EXPLORER) $("peer")?.focus({preventScroll:true})
   };
   $("year").onchange = () => {
    year = $("year").value;

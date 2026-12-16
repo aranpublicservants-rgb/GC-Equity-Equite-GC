@@ -11,8 +11,8 @@
 
   // ------------------------------------------------------------ language
   var TITLES = {
-    en: 'Women in the federal public service: intersectional barriers | Women public servants data hub',
-    fr: 'Les femmes dans la fonction publique fédérale : obstacles intersectionnels | Carrefour de données sur les femmes fonctionnaires'
+    en: 'Women in the federal public service | Women public servants data hub',
+    fr: 'Les femmes dans la fonction publique fédérale | Carrefour de données sur les femmes fonctionnaires'
   };
   function initialLang() {
     var p = null;
@@ -373,7 +373,7 @@
     document.querySelectorAll('[data-size-btn]').forEach(function (b) { b.addEventListener('click', function () { setSize(Number(b.getAttribute('data-size-btn'))); }); });
     document.querySelectorAll('[data-toggle]').forEach(function (b) { b.addEventListener('click', function () { var c = b.getAttribute('data-toggle'); setToggle(c, !root.classList.contains(c)); }); });
     var th = getPref('theme');
-    if (!th) th = (window.matchMedia && window.matchMedia('(prefers-contrast: more)').matches) ? 'contrast' : ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+    if (!th) th = (window.matchMedia && window.matchMedia('(prefers-contrast: more)').matches) ? 'contrast' : 'light'; // ARAN standard: default light even when the device is set to dark
     setTheme(th);
     setSize(Number(getPref('size') || 0));
     setToggle('easy', getPref('easy') === '1');

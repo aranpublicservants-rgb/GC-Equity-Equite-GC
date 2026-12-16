@@ -83,17 +83,20 @@ function applyFilter(){
  }
  current=0;drawHead();showPage();
 }
-window._applyLang=lang=>{
+/* Lives inside staffing.html, which has its own language handler, so follow the page language instead of replacing it. */
+const root=document.getElementById('fswep-referral-requests')||document;
+const applyLang=lang=>{
  language=lang==='fr'?'fr':'en';
- document.documentElement.lang=language;
- document.title=language==='fr'?'Demandes de présentation du PFETÉ | Équité-GC':'FSWEP public referral requests | GC Equity';
- document.querySelectorAll('[data-en][data-fr]').forEach(el=>el.textContent=el.dataset[language]);
+ root.querySelectorAll('[data-en][data-fr]').forEach(el=>el.textContent=el.dataset[language]);
+ const hiring=document.getElementById('student-hiring-evidence-link');if(hiring)hiring.setAttribute('href','youth-and-students/?lang='+language+'#student-hiring-activity');
  if(loaded){drawHead();showPage();}
  else if(!load.disabled)status.textContent=t('ready');
 };
+const pageLang=()=>(document.documentElement.lang||'en').slice(0,2);
 let preferred=new URLSearchParams(location.search).get('lang');
 try{preferred=preferred||localStorage.getItem('gcEquityLang');}catch{}
-window._applyLang(preferred);
+applyLang(preferred||pageLang());
+new MutationObserver(()=>{if(pageLang()!==language)applyLang(pageLang());}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 load.addEventListener('click',async()=>{
  if(loaded||load.disabled)return;
  load.disabled=true;status.textContent=t('loading');

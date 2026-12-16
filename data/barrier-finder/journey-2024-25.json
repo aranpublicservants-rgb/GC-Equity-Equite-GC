@@ -1,0 +1,811 @@
+{
+ "title": "Employee journey by employment equity group, core public administration, 2024-25",
+ "title_fr": "Parcours des employés selon le groupe visé par l’équité en matière d’emploi, administration publique centrale, 2024-2025",
+ "publisher": "Treasury Board of Canada Secretariat",
+ "publisher_fr": "Secrétariat du Conseil du Trésor du Canada",
+ "report": "Employment Equity in the Public Service of Canada 2024-2025",
+ "report_fr": "L’équité en matière d’emploi dans la fonction publique du Canada 2024-2025",
+ "urls": {
+  "en": "https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/employment-equity-annual-reports/employment-equity-public-service-canada-2024-2025.html",
+  "fr": "https://www.canada.ca/fr/gouvernement/fonctionpublique/mieux-etre-inclusion-diversite-fonction-publique/diversite-equite-matiere-emploi/equite-emploi-rapports-annuel/equite-emploi-fonction-publique-canada-2024-2025.html"
+ },
+ "hosted_copies": {
+  "en": "data/tbs-ee-annual-reports/2024-2025-en.html.gz",
+  "fr": "data/tbs-ee-annual-reports/2024-2025-fr.html.gz"
+ },
+ "sha256": {
+  "en": "e3a995d668633898d2247b51f6d1cd1b881e2373707edd189def637739b4b784",
+  "fr": "a73dd6ab9ec2d399d559aa531d1d37facf591b92389808161e64d520b29f0d7d"
+ },
+ "groups": [
+  {
+   "key": "women",
+   "en": "Women",
+   "fr": "Femmes"
+  },
+  {
+   "key": "indigenous",
+   "en": "Indigenous Peoples",
+   "fr": "Autochtones"
+  },
+  {
+   "key": "disability",
+   "en": "Persons with disabilities",
+   "fr": "Personnes en situation de handicap"
+  },
+  {
+   "key": "visible",
+   "en": "Members of visible minorities",
+   "fr": "Membres des minorités visibles"
+  },
+  {
+   "key": "black",
+   "en": "Black employees",
+   "fr": "Employés noirs"
+  }
+ ],
+ "notes": [
+  {
+   "en": "All values are percentages copied from the published report. Hires, promotions and separations are each group’s share of all hires, promotions or separations in the core public administration in the fiscal year.",
+   "fr": "Toutes les valeurs sont des pourcentages copiés du rapport publié. Les embauches, les promotions et les départs représentent la part de chaque groupe dans l’ensemble des embauches, des promotions ou des départs de l’administration publique centrale au cours de l’exercice."
+  },
+  {
+   "en": "Treasury Board publishes no workforce availability for Black employees because they are not a designated group under the Employment Equity Act. Executive results for Black employees are not in these tables.",
+   "fr": "Le Conseil du Trésor ne publie aucune disponibilité au sein de la population active pour les employés noirs, car ils ne sont pas un groupe désigné en vertu de la Loi sur l’équité en matière d’emploi. Les résultats des cadres supérieurs pour les employés noirs ne figurent pas dans ces tableaux."
+  },
+  {
+   "en": "Workforce availability for executives is a separate benchmark from availability for the whole core public administration.",
+   "fr": "La disponibilité au sein de la population active pour les cadres supérieurs est un repère distinct de celle de l’ensemble de l’administration publique centrale."
+  }
+ ],
+ "stages": [
+  {
+   "code": "wfa",
+   "en": "Workforce availability, core public administration",
+   "fr": "Disponibilité au sein de la population active, administration publique centrale",
+   "basis_en": "Table 1, WFA 2025",
+   "basis_fr": "Tableau 1, DPA 2025",
+   "period_en": "March 31, 2025",
+   "period_fr": "31 mars 2025",
+   "kind": "benchmark",
+   "values": {
+    "women": 54.9,
+    "indigenous": 4.0,
+    "disability": 12.0,
+    "visible": 22.7,
+    "black": null
+   }
+  },
+  {
+   "code": "representation",
+   "en": "Representation, core public administration",
+   "fr": "Représentation, administration publique centrale",
+   "basis_en": "Table 1, Representation 2025; Black employees from the report text",
+   "basis_fr": "Tableau 1, Représentation 2025; employés noirs selon le texte du rapport",
+   "period_en": "March 31, 2025",
+   "period_fr": "31 mars 2025",
+   "kind": "stock",
+   "values": {
+    "women": 56.8,
+    "indigenous": 5.5,
+    "disability": 9.0,
+    "visible": 23.9,
+    "black": 5.1
+   }
+  },
+  {
+   "code": "hires",
+   "en": "Share of all hires",
+   "fr": "Part de toutes les embauches",
+   "basis_en": "Table 5, % of group, 2024-25",
+   "basis_fr": "Tableau 5, % du groupe, 2024-2025",
+   "period_en": "Fiscal year 2024-25",
+   "period_fr": "Exercice 2024-2025",
+   "kind": "flow",
+   "values": {
+    "women": 57.2,
+    "indigenous": 4.4,
+    "disability": 8.6,
+    "visible": 27.2,
+    "black": 6.4
+   }
+  },
+  {
+   "code": "promotions",
+   "en": "Share of all promotions",
+   "fr": "Part de toutes les promotions",
+   "basis_en": "Table 6, % of group, 2024-25",
+   "basis_fr": "Tableau 6, % du groupe, 2024-2025",
+   "period_en": "Fiscal year 2024-25",
+   "period_fr": "Exercice 2024-2025",
+   "kind": "flow",
+   "values": {
+    "women": 62.6,
+    "indigenous": 5.8,
+    "disability": 9.3,
+    "visible": 25.4,
+    "black": 5.8
+   }
+  },
+  {
+   "code": "separations",
+   "en": "Share of all separations (departures)",
+   "fr": "Part de tous les départs",
+   "basis_en": "Table 7, % of group, 2024-25",
+   "basis_fr": "Tableau 7, % du groupe, 2024-2025",
+   "period_en": "Fiscal year 2024-25",
+   "period_fr": "Exercice 2024-2025",
+   "kind": "flow",
+   "values": {
+    "women": 57.5,
+    "indigenous": 5.9,
+    "disability": 8.7,
+    "visible": 16.6,
+    "black": 4.0
+   }
+  },
+  {
+   "code": "executive_representation",
+   "en": "Representation among executives",
+   "fr": "Représentation parmi les cadres supérieurs",
+   "basis_en": "Table 2, Representation 2025",
+   "basis_fr": "Tableau 2, Représentation 2025",
+   "period_en": "March 31, 2025",
+   "period_fr": "31 mars 2025",
+   "kind": "stock",
+   "values": {
+    "women": 55.9,
+    "indigenous": 5.6,
+    "disability": 10.9,
+    "visible": 17.3,
+    "black": null
+   }
+  },
+  {
+   "code": "executive_wfa",
+   "en": "Workforce availability for executives",
+   "fr": "Disponibilité au sein de la population active pour les cadres supérieurs",
+   "basis_en": "Table 2, WFA 2025",
+   "basis_fr": "Tableau 2, DPA 2025",
+   "period_en": "March 31, 2025",
+   "period_fr": "31 mars 2025",
+   "kind": "benchmark",
+   "values": {
+    "women": 41.8,
+    "indigenous": 3.9,
+    "disability": 5.3,
+    "visible": 15.6,
+    "black": null
+   }
+  }
+ ],
+ "trends": {
+  "hires": {
+   "2016-17": {
+    "all": 16081,
+    "women": [
+     9281,
+     57.7
+    ],
+    "indigenous": [
+     703,
+     4.4
+    ],
+    "disability": [
+     603,
+     3.7
+    ],
+    "visible": [
+     2875,
+     17.9
+    ],
+    "black": [
+     433,
+     2.7
+    ]
+   },
+   "2017-18": {
+    "all": 19249,
+    "women": [
+     11290,
+     58.7
+    ],
+    "indigenous": [
+     767,
+     4.0
+    ],
+    "disability": [
+     685,
+     3.6
+    ],
+    "visible": [
+     3402,
+     17.7
+    ],
+    "black": [
+     580,
+     3.0
+    ]
+   },
+   "2018-19": {
+    "all": 23334,
+    "women": [
+     13181,
+     56.5
+    ],
+    "indigenous": [
+     962,
+     4.1
+    ],
+    "disability": [
+     866,
+     3.7
+    ],
+    "visible": [
+     4510,
+     19.3
+    ],
+    "black": [
+     1045,
+     4.5
+    ]
+   },
+   "2019-20": {
+    "all": 24901,
+    "women": [
+     14505,
+     58.3
+    ],
+    "indigenous": [
+     988,
+     4.0
+    ],
+    "disability": [
+     977,
+     3.9
+    ],
+    "visible": [
+     5302,
+     21.3
+    ],
+    "black": [
+     1236,
+     5.0
+    ]
+   },
+   "2020-21": {
+    "all": 24229,
+    "women": [
+     14592,
+     60.2
+    ],
+    "indigenous": [
+     927,
+     3.8
+    ],
+    "disability": [
+     1053,
+     4.3
+    ],
+    "visible": [
+     5148,
+     21.2
+    ],
+    "black": [
+     1234,
+     5.1
+    ]
+   },
+   "2021-22": {
+    "all": 28929,
+    "women": [
+     17392,
+     60.1
+    ],
+    "indigenous": [
+     1209,
+     4.2
+    ],
+    "disability": [
+     1601,
+     5.5
+    ],
+    "visible": [
+     6723,
+     23.2
+    ],
+    "black": [
+     1629,
+     5.6
+    ]
+   },
+   "2022-23": {
+    "all": 33361,
+    "women": [
+     20378,
+     61.1
+    ],
+    "indigenous": [
+     1471,
+     4.4
+    ],
+    "disability": [
+     2295,
+     6.9
+    ],
+    "visible": [
+     8960,
+     26.9
+    ],
+    "black": [
+     2372,
+     7.1
+    ]
+   },
+   "2023-24": {
+    "all": 29033,
+    "women": [
+     17530,
+     60.4
+    ],
+    "indigenous": [
+     1243,
+     4.3
+    ],
+    "disability": [
+     2372,
+     8.2
+    ],
+    "visible": [
+     7790,
+     26.8
+    ],
+    "black": [
+     2002,
+     6.9
+    ]
+   },
+   "2024-25": {
+    "all": 19720,
+    "women": [
+     11280,
+     57.2
+    ],
+    "indigenous": [
+     876,
+     4.4
+    ],
+    "disability": [
+     1698,
+     8.6
+    ],
+    "visible": [
+     5355,
+     27.2
+    ],
+    "black": [
+     1256,
+     6.4
+    ]
+   }
+  },
+  "promotions": {
+   "2016-17": {
+    "all": 17487,
+    "women": [
+     10120,
+     57.9
+    ],
+    "indigenous": [
+     836,
+     4.8
+    ],
+    "disability": [
+     693,
+     4.0
+    ],
+    "visible": [
+     2788,
+     15.9
+    ],
+    "black": [
+     460,
+     2.6
+    ]
+   },
+   "2017-18": {
+    "all": 20660,
+    "women": [
+     12260,
+     59.3
+    ],
+    "indigenous": [
+     1015,
+     4.9
+    ],
+    "disability": [
+     837,
+     4.1
+    ],
+    "visible": [
+     3560,
+     17.2
+    ],
+    "black": [
+     601,
+     2.9
+    ]
+   },
+   "2018-19": {
+    "all": 25489,
+    "women": [
+     15390,
+     60.4
+    ],
+    "indigenous": [
+     1217,
+     4.8
+    ],
+    "disability": [
+     1097,
+     4.3
+    ],
+    "visible": [
+     4770,
+     18.7
+    ],
+    "black": [
+     844,
+     3.3
+    ]
+   },
+   "2019-20": {
+    "all": 27211,
+    "women": [
+     16628,
+     61.1
+    ],
+    "indigenous": [
+     1332,
+     4.9
+    ],
+    "disability": [
+     1133,
+     4.2
+    ],
+    "visible": [
+     5405,
+     19.9
+    ],
+    "black": [
+     997,
+     3.7
+    ]
+   },
+   "2020-21": {
+    "all": 24919,
+    "women": [
+     15106,
+     60.6
+    ],
+    "indigenous": [
+     1223,
+     4.9
+    ],
+    "disability": [
+     1181,
+     4.7
+    ],
+    "visible": [
+     5227,
+     21.0
+    ],
+    "black": [
+     1048,
+     4.2
+    ]
+   },
+   "2021-22": {
+    "all": 29295,
+    "women": [
+     18256,
+     62.3
+    ],
+    "indigenous": [
+     1493,
+     5.1
+    ],
+    "disability": [
+     1681,
+     5.7
+    ],
+    "visible": [
+     6818,
+     23.3
+    ],
+    "black": [
+     1394,
+     4.8
+    ]
+   },
+   "2022-23": {
+    "all": 33194,
+    "women": [
+     20975,
+     63.2
+    ],
+    "indigenous": [
+     1698,
+     5.1
+    ],
+    "disability": [
+     2230,
+     6.7
+    ],
+    "visible": [
+     8024,
+     24.2
+    ],
+    "black": [
+     1658,
+     5.0
+    ]
+   },
+   "2023-24": {
+    "all": 31025,
+    "women": [
+     19578,
+     63.1
+    ],
+    "indigenous": [
+     1642,
+     5.3
+    ],
+    "disability": [
+     2517,
+     8.1
+    ],
+    "visible": [
+     8115,
+     26.2
+    ],
+    "black": [
+     1788,
+     5.8
+    ]
+   },
+   "2024-25": {
+    "all": 25449,
+    "women": [
+     15919,
+     62.6
+    ],
+    "indigenous": [
+     1486,
+     5.8
+    ],
+    "disability": [
+     2366,
+     9.3
+    ],
+    "visible": [
+     6452,
+     25.4
+    ],
+    "black": [
+     1475,
+     5.8
+    ]
+   }
+  },
+  "separations": {
+   "2016-17": {
+    "all": 12491,
+    "women": [
+     7249,
+     58.0
+    ],
+    "indigenous": [
+     602,
+     4.8
+    ],
+    "disability": [
+     902,
+     7.2
+    ],
+    "visible": [
+     1490,
+     11.9
+    ],
+    "black": [
+     344,
+     2.8
+    ]
+   },
+   "2017-18": {
+    "all": 12937,
+    "women": [
+     7349,
+     56.8
+    ],
+    "indigenous": [
+     685,
+     5.3
+    ],
+    "disability": [
+     994,
+     7.7
+    ],
+    "visible": [
+     1310,
+     10.1
+    ],
+    "black": [
+     257,
+     2.0
+    ]
+   },
+   "2018-19": {
+    "all": 12898,
+    "women": [
+     7381,
+     57.2
+    ],
+    "indigenous": [
+     655,
+     5.1
+    ],
+    "disability": [
+     850,
+     6.6
+    ],
+    "visible": [
+     1260,
+     9.8
+    ],
+    "black": [
+     227,
+     1.8
+    ]
+   },
+   "2019-20": {
+    "all": 13043,
+    "women": [
+     7459,
+     57.2
+    ],
+    "indigenous": [
+     697,
+     5.3
+    ],
+    "disability": [
+     931,
+     7.1
+    ],
+    "visible": [
+     1371,
+     10.5
+    ],
+    "black": [
+     271,
+     2.1
+    ]
+   },
+   "2020-21": {
+    "all": 12446,
+    "women": [
+     6996,
+     56.2
+    ],
+    "indigenous": [
+     590,
+     4.7
+    ],
+    "disability": [
+     841,
+     6.8
+    ],
+    "visible": [
+     1354,
+     10.9
+    ],
+    "black": [
+     297,
+     2.4
+    ]
+   },
+   "2021-22": {
+    "all": 16687,
+    "women": [
+     9443,
+     56.6
+    ],
+    "indigenous": [
+     850,
+     5.1
+    ],
+    "disability": [
+     1097,
+     6.6
+    ],
+    "visible": [
+     2033,
+     12.2
+    ],
+    "black": [
+     465,
+     2.8
+    ]
+   },
+   "2022-23": {
+    "all": 17510,
+    "women": [
+     9835,
+     56.2
+    ],
+    "indigenous": [
+     897,
+     5.1
+    ],
+    "disability": [
+     1202,
+     6.9
+    ],
+    "visible": [
+     2478,
+     14.2
+    ],
+    "black": [
+     591,
+     3.4
+    ]
+   },
+   "2023-24": {
+    "all": 15222,
+    "women": [
+     8667,
+     56.9
+    ],
+    "indigenous": [
+     906,
+     6.0
+    ],
+    "disability": [
+     1210,
+     7.9
+    ],
+    "visible": [
+     2394,
+     15.7
+    ],
+    "black": [
+     576,
+     3.8
+    ]
+   },
+   "2024-25": {
+    "all": 15472,
+    "women": [
+     8900,
+     57.5
+    ],
+    "indigenous": [
+     910,
+     5.9
+    ],
+    "disability": [
+     1347,
+     8.7
+    ],
+    "visible": [
+     2574,
+     16.6
+    ],
+    "black": [
+     616,
+     4.0
+    ]
+   }
+  }
+ }
+}
