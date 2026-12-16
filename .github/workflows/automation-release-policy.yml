@@ -1,7 +1,7 @@
 name: Automated release policy checks
 on:
   pull_request:
-    paths: ['.github/workflows/local-equity-ai.yml','.github/workflows/refresh-website-directory.yml','.github/workflows/shared-site-format.yml','.github/workflows/update-source-checksums.yml','.github/workflows/refresh-profile-publications.yml','.github/workflows/refresh-fswep-2026-11.yml','.github/workflows/recover-remaining-publisher-sources.yml','.github/workflows/recover-october-sources.yml','.github/workflows/recover-historical-workbooks.yml','scripts/submit-verified-automation.sh','.github/workflows/automation-release-policy.yml']
+    paths: ['.github/workflows/local-equity-ai.yml','.github/workflows/refresh-website-directory.yml','.github/workflows/shared-site-format.yml','.github/workflows/update-source-checksums.yml','.github/workflows/refresh-profile-publications.yml','.github/workflows/refresh-fswep-2026-11.yml','.github/workflows/recover-remaining-publisher-sources.yml','.github/workflows/recover-october-sources.yml','.github/workflows/recover-historical-workbooks.yml','scripts/submit-verified-automation.sh','scripts/hourly-release-monitor.py','tests/test-hourly-release-monitor.py','.github/workflows/hourly-release-monitor.yml','.github/workflows/automation-release-policy.yml']
 permissions:
   contents: read
 jobs:
@@ -10,6 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash -n scripts/submit-verified-automation.sh
+      - name: Check release safety and stale-candidate handling
+        run: python3 tests/test-hourly-release-monitor.py
       - run: |
           python3 - <<'PY'
           from pathlib import Path
