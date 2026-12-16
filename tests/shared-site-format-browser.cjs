@@ -201,5 +201,50 @@ await page.waitForURL(u=>new URL(u).pathname===prefix+'index.html'&&new URL(u).h
 assert.equal(new URL(page.url()).searchParams.has('org'),false,'public view must not carry a department');
 assert.equal(new URL(page.url()).searchParams.has('dept'),false,'public view must not carry a department alias');
 console.log('PASS public-service navigation clears employer',width);
+// Regression: generated outlines follow actual language changes on the six reported readers.
+for(const route of ['explorer.html','organizations.html','staffing.html','barrier-finder.html','sources.html','call-to-action.html']){
+ await page.goto(base+route+'?lang=en',{waitUntil:'domcontentloaded',timeout:90000});
+ const menu=page.locator('.gce-section-menu:not(.gce-native-section-menu) nav');
+ await menu.locator('a[href^="#"]').first().waitFor({state:'attached',timeout:30000});
+ const snapshot=()=>page.evaluate(()=>{
+  const nav=document.querySelector('.gce-section-menu:not(.gce-native-section-menu) nav');
+  return Object.fromEntries([...nav.querySelectorAll('a[href^="#"]')].map(a=>[a.hash,a.textContent.trim()]));
+ });
+ for(const next of ['fr','en']){
+  const prior=await snapshot();
+  await page.locator('#gce-global-shell .gce-global-language').click({timeout:30000});
+  await page.waitForFunction(({next,prior})=>{
+   if(!document.documentElement.lang.toLowerCase().startsWith(next))return false;
+   const nav=document.querySelector('.gce-section-menu:not(.gce-native-section-menu) nav');
+   if(!nav)return false;
+   const tidy=s=>s.replace(/\s+/g,' ').trim();
+   const pairs=[...nav.querySelectorAll('a[href^="#"]')].map(a=>{
+    let target;try{target=document.getElementById(decodeURIComponent(a.hash.slice(1)))}catch{return null;}
+    const h=target?.matches('h1,h2,h3')?target:target?.querySelector('h2,h3');
+    return h?{hash:a.hash,label:tidy(a.textContent),heading:tidy(h.innerText||h.textContent||'')}:null;
+   }).filter(x=>x&&x.heading);
+   return pairs.length>0&&pairs.some(x=>prior[x.hash]&&prior[x.hash]!==x.label)&&pairs.every(x=>x.label===x.heading);
+  },{next,prior},{timeout:30000});
+ }
+ if(route==='sources.html'){
+  // The locale event must refresh the generated outline before returning,
+  // rather than wait for the ordinary 250ms data-render timer.
+  const sync=await page.evaluate(()=>{
+   const nav=document.querySelector('.gce-section-menu:not(.gce-native-section-menu) nav');
+   const pairs=[...nav.querySelectorAll('a[href^="#"]')].map(a=>{
+    const target=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    return {a,h:target?.matches('h2,h3')?target:target?.querySelector('h2,h3')};
+   });
+   const pair=pairs.find(x=>x.h?.id==='source-navigation-title')||pairs.find(x=>x.h);
+   if(!pair)return false;
+   const probe='GC Equity locale refresh test';
+   pair.h.textContent=probe;
+   document.dispatchEvent(new Event('langchange'));
+   return [...nav.querySelectorAll('a[href^="#"]')].some(a=>a.hash===pair.a.hash&&a.textContent===probe);
+  });
+  assert.equal(sync,true,'Generated outline refresh must be synchronous for langchange');
+ }
+ console.log('PASS bilingual generated outline',route,width);
+}
 await ctx.close()}
 }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exit(1)});
