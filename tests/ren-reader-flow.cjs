@@ -30,7 +30,19 @@ if(original){
      assert.equal(expected.split('</head>').length,2);
      expected=expected.replace('</head>',railHook+'</head>');
    }
-   assert.equal(result,expected,'Only exact authorized navigation, neutral response and rail hook changes are permitted');
+   // Owner-requested GC Equity home link: allow only the exact topbar and
+   // its narrowly scoped CSS, with all other REN bytes still protected.
+   const homeCss='.topbar a.gce-home-link{color:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:24px}.topbar a.gce-home-link:hover{text-decoration-thickness:2px}';
+   const oldTop='<div class="topbar"><div class="wrap"><span data-en="Canada’s federal public service" data-fr="Fonction publique fédérale du Canada" >Canada’s federal public service</span>';
+   const newTop='<div class="topbar"><div class="wrap"><span><a class="gce-home-link" href="../index.html?lang=en" data-href-en="../index.html?lang=en" data-href-fr="../index.html?lang=fr"><span data-en="GC Equity / Équité-GC" data-fr="Équité-GC / GC Equity" >GC Equity / Équité-GC</span></a><span aria-hidden="true"> · </span><span data-en="Canada’s federal public service" data-fr="Fonction publique fédérale du Canada" >Canada’s federal public service</span></span>';
+   if(!prior.includes(newTop)&&result.includes(newTop)){
+     const cssAnchor='.site-header{position:sticky;';
+     assert.equal(expected.split(oldTop).length,2);
+     assert.equal(expected.split(cssAnchor).length,2);
+     expected=expected.replace(oldTop,newTop).replace(cssAnchor,homeCss+cssAnchor);
+   }
+   assert.equal(result===expected,true,'Only exact authorized navigation, neutral response, rail hook and home-link changes are permitted');
+
 }
 const base=process.env.REN_TEST_BASE||'http://127.0.0.1:8377/';
 (async()=>{
@@ -40,6 +52,15 @@ const base=process.env.REN_TEST_BASE||'http://127.0.0.1:8377/';
    await p.goto(new URL('racialized-executives/?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
    await p.waitForFunction(lang=>document.documentElement.lang.startsWith(lang),lang);
    assert.equal(await p.locator('main h1').innerText(),lang==='fr'?'Réseau des cadres racialisés':'Racialized Executives Network');
+   const home=p.locator('.topbar a.gce-home-link');
+   if(fs.readFileSync(file,'utf8').includes('class="gce-home-link"')){
+     assert.equal(await home.count(),1);
+     assert.ok(await home.isVisible());
+     assert.equal(await home.getAttribute('href'),'../index.html?lang='+lang);
+     assert.equal(await home.innerText(),lang==='fr'?'Équité-GC / GC Equity':'GC Equity / Équité-GC');
+     await home.focus();
+     assert.ok(await home.evaluate(el=>el===document.activeElement));
+   }
    const index=p.locator('main nav.contribution-section-links');
    assert.equal(await index.count(),1);
    assert.equal(await index.getAttribute('aria-label'),lang==='fr'?'Sur cette page':'On this page');
