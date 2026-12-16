@@ -43,3 +43,31 @@ body.gce-aran-pages header.topbar {position:relative!important;top:auto!importan
     & a[aria-current] {color:#083c6b!important;font-weight:650;text-decoration:underline!important;text-decoration-thickness:3px!important;text-underline-offset:6px}
   }
 }
+
+/* Equity history: the page's own bar repeated the brand, high contrast and text size controls that the ARAN
+   header already gives (the shared Accessibility panel drives this page too). It is hidden visually but kept in
+   the page, because the shared language button works through its #langbtn button. The floating "Top" link
+   takes the ARAN floating-top look. */
+@media screen {
+  body.gce-aran-pages:has(#langbtn):has(.gce-global-language:not([hidden])) > header.topbar:has(#dispctl) {
+    position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+    overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;visibility:hidden!important}
+  html:not([data-gce-display-theme=dark],[data-gce-display-theme=contrast]) body.gce-aran-pages:has(#dispctl) .top-link {
+    background:#fff!important;color:var(--aran-blue,#0a5795)!important;border:1px solid var(--aran-blue,#0a5795);border-radius:4px;
+    min-height:44px;display:inline-flex;align-items:center;padding:10px 13px;font-size:.8rem;opacity:1;text-decoration:underline;text-underline-offset:4px}
+}
+
+/* Departmental evidence workspace (equity history, department explorer, equity under austerity): ARAN type,
+   ARAN form fields (.field select) and ARAN resource tabs for the topic buttons. */
+body.gce-aran-pages #dept-evidence-workspace {
+  font-family:var(--aran-font,system-ui,-apple-system,"Segoe UI",Arial,sans-serif);
+  & :is(h2,h3) {font-family:inherit;font-weight:650;letter-spacing:-.02em}
+  & label {font-weight:650}
+  & select {width:100%;min-height:46px;padding:10px 12px;font:inherit;font-size:.94rem;border:1.5px solid #82867d;border-radius:3px;background:#fff;color:var(--aran-ink,#173044);max-width:100%}
+  & .dew-tabs button {min-height:46px;padding:9px 16px;border:1px solid #8a969e;border-radius:4px;background:#fff;color:var(--aran-ink,#173044);font:inherit;font-size:.92rem;cursor:pointer}
+  & .dew-tabs button[aria-pressed=true] {background:#263f53;border-color:#263f53;color:#fff}
+}
+html:is([data-gce-display-theme=dark],[data-gce-display-theme=contrast]) body.gce-aran-pages #dept-evidence-workspace {
+  & select,& .dew-tabs button {background:Canvas;color:CanvasText;border-color:CanvasText}
+  & .dew-tabs button[aria-pressed=true] {background:CanvasText;color:Canvas}
+}
