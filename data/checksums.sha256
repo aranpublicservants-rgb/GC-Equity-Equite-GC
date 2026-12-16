@@ -4396,8 +4396,8 @@ a2fb74679d63ea4cede06456aaddea95e99c9b9e135b52134696d1d90af116bd  data/snps-wave
 05c695e90faa5691d3bcd546d549e1b0ffc07379a9e55d6da871b882e268066c  data/snps-wave1-2026-12/snps-2025-visible-minority-subgroups.csv
 0c781d110fbfc2722dae39631a3120bbf551f8e08ff0ace57175169a1a2b40e1  data/snps-wave1-2026-12/snps-wave1-summary.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
-6aab80166b4e1a937888c928158723b1f1e90a4c4e747e876211bbf467b05c1c  data/source-page-coverage.csv
-201f28887d6b8e9272c220cfe1d5af7224d56f49824775c034cd46658c7bd3cf  data/source-page-coverage.json
+d78eb1820256da4ee9dd925afac4e26956d05128d00327cc14786592135aafe8  data/source-page-coverage.csv
+b3cc02147b65ce1e255b3a158e039480a11b012bcbbb3953c9f50c176b79596b  data/source-page-coverage.json
 62d2739fb636b8fc319660db67c260349d0302cb67492215eaa4aeb9f2a8c07e  data/source-page-holds.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
 e08a4d8c1c79d09e421f1e9b374804cc77541e0f704878deda98c09c546680b3  data/source-register-status.json
@@ -4433,7 +4433,7 @@ d81c8b7b0fe478658a1cbdf3bd8a69498f25222aa239f1c90f2d893a7eb7d5ba  data/tbs-sourc
 a198e2b23020f78900712e2ccbbc899da539c211ab96e18062505fc81a576df8  data/tbs-source-pages-2026-11-30/sub-i-en.html.gz
 1abf110ab562d5ec0988a21e19f53a5049a97a4972633d4698f45f926e6f7aba  data/tbs-source-pages-2026-11-30/sub-i-fr.html.gz
 b0d1023fb99d878968b563b43423f6df0a49e88dea6947bbc4fc5510ee149de8  data/tbs-women-departmental-2025.json
-320261a3af43b3c2b4c589c2a98d478a70b28c27c43e61fb8fcbba478d47bc6a  data/view-summaries.json
+bf6d61f6c028527e30794dbe9fb936e9221ffbbb3d11c695195285f58d336121  data/view-summaries.json
 31c1bcaa77c1b0db506cec494a3ad4597e7cc9e14016f9d5c51ab29f24b0fe9d  data/wave11-psc-series-2026-12/wave11-summary.json
 9c6ffd3f44bc19bbfa9bb46bb1aee1790e881b7158e5cf63a3cf3394fe2a5ec9  data/wave11-psc-series-2026-12/wave11dash-summary.json
 87d355d723c711f294f668d515ecafb05aa8a07059226ac832e342dbde44c638  data/wave12-snps-groups-2026-12/wave12snps23-summary.json
