@@ -89,7 +89,9 @@ async function cellText(box,rowLocator,label){
  ]){
   const context=await browser.newContext({viewport:{width,height:850}}),page=await context.newPage();
   await page.goto(base+'?lang='+language,{waitUntil:'domcontentloaded'});
-  await page.locator('#gce-legacy-home-links > summary').click();
+  const legacy=page.locator('#gce-legacy-home-links');
+  if(!await legacy.evaluate(d=>d.open))await legacy.locator(':scope > summary').click();
+  await legacy.locator('.gce-hub-departments .gce-sidebar-theme > summary').click();
   await page.locator('#gce-home-hub .gce-hub-card[href="#department-data"]').click();
   await page.locator('#org-topic-picker').waitFor({state:'visible'});
   await page.waitForFunction(name=>Array.from(document.querySelector('#org-picker').options).some(o=>o.value===name),name,{timeout:60000});
