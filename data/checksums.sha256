@@ -253,6 +253,7 @@ fb3a6a54c54ded3998f855c784b140583f3da5d108f249eccd401a7552250044  assets/gc-ar4-
 170f6a756ef4062fbe496c1d5171487be1d53852c18ace044a397686dc2c6b96  assets/gc-hrinfo-workplace.js
 250b04f9b2e424caa2a17678b430ae04cbe6163776ea0cc58f7da3c95135ce11  assets/gc-infobase-program-fte.js
 e638736db428d007f0032779c3c9f1e9f7005afa62e5f5e7b9c9ae686f191897  assets/gc-infobase-subprogram-2017.js
+4cd68b294d35884ad8743c0202f266c87993cfdb6216828f85bbec3932a1ad22  assets/gc-march-average-age-by-organization.js
 cf732e6ffb1756c56c2823dc0ea3899e35b67417f57340c341d6e3aae558bc53  assets/gc-march-workplace-by-organization.js
 9c09db79df4901f1e936af18512ddc4582a2f1f69f454ac632e4f553b3c953de  assets/gc-organization-profile-finder.js
 c5eb8e2e3ae136625433dfa58252942a0d5c7cde17471e8abb8194c1491b915e  assets/gc-pbo-monthly-employment.js
@@ -4414,6 +4415,7 @@ a73dd6ab9ec2d399d559aa531d1d37facf591b92389808161e64d520b29f0d7d  data/tbs-ee-an
 0e32e168474cdd09e301e490456882a08cb00bad3d8c04e0a3c149e29044bc89  data/tbs-ee-annual-reports/catalogue.json
 9a93dc5b31c79a21b6732db25217a9ec53a13fc65035a6d96eac274752bf05e8  data/tbs-ee-annual-reports/sources.json
 90beb226de3dfba103e963d8c883a9b9e4a95cbf32c5b6d279e1d44389bba174  data/tbs-language-requirements-2025.json
+af2c5e5944890dc89d64622cebf24448531a4f514a66de11a44824f08f188582  data/tbs-march-average-age/ages.json
 7fbf8ecc8a7b7a94d4b281467dea5657077f4d642b1bcfe289f58881d1409f51  data/tbs-march-workplace/locations.json
 f89c7c748072e7e509332d3118d0288f0baf9e2423448b9fcbf6cbce20a3c884  data/tbs-source-pages-2026-11-30/rep-d-en.html.gz
 fe0b7a0fa5d843faf9a1f6d01fc96371acdb43259dfed84cbfb16483d126e37b  data/tbs-source-pages-2026-11-30/rep-d-fr.html.gz
