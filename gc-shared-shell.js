@@ -698,11 +698,23 @@ if(!home){
    nav.dispatchEvent(new Event('gce:menu-updated'));
    nav.querySelectorAll('a').forEach(a=>{if(a.hash===location.hash)a.setAttribute('aria-current','location')});
   }
-  const queue=()=>{clearTimeout(timer);timer=setTimeout(refreshMenu,250)};
+  // Pilot immediate outline relabeling on the standalone readers with reported
+  // stale bilingual navigation. Department and other active reader work is separate.
+  const localePilot=new Set(['explorer.html','organizations.html','staffing.html','barrier-finder.html','sources.html','call-to-action.html']).has(location.pathname.split('/').pop());
+  const refreshNow=()=>{clearTimeout(timer);timer=0;refreshMenu();};
+  const queue=()=>{
+   // A continuously updating table must not indefinitely postpone a locale refresh.
+   if(localePilot&&timer)return;
+   clearTimeout(timer);timer=setTimeout(()=>{timer=0;refreshMenu();},250);
+  };
+  // Page handlers may translate headings in the same event or mutation delivery.
+  // Refresh immediately, then reconcile once after those handlers finish.
+  const refreshLocale=()=>{refreshNow();queueMicrotask(refreshNow);};
   refreshMenu();
-  main.addEventListener('gce:content-rendered',()=>{clearTimeout(timer);refreshMenu();});
-  new MutationObserver(queue).observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-hidden']});
-  new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['lang']});
+  main.addEventListener('gce:content-rendered',refreshNow);
+  new MutationObserver(queue).observe(main,{childList:true,subtree:true,characterData:localePilot,attributes:true,attributeFilter:['hidden','aria-hidden']});
+  new MutationObserver(localePilot?refreshLocale:queue).observe(root,{attributes:true,attributeFilter:['lang']});
+  if(localePilot)document.addEventListener('langchange',refreshLocale);
   let scrollFrame=0;
   const currentSection=()=>{
    scrollFrame=0;if(!nav)return;
