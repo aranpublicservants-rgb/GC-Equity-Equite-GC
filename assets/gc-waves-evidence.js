@@ -895,6 +895,26 @@
           }
         }
         if (entries.length) {
+          const scopedBlack = m.id === "pses-2022-23-black-by-organization" &&
+            m.getAttribute("data-gce-scope-group") === "Black employees" &&
+            !m.hasAttribute("data-gce-full-pses2022-organizations") && entries.length === 1 &&
+            entries[0].id === "pses2022_ee_orgs";
+          if (scopedBlack) {
+            const entry = entries[0];
+            entry.view = {
+              ...entry.view,
+              rows: entry.view.rows.filter(r => cellText(r[entry.view.filter2Col], false) === "Black employees"),
+              titleEn: "Black employees’ survey results by organization, 2022 to 2023",
+              titleFr: "Résultats du sondage auprès du personnel noir par organisme, 2022 à 2023",
+              subtitleEn: "Choose an organization to see selected published survey results for Black employees. The full dataset includes other employee groups and questions.",
+              subtitleFr: "Choisissez un organisme pour voir certains résultats publiés pour le personnel noir. Le jeu de données complet couvre d’autres groupes et questions.",
+              noteEn: "Counts are responses to each question, not employee headcounts. Only published results are shown.",
+              noteFr: "Les nombres correspondent aux réponses à chaque question, pas aux effectifs. Seuls les résultats publiés sont affichés.",
+              filterAllowAll: false,
+              barCol: null,
+              noVisual: true
+            };
+          }
           let org22;
           const orgEntry = m.hasAttribute("data-gce-full-pses2022-organizations") &&
             entries.find(entry => entry.id === "pses2022_ee_orgs");
