@@ -381,6 +381,9 @@
       const fr = isFr(mount);
       const entry = viewEntries[state.viewIdx] || viewEntries[0];
       const view = entry.view;
+      const flowPeriodView = entry.id === "psc_dashboard_org_flows";
+      const isQ1Flow = (row) => flowPeriodView && ["GC-0235", "GC-0236"].includes(row[4]);
+      const q1FlowLabel = fr ? "premier trimestre seulement" : "first quarter only";
       const baseRows = fixedOrgAliases ? view.rows.filter((r) => matchesFixedOrg(r, view)) : view.rows;
 
       const org22 = entry.id === "pses2022_ee_orgs" && opts.org22;
@@ -529,7 +532,9 @@
                   const held = hold && r[idx] == null && hold.columns.includes(idx)
                     && cellText(r[0], false) === hold.group
                     && cellText(r[1], false).split(":")[0].trim() === hold.question;
-                  const txt = held ? (fr ? hold.fr : hold.en) : fmtCell(r[idx], c.type, fr);
+                  const txt = held ? (fr ? hold.fr : hold.en) : idx === 1 && isQ1Flow(r)
+                    ? fmtCell(r[idx], c.type, fr) + " · " + q1FlowLabel
+                    : fmtCell(r[idx], c.type, fr);
                   const isNum = c.type === "pct" || c.type === "num" || c.type === "pp" || c.type === "currency";
                   if (idx === labelIdx) {
                     return '<th scope="row">' + esc(txt) + "</th>";
@@ -555,7 +560,10 @@
           "</td></tr>";
 
       const title = fr ? view.titleFr : view.titleEn;
-      const subtitle = fr ? view.subtitleFr : view.subtitleEn;
+      const subtitle = flowPeriodView ? (fr
+        ? "Les entrées et les sorties (GC-0235 et GC-0236) couvrent le premier trimestre seulement, quel que soit l’exercice sélectionné. Il s’agit d’activités, et non d’un nombre de personnes. Les autres séries peuvent couvrir une période différente."
+        : "Inflow and outflow figures (GC-0235 and GC-0236) cover the first quarter only, regardless of the fiscal year selected. They count activities, not people. Other series may cover a different period."
+      ) : (fr ? view.subtitleFr : view.subtitleEn);
       const csvHref = safeHref(view.csvPath);
       const srcHref = placementSourceHref(mount, view, fr, generatedPlacement);
       const srcLabel = fr ? (view.sourceLabelFr || "Source officielle publiée") : (view.sourceLabelEn || "Official published source");
@@ -815,7 +823,15 @@
         dlEl.addEventListener("click", () => {
           const rowsOut = filtered.map((r) => view.cols.map((_, idx) => rawExportVal(r[idx], fr)));
           const fname = "GC-Equity-" + entry.id + "-" + (fr ? "fr" : "en") + ".csv";
-          downloadCsv(fname, colHeaders, rowsOut);
+          if (filtered.some(isQ1Flow)) {
+            const periodHeader = fr ? "Période des données" : "Reporting period";
+            const qualified = rowsOut.map((row, idx) => [
+              ...row, isQ1Flow(filtered[idx]) ? q1FlowLabel : ""
+            ]);
+            downloadCsv(fname, [...colHeaders, periodHeader], qualified);
+          } else {
+            downloadCsv(fname, colHeaders, rowsOut);
+          }
         });
       }
     }

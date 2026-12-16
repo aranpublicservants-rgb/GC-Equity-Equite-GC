@@ -1,0 +1,9 @@
+# CAP-034: checked releases and generated findings queue, December 15, 2026
+
+Base: 03e322b187b493207e0d75c1a01644852943fb1d. Existing `#349` (accessibility cancellation pilot) and `#1205` (source-register diagnostics) remain separate. No overlap with their files.
+
+Observed 11 open automated departmental-findings PRs (#1207, #1209, #1211, #1213, #1216, #1219, #1222, #1228, #1230, #1233, #1236). The findings kind previously opened a PR before exact-candidate testing and was excluded from the existing safe generated-candidate retirement loop. Use that existing loop for findings only, restricted to the generated findings paths and checksum manifest. Older bot candidates can be retired only after a replacement passes, with their branches/history retained.
+
+The hourly release monitor previously queried required checks without verifying any actually existed, did not establish exact single-parent ancestry on current main, and could merge multiple stale candidates. The observed main branch reports no enforced required contexts. Require strict core check enforcement (including admins), exact base/head, all paginated changed paths in the existing allowlist, positive required-check results, no failed/pending optional checks, recheck refs/protection and match the head at merge. Serialize hourly/manual runs; merge at most one per run. If protection is unavailable, report blockers and do not merge. No admin bypass. Existing allowlist unchanged; no source values, site designs or test thresholds changed.
+
+Acceptance: release-policy workflow runs 12 offline regression tests and existing shell validation; full site/PR checks must pass. GitHub integration cannot change branch protection from this session. No estimate of runtime reduction or claim of live deployment before observed workflow results. Findings retirement operates only after merge of this change and a fresh successfully verified findings generation. 
