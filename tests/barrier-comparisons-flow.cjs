@@ -92,7 +92,30 @@ const route='barrier-comparisons/';
    const sorted=await download('[data-download-filtered]',lang+'-q72-filtered.csv');
    A.deepEqual(sorted.slice(1),expected,'filtered export follows the displayed sort');
    await measure.selectOption('rep');
-   A.equal(await page.locator('article:not([hidden]) section[id*="-rep-"]:not([hidden])').count(),4);
+   const repGroup=page.locator('#barrier-rep-group'),groupCounts=[['w',69],['i',56],['d',63],['v',67]];
+   const checkGroup=async(g,n)=>{
+    const section=page.locator('#'+lang+'-rep-'+g);
+    await section.waitFor();
+    A.equal(await repGroup.inputValue(),g);
+    A.equal(await page.locator('article:not([hidden]) section[id*="-rep-"]:not([hidden])').count(),1);
+    A.equal(await section.locator('tbody tr:not([hidden])').count(),n);
+    A.equal(await section.locator('.bc-row:not(.bc-ps)').count(),n);
+   };
+   await checkGroup('w',69);
+   A.equal(await page.getByLabel(lang==='en'?'Equity group':'Groupe d’équité',{exact:true}).count(),1);
+   for(const [g,n] of groupCounts){await repGroup.selectOption(g);await checkGroup(g,n);}
+   const groupLink=page.locator('.bc-nav a[data-bc-section="rep-w"]');
+   await groupLink.focus();await page.keyboard.press('Enter');
+   await checkGroup('w',69);
+   A.equal(await page.evaluate(()=>document.activeElement.id),lang+'-rep-w');
+   if(!await repGroup.isVisible())await menu.locator('summary').first().click();
+   await repGroup.focus();await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');
+   await checkGroup('i',56);
+   A.equal(await page.evaluate(()=>document.activeElement.id),'barrier-rep-group');
+   for(const [g,n] of groupCounts){
+    await page.evaluate(id=>{location.hash=id;},lang+'-rep-'+g);
+    await checkGroup(g,n);
+   }
    await measure.selectOption('q72'); await search.fill('statistics');
    const broader=page.locator('#'+lang+' .barrier-explorer-js a');
    A.equal(await broader.count(),1);
@@ -128,6 +151,10 @@ const route='barrier-comparisons/';
     const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width,height:850}});
     try{
      await nojs.goto(new URL(route+'?lang='+lang,base).href);
+     const nojsRep=nojs.locator('section[id*="-rep-"]');
+     A.equal(await nojsRep.count(),8,'original English and French representation sections remain without JavaScript');
+     A.equal(await nojsRep.locator('tbody tr').count(),510,'all original bilingual representation rows are present');
+     A.equal(await nojs.locator('#barrier-rep-group').count(),0,'the filter is not required to read the original tables');
      const native=nojs.locator('#'+lang+' p a[href$="#view-pses"]:visible');
      A.equal(await native.count(),1);
      A.equal(await nojs.locator('#'+lang+' .barrier-explorer-js a:visible').count(),0);

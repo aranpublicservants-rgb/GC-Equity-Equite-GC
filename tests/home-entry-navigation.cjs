@@ -48,12 +48,25 @@ async function verify(browser,lang,width){
       'communities/indigenous/':'communities/indigenous/fr.html','racialized-racises/asian/':'racialized-racises/asian/fr.html',
       'isc/black-employees/':'isc/black-employees/fr.html','isc/indigenous-employees/':'isc/indigenous-employees/fr.html'
     };
-    // Ignore filters and anchors when counting actual pages. A home-section jump is not a separate page.
+    // Count distinct visitor destinations. Ignore arbitrary filters and fragments,
+    // except the four verified decision-tool tabs and the sections that replaced
+    // separate pages when those pages were folded into a larger one.
+    const foldedSections=['call-to-action.html#commitments-tracker','staffing.html#fswep-referral-requests','where-data-agree.html#guide','duty-to-accommodate#evidence-library','website-directory#community-resources'];
     const home=await page.evaluate(()=>new URL('.',location.href).pathname);
-    const specialized=await page.locator('#gce-home-hub .gce-public-lane a').evaluateAll(nodes=>nodes.map(a=>new URL(a.href).pathname));
-    const destinations=specialized.map(p=>p.replace(/\/index\.html$/,'/').replace(/\/$/,''));
+    const specialized=await page.locator('#gce-home-hub .gce-public-lane a').evaluateAll(nodes=>nodes.map(a=>a.href));
+    const toolKeys=['decision-equity-check','equity-impact-simulator','managers-equity-toolkit','hr-process-toolkit'];
+    const destinations=specialized.map(href=>{
+      const url=new URL(href),p=url.pathname.replace(/\/index\.html$/,'/').replace(/\/$/,'');
+      if(p===home+'systemic-change/decision-tools'){
+        const tool=url.searchParams.get('tool');
+        assert.ok(toolKeys.includes(tool),'each direct decision-tool link names a real tab');
+        return p+'?tool='+tool;
+      }
+      if(foldedSections.includes(p.slice(home.length)+url.hash))return p+url.hash;
+      return p;
+    });
     const pages=destinations.filter(p=>p!==home.replace(/\/$/,''));
-    assert.equal(new Set(pages).size,pages.length,'each actual page appears in only one homepage group');
+    assert.equal(new Set(pages).size,pages.length,'each specialized visitor destination appears only once');
     assert.equal(pages.length,48,'all distinct specialized destinations are still visible');
     assert.ok(!pages.some(path=>path.includes('/isc/')||path.endsWith('/isc')),'ISC-specific pages are reached from the department profile');
     const matrix=page.locator('#gce-home-matrix');
@@ -172,6 +185,32 @@ async function verifyBarrierFinderNavigation(browser,lang,width){
     console.log('Barrier Finder has one section menu:',lang,width);
   }finally{await page.close();}
 }
+async function verifyConsolidatedDestinations(browser,lang,width){
+  const page=await browser.newPage({viewport:{width,height:850}});
+  try{
+    await page.goto(new URL('?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(l=>document.documentElement.lang===l,lang);
+    const hrefs=await page.locator('#gce-home-hub .gce-public-lane a').evaluateAll(nodes=>nodes.map(a=>a.href));
+    for(const key of ['hr-process-toolkit','decision-equity-check','equity-impact-simulator','managers-equity-toolkit']){
+      const matches=hrefs.filter(h=>{const u=new URL(h);return u.pathname.endsWith('/systemic-change/decision-tools/')&&u.searchParams.get('tool')===key;});
+      assert.equal(matches.length,1,key);
+      const u=new URL(matches[0]);assert.equal(u.searchParams.get('lang'),lang);
+      await page.goto(u.href,{waitUntil:'domcontentloaded'});
+      await page.locator('[data-tool-tab="'+key+'"][aria-selected="true"]').waitFor({state:'visible'});
+      await page.locator('#tool-panel').waitFor({state:'visible'});
+      assert.equal(await page.evaluate(()=>document.documentElement.lang),lang);
+      assert.equal(new URL(page.url()).searchParams.get('tool'),key);
+    }
+    const trackers=hrefs.filter(h=>{const u=new URL(h);return u.pathname.endsWith('/call-to-action.html')&&u.hash==='#commitments-tracker';});
+    assert.equal(trackers.length,1);
+    assert.equal(new URL(trackers[0]).searchParams.get('lang'),lang);
+    await page.goto(trackers[0],{waitUntil:'domcontentloaded'});
+    await page.locator('#commitments-tracker').waitFor({state:'visible'});
+    assert.equal(new URL(page.url()).hash,'#commitments-tracker');
+    assert.equal(await page.evaluate(()=>document.documentElement.lang),lang);
+    console.log('Four direct tool tabs and commitments section verified:',lang,width);
+  }finally{await page.close();}
+}
 async function verifyNoJavaScript(browser){
   const page=await browser.newPage({javaScriptEnabled:false});
   try {
@@ -207,6 +246,6 @@ async function verifyTouchDescriptions(browser,lang){
 }
 (async()=>{
   const b=await chromium.launch();
-  try {for(const lang of Object.keys(langs))for(const width of [390,1280]){await verify(b,lang,width);await verifyBarrierFinderNavigation(b,lang,width);}await verifyNoJavaScript(b);for(const lang of Object.keys(langs))await verifyTouchDescriptions(b,lang);}
+  try {for(const lang of Object.keys(langs))for(const width of [390,1280]){await verify(b,lang,width);await verifyBarrierFinderNavigation(b,lang,width);await verifyConsolidatedDestinations(b,lang,width);}await verifyNoJavaScript(b);for(const lang of Object.keys(langs))await verifyTouchDescriptions(b,lang);}
   finally {await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
