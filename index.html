@@ -1106,7 +1106,7 @@ const moveTools=()=>{const tools=$('gce-local-tools'),front=$('gce-front-door');
  if(excerpts&&assistant){
   const optional=document.createElement('details');optional.id='gce-local-excerpts';
   const trigger=document.createElement('summary');
-  const label=()=>{trigger.textContent=L('Page excerpts and summary','Extraits et résumé de la page');};
+  const label=()=>{trigger.textContent=document.documentElement.lang.startsWith('fr')?'Extraits et résumé de la page':'Page excerpts and summary';};
   label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   optional.append(trigger,excerpts);assistant.append(optional);
  }
