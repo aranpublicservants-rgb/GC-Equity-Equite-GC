@@ -34,7 +34,11 @@ const home = (lang, fragment = '') => new URL('?lang=' + lang + fragment, base).
         // Keep the pinned entry, without a second entry in the desktop or mobile sidebar.
         assert.equal(await page.locator('.gce-home-contents a[href="#gce-assistant-question"]').count(), 0);
         assert.equal(await page.locator('a[href="#gce-assistant-question"]').count(), 1);
-        assert.equal(await page.locator('.gce-hub-footer a[href="#gce-more-home"]').count(), 1);
+        assert.equal(await page.locator('.gce-hub-footer').count(), 0);
+        const sources = page.locator('#gce-more-home');
+        assert.equal(await sources.count(), 1);
+        assert.equal(await sources.locator(':scope > summary').innerText(), lang === 'fr' ? 'Sources et méthodes' : 'Sources and methods');
+        assert.equal(await sources.evaluate(node => node.open), false);
         const labels = await page.locator('a[data-gce-en][data-gce-fr]').evaluateAll(nodes =>
           nodes.filter(n => new URL(n.href).pathname.endsWith('/racialized-racises/')).map(n => n.textContent.trim()));
         assert.deepEqual(labels, Array(2).fill(lang === 'fr' ? 'Personnes racisées' : 'Racialized'));
@@ -74,6 +78,13 @@ const home = (lang, fragment = '') => new URL('?lang=' + lang + fragment, base).
         await question.locator('#gce-local-query').waitFor();
         assert.equal(await question.evaluate(node => node.open), true);
         assert.equal(await area.evaluate(node => node.open), true);
+        await page.goto(home(lang, '#gce-more-home'), { waitUntil: 'domcontentloaded' });
+        await sources.locator(':scope > summary').waitFor();
+        assert.equal(await sources.evaluate(node => node.open), true);
+        assert.equal(await page.locator('#gc-dashboard').getAttribute('data-home-view'), 'home');
+        await sources.locator('a[href*="tool=guide"]').waitFor();
+        await sources.getByRole('button', { name: lang === 'fr' ? 'Voir les extraits clés' : 'Show key excerpts', exact: true }).waitFor();
+        assert.equal(await sources.locator('a[href*="tool=changes"]').count(), 0);
         console.log('PASS', lang, width);
       } finally {
         await ctx.close();
