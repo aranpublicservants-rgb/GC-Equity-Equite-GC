@@ -62,5 +62,16 @@
   "existing_table5": "PR #1309 merged; no duplication",
   "qa": "Manually reviewed English and French PDF pages printed 6–16 on 2026-12-16; source tables preserved. Prior arithmetic/structural checks passed. No automated independent PDF extraction or browser certification claimed. Candidate uses existing panel and bilingual visibility pattern, no redesign.",
   "scope": "W-001/W-005, historical data only. No spending, no general population data.",
-  "remaining": "Review exact cells and labels, hosted CI and browser; modern department and group-specific placements must reuse historical source and must not assert equivalent populations."
+  "remaining": "Review exact cells and labels, hosted CI and browser; modern department and group-specific placements must reuse historical source and must not assert equivalent populations.",
+  "related_placements": [
+    "women-femmes/index.html",
+    "racialized-racises/index.html",
+    "communities/indigenous/index.html",
+    "communities/indigenous/fr.html",
+    "accessibility-inclusion/disability-data.html",
+    "career-development/index.html",
+    "career-development/index-fr.html",
+    "organizations.html"
+  ],
+  "department_scope_decision": "Historical source-specific table contains all 77 organizations. Organization directory links to this table; individual current employer joins withheld until population equivalence is evidenced. Group and career placements link to existing evidence, not duplicate observations."
 }
