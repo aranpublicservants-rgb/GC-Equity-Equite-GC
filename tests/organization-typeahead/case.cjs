@@ -12,6 +12,11 @@ async function verifyTypeahead({page,base,lang,width,native=false,noJS=false}){
   const homeResp=await page.goto(new URL(home+'?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
   assert.equal(homeResp?.status(),200);
   const find=page.locator('#gce-home-lane-dept-find a');
+  // The approved homepage now places legacy links inside native disclosures.
+  // Open the same controls a visitor uses before asserting the link is visible.
+  for(const disclosure of [page.locator('#gce-legacy-home-links'),page.locator('#gce-home-hub .gce-hub-departments > details')]){
+   if(await disclosure.count()===1 && !(await disclosure.evaluate(el=>el.open)))await disclosure.locator(':scope > summary').click();
+  }
   await find.waitFor({state:'visible'});
   const entry=new URL(await find.getAttribute('href'),page.url());
   assert.ok(entry.pathname.endsWith('/organizations.html'));assert.equal(entry.hash,anchor);
