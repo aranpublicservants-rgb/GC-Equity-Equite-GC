@@ -109,8 +109,11 @@ async function verify(browser,lang,width){
     }
     const homeHub=page.locator('#gce-home-hub');
     const descriptionLinks=homeHub.locator('.gce-public-lane a');
-    // The department shortcut has replaced one duplicate link in this inventory.
-    assert.equal(await descriptionLinks.count(),61);
+    // The branch survey link replaces two visible branch entries with one.
+    assert.equal(await descriptionLinks.count(),60);
+    const departments=homeHub.locator('.gce-hub-departments');
+    assert.equal(await departments.locator('a[href*="branch-equity.html"]').count(),1);
+    assert.equal(await departments.locator('a[href*="orgTopic=branches"]').count(),0);
     const findDepartment=homeHub.locator('#gce-home-lane-dept-find a');
     await findDepartment.waitFor({state:'visible'});
     assert.equal(await findDepartment.evaluate(a=>new URL(a.href).pathname.endsWith('/organizations.html')&&new URL(a.href).hash==='#static-org-directory'),true);
@@ -131,7 +134,7 @@ async function verify(browser,lang,width){
     const descriptions=page.locator('#gce-home-note-toggle');
     await descriptions.click();
     assert.equal(await descriptions.getAttribute('aria-expanded'),'true');
-    assert.equal(await homeHub.locator('.gce-home-link-note:visible').count(),61);
+    assert.equal(await homeHub.locator('.gce-home-link-note:visible').count(),60);
     await descriptions.click();
     assert.equal(await descriptions.getAttribute('aria-expanded'),'false');
     const dataLane=page.locator('#gce-public-lane-data').locator('..');
@@ -152,6 +155,13 @@ async function verify(browser,lang,width){
     await page.locator('#gce-topic-heading').waitFor();
     assert.equal(await page.locator('#gce-supporting-tools').evaluate(x=>x.open),true);
     console.log('Homepage choices, accommodation and Site Assistant passed:',lang,width);
+
+    await page.goto(new URL('?lang='+lang+'&orgTopic=branches#department-data',base).href,{waitUntil:'domcontentloaded'});
+    const branchPicker=page.locator('#department-data #org-topic-picker');
+    await branchPicker.waitFor({state:'visible'});
+    await page.waitForFunction(()=>document.getElementById('org-topic-picker')?.value==='branches');
+    assert.equal(new URL(page.url()).searchParams.get('orgTopic'),'branches');
+    assert.equal(new URL(page.url()).hash,'#department-data');
 
     await verifyPublicDataEntry(page,lang);
 
