@@ -1,0 +1,30 @@
+name: 2018 Survey Explorer loopback
+on:
+  pull_request:
+    paths:
+      - 'public-service-employee-survey/index.html'
+      - 'public-service-employee-survey/gc-pses-2018-workplace-data.mjs'
+      - 'public-service-employee-survey/gc-pses-2018-workplace-theme.mjs'
+      - 'data/wave16-pses-history-2026-12/wave16p22-summary.json'
+      - 'tests/pses-2018-workplace/adapter-browser.cjs'
+      - '.github/workflows/pses-2018-workplace-local.yml'
+permissions:
+  contents: read
+jobs:
+  history-loopback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned Chromium runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Verify the historical survey mode and unchanged 2024 default
+        run: node tests/pses-2018-workplace/adapter-browser.cjs
+      - name: Verify 2018 filters at narrow width and larger text
+        env:
+          GC_PSES2018_REFLOW_ONLY: "1"
+        run: node tests/pses-2018-workplace/adapter-browser.cjs

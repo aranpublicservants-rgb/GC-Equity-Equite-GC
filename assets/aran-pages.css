@@ -25,3 +25,22 @@
 body.gce-aran-pages #gce-global-shell .gce-global-note {line-height:1.5}
 /* Pages with their own sticky top bar: the ARAN header is the one sticky header, so the page's bar scrolls with the page and never covers the header controls. */
 body.gce-aran-pages header.topbar {position:relative!important;top:auto!important}
+
+/* Decision library (recourse/cases/): the section's own "Public service recourse" bar repeats the ARAN product row,
+   so it is hidden visually once the shared language button shows, as on the Recourse guide. It stays in the page
+   because the shared button works through its #site-language button. The Guide / Decision library menu becomes
+   an ARAN navigation row: ink links on white, the current page underlined, no dark band. */
+@media screen {
+  body.recourse-shell.gce-aran-pages:has(.gce-global-language:not([hidden])) > .recourse-topbar {
+    position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+    overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;
+  }
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast)
+  body.recourse-shell.gce-aran-pages:not(.dark,.hc,.high-contrast,[data-theme=dark],[data-theme=contrast]) > .shared-nav {
+    background:#fff!important;border:0!important;border-bottom:1px solid var(--aran-line,#b9cad8)!important;box-shadow:none!important;
+    & .page-width {display:flex;flex-wrap:wrap;gap:0 28px;min-height:48px;align-items:center;width:var(--aran-width,min(1190px,calc(100% - 2.2rem)));max-width:none!important;margin:0 auto;padding:0!important}
+    & a {color:#173044!important;background:none!important;border:0!important;box-shadow:none!important;font-size:1rem!important;font-weight:500;min-height:44px;display:inline-flex;align-items:center;padding:0!important;text-decoration:none!important}
+    & a:is(:hover,:focus-visible) {text-decoration:underline!important;text-underline-offset:5px}
+    & a[aria-current] {color:#083c6b!important;font-weight:650;text-decoration:underline!important;text-decoration-thickness:3px!important;text-underline-offset:6px}
+  }
+}
