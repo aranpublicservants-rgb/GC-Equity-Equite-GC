@@ -15,4 +15,4 @@ def build(fn, lang):
  assert len(names)==114 and len(years)==17 and len(years['2026'])==93
  return dict(names=names,population=p,snapshots=years)
 if __name__=='__main__':
- print(json.dumps({'schema':1,'data':{'en':build(sys.argv[1],'en'),'fr':build(sys.argv[2],'fr')}},ensure_ascii=False,separators=(',',':')))
+ print(json.dumps({'schema':1,'sourceIds':['GC-0277','GC-0278'],'data':{'en':build(sys.argv[1],'en'),'fr':build(sys.argv[2],'fr')}},ensure_ascii=False,separators=(',',':')))
