@@ -466,6 +466,44 @@ html[lang=en] .org-related-tools summary [lang=fr],html[lang=fr] .org-related-to
 <section id="wave5-silos" class="gce-wave-mount" data-gce-wave="wave5" data-gce-views="employment_only_fte_pbo_infobase,tbs_march_2026_population_safe,branch_q65_org_coverage,infobase_historical_fiscal_fte">
   <p><a href="data/wave5-silos-fte-2026-12/employment-only-fte-pbo-and-infobase.csv">Download verified CSV dataset / Télécharger le fichier CSV vérifié</a></p>
 </section>
+<style>
+  #march-average-age-by-organization{min-width:0;margin-top:1.5rem;padding-top:1rem;border-top:2px solid var(--gc-equity-red,#b23844)}
+  #march-average-age-by-organization [hidden]{display:none!important}
+  html[lang|=fr] #march-average-age-by-organization .march-age-locale [lang=en],html:not([lang|=fr]) #march-average-age-by-organization .march-age-locale [lang=fr]{display:none!important}
+  #march-average-age-by-organization .table-wrap{overflow:auto;max-width:100%;margin-top:.6rem}
+  #march-average-age-by-organization .march-age-controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}
+  #march-average-age-by-organization .march-age-controls label{display:inline-flex;max-width:100%;min-width:0;flex-direction:column}
+  #march-average-age-by-organization select{max-width:100%}
+</style>
+<section id="march-average-age-by-organization" data-march-average-age aria-labelledby="march-average-age-by-organization-title">
+  <h2 id="march-average-age-by-organization-title" class="march-age-locale"><span lang="en">Average employee age, by organization</span><span lang="fr">Âge moyen du personnel, par organisme</span></h2>
+  <div class="march-age-locale">
+    <p lang="en">Choose an organization and a year to see its published average employee age on March 31, from 2010 to 2026. The source distinguishes the core public administration (CPA) from separate agencies (SA). Average age is measured in years, not number of employees. A missing organization or row is not zero.</p>
+    <p lang="fr">Choisissez un organisme et une année pour voir l’âge moyen publié du personnel au 31 mars, de 2010 à 2026. La source distingue l’administration publique centrale (APC) des organismes distincts (OD). L’âge moyen est exprimé en années, et non en nombre de personnes. L’absence d’un organisme ou d’une ligne ne signifie pas zéro.</p>
+    <p lang="en">Organization names are shown as published in each language and year. Switching languages resets the organization filter.</p>
+    <p lang="fr">Les noms des organismes sont ceux publiés dans chaque langue et pour chaque année. Le changement de langue réinitialise le filtre par organisme.</p>
+  </div>
+  <div class="march-age-controls" data-march-age-controls hidden>
+    <label for="march-age-year"><span data-march-age-copy="year">March year</span><select id="march-age-year" data-march-age-year></select></label>
+    <label for="march-age-org"><span data-march-age-copy="org">Organization</span><select id="march-age-org" data-march-age-org></select></label>
+    <button type="button" data-march-age-copy="download" data-march-age-csv disabled>Download these results (CSV)</button>
+  </div>
+  <p role="status" data-march-age-status></p>
+  <noscript><p class="march-age-locale"><span lang="en">Turn on JavaScript to filter the table, or download the original CSV.</span><span lang="fr">Activez JavaScript pour filtrer le tableau ou téléchargez le fichier CSV d’origine.</span></p></noscript>
+  <div class="table-wrap" data-march-age-view tabindex="0" role="region" aria-labelledby="march-age-caption" data-no-visual hidden>
+    <table data-march-age-table data-no-visual data-gcw-ready="yes">
+      <caption id="march-age-caption">Average age by population</caption>
+      <thead><tr><th scope="col" data-march-age-copy="org">Organization</th><th scope="col" data-march-age-copy="place">Workforce population</th><th scope="col" data-march-age-copy="employees">Average age (years)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="march-age-locale">
+    <span lang="en"><a href="data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-average-age-march-2026-en.csv" download>Download the original Treasury Board CSV</a> · <a href="https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84/resource/cb8b52a3-8a2a-4f2b-ba71-50479a2e6b23">See the publisher’s source</a> (GC-0277)</span>
+    <span lang="fr"><a href="data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-average-age-march-2026-fr.csv" download>Télécharger le fichier CSV d’origine du Conseil du Trésor</a> · <a href="https://ouvert.canada.ca/data/fr/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84/resource/68d38a68-060f-4f3e-bb01-f71beb6ae353">Consulter la source officielle</a> (GC-0278)</span>
+  </p>
+</section>
+<script defer src="assets/gc-march-average-age-by-organization.js"></script>
+
 
 <style>#work-location-tenure [hidden]{display:none!important} #work-location-tenure .table-wrap{max-width:100%;overflow:auto}</style>
 <style>
