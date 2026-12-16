@@ -52,7 +52,12 @@ async function test(){
     assert.equal(await guide.count(),1);
     assert.equal(await guide.innerText(),label);
     await checkIcon(guide);
-    assert.ok((await guide.boundingBox()).x<width/2);
+    const guideBox=await guide.boundingBox();
+    if(width>720){
+     // Owner decision (Dec 15): the Site Assistant sits at the right of the ARAN header row, as on every other ARAN page.
+     const row=await page.locator('#gce-global-shell .gce-aran-product').boundingBox();
+     assert.ok(guideBox.x>width/2&&guideBox.x+guideBox.width>=row.x+row.width-8,'On computers the Site Assistant sits at the right of the header row');
+    }else assert.ok(guideBox.x<width/2);
     assert.equal(await page.locator('#timeSearch').count(),1,'The history filter is a separate tool');
     assert.equal(await page.locator('#gce-global-shell nav a').count(),3);
     const expected=new URL('index.html',base);
