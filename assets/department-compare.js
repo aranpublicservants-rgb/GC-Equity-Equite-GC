@@ -137,7 +137,7 @@
       const heading = wrap(title), details = wrap(context);
       const data = chartRows.map(x => ({...x, lines: wrap(x.label)}));
       const height = 68 + (heading.length + details.length) * 22 + data.reduce((h, x) => h + x.lines.length * 20 + 34, 0);
-      const svg = node(null, 'svg', {width: 900, height, viewBox: '0 0 900 ' + height, role: 'img', 'aria-labelledby': 'chart-title chart-desc', 'xml:lang': lang});
+      const svg = node(null, 'svg', {xmlns: ns, width: 900, height, viewBox: '0 0 900 ' + height, role: 'img', 'aria-labelledby': 'chart-title chart-desc', 'xml:lang': lang});
       node(svg, 'title', {id: 'chart-title'}, title);
       node(svg, 'desc', {id: 'chart-desc'}, context + ' ' + chartRows.map(x => x.label + ': ' + pct(x.value)).join('; '));
       node(svg, 'rect', {width: 900, height, fill: '#ffffff'});
