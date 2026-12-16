@@ -16,6 +16,8 @@ What changed:
 - Register: GC-0419 and GC-0421 now point to the stored originals (`source-register-overrides-2026-11-27.json`) and are no longer on `source-page-holds.json`. Coverage moved them from Held to Download only. Register totals did not change otherwise.
 - `scripts/check-bilingual.py` now reads an English fiscal year written with an FY prefix (FY2024-25) as a year. It found no other difference after the change.
 
+- `tests/department-survey-first.cjs`: the CER and Parks Canada pages used to show only an executive headcount table, so the department script led them with survey results and relabelled the workforce section as executive headcounts. With whole-workforce tables now published, that layout no longer applies (the script's own check sees more than one table and leaves the standard order). The test now checks that both pages keep the standard order and show the new report tables and downloads in English and French, the same way it already checks the National Research Council page. The Office of the Correctional Investigator case is unchanged.
+
 Source differences kept as published:
 
 - CER: the English report gives 39 and the French report gives 31 for the same cell. Both are shown, each in its own language, with a note; no figure was chosen.
