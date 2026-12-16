@@ -48,6 +48,7 @@ async function verify(browser,lang,width){
     const entry=page.locator('#gce-home-launch');
     const mainLinks=entry.locator('.gce-launch-entry');
     assert.equal(await mainLinks.count(),3);
+    assert.equal(await mainLinks.locator('button, input, select, textarea, a, [role="button"], [tabindex="0"]').count(),0,'entry links cannot contain interactive controls');
     assert.deepEqual(await mainLinks.evaluateAll(links=>links.map(a=>{const u=new URL(a.href);return [u.pathname.endsWith('/website-directory/'),u.searchParams.get('lang'),u.hash]})),['data','groups','comparisons'].map(section=>[true,lang,'#'+section]));
     const positions=await mainLinks.evaluateAll(links=>links.map(a=>{const b=a.getBoundingClientRect();return [b.x,b.y,b.width]}));
     assert.ok(width<721?positions.every((p,i)=>!i||p[1]>positions[i-1][1]):positions.every((p,i)=>!i||(p[0]>positions[i-1][0]&&Math.abs(p[1]-positions[0][1])<2&&Math.abs(p[2]-positions[0][2])<2)));
