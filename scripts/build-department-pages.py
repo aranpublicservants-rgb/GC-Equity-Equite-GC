@@ -134,8 +134,8 @@ def cell(v,l,percent=False):
 def sources(l,urls):
  urls=urls if isinstance(urls,list) else [urls]
  return '<p class="source">'+L(l,'Source: ','Source : ')+' · '.join(link(u,L(l,'Published source '+str(i+1),'Source publiée '+str(i+1))) for i,u in enumerate(dict.fromkeys(urls)))+'</p>'
-def table(l,caption,heads,rows,urls,attrs=''):
- if not rows:return '<p class="note">'+L(l,'No matching published cells in the retained collection.','Aucune cellule publiée correspondante dans la collection conservée.')+'</p>'
+def table(l,caption,heads,rows,urls,attrs='',empty=None):
+ if not rows:return '<p class="note">'+(empty or L(l,'No matching published cells in the retained collection.','Aucune cellule publiée correspondante dans la collection conservée.'))+'</p>'
  return '<div class="table-scroll" role="region" tabindex="0" aria-label="'+E(caption)+'" '+attrs+'><table><caption>'+E(caption)+'</caption><thead><tr>'+''.join('<th scope="col">'+E(h)+'</th>' for h in heads)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(('<th scope="row">' if i==0 else '<td>')+str(v)+('</th>' if i==0 else '</td>') for i,v in enumerate(row))+'</tr>' for row in rows)+'</tbody></table></div>'+sources(l,urls)
 def bars(l,rows):
  out=''
@@ -291,7 +291,7 @@ def content(s,d,l,sections):
   for k,names in groupnames.items():
    v=d['representation'].get(k,{}).get('2025')
    if v:rows.append([B(*names),cell(v[1],l),cell(v[2],l,True),cell(v[3],l,True) if len(v)>3 else B('No formal benchmark in this source','Aucun point de référence officiel dans cette source')]);urls.append(series['pages'][k]['url'])
-  out=table(l,B('Representation and departmental availability, March 31, 2025','Représentation et disponibilité ministérielle, 31 mars 2025'),[B('Group','Groupe'),B('Published employees','Effectifs publiés'),B('Representation','Représentation'),B('Availability','Disponibilité')],rows,urls or source['tbs'],'data-representation="true"')
+  out=table(l,B('Representation and departmental availability, March 31, 2025','Représentation et disponibilité ministérielle, 31 mars 2025'),[B('Group','Groupe'),B('Published employees','Effectifs publiés'),B('Representation','Représentation'),B('Availability','Disponibilité')],rows,urls or source['tbs'],'data-representation="true"',empty=B('No matching March 31, 2025 representation and departmental availability cells in the retained collection. Other tables in this section keep their own years, populations and limits.','Aucune cellule correspondante de représentation et de disponibilité ministérielle au 31 mars 2025 dans la collection conservée. Les autres tableaux de cette section conservent leurs propres années, populations et limites.'))
   if d['id']=='national-research-council-of-canada':
    nrc=read_csv('data/nrc-ee-representation-2022-2025.csv')
    out='<p>'+B('NRC is a separate employer. Its annual report covers indeterminate employees and terms of at least three months.','Le CNRC est un employeur distinct. Son rapport annuel couvre les employés nommés pour une période indéterminée et pour une durée de trois mois ou plus.')+'</p>'
@@ -311,7 +311,7 @@ def content(s,d,l,sections):
     path='data/october-2026/'+('TBS_Indigenous_subgroups_by_department_2025.csv' if year=='2025' else 'TBS_disability_subgroups_by_department_2024.csv')
     out+='<h3>'+heading+' · '+year+'</h3>'+table(l,heading+' · '+year,[B('Published category','Catégorie publiée'),B('Share','Part'),B('Published count','Effectif publié')],rows,'../'+path)+'<p>'+B('Keep this subgroup table’s year and population separate. Categories may overlap; missing and suppressed cells are not zero.','Conservez l’année et la population propres à ce tableau. Les catégories peuvent se chevaucher; les cellules manquantes ou supprimées ne valent pas zéro.')+'</p>'
   if d['executivePopulation']:
-   out+='<h3>'+B('Executive headcount','Effectif des cadres')+'</h3>'+table(l,B('Published executive population by year','Population publiée des cadres par année'),[B('Year','Année'),B('Universe','Univers'),B('Category','Catégorie'),B('Employees','Effectif')],[[E(x['Year']),E(x['Universe']),E(x['Executives']),cell(x['Number of employees'],l)] for x in d['executivePopulation'] if x['Executives']=='Executives'],'../data/restored/16c75ddc-475b-4e62-b883-d5517181c9cf.csv')+'<p>'+B('This is an executive headcount, not executive representation by equity group.','Il s’agit d’un effectif de cadres, et non de leur représentation par groupe d’équité.')+'</p>'
+   out+='<h3>'+B('Executive headcount','Effectif des cadres')+'</h3>'+table(l,B('Published executive population by year','Population publiée des cadres par année'),[B('Year','Année'),B('Universe','Univers'),B('Category','Catégorie'),B('Employees','Effectif')],[[E(x['Year']),E(x['Universe']),E(x['Executives']),cell(x['Number of employees'],l)] for x in d['executivePopulation'] if x['Executives']=='Executives'],'../data/restored/16c75ddc-475b-4e62-b883-d5517181c9cf.csv',empty=B('No matching published executive headcount cells in the retained collection.','Aucune cellule publiée correspondante sur l’effectif des cadres dans la collection conservée.'))+'<p>'+B('This is an executive headcount, not executive representation by equity group.','Il s’agit d’un effectif de cadres, et non de leur représentation par groupe d’équité.')+'</p>'
   return out
  if key=='experience':
   out=survey(d,l,['Q12','Q24','Q25','Q42','Q43','Q45','Q47','Q49','Q51','Q52','Q53','Q77','Q78','Q81'],B('Employee experience, PSES 2024','Expérience des employés, SAFF 2024'))
