@@ -6,6 +6,11 @@ on:
   pull_request:
     paths: ['**.html', '**.css', '**.js', 'assets/**', '.github/workflows/visual-changes.yml', 'tests/visual-changes-browser.cjs']
   workflow_dispatch:
+# A newer run can supersede only the same workflow for the same proposal.
+# Main, manual and scheduled runs each keep an independent group.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('gce-pr-current-visual-changes-{0}', github.event.pull_request.number) || format('gce-run-visual-changes-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:

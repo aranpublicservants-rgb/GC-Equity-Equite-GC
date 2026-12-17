@@ -2,6 +2,11 @@ name: French executive labels and page preservation
 on:
   pull_request:
     paths: ['**/index.html', 'scripts/check-french-executive-labels.py', '.github/workflows/french-executive-labels.yml']
+# A newer run can supersede only the same workflow for the same proposal.
+# Main, manual and scheduled runs each keep an independent group.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('gce-pr-current-french-executive-labels-{0}', github.event.pull_request.number) || format('gce-run-french-executive-labels-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:

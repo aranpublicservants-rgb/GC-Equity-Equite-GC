@@ -16,6 +16,11 @@ on:
       - 'website-directory/**'
       - 'docs/project-inventory/**'
       - 'scripts/scan-project-inventory.py'
+# A newer run can supersede only the same workflow for the same proposal.
+# Main, manual and scheduled runs each keep an independent group.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('gce-pr-current-project-inventory-{0}', github.event.pull_request.number) || format('gce-run-project-inventory-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:

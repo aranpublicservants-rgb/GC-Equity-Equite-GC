@@ -5,6 +5,11 @@ on:
     paths: ['gc-data-assistant*', 'gc-workspace.js', 'index.html', 'assets/assistant-catalogue*', 'scripts/build-assistant-catalogue.py', 'tests/data-assistant*', '.github/workflows/data-assistant.yml']
   pull_request:
     paths: ['gc-data-assistant*', 'assets/assistant-catalogue*', 'tests/data-assistant*', 'index.html']
+# A newer run can supersede only the same workflow for the same proposal.
+# Main, manual and scheduled runs each keep an independent group.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('gce-pr-current-data-assistant-{0}', github.event.pull_request.number) || format('gce-run-data-assistant-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:

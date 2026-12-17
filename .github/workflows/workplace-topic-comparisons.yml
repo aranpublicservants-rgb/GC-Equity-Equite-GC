@@ -9,6 +9,11 @@ on:
       - 'tests/workplace-topic-comparisons.cjs'
       - '.github/workflows/workplace-topic-comparisons.yml'
   workflow_dispatch:
+# A newer run can supersede only the same workflow for the same proposal.
+# Main, manual and scheduled runs each keep an independent group.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('gce-pr-current-workplace-topic-comparisons-{0}', github.event.pull_request.number) || format('gce-run-workplace-topic-comparisons-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
