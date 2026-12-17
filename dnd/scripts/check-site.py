@@ -57,9 +57,11 @@ import re
 for lang in ('en','fr'):
  block=html.split('<!-- caf-tables-'+lang+' -->')[1].split('<!-- /caf-tables -->')[0]
  tables=re.findall(r'<table>(.*?)</table></div><p><a href="(data/caf/[^"]+)"',block,re.S)
- assert len(tables)==len(set(path for _,path in tables))==41
- expected = ["women-component","women-environment","strength","intake","enrolment","occupation","officers","ncm","attrition-regular","attrition-reserve","exit","retention-regular","retention-reserve","official-languages-history","promotions-by-gender","women-officers-ncms-history","women-outflow-history","rank-history","representation-goals","goals","component","uniform","self-id","women-intake","ombudsman-complaint-topics","ombudsman-systemic-findings","regular-force-enrollees-2024-25","navy-representation-2025","army-women-managed-occupations","primary-reserve-target-population","ssmcaf-sexual-assault-prevalence","ssmcaf-reporting-regular-force","ssmcaf-behaviour","smits-reported-cases","hcits-hateful-incidents","hcits-case-status","hcits-reporting-lag","experienced-discrimination","oag-recruiting-annual","experienced-harassment","ssmcaf-reporting-primary-reserve"]
+ assert len(tables)==len(set(path for _,path in tables))==37
+ expected = ["women-component","women-environment","strength","intake","enrolment","occupation","officers","ncm","attrition-regular","attrition-reserve","exit","retention-regular","retention-reserve","official-languages-history","promotions-by-gender","women-officers-ncms-history","women-outflow-history","rank-history","representation-goals","ombudsman-complaint-topics","ombudsman-systemic-findings","regular-force-enrollees-2024-25","navy-representation-2025","army-women-managed-occupations","primary-reserve-target-population","ssmcaf-sexual-assault-prevalence","ssmcaf-reporting-regular-force","ssmcaf-behaviour","smits-reported-cases","hcits-hateful-incidents","hcits-case-status","hcits-reporting-lag","hcits-administrative-action","experienced-discrimination","oag-recruiting-annual","experienced-harassment","ssmcaf-reporting-primary-reserve"]
  assert {path for _,path in tables} == {f'data/caf/{name}-{lang}.csv' for name in expected}
+ for name in ('goals','component','uniform','self-id','women-intake'):
+  assert not (R/f'data/caf/{name}-{lang}.csv').exists(), 'Publisher-warning CAF extract belongs on held branch'
  count=0
  for table,path in tables:
   assert path.endswith('-'+lang+'.csv')
@@ -71,9 +73,8 @@ for lang in ('en','fr'):
    assert data[-1][4] == "69 582", "French CAF headcount must use thousands spacing, not decimal comma"
   assert all(row[-3]==unescape(table.split('</caption>')[0].split('<caption>')[1]) and row[-2].startswith('https://') and row[-1] for row in data[1:])
   count+=len(data)-1
- assert count == 1003
- assert [len(list(csv.reader((R/path).read_text(encoding='utf-8-sig').splitlines())))-1 for _,path in tables] == [9,9,2,3,6,5,20,20,36,36,14,12,14,29,28,29,29,435,24,2,22,18,5,29,3,3,6,8,2,3,25,7,6,17,10,2,6,42,4,14,9]
- assert 'Invalid data' in html and 'Données non valides' in html and 'validation status failure' in html
+ assert count == 934
+ assert [len(list(csv.reader((R/path).read_text(encoding='utf-8-sig').splitlines())))-1 for _,path in tables] == [9,9,2,3,6,5,20,20,36,36,14,12,14,29,28,29,29,435,24,3,3,6,8,2,3,25,7,6,17,10,2,6,7,42,4,14,9]
  print(f'PASS: {lang} CAF tables, {count} rows, {len(tables)} downloads')
 for link in page.links:
  if link.startswith('#'):assert link[1:] in page.ids,link
