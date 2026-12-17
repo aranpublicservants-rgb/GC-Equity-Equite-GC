@@ -187,8 +187,16 @@ def main():
     override_file = ROOT / 'data/source-register-overrides-2026-11-27.json'
     overrides = json.loads(override_file.read_text(encoding='utf-8')) if override_file.exists() else {}
     for e in register['entries']:
-        if overrides.get(e['id'], {}).get('source'):
-            e['source'] = overrides[e['id']]['source']
+        override = overrides.get(e['id'], {})
+        # Correct a reviewed label without changing the archived record, source,
+        # scope, or inclusion status. Fail closed if the evidence no longer matches.
+        if 'name' in override:
+            if (e.get('name') != override.get('expectedName')
+                    or e.get('source') != override.get('expectedSource')):
+                raise ValueError(f"Register name override no longer matches archive: {e['id']}")
+            e['name'] = override['name']
+        if override.get('source'):
+            e['source'] = override['source']
         if e['id'] in REVIEWED_RESOURCE_URLS:
             e['source'] = REVIEWED_RESOURCE_URLS[e['id']]
     prior = {r['id']: r for r in json.loads(PRIOR.read_text(encoding='utf-8'))['rows']}
