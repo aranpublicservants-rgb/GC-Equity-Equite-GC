@@ -387,7 +387,21 @@
       const flowPeriodView = entry.id === "psc_dashboard_org_flows";
       const isQ1Flow = (row) => flowPeriodView && ["GC-0235", "GC-0236"].includes(row[4]);
       const q1FlowLabel = fr ? "premier trimestre seulement" : "first quarter only";
-      const baseRows = fixedOrgAliases ? view.rows.filter((r) => matchesFixedOrg(r, view)) : view.rows;
+      const isStaffingAdView =
+        mount.id === "wave3-psc" &&
+        location.pathname === new URL("staffing.html", BASE).pathname &&
+        entry.id === "psc_priority_vha_drf";
+      const isAdSnapshot = (row) => row[0] === "2026-2027" && row[4] === "GC-0252" && row[3] === 2429;
+      const hasAdSnapshot = isStaffingAdView && view.rows.some(isAdSnapshot);
+      const sourceRows = hasAdSnapshot
+        ? view.rows.map((row) => {
+            if (!isAdSnapshot(row)) return row;
+            const snapshot = row.slice();
+            snapshot[2] = ["Distinct posting IDs in the published file", "Identifiants d’annonce distincts dans le fichier publié"];
+            return snapshot;
+          })
+        : view.rows;
+      const baseRows = fixedOrgAliases ? sourceRows.filter((r) => matchesFixedOrg(r, view)) : sourceRows;
 
       const org22 = entry.id === "pses2022_ee_orgs" && opts.org22;
       let org22Status;
@@ -568,10 +582,23 @@
         : "Inflow and outflow figures (GC-0235 and GC-0236) cover the first quarter only, regardless of the fiscal year selected. They count activities, not people. Other series may cover a different period."
       ) : (fr ? view.subtitleFr : view.subtitleEn);
       const csvHref = safeHref(view.csvPath);
+      // Correct the provenance of only the existing compact DTA view.
+      const isDta = entry.id === "dta_intersectional_depts" &&
+        view.csvPath === "data/wave5-silos-fte-2026-12/dta-intersectional-by-department-cross-placed.csv";
+      const sourceLinks = isDta ? [{
+        urlEn: "https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f",
+        urlFr: "https://ouvert.canada.ca/data/fr/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f",
+        labelEn: "2024 PSES open data (EEINFODV)",
+        labelFr: "Données ouvertes du SAFF 2024 (EEINFODV)",
+      }] : view.sourceLinks;
+      const detailHref = isDta ? safeHref("duty-to-accommodate/?lang=" + (fr ? "fr" : "en") + "#group-evidence") : "";
+      const detailHtml = detailHref ? ' <a href="' + esc(detailHref) + '">' +
+        esc(fr ? "Voir les résultats détaillés et le nombre de réponses à chaque question" : "See detailed results and response counts for each question") +
+        "</a>." : "";
       const srcHref = placementSourceHref(mount, view, fr, generatedPlacement);
       const srcLabel = fr ? (view.sourceLabelFr || "Source officielle publiée") : (view.sourceLabelEn || "Official published source");
       const publishedLink = (href, label) => '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
-      const directSources = (Array.isArray(view.sourceLinks) ? view.sourceLinks : []).map((item) => {
+      const directSources = (Array.isArray(sourceLinks) ? sourceLinks : []).map((item) => {
         const href = safeHref(fr ? item?.urlFr : item?.urlEn);
         const label = fr ? item?.labelFr : item?.labelEn;
         return href && label ? publishedLink(href, label) : "";
@@ -579,8 +606,25 @@
       const sourceHtml = directSources.length
         ? esc(srcLabel) + (fr ? " : " : ": ") + directSources.join(" · ")
         : (srcHref ? publishedLink(srcHref, srcLabel) : esc(srcLabel));
-      const note = fr ? view.noteFr : view.noteEn;
-      const regIds = Array.isArray(view.sourceIds) ? view.sourceIds.join(", ") : String(view.sourceIds || "");
+      const originalNote = fr ? view.noteFr : view.noteEn;
+      const note = isDta ? originalNote + (fr
+        ? " La colonne « Q84 n » donne le nombre arrondi de réponses à la Q84 seulement. Les questions Q86, Q87 et Q88 ont chacune leur propre nombre de réponses."
+        : " The Q84 n column shows the rounded response count for Q84 only. Q86, Q87 and Q88 each have their own response count.") : originalNote;
+      const regIds = isDta ? "GC-0077" : Array.isArray(view.sourceIds) ? view.sourceIds.join(", ") : String(view.sourceIds || "");
+      // Read the staffing-only download link from its page template; this shared renderer does not load that CSV.
+      const adTemplate = document.getElementById("staffing-ad-snapshot-download");
+      const adDownload = adTemplate?.content?.querySelector("a[download]")?.getAttribute("href");
+      const adsSourceHtml = hasAdSnapshot
+        ? '<p class="gce-wv-note">' +
+          esc(fr
+            ? "GC-0252 : le fichier 2026-2027 contient 2 429 identifiants d’annonce distincts. La dernière date d’ouverture inscrite est le 30 octobre 2026. Le fichier contient aussi des annonces ouvertes avant le 1er avril 2026. Il ne présente pas le total final de l’exercice."
+            : "GC-0252: the 2026–27 file contains 2,429 distinct posting IDs. The latest recorded opening date is October 30, 2026. The file also includes postings opened before April 1, 2026. It does not show a final fiscal-year total.") +
+          ' <a href="' + (fr ? "https://ouvert.canada.ca/data/fr/" : "https://open.canada.ca/data/en/") +
+          'dataset/e61c8587-2cc9-4775-b34e-f1041ad00410/resource/7df1073a-d291-4ca8-a863-8b171d1fc322">' +
+          esc(fr ? "Consulter la fiche officielle de ce fichier" : "Open the publisher’s record for this file") +
+          '</a>' + (adDownload ? ' · <a download href="' + esc(safeHref(adDownload)) +
+          '">' + esc(fr ? "Télécharger le fichier source (CSV)" : "Download the publisher’s file (CSV)") + '</a>' : '') + '</p>'
+        : "";
 
       const viewSelHtml =
         viewEntries.length > 1
@@ -736,7 +780,9 @@
         (note ? esc(note) + " " : "") +
         sourceHtml +
         (regIds ? " (" + esc(regIds) + ")." : ".") +
-        "</p>";
+        detailHtml +
+        "</p>" +
+        adsSourceHtml;
       if (fr) frTypo(mount);
       if (entry.id === "psc_ar1_org_activities") renderAr1Detail(fr);
 

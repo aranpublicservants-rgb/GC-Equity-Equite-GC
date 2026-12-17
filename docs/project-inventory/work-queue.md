@@ -1149,3 +1149,9 @@ Local Chromium checks passed in English and French at 390 and 1280 pixels for ca
 ### W-012 / CAP-038: Wave 12 2024-2025 tables for CER, Parks, FCAC and Polar (2026-12-16)
 
 32 tables in English and French added to four profiles from the Wave 12 package (CER 8, Parks 6, FCAC 10, Polar 8). Details, source differences and limitations: `docs/project-inventory/department-ee-2024-25-wave12-release-2026-12-16.md`. Baseline `7916b89019327b3e7d1ab433922903071b751a7e`; commit is the one that adds this entry. Remaining: phone and computer views not checked in a browser; TBS demographic snapshot from the same package not yet placed.
+
+### W-007 / W-008 — shared evidence provenance (2026-12-13)
+
+Reconcile #539 and #459 on `83fb5fcfa39ea8c5fe29d6671caa0c6f27bbb3a7`. Existing compact accommodation view: correct displayed GC-0077 EEINFODV provenance, explicitly identify Q84 n as Q84 only, and link to per-question detailed evidence in both languages. Staffing archive: 2,429 distinct CAR_CHC_ID values, latest opening 2026-10-30, 266 earlier than 2026-04-01, verified from all 2,429 records in the hosted GC-0252 CSV; snapshot not final FY count. Exact narrow renderer changes preserve other views, values and controls; current generated metadata remains separately owned and unchanged. SHA-256 verified against old manifest before replacing the one renderer entry. Fresh CI, bilingual rendering, native downloads and live publication pending; do not claim source certification or merge before checks.
+
+2026-12-17: repaired a false coverage-reader inference by moving the raw download href into the staffing-only template. The existing dynamic link is preserved; the shared script does not read that raw CSV. Full exact-head source-coverage and checksum validation remains mandatory.
