@@ -68,13 +68,32 @@
     return s;
   }
   const quote = v => { let s = v === null || v === undefined ? '' : String(v); if (/^[\s﻿]*[=+@-]/u.test(s) && !/^-?\d+(?:\.\d+)?$/.test(s)) s = "'" + s; return '"' + s.replaceAll('"', '""') + '"'; };
+  function downloadStatus(parent) {
+    const status = el('span', parent, '', 'bt-status');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    return status;
+  }
+  function saveBlob(blob, filename, status) {
+    try {
+      const href = URL.createObjectURL(blob);
+      const a = el('a', document.body); a.href = href; a.download = filename; a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(href), 5000);
+      if (status) status.textContent = t('Download started.', 'Téléchargement commencé.');
+    } catch {
+      if (status) status.textContent = t('The download could not start.', 'Le téléchargement n’a pas pu commencer.');
+    }
+  }
   function csvButton(parent, label, name, rowsFn) {
     const b = el('button', parent, label, 'bt-download');
     b.type = 'button';
+    const status = downloadStatus(parent);
     b.addEventListener('click', () => {
-      const href = URL.createObjectURL(new Blob(['﻿' + rowsFn().map(r => r.map(quote).join(',')).join('\r\n') + '\r\n'], {type: 'text/csv;charset=utf-8'}));
-      const a = el('a', document.body); a.href = href; a.download = `${group}-employees-${name}-${lang}.csv`; a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(href), 1000);
+      try {
+        saveBlob(new Blob(['﻿' + rowsFn().map(r => r.map(quote).join(',')).join('\r\n') + '\r\n'], {type: 'text/csv;charset=utf-8'}), `${group}-employees-${name}-${lang}.csv`, status);
+      } catch {
+        status.textContent = t('The download could not start.', 'Le téléchargement n’a pas pu commencer.');
+      }
     });
   }
   // Reuse the ISC group toolkit's coordinated blue bars and responsive labels.
@@ -96,10 +115,8 @@
         chartRows.push({label: fullLabel, value, mark});
       }
     }
-    const button = el('button', fig, t('Download chart (SVG)', 'Télécharger le graphique (SVG)'), 'bt-chart-download');
-    button.type = 'button';
-    button.setAttribute('aria-label', button.textContent + ': ' + title);
-    button.addEventListener('click', () => {
+    const status = downloadStatus(fig);
+    const buildSvg = () => {
       const ns = 'http://www.w3.org/2000/svg';
       const node = (p, tag, attrs, value) => {
         const n = document.createElementNS(ns, tag);
@@ -120,7 +137,7 @@
       const heading = wrap(title), details = wrap(context);
       const data = chartRows.map(x => ({...x, lines: wrap(x.label)}));
       const height = 68 + (heading.length + details.length) * 22 + data.reduce((h, x) => h + x.lines.length * 20 + 34, 0);
-      const svg = node(null, 'svg', {width: 900, height, viewBox: '0 0 900 ' + height, role: 'img', 'aria-labelledby': 'chart-title chart-desc', 'xml:lang': lang});
+      const svg = node(null, 'svg', {xmlns: ns, width: 900, height, viewBox: '0 0 900 ' + height, role: 'img', 'aria-labelledby': 'chart-title chart-desc', 'xml:lang': lang});
       node(svg, 'title', {id: 'chart-title'}, title);
       node(svg, 'desc', {id: 'chart-desc'}, context + ' ' + chartRows.map(x => x.label + ': ' + pct(x.value)).join('; '));
       node(svg, 'rect', {width: 900, height, fill: '#ffffff'});
@@ -136,9 +153,65 @@
         text(765, y + 2, pct(item.value), 600);
         y += 34;
       }
-      const href = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], {type: 'image/svg+xml;charset=utf-8'}));
-      const a = el('a', document.body); a.href = href; a.download = group + '-' + name + '-' + lang + '.svg'; a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(href), 1000);
+      return {svg, height};
+    };
+    const chartButton = (label, onClick) => {
+      const b = el('button', fig, label, 'bt-chart-download');
+      b.type = 'button';
+      b.setAttribute('aria-label', label + ': ' + title);
+      b.addEventListener('click', onClick);
+      return b;
+    };
+    chartButton(t('Download chart (SVG)', 'Télécharger le graphique (SVG)'), () => {
+      try { saveBlob(new Blob([new XMLSerializer().serializeToString(buildSvg().svg)], {type: 'image/svg+xml;charset=utf-8'}), group + '-' + name + '-' + lang + '.svg', status); }
+      catch { status.textContent = t('The download could not start.', 'Le téléchargement n’a pas pu commencer.'); }
+    });
+    chartButton(t('Download chart (PNG)', 'Télécharger le graphique (PNG)'), () => {
+      // Draw synchronously in the click handler: an async image load loses the
+      // user-gesture chain and browsers can block the download as automatic.
+      try {
+        const wrap = value => {
+          const lines = []; let line = '';
+          for (const word of value.split(/\s+/u)) {
+            if (line && line.length + word.length + 1 > 83) { lines.push(line); line = ''; }
+            line += (line ? ' ' : '') + word;
+          }
+          if (line) lines.push(line);
+          return lines;
+        };
+        const heading = wrap(title), details = wrap(context);
+        const data = chartRows.map(x => ({...x, lines: wrap(x.label)}));
+        const height = 68 + (heading.length + details.length) * 22 + data.reduce((h, x) => h + x.lines.length * 20 + 34, 0);
+        const canvas = document.createElement('canvas');
+        canvas.width = 1800; canvas.height = height * 2;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(2, 2);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 900, height);
+        const text = (x, y, value, weight = 400) => { ctx.fillStyle = '#172f42'; ctx.font = weight + ' 16px system-ui,sans-serif'; ctx.fillText(value, x, y); };
+        let y = 30;
+        for (const line of heading) { text(24, y, line, 700); y += 22; }
+        for (const line of details) { text(24, y, line); y += 22; }
+        y += 12;
+        for (const item of data) {
+          for (const line of item.lines) { text(24, y, line, item.mark ? 700 : 400); y += 20; }
+          ctx.fillStyle = '#e6eef6'; ctx.fillRect(24, y - 10, 720, 13);
+          if (isPct(item.value)) { ctx.fillStyle = item.mark ? '#163b57' : '#346397'; ctx.fillRect(24, y - 10, 720 * item.value / 100, 13); }
+          text(765, y + 2, pct(item.value), 600);
+          y += 34;
+        }
+        const a = el('a', document.body);
+        a.href = canvas.toDataURL('image/png');
+        a.download = group + '-' + name + '-' + lang + '.png';
+        a.click(); a.remove();
+        status.textContent = t('Download started.', 'Téléchargement commencé.');
+      } catch { status.textContent = t('The download could not start.', 'Le téléchargement n’a pas pu commencer.'); }
+    });
+    chartButton(t('Download chart rows (CSV)', 'Télécharger les lignes du graphique (CSV)'), () => {
+      try {
+        const rows = [[t('Chart title', 'Titre du graphique'), t('Context', 'Contexte'), t('Row', 'Ligne'), t('Percent', 'Pourcentage')]]
+          .concat(chartRows.map(x => [title, context, x.label, isPct(x.value) ? x.value : '']));
+        saveBlob(new Blob(['﻿' + rows.map(r => r.map(quote).join(',')).join('\r\n') + '\r\n'], {type: 'text/csv;charset=utf-8'}), `${group}-employees-${name}-chart-rows-${lang}.csv`, status);
+      } catch { status.textContent = t('The download could not start.', 'Le téléchargement n’a pas pu commencer.'); }
     });
   }
   function sources(parent, keys) {

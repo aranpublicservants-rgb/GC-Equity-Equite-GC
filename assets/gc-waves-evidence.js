@@ -895,6 +895,32 @@
           }
         }
         if (entries.length) {
+          const scopedBlack = m.id === "pses-2022-23-black-by-organization" &&
+            m.getAttribute("data-gce-scope-group") === "Black employees" &&
+            !m.hasAttribute("data-gce-full-pses2022-organizations") && entries.length === 1 &&
+            entries[0].id === "pses2022_ee_orgs";
+          if (scopedBlack) {
+            const entry = entries[0];
+            entry.view = {
+              ...entry.view,
+              rows: entry.view.rows.filter(r => cellText(r[entry.view.filter2Col], false) === "Black employees"),
+              titleEn: "Black employees’ survey results by organization, 2022 to 2023",
+              titleFr: "Résultats du sondage auprès du personnel noir par organisme, 2022 à 2023",
+              subtitleEn: "Choose an organization to see selected published survey results for Black employees. The full dataset includes other employee groups and questions.",
+              subtitleFr: "Choisissez un organisme pour voir certains résultats publiés pour le personnel noir. Le jeu de données complet couvre d’autres groupes et questions.",
+              noteEn: "Counts are published responses to each question, not headcounts. Only those who requested measures were asked if any were put in place. Only those whose measures were put in place were asked if they were satisfied.",
+              noteFr: "Les nombres sont des réponses publiées pour chaque question, pas des effectifs. Seules les personnes ayant demandé des mesures ont indiqué si elles avaient été mises en place. Seules les personnes ayant obtenu des mesures ont indiqué si elles en étaient satisfaites.",
+              sourceLinks: [{
+                urlEn: "https://open.canada.ca/data/en/dataset/9f9501f3-8188-4386-87ba-50730a979044?res_page=2",
+                urlFr: "https://open.canada.ca/data/fr/dataset/9f9501f3-8188-4386-87ba-50730a979044?res_page=2&wbdisable=true",
+                labelEn: "Open data",
+                labelFr: "Données ouvertes"
+              }],
+              filterAllowAll: false,
+              barCol: null,
+              noVisual: true
+            };
+          }
           let org22;
           const orgEntry = m.hasAttribute("data-gce-full-pses2022-organizations") &&
             entries.find(entry => entry.id === "pses2022_ee_orgs");
