@@ -172,8 +172,8 @@ function tableActionTitle(table){
 }
 function labelTableTools(bar,table){
  let title=tableActionTitle(table);if(String(document.documentElement.lang||'').toLowerCase().startsWith('fr'))title=title.replace(/ ([:;?!%»])/g,'\u00a0$1');
- bar.querySelector('.gce-local-table-toggle').textContent=t('Table actions: ','Actions du tableau : ')+title;
- for(const button of bar.querySelectorAll('[data-local-label]'))button.setAttribute('aria-label',button.textContent+t(': ',' : ')+title);
+ const toggle=bar.querySelector('.gce-local-table-toggle'),text=t('Table actions: ','Actions du tableau : ')+title;if(toggle.textContent!==text)toggle.textContent=text;
+ for(const button of bar.querySelectorAll('[data-local-label]')){const label=button.textContent+t(': ',' : ')+title;if(button.getAttribute('aria-label')!==label)button.setAttribute('aria-label',label);}
 }
 let tableToolId=0;
 function addTableTools(root){for(const table of root.querySelectorAll('table')){if(table.dataset.gceLocal||table.closest('.gce-local-panel'))continue;table.dataset.gceLocal='1';const bar=el('div',null);bar.className='gce-local-table-tools';bar._gceTable=table;const holder=table.closest('.gcw-table-wrap,.gce-table-scroll,.tblwrap,.table-scroll')||table;holder.before(bar);
