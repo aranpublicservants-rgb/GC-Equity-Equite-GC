@@ -83,6 +83,9 @@ async function verify(browser,lang,width){
     const cards=page.locator('#gce-home-hub .gce-hub-card');
     assert.deepEqual(await cards.locator('h2').allTextContents(),langs[lang].cards);
     assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(x=>new URL(x.href).hash)),['#department-data','#equity-groups','#equity-data','#resources-and-tools']);
+    assert.equal(await page.locator('.gce-launch-group-links a[href*="youth-and-students/"]').count(),0,'Youth and students is not an equity group');
+    assert.equal(await page.locator('.gce-launch-card:has(a.gce-launch-entry[href$="#comparisons"]) a[href*="youth-and-students/"]').count(),1,'Youth and students belongs with public service-wide data');
+    assert.equal(await page.locator('#gce-home-hub .gce-hub-public a[href*="youth-and-students/"]').count(),1,'The public-data directory retains the youth page');
     const checks=require('./home-specialized-links.json');
     const french={
       'racism-hazard-prevention/':'racism-hazard-prevention/index-fr.html','career-development/':'career-development/index-fr.html','recourse/':'recourse/fr/',
@@ -193,7 +196,7 @@ async function verify(browser,lang,width){
     const dataLane=page.locator('#gce-public-lane-data').locator('..');
     const dataGroups=[["Workforce, pay and staffing","Effectif, rémunération et dotation"],["Employee surveys and workplace barriers","Sondages auprès du personnel et obstacles en milieu de travail"],["Compare findings and check evidence","Comparer les résultats et évaluer les données probantes"]];
     assert.deepEqual(await dataLane.locator('.gce-home-data-cluster h4').allTextContents(),dataGroups.map(g=>g[lang==='fr'?1:0]));
-    assert.deepEqual(await dataLane.locator('.gce-home-data-cluster').evaluateAll(groups=>groups.map(g=>g.querySelectorAll('li>a').length)),[5,2,5]);
+    assert.deepEqual(await dataLane.locator('.gce-home-data-cluster').evaluateAll(groups=>groups.map(g=>g.querySelectorAll('li>a').length)),[6,2,5]);
     assert.equal(await page.locator('#gce-home-hub .gce-public-lane li a').filter({hasText:lang==='fr'?/appel à l’action/i:/call to action/i}).count(),1);
     await openTheme(page,'resources');
     const publicCard=page.locator('.gce-hub-resources');
