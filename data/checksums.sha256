@@ -4396,8 +4396,8 @@ a2fb74679d63ea4cede06456aaddea95e99c9b9e135b52134696d1d90af116bd  data/snps-wave
 05c695e90faa5691d3bcd546d549e1b0ffc07379a9e55d6da871b882e268066c  data/snps-wave1-2026-12/snps-2025-visible-minority-subgroups.csv
 0c781d110fbfc2722dae39631a3120bbf551f8e08ff0ace57175169a1a2b40e1  data/snps-wave1-2026-12/snps-wave1-summary.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
-f2651704bee2b55bddba8226fb34f0419834c2786512b4b50b644a2983360f18  data/source-page-coverage.csv
-b3cc02147b65ce1e255b3a158e039480a11b012bcbbb3953c9f50c176b79596b  data/source-page-coverage.json
+659c717a5f4e1a2f20aedba062ff6d032913a08b54491287cf84d284164bd5b2  data/source-page-coverage.csv
+e4f1868b5cb88dc5acd1eabcfb45a218b484722102f7e77b2b5171ca05633d99  data/source-page-coverage.json
 62d2739fb636b8fc319660db67c260349d0302cb67492215eaa4aeb9f2a8c07e  data/source-page-holds.json
 f7325450030fd7b8f3eb5256a9e95ee0ddf1863f26934b120014a1ea4c033f1c  data/source-register-overrides-2026-11-27.json
 e08a4d8c1c79d09e421f1e9b374804cc77541e0f704878deda98c09c546680b3  data/source-register-status.json
@@ -4458,6 +4458,7 @@ ec3c66c66c7ebad929635149779ff0159a85d09c21cd935bc0dbcc94328c5eec  data/wave16-ps
 eeb1fe3514b0f299d906eba6a51917d43d2f896852918437cd11209e4fe39da3  data/wave16-pses-history-2026-12/wave16snps-summary.json
 d38a51a85a71e8b02ddc208fb827b45030849ae062782ea455932fdb87235267  data/wave2-pses-2026-12/pses-2019-2020-diversity-inclusion-subgroups.csv
 610d827574e00cdc5aa52bc4ab31c3c5118e43b1e22575375f09ddd95f367ca4  data/wave2-pses-2026-12/pses-2019-2024-departmental-trends.csv
+25d80790dd2a9e6f717806a64e0fe7af9a926504771c78808a13dab8fb5e45a9  data/wave2-pses-2026-12/pses-2024-ee-intersectional-and-subgroups-corrections.csv
 086a474fd93c92cc7a2ada08af866bfdf93501df8661b92265dba62dfe732e4c  data/wave2-pses-2026-12/pses-2024-ee-intersectional-and-subgroups.csv
 cba01ad7130e927f513d99e6f3d2e5af5e51021184038adfb45985ecafcd5cd2  data/wave2-pses-2026-12/pses-2024-executive-levels-ex01-to-ex05.csv
 409ceba5bb78bc86457ccfcf5e8468cde0bdcbe7273df7b9e32b1dd1c81b2a85  data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
