@@ -14,5 +14,5 @@
 #gce-depth-root .gce-depth-table{overflow:auto;max-height:42rem;border:1px solid var(--line,#b7c8d0);border-radius:.35rem}
 #gce-depth-root table{width:100%;border-collapse:collapse;min-width:580px;font-size:.9rem}#gce-depth-root td,#gce-depth-root th{border-bottom:1px solid var(--line,#b7c8d0);padding:.55rem;vertical-align:top;text-align:left}#gce-depth-root thead th{background:var(--soft,#edf4f6);position:sticky;top:0}#gce-depth-root tbody tr:nth-child(even){background:var(--soft,#f6fafb)}
 #gce-depth-root .gce-depth-intro{font-weight:700}#gce-depth-root .gce-depth-small{font-size:.9rem}#gce-depth-root .gce-depth-note,#gce-depth-root td,#gce-depth-root th{overflow-wrap:anywhere}
-@media(prefers-color-scheme:dark){#gce-depth-root{--card:#20343f;--ink:#edf6fa;--line:#54707c;--soft:#294653;--accent:#8fd3e5}}
+html[data-theme=dark] #gce-depth-root,html[data-gce-display-theme=dark] #gce-depth-root{--card:#20343f;--ink:#edf6fa;--line:#54707c;--soft:#294653;--accent:#8fd3e5}
 @media print{#gce-depth-root{background:#fff;color:#000}#gce-depth-root button,#gce-depth-root select,#gce-depth-root textarea{color:#000;background:white}#gce-depth-root .gce-depth-table{max-height:none}#gce-depth-root .gce-depth-tabs{display:none}}

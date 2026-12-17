@@ -23,7 +23,7 @@ a{color:var(--gc-link,#145aa0)} a:focus-visible{outline:3px solid #d59612;outlin
 .filters label{display:block;font-weight:600}
 .filters input{min-width:min(100%,300px);padding:.65rem;font:inherit}
 .filters button{padding:.65rem;cursor:pointer}
-@media (prefers-color-scheme:dark){.sources li{border-color:#77879d}.format{border-color:#77879d}a{color:#95c4ff}}
+html[data-theme=dark] .sources li,html[data-gce-display-theme=dark] .sources li{border-color:#77879d}html[data-theme=dark] .format,html[data-gce-display-theme=dark] .format{border-color:#77879d}html[data-theme=dark] a,html[data-gce-display-theme=dark] a{color:#95c4ff}
 @media print{.filters{display:none}a{overflow-wrap:anywhere}}
 </style>
 <link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="assets/aran-shell.css?v=20261216-polish1" data-gce-aran="aran-shell.css">

@@ -1,0 +1,35 @@
+name: Remaining OS-dark ARAN light default
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/remaining-os-dark-aran-light.yml'
+      - 'racialized-racises/assets/early.js'
+      - 'racialized-racises/assets/hub.js'
+      - 'racialized-racises/index.html'
+      - 'assets/department-depth.css'
+      - 'dfo/index.html'
+      - 'dnd/index.html'
+      - 'isc/index.html'
+      - 'source-access.html'
+      - 'youth-and-students/index.html'
+      - 'tests/remaining-os-dark-aran-light.cjs'
+permissions:
+  contents: read
+jobs:
+  aran-light:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the pinned Chromium test runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx --no-install playwright install --with-deps chromium
+      - name: Verify ARAN light default in English and French
+        run: node tests/remaining-os-dark-aran-light.cjs
