@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Keep every public page address working.
+"""Keep every public page address working without shortcut aliases.
 
 data/public-addresses.json lists every current published page address. A deliberate
 approved deletion removes the address and file together. Every other listed address must
-keep a file: the page itself or a redirect page that sends visitors on. Redirect pages
-must point to a page that exists. Run by check-site.py.
+keep its substantive page file. Meta-refresh shortcut pages are not permitted: internal
+links must point directly to the real page. Substantive pages that use script only for
+language routing are not meta-refresh shortcuts and remain permitted. Run by check-site.py.
 
   python3 scripts/check-public-addresses.py            check (default)
   python3 scripts/check-public-addresses.py --update   add new pages to the list (never removes)
@@ -42,9 +43,16 @@ def file_for(address):
 
 
 def redirect_target(path):
-    text = path.read_text(encoding='utf-8', errors='replace')[:4000]
-    m = re.search(r'http-equiv="refresh" content="\d+;\s*url=([^"]+)"', text, re.I)
-    return m.group(1) if m else None
+    text = path.read_text(encoding='utf-8', errors='replace')
+    for tag in re.findall(r'<meta\b[^>]*>', text, re.I):
+        if not re.search(r'http-equiv\s*=\s*(["\'])refresh\1', tag, re.I):
+            continue
+        content = re.search(r'content\s*=\s*(["\'])(.*?)\1', tag, re.I | re.S)
+        if not content:
+            return ''
+        target = re.search(r'\burl\s*=\s*(.+)$', content.group(2).strip(), re.I | re.S)
+        return target.group(1).strip(' \t\r\n"\'') if target else ''
+    return None
 
 
 def main():
@@ -52,29 +60,32 @@ def main():
     pages = current_pages()
     if '--update' in sys.argv or not listed:
         merged = sorted(set(listed) | pages)
-        LIST.write_text(json.dumps({'schema': 1, 'purpose': 'Every current published page address. A deliberate approved deletion removes the address and file together; other retired pages keep a redirect file.',
+        LIST.write_text(json.dumps({'schema': 1, 'purpose': 'Every current published page address. A deliberate approved deletion removes the address and file together; meta-refresh shortcut addresses are not permitted and internal links point directly to the real page.',
                                     'addresses': merged}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
         print(f'Public addresses: {len(merged)} listed ({len(merged) - len(listed)} added).')
         listed = merged
-    missing, broken = [], []
-    redirects = 0
+    missing, broken, redirects = [], [], []
     for address in listed:
-        f = file_for(address)
-        if not f.is_file():
+        if not file_for(address).is_file():
             missing.append(address)
-            continue
+    for address in sorted(pages):
+        f = file_for(address)
         target = redirect_target(f)
+        if target is None:
+            continue
+        redirects.append(f'{address or "(home)"} -> {target or "(no target)"}')
         if target and not target.startswith(('http:', 'https:')):
-            redirects += 1
             dest = (f.parent / target.split('?')[0].split('#')[0]).resolve()
             if dest.is_dir():
                 dest = dest / 'index.html'
             if not dest.is_file():
                 broken.append(f'{address} -> {target}')
     unlisted = sorted(pages - set(listed))
-    print(f'Public addresses: {len(listed)} listed, {redirects} redirect pages, {len(missing)} missing, {len(broken)} broken redirects, {len(unlisted)} new pages not yet listed.')
+    print(f'Public addresses: {len(listed)} listed, {len(redirects)} meta-refresh shortcut pages, {len(missing)} missing, {len(broken)} broken redirects, {len(unlisted)} new pages not yet listed.')
     for a in missing:
         print('MISSING (keep a page or a redirect file):', a or '(home)')
+    for r in redirects:
+        print('META-REFRESH SHORTCUT (link directly to the real page):', r)
     for b in broken:
         print('BROKEN REDIRECT:', b)
     if '--live' in sys.argv:
@@ -115,7 +126,7 @@ def main():
             print('LIVE FAILURE:', a or '(home)', s)
         if bad:
             return 1
-    return 1 if (missing or broken) else 0
+    return 1 if (missing or broken or redirects) else 0
 
 
 if __name__ == '__main__':
