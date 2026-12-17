@@ -37,7 +37,7 @@ const route=[
 ['systemic-change/','Tools for systemic change','Outils de changement systémique','action recommendations policy process tweak senior leadership equity briefing intervention','action recommandations politique processus changement direction equite note intervention'],
 ['equity-history/','Federal equity history','Histoire de l’équité fédérale','history progress changes milestones employment equity','histoire progres changements jalons equite emploi'],
 ['departmental-plans-2026-27/','Departmental plans and commitments','Plans et engagements ministériels','commitment results accountability plan targets action leadership','engagement resultats responsabilisation plan cibles action direction'],
-['accessibility-inclusion/','Accessibility and inclusion','Accessibilité et inclusion','accessibility disability accessibility plan inclusive barriers','accessibilite handicap plan obstacles inclusion'],
+['duty-to-accommodate/#accessibility','Accessibility and inclusion','Accessibilité et inclusion','accessibility disability accessibility plan inclusive barriers','accessibilite handicap plan obstacles inclusion'],
 ['explorer.html','Compare public service equity data','Comparer les données sur l’équité','workforce availability representation employment equity statistics gap compare survey trend changes','disponibilite effectif representation equite emploi statistiques ecart sondage tendance evolution']
 ].map((r,i)=>({id:'guide-'+i,url:r[0],en:r[1],fr:r[2],text:r[3],textFr:r[4],guide:true}));
 let indexPromise,modelPromise,vectorsPromise,registryPromise,navigationPromise;
@@ -73,14 +73,14 @@ function exactNavigationMap(reg,rows){
   ['equity.html','Equity across the public service','Équité dans l’ensemble de la fonction publique'],
   ['duty-to-accommodate/','Workplace accommodation: evidence and employee guidance','Mesures d’adaptation au travail : données et conseils aux employés'],
   ['isc/employees-with-disabilities/','Employees with disabilities at Indigenous Services Canada','Personnel en situation de handicap à Services aux Autochtones Canada'],
-  ['accessibility-inclusion/','Accessibility and inclusion','Accessibilité et inclusion'],
-  ['duty-to-accommodate/accessibility.html','Accessibility and plain-language statement','Déclaration sur l’accessibilité et le langage clair'],
+  ['duty-to-accommodate/#accessibility','Accessibility and inclusion','Accessibilité et inclusion'],
+  ['duty-to-accommodate/#about-page','Accessibility and plain-language statement','Déclaration sur l’accessibilité et le langage clair'],
   // Pages folded into a section of a main page; the old address forwards to that section.
-  ['duty-to-accommodate/evidence.html','DTA Evidence Library','Bibliothèque de données sur les mesures d’adaptation'],
-  ['evidence-review.html','Evidence quality review: 50 checks','Examen de la qualité des données : 50 vérifications'],
-  ['fswep-browser.html','FSWEP public referral requests','Demandes de présentation de candidatures du PFETE'],
+  ['duty-to-accommodate/#evidence-library','DTA Evidence Library','Bibliothèque de données sur les mesures d’adaptation'],
+  ['data-coverage.html#evidence-review','Evidence quality review: 50 checks','Examen de la qualité des données : 50 vérifications'],
+  ['staffing.html#fswep-referral-requests','FSWEP public referral requests','Demandes de présentation de candidatures du PFETE'],
   ['recourse/#guided-support','Recourse Assistant','Assistant de recours'],
-  ['where-data-agree-guide.html','How to use Where the data agree','Guide de l’outil Là où les données concordent'],
+  ['where-data-agree.html#guide','How to use Where the data agree','Guide de l’outil Là où les données concordent'],
   ['website-directory/#browse','Websites and tools','Sites Web et outils par thème'],
   ['resource-library/','Resource library','Bibliothèque de ressources']
  ]){const d={id:'legacy-exact-'+path,url:path,en,fr:frLabel,guide:true};add(en,d);add(frLabel,d)}
@@ -102,7 +102,7 @@ const topicRules=[
  ['barrier-comparisons/',/systemic barrier|unequal outcome|disparit|systemic racism|obstacle systemique|inegalite|racisme systemique|\bcompare (?:(?:the|workplace) )?barriers?\b|\bcomparer (?:(?:les|des) )?obstacles?\b/],
  ['systemic-change/',/briefing|management action|process review|policy change|senior leadership|note de breffage|note d information|examen des processus|haute direction|changement de politique|recommandation/],
  ['equity-history/',/history|historical|milestone|over time|histoire|historique|jalon|au fil du temps/],
- ['accessibility-inclusion/',/accessibility plan|accessible workplace|plan d accessibilite|accessibilite|inclusion/],
+ ['duty-to-accommodate/#accessibility',/accessibility plan|accessible workplace|plan d accessibilite|accessibilite|inclusion/],
  ['explorer.html',/workforce availability|representation|employment equity|percentage point|survey result|public service wide|disponibilite|equite en matiere d emploi|point de pourcentage|resultat du sondage|saff|pses/]
 ];
 const WEAK_MATCH=18;// below this the best match has no topic-rule boost (18 or 32) and at most a few incidental word hits

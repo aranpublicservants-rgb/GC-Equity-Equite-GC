@@ -31,11 +31,11 @@ const server = http.createServer((req, res) => {
         const page = await context.newPage();
         const errors = [];
         page.on('pageerror', e => errors.push(e.message));
-        const response = await page.goto(base + 'accessibility-inclusion/?lang=' + lang + '#access-publications-' + lang);
+        const response = await page.goto(base + 'duty-to-accommodate/?lang=' + lang + '#access-publications-' + lang);
         assert.equal(response.status(), 200);
         await page.waitForURL(u => u.pathname.endsWith('/duty-to-accommodate/') && u.hash === '#access-publications-' + lang);
         await page.waitForFunction(l => document.documentElement.lang === l, lang);
-        assert.equal(await page.locator('#access-publications-' + lang).evaluate(el => el.open), true, 'old publication-search address opens the search');
+        assert.equal(await page.locator('#access-publications-' + lang).evaluate(el => el.open), true, 'direct publication-search address opens the search');
         await page.goto('about:blank');
         await page.goto(base + 'duty-to-accommodate/?lang=' + lang + '#accessibility');
         await page.waitForFunction(l => document.documentElement.lang === l, lang);
