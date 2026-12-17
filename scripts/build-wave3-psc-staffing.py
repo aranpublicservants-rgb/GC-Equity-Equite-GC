@@ -455,6 +455,18 @@ def build_dashboard_and_priority():
     for pe_k, tot in sorted(p_inv.items()):
         prio_vha_drf.append(["2026-07", [f"Active priority inventory: {pe_k}", f"Inventaire actif des priorités : {p_inv_fr[pe_k]}"], ["Active priority persons", "Personnes bénéficiaires actives"], tot, "GC-0242"])
 
+    # G06-01: seven publisher appointment cells are held, not corrected.
+    # Retain the original CSV, all other measures, and the independent GC-0256 series.
+    # The exact raw labels avoid suppressing a different priority type or year.
+    held_appointments = {
+        ("2020-2021", "Surplus (sec.5)"),
+        ("2020-2021", "Disabled employee (sec. 7)"),
+        ("2020-2021", "Relocation of spouse (sec. 9)"),
+        ("2020-2021", "Reinstatement to higher level (sec. 10)"),
+        ("2020-2021", "Medically released CAF not attributable to service (sec 8)"),
+        ("2020-2021", "RCMP medically discharged (sec. 7.1)"),
+        ("2022-2023", "Surplus (sec.5)"),
+    }
     for reg_id, rel in [("GC-0255", SRC_PRIO_TOT), ("GC-0256", SRC_PRIO_MED)]:
         for r in read_csv_dicts(ROOT / rel):
             fy = clean_text(r.get("fiscal_year"))
@@ -463,6 +475,8 @@ def build_dashboard_and_priority():
             de = clean_text(r.get("description_e") or r.get("priority_activity_e"))
             df = clean_text(r.get("description_f") or r.get("priority_activity_f")) or de
             v = parse_num(r.get("n"))
+            if reg_id == "GC-0255" and de == "Appointed" and (fy, te) in held_appointments:
+                continue
             if fy and v is not None and (reg_id == "GC-0256" or fy >= "2020-2021"):
                 prio_vha_drf.append([fy, [te, tf], [de, df], v, reg_id])
 
@@ -819,8 +833,8 @@ def main():
                 "sourceLabelEn": "PSC Open Data: Priority Entitlements, VHA & DRF Indicators",
                 "sourceLabelFr": "Données ouvertes de la CFP : Droits de priorité, LEAC et indicateurs CMR",
                 "csvPath": "data/wave3-psc-staffing-2026-12/psc-priority-vha-drf.csv",
-                "noteEn": "External time to staff (GC-0257) is reported in median calendar days; outside-NCR hires (GC-0259) are percentages; other rows are counts.",
-                "noteFr": "Le délai d'embauche externe (GC-0257) est en jours civils médians; les embauches hors RCN (GC-0259) sont en pourcentage; les autres lignes sont des nombres.",
+                "noteEn": "External time to staff (GC-0257) is reported in median calendar days; outside-NCR hires (GC-0259) are percentages; other rows are counts. Six appointment cells for 2020-2021 and the surplus appointment cell for 2022-2023 in GC-0255 are held because the published appointment values equal carry-over plus new cases rather than the reconciled appointment flows. These cells are omitted from the analytical table, chart and derived CSV; remaining appointment rows are incomplete and must not be summed as annual totals. The original publisher CSV remains unchanged. No replacement values are inferred.",
+                "noteFr": "Le délai d'embauche externe (GC-0257) est en jours civils médians; les embauches hors RCN (GC-0259) sont en pourcentage; les autres lignes sont des nombres. Six cellules de nominations de 2020-2021 et la cellule de nominations de fonctionnaires excédentaires de 2022-2023 dans GC-0255 sont retenues, car les valeurs publiées correspondent à la somme des reports et des nouveaux dossiers plutôt qu'aux flux de nominations rapprochés. Ces cellules sont omises du tableau analytique, du graphique et du CSV dérivé; les lignes de nominations restantes sont incomplètes et ne doivent pas être additionnées comme totaux annuels. Le CSV original du producteur demeure inchangé. Aucune valeur de remplacement n'est estimée.",
                 "filterCol": 4,
                 "filterLabelEn": "Source register ID",
                 "filterLabelFr": "Identifiant registre",
