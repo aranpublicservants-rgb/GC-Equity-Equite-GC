@@ -5,17 +5,18 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
-const alias = fs.readFileSync(path.join(root, 'recourse/fr/index.html'));
+assert.equal(fs.existsSync(path.join(root, 'recourse/fr/index.html')), false, 'retired French Recourse alias must stay deleted');
+const publicAddresses = JSON.parse(fs.readFileSync(path.join(root, 'data/public-addresses.json'), 'utf8')).addresses;
+assert.equal(publicAddresses.includes('recourse/fr/'), false);
+assert.equal(publicAddresses.includes('equity.html'), false);
 const guideRoot = process.env.GCE_RECOURSE_GUIDE_ROOT ? path.resolve(process.env.GCE_RECOURSE_GUIDE_ROOT) : null;
 const prefix = '/GC-Equity-Equite-GC/';
 const guide = prefix + 'recourse/';
-const old = guide + 'fr/';
 const requested = [];
 const server = http.createServer((req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost');
   requested.push(pathname);
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  if (pathname === old || pathname === old + 'index.html') return res.end(alias);
   if (!guideRoot && pathname === guide) return res.end('<html lang="fr"><h1>Recours</h1><section id="union"></section><section id="deadlines"></section>');
   if (pathname === prefix) return res.end('<h1>GC Equity</h1>');
   if (guideRoot && pathname.startsWith(prefix)) {
@@ -42,11 +43,11 @@ const server = http.createServer((req, res) => {
     browser = await chromium.launch(executablePath ? { executablePath } : {});
     for (const width of [320, 1280]) {
       for (const [entry, query, fragment, expected] of [
-        [old, '?lang=en&topic=racisme&ref=Jean%20Luc&ref=final', '#union',
+        [guide, '?lang=fr&topic=racisme&ref=Jean%20Luc&ref=final', '#union',
           [['lang', 'fr'], ['topic', 'racisme'], ['ref', 'Jean Luc'], ['ref', 'final']]],
-        [old + 'index.html', '?lang=en&lang=fr&label=caf%C3%A9%2F50%25&empty=', '#deadlines',
+        [guide, '?lang=fr&label=caf%C3%A9%2F50%25&empty=', '#deadlines',
           [['lang', 'fr'], ['label', 'café/50%'], ['empty', '']]],
-        [old, '', '', [['lang', 'fr']]]
+        [guide, '?lang=fr', '', [['lang', 'fr']]]
       ]) {
         const context = await browser.newContext({ viewport: { width, height: 800 } });
         await context.route('**/*', route => route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
@@ -70,13 +71,11 @@ const server = http.createServer((req, res) => {
     }
     const noJS = await browser.newContext({ javaScriptEnabled: false });
     const page = await noJS.newPage();
-    await page.goto(base + old + '?lang=en&topic=racisme#union');
-    await page.waitForURL(base + guide + '?lang=fr');
+    await page.goto(base + guide + '?lang=fr&topic=racisme#union');
     if (!guideRoot) assert.equal(await page.locator('html').getAttribute('lang'), 'fr');
-    assert.ok(!requested.some(pathname => /accommodat/.test(pathname)), 'Navigation must not redirect into accommodation');
-    assert.match(alias.toString(), /href="\.\.\/\?lang=fr">Ouvrir le guide interactif en français/);
+    assert.ok(!requested.some(pathname => /accommodat/.test(pathname)), 'French Recourse navigation must not go into accommodation');
     await noJS.close();
-    console.log('French Recourse legacy: 6 redirects and Back plus no-JS fallback passed.');
+    console.log('French Recourse direct guide: 6 entries and Back plus no-JS passed; retired alias absent.');
   } finally {
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));

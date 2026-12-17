@@ -85,7 +85,7 @@ async function verify(browser,lang,width){
     assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(x=>new URL(x.href).hash)),['#department-data','#equity-groups','#equity-data','#resources-and-tools']);
     const checks=require('./home-specialized-links.json');
     const french={
-      'racism-hazard-prevention/':'racism-hazard-prevention/index-fr.html','career-development/':'career-development/index-fr.html','recourse/':'recourse/fr/',
+      'racism-hazard-prevention/':'racism-hazard-prevention/index-fr.html','career-development/':'career-development/index-fr.html',
       'communities/indigenous/':'communities/indigenous/fr.html','racialized-racises/asian/':'racialized-racises/asian/fr.html',
       'isc/black-employees/':'isc/black-employees/fr.html','isc/indigenous-employees/':'isc/indigenous-employees/fr.html'
     };

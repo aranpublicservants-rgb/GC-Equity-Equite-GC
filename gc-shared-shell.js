@@ -175,7 +175,7 @@ let sourceWatch=new MutationObserver(()=>{if(!sourceDates&&document.querySelecto
 if(document.documentElement)sourceWatch.observe(document.documentElement,{childList:true,subtree:true});
 // Preserve the active language for ordinary footer navigation. Keep intentional
 // language links, downloads, external publishers and same-page fragments intact.
-const footerFrench={'communities/indigenous/':'communities/indigenous/fr.html','career-development/':'career-development/index-fr.html','racism-hazard-prevention/':'racism-hazard-prevention/index-fr.html','recourse/':'recourse/fr/'};
+const footerFrench={'communities/indigenous/':'communities/indigenous/fr.html','career-development/':'career-development/index-fr.html','racism-hazard-prevention/':'racism-hazard-prevention/index-fr.html'};
 function localizeFooterLink(a){
  if(!a||a.hasAttribute('download')||a.hasAttribute('hreflang')||a.getAttribute('href')?.startsWith('#'))return;
  const href=a.getAttribute('href');if(!href)return;
