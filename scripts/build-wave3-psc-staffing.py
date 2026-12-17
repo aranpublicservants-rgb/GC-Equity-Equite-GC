@@ -409,13 +409,17 @@ def build_dashboard_and_priority():
             of, df = fr_m[(oe, fy, de)]
             full_dash.append([reg_id, label_en, label_fr, oe, of, fy, de, df, int(round(tot))])
 
-    # 10-year Job Advertisements (GC-0243 to GC-0252) + FSWEP referrals (GC-0253)
+    # A5: preserve the eight documented advertisement analysis holds.
+    # Unheld archive counts are calculated file records, not PSC-published totals.
+    held_advertisements = {f"GC-{n:04d}" for n in range(244, 252)}
     for reg_id, rel in ADV_YEAR_SOURCES:
+        if reg_id in held_advertisements:
+            continue
         rows = read_csv_rows(ROOT / rel)
         fy = clean_text(rows[1][0]) if len(rows) > 1 else Path(rel).stem[-9:]
         cnt = max(0, len(rows) - 1)
-        full_dash.append([reg_id, "Job advertisements archive", "Archives des annonces d'emploi", "Public Service - Total", "Fonction publique - Total", fy, "Published job advertisements", "Annonces d'emploi publiées", cnt])
-        prio_vha_drf.append([fy, ["External & internal job advertisements archive", "Archives des annonces d'emploi externes et internes"], ["Total published advertisements", "Total des annonces publiées"], cnt, reg_id])
+        full_dash.append([reg_id, "Job advertisements archive", "Archives des annonces d'emploi", "Public Service - Total", "Fonction publique - Total", fy, "Advertisement file records (calculated)", "Enregistrements du fichier d’annonces (calculé)", cnt])
+        prio_vha_drf.append([fy, ["External & internal job advertisements archive", "Archives des annonces d'emploi externes et internes"], ["Advertisement file records (calculated)", "Enregistrements du fichier d’annonces (calculé)"], cnt, reg_id])
 
     # FSWEP referrals by org (GC-0253)
     fswep_rows = read_csv_rows(ROOT / SRC_FSWEP)
@@ -826,15 +830,15 @@ def main():
             "psc_priority_vha_drf": {
                 "titleEn": "PSC Priority Entitlements, Veterans Hiring Act, Time to Staff & Job Advertisements Archive",
                 "titleFr": "Droits de priorité (CFP), Loi sur l'embauche des anciens combattants, délais d'embauche et archives des annonces",
-                "subtitleEn": "Published priority inventories, medically released & surplus appointments, Veterans Hiring Act counts, median external time to staff, and 10-year advertisement totals.",
-                "subtitleFr": "Inventaires prioritaires, nominations pour raisons médicales ou excédentaires, anciens combattants, délai médian d'embauche externe et totaux des annonces sur 10 ans.",
+                "subtitleEn": "Published priority inventories, medically released & surplus appointments, Veterans Hiring Act counts, median external time to staff, and calculated record counts for the two unheld advertisement files.",
+                "subtitleFr": "Inventaires prioritaires, nominations pour raisons médicales ou excédentaires, anciens combattants, délai médian d'embauche externe et nombres calculés d’enregistrements des deux fichiers d’annonces non retenus.",
                 "sourceIds": ["GC-0239", "GC-0240", "GC-0241", "GC-0242", "GC-0243", "GC-0252", "GC-0255", "GC-0256", "GC-0257", "GC-0259"],
                 "sourceUrl": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
                 "sourceLabelEn": "PSC Open Data: Priority Entitlements, VHA & DRF Indicators",
                 "sourceLabelFr": "Données ouvertes de la CFP : Droits de priorité, LEAC et indicateurs CMR",
                 "csvPath": "data/wave3-psc-staffing-2026-12/psc-priority-vha-drf.csv",
-                "noteEn": "External time to staff (GC-0257) is reported in median calendar days; outside-NCR hires (GC-0259) are percentages; other rows are counts. Six appointment cells for 2020-2021 and the surplus appointment cell for 2022-2023 in GC-0255 are held because the published appointment values equal carry-over plus new cases rather than the reconciled appointment flows. These cells are omitted from the analytical table, chart and derived CSV; remaining appointment rows are incomplete and must not be summed as annual totals. The original publisher CSV remains unchanged. No replacement values are inferred.",
-                "noteFr": "Le délai d'embauche externe (GC-0257) est en jours civils médians; les embauches hors RCN (GC-0259) sont en pourcentage; les autres lignes sont des nombres. Six cellules de nominations de 2020-2021 et la cellule de nominations de fonctionnaires excédentaires de 2022-2023 dans GC-0255 sont retenues, car les valeurs publiées correspondent à la somme des reports et des nouveaux dossiers plutôt qu'aux flux de nominations rapprochés. Ces cellules sont omises du tableau analytique, du graphique et du CSV dérivé; les lignes de nominations restantes sont incomplètes et ne doivent pas être additionnées comme totaux annuels. Le CSV original du producteur demeure inchangé. Aucune valeur de remplacement n'est estimée.",
+                "noteEn": "External time to staff (GC-0257) is reported in median calendar days; outside-NCR hires (GC-0259) are percentages; other rows are counts. Six appointment cells for 2020-2021 and the surplus appointment cell for 2022-2023 in GC-0255 are held because the published appointment values equal carry-over plus new cases rather than the reconciled appointment flows. These cells are omitted from the analytical table, chart and derived CSV; remaining appointment rows are incomplete and must not be summed as annual totals. The original publisher CSV remains unchanged. No replacement values are inferred. Eight advertisement files (GC-0244 to GC-0251) remain download-only under their existing holds. Counts for GC-0243 and GC-0252 describe archive records, not published staffing totals.",
+                "noteFr": "Le délai d'embauche externe (GC-0257) est en jours civils médians; les embauches hors RCN (GC-0259) sont en pourcentage; les autres lignes sont des nombres. Six cellules de nominations de 2020-2021 et la cellule de nominations de fonctionnaires excédentaires de 2022-2023 dans GC-0255 sont retenues, car les valeurs publiées correspondent à la somme des reports et des nouveaux dossiers plutôt qu'aux flux de nominations rapprochés. Ces cellules sont omises du tableau analytique, du graphique et du CSV dérivé; les lignes de nominations restantes sont incomplètes et ne doivent pas être additionnées comme totaux annuels. Le CSV original du producteur demeure inchangé. Aucune valeur de remplacement n'est estimée. Huit fichiers d’annonces (GC-0244 à GC-0251) restent réservés au téléchargement selon les restrictions existantes. Les nombres de GC-0243 et GC-0252 décrivent les enregistrements des archives, et non des totaux de dotation publiés.",
                 "filterCol": 4,
                 "filterLabelEn": "Source register ID",
                 "filterLabelFr": "Identifiant registre",
