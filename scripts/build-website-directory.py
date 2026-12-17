@@ -11,6 +11,9 @@ OUT=ROOT/'website-directory/routes.json'
 old=json.loads(OUT.read_text())
 previous={r['path']:r for r in old}
 CURATED_LABELS={
+  'barrier-finder.html': ('Find where barriers may be', 'Repérer où se situent les obstacles possibles', 'comparisons'),
+  'systemic-change/decision-tools/': ('Tools to review decisions and processes', 'Outils pour examiner les décisions et les processus', 'systemic'),
+  'communities/filipino/': ('Filipino public servants in the federal public service', 'Fonctionnaires philippins dans la fonction publique fédérale', 'groups'),
   'public-service-employee-survey/': ('Public Service Employee Survey', 'Sondage auprès des fonctionnaires fédéraux', 'equity'),
   'racialized-racises/asian/': ('Asian public servants', 'Fonctionnaires asiatiques', 'groups'),
   'isc/indigenous-employees/': ('Indigenous employees at Indigenous Services Canada', 'Employés autochtones à Services aux Autochtones Canada', 'departments'),
@@ -59,15 +62,15 @@ def entry(p):
     group=kept['group'] if kept else 'departments' if r or route.startswith('isc/') else 'systemic' if route.startswith('systemic-change/') else 'rights' if route.startswith(('recourse/','duty-to-accommodate/','career-development/')) else 'other'
     label=Path(route.rstrip('/')).stem.replace('-',' ').replace('_',' ')
     return dict(path=route,en=r['en'] if r else title_of(p) or label,fr=r['fr'] if r else None,group=group)
-# Pages kept at their old addresses but no longer part of GC Equity navigation.
-NOT_LISTED=('communities/filipino/','racialized-executives/')
 # These old URLs remain reachable for saved bookmarks, not as separate directory entries.
 RETIRED_FILES={'youth/index.html','equity-history/employee-networks/historical-research/index.html','equity.html'}
+# Independently managed network site: keep direct links without adding a directory entry.
+NOT_LISTED=('racialized-executives/',)
 # Language variants are reached from one bilingual logical directory entry.
 LANGUAGE_VARIANTS={'racialized-racises/asian/fr.html','isc/black-employees/fr.html','isc/indigenous-employees/fr.html','communities/indigenous/fr.html','career-development/index-fr.html','racism-hazard-prevention/index-fr.html'}
 RETIRED_ROUTES={'youth/','equity-history/employee-networks/historical-research/','equity.html'}
 rows=[entry(p) for p in sorted(paths) if p!='404.html' and p not in RETIRED_FILES and p not in LANGUAGE_VARIANTS and not redirect_only(p) and not p.startswith(NOT_LISTED)]
-links=Links();links.feed((ROOT/'companion-sites/index.html').read_text())
+links=Links();links.feed((ROOT/'website-directory/index.html').read_text())
 known={r['path'] for r in rows}
 for r in links.rows:
     if r['path'] not in known and urlsplit(r['path']).path not in RETIRED_ROUTES and urlsplit(r['path']).path not in LANGUAGE_VARIANTS:

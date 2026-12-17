@@ -39,10 +39,6 @@
       "fr": "Banque du Canada"
     },
     {
-      "en": "Bank of Canada Museum",
-      "fr": "Musée de la Banque du Canada"
-    },
-    {
       "en": "Blue Water Bridge Canada",
       "fr": "Pont Blue Water Canada"
     },
@@ -433,10 +429,6 @@
     {
       "en": "Environment and Climate Change Canada",
       "fr": "Environnement et Changement climatique Canada"
-    },
-    {
-      "en": "Environmental Protection Review Canada",
-      "fr": "Révision de la protection de l'environnement Canada"
     },
     {
       "en": "Environmental Protection Tribunal of Canada",
@@ -1084,6 +1076,7 @@
         "harassment",
         "accommodation",
         "hiring",
+        "branches",
         "promised",
         "planned",
         "accessibility-plan",
@@ -1266,28 +1259,6 @@
       "aliases": [
         "Bank of Canada",
         "Banque du Canada"
-      ],
-      "sections": [
-        "at-a-glance",
-        "data-guide",
-        "missing",
-        "data-library",
-        "publications",
-        "requests",
-        "actions",
-        "sources"
-      ],
-      "specialized": false,
-      "catalogueCount": 0
-    },
-    {
-      "id": "bank-of-canada-museum",
-      "en": "Bank of Canada Museum",
-      "fr": "Musée de la Banque du Canada",
-      "path": "bank-of-canada-museum/",
-      "aliases": [
-        "Bank of Canada Museum",
-        "Musée de la Banque du Canada"
       ],
       "sections": [
         "at-a-glance",
@@ -3726,28 +3697,6 @@
       ],
       "specialized": false,
       "catalogueCount": 111
-    },
-    {
-      "id": "environmental-protection-review-canada",
-      "en": "Environmental Protection Review Canada",
-      "fr": "Révision de la protection de l'environnement Canada",
-      "path": "environmental-protection-review-canada/",
-      "aliases": [
-        "Environmental Protection Review Canada",
-        "Révision de la protection de l'environnement Canada"
-      ],
-      "sections": [
-        "at-a-glance",
-        "data-guide",
-        "missing",
-        "data-library",
-        "publications",
-        "requests",
-        "actions",
-        "sources"
-      ],
-      "specialized": false,
-      "catalogueCount": 0
     },
     {
       "id": "environmental-protection-tribunal-of-canada",
@@ -7440,7 +7389,7 @@
     "surveys": 92,
     "staffing": 75,
     "plans": 90,
-    "noReadingFigures": 151
+    "noReadingFigures": 149
   },
   "method": "All organizations in the existing selector have a dedicated bilingual route. Source-specific labels and combined populations are preserved. Missing sources are described in Evidence gaps.",
   "redirects": {
@@ -7456,6 +7405,78 @@
     "procurement-ombud-office-of-the": "office-of-the-procurement-ombudsman",
     "national-battlefields-commission": "the-national-battlefields-commission",
     "western-economic-diversification-canada": "western-economic-diversification-canada-incl-pacifican-and-prairiescan",
-    "indian-residential-schools-truth-and-reconciliation-commission-secretariat": "indian-residential-schools-truth-and-reconciliation-commission"
+    "indian-residential-schools-truth-and-reconciliation-commission-secretariat": "indian-residential-schools-truth-and-reconciliation-commission",
+    "national-energy-board": "canada-energy-regulator",
+    "status-of-women-canada": "women-and-gender-equality-canada",
+    "ombudsman-for-the-department-of-national-defence-and-the-canadian-armed-forces-office-of-the": "office-of-the-national-defence-and-canadian-armed-forces-ombudsman",
+    "competition-tribunal": "registry-of-the-competition-tribunal",
+    "governor-general-of-canada": "office-of-the-secretary-to-the-governor-general",
+    "federal-court-of-canada": "courts-administration-service",
+    "federal-court-of-appeal": "courts-administration-service",
+    "court-martial-appeal-court-of-canada": "courts-administration-service",
+    "tax-court-of-canada": "courts-administration-service",
+    "canadian-army": "dnd",
+    "royal-canadian-air-force": "dnd",
+    "royal-canadian-navy": "dnd",
+    "defence-research-and-development-canada": "dnd",
+    "royal-military-college-of-canada": "dnd",
+    "canadian-forces-housing-agency": "dnd",
+    "chief-military-judge-office-of-the": "dnd",
+    "defence-investment-agency": "dnd",
+    "service-canada": "esdc",
+    "labour-program": "esdc",
+    "passport-program": "esdc",
+    "canada-employment-insurance-commission": "esdc",
+    "canada-pension-plan": "esdc",
+    "national-seniors-council": "esdc",
+    "translation-bureau": "public-services-and-procurement-canada",
+    "measurement-canada": "innovation-science-and-economic-development-canada",
+    "canadian-intellectual-property-office": "innovation-science-and-economic-development-canada",
+    "communications-research-centre-canada": "innovation-science-and-economic-development-canada",
+    "industrial-technologies-office": "innovation-science-and-economic-development-canada",
+    "canadian-coast-guard": "dfo",
+    "canadian-heritage-information-network": "canadian-heritage",
+    "canadian-conservation-institute": "canadian-heritage",
+    "digital-museums-canada": "canadian-heritage",
+    "canada-firearms-centre": "rcmp",
+    "canadian-police-college": "rcmp",
+    "canadian-trade-commissioner-service": "global-affairs-canada"
+  },
+  "folded": {
+    "canada-employment-insurance-commission": "esdc",
+    "canada-firearms-centre": "rcmp",
+    "canada-pension-plan": "esdc",
+    "canadian-army": "dnd",
+    "canadian-coast-guard": "dfo",
+    "canadian-conservation-institute": "canadian-heritage",
+    "canadian-forces-housing-agency": "dnd",
+    "canadian-heritage-information-network": "canadian-heritage",
+    "canadian-intellectual-property-office": "innovation-science-and-economic-development-canada",
+    "canadian-police-college": "rcmp",
+    "canadian-trade-commissioner-service": "global-affairs-canada",
+    "chief-military-judge-office-of-the": "dnd",
+    "communications-research-centre-canada": "innovation-science-and-economic-development-canada",
+    "competition-tribunal": "registry-of-the-competition-tribunal",
+    "court-martial-appeal-court-of-canada": "courts-administration-service",
+    "defence-investment-agency": "dnd",
+    "defence-research-and-development-canada": "dnd",
+    "digital-museums-canada": "canadian-heritage",
+    "federal-court-of-appeal": "courts-administration-service",
+    "federal-court-of-canada": "courts-administration-service",
+    "governor-general-of-canada": "office-of-the-secretary-to-the-governor-general",
+    "industrial-technologies-office": "innovation-science-and-economic-development-canada",
+    "labour-program": "esdc",
+    "measurement-canada": "innovation-science-and-economic-development-canada",
+    "national-energy-board": "canada-energy-regulator",
+    "national-seniors-council": "esdc",
+    "ombudsman-for-the-department-of-national-defence-and-the-canadian-armed-forces-office-of-the": "office-of-the-national-defence-and-canadian-armed-forces-ombudsman",
+    "passport-program": "esdc",
+    "royal-canadian-air-force": "dnd",
+    "royal-canadian-navy": "dnd",
+    "royal-military-college-of-canada": "dnd",
+    "service-canada": "esdc",
+    "status-of-women-canada": "women-and-gender-equality-canada",
+    "tax-court-of-canada": "courts-administration-service",
+    "translation-bureau": "public-services-and-procurement-canada"
   }
 }

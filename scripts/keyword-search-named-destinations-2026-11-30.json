@@ -216,12 +216,12 @@
     [
       "en",
       "Canada Employment Insurance Commission",
-      "canada-employment-insurance-commission/"
+      "esdc/"
     ],
     [
       "fr",
       "Commission de l'assurance-emploi du Canada",
-      "canada-employment-insurance-commission/"
+      "esdc/"
     ],
     [
       "en",
@@ -236,12 +236,12 @@
     [
       "en",
       "Canada Firearms Centre",
-      "canada-firearms-centre/"
+      "rcmp/"
     ],
     [
       "fr",
       "Centre des armes à feu Canada",
-      "canada-firearms-centre/"
+      "rcmp/"
     ],
     [
       "en",
@@ -286,12 +286,12 @@
     [
       "en",
       "Canada Pension Plan",
-      "canada-pension-plan/"
+      "esdc/"
     ],
     [
       "fr",
       "Régime de pensions du Canada",
-      "canada-pension-plan/"
+      "esdc/"
     ],
     [
       "en",
@@ -376,12 +376,12 @@
     [
       "en",
       "Canadian Army",
-      "canadian-army/"
+      "dnd/"
     ],
     [
       "fr",
       "Armée canadienne",
-      "canadian-army/"
+      "dnd/"
     ],
     [
       "en",
@@ -416,12 +416,12 @@
     [
       "en",
       "Canadian Coast Guard",
-      "canadian-coast-guard/"
+      "dfo/"
     ],
     [
       "fr",
       "Garde côtière canadienne",
-      "canadian-coast-guard/"
+      "dfo/"
     ],
     [
       "en",
@@ -436,12 +436,12 @@
     [
       "en",
       "Canadian Conservation Institute",
-      "canadian-conservation-institute/"
+      "canadian-heritage/"
     ],
     [
       "fr",
       "Institut canadien de conservation",
-      "canadian-conservation-institute/"
+      "canadian-heritage/"
     ],
     [
       "en",
@@ -486,12 +486,12 @@
     [
       "en",
       "Canadian Forces Housing Agency",
-      "canadian-forces-housing-agency/"
+      "dnd/"
     ],
     [
       "fr",
       "Agence de logement des Forces canadiennes",
-      "canadian-forces-housing-agency/"
+      "dnd/"
     ],
     [
       "en",
@@ -516,12 +516,12 @@
     [
       "en",
       "Canadian Heritage Information Network",
-      "canadian-heritage-information-network/"
+      "canadian-heritage/"
     ],
     [
       "fr",
       "Réseau canadien d'information sur le patrimoine",
-      "canadian-heritage-information-network/"
+      "canadian-heritage/"
     ],
     [
       "en",
@@ -556,12 +556,12 @@
     [
       "en",
       "Canadian Intellectual Property Office",
-      "canadian-intellectual-property-office/"
+      "innovation-science-and-economic-development-canada/"
     ],
     [
       "fr",
       "Office de la propriété intellectuelle du Canada",
-      "canadian-intellectual-property-office/"
+      "innovation-science-and-economic-development-canada/"
     ],
     [
       "en",
@@ -676,12 +676,12 @@
     [
       "en",
       "Canadian Police College",
-      "canadian-police-college/"
+      "rcmp/"
     ],
     [
       "fr",
       "Collège canadien de police",
-      "canadian-police-college/"
+      "rcmp/"
     ],
     [
       "en",
@@ -736,12 +736,12 @@
     [
       "en",
       "Canadian Trade Commissioner Service",
-      "canadian-trade-commissioner-service/"
+      "global-affairs-canada/"
     ],
     [
       "fr",
       "Service des délégués commerciaux du Canada",
-      "canadian-trade-commissioner-service/"
+      "global-affairs-canada/"
     ],
     [
       "en",
@@ -776,12 +776,12 @@
     [
       "en",
       "Chief Military Judge (Office of the)",
-      "chief-military-judge-office-of-the/"
+      "dnd/"
     ],
     [
       "fr",
       "Le cabinet du juge militaire en chef",
-      "chief-military-judge-office-of-the/"
+      "dnd/"
     ],
     [
       "en",
@@ -836,12 +836,12 @@
     [
       "en",
       "Communications Research Centre Canada",
-      "communications-research-centre-canada/"
+      "innovation-science-and-economic-development-canada/"
     ],
     [
       "fr",
       "Centre de recherches sur les communications Canada",
-      "communications-research-centre-canada/"
+      "innovation-science-and-economic-development-canada/"
     ],
     [
       "en",
@@ -871,12 +871,12 @@
     [
       "en",
       "Competition Tribunal",
-      "competition-tribunal/"
+      "registry-of-the-competition-tribunal/"
     ],
     [
       "fr",
       "Tribunal de la concurrence",
-      "competition-tribunal/"
+      "registry-of-the-competition-tribunal/"
     ],
     [
       "en",
@@ -941,12 +941,12 @@
     [
       "en",
       "Court Martial Appeal Court of Canada",
-      "court-martial-appeal-court-of-canada/"
+      "courts-administration-service/"
     ],
     [
       "fr",
       "Cour d'appel de la cour martiale du Canada",
-      "court-martial-appeal-court-of-canada/"
+      "courts-administration-service/"
     ],
     [
       "en",
@@ -981,22 +981,22 @@
     [
       "en",
       "Defence Investment Agency",
-      "defence-investment-agency/"
+      "dnd/"
     ],
     [
       "fr",
       "Agence Investissement Défense",
-      "defence-investment-agency/"
+      "dnd/"
     ],
     [
       "en",
       "Defence Research and Development Canada",
-      "defence-research-and-development-canada/"
+      "dnd/"
     ],
     [
       "fr",
       "Recherche et développement pour la Défense Canada",
-      "defence-research-and-development-canada/"
+      "dnd/"
     ],
     [
       "en",
@@ -1061,12 +1061,12 @@
     [
       "en",
       "Digital Museums Canada",
-      "digital-museums-canada/"
+      "canadian-heritage/"
     ],
     [
       "fr",
       "Musées numériques Canada",
-      "digital-museums-canada/"
+      "canadian-heritage/"
     ],
     [
       "en",
@@ -1161,22 +1161,22 @@
     [
       "en",
       "Federal Court of Appeal",
-      "federal-court-of-appeal/"
+      "courts-administration-service/"
     ],
     [
       "fr",
       "Cour d'appel fédérale",
-      "federal-court-of-appeal/"
+      "courts-administration-service/"
     ],
     [
       "en",
       "Federal Court of Canada",
-      "federal-court-of-canada/"
+      "courts-administration-service/"
     ],
     [
       "fr",
       "Cour fédérale",
-      "federal-court-of-canada/"
+      "courts-administration-service/"
     ],
     [
       "en",
@@ -1266,12 +1266,12 @@
     [
       "en",
       "Governor General of Canada",
-      "governor-general-of-canada/"
+      "office-of-the-secretary-to-the-governor-general/"
     ],
     [
       "fr",
       "Gouverneur général du Canada",
-      "governor-general-of-canada/"
+      "office-of-the-secretary-to-the-governor-general/"
     ],
     [
       "en",
@@ -1436,12 +1436,12 @@
     [
       "en",
       "Industrial Technologies Office",
-      "industrial-technologies-office/"
+      "innovation-science-and-economic-development-canada/"
     ],
     [
       "fr",
       "Office des technologies industrielles",
-      "industrial-technologies-office/"
+      "innovation-science-and-economic-development-canada/"
     ],
     [
       "en",
@@ -1541,12 +1541,12 @@
     [
       "en",
       "Labour Program",
-      "labour-program/"
+      "esdc/"
     ],
     [
       "fr",
       "Programme du travail",
-      "labour-program/"
+      "esdc/"
     ],
     [
       "en",
@@ -1616,12 +1616,12 @@
     [
       "en",
       "Measurement Canada",
-      "measurement-canada/"
+      "innovation-science-and-economic-development-canada/"
     ],
     [
       "fr",
       "Mesures Canada",
-      "measurement-canada/"
+      "innovation-science-and-economic-development-canada/"
     ],
     [
       "en",
@@ -1701,12 +1701,12 @@
     [
       "en",
       "National Energy Board",
-      "national-energy-board/"
+      "canada-energy-regulator/"
     ],
     [
       "fr",
       "Office national de l'énergie",
-      "national-energy-board/"
+      "canada-energy-regulator/"
     ],
     [
       "en",
@@ -1766,12 +1766,12 @@
     [
       "en",
       "National Seniors Council",
-      "national-seniors-council/"
+      "esdc/"
     ],
     [
       "fr",
       "Conseil national des aînés",
-      "national-seniors-council/"
+      "esdc/"
     ],
     [
       "en",
@@ -2001,7 +2001,7 @@
     [
       "en",
       "Ombudsman for the Department of National Defence and the Canadian Armed Forces (Office of the)",
-      "ombudsman-for-the-department-of-national-defence-and-the-canadian-armed-forces-office-of-the/"
+      "office-of-the-national-defence-and-canadian-armed-forces-ombudsman/"
     ],
     [
       "en",
@@ -2071,12 +2071,12 @@
     [
       "en",
       "Passport Program",
-      "passport-program/"
+      "esdc/"
     ],
     [
       "fr",
       "Programme de passeport",
-      "passport-program/"
+      "esdc/"
     ],
     [
       "en",
@@ -2296,12 +2296,12 @@
     [
       "en",
       "Royal Canadian Air Force",
-      "royal-canadian-air-force/"
+      "dnd/"
     ],
     [
       "fr",
       "Aviation royale canadienne",
-      "royal-canadian-air-force/"
+      "dnd/"
     ],
     [
       "en",
@@ -2336,22 +2336,22 @@
     [
       "en",
       "Royal Canadian Navy",
-      "royal-canadian-navy/"
+      "dnd/"
     ],
     [
       "fr",
       "Marine royale canadienne",
-      "royal-canadian-navy/"
+      "dnd/"
     ],
     [
       "en",
       "Royal Military College of Canada",
-      "royal-military-college-of-canada/"
+      "dnd/"
     ],
     [
       "fr",
       "Collège militaire royal du Canada",
-      "royal-military-college-of-canada/"
+      "dnd/"
     ],
     [
       "en",
@@ -2366,7 +2366,7 @@
     [
       "en",
       "Service Canada",
-      "service-canada/"
+      "esdc/"
     ],
     [
       "en",
@@ -2426,12 +2426,12 @@
     [
       "en",
       "Status of Women Canada",
-      "status-of-women-canada/"
+      "women-and-gender-equality-canada/"
     ],
     [
       "fr",
       "Condition féminine Canada",
-      "status-of-women-canada/"
+      "women-and-gender-equality-canada/"
     ],
     [
       "en",
@@ -2456,12 +2456,12 @@
     [
       "en",
       "Tax Court of Canada",
-      "tax-court-of-canada/"
+      "courts-administration-service/"
     ],
     [
       "fr",
       "Cour canadienne de l'impôt",
-      "tax-court-of-canada/"
+      "courts-administration-service/"
     ],
     [
       "en",
@@ -2486,12 +2486,12 @@
     [
       "en",
       "Translation Bureau",
-      "translation-bureau/"
+      "public-services-and-procurement-canada/"
     ],
     [
       "fr",
       "Bureau de la traduction",
-      "translation-bureau/"
+      "public-services-and-procurement-canada/"
     ],
     [
       "en",
@@ -3125,12 +3125,12 @@
     ],
     [
       "en",
-      "Women in the federal public service: intersectional barriers",
+      "Women in the federal public service",
       "women-femmes/"
     ],
     [
       "fr",
-      "Femmes dans la fonction publique fédérale : obstacles intersectionnels",
+      "Femmes dans la fonction publique fédérale",
       "women-femmes/"
     ],
     [
@@ -3152,16 +3152,14 @@
       "fr",
       "Jeunes et étudiants",
       "youth-and-students/"
+    ],
+    [
+      "fr",
+      "Bureau de l’ombudsman de la Défense nationale et des Forces armées canadiennes",
+      "office-of-the-national-defence-and-canadian-armed-forces-ombudsman/"
     ]
   ],
   "ambiguous": [
-    {
-      "q": "Bureau de l’ombudsman de la Défense nationale et des Forces armées canadiennes",
-      "paths": [
-        "office-of-the-national-defence-and-canadian-armed-forces-ombudsman/",
-        "ombudsman-for-the-department-of-national-defence-and-the-canadian-armed-forces-office-of-the/"
-      ]
-    },
     {
       "q": "Perfectionnement professionnel dans la fonction publique",
       "paths": [

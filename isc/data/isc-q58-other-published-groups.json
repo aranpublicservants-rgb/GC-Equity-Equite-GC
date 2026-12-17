@@ -1,0 +1,139 @@
+{
+  "schema": "gc-equity-isc-q58-other-published-groups-v1",
+  "year": "2024",
+  "q": "Q58",
+  "measure": "published-yes",
+  "baseStatus": "published-rounded-response-count",
+  "question": {
+    "en": "Question 58. Having carefully read the definition of harassment above, have you been the victim of harassment on the job in the past 12 months?",
+    "fr": "Question 58. Après avoir lu attentivement la définition du harcèlement ci-dessus, au cours des 12 derniers mois, avez-vous été victime de harcèlement au travail?"
+  },
+  "sourceId": "GC-0077",
+  "sourcePath": "pses/pses-2024/EEINFODV",
+  "sourceUrl": {
+    "en": "https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f/resource/fa2dc381-0d55-44d8-8d1d-3fb2f7f2b9f8",
+    "fr": "https://open.canada.ca/data/fr/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f/resource/fa2dc381-0d55-44d8-8d1d-3fb2f7f2b9f8"
+  },
+  "copy": {
+    "heading": {
+      "en": "Other published ISC groups",
+      "fr": "Autres groupes de SAC pour lesquels des résultats sont publiés"
+    },
+    "help": {
+      "en": "These results show the published share who said they experienced harassment at work in the previous 12 months. Compare the two rows within each category. Categories overlap, and Black respondents can be included in the racialized group. Do not add the rows. The counts are rounded survey responses, not formal complaints.",
+      "fr": "Ces résultats présentent la proportion publiée des personnes qui ont déclaré avoir subi du harcèlement au travail au cours des 12 derniers mois. Comparez les deux lignes d’une même catégorie. Les catégories se chevauchent, et le groupe des personnes racisées peut comprendre les répondants noirs. N’additionnez pas les lignes. Les nombres sont des réponses arrondies au sondage, et non des plaintes officielles."
+    }
+  },
+  "grouping": [
+    {
+      "id": "racialization",
+      "condition": "D114",
+      "label": {
+        "en": "Racialization",
+        "fr": "Racialisation"
+      }
+    },
+    {
+      "id": "indigenous-identity",
+      "condition": "D113",
+      "label": {
+        "en": "Indigenous identity",
+        "fr": "Identité autochtone"
+      }
+    },
+    {
+      "id": "disability",
+      "condition": "D112",
+      "label": {
+        "en": "Disability",
+        "fr": "Situation de handicap"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "pair": "racialization",
+      "scope": "isc",
+      "level1": "17",
+      "condition": "D114 = 1",
+      "demcode": "2001",
+      "populationEN": "Racialized",
+      "populationFR": "Racialisé",
+      "percent": 14,
+      "n": 835,
+      "publication": "direct-already-published",
+      "archive": "17-01.csv.gz",
+      "archiveSha256": "046923bc9b59a8b8fa5607d73c316a0ff355fe9faacdd7d8c4c98c337e6bbebd"
+    },
+    {
+      "pair": "racialization",
+      "scope": "isc",
+      "level1": "17",
+      "condition": "D114 = 2",
+      "demcode": "2002",
+      "populationEN": "Non-racialized",
+      "populationFR": "Non racialisé",
+      "percent": 14,
+      "n": 2645,
+      "publication": "direct-already-published",
+      "archive": "17-01.csv.gz",
+      "archiveSha256": "046923bc9b59a8b8fa5607d73c316a0ff355fe9faacdd7d8c4c98c337e6bbebd"
+    },
+    {
+      "pair": "indigenous-identity",
+      "scope": "isc",
+      "level1": "17",
+      "condition": "D113 = 1",
+      "demcode": "1990",
+      "populationEN": "Indigenous",
+      "populationFR": "Autochtone",
+      "percent": 19,
+      "n": 970,
+      "publication": "direct-already-published",
+      "archive": "17-01.csv.gz",
+      "archiveSha256": "046923bc9b59a8b8fa5607d73c316a0ff355fe9faacdd7d8c4c98c337e6bbebd"
+    },
+    {
+      "pair": "indigenous-identity",
+      "scope": "isc",
+      "level1": "17",
+      "condition": "D113 = 2",
+      "demcode": "1991",
+      "populationEN": "Non-Indigenous",
+      "populationFR": "Non-autochtone",
+      "percent": 14,
+      "n": 3245,
+      "publication": "direct-already-published",
+      "archive": "17-01.csv.gz",
+      "archiveSha256": "046923bc9b59a8b8fa5607d73c316a0ff355fe9faacdd7d8c4c98c337e6bbebd"
+    },
+    {
+      "pair": "disability",
+      "scope": "isc",
+      "level1": "17",
+      "condition": "D112 = 1",
+      "demcode": "1943",
+      "populationEN": "Person with a disability",
+      "populationFR": "Personne en situation de handicap",
+      "percent": 30,
+      "n": 765,
+      "publication": "direct-already-published",
+      "archive": "17-01.csv.gz",
+      "archiveSha256": "046923bc9b59a8b8fa5607d73c316a0ff355fe9faacdd7d8c4c98c337e6bbebd"
+    },
+    {
+      "pair": "disability",
+      "scope": "isc",
+      "level1": "17",
+      "condition": "D112 = 2",
+      "demcode": "1944",
+      "populationEN": "Person without a disability",
+      "populationFR": "N'est pas une personne en situation de handicap",
+      "percent": 11,
+      "n": 3300,
+      "publication": "direct-already-published",
+      "archive": "17-01.csv.gz",
+      "archiveSha256": "046923bc9b59a8b8fa5607d73c316a0ff355fe9faacdd7d8c4c98c337e6bbebd"
+    }
+  ]
+}

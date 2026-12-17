@@ -334,10 +334,12 @@ async function renderAdditionalOrgData(name){
   const orgMoves=mobility.filter(x=>norm(x.department_e)===norm(name)&&x.quarter==='Q1');
   if(orgMoves.length){
    const fy=[...new Set(orgMoves.map(x=>x.fiscal_year))].sort().at(-1),moves=orgMoves.filter(x=>x.fiscal_year===fy);
-   if(moves.length)html+=sCard('org-psc-mobility',L('Staffing movements recorded in ','Mouvements de dotation déclarés dans ')+fy,
+   const isPartialQ1=fy==='2026-2027';
+   const period=isPartialQ1?fy+' '+L('through Q1 (partial year)','cumul au T1 (exercice partiel)'):fy;
+   if(moves.length)html+=sCard('org-psc-mobility',L('Staffing movements recorded in ','Mouvements de dotation déclarés dans ')+period,
     L('The Public Service Commission publishes separate counts of acting appointments, promotions and lateral/downward movements. These are staffing events, not necessarily unique people, and cannot be treated as equity-group promotion rates.','La Commission de la fonction publique publie des nombres distincts de nominations intérimaires, de promotions et de mouvements latéraux ou régressifs. Il s’agit d’activités de dotation, pas nécessairement de personnes distinctes; ces nombres ne sont pas des taux de promotion selon le groupe visé par l’équité.'),
-    table(L('Reported staffing movements: ','Mouvements de dotation déclarés : ')+deptName(name)+' ('+fy+')',
-    [L('Movement type','Type de mouvement'),L('Published annual count','Nombre annuel publié')],
+    table(L('Reported staffing movements: ','Mouvements de dotation déclarés : ')+deptName(name)+' ('+period+')',
+    [L('Movement type','Type de mouvement'),isPartialQ1?L('Published count through Q1 (partial year)','Nombre publié, cumul au T1 (exercice partiel)'):L('Published annual count','Nombre annuel publié')],
     moves.map(x=>[lang()?x.mob_type_f||x.mob_type_e:x.mob_type_e,N(x.count)]),'organization-psc-mobility'),
     L('Public Service Commission staffing dashboard, internal mobility','Commission de la fonction publique, tableau de bord de la dotation, mobilité interne'),'data/psc/internal_mob.csv');
   }
@@ -447,6 +449,10 @@ function branchMeta(){
  return branchMetaPromise;
 }
 const branchValue=v=>v===9999||v===null||v===undefined||v===''?missing():N(v);
+/* H04 gate: a branch result is shown only when its row has a published answer count other than 0.
+   A blank count is suppressed. A count of 0 means no respondents; the source fills those rows with 0. */
+function branchRowState(r,meta){const n=r?.[meta.schema.indexOf('ANSCOUNT')+3];if(n===null||n===undefined||String(n).trim()===''||String(n)==='9999'||!Number.isFinite(Number(n))||Number(n)<0)return 'suppressed';return Number(n)===0?'zero':'ok';}
+function branchCell(r,meta,key){const s=branchRowState(r,meta),v=r[meta.schema.indexOf(key)+3];if(s==='suppressed')return L('Suppressed','Supprimé');if(s==='zero')return key==='ANSCOUNT'?N(0):L('0 respondents • Not applicable','0 répondant • Sans objet');return branchValue(v);}
 function branchLabel(d,list){return lang()?d?.fr||d?.en||'':d?.en||d?.fr||'';}
 function branchRow(r,meta,dept){
  const branch=dept.branches.find(x=>String(x.id)===String(r[0]));
@@ -456,7 +462,7 @@ function branchRow(r,meta,dept){
 function branchCsv(rows,meta,dept){
  const cols=[L('Department or agency','Ministère ou organisme'),L('Branch or second-level unit','Direction ou unité de deuxième niveau'),L('Respondent group','Groupe de répondants'),L('Survey question','Question du sondage'),...meta.schema.map(x=>x)];
  const lines=[cols];
- rows.forEach(r=>{const a=branchRow(r,meta,dept);lines.push([branchLabel(dept),a.branch,a.group,a.question,...a.values.map(branchValue)]);});
+ rows.forEach(r=>{const a=branchRow(r,meta,dept);lines.push([branchLabel(dept),a.branch,a.group,a.question,...meta.schema.map(k=>branchCell(r,meta,k))]);});
  const quoted=v=>{let x=String(v===null?'':v);if(/^\s*[=+@]/.test(x)||/^\s*-(?!\d+(?:[.,]\d+)?\s*$)/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"';};
  const blob=new Blob(['\ufeff'+lines.map(row=>row.map(quoted).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
  const href=URL.createObjectURL(blob),el=document.createElement('a');
@@ -484,7 +490,7 @@ function branchFullTable(host,rows,meta,dept,request){
  '<div><label for="gce-branch-group">'+escape(L('Respondent group','Groupe de répondants'))+'</label><select id="gce-branch-group">'+options(demoGroups,'',L('All published respondent groups','Tous les groupes de répondants publiés'))+'</select></div>'+
  '<div><label for="gce-branch-question">'+escape(L('Survey question','Question du sondage'))+'</label><select id="gce-branch-question"><option value="key">'+escape(L('Workplace experience questions','Questions sur l’expérience au travail'))+'</option><option value="all">'+escape(L('All questions (207 in source)','Toutes les questions (207 dans la source)'))+'</option>'+metaQs.map(([v,n])=>'<option value="'+escape(v)+'">'+escape(n)+'</option>').join('')+'</select></div>'+
  '</div>'+
- '<p class="gce-explain">'+escape(L('Choose a unit, group or question to narrow the results. Only 18 rows appear at once. “Response option” codes depend on the question and are not interchangeable. Suppressed and unpublished values are never treated as zero.','Choisissez une unité, un groupe ou une question pour préciser les résultats. Seulement 18 lignes sont affichées à la fois. Les codes des options de réponse dépendent de la question et ne sont pas interchangeables. Les valeurs supprimées ou non publiées ne sont jamais considérées comme des zéros.'))+'</p>'+
+ '<p class="gce-explain">'+escape(L('Choose a unit, group or question to narrow the results. Only 18 rows appear at once. “Response option” codes depend on the question and are not interchangeable. Suppressed results show as Suppressed and rows with no respondents show as 0 respondents • Not applicable. Neither is treated as zero.','Choisissez une unité, un groupe ou une question pour préciser les résultats. Seulement 18 lignes sont affichées à la fois. Les codes des options de réponse dépendent de la question et ne sont pas interchangeables. Les résultats supprimés portent la mention Supprimé et les lignes sans répondant, la mention 0 répondant • Sans objet. Aucun des deux n’est considéré comme un zéro.'))+'</p>'+
  '<p id="gce-branch-context" class="gce-explain" aria-live="polite"></p>'+
  '<div class="gce-table-actions"><button type="button" id="gce-branch-download" class="gce-download">'+escape(L('Download filtered results (CSV)','Télécharger les résultats filtrés (CSV)'))+'</button></div>'+
  '<div class="gce-table-wrap" role="region" tabindex="0" aria-label="'+escape(L('2024 branch survey results','Résultats du sondage de 2024 par direction'))+'">'+
@@ -511,10 +517,10 @@ function branchFullTable(host,rows,meta,dept,request){
   tbody.innerHTML=slice.map(r=>{
    const a=branchRow(r,meta,dept);
    return '<tr><th scope="row">'+escape(a.branch)+'</th><td>'+escape(a.group)+'</td><td>'+escape(a.question)+'</td>'+
-    ['MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'].map(k=>'<td>'+escape(branchValue(r[indices[k]]))+'</td>').join('')+'</tr>';
+    ['MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'].map(k=>'<td>'+escape(branchCell(r,meta,k))+'</td>').join('')+'</tr>';
   }).join('');
   status.textContent=current.length?pageText(page,current.length):L('No published rows match these selections.','Aucune ligne publiée ne correspond à ces choix.');
-  const vt=tbody.closest('table');const context=[branchLabel(dept),unit.selectedOptions[0]?.textContent,group.selectedOptions[0]?.textContent,question.selectedOptions[0]?.textContent].filter(Boolean).join(' · ');$('gce-branch-context').textContent=context;vt.caption.textContent=L('2024 Public Service Employee Survey','Sondage auprès des fonctionnaires fédéraux de 2024')+' · '+context;vt._gceVisualData={headers:[L('Branch or unit','Direction ou unité'),L('Respondent group','Groupe de répondants'),L('Survey question','Question du sondage'),...['MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'].map(k=>labels[k][0])],rawHeaders:['Branch','Respondent group','Survey question','MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'],rows:current.map(r=>{const a=branchRow(r,meta,dept);return [a.branch,a.group,a.question,...['MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'].map(k=>branchValue(r[indices[k]]))];}),title:vt.caption?.textContent||L('Organizational units','Unités organisationnelles'),scope:'filtered',lang:lang()?'fr':'en'};window.GCEquityVisuals?.update(vt);
+  const vt=tbody.closest('table');const context=[branchLabel(dept),unit.selectedOptions[0]?.textContent,group.selectedOptions[0]?.textContent,question.selectedOptions[0]?.textContent].filter(Boolean).join(' · ');$('gce-branch-context').textContent=context;vt.caption.textContent=L('2024 Public Service Employee Survey','Sondage auprès des fonctionnaires fédéraux de 2024')+' · '+context;vt._gceVisualData={headers:[L('Branch or unit','Direction ou unité'),L('Respondent group','Groupe de répondants'),L('Survey question','Question du sondage'),...['MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'].map(k=>labels[k][0])],rawHeaders:['Branch','Respondent group','Survey question','MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'],rows:current.map(r=>{const a=branchRow(r,meta,dept);return [a.branch,a.group,a.question,...['MOSTPOS','MOSTNEG','AGREE','SCORE100','ANSCOUNT'].map(k=>branchCell(r,meta,k))];}),title:vt.caption?.textContent||L('Organizational units','Unités organisationnelles'),scope:'filtered',lang:lang()?'fr':'en'};window.GCEquityVisuals?.update(vt);
   $('gce-branch-prev').disabled=page===0;
   $('gce-branch-next').disabled=(page+1)*PAGE_ROWS>=current.length;
  }
@@ -658,7 +664,7 @@ function publicTables(){
   const black=m.SUBG.v.rows.find(x=>x.name==='Black');if(black)repRows.push([L('Black employees (racialized subgroup)','Employés noirs (sous-groupe racisé)'),N(black.n),P(black.p)]);
  }else if(field){
   repHead=[L('Year','Année'),L('Total employees','Effectif total'),L('Group employees','Employés du groupe'),L('Group share (%)','Part du groupe (%)')];
-  repRows=rep.map(r=>[r.period_or_benchmark,N(r.all_employees_number),N(r[field[0]]),P(r[field[1]])]);
+  repRows=rep.map(r=>[(lang()&&typeof r.period_or_benchmark==='string')?r.period_or_benchmark.replace(/^As of March 31 (\d{4})$/,'Au 31 mars $1'):r.period_or_benchmark,N(r.all_employees_number),N(r[field[0]]),P(r[field[1]])]);
  }else if(current==='b'){
   const black=m.SUBG.v.rows.find(x=>x.name==='Black');
   repHead=[L('Year','Année'),L('Employees in group','Employés du groupe'),L('Share of workforce (%)','Part de l’effectif (%)')];
@@ -707,7 +713,11 @@ function publicTables(){
    L('Each percentage is the group’s share of the employees at that stage (workforce, hires, promotions or separations); the denominators differ. These are not individual promotion or separation rates.','Chaque pourcentage représente la part du groupe dans une population différente (effectif, embauches, promotions ou départs). Il ne s’agit pas de taux individuels de promotion ou de départ.'),
    table(L('Published employment cycle by equity group, 2024–25','Cycle de l’emploi publié selon le groupe, 2024-2025'),
    [L('Group','Groupe'),L('Workforce share (%)','Part de l’effectif (%)'),L('Share of hires (%)','Part des embauches (%)'),L('Share of promotions (%)','Part des promotions (%)'),L('Share of separations (%)','Part des départs (%)')],
-   k.map(g=>[groupWord(g),P(f[g]?.rep),P(f[g]?.h),P(f[g]?.p),P(f[g]?.s)]),'public-workforce-flow'),
+   k.map(g=>{
+    // The display key for Black employees differs from the published flow series key.
+    const flow=f[g==='b'?'black':g];
+    return [groupWord(g),P(flow?.rep),P(flow?.h),P(flow?.p),P(flow?.s)];
+   }),'public-workforce-flow'),
    L('Treasury Board 2024–25 Employment Equity demographic snapshot','Aperçu démographique de l’équité en matière d’emploi 2024-2025'),source.tbs);
  }
  // Public Service Employee Survey: group-specific responses with overall comparison.
@@ -879,12 +889,12 @@ function populatePicker(){
   const key=norm(name),canonical=D.cta.organizations.find(o=>rawNorm(o.name_en)===key)?.name_en;
   if(!unique.has(key))unique.set(key,canonical||name);
  }
- const names=(D.departmentPages?.organizations.filter(o=>o.id!=="youth"&&!D.departmentPages?.redirects?.[o.id]).map(o=>o.en)||[...unique.values()]).sort((a,b)=>deptName(a).localeCompare(deptName(b),lang()?'fr':'en'));
+ const names=(D.departmentPages?.organizations.filter(o=>o.id!=="youth"&&(!D.departmentPages?.redirects?.[o.id]||D.departmentPages?.folded?.[o.id])).map(o=>o.en)||[...unique.values()]).sort((a,b)=>deptName(a).localeCompare(deptName(b),lang()?'fr':'en'));
  organizationNames=names;
  const picker=$('org-picker'),params=new URL(location.href).searchParams;const requested=params.get('org')||params.get('dept')||'';const requestedPage=D.departmentPages?.organizations.find(o=>o.id===departmentLinkID(requested));const old=picker.value||selected||requestedPage?.en||requested;
  picker.innerHTML='<option value="">'+escape(L('Select a department or agency','Sélectionner un ministère ou organisme'))+'</option>'+names.map(n=>'<option value="'+escape(n)+'">'+escape(deptName(n))+'</option>').join('');
  const oldRecord=D.departmentPages?.organizations.find(o=>norm(o.en)===norm(old));
- const canonicalId=oldRecord&&D.departmentPages?.redirects?.[oldRecord.id];
+ const canonicalId=oldRecord&&!D.departmentPages?.folded?.[oldRecord.id]&&D.departmentPages?.redirects?.[oldRecord.id];
  const canonicalName=canonicalId?D.departmentPages.organizations.find(o=>o.id===canonicalId)?.en:old;
  const match=names.find(n=>norm(n)===norm(canonicalName));
  if(match){picker.value=match;selected=match;}
@@ -894,7 +904,7 @@ function organizationMatches(q){
  // Rank: 0 exact acronym or exact name, 1 name starts with the query, 2 query appears in a name.
  // Acronyms count only as whole exact matches so short codes add no noise.
  const formerlyBy=new Map();
- for(const [from,to] of Object.entries(D.departmentPages?.redirects||{})){const label=D.departmentPages.organizations.find(o=>o.id===from)?.en||from;if(!formerlyBy.has(to))formerlyBy.set(to,[]);formerlyBy.get(to).push(label);}
+ for(const [from,to] of Object.entries(D.departmentPages?.redirects||{})){if(D.departmentPages?.folded?.[from])continue;const label=D.departmentPages.organizations.find(o=>o.id===from)?.en||from;if(!formerlyBy.has(to))formerlyBy.set(to,[]);formerlyBy.get(to).push(label);}
  const ranked=[];
  organizationNames.forEach((n,index)=>{
   const profile=D.departmentPages?.organizations.find(o=>o.en===n),formerly=formerlyBy.get(profile?.id)||[];

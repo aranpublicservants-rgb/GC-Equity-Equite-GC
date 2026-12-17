@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "sourceSlug": "isc-black-career-mobility-cta-annex-c-2019-2021",
+  "status": "unofficial-extract",
+  "sourceDate": "2021-11-26",
+  "organization": {
+    "en": "Indigenous Services Canada",
+    "fr": "Services aux Autochtones Canada"
+  },
+  "publisher": {
+    "en": "Privy Council Office",
+    "fr": "Bureau du Conseil privé"
+  },
+  "authors": [
+    {
+      "name": "Christiane Fox",
+      "role": {
+        "en": "Deputy Minister",
+        "fr": "Sous-ministre"
+      }
+    },
+    {
+      "name": "Valerie Gideon",
+      "role": {
+        "en": "Associate Deputy Minister",
+        "fr": "Sous-ministre déléguée"
+      }
+    }
+  ],
+  "originals": {
+    "en": {
+      "title": "Indigenous Services Canada",
+      "annex": "Annex C",
+      "url": "https://www.canada.ca/en/privy-council/corporate/clerk/call-to-action-anti-racism-equity-inclusion-federal-public-service/letters-implementation/3/indigenous-services-canada.html"
+    },
+    "fr": {
+      "title": "Services aux Autochtones Canada",
+      "annex": "Annexe C",
+      "url": "https://www.canada.ca/fr/conseil-prive/organisation/greffier/appel-action-faveur-lutte-contre-racisme-equite-inclusion-fonction-publique-federale/lettres-mise-en-oeuvre/3/services-autochtones-canada.html"
+    }
+  },
+  "method": {
+    "en": "Transcription of the published Black employee counts, total ISC event counts and published shares for four events across two fiscal years. No imputation or derived values.",
+    "fr": "Transcription des nombres publiés pour le personnel noir, des nombres totaux d’événements à SAC et des parts publiées pour quatre événements sur deux exercices. Aucune imputation ni valeur dérivée."
+  },
+  "limits": {
+    "en": "Self-identification is voluntary and counts may omit some employees. Shares use all events at ISC as denominators, not employees at risk. The source does not define departures. Published zeros are distinct from suppression. No federal comparator or pooled PSC series.",
+    "fr": "L’auto-identification est volontaire et les nombres peuvent omettre du personnel. Les parts ont pour dénominateur tous les événements à SAC, et non les personnes susceptibles de vivre l’événement. La source ne définit pas les départs. Les zéros publiés se distinguent des valeurs supprimées. Aucune comparaison fédérale ni série combinée de la CFP."
+  },
+  "fiscalYears": [
+    "2019-2020",
+    "2020-2021"
+  ],
+  "downloads": {
+    "en": {
+      "path": "isc/data/isc-black-historical-mobility-en.csv",
+      "mediaType": "text/csv",
+      "encoding": "UTF-8",
+      "lineEndings": "CRLF",
+      "rows": 8,
+      "columns": 15,
+      "sha256": "2e6b02d5096ab6312a2b49842169ad0ed25b57f34cc74ac5eeeeeb40afdbb3ae"
+    },
+    "fr": {
+      "path": "isc/data/isc-black-historical-mobility-fr.csv",
+      "mediaType": "text/csv",
+      "encoding": "UTF-8",
+      "lineEndings": "CRLF",
+      "rows": 8,
+      "columns": 15,
+      "sha256": "7be86f8aa56390e00a8e684dbd385ab49ce15f5530da404e31471eeb72643e44"
+    }
+  },
+  "checksumFile": "data/checksums.sha256"
+}

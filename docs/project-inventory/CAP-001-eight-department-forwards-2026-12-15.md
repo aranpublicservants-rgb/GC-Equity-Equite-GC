@@ -1,0 +1,7 @@
+# CAP-001: eight redundant department spelling addresses
+
+PR #1187, based on signed main `eb0186e1456d319641a3112e79787831b824ab05`. This draft retires eight spelling-only forwarding pages and removes those eight addresses from the generated registry, from 356 to 348. The checksum generator confirms the sole changed checksum. The eight Canada department and agency profiles, including IJC's specifically labelled Canadian Section source information, stay intact. There are no renderer, homepage, Directory, search, source, archive or organization identity changes.
+
+The eight old pages contain a redirect and fallback link only. Each canonical, refresh and fallback address points to the same retained organization. No old member of this slice is active in the sitemap, Directory, Site Assistant or search indexes. The drafted replacement does not retire the other 18 addresses in the earlier proposal, the protected pages or any real organization records. Old bookmarks to the eight spelling addresses will stop working if this approved cleanup is published.
+
+Independent local phone and desktop review in both languages passed on the previous baseline for all eight canonical profiles. The current signed base changes only the already deployed Site Assistant shell and its tests and documentation. Fresh exact review, checks and separate production verification remain required; the retired addresses are expected to return 404 only after deployment.
