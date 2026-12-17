@@ -80,10 +80,13 @@ const unavailable={
 function localizedUniverse(scope,lang){return lang==="fr"?frUniverse[universes.indexOf(scope)]:scope;}
 export function selectedCsv(year,scope,rows,lang){
  const titles=heading[lang];
- const q=v=>'"'+String(v).replaceAll('"','""')+'"';
- return "\ufeff"+[titles,...rows.map(({level,headcount})=>[
+ const values=[titles.slice(0,4),...rows.map(({level,headcount})=>[
   year,localizedUniverse(scope,lang),level==="Subtotal"?titles[4]:level,headcount
- ])].map((r,i)=>(i===0?r.slice(0,4):r).map(q).join(",")).join("\r\n")+"\r\n";
+ ])];
+ const downloads=globalThis.GCEDownloads;
+ if(downloads)return downloads.csvText(values);
+ const q=v=>'"'+String(v).replaceAll('"','""')+'"';
+ return "\ufeff"+values.map(r=>r.map(q).join(",")).join("\r\n")+"\r\n";
 }
 async function mount(doc){
  const root=doc.getElementById("women-gc0350-2026");
@@ -108,6 +111,12 @@ async function mount(doc){
   filename:x.download.getAttribute("download")
  }]));
  const locale=()=>doc.documentElement.lang.toLowerCase().startsWith("fr")?"fr":"en";
+ const downloadStatus=doc.createElement("p");
+ downloadStatus.className="status";
+ downloadStatus.setAttribute("role","status");
+ downloadStatus.setAttribute("aria-live","polite");
+ refs.en.download.parentNode.after(downloadStatus);
+ let current=null;
  const option=(select,value,label)=>{
   const node=doc.createElement("option");node.value=value;node.textContent=label;select.append(node);
  };
@@ -140,19 +149,48 @@ async function mount(doc){
    r.note.textContent=isDefault?o.note:(l==="en"
     ? "Treasury Board pay-system counts as of March 31, "+y+". Some separate agencies are not included. The federal public service figures already include the core public administration and the separate agencies covered by the source. Do not add them together. The 2025 employment equity table above covers a different population."
     : "Chiffres du système de paye du Conseil du Trésor au 31 mars "+y+". Certains organismes distincts ne sont pas inclus. Les chiffres de la fonction publique fédérale comprennent déjà l’administration publique centrale et les organismes distincts couverts par la source. Il ne faut pas les additionner. Le tableau sur l’équité en matière d’emploi de 2025 ci-dessus couvre une autre population.");
+   const downloads=globalThis.GCEDownloads;
    r.download.setAttribute("href",isDefault?o.href:"data:text/csv;charset=utf-8,"+encodeURIComponent(selectedCsv(y,u,rows,l)));
-   r.download.setAttribute("download",isDefault?o.filename:(l==="en"?"women-executives-":"femmes-cadres-")+["fps","cpa","sa"][universes.indexOf(u)]+"-"+y+".csv");
+   r.download.setAttribute("download",isDefault?o.filename:downloads?downloads.filename({
+    title:r.caption.textContent,
+    scope:l==="en"?"selected table":"tableau sélectionné",
+    lang:l
+   }):(l==="en"?"women-executives-":"femmes-cadres-")+["fps","cpa","sa"][universes.indexOf(u)]+"-"+y+".csv");
+   r.download.setAttribute("aria-label",(l==="en"?"Download this table (CSV): ":"Télécharger ce tableau (CSV) : ")+r.caption.textContent);
   }
+  current={year:y,scope:u,rows,isDefault};
   if(announce){const l=locale();status.lang=l+"-CA";status.textContent=refs[l].caption.textContent;}
  }
  year.value="2026";scope.value=universes[0];
  controls.classList.add("filters");
  controls.hidden=false;
  for(const input of [year,scope])input.addEventListener("change",()=>render(true));
+ for(const l of ["en","fr"])refs[l].download.addEventListener("click",event=>{
+  const downloads=globalThis.GCEDownloads;
+  downloadStatus.lang=l+"-CA";
+  if(!current||current.isDefault||!downloads){
+   if(downloads)downloadStatus.textContent=downloads.statusText("downloadStarted",l);
+   return;
+  }
+  event.preventDefault();
+  const name=downloads.filename({
+   title:refs[l].caption.textContent,
+   scope:l==="en"?"selected table":"tableau sélectionné",
+   lang:l
+  });
+  const started=downloads.downloadText(
+   name,selectedCsv(current.year,current.scope,current.rows,l),"text/csv;charset=utf-8");
+  downloadStatus.textContent=started
+   ?downloads.statusText("downloadStarted",l)+" "+(l==="en"
+    ?"Selected year and part of the public service exported."
+    :"Année et partie de la fonction publique sélectionnées exportées.")
+   :downloads.statusText("downloadFailed",l);
+ });
  new MutationObserver(()=>{
   const l=locale();
   for(const o of scope.options)o.textContent=localizedUniverse(o.value,l);
   if(status.textContent){status.lang=l+"-CA";status.textContent=refs[l].caption.textContent;}
+  downloadStatus.textContent="";
  }).observe(doc.documentElement,{attributes:true,attributeFilter:["lang"]});
 }
 if(typeof document!=="undefined")mount(document);
