@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "purpose": "Every current published page address. A deliberate approved deletion removes the address and file together; other retired pages keep a redirect file.",
+  "purpose": "Every current published page address. A deliberate approved deletion removes the address and file together; meta-refresh shortcut addresses are not permitted and internal links point directly to the real page.",
   "addresses": [
     "",
     "404.html",
