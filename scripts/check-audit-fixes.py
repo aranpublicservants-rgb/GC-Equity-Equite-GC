@@ -13,7 +13,7 @@ for path in ['data/october-2026/' + retired, 'data/october-2026/inputs/salary-in
     assert not (ROOT / path).exists(), path
 for retained in ['DI_medians_salary_by_group_2017-2025.csv', 'DI_cleaned_imputed_salary_counts_2017-2025.csv', 'DI_imputation_estimates_NOT_TBS_PUBLISHED.csv']:
     assert (ROOT / 'data/october-2026' / retained).is_file(), retained
-for path in ['equity.html', 'explorer.html', 'sources.html', 'gc-workspace.js', 'gc-equity-additions.js', 'gc-data-library.js', 'assets/hosted-datasets.json', 'assets/assistant-catalogue.json', 'assets/search-index.json', 'data/october-2026/public-source-inventory.csv', 'data/october-2026/provenance-notes.json']:
+for path in ['equity.html', 'explorer.html', 'sources.html', 'gc-workspace.js', 'gc-equity-additions.js', 'gc-data-library.js', 'assets/hosted-datasets.json', 'assets/assistant-catalogue.json', 'assets/search-index.json', 'assets/local-search-pages.json', 'assets/workspace-data.json', 'data/october-2026/public-source-inventory.csv', 'data/october-2026/provenance-notes.json']:
     text = (ROOT / path).read_text()
     assert retired not in text and 'Salary disproportionality index' not in text and 'Indice de disproportion salariale' not in text and 'view-di' not in text, path
 subprocess.run(['python3', str(ROOT / 'scripts/update-data-checksums.py'), '--check'], check=True)
