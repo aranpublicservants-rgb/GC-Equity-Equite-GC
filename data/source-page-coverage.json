@@ -12,19 +12,19 @@
  "eligibleTotals": {
   "Integrated": 233,
   "Integrated (dedicated)": 94,
-  "Download only": 0,
+  "Download only": 2,
   "Citation only": 37,
   "Not integrated": 0,
-  "Held or excluded": 18,
+  "Held or excluded": 16,
   "eligible": 382
  },
  "allTotals": {
   "Integrated": 233,
   "Integrated (dedicated)": 94,
-  "Download only": 0,
+  "Download only": 2,
   "Citation only": 37,
   "Not integrated": 0,
-  "Held or excluded": 174
+  "Held or excluded": 172
  },
  "pagesWithIntegratedEvidence": 266,
  "sourceCatalogsNotCounted": [
@@ -22681,7 +22681,7 @@
    "name": "Parks Canada employment equity reports, 2019-2020 to 2024-2025",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Held or excluded",
+   "status": "Download only",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
@@ -22692,11 +22692,6 @@
     "Citation only": [
      "data-catalogue.html"
     ]
-   },
-   "reason": "The hosted Parks Canada copy is only the index page that links to six annual reports. It has no tables, and the reports are not in the repository.",
-   "hold": {
-    "status": "held",
-    "reason": "The hosted Parks Canada copy is only the index page that links to six annual reports. It has no tables, and the reports are not in the repository."
    }
   },
   {
@@ -22726,7 +22721,7 @@
    "name": "Canada Energy Regulator employment equity reports, 2019-2020 to 2024-2025",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Held or excluded",
+   "status": "Download only",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
@@ -22737,11 +22732,6 @@
     "Citation only": [
      "data-catalogue.html"
     ]
-   },
-   "reason": "The hosted Canada Energy Regulator copy is only the index page that links to annual reports. It has no tables, and the reports are not in the repository.",
-   "hold": {
-    "status": "held",
-    "reason": "The hosted Canada Energy Regulator copy is only the index page that links to annual reports. It has no tables, and the reports are not in the repository."
    }
   },
   {
