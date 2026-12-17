@@ -96,7 +96,7 @@ function tableRows(table){
 // numbers are data, not formulas, and are left exactly as published.
 const formulaGuard=v=>/^\s*[=+\-@]/.test(v)&&!/^\s*[+-]?(\d+([.,]\d+)?|[.,]\d+)\s*%?$/.test(v)?"'"+v:v;
 const tsvField=v=>{v=formulaGuard(String(v));return /[\t\r\n"]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
-const csvField=v=>{v=formulaGuard(String(v));return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+const downloads=()=>window.GCEDownloads||null;
 // The caption, the source line printed with the table, and a note when a value is
 // suppressed or not published travel with the copied or downloaded table. Nothing
 // is added when the page does not already show it beside this table.
@@ -119,20 +119,13 @@ function tableContext(wrap,table,rows){
   lines.push([tr('Note: suppressed or not published values stay as shown. A suppressed value is not zero.','Note : les valeurs supprimées ou non publiées restent telles qu’affichées. Une valeur supprimée n’est pas un zéro.')]);
  return lines;
 }
-function tableExport(wrap,table,field,joiner){
+function tableExportRows(wrap,table){
  const rows=tableRows(table);
  const context=tableContext(wrap,table,rows);
- const all=context.length?context.concat([[]],rows):rows;
- return all.map(row=>row.map(field).join(joiner)).join('\r\n');
+ return context.length?context.concat([[]],rows):rows;
 }
-function downloadCsv(name,text){
- const blob=new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');
- a.href=url;a.download=name;a.style.display='none';
- document.body.appendChild(a);
- try{a.click();}
- finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function tableExport(wrap,table,field,joiner){
+ return tableExportRows(wrap,table).map(row=>row.map(field).join(joiner)).join('\r\n');
 }
 function tools(wrap){
  if(!wrap||wrap.previousElementSibling&&wrap.previousElementSibling.classList.contains('tbltools'))return;
@@ -141,23 +134,36 @@ function tools(wrap){
  const b1=document.createElement('button');b1.type='button';b1.dataset.role='copytbl';
  const b2=document.createElement('button');b2.type='button';b2.dataset.role='csvtbl';
  const st=document.createElement('span');st.className='gt-sr';st.setAttribute('role','status');
- const label=()=>{b1.textContent=tr('Copy','Copier');b2.textContent=tr('Download CSV','Télécharger CSV');};label();
+ const caption=((table.caption&&cellText(table.caption))||table.id||tr('table','tableau')).replace(/\s+/g,' ').trim();
+ const label=()=>{
+  b1.textContent=tr('Copy','Copier');b2.textContent=tr('Download CSV','Télécharger CSV');
+  b1.setAttribute('aria-label',tr('Copy table: ','Copier le tableau : ')+caption);
+  b2.setAttribute('aria-label',tr('Download CSV: ','Télécharger le CSV : ')+caption);
+ };label();
  let timer=null;
  const say=(button,message)=>{button.textContent=message;st.textContent=message;clearTimeout(timer);timer=setTimeout(()=>{label();st.textContent='';},2600);};
  b1.addEventListener('click',async()=>{
   let ok=false;
   try{ok=await copyText(tableExport(wrap,table,tsvField,'\t'));}catch(e){ok=false;}
-  say(b1,ok?tr('Copied','Copié'):tr('Copy failed. Select the table and copy it manually.','La copie a échoué. Sélectionnez le tableau et copiez-le manuellement.'));
+  const helper=downloads();
+  say(b1,ok?(helper?helper.statusText('copied',isFr()?'fr':'en'):tr('Copied.','Copié.')):tr('Copy failed. Select the table and copy it manually.','La copie a échoué. Sélectionnez le tableau et copiez-le manuellement.'));
  });
  b2.addEventListener('click',()=>{
+  const helper=downloads();
+  let ok=false;
   try{
-   const cap=(table.caption&&table.caption.textContent)||table.id||'table';
-   const slug=cap.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50)||'table';
-   downloadCsv('equity-'+slug+'.csv',tableExport(wrap,table,csvField,','));
-   say(b2,tr('CSV downloaded','CSV téléchargé'));
-  }catch(e){
-   say(b2,tr('Download failed. Try again.','Le téléchargement a échoué. Réessayez.'));
-  }
+   if(!helper)throw new Error('download helper unavailable');
+   const lang=isFr()?'fr':'en';
+   const rows=tableExportRows(wrap,table).map(row=>row.map(formulaGuard));
+   ok=helper.downloadText(
+    helper.filename({title:caption,scope:tr('displayed table','tableau affiché'),lang}),
+    helper.csvText(rows),
+    'text/csv;charset=utf-8'
+   );
+  }catch(e){ok=false;}
+  say(b2,ok
+   ?helper.statusText('downloadStarted',isFr()?'fr':'en')+' '+tr('Displayed table exported as CSV.','Tableau affiché exporté en CSV.')
+   :(helper?helper.statusText('downloadFailed',isFr()?'fr':'en'):tr('The download could not start. Try copy or print instead.','Le téléchargement n’a pas pu commencer. Essayez plutôt de copier ou d’imprimer.')));
  });
  bar.append(b1,b2,st);wrap.parentNode.insertBefore(bar,wrap);
 }
@@ -448,6 +454,8 @@ function renderAllDeptSummary(){
 
 /* ------------------------------------------------------------------ links to share */
 async function copyText(text){
+ const helper=downloads();
+ if(helper){try{if(await helper.copyText(text))return true;}catch(e){}}
  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return true;}}catch(e){}
  try{const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok;}catch(e){return false;}
 }
