@@ -1145,3 +1145,10 @@ CAP-004. PR #1145 was checked on the live site at `25dbc2284ecbfeb1b530458369065
 Signed base: `2a2c66851051bb5f9d5fb68b6f85a81b89f4d432`. The existing top Site Assistant uses the verified employer identity on a registered department profile. It preserves the selected language and existing group-specific links. Without the register, it opens the general Site Assistant without guessing an employer from the address or search terms. No page, data, download, or accessibility controls were removed.
 
 Local Chromium checks passed in English and French at 390 and 1280 pixels for canonical employer routing and one top Assistant entry. Additional checks preserved Black employees at ISC scope, kept Survey Explorer and Recourse general, and passed both language cases with an unavailable employer registry. Fresh checks on the released candidate, independent review, and public cache and route checks are still required. No deployment is claimed.
+
+
+## Lane D6 readable-source reconciliation (2026-12-16)
+
+- ACQ-019 founded wrongdoing: corrected aggregate prepared for Recourse. Publisher file contains 74 rows including one NIL placeholder for CanNor; founded cases are 73 across 14 organizations, with 2 undated cases. Individual narratives excluded. Coordinator sequence with recourse PR 1433, checks, English/French phone/desktop/download verification, generated catalogue/checksums/search, deployment and live verification.
+- ACQ-010 December 2 PSC staffing: staged files are Q2; hosted raw CSVs are Q1. Dashboard JSON already carries staged 2026-2027 Q2 inflow and internal mobility counts. Raw CSV replacement and other families require coordinator/generated sequencing; priority.csv duplicates blank, Canada and Total rows with identical counts and must not be summed or published without publisher interpretation.
+- Historical TBS GC-0331 to GC-0339 and G09 parliamentary: Google Sheets/Docs not connected for Muse on 2026-12-16; native package values remain unread and must not be guessed. Readable exports or exact claim/values required.
