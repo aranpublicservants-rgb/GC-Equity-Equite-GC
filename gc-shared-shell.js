@@ -861,3 +861,55 @@ function merge(){
 function run(){const step=()=>{if(!merge()&&++tries<40)setTimeout(step,150);};step();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
 })();
+
+/* T19-001 D18: one page-level print/save-as-PDF control on substantive pages.
+   Table and section print controls keep their narrower scope and labels. */
+(() => {
+ 'use strict';
+ const french=()=>document.documentElement.lang.toLowerCase().startsWith('fr');
+ const label=()=>french()?'Imprimer / enregistrer cette page en PDF':'Print / save this page as PDF';
+ const visible=node=>node&&!node.closest('[hidden],[aria-hidden="true"]')&&node.getClientRects().length>0;
+ const inactiveLanguage=node=>{
+  const inactive=french()?'en':'fr';
+  return !!node.closest(`.${inactive},[lang^="${inactive}"]`);
+ };
+ function existingPagePrint(main){
+  return [...main.querySelectorAll('button,a[href]')].some(node=>{
+   if(node.closest('.gce-page-print,.gce-local-table-tools'))return false;
+   const text=`${node.textContent||''} ${node.getAttribute('aria-label')||''}`;
+   return node.hasAttribute('data-gce-page-print')||
+    /(print|imprimer).*(this page|cette page|page as pdf|page en pdf)|save this page as pdf|enregistrer cette page en pdf/i.test(text);
+  });
+ }
+ function mount(){
+  const main=document.querySelector('main,[role="main"]');
+  if(!main||main.id==='gcw-home'||main.querySelector(':scope .gce-page-print'))return;
+  const heading=[...main.querySelectorAll('h1')].find(node=>visible(node)&&!inactiveLanguage(node));
+  const substantive=heading&&(main.querySelector('h2,table,article,section'));
+  if(!substantive||existingPagePrint(main))return;
+  const tools=document.createElement('div');
+  tools.className='gce-page-print';
+  const button=document.createElement('button');
+  button.type='button';
+  button.dataset.gcePagePrint='1';
+  const localize=()=>{button.textContent=label();button.setAttribute('aria-label',label());};
+  localize();
+  button.addEventListener('click',()=>{
+   const closed=[...main.querySelectorAll('details:not([open])')].filter(details=>
+    visible(details)&&!inactiveLanguage(details)&&
+    !details.closest('nav,form,.gce-section-menu,.gce-local-table-tools,.dv-widget,.dv-explorer')&&
+    !details.matches('.dv-local-options,.dv-filters,.dv-advanced'));
+   closed.forEach(details=>{details.open=true;});
+   const restore=()=>closed.forEach(details=>{details.open=false;});
+   window.addEventListener('afterprint',restore,{once:true});
+   window.print();
+   // Some browsers do not fire afterprint for a cancelled preview.
+   setTimeout(restore,1000);
+  });
+  tools.append(button);
+  heading.after(tools);
+  new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
+ else mount();
+})();
