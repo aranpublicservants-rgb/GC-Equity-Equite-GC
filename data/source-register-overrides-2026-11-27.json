@@ -139,5 +139,19 @@
       "data/october-source-recovery/representation-designated-groups_occupational-groups.csv"
     ],
     "note": "Recovered exact 2017–2018 CSIS occupational-group CSV from official publisher. Independently materialized Drive file matches archived publisher SHA-256 and Git blob."
+  },
+  "GC-0421": {
+    "paths": [
+      "data/department-ee-2024-25/canada-energy-regulator/original/cer-ee-report-2024-2025-en.pdf",
+      "data/department-ee-2024-25/canada-energy-regulator/original/cer-ee-report-2024-2025-fr.pdf"
+    ],
+    "note": "Wave 12: 2024-2025 English and French reports from the Wave 12 source package, stored unchanged (HTML gzip-compressed). Size and SHA-256 of each original are in data/department-ee-2024-25/manifest.json; not a claim of independent publisher-byte verification."
+  },
+  "GC-0419": {
+    "paths": [
+      "data/department-ee-2024-25/parks-canada/original/parks-canada-ee-report-2024-2025-en.html.gz",
+      "data/department-ee-2024-25/parks-canada/original/parks-canada-ee-report-2024-2025-fr.html.gz"
+    ],
+    "note": "Wave 12: 2024-2025 English and French reports from the Wave 12 source package, stored unchanged (HTML gzip-compressed). Size and SHA-256 of each original are in data/department-ee-2024-25/manifest.json; not a claim of independent publisher-byte verification."
   }
 }
