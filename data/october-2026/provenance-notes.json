@@ -17,19 +17,6 @@
           "reason": "The transcribed source count exceeds both the group total and the organization total. A blank marks an unavailable value. No corrected count has been inferred."
         }
       ]
-    },
-    "DI_di_disproportionality_index_2017-2025.csv": {
-      "population": "Independent Disproportionality Index project, using TBS salary-band data and project imputation estimates. Not an official TBS product.",
-      "original": "inputs/salary-index-as-received-2026-11-18.csv",
-      "countsInput": "DI_cleaned_imputed_salary_counts_2017-2025.csv",
-      "corrections": [
-        "2021 shares and ratios recalculated from the existing project counts.",
-        "2023 upper band is at least $105,000.",
-        "2024 and 2025 bottom bands are less than $70,000; 2025 next band starts at $70,000.",
-        "2025 total row labelled All ranges."
-      ],
-      "limits": "No new counts or imputation estimates were created. The source project includes estimates; these do not replace suppressed official values.",
-      "retainedSourceDiscrepancy": "The 2022 visible-minority band shares total 99.83%, as in the received file. No missing share or count is inferred."
     }
   }
 }
