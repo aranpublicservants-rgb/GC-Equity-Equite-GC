@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Guard employer-specific workforce evidence on six thin department profiles.
+"""Guard employer evidence on seven thin department profiles.
 
 These profiles have catalogueCount 0 because the assistant catalogue has no
 matched dataset for them. That does not mean the profile has no employer
-evidence: each one publishes its own workforce table or tables. The evidence
+evidence: six publish their own workforce table or tables. That evidence
 must stay in the Who works section, in English and French, with contents and
 mobile-jump links, and the page must not say that it has no matched workforce
-figures or no matched measure.
+figures or no matched measure. CANSOFCOM has no matched workforce series; its
+2024 civilian-respondent survey block must stay in Employee experience instead
+of Overview, with its suppression, unpublished cells and respondent counts.
 """
 import json
 import re
@@ -135,7 +137,78 @@ def main():
     assert "<td>0%</td>" in glpa, "Great Lakes published zero changed"
     assert "82.4" in glpa and "105" in glpa, "Great Lakes separate FTE series changed"
 
-    print("PASS: six thin profiles keep employer workforce evidence in Who works, English and French")
+
+    # CANSOFCOM: PR 1034 wording and the unchanged five-question survey block
+    # belong in Employee experience, not Overview. The downloadable CSV covers
+    # all 171 questions; do not describe the inline table as a harassment table.
+    cansofcom = (ROOT / "canadian-special-operations-forces-command/index.html").read_text()
+    for phrase in [
+        "This collection has no matched workforce",
+        "Cette collection ne contient pas de chiffres de lecture associés",
+        "five-question table in the Overview",
+        "tableau de cinq questions dans l’Aperçu",
+        "survey results in the Overview",
+        "sondage de 2024 dans l’Aperçu",
+    ]:
+        assert phrase not in cansofcom, f"CANSOFCOM: stale placement wording remains: {phrase}"
+    assert cansofcom.count("<table") == 4, "CANSOFCOM table count changed"
+    assert cansofcom.count("<caption") == 4, "CANSOFCOM caption count changed"
+    assert cansofcom.count(
+        'href="../data/departmental-verified-2026-12/cansofcom-pses2024-by-group.csv"'
+    ) == 2, "CANSOFCOM English and French CSV downloads must both remain"
+    assert '<a href="#experience">' in cansofcom, "CANSOFCOM English contents link missing"
+    assert '<a href="#experience-fr">' in cansofcom, "CANSOFCOM French contents link missing"
+    assert '<option value="experience">' in cansofcom, "CANSOFCOM English mobile jump missing"
+    assert '<option value="experience-fr">' in cansofcom, "CANSOFCOM French mobile jump missing"
+    assert (
+        cansofcom.index('id="data-guide"')
+        < cansofcom.index('id="experience"')
+        < cansofcom.index('id="missing"')
+    ), "CANSOFCOM English section order changed"
+    assert (
+        cansofcom.index('id="guide-donnees"')
+        < cansofcom.index('id="experience-fr"')
+        < cansofcom.index('id="lacunes"')
+    ), "CANSOFCOM French section order changed"
+    assert 'id="cansofcom-pses2024-by-group"' in section(cansofcom, "experience"), (
+        "CANSOFCOM English survey block is outside Employee experience"
+    )
+    assert 'id="comfoscan-saff2024-par-groupe"' in section(cansofcom, "experience-fr"), (
+        "CANSOFCOM French survey block is outside Expérience des employés"
+    )
+    assert 'id="cansofcom-pses2024-by-group"' not in section(cansofcom, "at-a-glance"), (
+        "CANSOFCOM English survey block remains in Overview"
+    )
+    assert 'id="comfoscan-saff2024-par-groupe"' not in section(cansofcom, "apercu"), (
+        "CANSOFCOM French survey block remains in Aperçu"
+    )
+    for phrase in [
+        "civilian respondents at Canadian Special Operations Forces Command",
+        "répondants civils du Commandement des Forces d’opérations spéciales du Canada",
+        "171 questions across 9 employee groups",
+        "171 questions réparties sur 9 groupes d’employés",
+        "Suppressed",
+        "Supprimé",
+        "Not published",
+        "Non publié",
+        "<td>0%</td>",
+        "<td>0&nbsp;%</td>",
+    ]:
+        assert phrase in cansofcom, f"CANSOFCOM preserved wording/value missing: {phrase}"
+    match = re.search(
+        r'<script id="dp-data" type="application/json">(.*?)</script>', cansofcom, re.S
+    )
+    assert match, "CANSOFCOM dp-data missing"
+    embedded = json.loads(match.group(1))
+    assert embedded["sections"] == by_id["canadian-special-operations-forces-command"]["sections"], (
+        "CANSOFCOM embedded sections do not match the registry"
+    )
+    sections = embedded["sections"]
+    assert sections.index("data-guide") < sections.index("experience") < sections.index("missing"), (
+        "CANSOFCOM registered section order changed"
+    )
+
+    print("PASS: seven thin profiles keep employer evidence in its proper section, English and French")
 
 
 if __name__ == "__main__":
