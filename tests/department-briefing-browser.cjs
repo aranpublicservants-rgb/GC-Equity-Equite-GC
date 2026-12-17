@@ -35,6 +35,26 @@ try{for(const [l,topicLabel,kind] of [['en','experience','txt'],['fr','experienc
  if(topicLabel==='workforce')assert.ok(await guide.locator('.gce-source-date').count()>0,'source date shown under the table');
  assert.equal(errors.length,0,errors.join('; '));
  console.log('PASS briefing note',l,topicLabel,kind,shown.length,'rows');await ctx.close();}
+
+for(const l of ['en','fr']){
+ const ctx=await browser.newContext({acceptDownloads:true}),page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'agriculture-and-agri-food-canada/?lang='+l);
+ const buttons=page.locator('#lang-'+l+' button.dp-static-export');
+ await buttons.first().waitFor({state:'visible',timeout:60000});
+ await buttons.first().evaluate(b=>{const cell=b.previousElementSibling.querySelector('tbody td');if(cell)cell.textContent='=2+2';});
+ const [dl]=await Promise.all([page.waitForEvent('download'),buttons.first().click()]);
+ const csvText=fs.readFileSync(await dl.path(),'utf8');
+ assert.match(dl.suggestedFilename(),new RegExp('^[a-z0-9-]+-'+l+'\\.csv$'));
+ assert.ok(csvText.charCodeAt(0)===0xfeff,'CSV keeps UTF-8 BOM');
+ assert.ok(csvText.includes('"\'=2+2"'),'formula-like cell is guarded');
+ assert.match(await page.locator('#lang-'+l+' .dp-download-status').first().innerText(),l==='fr'?/Téléchargement commencé/:/Download started/);
+ const [notesDl]=await Promise.all([page.waitForEvent('download'),buttons.nth(1).click()]);
+ const notes=fs.readFileSync(await notesDl.path(),'utf8');
+ assert.match(notes,l==='fr'?/Téléchargé le/:/Downloaded/);
+ assert.match(notes,l==='fr'?/Cellules du tableau affiché seulement/:/Displayed table cells only/);
+ assert.equal(errors.length,0,errors.join('; '));
+ console.log('PASS department table download',l);await ctx.close();
+}
 for (const l of ['en','fr']) {
  const ctx=await browser.newContext();
  try {

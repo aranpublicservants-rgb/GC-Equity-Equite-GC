@@ -32,8 +32,17 @@ if(route==='index.html'){
  assert.match(hero,/system-ui/,'shared typography');
  if(width===390){assert.equal(await menu.isVisible(),false,'mobile menu closed initially');assert.equal(await toggle.isVisible(),true,'mobile navigation available');await toggle.click();assert.equal(await menu.isVisible(),true);await page.keyboard.press('Escape');assert.equal(await menu.isVisible(),false);}else{assert.equal(await menu.isVisible(),false,'homepage exception: no desktop sidebar');assert.equal(await toggle.isVisible(),false);assert.ok(await page.evaluate(()=>Math.abs(document.querySelector('.gce-home-content').getBoundingClientRect().width-document.querySelector('.gce-home-layout').getBoundingClientRect().width)<2),'homepage uses full layout width');}
  assert.equal(await menu.locator('#gce-home-back').getAttribute('aria-current'),'page');
+ const launch=page.locator('#gce-home-launch');
+ assert.equal(await launch.locator('.gce-launch-entry:visible').count(),3,'Three primary entries by default');
+ assert.equal(await launch.locator('.gce-launch-tools:visible').count(),1,'Tools and resources available by default');
  const cards=page.locator('#gce-home-hub .gce-hub-card');assert.equal(await cards.count(),4);
+ assert.equal(await page.locator('#gce-home-hub .gce-hub-card:visible').count(),0,'Legacy directory not duplicated on landing');
+ const legacy=page.locator('#gce-legacy-home-links');
+ if(!await legacy.evaluate(d=>d.open))await legacy.locator(':scope > summary').click();
+ let visibleDescriptions=0;
  for(const card of await cards.all()){
+  await card.locator('..').locator(':scope > summary').click();
+  visibleDescriptions+=await card.locator('.gce-hub-description:visible').count();
   assert.ok(await card.isVisible());
   assert.equal(await card.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');
   assert.equal(await card.evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(185, 202, 216)','ARAN card line');
@@ -43,10 +52,11 @@ if(route==='index.html'){
  assert.equal(await page.locator('.gce-home-headline').evaluate(e=>getComputedStyle(e).backgroundImage),'none','open ARAN hero, no boxed band');
  assert.match(await page.locator('#gc-dashboard .gce-home-content>.gce-intro').evaluate(e=>getComputedStyle(e).backgroundImage),/linear-gradient\(120deg/,'ARAN hero gradient');
  assert.equal(await page.locator('#gc-dashboard .gce-home-content>.gce-intro').evaluate(e=>getComputedStyle(e).borderTopWidth),'0px','hero is not boxed');
- assert.equal(await page.locator('.gce-hub-description:visible').count(),4);
+ assert.equal(visibleDescriptions,4);
  assert.equal(await page.locator('#gce-home-hub').evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(185, 202, 216)','ARAN divider between title panel and three cards');
  assert.equal(await page.locator('#gce-home-hub').evaluate(e=>parseFloat(getComputedStyle(e).borderTopWidth)),1,'visible divider');
  await shell.locator('.gce-aran-utility-button').click();await page.locator('#gce-display-theme').waitFor({state:'visible'});await page.locator('#gce-display-size').waitFor({state:'visible'});await page.keyboard.press('Escape');await page.locator('#gce-display-theme').waitFor({state:'hidden'});
+ await cards.first().locator('..').locator(':scope > summary').click();
  await cards.first().click();await page.locator('#org-picker').waitFor({state:'visible'});
  assert.equal(await home.getAttribute('data-home-view'),'departments');assert.equal(await page.locator('#equity-data').isVisible(),false);
  if(width===390){assert.equal(await menu.isVisible(),false);await toggle.click();assert.equal(await menu.isVisible(),true);assert.ok(await menu.evaluate(e=>Math.abs(e.getBoundingClientRect().left)<2));}

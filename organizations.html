@@ -13,7 +13,7 @@ header{border-bottom:1px solid var(--line);background:#fff}main,header>div,foote
 </style>
 <script src="assets/gc-organization-profile-finder.js?v=20261214-profile-activation" defer></script>
 <link rel="stylesheet" href="gc-workspace.css?v=20261116-2"><script src="gc-workspace.js?v=20261206-one-header" defer></script>
-<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="assets/aran-shell.css?v=20261216-brand1" data-gce-aran="aran-shell.css"><link rel="stylesheet" href="assets/aran-workspace.css?v=20261211-ws1" data-gce-aran="aran-workspace.css"><script src="assets/aran-shell.js?v=20261216-brand1" defer data-gce-aran-shell="js"></script><style>
+<link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="assets/aran-shell.css?v=20261216-polish1" data-gce-aran="aran-shell.css"><link rel="stylesheet" href="assets/aran-workspace.css?v=20261211-ws1" data-gce-aran="aran-workspace.css"><script src="assets/aran-shell.js?v=20261216-brand1" defer data-gce-aran-shell="js"></script><style>
 
 @media screen and (max-width:600px){
  body.gce-aran-workspace:has(#static-org-directory) #gce-global-shell :is(.gce-global-inner,.gce-aran-product,.gce-aran-product-actions,.gce-aran-nav-row){
@@ -466,6 +466,44 @@ html[lang=en] .org-related-tools summary [lang=fr],html[lang=fr] .org-related-to
 <section id="wave5-silos" class="gce-wave-mount" data-gce-wave="wave5" data-gce-views="employment_only_fte_pbo_infobase,tbs_march_2026_population_safe,branch_q65_org_coverage,infobase_historical_fiscal_fte">
   <p><a href="data/wave5-silos-fte-2026-12/employment-only-fte-pbo-and-infobase.csv">Download verified CSV dataset / Télécharger le fichier CSV vérifié</a></p>
 </section>
+<style>
+  #march-average-age-by-organization{min-width:0;margin-top:1.5rem;padding-top:1rem;border-top:2px solid var(--gc-equity-red,#b23844)}
+  #march-average-age-by-organization [hidden]{display:none!important}
+  html[lang|=fr] #march-average-age-by-organization .march-age-locale [lang=en],html:not([lang|=fr]) #march-average-age-by-organization .march-age-locale [lang=fr]{display:none!important}
+  #march-average-age-by-organization .table-wrap{overflow:auto;max-width:100%;margin-top:.6rem}
+  #march-average-age-by-organization .march-age-controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}
+  #march-average-age-by-organization .march-age-controls label{display:inline-flex;max-width:100%;min-width:0;flex-direction:column}
+  #march-average-age-by-organization select{max-width:100%}
+</style>
+<section id="march-average-age-by-organization" data-march-average-age aria-labelledby="march-average-age-by-organization-title">
+  <h2 id="march-average-age-by-organization-title" class="march-age-locale"><span lang="en">Average employee age, by organization</span><span lang="fr">Âge moyen du personnel, par organisme</span></h2>
+  <div class="march-age-locale">
+    <p lang="en">Choose an organization and a year to see its published average employee age on March 31, from 2010 to 2026. The source distinguishes the core public administration (CPA) from separate agencies (SA). Average age is measured in years, not number of employees. A missing organization or row is not zero.</p>
+    <p lang="fr">Choisissez un organisme et une année pour voir l’âge moyen publié du personnel au 31 mars, de 2010 à 2026. La source distingue l’administration publique centrale (APC) des organismes distincts (OD). L’âge moyen est exprimé en années, et non en nombre de personnes. L’absence d’un organisme ou d’une ligne ne signifie pas zéro.</p>
+    <p lang="en">Organization names are shown as published in each language and year. Switching languages resets the organization filter.</p>
+    <p lang="fr">Les noms des organismes sont ceux publiés dans chaque langue et pour chaque année. Le changement de langue réinitialise le filtre par organisme.</p>
+  </div>
+  <div class="march-age-controls" data-march-age-controls hidden>
+    <label for="march-age-year"><span data-march-age-copy="year">March year</span><select id="march-age-year" data-march-age-year></select></label>
+    <label for="march-age-org"><span data-march-age-copy="org">Organization</span><select id="march-age-org" data-march-age-org></select></label>
+    <button type="button" data-march-age-copy="download" data-march-age-csv disabled>Download these results (CSV)</button>
+  </div>
+  <p role="status" data-march-age-status></p>
+  <noscript><p class="march-age-locale"><span lang="en">Turn on JavaScript to filter the table, or download the original CSV.</span><span lang="fr">Activez JavaScript pour filtrer le tableau ou téléchargez le fichier CSV d’origine.</span></p></noscript>
+  <div class="table-wrap" data-march-age-view tabindex="0" role="region" aria-labelledby="march-age-caption" data-no-visual hidden>
+    <table data-march-age-table data-no-visual data-gcw-ready="yes">
+      <caption id="march-age-caption">Average age by population</caption>
+      <thead><tr><th scope="col" data-march-age-copy="org">Organization</th><th scope="col" data-march-age-copy="place">Workforce population</th><th scope="col" data-march-age-copy="employees">Average age (years)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="march-age-locale">
+    <span lang="en"><a href="data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-average-age-march-2026-en.csv" download>Download the original Treasury Board CSV</a> · <a href="https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84/resource/cb8b52a3-8a2a-4f2b-ba71-50479a2e6b23">See the publisher’s source</a> (GC-0277)</span>
+    <span lang="fr"><a href="data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-average-age-march-2026-fr.csv" download>Télécharger le fichier CSV d’origine du Conseil du Trésor</a> · <a href="https://ouvert.canada.ca/data/fr/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84/resource/68d38a68-060f-4f3e-bb01-f71beb6ae353">Consulter la source officielle</a> (GC-0278)</span>
+  </p>
+</section>
+<script defer src="assets/gc-march-average-age-by-organization.js"></script>
+
 
 <style>#work-location-tenure [hidden]{display:none!important} #work-location-tenure .table-wrap{max-width:100%;overflow:auto}</style>
 <style>
@@ -708,6 +746,35 @@ html[lang=en] .org-related-tools summary [lang=fr],html[lang=fr] .org-related-to
     <p lang="fr">L’année 2025 ne figure pas ici, car certains pourcentages publiés pour le personnel autochtone diffèrent entre les deux versions linguistiques de la source.</p>
     <p><button type="button" class="gcw-btn" data-age-employment-full-download hidden><span lang="en">Download all figures and publication status for this year (CSV)</span><span lang="fr">Télécharger tous les chiffres et leur état de publication pour cette année (CSV)</span></button></p>
   </details>
+  <details id="tbs-age-employment-2025-source-differences">
+    <summary><span lang="en">2025 source differences for Indigenous employees</span><span lang="fr">Divergences entre les sources de 2025 pour le personnel autochtone</span></summary>
+    <p lang="en">Treasury Board’s English and French tables for March 31, 2025 report the same counts for the core public administration, including 14,738 Indigenous employees across the administration. They give different shares of that Indigenous employee group in 14 age and employment type combinations. Both published values are shown below. Neither is treated as a correction.</p>
+    <p lang="fr">Les tableaux anglais et français du Conseil du Trésor au 31 mars 2025 présentent les mêmes effectifs pour l’administration publique centrale, dont 14 738 personnes autochtones pour l’ensemble de cette administration. Les parts de ce groupe diffèrent pour 14 combinaisons de tranche d’âge et de type d’emploi. Les deux valeurs publiées figurent ci-dessous. Aucune n’est présentée comme une correction.</p>
+    <div class="tbs-age-employment-table" tabindex="0" role="region" aria-labelledby="tbs-age-differences-caption">
+      <table>
+        <caption id="tbs-age-differences-caption"><span lang="en">Only the 14 shares that differ. Each percentage is the share of all Indigenous employees published in that source.</span><span lang="fr">Seules les 14 parts qui diffèrent sont affichées. Chaque pourcentage est la part de l’ensemble du personnel autochtone publiée dans cette source.</span></caption>
+        <thead><tr><th scope="col"><span lang="en">Employment type</span><span lang="fr">Type d’emploi</span></th><th scope="col"><span lang="en">Age</span><span lang="fr">Âge</span></th><th scope="col"><span lang="en">Count in both</span><span lang="fr">Effectif dans les deux versions</span></th><th scope="col"><span lang="en">English source</span><span lang="fr">Source anglaise</span></th><th scope="col"><span lang="en">French source</span><span lang="fr">Source française</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="en">Indeterminate</span><span lang="fr">Durée indéterminée</span></th><td><span lang="en">20 to 24</span><span lang="fr">De 20 à 24</span></td><td><span lang="en">207</span><span lang="fr">207</span></td><td><span lang="en">1.4%</span><span lang="fr">1,4 %</span></td><td><span lang="en">1.5%</span><span lang="fr">1,5 %</span></td></tr>
+          <tr><th scope="row"><span lang="en">Indeterminate</span><span lang="fr">Durée indéterminée</span></th><td><span lang="en">25 to 29</span><span lang="fr">De 25 à 29</span></td><td><span lang="en">1,018</span><span lang="fr">1 018</span></td><td><span lang="en">6.9%</span><span lang="fr">6,9 %</span></td><td><span lang="en">7.2%</span><span lang="fr">7,2 %</span></td></tr>
+          <tr><th scope="row"><span lang="en">Term</span><span lang="fr">Durée déterminée</span></th><td><span lang="en">25 to 29</span><span lang="fr">De 25 à 29</span></td><td><span lang="en">255</span><span lang="fr">255</span></td><td><span lang="en">1.7%</span><span lang="fr">1,7 %</span></td><td><span lang="en">1.8%</span><span lang="fr">1,8 %</span></td></tr>
+          <tr><th scope="row"><span lang="en">Indeterminate</span><span lang="fr">Durée indéterminée</span></th><td><span lang="en">30 to 34</span><span lang="fr">De 30 à 34</span></td><td><span lang="en">1,528</span><span lang="fr">1 528</span></td><td><span lang="en">10.4%</span><span lang="fr">10,4 %</span></td><td><span lang="en">10.8%</span><span lang="fr">10,8 %</span></td></tr>
+          <tr><th scope="row"><span lang="en">Indeterminate</span><span lang="fr">Durée indéterminée</span></th><td><span lang="en">35 to 39</span><span lang="fr">De 35 à 39</span></td><td><span lang="en">1,658</span><span lang="fr">1 658</span></td><td><span lang="en">11.2%</span><span lang="fr">11,2 %</span></td><td><span lang="en">11.7%</span><span lang="fr">11,7 %</span></td></tr>
+          <tr><th scope="row"><span lang="en">Indeterminate</span><span lang="fr">Durée indéterminée</span></th><td><span lang="en">40 to 44</span><span lang="fr">De 40 à 44</span></td><td><span lang="en">1,989</span><span lang="fr">1 989</span></td><td><span lang="en">13.5%</span><span lang="fr">13,5 %</span></td><td><span lang="en">14.1%</span><span lang="fr">14,1 %</span></td></tr>
+          <tr><th scope="row"><span lang="en">Term</span><span lang="fr">Durée déterminée</span></th><td><span lang="en">40 to 44</span><span lang="fr">De 40 à 44</span></td><td><span lang="en">137</span><span lang="fr">137</span></td><td><span lang="en">0.9%</span><span lang="fr">0,9 %</span></td><td><span lang="en">1%</span><span lang="fr">1 %</span></td></tr>
+          <tr><th scope="row"><span lang="en">Indeterminate</span><span lang="fr">Durée indéterminée</span></th><td><span lang="en">45 to 49</span><span lang="fr">De 45 à 49</span></td><td><span lang="en">2,161</span><span lang="fr">2 161</span></td><td><span lang="en">14.7%</span><span lang="fr">14,7 %</span></td><td><span lang="en">15.3%</span><span lang="fr">15,3 %</span></td></tr>
+          <tr><th scope="row"><span lang="en">Term</span><span lang="fr">Durée déterminée</span></th><td><span lang="en">45 to 49</span><span lang="fr">De 45 à 49</span></td><td><span lang="en">123</span><span lang="fr">123</span></td><td><span lang="en">0.8%</span><span lang="fr">0,8 %</span></td><td><span lang="en">0.9%</span><span lang="fr">0,9 %</span></td></tr>
+          <tr><th scope="row"><span lang="en">Indeterminate</span><span lang="fr">Durée indéterminée</span></th><td><span lang="en">50 to 54</span><span lang="fr">De 50 à 54</span></td><td><span lang="en">2,155</span><span lang="fr">2 155</span></td><td><span lang="en">14.6%</span><span lang="fr">14,6 %</span></td><td><span lang="en">15.2%</span><span lang="fr">15,2 %</span></td></tr>
+          <tr><th scope="row"><span lang="en">Indeterminate</span><span lang="fr">Durée indéterminée</span></th><td><span lang="en">55 to 59</span><span lang="fr">De 55 à 59</span></td><td><span lang="en">1,639</span><span lang="fr">1 639</span></td><td><span lang="en">11.1%</span><span lang="fr">11,1 %</span></td><td><span lang="en">11.6%</span><span lang="fr">11,6 %</span></td></tr>
+          <tr><th scope="row"><span lang="en">Indeterminate</span><span lang="fr">Durée indéterminée</span></th><td><span lang="en">60 to 64</span><span lang="fr">De 60 à 64</span></td><td><span lang="en">834</span><span lang="fr">834</span></td><td><span lang="en">5.7%</span><span lang="fr">5,7 %</span></td><td><span lang="en">5.9%</span><span lang="fr">5,9 %</span></td></tr>
+          <tr><th scope="row"><span lang="en">Indeterminate</span><span lang="fr">Durée indéterminée</span></th><td><span lang="en">65 to 69</span><span lang="fr">De 65 à 69</span></td><td><span lang="en">272</span><span lang="fr">272</span></td><td><span lang="en">1.8%</span><span lang="fr">1,8 %</span></td><td><span lang="en">1.9%</span><span lang="fr">1,9 %</span></td></tr>
+          <tr><th scope="row"><span lang="en">Term</span><span lang="fr">Durée déterminée</span></th><td><span lang="en">65 to 69</span><span lang="fr">De 65 à 69</span></td><td><span lang="en">22</span><span lang="fr">22</span></td><td><span lang="en">0.1%</span><span lang="fr">0,1 %</span></td><td><span lang="en">0.2%</span><span lang="fr">0,2 %</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p lang="en">Full publisher tables: <a href="https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/distribution-public-service-canada-employees-designated-group-tenure-employment-type-age-range.html#toc2025" hreflang="en">English version</a> and <a href="https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/repartition-employes-fonction-publique-canada-groupe-designe-duree-emploi-tranche-age.html#toc2025" hreflang="fr">French version</a>. The full 2025 snapshot is not available in the year selector. This note does not replace any prior year or provide a trend.</p>
+    <p lang="fr">Tableaux complets du Conseil du Trésor : <a href="https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/distribution-public-service-canada-employees-designated-group-tenure-employment-type-age-range.html#toc2025" hreflang="en">version anglaise</a> et <a href="https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/repartition-employes-fonction-publique-canada-groupe-designe-duree-emploi-tranche-age.html#toc2025" hreflang="fr">version française</a>. Le tableau complet de 2025 n’est pas offert dans le sélecteur d’année. Cette note ne remplace aucune année antérieure et ne présente pas de tendance.</p>
+  </details>
 </section>
 <script src="assets/tbs-cpa-age-tenure-2024.js?v=f91e3ef" defer></script>
 
@@ -735,7 +802,7 @@ html[lang=en] .org-related-tools summary [lang=fr],html[lang=fr] .org-related-to
 </section>
 <section class="gce-wave-mount gce-placed" id="gce-placed-orgs-official-languages" data-gce-placement="orgs-official-languages" data-gce-wave="wave8" data-gce-views="pses2024_foldv">
   <p><strong>PSES 2024: First Official Language &amp; Bilingual/Unilingual Region Results Across 71 Organizations</strong></p>
-  <p><a href="data/wave8-pses-data-2026-12/pses-2024-official-languages-foldv-by-department.csv">Download the published table (CSV) / Télécharger le tableau publié (CSV)</a> · <a href="https://open.canada.ca/data/en/dataset/a534300a-61e0-44f2-a309-d7441c137345">Publisher source / Source de l’éditeur</a></p>
+  <p><a href="data/wave8-pses-data-2026-12/pses-2024-official-languages-foldv-by-department.csv">Download the published table (CSV) / Télécharger le tableau publié (CSV)</a> · <a href="https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f">Publisher source / Source de l’éditeur</a></p>
 </section>
 <section class="gce-wave-mount gce-placed" id="gce-placed-orgs-snps-history" data-gce-placement="orgs-snps-history" data-gce-wave="wave6" data-gce-views="snps_historical_2017_2025">
   <p><strong>Historical Staffing Surveys (SoS 2017, SNPS 2018, SNPS 2021 &amp; SNPS 2023 Age)</strong></p>
