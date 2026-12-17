@@ -24,7 +24,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- accessibility-inclusion isc/equity-explorer isc/racialized-employees recourse racialized-executives website-directory resource-library index.html companion-sites/index.html isc/index.html sitemap.xml
+          git add -- accessibility-inclusion isc/equity-explorer isc/racialized-employees recourse racialized-executives website-directory index.html companion-sites/index.html isc/index.html sitemap.xml
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Consolidate complete equity portals and datasets within GC Equity'
           git push origin HEAD:main

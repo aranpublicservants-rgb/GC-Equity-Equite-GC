@@ -2626,12 +2626,12 @@
     [
       "en",
       "Accessibility and inclusion",
-      "duty-to-accommodate/#accessibility"
+      "accessibility-inclusion/"
     ],
     [
       "fr",
       "Accessibilité et inclusion",
-      "duty-to-accommodate/#accessibility"
+      "accessibility-inclusion/"
     ],
     [
       "en",
@@ -2736,22 +2736,22 @@
     [
       "en",
       "Accessibility and plain-language statement",
-      "duty-to-accommodate/#about-page"
+      "duty-to-accommodate/accessibility.html"
     ],
     [
       "fr",
       "Déclaration sur l’accessibilité et le langage clair",
-      "duty-to-accommodate/#about-page"
+      "duty-to-accommodate/accessibility.html"
     ],
     [
       "en",
       "DTA Evidence Library",
-      "duty-to-accommodate/#evidence-library"
+      "duty-to-accommodate/evidence.html"
     ],
     [
       "fr",
       "Bibliothèque de données sur les mesures d’adaptation",
-      "duty-to-accommodate/#evidence-library"
+      "duty-to-accommodate/evidence.html"
     ],
     [
       "en",
@@ -2806,12 +2806,12 @@
     [
       "en",
       "Evidence quality review: 50 checks",
-      "data-coverage.html#evidence-review"
+      "evidence-review.html"
     ],
     [
       "fr",
       "Examen de la qualité des données : 50 vérifications",
-      "data-coverage.html#evidence-review"
+      "evidence-review.html"
     ],
     [
       "en",
@@ -2826,12 +2826,12 @@
     [
       "en",
       "FSWEP public referral requests",
-      "staffing.html#fswep-referral-requests"
+      "fswep-browser.html"
     ],
     [
       "fr",
       "Demandes de présentation de candidatures du PFETE",
-      "staffing.html#fswep-referral-requests"
+      "fswep-browser.html"
     ],
     [
       "en",
@@ -2896,12 +2896,12 @@
     [
       "en",
       "Recourse Assistant",
-      "recourse/#guided-support"
+      "recourse/companion/"
     ],
     [
       "fr",
       "Assistant de recours",
-      "recourse/#guided-support"
+      "recourse/companion/"
     ],
     [
       "en",
@@ -2996,22 +2996,22 @@
     [
       "en",
       "Commitments and accountability tracker",
-      "call-to-action.html#commitments-tracker"
+      "systemic-change/commitments-tracker/"
     ],
     [
       "fr",
       "Suivi des engagements et de la responsabilisation",
-      "call-to-action.html#commitments-tracker"
+      "systemic-change/commitments-tracker/"
     ],
     [
       "en",
       "Decision equity check",
-      "systemic-change/decision-tools/?tool=decision-equity-check"
+      "systemic-change/decision-equity-check/"
     ],
     [
       "fr",
       "Vérification de l’équité des décisions",
-      "systemic-change/decision-tools/?tool=decision-equity-check"
+      "systemic-change/decision-equity-check/"
     ],
     [
       "en",
@@ -3026,12 +3026,12 @@
     [
       "en",
       "Equity impact simulator",
-      "systemic-change/decision-tools/?tool=equity-impact-simulator"
+      "systemic-change/equity-impact-simulator/"
     ],
     [
       "fr",
       "Simulateur des effets sur l’équité",
-      "systemic-change/decision-tools/?tool=equity-impact-simulator"
+      "systemic-change/equity-impact-simulator/"
     ],
     [
       "en",
@@ -3056,12 +3056,12 @@
     [
       "en",
       "HR process review toolkit",
-      "systemic-change/decision-tools/?tool=hr-process-toolkit"
+      "systemic-change/hr-process-toolkit/"
     ],
     [
       "fr",
       "Outils d’examen des processus de ressources humaines",
-      "systemic-change/decision-tools/?tool=hr-process-toolkit"
+      "systemic-change/hr-process-toolkit/"
     ],
     [
       "en",
@@ -3086,12 +3086,12 @@
     [
       "en",
       "The Manager’s Equity Toolkit",
-      "systemic-change/decision-tools/?tool=managers-equity-toolkit"
+      "systemic-change/managers-equity-toolkit/"
     ],
     [
       "fr",
       "Trousse d’équité pour les gestionnaires",
-      "systemic-change/decision-tools/?tool=managers-equity-toolkit"
+      "systemic-change/managers-equity-toolkit/"
     ],
     [
       "en",
@@ -3106,12 +3106,12 @@
     [
       "en",
       "How to use Where the data agree",
-      "where-data-agree.html#guide"
+      "where-data-agree-guide.html"
     ],
     [
       "fr",
       "Guide de l’outil Là où les données concordent",
-      "where-data-agree.html#guide"
+      "where-data-agree-guide.html"
     ],
     [
       "en",

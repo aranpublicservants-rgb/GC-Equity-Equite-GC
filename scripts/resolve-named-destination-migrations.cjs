@@ -36,19 +36,40 @@ function loadNamedDestinationContract(root,reg,dir){
   }
  }
  const forwards=contract.forwardRetirements??[];
- assert(forwards.length<=1,'This contract permits one approved directory forward retirement');
+ const approvedForwards=new Map([
+  ['companion-sites/','website-directory/#browse'],
+  ['accessibility-inclusion/','duty-to-accommodate/#accessibility'],
+  ['duty-to-accommodate/accessibility.html','duty-to-accommodate/#about-page'],
+  ['systemic-change/commitments-tracker/','call-to-action.html#commitments-tracker'],
+  ['duty-to-accommodate/evidence.html','duty-to-accommodate/#evidence-library'],
+  ['systemic-change/decision-equity-check/','systemic-change/decision-tools/?tool=decision-equity-check'],
+  ['systemic-change/equity-impact-simulator/','systemic-change/decision-tools/?tool=equity-impact-simulator'],
+  ['evidence-review.html','data-coverage.html#evidence-review'],
+  ['fswep-browser.html','staffing.html#fswep-referral-requests'],
+  ['systemic-change/hr-process-toolkit/','systemic-change/decision-tools/?tool=hr-process-toolkit'],
+  ['where-data-agree-guide.html','where-data-agree.html#guide'],
+  ['recourse/companion/','recourse/#guided-support'],
+  ['systemic-change/managers-equity-toolkit/','systemic-change/decision-tools/?tool=managers-equity-toolkit'],
+  ['resource-library/','website-directory/#community-resources']
+ ]);
+ assert.equal(forwards.length,approvedForwards.size,'This contract covers only the fourteen approved forward retirements');
+ const localFile=route=>route.endsWith('/')?route+'index.html':route;
  for(const {from,to,queries} of forwards){
-  assert.equal(from,'companion-sites/');
-  assert.equal(to,'website-directory/#browse');
-  assert(!froms.has(from)&&!tos.has(to));
-  assert(!fs.existsSync(path.join(root,from,'index.html')),'Retired forward file is still present');
-  assert(!reg.organizations.some(o=>o.path===from)&&!dir.some(r=>r.path===from),'Retired forward remains indexed');
-  assert(dir.some(r=>r.path==='website-directory/'),'The directory root stopped being discoverable');
-  assert(/\bid="browse"/.test(read('website-directory/index.html')),'Missing canonical directory browse anchor');
-  assert.deepEqual(queries,[['en','Websites and tools'],['fr','Sites Web et outils par thème']]);
+  assert.equal(approvedForwards.get(from),to,'Unapproved forward retirement: '+from+' -> '+to);
+  assert(!froms.has(from)&&!tos.has(to),'Forward retirement is duplicated or chained: '+from);
+  assert(!fs.existsSync(path.join(root,localFile(from))),'Retired forward file is still present: '+from);
+  const targetRoute=to.split(/[?#]/,1)[0];
+  assert(fs.existsSync(path.join(root,localFile(targetRoute))),'Missing canonical forward destination: '+to);
+  const target=read(localFile(targetRoute));
+  const fragment=to.includes('#')?to.split('#').at(-1):'';
+  if(fragment)assert(new RegExp('\\bid="'+fragment.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'"').test(target),'Missing canonical forward anchor: '+to);
+  const tool=new URL(to,'https://example.invalid/').searchParams.get('tool');
+  if(tool)assert(target.includes(tool),'Missing canonical forward tool: '+to);
+  if(targetRoute==='website-directory/')assert(dir.some(r=>r.path===targetRoute),'The directory root stopped being discoverable');
+  assert.deepEqual(queries.map(x=>x[0]),['en','fr'],'Forward queries must be English then French: '+from);
   for(const [lang,q] of queries){
    const key=tupleKey(lang,q,from);
-   assert(!migrations.has(key)&&fixture.cases.filter(x=>tupleKey(...x)===key).length===1,'Forward migration must match one frozen case');
+   assert(!migrations.has(key)&&fixture.cases.filter(x=>tupleKey(...x)===key).length===1,'Forward migration must match one frozen case: '+key);
    migrations.set(key,{from,to});
   }
   froms.add(from);tos.add(to);

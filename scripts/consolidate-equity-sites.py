@@ -47,7 +47,7 @@ ET.register_namespace('',ns)
 tree=ET.parse(p)
 urlset=tree.getroot()
 known={x.text for x in urlset.findall('.//{'+ns+'}loc')}
-for directory in ['accessibility-inclusion','isc/equity-explorer','isc/racialized-employees','recourse','racialized-executives','communities','equity-history','resource-library','website-directory']:
+for directory in ['accessibility-inclusion','isc/equity-explorer','isc/racialized-employees','recourse','racialized-executives','communities','equity-history','website-directory']:
     for html in sorted(Path(directory).rglob('*.html')):
         route=str(html)
         if route.endswith('/index.html'): route=route[:-len('index.html')]
