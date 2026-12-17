@@ -27,6 +27,13 @@ The owner has confirmed no independent expert is available. Do not require owner
 
 
 
+## Scope release checks to the change (December 16, 2026)
+
+- Claim the exact files or dataset in the shared tracker. Check main and existing changes before editing, and keep one candidate per change.
+- Reuse documented findings and test results for unchanged inputs, relevant dependencies and scope. Ask for a second review only when a material change invalidates that evidence, a concrete question remains unresolved, sources disagree, or an existing safeguard requires it. Record which evidence was reused and why it still applies.
+- For wording-only changes that leave routes, layout, data and behavior untouched, check the edited text and its translation on the affected page and run the required checks. For changes to data, links, downloads, shared code, layout or interactive features, test the affected behavior and dependencies, including English and Canadian French on phone and desktop as applicable. Keep source eligibility, suppression, downloads, accessibility, live deployment verification and all GitHub requirements in force.
+- Record the exact candidate and the checks that apply. Keep one active run per unchanged candidate; rerun only when the candidate or relevant base changes, or to recover a failed or interrupted run that needs it. Do not skip, rename or waive a required GitHub check. A check configuration change needs its own verified release.
+
 ## Owner-approved release policy — 2026-12-03
 
 Automated updates must be submitted as pull requests and pass verification before merge. Routine verified changes may merge without individual owner approval. Never bypass branch protections, force-push main, publish an untested candidate, or suppress failing checks. A changed base, failed test, missing permission, or independent legal/statistical review requirement blocks automatic publication. Regenerate or reconcile against current main and retest. Preserve source data, bilingual functionality and existing routes. Record the exact candidate and checks in the pull request; verify deployment separately. Repository settings enforcement and conversion of all legacy publication workflows remain separate implementation checks.
