@@ -147,6 +147,7 @@ function findRow(rows,name){return (rows||[]).find(r=>norm(r.department_or_agenc
 function recordFor(name){return D.cta.organizations.find(o=>[o.site_name,o.pses_name,o.plan_name,o.snps_name,o.name_en].some(n=>norm(n)===norm(name)))||null;}
 function planFor(name){return D.model.plans.find(p=>norm(p.name)===norm(name))||null;}
 function deptName(name){const page=D.departmentPages?.organizations.find(o=>o.en===name||o.aliases.some(a=>norm(a)===norm(name)));if(page)return page[lang()?'fr':'en'];if(!lang())return name;return D.model.DEPT_FR[name]||D.model.planOrgs[name]?.nameFr||recordFor(name)?.name_fr||name;}
+function deptPickerLabel(name){const page=D.departmentPages?.organizations.find(o=>o.en===name);const parentId=page&&D.departmentPages?.folded?.[page.id];const parent=parentId?D.departmentPages.organizations.find(o=>o.id===parentId):null;return deptName(name)+(parent?(lang()?' (dans '+parent.fr+')':' (in '+parent.en+')'):'');}
 function statusTable(name){
  const coverage=[
  [L('Treasury Board workforce representation, 2017–2025','Représentation de l’effectif du Conseil du Trésor, 2017-2025'),!!findEntry(D.series.orgs,name),L('Core public administration','Administration publique centrale')],
@@ -568,6 +569,7 @@ function renderOrg(){
   const page=D.departmentPages.organizations.find(o=>o.en===selected||o.aliases.some(a=>norm(a)===norm(selected)));
   if(page){
    const target=new URL(page.path,location.href),french=lang(),g=selectGroup('org'),topic=$('org-topic-picker')?.value||'all';
+   const foldedParent=D.departmentPages.folded?.[page.id];
    target.searchParams.set('lang',french?'fr':'en');
    if(g!=='all')target.searchParams.set('group',g);
    const topics={workforce:'who-works',experience:'experience',branches:'branches',staffing:'hiring',commitments:'promised',plans:'planned',sources:'data-library'};
@@ -578,7 +580,8 @@ function renderOrg(){
     const branchPairs={w:'Woman',man:'Woman',i:'Indigenous',nonind:'Indigenous',d:'Persons with disability',nopwd:'Persons with disability',v:'Racialized',nonrac:'Racialized',b:'Black',lgbt:'2SLBGTQIA+'};
     if(branchPairs[g]){target.searchParams.set('brorg',page.id);target.searchParams.set('brpair',branchPairs[g]);}
    }
-   if(section)target.hash=french?frenchIDs[section]:section;
+   if(foldedParent)target.hash=(french?'unite-':'unit-')+page.id;
+   else if(section)target.hash=french?frenchIDs[section]:section;
    location.assign(target.href);return;
   }
  }
@@ -892,7 +895,7 @@ function populatePicker(){
  const names=(D.departmentPages?.organizations.filter(o=>o.id!=="youth"&&(!D.departmentPages?.redirects?.[o.id]||D.departmentPages?.folded?.[o.id])).map(o=>o.en)||[...unique.values()]).sort((a,b)=>deptName(a).localeCompare(deptName(b),lang()?'fr':'en'));
  organizationNames=names;
  const picker=$('org-picker'),params=new URL(location.href).searchParams;const requested=params.get('org')||params.get('dept')||'';const requestedPage=D.departmentPages?.organizations.find(o=>o.id===departmentLinkID(requested));const old=picker.value||selected||requestedPage?.en||requested;
- picker.innerHTML='<option value="">'+escape(L('Select a department or agency','Sélectionner un ministère ou organisme'))+'</option>'+names.map(n=>'<option value="'+escape(n)+'">'+escape(deptName(n))+'</option>').join('');
+ picker.innerHTML='<option value="">'+escape(L('Select a department or agency','Sélectionner un ministère ou organisme'))+'</option>'+names.map(n=>'<option value="'+escape(n)+'">'+escape(deptPickerLabel(n))+'</option>').join('');
  const oldRecord=D.departmentPages?.organizations.find(o=>norm(o.en)===norm(old));
  const canonicalId=oldRecord&&!D.departmentPages?.folded?.[oldRecord.id]&&D.departmentPages?.redirects?.[oldRecord.id];
  const canonicalName=canonicalId?D.departmentPages.organizations.find(o=>o.id===canonicalId)?.en:old;
@@ -923,7 +926,7 @@ function filterOrganizations(){
  const q=rawNorm(input.value),current=picker.value;
  const matches=organizationMatches(q);
  const names=current&&!matches.includes(current)?[...matches,current]:matches;
- picker.innerHTML='<option value="">'+escape(L('Select a department or agency','Sélectionner un ministère ou organisme'))+'</option>'+names.map(n=>'<option value="'+escape(n)+'">'+escape(deptName(n))+'</option>').join('');
+ picker.innerHTML='<option value="">'+escape(L('Select a department or agency','Sélectionner un ministère ou organisme'))+'</option>'+names.map(n=>'<option value="'+escape(n)+'">'+escape(deptPickerLabel(n))+'</option>').join('');
  picker.value=current;
  $('org-search-status').textContent=q?(matches.length?L('Matching organizations: ','Organismes correspondants : ')+matches.length+'. '+L('Press Enter to select ','Appuyez sur Entrée pour sélectionner ')+deptName(matches[0])+'.':L('No matching organization. Try part of its full name or its acronym.','Aucun organisme correspondant. Essayez une partie de son nom complet ou son acronyme.')):'';
 }

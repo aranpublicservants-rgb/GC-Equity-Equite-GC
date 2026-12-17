@@ -44,7 +44,22 @@ assert.ok(missing.includes('new CustomEvent('));
 assert.ok(page.includes('department-completeness.js'));
 assert.ok(!missing.includes('localStorage')&&!missing.includes('sessionStorage'),'no private form history');
 const generated=registry.organizations.filter(x=>!x.specialized&&!registry.redirects?.[x.id]);
-// December 13, 2026: 35 unit and former-name pages were folded into their parent profiles and now redirect there.
+// December 13, 2026: 35 unit and former-name pages were folded into their parent profiles.
+// December 16, 2026: all 48 duplicate-route stub files are deleted; folded entries stay
+// selectable and open their labelled parent section directly.
+assert.equal(Object.keys(registry.redirects).length,48);
+assert.equal(Object.keys(registry.folded).length,35);
+for(const [slug,target] of Object.entries(registry.redirects)){
+  assert.ok(!fs.existsSync(path.join(root,slug,'index.html')),'retired stub deleted: '+slug);
+  assert.equal(registry.organizations.find(x=>x.id===slug)?.path,target+'/');
+  if(registry.folded[slug]){
+    const parent=read(target+'/index.html');
+    assert.ok(parent.includes('id="unit-'+slug+'"'),'English unit section: '+slug);
+    assert.ok(parent.includes('id="unite-'+slug+'"'),'French unit section: '+slug);
+  }
+}
+assert.ok(page.includes("registry.folded?.[o.id]"),'department picker folded destination');
+assert.ok(page.includes("'unite-'")&&page.includes("'unit-'"),'department picker bilingual unit anchors');
 assert.ok(generated.length>=190);
 for(const x of generated){
  const html=read(x.path+'index.html');

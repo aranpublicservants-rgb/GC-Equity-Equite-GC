@@ -1560,7 +1560,7 @@
       "id": "canada-employment-insurance-commission",
       "en": "Canada Employment Insurance Commission",
       "fr": "Commission de l'assurance-emploi du Canada",
-      "path": "canada-employment-insurance-commission/",
+      "path": "esdc/",
       "aliases": [
         "Canada Employment Insurance Commission",
         "Commission de l'assurance-emploi du Canada"
@@ -1614,7 +1614,7 @@
       "id": "canada-firearms-centre",
       "en": "Canada Firearms Centre",
       "fr": "Centre des armes à feu Canada",
-      "path": "canada-firearms-centre/",
+      "path": "rcmp/",
       "aliases": [
         "Canada Firearms Centre",
         "Centre des armes à feu Canada"
@@ -1726,7 +1726,7 @@
       "id": "canada-pension-plan",
       "en": "Canada Pension Plan",
       "fr": "Régime de pensions du Canada",
-      "path": "canada-pension-plan/",
+      "path": "esdc/",
       "aliases": [
         "Canada Pension Plan",
         "Régime de pensions du Canada"
@@ -1950,7 +1950,7 @@
       "id": "canadian-army",
       "en": "Canadian Army",
       "fr": "Armée canadienne",
-      "path": "canadian-army/",
+      "path": "dnd/",
       "aliases": [
         "Canadian Army",
         "Armée canadienne"
@@ -2045,7 +2045,7 @@
       "id": "canadian-coast-guard",
       "en": "Canadian Coast Guard",
       "fr": "Garde côtière canadienne",
-      "path": "canadian-coast-guard/",
+      "path": "dfo/",
       "aliases": [
         "Canadian Coast Guard",
         "Garde côtière canadienne"
@@ -2089,7 +2089,7 @@
       "id": "canadian-conservation-institute",
       "en": "Canadian Conservation Institute",
       "fr": "Institut canadien de conservation",
-      "path": "canadian-conservation-institute/",
+      "path": "canadian-heritage/",
       "aliases": [
         "Canadian Conservation Institute",
         "Institut canadien de conservation"
@@ -2217,7 +2217,7 @@
       "id": "canadian-forces-housing-agency",
       "en": "Canadian Forces Housing Agency",
       "fr": "Agence de logement des Forces canadiennes",
-      "path": "canadian-forces-housing-agency/",
+      "path": "dnd/",
       "aliases": [
         "Canadian Forces Housing Agency",
         "Agence de logement des Forces canadiennes"
@@ -2301,7 +2301,7 @@
       "id": "canadian-heritage-information-network",
       "en": "Canadian Heritage Information Network",
       "fr": "Réseau canadien d'information sur le patrimoine",
-      "path": "canadian-heritage-information-network/",
+      "path": "canadian-heritage/",
       "aliases": [
         "Canadian Heritage Information Network",
         "Réseau canadien d'information sur le patrimoine"
@@ -2407,7 +2407,7 @@
       "id": "canadian-intellectual-property-office",
       "en": "Canadian Intellectual Property Office",
       "fr": "Office de la propriété intellectuelle du Canada",
-      "path": "canadian-intellectual-property-office/",
+      "path": "innovation-science-and-economic-development-canada/",
       "aliases": [
         "Canadian Intellectual Property Office",
         "Office de la propriété intellectuelle du Canada"
@@ -2699,7 +2699,7 @@
       "id": "canadian-police-college",
       "en": "Canadian Police College",
       "fr": "Collège canadien de police",
-      "path": "canadian-police-college/",
+      "path": "rcmp/",
       "aliases": [
         "Canadian Police College",
         "Collège canadien de police"
@@ -2854,7 +2854,7 @@
       "id": "canadian-trade-commissioner-service",
       "en": "Canadian Trade Commissioner Service",
       "fr": "Service des délégués commerciaux du Canada",
-      "path": "canadian-trade-commissioner-service/",
+      "path": "global-affairs-canada/",
       "aliases": [
         "Canadian Trade Commissioner Service",
         "Service des délégués commerciaux du Canada"
@@ -2951,7 +2951,7 @@
       "id": "chief-military-judge-office-of-the",
       "en": "Chief Military Judge (Office of the)",
       "fr": "Le cabinet du juge militaire en chef",
-      "path": "chief-military-judge-office-of-the/",
+      "path": "dnd/",
       "aliases": [
         "Chief Military Judge (Office of the)",
         "Le cabinet du juge militaire en chef"
@@ -3003,7 +3003,7 @@
       "id": "civilian-review-and-complaints-commission-for-the-rcmp-royal-canadian-mounted-police",
       "en": "Civilian Review and Complaints Commission for the RCMP (Royal Canadian Mounted Police)",
       "fr": "Commission civile d'examen et de traitement des plaintes relatives à la GRC",
-      "path": "civilian-review-and-complaints-commission-for-the-rcmp-royal-canadian-mounted-police/",
+      "path": "civilian-review-and-complaints-commission-for-the-rcmp/",
       "aliases": [
         "Civilian Review and Complaints Commission for the RCMP (Royal Canadian Mounted Police)",
         "Commission civile d'examen et de traitement des plaintes relatives à la GRC"
@@ -3026,7 +3026,7 @@
       "id": "commissioner-for-federal-judicial-affairs-canada-office-of-the",
       "en": "Commissioner for Federal Judicial Affairs Canada (Office of the)",
       "fr": "Commissariat à la magistrature fédérale Canada",
-      "path": "commissioner-for-federal-judicial-affairs-canada-office-of-the/",
+      "path": "office-of-the-commissioner-for-federal-judicial-affairs-canada/",
       "aliases": [
         "Commissioner for Federal Judicial Affairs Canada (Office of the)",
         "Commissariat à la magistrature fédérale Canada"
@@ -3049,7 +3049,7 @@
       "id": "commissioner-of-lobbying-of-canada-office-of-the",
       "en": "Commissioner of Lobbying of Canada (Office of the)",
       "fr": "Commissariat au lobbying du Canada",
-      "path": "commissioner-of-lobbying-of-canada-office-of-the/",
+      "path": "office-of-the-commissioner-of-lobbying-of-canada/",
       "aliases": [
         "Commissioner of Lobbying of Canada (Office of the)",
         "Commissariat au lobbying du Canada"
@@ -3072,7 +3072,7 @@
       "id": "commissioner-of-official-languages-office-of-the",
       "en": "Commissioner of Official Languages (Office of the)",
       "fr": "Commissariat aux langues officielles",
-      "path": "commissioner-of-official-languages-office-of-the/",
+      "path": "office-of-the-commissioner-of-official-languages/",
       "aliases": [
         "Commissioner of Official Languages (Office of the)",
         "Commissariat aux langues officielles"
@@ -3095,7 +3095,7 @@
       "id": "communications-research-centre-canada",
       "en": "Communications Research Centre Canada",
       "fr": "Centre de recherches sur les communications Canada",
-      "path": "communications-research-centre-canada/",
+      "path": "innovation-science-and-economic-development-canada/",
       "aliases": [
         "Communications Research Centre Canada",
         "Centre de recherches sur les communications Canada"
@@ -3172,7 +3172,7 @@
       "id": "competition-tribunal",
       "en": "Competition Tribunal",
       "fr": "Tribunal de la concurrence",
-      "path": "competition-tribunal/",
+      "path": "registry-of-the-competition-tribunal/",
       "aliases": [
         "Competition Tribunal",
         "Tribunal de la concurrence"
@@ -3247,7 +3247,7 @@
       "id": "correctional-investigator-office-of-the",
       "en": "Correctional Investigator (Office of the)",
       "fr": "Bureau de l’enquêteur correctionnel",
-      "path": "correctional-investigator-office-of-the/",
+      "path": "office-of-the-correctional-investigator/",
       "aliases": [
         "Correctional Investigator (Office of the)",
         "Bureau de l’enquêteur correctionnel"
@@ -3269,7 +3269,7 @@
       "id": "correctional-investigator-canada-the",
       "en": "Correctional Investigator Canada (The)",
       "fr": "Enquêteur correctionnel Canada (L')",
-      "path": "correctional-investigator-canada-the/",
+      "path": "office-of-the-correctional-investigator/",
       "aliases": [
         "Correctional Investigator Canada (The)",
         "Enquêteur correctionnel Canada (L')"
@@ -3324,7 +3324,7 @@
       "id": "court-martial-appeal-court-of-canada",
       "en": "Court Martial Appeal Court of Canada",
       "fr": "Cour d'appel de la cour martiale du Canada",
-      "path": "court-martial-appeal-court-of-canada/",
+      "path": "courts-administration-service/",
       "aliases": [
         "Court Martial Appeal Court of Canada",
         "Cour d'appel de la cour martiale du Canada"
@@ -3430,7 +3430,7 @@
       "id": "defence-investment-agency",
       "en": "Defence Investment Agency",
       "fr": "Agence Investissement Défense",
-      "path": "defence-investment-agency/",
+      "path": "dnd/",
       "aliases": [
         "Defence Investment Agency",
         "Agence Investissement Défense"
@@ -3452,7 +3452,7 @@
       "id": "defence-research-and-development-canada",
       "en": "Defence Research and Development Canada",
       "fr": "Recherche et développement pour la Défense Canada",
-      "path": "defence-research-and-development-canada/",
+      "path": "dnd/",
       "aliases": [
         "Defence Research and Development Canada",
         "Recherche et développement pour la Défense Canada"
@@ -3586,7 +3586,7 @@
       "id": "digital-museums-canada",
       "en": "Digital Museums Canada",
       "fr": "Musées numériques Canada",
-      "path": "digital-museums-canada/",
+      "path": "canadian-heritage/",
       "aliases": [
         "Digital Museums Canada",
         "Musées numériques Canada"
@@ -3819,7 +3819,7 @@
       "id": "federal-court-of-appeal",
       "en": "Federal Court of Appeal",
       "fr": "Cour d'appel fédérale",
-      "path": "federal-court-of-appeal/",
+      "path": "courts-administration-service/",
       "aliases": [
         "Federal Court of Appeal",
         "Cour d'appel fédérale"
@@ -3841,7 +3841,7 @@
       "id": "federal-court-of-canada",
       "en": "Federal Court of Canada",
       "fr": "Cour fédérale",
-      "path": "federal-court-of-canada/",
+      "path": "courts-administration-service/",
       "aliases": [
         "Federal Court of Canada",
         "Cour fédérale"
@@ -4094,7 +4094,7 @@
       "id": "governor-general-of-canada",
       "en": "Governor General of Canada",
       "fr": "Gouverneur général du Canada",
-      "path": "governor-general-of-canada/",
+      "path": "office-of-the-secretary-to-the-governor-general/",
       "aliases": [
         "Governor General of Canada",
         "Gouverneur général du Canada"
@@ -4460,7 +4460,7 @@
       "id": "indian-residential-schools-truth-and-reconciliation-commission-secretariat",
       "en": "Indian Residential Schools Truth and Reconciliation Commission Secretariat",
       "fr": "Secrétariat de la Commission de vérité et de réconciliation relative aux pensionnats indiens",
-      "path": "indian-residential-schools-truth-and-reconciliation-commission-secretariat/",
+      "path": "indian-residential-schools-truth-and-reconciliation-commission/",
       "aliases": [
         "Indian Residential Schools Truth and Reconciliation Commission Secretariat",
         "Secrétariat de la Commission de vérité et de réconciliation relative aux pensionnats indiens"
@@ -4538,7 +4538,7 @@
       "id": "industrial-technologies-office",
       "en": "Industrial Technologies Office",
       "fr": "Office des technologies industrielles",
-      "path": "industrial-technologies-office/",
+      "path": "innovation-science-and-economic-development-canada/",
       "aliases": [
         "Industrial Technologies Office",
         "Office des technologies industrielles"
@@ -4591,7 +4591,7 @@
       "id": "intelligence-commissioner-office-of-the",
       "en": "Intelligence Commissioner (Office of the)",
       "fr": "Bureau du commissaire au renseignement",
-      "path": "intelligence-commissioner-office-of-the/",
+      "path": "office-of-the-intelligence-commissioner/",
       "aliases": [
         "Intelligence Commissioner (Office of the)",
         "Bureau du commissaire au renseignement"
@@ -4764,7 +4764,7 @@
       "id": "labour-program",
       "en": "Labour Program",
       "fr": "Programme du travail",
-      "path": "labour-program/",
+      "path": "esdc/",
       "aliases": [
         "Labour Program",
         "Programme du travail"
@@ -4932,7 +4932,7 @@
       "id": "measurement-canada",
       "en": "Measurement Canada",
       "fr": "Mesures Canada",
-      "path": "measurement-canada/",
+      "path": "innovation-science-and-economic-development-canada/",
       "aliases": [
         "Measurement Canada",
         "Mesures Canada"
@@ -5037,7 +5037,7 @@
       "id": "national-battlefields-commission",
       "en": "National Battlefields Commission",
       "fr": "Commission des champs de bataille nationaux",
-      "path": "national-battlefields-commission/",
+      "path": "the-national-battlefields-commission/",
       "aliases": [
         "National Battlefields Commission",
         "Commission des champs de bataille nationaux"
@@ -5120,7 +5120,7 @@
       "id": "national-energy-board",
       "en": "National Energy Board",
       "fr": "Office national de l'énergie",
-      "path": "national-energy-board/",
+      "path": "canada-energy-regulator/",
       "aliases": [
         "National Energy Board",
         "Office national de l'énergie"
@@ -5262,7 +5262,7 @@
       "id": "national-seniors-council",
       "en": "National Seniors Council",
       "fr": "Conseil national des aînés",
-      "path": "national-seniors-council/",
+      "path": "esdc/",
       "aliases": [
         "National Seniors Council",
         "Conseil national des aînés"
@@ -5819,7 +5819,7 @@
       "id": "ombudsman-for-the-department-of-national-defence-and-the-canadian-armed-forces-office-of-the",
       "en": "Ombudsman for the Department of National Defence and the Canadian Armed Forces (Office of the)",
       "fr": "Bureau de l'ombudsman de la Défense nationale et des Forces armées canadiennes",
-      "path": "ombudsman-for-the-department-of-national-defence-and-the-canadian-armed-forces-office-of-the/",
+      "path": "office-of-the-national-defence-and-canadian-armed-forces-ombudsman/",
       "aliases": [
         "Ombudsman for the Department of National Defence and the Canadian Armed Forces (Office of the)",
         "Bureau de l'ombudsman de la Défense nationale et des Forces armées canadiennes"
@@ -6001,7 +6001,7 @@
       "id": "passport-program",
       "en": "Passport Program",
       "fr": "Programme de passeport",
-      "path": "passport-program/",
+      "path": "esdc/",
       "aliases": [
         "Passport Program",
         "Programme de passeport"
@@ -6167,7 +6167,7 @@
       "id": "procurement-ombud-office-of-the",
       "en": "Procurement Ombud (Office of the)",
       "fr": "Bureau de l'ombud de l'approvisionnement",
-      "path": "procurement-ombud-office-of-the/",
+      "path": "office-of-the-procurement-ombudsman/",
       "aliases": [
         "Procurement Ombud (Office of the)",
         "Bureau de l'ombud de l'approvisionnement"
@@ -6283,7 +6283,7 @@
       "id": "public-sector-integrity-commissioner-of-canada-office-of-the",
       "en": "Public Sector Integrity Commissioner of Canada (Office of the)",
       "fr": "Commissariat à l'intégrité du secteur public du Canada",
-      "path": "public-sector-integrity-commissioner-of-canada-office-of-the/",
+      "path": "office-of-the-public-sector-integrity-commissioner-of-canada/",
       "aliases": [
         "Public Sector Integrity Commissioner of Canada (Office of the)",
         "Commissariat à l'intégrité du secteur public du Canada"
@@ -6549,7 +6549,7 @@
       "id": "royal-canadian-air-force",
       "en": "Royal Canadian Air Force",
       "fr": "Aviation royale canadienne",
-      "path": "royal-canadian-air-force/",
+      "path": "dnd/",
       "aliases": [
         "Royal Canadian Air Force",
         "Aviation royale canadienne"
@@ -6627,7 +6627,7 @@
       "id": "royal-canadian-navy",
       "en": "Royal Canadian Navy",
       "fr": "Marine royale canadienne",
-      "path": "royal-canadian-navy/",
+      "path": "dnd/",
       "aliases": [
         "Royal Canadian Navy",
         "Marine royale canadienne"
@@ -6649,7 +6649,7 @@
       "id": "royal-military-college-of-canada",
       "en": "Royal Military College of Canada",
       "fr": "Collège militaire royal du Canada",
-      "path": "royal-military-college-of-canada/",
+      "path": "dnd/",
       "aliases": [
         "Royal Military College of Canada",
         "Collège militaire royal du Canada"
@@ -6698,7 +6698,7 @@
       "id": "service-canada",
       "en": "Service Canada",
       "fr": "Service Canada",
-      "path": "service-canada/",
+      "path": "esdc/",
       "aliases": [
         "Service Canada"
       ],
@@ -6857,7 +6857,7 @@
       "id": "status-of-women-canada",
       "en": "Status of Women Canada",
       "fr": "Condition féminine Canada",
-      "path": "status-of-women-canada/",
+      "path": "women-and-gender-equality-canada/",
       "aliases": [
         "Status of Women Canada",
         "Condition féminine Canada"
@@ -6902,7 +6902,7 @@
       "id": "superintendent-of-financial-institutions-canada-office-of-the",
       "en": "Superintendent of Financial Institutions Canada (Office of the)",
       "fr": "Bureau du surintendant des institutions financières Canada",
-      "path": "superintendent-of-financial-institutions-canada-office-of-the/",
+      "path": "office-of-the-superintendent-of-financial-institutions-canada/",
       "aliases": [
         "Superintendent of Financial Institutions Canada (Office of the)",
         "Bureau du surintendant des institutions financières Canada"
@@ -6925,7 +6925,7 @@
       "id": "tax-court-of-canada",
       "en": "Tax Court of Canada",
       "fr": "Cour canadienne de l'impôt",
-      "path": "tax-court-of-canada/",
+      "path": "courts-administration-service/",
       "aliases": [
         "Tax Court of Canada",
         "Cour canadienne de l'impôt"
@@ -7015,7 +7015,7 @@
       "id": "translation-bureau",
       "en": "Translation Bureau",
       "fr": "Bureau de la traduction",
-      "path": "translation-bureau/",
+      "path": "public-services-and-procurement-canada/",
       "aliases": [
         "Translation Bureau",
         "Bureau de la traduction"
@@ -7262,7 +7262,7 @@
       "id": "western-economic-diversification-canada",
       "en": "Western Economic Diversification Canada",
       "fr": "Diversification de l'économie de l'Ouest Canada",
-      "path": "western-economic-diversification-canada/",
+      "path": "western-economic-diversification-canada-incl-pacifican-and-prairiescan/",
       "aliases": [
         "Western Economic Diversification Canada",
         "Diversification de l'économie de l'Ouest Canada"
@@ -7391,7 +7391,7 @@
     "plans": 90,
     "noReadingFigures": 149
   },
-  "method": "All organizations in the existing selector have a dedicated bilingual route. Source-specific labels and combined populations are preserved. Missing sources are described in Evidence gaps.",
+  "method": "Retained organizations have a dedicated bilingual route. Folded units and former names stay selectable and open their labelled section of the parent profile. Duplicate labels resolve directly to the retained profile. Their former stub addresses are deleted and omitted from the sitemap. Source-specific labels and combined populations are preserved. Missing sources are described in Evidence gaps.",
   "redirects": {
     "correctional-investigator-canada-the": "office-of-the-correctional-investigator",
     "correctional-investigator-office-of-the": "office-of-the-correctional-investigator",

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "reviewed": "2026-12-13",
-  "purpose": "Older directory labels whose full profile is retained elsewhere. Do not combine distinct predecessor or mixed populations.",
+  "purpose": "Retired duplicate department addresses whose full profile or labelled unit section is retained elsewhere. The stub files are deleted; pickers and search resolve these labels directly to the retained profile or unit section. Do not combine distinct predecessor or mixed populations.",
   "routes": {
     "correctional-investigator-canada-the": "office-of-the-correctional-investigator",
     "correctional-investigator-office-of-the": "office-of-the-correctional-investigator",
@@ -89,5 +89,5 @@
     "tax-court-of-canada": "courts-administration-service",
     "translation-bureau": "public-services-and-procurement-canada"
   },
-  "folded_note": "Units and former names whose pages were folded into a parent profile on 2026-12-13. They stay selectable in the department picker and open their section of the parent page."
+  "folded_note": "Units and former names whose pages were folded into a parent profile on 2026-12-13. They stay selectable in department pickers, labelled with their parent, and open their English unit or French unite section of the parent page directly. Their former stub addresses are deleted."
 }
