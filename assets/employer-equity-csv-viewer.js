@@ -76,18 +76,26 @@
         headers.forEach((_, i) => {
           const td = document.createElement(isCsisAge && i === 0 ? 'th' : 'td');
           if (isCsisAge && i === 0) td.scope = 'row';
-          if (isCsisAge && i === 2 && row[0] === '55 and over' && row[2] === '90.00%') {
+          const heldCell = isCsisAge && i === 2 && row[0] === '55 and over';
+          if (heldCell) {
             td.classList.add('flagged');
             td.setAttribute('aria-describedby', card.id + '-note');
+            label(td, 'Not published (held)', 'Non publié (retenu)', card);
+          } else {
+            td.textContent = row[i] == null ? '' : row[i];
           }
-          td.textContent = row[i] == null ? '' : row[i]; trNode.appendChild(td);
+          trNode.appendChild(td);
         });
         tbody.appendChild(trNode);
       }
       table.appendChild(tbody);
       // The preview is paginated; charts must use the complete published file.
       // A malformed row shape is not safe for chart interpretation.
-      if (values.every(row => row.length === headers.length)) {
+      // Do not send a table containing a held publisher cell to chart/export
+      // visualization code until missing-cell semantics are verified end to end.
+      // The unaffected source cells remain available in the accessible preview;
+      // the archived original CSV is retained unchanged and clearly labelled.
+      if (!isCsisAge && values.every(row => row.length === headers.length)) {
         table._gceVisualData = {
           headers, rows: values, title: caption.textContent,
           lang: language(card), scope: 'table',
