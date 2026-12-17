@@ -15,11 +15,7 @@ const localSelectors=['.gce-section-menu','.gce-legacy-mobile-menu','.career-ara
 const pageRoutes=registry.map(r=>r.path);
 const tracked=require('node:child_process').execFileSync('git',['ls-files','-z','--','*.html'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean);
 const canonical=r=>r.split(/[?#]/)[0].replace(/^\.\//,'').replace(/(^|\/)index\.html$/,'$1');
-const dtaAliasTargets={
- 'accessibility-inclusion/':'accessibility',
- 'duty-to-accommodate/accessibility.html':'#about-page',
- 'duty-to-accommodate/get-help.html':'#employees',
-};
+const dtaAliasTargets={};
 function expectedDtaAlias(route,source,base){
  const key=canonical(route);
  if(!Object.hasOwn(dtaAliasTargets,key))return null;

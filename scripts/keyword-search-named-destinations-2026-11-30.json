@@ -2626,12 +2626,12 @@
     [
       "en",
       "Accessibility and inclusion",
-      "accessibility-inclusion/"
+      "duty-to-accommodate/#accessibility"
     ],
     [
       "fr",
       "Accessibilité et inclusion",
-      "accessibility-inclusion/"
+      "duty-to-accommodate/#accessibility"
     ],
     [
       "en",
@@ -2736,22 +2736,22 @@
     [
       "en",
       "Accessibility and plain-language statement",
-      "duty-to-accommodate/accessibility.html"
+      "duty-to-accommodate/#about-page"
     ],
     [
       "fr",
       "Déclaration sur l’accessibilité et le langage clair",
-      "duty-to-accommodate/accessibility.html"
+      "duty-to-accommodate/#about-page"
     ],
     [
       "en",
       "DTA Evidence Library",
-      "duty-to-accommodate/evidence.html"
+      "duty-to-accommodate/#evidence-library"
     ],
     [
       "fr",
       "Bibliothèque de données sur les mesures d’adaptation",
-      "duty-to-accommodate/evidence.html"
+      "duty-to-accommodate/#evidence-library"
     ],
     [
       "en",
@@ -2806,12 +2806,12 @@
     [
       "en",
       "Evidence quality review: 50 checks",
-      "evidence-review.html"
+      "data-coverage.html#evidence-review"
     ],
     [
       "fr",
       "Examen de la qualité des données : 50 vérifications",
-      "evidence-review.html"
+      "data-coverage.html#evidence-review"
     ],
     [
       "en",
@@ -2826,12 +2826,12 @@
     [
       "en",
       "FSWEP public referral requests",
-      "fswep-browser.html"
+      "staffing.html#fswep-referral-requests"
     ],
     [
       "fr",
       "Demandes de présentation de candidatures du PFETE",
-      "fswep-browser.html"
+      "staffing.html#fswep-referral-requests"
     ],
     [
       "en",
@@ -3106,12 +3106,12 @@
     [
       "en",
       "How to use Where the data agree",
-      "where-data-agree-guide.html"
+      "where-data-agree.html#guide"
     ],
     [
       "fr",
       "Guide de l’outil Là où les données concordent",
-      "where-data-agree-guide.html"
+      "where-data-agree.html#guide"
     ],
     [
       "en",
