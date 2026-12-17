@@ -1,0 +1,27 @@
+name: T19-001 Duty to Accommodate downloads
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/t19-dta-downloads.yml'
+      - 'duty-to-accommodate/site.js'
+      - 'tests/duty-to-accommodate-downloads.cjs'
+permissions:
+  contents: read
+jobs:
+  downloads:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the pinned Chromium test runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx --no-install playwright install --with-deps chromium
+      - name: Verify filtered CSV downloads in English and French
+        run: node tests/duty-to-accommodate-downloads.cjs
