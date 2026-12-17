@@ -133,7 +133,7 @@ form.onsubmit=e=>{e.preventDefault();run(false)};labels();return ()=>{labels();i
 const sources=root=>[...new Set([...root.querySelectorAll('a[href]')].filter(visible).map(a=>a.href).filter(s=>{try{return /(^|\.)(canada\.ca|gc\.ca|statcan\.gc\.ca|canlii\.org)$/.test(new URL(s).hostname)}catch{return false}}))];
 const caveat=()=>t('Missing or suppressed values are not zero; never reconstruct them. Preserve reporting dates, response counts, populations, question wording and source-specific measures. Appointment share is not individual hiring probability. Commitments and reported activities are not verified outcomes. Differences are descriptive; they do not establish causation, discrimination or statistical significance. Use only displayed public information and organization-approved tools; do not include personal, protected or classified information.','Les valeurs manquantes ou supprimées ne sont pas nulles; ne les reconstituez jamais. Conservez les dates, les nombres de réponses, les populations, le libellé des questions et les mesures propres aux sources. La part des nominations n’est pas une probabilité individuelle d’embauche. Les engagements et activités déclarées ne sont pas des résultats vérifiés. Les écarts sont descriptifs et ne démontrent ni causalité, ni discrimination, ni signification statistique. Utilisez seulement les données publiques affichées et les outils autorisés par votre organisme; n’incluez aucun renseignement personnel, protégé ou classifié.');
 const currentURL=()=>{const u=new URL(location.href);for(const k of [...u.searchParams.keys()])if(!['lang','org','dept','group','topic','view','brorg','brpair','brq','brunit'].includes(k))u.searchParams.delete(k);return u.href};
-function snapshot(table){const root=table.closest('#branch-results,#gce-depth-root,.gce-data-block,section,article,.card')||document.querySelector('main')||document.body;const rows=[...table.rows].filter(visible).map(r=>[...r.cells].filter(visible).map(c=>clean(c.innerText)));const filters=[...root.querySelectorAll('select')].filter(visible).map(s=>clean(s.labels?.[0]?.innerText||s.getAttribute('aria-label')||s.id)+': '+clean(s.selectedOptions[0]?.textContent));return {title:clean(table.caption?.innerText||root.querySelector('h2,h3,h4')?.innerText||document.title),rows,filters,sources:sources(root),context:[...root.querySelectorAll('p,.source-note')].filter(visible).filter(p=>!p.closest('.gce-local-panel,.gce-local-table-tools')).slice(0,12).map(p=>clean(p.innerText)).join('\n').slice(0,6000),url:currentURL()}}
+function snapshot(table){const root=table.closest('#branch-results,#gce-depth-root,.gce-data-block,section,article,.card')||document.querySelector('main')||document.body;const rows=exportTableRows(table);const filters=[...root.querySelectorAll('select')].filter(visible).map(s=>localizedNodeText(s.labels?.[0]||s)+': '+localizedNodeText(s.selectedOptions[0]));return {title:tableActionTitle(table),rows,filters,sources:sources(root),context:exportTableContext(table),url:currentURL()}}
 function prompt(s){return [t('Draft a concise, evidence-based briefing in English. Use only the supplied figures. Distinguish observations, limitations and options for action. Cite the original source links; if none are listed, state that verification is required.','Rédigez une note concise et factuelle en français. Utilisez uniquement les chiffres fournis. Distinguez les observations, limites et options d’action. Citez les sources originales; si aucun lien ne figure, indiquez qu’une vérification est nécessaire.'),s.title,...(s.filters||[]),s.context||'',...(s.rows||[]).map(r=>r.join('\t')),t('Source links','Liens sources')+':\n'+(s.sources||[]).join('\n'),t('Supporting view','Vue justificative')+': '+s.url,caveat(),t('Identify questions for management and possible process changes; do not invent evidence or make legal findings.','Proposez des questions à la direction et des ajustements de processus; n’inventez pas de preuves et ne formulez pas de conclusions juridiques.')].join('\n\n')}
 function copyPanel(parent,value){let area=parent.querySelector('textarea.gce-local-copy');if(!area){area=el('textarea',null,parent);area.className='gce-local-copy';area.rows=8;area.readOnly=true;area.setAttribute('aria-label',t('Briefing text','Texte de la note'))}area.value=value;area.focus();area.select();let status=parent.querySelector('.gce-copy-status');if(!status){status=el('p','',parent);status.className='gce-copy-status';status.setAttribute('role','status')}if(navigator.clipboard?.writeText){navigator.clipboard.writeText(value).then(()=>{status.textContent=t('Copied.','Copié.')}).catch(()=>{status.textContent=t('Copy the selected text manually.','Copiez le texte sélectionné manuellement.')})}else status.textContent=t('Copy the selected text manually.','Copiez le texte sélectionné manuellement.');}
 function summaryText(root){return [...root.querySelectorAll('h1,h2,h3,p,li')].filter(visible).filter(x=>!x.closest('nav,header,footer,form,.gce-local-panel,.gce-local-table-tools')&&!x.querySelector('p,li')).map(x=>clean(x.innerText)).filter(x=>x.length>60).join('\n').slice(0,18000)}
@@ -155,6 +155,111 @@ else if(/harass|discrimin|racism|reprisal|harcel|racisme|represailles/.test(m))q
 else qs=[['Which specific process could explain the observed difference, and what further evidence would test that hypothesis?','Quel processus précis pourrait expliquer l’écart observé et quelles données permettraient de vérifier cette hypothèse?'],['Who has authority to change the process, and how can outcomes be tracked for the same population over time?','Qui a le pouvoir de modifier le processus et comment suivre les résultats pour la même population dans le temps?']];
 el('h4',t('Questions for a process review','Questions pour un examen des processus'),panel);const ul=el('ul',null,panel);for(const q of qs)el('li',t(...q),ul);el('p',t('These are options for investigation, not findings of cause or legal responsibility.','Il s’agit de pistes d’examen, non de constats de cause ou de responsabilité juridique.'),panel);const a=el('a',t('Open systemic change tools','Ouvrir les outils de changement systémique'),panel);a.href=local('systemic-change/?lang='+(fr()?'fr':'en')).href;}
 
+
+let downloadHelperPromise=null;
+function loadDownloadHelper(){
+ if(window.GCEDownloads)return Promise.resolve(window.GCEDownloads);
+ if(downloadHelperPromise)return downloadHelperPromise;
+ downloadHelperPromise=new Promise((resolve,reject)=>{
+  const existing=document.querySelector('script[data-gce-download-helper]');
+  const script=existing||el('script',null,document.head);
+  const done=()=>window.GCEDownloads?resolve(window.GCEDownloads):reject(Error('download helper unavailable'));
+  script.addEventListener('load',done,{once:true});
+  script.addEventListener('error',()=>{downloadHelperPromise=null;reject(Error('download helper unavailable'))},{once:true});
+  if(!existing){script.dataset.gceDownloadHelper='1';script.src=local('assets/download-helper.js?v=20261216-static-table').href;}
+  else if(window.GCEDownloads)done();
+ });
+ return downloadHelperPromise;
+}
+function localizedNodeText(node){
+ if(!node)return '';
+ const copy=node.cloneNode(true),inactive=fr()?'en':'fr';
+ copy.querySelectorAll(`.${inactive},[lang^="${inactive}"]`).forEach(part=>part.remove());
+ copy.querySelectorAll('script,style,button,input,select,textarea,.gce-local-table-tools,.dv-downloads,[hidden],[aria-hidden="true"]').forEach(part=>part.remove());
+ return clean(copy.textContent);
+}
+function exportTableRows(table){
+ const sections=[...(table.tHead?[table.tHead]:[]),...table.tBodies,...(table.tFoot?[table.tFoot]:[])];
+ const sourceRows=sections.length?sections.flatMap(section=>[...section.rows]):[...table.rows];
+ const grid=[],spans=new Map();
+ for(const row of sourceRows.filter(visible)){
+  const out=[];let column=0;
+  const fillSpans=()=>{
+   while(spans.has(column)){
+    const span=spans.get(column);out[column]=span.value;
+    if(--span.remaining<=0)spans.delete(column);
+    column++;
+   }
+  };
+  for(const cell of [...row.cells].filter(visible)){
+   fillSpans();
+   const value=localizedNodeText(cell);
+   const colspan=Math.max(1,cell.colSpan||1),rowspan=Math.max(1,cell.rowSpan||1);
+   for(let offset=0;offset<colspan;offset++){
+    out[column+offset]=value;
+    if(rowspan>1)spans.set(column+offset,{value,remaining:rowspan-1});
+   }
+   column+=colspan;
+  }
+  fillSpans();
+  grid.push(out);
+ }
+ const width=Math.max(0,...grid.map(row=>row.length));
+ return grid.map(row=>Array.from({length:width},(_,index)=>row[index]??''));
+}
+function exportTableContext(table){
+ const root=table.closest('#branch-results,#gce-depth-root,.gce-data-block,section,article,.card')||document.querySelector('main')||document.body;
+ return [...root.querySelectorAll('p,.source-note,.source,.gce-source')]
+  .filter(visible)
+  .filter(node=>!node.closest('.gce-local-panel,.gce-local-table-tools'))
+  .slice(0,12)
+  .map(localizedNodeText)
+  .filter(Boolean)
+  .join('\n')
+  .slice(0,6000);
+}
+function chartableTableServed(table){
+ return [...document.querySelectorAll('.dv-widget')].some(host=>
+  host._gceSourceTable===table&&host.querySelector('[data-dv-action="download-csv"]'));
+}
+async function downloadDisplayedTable(table,status){
+ try{
+  const helper=await loadDownloadHelper(),rows=exportTableRows(table);
+  if(!rows.length)throw Error('no displayed rows');
+  const name=helper.filename({
+   title:tableActionTitle(table),
+   scope:fr()?'lignes-affichees':'displayed-rows',
+   lang:fr()?'fr':'en',
+   extension:'csv',
+  });
+  const started=helper.downloadText(name,helper.csvText(rows,{bom:true}),'text/csv;charset=utf-8');
+  status.textContent=helper.statusText(started?'downloadStarted':'downloadFailed',fr()?'fr':'en');
+ }catch{
+  status.textContent=t('The download could not start. Try copy or print instead.','Le téléchargement n’a pas pu commencer. Essayez plutôt de copier ou d’imprimer.');
+ }
+}
+async function copyDisplayedTable(table,panel,status){
+ try{
+  const helper=await loadDownloadHelper(),snap=snapshot(table),rows=exportTableRows(table);
+  if(!rows.length)throw Error('no displayed rows');
+  const date=new Date().toISOString().slice(0,10);
+  const text=[
+   tableActionTitle(table),
+   ...(snap.filters||[]),
+   helper.tsvText(rows),
+   snap.context,
+   ...(snap.sources||[]).map(url=>t('Source','Source')+': '+url),
+   t('Exported from GC Equity on ','Exporté d’Équité-GC le ')+date+t(' (English, displayed rows only).',' (français, lignes affichées seulement).'),
+   t('Missing and suppressed values are not zero.','Les valeurs manquantes ou supprimées ne sont pas des zéros.'),
+   snap.url,
+  ].filter(Boolean).join('\n\n');
+  if(await helper.copyText(text))status.textContent=helper.statusText('copied',fr()?'fr':'en');
+  else{copyPanel(panel,text);status.textContent=helper.statusText('copyFailed',fr()?'fr':'en');}
+ }catch{
+  status.textContent=t('Copy is unavailable here. Use the CSV download instead.','La copie n’est pas disponible ici. Utilisez plutôt le téléchargement CSV.');
+ }
+}
+
 function printDisplayedTable(table){
  const snap=snapshot(table),sheet=document.createElement('section');sheet.id='gce-selected-print';sheet.className='gce-selected-print';document.getElementById(sheet.id)?.remove();
  el('h1',snap.title,sheet);el('p',snap.filters.join(' | '),sheet);el('p',t('Displayed rows only; verify population, period and definitions in the source.','Lignes affichées seulement; vérifiez la population, la période et les définitions dans la source.'),sheet);
@@ -174,12 +279,15 @@ function labelTableTools(bar,table){
  let title=tableActionTitle(table);if(String(document.documentElement.lang||'').toLowerCase().startsWith('fr'))title=title.replace(/ ([:;?!%»])/g,'\u00a0$1');
  bar.querySelector('.gce-local-table-toggle').textContent=t('Table actions: ','Actions du tableau : ')+title;
  for(const button of bar.querySelectorAll('[data-local-label]'))button.setAttribute('aria-label',button.textContent+t(': ',' : ')+title);
+ const served=chartableTableServed(table);
+ bar.querySelectorAll('[data-local-label="download"],[data-local-label="copy"]').forEach(button=>{button.hidden=served});
+ const status=bar.querySelector('.gce-local-table-status');if(status&&served)status.textContent='';
 }
 let tableToolId=0;
 function addTableTools(root){for(const table of root.querySelectorAll('table')){if(table.dataset.gceLocal||table.closest('.gce-local-panel'))continue;table.dataset.gceLocal='1';const bar=el('div',null);bar.className='gce-local-table-tools';bar._gceTable=table;const holder=table.closest('.gcw-table-wrap,.gce-table-scroll,.tblwrap,.table-scroll')||table;holder.before(bar);
 const panel=el('div',null);panel.className='gce-local-table-actions';panel.id='gce-local-table-actions-'+(++tableToolId);panel.hidden=true;
 const toggle=btn('',bar,()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));});toggle.className='gce-local-table-toggle';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',panel.id);bar.append(panel);
-const a=btn(t('Create briefing prompt','Créer une invite de note'),panel,()=>copyPanel(panel,prompt(snapshot(table))));const b=btn(t('Explain this statistic','Expliquer cette statistique'),panel,()=>explainCell(panel,table));const action=btn(t('Turn evidence into action','Passer des données à l’action'),panel,()=>reviewQuestions(panel,table));const print=btn(t('Print / save displayed table','Imprimer / enregistrer le tableau affiché'),panel,()=>printDisplayedTable(table));print.dataset.localLabel='print';action.dataset.localLabel='action';a.dataset.localLabel='brief';b.dataset.localLabel='explain';labelTableTools(bar,table);}}
+const a=btn(t('Create briefing prompt','Créer une invite de note'),panel,()=>copyPanel(panel,prompt(snapshot(table))));const b=btn(t('Explain this statistic','Expliquer cette statistique'),panel,()=>explainCell(panel,table));const action=btn(t('Turn evidence into action','Passer des données à l’action'),panel,()=>reviewQuestions(panel,table));const status=el('span','',panel);status.className='gce-local-table-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');const download=btn(t('Download displayed rows (CSV)','Télécharger les lignes affichées (CSV)'),panel,()=>downloadDisplayedTable(table,status));const copy=btn(t('Copy displayed table','Copier le tableau affiché'),panel,()=>copyDisplayedTable(table,panel,status));const print=btn(t('Print / save displayed table','Imprimer / enregistrer le tableau affiché'),panel,()=>printDisplayedTable(table));panel.append(status);print.dataset.localLabel='print';action.dataset.localLabel='action';a.dataset.localLabel='brief';b.dataset.localLabel='explain';download.dataset.localLabel='download';copy.dataset.localLabel='copy';labelTableTools(bar,table);}}
 
 function actionPanel(parent){const root=el('section',null,parent);root.className='gce-local-panel';const h=el('h2',null,root),p=el('p',null,root),list=el('ul',null,root);function labels(){h.textContent=t('Turn evidence into action','Passer des données à l’action');p.textContent=t('Use published results to identify questions for a process review, not to assign blame or infer a cause.','Utilisez les résultats publiés pour cibler des questions d’examen des processus, non pour attribuer une responsabilité ou déduire une cause.');list.replaceChildren();for(const [path,en,f] of [['organizations.html','Compare departments and employee groups','Comparer les ministères et groupes'],['barrier-comparisons/','Identify potential systemic barriers','Repérer les obstacles systémiques possibles'],['systemic-change/','Review processes and possible improvements','Examiner les processus et les améliorations possibles'],['recourse/','Find workplace rights and recourse','Trouver les droits et recours'],['index.html?tool=changes','Review trends and changes over time','Examiner les tendances et l’évolution']]){const a=el('a',t(en,f),el('li',null,list));const u=local(path);if(fr()){if(u.pathname.endsWith('/recourse/'))u.pathname+='fr/';u.searchParams.set('lang','fr')}a.href=u.href}}labels();return labels}
 
@@ -214,7 +322,7 @@ function keyFindings(parent,slug){const section=el('section',null,parent);sectio
  render();keyFindingData(slug).then(d=>{if(!d){section.remove();return}state=d;render()}).catch(()=>{failed=true;render()});return render
 }
 
-function start(){const root=document.querySelector('main')||document.body;const style=el('style',null,document.head);style.textContent='.gce-selected-print{display:none}@media print{body.gce-print-one-table>*:not(#gce-selected-print){display:none!important}body.gce-print-one-table #gce-selected-print{display:block!important;color:#111;background:#fff;font:11pt/1.4 system-ui,sans-serif}#gce-selected-print table{width:100%;border-collapse:collapse;font-size:9pt}#gce-selected-print th,#gce-selected-print td{border:1px solid #777;padding:4px;vertical-align:top;overflow-wrap:anywhere}#gce-selected-print tr{break-inside:avoid}#gce-selected-print li{overflow-wrap:anywhere}}.gce-local-panel{border:1px solid currentColor;border-radius:.6rem;padding:1rem;margin:1rem 0;line-height:1.5;max-width:76rem}.gce-local-panel label{display:block;font-weight:650}.gce-local-panel input,.gce-local-panel button,.gce-local-table-tools button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.3rem;padding:.55rem;margin:.25rem;min-height:44px}.gce-local-panel input{width:min(calc(100% - .5rem),40rem)}#gce-local-search{scroll-margin-top:5rem}#gce-local-search summary{min-height:44px;cursor:pointer;padding:.5rem 0}#gce-local-search button[hidden],#gce-local-search h2[hidden]{display:none!important}.gce-local-panel button:focus-visible,.gce-local-table-tools button:focus-visible{outline:3px solid currentColor;outline-offset:3px} .gce-local-table-tools{margin:.35rem 0}.gce-local-table-tools [hidden]{display:none!important}.gce-local-table-toggle{cursor:pointer;text-align:start}.gce-local-table-toggle[aria-expanded=false]::before{content:"▸ ";content:"▸ " / "";}.gce-local-table-toggle[aria-expanded=true]::before{content:"▾ ";content:"▾ " / "";}.gce-local-copy{display:block;width:95%;font:inherit;color:inherit;background:transparent}.gce-local-panel [hidden]{display:none!important}';
+function start(){const root=document.querySelector('main')||document.body;const style=el('style',null,document.head);style.textContent='.gce-selected-print{display:none}@media print{body.gce-print-one-table>*:not(#gce-selected-print){display:none!important}body.gce-print-one-table #gce-selected-print{display:block!important;color:#111;background:#fff;font:11pt/1.4 system-ui,sans-serif}#gce-selected-print table{width:100%;border-collapse:collapse;font-size:9pt}#gce-selected-print th,#gce-selected-print td{border:1px solid #777;padding:4px;vertical-align:top;overflow-wrap:anywhere}#gce-selected-print tr{break-inside:avoid}#gce-selected-print li{overflow-wrap:anywhere}}.gce-local-panel{border:1px solid currentColor;border-radius:.6rem;padding:1rem;margin:1rem 0;line-height:1.5;max-width:76rem}.gce-local-panel label{display:block;font-weight:650}.gce-local-panel input,.gce-local-panel button,.gce-local-table-tools button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.3rem;padding:.55rem;margin:.25rem;min-height:44px}.gce-local-panel input{width:min(calc(100% - .5rem),40rem)}#gce-local-search{scroll-margin-top:5rem}#gce-local-search summary{min-height:44px;cursor:pointer;padding:.5rem 0}#gce-local-search button[hidden],#gce-local-search h2[hidden]{display:none!important}.gce-local-panel button:focus-visible,.gce-local-table-tools button:focus-visible{outline:3px solid currentColor;outline-offset:3px} .gce-local-table-tools{margin:.35rem 0}.gce-local-table-status{display:inline-block;margin:.25rem;min-height:44px;vertical-align:middle}.gce-local-table-tools [hidden]{display:none!important}.gce-local-table-toggle{cursor:pointer;text-align:start}.gce-local-table-toggle[aria-expanded=false]::before{content:"▸ ";content:"▸ " / "";}.gce-local-table-toggle[aria-expanded=true]::before{content:"▾ ";content:"▾ " / "";}.gce-local-copy{display:block;width:95%;font:inherit;color:inherit;background:transparent}.gce-local-panel [hidden]{display:none!important}';
 const tools=el('div',null);tools.id='gce-local-tools';const anchor=root.querySelector('h1');const home=location.pathname===base.pathname||location.pathname===base.pathname+'index.html';const directory=location.pathname.includes('/website-directory/');
 if(home&&anchor?.closest('header'))anchor.closest('header').after(tools);
 else if(home||directory)root.prepend(tools);
@@ -239,6 +347,6 @@ if(home){
   if(!move()){const observer=new MutationObserver(()=>{if(move())observer.disconnect();});observer.observe(document.body,{childList:true});}
  }
 }
-const refresh=[];if(location.pathname===base.pathname||location.pathname===base.pathname+'index.html'||location.pathname.includes('/website-directory/')){refresh.push(searchPanel(tools,home),actionPanel(tools))}const slug=location.pathname.slice(base.pathname.length).replace(/\/index\.html$|\/$/g,'');if(document.querySelector('#gce-depth-root')||document.querySelector('script[src*="department-depth.js"]'))refresh.push(keyFindings(tools,slug));if(!home&&!directory)refresh.push(summaryPanel(tools,root));addTableTools(root);let timer;new MutationObserver(m=>{if(m.every(x=>x.target.closest?.('.gce-local-panel,.gce-local-table-tools')))return;clearTimeout(timer);timer=setTimeout(()=>{addTableTools(root);document.querySelectorAll('.gce-local-table-tools').forEach(bar=>{if(bar._gceTable)labelTableTools(bar,bar._gceTable)})},180)}).observe(root,{childList:true,subtree:true});new MutationObserver(()=>{refresh.forEach(f=>f());document.querySelectorAll('[data-local-label]').forEach(b=>{b.textContent=b.dataset.localLabel==='brief'?t('Create briefing prompt','Créer une invite de note'):b.dataset.localLabel==='action'?t('Turn evidence into action','Passer des données à l’action'):b.dataset.localLabel==='print'?t('Print / save displayed table','Imprimer / enregistrer le tableau affiché'):t('Explain this statistic','Expliquer cette statistique')});document.querySelectorAll('.gce-local-table-tools').forEach(bar=>{if(bar._gceTable)labelTableTools(bar,bar._gceTable)})}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
-window.GCEBuiltIn={snapshot,prompt,copyPanel,route,embedText};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+const refresh=[];if(location.pathname===base.pathname||location.pathname===base.pathname+'index.html'||location.pathname.includes('/website-directory/')){refresh.push(searchPanel(tools,home),actionPanel(tools))}const slug=location.pathname.slice(base.pathname.length).replace(/\/index\.html$|\/$/g,'');if(document.querySelector('#gce-depth-root')||document.querySelector('script[src*="department-depth.js"]'))refresh.push(keyFindings(tools,slug));if(!home&&!directory)refresh.push(summaryPanel(tools,root));addTableTools(root);let timer;new MutationObserver(m=>{if(m.every(x=>x.target.closest?.('.gce-local-panel,.gce-local-table-tools')))return;clearTimeout(timer);timer=setTimeout(()=>{addTableTools(root);document.querySelectorAll('.gce-local-table-tools').forEach(bar=>{if(bar._gceTable)labelTableTools(bar,bar._gceTable)})},180)}).observe(root,{childList:true,subtree:true});new MutationObserver(()=>{refresh.forEach(f=>f());document.querySelectorAll('[data-local-label]').forEach(b=>{b.textContent=b.dataset.localLabel==='brief'?t('Create briefing prompt','Créer une invite de note'):b.dataset.localLabel==='action'?t('Turn evidence into action','Passer des données à l’action'):b.dataset.localLabel==='print'?t('Print / save displayed table','Imprimer / enregistrer le tableau affiché'):b.dataset.localLabel==='download'?t('Download displayed rows (CSV)','Télécharger les lignes affichées (CSV)'):b.dataset.localLabel==='copy'?t('Copy displayed table','Copier le tableau affiché'):t('Explain this statistic','Expliquer cette statistique')});document.querySelectorAll('.gce-local-table-tools').forEach(bar=>{if(bar._gceTable)labelTableTools(bar,bar._gceTable)})}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
+window.GCEBuiltIn={snapshot,prompt,copyPanel,route,embedText,loadDownloadHelper};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
