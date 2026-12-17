@@ -10,8 +10,8 @@
   "Held or excluded": "Excluded in the source register, or held with a documented reason in data/source-page-holds.json."
  },
  "eligibleTotals": {
-  "Integrated": 232,
-  "Integrated (dedicated)": 95,
+  "Integrated": 233,
+  "Integrated (dedicated)": 94,
   "Download only": 0,
   "Citation only": 37,
   "Not integrated": 0,
@@ -19,8 +19,8 @@
   "eligible": 382
  },
  "allTotals": {
-  "Integrated": 232,
-  "Integrated (dedicated)": 95,
+  "Integrated": 233,
+  "Integrated (dedicated)": 94,
   "Download only": 0,
   "Citation only": 37,
   "Not integrated": 0,
@@ -1760,10 +1760,13 @@
    "name": "PSES 2024",
    "family": "PSES",
    "eligible": true,
-   "status": "Integrated (dedicated)",
-   "integratedPages": 1,
+   "status": "Integrated",
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated": [
+     "public-service-employee-survey/index.html"
+    ],
     "Integrated (dedicated)": [
      "barrier-comparisons/index.html"
     ],
