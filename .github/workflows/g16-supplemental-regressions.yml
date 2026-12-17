@@ -1,0 +1,23 @@
+name: G16 supplemental source regressions
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/g16-supplemental-regressions.yml'
+      - 'tests/fixtures/g16-supplemental-cases.json'
+      - 'tests/g16-supplemental-regressions.py'
+      - 'parks-canada/index.html'
+      - 'data/source-page-coverage.json'
+      - 'data/source-page-holds.json'
+      - 'data/department-ee-2024-25/canada-energy-regulator/*t4*'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tests/g16-supplemental-regressions.py
