@@ -3,7 +3,7 @@
 
 These profiles have catalogueCount 0 because the assistant catalogue has no
 matched dataset for them. That does not mean the profile has no employer
-evidence: each one publishes its own workforce table or tables. The evidence
+evidence: six publish their own workforce table or tables. That evidence
 must stay in the Who works section, in English and French, with contents and
 mobile-jump links, and the page must not say that it has no matched workforce
 figures or no matched measure. CANSOFCOM has no matched workforce series; its
