@@ -114,7 +114,7 @@ const topics=[
     "descFr": "Examinez les exigences linguistiques, l’accès à la formation et les données sur les promotions. Un résultat de test linguistique ne suffit pas à établir un obstacle.",
     "links": [
       [
-        "systemic-change/official-languages-equity/",
+        "systemic-change/decision-tools/?tool=hr-process-toolkit#language-profile",
         "Official languages and equity",
         "Langues officielles et équité"
       ],
