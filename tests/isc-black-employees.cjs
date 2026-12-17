@@ -103,7 +103,10 @@ try{
    assert.match(await pses.locator('tbody tr').first().innerText(),/(Yes|Oui)\s+15\s+9\s+10\s+155\s+3[ ,\u00a0\u202f]?325\s+4[ ,\u00a0\u202f]?410/);
    assert.ok(!(await pses.innerText()).includes('9,475'),'different federal scope never appears');
    const sections=await p.locator('#main > section[id]').evaluateAll(x=>x.map(e=>e.id));
-   assert.deepEqual(sections,['key-findings','matched-workplace-comparisons','isc-black-barrier-finder','survey-gaps','question-view','branches','branch-gaps','experience','representation','representation-compare','staffing-survey','staffing-compare','appointments','staffing-pipeline','trends','evidence-gaps','sources']);
+   // The owner-approved themed flow keeps the same 17 top-level evidence sections.
+   assert.deepEqual(sections,["key-findings","experience","matched-workplace-comparisons","survey-gaps","question-view","branches","branch-gaps","representation","representation-compare","appointments","staffing-pipeline","staffing-survey","staffing-compare","trends","isc-black-barrier-finder","evidence-gaps","sources"]);
+   assert.equal(await p.locator('#experience #pses-2022-23-isc').count(),1,'historical PSES evidence remains within workplace experience');
+   assert.equal(await p.locator('#appointments #historical-mobility').count(),1,'historical mobility remains within appointments');
    const trendFigures=p.locator('#trends figure.isc-trend-figure');
    await trendFigures.first().locator('svg').first().waitFor();
    assert.equal(await trendFigures.count(),2,'one figure per staffing and survey pairing');
