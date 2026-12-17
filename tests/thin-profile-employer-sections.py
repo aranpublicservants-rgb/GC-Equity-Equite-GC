@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Guard employer evidence on seven thin department profiles.
+"""Guard employer evidence on ten department profiles.
 
 These profiles have catalogueCount 0 because the assistant catalogue has no
 matched dataset for them. That does not mean the profile has no employer
-evidence: six publish their own workforce table or tables. That evidence
-must stay in the Who works section, in English and French, with contents and
+evidence: six publish their own workforce table or tables. That evidence, and the three remaining
+Overview evidence tables moved by Lane A20, must stay in the Who works section, in English and French, with contents and
 mobile-jump links, and the page must not say that it has no matched workforce
 figures or no matched measure. CANSOFCOM has no matched workforce series; its
 2024 civilian-respondent survey block must stay in Employee experience instead
@@ -38,6 +38,21 @@ PROFILES = {
         "custom": ("wdba-workforce-en", "wdba-workforce-fr"),
         "tables": 4,
         "csv": "../data/departmental-verified-2026-12/wdba-workforce.csv",
+    },
+    "hazardous-materials-information-review-commission": {
+        "custom": ("historical-workforce", "effectif-historique"),
+        "tables": 6,
+        "csv": None,
+    },
+    "office-of-the-national-defence-and-canadian-armed-forces-ombudsman": {
+        "custom": ("dnd-ombudsman-program-fte-en", "dnd-ombudsman-program-fte-fr"),
+        "tables": 8,
+        "csv": "../data/departmental-verified-2026-12/dnd-ombudsman-program-fte.csv",
+    },
+    "public-service-labour-relations-and-employment-board": {
+        "custom": ("pslreb-exec-2010-2014", "crtespf-cadres-2010-2014"),
+        "tables": 6,
+        "csv": "../data/departmental-verified-2026-12/pslreb-executive-headcount-2010-2014.csv",
     },
 }
 
@@ -138,6 +153,57 @@ def main():
     assert "82.4" in glpa and "105" in glpa, "Great Lakes separate FTE series changed"
 
 
+    # Lane A20: the last three Overview evidence tables keep their exact
+    # populations and labels in Who works. Former and predecessor evidence is
+    # not relabelled as a current employer, and program FTEs are not treated
+    # as equity-group representation or survey results.
+    hmirc = (ROOT / "hazardous-materials-information-review-commission/index.html").read_text()
+    assert hmirc.count('href="data/hmirc-historical-workforce-2010-2013-en.csv"') == 1
+    assert hmirc.count('href="data/hmirc-historical-workforce-2010-2013-fr.csv"') == 1
+    for phrase in [
+        "former commission, not for Health Canada or for a current employer",
+        "ancien Conseil, et non ceux de Santé Canada ou d’un employeur actuel",
+        "March 31, 2013 is the last separate snapshot",
+        "31 mars 2013 est le dernier relevé distinct",
+        "<td>38</td>",
+        "<td>31</td>",
+    ]:
+        assert phrase in hmirc, f"HMIRC preserved wording/value missing: {phrase}"
+
+    ombudsman = (
+        ROOT
+        / "office-of-the-national-defence-and-canadian-armed-forces-ombudsman/index.html"
+    ).read_text()
+    for phrase in [
+        "program full-time equivalents, not equity-group representation",
+        "équivalents temps plein de programme, et non des résultats de représentation",
+        "2026-27 actual value is Not published, never zero",
+        "valeur réelle de 2026-2027 est Non publié, jamais zéro",
+        "<td>62.79</td>",
+        "<td>62,79</td>",
+        "earlier name for the same office",
+        "ancien nom du même bureau",
+        "No separate former-name series",
+        "Aucune série distincte sous l’ancien nom",
+        "<td>Not published</td>",
+        "<td>Non publié</td>",
+    ]:
+        assert phrase in ombudsman, f"DND Ombudsman preserved wording/value missing: {phrase}"
+
+    pslreb = (
+        ROOT / "public-service-labour-relations-and-employment-board/index.html"
+    ).read_text()
+    for phrase in [
+        "published under the predecessor name",
+        "publié sous le nom antérieur",
+        "does not show equity-group representation",
+        "ne montre pas la représentation par groupe d’équité",
+        "<td>SA</td>",
+        "<td>OD</td>",
+    ]:
+        assert phrase in pslreb, f"PSLREB preserved wording/value missing: {phrase}"
+
+
     # CANSOFCOM: PR 1034 wording and the unchanged five-question survey block
     # belong in Employee experience, not Overview. The downloadable CSV covers
     # all 171 questions; do not describe the inline table as a harassment table.
@@ -208,7 +274,7 @@ def main():
         "CANSOFCOM registered section order changed"
     )
 
-    print("PASS: seven thin profiles keep employer evidence in its proper section, English and French")
+    print("PASS: ten profiles keep employer evidence in its proper section, English and French")
 
 
 if __name__ == "__main__":
