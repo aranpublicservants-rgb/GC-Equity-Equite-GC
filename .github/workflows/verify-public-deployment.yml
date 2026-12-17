@@ -53,24 +53,34 @@ jobs:
           }
           def test(item):
               path, marker = item
-              url = base + path + '?verification=' + str(int(time.time()))
-              try:
-                  req = urllib.request.Request(url, headers={'User-Agent':'GC Equity public deployment verification','Cache-Control':'no-cache'})
-                  with urllib.request.urlopen(req, timeout=30) as r:
-                      body = r.read()
-                      status = r.status
-                  digest = hashlib.sha256(body).hexdigest()
-                  local = root / path
-                  if marker:
-                      ok = status == 200 and marker.encode() in body
-                      reason = 'expected HTML marker' if ok else 'missing expected marker'
-                  else:
-                      expected = hashlib.sha256(local.read_bytes()).hexdigest()
-                      ok = status == 200 and digest == expected
-                      reason = 'byte-identical to checkout' if ok else 'live asset differs from current main; possible deployment lag'
-                  return {'path':path or 'home', 'status':status, 'bytes':len(body),'sha256':digest,'ok':ok,'reason':reason}
-              except Exception as e:
-                  return {'path':path or 'home','ok':False,'reason':str(e)}
+              # Pages can briefly return 503 or serve the previous deployment
+              # while a new deployment propagates. Retry those transient states,
+              # but keep the final marker and byte-identical assertions unchanged.
+              for attempt in range(1, 6):
+                  url = base + path + '?verification=' + str(int(time.time())) + '-' + str(attempt)
+                  try:
+                      req = urllib.request.Request(url, headers={'User-Agent':'GC Equity public deployment verification','Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req, timeout=30) as r:
+                          body = r.read()
+                          status = r.status
+                      digest = hashlib.sha256(body).hexdigest()
+                      local = root / path
+                      if marker:
+                          ok = status == 200 and marker.encode() in body
+                          reason = 'expected HTML marker' if ok else 'missing expected marker'
+                      else:
+                          expected = hashlib.sha256(local.read_bytes()).hexdigest()
+                          ok = status == 200 and digest == expected
+                          reason = 'byte-identical to checkout' if ok else 'live asset differs from current main; possible deployment lag'
+                      result = {'path':path or 'home', 'status':status, 'bytes':len(body),'sha256':digest,'ok':ok,'reason':reason,'attempt':attempt}
+                  except urllib.error.HTTPError as e:
+                      result = {'path':path or 'home','status':e.code,'ok':False,'reason':str(e),'attempt':attempt}
+                  except Exception as e:
+                      result = {'path':path or 'home','ok':False,'reason':str(e),'attempt':attempt}
+                  if result['ok'] or attempt == 5:
+                      return result
+                  print('LIVE RETRY:', json.dumps(result), flush=True)
+                  time.sleep(attempt * 5)
           with ThreadPoolExecutor(max_workers=4) as pool:
               results = list(pool.map(test, paths.items()))
           for r in results:
@@ -81,51 +91,108 @@ jobs:
           PY
       - name: Install headless browser
         run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          # The pinned Ubuntu runner normally has Chromium's system libraries.
+          # Avoid apt (and unrelated third-party repositories) when the browser
+          # launches; fall back to Playwright's dependency installer if it does not.
+          npx playwright install chromium
+          if ! node -e "const {chromium}=require('playwright'); (async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox']}); await browser.close();})().catch(error=>{console.error(error); process.exit(1);});"; then
+            for attempt in 1 2 3; do
+              echo "Installing Chromium system dependencies (attempt $attempt of 3)"
+              if npx playwright install --with-deps chromium; then
+                break
+              fi
+              if [ "$attempt" = 3 ]; then
+                exit 1
+              fi
+              sleep $((attempt * 10))
+            done
+          fi
       - name: Verify historical trend rendering on the public site
         run: |
           node <<'JS'
           const {chromium}=require('playwright');
           const assert=require('node:assert/strict');
           const base='https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/';
+          const cases=[
+            ['women-and-gender-equality-canada','en',1366],
+            ['women-and-gender-equality-canada','fr',390],
+            ['canada-school-of-public-service','en',1366],
+            ['canada-school-of-public-service','fr',390],
+            ['isc','en',1366],
+            ['dnd','fr',390]
+          ];
+          const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+          function isTransient(error,status){
+            if(status===408||status===429||status>=500) return true;
+            return error?.name==='TimeoutError'||/net::|ERR_|socket|timed out|timeout|navigation/i.test(error?.message||'');
+          }
+          async function checkCase(browser,org,lang,width,attempt){
+            const ctx=await browser.newContext({viewport:{width,height:850}});
+            const diagnostics={org,lang,width,attempt,status:null,pageErrors:[],consoleErrors:[],requestFailures:[],trendResponses:[]};
+            try {
+              const page=await ctx.newPage();
+              page.on('pageerror',e=>diagnostics.pageErrors.push(e.message));
+              page.on('console',message=>{if(message.type()==='error') diagnostics.consoleErrors.push(message.text());});
+              page.on('requestfailed',request=>diagnostics.requestFailures.push({url:request.url(),error:request.failure()?.errorText||'unknown'}));
+              page.on('response',response=>{
+                if(/department-(?:survey|group)-trends/.test(response.url())) diagnostics.trendResponses.push({url:response.url(),status:response.status()});
+              });
+              const response=await page.goto(base+org+'/?lang='+lang+'&verification='+Date.now()+'-'+attempt,{waitUntil:'domcontentloaded',timeout:45000});
+              diagnostics.status=response?.status()??null;
+              assert.equal(diagnostics.status,200);
+              const root=page.locator('#lang-'+lang);
+              const overall=root.locator('.dp-trend').first();
+              const groups=root.locator('.dp-group-trends').first();
+              await overall.waitFor({state:'visible',timeout:30000});
+              await groups.waitFor({state:'visible',timeout:30000});
+              assert.match(await overall.innerText(),/2008|2011|2014|2017/);
+              assert.match(await groups.innerText(),lang==='fr'?/Résultats au fil du temps/:/Results over time/);
+              assert.equal(await root.locator('section').evaluateAll(els=>els.filter(e=>e.querySelectorAll('.dp-trend').length>1||e.querySelectorAll('.dp-group-trends').length>1).length),0,'duplicate historical tables');
+              if(org==='women-and-gender-equality-canada'){
+                assert.match(await overall.innerText(),lang==='fr'?/libellé|formulation/:/wording/);
+                const row=overall.locator('tr').filter({hasText:/Question 43[.\s]/}).first();
+                await row.waitFor({timeout:10000});
+                assert.match(await row.innerText(),/53\s*%/,'reviewed 2011 figure is visible');
+              }
+              assert.deepEqual(diagnostics.pageErrors,[]);
+              console.log('PASS LIVE BROWSER:',org,lang,width,'attempt',attempt);
+            } catch(error) {
+              try {
+                diagnostics.dom=await ctx.pages()[0]?.evaluate(lang=>{
+                  const root=document.querySelector('#lang-'+lang);
+                  return {
+                    rootFound:Boolean(root),
+                    rootHidden:root?.hidden??null,
+                    overallCount:root?.querySelectorAll('.dp-trend').length??null,
+                    groupCount:root?.querySelectorAll('.dp-group-trends').length??null,
+                    experienceFound:Boolean(document.getElementById(lang==='fr'?'experience-fr':'experience')),
+                    trendScripts:[...document.querySelectorAll('script[src*="department-trends.js"]')].map(script=>({src:script.src,org:script.dataset.org||null}))
+                  };
+                },lang);
+              } catch {}
+              error.diagnostics=diagnostics;
+              throw error;
+            } finally {await ctx.close();}
+          }
           (async()=>{
             const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
             try {
-              for (const [org,lang,width] of [
-                ['women-and-gender-equality-canada','en',1366],
-                ['women-and-gender-equality-canada','fr',390],
-                ['canada-school-of-public-service','en',1366],
-                ['canada-school-of-public-service','fr',390],
-                ['isc','en',1366],
-                ['dnd','fr',390]
-              ]) {
-                const ctx=await browser.newContext({viewport:{width,height:850}});
-                try {
-                  const page=await ctx.newPage();
-                  const errors=[];page.on('pageerror',e=>errors.push(e.message));
-                  const response=await page.goto(base+org+'/?lang='+lang+'&verification='+Date.now(),{waitUntil:'domcontentloaded',timeout:60000});
-                  assert.equal(response.status(),200);
-                  const root=page.locator('#lang-'+lang);
-                  const overall=root.locator('.dp-trend').first();
-                  const groups=root.locator('.dp-group-trends').first();
-                  await overall.waitFor({state:'visible',timeout:45000});
-                  await groups.waitFor({state:'visible',timeout:45000});
-                  assert.match(await overall.innerText(),/2008|2011|2014|2017/);
-                  assert.match(await groups.innerText(),lang==='fr'?/Résultats au fil du temps/:/Results over time/);
-                  assert.equal(await root.locator('section').evaluateAll(els=>els.filter(e=>e.querySelectorAll('.dp-trend').length>1||e.querySelectorAll('.dp-group-trends').length>1).length),0,'duplicate historical tables');
-                  if(org==='women-and-gender-equality-canada'){
-                    assert.match(await overall.innerText(),lang==='fr'?/libellé|formulation/:/wording/);
-                    const row=overall.locator('tr').filter({hasText:/Question 43[.\s]/}).first();
-                    await row.waitFor({timeout:10000});
-                    assert.match(await row.innerText(),/53\s*%/,'reviewed 2011 figure is visible');
+              for(const [org,lang,width] of cases){
+                for(let attempt=1;attempt<=3;attempt++){
+                  try {
+                    await checkCase(browser,org,lang,width,attempt);
+                    break;
+                  } catch(error) {
+                    const status=error.diagnostics?.status;
+                    console.error('LIVE BROWSER ATTEMPT FAILED:',JSON.stringify({org,lang,width,attempt,error:error.message,diagnostics:error.diagnostics}));
+                    if(attempt===3||!isTransient(error,status)) throw error;
+                    await sleep(attempt*5000);
                   }
-                  assert.deepEqual(errors,[]);
-                  console.log('PASS LIVE BROWSER:',org,lang,width);
-                } finally {await ctx.close();}
+                }
               }
             } finally {await browser.close();}
-          })().catch(e=>{console.error(e);process.exitCode=1});
+          })().catch(e=>{console.error(e);if(e.diagnostics) console.error('FINAL LIVE BROWSER DIAGNOSTICS:',JSON.stringify(e.diagnostics));process.exitCode=1});
           JS
       - name: Open or update the live check issue
         if: failure() && github.event_name == 'deployment_status'
