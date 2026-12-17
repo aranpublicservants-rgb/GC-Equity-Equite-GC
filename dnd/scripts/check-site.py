@@ -103,6 +103,33 @@ for lang in ('en','fr'):
  assert misconduct[9][2]=='38'
  assert ('28 suspensions' in block) if lang=='en' else ('28 suspensions' in block)
  print(f'PASS: {lang} DND civilian wrongful-behaviour tables, {count} rows, {len(tables)} downloads')
+# Check every displayed 2025-2026 DND civilian wrongful-behaviour row against its adjacent CSV.
+for lang in ('en','fr'):
+ block=html.split('<!-- civilian-wrongful-behaviours-2025-2026-'+lang+' -->')[1].split('<!-- /civilian-wrongful-behaviours-2025-2026 -->')[0]
+ tables=re.findall(r'<table>(.*?)</table></div><p><a href="(data/civilian-wrongful-behaviours/[^"]+)"',block,re.S)
+ expected=["received-internal-external-2025-2026","internal-summary-2025-2026","year-variation-2025-2026","closed-view-2025-2026","harassment-occurrences-2025-2026","harassment-grievances-2025-2026","discrimination-2025-2026","wrongdoing-2025-2026","misconduct-2025-2026","staffing-complaints-2025-2026","conflicts-of-interest-2025-2026"]
+ assert len(tables)==len(set(path for _,path in tables))==11
+ assert [path for _,path in tables]==[f'data/civilian-wrongful-behaviours/{name}-{lang}.csv' for name in expected]
+ count=0
+ for table,path in tables:
+  assert path.endswith('-'+lang+'.csv')
+  with (R/path).open(encoding='utf-8-sig',newline='') as stream:
+   data=list(csv.reader(stream))
+  cells=[[unescape(cell) for cell in re.findall(r'<t[hd][^>]*>(.*?)</t[hd]>',row)] for row in re.findall(r'<tr>(.*?)</tr>',table)]
+  assert cells==[row[:-3] for row in data],path
+  assert all(row[-3]==unescape(table.split('</caption>')[0].split('<caption>')[1]) and row[-2].startswith('https://') and row[-1] for row in data[1:])
+  count+=len(data)-1
+ assert count==142
+ assert [len(list(csv.reader((R/path).read_text(encoding='utf-8-sig').splitlines())))-1 for _,path in tables]==[10,7,1,3,25,12,17,15,11,34,7]
+ received=list(csv.reader((R/f'data/civilian-wrongful-behaviours/received-internal-external-2025-2026-{lang}.csv').read_text(encoding='utf-8-sig').splitlines()))
+ summary=list(csv.reader((R/f'data/civilian-wrongful-behaviours/internal-summary-2025-2026-{lang}.csv').read_text(encoding='utf-8-sig').splitlines()))
+ wrongdoing=list(csv.reader((R/f'data/civilian-wrongful-behaviours/wrongdoing-2025-2026-{lang}.csv').read_text(encoding='utf-8-sig').splitlines()))
+ assert received[8][2]==('No data' if lang=='en' else 'Aucune donnée')
+ assert received[9][2]==('No data' if lang=='en' else 'Aucune donnée')
+ assert summary[3][3]==''
+ assert wrongdoing[3][2]=='21'
+ assert ('about 31%' in block) if lang=='en' else ('environ 31 %' in block)
+ print(f'PASS: {lang} 2025-2026 DND civilian wrongful-behaviour tables, {count} rows, {len(tables)} downloads')
 for link in page.links:
  if link.startswith('#'):assert link[1:] in page.ids,link
  elif link and not link.startswith(('https:','http:','mailto:')):assert (R/link.split('?')[0]).exists(),link
