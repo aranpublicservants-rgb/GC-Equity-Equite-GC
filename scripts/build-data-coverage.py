@@ -238,7 +238,7 @@ def block(lang):
             sep = ': ' if lang == 'en' else ' : '
             o.append(f'<li>{e(r["id"])}{sep}{e(label_text)}. <a href="{e(r["source"])}">' + ('Publisher source' if lang == 'en' else 'Source de l’éditeur') + '</a></li>')
         o.append('</ul>')
-    o.append(f'<h2>{e(t["h_lim"])}</h2><ul>' + ''.join(f'<li>{e(x)}</li>' for x in t['lims']) + '</ul></div>')
+    o.append(f'<h2 id="limits-{lang}">{e(t["h_lim"])}</h2><ul>' + ''.join(f'<li>{e(x)}</li>' for x in t['lims']) + '</ul></div>')
     return '\n'.join(o)
 
 
@@ -253,12 +253,13 @@ page = f'''<!doctype html>
 <link rel="stylesheet" href="./gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="./gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script><link rel="stylesheet" href="assets/aran-shell.css?v=20261216-polish1" data-gce-aran="aran-shell.css">
 <link rel="stylesheet" href="assets/aran-design.css?v=20261216-brand1" data-gce-aran="aran-design.css">
 <link rel="stylesheet" href="assets/aran-pages.css?v=20261216-polish2" data-gce-aran="aran-pages.css">
+<link rel="stylesheet" href="gc-aran-reference-readers.css?v=20261216-1">
 <script src="assets/aran-shell.js?v=20261216-brand1" defer data-gce-aran-shell="js"></script>
 <style id="coverage-return-target">#main>.gce-return-to-start>a{{display:inline-flex;align-items:center;min-block-size:44px;padding-inline:.25rem}}</style>
 <link rel="stylesheet" href="assets/evidence-review.css?v=ed7d860ee">
 <script src="assets/evidence-review.js?v=20261213-fold" defer></script>
 </head>
-<body class="gce-aran gce-aran-pages"><main id="main">
+<body class="gce-aran gce-aran-pages gce-aran-reference-reader gce-aran-coverage"><main id="main">
 <p><a id="lang-switch" href="?lang=fr" hreflang="fr" lang="fr">Français</a> · <a href="#evidence-review" data-en="Evidence quality review: 50 checks" data-fr="Examen de la qualité des données : 50 vérifications">Evidence quality review: 50 checks</a></p>
 {block("en")}
 {block("fr")}
