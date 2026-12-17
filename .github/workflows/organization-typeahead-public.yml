@@ -1,0 +1,90 @@
+name: Public department type-ahead verification
+on:
+  workflow_run:
+    workflows: ["Verify public website deployment"]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  scope:
+    if: >-
+      github.repository == 'aranpublicservants-rgb/GC-Equity-Equite-GC' &&
+      github.run_attempt == 1 &&
+      github.event.workflow_run.run_attempt == 1 &&
+      github.event.workflow_run.event == 'deployment_status' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    outputs:
+      verify: ${{ steps.scope.outputs.verify }}
+    env:
+      GCE_DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - id: scope
+        name: Accept only the exact introductory release
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GCE_DEPLOYED_SHA"
+          script=tests/organization-typeahead/public.cjs
+          if test "$(git rev-parse HEAD^)" = "2ccf5b7fdf71f2ae763beb52ff6c0b117cc6b5b8" \
+            && ! git cat-file -e "HEAD^:$script" 2>/dev/null \
+            && test "$(git rev-parse HEAD:tests/organization-typeahead/public.cjs)" = "86c8e4e78d0cecd94f599e884e12b366a6a103a6" \
+            && test "$(git rev-parse HEAD:tests/organization-typeahead/case.cjs)" = "aaa91e54448f8b1c7b95c80a59a1103c2124ce37" \
+            && test "$(git rev-parse HEAD:tests/p18-isc-indigenous-local/receipt.cjs)" = "8567cf0e21a094683c6bd5319f3c568bee2fb053" \
+            && test "$(git rev-parse HEAD:tests/p18-serial-local/serial-browser.cjs)" = "0dab5281f25af575722c6fb2f23dce03cd5148d4" \
+            && test "$(git rev-parse HEAD:index.html)" = "5aea0e1e282d01e92b3d76488d88188b3923e0f8" \
+            && test "$(git rev-parse HEAD:organizations.html)" = "52e2e31eefb99d7db95d0b2cba040f84d65a4f0e" \
+            && test "$(git rev-parse HEAD:assets/gc-organization-profile-finder.js)" = "57c0dfe4ccf5528ae82940ede0e05b2ad492c831" \
+            && test "$(git rev-parse HEAD:assets/organization-acronyms.json)" = "0787494d2d985611d6b8a9fbad4d6a10af7dee51" \
+            && test "$(git rev-parse HEAD:branch-equity.html)" = "fb62090e5b25e90838fca4b980c3115c0439a505" \
+            && test "$(git rev-parse HEAD:assets/branch-q65-gaps.js)" = "78c1a17fd34cbba569cf5d1f612276e9854c1174" \
+            && test "$(git rev-parse HEAD:assets/branch-q65-gaps.json)" = "822febc55b68564378ed1ef4a13a816284eb019d" \
+            && test "$(git rev-parse HEAD:assets/data-visuals.js)" = "cd5b41d911fffe27f40984d620cdc1c3c882ad92" \
+            && test "$(git rev-parse HEAD:tests/branch-equity-plain/case.cjs)" = "b58fc216e64a65b6431b8a7d2598368de8ae2439" \
+            && test "$(git rev-parse HEAD:tests/branch-equity-plain/ranked-public.cjs)" = "cd433d680fdd7144e3473294f4052132b947482c" \
+            && test "$(git rev-parse HEAD:assets/department-pages.json)" = "b2ec5c0b8cec323189b1c7a05253a25c3379262e"; then
+            echo "verify=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "verify=false" >> "$GITHUB_OUTPUT"
+          fi
+  verify-once:
+    permissions:
+      actions: read
+      contents: read
+    needs: scope
+    if: needs.scope.outputs.verify == 'true'
+    concurrency:
+      group: gc-equity-p18-public-browser
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GCE_DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
+      GCE_PRIOR_CHECK_ID: ${{ github.event.workflow_run.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Require the exact signed main and its successful Pages deployment
+        env:
+          GCE_METADATA_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$GCE_DEPLOYED_SHA"
+          node tests/p18-isc-indigenous-local/receipt.cjs
+      - name: Install the pinned Chromium runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Verify the live branch rankings on this same signed release
+        run: node tests/branch-equity-plain/ranked-public.cjs
+      - name: Verify the exact live department suggestions
+        run: node tests/organization-typeahead/public.cjs

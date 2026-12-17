@@ -44,7 +44,7 @@ async function test(){
     assert.equal(await page.locator('a.skip-link[href="#main"]').count(),1);
     assert.equal(await page.locator('#gce-global-shell').count(),1);
     assert.equal(await page.locator('main>.hero #t-warning').count(),1);
-    assert.ok(await page.locator('main>.hero a[href*="./companion/"]').first().isVisible() || await page.locator('#t-hero1').isVisible());
+    assert.ok(await page.locator('main>.hero a[href*="#guided-support"]').first().isVisible() || await page.locator('#t-hero1').isVisible());
     assert.ok(await page.locator('#start a[href*="./cases/"]').count() || await page.locator('#start a[href*="/recourse/cases/"]').count());
     const filter=page.locator('#search');
     await filter.fill(lang==='fr'?'racisme':'racism');

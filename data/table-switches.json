@@ -240,6 +240,188 @@
           ]
         ]
       }
+    ],
+    "accessibility-inclusion/disability-data.html": [
+      {
+        "id": "disability-flows-en",
+        "legendEn": "Show",
+        "legendFr": "Afficher",
+        "tables": [
+          [
+            "table-caption-15",
+            "Hires",
+            "Embauches"
+          ],
+          [
+            "table-caption-16",
+            "Promotions",
+            "Promotions"
+          ],
+          [
+            "table-caption-17",
+            "Departures",
+            "Départs"
+          ]
+        ]
+      },
+      {
+        "id": "disability-flows-fr",
+        "legendEn": "Show",
+        "legendFr": "Afficher",
+        "tables": [
+          [
+            "table-caption-18",
+            "Hires",
+            "Embauches"
+          ],
+          [
+            "table-caption-19",
+            "Promotions",
+            "Promotions"
+          ],
+          [
+            "table-caption-20",
+            "Departures",
+            "Départs"
+          ]
+        ]
+      },
+      {
+        "id": "disability-profile-en",
+        "legendEn": "Show representation by",
+        "legendFr": "Afficher la représentation par",
+        "tables": [
+          [
+            "table-caption-23",
+            "Region",
+            "Région"
+          ],
+          [
+            "table-caption-24",
+            "Occupational category",
+            "Catégorie professionnelle"
+          ],
+          [
+            "table-caption-25",
+            "Occupational group",
+            "Groupe professionnel"
+          ]
+        ]
+      },
+      {
+        "id": "disability-profile-fr",
+        "legendEn": "Show representation by",
+        "legendFr": "Afficher la représentation par",
+        "tables": [
+          [
+            "table-caption-26",
+            "Region",
+            "Région"
+          ],
+          [
+            "table-caption-27",
+            "Occupational category",
+            "Catégorie professionnelle"
+          ],
+          [
+            "table-caption-28",
+            "Occupational group",
+            "Groupe professionnel"
+          ]
+        ]
+      }
+    ],
+    "dfo/index.html": [
+      {
+        "id": "dfo-staffing-flows-en",
+        "legendEn": "Show staffing results for",
+        "legendFr": "Afficher les résultats de dotation pour",
+        "tables": [
+          [
+            "caption-en-7",
+            "Indigenous peoples",
+            "Peuples autochtones"
+          ],
+          [
+            "caption-en-8",
+            "Persons with disabilities",
+            "Personnes en situation de handicap"
+          ],
+          [
+            "caption-en-9",
+            "Visible minorities",
+            "Minorités visibles"
+          ],
+          [
+            "caption-en-10",
+            "Women",
+            "Femmes"
+          ]
+        ]
+      },
+      {
+        "id": "dfo-staffing-flows-fr",
+        "legendEn": "Show staffing results for",
+        "legendFr": "Afficher les résultats de dotation pour",
+        "tables": [
+          [
+            "caption-fr-7",
+            "Indigenous peoples",
+            "Peuples autochtones"
+          ],
+          [
+            "caption-fr-8",
+            "Persons with disabilities",
+            "Personnes en situation de handicap"
+          ],
+          [
+            "caption-fr-9",
+            "Visible minorities",
+            "Minorités visibles"
+          ],
+          [
+            "caption-fr-10",
+            "Women",
+            "Femmes"
+          ]
+        ]
+      }
+    ],
+    "dnd/index.html": [
+      {
+        "id": "dnd-civilian-subgroups-en",
+        "legendEn": "Show civilian subgroups for",
+        "legendFr": "Afficher les sous-groupes civils pour",
+        "tables": [
+          [
+            "dnd-caption-4",
+            "Indigenous peoples",
+            "Peuples autochtones"
+          ],
+          [
+            "dnd-caption-5",
+            "Racialized employees",
+            "Employés racisés"
+          ]
+        ]
+      },
+      {
+        "id": "dnd-civilian-subgroups-fr",
+        "legendEn": "Show civilian subgroups for",
+        "legendFr": "Afficher les sous-groupes civils pour",
+        "tables": [
+          [
+            "dnd-caption-30",
+            "Indigenous peoples",
+            "Peuples autochtones"
+          ],
+          [
+            "dnd-caption-31",
+            "Racialized employees",
+            "Employés racisés"
+          ]
+        ]
+      }
     ]
   }
 }

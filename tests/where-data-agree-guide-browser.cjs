@@ -1,4 +1,4 @@
-/* Checks for the guide page: language blocks, accessibility, no horizontal scrolling, and that every group link opens the right table.
+/* Checks for the guide section of Where the data agree (folded in from where-data-agree-guide.html on December 13, 2026): language blocks, accessibility, no horizontal scrolling, and that every group link opens the right table.
    Run: npm install --no-save playwright axe-core, then node tests/where-data-agree-guide-browser.cjs
    CHROME_PATH may name a local Chrome or Chromium. */
 const { chromium, devices } = require('playwright');
@@ -13,7 +13,7 @@ const server = http.createServer((req, res) => {
 const EM_DASH = String.fromCharCode(8212);
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
-  const origin = 'http://127.0.0.1:' + server.address().port, base = origin + '/where-data-agree-guide.html';
+  const origin = 'http://127.0.0.1:' + server.address().port, base = origin + '/where-data-agree.html';
   const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined, args: ['--no-sandbox'] });
   try {
     for (const mode of [{ name: 'desktop', opts: { viewport: { width: 1366, height: 850 } } }, { name: 'phone', opts: { ...devices['Pixel 5'] } }]) {
@@ -24,7 +24,7 @@ const EM_DASH = String.fromCharCode(8212);
         await page.goto(base + (lang === 'fr' ? '?lang=fr' : ''), { waitUntil: 'networkidle' });
         assert.equal(await page.locator('#wdag-en').isVisible(), lang === 'en', 'English block on ' + label);
         assert.equal(await page.locator('#wdag-fr').isVisible(), lang === 'fr', 'French block on ' + label);
-        const text = await page.locator('main').innerText();
+        const text = await page.locator('#guide').innerText();
         assert.ok(!text.includes(EM_DASH), 'em dash on ' + label);
         if (lang === 'fr') assert.ok(!/ [:%;?!]/.test(text), 'French spacing on ' + label);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 2), false, label + ' must reflow');
@@ -45,7 +45,7 @@ const EM_DASH = String.fromCharCode(8212);
           await p2.close();
         }
         await page.close();
-        console.log('PASS: where-data-agree-guide.html, ' + label);
+        console.log('PASS: where-data-agree.html guide section, ' + label);
       }
       await ctx.close();
     }

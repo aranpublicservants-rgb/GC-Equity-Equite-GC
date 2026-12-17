@@ -1,5 +1,6 @@
 /* Test the exact checked-in findings, routing and briefing code without model downloads. */
 const {test}=require('node:test');
+const {loadNamedDestinationContract}=require('../scripts/resolve-named-destination-migrations.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -67,9 +68,10 @@ test('Plain-language English and French paraphrases route to the right resource'
 
 
 test('Frozen exact named destinations: canonical paths, both languages, ambiguity and negative controls',()=>{
- const a=api(),fixture=json('scripts/keyword-search-named-destinations-2026-11-30.json'),directory=json('website-directory/routes.json');
+ const a=api(),directory=json('website-directory/routes.json');
+ const {fixture,resolve}=loadNamedDestinationContract(root,registry,directory);
  const exact=a.exactNavigationMap(registry,directory);
- for(const [lang,q,expected] of fixture.cases){const d=exact.get(a.norm(q));assert.ok(d,lang+': '+q);assert.equal(d.url,expected,q);assert.ok(a.allowed(d),q);assert.ok(fs.existsSync(path.join(root,expected.endsWith('/')?expected+'index.html':expected)),q+' missing route');assert.equal(a.preferExact([{url:'index.html'}],d)[0].url,expected,q);}
+ for(const [lang,q,frozen] of fixture.cases){const expected=resolve(lang,q,frozen)?.to??frozen;const d=exact.get(a.norm(q));assert.ok(d,lang+': '+q);assert.equal(d.url,expected,q);assert.ok(a.allowed(d),q);const route=expected.split(/[?#]/,1)[0];assert.ok(fs.existsSync(path.join(root,route.endsWith('/')?route+'index.html':route)),q+' missing route');assert.equal(a.preferExact([{url:'index.html'}],d)[0].url,expected,q);}
  for(const {q} of fixture.ambiguous)assert.equal(exact.get(a.norm(q)),undefined,q+' ambiguous');
  for(const q of fixture.negative)assert.equal(exact.get(a.norm(q)),undefined,q+' negative control');
 });

@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
  for(const lang of ['en','fr'])for(const width of [1280,390]){
   const ctx=await browser.newContext({viewport:{width,height:900},locale:lang==='fr'?'fr-CA':'en-CA'});await ctx.addInitScript(()=>{try{Object.defineProperty(window,'Summarizer',{configurable:true,value:undefined});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.__gceTestCopied=text}}})}catch{}});
   const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(30000);
-  await p.goto(base+'?lang='+lang,{waitUntil:'domcontentloaded'});await p.locator('#gce-home-ai-guide[href="#gce-supporting-tools"]').click();await p.locator('#gce-assistant-question > summary').click();await p.locator('#gce-local-query').waitFor({state:'visible'});
+  await p.goto(base+'?lang='+lang,{waitUntil:'domcontentloaded'});await p.locator('#gce-home-ai-guide[href="#gce-assistant-question"]').click();await p.locator('#gce-local-query').waitFor({state:'visible'});
   await p.locator('#gce-local-query').fill(lang==='fr'?'mon gestionnaire refuse le télétravail':'my boss will not let me work from home');
   await p.locator('#gce-local-search button[type=submit]').click();
   await p.locator('#gce-local-search ol a[href*="duty-to-accommodate"]').first().waitFor({state:'visible'});
@@ -23,9 +23,15 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
   assert.match(await p.locator('#gce-local-search ol a').first().getAttribute('href'),lang==='fr'?/communities\/black\//:/elections-canada\//);
 
   assert.equal(await p.locator('details#gce-safe-ai').count(),0);
-  await p.locator('#gce-more-home > summary').click();await p.getByRole('button',{name:lang==='fr'?'Voir les extraits clés':'Show key excerpts',exact:true}).click();
-  assert.ok(await p.locator('#gce-more-home .gce-local-panel li').count()>0);
+  const summaryName=lang==='fr'?'Résumer cette page':'Summarize this page';
+  assert.equal(await p.getByRole('heading',{name:summaryName,exact:true,includeHidden:true}).count(),0);
+  await p.goto(base+'website-directory/?lang='+lang,{waitUntil:'domcontentloaded'});
+  await p.locator('#gce-local-tools').waitFor({state:'attached'});
+  assert.equal(await p.getByRole('heading',{name:summaryName,exact:true,includeHidden:true}).count(),0);
   await p.goto(base+'isc/?lang='+lang,{waitUntil:'domcontentloaded'});
+  const summaryPanel=p.locator('.gce-local-panel').filter({has:p.getByRole('heading',{name:summaryName,exact:true})});
+  await summaryPanel.getByRole('button',{name:lang==='fr'?'Voir les extraits clés':'Show key excerpts',exact:true}).click();
+  assert.ok(await summaryPanel.locator('li').count()>0);
   const findings=p.locator('#gce-key-findings');await findings.locator('select').waitFor({state:'visible'});
   const choices=await findings.locator('select option').count();assert.ok(choices>1);
   const rowRef=await findings.locator('.gce-source-row').first().innerText();assert.match(rowRef,/DEPT_E = /);assert.match(rowRef,/DESCRIP_E = /);assert.match(rowRef,/QUESTION = Q\d+/);assert.match(rowRef,/ANSCOUNT/);

@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'racialized-executives/index.html'
+      - 'racialized-executives/section-rail.css'
       - 'tests/ren-reader-flow.cjs'
       - '.github/workflows/ren-reader-flow.yml'
   workflow_dispatch:

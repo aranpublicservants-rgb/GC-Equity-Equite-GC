@@ -1,0 +1,26 @@
+name: Priority 18 staffing age reader loopback
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/p18-staffing-age-local.yml'
+      - 'tests/p18-staffing-age/**'
+permissions:
+  contents: read
+jobs:
+  loopback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the pinned Chromium test runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx --no-install playwright install --with-deps chromium
+      - name: Verify the 2023 national staffing age table on localhost
+        run: node tests/p18-staffing-age/loopback.cjs

@@ -24,13 +24,14 @@ A source link alone is never counted as integrated.
 Run with --check to fail when the committed files are out of date.
 """
 import csv
+import hashlib
 import io
 import json
 import re
 import sys
 import unicodedata
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTER = ROOT / "data/source-register-status.json"
@@ -48,10 +49,13 @@ CATALOG_MIN_IDS = 40
 NOT_READERS = {
     "data/source-register-status.json",
     "data/view-summaries.json",
+    "data/pses-2022-23/workload-organization-routing.json",
     "data/waves-dept-index.json",
     "assets/department-pages.json",
     "data/source-page-coverage.json",
     "data/placements-applied.json",
+    # Shared script also loads on other sites that do not mount the 2023 view.
+    "data/snps-2023-subgroup-barriers.json",
     # Search indexes and download catalogs list sources without showing values.
     "assets/local-search-pages.json",
     "assets/semantic-vectors.json",
@@ -118,6 +122,63 @@ def load_summaries():
     for key, path in reg.items():
         views = json.loads((ROOT / path).read_text(encoding="utf-8")).get("views", {})
         out[key] = {"path": path, "views": {vid: v.get("sourceIds") or [] for vid, v in views.items()}}
+    return out
+
+
+WORKLOAD_ROUTE_REL = "data/pses-2022-23/workload-organization-routing.json"
+WORKLOAD_VALUE_REL = "data/pses-2022-23/workload-comparisons.json"
+
+
+def workload_profile_mounts():
+    """Count only actual canonical GC-0053 profile mounts, never every loader."""
+    route_bytes = (ROOT / WORKLOAD_ROUTE_REL).read_bytes()
+    route = json.loads(route_bytes)
+    value_bytes = (ROOT / WORKLOAD_VALUE_REL).read_bytes()
+    value = json.loads(value_bytes)
+    depth = (ROOT / "assets/department-depth.js").read_text(encoding="utf-8")
+    page_loader = (ROOT / "assets/department-page.js").read_text(encoding="utf-8")
+    reader = (ROOT / "public-service-employee-survey/gc-workload-comparisons.js").read_text(encoding="utf-8")
+    if not (hashlib.sha256(route_bytes).hexdigest() in depth and
+            WORKLOAD_ROUTE_REL in depth and "gc-workload-comparisons.js" in depth and
+            WORKLOAD_VALUE_REL in reader and hashlib.sha256(value_bytes).hexdigest() in reader and
+            "mountDepartmentWorkload" in reader):
+        raise ValueError("GC-0053 canonical route or reader identity has changed")
+    if any(d.get("source") != "GC-0053" or d.get("surveyPeriod") != "2022-23"
+           for d in (route, value)):
+        raise ValueError("GC-0053 has an unexpected source or period")
+    route_map = route["byPath"]
+    source_rows = value["rows"]
+    roster = {r["organizationCode"]: r for r in source_rows}
+    if len(roster) != len(source_rows) or len(set(route_map.values())) != len(route_map):
+        raise ValueError("GC-0053 repeats a publisher or canonical route assignment")
+    norm = lambda x: unicodedata.normalize("NFC", x).replace("’", "'").replace("‘", "'").replace("\u00a0", " ").strip().casefold()
+    profiles = json.loads(DEPT_PAGES.read_text(encoding="utf-8"))["organizations"]
+    canonical = {o["path"]: o for o in profiles}
+    crosswalk = json.loads((ROOT / "data/department-identity-crosswalk.json").read_text(encoding="utf-8"))["organizations"]
+    out = set()
+    for path, code in route_map.items():
+        if not re.fullmatch(r"[a-z0-9-]+/", path) or path not in canonical or type(code) is not int or code <= 0 or code not in roster:
+            raise ValueError(f"GC-0053 route has no canonical publisher row: {path}")
+        row, org = roster[code], canonical[path]
+        name_en, name_fr = map(norm, row["organizationName"])
+        exact = (name_en, name_fr) == (norm(org["en"]), norm(org["fr"]))
+        # CSE's explicit existing published PSES name is supported by the crosswalk.
+        cse = (code == 89 and org["id"] == "communications-security-establishment" and
+               sum(x["en"] == org["en"] and norm(x["fr"]) == name_fr and
+                   name_en in map(norm, x.get("sources", {}).get("psesDetailed", []))
+                   for x in crosswalk) == 1)
+        if not (exact or cse) or any(row[q]["pubLevel1id"] != str(code) for q in ("Q17", "Q72b")):
+            raise ValueError(f"GC-0053 publisher identity does not match {path}")
+        filename = path + "index.html"
+        html = (ROOT / filename).read_text(encoding="utf-8")
+        includes = {resolve(filename, s) for s in SCRIPT_SRC_RE.findall(html)}
+        if not ("assets/department-depth.js" in includes or
+                ("assets/department-page.js" in includes and "department-depth.js" in page_loader)):
+            raise ValueError(f"GC-0053 profile loader not found: {filename}")
+        for heading in ("experience", "experience-fr"):
+            if len(re.findall(r'<h2\b[^>]*\bid="' + heading + '"[^>]*>', html, re.I)) != 1:
+                raise ValueError(f"GC-0053 expected one {heading} section heading: {filename}")
+        out.add(filename)
     return out
 
 
@@ -195,9 +256,241 @@ class Reader:
         return ids
 
 
+# The named inline views show derived data even without a separate reader file.
+# Require both localized static sections, or a shared section with its model.
+BARRIER_DEDICATED_READERS = (
+    ("GC-0067", "pses-2024-gc-0067-age-experiences.csv",
+     ("en-pses-age", "fr-pses-age"), None),
+    ("GC-0069", "pses-2024-gc-0069-occupation/occupation-barriers.csv",
+     ("en-occupational-barriers", "fr-occupational-barriers"), None),
+    ("GC-0069", "pses-2024-gc-0069-occupation/occupation-barriers-additional.csv",
+     ("en-occupational-barriers", "fr-occupational-barriers"), None),
+    ("GC-0071", "pses-2024-gc-0071-work-arrangement-discrimination.csv",
+     ("en-pses-work-arrangements", "fr-pses-work-arrangements"), None),
+    ("GC-0072", "pses-2024-gc-0072-meeting-language-choice.csv",
+     ("en-pses-meeting-language", "fr-pses-meeting-language"), None),
+    ("GC-0072", "pses-2024-gc-0072-q42-position-language.csv",
+     ("en-pses-recourse-by-position-language", "fr-pses-recourse-by-position-language"), None),
+    ("GC-0072", "pses-2024-gc-0072-public-service-roles.csv",
+     ("public-service-roles-and-speaking-up",), "gc-0072-public-service-roles.js"),
+)
+
+
+def named_region_markup(text, anchor):
+    """Return the named block without scanning into a neighboring table."""
+    start = re.search(
+        rf'<(div|section)\b[^>]*\bid="{re.escape(anchor)}"[^>]*>',
+        text, re.I,
+    )
+    if not start:
+        return None
+    tag = start.group(1).lower()
+    depth = 1
+    for token in re.finditer(rf'</?{tag}\b[^>]*>', text[start.end():], re.I):
+        depth += -1 if token.group().startswith("</") else 1
+        if depth == 0:
+            return text[start.end():start.end() + token.start()]
+    return None
+
+
+def barrier_dedicated_evidence(page, text):
+    if page != "barrier-comparisons/index.html":
+        return
+    for sid, filename, anchors, script in BARRIER_DEDICATED_READERS:
+        href = re.escape("../data/" + filename)
+        for anchor in anchors:
+            section_body = named_region_markup(text, anchor)
+            if section_body is None:
+                break
+            linked = re.search(rf'<a\b[^>]*\bhref="{href}"[^>]*>', section_body, re.I)
+            if not linked:
+                break
+            if not script and not re.search(r'<table\b', section_body, re.I):
+                break
+            if script and (
+                'id="service-roles-body"' not in section_body
+                or not re.search(r'<script\b[^>]*\bid="service-roles-data"', text, re.I)
+                or not re.search(rf'<script\b[^>]*\bsrc="[^"]*/{re.escape(script)}(?:\?[^"]*)?"', text, re.I)
+            ):
+                break
+        else:
+            yield sid, "data/" + filename
+
+
+# Compact, checked witnesses for two existing 2024 PSES readers. The publisher
+# shards are not read here; unrelated reader pages are not candidates.
+PSES_NAMED_READERS = {
+    "isc/black-employees/index.html": {
+        "id": "GC-0077", "anchor": "matched-workplace-comparisons",
+        "mount": r'<div\b[^>]*\bdata-mwc-output(?=[\s=>])',
+        "src": "matched-comparisons.js",
+        "script": "isc/black-employees/matched-comparisons.js",
+        "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv",
+        "hosted": "pses-data:pses/pses-2024/EEINFODV",
+        "tokens": (
+            "'GC-0077': ['7f625e97-9d02-4c12-a756-1ddebb50e69f', 'fa2dc381-0d55-44d8-8d1d-3fb2f7f2b9f8'",
+            "sourceId !== config.sourceId", "baseStatus !== config.baseStatus",
+            "fetch(new URL('../data/isc-black-matched-comparisons.json?",
+            "download(active,selected)", "response.json()",
+        ),
+        "inputs": {
+            "isc/data/isc-black-matched-comparisons.json":
+                "8b43f2bc8cc7ee36934f024bb5562b5f72b36f2ea069d1233d6e798847a1a018",
+        },
+    },
+    "branch-equity.html": {
+        "id": "GC-0078", "anchor": "branch-survey",
+        "mount": r'<div\b[^>]*\bid="branch-survey-tool"',
+        "src": "assets/branch-survey-themes.js",
+        "script": "assets/branch-survey-themes.js",
+        "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2024/EELEVEL2ID.csv",
+        "hosted": "pses-data:pses/pses-2024/EELEVEL2ID",
+        "tokens": (
+            'document.getElementById("branch-survey-tool")',
+            'req("assets/department-branch-index.json")',
+            'req("assets/department-branch-definitions.json")',
+            'req("data/pses-2024-branches/"+org.id+".json.gz",controller.signal)',
+            'download("branch-"+state.org+"-"+q.id',
+            'a.download=name+"-"+t("en","fr")+".csv"',
+        ),
+        "inputs": {
+            "assets/department-branch-definitions.json":
+                "1703bc9fff9286fcbe1f26eb34511e4a820303ad894406e391efa1c1ae65a0e0",
+            "assets/department-branch-index.json":
+                "137aec9804ddc9fda5cdd4d7a5b8a27c410048b18fa95e2426866dfebdba1bbd",
+            "data/pses-2024-branches/17.json.gz":
+                "adb11061e1e15232cc961d2a6c12857d83d51dd9e49039b62e71b8d3266ad687",
+        },
+    },
+}
+
+
+def pses_named_evidence(page, text, sources_by_id):
+    spec = PSES_NAMED_READERS.get(page)
+    if spec is None:
+        return ()
+    sid = spec["id"]
+
+    def unverified(reason):
+        print(f"{sid} {page}: named reader not counted ({reason}); "
+              "existing catalogue checks still apply", file=sys.stderr)
+        return ()
+
+    record = sources_by_id.get(sid, {})
+    if (record.get("source") != spec["source"] or record.get("approved") is not True
+            or record.get("verified") != "partition-manifest-hash" or record.get("excluded")
+            or spec["hosted"] not in (record.get("hosted") or ())):
+        return unverified("publisher source or verified register scope changed")
+    markup = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    block = named_region_markup(markup, spec["anchor"])
+    if block is None or not re.search(spec["mount"], block):
+        return unverified("named section or reader mount missing")
+    if not re.search(rf'<script\b[^>]*\bsrc="{re.escape(spec["src"])}(?:\?[^"]*)?"', markup):
+        return unverified("dedicated reader not included")
+    try:
+        reader = (ROOT / spec["script"]).read_text(encoding="utf-8")
+        if not all(token in reader for token in spec["tokens"]):
+            return unverified("reader data or scoped CSV path changed")
+        for path, digest in spec["inputs"].items():
+            if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
+                return unverified(f"derived witness changed: {path}")
+    except (OSError, UnicodeError) as exc:
+        return unverified(f"reader or derived witness unavailable: {getattr(exc, 'filename', None) or 'invalid UTF-8'}")
+    return tuple((sid, path) for path in spec["inputs"])
+
+
+SNPS_2023_STAFFING_SUBGROUPS = {
+    "region2023": ("GC-0127", "da13eb88b53a378dcace546ab441cf9bafb52b1d5a9c4fca74de436f50b38e61"),
+    "religion2023": ("GC-0139", "8acfef7da2dcb1eadbc80e44183bfe5786b5c8b955ad73d572e49c7880c97c22"),
+    "vmsub2023": ("GC-0140", "33809db95412f1d30e8b5052c91fde71f6fbdfbd5ab927b8aa3d6339e927dffe"),
+    "disability2023": ("GC-0142", "d96f1458e045eda0e167fe5390ba28898e67c7312584927f4b5282b5180dffe3"),
+}
+
+
+def snps_2023_staffing_evidence(page, text, sources_by_id):
+    """Count the exact historical options on Staffing, not links or other mounts."""
+    if page != "staffing.html":
+        return ()
+    markup = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    tag = re.search(r'<section\b[^>]*\bid="snps-wave1-subgroups"[^>]*>', markup)
+    if not tag or named_region_markup(markup, "snps-wave1-subgroups") is None:
+        return ()
+    views = re.search(r'\bdata-gce-w1-views="([^"]+)"', tag.group())
+    if views is None or not re.search(
+        r'<script\b[^>]*\bsrc="assets/snps-wave1-subgroups\.js(?:\?[^"]*)?"', markup
+    ):
+        return ()
+    active = set(views.group(1).split(","))
+    path = "data/snps-2023-subgroup-barriers.json"
+    digest = "e5f888911412dcb370265ceaa38ed5d34bfa642a19e41d9b9694c8f84ab81346"
+    try:
+        raw = (ROOT / path).read_bytes()
+        js = (ROOT / "assets/snps-wave1-subgroups.js").read_text(encoding="utf-8")
+        if hashlib.sha256(raw).hexdigest() != digest or not all(
+            token in js for token in (path, digest, "function renderHistorical()", "exportData(false)", "exportData(true)")
+        ):
+            return ()
+    except (OSError, UnicodeError):
+        return ()
+    witnessed = []
+    # This is a catalogue identity check, not an analysis of the raw survey.
+    # Match structured register fields rather than cite the common landing
+    # address as a source for every file in that release.
+    for view, (sid, expected_archive) in SNPS_2023_STAFFING_SUBGROUPS.items():
+        source = sources_by_id.get(sid, {})
+        address = urlsplit(source.get("source") or "")
+        archive_ids = {hashlib.sha256(h.encode()).hexdigest() for h in (source.get("hosted") or ())}
+        if (view in active and f'{view}: {{ kind: "history",' in js and source.get("approved") is True
+                and address.scheme == "https" and address.netloc == "open.canada.ca"
+                and address.path.split("/") == ["", "data", "en", "dataset", "88f45a5c-bc57-4483-bc85-2c19bc342039"]
+                and not address.query and not address.fragment
+                and source.get("verified") == "sha256-recorded-at-download" and not source.get("excluded")
+                and expected_archive in archive_ids):
+            witnessed.append((sid, path))
+    return tuple(witnessed)
+
+
+# This table is built inline, so it has no reader script for the crawler to find.
+WOMEN_EXECUTIVE_ARCHIVE_HASHES = {
+    "en": "f65980011853eaef007c555d8edf131c8a5022af7013e5ab6e2426cc19a05e5e",
+    "fr": "b42b97fcd6018719196a917c32b7ffa779de8989131098e864c1668dd732a2f4",
+}
+
+
+def women_executive_evidence(page, text):
+    if page != "women-femmes/index.html":
+        return ()
+    block = named_region_markup(text, "women-gc0350-2026")
+    if not block or not re.search(r'<table\b[^>]*\bid="women-gc0350-table"[^>]*>', block):
+        return ()
+    sources = []
+    for locale, expected in WOMEN_EXECUTIVE_ARCHIVE_HASHES.items():
+        # Read the archive link from the page. The catalogue code is not an
+        # analysis of the figures and should not claim use of the raw source.
+        line = re.search(rf'<span\b[^>]*\blang="{locale}-CA"[^>]*>[^<]*'
+                         r'<a\b[^>]*\bhref="(\.\./data/register-gaps-2026-11/'
+                         r'u-[a-f0-9]+/[^"/]+\.csv\.gz)"\s+download\b[^>]*>', block)
+        if not line:
+            return ()
+        source = resolve(page, line.group(1))
+        if not source or not (ROOT / source).is_file():
+            return ()
+        if hashlib.sha256((ROOT / source).read_bytes()).hexdigest() != expected:
+            return ()
+        if not re.search(
+            rf'<a\b[^>]*\blang="{locale}-CA"[^>]*\bdownload="[^"]+\.csv"'
+            r'[^>]*\bhref="data:text/csv;charset=utf-8;base64,[A-Za-z0-9+/]+=*"',
+            block,
+        ):
+            return ()
+        sources.append(source)
+    return tuple(sorted(sources))
+
+
 def build():
     register = json.loads(REGISTER.read_text(encoding="utf-8"))
     rows = register["rows"]
+    sources_by_id = {r["id"]: r for r in rows}
     holds = json.loads(HOLDS.read_text(encoding="utf-8")).get("holds", {}) if HOLDS.exists() else {}
     summaries = load_summaries()
     view_sources = {(k, vid): ids for k, s in summaries.items() for vid, ids in s["views"].items()}
@@ -214,6 +507,7 @@ def build():
 
     reader = Reader([s["path"] for s in summaries.values()])
     dept_views = dept_auto_views()
+    workload_mounts = workload_profile_mounts()
     catalogs = set()
     rel_map = {}  # (source, page) -> {status: [evidence]}
 
@@ -241,6 +535,9 @@ def build():
                 for sid in view_sources.get((w, v), []):
                     add(sid, page, "Integrated", f"{w}:{v} (department profile)")
 
+        if page in workload_mounts:
+            add("GC-0053", page, "Integrated", WORKLOAD_VALUE_REL + " (department profile)")
+
         # Dedicated readers: page scripts and inline code.
         data_refs = {m.group(1) for m in DATA_REF_RE.finditer(re.sub(r"\bhref=\"[^\"]*\"", "", text))}
         data_refs = {resolve(page, d) if not d.startswith(("data/", "assets/")) else d for d in data_refs}
@@ -257,6 +554,19 @@ def build():
                 continue
             for sid in ids:
                 add(sid, page, "Integrated (dedicated)", d)
+
+        for sid, data_path in barrier_dedicated_evidence(page, text):
+            if (ROOT / data_path).is_file():
+                add(sid, page, "Integrated (dedicated)", data_path)
+
+        for sid, data_path in pses_named_evidence(page, text, sources_by_id):
+            add(sid, page, "Integrated (dedicated)", data_path)
+
+        for sid, data_path in snps_2023_staffing_evidence(page, text, sources_by_id):
+            add(sid, page, "Integrated (dedicated)", data_path)
+
+        for path in women_executive_evidence(page, text):
+            add("GC-0350", page, "Integrated (dedicated)", path)
 
         # Links: hosted files are downloads, publisher pages are citations.
         for href in HREF_RE.findall(text):
@@ -322,11 +632,11 @@ def build():
 
     pages_with_new = sorted({p for (s, p), st in rel_map.items() if "Integrated" in st or "Integrated (dedicated)" in st})
     doc = {
-        "about": "Source-to-page register for GC Equity. Built by scripts/build-source-page-coverage.py from the source register, the shared view summaries, the department index and the public pages. A source link alone is never counted as integrated. 'Integrated (dedicated)' is detected from page code, not from a rendered page.",
+        "about": "Source-to-page register for GC Equity. Built by scripts/build-source-page-coverage.py from the source register, the shared view summaries, the department index and the public pages. A source link alone is never counted as integrated. 'Integrated (dedicated)' is determined from the page's reader code or an existing inline table and its named derived download.",
         "registerAsOf": register.get("asOf"),
         "statusLegend": {
             "Integrated": "Shown in a shared table or chart on the page (explicit mount, placement block, or department profile auto-mount).",
-            "Integrated (dedicated)": "A page-specific script reads the hosted file or a derived file that names the source. Code-level finding.",
+            "Integrated (dedicated)": "A page-specific script reads the source, or an existing inline reader displays a named derived file.",
             "Download only": "The page links to a hosted file but does not show its values.",
             "Citation only": "The page names the source or links the publisher page.",
             "Not integrated": "No page relationship found.",
@@ -351,6 +661,27 @@ def main():
     if check:
         stale = [p for p, t in ((OUT_JSON, out_json), (OUT_CSV, out_csv)) if not p.exists() or p.read_text(encoding="utf-8") != t]
         if stale:
+            if OUT_JSON in stale and OUT_JSON.exists():
+                old_doc = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+                new_doc = json.loads(out_json)
+                for key in sorted(set(old_doc) | set(new_doc)):
+                    if key != "sources" and old_doc.get(key) != new_doc.get(key):
+                        print(f"Catalogue field differs: {key}: {str(old_doc.get(key))[:300]} -> {str(new_doc.get(key))[:300]}")
+                old_sources = {r["id"]: r for r in old_doc["sources"]}
+                changes = [(r["id"], sorted(k for k in set(r) | set(old_sources.get(r["id"], {}))
+                            if r.get(k) != old_sources.get(r["id"], {}).get(k)))
+                           for r in new_doc["sources"] if r != old_sources.get(r["id"])]
+                print(f"Catalogue source rows differ ({len(changes)}): {changes[:20]}")
+            if OUT_CSV in stale and OUT_CSV.exists():
+                def relationships(content):
+                    return {tuple(r[:3]): r[3:] for r in csv.reader(io.StringIO(content))}
+
+                before = relationships(OUT_CSV.read_text(encoding="utf-8"))
+                after = relationships(out_csv)
+                differences = [(key, before.get(key), after.get(key))
+                               for key in sorted(set(before) | set(after))
+                               if before.get(key) != after.get(key)]
+                print(f"Catalogue relationships differ ({len(differences)}): {differences[:20]}")
             print("Source-to-page register is stale: " + ", ".join(rel(p) for p in stale) + ". Run scripts/build-source-page-coverage.py.")
             sys.exit(1)
         print("source-page coverage ok")

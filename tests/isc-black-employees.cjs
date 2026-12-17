@@ -178,6 +178,15 @@ try{
    const [recourseCsv]=await Promise.all([p.waitForEvent('download'),matched.locator('.mwc-result > button').press('Enter')]);
    assert.equal(recourseCsv.suggestedFilename(),'isc-black-formal-recourse-without-fear-2024-'+lang+'.csv');
    assert.match(await fs.readFile(await recourseCsv.path(),'utf8'),/,"39","155","GC-0077",/);
+   await matched.locator('#mwc-theme').selectOption('accommodation-requested');
+   assert.deepEqual(await matched.locator('#mwc-year option').evaluateAll(options=>options.map(option=>option.value)),['2024']);
+   assert.match(await matched.locator('.mwc-question').innerText(),/^Q84/);
+   assert.match(await matched.locator('.mwc-result').innerText(),fr?/deux dernières années/:/past two years/);
+   const accommodationRows=await matched.locator('.mwc-result > .mwc-scroll tbody tr').evaluateAll(rows=>rows.map(row=>[row.cells[1].innerText,row.cells[2].innerText].map(v=>v.replace(/[\s,\u202f]/g,''))));
+   assert.deepEqual(accommodationRows,[['19%','155'],['20%','3325'],['19%','9485']]);
+   const [accommodationCsv]=await Promise.all([p.waitForEvent('download'),matched.locator('.mwc-result > button').press('Enter')]);
+   assert.equal(accommodationCsv.suggestedFilename(),'isc-black-accommodation-requested-2024-'+lang+'.csv');
+   assert.match(await fs.readFile(await accommodationCsv.path(),'utf8'),/,"19","9485","GC-0077",/);
    const nextCheck=matched.locator('p > a[href="#isc-black-barrier-finder"]');
    assert.equal(await nextCheck.count(),1);
    await nextCheck.press('Enter');

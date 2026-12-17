@@ -12,7 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 read = lambda rel: (ROOT / rel).read_text(encoding='utf-8')
 redirects = json.loads(read('data/department-duplicate-routes.json'))['routes']
-assert len(redirects) == 13 and len(set(redirects.values())) >= 8
+NOV22 = {'correctional-investigator-canada-the','correctional-investigator-office-of-the','commissioner-of-lobbying-of-canada-office-of-the','civilian-review-and-complaints-commission-for-the-rcmp-royal-canadian-mounted-police','commissioner-for-federal-judicial-affairs-canada-office-of-the','commissioner-of-official-languages-office-of-the','public-sector-integrity-commissioner-of-canada-office-of-the','superintendent-of-financial-institutions-canada-office-of-the','intelligence-commissioner-office-of-the','procurement-ombud-office-of-the','national-battlefields-commission','western-economic-diversification-canada','indian-residential-schools-truth-and-reconciliation-commission-secretariat'}
+# December 13, 2026: unit and former-name pages were folded into their parent profiles and added as routes.
+assert NOV22 <= set(redirects) and len(set(redirects.values())) >= 8
 sitemap = read('sitemap.xml')
 for old, target in redirects.items():
     html = read(f'{old}/index.html')
@@ -29,8 +31,16 @@ reasons = {
     'service-canada': ('part of Employment and Social Development Canada', 'fait partie d’Emploi et Développement social Canada'),
     'canadian-coast-guard': ('September 2, 2025', '2 septembre 2025')
 }
+def unit_text(slug):
+    # A page folded into its parent keeps its text in the parent's unit block (English and French).
+    if slug not in redirects:
+        return read(f'{slug}/index.html')
+    parent = read(f'{redirects[slug]}/index.html')
+    blocks = re.findall(r'<div class="dp-unit" id="(?:unit|unite)-' + re.escape(slug) + r'">.*?(?=<div class="dp-unit" id=|</section>)', parent, re.S)
+    assert len(blocks) == 2, (slug, 'folded unit block missing')
+    return ''.join(blocks)
 for slug, (en, fr) in reasons.items():
-    html = read(f'{slug}/index.html')
+    html = unit_text(slug)
     assert en in html and fr in html, slug
     assert 'No matching source in this reading collection. Check the issuing organization' not in html, slug
     assert 'Aucune source correspondante dans cette collection de lecture.' not in html, slug

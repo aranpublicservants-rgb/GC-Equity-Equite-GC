@@ -104,6 +104,29 @@ if(new URL(location.href).searchParams.get("depth")==="1")init();
 })();
 ;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-branch-widget]'))return;const s=document.createElement('script');s.dataset.gceBranchWidget='true';s.src=new URL('department-branch-widget.js?v=20261126-4',here.src).href;s.defer=true;document.head.append(s)})();
 
-;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-built-in]'))return;const s=document.createElement('script');s.dataset.gceBuiltIn='true';s.src=new URL('../gc-built-in-ai.js?v=20261130-1',here.src).href;s.defer=true;document.head.append(s)})();
+;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-built-in]'))return;const s=document.createElement('script');s.dataset.gceBuiltIn='true';s.src=new URL('../gc-built-in-ai.js?v=20261214-sr-arrows',here.src).href;s.defer=true;document.head.append(s)})();
 ;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-waves-evidence]'))return;const s=document.createElement('script');s.dataset.gceWavesEvidence='true';s.src=new URL('gc-waves-evidence.js?v=20261210-placements',here.src).href;s.defer=true;document.head.append(s)})();
+;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-converging]'))return;const s=document.createElement('script');s.dataset.gceConverging='true';s.src=new URL('gc-converging-evidence.js?v=20261214-2',here.src).href;s.defer=true;document.head.append(s)})();
 
+/* Mount the existing GC-0053 reader on explicitly mapped department profiles only. */
+;(()=>{const current=document.currentScript;if(!current?.src||document.querySelector('script[data-gce-department-workload]'))return;
+ const base=new URL('../',current.src),here=new URL(location.href);
+ if(here.origin!==base.origin||!here.pathname.startsWith(base.pathname))return;
+ const path=here.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
+ if(!/^[a-z0-9-]+\/$/.test(path))return;
+ if(!document.getElementById('experience')||!document.getElementById('experience-fr'))return;
+ void (async()=>{
+   const sha='a42492baa0d1624aa4a81d4022709ca7e649ad79c3a47d83aa745aacecef5e16',mapUrl=new URL('data/pses-2022-23/workload-organization-routing.json?v='+sha.slice(0,9),base);
+   const response=await fetch(mapUrl,{redirect:'error',credentials:'same-origin'});if(!response.ok)return;
+   const bytes=await response.arrayBuffer();
+   const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+   if(actual!==sha)return;
+   const map=JSON.parse(new TextDecoder().decode(bytes));
+   if(map.source!=='GC-0053'||map.surveyPeriod!=='2022-23'||!map.byPath||!Object.hasOwn(map.byPath,path))return;
+   const code=map.byPath[path];if(!Number.isInteger(code)||code<=0)return;
+   if(document.querySelector('script[data-gce-department-workload]'))return;
+   const script=document.createElement('script');script.dataset.gceDepartmentWorkload=path;script.dataset.gceDepartmentWorkloadCode=String(code);
+   script.src=new URL('public-service-employee-survey/gc-workload-comparisons.js?v=gc0053-profiles-1',base).href;
+   document.head.append(script);
+ })().catch(()=>{});
+})();

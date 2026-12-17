@@ -17,3 +17,151 @@
   .ren-reader-content>.section .wrap,.ren-reader-content>.join .wrap{width:min(var(--max),calc(100% - 2rem))}
 }
 @media print{.ren-reader{display:block}.ren-reader-rail{display:none}}
+
+/* Match the rendered ARaN reader (ff32cecf) without mounting GC Equity's
+   navigation or changing REN's unique network identity or native controls. */
+@media screen {
+  :root {
+    --ren-aran-font:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    --ren-aran-ink:#173044;
+    --ren-aran-blue:#2d6099;
+    --ren-aran-link:#0a5795;
+    --ren-aran-red:#b23844;
+    --ren-aran-pale:#f1f6f9;
+    --ren-aran-line:#d3e1ed;
+    --ren-aran-width:min(1190px,calc(100% - 2.2rem));
+  }
+  body {background:#fff}
+  body > .topbar, body > .site-header, main > .hero,
+  .ren-reader-rail, .ren-reader-content > .section:not(#contribute) {
+    color:var(--ren-aran-ink);
+    font-family:var(--ren-aran-font);
+    font-size:1rem;
+    line-height:1.65;
+  }
+  body > .topbar {
+    padding:0; min-height:55px; display:flex; align-items:center;
+    background:var(--ren-aran-blue); color:#fff; border-top:5px solid var(--ren-aran-red);
+    font-size:.82rem; letter-spacing:normal;
+  }
+  body > .topbar .wrap, body > .site-header .head-inner, main > .hero .wrap {
+    width:var(--ren-aran-width);
+  }
+  body > .topbar .wrap {padding-block:6px; flex-wrap:wrap; gap:4px 16px; overflow-wrap:break-word}
+  body > .site-header {
+    background:#fff; border-bottom:1px solid var(--ren-aran-line);
+    box-shadow:0 2px 12px #172e3d0b;
+  }
+  body > .site-header .brand {color:var(--ren-aran-ink); font-weight:650; min-width:0}
+  body > .site-header .brand small {color:#2d4d65}
+  body > .site-header .nav a,
+  body > .site-header .mobile-menu nav a {color:var(--ren-aran-ink)}
+  body > .site-header :is(.language,.mobile-menu > summary) {
+    border:1px solid var(--ren-aran-link); border-radius:.48rem;
+    color:var(--ren-aran-link); background:#fff; min-height:44px; box-sizing:border-box;
+  }
+  body > .site-header .mobile-menu nav {
+    border-color:var(--ren-aran-line); background:white; color:var(--ren-aran-ink);
+  }
+  body > .site-header .nav a {display:inline-flex;align-items:center;min-height:44px}
+  main > .hero {
+    background:linear-gradient(120deg,#eaf3fb,#fff 64%);
+    border-block-end:1px solid var(--ren-aran-line);
+    padding-block:62px;
+  }
+  main > .hero .hero-grid {gap:clamp(1.25rem,4vw,4rem);grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+  main > .hero h1 {
+    font:650 clamp(2.05rem,5vw,3.6rem)/1.23 var(--ren-aran-font);
+    letter-spacing:-.015em; max-width:min(800px,100%); margin:18px 0 20px;
+    color:var(--ren-aran-ink); overflow-wrap:break-word;
+  }
+  main > .hero .lede {font:400 1.13rem/1.6 var(--ren-aran-font); max-width:610px;color:#2d4d65}
+  main > .hero .eyebrow {font:700 .79rem/1.65 var(--ren-aran-font);letter-spacing:.16em;color:#9c3442}
+  main > .hero .hero-panel {
+    background:#fff; color:var(--ren-aran-ink); border:1px solid var(--ren-aran-line);
+    border-radius:.75rem; box-shadow:0 3px 13px #1730440b;
+  }
+  main > .hero .hero-panel::before {content:none}
+  main > .hero .hero-panel :is(.note,a) {color:var(--ren-aran-link)}
+  main > .hero .hero-panel .rule {border-color:var(--ren-aran-line)}
+  main > .hero .hero-stat {color:var(--ren-aran-blue)}
+  main > .hero .actions .button {
+    background:var(--ren-aran-blue); color:white; border:1px solid var(--ren-aran-blue);
+    border-radius:.48rem; min-height:50px; font:650 .91rem/1.4 var(--ren-aran-font);
+  }
+  main > .hero .actions .button:hover {background:#083c6b}
+  main > .hero .actions .button.secondary {color:var(--ren-aran-link);background:#fff;border-color:var(--ren-aran-link)}
+  main > .hero .actions .button.secondary:hover {background:#eaf3fb}
+  main > .hero .linkrow a,.ren-reader-content > .section:not(#contribute) a:not(.button) {color:var(--ren-aran-link)}
+  .ren-reader-rail {
+    background:#fff; border-color:var(--ren-aran-line);
+    border-top:2px solid var(--ren-aran-red); border-radius:.65rem;
+  }
+  .ren-reader-rail summary {color:var(--ren-aran-ink);min-height:44px}
+  .ren-reader-rail .contribution-section-links :is(a,[aria-current=location]) {
+    min-height:44px; color:var(--ren-aran-link);
+  }
+  .ren-reader-rail [aria-current=location] {background:#eaf3fb;border-inline-start-color:var(--ren-aran-red)}
+  .ren-reader-content > .section:not(#contribute) {
+    --ink:var(--ren-aran-ink); --muted:#2d4d65; --purple:var(--ren-aran-blue);
+    --pale:var(--ren-aran-pale); --line:var(--ren-aran-line); --teal:#347699;
+    background:white;
+  }
+  .ren-reader-content > .section:not(#contribute).pale {background:var(--ren-aran-pale)}
+  .ren-reader-content > .section:not(#contribute) :is(h2,h3,h4) {
+    font-weight:650;line-height:1.23;letter-spacing:-.015em;color:var(--ren-aran-ink);
+  }
+  .ren-reader-content > .section:not(#contribute) h2 {font-size:clamp(1.55rem,3vw,2.15rem)}
+  .ren-reader-content > .section:not(#contribute) h3 {font-size:1.25rem}
+  .ren-reader-content > .section:not(#contribute) :is(.chart-panel,.insight,.question-panel,.table-wrap) {
+    border-color:var(--ren-aran-line);border-radius:.55rem;
+  }
+  .ren-reader-content > .section:not(#contribute) :is(.track,thead th,.total) {background:#edf4fa}
+  .ren-reader-content > .section:not(#contribute) :is(.table-wrap,.chart-panel) {max-width:100%;min-width:0}
+}
+@media screen and (max-width:1000px) {
+  main > .hero .hero-grid {grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (max-width:760px) {
+  :root {--ren-aran-width:calc(100% - 1.5rem)}
+  body > .site-header .head-inner {gap:.35rem;padding-block:.5rem; min-height:0}
+  body > .site-header .brand {flex:1 1 10rem;overflow-wrap:break-word}
+  body > .site-header .header-tools {gap:.3rem;min-width:0;max-width:100%;flex-wrap:wrap}
+  main > .hero {padding-block:38px}
+  main > .hero .lede {font-size:1.06rem}
+  main > .hero .hero-panel {padding:1.15rem}
+  main > .hero .actions > .button {flex:1 1 12rem}
+  .ren-reader-content > .section:not(#contribute) .field {min-width:min(100%,10rem)}
+  .ren-reader-content > .section:not(#contribute) .table-wrap {container-type:inline-size}
+  .ren-reader-content > .section:not(#contribute) table caption {
+    position:sticky; inset-inline-start:0; width:100cqi; max-width:100cqi;
+    white-space:normal; overflow-wrap:break-word;
+  }
+  .ren-reader-content > .section:not(#contribute) :is(thead,tbody) th:first-child {
+    min-width:7rem; white-space:normal; overflow-wrap:break-word;
+  }
+}
+@media screen and (max-width:420px) {
+  body > .site-header .head-inner {flex-wrap:wrap}
+  body > .site-header .header-tools {max-width:100%}
+  body > .site-header .language {white-space:normal;overflow-wrap:anywhere;max-width:100%}
+  body > .site-header .mobile-menu nav {
+    inline-size:min(18rem,calc(100vw - 1.5rem));max-inline-size:calc(100vw - 1.5rem);
+    overflow-wrap:anywhere;
+  }
+}
+@media screen and (forced-colors:active) {
+  body > .topbar,body > .site-header,main > .hero .hero-panel,.ren-reader-rail {
+    border-color:CanvasText;background:Canvas;color:CanvasText;
+  }
+}
+@media screen and (max-width:420px) {
+  main > .hero .hero-panel {display:block; overflow-wrap:anywhere}
+  main > .hero .hero-panel .rule {
+    height:auto; margin-block-start:1rem; padding:1rem 0 0;
+    border:0; border-block-start:1px solid var(--ren-aran-line);
+  }
+  main > .hero .hero-panel::after {content:none}
+  .ren-reader-content > .section:not(#contribute) :is(h2,h3,p) {overflow-wrap:anywhere}
+  .ren-reader-content .offer-list li {grid-template-columns:35px minmax(0,1fr)}
+}

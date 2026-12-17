@@ -1,0 +1,34 @@
+name: Survey workload comparisons loopback
+on:
+  pull_request:
+    paths:
+      - 'public-service-employee-survey/index.html'
+      - 'public-service-employee-survey/gc-workload-comparisons.js'
+      - 'data/pses-2022-23/workload-comparisons.json'
+      - 'assets/department-depth.js'
+      - 'assets/department-page.js'
+      - 'dfo/index.html'
+      - 'isc/index.html'
+      - 'data/pses-2022-23/workload-organization-routing.json'
+      - 'tests/pses-workload-local/department-loopback.cjs'
+      - 'tests/pses-workload-local/loopback.cjs'
+      - '.github/workflows/pses-workload-local.yml'
+permissions:
+  contents: read
+jobs:
+  loopback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned Chromium runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Verify two workload questions and the original reader anchors
+        run: node tests/pses-workload-local/loopback.cjs
+
+      - name: Verify scoped bilingual department workload tables and CSV
+        run: node tests/pses-workload-local/department-loopback.cjs
