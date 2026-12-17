@@ -611,6 +611,9 @@
         ? " La colonne « Q84 n » donne le nombre arrondi de réponses à la Q84 seulement. Les questions Q86, Q87 et Q88 ont chacune leur propre nombre de réponses."
         : " The Q84 n column shows the rounded response count for Q84 only. Q86, Q87 and Q88 each have their own response count.") : originalNote;
       const regIds = isDta ? "GC-0077" : Array.isArray(view.sourceIds) ? view.sourceIds.join(", ") : String(view.sourceIds || "");
+      // Read the staffing-only download link from its page template; this shared renderer does not load that CSV.
+      const adTemplate = document.getElementById("staffing-ad-snapshot-download");
+      const adDownload = adTemplate?.content?.querySelector("a[download]")?.getAttribute("href");
       const adsSourceHtml = hasAdSnapshot
         ? '<p class="gce-wv-note">' +
           esc(fr
@@ -619,9 +622,8 @@
           ' <a href="' + (fr ? "https://ouvert.canada.ca/data/fr/" : "https://open.canada.ca/data/en/") +
           'dataset/e61c8587-2cc9-4775-b34e-f1041ad00410/resource/7df1073a-d291-4ca8-a863-8b171d1fc322">' +
           esc(fr ? "Consulter la fiche officielle de ce fichier" : "Open the publisher’s record for this file") +
-          '</a> · <a download href="' +
-          esc(safeHref("data/open-canada-2026-11/psc-advertisements-by-year/psc-advertisements-2026-2027.csv")) +
-          '">' + esc(fr ? "Télécharger le fichier source (CSV)" : "Download the publisher’s file (CSV)") + '</a></p>'
+          '</a>' + (adDownload ? ' · <a download href="' + esc(safeHref(adDownload)) +
+          '">' + esc(fr ? "Télécharger le fichier source (CSV)" : "Download the publisher’s file (CSV)") + '</a>' : '') + '</p>'
         : "";
 
       const viewSelHtml =

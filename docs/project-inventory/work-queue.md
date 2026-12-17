@@ -1012,11 +1012,6 @@ Local English and French homepage and directory reports were byte-identical at 3
 
 **W-008 readiness correction for 1bd112a1c84ece9b4ec7dd2dd8a854ea0c41d7ad.** The first trial caught an incomplete organization directory. Keep the 1.2 second minimum and also wait for network idle and a rendered directory row. This supersedes the earlier timing. The corrected bilingual homepage and directory sample produced byte-identical reports in 33.17 seconds versus 38.35 seconds on the original runner. Site validation confirmed that the generated register was byte-identical. GitHub run timings and queue delays can vary.
 
-
-### W-007 / W-008 — shared evidence provenance (2026-12-13)
-
-Reconcile #539 and #459 on `83fb5fcfa39ea8c5fe29d6671caa0c6f27bbb3a7`. Existing compact accommodation view: correct displayed GC-0077 EEINFODV provenance, explicitly identify Q84 n as Q84 only, and link to per-question detailed evidence in both languages. Staffing archive: 2,429 distinct CAR_CHC_ID values, latest opening 2026-10-30, 266 earlier than 2026-04-01, verified from all 2,429 records in the hosted GC-0252 CSV; snapshot not final FY count. Exact narrow renderer changes preserve other views, values and controls; current generated metadata remains separately owned and unchanged. SHA-256 verified against old manifest before replacing the one renderer entry. Fresh CI, bilingual rendering, native downloads and live publication pending; do not claim source certification or merge before checks.
-
 ### CAP-016 / W-008 — Austerity representation evidence reconciliation (2026-12-13)
 
 PR #971: retain the reviewed bilingual 2017–2025 core public administration employment equity representation and separate workforce availability tables and their CSV, from GC-0342. The target HTML and source-register status on main `85e4a9f3de9735972039c95d963eb5a90979ffa6` match the original base `460247a5bd227c7d357a9b9f3ec9fa50dd75b660` byte-for-byte. Preserve candidate blobs from `3519465495384c99fb49c67b15ba075e2de47d62` and carry the register checksum change forward into the latest inventory. Reconcile again if another register-changing PR lands first. Fresh CI, browser and deployment verification pending; no publication claimed.
@@ -1150,3 +1145,13 @@ CAP-004. PR #1145 was checked on the live site at `25dbc2284ecbfeb1b530458369065
 Signed base: `2a2c66851051bb5f9d5fb68b6f85a81b89f4d432`. The existing top Site Assistant uses the verified employer identity on a registered department profile. It preserves the selected language and existing group-specific links. Without the register, it opens the general Site Assistant without guessing an employer from the address or search terms. No page, data, download, or accessibility controls were removed.
 
 Local Chromium checks passed in English and French at 390 and 1280 pixels for canonical employer routing and one top Assistant entry. Additional checks preserved Black employees at ISC scope, kept Survey Explorer and Recourse general, and passed both language cases with an unavailable employer registry. Fresh checks on the released candidate, independent review, and public cache and route checks are still required. No deployment is claimed.
+
+### W-012 / CAP-038: Wave 12 2024-2025 tables for CER, Parks, FCAC and Polar (2026-12-16)
+
+32 tables in English and French added to four profiles from the Wave 12 package (CER 8, Parks 6, FCAC 10, Polar 8). Details, source differences and limitations: `docs/project-inventory/department-ee-2024-25-wave12-release-2026-12-16.md`. Baseline `7916b89019327b3e7d1ab433922903071b751a7e`; commit is the one that adds this entry. Remaining: phone and computer views not checked in a browser; TBS demographic snapshot from the same package not yet placed.
+
+### W-007 / W-008 — shared evidence provenance (2026-12-13)
+
+Reconcile #539 and #459 on `83fb5fcfa39ea8c5fe29d6671caa0c6f27bbb3a7`. Existing compact accommodation view: correct displayed GC-0077 EEINFODV provenance, explicitly identify Q84 n as Q84 only, and link to per-question detailed evidence in both languages. Staffing archive: 2,429 distinct CAR_CHC_ID values, latest opening 2026-10-30, 266 earlier than 2026-04-01, verified from all 2,429 records in the hosted GC-0252 CSV; snapshot not final FY count. Exact narrow renderer changes preserve other views, values and controls; current generated metadata remains separately owned and unchanged. SHA-256 verified against old manifest before replacing the one renderer entry. Fresh CI, bilingual rendering, native downloads and live publication pending; do not claim source certification or merge before checks.
+
+2026-12-17: repaired a false coverage-reader inference by moving the raw download href into the staffing-only template. The existing dynamic link is preserved; the shared script does not read that raw CSV. Full exact-head source-coverage and checksum validation remains mandatory.
