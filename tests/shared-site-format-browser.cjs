@@ -201,8 +201,9 @@ await page.waitForURL(u=>new URL(u).pathname===prefix+'index.html'&&new URL(u).h
 assert.equal(new URL(page.url()).searchParams.has('org'),false,'public view must not carry a department');
 assert.equal(new URL(page.url()).searchParams.has('dept'),false,'public view must not carry a department alias');
 console.log('PASS public-service navigation clears employer',width);
-// Regression: generated outlines follow actual language changes on the six reported readers.
-for(const route of ['explorer.html','organizations.html','staffing.html','barrier-finder.html','sources.html','call-to-action.html']){
+// Regression: every generated outline follows actual language changes, including
+// the branch survey page where the menu was reported to stay in French.
+for(const route of ['explorer.html','organizations.html','staffing.html','barrier-finder.html','sources.html','call-to-action.html','branch-equity.html']){
  await page.goto(base+route+'?lang=en',{waitUntil:'domcontentloaded',timeout:90000});
  const menu=page.locator('.gce-section-menu:not(.gce-native-section-menu) nav');
  await menu.locator('a[href^="#"]').first().waitFor({state:'attached',timeout:30000});
@@ -212,6 +213,9 @@ for(const route of ['explorer.html','organizations.html','staffing.html','barrie
  });
  for(const next of ['fr','en']){
   const prior=await snapshot();
+  // Keep the page changing after the switch, as busy tables and charts do.
+  // A refresh that waits for the page to go quiet would never arrive.
+  await page.evaluate(()=>{const main=document.querySelector('main');window.__gceBusy=setInterval(()=>{const c=document.createComment('busy');main.append(c);setTimeout(()=>c.remove(),20);},40);});
   await page.locator('#gce-global-shell .gce-global-language').click({timeout:30000});
   await page.waitForFunction(({next,prior})=>{
    if(!document.documentElement.lang.toLowerCase().startsWith(next))return false;
@@ -225,6 +229,7 @@ for(const route of ['explorer.html','organizations.html','staffing.html','barrie
    }).filter(x=>x&&x.heading);
    return pairs.length>0&&pairs.some(x=>prior[x.hash]&&prior[x.hash]!==x.label)&&pairs.every(x=>x.label===x.heading);
   },{next,prior},{timeout:30000});
+  await page.evaluate(()=>clearInterval(window.__gceBusy));
  }
  if(route==='sources.html'){
   // The locale event must refresh the generated outline before returning,

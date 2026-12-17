@@ -698,23 +698,23 @@ if(!home){
    nav.dispatchEvent(new Event('gce:menu-updated'));
    nav.querySelectorAll('a').forEach(a=>{if(a.hash===location.hash)a.setAttribute('aria-current','location')});
   }
-  // Pilot immediate outline relabeling on the standalone readers with reported
-  // stale bilingual navigation. Department and other active reader work is separate.
-  const localePilot=new Set(['explorer.html','organizations.html','staffing.html','barrier-finder.html','sources.html','call-to-action.html']).has(location.pathname.split('/').pop());
+  // Every generated outline follows the reader's language as soon as it changes.
+  // Content changes are batched, but a page that keeps updating its tables or
+  // charts must never postpone the refresh indefinitely, so a pending refresh is
+  // not restarted by later changes.
   const refreshNow=()=>{clearTimeout(timer);timer=0;refreshMenu();};
   const queue=()=>{
-   // A continuously updating table must not indefinitely postpone a locale refresh.
-   if(localePilot&&timer)return;
-   clearTimeout(timer);timer=setTimeout(()=>{timer=0;refreshMenu();},250);
+   if(timer)return;
+   timer=setTimeout(()=>{timer=0;refreshMenu();},250);
   };
   // Page handlers may translate headings in the same event or mutation delivery.
   // Refresh immediately, then reconcile once after those handlers finish.
   const refreshLocale=()=>{refreshNow();queueMicrotask(refreshNow);};
   refreshMenu();
   main.addEventListener('gce:content-rendered',refreshNow);
-  new MutationObserver(queue).observe(main,{childList:true,subtree:true,characterData:localePilot,attributes:true,attributeFilter:['hidden','aria-hidden']});
-  new MutationObserver(localePilot?refreshLocale:queue).observe(root,{attributes:true,attributeFilter:['lang']});
-  if(localePilot)document.addEventListener('langchange',refreshLocale);
+  new MutationObserver(queue).observe(main,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','aria-hidden']});
+  new MutationObserver(refreshLocale).observe(root,{attributes:true,attributeFilter:['lang']});
+  document.addEventListener('langchange',refreshLocale);
   let scrollFrame=0;
   const currentSection=()=>{
    scrollFrame=0;if(!nav)return;
