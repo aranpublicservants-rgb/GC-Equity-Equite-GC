@@ -273,6 +273,8 @@ BARRIER_DEDICATED_READERS = (
     ("GC-0060", "pses-2022-23-gc-0060-organization-experiences.csv",
      ("en-pses-organization-2022-23",
       "fr-pses-organization-2022-23"), None),
+    ("GC-0024", "pseas-2017-gc-0024-harassment-discrimination-demographics.csv",
+     ("en-pseas-2017-demographics", "fr-pseas-2017-demographics"), None),
     ("GC-0067", "pses-2024-gc-0067-age-experiences.csv",
      ("en-pses-age", "fr-pses-age"), None),
     ("GC-0069", "pses-2024-gc-0069-occupation/occupation-barriers.csv",
