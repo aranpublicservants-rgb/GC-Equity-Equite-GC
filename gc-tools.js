@@ -56,17 +56,110 @@ const fileLink=(k,label)=>'<a href="'+DIR+FILES[k]+'" download>'+label+'</a>';
 const failed=e=>'<p>'+tr('This information could not be loaded: ','Impossible de charger cette information : ')+esc(e&&e.message||e)+'</p>';
 
 /* ------------------------------------------------------------------ table helpers */
-// Copy and CSV buttons, as on the other tables of the site.
+// Copy and CSV buttons, as on the other tables of the site. Both are built from the
+// table's own rows and cells, so commas, tabs, line breaks and quotes inside a cell
+// stay inside that cell instead of shifting the columns.
+function cellText(cell){
+ let out='';
+ const walk=node=>{
+  node.childNodes.forEach(n=>{
+   if(n.nodeType===3)out+=n.textContent;
+   else if(n.nodeType===1){
+    if(n.tagName==='BR')out+='\n';
+    else{walk(n);if(/^(A|SPAN|DIV|P|LI)$/.test(n.tagName))out+=' ';}
+   }
+  });
+ };
+ walk(cell);
+ return out.split('\n').map(line=>line.replace(/ +/g,' ').trim()).filter((line,i,lines)=>line!==''||lines[i-1]!=='').join('\n').trim();
+}
+function tableRows(table){
+ const grid=[];
+ Array.prototype.forEach.call(table.rows,(row,r)=>{
+  grid[r]=grid[r]||[];
+  let c=0;
+  Array.prototype.forEach.call(row.cells,cell=>{
+   while(grid[r][c]!==undefined)c++;
+   const text=cellText(cell);
+   const rowSpan=Math.max(1,cell.rowSpan||1),colSpan=Math.max(1,cell.colSpan||1);
+   for(let dr=0;dr<rowSpan;dr++){
+    grid[r+dr]=grid[r+dr]||[];
+    for(let dc=0;dc<colSpan;dc++)grid[r+dr][c+dc]=(dr===0&&dc===0)?text:'';
+   }
+   c+=colSpan;
+  });
+ });
+ const width=grid.reduce((m,row)=>Math.max(m,row.length),0);
+ return grid.map(row=>Array.from({length:width},(_,i)=>row[i]===undefined?'':row[i]));
+}
+// A cell that a spreadsheet would read as a formula is kept as text. Plain signed
+// numbers are data, not formulas, and are left exactly as published.
+const formulaGuard=v=>/^\s*[=+\-@]/.test(v)&&!/^\s*[+-]?(\d+([.,]\d+)?|[.,]\d+)\s*%?$/.test(v)?"'"+v:v;
+const tsvField=v=>{v=formulaGuard(String(v));return /[\t\r\n"]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+const csvField=v=>{v=formulaGuard(String(v));return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+// The caption, the source line printed with the table, and a note when a value is
+// suppressed or not published travel with the copied or downloaded table. Nothing
+// is added when the page does not already show it beside this table.
+function tableContext(wrap,table,rows){
+ const lines=[];
+ const caption=table.caption?cellText(table.caption).replace(/\s+/g,' ').trim():'';
+ if(caption)lines.push([caption]);
+ let el=wrap.nextElementSibling;
+ while(el&&!el.classList.contains('tblwrap')&&!/^H[1-6]$/.test(el.tagName)){
+  if(el.classList.contains('eq-source-foot')){
+   const clone=el.cloneNode(true);
+   clone.querySelectorAll('a[download]').forEach(a=>a.remove());
+   const source=cellText(clone).replace(/\s+/g,' ').replace(/[\s·]+$/,'').trim();
+   if(source)lines.push([source]);
+   break;
+  }
+  el=el.nextElementSibling;
+ }
+ if(rows.some(row=>row.some(v=>/suppressed|supprimé|not published|non publié/i.test(v)||v.trim()==='*')))
+  lines.push([tr('Note: suppressed or not published values stay as shown. A suppressed value is not zero.','Note : les valeurs supprimées ou non publiées restent telles qu’affichées. Une valeur supprimée n’est pas un zéro.')]);
+ return lines;
+}
+function tableExport(wrap,table,field,joiner){
+ const rows=tableRows(table);
+ const context=tableContext(wrap,table,rows);
+ const all=context.length?context.concat([[]],rows):rows;
+ return all.map(row=>row.map(field).join(joiner)).join('\r\n');
+}
+function downloadCsv(name,text){
+ const blob=new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download=name;a.style.display='none';
+ document.body.appendChild(a);
+ try{a.click();}
+ finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+}
 function tools(wrap){
  if(!wrap||wrap.previousElementSibling&&wrap.previousElementSibling.classList.contains('tbltools'))return;
- const table=wrap.querySelector('table');if(!table||typeof tableToCSV!=='function')return;
+ const table=wrap.querySelector('table');if(!table)return;
  const bar=document.createElement('div');bar.className='tbltools';
  const b1=document.createElement('button');b1.type='button';b1.dataset.role='copytbl';
  const b2=document.createElement('button');b2.type='button';b2.dataset.role='csvtbl';
+ const st=document.createElement('span');st.className='gt-sr';st.setAttribute('role','status');
  const label=()=>{b1.textContent=tr('Copy','Copier');b2.textContent=tr('Download CSV','Télécharger CSV');};label();
- b1.addEventListener('click',async()=>{let ok=false;try{ok=await safeCopy(tableToCSV(table).replace(/,/g,'\t'));}catch(e){}b1.textContent=ok?tr('Copied','Copié'):tr('Select and copy manually','Sélectionnez et copiez manuellement');setTimeout(label,1800);});
- b2.addEventListener('click',()=>{try{const cap=(table.caption&&table.caption.textContent)||table.id||'table';download('equity-'+cap.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)+'.csv',tableToCSV(table));}catch(e){}});
- bar.append(b1,b2);wrap.parentNode.insertBefore(bar,wrap);
+ let timer=null;
+ const say=(button,message)=>{button.textContent=message;st.textContent=message;clearTimeout(timer);timer=setTimeout(()=>{label();st.textContent='';},2600);};
+ b1.addEventListener('click',async()=>{
+  let ok=false;
+  try{ok=await copyText(tableExport(wrap,table,tsvField,'\t'));}catch(e){ok=false;}
+  say(b1,ok?tr('Copied','Copié'):tr('Copy failed. Select the table and copy it manually.','La copie a échoué. Sélectionnez le tableau et copiez-le manuellement.'));
+ });
+ b2.addEventListener('click',()=>{
+  try{
+   const cap=(table.caption&&table.caption.textContent)||table.id||'table';
+   const slug=cap.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50)||'table';
+   downloadCsv('equity-'+slug+'.csv',tableExport(wrap,table,csvField,','));
+   say(b2,tr('CSV downloaded','CSV téléchargé'));
+  }catch(e){
+   say(b2,tr('Download failed. Try again.','Le téléchargement a échoué. Réessayez.'));
+  }
+ });
+ bar.append(b1,b2,st);wrap.parentNode.insertBefore(bar,wrap);
 }
 function tableHtml(id,caption,head,rows,opts){
  opts=opts||{};
