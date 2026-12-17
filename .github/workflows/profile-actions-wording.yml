@@ -1,0 +1,16 @@
+name: Profile Actions wording
+on:
+  pull_request:
+    paths:
+      - 'scripts/build-department-pages.py'
+      - 'tests/profile-actions-wording.py'
+      - '.github/workflows/profile-actions-wording.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile-actions-wording:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/profile-actions-wording.py
