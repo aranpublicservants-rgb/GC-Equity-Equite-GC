@@ -29,6 +29,14 @@ psesHar:['2024 survey: reported harassment (Q58)','Sondage 2024 : harcèlement d
 results:['directory entries shown','entrées du répertoire affichées'],extra:['Additional source-specific labels','Autres libellés des sources'],extraNote:['Some published tables use historical names, combined units or employer labels that are not exact current directory entries. They appear separately below, not as new current federal organizations.','Certains tableaux publiés utilisent des noms historiques, des regroupements ou des noms d’employeurs qui ne correspondent pas exactement au répertoire actuel. Ils sont affichés séparément et ne sont pas considérés comme de nouveaux organismes actuels.']
 };
 const t=k=>txt[k]?.[lang==='fr'?1:0]||k;
+let downloadOutcome=null,dlStatus=null;
+function showDownloadStatus(){
+ if(downloadOutcome===null)return;
+ const btn=$('download');if(!btn)return;
+ if(!dlStatus||!dlStatus.isConnected){dlStatus=document.createElement('span');dlStatus.setAttribute('role','status');dlStatus.className='gce-download-status';btn.after(dlStatus);}
+ dlStatus.textContent=window.GCEDownloads?window.GCEDownloads.statusText(downloadOutcome?'downloadStarted':'downloadFailed',lang):(lang==='fr'?(downloadOutcome?'Téléchargement commencé.':'Le téléchargement n’a pas pu commencer.'):(downloadOutcome?'Download started.':'The download could not start.'));
+}
+function labelDownload(){const btn=$('download');if(btn)btn.setAttribute('aria-label',t('csv')+': '+t('caption'));showDownloadStatus();}
 const sourceNames={rep:['2025 employment equity representation (CPA)','Représentation en matière d’équité en emploi 2025 (APC)'],pses:['2024 Public Service Employee Survey','Sondage auprès des fonctionnaires de 2024'],cta:['2021–24 Call to Action reporting','Rapports de 2021 à 2024 sur l’Appel à l’action'],snps:['2025 Staffing and Non-Partisanship Survey','Sondage sur la dotation et l’impartialité politique de 2025'],plans:['2026–27 departmental plans','Plans ministériels de 2026-2027'],annual:['2025–26 CSE annual report','Rapport annuel du CSTC de 2025-2026']};
 const namesFix={
 'departmentoffinancecanada':'financecanadadepartmentof',
@@ -89,6 +97,7 @@ function renderLang(){
  try{localStorage.setItem('gcEquityLang',lang);}catch{}
  const url=new URL(location.href);url.searchParams.set('lang',lang);if(url.href!==location.href)history.replaceState(history.state,'',url);
  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
+ labelDownload();
  $('lang').textContent=lang==='fr'?'English':'Français';
  $('official').href=lang==='fr'?'https://www.canada.ca/fr/gouvernement/min.html':'https://www.canada.ca/en/government/dept.html';
  $('q').placeholder=lang==='fr'?'p. ex. CSTC ou Centre de la sécurité des télécommunications':'e.g., CSE or Communications Security Establishment';
@@ -147,8 +156,17 @@ function csv(){
  const headers=['Government of Canada directory entry','Name (French where available)','2025 CPA representation','2024 PSES','2021-24 Call to Action','2025 staffing survey','2026-27 departmental plan','CSE annual report'];
  const arr=[headers,...visible.map(r=>[r.name,r.fr||'',...['rep','pses','cta','snps','plans','annual'].map(k=>r.flags[k]?'Yes':'No')])];
  const line=r=>r.map(s=>'"'+String(s).replace(/"/g,'""')+'"').join(',');
- const blob=new Blob(['\ufeff'+arr.map(line).join('\r\n')],{type:'text/csv;charset=utf-8'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='GC-Equity-Federal-Organizations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ const text='\ufeff'+arr.map(line).join('\r\n');
+ const name='GC-Equity-Federal-Organizations.csv';
+ let ok=window.GCEDownloads?window.GCEDownloads.downloadText(name,text,'text/csv;charset=utf-8'):undefined;
+ if(ok===undefined){
+  try{
+   const blob=new Blob([text],{type:'text/csv;charset=utf-8'});
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+   ok=true;
+  }catch{ok=false;}
+ }
+ downloadOutcome=ok;showDownloadStatus();
 }
 async function init(){
  try{
