@@ -123,7 +123,7 @@ page = f'''<!doctype html>
 <link rel="stylesheet" href="assets/aran-pages.css?v=20261216-polish2" data-gce-aran="aran-pages.css">
 <script src="assets/aran-shell.js?v=20261216-brand1" defer data-gce-aran-shell="js"></script>
 </head>
-<body class="gce-aran gce-aran-pages"><main id="main">
+<body class="gce-aran gce-aran-pages"><a class="gce-global-skip" href="#main"><span lang="en">Skip to main content</span> / <span lang="fr">Passer au contenu principal</span></a><main id="main" tabindex="-1">
 <p><a id="lang-switch" href="?lang=fr" hreflang="fr" lang="fr">Français</a></p>
 {block("en")}
 {block("fr")}
