@@ -17,10 +17,7 @@ NOV22 = {'correctional-investigator-canada-the','correctional-investigator-offic
 assert NOV22 <= set(redirects) and len(set(redirects.values())) >= 8
 sitemap = read('sitemap.xml')
 for old, target in redirects.items():
-    html = read(f'{old}/index.html')
-    canonical = f'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/{target}/'
-    assert f'<link rel="canonical" href="{canonical}">' in html, old
-    assert 'location.search+location.hash' in html and 'location.replace(' in html, old
+    assert not (ROOT / old / 'index.html').exists(), (old, 'retired department stub must stay deleted')
     assert (ROOT / target / 'index.html').is_file(), old
     assert f'<loc>https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/{old}/</loc>' not in sitemap, old
 
@@ -115,9 +112,10 @@ assert 'Under source verification' not in dfo and 'Vérification de la source en
 generator=read('scripts/build-department-pages.py')
 dashboard=read('gc-dashboard.js')
 assert "if slug in redirects:" in generator
+assert "retired department stub must stay deleted" in generator
 assert "scope_reasons=" in generator
 assert "recourse_additions(d,l)" in generator
 assert "redirects':redirects" in generator
 assert 'redirects?.[o.id]' in dashboard
 assert 'canonicalName' in dashboard
-print('PASS: 13 canonical routes, 5 scope-specific thin pages, 6 accommodation measures, 7 recourse cross-references, 2 small-base cautions, detailed DFO findings, original weighted staffing cells and rebuild protections')
+print('PASS: 48 retired department stubs deleted with direct picker/search destinations, 13 canonical duplicate labels, 5 scope-specific thin pages, 6 accommodation measures, 7 recourse cross-references, 2 small-base cautions, detailed DFO findings, original weighted staffing cells and rebuild protections')

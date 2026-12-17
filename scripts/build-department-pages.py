@@ -430,9 +430,9 @@ registry=[];used=set();counts={'representation':0,'surveys':0,'staffing':0,'plan
 for rec in cross['organizations']:
  name=rec['en'];slug=special.get(name) or short.get(name) or re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',name).encode('ascii','ignore').decode().lower()).strip('-')[:100]
  if slug in used:slug+='-'+hashlib.sha256(name.encode()).hexdigest()[:8]
- used.add(slug);rec=dict(rec,id=slug,path=slug+'/')
+ used.add(slug);rec=dict(rec,id=slug,path=(redirects[slug]+'/') if slug in redirects else slug+'/')
  d=record(rec);sections=available_sections(d);d['sections']=[s['id'] for s in sections]
- entry={'id':slug,'en':name,'fr':rec['fr'],'path':slug+'/','aliases':rec['datasetNames'],'sections':d['sections'],'specialized':name in special,'catalogueCount':d['catalogueCount']}
+ entry={'id':slug,'en':name,'fr':rec['fr'],'path':rec['path'],'aliases':rec['datasetNames'],'sections':d['sections'],'specialized':name in special,'catalogueCount':d['catalogueCount']}
  if name in special:
   special_html=(R/slug/'index.html').read_text()
   en_block=re.search(r'<div id="lang-en"[^>]*>(.*?)<div id="lang-fr"',special_html,re.S)
@@ -447,12 +447,11 @@ for rec in cross['organizations']:
   continue
  folder=R/slug;folder.mkdir(exist_ok=True)
  if slug in redirects:
+  # Retired duplicate address: never regenerate a stub. Pickers and search
+  # resolve the label directly to the retained profile or folded unit section.
   target=redirects[slug]
   assert target!=slug and (R/target/'index.html').is_file(),('invalid duplicate target',slug,target)
-  destination='../'+target+'/'
-  canonical='https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/'+target+'/'
-  moved='<!doctype html><html lang="en"><head><meta charset="utf-8"><title>'+E(name)+'</title><link rel="canonical" href="'+E(canonical)+'"><meta http-equiv="refresh" content="0;url='+E(destination)+'"></head><body><main><h1>Department page moved / Page de l’organisme déplacée</h1><p>'+link(destination,'View the consolidated organization profile / Voir le profil consolidé de l’organisme')+'</p></main><script>location.replace(new URL('+json.dumps(destination)+'+location.search+location.hash,location.href));</script></body></html>\\n'
-  (folder/'index.html').write_text(moved)
+  assert not (folder/'index.html').exists(),('retired department stub must stay deleted',slug)
   continue
  h=header.replace('Equity at DFO | Équité au MPO',E('Equity at '+name+' | GC Equity')).replace('Independent bilingual DFO equity evidence: representation, staffing, employee surveys, accommodation, commitments, results and downloadable source data.',E('Published equity evidence for '+name+': workforce, employee experiences, staffing and source records.'))
  if slug in trend_orgs:
@@ -479,7 +478,7 @@ for rec in cross['organizations']:
    assert len(original)==1 and len(re.findall(pattern,body))==1,(slug,key,'reviewed section missing or ambiguous')
    body=re.sub(pattern,lambda _:original[0],body,count=1)
  (folder/'index.html').write_text(body)
-registry={'schema':1,'generated':'2026-11-19','redirects':redirects,'folded':J('data/department-duplicate-routes.json').get('folded',{}),'selectorLabels':cross.get('selectorLabels',[]),'identityAliases':cross.get('identityAliases',[]),'organizations':registry,'coverage':counts,'method':'All organizations in the existing selector have a dedicated bilingual route. Source-specific labels and combined populations are preserved. Missing sources are described in Evidence gaps.'}
+registry={'schema':1,'generated':'2026-11-19','redirects':redirects,'folded':J('data/department-duplicate-routes.json').get('folded',{}),'selectorLabels':cross.get('selectorLabels',[]),'identityAliases':cross.get('identityAliases',[]),'organizations':registry,'coverage':counts,'method':'Retained organizations have a dedicated bilingual route. Folded units and former names stay selectable and open their labelled section of the parent profile. Duplicate labels resolve directly to the retained profile. Their former stub addresses are deleted and omitted from the sitemap. Source-specific labels and combined populations are preserved. Missing sources are described in Evidence gaps.'}
 (R/'assets/department-pages.json').write_text(json.dumps(registry,ensure_ascii=False,indent=2)+'\n')
 sitemap=R/'sitemap.xml';text=sitemap.read_text()
 for entry in registry['organizations']:

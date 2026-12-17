@@ -65,7 +65,8 @@ if retired:
   assert route not in active_routes and target in active_routes and target==contract['to']
   assert not (R/route/'index.html').exists() and (R/target/'index.html').is_file()
   assert all(n not in {N(v) for o in registry['organizations'] for v in o['aliases']} for n in (N(label['en']),N(label['fr'])))
-assert len({x['path'] for x in registry['organizations']})==len(registry['organizations'])
+assert len({x['path'] for x in registry['organizations'] if x['id'] not in redirects})==len([x for x in registry['organizations'] if x['id'] not in redirects])
+assert all(x['path']==redirects[x['id']]+'/' for x in registry['organizations'] if x['id'] in redirects)
 assert len({x['en'] for x in registry['organizations']})==len(registry['organizations'])
 assert all(not re.match(r'^(Public Service|Federal Public Service|Micro-organizations combined)$',o['en']) for o in registry['organizations'])
 for label in registry['selectorLabels']:
@@ -73,15 +74,16 @@ for label in registry['selectorLabels']:
  assert len(matches)==1,(label['en'],'must have exactly one full profile route',len(matches))
 cellcount=0;generated=0;seen={}
 for o in registry['organizations']:
- p=R/o['path']/'index.html';assert p.is_file(),o['path'];text=p.read_text()
  if o['id'] in redirects:
   target=redirects[o['id']]
-  canonical='https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/'+target+'/'
   assert target!=o['id'] and (R/target/'index.html').is_file(),(o['id'],'missing canonical route')
-  assert '<link rel="canonical" href="'+canonical+'">' in text,(o['id'],'canonical link missing')
-  assert 'location.search+location.hash' in text and 'location.replace(' in text,(o['id'],'redirect loses filters')
-  assert 'dp-data' not in text,(o['id'],'duplicate profile still live')
+  assert not (R/o['id']/'index.html').exists(),(o['id'],'retired department stub must stay deleted')
+  assert '<loc>https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/'+o['id']+'/</loc>' not in (R/'sitemap.xml').read_text(),(o['id'],'retired stub in sitemap')
+  if o['id'] in registry.get('folded',{}):
+   parent=(R/target/'index.html').read_text()
+   assert 'id="unit-'+o['id']+'"' in parent and 'id="unite-'+o['id']+'"' in parent,(o['id'],'folded unit section missing')
   continue
+ p=R/o['path']/'index.html';assert p.is_file(),o['path'];text=p.read_text()
  assert '<loc>https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/'+o['path']+'</loc>' in (R/'sitemap.xml').read_text(),o['path']
  if o['specialized']:continue
  generated+=1;page=Page();page.feed(text)

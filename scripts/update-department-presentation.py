@@ -100,13 +100,16 @@ def plan():
     seen = set()
     changes, preserved, skipped = [], [], []
     for entry in registry['organizations']:
+        if entry['id'] in registry.get('redirects', {}):
+            skipped.append(entry['id'] + '/ (retired duplicate address)')
+            continue
         relative = Path(entry['path']) / 'index.html'
         path = (ROOT / relative).resolve()
         if not path.is_relative_to(ROOT) or path in seen:
             raise ValueError(f'invalid or duplicate registered path: {relative}')
         seen.add(path)
         original = path.read_bytes().decode('utf-8')
-        if entry['id'] in registry.get('redirects', {}) or not SHELL.eligible(path, original):
+        if not SHELL.eligible(path, original):
             skipped.append(relative.as_posix())
             continue
         updated = candidate(path, original)
@@ -122,6 +125,8 @@ def inventory():
     registry = json.loads((ROOT / 'assets/department-pages.json').read_text(encoding='utf-8'))
     profiles = []
     for entry in registry['organizations']:
+        if entry['id'] in registry.get('redirects', {}):
+            continue
         path = ROOT / entry['path'] / 'index.html'
         raw = path.read_bytes().decode('utf-8')
         if not SHELL.eligible(path, raw):
