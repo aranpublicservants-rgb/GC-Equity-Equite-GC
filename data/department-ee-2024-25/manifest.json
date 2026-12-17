@@ -1,0 +1,741 @@
+{
+ "about": {
+  "en": "Department-published employment equity reports for 2024-2025 (Wave 12). Values are copied as published. Originals are stored unchanged; HTML pages are gzip-compressed. sha256 and bytes describe the original file as supplied in the Wave 12 source package.",
+  "fr": "Rapports ministériels sur l’équité en matière d’emploi publiés pour 2024-2025 (vague 12). Les valeurs sont copiées telles que publiées."
+ },
+ "departments": [
+  {
+   "slug": "canada-energy-regulator",
+   "page": "canada-energy-regulator/index.html",
+   "register": "GC-0421",
+   "anchor": "cer",
+   "name": {
+    "en": "Canada Energy Regulator",
+    "fr": "Régie de l’énergie du Canada"
+   },
+   "report": {
+    "en": "Canada Energy Regulator employment equity report, 2024-2025",
+    "fr": "Rapport sur l’équité en matière d’emploi de la Régie de l’énergie du Canada, 2024-2025"
+   },
+   "sources": {
+    "en": "https://www.cer-rec.gc.ca/en/about/publications-reports/employment-equity-reports/",
+    "fr": "https://www.cer-rec.gc.ca/fr/apropos/publications-rapports/rapports-equite-emploi/"
+   },
+   "intro": {
+    "en": "Tables from the Canada Energy Regulator’s 2024-2025 employment equity report. Workforce data are from MyGCHR as of March 31, 2025, based on voluntary self-identification. Labour market availability is from the 2021 Census unless a note says otherwise. Values are shown as the publisher printed them, and suppressed cells stay suppressed. Text in square brackets was added by GC Equity where the English and French reports differ.",
+    "fr": "Tableaux tirés du rapport 2024-2025 de la Régie de l’énergie du Canada sur l’équité en matière d’emploi. Les données sur l’effectif proviennent de MesRHGC au 31 mars 2025 et reposent sur l’auto-identification volontaire. La disponibilité sur le marché du travail provient du Recensement de 2021, sauf indication contraire. Les valeurs sont présentées telles que publiées et les cellules supprimées le restent. Le texte entre crochets a été ajouté par Équité GC lorsque les rapports anglais et français diffèrent."
+   },
+   "notes": [
+    {
+     "en": "An asterisk (*) indicates a suppressed number where fewer than three individuals were involved, according to privacy standards.",
+     "fr": "Un astérisque (*) indique un nombre supprimé là où moins de trois personnes étaient en cause, conformément aux normes sur la vie privée."
+    },
+    {
+     "en": "In Table 4, the English report gives 39 employees in group 04 (Semi-Professionals and Technicians) and the French report gives 31 for the same row. Each language version is shown as published. GC Equity has not chosen between the two figures.",
+     "fr": "Au tableau 4, le rapport anglais indique 39 employés dans la catégorie 04 (semi-professionnels et techniciens) et le rapport français en indique 31 pour la même ligne. Chaque version est présentée telle que publiée. GC Équité n’a pas choisi entre les deux chiffres."
+    }
+   ],
+   "originals": [
+    {
+     "lang": "en",
+     "path": "data/department-ee-2024-25/canada-energy-regulator/original/cer-ee-report-2024-2025-en.pdf",
+     "bytes": 1988856,
+     "sha256": "07217a97e3d7efdd59e2990fe1403e0560b205e5ad02e3df49e82d4ce149f865",
+     "format": "PDF",
+     "source": "https://www.cer-rec.gc.ca/en/about/publications-reports/employment-equity-reports/"
+    },
+    {
+     "lang": "fr",
+     "path": "data/department-ee-2024-25/canada-energy-regulator/original/cer-ee-report-2024-2025-fr.pdf",
+     "bytes": 3670850,
+     "sha256": "30c73e420cf0b8be8a46f37ad8cd44825b26fba6545cb23f6d79aac70f2a4871",
+     "format": "PDF",
+     "source": "https://www.cer-rec.gc.ca/fr/apropos/publications-rapports/rapports-equite-emploi/"
+    }
+   ],
+   "sourceText": [
+    {
+     "lang": "en",
+     "path": "data/department-ee-2024-25/canada-energy-regulator/source-text/canada-energy-regulator-2024-25-en.txt"
+    },
+    {
+     "lang": "fr",
+     "path": "data/department-ee-2024-25/canada-energy-regulator/source-text/canada-energy-regulator-2024-25-fr.txt"
+    }
+   ],
+   "tables": [
+    {
+     "id": "t1-totals-by-province",
+     "section": "who",
+     "caption": {
+      "en": "Table 1. Designated Group Totals by Province",
+      "fr": "Tableau 1. Total des groupes désignés par province"
+     },
+     "notes": [
+      {
+       "en": "“Province” refers to employees designated work locations as assigned in MyGCHR, meaning one of the three official CER offices. It does not refer to the home location of the CER’s teleworkers.",
+       "fr": "Le terme « Province » désigne le lieu de travail désigné des employés dans MesRHGC, c’est-à-dire l’un des trois bureaux officiels de la Régie, et non pas le lieu de résidence des télétravailleurs de la Régie."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/canada-energy-regulator/canada-energy-regulator-2024-25-t1-totals-by-province-en.csv",
+      "fr": "data/department-ee-2024-25/canada-energy-regulator/canada-energy-regulator-2024-25-t1-totals-by-province-fr.csv"
+     }
+    },
+    {
+     "id": "t2-representation-vs-lma",
+     "section": "who",
+     "caption": {
+      "en": "Table 2. CER Employment Equity Representation vs. Labour Market Availability [fiscal years 2023-24 and 2024-25]",
+      "fr": "Tableau 2. Représentation des groupes visés par l’équité en matière d’emploi à la Régie par rapport à la disponibilité sur le marché du travail (exercices 2023-2024 et 2024-2025)"
+     },
+     "notes": [
+      {
+       "en": "* Based on 2016 Census; ** Based on 2021 Census. *** Data reflects employment equity representation as of March 31, 2024.",
+       "fr": "* Selon le Recensement de 2016; ** selon le Recensement de 2021. *** Les données reflètent la représentation au titre de l’équité en matière d’emploi au 31 mars 2024."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/canada-energy-regulator/canada-energy-regulator-2024-25-t2-representation-vs-lma-en.csv",
+      "fr": "data/department-ee-2024-25/canada-energy-regulator/canada-energy-regulator-2024-25-t2-representation-vs-lma-fr.csv"
+     }
+    },
+    {
+     "id": "t3-representation-2014-15-to-2024-25",
+     "section": "who",
+     "caption": {
+      "en": "Table 3. Employment Equity Representation (FY2014-15 to FY2024-25)",
+      "fr": "Tableau 3. Représentation au titre de l’équité en matière d’emploi (de l’exercice 2014-2015 à l’exercice 2024-2025)"
+     },
+     "notes": [
+      {
+       "en": "The Labour Market Availability (LMA) values in this table are based on the 2021 Census and apply to the 2024-25 fiscal year. For historical context, LMA values for years prior to 2024-25 were based on the 2016 and 2011 Censuses.",
+       "fr": "Les valeurs de la disponibilité sur le marché du travail (« DMT ») présentées dans ce tableau sont fondées sur le Recensement de 2021 et s’appliquent à l’exercice 2024-2025. Dans un contexte historique, les valeurs de la DMT pour les exercices précédents sont fondées sur le Recensement de 2016 et le Recensement de 2011."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/canada-energy-regulator/canada-energy-regulator-2024-25-t3-representation-2014-15-to-2024-25-en.csv",
+      "fr": "data/department-ee-2024-25/canada-energy-regulator/canada-energy-regulator-2024-25-t3-representation-2014-15-to-2024-25-fr.csv"
+     }
+    },
+    {
+     "id": "t4-representation-by-eeog",
+     "section": "who",
+     "caption": {
+      "en": "Table 4. Employment Equity Representation by EEOG (CER vs. 2021 Census Benchmarks)",
+      "fr": "Tableau 4. Représentation au titre de l’équité en matière d’emploi selon la CPÉME (Régie par rapport aux données repères du Recensement de 2021)"
+     },
+     "notes": [
+      {
+       "en": "The categories of Supervisors (EEOG 05) and Intermediate Sales and Service Personnel (EEOG 11) are not subject to a detailed disaggregated analysis in this table due to their extremely small number of positions (5 and 1, respectively).",
+       "fr": "Les catégories des superviseurs (CPÉME 05) et du personnel intermédiaire de la vente et des services (CPÉME 11) ne font pas l’objet d’une analyse détaillée dans ce tableau en raison du très petit nombre de postes (5 et 1, respectivement)."
+      },
+      {
+       "en": "The Professionals EEOG includes financial officers, engineers, economists, environmental specialists, human resources advisors, communications advisors, information systems specialists, translators, and lawyers. The Semi-Professional & Technicians EEOG includes engineering inspectors, library technicians, IT service analysts, and graphic designers.",
+       "fr": "La catégorie des professionnels regroupe les agents financiers, les ingénieurs, les économistes, les spécialistes de l’environnement, les conseillers en ressources humaines, les conseillers en communications, les spécialistes des systèmes d’information, les traducteurs et les avocats. La catégorie des semi-professionnels et techniciens regroupe les inspecteurs techniques, les bibliotechniciens, les analystes des services informatiques et les graphistes."
+      },
+      {
+       "en": "The total for group 04 is 39 in the English report and 31 in the French report. Both are shown as published.",
+       "fr": "Le total de la catégorie 04 est de 39 dans le rapport anglais et de 31 dans le rapport français. Les deux sont présentés tels que publiés."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/canada-energy-regulator/canada-energy-regulator-2024-25-t4-representation-by-eeog-en.csv",
+      "fr": "data/department-ee-2024-25/canada-energy-regulator/canada-energy-regulator-2024-25-t4-representation-by-eeog-fr.csv"
+     }
+    },
+    {
+     "id": "t8-salary-distribution",
+     "section": "who",
+     "caption": {
+      "en": "Table 8. Salary Distribution by Designated Group",
+      "fr": "Tableau 8. Répartition des salaires selon le groupe désigné"
+     },
+     "notes": [
+      {
+       "en": "Source: CER internal HRIS data (FY2024-25).",
+       "fr": "Source : Données internes du SIRH de la Régie (exercice 2024-2025)."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/canada-energy-regulator/canada-energy-regulator-2024-25-t8-salary-distribution-en.csv",
+      "fr": "data/department-ee-2024-25/canada-energy-regulator/canada-energy-regulator-2024-25-t8-salary-distribution-fr.csv"
+     }
+    },
+    {
+     "id": "t5-hiring",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 5. Hiring trends by designated groups (FY2024-25)",
+      "fr": "Tableau 5. Tendances en matière d’embauche selon le groupe désigné [exercice 2024-2025]"
+     },
+     "notes": [
+      {
+       "en": "Designated groups are not mutually exclusive. An employee may self-identify in one or more designated groups, so the sum of the numbers and percentages will exceed the total number of hires (30).",
+       "fr": "Les groupes désignés ne sont pas mutuellement exclusifs. Un employé peut s’identifier comme appartenant à un ou à plusieurs des groupes désignés, de sorte que la somme des chiffres et des pourcentages dépassera le nombre total d’embauches (30)."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/canada-energy-regulator/canada-energy-regulator-2024-25-t5-hiring-en.csv",
+      "fr": "data/department-ee-2024-25/canada-energy-regulator/canada-energy-regulator-2024-25-t5-hiring-fr.csv"
+     }
+    },
+    {
+     "id": "t6-promotions-terminations",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 6. Promotions and termination trends by designated groups (FY2024-25)",
+      "fr": "Tableau 6. Tendances en matière de promotion et de cessation d’emploi selon le groupe désigné [exercice 2024-2025]"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/canada-energy-regulator/canada-energy-regulator-2024-25-t6-promotions-terminations-en.csv",
+      "fr": "data/department-ee-2024-25/canada-energy-regulator/canada-energy-regulator-2024-25-t6-promotions-terminations-fr.csv"
+     }
+    },
+    {
+     "id": "t7-hires-promotions-terminations-2021-22-to-2024-25",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 7. Multi-year analysis of Hires, Promotions and Termination by Designated Groups (FY 2021-22 to FY 2024-25)",
+      "fr": "Tableau 7. Analyse pluriannuelle des embauches, des promotions et des cessations d’emploi selon le groupe désigné (de l’exercice 2021-2022 à l’exercice 2024-2025)"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/canada-energy-regulator/canada-energy-regulator-2024-25-t7-hires-promotions-terminations-2021-22-to-2024-25-en.csv",
+      "fr": "data/department-ee-2024-25/canada-energy-regulator/canada-energy-regulator-2024-25-t7-hires-promotions-terminations-2021-22-to-2024-25-fr.csv"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "parks-canada",
+   "page": "parks-canada/index.html",
+   "register": "GC-0419",
+   "anchor": "parks",
+   "name": {
+    "en": "Parks Canada",
+    "fr": "Parcs Canada"
+   },
+   "report": {
+    "en": "Parks Canada employment equity report, 2024-2025",
+    "fr": "Rapport sur l’équité en matière d’emploi de Parcs Canada, 2024-2025"
+   },
+   "sources": {
+    "en": "https://parks.canada.ca/agence-agency/dp-pd/ee/equite-2024-2025-equity",
+    "fr": "https://parcs.canada.ca/agence-agency/dp-pd/ee/equite-2024-2025-equity"
+   },
+   "intro": {
+    "en": "Tables from Parks Canada’s 2024-2025 employment equity report, covering all types of employment. Values are shown as the publisher printed them, and suppressed cells stay suppressed.",
+    "fr": "Tableaux tirés du rapport 2024-2025 de Parcs Canada sur l’équité en matière d’emploi, pour tous les types d’emploi. Les valeurs sont présentées telles que publiées et les cellules supprimées le restent."
+   },
+   "notes": [
+    {
+     "en": "Cells marked with an asterisk (*) are data suppressed for confidentiality reasons.",
+     "fr": "Les cellules marquées d’un astérisque (*) sont des données supprimées pour des raisons de confidentialité."
+    },
+    {
+     "en": "Senior managers in Parks Canada occupy PCX positions, which bridge both “Senior Managers” and a portion of “Middle and Other Managers” employment equity occupational groups. Where the publisher printed one value for rows 01 and 02, the row 02 cell says so.",
+     "fr": "Les cadres supérieurs de Parcs Canada occupent des postes de PCX, qui englobent à la fois les groupes professionnels de l’équité en matière d’emploi des « cadres supérieurs » et une portion des « cadres intermédiaires et autres administrateurs ». Lorsque l’éditeur a publié une seule valeur pour les lignes 01 et 02, la cellule de la ligne 02 l’indique."
+    }
+   ],
+   "originals": [
+    {
+     "lang": "en",
+     "path": "data/department-ee-2024-25/parks-canada/original/parks-canada-ee-report-2024-2025-en.html.gz",
+     "bytes": 247055,
+     "sha256": "5b3d47926732f8ddf422e841950c7e9e3178bdaf681ead5e710cd13d0b98cfd9",
+     "format": "HTML (gzip)",
+     "source": "https://parks.canada.ca/agence-agency/dp-pd/ee/equite-2024-2025-equity"
+    },
+    {
+     "lang": "fr",
+     "path": "data/department-ee-2024-25/parks-canada/original/parks-canada-ee-report-2024-2025-fr.html.gz",
+     "bytes": 285764,
+     "sha256": "e48cbc4ff128070c9a5d08e3cef6accbaad3471e4f49e18a0cc8bbd65405f460",
+     "format": "HTML (gzip)",
+     "source": "https://parcs.canada.ca/agence-agency/dp-pd/ee/equite-2024-2025-equity"
+    }
+   ],
+   "sourceText": [
+    {
+     "lang": "en",
+     "path": "data/department-ee-2024-25/parks-canada/source-text/parks-canada-2024-25-en.txt"
+    },
+    {
+     "lang": "fr",
+     "path": "data/department-ee-2024-25/parks-canada/source-text/parks-canada-2024-25-fr.txt"
+    }
+   ],
+   "tables": [
+    {
+     "id": "t1-representation-by-province",
+     "section": "who",
+     "caption": {
+      "en": "Table 1. Representation of designated group members in Parks Canada by province, all types of employment",
+      "fr": "Tableau 1. Représentation des membres des groupes désignés au sein de Parcs Canada, par province, tous les types d’emploi"
+     },
+     "notes": [
+      {
+       "en": "The National Capital Region (NCR) is counted separately from the Ontario and Quebec numbers of employees.",
+       "fr": "La région de la capitale nationale (RCN) est comptée séparément des effectifs de l’Ontario et du Québec."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/parks-canada/parks-canada-2024-25-t1-representation-by-province-en.csv",
+      "fr": "data/department-ee-2024-25/parks-canada/parks-canada-2024-25-t1-representation-by-province-fr.csv"
+     }
+    },
+    {
+     "id": "t2-representation-vs-lma",
+     "section": "who",
+     "caption": {
+      "en": "Table 2. Representation of designated group members in Parks Canada and Canadian labour market availability (LMA) by employment equity occupational group, all types of employment",
+      "fr": "Tableau 2. Représentation des membres des groupes désignés au sein de Parcs Canada et disponibilité sur le marché du travail (DMT), par catégorie professionnelle de l’équité en matière d’emploi, tous les types d’emploi"
+     },
+     "notes": [
+      {
+       "en": "Table 1 and Table 2 give different totals for some groups (for example 380 and 385 persons with disabilities in 2024-2025). Both are shown as published.",
+       "fr": "Le tableau 1 et le tableau 2 donnent des totaux différents pour certains groupes (par exemple 380 et 385 personnes en situation de handicap en 2024-2025). Les deux sont présentés tels que publiés."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/parks-canada/parks-canada-2024-25-t2-representation-vs-lma-en.csv",
+      "fr": "data/department-ee-2024-25/parks-canada/parks-canada-2024-25-t2-representation-vs-lma-fr.csv"
+     }
+    },
+    {
+     "id": "t6-salary-ranges",
+     "section": "who",
+     "caption": {
+      "en": "Table 6. Salary ranges of designated employment equity group members",
+      "fr": "Tableau 6. Échelle salariale des membres des groupes désignés"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/parks-canada/parks-canada-2024-25-t6-salary-ranges-en.csv",
+      "fr": "data/department-ee-2024-25/parks-canada/parks-canada-2024-25-t6-salary-ranges-fr.csv"
+     }
+    },
+    {
+     "id": "t3-promotions-by-eeog",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 3. Promotion of designated group members in Parks Canada by employment equity occupational group, all types of employment",
+      "fr": "Tableau 3. Promotion des membres des groupes désignés au sein de Parcs Canada, par catégorie professionnelle de l’équité en matière d’emploi, tous les types d’emplois"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/parks-canada/parks-canada-2024-25-t3-promotions-by-eeog-en.csv",
+      "fr": "data/department-ee-2024-25/parks-canada/parks-canada-2024-25-t3-promotions-by-eeog-fr.csv"
+     }
+    },
+    {
+     "id": "t4-recruitment-by-eeog",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 4. Designated group external recruitment into Parks Canada by employment equity occupational group, all types of employment",
+      "fr": "Tableau 4. Recrutement externe de Parcs Canada auprès des groupes désignés, par catégorie professionnelle de l’équité en matière d’emploi, tous les types d’emplois"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/parks-canada/parks-canada-2024-25-t4-recruitment-by-eeog-en.csv",
+      "fr": "data/department-ee-2024-25/parks-canada/parks-canada-2024-25-t4-recruitment-by-eeog-fr.csv"
+     }
+    },
+    {
+     "id": "t5-separations-by-eeog",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 5. Separation of designated group members in Parks Canada by employment equity occupational group for all types of employment",
+      "fr": "Tableau 5. Séparation de membres des groupes désignés de Parcs Canada, par province, tous les types d’emplois"
+     },
+     "notes": [
+      {
+       "en": "The publisher labels the total column “Total # of employees”, but it holds separations. The French caption says “par province”; the table is by occupational group.",
+       "fr": "L’éditeur intitule la colonne du total « Nombre total d’employés », mais elle contient des cessations d’emploi. Le titre français indique « par province »; le tableau est présenté par catégorie professionnelle."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/parks-canada/parks-canada-2024-25-t5-separations-by-eeog-en.csv",
+      "fr": "data/department-ee-2024-25/parks-canada/parks-canada-2024-25-t5-separations-by-eeog-fr.csv"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "financial-consumer-agency-of-canada",
+   "page": "financial-consumer-agency-of-canada/index.html",
+   "register": null,
+   "anchor": "fcac",
+   "name": {
+    "en": "Financial Consumer Agency of Canada",
+    "fr": "Agence de la consommation en matière financière du Canada"
+   },
+   "report": {
+    "en": "FCAC employment equity annual report, 2024-2025",
+    "fr": "Rapport annuel de l’ACFC sur l’équité en matière d’emploi, 2024-2025"
+   },
+   "sources": {
+    "en": "https://www.canada.ca/content/dam/fcac-acfc/documents/corporate/planning/employment-equity/employment-equity-2024-2025.pdf",
+    "fr": "https://www.canada.ca/content/dam/fcac-acfc/documents/corporate/planning/employment-equity/equite-matiere-emploi-2024-2025.pdf"
+   },
+   "intro": {
+    "en": "Tables from Annex 1 of the Financial Consumer Agency of Canada’s 2024-2025 employment equity annual report, based on FCAC data as of March 31, 2025. These are newer than the 2022-2023 and 2023-2024 tables above. Values are shown as the publisher printed them, and suppressed cells stay suppressed. A number in square brackets was added by GC Equity where the French report writes the number in words.",
+    "fr": "Tableaux tirés de l’annexe 1 du rapport annuel 2024-2025 de l’Agence de la consommation en matière financière du Canada sur l’équité en matière d’emploi, fondés sur les données de l’ACFC au 31 mars 2025. Ils sont plus récents que les tableaux 2022-2023 et 2023-2024 ci-dessus. Les valeurs sont présentées telles que publiées et les cellules supprimées le restent. Un chiffre entre crochets a été ajouté par Équité GC lorsque le rapport français écrit le nombre en lettres."
+   },
+   "notes": [
+    {
+     "en": "*Data are suppressed to protect confidentiality of information when the representation number is 5 or fewer. Additionally, to avoid residual disclosure, other data points may also be suppressed.",
+     "fr": "*Les données sont supprimées afin d’assurer la confidentialité de l’information lorsque le résultat est de cinq [5] ou moins. De plus, afin d’éviter l’identification de représentants d’un groupe par recoupement, d’autres points de données peuvent être supprimés."
+    }
+   ],
+   "originals": [
+    {
+     "lang": "en",
+     "path": "data/department-ee-2024-25/financial-consumer-agency-of-canada/original/fcac-ee-annual-report-2024-2025-en.pdf",
+     "bytes": 528710,
+     "sha256": "5f922395d9aaa5b12c0f5a9a427e8611124e2454f146cd3fd0bf406c04ae51fa",
+     "format": "PDF",
+     "source": "https://www.canada.ca/content/dam/fcac-acfc/documents/corporate/planning/employment-equity/employment-equity-2024-2025.pdf"
+    },
+    {
+     "lang": "fr",
+     "path": "data/department-ee-2024-25/financial-consumer-agency-of-canada/original/fcac-ee-annual-report-2024-2025-fr.pdf",
+     "bytes": 510362,
+     "sha256": "ce402002d071a47c08e5b68938f433f5381d69acfdbe73ef7d901e6dbc3ada29",
+     "format": "PDF",
+     "source": "https://www.canada.ca/content/dam/fcac-acfc/documents/corporate/planning/employment-equity/equite-matiere-emploi-2024-2025.pdf"
+    }
+   ],
+   "sourceText": [
+    {
+     "lang": "en",
+     "path": "data/department-ee-2024-25/financial-consumer-agency-of-canada/source-text/financial-consumer-agency-of-canada-2024-25-en.txt"
+    },
+    {
+     "lang": "fr",
+     "path": "data/department-ee-2024-25/financial-consumer-agency-of-canada/source-text/financial-consumer-agency-of-canada-2024-25-fr.txt"
+    }
+   ],
+   "tables": [
+    {
+     "id": "t1-representation-summary",
+     "section": "who",
+     "caption": {
+      "en": "Table 1. Representation of the designated EE groups at FCAC",
+      "fr": "Tableau 1. Représentation des groupes désignés aux fins de l’EE à l’ACFC"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t1-representation-summary-en.csv",
+      "fr": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t1-representation-summary-fr.csv"
+     }
+    },
+    {
+     "id": "t2-representation-by-region",
+     "section": "who",
+     "caption": {
+      "en": "Table 2. Representation of the designated EE groups by region of work",
+      "fr": "Tableau 2. Représentation des groupes désignés aux fins de l’EE par région de travail"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t2-representation-by-region-en.csv",
+      "fr": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t2-representation-by-region-fr.csv"
+     }
+    },
+    {
+     "id": "t3-representation-by-eeog",
+     "section": "who",
+     "caption": {
+      "en": "Table 3. Representation of the designated EE groups by EE occupational groups (EEOG)",
+      "fr": "Tableau 3. Représentation des groupes désignés aux fins de l’EE par catégorie professionnelle de l’équité en matière d’emploi (CPÉME)"
+     },
+     "notes": [
+      {
+       "en": "For persons with disabilities, the publisher printed one cell across Senior managers and Middle and other managers (6, 33.3%). Table 6 gives 6 (14.0%) for the same two groups combined. Both are shown as published.",
+       "fr": "Pour les personnes en situation de handicap, l’éditeur a publié une seule cellule pour les cadres supérieurs et les cadres intermédiaires et autres (6, 33,3 %). Le tableau 6 indique 6 (14,0 %) pour ces deux groupes combinés. Les deux sont présentés tels que publiés."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t3-representation-by-eeog-en.csv",
+      "fr": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t3-representation-by-eeog-fr.csv"
+     }
+    },
+    {
+     "id": "t4-women-by-eeog",
+     "section": "who",
+     "caption": {
+      "en": "Table 4. Representation of women by EE occupational groups (EEOG)",
+      "fr": "Tableau 4. Représentation des femmes par CPÉME"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t4-women-by-eeog-en.csv",
+      "fr": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t4-women-by-eeog-fr.csv"
+     }
+    },
+    {
+     "id": "t5-indigenous-by-eeog",
+     "section": "who",
+     "caption": {
+      "en": "Table 5. Representation of Indigenous Peoples by EE occupational groups (EEOG)",
+      "fr": "Tableau 5. Représentation des Autochtones par CPÉME"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t5-indigenous-by-eeog-en.csv",
+      "fr": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t5-indigenous-by-eeog-fr.csv"
+     }
+    },
+    {
+     "id": "t6-disability-by-eeog",
+     "section": "who",
+     "caption": {
+      "en": "Table 6. Representation of persons with disabilities by EE Occupational Groups (EEOG)",
+      "fr": "Tableau 6. Représentation des personnes en situation de handicap par CPÉME"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t6-disability-by-eeog-en.csv",
+      "fr": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t6-disability-by-eeog-fr.csv"
+     }
+    },
+    {
+     "id": "t7-visible-minorities-by-eeog",
+     "section": "who",
+     "caption": {
+      "en": "Table 7. Representation of visible minorities by EE Occupational Groups (EEOG)",
+      "fr": "Tableau 7. Représentation des minorités visibles par CPÉME"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t7-visible-minorities-by-eeog-en.csv",
+      "fr": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t7-visible-minorities-by-eeog-fr.csv"
+     }
+    },
+    {
+     "id": "t8-salary-re-group",
+     "section": "who",
+     "caption": {
+      "en": "Table 8. Representation of designated EE groups by salary bands (RE Group)",
+      "fr": "Tableau 8. Représentation des groupes désignés aux fins de l’EE par échelle de rémunération (groupe RE)"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t8-salary-re-group-en.csv",
+      "fr": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t8-salary-re-group-fr.csv"
+     }
+    },
+    {
+     "id": "t9-salary-rex-group",
+     "section": "who",
+     "caption": {
+      "en": "Table 9. Representation of designated EE groups by salary bands (REX Group)",
+      "fr": "Tableau 9. Représentation des groupes désignés aux fins de l’EE par échelle de rémunération (groupe REX)"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t9-salary-rex-group-en.csv",
+      "fr": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t9-salary-rex-group-fr.csv"
+     }
+    },
+    {
+     "id": "t10-hires-promotions-separations",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 10. Representation of designated EE groups by new hires, promotions and separations",
+      "fr": "Tableau 10. Représentation des groupes désignés aux fins de l’EE dans les embauches, les promotions et les cessations d’emploi"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t10-hires-promotions-separations-en.csv",
+      "fr": "data/department-ee-2024-25/financial-consumer-agency-of-canada/financial-consumer-agency-of-canada-2024-25-t10-hires-promotions-separations-fr.csv"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "polar-knowledge-canada",
+   "page": "polar-knowledge-canada/index.html",
+   "register": null,
+   "anchor": "polar",
+   "name": {
+    "en": "Polar Knowledge Canada",
+    "fr": "Savoir polaire Canada"
+   },
+   "report": {
+    "en": "Polar Knowledge Canada employment equity annual report, 2024-2025",
+    "fr": "Rapport annuel de Savoir polaire Canada sur l’équité en matière d’emploi, 2024-2025"
+   },
+   "sources": {
+    "en": "https://www.canada.ca/en/polar-knowledge/reports/employment-equity-annual-reports/2024-2025.html",
+    "fr": "https://www.canada.ca/fr/savoir-polaire/rapports/rapports-annuels-sur-l-equite-en-matiere-d-emploi/2024-2025.html"
+   },
+   "intro": {
+    "en": "Tables from Polar Knowledge Canada’s 2024-2025 employment equity annual report. Workforce availability is calculated from the 2021 Census and the 2021 Canadian Survey on Disability. Values are shown as the publisher printed them, and suppressed cells stay suppressed. A number in square brackets was added by GC Equity where the French report writes the number in words.",
+    "fr": "Tableaux tirés du rapport annuel 2024-2025 de Savoir polaire Canada sur l’équité en matière d’emploi. La disponibilité au sein de la population active est calculée en fonction du Recensement de 2021 et de l’Enquête canadienne sur l’incapacité de 2021. Les valeurs sont présentées telles que publiées et les cellules supprimées le restent. Un chiffre entre crochets a été ajouté par Équité GC lorsque le rapport français écrit le nombre en lettres."
+   },
+   "notes": [
+    {
+     "en": "As of March 31, 2025, the Agency employed a total of 104 employees. The Agency’s workforce for Employment Equity purposes includes indeterminate employees, term, and student employees greater than three months, and Interchange Canada employees. Employees on extended leave without pay beyond 2025, term employees less than three months, and casual employees are excluded.",
+     "fr": "Au 31 mars 2025, Savoir polaire Canada employait 104 personnes au total. L’effectif de l’organisme aux fins de l’équité en matière d’emploi comprend les employés nommés pour une période indéterminée, les employés nommés pour une période déterminée, les étudiants embauchés pour une période de plus de trois mois ainsi que les employés d’Échanges Canada. Les employés dont le congé prolongé sans solde va au-delà de 2025, les employés nommés pour une période déterminée de moins de trois mois et les employés occasionnels sont exclus."
+    },
+    {
+     "en": "In order to adhere to confidentiality requirements related to self-identification information, all statistics involving 5 or fewer employees are not included in the tables and are instead indicated by “SUPP”.",
+     "fr": "Afin de respecter les exigences de confidentialité liées aux renseignements d’auto-identification, toutes les statistiques portant sur cinq [5] employés ou moins ne sont pas incluses dans les tableaux et sont plutôt indiquées par « SUPPR »."
+    }
+   ],
+   "originals": [
+    {
+     "lang": "en",
+     "path": "data/department-ee-2024-25/polar-knowledge-canada/original/polar-knowledge-ee-annual-report-2024-2025-en.html.gz",
+     "bytes": 59914,
+     "sha256": "19b86ab2201ca6e41001dfc2dcab9356787542c694a7bdbd6b9ef7803c62a474",
+     "format": "HTML (gzip)",
+     "source": "https://www.canada.ca/en/polar-knowledge/reports/employment-equity-annual-reports/2024-2025.html"
+    },
+    {
+     "lang": "fr",
+     "path": "data/department-ee-2024-25/polar-knowledge-canada/original/polar-knowledge-ee-annual-report-2024-2025-fr.html.gz",
+     "bytes": 62897,
+     "sha256": "71896d75b0d9c58c1703ed8b2c589291d536e6ca79cdb40bac82815b46640880",
+     "format": "HTML (gzip)",
+     "source": "https://www.canada.ca/fr/savoir-polaire/rapports/rapports-annuels-sur-l-equite-en-matiere-d-emploi/2024-2025.html"
+    }
+   ],
+   "sourceText": [
+    {
+     "lang": "en",
+     "path": "data/department-ee-2024-25/polar-knowledge-canada/source-text/polar-knowledge-canada-2024-25-en.txt"
+    },
+    {
+     "lang": "fr",
+     "path": "data/department-ee-2024-25/polar-knowledge-canada/source-text/polar-knowledge-canada-2024-25-fr.txt"
+    }
+   ],
+   "tables": [
+    {
+     "id": "t1-representation-and-wfa",
+     "section": "who",
+     "caption": {
+      "en": "Table 1. Representation of Employment Equity Designated Group’s and workforce availability",
+      "fr": "Tableau 1. Représentation des groupes désignés aux fins de l’équité en matière d’emploi et disponibilité au sein de la population active"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t1-representation-and-wfa-en.csv",
+      "fr": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t1-representation-and-wfa-fr.csv"
+     }
+    },
+    {
+     "id": "t2-representation-by-region",
+     "section": "who",
+     "caption": {
+      "en": "Table 2. Representation of Employment Equity Designated Groups in the Nunavut, NCR, and Yukon regions",
+      "fr": "Tableau 2. Représentation des groupes désignés aux fins de l’équité en matière d’emploi dans les régions du Nunavut, de la capitale nationale et du Yukon"
+     },
+     "notes": [
+      {
+       "en": "Table 2 suppresses some totals that Table 1 shows. Both are shown as published.",
+       "fr": "Le tableau 2 supprime certains totaux que le tableau 1 présente. Les deux sont présentés tels que publiés."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t2-representation-by-region-en.csv",
+      "fr": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t2-representation-by-region-fr.csv"
+     }
+    },
+    {
+     "id": "t3a-eeog-women-indigenous",
+     "section": "who",
+     "caption": {
+      "en": "Table 3a. Representation of Employment Equity Designated Group’s by Employment Equity Occupational Groups",
+      "fr": "Tableau 3a. Représentation des groupes désignés aux fins de l’équité en matière d’emploi, par catégorie professionnelle de l’équité en matière d’emploi"
+     },
+     "notes": [
+      {
+       "en": "* Workforce availability of each employment equity group in each job category is based on the 2021 Census. Grand totals do not add up to the percentages and numbers for each job category.",
+       "fr": "* La DPA de chaque groupe visé par l’équité en matière d’emploi pour chaque catégorie d’emploi est fondée sur le Recensement de 2021. Les totaux généraux ne correspondent pas aux pourcentages et aux chiffres cumulatifs de chaque catégorie d’emploi."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t3a-eeog-women-indigenous-en.csv",
+      "fr": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t3a-eeog-women-indigenous-fr.csv"
+     }
+    },
+    {
+     "id": "t3b-eeog-disability-visible-minorities",
+     "section": "who",
+     "caption": {
+      "en": "Table 3b. Representation of Employment Equity Designated Groups by Employment Equity Occupational Groups (cont.)",
+      "fr": "Tableau 3b. Représentation des groupes désignés aux fins de l’équité en matière d’emploi, par catégorie professionnelle de l’équité en matière d’emploi (suite)"
+     },
+     "notes": [
+      {
+       "en": "* Workforce availability of each employment equity group in each job category is based on the 2021 Census. Grand totals do not add up to the percentages and numbers for each job category.",
+       "fr": "* La DPA de chaque groupe visé par l’équité en matière d’emploi pour chaque catégorie d’emploi est fondée sur le Recensement de 2021. Les totaux généraux ne correspondent pas aux pourcentages et aux chiffres cumulatifs de chaque catégorie d’emploi."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t3b-eeog-disability-visible-minorities-en.csv",
+      "fr": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t3b-eeog-disability-visible-minorities-fr.csv"
+     }
+    },
+    {
+     "id": "t4-salary-ranges",
+     "section": "who",
+     "caption": {
+      "en": "Table 4. Representation of Employment Equity Designated Group’s by Salary Range",
+      "fr": "Tableau 4. Représentation des groupes désignés aux fins de l’équité en matière d’emploi, par échelle salariale"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t4-salary-ranges-en.csv",
+      "fr": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t4-salary-ranges-fr.csv"
+     }
+    },
+    {
+     "id": "t5-hiring",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 5. Hiring Rates for Employment Equity Designated Group’s",
+      "fr": "Tableau 5. Taux d’embauche des groupes désignés aux fins de l’équité en matière d’emploi"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t5-hiring-en.csv",
+      "fr": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t5-hiring-fr.csv"
+     }
+    },
+    {
+     "id": "t6-promotions",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 6. Promotions Rates for Employment Equity Designated Group’s",
+      "fr": "Tableau 6. Taux de promotion des groupes désignés aux fins de l’équité en matière d’emploi"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t6-promotions-en.csv",
+      "fr": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t6-promotions-fr.csv"
+     }
+    },
+    {
+     "id": "t7-departures",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 7. Departure Rates for Employment Equity Designated Group’s",
+      "fr": "Tableau 7. Taux de départ des groupes désignés aux fins de l’équité en matière d’emploi"
+     },
+     "notes": [],
+     "csv": {
+      "en": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t7-departures-en.csv",
+      "fr": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t7-departures-fr.csv"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -14,6 +14,10 @@ All 22 original specifications remain verbatim in fixtures/g16-base-cases.json. 
 | 15 | Bilingual advertisement source-note assertions | Staffing rendered UI |
 | 18 | Health Canada reporting-break and IAAC population notes in both languages | Rendered page |
 | 19 | CBSA bilingual benchmark and count-gap notes plus exact arithmetic | Rendered page |
-| 06, 09, 14, 16, 22 | Specifications retained only | Targeted executable coverage |
+| 06 | Q86 ANSWER1/Q87 POSITIVE mappings and exact national/suppressed accommodation download rows | Original national partition and actual rendered checks |
+| 09 | Canonical SNPS18 builder, alternative extracts excluded from department-profile integration | Raw national count comparisons, live checks |
+| 14 | Recompute both FTE editions and exact three-organization bridge from source CSVs | Rendered edition notes |
+| 16 | Hosted AR4D original: 60 percentage rows, sex-inclusive unique keys; 30 keys without sex | Separate P12-02 1,616-row Drive artifact must be located and reconciled before count-unit claims |
+| 22 | Current Black reader source, authoritative matching accommodation CSV and unchanged workbook difference | Full H05 companion PR #1189 and actual browser downloads; no hold lift |
 
 The G16 job executes only new source/static-reader checks; the existing H04 browser workflow stays unchanged. Do not duplicate the browser job. A passing static check is not live publication certification or a substitute for rendered checks. If official source editions change, update fixtures with provenance rather than weakening assertions.

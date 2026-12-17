@@ -1,5 +1,6 @@
 """G16 exact CSV source checks; not a replacement for rendered-page verification."""
 import csv
+import ast
 import json
 import re
 from html import unescape
@@ -102,6 +103,92 @@ class G16SourceChecks(unittest.TestCase):
         self.assertEqual(Decimal("47.5") - Decimal("52.9"), Decimal("-5.4"))
         self.assertEqual(7157 - 6760, 397)
         self.assertEqual(7581 - 8440, -859)
+
+    def test_tc06_tc22_accommodation_polarity_and_matching_download(self):
+        definitions = json.loads((ROOT / "assets/department-profile-index.json").read_text(encoding="utf-8"))["definitions"]
+        self.assertEqual(definitions["Q86"]["field"], "ANSWER1")
+        self.assertEqual(definitions["Q87"]["field"], "POSITIVE")
+        rows = read_csv("duty-to-accommodate/dta-racialized-black-by-department.csv")
+        def exact(dept, group):
+            found = [r for r in rows if r["department"] == dept and r["group"] == group]
+            self.assertEqual(len(found), 1)
+            return found[0]
+        row = exact("Public Service", "Black")
+        self.assertEqual(tuple(row[k] for k in ("Q86", "Q86_n", "Q87", "Q87_n")), ("69", "1805", "82", "1265"))
+        for group, expected in [("Racialized", ("74", "10", "", "")), ("Black", ("", "", "", ""))]:
+            row = exact("Administrative Tribunals Support Service of Canada", group)
+            self.assertEqual(tuple(row[k] for k in ("Q86", "Q86_n", "Q87", "Q87_n")), expected)
+        source = (ROOT / "communities/black/index.html").read_text(encoding="utf-8")
+        # These rows are the actual bilingual accommodation table data, not generic text matches.
+        self.assertRegex(source, r'\["Q86","An accommodation measure was implemented \(among requesters\)","[^"]+",69,72\]')
+        self.assertRegex(source, r'\["Q87","Satisfied with the measures implemented \(among those whose measures were implemented\)","[^"]+",82,77\]')
+        self.assertIn("dta-racialized-black-by-department.csv", source)
+        # Q24/Q65 are published in one bilingual table. Check each complete data row.
+        for question, value in [("Q24", 51), ("Q65", 15)]:
+            self.assertRegex(source, rf'<th scope="row">[^<]*\({question}\)</th><td>{value}%</td><td>\d+%</td>')
+        # The untouched workbook differs from the authoritative reader. H05 companion PR #1189
+        # supplies the full six-row provenance check; it remains a separate release dependency.
+        workbook = read_csv("data/wave2-pses-2026-12/pses-2024-ee-intersectional-and-subgroups.csv")
+        selected = {r["question"]: r["group_pct"] for r in workbook if r["group_en"] == "Black" and r["survey_year"] == "2024" and r["question"] in {"Q24", "Q65", "Q86", "Q87"}}
+        self.assertEqual(selected, {"Q24": "55", "Q65": "12", "Q86": "87", "Q87": ""})
+
+    def test_tc09_snps_canonical_builder_and_no_alternative_profile_tables(self):
+        script = ast.parse((ROOT / "scripts/build-wave6-historical-context.py").read_text(encoding="utf-8"))
+        value = next(n.value for n in script.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "SNPS18_FILES" for t in n.targets))
+        records = ast.literal_eval(value)
+        ids = {r[0] for r in records}
+        self.assertIn("GC-0084", ids)
+        self.assertTrue(ids.isdisjoint({"GC-0096", "GC-0097", "GC-0098"}))
+        canonical = next(r for r in records if r[0] == "GC-0084")
+        self.assertTrue(canonical[3].endswith("/CFPPSC_SNPS01.csv.gz"))
+        coverage = json.loads((ROOT / "data/source-page-coverage.json").read_text(encoding="utf-8"))["sources"]
+        indexed = {r["id"]: r for r in coverage}
+        self.assertGreater(indexed["GC-0084"]["departmentProfiles"], 0)
+        for identifier in ("GC-0096", "GC-0097", "GC-0098"):
+            self.assertEqual(indexed[identifier]["departmentProfiles"], 0, identifier)
+            # An alternative extract may remain a catalogue or file-browser entry, not inline evidence.
+            self.assertTrue(set(indexed[identifier]["pages"].get("Integrated (dedicated)", [])).issubset({"data-catalogue.html", "survey-file-browser.html"}), identifier)
+
+    def test_tc14_exact_historical_fte_edition_bridge(self):
+        programs = [r for r in read_csv("data/public-source-archive-2026-11-24/federal-programs-actual-planned-employees.csv") if r["year"] == "2017"]
+        drr = read_csv("data/public-source-archive-2026-11-24/drr-actual-fte-2017-18-en.csv")
+        self.assertEqual(len(programs), 476)
+        self.assertEqual(len(drr), 1154)
+        def sums(rows, org, field):
+            out = {}
+            missing = 0
+            for row in rows:
+                value = row[field].strip()
+                if value in ("", "."):
+                    missing += 1
+                    continue
+                amount = Decimal(value)
+                out[row[org]] = out.get(row[org], Decimal(0)) + amount
+            return out, missing
+        old, old_missing = sums(programs, "organization_id", "fte")
+        new, new_missing = sums(drr, "Org_ID", "2017-18 Actual FTE")
+        self.assertEqual((old_missing, new_missing), (0, 1))
+        self.assertEqual(sum(old.values()), Decimal("354459.58"))
+        self.assertEqual(sum(new.values()), Decimal("354836.58"))
+        self.assertEqual(sum(new.values()) - sum(old.values()), Decimal("377.00"))
+        self.assertEqual(new["348"] - old["348"], Decimal("493"))
+        self.assertEqual(new["124"] - old["124"], Decimal("-11"))
+        self.assertEqual(old["151"], Decimal("105"))
+        self.assertNotIn("151", new)  # absent, not a published zero
+        differences = {k: new.get(k, Decimal(0)) - old.get(k, Decimal(0)) for k in old.keys() | new.keys()}
+        self.assertEqual({k: v for k, v in differences.items() if v != 0}, {"348": Decimal("493"), "124": Decimal("-11"), "151": Decimal("-105")})
+
+    def test_tc16_archived_appointments_percentage_series_keeps_sex_dimension(self):
+        rows = read_csv("data/psc/ar4d.csv")
+        self.assertEqual(len(rows), 60)
+        self.assertEqual({r["description_e"] for r in rows}, {"Percentage of appointments to the public service"})
+        self.assertEqual({(r["sex_e"], r["sex_f"]) for r in rows}, {("Men", "Hommes"), ("Women", "Femmes")})
+        full = {(r["FISCAL_YEAR"], r["emp_equity_designated_group_e"], r["sex_e"], r["description_e"]) for r in rows}
+        without_sex = {(r["FISCAL_YEAR"], r["emp_equity_designated_group_e"], r["description_e"]) for r in rows}
+        self.assertEqual(len(full), len(rows))
+        self.assertEqual(len(without_sex), 30)
+        self.assertTrue(all(Decimal(0) <= Decimal(r["n"]) <= Decimal(100) for r in rows))
+        # This archived file reports percentages. Do not assert 1,616 counts against this different edition.
 
 if __name__ == "__main__":
     unittest.main()

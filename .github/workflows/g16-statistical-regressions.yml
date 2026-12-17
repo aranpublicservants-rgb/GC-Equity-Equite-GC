@@ -21,6 +21,14 @@ on:
       - 'impact-assessment-agency-of-canada/index.html'
       - 'canada-border-services-agency/index.html'
       - 'staffing-advertisement-source-notes.txt'
+      - 'assets/department-profile-index.json'
+      - 'communities/black/index.html'
+      - 'duty-to-accommodate/dta-racialized-black-by-department.csv'
+      - 'scripts/build-wave6-historical-context.py'
+      - 'data/source-page-coverage.json'
+      - 'data/public-source-archive-2026-11-24/drr-actual-fte-2017-18-en.csv'
+      - 'data/public-source-archive-2026-11-24/federal-programs-actual-planned-employees.csv'
+      - 'data/psc/ar4d.csv'
   workflow_dispatch:
 permissions:
   contents: read
