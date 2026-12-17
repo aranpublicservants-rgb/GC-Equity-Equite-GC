@@ -273,7 +273,7 @@ async function auditAranAccessibility(page){
        const data=[...hub.querySelectorAll('.gce-home-data-cluster')];
        if(data.length!==3||data.some((section,i)=>{
         const title=section.querySelector('h4');
-        return !title||!inOpenTheme(title,()=>visible(title))||section.querySelectorAll('ul>li>a').length!==[5,2,5][i];
+        return !title||!inOpenTheme(title,()=>visible(title))||section.querySelectorAll('ul>li>a').length!==[6,2,5][i];
        }))findings.push('home-public-categories');
 
       }
