@@ -28,9 +28,10 @@ const expected=[
   A.ok((await menu.boundingBox()).y<(await visible.locator('article').boundingBox()).y,'group links before data');
   for(let i=0;i<routes.length;i++){
    const a=links.nth(i),u=new URL(await a.evaluate(x=>x.href));
-   const relative='isc/'+routes[i]+'/';
+   const directFrench=lang==='fr'&&routes[i]==='black-employees';
+   const relative='isc/'+routes[i]+'/'+(directFrench?'fr.html':'');
    A.equal(u.pathname,prefix+relative);
-   A.equal(u.searchParams.get('lang'),lang==='fr'?'fr':null);
+   A.equal(u.searchParams.get('lang'),lang==='fr'&&!directFrench?'fr':null);
    A.match(await a.textContent(),expected[i][lang==='fr'?0:1]);
    const child=await ctx.newPage();
    const target=live?u.href:new URL(relative+u.search,base).href;

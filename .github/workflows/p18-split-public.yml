@@ -1,0 +1,101 @@
+name: Priority 18 public rendered and CSV endpoint verification
+on:
+  workflow_run:
+    workflows: ["Verify public website deployment"]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  scope:
+    if: >-
+      github.repository == 'aranpublicservants-rgb/GC-Equity-Equite-GC' &&
+      github.run_attempt == 1 &&
+      github.event.workflow_run.run_attempt == 1 &&
+      github.event.workflow_run.event == 'deployment_status' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    outputs:
+      verify: ${{ steps.scope.outputs.verify }}
+    env:
+      GCE_DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - id: scope
+        name: Accept only the exact introductory release
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GCE_DEPLOYED_SHA"
+          script=tests/p18-serial-local/split-acceptance-public.cjs
+          if test "$(git rev-parse HEAD^)" = "52eab0f5d2a5737f20e66470bd6120fb5663f3ce" \
+            && ! git cat-file -e "HEAD^:$script" 2>/dev/null \
+            && test "$(git rev-parse "HEAD:$script")" = "a45a60de16cea7c3fc4828291097e54991344152" \
+            && test "$(git rev-parse HEAD:tests/p18-serial-local/serial-browser.cjs)" = "0dab5281f25af575722c6fb2f23dce03cd5148d4" \
+            && test "$(git rev-parse HEAD:tests/p18-serial-local/csv-receipts.cjs)" = "6c2bb84ba9700dbae9c10906b183e031c58ea477" \
+            && test "$(git rev-parse HEAD:tests/p18-serial-local/b08-case.cjs)" = "7b2a6b8e13982c49d0db4cfe618b04dc572da289" \
+            && test "$(git rev-parse HEAD:tests/p18-serial-local/disability-case.cjs)" = "3350e94f40fe257e4525b5cad2f6c044123c1c02"; then
+            echo "verify=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "verify=false" >> "$GITHUB_OUTPUT"
+          fi
+  verify-once:
+    needs: scope
+    if: needs.scope.outputs.verify == 'true'
+    concurrency:
+      group: gc-equity-p18-public-browser
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GCE_DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
+      GCE_PRIOR_CHECK_ID: ${{ github.event.workflow_run.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Install the pinned Chromium runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Require the exact signed main and its successful Pages deployment
+        run: |
+          test "$(git rev-parse HEAD)" = "$GCE_DEPLOYED_SHA"
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          const sha=process.env.GCE_DEPLOYED_SHA;
+          const previous=process.env.GCE_PRIOR_CHECK_ID;
+          assert.equal(process.env.GITHUB_RUN_ATTEMPT,'1');
+          assert.match(sha,/^[0-9a-f]{40}$/);
+          assert.match(previous,/^[1-9][0-9]{0,17}$/);
+          const repo='https://api.github.com/repos/aranpublicservants-rgb/GC-Equity-Equite-GC/';
+          async function get(path){
+            const r=await fetch(repo+path,{redirect:'error',signal:AbortSignal.timeout(15000),headers:{Accept:'application/vnd.github+json'}});
+            if(r.status===429)throw Error('HTTP 429; stop; Retry-After: '+(r.headers.get('retry-after')||'not supplied'));
+            assert.equal(r.status,200);
+            return r.json();
+          }
+          (async()=>{
+            const runs=await get('actions/runs?head_sha='+sha+'&per_page=100');
+            const valid=r=>r.head_sha===sha&&r.run_attempt===1&&r.status==='completed'&&r.conclusion==='success';
+            const p=runs.workflow_runs.filter(r=>r.head_sha===sha&&r.path==='dynamic/pages/pages-build-deployment');
+            assert.equal(p.length,1);
+            assert.ok(valid(p[0]));
+            const preceding=runs.workflow_runs.filter(r=>r.head_sha===sha&&r.path==='.github/workflows/verify-public-deployment.yml'&&r.event==='deployment_status'&&valid(r));
+            assert.equal(preceding.length,1);
+            assert.equal(String(preceding[0].id),previous);
+            const main=await get('commits/main');
+            assert.equal(main.sha,sha);
+            assert.equal(main.commit.verification.verified,true);
+            console.log(JSON.stringify({main:sha,exactPagesRun:p[0].id,checkedDeployRun:preceding[0].id}));
+          })().catch(err=>{console.error(err);process.exitCode=1});
+          JS
+      - name: Verify live rendered controls and guarded CSV endpoints
+        run: node tests/p18-serial-local/split-acceptance-public.cjs

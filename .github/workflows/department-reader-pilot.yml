@@ -45,7 +45,14 @@ jobs:
       - name: Run bilingual evidence and preservation cases
         shell: bash
         run: |
-          git show "${{ github.event.pull_request.base.sha }}:assets/department-page.js" >/tmp/gce-baseline-department.js
+          # Resolve the exact PR base, even when the shallow merge checkout
+          # does not contain its complete tree. Never substitute candidate code.
+          baseline="${{ github.event.pull_request.base.sha }}"
+          if ! git cat-file -e "$baseline:assets/department-page.js" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$baseline"
+          fi
+          git show "$baseline:assets/department-page.js" >/tmp/gce-baseline-department.js
+          test -s /tmp/gce-baseline-department.js
           export GCE_DEPT_BASELINE_JS=/tmp/gce-baseline-department.js
           python -m http.server 8381 --bind 127.0.0.1 >/tmp/gce-reader-pilot-http.log 2>&1 &
           server=$!

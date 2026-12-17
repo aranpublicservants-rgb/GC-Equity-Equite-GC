@@ -34,7 +34,9 @@ async function inspect(chart,table,locale,series,tableCols,wideRows){
    const [label,width]=summary.rows[i][j+1];
    if(value===null){
     A.equal(width,null,'suppressed or unavailable cannot be drawn as zero');
-    A.equal(label,locale==='fr'?'Non publié':'Not published');
+    // H04: a suppressed or no-respondent row keeps the same label as its table cell; anything else is not published.
+    const stateLabels=locale==='fr'?['Supprimé','0 répondant • Sans objet']:['Suppressed','0 respondents • Not applicable'];
+    A.equal(label,stateLabels.includes(expected)?expected:(locale==='fr'?'Non publié':'Not published'));
    }else{
     A.equal(width,value+'%');
     A.equal(Number(label.replace('%','').trim().replace(',','.')),value);

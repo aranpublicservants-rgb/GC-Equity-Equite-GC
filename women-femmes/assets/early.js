@@ -11,7 +11,7 @@
   var t = pref('theme');
   if (t !== 'light' && t !== 'dark' && t !== 'contrast') {
     t = (window.matchMedia && window.matchMedia('(prefers-contrast: more)').matches) ? 'contrast'
-      : ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+      : 'light'; /* ARAN standard: default stays light on a device set to dark; dark is an explicit choice. */
   }
   root.setAttribute('data-theme', t);
   var s = Number(pref('size') || 0);

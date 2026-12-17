@@ -1,0 +1,18 @@
+GC Equity | Source notes for 2026–27 job advertisements
+Équité GC | Notes sur les sources des annonces d’emploi de 2026–2027
+
+English
+
+Fiscal-year file (GC-0252): 2,429 distinct advertisement IDs in the published file. The latest opening date is October 30, 2026, not a formal reporting cutoff. A complete applications total is not available. Some counts are suppressed and some advertisements are still open. Unavailable counts do not mean zero.
+Source: https://open.canada.ca/data/en/dataset/e61c8587-2cc9-4775-b34e-f1041ad00410/resource/7df1073a-d291-4ca8-a863-8b171d1fc322
+
+Staffing Dashboard (GC-0229): The published program totals add up to 1,405 advertisements for the first quarter of 2026–27. This figure is not a count of distinct advertisement IDs. The dashboard did not collect internal advertisements before 2015–16. Do not add the two figures or treat either as a final annual total.
+Source: https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c/resource/e41a2a80-1af8-47d6-b993-c051686bc1fa
+
+Français
+
+Fichier pour l’exercice (GC-0252) : 2 429 identifiants d’annonces distincts dans le fichier publié. Le 30 octobre 2026 est la date d’ouverture la plus récente, et non une date limite officielle. Le total des candidatures n’est pas disponible. Certains nombres sont supprimés et certaines annonces sont toujours ouvertes. Un nombre non disponible n’est pas un zéro.
+Source : https://open.canada.ca/data/fr/dataset/e61c8587-2cc9-4775-b34e-f1041ad00410/resource/7df1073a-d291-4ca8-a863-8b171d1fc322
+
+Tableau de bord de la dotation (GC-0229) : La somme des totaux publiés par programme est de 1 405 annonces pour le premier trimestre de 2026–2027. Ce chiffre ne correspond pas à un nombre d’identifiants d’annonces distincts. Le tableau de bord ne recueillait pas les données sur les annonces internes avant 2015–2016. N’additionnez pas les deux chiffres et ne les présentez pas comme des totaux annuels définitifs.
+Source : https://open.canada.ca/data/fr/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c/resource/e41a2a80-1af8-47d6-b993-c051686bc1fa

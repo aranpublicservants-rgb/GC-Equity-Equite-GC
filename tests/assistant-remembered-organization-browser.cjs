@@ -1,6 +1,7 @@
 /* The assistant offers a previously chosen department back, for the current browser tab only.
    Run by tests/data-assistant-browser.cjs, so no workflow change is needed. */
 const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
+const openDisplay=async p=>{const a=p.locator('#gce-global-shell details.gce-aran-access');if(await a.count()&&!await a.evaluate(e=>e.open))await a.locator(':scope > summary').click();await p.locator('#gce-display-theme').waitFor({state:'visible'});},closeDisplay=async p=>{const a=p.locator('#gce-global-shell details.gce-aran-access');if(await a.count()&&await a.evaluate(e=>e.open)){await p.keyboard.press('Escape');if(await a.evaluate(e=>e.open))await a.locator(':scope > summary').click();}};
 const root=path.resolve(__dirname,'..');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.json':'application/json','.gz':'application/gzip','.csv':'text/csv; charset=utf-8'};
 const server=http.createServer((req,res)=>{let file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!file.startsWith(root+path.sep)&&file!==root){res.writeHead(403);return res.end();}try{if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream'});res.end(fs.readFileSync(file));}catch{res.writeHead(404);res.end();}});
@@ -11,7 +12,7 @@ const ORG='Fisheries and Oceans Canada';
  const browser=await chromium.launch();
  async function toOrganizationStep(page,lang){
   await page.goto(base+'?lang='+lang);
-  await page.locator('#gce-home-ai-guide[href="#gce-supporting-tools"]').click();await page.locator('#gce-guided-finder > summary').click();
+  await page.locator('#gce-home-ai-guide[href="#gce-assistant-question"]').click();await page.locator('#gce-guided-finder > summary').click();
   await page.locator('#gca-choices [data-answer=org]').click();
   await page.locator('#gca-choices button[data-organization]').first().waitFor();
  }
@@ -31,12 +32,13 @@ const ORG='Fisheries and Oceans Canada';
   assert.equal(await page.evaluate(()=>localStorage.getItem('gcEquityAssistantOrganization')),null,'Never written to localStorage');
   // The new element must be accessible in every theme.
   await page.addScriptTag({path:require.resolve('axe-core')});
+  await openDisplay(page);
   for(const theme of ['light','dark','contrast']){
    await page.locator('#gce-display-theme').selectOption(theme);
    const violations=await page.evaluate(async()=>(await axe.run('#data-assistant',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}})).violations.map(v=>v.id+':'+v.nodes.length));
    assert.deepEqual(violations,[],'Accessibility violations in the remembered-department offer ('+lang+', '+theme+')');
   }
-  await page.locator('#gce-display-theme').selectOption('light');
+  await page.locator('#gce-display-theme').selectOption('light');await closeDisplay(page);
   const use=page.locator('.gca-remembered button').first();
   assert.ok(/Fisheries|Pêches/.test(await use.textContent()),'The offer names the department ('+lang+')');
   await use.click();

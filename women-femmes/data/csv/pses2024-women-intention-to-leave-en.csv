@@ -1,0 +1,5 @@
+﻿"Group","Yes (%)","Responses (rounded)","Question code","Survey question","Group filter","Publisher group code","Source"
+"Women with disabilities","41","18540","D57_1","Question 57_1. Do you intend to leave your current position in the next two years?","EEDV_89 = 1","2111","https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv"
+"Indigenous women","37","4720","D57_1","Question 57_1. Do you intend to leave your current position in the next two years?","EEDV_90 = 1","2113","https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv"
+"Racialized women","41","23990","D57_1","Question 57_1. Do you intend to leave your current position in the next two years?","EEDV_91 = 1","2115","https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv"
+"Women executives","46","3045","D57_1","Question 57_1. Do you intend to leave your current position in the next two years?","EEDV_92 = 1","2117","https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/EEINFODV.csv"

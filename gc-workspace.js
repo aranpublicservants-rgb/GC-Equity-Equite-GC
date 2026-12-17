@@ -17,6 +17,19 @@ function link(s,label,cls=''){const u=url(s);return u?'<a href="'+esc(u)+'"'+(cl
 function localized(s){const u=new URL(s,BASE);if(u.origin===BASE.origin){if(fr())u.searchParams.set('lang','fr');else u.searchParams.delete('lang');}return u.href;}
 function read(key,fallback){try{return JSON.parse(localStorage.getItem('gcEquityWorkspace:'+key))??fallback;}catch{return fallback;}}
 function write(key,value){try{localStorage.setItem('gcEquityWorkspace:'+key,JSON.stringify(value));return true;}catch{toast(tr('This browser could not save your work. Download a copy to keep it.','Ce navigateur n’a pas pu enregistrer votre travail. Téléchargez une copie pour le conserver.'));return false;}}
+let plainSearchPromise;
+function loadPlainSearch(){
+ if(window.GCEPlainSearch)return Promise.resolve(window.GCEPlainSearch);
+ if(!plainSearchPromise)plainSearchPromise=new Promise(resolve=>{
+  const existing=[...document.scripts].find(s=>s.src&&new URL(s.src).pathname===new URL('gc-plain-search.js',BASE).pathname);
+  const node=existing||document.createElement('script');
+  const done=()=>resolve(window.GCEPlainSearch||null);
+  node.addEventListener('load',done,{once:true});node.addEventListener('error',()=>resolve(null),{once:true});
+  if(!existing){node.src=local('gc-plain-search.js?v=20261209');document.head.append(node);}
+  else if(document.readyState!=='loading'&&window.GCEPlainSearch)done();
+ });
+ return plainSearchPromise;
+}
 let modelPromise,indexPromise,dialog,lastFocus,toastTimer,activePanel='',activeSearch='',searchRun=0,searchShown=25;
 const facts=new Map();
 let basket=read('evidence',[]);if(!Array.isArray(basket))basket=[];
@@ -44,14 +57,15 @@ function renderHeader(){
  '<nav class="gcw-nav" aria-label="'+esc(tr('Main navigation','Navigation principale'))+'">'+
  '<a href="'+esc(localized('index.html'))+'#department-data">'+esc(tr('Departments and agencies','Ministères et organismes'))+'</a>'+
  '<a href="'+esc(localized('index.html'))+'#equity-data">'+esc(tr('Equity across the public service','Équité dans la fonction publique'))+'</a>'+
- '<details class="gcw-tools-menu"><summary>'+esc(tr('Tools and guides','Outils et guides'))+'</summary><ul><li>'+link(localized('index.html')+'#understand-data',tr('Understand the data','Comprendre les données'))+'</li><li>'+button('guide',tr('Help me find data','Aidez-moi à trouver des données'))+'</li><li>'+button('basket',tr('Saved data and briefing notes','Données enregistrées et notes de breffage'))+'</li><li>'+button('views',tr('Save or share your results','Enregistrer ou partager vos résultats'))+'</li><li>'+button('changes',tr('Compare years','Comparer les années'))+'</li><li>'+button('commitments',tr('Track promised changes','Suivre les changements promis'))+'</li><li>'+link(localized('companion-sites/'),tr('Find a website or tool','Trouver un site ou un outil'))+'</li><li>'+link(localized('data-catalogue.html'),tr('Find and download data','Trouver et télécharger des données'))+'</li><li>'+link(localized('reports.html'),tr('Employment equity reports','Rapports sur l’équité en matière d’emploi'))+'</li><li>'+link(localized('sources.html'),tr('Where the data come from','D’où viennent les données'))+'</li><li>'+link(localized('evidence-review.html'),tr('Check the quality of the data','Vérifier la qualité des données'))+'</li></ul></details></nav>';
+ '<details class="gcw-tools-menu"><summary>'+esc(tr('Tools and guides','Outils et guides'))+'</summary><ul><li>'+link(localized('index.html')+'#understand-data',tr('Understand the data','Comprendre les données'))+'</li><li>'+button('guide',tr('Help me find data','Aidez-moi à trouver des données'))+'</li><li>'+button('basket',tr('Saved data and briefing notes','Données enregistrées et notes de breffage'))+'</li><li>'+button('views',tr('Save or share your results','Enregistrer ou partager vos résultats'))+'</li><li>'+button('changes',tr('Compare years','Comparer les années'))+'</li><li>'+button('commitments',tr('Track promised changes','Suivre les changements promis'))+'</li><li>'+link(localized('website-directory/#browse'),tr('Find a website or tool','Trouver un site ou un outil'))+'</li><li>'+link(localized('data-catalogue.html'),tr('Find and download data','Trouver et télécharger des données'))+'</li><li>'+link(localized('reports.html'),tr('Employment equity reports','Rapports sur l’équité en matière d’emploi'))+'</li><li>'+link(localized('sources.html'),tr('Where the data come from','D’où viennent les données'))+'</li><li>'+link(localized('data-coverage.html#evidence-review'),tr('Check the quality of the data','Vérifier la qualité des données'))+'</li></ul></details></nav>';
  document.querySelector('.gcw-skip')?.replaceChildren(document.createTextNode(tr('Skip to main content','Passer au contenu principal')));
  document.querySelectorAll('.gcw-close').forEach(el=>el.setAttribute('aria-label',tr('Close','Fermer')));
 }
 function renderFooter(){
+ const homeCredit=$('equity-related-static')?.querySelector('[data-gce-home-credit]');
  let foot=$('gcw-footer');
  if(!foot){foot=document.createElement('footer');foot.id='gcw-footer';foot.className='gcw-footer';document.body.append(foot);}
- foot.innerHTML='<p>'+esc(tr('Independent resource using published Government of Canada data. Data sources, populations and reference periods vary. This is not an official Government of Canada website.','Ressource indépendante utilisant des données publiées du gouvernement du Canada. Les sources, les populations et les périodes varient. Il ne s’agit pas d’un site officiel du gouvernement du Canada.'))+'</p><p>'+link(localized('sources.html'),tr('Where the data come from','D’où viennent les données'))+' · <a href="#'+($('gcw-home')?'gcw-home':'main')+'">'+esc(tr('Back to top','Retour en haut'))+'</a></p><p class="gcw-credit">'+esc(tr('Created by','Créé par'))+' '+link('https://aranpublicservants-rgb.github.io/aran-raar/',tr('Anti-Racism Ambassadors Network (ARAN)','Réseau des ambassadeurs de l’antiracisme (RAAR)'))+'.</p>';
+ foot.innerHTML='<p>'+esc(tr('Independent resource using published Government of Canada data. Data sources, populations and reference periods vary. This is not an official Government of Canada website.','Ressource indépendante utilisant des données publiées du gouvernement du Canada. Les sources, les populations et les périodes varient. Il ne s’agit pas d’un site officiel du gouvernement du Canada.'))+'</p><p>'+link(localized('sources.html'),tr('Where the data come from','D’où viennent les données'))+' · <a href="#'+($('gcw-home')?'gcw-home':'main')+'">'+esc(tr('Back to top','Retour en haut'))+'</a></p><p class="gcw-credit">'+(homeCredit?link(homeCredit.getAttribute('href'),tr(homeCredit.dataset.gceEn,homeCredit.dataset.gceFr)):esc(tr('Created by','Créé par'))+' '+link('https://aranpublicservants-rgb.github.io/aran-raar/',tr('Anti-Racism Ambassadors Network (ARAN)','Réseau des ambassadeurs de l’antiracisme (RAAR)')))+'.</p>';
 }
 function installDialog(){dialog=document.createElement('dialog');dialog.id='gcw-dialog';dialog.className='gcw-dialog';dialog.setAttribute('aria-labelledby','gcw-dialog-title');dialog.innerHTML='<div class="gcw-dialog-head"><h2 id="gcw-dialog-title"></h2><button type="button" class="gcw-close" data-gcw="close" aria-label="'+esc(tr('Close','Fermer'))+'">×</button></div><div id="gcw-content" class="gcw-panel"></div>';document.body.append(dialog);dialog.addEventListener('close',()=>{activePanel='';lastFocus?.focus?.({preventScroll:true});});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});}
 function open(title,panel){if(!dialog.open)lastFocus=document.activeElement;activePanel=panel;$('gcw-dialog-title').textContent=title;$('gcw-content').innerHTML='<p role="status">'+esc(tr('Loading…','Chargement…'))+'</p>';if(!dialog.open)dialog.showModal();dialog.scrollTop=0;}
@@ -100,8 +114,9 @@ function quickLinks(){
  ['explorer.html#depts','Departmental comparisons','Comparaisons ministérielles'],
  ['https://aranpublicservants-rgb.github.io/pses-2024-branch.html/','Departments by branch','Ministères par direction'],
  ['departmental-plans-2026-27/','Departmental plans','Plans ministériels'],
+ ['barrier-finder.html','Find where barriers may be','Repérer où se situent les obstacles'],
  ['where-data-agree.html','Where the data agree','Là où les données concordent'],
- ['where-data-agree-guide.html','How to use Where the data agree','Comment utiliser « Là où les données concordent »'],
+ ['where-data-agree.html#guide','How to use Where the data agree','Comment utiliser « Là où les données concordent »'],
  ['call-to-action.html','Call to Action results','Résultats de l’appel à l’action'],
  ['https://aranpublicservants-rgb.github.io/Accessibility-and-Inclusion-Accessibilit-et-inclusion/duty-to-accommodate/','Duty to accommodate','Obligation d’adaptation'],
  ['https://aranpublicservants-rgb.github.io/aran-raar/recourse/','Employee recourse','Recours des employés']
@@ -118,6 +133,8 @@ async function showSearch(q=''){
   '<button class="gcw-btn gcw-btn-primary" type="submit">'+esc(tr('Search','Rechercher'))+'</button></form>'+
   '<div class="gcw-filters" id="gcw-search-filters"></div>'+
   '<p class="gcw-small" id="gcw-search-status" role="status"></p>'+
+  '<p class="gcw-small">'+esc(tr('Use general search topics only. Do not enter names, personal case details or protected information. A copied search link can include the words you entered.','Utilisez seulement des sujets généraux. N’entrez pas de noms, de détails de cas personnels ni de renseignements protégés. Un lien de recherche copié peut contenir les mots que vous avez saisis.'))+'</p>'+
+  '<div id="gcw-plain-pointers" hidden></div>'+
   '<div id="gcw-search-results"></div>'+
   '<p class="gcw-small">'+esc(tr('Search includes published pages and selected snapshots from related public-service-wide sites. It does not search every interactive table cell. Open a result to check its original reporting period and source.','La recherche comprend les pages publiées et certains instantanés de sites liés à l’ensemble de la fonction publique. Elle ne couvre pas toutes les cellules des tableaux interactifs. Ouvrez le résultat pour vérifier la période de référence et la source.'))+'</p>';
  try{
@@ -138,6 +155,9 @@ async function runSearch(){
  try{
   const index=await searchIndex();if(run!==searchRun||activePanel!=='search')return;
   const results=searchDocs(index,q,site,kind),shown=results.slice(0,searchShown);
+  const renderPointers=engine=>{if(run===searchRun&&activePanel==='search'&&$('gcw-plain-pointers'))engine?.render($('gcw-plain-pointers'),q,BASE,fr(),!site&&!kind);};
+  if(window.GCEPlainSearch)renderPointers(window.GCEPlainSearch);
+  else if(q&&!site&&!kind)loadPlainSearch().then(renderPointers);
   $('gcw-search-status').textContent=q?
    tr(results.length+' matching resources. Showing '+shown.length+'.',results.length+' ressources correspondantes. '+shown.length+' affichées.'):
    tr('Enter a topic, organization or question, or choose a link below.','Saisissez un sujet, un organisme ou une question, ou choisissez un lien ci-dessous.');
@@ -147,7 +167,7 @@ async function runSearch(){
     const f={title,text:excerpt(d,q),url:d.url,source:d.source||d.url,sourceTitle:d.site,period:tr('Check the original source','Vérifier la source originale'),kind:'search excerpt',limitation:tr('This is a search pointer, not an independent finding. Review the published source before citing.','Il s’agit d’un repère de recherche, non d’une conclusion indépendante. Vérifiez la source publiée avant de citer.')};
     const id=registerFact(f);
     return '<article class="gcw-result"><div class="gcw-result-meta">'+esc(d.site)+' · '+esc(kindName(d))+'</div><h3>'+link(localized(d.url),title)+'</h3><p>'+esc(excerpt(d,q))+'</p><div class="gcw-result-actions">'+button('save-fact',tr('Save reference','Retenir la référence'),'gcw-btn-small','data-fact="'+id+'"')+'</div></article>';
-   }).join('')||'<p class="gcw-empty">'+esc(tr('No match. Try fewer words or a different collection.','Aucun résultat. Essayez moins de mots ou une autre collection.'))+'</p>')+
+   }).join('')||'<p class="gcw-empty">'+esc(tr('No match in the search index. Try promotion, accommodation or staffing fairness, or choose another collection.','Aucun résultat dans l’index. Essayez promotion, mesures d’adaptation ou équité en dotation, ou choisissez une autre collection.'))+'</p>')+
    (results.length>searchShown?'<div class="gcw-actions">'+button('search-more',tr('Show more results','Afficher plus de résultats'))+'</div>':'')+
    '<div class="gcw-actions">'+button('copy-search',tr('Copy link to this search','Copier le lien vers cette recherche'),'gcw-btn-small')+'</div>';
  }catch(e){error(e);}
@@ -268,6 +288,7 @@ function renderHome(){
  ]),
  S('department-experience','Employee experience, harassment and discrimination','Expérience des employés, harcèlement et discrimination','Survey results depend on the survey year, question, employee group and organizational level.','Les résultats varient selon l’année du sondage, la question, le groupe d’employés et le niveau organisationnel.',[
  L('explorer.html#depts','Employee survey comparisons by department','Comparaisons des sondages par ministère','Review published results across organizations and employment equity groups.','Examinez les résultats publiés selon l’organisme et le groupe visé par l’équité.'),
+ L('barrier-finder.html','Find where barriers may be','Repérer où se situent les obstacles','Follow one group through hiring, promotion, departures and leadership, then compare organizations and staffing steps.','Suivez un groupe de l’embauche aux promotions, aux départs et à la haute direction, puis comparez les organismes et les étapes de dotation.'),
  L('where-data-agree.html','Where the data agree','Là où les données concordent','See where separate sources point to the same organizations, and whether survey gaps grew or shrank between survey years.','Voyez où des sources distinctes désignent les mêmes organisations, et si les écarts des sondages se sont creusés ou réduits d’une année de sondage à l’autre.'),
  L('branch-equity.html','2024 Public Service Employee Survey: branches and units','SAFF 2024 : directions et unités','Read the branch table guide before opening the complete results.','Lisez le guide des tableaux par direction avant d’ouvrir les résultats complets.'),
  L('sources.html','Survey source files and methods','Fichiers sources et méthodes des sondages','Find the source inventory and check exactly what was measured.','Trouvez l’inventaire des sources et vérifiez ce qui a été mesuré.')
@@ -295,7 +316,7 @@ function renderHome(){
  const groupsEquity=[
  S('equity-groups','Employment equity groups and representation','Groupes visés par l’équité en matière d’emploi et représentation','Find public service-wide and group-specific data. Some reports use different definitions and populations.','Consultez les données pour l’ensemble de la fonction publique et par groupe. Certaines sources emploient des définitions et des populations différentes.',[
  L('explorer.html#overview','Representation and employee experience across groups','Représentation et expérience des employés selon les groupes','Explore published group comparisons, trends and survey measures.','Explorez les comparaisons publiées, les tendances et les mesures des sondages.'),
- L('women-femmes/','Women and intersectional barriers','Femmes et obstacles intersectionnels','Explore published representation and experiences across intersecting groups.','Explorez les données publiées sur la représentation et les expériences croisées.'),
+ L('women-femmes/','Women in the federal public service','Femmes dans la fonction publique fédérale','Explore published representation and experiences across intersecting groups.','Explorez les données publiées sur la représentation et les expériences croisées.'),
  L('racialized-racises/','Racialized','Personnes racisées','Representation, experience by racial group, staffing, careers and pay.','Représentation, expérience selon le groupe racial, dotation, carrière et rémunération.'),
  L('pride-fierte/','2SLGBTQIA+ employees','Employés 2ELGBTQIA+','Experience by sexual orientation and gender identity, and staffing.','Expérience selon l’orientation sexuelle et l’identité de genre, et dotation.'),
  L('https://aranpublicservants-rgb.github.io/Indigenous-GC---GC-Autochtone/','Indigenous public servants','Fonctionnaires autochtones','Find First Nations, Métis and Inuit public service resources.','Trouvez des ressources sur les fonctionnaires des Premières Nations, métis et inuits.',true),
@@ -391,4 +412,4 @@ function init(){document.body.classList.add('gcw-page');const file=location.path
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 
-;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-built-in]'))return;const s=document.createElement('script');s.dataset.gceBuiltIn='true';s.src=new URL('gc-built-in-ai.js?v=20261203-search-label',here.src).href;s.defer=true;document.head.append(s)})();
+;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-built-in]'))return;const s=document.createElement('script');s.dataset.gceBuiltIn='true';s.src=new URL('gc-built-in-ai.js?v=20261214-sr-arrows',here.src).href;s.defer=true;document.head.append(s)})();

@@ -42,7 +42,11 @@ function mount(){
   const other=fr()?'en':'fr',pair=fr()?['#enLang','#enBtn','button#en[aria-pressed]']:['#frLang','#frBtn','button#fr[aria-pressed]'];
   const readerHub=document.querySelector('main[data-gce-reader-hub="racialized"]');
   const hubLanguage=readerHub?'button[data-lang-btn="'+other+'"]':null;
-  const selectors=[...(hubLanguage?[hubLanguage]:[]),...pair,'#gcw-lang','#lang-switch','#language','#switch-language','#language-switch','#langbtn','#switch','#lang','a[hreflang="'+other+'"]'];
+  // These ARAN readers already have native language controls; adopt their exact existing controls.
+  const pagePath=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
+  const staticLanguage=pagePath==='official-employer-publications/'||pagePath==='recourse/cases/static.html';
+  const readerLanguage=pagePath==='recourse/cases/'?['#site-language']:staticLanguage?['body > header:not(#gce-global-shell) a[href="?lang='+other+'"]']:[];
+  const selectors=[...readerLanguage,...(hubLanguage?[hubLanguage]:[]),...pair,'#gcw-lang','#lang-switch','#language','#switch-language','#language-switch','#langbtn','#switch','#lang','a[hreflang="'+other+'"]'];
   for(const sel of selectors){for(const candidate of document.querySelectorAll(sel)){if((bar.contains(candidate)&&!candidate.closest('#gcw-header'))||!candidate.matches('button,a[href]')||candidate.closest('[hidden]')||(!candidate.getClientRects().length&&!candidate.matches('#gcw-lang')&&!(hubLanguage&&candidate.matches(hubLanguage)))||candidate.disabled)continue;
    const declared=candidate.getAttribute('hreflang')||candidate.getAttribute('lang');
    if(declared&&declared.toLowerCase().slice(0,2)!==other)continue;
@@ -60,19 +64,28 @@ function mount(){
  let extra=null;const extraTarget=document.getElementById('org-search')||document.getElementById('trk-search');
  if(extraTarget){extra=el('a','');extra.className='gce-global-skip';extra.dataset.gceSkipExtra='1';extra.href='#'+extraTarget.id;}
  const note=el('p','',bar);note.className='gce-global-note';
+ let departmentAssistant=null;
  function refresh(){
   brand.textContent=L('GC Equity / Équité-GC','Équité-GC / GC Equity');brand.href=route('index.html');brand.setAttribute('aria-label',L('GC Equity / Équité-GC home page','Équité-GC / GC Equity, page d’accueil'));
   if(guide){
    guide.lastElementChild.textContent=L('Site Assistant','Assistant du site');
    const youthPath=new URL('youth-and-students/',base).pathname;
    const isYouthTopic=location.pathname===youthPath||location.pathname===youthPath+'index.html';
-   guide.href=route('index.html',isYouthTopic?'gce-assistant-question':'gce-supporting-tools');
+   // Use the canonical employer only when the registry has matched this page.
+   // Do not infer an employer from query parameters or links on public-service-wide pages.
+   const destination=departmentAssistant?new URL(route('index.html','data-assistant')):null;
+   if(destination){destination.searchParams.set('gcaScope','org');destination.searchParams.set('gcaOrg',departmentAssistant);}
+   const href=destination?.href||route('index.html',isYouthTopic?'gce-assistant-question':'gce-supporting-tools');
+   if(guide.href!==href)guide.href=href;
   }
   nav.setAttribute('aria-label',L('GC Equity site navigation','Navigation du site Équité-GC'));
   for(let i=0;i<items.length;i++){const [path,hash,en,f]=items[i],a=links[i];a.textContent=L(en,f);a.href=route(path,hash);const u=new URL(a.href);const current=location.pathname.replace(/index\.html$/,'');const next=u.pathname.replace(/index\.html$/,'');if(next===current&&hash===location.hash.slice(1))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   const target=nativeLanguage();
   const nativePair='button#en[aria-pressed],button#fr[aria-pressed]';
-  const duplicates=target?.matches(nativePair)?[...document.querySelectorAll(nativePair)]:[target];
+  const staticPair='body > header:not(#gce-global-shell) a[href="?lang=en"],body > header:not(#gce-global-shell) a[href="?lang=fr"]';
+  const staticReaderPath=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
+  const hasStaticPair=staticReaderPath==='official-employer-publications/'||staticReaderPath==='recourse/cases/static.html';
+  const duplicates=target?.matches(nativePair)?[...document.querySelectorAll(nativePair)]:hasStaticPair&&target?.matches(staticPair)?[...target.parentElement.querySelectorAll('a[href="?lang=en"],a[href="?lang=fr"]')]:[target];
   for(const duplicate of duplicates){
    if(!duplicate||!(duplicate.tagName==='BUTTON'||duplicate.closest('header')))continue;
    duplicate.dataset.gceNativeLanguage='1';duplicate.tabIndex=-1;duplicate.setAttribute('aria-hidden','true');
@@ -90,6 +103,8 @@ function mount(){
   fetch(new URL('assets/department-pages.json',base)).then(r=>r.ok?r.json():null).then(reg=>{
    const org=reg?.organizations?.find(o=>o.id===slug||o.path?.replace(/\/$/,'')===slug);
    if(!org)return;
+   departmentAssistant=org.en;
+   refresh();
    const paragraph=el('p'),a=el('a','',paragraph);a.id='gce-department-datasets';
    const label=()=>{
     a.textContent=L('Browse datasets for this department','Parcourir les jeux de données de cet organisme');
@@ -202,10 +217,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 /* Common chart explorer on every page with the shared site shell. */
-(()=>{const current=document.currentScript;if(!current?.src||document.querySelector('script[data-gce-visuals]')||window.GCEquityVisuals)return;const script=document.createElement('script');script.src=new URL('assets/data-visuals.js?v=20261206-title-first',current.src).href;script.dataset.gceVisuals='true';script.defer=true;document.head.append(script);})();
+(()=>{const current=document.currentScript;if(!current?.src||document.querySelector('script[data-gce-visuals]')||window.GCEquityVisuals)return;const script=document.createElement('script');script.src=new URL('assets/data-visuals.js?v=20261216-filtered-downloads',current.src).href;script.dataset.gceVisuals='true';script.defer=true;document.head.append(script);})();
 
 /* Lazy department-specific employee survey explorer. Original evidence sections remain intact. */
-(()=>{const current=document.currentScript;if(!current?.src)return;const init=()=>{if(!document.querySelector('#experience,#experience-fr')||document.querySelector('script[data-gce-pses-explorer]'))return;const script=document.createElement('script');script.src=new URL('assets/pses-explorer.js?v=20261127-1',current.src).href;script.dataset.gcePsesExplorer='1';script.defer=true;document.head.append(script);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
+(()=>{const current=document.currentScript;if(!current?.src)return;const init=()=>{if(!document.querySelector('#experience,#experience-fr')||document.querySelector('script[data-gce-pses-explorer]'))return;const script=document.createElement('script');script.src=new URL('assets/pses-explorer.js?v=20261216-lang',current.src).href;script.dataset.gcePsesExplorer='1';script.defer=true;document.head.append(script);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
 
 /* Readable native options and full keyboard/touch question menus, plus consolidated staffing evidence. */
 (()=>{const current=document.currentScript;if(!current?.src)return;for(const file of ['gc-option-descriptions.js','gc-staffing-explorer.js']){if(document.querySelector('script[data-gce-extension="'+file+'"]'))continue;const script=document.createElement('script');script.src=new URL(file+'?v=20261203-3',current.src).href;script.dataset.gceExtension=file;script.defer=true;document.head.append(script);}})();
@@ -277,17 +292,21 @@ refreshLabels();
 const main=document.querySelector('main,[role="main"]');
 if(!main)return;
 const home=main.id==='gcw-home';
+const iscEquityGroupOutline=/(?:^|\/)isc\/(?:(?:black-employees|indigenous-employees)\/(?:index\.html|fr\.html)?|(?:racialized-employees|employees-with-disabilities)\/(?:index\.html)?)$/.test(location.pathname);
+const equityGroupOutline=iscEquityGroupOutline||/(?:^|\/)(?:women-femmes\/(?:index\.html)?|racialized-racises\/(?:index\.html|asian\/(?:index\.html|fr\.html)?)?|pride-fierte\/(?:index\.html)?|communities\/(?:black|filipino)\/(?:index\.html)?|accessibility-inclusion\/disability-data\.html)$/.test(location.pathname);
+
 /* Department profiles: one predictable topic menu for both rich and sparse profiles.
    Existing sections, links, tables and their event listeners remain intact. */
 const departmentProfiles=[...main.querySelectorAll('#lang-en,#lang-fr')].filter(p=>p.querySelector('.page-heading h1')&&p.querySelector('.page-grid > nav.contents > ol')&&p.querySelector('.page-grid > article'));
 const isDepartment=departmentProfiles.length===2;
 const departmentTopics=[
- ['overview','Start here','Commencer ici',['at-a-glance','data-guide']],
- ['workforce','Workforce and representation','Effectif et représentation',['who-works','identities']],
- ['experience','Workplace experience','Expérience au travail',['experience','harassment','accommodation']],
- ['careers','Hiring, careers and teams','Embauche, carrière et équipes',['hiring','branches']],
- ['accountability','Commitments, accountability and recourse','Engagements, responsabilisation et recours',['caf','conduct','promised','planned','accessibility-plan','recourse','coast-guard']],
- ['sources','Data, sources and action','Données, sources et action',['missing','data-library','publications','requests','actions','sources']]
+ ['overview','Overview','Aperçu',['at-a-glance']],
+ ['workforce','Who works here: Representation and executives','Qui travaille ici : Représentation et cadres',['who-works','identities']],
+ ['experience','Employee experience in the workplace','Expérience des employés en milieu de travail',['experience','harassment','accommodation']],
+ ['careers','Hiring, staffing, and advancement','Embauche, dotation et avancement',['hiring','branches']],
+ ['finder','Find data by topic','Trouver des données par sujet',['data-guide']],
+ ['accountability','Commitments, accessibility plans, and evidence gaps','Engagements, plans d’accessibilité et lacunes dans les données',['caf','conduct','promised','planned','accessibility-plan','recourse','coast-guard','missing']],
+ ['sources','Sources, methods, and related pages','Sources, méthodes et pages connexes',['data-library','publications','requests','actions','sources']]
 ];
 const departmentAliases={apercu:'at-a-glance','guide-donnees':'data-guide','qui-travaille':'who-works','effectif-civil':'who-works',identites:'identities','experience-fr':'experience',harcelement:'harassment','mesures-adaptation':'accommodation',embauche:'hiring',unites:'branches',secteurs:'branches',promesses:'promised',engagements:'promised',plans:'planned','plan-accessibilite':'accessibility-plan',recours:'recourse',fac:'caf',conduite:'conduct','garde-cotiere':'coast-guard',lacunes:'missing',manquant:'missing','donnees-manquantes':'missing',bibliotheque:'data-library','publications-fr':'publications',demandes:'requests',agir:'actions','sources-fr':'sources'};
 const departmentLabels={
@@ -332,6 +351,63 @@ function setupDepartmentProfiles(){
    }
   }
   groupRows();
+  // Use each department's own section titles for the collapsed phone menu.
+  const markerAtHash=()=>rows.find(row=>row.a.hash===location.hash);
+  const markerInMenu=()=>rows.find(row=>row.a.getAttribute('aria-current')==='location');
+  const markSection=active=>{
+   if(!active||!profile.getClientRects().length)return;
+   for(const row of rows){
+    if(row===active){
+     if(row.a.getAttribute('aria-current')!=='location')row.a.setAttribute('aria-current','location');
+    }else if(row.a.hasAttribute('aria-current'))row.a.removeAttribute('aria-current');
+   }
+  };
+  const refreshSectionLabel=(preferHash=false)=>{
+   const linked=markerAtHash(),tracked=markerInMenu();
+   const active=(preferHash?linked||tracked:tracked||linked)||rows[0];
+   // Seed Overview and handle explicit fragments. Existing generic observers
+   // remain in charge of which section is current during ordinary scrolling.
+   if(!tracked||(preferHash&&linked&&linked!==tracked))markSection(active);
+   const name=active?.a.textContent.replace(/\s+/g,' ').trim();
+   const baseLabel=T('On this page','Sur cette page');
+   const next=smallSectionMenu.matches
+    ?(name?baseLabel+T(': ','\u00a0: ')+name:baseLabel)
+    :T('Explore this department','Explorer cet organisme');
+   if(summary.textContent!==next)summary.textContent=next;
+  };
+  new MutationObserver(()=>refreshSectionLabel()).observe(list,{attributes:true,attributeFilter:['aria-current'],childList:true,subtree:true,characterData:true});
+  window.addEventListener('hashchange',()=>refreshSectionLabel(true));
+  smallSectionMenu.addEventListener('change',()=>refreshSectionLabel());
+  new MutationObserver(()=>refreshSectionLabel(true)).observe(root,{attributes:true,attributeFilter:['lang']});
+  refreshSectionLabel(true);
+
+  // DFO, ISC and DND use bespoke profiles without the generic scroll marker.
+  if(!document.getElementById('dp-data')&&/(?:^|\/)(?:dfo|isc|dnd)\/(?:index\.html)?$/.test(location.pathname)){
+   let sectionFrame=0;
+   const trackDedicatedSection=()=>{
+    sectionFrame=0;
+    if(!profile.getClientRects().length)return;
+    const offset=Math.max(110,bar.getBoundingClientRect().bottom+12);
+    const padding=parseFloat(getComputedStyle(root).scrollPaddingTop)||0;
+    const hashMarker=markerAtHash();
+    let active=rows[0],best=-Infinity;
+    for(const row of rows){
+     const target=document.getElementById(row.id);
+     if(!target||!profile.contains(target)||!target.getClientRects().length)continue;
+     const top=target.getBoundingClientRect().top;
+     const landing=row===hashMarker?(parseFloat(getComputedStyle(target).scrollMarginTop)||0)+padding+4:0;
+     if(top<=Math.max(offset,landing)&&top>=best){active=row;best=top;}
+    }
+    markSection(active);
+    refreshSectionLabel();
+   };
+   const queueDedicatedSection=()=>{if(!sectionFrame)sectionFrame=requestAnimationFrame(trackDedicatedSection);};
+   window.addEventListener('scroll',queueDedicatedSection,{passive:true});
+   window.addEventListener('resize',queueDedicatedSection);
+   window.addEventListener('pageshow',queueDedicatedSection);
+   if(window.ResizeObserver)new ResizeObserver(queueDedicatedSection).observe(profile);
+   queueDedicatedSection();
+  }
   document.addEventListener('gce-department-coverage-updated',event=>{
    if(event.detail?.language!==profile.lang)return;
    const refreshed=[...list.children].map(li=>{
@@ -346,6 +422,31 @@ function setupDepartmentProfiles(){
    placeDirectory();smallSectionMenu.addEventListener('change',placeDirectory);
   }else disclosure.after(directory);
   wireSectionMenu(disclosure);
+  // Existing bookmark links still navigate natively. After a keyboard or
+  // assistive-technology activation, focus the actual content heading.
+  disclosure.addEventListener('click',event=>{
+   if(event.detail!==0||event.button!==0||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const anchor=event.target.closest?.('a[href^="#"]:not([download]):not([target])');
+   const row=rows.find(item=>item.a===anchor);
+   if(!row)return;
+   const initialFocus=document.activeElement;
+   requestAnimationFrame(()=>{
+    if(event.defaultPrevented||location.hash!==anchor.hash)return;
+    const heading=document.getElementById(row.id);
+    if(!heading?.matches('h2[id]')||!profile.contains(heading)||!heading.getClientRects().length)return;
+    const active=document.activeElement;
+    if(active===heading)return;
+    if(active&&active!==initialFocus&&active!==anchor&&active!==summary&&active!==document.body)return;
+    const temporary=!heading.hasAttribute('tabindex');
+    if(temporary)heading.setAttribute('tabindex','-1');
+    heading.focus({preventScroll:true});
+    if(temporary){
+     const clean=()=>{if(heading.getAttribute('tabindex')==='-1')heading.removeAttribute('tabindex');};
+     if(document.activeElement===heading)heading.addEventListener('blur',clean,{once:true});
+     else clean();
+    }
+   });
+  });
   const openCurrent=()=>{if(smallSectionMenu.matches)return;const a=rows.find(row=>row.a.hash===location.hash);if(a)disclosure.open=true;};
   window.addEventListener('hashchange',openCurrent);
   const hero=profile.querySelector('.page-heading .container');if(hero)hero.classList.add('gce-dept-hero-inner');
@@ -374,6 +475,104 @@ function wireSectionMenu(details,{mobileOnly=false,showFilters=false}={}){
   if(e.target.matches('select'))details.open=false;
  });
 }
+// One local outline with an overview and a current-section label. Only the
+// listed equity group routes opt in; original links/buttons keep their actions.
+function keepGroupBookmark(menu,nav){
+ // Some evidence panels render after the visitor activates a link. Keep the
+ // requested section in place while those initial panels load; stop at once
+ // when the visitor starts scrolling or makes another choice.
+ let pending=null,until=0,frame=0;
+ const remember=(id)=>{pending=id||null;until=performance.now()+8000};
+ const fromHash=()=>{try{remember(decodeURIComponent(location.hash.slice(1)))}catch{pending=null}};
+ const settle=()=>{
+  frame=0;
+  if(!pending||performance.now()>until)return;
+  const destination=document.getElementById(pending);
+  if(!destination||!destination.getClientRects().length)return;
+  const top=destination.getBoundingClientRect().top;
+  const header=Math.max(0,bar.getBoundingClientRect().bottom);
+  if(top>Math.max(170,header+110)||top<header-55)destination.scrollIntoView({block:'start',behavior:'instant'});
+ };
+ const queue=()=>{if(!frame&&pending)frame=requestAnimationFrame(settle)};
+ const cancel=()=>{pending=null};
+ menu.addEventListener('click',e=>{
+  const trigger=e.target.closest('a[href^="#"],button[data-tab][aria-controls]');
+  if(!trigger||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  if(trigger.matches('button'))remember(trigger.getAttribute('aria-controls'));
+  else try{remember(decodeURIComponent(trigger.hash.slice(1)))}catch{pending=null}
+ });
+ window.addEventListener('hashchange',()=>{fromHash();queue()});
+ for(const type of ['wheel','touchmove'])window.addEventListener(type,cancel,{passive:true});
+ window.addEventListener('keydown',e=>{if(e.key==='Tab'||/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)&&!e.target.closest('button,input,textarea,select,[contenteditable],summary'))cancel()});
+ fromHash();
+ if(window.ResizeObserver)new ResizeObserver(queue).observe(main);
+ main.addEventListener('gce:content-rendered',queue);
+}
+function wireEquityGroupOutline(layout,menu,details,nav){
+ const summary=details.querySelector('summary');
+ const h1=[...main.querySelectorAll('h1')].find(h=>!h.closest('[hidden],[aria-hidden="true"]')&&h.getClientRects().length)
+  ||[...document.querySelectorAll('header h1')].find(h=>!bar.contains(h)&&h.getClientRects().length);
+ const intro=main.querySelector(':scope > .hero,:scope > .page-heading')
+  ||(iscEquityGroupOutline?main.querySelector(':scope > .wrap > .hero'):null);
+ const target=intro||h1||main;
+ if(!target.id)target.id='gce-group-overview';
+ const overview=document.createElement('a');
+ overview.href='#'+encodeURIComponent(target.id);
+ overview.dataset.gceGroupOverview='1';
+ details.insertBefore(overview,nav);
+ menu.dataset.gceGroupOutline='1';
+ const place=()=>{
+  if(!smallSectionMenu.matches){if(menu.parentElement!==layout)layout.prepend(menu);return}
+  const after=intro||(h1?.parentElement===main?(h1.nextElementSibling?.tagName==='P'?h1.nextElementSibling:h1):null);
+  if(after&&after.nextElementSibling!==menu)after.after(menu);
+ };
+ place();smallSectionMenu.addEventListener('change',place);
+ let frame=0;
+ const current=()=>{
+  frame=0;
+  const links=[...nav.querySelectorAll('a[href^="#"],button[data-tab][aria-controls]')];
+  const existingOverview=links.find(link=>['#first-overview','#overview'].includes(link.getAttribute('href'))||link.getAttribute('href')===overview.getAttribute('href'));
+  overview.style.display=existingOverview?'none':'';
+  const controls=existingOverview?links:[overview,...links];
+  const offset=Math.max(110,bar.getBoundingClientRect().bottom+12);
+  let active=existingOverview||overview,best=-Infinity;
+  let hash;try{hash=decodeURIComponent(location.hash.slice(1));}catch{hash=null;}
+  for(const control of controls){
+   let id;
+   try{id=control.matches('button')?control.getAttribute('aria-controls'):decodeURIComponent(control.hash.slice(1));}catch{continue}
+   const section=document.getElementById(id);
+   if(!section||!section.getClientRects().length||section.closest('[hidden],[aria-hidden="true"]'))continue;
+   const top=section.getBoundingClientRect().top;
+   const jumpOffset=id===hash?(parseFloat(getComputedStyle(section).scrollMarginTop)||0)+(parseFloat(getComputedStyle(root).scrollPaddingTop)||0)+4:0;
+   if(top<=Math.max(offset,jumpOffset)&&top>=best){active=control;best=top}
+  }
+  const label=t('Overview','Aperçu');
+  if(overview.textContent!==label)overview.textContent=label;
+  for(const control of controls){
+   if(control===active){if(control.getAttribute('aria-current')!=='location')control.setAttribute('aria-current','location')}
+   else if(control.hasAttribute('aria-current'))control.removeAttribute('aria-current');
+  }
+  let name=(active.innerText||active.textContent||'').replace(/\s+/g,' ').trim();
+  const visible=[...active.querySelectorAll('span[lang],span.en,span.fr')].filter(v=>(french()?/^fr/.test(v.lang)||v.classList.contains('fr'):/^en/.test(v.lang)||v.classList.contains('en'))&&!v.closest('[hidden]'));
+  if(visible.length===1)name=visible[0].textContent.replace(/\s+/g,' ').trim();
+  const title=t('On this page','Sur cette page')+': '+(name||label);
+  if(summary.textContent!==title)summary.textContent=title;
+ };
+ const queue=()=>{if(!frame)frame=requestAnimationFrame(current)};
+ menu.addEventListener('click',e=>{
+  if(smallSectionMenu.matches&&e.target.closest('button[data-tab]'))details.open=false;
+  queue();
+ });
+ window.addEventListener('scroll',queue,{passive:true});
+ window.addEventListener('hashchange',queue);
+ window.addEventListener('pageshow',queue);
+ window.addEventListener('resize',queue);
+ nav.addEventListener('gce:menu-updated',queue);
+ new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['lang']});
+ new MutationObserver(queue).observe(nav,{childList:true,subtree:true,characterData:true});
+ if(window.ResizeObserver)new ResizeObserver(queue).observe(main);
+ queue();
+}
 function wrapLegacyPhoneMenu(control){
  if(!control||control.closest('.gce-legacy-mobile-menu'))return;
  const details=document.createElement('details');details.className='gce-legacy-mobile-menu';
@@ -400,6 +599,7 @@ if(!home){
  // Reuse established section navigation where it already has the complete
  // page outline or native behavior. Preserve its original nodes and listeners.
  const nativeMenu = /\/communities\/indigenous\/(?:index\.html|fr\.html)?$/.test(location.pathname)?document.querySelector('nav.tabs'):
+   /\/accessibility-inclusion\/disability-data\.html$/.test(location.pathname)?main.querySelector('#disability-section-nav'):
    /\/equity-history\/employee-networks\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('#employee-history-section-nav'):
    /\/equity-history\/(?:index\.html)?$/.test(location.pathname)?document.querySelector('#secnav'):
    /\/reports\.html$/.test(location.pathname)?main.querySelector('nav.report-nav'):
@@ -416,11 +616,13 @@ if(!home){
   update();new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['lang']});
   main.before(layout);layout.append(menu,main);details.append(summary,nativeMenu);menu.append(details);
   const readerHero=main.matches('[data-gce-reader-hub="racialized"]')&&main.querySelector(':scope > .hero');
-  if(readerHero){
+  if(readerHero&&!equityGroupOutline){
    const place=()=>{if(smallSectionMenu.matches)readerHero.after(menu);else layout.prepend(menu);};
    place();smallSectionMenu.addEventListener('change',place);
   }
   nativeMenu.classList.add('gce-native-section-nav');
+  if(equityGroupOutline)wireEquityGroupOutline(layout,menu,details,nativeMenu);
+  if(equityGroupOutline||nativeMenu.matches('nav.tabs')&&nativeMenu.querySelector('button[data-tab][aria-controls]'))keepGroupBookmark(menu,nativeMenu);
    // Keep the history’s period links in its single sidebar, not a second menu.
    if(nativeMenu.id==='employee-history-section-nav'){
     const periods=main.querySelector('nav.period-nav[aria-labelledby="history-period-picker"]');
@@ -485,9 +687,10 @@ if(!home){
     const summary=document.createElement('summary');summary.className='gce-section-menu-title';
     nav=document.createElement('nav');ul=document.createElement('ul');nav.append(ul);details.append(summary,nav);menu.append(details);
     main.before(layout);layout.append(menu,main);
+    if(equityGroupOutline){wireEquityGroupOutline(layout,menu,details,nav);keepGroupBookmark(menu,nav);}
     // A contextual menu is hidden only if all its destinations remain reachable.
    }
-   const heading=t('On this page','Sur cette page');details.querySelector('summary').textContent=heading;nav.setAttribute('aria-label',heading);
+   const heading=t('On this page','Sur cette page');if(!equityGroupOutline)details.querySelector('summary').textContent=heading;nav.setAttribute('aria-label',heading);
    const signature=JSON.stringify(rows);if(signature===lastSignature)return;lastSignature=signature;
    const fragment=document.createDocumentFragment();
    for(const row of rows){const li=document.createElement('li'),a=document.createElement('a');if(row.sub)li.className='gce-subheading';a.href='#'+encodeURIComponent(row.id);a.textContent=row.label;li.append(a);fragment.append(li)}
@@ -508,7 +711,7 @@ if(!home){
    for(const a of links){if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
   };
   const scheduleCurrent=()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(currentSection)};
-  window.addEventListener('scroll',scheduleCurrent,{passive:true});window.addEventListener('hashchange',scheduleCurrent);scheduleCurrent();
+  if(!equityGroupOutline){window.addEventListener('scroll',scheduleCurrent,{passive:true});window.addEventListener('hashchange',scheduleCurrent);scheduleCurrent();}
  }
 }
 // Add a small local section finder only to long, flat section lists. It never

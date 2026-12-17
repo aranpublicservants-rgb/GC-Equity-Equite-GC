@@ -105,8 +105,8 @@ async function indigenous(page, base, lang, fixed, fallback) {
 
 async function black(page, base, lang, fixed, fallback) {
   await open(page, base, 'black/', lang, fallback);
-  // Preserve the nine prior figures independently of the separately audited 2025 chart.
-  const figures = page.locator('#content figure:visible:not(#black-staffing-2025 figure)');
+  // Keep exact preservation of the nine legacy figures independent of the newer evidence sections.
+  const figures = page.locator('#content figure:visible:not(#black-staffing-2025 figure):not(#dept-compare figure)');
   await figures.first().waitFor({ state: 'visible' });
   assert.equal(await figures.count(), 9);
   assert.deepEqual(await figures.evaluateAll(es => es.map(e => {
@@ -120,6 +120,19 @@ async function black(page, base, lang, fixed, fallback) {
       const s = getComputedStyle(e);
       return [s.borderBlockStartWidth, s.borderBlockStartColor];
     }), ['2px', divider]);
+  }
+  if (fixed) {
+    // The newer shared comparison has its own source and export tests. Do not count
+    // its charts as legacy figures, but verify that neither new chart disappears.
+    const charts = page.locator('#dept-compare figure.dc-chart');
+    await page.locator('#dept-compare .bt-signal-list').waitFor({state: 'visible'});
+    assert.equal(await charts.count(), 2, 'both department comparison charts are present');
+    for (const chart of await charts.all()) {
+      assert.ok(await chart.isVisible(), 'department comparison chart remains inline');
+      assert.ok(await chart.locator('figcaption').innerText(), 'chart has a direct title');
+      assert.ok(await chart.locator('.bt-bar-label').count() >= 2, 'chart labels remain visible');
+      assert.ok(await chart.locator('button.bt-chart-download').isVisible(), 'chart download remains available');
+    }
   }
   const grouped = figures.locator('svg').filter({has:page.locator('polyline')});
   assert.equal(await grouped.count(), 2);
@@ -142,7 +155,7 @@ async function black(page, base, lang, fixed, fallback) {
       else e.removeAttribute('data-theme');
     }, initial);
   }
-  const links = await page.locator('#content a[href]:not(#black-staffing-2025 a)').evaluateAll(es => es.map(e => {
+  const links = await page.locator('#content a[href]:not(#black-staffing-2025 a):not(#dept-compare a)').evaluateAll(es => es.map(e => {
     const href = e.getAttribute('href');
     return href.startsWith(location.origin+'/') ? href.slice(location.origin.length) : href;
   }));
@@ -151,7 +164,7 @@ async function black(page, base, lang, fixed, fallback) {
     downloads.push(await csv(button));
   }
   assert.ok(downloads.length > 0);
-  return { links, tables: await tables(page, '#content table:not(#black-staffing-2025 table)'), plots: await geometry(page.locator('#content figure:not(#black-staffing-2025 figure) svg')), downloads };
+  return { links, tables: await tables(page, '#content table:not(#black-staffing-2025 table):not(#dept-compare table)'), plots: await geometry(page.locator('#content figure:not(#black-staffing-2025 figure):not(#dept-compare figure) svg')), downloads };
 }
 
 (async () => {

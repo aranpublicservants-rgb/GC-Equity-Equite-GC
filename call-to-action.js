@@ -19,6 +19,9 @@ const TEXT={
   'Lettres'+NB+': 2021. Autoévaluations'+NB+': avril 2024. Données sur l’effectif'+NB+': du 31 mars 2021 au 31 mars 2025. Sondages'+NB+': Sondage auprès des fonctionnaires fédéraux de 2024 et Sondage sur la dotation et l’impartialité politique de 2025.'],
  jumpCompare:['Compare organizations','Comparer les organisations'], jumpRecord:['Organization record','Dossier de l’organisation'],
  jumpMethod:['How to read this page','Comment lire cette page'], jumpSources:['Sources and data files','Sources et fichiers de données'],
+ jumpTracker:['Track commitments in your organization','Suivre les engagements dans votre organisation'],
+ trackerTitle:['Track commitments in your organization','Suivre les engagements dans votre organisation'],
+ trackerIntro:['Check the areas to verify locally, read practices with published information, keep a list of recommendations and responses, and create a record to share. Use the organization record above for what each organization committed to in 2021 and reported in 2024. What you type stays in this browser tab.','Vérifiez les domaines à confirmer localement, consultez des pratiques documentées, tenez une liste de recommandations et de réponses, et produisez une fiche à communiquer. Utilisez la fiche de l’organisation ci-dessus pour connaître les engagements de 2021 et les progrès déclarés en 2024. Ce que vous saisissez reste dans cet onglet du navigateur.'],
  loading:['Loading the letters, self-assessments and data…','Chargement des lettres, des autoévaluations et des données…'],
  compareTitle:['Compare organizations','Comparer les organisations'],
  compareIntro:['Choose an employee group. For each organization, the table shows the 2024 goals reported for that group, its representation in 2021 and 2025, and two survey results compared with a comparison group in the same organization.',
@@ -362,7 +365,7 @@ function renderRecord(){
  $('cta-record').innerHTML='<div class="cta-card"><h3 id="cta-record-name" tabindex="-1">'+esc(name(o))+'</h3>'+(emp?'<p class="cta-small">'+esc(emp)+'</p>':'')+frNote()+'<p class="cta-small">'+esc(tr('Summaries are short. Read the original document for the full text.','Les résumés sont brefs. Consultez le document original pour le texte intégral.'))+'</p></div>'+
   '<div class="cta-two">'+letterCard(o)+saCard(o)+'</div>'+
   '<div class="cta-card" id="cta-results"><h3>'+esc(tr('What the published data show for this organization','Ce que montrent les données publiées pour cette organisation'))+'</h3>'+repTable(o)+checksBlock(o)+surveyTable(o,'pses')+surveyTable(o,'snps')+planBlock(o)+
-   (o.notes?'<h4>'+esc(tr('Other details from the documents','Autres précisions tirées des documents'))+'</h4><p lang="en">'+esc(o.notes)+'</p>':'')+
+   (o.notes?'<h4>'+esc(tr('Other details from the documents','Autres précisions tirées des documents'))+'</h4>'+(fr()&&o.notes_fr?'<p>'+esc(o.notes_fr)+'</p>':'<p lang="en">'+esc(o.notes)+'</p>'):'')+
    '<div class="cta-btnrow">'+explorerLink+'</div></div>';
 }
 

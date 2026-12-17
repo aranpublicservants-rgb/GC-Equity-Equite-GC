@@ -32,17 +32,26 @@ const home = (lang, fragment = '') => new URL('?lang=' + lang + fragment, base).
         await entry.waitFor();
         assert.equal(await entry.innerText(), title);
         // Keep the pinned entry, without a second entry in the desktop or mobile sidebar.
-        assert.equal(await page.locator('.gce-home-contents a[href="#gce-supporting-tools"]').count(), 0);
-        assert.equal(await page.locator('a[href="#gce-supporting-tools"]').count(), 1);
-        assert.equal(await page.locator('.gce-hub-footer a[href="#gce-more-home"]').count(), 1);
+        assert.equal(await page.locator('.gce-home-contents a[href="#gce-assistant-question"]').count(), 0);
+        assert.equal(await page.locator('a[href="#gce-assistant-question"]').count(), 1);
+        assert.equal(await page.locator('.gce-hub-footer').count(), 0);
+        const sources = page.locator('#gce-more-home');
+        assert.equal(await sources.count(), 1);
+        assert.equal(await sources.locator(':scope > summary').innerText(), lang === 'fr' ? 'Sources et méthodes' : 'Sources and methods');
+        assert.equal(await sources.evaluate(node => node.open), false);
         const labels = await page.locator('a[data-gce-en][data-gce-fr]').evaluateAll(nodes =>
           nodes.filter(n => new URL(n.href).pathname.endsWith('/racialized-racises/')).map(n => n.textContent.trim()));
         assert.deepEqual(labels, Array(2).fill(lang === 'fr' ? 'Personnes racisées' : 'Racialized'));
 
         await entry.click();
+        const summary = question.locator(':scope > summary');
+        await summary.waitFor();
+        await page.waitForFunction(() => document.activeElement === document.querySelector('#gce-assistant-question > summary'));
+        assert.equal(await area.evaluate(node => node.open), true);
+        assert.equal(await question.evaluate(node => node.open), true);
+        assert.equal(await page.locator('#gce-guided-finder').evaluate(node => node.open), false);
         await heading.waitFor();
-        await page.waitForFunction(() => document.activeElement?.id === 'gce-topic-heading');
-        assert.equal(new URL(page.url()).hash, '#gce-supporting-tools');
+        assert.equal(new URL(page.url()).hash, '#gce-assistant-question');
         const groups = topic.locator('[data-topic-picker] [data-choice="groups"]');
         const asian = topic.locator('[data-topic-facets] [data-choice="asian"]');
         await groups.click();
@@ -60,9 +69,6 @@ const home = (lang, fragment = '') => new URL('?lang=' + lang + fragment, base).
 
         await page.locator('#gce-local-query').waitFor({ state: 'attached' });
         await scoped.waitFor();
-        assert.equal(await question.locator('#gce-local-query').isVisible(), false);
-        assert.equal(await scoped.locator('#gce-query').isVisible(), false);
-        await question.locator(':scope > summary').click();
         assert.equal(await question.locator('#gce-local-query').isVisible(), true);
         assert.equal(await scoped.locator('#gce-query').isVisible(), false);
         await scoped.locator(':scope > summary').click();
@@ -72,6 +78,22 @@ const home = (lang, fragment = '') => new URL('?lang=' + lang + fragment, base).
         await question.locator('#gce-local-query').waitFor();
         assert.equal(await question.evaluate(node => node.open), true);
         assert.equal(await area.evaluate(node => node.open), true);
+        await page.goto(home(lang, '#gce-more-home'), { waitUntil: 'domcontentloaded' });
+        await sources.locator(':scope > summary').waitFor();
+        assert.equal(await sources.evaluate(node => node.open), true);
+        assert.equal(await page.locator('#gc-dashboard').getAttribute('data-home-view'), 'home');
+        const guide = sources.getByRole('link', { name: title, exact: true });
+        await guide.waitFor();
+        assert.equal(await guide.evaluate(link => new URL(link.href).searchParams.get('tool')), 'guide');
+        const pageSummary = lang === 'fr' ? 'Résumer cette page' : 'Summarize this page';
+        await page.locator('#gce-local-tools').waitFor({ state: 'attached' });
+        assert.equal(await page.getByRole('heading', { name: pageSummary, exact: true, includeHidden: true }).count(), 0);
+        assert.equal(await sources.locator('a[href*="tool=changes"]').count(), 0);
+        const directory = await page.goto(new URL('website-directory/?lang=' + lang, base).href, { waitUntil: 'domcontentloaded' });
+        assert.equal(directory.status(), 200);
+        await page.locator('#gce-local-tools').waitFor({ state: 'attached' });
+        assert.equal(await page.getByRole('heading', { name: pageSummary, exact: true, includeHidden: true }).count(), 0);
+        await page.locator('#route-query').waitFor({ state: 'attached' });
         console.log('PASS', lang, width);
       } finally {
         await ctx.close();
