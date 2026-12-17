@@ -239,12 +239,33 @@
   let uidCounter = 0;
 
   let ar1Breakdowns;
+  let downloadHelper;
+  function loadDownloadHelper() {
+    if (window.GCEDownloads) return Promise.resolve(window.GCEDownloads);
+    if (!downloadHelper) {
+      downloadHelper = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = new URL("assets/download-helper.js?v=20261216-ar1-breakdowns-downloads", BASE).href;
+        const failed = () => {
+          script.remove();
+          reject(new Error("Download helper unavailable"));
+        };
+        script.onload = () => window.GCEDownloads ? resolve(window.GCEDownloads) : failed();
+        script.onerror = failed;
+        document.head.append(script);
+      }).catch((error) => {
+        downloadHelper = undefined;
+        throw error;
+      });
+    }
+    return downloadHelper;
+  }
   function loadAr1Breakdowns() {
     if (window.GCEAR1Breakdowns) return Promise.resolve(window.GCEAR1Breakdowns);
     if (!ar1Breakdowns) {
-      ar1Breakdowns = new Promise((resolve, reject) => {
+      ar1Breakdowns = loadDownloadHelper().catch(() => undefined).then(() => new Promise((resolve, reject) => {
         const script = document.createElement("script");
-        script.src = new URL("assets/gc-ar1-breakdowns.js", BASE).href;
+        script.src = new URL("assets/gc-ar1-breakdowns.js?v=20261216-ar1-breakdowns-downloads", BASE).href;
         const failed = () => {
           script.remove();
           reject(new Error("AR1 detail reader unavailable"));
@@ -252,7 +273,7 @@
         script.onload = () => window.GCEAR1Breakdowns ? resolve(window.GCEAR1Breakdowns) : failed();
         script.onerror = failed;
         document.head.append(script);
-      }).catch((error) => {
+      })).catch((error) => {
         ar1Breakdowns = undefined;
         throw error;
       });
