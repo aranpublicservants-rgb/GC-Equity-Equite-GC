@@ -1145,3 +1145,7 @@ CAP-004. PR #1145 was checked on the live site at `25dbc2284ecbfeb1b530458369065
 Signed base: `2a2c66851051bb5f9d5fb68b6f85a81b89f4d432`. The existing top Site Assistant uses the verified employer identity on a registered department profile. It preserves the selected language and existing group-specific links. Without the register, it opens the general Site Assistant without guessing an employer from the address or search terms. No page, data, download, or accessibility controls were removed.
 
 Local Chromium checks passed in English and French at 390 and 1280 pixels for canonical employer routing and one top Assistant entry. Additional checks preserved Black employees at ISC scope, kept Survey Explorer and Recourse general, and passed both language cases with an unavailable employer registry. Fresh checks on the released candidate, independent review, and public cache and route checks are still required. No deployment is claimed.
+
+### W-012 / CAP-038: Wave 12 2024-2025 tables for CER, Parks, FCAC and Polar (2026-12-16)
+
+32 tables in English and French added to four profiles from the Wave 12 package (CER 8, Parks 6, FCAC 10, Polar 8). Details, source differences and limitations: `docs/project-inventory/department-ee-2024-25-wave12-release-2026-12-16.md`. Baseline `7916b89019327b3e7d1ab433922903071b751a7e`; commit is the one that adds this entry. Remaining: phone and computer views not checked in a browser; TBS demographic snapshot from the same package not yet placed.

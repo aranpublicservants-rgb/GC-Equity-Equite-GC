@@ -25,6 +25,8 @@ def numbers(text):
     text = re.sub(r'https?://\S+', ' ', text)  # addresses differ by language
     # ISO dates (2026-11-05) are written out in French (5 novembre 2026): compare year and day.
     text = re.sub(r'\b((?:19|20)\d\d)-(\d\d)-(\d\d)\b', lambda m: m.group(1) + ' ' + str(int(m.group(3))), text)
+    # Fiscal years may carry a prefix in English (FY2024-25): separate it so the year is read as a number.
+    text = re.sub(r'\bFY(?=(?:19|20)\d\d)', 'FY ', text)
     # Fiscal years are written 2026-27 in English and 2026-2027 in French.
     text = re.sub(r'\b((?:19|20)(\d\d))\s*[-\u2013]\s*(\d\d)\b(?!\d)', lambda m: m.group(1) + '-' + m.group(1)[:2] + m.group(3), text)
     out = []
