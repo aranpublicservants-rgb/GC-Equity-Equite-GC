@@ -57,8 +57,8 @@ import re
 for lang in ('en','fr'):
  block=html.split('<!-- caf-tables-'+lang+' -->')[1].split('<!-- /caf-tables -->')[0]
  tables=re.findall(r'<table>(.*?)</table></div><p><a href="(data/caf/[^"]+)"',block,re.S)
- assert len(tables)==len(set(path for _,path in tables))==13
- expected = ["women-component","women-environment","strength","intake","enrolment","occupation","attrition-regular","attrition-reserve","official-languages-history","promotions-by-gender","women-officers-ncms-history","women-outflow-history","rank-history"]
+ assert len(tables)==len(set(path for _,path in tables))==26
+ expected = ["women-component","women-environment","strength","intake","enrolment","occupation","attrition-regular","attrition-reserve","official-languages-history","promotions-by-gender","women-officers-ncms-history","women-outflow-history","rank-history","representation-goals","ombudsman-complaint-topics","ombudsman-systemic-findings","regular-force-enrollees-2024-25","navy-representation-2025","army-women-managed-occupations","primary-reserve-target-population","ssmcaf-sexual-assault-prevalence","ssmcaf-reporting-regular-force","ssmcaf-behaviour","smits-reported-cases","hcits-hateful-incidents","experienced-discrimination"]
  assert {path for _,path in tables} == {f'data/caf/{name}-{lang}.csv' for name in expected}
  for name in ('goals','component','uniform','self-id','women-intake','officers','ncm','exit','retention-regular','retention-reserve'):
   assert not (R/f'data/caf/{name}-{lang}.csv').exists(), 'Unreleased CAF extract belongs on held branch'
@@ -73,8 +73,8 @@ for lang in ('en','fr'):
    assert data[-1][4] == "69 582", "French CAF headcount must use thousands spacing, not decimal comma"
   assert all(row[-3]==unescape(table.split('</caption>')[0].split('<caption>')[1]) and row[-2].startswith('https://') and row[-1] for row in data[1:])
   count+=len(data)-1
- assert count == 656
- assert [len(list(csv.reader((R/path).read_text(encoding='utf-8-sig').splitlines())))-1 for _,path in tables] == [9,9,2,3,6,5,36,36,29,28,29,29,435]
+ assert count == 811
+ assert [len(list(csv.reader((R/path).read_text(encoding='utf-8-sig').splitlines())))-1 for _,path in tables] == [9,9,2,3,6,5,36,36,29,28,29,29,435,24,3,3,6,8,2,3,24,7,6,17,10,42]
  print(f'PASS: {lang} CAF tables, {count} rows, {len(tables)} downloads')
 for link in page.links:
  if link.startswith('#'):assert link[1:] in page.ids,link
