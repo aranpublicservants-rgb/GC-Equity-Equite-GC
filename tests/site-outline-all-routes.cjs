@@ -16,9 +16,6 @@ const pageRoutes=registry.map(r=>r.path);
 const tracked=require('node:child_process').execFileSync('git',['ls-files','-z','--','*.html'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean);
 const canonical=r=>r.split(/[?#]/)[0].replace(/^\.\//,'').replace(/(^|\/)index\.html$/,'$1');
 const dtaAliasTargets={
- 'accessibility-inclusion/duty-to-accommodate/accessibility.html':'#about-page',
- 'accessibility-inclusion/duty-to-accommodate/get-help.html':'#employees',
- 'accessibility-inclusion/duty-to-accommodate/':'passthrough',
  'accessibility-inclusion/':'accessibility',
  'duty-to-accommodate/accessibility.html':'#about-page',
  'duty-to-accommodate/get-help.html':'#employees',
