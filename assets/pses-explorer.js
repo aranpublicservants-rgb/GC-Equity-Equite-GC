@@ -118,6 +118,9 @@
    panel.addEventListener('toggle',async()=>{if(!panel.open)return;if(v.loaded){refresh();return;}status.textContent=L(l,'Loading exact source results…','Chargement des résultats sources exacts…');try{await load();v.loaded=true;controls.hidden=false;status.textContent=L(l,'Source: 2024 Public Service Employee Survey.','Source : Sondage auprès des fonctionnaires fédéraux de 2024.');refresh();}catch{status.textContent=L(l,'An exact department source could not be loaded. Original tables and source links remain available below. Close and reopen to retry.','Une source ministérielle exacte n’a pas pu être chargée. Les tableaux originaux et les liens sources demeurent accessibles ci-dessous. Fermez et rouvrez pour réessayer.');}});
   }
   for(const [l,id] of [['en','experience'],['fr','experience-fr']]){const h=doc.getElementById(id);if(h)make(l,h);}
+  // A page that switches language in place has one #experience section and no #experience-fr: offer both panels and show the one for the page language.
+  const solo=doc.getElementById('experience');
+  if(solo&&!doc.getElementById('experience-fr')&&!solo.parentElement?.closest('[lang]:not(html)')){make('fr',solo);for(const v of views)v.panel.classList.add(v.l==='fr'?'gce-fr':'gce-en');if(!doc.getElementById('gce-lang-pairs')){const st=doc.createElement('style');st.id='gce-lang-pairs';st.textContent='html:not([lang^="fr"]) .gce-fr,html[lang^="fr"] .gce-en{display:none!important}';doc.head.append(st);}}
  }
  return {topics,valid,findEmployer,currentRows,historicalRows,start};
 });
