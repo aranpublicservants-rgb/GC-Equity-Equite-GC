@@ -1145,3 +1145,11 @@ CAP-004. PR #1145 was checked on the live site at `25dbc2284ecbfeb1b530458369065
 Signed base: `2a2c66851051bb5f9d5fb68b6f85a81b89f4d432`. The existing top Site Assistant uses the verified employer identity on a registered department profile. It preserves the selected language and existing group-specific links. Without the register, it opens the general Site Assistant without guessing an employer from the address or search terms. No page, data, download, or accessibility controls were removed.
 
 Local Chromium checks passed in English and French at 390 and 1280 pixels for canonical employer routing and one top Assistant entry. Additional checks preserved Black employees at ISC scope, kept Survey Explorer and Recourse general, and passed both language cases with an unavailable employer registry. Fresh checks on the released candidate, independent review, and public cache and route checks are still required. No deployment is claimed.
+
+### W-015 / W-008 — ISC group reader order (PR #844)
+
+- Reconciled on `3606893`. Keep ISC department landing-page order in #872; preserve the current Black reading-order test and merged Indigenous reader (#914). Apply the existing preservation-first topic-node reordering only to the racialized and disability toolkits; keep their current assistant implementation and the narrow-screen findings fix. Nested staffing blocks move intact. New bilingual browser assertions check the exact topic order and retained section count. No HTML, data or source values changed; original order remains available if JavaScript is disabled. Exact CI and visual pilot gates remain pending.
+
+Reconciled 2026-12-13 with main `85e4a9f3de9735972039c95d963eb5a90979ffa6`: all three implementation/test blobs on main match the original merge base `7a6472a6acb0906341e2e610fbb6ba4a9deb50ca`. Preserved candidate blobs from `a58d28bbe80a609a5276f9a06a89f29d09cb7437`, and retained newer inventory records. Fresh CI, rendered ARAN reference comparison and applicable pilot acceptance gates remain required; no deployment claimed.
+
+Reconciled with main `02672efe009d7562e57d68b553dd5b95229c3cf1` on 2026-12-15 UTC; all three implementation/test base blobs match current main, candidate blobs retained exactly. Fresh CI and visual acceptance remain required.

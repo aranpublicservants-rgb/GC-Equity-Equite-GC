@@ -22,6 +22,10 @@ async function locale(page, lang) {
     return l === 'fr' ? /écarts/.test(label) : /survey gaps/i.test(label);
   }, lang);
   await page.locator('#gt-question-output table').waitFor();
+  const sequence=await page.evaluate(()=>{const main=document.querySelector('main');const ids=[...main.querySelectorAll('section[id],details[id]')].map(n=>n.id);return {group:main.dataset.iscAranReader,ids,topics:main.querySelectorAll('.isc-aran-topic').length};});
+  const expected=sequence.group==='disability'?['representation','gt-representation-compare','disability-groups','staffing','staffing-2021','workplace','accommodation','gt-survey-gaps','gt-question-view','branches','gt-branch-gaps','gt-evidence-gaps','sources']:['representation','gt-representation-compare','staffing','gt-staffing-pipeline','snps','gt-staffing-compare','staffing-2021','pses','gt-survey-gaps','gt-question-view','branches','gt-branch-gaps','coverage','gt-evidence-gaps','sources','downloads'];
+  assert.equal(sequence.topics,expected.length,'every original topic remains present');
+  assert.deepEqual(sequence.ids.filter(id=>expected.includes(id)),expected,'related staffing and workplace sections stay together in both languages');
 }
 
 async function switchLanguage(page, lang) {
