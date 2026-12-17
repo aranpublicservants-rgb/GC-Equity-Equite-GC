@@ -8,6 +8,7 @@ on:
       - 'international-development-research-centre/index.html'
       - 'veterans-ombudsman-office-of-the/index.html'
       - 'windsor-detroit-bridge-authority/index.html'
+      - 'canadian-special-operations-forces-command/index.html'
       - 'assets/department-pages.json'
       - 'tests/thin-profile-employer-sections.py'
       - '.github/workflows/thin-profile-employer-sections.yml'
