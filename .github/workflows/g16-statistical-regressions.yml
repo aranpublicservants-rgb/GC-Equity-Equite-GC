@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/g16-statistical-regressions.yml'
       - 'tests/fixtures/g16-base-cases.json'
+      - 'tests/fixtures/g16-ar4d-drive-comparison.json'
       - 'tests/g16-*'
       - 'gc-dashboard.js'
       - 'assets/department-branch-widget.js'

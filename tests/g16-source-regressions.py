@@ -188,7 +188,24 @@ class G16SourceChecks(unittest.TestCase):
         self.assertEqual(len(full), len(rows))
         self.assertEqual(len(without_sex), 30)
         self.assertTrue(all(Decimal(0) <= Decimal(r["n"]) <= Decimal(100) for r in rows))
-        # This archived file reports percentages. Do not assert 1,616 counts against this different edition.
+        fixture = json.loads((ROOT / "tests/fixtures/g16-ar4d-drive-comparison.json").read_text(encoding="utf-8"))
+        provenance = fixture["provenance"]
+        self.assertEqual(sum(provenance["combinedSeriesCounts"].values()), 1616)
+        self.assertEqual(provenance["combinedSeriesCounts"]["PSC_AR4D_APPOINTMENTS_SEX_HIST"], 60)
+        self.assertEqual(provenance["combinedFullUniqueKeys"], 1616)
+        self.assertEqual(provenance["combinedWithoutSexUniqueKeys"], 1586)
+        indexed = {(r["FISCAL_YEAR"].replace("_", "-"), r["emp_equity_designated_group_e"], r["sex_e"], r["description_e"]): r for r in rows}
+        self.assertEqual(len(fixture["rows"]), 60)
+        seen = set()
+        for r in fixture["rows"]:
+            key = (r["year"], r["group"], r["sex"], r["metric"])
+            self.assertNotIn(key, seen)
+            seen.add(key)
+            publisher = indexed[key]
+            self.assertEqual(r["unit"], "percent")
+            self.assertEqual((r["fr"], r["sexfr"], r["metricfr"]), (publisher["emp_equity_designated_group_f"], publisher["sex_f"], publisher["description_f"]))
+            self.assertLessEqual(abs(Decimal(r["value"]) - Decimal(publisher["n"])), Decimal("0.00000001"))
+        self.assertEqual(seen, set(indexed))
 
 if __name__ == "__main__":
     unittest.main()

@@ -17,7 +17,9 @@ All 22 original specifications remain verbatim in fixtures/g16-base-cases.json. 
 | 06 | Q86 ANSWER1/Q87 POSITIVE mappings and exact national/suppressed accommodation download rows | Original national partition and actual rendered checks |
 | 09 | Canonical SNPS18 builder, alternative extracts excluded from department-profile integration | Raw national count comparisons, live checks |
 | 14 | Recompute both FTE editions and exact three-organization bridge from source CSVs | Rendered edition notes |
-| 16 | Hosted AR4D original: 60 percentage rows, sex-inclusive unique keys; 30 keys without sex | Separate P12-02 1,616-row Drive artifact must be located and reconciled before count-unit claims |
+| 16 | Reconciled all 60 AR4D percentage rows against the 1,616-row, six-series Drive package; 20 French labels corrected, full keys unique, 30 key collisions without sex | Actual staffing/history display and download checks; do not label this series as counts |
 | 22 | Current Black reader source, authoritative matching accommodation CSV and unchanged workbook difference | Full H05 companion PR #1189 and actual browser downloads; no hold lift |
 
 The G16 job executes only new source/static-reader checks; the existing H04 browser workflow stays unchanged. Do not duplicate the browser job. A passing static check is not live publication certification or a substitute for rendered checks. If official source editions change, update fixtures with provenance rather than weakening assertions.
+
+TC-16 clarification: the original test specification is preserved verbatim but its count-unit and 1,616-AR4D-row assumptions are contradicted by the archived publisher CSV and the derived P12-02 v2 sheet. The 60 AR4D percentage rows are a subset of the 1,616 total rows; the remaining 1,556 are other series. The exact comparison fixture records the corrected French labels and the scope. No source or reader values changed.
