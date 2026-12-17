@@ -285,6 +285,8 @@ BARRIER_DEDICATED_READERS = (
      ("en-pses-work-language-region-2019", "fr-pses-work-language-region-2019"), None),
     ("GC-0029", "pses-2018-gc-0029-work-status-community.csv",
      ("en-pses-work-status-community-2018", "fr-pses-work-status-community-2018"), None),
+    ("GC-0030", "pses-2018-gc-0030-organization-experiences.csv",
+     ("en-pses-organization-experiences-2018", "fr-pses-organization-experiences-2018"), None),
     ("GC-0067", "pses-2024-gc-0067-age-experiences.csv",
      ("en-pses-age", "fr-pses-age"), None),
     ("GC-0069", "pses-2024-gc-0069-occupation/occupation-barriers.csv",
