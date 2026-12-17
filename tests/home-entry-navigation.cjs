@@ -6,6 +6,13 @@ const langs={
   fr:{cards:['Ministères et organismes','Groupes visés par l’équité','L’ensemble de la fonction publique','Ressources et outils'],sections:['Parcourir les sujets pour les ministères et organismes','Parcourir les sujets pour les groupes visés par l’équité'],assistant:'Assistant du site',accommodation:'Obligation d’adaptation'}
 };
 const base=process.env.GCE_TEST_BASE_URL||'http://127.0.0.1:8371/';
+async function verifySingleIndependenceNotice(page,lang){
+  const notice=page.locator('#gce-home-footer-note:visible, #gcw-footer > p:first-child:visible');
+  assert.equal(await notice.count(),1,'one visible independence notice');
+  const text=await notice.innerText();
+  assert.match(text,lang==='fr'?/ressource indépendante/i:/independent resource/i);
+  assert.match(text,lang==='fr'?/site officiel du gouvernement du Canada/i:/official Government of Canada website/i);
+}
 async function openLegacy(page){
   const section=page.locator('#gce-legacy-home-links');
   if(!await section.evaluate(el=>el.open))await section.locator(':scope > summary').click();
@@ -204,7 +211,8 @@ async function verify(browser,lang,width){
     assert.equal(await accommodation.count(),1);
     assert.equal(await accommodation.evaluate(x=>new URL(x.href).pathname.endsWith('/duty-to-accommodate/')),true);
     assert.equal(await accommodation.isVisible(),true);
-    assert.match(await page.locator('.gce-hub-resources .gce-public-independent').innerText(),lang==='fr'?/ressource indépendante/:/independent resource/);
+    await verifySingleIndependenceNotice(page,lang);
+    assert.doesNotMatch(await page.locator('.gce-hub-resources .gce-public-independent').innerText(),lang==='fr'?/ressource indépendante/:/independent resource/,'Resources should not repeat the notice');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'the updated third column does not introduce overflow');
     const assistant=page.locator('#gce-home-ai-guide');
     assert.equal((await assistant.textContent()).trim(),langs[lang].assistant);
@@ -292,10 +300,7 @@ async function verifyResourcesBookmarks(browser,lang,width){
       await credit.waitFor({state:'visible'});
       assert.equal(await credit.innerText(),lang==='fr'?'Présenté par le Réseau des ambassadeurs de lutte contre le racisme':'Presented by the Anti-Racism Ambassadors Network');
       assert.equal(new URL(await credit.getAttribute('href'),base).pathname,lang==='fr'?'/aran-raar/fr.html':'/aran-raar/');
-      const notice=page.locator('#gce-home-footer-note.gce-launch-independent');
-      assert.equal(await notice.isVisible(),true);
-      assert.equal(await notice.innerText(),lang==='fr'?'Équité-GC est une ressource indépendante, et non un site officiel du gouvernement du Canada.':'GC Equity is an independent resource, not an official Government of Canada website.');
-      assert.equal(await page.locator('.gce-launch-independent:visible').count(),1);
+      await verifySingleIndependenceNotice(page,lang);
       assert.equal(await page.locator('#gce-home-launch .gce-launch-independent').count(),0);
       assert.equal(await page.locator('body .gce-global-note:visible').count(),0);
       const panel=page.locator('#resources-and-tools.gce-launch-tools');
