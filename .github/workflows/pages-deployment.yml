@@ -1,0 +1,139 @@
+name: Deploy GC Equity to GitHub Pages
+
+# Lane F15 root-cause safeguard, stacked on PR 1463.
+#
+# The legacy Pages workflow uses one concurrency slot for main. When Actions
+# is saturated, a queued build or deploy job for an older main commit is
+# cancelled as soon as a newer main commit arrives, and the Pages API then
+# reports that superseded build as "errored" / "Page build failed". That is
+# expected latest-only behaviour, but it leaves the live site behind until a
+# main commit survives the queue.
+#
+# This custom workflow keeps latest-only queueing deliberately: queue: max
+# would deploy every stale 453 MB intermediate build in order and make the
+# lag worse. It adds exact-main guards so a run that waited in the queue does
+# not build or publish a superseded revision, and it gives the coordinator a
+# workflow_dispatch redeploy for the exact current main after a merge freeze.
+#
+# Coordinator gate: do not merge this as a second live publisher while Pages
+# build_type is still "legacy". First freeze merges, switch the Pages source
+# to GitHub Actions (build_type: workflow), merge PR 1463 and then this
+# stacked PR in sequence, dispatch this workflow on exact main if the merge
+# push does not already queue it, and require the deployment_status
+# verification run for that exact SHA before claiming anything live.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/pages-deployment.yml']
+
+permissions:
+  contents: read
+
+# Pull-request validation gets its own group so it can never cancel or block
+# a production deployment. Production runs share one latest-only slot: a
+# running deployment is not cancelled, and a newer main commit replaces a
+# still-pending older one.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.pull_request.number) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  queue: single
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      deployable: ${{ steps.current.outputs.deployable }}
+    steps:
+      - name: Skip a superseded main revision before building
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            echo "deployable=true" >> "$GITHUB_OUTPUT"
+            echo "Pull-request build validation for $GITHUB_SHA; deployment is disabled."
+            exit 0
+          fi
+          current_main="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.commit.sha')"
+          echo "Run revision:     $GITHUB_SHA"
+          echo "Current main:     $current_main"
+          if [ "$GITHUB_SHA" != "$current_main" ]; then
+            echo "deployable=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping superseded Pages build $GITHUB_SHA; current main is $current_main. The newer main run owns deployment."
+            exit 0
+          fi
+          echo "deployable=true" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout exact revision
+        if: steps.current.outputs.deployable == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        if: steps.current.outputs.deployable == 'true'
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # Keep the same Jekyll build as the legacy publisher so _config.yml
+      # exclusions stay unpublished. Do not upload the repository root.
+      - name: Build with Jekyll
+        if: steps.current.outputs.deployable == 'true'
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Record built site size
+        if: steps.current.outputs.deployable == 'true'
+        run: |
+          set -euo pipefail
+          echo "Built revision: $GITHUB_SHA"
+          du -sh _site
+          echo "Files: $(find _site -type f | wc -l)"
+
+      - name: Upload Pages artifact
+        if: steps.current.outputs.deployable == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./_site
+
+  deploy:
+    if: github.event_name != 'pull_request' && needs.build.outputs.deployable == 'true'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Recheck exact main before publishing
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current_main="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.commit.sha')"
+          echo "Artifact revision: $GITHUB_SHA"
+          echo "Current main:      $current_main"
+          if [ "$GITHUB_SHA" != "$current_main" ]; then
+            echo "deployable=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Not publishing superseded Pages artifact $GITHUB_SHA; current main is $current_main. The newer main run owns deployment."
+            exit 0
+          fi
+          echo "deployable=true" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy to GitHub Pages
+        if: steps.current.outputs.deployable == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
