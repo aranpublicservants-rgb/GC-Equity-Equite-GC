@@ -1,0 +1,28 @@
+name: T19-001 page print
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/t19-page-print.yml'
+      - 'gc-shared-shell.css'
+      - 'gc-shared-shell.js'
+      - 'tests/page-print-downloads.cjs'
+permissions:
+  contents: read
+jobs:
+  print:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the pinned Chromium test runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx --no-install playwright install --with-deps chromium
+      - name: Verify page print in English and French
+        run: node tests/page-print-downloads.cjs
