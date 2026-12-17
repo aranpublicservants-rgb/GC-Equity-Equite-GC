@@ -57,8 +57,8 @@ import re
 for lang in ('en','fr'):
  block=html.split('<!-- caf-tables-'+lang+' -->')[1].split('<!-- /caf-tables -->')[0]
  tables=re.findall(r'<table>(.*?)</table></div><p><a href="(data/caf/[^"]+)"',block,re.S)
- assert len(tables)==len(set(path for _,path in tables))==8
- expected = ["women-component","women-environment","strength","intake","enrolment","occupation","attrition-regular","attrition-reserve"]
+ assert len(tables)==len(set(path for _,path in tables))==10
+ expected = ["women-component","women-environment","strength","intake","enrolment","occupation","attrition-regular","attrition-reserve","official-languages-history","promotions-by-gender"]
  assert {path for _,path in tables} == {f'data/caf/{name}-{lang}.csv' for name in expected}
  for name in ('goals','component','uniform','self-id','women-intake','officers','ncm','exit','retention-regular','retention-reserve'):
   assert not (R/f'data/caf/{name}-{lang}.csv').exists(), 'Unreleased CAF extract belongs on held branch'
@@ -73,8 +73,8 @@ for lang in ('en','fr'):
    assert data[-1][4] == "69 582", "French CAF headcount must use thousands spacing, not decimal comma"
   assert all(row[-3]==unescape(table.split('</caption>')[0].split('<caption>')[1]) and row[-2].startswith('https://') and row[-1] for row in data[1:])
   count+=len(data)-1
- assert count == 106
- assert [len(list(csv.reader((R/path).read_text(encoding='utf-8-sig').splitlines())))-1 for _,path in tables] == [9,9,2,3,6,5,36,36]
+ assert count == 163
+ assert [len(list(csv.reader((R/path).read_text(encoding='utf-8-sig').splitlines())))-1 for _,path in tables] == [9,9,2,3,6,5,36,36,29,28]
  print(f'PASS: {lang} CAF tables, {count} rows, {len(tables)} downloads')
 for link in page.links:
  if link.startswith('#'):assert link[1:] in page.ids,link

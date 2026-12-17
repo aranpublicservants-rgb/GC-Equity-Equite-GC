@@ -26,3 +26,13 @@ Official publisher HTML snapshots checked December 16, 2026:
 
 * [Annex E EN](https://www.canada.ca/en/department-national-defence/corporate/reports-publications/caf-retention-strategy/annex-e-data-details.html) 4d249f4a332faf56e6716e006abf817a85d5eb8a6292df3e44da082991a26835
 * [Annex E FR](https://www.canada.ca/fr/ministere-defense-nationale/organisation/rapports-publications/strategie-de-maintein-des-effectifs/annexe-e-details-des-donnees.html) c96256c25dbd18412cf1285bcdc5fa67bb41a64fba61d42bbe9316ebc4e1242a
+
+## Regular Force history from G08 | Historique de la Force régulière tiré de G08
+
+Two tables per language and 57 data rows per language were added from the G08 package after publisher and arithmetic checks: Francophone and Anglophone members, 1997 to 2025 (29 rows), and promotions by gender, 1998 to 2025 (28 rows). Regular Force only. Published counts are reproduced. Calculated totals and shares are labelled in the table and CSV, with the formula in the scope note. The other G08 tables remain unpublished pending the source, population and overlap repairs recorded in the lane G2 findings.
+
+Deux tableaux par langue et 57 lignes de données par langue ont été ajoutés à partir du dossier G08 après vérification de l’éditeur et des calculs : membres francophones et anglophones, de 1997 à 2025 (29 lignes), et promotions selon le genre, de 1998 à 2025 (28 lignes). Force régulière seulement. Les nombres publiés sont reproduits. Les totaux et parts calculés sont indiqués dans le tableau et le CSV, avec la formule dans la note de portée. Les autres tableaux G08 restent non publiés en attendant les corrections de source, de population et de chevauchement consignées dans les conclusions de la voie G2.
+
+* Official languages / Langues officielles: https://open.canada.ca/data/en/dataset/b579bb2a-8799-49d9-9aa4-dd55b8ccecf1
+* Officer promotions / Promotions des officiers: https://open.canada.ca/data/dataset/89b12d0b-e844-4470-8123-bd062d27be0b?wbdisable=true
+* NCM promotions / Promotions des MR: https://open.canada.ca/data/en/dataset/2099b8f1-d862-4b47-b650-308ebbcb9ef6
