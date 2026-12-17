@@ -1,0 +1,29 @@
+name: T19-001 survey page downloads
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/t19-survey-page-downloads.yml'
+      - 'assets/download-helper.js'
+      - 'public-service-employee-survey/index.html'
+      - 'public-service-employee-survey/page.js'
+      - 'tests/survey-page-downloads.cjs'
+permissions:
+  contents: read
+jobs:
+  downloads:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the pinned Chromium test runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx --no-install playwright install --with-deps chromium
+      - name: Verify survey page downloads in English and French
+        run: node tests/survey-page-downloads.cjs
