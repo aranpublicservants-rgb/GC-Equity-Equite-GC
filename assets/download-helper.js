@@ -44,9 +44,9 @@
   const tsvText = rows => (rows || [])
     .map(row => (row || []).map(value => clean(value).replace(/\t/g, ' ')).join('\t'))
     .join('\n');
-  const downloadText = (name, text, type = 'text/plain;charset=utf-8') => {
+  const downloadBlob = (name, blob) => {
     try {
-      const blob = new Blob([text], {type});
+      if (!blob) return false;
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement('a');
       anchor.href = url;
@@ -61,6 +61,8 @@
       return false;
     }
   };
+  const downloadText = (name, text, type = 'text/plain;charset=utf-8') =>
+    downloadBlob(name, new Blob([text], {type}));
   const copyText = async text => {
     try {
       if (!navigator.clipboard?.writeText) return false;
@@ -94,6 +96,7 @@
     csvCell,
     csvText,
     tsvText,
+    downloadBlob,
     downloadText,
     copyText,
     statusText,
