@@ -71,11 +71,14 @@
    exact.dataset.snpsStagesSource='';
    exact.href=publisher(d.value,t('en','fr'));
    const save=make('button',output,t('Download this table (CSV)','Télécharger ce tableau (CSV)'));save.type='button';
+   save.setAttribute('aria-label',save.textContent+': '+localText(questions[q.value]));
+   const dlStatus=make('span',output);dlStatus.setAttribute('role','status');dlStatus.className='gce-download-status';
    save.addEventListener('click',()=>{
-    const text=[['source_id','group_en','group_fr','question_code','question_en','question_fr','selected_pct','weighted_base','status','source_url_en','source_url_fr'],...selected.map(r=>[...r.slice(0,4),...questions[r[3]],...r.slice(4),publisher(r[0],'en'),publisher(r[0],'fr')])].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
-    const href=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/csv;charset=utf-8'}));
-    const a=make('a',document.body);a.download='snps-2025-'+d.value+'-'+q.value+'.csv';a.href=href;
-    a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);
+    const text='\ufeff'+[['source_id','group_en','group_fr','question_code','question_en','question_fr','selected_pct','weighted_base','status','source_url_en','source_url_fr'],...selected.map(r=>[...r.slice(0,4),...questions[r[3]],...r.slice(4),publisher(r[0],'en'),publisher(r[0],'fr')])].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
+    const name='snps-2025-'+d.value+'-'+q.value+'.csv';
+    let ok=window.GCEDownloads?window.GCEDownloads.downloadText(name,text,'text/csv;charset=utf-8'):undefined;
+    if(ok===undefined){const href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));const a=make('a',document.body);a.download=name;a.href=href;a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);ok=true;}
+    dlStatus.textContent=window.GCEDownloads?window.GCEDownloads.statusText(ok?'downloadStarted':'downloadFailed',t('en','fr')):t(ok?'Download started.':'The download could not start.',ok?'Téléchargement commencé.':'Le téléchargement n’a pas pu commencer.');
    });
    status.textContent=t('Source: ','Source : ')+d.value;
   }

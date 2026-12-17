@@ -80,7 +80,8 @@
     select("spr-reason",t.reason,reasonOptions,state.reason,v=>{state.reason=v;});
     const table=el("table");table.dataset.noVisual="";
     const showReasons=state.reason==="all", chosen=selection(data,state.cut,state.reason);
-    table.createCaption().textContent=t.caption+": "+cut.label[fr]+(showReasons?"":". "+data.reasons[state.reason][fr]);
+    const captionText=t.caption+": "+cut.label[fr]+(showReasons?"":". "+data.reasons[state.reason][fr]);
+    table.createCaption().textContent=captionText;
     const headers=table.createTHead().insertRow();
     for(const copy of [showReasons?t.reason:t.group,t.selected,t.base]){
       const h=el("th",copy);h.scope="col";headers.append(h);
@@ -93,15 +94,18 @@
       tr.append(h,el("td",pc.format(Number(row[10]))),el("td",integers.format(row[11])));
     }
     const dl=el("button",t.choose);dl.id="spr-download";dl.type="button";
+    dl.setAttribute("aria-label",t.choose+": "+captionText);
+    const dlStatus=el("span");dlStatus.setAttribute("role","status");dlStatus.className="gce-download-status";
     dl.addEventListener("click",()=>{
-      const a=el("a"),url=URL.createObjectURL(new Blob([csv(chosen)],{type:"text/csv;charset=utf-8"}));
-      a.href=url;a.download="2025-SNPS-"+cut.id+"-"+state.reason+"-"+(fr?"fr":"en")+".csv";
-      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      const name="2025-SNPS-"+cut.id+"-"+state.reason+"-"+(fr?"fr":"en")+".csv",text=csv(chosen);
+      let ok=window.GCEDownloads?window.GCEDownloads.downloadText(name,text,"text/csv;charset=utf-8"):undefined;
+      if(ok===undefined){const a=el("a"),url=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"}));a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);ok=true;}
+      dlStatus.textContent=window.GCEDownloads?window.GCEDownloads.statusText(ok?"downloadStarted":"downloadFailed",fr?"fr":"en"):(fr?(ok?"Téléchargement commencé.":"Le téléchargement n’a pas pu commencer."):(ok?"Download started.":"The download could not start."));
     });
     const source=el("a",t.source);
     source.href=(fr?"https://ouvert.canada.ca/data/fr/dataset/":"https://open.canada.ca/data/en/dataset/")+PACKAGE+"/resource/"+cut.resource;
     const refs=el("p");refs.append(source);
-    app.replaceChildren(controls,table,el("p",t.definition),dl,refs);
+    app.replaceChildren(controls,table,el("p",t.definition),dl,dlStatus,refs);
     if(["spr-cut","spr-reason","spr-download"].includes(last))document.getElementById(last)?.focus({preventScroll:true});
   }
   render();

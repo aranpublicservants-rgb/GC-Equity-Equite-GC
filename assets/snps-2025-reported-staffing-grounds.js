@@ -56,7 +56,9 @@ async function mount(root){
   if(!rows.length)return;
   const question=el("details");question.append(el("summary",c.help),el("p",data.dictionary[rows[0][4]][lang][0]));output.append(question);
   const table=el("table"), header=el("tr"), head=el("thead"), body=el("tbody");
-  table.append(el("caption",c.caption+" · "+dept.selectedOptions[0].textContent+" · "+language.selectedOptions[0].textContent));
+  const captionText=c.caption+" · "+dept.selectedOptions[0].textContent+" · "+language.selectedOptions[0].textContent;
+  table.append(el("caption",captionText));
+  download.setAttribute("aria-label",c.download+": "+captionText);
   for(const name of [c.ground,c.percent,c.base]){const th=el("th",name);th.scope="col";header.append(th);}
   head.append(header);table.append(head,body);
   for(const r of rows){
@@ -84,8 +86,10 @@ async function mount(root){
   download.onclick=()=>{
    const csv=encodeSelection(data,selected(data,dept.value,language.value));
    if(csv===null)return;
-   const u=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));
-   const a=el("a");a.href=u;a.download="snps-2025-reported-staffing-grounds.csv";a.hidden=true;root.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
+   const lang=locale(),fr=lang==="fr",name="snps-2025-reported-staffing-grounds.csv",text="\ufeff"+csv;
+   let ok=window.GCEDownloads?window.GCEDownloads.downloadText(name,text,"text/csv;charset=utf-8"):undefined;
+   if(ok===undefined){const u=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"}));const a=el("a");a.href=u;a.download=name;a.hidden=true;root.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);ok=true;}
+   status.textContent=window.GCEDownloads?window.GCEDownloads.statusText(ok?"downloadStarted":"downloadFailed",lang):(fr?(ok?"Téléchargement commencé.":"Le téléchargement n’a pas pu commencer."):(ok?"Download started.":"The download could not start."));
   };
  }catch(e){error=true;data=null;controls.hidden=true;localize(false);}
 }

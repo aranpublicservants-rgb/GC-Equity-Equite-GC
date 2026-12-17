@@ -122,6 +122,7 @@
 
   function downloadCsv(filename, headers, rows) {
     const body = "\ufeff" + [headers, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n");
+    if (window.GCEDownloads) return window.GCEDownloads.downloadText(filename, body, "text/csv;charset=utf-8");
     const blob = new Blob([body], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -131,6 +132,12 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
+    return true;
+  }
+  function downloadStatus(ok, fr) {
+    return window.GCEDownloads ? window.GCEDownloads.statusText(ok ? "downloadStarted" : "downloadFailed", fr ? "fr" : "en")
+      : (fr ? (ok ? "Téléchargement commencé." : "Le téléchargement n’a pas pu commencer.")
+            : (ok ? "Download started." : "The download could not start."));
   }
 
   function initMount(mount, data) {
@@ -274,10 +281,13 @@
           '</caption><thead><tr><th scope="col">' + esc(groupLabel) + '</th><th scope="col">' + esc(pctLabel) +
           '</th><th scope="col">' + esc(weightLabel) + '</th><th scope="col">' + esc(baseLabel) +
           '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-          '<div class="gce-w1-actions"><button type="button" class="gce-w1-btn" data-w1-hist-download>' +
+          '<div class="gce-w1-actions"><button type="button" class="gce-w1-btn" data-w1-hist-download aria-label="' +
+          esc(text("Download displayed results (CSV)", "Télécharger les résultats affichés (CSV)") + ": " + accessibleTitle) + '">' +
           esc(text("Download displayed results (CSV)", "Télécharger les résultats affichés (CSV)")) +
-          '</button><button type="button" class="gce-w1-btn secondary" data-w1-hist-all>' +
-          esc(text("Download all 2023 results in this view (CSV)", "Télécharger tous les résultats de 2023 de cette vue (CSV)")) + '</button></div>' +
+          '</button><button type="button" class="gce-w1-btn secondary" data-w1-hist-all aria-label="' +
+          esc(text("Download all 2023 results in this view (CSV)", "Télécharger tous les résultats de 2023 de cette vue (CSV)") + ": " + title) + '">' +
+          esc(text("Download all 2023 results in this view (CSV)", "Télécharger tous les résultats de 2023 de cette vue (CSV)")) +
+          '</button><span role="status" class="gce-download-status" data-w1-download-status></span></div>' +
           '<p class="gce-w1-note">' + esc(text(
             "Weights are used to calculate survey results. Weighted totals are not counts of people. Groups can overlap, so do not add them together. These are survey answers, not complaint or hiring outcomes. A result may not be published for a group.",
             "Les résultats du sondage sont pondérés. Les totaux pondérés ne sont pas des nombres de personnes. Les groupes peuvent se chevaucher, alors ne les additionnez pas. Il s’agit de réponses au sondage, et non de décisions d’embauche ou de résultats de plaintes. Un résultat peut ne pas être publié pour un groupe."
@@ -307,7 +317,9 @@
             answers.map(a => [o[lang], g[lang], bundle.answer_labels[a][lang],
               entry && entry[3] === 0 ? '' : measurement(entry && entry[a], true), entry ? entry[4 + a] : '', entry ? entry[3] : '',
               entry ? (entry[3] === 0 ? noWeightedResponses : text("Published", "Publié")) : notPublished, view.source, 2023, bundle.period_start, bundle.period_end])));
-          downloadCsv("gc-equity-staffing-barriers-2023-" + family + "-" + (complete ? "all" : "selected") + "-" + (fr ? "fr" : "en") + ".csv", headers, selectedRows);
+          const ok = downloadCsv("gc-equity-staffing-barriers-2023-" + family + "-" + (complete ? "all" : "selected") + "-" + (fr ? "fr" : "en") + ".csv", headers, selectedRows);
+          const statusEl = target.querySelector("[data-w1-download-status]");
+          if (statusEl) statusEl.textContent = downloadStatus(ok, fr);
         };
         target.querySelector('[data-w1-hist-download]').onclick = () => exportData(false);
         target.querySelector('[data-w1-hist-all]').onclick = () => exportData(true);
@@ -428,8 +440,9 @@
           '<table class="gce-w1-table"><caption>' + esc((fr ? obj.titleFr : obj.titleEn) + " (" + orgLabel + ", " + state.measure + ")") + "</caption><thead>" + thead + "</thead><tbody>" + rowsHtml + "</tbody></table>" +
         "</div>" +
         '<div class="gce-w1-actions">' +
-          '<button type="button" class="gce-w1-btn" data-w1-dl-view="1">' + (fr ? "Télécharger les lignes affichées (CSV)" : "Download displayed rows (CSV)") + "</button>" +
+          '<button type="button" class="gce-w1-btn" data-w1-dl-view="1" aria-label="' + esc((fr ? "Télécharger les lignes affichées (CSV)" : "Download displayed rows (CSV)") + ": " + (fr ? obj.titleFr : obj.titleEn) + " (" + orgLabel + ", " + state.measure + ")") + '">' + (fr ? "Télécharger les lignes affichées (CSV)" : "Download displayed rows (CSV)") + "</button>" +
           '<a class="gce-w1-btn secondary" href="' + esc(fullCsvHref) + '" download>' + (fr ? "Télécharger le fichier complet vérifié (CSV)" : "Download full verified dataset (CSV)") + "</a>" +
+          '<span role="status" class="gce-download-status" data-w1-download-status></span>' +
         "</div>" +
         '<p class="gce-w1-note">' + esc(fr ? data.method.fr : data.method.en) + "</p>" +
         '<p class="gce-w1-note">' + (fr ? "Source officielle : " : "Official source: ") +
@@ -446,7 +459,9 @@
       const dlBtn = mount.querySelector("[data-w1-dl-view]");
       if (dlBtn) dlBtn.addEventListener("click", () => {
         const safeOrg = state.org.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-        downloadCsv("GC-Equity-" + state.view + "-" + safeOrg + "-" + state.measure + "-" + (fr ? "fr" : "en") + ".csv", exportHeaders, exportRows);
+        const ok = downloadCsv("GC-Equity-" + state.view + "-" + safeOrg + "-" + state.measure + "-" + (fr ? "fr" : "en") + ".csv", exportHeaders, exportRows);
+        const statusEl = mount.querySelector("[data-w1-download-status]");
+        if (statusEl) statusEl.textContent = downloadStatus(ok, fr);
       });
     }
 

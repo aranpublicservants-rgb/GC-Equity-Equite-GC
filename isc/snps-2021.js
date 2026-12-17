@@ -47,7 +47,8 @@
         el('p', out, set[0][1 + L]);
         const wrap = el('div', out); wrap.className = 'scroll-table'; wrap.style.cssText = 'overflow-x:auto;max-width:100%;width:100%;min-width:0'; wrap.tabIndex = 0; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', select.value);
         const table = el('table', wrap);
-        el('caption', table, t('2021 Staffing and Non-Partisanship Survey, ISC, ', 'Sondage sur la dotation et l’impartialité politique de 2021, SAC, ') + select.value);
+        const captionText = t('2021 Staffing and Non-Partisanship Survey, ISC, ', 'Sondage sur la dotation et l’impartialité politique de 2021, SAC, ') + select.value;
+        el('caption', table, captionText);
         const hr = el('tr', el('thead', table));
         const headers = [t('Response', 'Réponse')];
         for (const g of groups) { const r = set.find(x => x[3] === g); headers.push(r[3 + L] + ' (%)', r[3 + L] + ' ' + t('(weighted number)', '(nombre pondéré)')); }
@@ -64,10 +65,14 @@
           const tr = el('tr', body); el('th', tr, vals[0]).scope = 'row'; vals.slice(1).forEach(v => el('td', tr, v));
         }
         const b = el('button', out, t('Download this table (CSV)', 'Télécharger ce tableau (CSV)')); b.type = 'button';
+        b.setAttribute('aria-label', b.textContent + ': ' + captionText);
+        const dlStatus = el('span', out); dlStatus.setAttribute('role', 'status'); dlStatus.className = 'gce-download-status';
         b.onclick = () => {
           const csv = '﻿' + [headers, ...data].map(r => r.map(quote).join(',')).join('\r\n') + '\r\n';
-          const a = el('a', document.body); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-          a.download = 'isc-snps-2021-' + host.dataset.slug + '-' + select.value.toLowerCase() + '-' + (fr ? 'fr' : 'en') + '.csv'; a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+          const name = 'isc-snps-2021-' + host.dataset.slug + '-' + select.value.toLowerCase() + '-' + (fr ? 'fr' : 'en') + '.csv';
+          let ok = window.GCEDownloads ? window.GCEDownloads.downloadText(name, csv, 'text/csv;charset=utf-8') : undefined;
+          if (ok === undefined) { const a = el('a', document.body); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = name; a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); ok = true; }
+          dlStatus.textContent = window.GCEDownloads ? window.GCEDownloads.statusText(ok ? 'downloadStarted' : 'downloadFailed', fr ? 'fr' : 'en') : t(ok ? 'Download started.' : 'The download could not start.', ok ? 'Téléchargement commencé.' : 'Le téléchargement n’a pas pu commencer.');
         };
       };
       select.onchange = show; show();

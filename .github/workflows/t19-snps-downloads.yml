@@ -1,0 +1,40 @@
+name: T19-001 SNPS downloads
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/t19-snps-downloads.yml'
+      - 'assets/download-helper.js'
+      - 'assets/snps-2025-assessment-accommodation-disability.js'
+      - 'assets/snps-2025-assessment-accommodations-received.js'
+      - 'assets/snps-2025-promotion-reasons.js'
+      - 'assets/snps-2025-reported-staffing-grounds.js'
+      - 'assets/snps-2025-staffing-barrier-stages.js'
+      - 'assets/snps-wave1-subgroups.js'
+      - 'isc/snps-2021.js'
+      - 'staffing.html'
+      - 'communities/black/index.html'
+      - 'communities/filipino/index.html'
+      - 'communities/indigenous/index.html'
+      - 'duty-to-accommodate/index.html'
+      - 'isc/employees-with-disabilities/index.html'
+      - 'tests/snps-downloads.cjs'
+permissions:
+  contents: read
+jobs:
+  downloads:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the pinned Chromium test runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx --no-install playwright install --with-deps chromium
+      - name: Verify SNPS downloads in English and French
+        run: node tests/snps-downloads.cjs
