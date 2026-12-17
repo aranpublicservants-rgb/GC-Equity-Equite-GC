@@ -1,0 +1,17 @@
+name: Profile Who works notes
+on:
+  pull_request:
+    paths:
+      - '*/index.html'
+      - 'scripts/build-department-pages.py'
+      - 'tests/profile-who-works-notes.py'
+      - '.github/workflows/profile-who-works-notes.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile-who-works-notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/profile-who-works-notes.py
