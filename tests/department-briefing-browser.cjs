@@ -4,8 +4,8 @@ const root=path.resolve(__dirname,'..');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.json':'application/json','.gz':'application/gzip','.b64':'text/plain'};
 const server=http.createServer((req,res)=>{let f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://x').pathname));if(!f.startsWith(root)){res.writeHead(403);return res.end();}if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');fs.readFile(f,(e,b)=>{if(e){res.writeHead(404);return res.end();}res.writeHead(200,{'content-type':mime[path.extname(f)]||'application/octet-stream'});res.end(b);});});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';const browser=await chromium.launch({headless:true});
-try{for(const [l,topicLabel,kind] of [['en','experience','txt'],['fr','experience','doc'],['en','workforce','txt']]){
- const ctx=await browser.newContext({acceptDownloads:true}),page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+try{for(const [l,topicLabel,kind,width] of [['en','experience','txt',320],['fr','experience','html',390],['en','workforce','txt',1280]]){
+ const ctx=await browser.newContext({acceptDownloads:true,viewport:{width,height:900}}),page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'agriculture-and-agri-food-canada/?lang='+l+'&group=Woman');
  const section=page.locator('#lang-'+l+' section[aria-labelledby="'+(l==='fr'?'guide-donnees':'data-guide')+'"]');
  await section.waitFor({state:'visible'});
@@ -23,10 +23,10 @@ try{for(const [l,topicLabel,kind] of [['en','experience','txt'],['fr','experienc
  const shown=await guide.locator('.dp-guide-answer tbody tr').allTextContents();
  const [dl]=await Promise.all([page.waitForEvent('download'),guide.locator('[data-guide-brief="'+kind+'"]').click()]);
  const text=fs.readFileSync(await dl.path(),'utf8');
- assert.match(dl.suggestedFilename(),new RegExp('\\.'+kind+'$'));
+ assert.match(dl.suggestedFilename(),new RegExp('^agriculture-and-agri-food-canada-'+(l==='fr'?'note-breffage':'briefing-note')+'-'+topicLabel+'-'+l+'-\\d{4}-\\d{2}-\\d{2}\\.'+kind+'$'));
  assert.match(text,l==='fr'?/NOTE DE BREFFAGE/:/BRIEFING NOTE/);
  assert.match(text,l==='fr'?/Agriculture et Agroalimentaire Canada/:/Agriculture and Agri-Food Canada/);
- assert.match(text,l==='fr'?/SOURCES/:/SOURCES/);
+ assert.match(text,l==='fr'?/SOURCES/:/SOURCES/);assert.match(text,l==='fr'?/Langue : français/:/Language: English/);assert.match(text,l==='fr'?/Période et population/:/Period and population/);if(kind==='html'){assert.match(text,/HTML/);assert.doesNotMatch(text,/Word/);}assert.match(await guide.locator('.dp-brief-status').innerText(),l==='fr'?/Téléchargement commencé/:/Download started/);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),true,'page fits');
  assert.ok(shown.length>0,'guide shows figures');
  const plain=text.replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&');
  for(const row of await guide.locator('.dp-guide-answer tbody tr th').allTextContents())assert.ok(plain.includes(row.trim()),'measure repeated: '+row);
@@ -78,5 +78,17 @@ for (const l of ['en','fr']) {
   assert.equal(await page.locator('#gce-department-datasets').count(),0);
   console.log('PASS department assistant with unavailable registry',l);
  } finally {await ctx.close();}
+}
+for(const l of ['en','fr']){
+ const ctx=await browser.newContext({acceptDownloads:true,viewport:{width:390,height:900}}),page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'agriculture-and-agri-food-canada/?lang='+l);
+ const request=page.locator('#lang-'+l+' .dp-request').first();await request.waitFor({state:'visible',timeout:60000});
+ await request.locator('.dp-request-topic').fill(l==='fr'?'Promotion':'Promotions');
+ const [dl]=await Promise.all([page.waitForEvent('download'),request.locator('.dp-request-download').click()]);
+ const text=fs.readFileSync(await dl.path(),'utf8');
+ assert.match(dl.suggestedFilename(),new RegExp('^agriculture-and-agri-food-canada-'+(l==='fr'?'demande-de-donnees-promotion':'data-request-promotions')+'-'+l+'-\\d{4}-\\d{2}-\\d{2}\\.txt$'));
+ assert.match(text,l==='fr'?/Veuillez fournir/:/Please provide/);
+ assert.match(await request.locator('.dp-request-status').innerText(),l==='fr'?/Téléchargement commencé/:/Download started/);
+ assert.equal(errors.length,0,errors.join('; '));console.log('PASS department data request',l);await ctx.close();
 }
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exit(1);});
