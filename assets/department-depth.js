@@ -106,7 +106,7 @@ if(new URL(location.href).searchParams.get("depth")==="1")init();
 
 ;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-built-in]'))return;const s=document.createElement('script');s.dataset.gceBuiltIn='true';s.src=new URL('../gc-built-in-ai.js?v=20261214-sr-arrows',here.src).href;s.defer=true;document.head.append(s)})();
 ;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-waves-evidence]'))return;const s=document.createElement('script');s.dataset.gceWavesEvidence='true';s.src=new URL('gc-waves-evidence.js?v=20261210-placements',here.src).href;s.defer=true;document.head.append(s)})();
-;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-converging]'))return;const s=document.createElement('script');s.dataset.gceConverging='true';s.src=new URL('gc-converging-evidence.js?v=20261214-2',here.src).href;s.defer=true;document.head.append(s)})();
+;(()=>{const here=document.currentScript;if(!here||document.querySelector('script[data-gce-converging]'))return;const s=document.createElement('script');s.dataset.gceConverging='true';s.src=new URL('gc-converging-evidence.js?v=20261217-aran-controls',here.src).href;s.defer=true;document.head.append(s)})();
 
 /* Mount the existing GC-0053 reader on explicitly mapped department profiles only. */
 ;(()=>{const current=document.currentScript;if(!current?.src||document.querySelector('script[data-gce-department-workload]'))return;
