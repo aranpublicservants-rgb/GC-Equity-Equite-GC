@@ -214,12 +214,9 @@
   }
 
   // Download only the rendered results, separately from the complete source CSVs.
-  // Prefix potentially executable spreadsheet cells; do not convert missing values to zero.
-  function csvCell(value) {
-    var t=String(value == null ? '' : value).replace(/\s+/g,' ').trim();
-    if(/^[=+@-]/.test(t) && !/^[+-]?\d+(?:[.,]\d+)?(?:\s*%)?$/.test(t)) t="'"+t;
-    return '"'+t.replace(/"/g,'""')+'"';
-  }
+  // The shared helper owns filename, CSV quoting/formula guard, Blob download,
+  // clipboard plumbing and bilingual status; this module keeps the displayed
+  // rows, captions, filters, suppression and source scope exactly as rendered.
   function mountResultActions(out, slug, section) {
     if(!out || !out.parentNode) return;
     var bar=document.createElement('div'); bar.className='hub-result-actions';
@@ -228,27 +225,55 @@
     download.dataset.hubDownload=slug; share.dataset.hubShare=slug;
     status.setAttribute('role','status'); status.setAttribute('aria-live','polite'); status.className='status';
     bar.append(download,share,status); out.after(bar);
+    function helper(){ return window.GCEDownloads; }
+    function clean(value){ return String(value == null ? '' : value).replace(/[ \t\r\n\f\v]+/g,' ').trim(); }
     function tables(){ return Array.prototype.slice.call(out.querySelectorAll('table')).filter(function(t){return t.getClientRects().length;}); }
-    function labels(){download.textContent=tr('Download displayed results (CSV)','Télécharger les résultats affichés (CSV)');share.textContent=tr('Copy link to this view','Copier le lien vers cette vue');}
-    function availability(){download.disabled=!tables().length; share.disabled=!tables().length;}
+    function captions(){
+      return tables().map(function(t){ return t.caption ? clean(t.caption.innerText) : ''; }).filter(Boolean);
+    }
+    function labels(){
+      var downloadLabel=tr('Download displayed results (CSV)','Télécharger les résultats affichés (CSV)');
+      var shareLabel=tr('Copy link to this view','Copier le lien vers cette vue');
+      var names=captions();
+      var suffix=names.length ? ': ' + names.join('; ') : ': ' + slug;
+      download.textContent=downloadLabel;
+      share.textContent=shareLabel;
+      download.setAttribute('aria-label',downloadLabel+suffix);
+      share.setAttribute('aria-label',shareLabel+suffix);
+    }
+    function availability(){download.disabled=!tables().length; share.disabled=!tables().length; labels();}
     download.addEventListener('click',function(){
-      var lines=[]; tables().forEach(function(t){
-        if(lines.length)lines.push('');
-        if(t.caption) lines.push(csvCell(t.caption.innerText));
+      var downloads=helper();
+      if(!downloads){ status.textContent=tr('The download could not start. Try copy or print instead.','Le téléchargement n’a pas pu commencer. Essayez plutôt de copier ou d’imprimer.'); return; }
+      var rows=[]; tables().forEach(function(t){
+        if(rows.length)rows.push([]);
+        if(t.caption) rows.push([clean(t.caption.innerText)]);
         Array.prototype.forEach.call(t.rows,function(r){
           if(r.hidden || !r.getClientRects().length)return;
-          lines.push(Array.prototype.map.call(r.cells,function(c){return csvCell(c.innerText);}).join(','));
+          rows.push(Array.prototype.map.call(r.cells,function(c){return clean(c.innerText);}));
         });
       });
-      if(!lines.length)return;
-      var url=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
-      var a=document.createElement('a');a.href=url;a.download=PREFIX+slug+'-'+LANG+'.csv';document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
-      status.textContent=tr('Displayed results exported. See Sources and methods for definitions.','Résultats affichés exportés. Consultez les sources et la méthode pour les définitions.');
+      if(!rows.length)return;
+      var names=captions();
+      var name=downloads.filename({
+        title:names[0] || (CFG.title ? L(CFG.title) : slug),
+        scope:tr('displayed results','résultats affichés') + ' ' + slug,
+        lang:LANG
+      });
+      var started=downloads.downloadText(name,downloads.csvText(rows),'text/csv;charset=utf-8');
+      status.textContent=started
+        ? downloads.statusText('downloadStarted',LANG) + ' ' + tr('Displayed results exported. See Sources and methods for definitions.','Résultats affichés exportés. Consultez les sources et la méthode pour les définitions.')
+        : downloads.statusText('downloadFailed',LANG);
     });
     share.addEventListener('click',function(){
       var u=new URL(location.href);u.hash=section;
       function fallback(){var field=document.createElement('input');field.type='text';field.readOnly=true;field.value=u.href;field.setAttribute('aria-label',tr('Link to this view','Lien vers cette vue'));status.replaceChildren(field);field.focus();field.select();}
-      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u.href).then(function(){status.textContent=tr('Link copied.','Lien copié.');},fallback);else fallback();
+      var downloads=helper();
+      if(!downloads){ fallback(); return; }
+      downloads.copyText(u.href).then(function(copied){
+        if(copied) status.textContent=tr('Link copied.','Lien copié.');
+        else fallback();
+      },fallback);
     });
     document.addEventListener('langchange',function(){labels();status.textContent='';});
     new MutationObserver(availability).observe(out,{childList:true,subtree:true});
