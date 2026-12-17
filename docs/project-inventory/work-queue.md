@@ -1149,3 +1149,7 @@ Local Chromium checks passed in English and French at 390 and 1280 pixels for ca
 ### W-012 / CAP-038: Wave 12 2024-2025 tables for CER, Parks, FCAC and Polar (2026-12-16)
 
 32 tables in English and French added to four profiles from the Wave 12 package (CER 8, Parks 6, FCAC 10, Polar 8). Details, source differences and limitations: `docs/project-inventory/department-ee-2024-25-wave12-release-2026-12-16.md`. Baseline `7916b89019327b3e7d1ab433922903071b751a7e`; commit is the one that adds this entry. Remaining: phone and computer views not checked in a browser; TBS demographic snapshot from the same package not yet placed.
+
+### W-012 / CAP-038: Wave 13 part A, 2024-2025 tables for CRA and NRC (2026-12-17)
+
+39 tables in English and French added to two profiles (CRA 17, NRC 22). Details, source differences and limitations: `docs/project-inventory/department-ee-2024-25-wave13-cra-nrc-release-2026-12-17.md`. Remaining Wave 13: PSC studies on the PSC profile, TBS accessibility plan and Better Accommodation summary, OAG accessibility audit findings.
