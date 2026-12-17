@@ -31,7 +31,9 @@
  const makeCsvCell=v=>'"'+fmt(v).replace(/^[=@\t\r]/,"'$&").replaceAll('"','""')+'"';
  const header=['source_id','survey_year','population_en','population_fr','question_code','question_en','question_fr','demographic_condition','demcode','group_en','group_fr','publisher_field','published_percent','response_count','publication_status'];
  const source='../data/pses-history/pses-2017-equity-gc-0019.json';
- let data,choice='G_Q63',loadFailed=false;
+ let data,choice='G_Q63',loadFailed=false,downloadOutcome=null;
+ const dlStatus=el('span','');dlStatus.setAttribute('role','status');dlStatus.className='gce-download-status';scoped.after(dlStatus);
+ const showDownloadStatus=()=>{if(downloadOutcome===null)return;const french=labels()===fr;dlStatus.textContent=window.GCEDownloads?window.GCEDownloads.statusText(downloadOutcome?'downloadStarted':'downloadFailed',french?'fr':'en'):(french?(downloadOutcome?'Téléchargement commencé.':'Le téléchargement n’a pas pu commencer.'):(downloadOutcome?'Download started.':'The download could not start.'));};
  const apply=()=>{
    const l=labels(), french=l===fr, i=french?1:0;
    s.querySelectorAll('[data-p17-text]').forEach(a=>{a.textContent=l[a.dataset.p17Text]});
@@ -44,6 +46,8 @@
    select.replaceChildren(...groups);select.value=choice;
    const item=data.questions[choice];question.textContent=item.titles[i];
    cap.textContent=(item.field==='ANSWER1'?l.yes:l.agree)+' (%)';
+   scoped.setAttribute('aria-label',l.scoped+': '+item.titles[i]+' · '+cap.textContent);
+   showDownloadStatus();
    const nf=new Intl.NumberFormat(french?'fr-CA':'en-CA');
    tbody.replaceChildren(...fam.map(g=>{
      const [v,n]=item.rows[g],tr=el('tr',''), th=el('th',data.groups[g][i+1]);th.scope='row';
@@ -59,9 +63,10 @@
    const item=data.questions[choice];
    const rows=fam.map(k=>{const [v,n]=item.rows[k];return [data.source_id,data.survey_year,'Public Service','Fonction publique',choice,...item.titles,k,...data.groups[k],item.field,/^\d+$/.test(v)?v:'',/^\d+$/.test(n)?n:'',/^\d+$/.test(v)?'published':'not published']});
    const result='\ufeff'+[header,...rows].map(r=>r.map(makeCsvCell).join(',')).join('\r\n')+'\r\n';
-   const url=URL.createObjectURL(new Blob([result],{type:'text/csv;charset=utf-8'}));
-   const a=el('a','');a.href=url;a.download='pses-2017-'+choice.toLowerCase()+'.csv';document.body.append(a);a.click();a.remove();
-   setTimeout(()=>URL.revokeObjectURL(url),5000);
+   const name='pses-2017-'+choice.toLowerCase()+'.csv';
+   let ok=window.GCEDownloads?window.GCEDownloads.downloadText(name,result,'text/csv;charset=utf-8'):undefined;
+   if(ok===undefined){const url=URL.createObjectURL(new Blob([result],{type:'text/csv;charset=utf-8'}));const a=el('a','');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);ok=true;}
+   downloadOutcome=ok;showDownloadStatus();
  });
  new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  apply();
