@@ -36,3 +36,17 @@ Deux tableaux par langue et 57 lignes de données par langue ont été ajoutés 
 * Official languages / Langues officielles: https://open.canada.ca/data/en/dataset/b579bb2a-8799-49d9-9aa4-dd55b8ccecf1
 * Officer promotions / Promotions des officiers: https://open.canada.ca/data/dataset/89b12d0b-e844-4470-8123-bd062d27be0b?wbdisable=true
 * NCM promotions / Promotions des MR: https://open.canada.ca/data/en/dataset/2099b8f1-d862-4b47-b650-308ebbcb9ef6
+
+## G08 Regular Force women, outflow and rank history
+
+Three more bilingual tables per language, 493 rows per language, were added after publisher and arithmetic checks: women officers and NCMs, 1997 to 2025 (29 rows); women leaving the Regular Force, 1997 to 2025 (29 rows); and Regular Force members by rank, 1997 to 2025 (435 rows). Regular Force only. Fiscal years are named by the calendar year they end in and refer to March 31. Source data: DRWA Data Mart, updated February 2026.
+
+Women counts: https://open.canada.ca/data/en/dataset/b1387439-a242-4b91-bff4-300a2aa2c599
+
+Officer, NCM and Regular Force denominators: https://open.canada.ca/data/en/dataset/99476cd1-ab18-44aa-98c3-5402712d66ff
+
+Women outflow and total outflow: https://open.canada.ca/data/dataset/e1583a1b-a2a0-4683-8e40-2bf0304bc490
+
+Members by rank, full published series: https://open.canada.ca/data/en/dataset/460aa2e0-5a37-47cf-a858-98b4327d29de
+
+Calculated shares divide the women count by the matching published total and are labelled in the tables and CSVs. Outflow counts are people leaving during the year, not departure rates. Rank counts do not show representation by equity group. Officer and NCM outflow denominator columns from the G08 package remain unpublished until the exact publisher dataset for total outflow by officers and NCMs is verified; the verified total outflow denominator is published. Other G08 tables remain unpublished pending the split repairs in the lane G3 findings.
