@@ -91,3 +91,16 @@ ol.steps li{margin:.45rem 0}
   background:#2d6099;color:#fff;border-color:#2d6099;
  }
 }
+
+/* The other systemic tools use the same exact ARAN light default as Global
+   Public Service Equity. Their pages opt in with gce-aran-light-tool so the
+   Systemic Change hub keeps its separate PR 1446 treatment. Explicit dark
+   and contrast choices keep the palettes above, and print is unchanged. */
+@media screen and (forced-colors: none) {
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gce-aran-light-tool:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) {
+  color-scheme:light;--bg:#fff;--panel:#fff;--text:#173044;--muted:#486174;--line:#b9cad8;--accent:#0a5795;--head:#eaf3fb;--soft:#f1f6f9;--focus:#b23844;
+ }
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gce-aran-light-tool:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) button.primary {
+  background:#2d6099;color:#fff;border-color:#2d6099;
+ }
+}
