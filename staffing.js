@@ -239,11 +239,15 @@ function localizeStaticNumbers(){
   const label=target.getAttribute('aria-label');if(label&&label.endsWith(old.trim()))target.setAttribute('aria-label',label.slice(0,label.length-old.trim().length)+shown);
  });
 }
+function applyPageHeading(){
+ const heading=document.querySelector('h1[data-i18n="title"]');
+ if(heading)heading.textContent=tr(...TEXT.title);
+ document.title=tr('Hiring and staffing data from the Public Service Commission | GC Equity','Données sur l’embauche et la dotation de la Commission de la fonction publique | Équité-GC');
+}
 function renderStatic(){
  document.querySelectorAll('[data-i18n]').forEach(el=>{const t=TEXT[el.dataset.i18n];if(t)el.textContent=tr(t[0],t[1]);});
  document.querySelectorAll('#st-static [data-en][data-fr], #static-staffing-table [data-en][data-fr], .cta-jump a[data-en][data-fr]').forEach(el=>{el.textContent=tr(el.dataset.en,el.dataset.fr);});
  localizeStaticNumbers();
- document.title=tr('Hiring and staffing data from the Public Service Commission | GC Equity','Données sur l’embauche et la dotation de la Commission de la fonction publique | Équité-GC');
  const A=years(D.applicants),P=years(D.appointments),H=years(...Object.values(D.hiring).map(o=>o.years));
  $('st-meta').textContent=tr('Applicants: '+range(A[0],A[A.length-1])+'. Appointments by group: '+range(P[0],P[P.length-1])+'. Appointments by organization: '+range(H[0],H[H.length-1])+'. Files retrieved '+longDate(D.retrieved)+'.',
   'Postulants'+NB+': '+range(A[0],A[A.length-1])+'. Nominations selon le groupe'+NB+': '+range(P[0],P[P.length-1])+'. Nominations par organisation'+NB+': '+range(H[0],H[H.length-1])+'. Fichiers téléchargés le '+longDate(D.retrieved)+'.');
@@ -445,8 +449,9 @@ function mountSurveyGroups(){
  for(const l of ['en','fr']){const host=$('snps-groups-'+l);api.attachPublishedCuts(window,host,l,async()=>PS_ORG,base,el,get);const box=host.querySelector('details');if(box&&l===(fr()?'fr':'en'))box.open=true;}
  showSurveyLanguage();
 }
-window._applyLang=function(){if(D){render();showSurveyLanguage();const box=document.querySelector('#snps-groups-'+(fr()?'fr':'en')+' details');if(box&&!box.open)box.open=true;}};
+window._applyLang=function(){applyPageHeading();if(D){render();showSurveyLanguage();const box=document.querySelector('#snps-groups-'+(fr()?'fr':'en')+' details');if(box&&!box.open)box.open=true;}};
 async function load(){
+ applyPageHeading();
  const get=p=>fetch(new URL(p,location.href)).then(r=>{if(!r.ok)throw Error(p+' '+r.status);return r.json();});
  try{[D,C]=await Promise.all([get('data/psc/psc-equity.json'),get('data/psc/catalogue.json')]);}
  catch(err){$('st-loading').textContent=tr('The data could not be loaded. Reload the page to try again.','Les données n’ont pas pu être chargées. Rechargez la page pour réessayer.');return;}
