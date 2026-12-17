@@ -173,6 +173,82 @@ dd{margin-left:0;color:var(--ink-soft);font-size:14.5px}
   .print-only{display:block!important}
 }
 .print-only{display:none}
+/* Detached experiment: preserve data and chart geometry; apply display modes only. */
+@media screen and (max-width:360px) {
+  main.wrap .view .card h3 { overflow-wrap:anywhere; }
+}
+html[data-gce-display-theme="dark"] #repChart > svg text { fill:#edf5ff; }
+html[data-gce-display-theme="dark"] #repChart > svg line { stroke:#edf5ff; }
+html[data-gce-display-theme="dark"] #repChart > svg rect { fill:#83bfff; }
+html[data-gce-display-theme="dark"] #repChart > svg rect[fill="#9C0006"] { fill:#ffaaa5; }
+@media (forced-colors:active) {
+  #repChart > svg :is(text,rect) { fill:CanvasText; }
+  #repChart > svg line { stroke:CanvasText; }
+}
+
+/* Keep hydrated staffing and workforce bars inside the narrow evidence column. */
+@media screen and (max-width:640px) {
+  #main :is(.gce-wv-bar-row,.gce-w1-bar-row) {
+    grid-template-columns:minmax(0,1fr) minmax(0,auto);
+  }
+  #main :is(.gce-wv-bar-row,.gce-w1-bar-row) > :first-child {
+    grid-area:1 / 1; min-inline-size:0; overflow-wrap:anywhere;
+  }
+  #main :is(.gce-wv-bar-val,.gce-w1-bar-val) {
+    grid-area:1 / 2; min-inline-size:0; white-space:normal; overflow-wrap:anywhere;
+  }
+  #main :is(.gce-wv-bar-track,.gce-w1-bar-track) {
+    grid-area:2 / 1 / 3 / -1; min-inline-size:0;
+  }
+}
+
+/* Keep the chart open by default; offer a compact full-name readout and printable table. */
+#repReadout{max-block-size:min(50vh,18rem);overflow:auto;margin-block:.75rem}
+#repReadout table{table-layout:fixed;font-size:1rem}
+#repReadout caption{text-align:start;font-weight:650;padding:.45rem}
+#repReadout thead th,#repReadout tbody th{font-size:inherit;text-transform:none;letter-spacing:normal;overflow-wrap:anywhere}
+#repReadout tbody th{position:static;background:transparent;color:inherit;font-weight:500;z-index:auto}
+#repReadout thead th:nth-child(2){width:38%}
+#repReadout .rep-print-col{display:none}
+#repChartExpanded{margin-block:.75rem}
+#repChartExpanded > summary{cursor:pointer;padding-block:.35rem;text-wrap:pretty}
+#repChart{max-inline-size:100%;overflow-x:auto}
+#repChart > svg{display:block;width:max(720px,45rem);max-width:none;height:auto;overflow:visible;margin-inline:max(128px,8rem) .5rem;margin-block-start:max(8px,.5rem)}
+#repChart > svg text{font-size:16px}
+#repChart:focus-visible,#repReadout:focus-visible{outline:3px solid var(--focus,#b26900);outline-offset:2px}
+@media print{
+  /* Only the dedicated representation-table action opts into this print layout. */
+  body.gce-rep-print-table > :not(:has(#repReadout)),
+  body.gce-rep-print-table .gce-page-layout > :not(#main),
+  body.gce-rep-print-table #main > :not(#view-representation),
+  body.gce-rep-print-table #view-representation > :not(.card),
+  body.gce-rep-print-table #view-representation > .card > :not(#repReadoutToggle),
+  body.gce-rep-print-table #repReadoutToggle > :not(#repReadout){display:none!important}
+  body.gce-rep-print-table :is(.gce-page-layout,#main,#view-representation,#view-representation > .card,#repReadoutToggle){
+    display:block!important;box-sizing:border-box;width:100%!important;max-width:none!important;
+    margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;
+    overflow:visible!important;break-inside:auto!important
+  }
+  body.gce-rep-print-table #repReadout{
+    max-block-size:none!important;max-inline-size:none!important;overflow:visible!important;
+    margin:0!important;padding:0!important;border:0!important
+  }
+  body.gce-rep-print-table #repReadout table{
+    width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font:9.5pt/1.25 system-ui,sans-serif
+  }
+  body.gce-rep-print-table #repReadout caption{padding:0 0 .5rem;font-size:12pt}
+  body.gce-rep-print-table #repReadout .rep-print-col{display:table-cell}
+  body.gce-rep-print-table #repReadout thead{display:table-header-group}
+  body.gce-rep-print-table #repReadout tr{break-inside:avoid}
+  body.gce-rep-print-table #repReadout :is(th,td){
+    position:static;font-size:9.5pt;white-space:normal!important;overflow-wrap:anywhere;
+    word-break:normal;hyphens:auto;padding:3pt 4pt;letter-spacing:normal
+  }
+  body.gce-rep-print-table #repReadout thead th:nth-child(1){width:44%}
+  body.gce-rep-print-table #repReadout thead th:nth-child(2){width:21%}
+  body.gce-rep-print-table #repReadout thead th:nth-child(3){width:14%}
+  body.gce-rep-print-table #repReadout thead th:nth-child(4){width:21%}
+}
 /* department profile + confidence + signal styling */
 .profile-strip{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .profile-strip>div{flex:1;min-width:150px;background:#F1F2EE;border-radius:8px;padding:10px 13px}
@@ -239,8 +315,12 @@ header.site .tag{color:#cdd6e4;margin:0;font-size:14px}
 </style>
 <link rel="canonical" href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/">
 <style id="first-visit-style">.first-visit{max-width:1100px;margin:1rem auto;padding:1rem;border:1px solid currentColor;border-radius:.55rem;box-sizing:border-box;line-height:1.55}.first-visit h2{font-size:1.2em;margin:0 0 .45rem}.first-visit p{margin:.4rem 0}.first-visit ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.4rem .8rem;list-style:none;margin:.65rem 0 0;padding:0}.first-visit a{display:block;padding:.55rem .7rem;border:1px solid currentColor;border-radius:.3rem;text-decoration:underline;overflow-wrap:anywhere}.first-visit a:focus-visible{outline:3px solid currentColor;outline-offset:3px}.first-visit [lang="fr"]{display:none}html[lang^="fr"] .first-visit [lang="en"]{display:none}html[lang^="fr"] .first-visit [lang="fr"]{display:revert}</style><noscript><style>.view{display:block!important}</style></noscript><script>if(new URLSearchParams(location.search).get('lang')==='fr'){const u=new URL('fr.html',location.href);u.search=location.search;u.hash=location.hash;location.replace(u);}</script><link rel="stylesheet" href="../../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css"><script src="../../gc-shared-shell.js?v=20261211-group-outline" defer data-gce-shared-shell="js"></script><script src="../../assets/snps-2025-context-cuts.js?v=20261202-1" defer></script>
-<script src="isc-staffing-route.js" defer></script></head>
-<body>
+<script src="isc-staffing-route.js" defer></script>
+<link rel="stylesheet" href="aran-reader.css?v=20261211-national-indigenous">
+<link rel="stylesheet" href="../../assets/aran-design.css?v=20261211-canonical">
+<script src="aran-reader.js?v=20261211-national-indigenous" defer></script>
+<style id="gce-lang-pairs">html:not([lang^="fr"]) .gce-fr,html[lang^="fr"] .gce-en{display:none!important}</style></head>
+<body class="indigenous-aran-pilot gce-aran">
 <a href="#main" class="skip">Skip to content</a>
 <header class="site">
   <div class="wrap">
@@ -259,12 +339,13 @@ header.site .tag{color:#cdd6e4;margin:0;font-size:14px}
 </section>
 <section class="view" id="view-experience">
   <h2>Workplace experience by theme</h2><p><a data-gce-survey-source="ds-ac3f91d90de9" href="../../workbook-browser.html?dataset=ds-ac3f91d90de9&amp;lang=en&amp;sheet=Indigenous_Autochtone">Open the full 2024 survey table for Indigenous employees</a></p>
+  <p id="pses-workbook-scope">The Treasury Board summary workbook linked above is a separate publication. It compares Indigenous respondents with all other respondents. The tables below use the employment equity data file for Indigenous respondents and Subset 1 for all public service respondents, including Indigenous respondents. Some results differ between the two publications. For Indigenous respondents, the workbook reports 72% for Q24 (row 80), 14% for Q58 (row 101) and 17% for Q65 (row 154), against 75%, 12% and 9% for all other respondents. The employment equity data file used on this page gives 69% (7,325 responses), 20% (7,320) and 16% (7,320). The workbook rows do not give response counts. Read the two publications separately.</p>
   <p class="lede">How Indigenous employees answered the 2024 survey, grouped under the five Many Voices, One Mind pillars, each result beside the public-service figure and the gap between them. This is the fullest single picture of where the Indigenous experience diverges from the workforce average, built to map onto pillar-based reporting.</p>
   <div id="pillarBlocks"></div>
   <div class="card">
     <div class="actionbar"><button type="button" id="expCopy">Copy the full table</button><button type="button" id="expCsv">Download CSV</button></div>
   </div>
-  <section id="static-indigenous-data" style="max-width:70rem;margin:1rem auto;padding:1rem"><h2>Published survey evidence / Données publiées du sondage</h2><p>ISC source check: the 2024 Indigenous respondent results for Q24 (70%), Q42 (46%), Q45 (55%) and Q65 (14%) agree with the <a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/equity-explorer/">standalone ISC profile</a> (rounded response bases: 970 each). For overall ISC results, accommodation question bases and comparisons with other departments, use <a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/">GC Equity’s ISC profile</a>. / <span lang="fr">Vérification SAC : les résultats de 2024 des répondants autochtones pour les Q24 (70 %), Q42 (46 %), Q45 (55 %) et Q65 (14 %) concordent avec le <a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/equity-explorer/?lang=fr">profil SAC distinct</a> (970 réponses arrondies pour chaque question). Pour les résultats globaux, les bases des questions sur les mesures d’adaptation et les comparaisons ministérielles, consultez le <a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/?lang=fr">profil SAC d’Équité-GC</a>.</span></p><p>2024 PSES, Indigenous respondents compared with all respondents in the public service. / SAFF 2024, répondants autochtones comparés à l’ensemble des répondants de la fonction publique.</p><div class="tblwrap" role="region" tabindex="0" aria-label="Public service / Fonction publique"><table><caption>Public service / Fonction publique</caption><thead><tr><th scope="col">Question</th><th scope="col">Indigenous / Autochtones</th><th scope="col">All / Ensemble</th></tr></thead><tbody><tr><th scope="row">Q65 — Were a victim of discrimination (past 12 months)</th><td>16%</td><td>9%</td></tr><tr><th scope="row">Q58 — Were a victim of harassment (past 12 months)</th><td>20%</td><td>12%</td></tr><tr><th scope="row">Q42 — Could start formal recourse without fear of reprisal</th><td>46%</td><td>51%</td></tr><tr><th scope="row">Q63 — Satisfied with how harassment is resolved</th><td>43%</td><td>50%</td></tr><tr><th scope="row">Q70 — Satisfied with how discrimination is resolved</th><td>46%</td><td>52%</td></tr><tr><th scope="row">Q72 — Satisfied with how racism complaints are resolved</th><td>8%</td><td>11%</td></tr><tr><th scope="row">Q45 — Believe they have opportunities for promotion</th><td>48%</td><td>51%</td></tr><tr><th scope="row">Q43 — Department supports career development</th><td>53%</td><td>55%</td></tr><tr><th scope="row">Q47 — Department respects individual differences</th><td>65%</td><td>69%</td></tr><tr><th scope="row">Q49 — Department implements anti-racism initiatives</th><td>60%</td><td>65%</td></tr><tr><th scope="row">Q24 — Would feel safe speaking about racism without reprisal</th><td>69%</td><td>72%</td></tr><tr><th scope="row">Q52 — Call to Action has had a positive impact</th><td>39%</td><td>43%</td></tr><tr><th scope="row">Q53 — Department treats me with respect</th><td>74%</td><td>78%</td></tr><tr><th scope="row">Q12 — Feel valued at work</th><td>62%</td><td>67%</td></tr></tbody></table></div><p><a href="#view-sources">Sources and methods / Sources et méthodes</a></p></section>
+  <section id="static-indigenous-data" style="max-width:70rem;margin:1rem auto;padding:1rem"><h2>Published survey evidence / Données publiées du sondage</h2><p class="gce-en" lang="en">ISC source check: the 2024 Indigenous respondent results for Q24 (70%), Q42 (46%), Q45 (55%) and Q65 (14%) agree with the <a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/equity-explorer/">standalone ISC profile</a> (rounded response bases: 970 each). For overall ISC results, accommodation question bases and comparisons with other departments, use <a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/">GC Equity’s ISC profile</a>.</p><p class="gce-fr" lang="fr">Vérification SAC : les résultats de 2024 des répondants autochtones pour les Q24 (70 %), Q42 (46 %), Q45 (55 %) et Q65 (14 %) concordent avec le <a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/equity-explorer/?lang=fr">profil SAC distinct</a> (970 réponses arrondies pour chaque question). Pour les résultats globaux, les bases des questions sur les mesures d’adaptation et les comparaisons ministérielles, consultez le <a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/?lang=fr">profil SAC d’Équité-GC</a>.</p><p>2024 PSES, Indigenous respondents compared with all respondents in the public service. / SAFF 2024, répondants autochtones comparés à l’ensemble des répondants de la fonction publique.</p><div class="tblwrap" role="region" tabindex="0" aria-label="Public service / Fonction publique"><table><caption>Public service / Fonction publique</caption><thead><tr><th scope="col">Question</th><th scope="col">Indigenous / Autochtones</th><th scope="col">All / Ensemble</th></tr></thead><tbody><tr><th scope="row">Q65 — Were a victim of discrimination (past 12 months)</th><td>16%</td><td>9%</td></tr><tr><th scope="row">Q58 — Were a victim of harassment (past 12 months)</th><td>20%</td><td>12%</td></tr><tr><th scope="row">Q42 — Could start formal recourse without fear of reprisal</th><td>46%</td><td>51%</td></tr><tr><th scope="row">Q63 — Satisfied with how harassment is resolved</th><td>43%</td><td>50%</td></tr><tr><th scope="row">Q70 — Satisfied with how discrimination is resolved</th><td>46%</td><td>52%</td></tr><tr><th scope="row">Q72 — Satisfied with how racism complaints are resolved</th><td>8%</td><td>11%</td></tr><tr><th scope="row">Q45 — Believe they have opportunities for promotion</th><td>48%</td><td>51%</td></tr><tr><th scope="row">Q43 — Department supports career development</th><td>53%</td><td>55%</td></tr><tr><th scope="row">Q47 — Department respects individual differences</th><td>65%</td><td>69%</td></tr><tr><th scope="row">Q49 — Department implements anti-racism initiatives</th><td>60%</td><td>65%</td></tr><tr><th scope="row">Q24 — Would feel safe speaking about racism without reprisal</th><td>69%</td><td>72%</td></tr><tr><th scope="row">Q52 — Call to Action has had a positive impact</th><td>39%</td><td>43%</td></tr><tr><th scope="row">Q53 — Department treats me with respect</th><td>74%</td><td>78%</td></tr><tr><th scope="row">Q12 — Feel valued at work</th><td>62%</td><td>67%</td></tr></tbody></table></div><p><a href="#view-sources">Sources and methods / Sources et méthodes</a></p></section>
 </section>
 
 <!-- REPRESENTATION -->
@@ -276,7 +357,16 @@ header.site .tag{color:#cdd6e4;margin:0;font-size:14px}
       <div class="ctl"><label for="repTier">Size band</label><select id="repTier"><option value="all">All organizations</option><option value="xl">Very large (10,000+)</option><option value="l">Large (5,000–9,999)</option><option value="m">Medium (1,000–4,999)</option><option value="s">Small (under 1,000)</option></select></div>
       <div class="ctl"><label for="repSort">Order</label><select id="repSort"><option value="gap">Furthest below availability first</option><option value="rep">Highest representation first</option><option value="name">Organization (A–Z)</option></select></div>
     </div>
-    <div id="repChart"></div>
+    <details id="repReadoutToggle" hidden><summary>Read or print the table</summary>
+    <div id="repReadout" data-no-visual class="tblwrap" role="region" tabindex="0" aria-label="Indigenous representation by organization" hidden>
+      <table><caption>Indigenous representation by organization</caption><thead><tr><th scope="col">Organization</th><th scope="col" class="num">Representation (%)</th><th scope="col" class="num rep-print-col">Employees</th><th scope="col" class="num rep-print-col">Gap from 4.0% (points)</th></tr></thead><tbody></tbody></table>
+    </div>
+      <div class="actionbar"><button type="button" id="repPrint">Print this table</button></div>
+    </details>
+    <details id="repChartExpanded" open hidden><summary>Representation chart</summary>
+      <p id="repChartHint">The chart shows up to 45 organizations. Scroll sideways to see the whole chart.</p>
+      <div id="repChart" role="region" tabindex="0" aria-label="Chart of Indigenous representation by organization" aria-describedby="repChartHint"></div>
+    </details>
     <div id="repSummary" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
     <div class="actionbar" style="margin-top:10px"><button type="button" id="repFilteredCsv">Download current results (CSV)</button> <button type="button" id="repCsv">Download all organizations (CSV)</button></div>
   </div>
@@ -316,6 +406,10 @@ header.site .tag{color:#cdd6e4;margin:0;font-size:14px}
 </section>
 
 <!-- LEADERSHIP -->
+<section id="gc-0227-regional-shares" class="gce-wv-block" aria-labelledby="gc-0227-regional-shares-title" data-gce-ar4-region-group="i" data-gce-ar4-region-lang="en" style="border-top:2px solid #b23844;margin-top:1.5rem;padding-top:1rem;min-width:0">
+  <h3 id="gc-0227-regional-shares-title">Share of appointments by region</h3>
+  <p><a href="../../staffing.html?lang=en#detail">Compare all four groups on Staffing</a></p>
+</section>
 <section class="view" id="view-leadership">
   <h2>Leadership</h2>
   <p class="lede">Representation overall and representation in the executive ranks are different questions. Indigenous employees are at or above workforce availability in the public service as a whole, which makes the senior-level picture the one to watch: gains at entry mean little if they do not reach the tables where decisions are made.</p>
@@ -415,9 +509,9 @@ header.site .tag{color:#cdd6e4;margin:0;font-size:14px}
 </section>
 
 <!-- INTRO -->
-<section class="view" id="view-intro"><p>For Indigenous employees, employee networks, managers and researchers. Independent ARAN evidence resource. <a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/recourse/">Workplace recourse and deadlines</a>.</p><p lang="fr">Pour les fonctionnaires autochtones, les réseaux, les gestionnaires et les chercheurs. Ressource indépendante du RAAR. <a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/recourse/?lang=fr">Recours et délais</a>.</p>
+<section class="view" id="view-intro"><p class="gce-en" lang="en">For Indigenous employees, employee networks, managers and researchers. Independent ARAN evidence resource. <a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/recourse/">Workplace recourse and deadlines</a>.</p><p class="gce-fr" lang="fr">Pour les fonctionnaires autochtones, les réseaux, les gestionnaires et les chercheurs. Ressource indépendante du RAAR. <a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/recourse/?lang=fr">Recours et délais</a>.</p>
   
-<details class="first-visit" lang="fr" data-first-visit-fr="1"><summary>Guide de navigation en français</summary><p>Cette ressource indépendante présente les données fédérales publiées sur les fonctionnaires autochtones. Elle traite les Premières Nations, les Inuit et les Métis comme des peuples distincts. Une version française statique présente les données détaillées : <a href="fr.html">consulter les tableaux en français</a>.</p><p>La représentation indique la proportion des employés d’un groupe. Un résultat de sondage décrit les réponses des participants, et non l’ensemble du personnel.</p><ul><li><a href="#" data-go="experience">Expérience au travail</a></li><li><a href="#" data-go="representation">Représentation dans les organismes</a></li><li><a href="#" data-go="subgroups">Premières Nations, Inuit et Métis</a></li><li><a href="#" data-go="organization">Consulter un ministère</a></li><li><a href="#" data-go="staffing">Embauche et avancement</a></li></ul></details><h2>How to read the results</h2>
+<details class="first-visit gce-fr" lang="fr" data-first-visit-fr="1"><summary>Guide de navigation en français</summary><p>Cette ressource indépendante présente les données fédérales publiées sur les fonctionnaires autochtones. Elle traite les Premières Nations, les Inuit et les Métis comme des peuples distincts. Une version française statique présente les données détaillées : <a href="fr.html">consulter les tableaux en français</a>.</p><p>La représentation indique la proportion des employés d’un groupe. Un résultat de sondage décrit les réponses des participants, et non l’ensemble du personnel.</p><ul><li><a href="#" data-go="experience">Expérience au travail</a></li><li><a href="#" data-go="representation">Représentation dans les organismes</a></li><li><a href="#" data-go="subgroups">Premières Nations, Inuit et Métis</a></li><li><a href="#" data-go="organization">Consulter un ministère</a></li><li><a href="#" data-go="staffing">Embauche et avancement</a></li></ul></details><h2>How to read the results</h2>
   <p class="lede">Indigenous Peoples bring knowledge, skills and perspectives that strengthen the federal public service. This tool looks honestly at how well the public service is living up to its commitment to welcome, respect, support and fully include First Nations, Métis and Inuit employees: how they are represented, what they reported in the 2024 Public Service Employee Survey, and where the experience still falls short of that commitment. Every figure is drawn from published Government of Canada data; nothing is estimated.</p>
   <p style="font-size:14px;max-width:920px">This page groups survey questions into five workplace experience themes. This resource chose the groupings to examine issues related to <a href="https://www.canada.ca/en/government/publicservice/wellness-inclusion-diversity-public-service/diversity-inclusion-public-service/knowledge-circle/many-voices.html">Many Voices, One Mind: A Pathway to Reconciliation</a>, the federal Indigenous inclusion strategy. This work is offered in the spirit of reconciliation, and with respect for First Nations, Métis and Inuit as distinct peoples rather than a single group.</p>
   <div class="card" style="border-left:5px solid var(--teal)">
@@ -480,18 +574,38 @@ header.site .tag{color:#cdd6e4;margin:0;font-size:14px}
 <section id="pses-2022-23-equity" class="gce-wave-mount" data-gce-wave="pses2022ee" data-gce-views="pses2022_ee_fps" data-gce-focus="Indigenous,First Nation,Inuk,Métis" data-gce-lang="en">
   <p><a href="../../data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv">Download verified 2022-23 PSES equity CSV dataset</a></p>
 </section>
+<p id="pses-2022-23-organization-link"><a href="../../public-service-employee-survey/index.html?lang=en#pses-2022-23-equity">Explore the 2022-23 employee survey by organization</a>. In the results by organization, choose an organization, then a group such as “First Nation Employees” or “Indigenous person, Women.” Available groups and results vary by organization.</p>
 
 <section id="wave3-psc" class="gce-wave-mount" data-gce-wave="wave3" data-gce-views="psc_ar4_equity_funnel,psc_special_studies_ee" data-gce-focus="Indigenous,Autochtone" data-gce-lang="en">
   <p><a href="../../data/wave3-psc-staffing-2026-12/psc-special-studies-ee-separations-acting-nonadv-citizenship.csv">Download verified PSC staffing CSV dataset / Télécharger le fichier CSV vérifié de la CFP</a></p>
-</section>
-<section id="gc-0227-regional-shares" class="gce-wv-block" aria-labelledby="gc-0227-regional-shares-title" data-gce-ar4-region-group="i" data-gce-ar4-region-lang="en" style="border-top:2px solid #b23844;margin-top:1.5rem;padding-top:1rem;min-width:0">
-  <h3 id="gc-0227-regional-shares-title">Share of appointments by region</h3>
-  <p><a href="../../staffing.html?lang=en#detail">Compare all four groups on Staffing</a></p>
 </section>
 
 <section id="wave4-tbs" class="gce-wave-mount" data-gce-wave="wave4" data-gce-views="tbs_dept_ee_2017_2025,tbs_ex_2025_equity_levels,employers_separate_and_dept_ee" data-gce-focus="Indigenous" data-gce-lang="en">
   <p><a href="../../data/wave4-tbs-employers-2026-12/tbs-departmental-representation-women-indigenous-pwd-vm-black.csv">Download verified TBS and employer EE CSV dataset / Télécharger le fichier CSV vérifié</a></p>
 </section>
+<!-- gce-placements:start (generated by scripts/apply-view-placements.py from data/placements; edit those files, not this block) -->
+<div class="gce-placed-group">
+<section class="gce-wave-mount gce-placed" id="gce-placed-groups-ee-baseline-2014" data-gce-placement="groups-ee-baseline-2014" data-gce-wave="wave7" data-gce-views="tbs_2013_14_ee_baseline">
+  <p><strong>TBS 2013-14 Employment Equity Baseline by Department (March 31, 2014)</strong></p>
+  <p><a href="../../data/wave7-pdfs-html-2026-12/tbs-2013-14-ee-baseline-and-ali-rulings.csv">Download the published table (CSV) / Télécharger le tableau publié (CSV)</a> · <a href="https://open.canada.ca/data/en/dataset/a5e8f893-e9b8-42c2-991a-99f776a327b6">Publisher source / Source de l’éditeur</a></p>
+</section>
+<section class="gce-wave-mount gce-placed" id="gce-placed-indigenous-psc-appointment-shares" data-gce-placement="indigenous-psc-appointment-shares" data-gce-wave="wave11" data-gce-views="psc_ar4d_appointments_group_sex,psc_ar4e_appointments_group_region" data-gce-focus="Indigenous,Autochtones">
+  <p><strong>Share of appointments by employment equity group and sex</strong></p>
+  <p><a href="../../data/psc/ar4d.csv">Download the published table (CSV) / Télécharger le tableau publié (CSV)</a> · <a href="https://open.canada.ca/data/en/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a">Publisher source / Source de l’éditeur</a></p>
+</section>
+<section class="gce-wave-mount gce-placed" id="gce-placed-indigenous-ee-snapshot" data-gce-placement="indigenous-ee-snapshot" data-gce-wave="wave14" data-gce-views="ee2425_ind_sub_rep,ee2324_ind_sub_rep,ee2425_ind_sub_dist,ee2324_ind_sub_dist,ee2425_ind_salary,ee2324_ind_salary,ee2425_ind_age,ee2324_ind_age,ee2425_ind_trend_pct,ee2324_ind_trend_pct,ee2425_ind_sub_trend_num,ee2324_ind_sub_trend_num,ee2425_ind_sub_trend_pct,ee2324_ind_sub_trend_pct">
+  <p><strong>2024-25 snapshot: Representation of Indigenous Peoples by subgroup - overall and executives</strong></p>
+  <p><a href="../../data/wave14-ee-snapshots-2026-12/ee-demographic-snapshot-2024-2025-tables.csv">Download the published table (CSV) / Télécharger le tableau publié (CSV)</a> · <a href="https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html">Publisher source / Source de l’éditeur</a></p>
+</section>
+<section class="gce-wave-mount gce-placed" id="gce-placed-indigenous-snps2023" data-gce-placement="indigenous-snps2023" data-gce-wave="wave15ind" data-gce-views="snps2023_indigenous">
+  <p><strong>Staffing and Non-Partisanship Survey 2023: answers by Indigenous status, federal public service</strong></p>
+  <p><a href="../../data/register-gaps-2026-11/u-7fd6bf9510ce2264/cfppsc_snps12-1.csv.gz">Download the published table (CSV) / Télécharger le tableau publié (CSV)</a> · <a href="https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039">Publisher source / Source de l’éditeur</a></p>
+</section>
+</div>
+<!-- gce-placements:end -->
+
+<section class="gce-ce-mount" data-gce-ce-group="indigenous" data-gce-ce-heading="h2"></section>
+<script src="../../assets/gc-converging-evidence.js?v=20261214-2" defer></script>
 </main>
 <footer class="site-foot"><div class="wrap"><p>Independent tool built from public Government of Canada data. 2024 Public Service Employee Survey and Treasury Board employment-equity data. Figures transcribed, not estimated.</p></div></footer>
 
@@ -558,11 +672,19 @@ function trackIndigenousSection(){
       indigenousScrollRetry=setTimeout(trackIndigenousSection,Math.ceil(remaining)+1);
       return;
     }
+    const header=document.getElementById("gce-global-shell");
+    const threshold=header?.dataset.indigenousAranReady==="1"&&getComputedStyle(header).position==="sticky"
+      ? Math.max(110,header.getBoundingClientRect().bottom+32) : 110;
+    // Match the offsets the browser applies to an explicit section jump.
+    const scrollPadding=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
     let id=SECTIONS[0][0];
     for(const [key] of SECTIONS){
       const panel=document.getElementById("view-"+key);
-      if(panel&&panel.getBoundingClientRect().top<=110)id=key;
-      else if(panel)break;
+      if(!panel)continue;
+      const scrollMargin=parseFloat(getComputedStyle(panel).scrollMarginTop)||0;
+      const activeLine=Math.max(threshold,scrollPadding+scrollMargin+2);
+      if(panel.getBoundingClientRect().top<=activeLine)id=key;
+      else break;
     }
     highlightIndigenousSection(id);
   });
@@ -617,6 +739,17 @@ window.addEventListener("hashchange",openIndigenousLegacyDestination);
     return rows.sort(sort==="gap"?sortByGap:sort==="rep"?(a,b)=>b.rep-a.rep:(a,b)=>a.disp.localeCompare(b.disp,FR?"fr":"en"));
   }
   function render(){const rows=currentRows();
+    const readout=$('#repReadout'), tbody=readout.querySelector('tbody');
+    tbody.replaceChildren(...rows.map(o=>{
+      const tr=document.createElement('tr'), name=document.createElement('th');
+      name.scope='row';name.textContent=o.disp;tr.append(name);
+      [NF(o.rep),String(o.n),NF((o.rep-WFA_I).toFixed(1))].forEach((value,i)=>{
+        const td=document.createElement('td');
+        td.className=i?'num rep-print-col':'num';td.textContent=value;tr.append(td);
+      });
+      return tr;
+    }));
+    readout.hidden=false;$('#repReadoutToggle').hidden=false;$('#repChartExpanded').hidden=false;
     const show=rows.slice(0,45),scaleMax=Math.max(8,...show.map(o=>o.rep))*1.05;
     const W=720,rh=20,pl=250,pr=44,pt=18,h=pt+show.length*rh+6,bx=WFA_I/scaleMax*(W-pl-pr)+pl;
     let svg=`<svg viewBox="0 0 ${W} ${h}" width="100%" role="img" aria-label="${T("Indigenous representation by organization against 4.0% workforce availability.","Représentation autochtone par organisme, comparée à la disponibilité de 4,0 % de la main-d’œuvre.")}">`;
@@ -635,6 +768,16 @@ window.addEventListener("hashchange",openIndigenousLegacyDestination);
   }
   $("#repFilteredCsv").addEventListener("click",()=>exportRepresentation(T("indigenous-representation-current-results.csv","autochtones-representation-resultats-affiches.csv"),currentRows()));
   $("#repCsv").addEventListener("click",()=>exportRepresentation(T("indigenous-representation.csv","autochtones-representation.csv"),rows0.slice().sort(sortByGap)));
+  $("#repPrint").addEventListener("click",()=>{
+    const section=$("#view-representation"), body=document.body;
+    const clear=()=>{
+      section.classList.remove("printing");body.classList.remove("gce-rep-print-table");
+      window.removeEventListener("afterprint",clear);
+    };
+    section.classList.add("printing");body.classList.add("gce-rep-print-table");
+    window.addEventListener("afterprint",clear,{once:true});
+    try{window.print();}catch(e){clear();throw e;}
+  });
   render();
 })();
 
@@ -802,7 +945,7 @@ if(location.hash.length>1){const back=()=>{const t=document.getElementById(decod
 <script src="../../assets/snps-wave1-subgroups.js?v=20261207" defer></script>
 
 
-<aside id="equity-related-static" aria-label="Related resources / Ressources connexes" style="max-width:70rem;margin:2rem auto;padding:1rem;line-height:1.6;border-top:1px solid currentColor"><h2>Related resources <span lang="fr">/ Ressources connexes</span></h2><p>Independent resource created by ARAN. <span lang="fr">Ressource indépendante créée par le RAAR.</span></p><ul><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/">GC Equity — federal comparisons / <span lang="fr">Équité-GC — comparaisons fédérales</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/aran-raar/">ARAN — network and recourse / <span lang="fr">RAAR — réseau et recours</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/duty-to-accommodate/">Accessibility and accommodation / <span lang="fr">Accessibilité et mesures d’adaptation</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/equity-history/">Equity history / <span lang="fr">Histoire de l’équité</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/">Black public servants / <span lang="fr">Fonctionnaires noirs</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/organizations.html#static-org-directory">Find survey results for your department and its teams / <span lang="fr">Trouver les résultats du sondage de votre ministère et de ses équipes</span></a></li></ul></aside><script defer src="../../assets/gc-waves-evidence.js"></script>
+<aside id="equity-related-static" aria-label="Related resources / Ressources connexes" style="max-width:70rem;margin:2rem auto;padding:1rem;line-height:1.6;border-top:1px solid currentColor"><h2><span class="gce-en" lang="en">Related resources</span><span class="gce-fr" lang="fr">Ressources connexes</span></h2><p><span class="gce-en" lang="en">Independent resource created by ARAN.</span><span class="gce-fr" lang="fr">Ressource indépendante créée par le RAAR.</span></p><ul><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/"><span class="gce-en" lang="en">GC Equity: federal comparisons</span><span class="gce-fr" lang="fr">Équité-GC : comparaisons fédérales</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/aran-raar/"><span class="gce-en" lang="en">ARAN: network and recourse</span><span class="gce-fr" lang="fr">RAAR : réseau et recours</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/duty-to-accommodate/"><span class="gce-en" lang="en">Accessibility and accommodation</span><span class="gce-fr" lang="fr">Accessibilité et mesures d’adaptation</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/equity-history/"><span class="gce-en" lang="en">Equity history</span><span class="gce-fr" lang="fr">Histoire de l’équité</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/"><span class="gce-en" lang="en">Black public servants</span><span class="gce-fr" lang="fr">Fonctionnaires noirs</span></a></li><li><a href="https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/organizations.html#static-org-directory"><span class="gce-en" lang="en">Find survey results for your department and its teams</span><span class="gce-fr" lang="fr">Trouver les résultats du sondage de votre ministère et de ses équipes</span></a></li></ul></aside><script defer src="../../assets/gc-waves-evidence.js"></script>
 <script defer src="../../assets/gc-ar4-region-share.js"></script>
 </body>
 </html>

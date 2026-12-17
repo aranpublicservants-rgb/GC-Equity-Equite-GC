@@ -9,7 +9,7 @@ names come from data/department-identity-crosswalk.json. The original French
 static tables are kept in scripts/indigenous-fr-static.fragment and are shown in a
 collapsible section, so no content that was unique to the old fr.html is lost.
 """
-import html, json, re, sys
+import html, importlib.util, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +18,13 @@ OUT = ROOT / 'communities/indigenous/fr.html'
 STATIC = ROOT / 'scripts/indigenous-fr-static.fragment'
 BASE = 'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/'
 
-en = EN.read_text()
+# Generated placement blocks are owned by the shared placement builder, not the
+# translation generator. Strip the English block, then regenerate the French
+# block using the same register and localized summary metadata.
+spec = importlib.util.spec_from_file_location("gce_placements", ROOT / "scripts/apply-view-placements.py")
+placements = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(placements)
+en = placements.BLOCK_RE.sub("", EN.read_text(), count=1)
 static = STATIC.read_text()
 
 
@@ -99,6 +105,7 @@ scan_static = (
 S = {}
 S['experience'] = '''<section class="view" id="view-experience">
   <h2>Expérience au travail par thème</h2><p><a data-gce-survey-source="ds-ac3f91d90de9" href="../../workbook-browser.html?dataset=ds-ac3f91d90de9&amp;lang=fr&amp;sheet=Indigenous_Autochtone">Consulter le tableau complet du SAFF 2024 pour les employés autochtones</a></p>
+  <p id="pses-workbook-scope">Le classeur sommaire du Conseil du Trésor, accessible par le lien ci-dessus, est une publication distincte. Il compare les répondants autochtones à tous les autres répondants. Les tableaux ci-dessous utilisent le fichier de données sur l’équité en matière d’emploi pour les répondants autochtones et le sous-ensemble 1 pour l’ensemble des répondants de la fonction publique, y compris les répondants autochtones. Certains résultats diffèrent d’une publication à l’autre. Pour les répondants autochtones, le classeur présente 72 % pour la Q24 (ligne 80), 14 % pour la Q58 (ligne 101) et 17 % pour la Q65 (ligne 154), contre 75 %, 12 % et 9 % pour tous les autres répondants. Le fichier de données sur l’équité en matière d’emploi utilisé sur cette page donne 69 % (7 325 réponses), 20 % (7 320) et 16 % (7 320). Les lignes du classeur ne donnent pas le nombre de réponses. Consultez les deux publications séparément.</p>
   <p class="lede">Réponses des employés autochtones au sondage de 2024, regroupées selon les cinq thèmes de cette page. Chaque résultat est présenté à côté du résultat de l’ensemble de la fonction publique et de l’écart entre les deux. Il s’agit du portrait le plus complet des points où l’expérience des employés autochtones s’éloigne de la moyenne de l’effectif.</p>
   <div id="pillarBlocks"></div>
   <div class="card">
@@ -115,7 +122,16 @@ S['representation'] = '''<section class="view" id="view-representation">
       <div class="ctl"><label for="repTier">Taille de l’organisme</label><select id="repTier"><option value="all">Tous les organismes</option><option value="xl">Très grands (10 000 et plus)</option><option value="l">Grands (5 000 à 9 999)</option><option value="m">Moyens (1 000 à 4 999)</option><option value="s">Petits (moins de 1 000)</option></select></div>
       <div class="ctl"><label for="repSort">Ordre</label><select id="repSort"><option value="gap">Du plus loin sous la disponibilité au plus proche</option><option value="rep">De la représentation la plus élevée à la plus basse</option><option value="name">Organisme (A à Z)</option></select></div>
     </div>
-    <div id="repChart"></div>
+    <details id="repReadoutToggle" hidden><summary>Consulter ou imprimer le tableau</summary>
+    <div id="repReadout" data-no-visual class="tblwrap" role="region" tabindex="0" aria-label="Représentation autochtone par organisme" hidden>
+      <table><caption>Représentation autochtone par organisme</caption><thead><tr><th scope="col">Organisme</th><th scope="col" class="num">Représentation (%)</th><th scope="col" class="num rep-print-col">Effectif de l’organisme</th><th scope="col" class="num rep-print-col">Écart par rapport à 4,0 % (points)</th></tr></thead><tbody></tbody></table>
+    </div>
+      <div class="actionbar"><button type="button" id="repPrint">Imprimer ce tableau</button></div>
+    </details>
+    <details id="repChartExpanded" open hidden><summary>Graphique de la représentation</summary>
+      <p id="repChartHint">Le graphique présente jusqu’à 45 organismes. Faites défiler horizontalement pour voir le graphique en entier.</p>
+      <div id="repChart" role="region" tabindex="0" aria-label="Graphique de la représentation autochtone par organisme" aria-describedby="repChartHint"></div>
+    </details>
     <div id="repSummary" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
     <div class="actionbar" style="margin-top:10px"><button type="button" id="repFilteredCsv">Télécharger les résultats affichés (CSV)</button> <button type="button" id="repCsv">Télécharger tous les organismes (CSV)</button></div>
   </div>
@@ -343,6 +359,7 @@ WAVE2_FR = '<section id="wave2-pses" class="gce-wave-mount" data-gce-wave="wave2
 out = re.sub(r'<section id="wave2-pses".*?</section>', lambda m: WAVE2_FR, out, count=1, flags=re.S)
 PSES22_FR = '<section id="pses-2022-23-equity" class="gce-wave-mount" data-gce-wave="pses2022ee" data-gce-views="pses2022_ee_fps" data-gce-focus="Autochtone,Premières Nations,inuits,métis" data-gce-lang="fr">\n  <p><a href="../../data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv">Télécharger le fichier CSV vérifié du SAFF 2022-2023 sur l’équité</a></p>\n</section>'
 out = re.sub(r'<section id="pses-2022-23-equity".*?</section>', lambda m: PSES22_FR, out, count=1, flags=re.S)
+out = once(out, '<p id="pses-2022-23-organization-link"><a href="../../public-service-employee-survey/index.html?lang=en#pses-2022-23-equity">Explore the 2022-23 employee survey by organization</a>. In the results by organization, choose an organization, then a group such as “First Nation Employees” or “Indigenous person, Women.” Available groups and results vary by organization.</p>', '<p id="pses-2022-23-organization-link"><a href="../../public-service-employee-survey/index.html?lang=fr#pses-2022-23-equity">Explorer le sondage auprès des fonctionnaires de 2022-2023 par organisme</a>. Dans les résultats par organisme, choisissez un organisme, puis un groupe comme « Fonctionnaires des Premières Nations » ou « Autochtone, femmes ». Les groupes et les résultats disponibles varient selon l’organisme.</p>')
 WAVE3_FR = '<section id="wave3-psc" class="gce-wave-mount" data-gce-wave="wave3" data-gce-views="psc_ar4_equity_funnel,psc_special_studies_ee" data-gce-focus="Autochtone,Indigenous" data-gce-lang="fr">\n  <p><a href="../../data/wave3-psc-staffing-2026-12/psc-special-studies-ee-separations-acting-nonadv-citizenship.csv">Télécharger le fichier CSV vérifié de dotation de la CFP</a></p>\n</section>'
 out = re.sub(r'<section id="wave3-psc".*?</section>', lambda m: WAVE3_FR, out, count=1, flags=re.S)
 # GC-0227 uses the same reader and source on both pages. Localize just its fallback markup.
@@ -361,6 +378,8 @@ FR_WAVE4_TBS = '<section id="wave4-tbs" class="gce-wave-mount" data-gce-wave="wa
 out = re.sub(r'<section id="wave4-tbs".*?</section>', lambda m: FR_WAVE4_TBS, out, count=1, flags=re.S)
 # Keep the remaining legacy French tables readable at narrow widths.
 out = once(out, '</head>', '<style>#tableaux-statiques .scroll{max-width:100%;overflow-x:auto}</style>\n</head>')
+entries, anchors = placements.load_placements()
+out, _, _ = placements.page_placements(out, OUT.relative_to(ROOT).as_posix(), entries, anchors, placements.load_summaries())
 if '--check' in sys.argv:
     sys.exit(0 if OUT.read_text() == out else 1)
 OUT.write_text(out)

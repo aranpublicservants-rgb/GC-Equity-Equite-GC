@@ -43,8 +43,28 @@ class Page(HTMLParser):
   if tag=='h2' and self.h2:self.headings.append(self.h2);self.h2=None
   if tag=='table':self.need_source=True
 
-assert len(registry['selectorLabels'])==255
+retired=cross.get('retiredProfileIdentities', [])
+assert registry['selectorLabels']==cross['selectorLabels']
+assert len(registry['selectorLabels'])+len(retired)==255
 assert len(registry['organizations'])==len(cross['organizations'])
+assert {o['en'] for o in registry['organizations']}=={o['en'] for o in cross['organizations']}
+if retired:
+ contracts=J('scripts/keyword-search-named-destination-migrations-2026-12-15.json')['retirements']
+ assert len(retired)==len(contracts)==2
+ mapped={m['from']:m for m in contracts}
+ assert len(mapped)==2 and {row['originalRoute'] for row in retired}==set(mapped)
+ active_names={N(n) for l in registry['selectorLabels'] for n in (l['en'],l['fr'])}
+ active_routes={o['path'] for o in registry['organizations']}
+ for row in retired:
+  route=row['originalRoute']; target=row['retainedReader']; label=row['selectorLabel']; identity=row['identity']; contract=mapped[route]
+  assert set(label)=={'en','fr'} and all(identity[k]==label[k] for k in label)
+  assert {N(label['en']),N(label['fr'])}.isdisjoint(active_names)
+  assert {N(n) for n in identity['datasetNames']}=={N(label['en']),N(label['fr'])}
+  assert set(identity['sources'])=={'directory'}
+  assert contract['queries']==[['en',label['en']],['fr',label['fr']]]
+  assert route not in active_routes and target in active_routes and target==contract['to']
+  assert not (R/route/'index.html').exists() and (R/target/'index.html').is_file()
+  assert all(n not in {N(v) for o in registry['organizations'] for v in o['aliases']} for n in (N(label['en']),N(label['fr'])))
 assert len({x['path'] for x in registry['organizations']})==len(registry['organizations'])
 assert len({x['en'] for x in registry['organizations']})==len(registry['organizations'])
 assert all(not re.match(r'^(Public Service|Federal Public Service|Micro-organizations combined)$',o['en']) for o in registry['organizations'])
@@ -109,4 +129,4 @@ for alias in registry['identityAliases']:
 for script in ['assets/department-page.js','gc-dashboard.js']:subprocess.run(['node','--check',str(R/script)],check=True,capture_output=True)
 assert 'departmentPages' in (R/'gc-dashboard.js').read_text() and "searchParams.get('view')!=='table'" in (R/'gc-dashboard.js').read_text()
 assert all('caf' not in o['sections'] for o in registry['organizations'] if o['id'] not in ['dnd'])
-print(f'PASS: all 255 selector identities route to {len(registry["organizations"])} distinct bilingual profiles; {generated} generated pages; {cellcount:,} exact reading cells; captions, sources, menus, assets, suppression and combined-population boundaries.')
+print(f'PASS: {len(registry["selectorLabels"])} active selector labels route to {len(registry["organizations"])} distinct bilingual profiles; {len(retired)} retired identities preserved; {generated} generated pages; {cellcount:,} exact reading cells; captions, sources, menus, assets, suppression and combined-population boundaries.')

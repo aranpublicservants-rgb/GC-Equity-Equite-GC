@@ -508,7 +508,7 @@ def build_ar6_and_audits():
             ce = " | ".join(clean_text(r[i]) for i, h in enumerate(hdr) if h.endswith("_e") and i < len(r) and clean_text(r[i]))
             cf = " | ".join(clean_text(r[i]) for i, h in enumerate(hdr) if h.endswith("_f") and i < len(r) and clean_text(r[i]))
             full_rows.append([reg_id, fy, ce, cf, val])
-            if fy >= "2018-2019" or reg_id in {"GC-0262", "GC-0263"}:
+            if fy >= "2018-2019" or reg_id in {"GC-0262", "GC-0263", "GC-0266"}:
                 compact_rows.append([fy, [ce, cf or ce], val, reg_id])
 
     # Staffing Audit Tool (GC-0260): aggregate by audit_year x ad_nonad x int_ext

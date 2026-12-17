@@ -158,3 +158,14 @@ html[data-theme="contrast"] .gt-root :is(.bt-heat-n3, .bt-heat-n2, .bt-heat-n1, 
 .gt-root .bt-section .bt-field { display: flex; flex-direction: column; gap: .25rem; }
 .gt-root .bt-section .bt-field label { font-weight: 600; }
 .gt-root .bt-section .bt-field select { min-height: 2.5rem; padding: .35rem .5rem; font: inherit; }
+
+/* Keep findings in the viewport at large text sizes, without clipping content. */
+@media screen and (max-width: 480px) {
+  .gt-root main:is([data-isc-aran-reader="indigenous"], [data-isc-aran-reader="disability"]) #gt-key-findings > #gt-signals-output > .bt-signal-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gt-root main:is([data-isc-aran-reader="indigenous"], [data-isc-aran-reader="disability"]) #gt-key-findings > #gt-signals-output > .bt-signal-list > li {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+}

@@ -23,12 +23,23 @@ const server = createServer((req, res) => {
 });
 
 async function run(page, origin, lang) {
-  const labels = {en:'Download chart rows (CSV)', fr:'Télécharger les lignes du graphique (CSV)'};
+  const labels = {en:'Download filtered rows (CSV)', fr:'Télécharger les lignes filtrées (CSV)'};
   await page.route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
   await page.goto(origin + prefix + 'veterans-affairs-canada/?lang=' + lang);
   const section = page.locator('#lang-' + lang);
   await section.locator('.table-scroll').first().scrollIntoViewIfNeeded();
-  const csv = section.getByRole('button', {name: labels[lang], exact: true}).first();
+  // The page's first table starts in table view, with its chart actions closed, so this test
+  // targets the first chart that opens beside its table (a reading chart), where CSV is a
+  // visible action. Charts mount as tables near the screen, so scroll down table by table
+  // the way a reader would until that chart has mounted.
+  const reading = section.locator('.dv-widget:has(.dv-reading-options)');
+  const tables = section.locator('.table-scroll');
+  for (let i = 0, n = await tables.count(); i < n && !(await reading.count()); i++) {
+    await tables.nth(i).evaluate(node => node.scrollIntoView({block: 'center'}));
+    await reading.first().waitFor({state: 'attached', timeout: 500}).catch(() => {});
+  }
+  const csv = reading.getByRole('button', {name: labels[lang], exact: true}).first();
+  await csv.scrollIntoViewIfNeeded();
   await csv.waitFor();
   await csv.focus();
   await page.keyboard.press('Shift+Tab');
@@ -53,7 +64,7 @@ async function run(page, origin, lang) {
   assert.equal(await csv.evaluate(n => n === document.activeElement), true, 'unchanged source refresh preserves focus');
   const download = page.waitForEvent('download');
   await page.keyboard.press('Enter');
-  assert.equal((await download).suggestedFilename(), 'gc-equity-chart-rows.csv');
+  assert.match((await download).suggestedFilename(), lang === 'fr' ? /-lignes-filtrees-fr\.csv$/ : /-filtered-rows-en\.csv$/);
 
   // An unrelated focus target must never be taken over by this widget.
   await csv.evaluate(n => {
@@ -69,7 +80,7 @@ async function run(page, origin, lang) {
   assert.equal(await page.evaluate(() => document.activeElement === window.fixture.outside), true);
 
   // Two published rows with the same category make an unfiltered bar chart unavailable.
-  const host = section.locator('.dv-widget').filter({has:page.getByRole('button', {name: labels[lang], exact:true})}).first();
+  const host = reading.filter({has:page.getByRole('button', {name: labels[lang], exact:true})}).first();
   const options = host.locator('.dv-reading-options > summary');
   await options.click();
   const svg = host.getByRole('button', {name:/\(SVG\)$/});

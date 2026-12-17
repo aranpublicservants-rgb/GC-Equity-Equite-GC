@@ -26,7 +26,8 @@ const server=http.createServer((req,res)=>{
    const panel=host.locator('[data-topic-panel]'),facets=panel.locator('[data-topic-facets] button'),results=panel.locator('[data-topic-results]');
    await buttons.first().waitFor();
    assert.equal(await buttons.count(),11);
-   assert.equal(await p.locator('#gce-assistant-question').evaluate(el=>el.open),false);
+   assert.equal(await p.locator('#gce-assistant-question').evaluate(el=>el.open),true,'the Site Assistant link opens the question panel');
+   assert.equal(await p.locator('#gce-guided-finder').evaluate(el=>el.open),false,'the optional guided finder stays closed');
    assert.equal(await panel.isVisible(),false);
    assert.equal(await p.locator('details#gce-safe-ai').count(),0);
    assert.equal(await p.locator('#gce-topic-heading').innerText(),lang==='fr'?'Parcourir par sujet':'Browse by topic');

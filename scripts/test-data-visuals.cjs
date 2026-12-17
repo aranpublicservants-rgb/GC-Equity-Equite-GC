@@ -120,3 +120,16 @@ test('representation gaps only use compatible explicit source-row workforce benc
  const f=V.profile(['Groupe','Part de l’effectif (%)','Disponibilité (%)'],[['A','5,1 %','7,3 %']],{lang:'fr',sources:'https://example.org/rep'});
  assert.equal(V.representationGap(f).rows[0][3],'-2,2');
 });
+
+
+test('filtered export returns every matching row beyond the plot limit',()=>{
+ const rows=Array.from({length:320},(_,i)=>['Group '+i,i%2?'2025':'2024',i===319?'X':String(i%100)+'%']);
+ const p=V.profile(['Group','Year','Published result (%)'],rows,{title:'Résultats publiés',lang:'fr'});
+ const filtered=V.filteredRows(p,{measure:2,filters:{1:'2025'},sort:'low'});
+ assert.equal(filtered.length,160);
+ assert.equal(V.points(p,{measure:2,filters:{1:'2025'},limit:40}).rows.length,40);
+ assert.equal(V.filteredRows(p,{measure:2,search:'Group 319'})[0][2],'X');
+ assert.equal(V.exportFilename(p.title,'fr'),'gc-equity-resultats-publies-lignes-filtrees-fr.csv');
+ assert.equal(V.exportFilename('Workforce representation','en'),'gc-equity-workforce-representation-filtered-rows-en.csv');
+ assert.ok(V.csvText(p.headers,V.filteredRows(p,{search:'Group 319'})).includes('"X"'));
+});

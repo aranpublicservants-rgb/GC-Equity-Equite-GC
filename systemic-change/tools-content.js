@@ -1,6 +1,12 @@
 /* Content of the GC Equity systemic change tools (English and French). Built from the earlier tool pages; see MAINTAINING.md. */
 window.GCE_TOOLS = {
  "S": {
+  "olrre": [
+   "Treasury Board: official-language designations for federal service points",
+   "Conseil du Trésor : désignations linguistiques des points de service fédéraux",
+   "https://www.canada.ca/en/treasury-board-secretariat/services/values-ethics/official-languages/public-services/official-languages-regulations-reapplication-exercise.html",
+   "https://www.canada.ca/fr/secretariat-conseil-tresor/services/valeurs-ethique/langues-officielles/services-public/exercice-revision-application-reglement-langues-officielles.html"
+  ],
   "ee": [
    "Employment Equity Act, s. 9",
    "Loi sur l’équité en matière d’emploi, art. 9",
@@ -153,7 +159,7 @@ window.GCE_TOOLS = {
    ]
   },
   "hr-process-toolkit": {
-   "href": "hr-process-toolkit/",
+   "href": "decision-tools/?tool=hr-process-toolkit",
    "title": [
     "Make hiring and workplace processes fairer",
     "Rendre les processus d’embauche et de travail plus équitables"
@@ -164,7 +170,7 @@ window.GCE_TOOLS = {
    ]
   },
   "managers-equity-toolkit": {
-   "href": "managers-equity-toolkit/",
+   "href": "decision-tools/?tool=managers-equity-toolkit",
    "title": [
     "Help managers remove barriers",
     "Aider les gestionnaires à éliminer les obstacles"
@@ -175,7 +181,7 @@ window.GCE_TOOLS = {
    ]
   },
   "decision-equity-check": {
-   "href": "decision-equity-check/",
+   "href": "decision-tools/?tool=decision-equity-check",
    "title": [
     "Check whether a decision is fair",
     "Vérifier si une décision est équitable"
@@ -186,7 +192,7 @@ window.GCE_TOOLS = {
    ]
   },
   "commitments-tracker": {
-   "href": "commitments-tracker/",
+   "href": "../call-to-action.html#commitments-tracker",
    "title": [
     "Track promised changes and results",
     "Suivre les changements promis et les résultats"
@@ -239,8 +245,8 @@ window.GCE_TOOLS = {
     "Outils pour rendre les milieux de travail plus équitables"
    ],
    "intro": [
-    "Nine tools for finding barriers in published data, reviewing HR processes and decisions, comparing with other countries, and following commitments in the federal public service.",
-    "Neuf outils pour repérer les obstacles dans les données publiées, examiner les processus et les décisions de RH, comparer avec d’autres pays et suivre les engagements dans la fonction publique fédérale."
+    "Find barriers in published data, review workplace processes and decisions, track commitments, record equity work and explore public service equity in Canada and other countries.",
+    "Repérez les obstacles dans les données publiées, examinez les processus et les décisions en milieu de travail, suivez les engagements, consignez le travail en matière d’équité et explorez l’équité dans les fonctions publiques du Canada et d’autres pays."
    ],
    "sections": [
     {
@@ -854,12 +860,23 @@ window.GCE_TOOLS = {
             "Document duties, region and applicable minimum before decision. Audit rationale for profiles and changes, not employee language identity.",
             "Documenter fonctions, région et minimum applicable avant décision. Vérifier la justification des profils et des modifications, non l’identité linguistique des employés."
            ]
+          },
+          {
+           "l": [
+            "Public services: what the numbers cover",
+            "Services au public : ce que les chiffres couvrent"
+           ],
+           "v": [
+            "On October 23, 2025, Treasury Board’s workbook listed 9,614 records for federal service locations. Phase 1 results cover 8,750 offices: 7,978 had no change, 733 were newly designated bilingual and 39 were newly designated unilingual. The other 864 records were marked “To be determined” and are not included in these results. These figures describe language obligations for services to the public under Part IV of the Official Languages Act. They do not show when a designation took effect or what language profile a job requires.",
+            "Au 23 octobre 2025, le fichier du Conseil du Trésor comptait 9 614 fiches de points de service fédéraux. Les résultats de la phase 1 portent sur 8 750 bureaux : 7 978 sont sans changement, 733 ont été nouvellement désignés bilingues et 39 ont été nouvellement désignés unilingues. Les 864 autres fiches portaient la mention « À déterminer » et ne sont pas comprises dans ces résultats. Ces chiffres portent sur les obligations linguistiques relatives aux services au public, au titre de la partie IV de la Loi sur les langues officielles. Ils n’indiquent ni la date d’entrée en vigueur d’une désignation ni le profil linguistique requis pour un poste."
+           ]
           }
          ],
          "sources": [
           "qual",
           "manual",
-          "ol"
+          "ol",
+          "olrre"
          ]
         },
         {
@@ -3038,7 +3055,7 @@ window.GCE_TOOLS = {
   };
   const items = group.items.map(it => { const k = it.id.replace(/^decision-/, ""); return Object.assign({}, it, { id: "sim-" + k, links: LINKS[k] }); });
   T.tools["equity-impact-simulator"] = {
-    href: "equity-impact-simulator/",
+    href: "decision-tools/?tool=equity-impact-simulator",
     title: ["Compare the possible effects of decisions", "Comparer les effets possibles des décisions"],
     intro: [
       "Compare two options for a workplace decision. For each scenario, record your concerns and what you would do to reduce the risk. The tool does not predict outcomes or score risk.",
@@ -3081,3 +3098,16 @@ window.GCE_TOOLS = {
     ]
   };
 })(window.GCE_TOOLS);
+/* One page holds the four tools for reviewing decisions and processes, one tab each. */
+window.GCE_TOOLS.tabPages = {
+  "decision-tools": {
+    tabs: ["decision-equity-check", "equity-impact-simulator", "managers-equity-toolkit", "hr-process-toolkit"],
+    title: ["Tools to review decisions and processes", "Outils pour examiner les décisions et les processus"],
+    intro: [
+      "Four tools in one place: check whether a decision is fair, compare two options, help managers respond to common situations, and review hiring and workplace processes. Choose a tab. What you type stays in this browser tab.",
+      "Quatre outils au même endroit : vérifier si une décision est équitable, comparer deux options, aider les gestionnaires à réagir aux situations courantes et examiner les processus d’embauche et de travail. Choisissez un onglet. Ce que vous saisissez reste dans cet onglet du navigateur."
+    ]
+  }
+};
+/* Tools shown as a section of another page of the site (address from the site root). */
+window.GCE_TOOLS.embeddedIn = { "commitments-tracker": "call-to-action.html" };

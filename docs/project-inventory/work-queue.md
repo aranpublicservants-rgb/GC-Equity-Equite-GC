@@ -1,5 +1,12 @@
 # Existing capabilities and coordinated work queue
 
+**Current coordination override — December 14, 2026 (CAP-001/034/036, W-008):** follow the four primary areas now specified in [AGENTS.md](../../AGENTS.md) and [DESIGN-STANDARD.md](../DESIGN-STANDARD.md): Departments and agencies; Equity groups; The whole public service; Resources and tools (help for you at work / tools to fix wider problems). Actual ARAN is the visual reference, not Recourse. Verified empty/redundant routes may be deleted only after unique material is moved and internal links are repointed, with explicit documentation and required verification. Historical November 30 priorities and implementation notes below are not current design or retirement instructions. The homepage change is merged in #1172. No new site or data change is authorized by this clarification.
+
+### CAP-004 • Branch survey counts • 2026-12-14
+
+Base 4e4a07c5e88893bf711bec8a8edf28673752bb17. Consolidates the local widget and Explorer fixes from #1134 and #1136. Require positive answer counts before using percentages, scores or ranges. Keep counts, source files and valid zeros intact. Regenerated the Assistant catalogue for the Explorer file size. Local Chromium component checks for English and French at 390 and 1280 pixels covered ISED Q72, employee group 17, the zero-response branch 213 and downloads. Run node scripts/test-branch-counts.cjs and python scripts/check-site.py. Independent checks and verification of the published pages remain pending.
+
+
 ## Current delivery priority — 2026-11-30 (owner instruction)
 
 **Temporary sequencing change, not a change to accessibility standards.** Prioritize a coherent, useful, interconnected product before dedicating further implementation batches to detailed accessibility, keyboard navigation, contrast, or screen-reader refinement. This instruction supersedes earlier delivery priorities wherever they conflict. Keep existing accessibility features, essential controls, bilingual content, data safeguards and tests intact. Do not disable checks, alter acceptance baselines to hide failures, or claim accessibility compliance without evidence. Address defects that prevent normal use of a tool; schedule the comprehensive accessibility pass once layouts, navigation and workflows are stable.
@@ -122,7 +129,7 @@ The historical capability inventory and work records below remain intact for tra
 | CAP-007 | Executive representation EX-01 to EX-05 | [organizations.html](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/organizations.html) | Existing national executive reference; not department-specific or actual promotion rates. |
 | CAP-008 | Hiring pipeline, group/sex/region appointments and student hiring | [staffing.html](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/staffing.html) | Existing; not a new project. Annual TBS report series recovery is separate. |
 | CAP-009 | Intersectional women, staffing, pay, executive and promotion trends | [women-femmes/](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/women-femmes/) | Existing; women’s hires/promotions/separations 2016–17 to 2024–25, intersectional promotion study 2010–2023. |
-| CAP-010 | Indigenous public servants | [communities/indigenous/](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/) | Existing dedicated hub. |
+| CAP-010 | Indigenous public servants | [communities/indigenous/](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/) | Existing dedicated hub. Generator maintenance: [#1027](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/pull/1027) preserves the French survey source note from #1020. Exact generator commit `1fafaf578c7913ea1908333c2ab89067f56da229`. On 17 signed inputs, the generator check failed before and passed after; regeneration reproduces the signed French page byte for byte. No public HTML or data change. Live bilingual checks for #1020 remain open in EXC-06. The French national Indigenous AR4D and AR4E placement now links to the matching French PSC catalogue in the static and interactive views. Scoped regeneration on signed `52eab0f5d2a5737f20e66470bd6120fb5663f3ce` passes and preserves the English page and the #1020 notes. Fresh CI and bilingual browser checks pending. [#1046](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/pull/1046) keeps the French publisher link when switching the two staffing views. Signed `957d534ab4eacff88f13712cbf0db834af4acae4` reproduced the desktop language fallback. Renderer revision `03a842b17e47fcc3c6ec1b37cd759e0e08e0ee96` passed four bilingual phone and desktop selection cases. The isolated safeguard test and live recheck remain release gates. |
 | CAP-011 | Black public servants | [communities/black/](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/) | Existing dedicated hub. |
 | CAP-012 | Youth and student evidence | [youth-and-students/](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/youth-and-students/) | Existing; older youth address is not a second project. |
 | CAP-013 | Disability representation and accessibility | [accessibility-inclusion/](https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/accessibility-inclusion/) | Existing accessibility audit, disability evidence and publication finder. |
@@ -738,6 +745,8 @@ The Racialized employees, Black employees and Employees with disabilities subpag
 
 - **Update 2026-12-07 (directory entry fix, W-024):** the master website directory builder had no French label or language-variant rule for `isc/indigenous-employees/`, so the refresh job's link check failed with two broken references. `scripts/build-website-directory.py` now lists the page with EN and FR labels and excludes `fr.html` as a language variant, as it already does for the Black page. Rebuilt `website-directory/routes.json` (310 direct links). Verification: `scripts/check-site.py` exit 0; `scripts/check-internal-links.py`: 356 pages, 0 broken references. Limitation: the refresh workflow has not yet run on this change.
 
+- **Update 2026-12-12 (Priority 18, PR #983):** `isc/indigenous-employees/index.html` and `fr.html` add a scoped Indigenous-subgroup workplace-survey comparison for Indigenous women and Indigenous executives. `p18-intersections.js` preserves the two static tables, provides a keyboard-operable selector and updates a group-specific CSV download and URL selection. The English and French rows preserve published values and four suppressed executive results as Not published / Non publié. Candidate: `225ad9b5a096d1115331495bbef18f71ae9cebb6`; base: current verified `main` after reconciliation. Verification: `python3 scripts/check-site.py` passes, with 28 subgroup values and 4 suppressions retained by the existing exact-source review. Browser recheck at 390px and 1280px confirms English/French rendering and no horizontal page overflow. Remaining: fresh GitHub check jobs, public Pages deployment and human visual/accessibility review.
+
 
 ### W-008 / W-025: French executive table labels, December 7, 2026
 
@@ -963,3 +972,176 @@ Compare Workplace Barriers adds nine workplace questions for executives (EX and 
 
 - The shared shell follows the ARAN reference for title and section heading weight, line spacing, white and soft section surfaces, and the light-blue to white hero. Keeps the existing separately tested GC Equity page-title panel, homepage, red divider, navigation, chart palette and dark or high-contrast options.
 - This establishes a consistent foundation on shared-shell routes. Route-level testing and fixes for actual reading order, first useful evidence or guidance, and old controls remain tracked separately. The pull request records representative phone/computer tests, bilingual checks and the exact public deployment.
+
+
+### CAP-016: More workplace survey questions by occupational group (GC-0069)
+
+- Adds eight questions to the existing occupational-group reader in Compare Workplace Barriers. The source publishes 739 results across 121 occupational groups. The 229 suppressed slots remain nonnumeric; three published zeros remain 0%. The earlier four questions and their downloads are unchanged.
+- Uses the published agreement measure except on whether accommodation measures were put in place, which uses the published Yes response. Keeps separate groups of respondents for racism concerns, accommodation requests and satisfaction. No ranking, trend, or pooled score.
+- One selector and in-page tables keep the results and downloads together. Both languages passed six local phone and desktop checks against the exact CSV files, including keyboard downloads. Release checks and independent public verification are tracked on the pull request.
+
+### CAP-001 / W-008 — ARAN workspace mobile Search verification (PR #896)
+
+- Corrective candidate `a60aeb232a47dbfb782321b522a7bd9008161fcb` passed 20 of 21 PR workflows, including full site validation, guided assistant, outline and accessibility checks. The remaining smoke run 48912978575 passed desktop Search and phone chart/download checks but timed out attempting to select Search without opening the new collapsed navigation.
+- The existing shared shell moves the workspace Search button into the ARAN Menu disclosure on phones, not a duplicate or replacement. Update the smoke journey to open that visible disclosure by keyboard, assert it opens, require exactly one visible shared Search button, and retain the original search query/result and script-error assertions. No visitor code, evidence or checksums changed in this test adjustment. Fresh exact-candidate browser and repository checks, current-base reconciliation and visual/release gate remain outstanding.
+
+### W-015 — homepage exception and open topic links (2026-12-11)
+
+- Candidate based on `8c2186b6f8070f0bf241bba81f2d5b4a9a6fdb86`: remove the desktop homepage contents rail from view only; preserve the three entry columns, all existing links, descriptions, scripts, phone navigation and the detailed-view sidebar. Reuse the narrow homepage intent in PR #842 without carrying its stale shared-shell or documentation edits. Open the link groups with ARAN typography and thin separators; retain the approved cloud hero and card palette.
+- Change the two contradictory homepage-only test expectations to assert no desktop sidebar and full-width content. All other assertions, including the detailed-view sticky sidebar, remain. No data, route or script changes. Browser checks and deployment are pending on this candidate; no live claim.
+
+- Homepage #909 reconciled with current main `9a85874883d809012b81a716e57afbb2ac68e8d8` (Asian and Filipino rollout #911). Original homepage file, test and inventory blobs were unchanged on main since the prior base; kept all new Asian/Filipino outline checks, applying only the previously reviewed homepage-sidebar assertion to the updated outline test. Fresh exact-candidate verification and owner ARAN visual release gate still required.
+
+- Homepage reference verification: add pinned ARAN source checkout and paired browser screenshots for both languages, 320/390/1280 widths, OS dark, largest native display, high contrast and GC Equity explicit dark. Preserve the cloud hero and all existing navigation. Match ARAN h1 size and summary ink; the capture report is evidence for review, not proof of visual acceptance or public deployment.
+
+- Reviewed the generated paired ARAN screenshots and measurement report for #909 (run 48942594317, artifact 16603535785). The prior candidate still showed a white identity bar, boxed hero and undersized title owing to higher-specificity legacy selectors. Scope a blue identity band, white identity text, open cloud hero and ARAN title scale to the homepage only. Keep visible display controls, one Site Assistant, all three cards and existing content. Require the exact homepage identity colours in the existing route check; do not change other route assertions. Fresh rendering, checks and owner acceptance are required.
+
+### W-008 / CAP-001 — Homepage navigation pilot, 2026-12-13
+
+Candidate 4d6af7e8dfd7feafcf05b439f05c214c95f5a0d3 against ARAN ff32cecfcdc9e15aa537452a4ae6c79a4263f04d. The bilingual landing page groups the link description control with a prompt above the three existing choices, highlights focused cards and uses the reference hero gradient. All card markup, IDs, hrefs and scripts preserved.
+
+Local checks passed with scripts/check-site.py, tests/home-entry-navigation.cjs and tests/home-aran-reference.cjs (40 captures, English and French, 320/390/1280, keyboard and display variants). Deployment and owner visual review remain pending. No wider rollout.
+
+Follow-up d4d95e5f20a8661af265cd4aaac8c08191da5514 brings the lists closer to each heading and adds mobile shortcuts. Verified 60 visible list links in both languages at 320, 390 and 1280 pixels and focus transfer on all three phone shortcuts. The site checks, homepage entry navigation and ARAN comparison passed again. Publication and visual acceptance remain pending.
+
+### W-008 — Publishing check runtime (2026-12-13)
+
+Candidate 19d8349d0386e34d7b4af2d8443aa24014cd5373 overlaps desktop, 320 px and phone checks for one route at a time. Each keeps its isolated context, waits, assertions and failure reporting. Only source presence queries stop early. Counts and sorted paths still include every match.
+
+Local English and French homepage and directory reports were byte-identical at 31.8 seconds versus 40.0 before. An injected narrow viewport failure returned exit code 1 and both languages reported the error. A 1,000-case comparison preserved source flags, counts and sorted lists. This sample does not predict total queue or deployment time. Full release checks remain required.
+
+**W-008 readiness correction for 1bd112a1c84ece9b4ec7dd2dd8a854ea0c41d7ad.** The first trial caught an incomplete organization directory. Keep the 1.2 second minimum and also wait for network idle and a rendered directory row. This supersedes the earlier timing. The corrected bilingual homepage and directory sample produced byte-identical reports in 33.17 seconds versus 38.35 seconds on the original runner. Site validation confirmed that the generated register was byte-identical. GitHub run timings and queue delays can vary.
+
+### CAP-016 / W-008 — Austerity representation evidence reconciliation (2026-12-13)
+
+PR #971: retain the reviewed bilingual 2017–2025 core public administration employment equity representation and separate workforce availability tables and their CSV, from GC-0342. The target HTML and source-register status on main `85e4a9f3de9735972039c95d963eb5a90979ffa6` match the original base `460247a5bd227c7d357a9b9f3ec9fa50dd75b660` byte-for-byte. Preserve candidate blobs from `3519465495384c99fb49c67b15ba075e2de47d62` and carry the register checksum change forward into the latest inventory. Reconcile again if another register-changing PR lands first. Fresh CI, browser and deployment verification pending; no publication claimed.
+
+### W-003 / CAP-002 — Wave 8 verified part 1 reconciliation (2026-12-13)
+
+PR #972: preserve the reviewed bilingual CSIS 2017–18 age-range and CTA 2011 survey tables and their downloads. The two HTML files and source-register status on main `85e4a9f3de9735972039c95d963eb5a90979ffa6` are byte-identical to the original base `460247a5bd227c7d357a9b9f3ec9fa50dd75b660`. Retain the exact candidate blobs from `048681ef4d88ab50f4b731381aefe6cd94847a6b` and carry forward the one register checksum change into the latest checksum inventory. Earlier workflow runs passed on the old head; the refreshed candidate requires fresh CI, source and browser checks. No deployment claimed. Remaining Wave 8 packs stay held as documented in #972.
+
+### W-008: Priority 18 browser transport proof
+
+- Initial trial scope: test browser requests on loopback only. No public workflow, page, dataset or publication status changes. Transport Git blob `0dab5281f25af575722c6fb2f23dce03cd5148d4`; loopback fixture `cd00d57cb06ea99885e5875b26011d55119c2ba1`.
+- Node syntax and simulated response checks passed. Exact Chromium job 150994706632 showed native CSV downloads bypass the browser request guard. The revised local split keeps native browser byte verification on loopback and checks response status, digest and rate limits through a separately guarded endpoint request. No direct public download or EXC-06 publication claim.
+
+- The loopback tests passed eight Chromium cases on the two routes at phone and desktop widths in both languages, including the exact native downloads. See [loopback evidence](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/49089749301/job/151003333538). Added a separate post-deployment check for rendered public links and guarded direct CSV endpoints only. It never triggers native live download clicks or closes EXC-06.
+
+- Re-pinned to signed main `83fb5fcfa39ea8c5fe29d6671caa0c6f27bbb3a7` after #982. The Disability Data page changed, but its complete bilingual intersectional section and the two original reprisal CSVs are unchanged. Fresh exact loopback and PR checks required before release.
+
+- Re-pinned after Wave 13 to signed `294510b7dfe719ee520d4acdb4b6dedcd1bc6205`. The complete disability reprisal section and CSVs are unchanged. The Compare Workplace Barriers page and Wave 6 data are unchanged; the shared renderer now restores keyboard focus after a redraw. Fresh loopback and full PR checks required.
+
+### W-008: Priority 18 B04 Duty to Accommodate split proof
+
+The existing national Duty to Accommodate Q84 to Q88 reader from #1003 keeps eight racial groups and the older six-group summary distinct. On signed `ab23fb45d610df97f48c3be6972b7f279f7ed1bc`, the detached fixture matched all 13 scoped assets and both original CSV digests. This change adds a PR-only Chromium loopback check for English and Canadian French at 390px touch and 1280px. It changes no website pages or data. Real loopback CI and separate live verification under EXC-06 remain pending. Recourse is outside this check.
+
+The dedicated DTA loopback job `151127915952` on `95f8a5171cf0bbe11a1b71c60bfe18941ca3fdf5` passed four real Chromium cases and 36 local exports. The same draft now adds a separately guarded first-deployment public check for the accommodation reader and the national Indigenous staffing publisher link from #1046. It does not rerun earlier suites. Public browser checks do not open download links; two designated accommodation CSV endpoints are checked separately after Chromium closes. The staffing case checks rendered links only. Live results remain pending. The fixture directory is excluded from public Pages.
+
+
+### W-008: Priority 18 B06 Indigenous workplace results at ISC
+
+The existing #983 publication displays 28 source-verified results and four not-published results across two Indigenous groups at ISC. This verification-only change pins the bilingual pages and targeted assets on signed `171a1fc4bc6cf382341c1a547d3c8ba9e6225756`. Local and separately guarded exact public cases check both group bookmarks and generated export contents without following a source link or activating a download. No data or website page is changed. Rendered tests and EXC-06 publication evidence are pending.
+
+The first public verification for #1064 stopped before browser startup: [job 151143560068](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC/actions/runs/49134001033/job/151143560068) received HTTP 403 from the unauthenticated GitHub metadata request. This follow-up uses the job's read-only GitHub token for the exact repository metadata step only, stops on any non-200 response, and preserves the original browser checks and one-shot release scope. No site data or reader page changes. Production evidence remains pending.
+
+
+### W-008: Restore published Black workforce flow shares
+
+On signed `741b076bd32730612f816a1c665319754ecda7ca`, the Black option requested `b` while the original 2024-25 GC-0355 core public administration workforce share series uses `black`. The dashboard therefore labelled all four Black metrics as unpublished. The view now maps only that option to the original series. Published shares are 5.1% of the workforce as of March 31, 2025, plus 6.4% of hires, 5.8% of promotions and 4.0% of separations in fiscal year 2024-25. These are shares, not rates or counts. The aggregate racialized series and all other groups remain separate and unchanged. Signed source comparison and the detached rendering and CSV functions passed; real bilingual browser, exact CI and same-release production checks remain pending.
+
+
+### W-008: Priority 18 B08 national occupation discrimination snapshot
+
+A scoped 2022 to 2023 Q64 table adds the approved current-cycle GC-0056 occupation excerpt to Compare Workplace Barriers. The 113 confirmed groups include 84 published results, six of which are genuine zeros, and 29 unpublished results. Three direct source groups were left outside this excerpt; all unresolved archive mappings and raw GC-0070 stay held. This is not a trend or a merge with the existing 2024 occupation reader. The exact local release v2.0.0 normalized data check returned zero errors and zero warnings. Current-head rendered and live checks remain pending.
+
+The initial dedicated loopback browser job `151157761929` passed the six bilingual rendered and two no-JavaScript cases. The updated test also exercises the exact live case through the same local fixtures. A separate one-shot workflow checks the first exact signed public deployment under the existing serial lock, reading only the CSV response required by the reader itself. It never activates a native download or fetches the CSV separately. Live checks remain pending.
+
+
+### W-008: Priority 18 B08 national staffing barriers by age
+
+The 2023 Staffing and Non-Partisanship Survey national age excerpt adds one accessible table and one contents link on Staffing. The signed GC-0129 publisher partition matches all 40 source records for the nine original age bands and the national reference. The weighted base comes from the explicit all-respondents record for each band, not a count inferred from the Yes share. A single selector updates the rows and CSV together. The 2018, 2021 and 2025 survey views and quarterly staffing evidence are unchanged. This is not a national age trend. The wider GC-0129 inventory hold is unchanged; no departmental rows or new raw downloads are added to the repository. The released validator returned zero errors and zero warnings on the exact candidate. PR browser, current-head CI and live production checks remain pending.
+
+
+### W-008: Shared organization staffing counts and new annual mobility data
+
+Staffing now compares organization-level hiring and staffing activities by age and occupational group in one reader. All 7,255 exact published source rows (GC-0230 and GC-0233) and 1,671 true zeros are unchanged; missing occupation rows are not zero. The active fiscal year is partial. The raw sources, national views and profile placements remain unchanged; the undocumented regional category is not added. The released validator returned zero errors and zero warnings on the actual two-view bundle.
+
+The same page adds a separate, source-traced annual report table and two localized CSVs for the Public Service Commission's Annex 5. All 20 counts match both publisher languages. No rates, personal details or new source-register ID are inferred. The browser tests cover the new table and selector. A pinned public check also verifies the unchanged #1071 staffing-age section that did not receive a public receipt after the earlier Pages deploy timeout. Exact live proof remains pending.
+
+
+### W-008: Shared annual advertisement reader
+
+Staffing displays a single bilingual table for the approved GC-0252 file, with 2,429 distinct advertisements grouped into 116 observed organization and type pairs across 69 organizations. The default shows one row per organization. Switching type presents the observed rows and changes the aggregate CSV. Counts describe this partial fiscal-year file; they are not an official annual total, applications, appointments or the separate quarterly Dashboard measure. No personal details or absent zeros were added. The held GC-0251 file stays download-only and is not part of the model. The exact release validator passed with zero errors and zero warnings. Current-head and live browser tests are pending.
+
+### Staffing regions and 2025-26 applicants
+
+Add the eight named GC-0234 regional categories to the existing staffing activity selector. The shared model contributes 10,896 exact source rows, including 7,813 published zeros. The undocumented category stays out; the regional views are not a whole-activity total.
+
+Add 18 new, source-traced ratios from the Public Service Commission's 2025-26 annual report, Annex 3, in a separate applicant-only table. Four choices keep their original denominators separate. The seven Asian subgroup values already on their own page are linked, not repeated. No group counts or appointment outcomes are inferred.
+
+The exact regional v2 validation passed with zero errors and zero warnings. Source-cell checks for the new Annex reproduced both official languages. Browser checks on the exact staged and public releases remain separate gates.
+
+This release also rechecks the unchanged GC-0252 advertisement reader from #1076 after its exact GitHub Pages deployment was superseded. The table and source model remain unchanged; public verification is still pending.
+
+### Branch comparisons and department profile finder
+
+The Branch Equity page now separates the discrimination comparison, other branch survey results and information on where comparisons are available. The existing source data, downloads and links are preserved. The comparison uses department, group and branch filters, with optional response counts and sorting. Result text states who reported a higher percentage. The availability table does not describe discrimination rates.
+
+The Organizations directory now has one finder. Search by name or known acronym, then open a profile to read the sources. The directory no longer shows a second list with coverage details. It keeps 233 canonical profile entries, 13 searchable redirect aliases, existing letter links and the separate analytical sections. Early source checks preserve all original targets. Focused and site-wide browser checks remain release gates.
+
+### Shared charts open beside tables (2026-12-13)
+
+`assets/data-visuals.js` now opens the shared chart beside its table on every page that loads the shared shell, not only on department profiles. Tables with one row per year or period (3 to 60 rows) open as a line chart; other tables with 2 to 40 distinct categories and no negative values open as bars, with the phone bar list used up to 40 rows. Tables with year columns (for example 2022 and 2024) show the earliest and latest years side by side; a difference column is never the starting measure when a published value exists. Period headings with a reference date ("Year (March 31)", "Au 31 mars") are now read as periods. "Open in chart explorer" is kept in the chart options of opened charts. Tables in interactive tools keep the View chart control: PSES explorer output, the branch widget, Where the Data Agree and any block marked `data-gce-chart-toggle`. Static render count on 282 shared-shell pages (jsdom, main 241ab34 against this candidate): open charts 992 to 1,591, with no page losing a table, chart widget or download control. Not changed: tables with repeated categories, more than 40 categories, or inside data blocks keep View chart. Browser and visual checks run in CI.
+
+Second batch, same PR: a long table that repeats each category (for example one row per question and employee group) opens on one slice so each category appears once: the first question or population in source order, or the latest year. A line above the chart names the slice in both languages, and Chart options can show other rows. Nothing is summed or averaged. A published percentage is the starting measure when the table also has respondent counts. "FTEs", "full-time equivalents" and "équivalents temps plein" headings are read as counts, so English FTE tables now chart the same measure as French. Combined render count: open charts 992 to 2,024 on 126 pages gaining charts, no page losing a table, widget or download control. Pages where English and French open a different number of charts went from 39 to 8 (remaining: disability data, CSE, Finance, Justice, DFO, NRCan, PSC, Staffing).
+
+Test fix, same PR: `tests/chart-toolbar-focus-browser.cjs` had picked the first CSV action on the Veterans Affairs Canada page. That first table sits in a table view that starts closed, so its CSV action is hidden and the test timed out (it has failed the same way on other branches since 2026-12-12). Charts mount as their tables come near the screen, so the test now scrolls down table by table, as a reader would, to the first chart that opens beside its table. Every assertion is unchanged.
+
+### Staffing by first official language
+
+GC-0232 now has one shared Staffing table. The picker uses the existing, approved Commission file, with 2,432 organization observations and 32 separate publisher-provided federal observations across 16 fiscal years. Users can switch years or search organizations. The latest year is incomplete and its exact cutoff is not in the file. The table preserves published zeros and keeps absent results distinct from zero. The original file and selected published rows remain downloadable. No new raw copy, derived national total, or assumption about a bilingual position is added.
+
+The exact scoped 2,464-record bundle passed the released v2 validation with zero errors and zero warnings. Existing inline, staffing, and department data stay in place. Bilingual browser checks and separate production verification are required.
+
+### Site Assistant named destinations after the department fold (2026-12-14)
+
+#1102 folded 35 unit and former-name department pages into their parent pages. The frozen named-destination fixture (`scripts/keyword-search-named-destinations-2026-11-30.json`) still pointed 68 English and French names at the old pages, so `tests/local-equity-ai.test.cjs` failed on main. Those 68 names now point at the parent page that the Site Assistant already opens (for example Canada Employment Insurance Commission to `esdc/`). The French name "Bureau de l’ombudsman de la Défense nationale et des Forces armées canadiennes" was ambiguous between two pages; one was folded into the other, so it moves from the ambiguous controls to the exact cases. No page, table, dataset or route changes. Owner approved this fix on 2026-12-14.
+
+### Department suggestions and a direct home link
+
+The homepage opens the department finder directly from its Find heading. The workforce and survey comparison tables still have their own link and keep existing saved addresses. Employer publications are grouped with the data and report links, rather than with finding a department.
+
+The finder now offers up to eight suggestions after two characters. Names that start with the search come first, and approved acronyms still match. The full profile list remains below. Arrow keys, Enter, Escape and a tap can all be used in the chooser. Original names, links, data and analytical views are unchanged. Browser and public deployment checks remain required.
+
+### W-003 / CAP-002 — WAGE 2024 source discrepancy (P4 VER-014), 2026-12-13, rebuilt 2026-12-14
+
+PR #1031. Two bilingual source notes beside WAGE's commitments: the Call to Action self-assessment Figure 1 (women 85.3%, racialized 22.8%, disability 9.4%, Indigenous 3.9%, March 31, 2024) and the TBS 2023-2024 demographic snapshot Table 1 (84.1%, 25.5%, 12.3%, 5.3% of 416). Both rechecked on 2026-12-14: the self-assessment on the live PCO page, TBS in the hosted `data/wave14-ee-snapshots-2026-12/ee-demographic-snapshot-2023-2024-tables.csv`. The self-assessment gives no count; its figure notes describe its population as indeterminate employees and terms greater than 6 months. Rebuilt on main `2ccf5b7fdf71f2ae763beb52ff6c0b117cc6b5b8`: removing the two notes returns the page to main byte for byte; the source-to-page register and its checksums were regenerated with `scripts/build-source-page-coverage.py`. Fresh CI, browser checks and deployment verification pending.
+
+### W-003 / CAP-002 — H07 publisher evidence and reporting breaks (2026-12-13, rebuilt 2026-12-14)
+
+PR #1030. Bilingual source notes on five department profiles: Parks Appendix B Tables 1 and 2 (380/385; each 5,997), IAAC's two TBS populations (550/586), the Health Canada September 2020 administrative separation, HICC FTE context (cause of the 628 to 894 change still not established, item stays open) and the CBSA women availability benchmark change. Rebuilt on main `2ccf5b7fdf71f2ae763beb52ff6c0b117cc6b5b8`: removing the ten inserted notes returns each profile byte for byte to main. CBSA note updated from "attribution not established" to the published TBS women rows, checked on the live TBS page on 2026-12-14: 2023 (2016 Census, 2017 Survey on Disability) all 15,175, women 7,157, expected 6,760, gap 397, representation 47.2%, availability 44.5%; 2024 (2021 Census, 2022 Survey on Disability) all 15,951, women 7,581, expected 8,440, gap -859, representation 47.5%, availability 52.9%. The 2024 count and share also match the hosted 2023-24 demographic snapshot, and both totals match `data/tbs-departmental-representation-2017-2025.json`. No source data, tables, downloads, design or scripts changed. Fresh CI, browser checks and deployment verification pending.
+
+### H04: branch results tell genuine 0% from suppressed and no-respondent rows (2026-12-14)
+
+CAP-004. The branch renderers checked that a value was numeric and not 9999 but never read the row's answer count (ANSCOUNT). The 2024 branch extract fills rows with no respondents (ANSCOUNT 0) with 0 in every measure, so those rows showed as 0%. A value is now a result only when it is numeric, not 9999, not blank, and its row has a published ANSCOUNT other than 0. A blank or 9999 count shows as Suppressed / Supprimé; a count of 0 shows as 0 respondents • Not applicable / 0 répondant • Sans objet. The gate covers the department profile branch widget (comparison, detailed table, heatmap, findings, CSV, chart rows), the ISC branch chart labels, the homepage branch table and CSV, and the Q65 comparison builder (generated index unchanged). Source files are unchanged.
+
+Counts in the 67 retained extracts (2,011,833 rows): ANSCOUNT blank 728,048; ANSCOUNT 0 177,222; ANSCOUNT 10 or more 1,106,563; none from 1 to 9. Q65 alone: 2,108 blank, 0 with ANSCOUNT 0, 595 genuine 0% affirmative. Tests: `tests/branch-anscount-states.cjs` (browser, synthetic four-state extract, EN/FR, 390px and 1280px) and `tests/branch-anscount-dashboard.test.cjs`, run by `.github/workflows/branch-anscount-states.yml`, which also runs `scripts/test-branch-counts.cjs`. Built on top of #1138, which already blanks results for rows with no respondents; this change keeps its wording for those rows and labels blank or 9999 counts as Suppressed instead of Unavailable. Live verification after deployment is still required.
+
+### Find where barriers may be (2026-12-14)
+
+New page `barrier-finder.html`, linked from the home page data cluster, the "Compare departments, groups and data sources" panel, the workspace quick links and the sitemap. One group choice (women, Indigenous Peoples, persons with disabilities, racialized employees, Black employees) drives five views: step cards, the employee journey (availability, representation, hires, promotions, departures, executives), flow shares since 2016-17, an organization heat table, and a staffing-step heat table from the 2025 Staffing and Non-Partisanship Survey.
+
+- New data: `data/barrier-finder/journey-2024-25.json` and `.csv`, built by `scripts/build-barrier-finder-data.py` from the hosted English and French 2024-25 Treasury Board annual report (Tables 1, 2, 5, 6, 7 and the Black representation statement). The builder stops if the two languages disagree.
+- Every published value is shown as released. Differences are subtraction only, labelled as calculated, and each compares against its own reference (availability, executive availability, or the group's own share of the workforce). No score, no averaging across sources, no pooled respondents. Each year's organization comparison uses that year's availability, with the basis printed. Women's organization results are 2025 only. Black employees have no published availability, so no gap is shown for them. Asterisked Treasury Board values stay suppressed.
+- The organization table opens at 100 employees or more; All sizes is one choice away.
+- Checks: `scripts/check-site.py` passes; a Node run of the page script against the hosted files covers all groups in both languages, year and size parameters. Rendered in Chromium at 1280px, 390px and 320px in English and French: no console errors, no sideways page scroll, no clipped bar labels. Arrow keys move between group choices with a visible focus outline. Dark and high-contrast themes checked. The browser pass fixed four issues: dark-theme text that matched its background, a bar value cut off on phones, a duplicate automatic chart over the journey table, and a colour legend that looked like checkboxes in high contrast. Header, colours, type and buttons match the ARAN reference (aran-raar ff32cec) through the shared shell; owner visual acceptance under the ARAN pilot gate is still needed.
+
+### H04 follow-up: branch equity page uses the same answer-count states (2026-12-14)
+
+CAP-004. PR #1145 was checked on the live site at `25dbc2284ecbfeb1b530458369065c959cb2c916`: the ISC profile branch table showed Suppressed, genuine 0% and 0 respondents • Not applicable in English and French. The branch equity page (`branch-equity.html`) uses its own script, `assets/branch-survey-themes.js`, which #1145 did not cover; it still showed blank or 9999 counts and missing rows as Not published / Non publié and rows with no respondents as Not applicable / Sans objet. That script now reads the answer count first: no row is Unavailable / Indisponible; a blank, 9999 or invalid count is Suppressed / Supprimé; a count of 0 is 0 respondents • Not applicable / 0 répondant • Sans objet; a published count with a blank measure stays Not published / Non publié. Cells carry a `data-state`, the CSV status column uses the same labels, an uncomputable gap reads Unavailable, and the page's glossary explains each label. CSV values and counts stay blank where they were blank; source files are unchanged. Tests: `tests/branch-survey-themes.test.cjs` (state rules) and `tests/branch-equity-page-states.cjs` (real ISC rows, EN/FR, 390px and 1280px), run by `.github/workflows/branch-anscount-states.yml`. Also in this change: the current main's stricter `tests/consolidated-navigation-browser.cjs` already checks an actual suppressed source row and its exact label and is retained unchanged; `assets/data-visuals.js` keeps the full 0 respondents label in chart text instead of shortening it to Not applicable. Live verification after deployment is still required.
+
+### W-015/W-008 (CAP-036): canonical department Site Assistant, PR #842
+
+Signed base: `2a2c66851051bb5f9d5fb68b6f85a81b89f4d432`. The existing top Site Assistant uses the verified employer identity on a registered department profile. It preserves the selected language and existing group-specific links. Without the register, it opens the general Site Assistant without guessing an employer from the address or search terms. No page, data, download, or accessibility controls were removed.
+
+Local Chromium checks passed in English and French at 390 and 1280 pixels for canonical employer routing and one top Assistant entry. Additional checks preserved Black employees at ISC scope, kept Survey Explorer and Recourse general, and passed both language cases with an unavailable employer registry. Fresh checks on the released candidate, independent review, and public cache and route checks are still required. No deployment is claimed.

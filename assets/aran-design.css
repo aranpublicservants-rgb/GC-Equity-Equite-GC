@@ -1,0 +1,194 @@
+/* GC Equity shared ARAN design layer.
+   Source of every value: aranpublicservants-rgb/aran-raar at
+   ff32cecfcdc9e15aa537452a4ae6c79a4263f04d, cascade styles.css ->
+   enhancements.css -> site-v3.css (including its closing "Recourse
+   reference design" block, which sets the live tokens).
+
+   Opt in with class="gce-aran" on <body> and load this file after the
+   page's own stylesheets. Long evidence pages follow ARAN's long-document
+   layout (working-draft.html: .draft-layout, .draft-contents and
+   .draft-document); the hero follows index.html (.hero, .hero-summary,
+   .proof-line, .actions). Data, tables, charts, downloads, assistants and
+   the explicit dark and high-contrast modes are left to their own files.
+   ARAN declares color-scheme: light, so an operating-system dark
+   preference does not change the default light view here either. */
+
+@media screen {
+  body.gce-aran {
+    --aran-ink:#173044; --aran-muted:#486174; --aran-blue:#0a5795;
+    --aran-copper:#9c3442; --aran-soft:#f1f6f9; --aran-line:#b9cad8;
+    --aran-primary:#2D6099; --aran-primary-hover:#083c6b; --aran-red:#B23844;
+    --aran-proof:#9b532c; --aran-caveat:#f0f3f5; --aran-secondary-line:#84909a;
+    --aran-focus:#ffbf47;
+    --aran-font:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    font-family:var(--aran-font); line-height:1.65;
+  }
+
+  /* Headings: site-v3 recourse block, h1/h2/h3 weight 650, line-height 1.23. */
+  body.gce-aran #main :is(h2,h3,h4) {font-family:var(--aran-font);font-weight:650;line-height:1.23;letter-spacing:-.015em}
+  body.gce-aran #main h4 {font-size:1.15rem}
+
+  /* Hero: ARAN index.html order is eyebrow, h1, summaries, proof line,
+     actions. Existing nodes are reordered visually only; reading order for
+     the breadcrumb is kept first so it still precedes the page title. */
+  body.gce-aran #main > .hero {display:flex;flex-direction:column;align-items:stretch}
+  body.gce-aran #main > .hero > * {max-inline-size:800px}
+  body.gce-aran #main > .hero .women-hero-context {display:contents}
+  body.gce-aran #main > .hero .gcw-context {order:-1;margin:0 0 18px;font-size:.88rem;line-height:1.5}
+  body.gce-aran #main > .hero > .eyebrow {order:0}
+  body.gce-aran #main > .hero > h1 {order:1}
+  body.gce-aran #main > .hero > .lead {order:2;max-inline-size:610px}
+  body.gce-aran #main > .hero .women-hero-context > p:not(.badge,.gce-global-note) {
+    order:3;max-inline-size:610px;margin:0 0 20px;font-size:1.13rem;line-height:1.6;
+  }
+  body.gce-aran #main > .hero .badge {
+    order:4;display:block;box-sizing:border-box;max-inline-size:650px;margin:2px 0 0;
+    padding:0 0 0 16px;border-radius:0;font-size:.94rem;line-height:1.65;
+  }
+  body.gce-aran #main > .hero > .actions {order:5;margin:27px 0 0}
+  /* ARAN .hero-note: small muted text after the actions. */
+  body.gce-aran #main > .hero .independent {
+    order:6;max-inline-size:650px;margin:25px 0 0;padding:0;border:0;font-size:.83rem;line-height:1.6;
+  }
+  body.gce-aran #main > .hero .independent :is(strong,b,h2,h3,p:first-child) {font-size:inherit}
+  /* The shorter note repeats the independence statement directly above. */
+  body.gce-aran #main > .hero .gce-global-note {display:none}
+
+  /* ARAN .draft-layout: contents rail plus open document. */
+  body.gce-aran .gce-section-menu {
+    border:0!important;border-inline-start:2px solid var(--aran-line)!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;padding:0 0 0 20px!important;
+  }
+  body.gce-aran .gce-section-menu :is(summary.gce-section-menu-title,.gce-toc-original-title) {
+    font-size:1rem;font-weight:650;line-height:1.4;margin:0 0 15px;padding:0;background:transparent;border:0;
+  }
+  body.gce-aran .gce-section-menu :is(nav a,[data-gce-group-overview]) {
+    display:block;min-height:44px;margin:2px 0;padding:9px 0!important;
+    border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+    font-size:.85rem!important;font-weight:400!important;line-height:1.6;
+    text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;
+  }
+  body.gce-aran .gce-section-menu :is(nav a,[data-gce-group-overview]):hover {text-decoration-thickness:2px}
+  /* ARAN marks the current location with a 3px underline (enhancements.css .section-nav a[aria-current]). */
+  body.gce-aran .gce-section-menu :is(a[aria-current],a[aria-current=location]) {
+    font-weight:650!important;text-decoration-thickness:3px;text-underline-offset:8px;
+  }
+  body.gce-aran .gce-section-finder input {
+    min-height:46px;padding:10px 12px;border:1.5px solid #82867d;border-radius:3px;font-size:.94rem;
+  }
+
+  /* ARAN .draft-document: sections are open, separated by space; each h2
+     carries a 1px rule. */
+  body.gce-aran #main > section:not(.gce-wv-block) {
+    border:0!important;border-radius:0!important;box-shadow:none!important;
+    padding:0!important;margin:0 0 40px!important;scroll-margin-top:120px;
+  }
+  /* GC Equity standard: one thin red separator between evidence blocks (ARAN identity red), no second rule under the heading. */
+  body.gce-aran #main > section:not(.gce-wv-block) + section:not(.gce-wv-block) {border-top:1px solid var(--aran-red)!important;padding-top:32px!important}
+  /* Evidence-wave blocks are ARAN cards; their top edge carries the same thin red separator. */
+  body.gce-aran #main > section.gce-wv-block {
+    border:1px solid var(--aran-line)!important;border-top-color:var(--aran-red)!important;border-radius:.75rem!important;box-shadow:none!important;
+    margin:0 0 40px!important;overflow:hidden;scroll-margin-top:120px;
+  }
+  body.gce-aran #main :is(section,article) > h2:not(.gce-toc-original-title) {
+    font-size:1.6rem!important;margin:0 0 20px;padding:0 0 14px!important;
+    border:0!important;border-radius:0!important;
+  }
+  body.gce-aran #main > section > h3 {margin:32px 0 14px}
+  /* The first findings block is ARAN's section-soft band (#f1f6f9). */
+  body.gce-aran #main > section#findings {padding:clamp(1.5rem,4vw,3rem) clamp(1rem,2.5vw,1.65rem)!important}
+
+  /* ARAN <details>: open, one bottom rule, blue 600 summary. */
+  body.gce-aran #main :is(details.more,details.gce-context-files,details.dv-explorer,details.dv-reading-options) {
+    margin:0 0 14px;padding:18px 0;border:0;border-bottom:1px solid var(--aran-line);
+    border-radius:0;background:transparent;box-shadow:none;
+  }
+  body.gce-aran #main :is(details.more,details.gce-context-files,details.dv-explorer,details.dv-reading-options) > summary {
+    padding:0 0 0 3px;margin-left:20px;list-style-position:outside;
+    font-size:.96rem;font-weight:600;cursor:pointer;background:transparent;border:0;
+  }
+  body.gce-aran #main details.dv-explorer > .dv-explorer-body {padding:16px 0 0}
+
+  /* ARAN .resource-caveat for reading notes. */
+  body.gce-aran #main .howto {
+    padding:16px 20px;border:0;border-left:3px solid var(--aran-blue);border-radius:0;font-size:.94rem;
+  }
+
+  /* ARAN .button.secondary for table actions (sizes from .audio-controls). */
+  body.gce-aran #main .gcw-btn.gcw-btn-small {
+    min-height:44px;padding:8px 14px;border-radius:.48rem;font-size:.86rem;font-weight:650;line-height:1.45;cursor:pointer;
+  }
+  /* ARAN .text-button for the per-table disclosure. */
+  body.gce-aran #main .gce-local-table-toggle {
+    min-height:44px;margin:0;padding:8px 0;border:0;border-radius:0;background:transparent;
+    font-size:.84rem;font-weight:600;text-align:start;text-decoration:underline;text-underline-offset:4px;cursor:pointer;
+  }
+  body.gce-aran #main .tblwrap {border-radius:.75rem}
+  /* Chart cards: ARAN card radius. */
+  body.gce-aran #main .dv-widget {border-radius:.75rem}
+
+  /* Header: ARAN puts the primary action in the brand row and a bold text
+     action at the end of the navigation row (.section-nav .nav-action). */
+  body.gce-aran #gce-global-shell .women-nav-row #gcw-header {align-self:flex-start;margin-top:8px;padding-block:8px 4px}
+  body.gce-aran #gce-global-shell .women-nav-row .gcw-tools-menu > summary {
+    min-height:44px;display:flex;align-items:center;padding:10px 2px;border:0;border-radius:0;
+    background:transparent;font-size:.94rem;font-weight:700;line-height:1.65;
+  }
+  body.gce-aran #gce-global-shell .women-nav-row .gcw-tools-menu > summary:is(:hover,:focus-visible) {text-decoration:underline}
+
+  /* Default light view only: colours. Explicit dark and high contrast keep
+     their own palettes. */
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gce-aran {
+    color-scheme:light;
+    & #main {color:var(--aran-ink)}
+    & #main a:not(.primary,.button) {color:var(--aran-blue);text-underline-offset:4px;text-decoration-thickness:1px}
+    & #main a:not(.primary,.button):hover {text-decoration-thickness:2px}
+    & #main > .hero .women-hero-context > p:not(.badge,.gce-global-note) {color:#2d4d65}
+    & #main > .hero .badge {background:transparent;color:#424d46;border-left:3px solid var(--aran-proof)}
+    & #main > .hero .independent {color:var(--aran-muted);background:transparent;border:0;border-inline-start:0}
+    & #main > .hero .gcw-context {color:var(--aran-muted)}
+    & .gce-section-menu :is(nav a,[data-gce-group-overview]) {color:var(--aran-blue)!important}
+    & .gce-section-menu :is(summary.gce-section-menu-title,.gce-toc-original-title) {color:var(--aran-ink)}
+    & .gce-section-menu :is(a[aria-current],a[aria-current=location]) {color:var(--aran-primary-hover)!important}
+    & .gce-section-finder input {background:#fff;color:var(--aran-ink)}
+    & #main > section:not(#findings) {background:transparent!important}
+    & #main > section#findings, & #main > section#findings > h2 {background:var(--aran-soft)!important}
+    & #main :is(section,article) > h2:not(.gce-toc-original-title) {color:var(--aran-ink)}
+    & #main :is(details.more,details.gce-context-files,details.dv-explorer,details.dv-reading-options) > summary {color:var(--aran-blue)}
+    & #main .howto {background:var(--aran-caveat);color:#304552}
+    & #main .gcw-btn.gcw-btn-small {background:#fff;color:var(--aran-blue);border:1px solid var(--aran-secondary-line)}
+    & #main .gcw-btn.gcw-btn-small:hover {background:#e8edf0}
+    & #main .gce-local-table-toggle {background:transparent;color:var(--aran-blue);border:0}
+    & #main .tblwrap {border-color:var(--aran-line)}
+    & #main .dv-widget {background:#fff;border-color:var(--aran-line)}
+    & #gce-global-shell .women-nav-row .gcw-tools-menu > summary {color:var(--aran-primary-hover)}
+    & :is(a,button,input,select,textarea,summary):focus-visible {outline:3px solid var(--aran-focus);outline-offset:3px}
+  }
+
+  @media (max-width:720px) {
+    body.gce-aran #main :is(section,article) > h2:not(.gce-toc-original-title) {font-size:1.45rem!important}
+    body.gce-aran #main > .hero .women-hero-context > p:not(.badge,.gce-global-note) {font-size:1.06rem}
+    body.gce-aran #main > .hero .badge {font-size:.95rem}
+    body.gce-aran #main > .hero > .actions {flex-direction:column;align-items:stretch}
+    body.gce-aran #gce-global-shell .women-nav-row #gcw-header {margin-top:0;padding-block:0}
+  }
+  /* ARAN at 900px and below: contents become a wrapped list above the document. */
+  @media (max-width:850px) {
+    body.gce-aran .gce-section-menu {padding-left:16px!important}
+  }
+  @media (forced-colors:active) {
+    body.gce-aran :is(.gce-section-menu,#main .howto,#main > .hero .badge) {border-color:CanvasText!important}
+  }
+}
+@media print {
+  body.gce-aran #main > section {margin:0 0 20px!important}
+  body.gce-aran #main :is(section,article) > h2 {border:0!important}
+}
+/* Explicit dark and contrast keep the ARAN layout: plain heading, proof line as a left rule, unbroken button words. */
+@media screen {
+  body.gce-aran .gce-global-ai-guide {overflow-wrap:normal;word-break:normal;hyphens:manual;min-inline-size:max-content!important;flex-shrink:0!important;padding-inline:.6rem!important}
+  body.gce-aran .gce-global-ai-guide > span {flex-shrink:0}
+  html:is([data-theme=dark],[data-gce-display-theme=dark]) body.gce-aran #main .hero h1 {background:transparent!important;color:#f3f7fa!important;box-shadow:none!important}
+  html:is([data-theme=dark],[data-gce-display-theme=dark]) body.gce-aran #main .hero .badge {background:transparent!important;color:#d8e3ec!important;border:0!important;border-inline-start:3px solid #d99a80!important;border-radius:0!important;padding:0 0 0 16px!important}
+  html:is([data-theme=contrast],[data-gce-display-theme=contrast]) body.gce-aran #main .hero .badge {background:#fff!important;color:#000!important;border:0!important;border-inline-start:3px solid #000!important;border-radius:0!important;padding:0 0 0 16px!important}
+}

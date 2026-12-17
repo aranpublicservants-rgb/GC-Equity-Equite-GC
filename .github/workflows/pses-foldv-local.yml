@@ -1,0 +1,26 @@
+name: Survey first official language workplace loopback
+on:
+  pull_request:
+    paths:
+      - 'public-service-employee-survey/index.html'
+      - 'public-service-employee-survey/gc-foldv-workplace-data.mjs'
+      - 'public-service-employee-survey/gc-foldv-workplace-theme.mjs'
+      - 'data/wave8-pses-data-2026-12/pses-2024-official-languages-foldv-by-department.csv'
+      - 'tests/foldv-workplace/adapter-browser.cjs'
+      - '.github/workflows/pses-foldv-local.yml'
+permissions:
+  contents: read
+jobs:
+  foldv-loopback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned Chromium runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Verify the scoped bilingual Survey Explorer mode and fallback
+        run: node tests/foldv-workplace/adapter-browser.cjs

@@ -1,0 +1,73 @@
+/* ARAN reading layer for the remaining GC Equity pages on the shared header (body.gce-aran-pages, with aran-shell.css/js).
+   Values from aranpublicservants-rgb/aran-raar at ff32cecfcdc9e15aa537452a4ae6c79a4263f04d: open page title
+   (no boxed panel) on ARAN's 120deg reference gradient. Light display only; dark and high contrast keep their own
+   palettes. Layout and colour only: tables, charts, downloads and tools are unchanged. */
+@media screen {
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast)
+  body.gce-aran-pages:not(.dark,.hc,.high-contrast,[data-theme=dark],[data-theme=contrast]) {
+    background:linear-gradient(180deg,#fff0 12rem,#fff 26rem) no-repeat 0 0/100% 26rem,linear-gradient(120deg,#eaf3fb,#fff 64%) no-repeat 0 0/100% 26rem,#fff!important;
+    & .gce-page-layout {background:linear-gradient(180deg,#fff0 12rem,#fff 26rem) no-repeat 0 0/100% 26rem,linear-gradient(120deg,#eaf3fb,#fff 64%) no-repeat 0 0/100% 26rem!important}
+    /* Reading charts keep the approved red top rule (#B23844, docs/DESIGN-STANDARD.md) over ARAN's card line. */
+    & #main .dv-widget.dv-reading {border-top-color:#B23844}
+    /* Filled dark buttons keep their white text; ARAN's blue link colour is for text links only. */
+    & #main a.btn:not(.secondary) {color:#fff!important}
+    /* Dark tool headers (Systemic change tools) become ARAN's open light header, so the open title keeps its contrast. */
+    &>header.site-header, & #app>header.site-header {background:transparent!important;color:#173044!important;border-block-end:1px solid #b9cad8}
+    &>header.site-header a, & #app>header.site-header a {color:#0a5795!important}
+    &>header.site-header .lang, & #app>header.site-header .lang {border-color:#b9cad8!important}
+    & h1:not(#gce-global-shell *) {
+      background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-inline:0!important;
+      color:#173044!important;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;font-weight:650!important;line-height:1.23!important;letter-spacing:-.015em;
+    }
+  }
+}
+/* The header note keeps the shared shell's line height, so ARAN's longer body line height does not push the page title down. */
+body.gce-aran-pages #gce-global-shell .gce-global-note {line-height:1.5}
+/* Pages with their own sticky top bar: the ARAN header is the one sticky header, so the page's bar scrolls with the page and never covers the header controls. */
+body.gce-aran-pages header.topbar {position:relative!important;top:auto!important}
+
+/* Decision library (recourse/cases/): the section's own "Public service recourse" bar repeats the ARAN product row,
+   so it is hidden visually once the shared language button shows, as on the Recourse guide. It stays in the page
+   because the shared button works through its #site-language button. The Guide / Decision library menu becomes
+   an ARAN navigation row: ink links on white, the current page underlined, no dark band. */
+@media screen {
+  body.recourse-shell.gce-aran-pages:has(.gce-global-language:not([hidden])) > .recourse-topbar {
+    position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+    overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;visibility:hidden!important}
+  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast)
+  body.recourse-shell.gce-aran-pages:not(.dark,.hc,.high-contrast,[data-theme=dark],[data-theme=contrast]) > .shared-nav {
+    background:#fff!important;border:0!important;border-bottom:1px solid var(--aran-line,#b9cad8)!important;box-shadow:none!important;
+    & .page-width {display:flex;flex-wrap:wrap;gap:0 28px;min-height:48px;align-items:center;width:var(--aran-width,min(1190px,calc(100% - 2.2rem)));max-width:none!important;margin:0 auto;padding:0!important}
+    & a {color:#173044!important;background:none!important;border:0!important;box-shadow:none!important;font-size:1rem!important;font-weight:500;min-height:44px;display:inline-flex;align-items:center;padding:0!important;text-decoration:none!important}
+    & a:is(:hover,:focus-visible) {text-decoration:underline!important;text-underline-offset:5px}
+    & a[aria-current] {color:#083c6b!important;font-weight:650;text-decoration:underline!important;text-decoration-thickness:3px!important;text-underline-offset:6px}
+  }
+}
+
+/* Equity history: the page's own bar repeated the brand, high contrast and text size controls that the ARAN
+   header already gives (the shared Accessibility panel drives this page too). It is hidden visually but kept in
+   the page, because the shared language button works through its #langbtn button. The floating "Top" link
+   takes the ARAN floating-top look. */
+@media screen {
+  body.gce-aran-pages:has(#langbtn):has(.gce-global-language:not([hidden])) > header.topbar:has(#dispctl) {
+    position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+    overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;visibility:hidden!important}
+  html:not([data-gce-display-theme=dark],[data-gce-display-theme=contrast]) body.gce-aran-pages:has(#dispctl) .top-link {
+    background:#fff!important;color:var(--aran-blue,#0a5795)!important;border:1px solid var(--aran-blue,#0a5795);border-radius:4px;
+    min-height:44px;display:inline-flex;align-items:center;padding:10px 13px;font-size:.8rem;opacity:1;text-decoration:underline;text-underline-offset:4px}
+}
+
+/* Departmental evidence workspace (equity history, department explorer, equity under austerity): ARAN type,
+   ARAN form fields (.field select) and ARAN resource tabs for the topic buttons. */
+body.gce-aran-pages #dept-evidence-workspace {
+  font-family:var(--aran-font,system-ui,-apple-system,"Segoe UI",Arial,sans-serif);
+  & :is(h2,h3) {font-family:inherit;font-weight:650;letter-spacing:-.02em}
+  & label {font-weight:650}
+  & select {width:100%;min-height:46px;padding:10px 12px;font:inherit;font-size:.94rem;border:1.5px solid #82867d;border-radius:3px;background:#fff;color:var(--aran-ink,#173044);max-width:100%}
+  & .dew-tabs button {min-height:46px;padding:9px 16px;border:1px solid #8a969e;border-radius:4px;background:#fff;color:var(--aran-ink,#173044);font:inherit;font-size:.92rem;cursor:pointer}
+  & .dew-tabs button[aria-pressed=true] {background:#263f53;border-color:#263f53;color:#fff}
+}
+html:is([data-gce-display-theme=dark],[data-gce-display-theme=contrast]) body.gce-aran-pages #dept-evidence-workspace {
+  & select,& .dew-tabs button {background:Canvas;color:CanvasText;border-color:CanvasText}
+  & .dew-tabs button[aria-pressed=true] {background:CanvasText;color:Canvas}
+}

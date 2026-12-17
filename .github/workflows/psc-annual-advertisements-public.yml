@@ -1,0 +1,80 @@
+name: Priority 18 public annual advertisement verification
+on:
+  workflow_run:
+    workflows: ["Verify public website deployment"]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  scope:
+    if: >-
+      github.repository == 'aranpublicservants-rgb/GC-Equity-Equite-GC' &&
+      github.run_attempt == 1 &&
+      github.event.workflow_run.run_attempt == 1 &&
+      github.event.workflow_run.event == 'deployment_status' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    outputs:
+      verify: ${{ steps.scope.outputs.verify }}
+    env:
+      GCE_DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - id: scope
+        name: Accept only the exact introductory release
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GCE_DEPLOYED_SHA"
+          script=tests/psc-annual-advertisements/public.cjs
+          if test "$(git rev-parse HEAD^)" = "295af0c188ae899ea739379adb0a46d88a0305e0" \
+            && ! git cat-file -e "HEAD^:$script" 2>/dev/null \
+            && test "$(git rev-parse HEAD:tests/psc-annual-advertisements/public.cjs)" = "19b0180c62c8886ee5e6589c4da0840978cda9d8" \
+            && test "$(git rev-parse HEAD:tests/psc-annual-advertisements/case.cjs)" = "d61cc584c059234d75c0a3dfa4e5aa3ebaf2cae5" \
+            && test "$(git rev-parse HEAD:tests/p18-isc-indigenous-local/receipt.cjs)" = "8567cf0e21a094683c6bd5319f3c568bee2fb053" \
+            && test "$(git rev-parse HEAD:tests/p18-serial-local/serial-browser.cjs)" = "0dab5281f25af575722c6fb2f23dce03cd5148d4" \
+            && test "$(git rev-parse HEAD:staffing.html)" = "4cf4575254224be66a439096e643180d68ee301f" \
+            && test "$(git rev-parse HEAD:staffing.js)" = "fdf5a4a805ad08dced6069f1ad8abbc9dc214604" \
+            && test "$(git rev-parse HEAD:data/psc/annual-advertisement-counts-by-organization.json)" = "c0108fa991e9a40d81b38934a8c1d7fe97c2482c"; then
+            echo "verify=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "verify=false" >> "$GITHUB_OUTPUT"
+          fi
+  verify-once:
+    permissions:
+      actions: read
+      contents: read
+    needs: scope
+    if: needs.scope.outputs.verify == 'true'
+    concurrency:
+      group: gc-equity-p18-public-browser
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GCE_DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
+      GCE_PRIOR_CHECK_ID: ${{ github.event.workflow_run.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Require the exact signed main and its successful Pages deployment
+        env:
+          GCE_METADATA_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$GCE_DEPLOYED_SHA"
+          node tests/p18-isc-indigenous-local/receipt.cjs
+      - name: Install the pinned Chromium runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Verify the exact live partial annual advertisement view
+        run: node tests/psc-annual-advertisements/public.cjs
