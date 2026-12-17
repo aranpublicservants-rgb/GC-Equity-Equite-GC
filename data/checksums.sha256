@@ -4608,7 +4608,7 @@ e3a786e9a10e4f830e9e2943804844eac70199306055a89166a0c5c165e954ed  dfo/data/surve
 ab3f53863b2fd05755183e9965e1f3726b1373ec3ee7da966d699dccd71546d3  dfo/data/visuals.json
 2ced944e7d7a9a91b196c6c665bf240a9cfda957dddb716b62d454b6f63b77c9  dnd/data/administrative-context.json
 b84b0157a731a28660c2b7aa3c2d3a05e117730b1c878a6646607f76bd56c27b  dnd/data/branch-summary.json
-99a0a04f001e2fefab3e4d2fa158955232f4841e9c0e662239a31463bb9c0cba  dnd/data/caf/README.md
+4b8f2d50aee5ef2c8532384df6dd7bbc781594a77123a3364fa7af25b566727a  dnd/data/caf/README.md
 c801eb8be3c25d34da4d3a3c560c1c13798b3f9934584335defc675b3ff011e6  dnd/data/caf/attrition-regular-en.csv
 0550a789d2ce33aaeeb0d41fdbd52fd1cb41271d403c60e307b31f60c74a901f  dnd/data/caf/attrition-regular-fr.csv
 abfba9e348b0a0534cc61327f4975970118c1ea7a0d41bf056cb9f5163257bd6  dnd/data/caf/attrition-reserve-en.csv
@@ -4633,8 +4633,8 @@ cc39085eb2e80345b32a6b9e794a5e9bd1816444086c73c2c5e4831a0260eb89  dnd/data/caf/w
 f6ea71c47d95b53fee5a72db77c96484259322788af478afb9052995fcf70261  dnd/data/caf/women-environment-fr.csv
 9f04222b9b92507f6601043aef15a1b4f032c605a2fecd9b6089a80da247fe6c  dnd/data/caf/women-officers-ncms-history-en.csv
 c48696a71d7768f0d1fd914acf98c5157a7d548a057ea2328cded0543ba04abd  dnd/data/caf/women-officers-ncms-history-fr.csv
-11eedc0ce3bdfb054268e425ab04d9b7aa908496106b33ea3241c8beae907021  dnd/data/caf/women-outflow-history-en.csv
-a29b5ebd4b570651d36287dfc7bc2f59ea55b0f77a60b7259e45f216d4e215e8  dnd/data/caf/women-outflow-history-fr.csv
+72fd312f046e52e1687db471fcd6a2a4e92939766a0e8b4c89e68e693ae58a27  dnd/data/caf/women-outflow-history-en.csv
+39743f2012899a989db7a1d5954e9f833f54dc6175f355362bf235652f7bb9da  dnd/data/caf/women-outflow-history-fr.csv
 017eb81f229d2ae6c53a8382fd83adaa44dea1fcdca526b0d2c4b4093f02a84d  dnd/data/catalogue.json
 3e9384b5c4c8fc3c4e814ebcfa1d27b77e13bd5eb5fa49dfc86581cd2d14349e  dnd/data/compiled-black-dnd.dict.json.gz.b64
 a772a408a15cb30d298426e78685934246767311a908a9e6c9bcd3da9812ff19  dnd/data/compiled-call-to-action-comparison.dict.json.gz.b64
@@ -5447,8 +5447,8 @@ fa6d241c271059438a8863a61d1ef30c93ff6234754ee63ad204af31540757c4  dnd/data/sourc
 7b5c85d11ee8f22cc95da1d9794331525f6b962756dd033457ea0a6f5824e9eb  dnd/data/source-fc3539d893d7.csv.gz.b64
 7f1fb5ce3f8c7c3dd8419558182fdf04db6b624c73908641fbb2571a79c4adb4  dnd/data/survey-summary.json
 4f2294910ced061dc223398781684ddcfa7caf6b8c156e7c6ddd48954e13539f  dnd/data/visuals.json
-1950f844c86ebceda4ddb85672b8715490cfcf65ea09961f9a0ef653623d4dbd  dnd/index.html
-22bdc64d0f84a1aa5fa226e72f06ca75f1aa204b496923b3668847b2ea88f597  dnd/scripts/check-site.py
+4b030450931b4285ea5224714baadd689cce784e7ef351423cdd5877cb13eafb  dnd/index.html
+e557581a1abb1c7c033a2d4ba32f1ffa0685a9c7203b69b836468ef4fc9ffc63  dnd/scripts/check-site.py
 824a18c6b733decc1fc78a12418bd72435790e661a7cb738de7cb5907421bdd6  isc/data/catalogue.json
 12c47003f91ba00f7e9d8d889e99724c730fb90e42590a2e90ff98bf56a85bb4  isc/data/indigenous-branches-pses-2024.json
 7c98bd4beedbbd93b24bbf086ff71ab6cfdca56b4f7c80015855641dda277c21  isc/data/isc-black-career-mobility-cta-annex-c-2019-2021.json
@@ -5628,8 +5628,8 @@ df840c7326fbb055e6dbe8e86dce045db462ce9c37160d9a312e2ae2f32df82f  women-femmes/d
 09623894070f223da8308a9630888e276b3fb1ef4ec0cfec20b5e1be15a666e9  dnd/data/caf/army-women-managed-occupations-fr.csv
 49aa61b5d8c561b796883686b9e852d7df2b6437fb0c56b3efe507abf6fc1e46  dnd/data/caf/experienced-discrimination-en.csv
 c6f4484af2808e21d278856c6708e5116b4fc1dbcc1c5f0b68058edbf16fe19c  dnd/data/caf/experienced-discrimination-fr.csv
-e2cc59e61fc69d3d81255b3a7f6d73356d62153bebcd58073bd74148ce880871  dnd/data/caf/hcits-hateful-incidents-en.csv
-130b1ce9a6701e36f6e9fbf4b13caab8801c69f86b547f6076e3163dfbb86ca8  dnd/data/caf/hcits-hateful-incidents-fr.csv
+4ed2e898670ed566c2a04d808c4399149f040535759b7a5f6ccf4b6f1a79f68d  dnd/data/caf/hcits-hateful-incidents-en.csv
+bb5abdd01e5809db55ce1258b1599a43631a6c9854511b577769b53e91c0258b  dnd/data/caf/hcits-hateful-incidents-fr.csv
 bd9e76cc8c58f825bbb2c027e0b1ef9ff409e9ecfd7ad35eed77b97e1bb42f76  dnd/data/caf/navy-representation-2025-en.csv
 4a3864fc383e3b0641868d688e5d5df69245d42f4682322982d9f0bd625c1244  dnd/data/caf/navy-representation-2025-fr.csv
 de523741e51d6bf894147ddde0ec99afbd68a7a950817a18a0aeb50b8858872d  dnd/data/caf/ombudsman-complaint-topics-en.csv
@@ -5656,3 +5656,7 @@ d87b28b514413f65f05d26547fe1b88d3cec75761857f7cae9d6189d93c72560  dnd/data/caf/e
 5cfdaf4322160257f35b89904f1feb66717571a6965ed248285dceb386580fa6  dnd/data/caf/oag-recruiting-annual-fr.csv
 6e3b24b42fc2c5264b195a254596376850c025480b02252a9ddeb9b54b1de80b  dnd/data/caf/ssmcaf-reporting-primary-reserve-en.csv
 7f361204947df2107e038b6c8820b5c295437e3c97530c184dd6950c5956d7f3  dnd/data/caf/ssmcaf-reporting-primary-reserve-fr.csv
+2347165d433d02be6cf99a838bdda58c4056eb6df917901fdec1975780ac9760  dnd/data/caf/hcits-case-status-en.csv
+ddd0ed8a8dc8464c64a1ab8935d51aa2735f499cd00ecd1781c558d300f9403e  dnd/data/caf/hcits-case-status-fr.csv
+00ac1b532d16baac9f075d71e5d5b9fa5902c21d5dd855ebf910e16e913f6b00  dnd/data/caf/hcits-reporting-lag-en.csv
+758e30617037d6f0c651b1c360ca9939e2daf034277a68953ad9ca54dd4d4600  dnd/data/caf/hcits-reporting-lag-fr.csv
