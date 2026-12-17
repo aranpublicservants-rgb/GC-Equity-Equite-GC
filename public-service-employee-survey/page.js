@@ -68,18 +68,24 @@ function measures(q,cell){const list=[];
  (fr()?q.af:q.a).forEach((a,i)=>list.push(['a'+i,a]));return list;}
 const index=m=>m==='pos'?7:m==='neg'?8:Number(m.slice(1));
 const measureName=()=>{const o=$('measure').selectedOptions[0];return o?o.textContent:'';};
-function csv(name,head,rows){const q=v=>{let s=String(v??'');if(/^[=@\t\r]/.test(s)||/^[+-](?![\d.]+$)/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
- const u=URL.createObjectURL(new Blob(['﻿'+[head,...rows].map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
- const a=el('a');a.href=u;a.download=name+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+let downloadOutcome=null;
+function downloadStatusText(ok){return window.GCEDownloads?window.GCEDownloads.statusText(ok?'downloadStarted':'downloadFailed',fr()?'fr':'en'):L(ok?'Download started.':'The download could not start.',ok?'Téléchargement commencé.':'Le téléchargement n’a pas pu commencer.');}
+function csv(name,head,rows,status){const q=v=>{let s=String(v??'');if(/^[=@\t\r]/.test(s)||/^[+-](?![\d.]+$)/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
+ const text='\ufeff'+[head,...rows].map(r=>r.map(q).join(',')).join('\r\n'),file=name+'.csv';
+ let ok=window.GCEDownloads?window.GCEDownloads.downloadText(file,text,'text/csv;charset=utf-8'):undefined;
+ if(ok===undefined){try{const u=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+  const a=el('a');a.href=u;a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);ok=true;}catch{ok=false;}}
+ downloadOutcome={file,ok};if(status)status.textContent=downloadStatusText(ok);}
 function table(caption,head,rows,opts){const wrap=el('div',null,'scroll');wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',caption);
  const tb=el('table');tb.append(el('caption',caption));const th=el('thead'),hr=el('tr');head.forEach(h=>{const c=el('th',h);c.scope='col';hr.append(c);});th.append(hr);tb.append(th);
  const body=el('tbody');rows.forEach((r,ri)=>{const tr=el('tr',null,opts?.ref?.(ri)?'ref':'');r.forEach((v,i)=>{const c=el(i===0?'th':'td',v);if(i===0)c.scope='row';
   if(i>0&&/^([+-]?\d+|–)$/.test(v))c.className='n';
   if(i===opts?.bar){c.className='barcell';const val=opts.values[ri];if(isNum(val)){const b=el('span',null,'bar');b.style.width=val+'%';b.setAttribute('aria-hidden','true');c.append(b);}}
   tr.append(c);});body.append(tr);});tb.append(body);wrap.append(tb);return wrap;}
-function output(host,caption,head,rows,opts,file){const btn=el('button',t('dl'),'gcw-btn');btn.type='button';
- btn.onclick=()=>csv(file,[L('Organization','Organisme'),L('Question','Question'),L('Measure','Mesure'),...head],rows.map(r=>[orgName(),opts.question,opts.measure,...r]));
- host.replaceChildren(table(caption,head,rows,opts),el('p'));host.lastChild.append(btn);}
+function output(host,caption,head,rows,opts,file){const btn=el('button',t('dl'),'gcw-btn');btn.type='button';btn.setAttribute('aria-label',t('dl')+': '+caption);
+ const status=el('span',downloadOutcome?.file===file+'.csv'?downloadStatusText(downloadOutcome.ok):'','gce-download-status');status.setAttribute('role','status');
+ btn.onclick=()=>csv(file,[L('Organization','Organisme'),L('Question','Question'),L('Measure','Mesure'),...head],rows.map(r=>[orgName(),opts.question,opts.measure,...r]),status);
+ host.replaceChildren(table(caption,head,rows,opts),el('p'));host.lastChild.append(btn,' ',status);}
 const say=(host,text)=>host.replaceChildren(el('p',text));
 
 async function history(token){
