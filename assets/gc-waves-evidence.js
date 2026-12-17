@@ -17,6 +17,7 @@
     wave4: "data/wave4-tbs-employers-2026-12/wave4-summary.json",
     wave5: "data/wave5-silos-fte-2026-12/wave5-summary.json",
     wave6: "data/wave6-historical-2026-12/wave6-summary.json",
+    pses2024careerService: "data/pses-2024-gc-0067-career-by-service.json",
     pses2022ee: "data/pses-2022-23-equity-2026-12/pses-2022-23-equity-summary.json",
     wave7: "data/wave7-pdfs-html-2026-12/wave7-summary.json",
     wave8: "data/wave8-pses-data-2026-12/wave8-summary.json",
@@ -643,7 +644,7 @@
           : "";
 
       const searchHtml =
-        (org22 ? rows1.length : baseRows.length) > 15
+        view.searchable !== false && (org22 ? rows1.length : baseRows.length) > 15
           ? '<div class="gce-wv-field"><label for="' +
             uid +
             '-q">' +
@@ -757,7 +758,7 @@
         sel1.addEventListener("change", () => {
           state.f1 = sel1.value;
           if (org22) focusAfterRender = "f1";
-          state.f2 = "__init__";
+          if (!view.preserveSecondFilter) state.f2 = "__init__";
           state.showAll = false;
           state.phoneRows = PHONE_ROWS;
           render();
@@ -825,7 +826,13 @@
         dlEl.addEventListener("click", () => {
           const rowsOut = filtered.map((r) => view.cols.map((_, idx) => rawExportVal(r[idx], fr)));
           const fname = "GC-Equity-" + entry.id + "-" + (fr ? "fr" : "en") + ".csv";
-          if (filtered.some(isQ1Flow)) {
+          if (view.filteredCsvBilingual === true) {
+            const headers = view.cols.flatMap(c => c.type === "text"
+              ? [c.en + " (EN)", c.fr + " (FR)"] : [c.en + " / " + c.fr]);
+            const bilingual = filtered.map(r => view.cols.flatMap((c, idx) => c.type === "text"
+              ? [rawExportVal(r[idx], false), rawExportVal(r[idx], true)] : [rawExportVal(r[idx], false)]));
+            downloadCsv("GC-Equity-" + entry.id + "-en-fr.csv", headers, bilingual);
+          } else if (filtered.some(isQ1Flow)) {
             const periodHeader = fr ? "Période des données" : "Reporting period";
             const qualified = rowsOut.map((row, idx) => [
               ...row, isQ1Flow(filtered[idx]) ? q1FlowLabel : ""
@@ -888,6 +895,32 @@
           }
         }
         if (entries.length) {
+          const scopedBlack = m.id === "pses-2022-23-black-by-organization" &&
+            m.getAttribute("data-gce-scope-group") === "Black employees" &&
+            !m.hasAttribute("data-gce-full-pses2022-organizations") && entries.length === 1 &&
+            entries[0].id === "pses2022_ee_orgs";
+          if (scopedBlack) {
+            const entry = entries[0];
+            entry.view = {
+              ...entry.view,
+              rows: entry.view.rows.filter(r => cellText(r[entry.view.filter2Col], false) === "Black employees"),
+              titleEn: "Black employees’ survey results by organization, 2022 to 2023",
+              titleFr: "Résultats du sondage auprès du personnel noir par organisme, 2022 à 2023",
+              subtitleEn: "Choose an organization to see selected published survey results for Black employees. The full dataset includes other employee groups and questions.",
+              subtitleFr: "Choisissez un organisme pour voir certains résultats publiés pour le personnel noir. Le jeu de données complet couvre d’autres groupes et questions.",
+              noteEn: "Counts are published responses to each question, not headcounts. Only those who requested measures were asked if any were put in place. Only those whose measures were put in place were asked if they were satisfied.",
+              noteFr: "Les nombres sont des réponses publiées pour chaque question, pas des effectifs. Seules les personnes ayant demandé des mesures ont indiqué si elles avaient été mises en place. Seules les personnes ayant obtenu des mesures ont indiqué si elles en étaient satisfaites.",
+              sourceLinks: [{
+                urlEn: "https://open.canada.ca/data/en/dataset/9f9501f3-8188-4386-87ba-50730a979044?res_page=2",
+                urlFr: "https://open.canada.ca/data/fr/dataset/9f9501f3-8188-4386-87ba-50730a979044?res_page=2&wbdisable=true",
+                labelEn: "Open data",
+                labelFr: "Données ouvertes"
+              }],
+              filterAllowAll: false,
+              barCol: null,
+              noVisual: true
+            };
+          }
           let org22;
           const orgEntry = m.hasAttribute("data-gce-full-pses2022-organizations") &&
             entries.find(entry => entry.id === "pses2022_ee_orgs");
