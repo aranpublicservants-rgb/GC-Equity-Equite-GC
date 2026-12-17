@@ -149,12 +149,15 @@
       }
     }
     const button=E("button",t.selected);button.type="button";button.id="ar1ee-csv";
+    button.setAttribute("aria-label",t.selected+": "+(t.title+" ("+year+", "+(fr?data.regions.get(region):region)+")"));
+    const dlStatus=E("span");dlStatus.setAttribute("role","status");dlStatus.className="gce-download-status";
     button.addEventListener("click",()=>{
-      const url=URL.createObjectURL(new Blob([csv(rows,lang)],{type:"text/csv;charset=utf-8"})), a=E("a");
-      a.href=url; a.download="GC-0213-historical-position-language-"+year+"-"+region.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"")+"-"+lang+".csv";
-      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+      const name="GC-0213-historical-position-language-"+year+"-"+region.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"")+"-"+lang+".csv",text=csv(rows,lang);
+      let ok=window.GCEDownloads?window.GCEDownloads.downloadText(name,text,"text/csv;charset=utf-8"):undefined;
+      if(ok===undefined){const url=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"})),a=E("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);ok=true;}
+      dlStatus.textContent=window.GCEDownloads?window.GCEDownloads.statusText(ok?"downloadStarted":"downloadFailed",lang):(fr?(ok?"Téléchargement commencé.":"Le téléchargement n’a pas pu commencer."):(ok?"Download started.":"The download could not start."));
     });
-    area.replaceChildren(fields,table,button);
+    area.replaceChildren(fields,table,button,dlStatus);
     if (["ar1ee-year","ar1ee-region","ar1ee-csv"].includes(previous)) document.getElementById(previous)?.focus({preventScroll:true});
   }
   async function start() {

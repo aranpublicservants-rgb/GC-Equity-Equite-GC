@@ -111,12 +111,15 @@
       label.scope="row";if(p.n===null)value.dataset.ar1bbHpHeld="";row.append(label,value);
     }
     const download=E("button",t.selected);download.type="button";download.id="ar1bb-hp-download";
+    download.setAttribute("aria-label",t.selected+": "+(t.activities[types.indexOf(activity)]+" ("+year+", "+(fr?data.regions.get(region):region)+")"));
+    const dlStatus=E("span");dlStatus.setAttribute("role","status");dlStatus.className="gce-download-status";
     download.addEventListener("click",()=>{
-      const url=URL.createObjectURL(new Blob([output(rows)],{type:"text/csv;charset=utf-8"})),a=E("a");a.href=url;
-      a.download="GC-0210-"+(activity===types[0]?"hiring":"promotions")+"-"+year+"-"+region.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"")+"-"+lang+".csv";
-      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      const name="GC-0210-"+(activity===types[0]?"hiring":"promotions")+"-"+year+"-"+region.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"")+"-"+lang+".csv",text=output(rows);
+      let ok=window.GCEDownloads?window.GCEDownloads.downloadText(name,text,"text/csv;charset=utf-8"):undefined;
+      if(ok===undefined){const url=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"})),a=E("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);ok=true;}
+      dlStatus.textContent=window.GCEDownloads?window.GCEDownloads.statusText(ok?"downloadStarted":"downloadFailed",lang):(fr?(ok?"Téléchargement commencé.":"Le téléchargement n’a pas pu commencer."):(ok?"Download started.":"The download could not start."));
     });
-    area.replaceChildren(filters,table,download);
+    area.replaceChildren(filters,table,download,dlStatus);
     if(/^ar1bb-hp-(activity|year|region|download)$/.test(focused??""))document.getElementById(focused)?.focus({preventScroll:true});
   }
   async function start(){

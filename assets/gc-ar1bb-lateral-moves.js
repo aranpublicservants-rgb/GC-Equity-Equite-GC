@@ -90,11 +90,15 @@
     const body=table.createTBody(),n=new Intl.NumberFormat(fr?"fr-CA":"en-CA");
     for(const row of rows){const tr=body.insertRow(),h=E("th",row[fr?4:3]),c=E("td",n.format(Number(row[7])));h.scope="row";tr.append(h,c);}
     const btn=E("button",t.dl);btn.id="ar1bb-moves-download";btn.type="button";
+    btn.setAttribute("aria-label",t.dl+": "+(t.heading+" ("+year+", "+(fr?data.regions.get(state.region):state.region)+")"));
+    const dlStatus=E("span");dlStatus.setAttribute("role","status");dlStatus.className="gce-download-status";
     btn.addEventListener("click",()=>{
-      const url=URL.createObjectURL(new Blob([output(rows)],{type:"text/csv;charset=utf-8"})),a=E("a");
-      a.href=url;a.download="GC-0210-lateral-downward-"+year+"-"+state.region.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"")+"-"+lang+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+      const name="GC-0210-lateral-downward-"+year+"-"+state.region.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"")+"-"+lang+".csv",text=output(rows);
+      let ok=window.GCEDownloads?window.GCEDownloads.downloadText(name,text,"text/csv;charset=utf-8"):undefined;
+      if(ok===undefined){const url=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"})),a=E("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);ok=true;}
+      dlStatus.textContent=window.GCEDownloads?window.GCEDownloads.statusText(ok?"downloadStarted":"downloadFailed",lang):(fr?(ok?"Téléchargement commencé.":"Le téléchargement n’a pas pu commencer."):(ok?"Download started.":"The download could not start."));
     });
-    area.replaceChildren(controls,table,btn);
+    area.replaceChildren(controls,table,btn,dlStatus);
     restore();
   }
   async function start(){
