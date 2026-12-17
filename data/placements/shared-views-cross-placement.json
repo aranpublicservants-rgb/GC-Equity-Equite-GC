@@ -10,6 +10,21 @@
   },
   "duty-to-accommodate/index.html": {
    "before": "accessibility"
+  },
+  "career-development/index.html": {
+   "before": "resources"
+  },
+  "career-development/index-fr.html": {
+   "before": "resources"
+  },
+  "racism-hazard-prevention/index.html": {
+   "before": "controls"
+  },
+  "racism-hazard-prevention/index-fr.html": {
+   "before": "controls"
+  },
+  "recourse/index.html": {
+   "before": "directorysection"
   }
  },
  "placements": [
