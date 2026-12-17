@@ -88,7 +88,7 @@
   if (!section || !script) return;
   const source = new URL("../data/psc/ar1b.csv", script.src);
   const mount = section.querySelector("[data-ar1b-reader]");
-  const state = {loaded: null, year: "", started: false, failed: false};
+  const state = {loaded: null, year: "", started: false, failed: false, downloadStatus: ""};
   const E = (tag, text = "") => Object.assign(document.createElement(tag), {textContent: text});
   function render() {
     const lang = document.documentElement.lang.toLowerCase().startsWith("fr") ? "fr" : "en", t = copy[lang];
@@ -130,14 +130,23 @@
     }
     const button = E("button", t.selected);
     button.id = "ar1b-year-csv"; button.type = "button";
+    button.setAttribute("aria-label", t.selected + ": " + t.title + " (" + year + ")");
+    const dlStatus = E("span", state.downloadStatus);
+    dlStatus.setAttribute("role", "status"); dlStatus.className = "gce-download-status";
     button.addEventListener("click", () => {
-      const url = URL.createObjectURL(new Blob([csv(rows, year, lang)], {type: "text/csv;charset=utf-8"}));
-      const anchor = E("a");
-      anchor.href = url; anchor.download = "GC-0185-regional-" + year + "-" + lang + ".csv";
-      document.body.append(anchor); anchor.click(); anchor.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      const name = "GC-0185-regional-" + year + "-" + lang + ".csv", text = csv(rows, year, lang);
+      let ok = window.GCEDownloads ? window.GCEDownloads.downloadText(name, text, "text/csv;charset=utf-8") : undefined;
+      if (ok === undefined) {
+        const url = URL.createObjectURL(new Blob([text], {type: "text/csv;charset=utf-8"}));
+        const anchor = E("a");
+        anchor.href = url; anchor.download = name;
+        document.body.append(anchor); anchor.click(); anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000); ok = true;
+      }
+      state.downloadStatus = window.GCEDownloads ? window.GCEDownloads.statusText(ok ? "downloadStarted" : "downloadFailed", lang) : (lang === "fr" ? (ok ? "Téléchargement commencé." : "Le téléchargement n’a pas pu commencer.") : (ok ? "Download started." : "The download could not start."));
+      dlStatus.textContent = state.downloadStatus;
     });
-    mount.replaceChildren(label, table, button);
+    mount.replaceChildren(label, table, button, dlStatus);
     if (previousId === picker.id || previousId === button.id) document.getElementById(previousId)?.focus({preventScroll: true});
   }
   async function start() {

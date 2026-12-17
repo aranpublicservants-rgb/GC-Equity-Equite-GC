@@ -1,0 +1,34 @@
+name: T19-001 Staffing AR1 remainder downloads
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/t19-staffing-ar1-remainder-downloads.yml'
+      - 'assets/download-helper.js'
+      - 'assets/gc-ar1aa-regional-transitions.js'
+      - 'assets/gc-ar1b-hiring-population.js'
+      - 'assets/gc-ar1p-historical-occupations.js'
+      - 'assets/gc-ar1q-staffing.js'
+      - 'assets/gc-ar1t-historical-recruitment.js'
+      - 'gc-ar1-staffing.js'
+      - 'staffing.html'
+      - 'tests/staffing-ar1-remainder-downloads.cjs'
+permissions:
+  contents: read
+jobs:
+  downloads:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the pinned Chromium test runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx --no-install playwright install --with-deps chromium
+      - name: Verify remaining staffing AR1 downloads in English and French
+        run: node tests/staffing-ar1-remainder-downloads.cjs
