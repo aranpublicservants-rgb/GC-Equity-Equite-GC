@@ -61,13 +61,25 @@ def read_csv(rel):
         return list(csv.reader(f))
 
 
-def table_html(rows, caption, label):
+def table_html(rows, caption, label, publisher_variance=None):
     head, body = rows[0], rows[1:]
     out = [f'<div class="table-scroll" tabindex="0" role="region" aria-label="{e(label)}"><table><caption>{e(caption)}</caption><thead><tr>']
     out += [f'<th scope="col">{e(h)}</th>' for h in head]
     out.append('</tr></thead><tbody>')
+    marked = 0
     for r in body:
-        out.append('<tr><th scope="row">' + e(r[0]) + '</th>' + ''.join(f'<td>{e(v)}</td>' for v in r[1:]) + '</tr>')
+        cells = []
+        for col, v in enumerate(r[1:], 1):
+            if publisher_variance and col == 1 and r[0] == publisher_variance['row']:
+                if v != publisher_variance['value']:
+                    raise ValueError('Publisher variance value changed; update the source note')
+                cells.append(f'<td aria-describedby="{e(publisher_variance["id"])}">{e(v)}<sup>*</sup></td>')
+                marked += 1
+            else:
+                cells.append(f'<td>{e(v)}</td>')
+        out.append('<tr><th scope="row">' + e(r[0]) + '</th>' + ''.join(cells) + '</tr>')
+    if publisher_variance and marked != 1:
+        raise ValueError('Expected exactly one affected publisher variance cell')
     out.append('</tbody></table></div>')
     return ''.join(out)
 
@@ -95,9 +107,34 @@ def render(dept, section, lang):
         out.append(f'<section class="gce-organization-source-table" data-source="{e(src)}" '
                    f'style="border-top:2px solid #b23844;margin-top:1.2rem;padding-top:.8rem" id="{a}-ee-2024-25-{t["id"]}-{lang}">')
         out.append(f'<h4>{e(cap)}</h4>')
+        variance = None
+        if src == 'GC-0421' and t['id'] == 't4-representation-by-eeog':
+            variance = {
+                'id': f'cer-t4-publisher-variance-{lang}',
+                'row': {'en': '04: Semi-Professionals & Technicians', 'fr': '04 : Semi-professionnels et techniciens'}[lang],
+                'value': {'en': '39', 'fr': '31'}[lang],
+                'original_note': {
+                    'en': 'The total for group 04 is 39 in the English report and 31 in the French report. Both are shown as published.',
+                    'fr': 'Le total de la catégorie 04 est de 39 dans le rapport anglais et de 31 dans le rapport français. Les deux sont présentés tels que publiés.'
+                }[lang],
+                'note': {
+                    'en': '* Published source difference: the English report gives 39 employees in group 04 and the French report gives 31. Both report a total workforce of 596; the occupational-group counts sum to 596 in English and 588 in French. Both values are retained as published, not averaged or silently corrected.',
+                    'fr': '* Divergence entre les sources publiées : le rapport anglais indique 39 employés dans la catégorie 04 et le rapport français en indique 31. Les deux indiquent un effectif total de 596; la somme des effectifs par catégorie professionnelle est de 596 en anglais et de 588 en français. Les deux valeurs sont conservées telles que publiées, sans moyenne ni correction silencieuse.'
+                }[lang],
+            }
         if t['notes']:
-            out.append('<ul class="note">' + ''.join(f'<li>{e(n[lang])}</li>' for n in t['notes']) + '</ul>')
-        out.append(table_html(rows, cap, cap))
+            notes = []
+            marked_notes = 0
+            for n in t['notes']:
+                if variance and n[lang] == variance['original_note']:
+                    notes.append(f'<li id="{e(variance["id"])}">{e(variance["note"])}</li>')
+                    marked_notes += 1
+                else:
+                    notes.append(f'<li>{e(n[lang])}</li>')
+            if variance and marked_notes != 1:
+                raise ValueError('Expected exactly one CER publisher variance note')
+            out.append('<ul class="note">' + ''.join(notes) + '</ul>')
+        out.append(table_html(rows, cap, cap, variance))
         out.append(f'<p class="source">{e(w["source"])}{" :" if lang == "fr" else ":"} {e(dept["name"][lang])}, {e(dept["report"][lang])}. '
                    f'<a href="{e(dept["sources"][lang])}">{e(w["page"])}</a> · '
                    f'<a href="../{e(orig["path"])}" download>{e(w["orig"])} ({e(orig["format"])})</a> · '
