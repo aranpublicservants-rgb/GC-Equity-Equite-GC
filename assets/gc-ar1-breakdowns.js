@@ -66,7 +66,7 @@ function mount(host,{organization='',fixedOrganization=Boolean(organization),lan
  if(mounts.has(host))return mounts.get(host);
  if(!script?.src||new URL(script.src).origin!==location.origin)throw Error('Unapproved source origin');
  const root=new URL('../',script.src);
- let index=lang?.startsWith('fr')?1:0, mode='', token=0, busy=false, failed=false, shown=[],org=organization,year='',region='',program='';
+ let index=lang?.startsWith('fr')?1:0, mode='', token=0, busy=false, failed=false, shown=[],org=organization,year='',region='',program='',downloadStatus='';
  const cache=new Map(),downloads=new Map();let displayMode='';
  const t=(en,fr)=>index?fr:en;
  function el(tag,parent,txt){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;parent.append(n);return n;}
@@ -75,6 +75,7 @@ function mount(host,{organization='',fixedOrganization=Boolean(organization),lan
  filters.className='gce-wv-controls';citation.className='gce-wv-note';
  status.setAttribute('role','status');tableHost.className='gce-wv-scroll cta-scroll table-scroll';
  const button=el('button',wrap);button.type='button';button.className='gce-wv-btn secondary';
+ const dlStatus=el('span',wrap);dlStatus.className='gce-download-status';dlStatus.setAttribute('role','status');
  const controls={};
  for(const k of ['org','year','region','program']){const l=el('label',filters),n=el('span',l),s=el('select',l);controls[k]={l,n,s};}
  const option=(value,text)=>new Option(text,value);
@@ -84,7 +85,7 @@ function mount(host,{organization='',fixedOrganization=Boolean(organization),lan
   labText.textContent=t('Staffing breakdown ','Ventilation de la dotation ');
   type.setAttribute('aria-label',labText.textContent.trim());
   type.replaceChildren(option('',t('Choose a breakdown','Choisir une ventilation')),option('regional',t('Staffing activities by region','Activités de dotation par région')),option('student',t('Student hiring by program and region','Embauche étudiante selon le programme et la région')));type.value=mode;
-  button.textContent=t('Download this selection (CSV)','Télécharger cette sélection (CSV)');button.hidden=true;shown=[];tableHost.tabIndex=-1;tableHost.removeAttribute('role');tableHost.removeAttribute('aria-label');tableHost.replaceChildren();citation.replaceChildren();
+  button.textContent=t('Download this selection (CSV)','Télécharger cette sélection (CSV)');button.hidden=true;button.removeAttribute('aria-label');dlStatus.hidden=true;dlStatus.textContent=downloadStatus?window.GCEDownloads?window.GCEDownloads.statusText(downloadStatus,t('en','fr')):t(downloadStatus==='downloadStarted'?'Download started.':'The download could not start.',downloadStatus==='downloadStarted'?'Téléchargement commencé.':'Le téléchargement n’a pas pu commencer.'):'';shown=[];tableHost.tabIndex=-1;tableHost.removeAttribute('role');tableHost.removeAttribute('aria-label');tableHost.replaceChildren();citation.replaceChildren();
   const rows=cache.get(mode);filters.hidden=!rows;controls.program.l.hidden=mode!=='student';
   if(!mode){status.textContent='';return;}
   el('span',citation,t('Public Service Commission of Canada: ','Commission de la fonction publique du Canada : '));
@@ -115,7 +116,8 @@ function mount(host,{organization='',fixedOrganization=Boolean(organization),lan
   table.className='gce-wv-table';tableHost.tabIndex=0;tableHost.setAttribute('role','region');tableHost.setAttribute('aria-label',caption.textContent);
   for(const key of columns(displayMode)){const h=el('th',tr,names[key][index]);h.scope='col';}
   const body=el('tbody',table);for(const row of shown){const tr=el('tr',body);for(const v of values(row,displayMode,index))el('td',tr,v);}
-  button.hidden=false;
+  button.setAttribute('aria-label',t('Download this selection (CSV)','Télécharger cette sélection (CSV)')+': '+caption.textContent);
+  button.hidden=false;dlStatus.hidden=false;
  }
  async function choose(next){
   if(next&&!Object.hasOwn(paths,next))return;
@@ -143,7 +145,19 @@ function mount(host,{organization='',fixedOrganization=Boolean(organization),lan
  controls.year.s.onchange=()=>{year=controls.year.s.value;region='';program='';render();};
  controls.region.s.onchange=()=>{region=controls.region.s.value;program='';render();};
  controls.program.s.onchange=()=>{program=controls.program.s.value;render();};
- button.onclick=()=>{if(!shown.length)return;const url=URL.createObjectURL(new Blob([csv(shown,displayMode,t('en','fr'))],{type:'text/csv;charset=utf-8'}));const a=el('a',wrap);a.href=url;a.download=paths[displayMode][0]+'-'+t('selection','selection-fr')+'.csv';a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);};
+ button.onclick=()=>{
+  if(!shown.length)return;
+  const name=paths[displayMode][0]+'-'+t('selection','selection-fr')+'.csv',text=csv(shown,displayMode,t('en','fr'));
+  let ok=window.GCEDownloads?window.GCEDownloads.downloadText(name,text,'text/csv;charset=utf-8'):undefined;
+  if(ok===undefined){
+   const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+   const a=el('a',wrap);a.href=url;a.download=name;a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),1500);ok=true;
+  }
+  downloadStatus=ok?'downloadStarted':'downloadFailed';
+  dlStatus.textContent=window.GCEDownloads?window.GCEDownloads.statusText(downloadStatus,t('en','fr')):t(ok?'Download started.':'The download could not start.',ok?'Téléchargement commencé.':'Le téléchargement n’a pas pu commencer.');
+  dlStatus.hidden=false;
+ };
  const api={setLanguage(next){const i=next?.startsWith('fr')?1:0;if(i!==index){index=i;render();}},destroy(){++token;wrap.remove();mounts.delete(host);}};
  mounts.set(host,api);render();return api;
 }
