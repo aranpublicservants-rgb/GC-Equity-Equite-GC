@@ -365,7 +365,7 @@ function renderRecord(){
  $('cta-record').innerHTML='<div class="cta-card"><h3 id="cta-record-name" tabindex="-1">'+esc(name(o))+'</h3>'+(emp?'<p class="cta-small">'+esc(emp)+'</p>':'')+frNote()+'<p class="cta-small">'+esc(tr('Summaries are short. Read the original document for the full text.','Les résumés sont brefs. Consultez le document original pour le texte intégral.'))+'</p></div>'+
   '<div class="cta-two">'+letterCard(o)+saCard(o)+'</div>'+
   '<div class="cta-card" id="cta-results"><h3>'+esc(tr('What the published data show for this organization','Ce que montrent les données publiées pour cette organisation'))+'</h3>'+repTable(o)+checksBlock(o)+surveyTable(o,'pses')+surveyTable(o,'snps')+planBlock(o)+
-   (o.notes?'<h4>'+esc(tr('Other details from the documents','Autres précisions tirées des documents'))+'</h4><p lang="en">'+esc(o.notes)+'</p>':'')+
+   (o.notes?'<h4>'+esc(tr('Other details from the documents','Autres précisions tirées des documents'))+'</h4>'+(fr()&&o.notes_fr?'<p>'+esc(o.notes_fr)+'</p>':'<p lang="en">'+esc(o.notes)+'</p>'):'')+
    '<div class="cta-btnrow">'+explorerLink+'</div></div>';
 }
 

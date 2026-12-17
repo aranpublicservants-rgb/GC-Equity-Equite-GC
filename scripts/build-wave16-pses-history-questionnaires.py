@@ -233,6 +233,8 @@ def questionnaire_view(reg):
         ],
         "rows": out, "labelCol": 2,
         "filterCol": 0, "filterLabelEn": "Survey", "filterLabelFr": "Sondage", "filterDefault": QUESTIONNAIRES[-1][1],
+        # Question wording and answer-option codes, not measures: no chart.
+        "noVisual": True,
     }
     return view
 

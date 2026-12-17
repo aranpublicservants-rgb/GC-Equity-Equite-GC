@@ -75,7 +75,7 @@ const diff=(a,b)=>(a==null||b==null)?null:Math.round((a-b)*10)/10;
 const g=()=>GROUPS.find(x=>x.key===state.group);
 const gname=x=>tr(x.en,x.fr);
 const el=(tag,attrs,...kids)=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null)continue;if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v);}for(const k of kids){if(k!=null)e.append(k);}return e;};
-const quote=x=>{const s=String(x??'');return /^[=+\-@\t\r]/.test(s)?'"\''+s.replaceAll('"','""')+'"':'"'+s.replaceAll('"','""')+'"';};
+const quote=x=>{if(typeof x==='number'&&Number.isFinite(x))return '"'+String(x)+'"';const s=String(x??'');return /^[=+\-@\t\r]/.test(s)?'"\''+s.replaceAll('"','""')+'"':'"'+s.replaceAll('"','""')+'"';};
 function save(name,rows){const text=rows.map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n';const href=URL.createObjectURL(new Blob(['﻿',text],{type:'text/csv;charset=utf-8'}));const a=el('a',{href,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);}
 function saveSvg(name,svg){const href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));const a=el('a',{href,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -228,8 +228,19 @@ function trendCsv(){
 
 /* Organizations */
 function orgInfo(name){const o=nameIndex[name];return {label:o?tr(o.en,o.fr):name,path:o?o.path:null};}
+function womenDeptRecord(name,year){
+ if(year!=='2025')return null;
+ const record=T.orgs[name];
+ if(!record)return null;
+ // Use the publisher's exact year-specific label, not a fuzzy organization match.
+ const label=record.labels?.[year]||name;
+ const candidate=W.orgs[name]||W.orgs[label];
+ if(!candidate)return null;
+ const populations=['i','d','v','b'].map(c=>record[c]?.[year]?.[0]).filter(v=>v!=null);
+ return populations.length&&populations.every(v=>v===candidate.population)?candidate:null;
+}
 function deptCell(name,code,year){
- if(code==='w'){const w=W.orgs[name];if(year!=='2025')return {na:tr('2025 only on this site','2025 seulement sur ce site')};if(!w)return {na:tr('Not in the table','Absent du tableau')};if(typeof w.representation!=='number')return {na:tr('Suppressed by Treasury Board (*)','Valeur supprimée par le Conseil du Trésor (*)'),pop:w.population};return {rep:w.representation,wfa:w.wfa,gap:diff(w.representation,w.wfa),count:w.count,pop:w.population,publishedGap:w.publishedGap};}
+ if(code==='w'){const w=womenDeptRecord(name,year);if(year!=='2025')return {na:tr('2025 only on this site','2025 seulement sur ce site')};if(!w)return {na:tr('Not in the table','Absent du tableau')};if(typeof w.representation!=='number')return {na:tr('Suppressed by Treasury Board (*)','Valeur supprimée par le Conseil du Trésor (*)'),pop:w.population};return {rep:w.representation,wfa:w.wfa,gap:diff(w.representation,w.wfa),count:w.count,pop:w.population,publishedGap:w.publishedGap};}
  const rec=T.orgs[name]?.[code]?.[year];
  if(!rec)return {na:tr('Not in the table','Absent du tableau')};
  const rep=rec[2],wfa=code==='b'?null:rec[3];
@@ -250,6 +261,10 @@ function deptRows(){
  return rows;
 }
 function groupByDept(c){return GROUPS.find(x=>x.dept===c);}
+function deptTotalRow(){
+ const name='Public Service',record=T.orgs[name];if(!record)return null;
+ return {name,info:{label:tr('Core public administration, all organizations','Administration publique centrale, toutes les organisations')},pop:record.i?.[state.year]?.[0],cells:Object.fromEntries(DEPT_GROUPS.map(c=>[c,deptCell(name,c,state.year)]))};
+}
 function renderDepartments(){
  const x=g(),code=x.dept;
  const ys=$('bf-dept-year');const years=Object.keys(T.wfa_basis).sort().reverse();
@@ -271,10 +286,8 @@ function renderDepartments(){
   if(v.noBench)return el('td',{class:'num'+(c===code?' bf-sel':'')},pct(v.rep),el('span',{class:'bf-sub',text:tr('No benchmark','Aucune référence')}));
   if(v.gap==null)return el('td',{class:'num'+(c===code?' bf-sel':'')},pct(v.rep),el('span',{class:'bf-sub',text:tr('Availability not published','Disponibilité non publiée')}));
   return el('td',{class:'num '+band(v.gap)+(c===code?' bf-sel':'')},el('strong',{text:pts(v.gap)}),el('span',{class:'bf-sub',text:pct(v.rep)+' / '+pct(v.wfa)}));};
- const total='Public Service';
- if(T.orgs[total]){const cells=Object.fromEntries(DEPT_GROUPS.map(c=>[c,c==='w'?(state.year==='2025'?{rep:stage('representation').values.women,wfa:stage('wfa').values.women,gap:diff(stage('representation').values.women,stage('wfa').values.women)}:{na:tr('2025 only on this site','2025 seulement sur ce site')}):deptCell(total,c,state.year)]));
-  const pop=T.orgs[total].i?.[state.year]?.[0];
-  body.append(el('tr',{class:'bf-total'},el('th',{scope:'row',text:tr('Core public administration, all organizations','Administration publique centrale, toutes les organisations')}),el('td',{class:'num',text:pop!=null?int(pop):''}),...DEPT_GROUPS.map(c=>cellNode(c,cells[c]))));}
+ const total=deptTotalRow();
+ if(total)body.append(el('tr',{class:'bf-total'},el('th',{scope:'row',text:total.info.label}),el('td',{class:'num',text:total.pop!=null?int(total.pop):''}),...DEPT_GROUPS.map(c=>cellNode(c,total.cells[c]))));
  for(const r of rows){
   const th=el('th',{scope:'row'});
   if(r.info.path)th.append(el('a',{href:local(r.info.path),text:r.info.label}));else th.append(r.info.label);
@@ -282,7 +295,7 @@ function renderDepartments(){
  }
  const below=rows.filter(r=>r.cells[code].gap!=null&&r.cells[code].gap<0).length;
  $('bf-dept-status').textContent=code==='b'?tr(`${rows.length} organizations shown, in alphabetical order. Black employees have no published workforce availability, so there is no gap to sort by.`,`${rows.length} organisations affichées, par ordre alphabétique. Il n’existe pas de disponibilité publiée pour les employés noirs; il n’y a donc pas d’écart pour trier.`):(code==='w'&&state.year!=='2025')?tr(`${rows.length} organizations shown. Choose 2025 to sort by women’s results.`,`${rows.length} organisations affichées. Choisissez 2025 pour trier selon les résultats des femmes.`):tr(`${rows.length} organizations shown. ${below} are below availability for ${gname(x)}, sorted from the furthest below.`,`${rows.length} organisations affichées. ${below} sont sous la disponibilité pour le groupe ${gname(x)}, triées de la plus éloignée à la moins éloignée.`);
- $('bf-dept-note').textContent=T.notes.map(n=>tr(n.en,n.fr)).join(' ')+' '+tr('Each cell shows the calculated difference, then representation / availability as published. Small organizations can move several points with a few employees, so check the number of employees before drawing conclusions.','Chaque cellule présente l’écart calculé, puis la représentation et la disponibilité publiées. Dans les petites organisations, quelques employés peuvent faire varier le résultat de plusieurs points; vérifiez donc le nombre d’employés avant de tirer des conclusions.');
+ $('bf-dept-note').textContent=T.notes.map(n=>tr(n.en,n.fr)).join(' ')+' '+tr('Each cell shows the calculated difference, then representation / availability as published. The all-organizations total remains visible and is included in the CSV even when you filter the organization rows. Small organizations can move several points with a few employees, so check the number of employees before drawing conclusions.','Chaque cellule présente l’écart calculé, puis la représentation et la disponibilité publiées. Le total de l’ensemble des organisations demeure visible et figure dans le fichier CSV même lorsque vous filtrez les lignes des organisations. Dans les petites organisations, quelques employés peuvent faire varier le résultat de plusieurs points; vérifiez donc le nombre d’employés avant de tirer des conclusions.');
  const src=$('bf-dept-source');src.replaceChildren(tr('Source: Treasury Board of Canada Secretariat, representation by department or agency with departmental workforce availability: ','Source : Secrétariat du Conseil du Trésor du Canada, représentation par ministère ou organisme avec la disponibilité propre à chaque organisation : '));
  const frBase='https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/';
  const frSlugs={i:'representation-autochtones-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active',d:'representation-personnes-handicapees-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active',v:'representation-membres-minorites-visibles-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active',b:'repartition-employes-fonction-publique-canada-sous-groupe-designe-ministere-membres-minorites-visibles',w:'representation-femmes-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active'};
@@ -294,6 +307,7 @@ function renderDepartments(){
 }
 function deptCsv(){
  const x=g(),rows=deptRows();
+ const total=deptTotalRow();if(total)rows.unshift(total);
  const head=[tr('Organization','Organisation'),tr('As of March 31','Au 31 mars'),tr('Employees','Employés')];
  for(const c of DEPT_GROUPS){const n=gname(groupByDept(c));head.push(n+tr(': employees in group',' : employés du groupe'),n+tr(': representation (%)',' : représentation (%)'),n+tr(': workforce availability (%)',' : disponibilité (%)'),n+tr(': difference (points, calculated by GC Equity)',' : écart (points, calculé par Équité GC)'),n+tr(': status',' : statut'));}
  head.push(tr('Workforce availability basis','Base de la disponibilité'));

@@ -38,7 +38,7 @@ const server=http.createServer(async(req,res)=>{
     assert.equal(await chart.locator('.dv-svg').isVisible(),false);
    }else assert.ok(await chart.locator('.dv-svg').isVisible());
    const [csv]=await Promise.all([page.waitForEvent('download'),chart.locator('.dv-downloads>button').click()]);
-   assert.equal(csv.suggestedFilename(),'gc-equity-chart-rows.csv');
+   assert.match(csv.suggestedFilename(),lang==='fr'?/-lignes-filtrees-fr\.csv$/:/-filtered-rows-en\.csv$/);
    assert.match(await readFile(await csv.path(),'utf8'),/2025|Repr.sentation/i);
    await chart.locator('.dv-reading-options>summary').click();
    await chart.locator('.dv-reading-options .dv-views button').nth(2).click();
