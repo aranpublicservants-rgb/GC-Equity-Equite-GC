@@ -1,13 +1,19 @@
 # G16 statistical regression coverage
-Original source: the G16 reusable statistical test cases sheet linked in fixtures/g16-base-cases.json. All 22 specifications are preserved verbatim. TC-23 through TC-30 belong to the separately coordinated supplemental assignment. Do not use this file as a claim that any hold was lifted.
+All 22 original specifications remain verbatim in fixtures/g16-base-cases.json. This candidate adds source/static-reader assertions. TC-23 through TC-30 are a separate assignment. No change to production or holds.
 
-| Case | Executable coverage in this candidate | Remaining |
+| Case | Executable coverage | Remaining |
 | --- | --- | --- |
-| 01, 03, 05 | Real pinned branch rows through production homepage helper in EN/FR; existing widget and branch-equity browser tests | Live deployment check |
-| 02 | Original workbook CSV, exact 72/72/0 fixture | Display and export verification |
-| 04 | Existing all-row source gate and EN/FR branch widget browser tests | Additional downstream charts/rankings, live verification |
-| 07, 21 | Exact CBSA CSV blank 2025-26 and published 2024-25; no inferred zeros | Rendered FTE table and browser download, other departments |
-| 12 | Existing EN/FR 390px and 1280px branch state browser coverage | Live verification |
-| 06, 08-11, 13-20, 22 | Specification only, not executed by this workflow | Targeted automated assertions and live checks |
+| 01, 03, 05 | Real pinned branch rows through production homepage helper in EN/FR | Live rendering and exports |
+| 02 | Original workbook CSV, exact 72/72/0 fixture | Display and export |
+| 04, 12 | Existing branch-anscount-states workflow has all-row gate and bilingual phone/desktop tests; reused, not duplicated | Additional downstream charts and live checks |
+| 07, 21 | CBSA exact CSV 2024-25 and missing 2025-26 | Rendered FTE and download, other departments |
+| 08, 20 | Original Black/Indigenous workbook rows, blanks; Indigenous bilingual variance note | Black authoritative page and companion provenance, no lift of H05 |
+| 10 | WAGE bilingual note: two distinct series and denominator | Rendered page |
+| 11 | Indigenous bilingual source variance and response-count note | All four authoritative rendered values including Q87 |
+| 13, 17 | HICC bilingual headcount note, original embedded WFA series | DRR comparison, HICC census-vintage annotation and live checks |
+| 15 | Bilingual advertisement source-note assertions | Staffing rendered UI |
+| 18 | Health Canada reporting-break and IAAC population notes in both languages | Rendered page |
+| 19 | CBSA bilingual benchmark and count-gap notes plus exact arithmetic | Rendered page |
+| 06, 09, 14, 16, 22 | Specifications retained only | Targeted executable coverage |
 
-No production reader, source values, source hold, catalogue, search code, or generated checksum change. A queued workflow is not a pass. Revisions to official source editions require an explicit fixture update with provenance rather than weakening assertions. CI is candidate verification only, never live certification.
+The G16 job executes only new source/static-reader checks; the existing H04 browser workflow stays unchanged. Do not duplicate the browser job. A passing static check is not live publication certification or a substitute for rendered checks. If official source editions change, update fixtures with provenance rather than weakening assertions.
