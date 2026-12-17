@@ -5,8 +5,8 @@ const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 
 const labels = {
- en:{group:'Group', category:'Department', replacement:'Region', measure:'Representation (%)', guide:'View chart', more:'More chart options', filter:'Filter chart rows', csv:'Download chart rows (CSV)'},
- fr:{group:'Groupe', category:'Ministère', replacement:'Région', measure:'Représentation (%)', guide:'Afficher le graphique', more:'Autres options du graphique', filter:'Filtrer les lignes du graphique', csv:'Télécharger les lignes du graphique (CSV)'}
+ en:{group:'Group', category:'Department', replacement:'Region', measure:'Representation (%)', guide:'View chart', more:'More chart options', filter:'Filter chart rows', csv:'Download filtered rows (CSV)'},
+ fr:{group:'Groupe', category:'Ministère', replacement:'Région', measure:'Représentation (%)', guide:'Afficher le graphique', more:'Autres options du graphique', filter:'Filtrer les lignes du graphique', csv:'Télécharger les lignes filtrées (CSV)'}
 };
 const values = [['Women','Finance','10%'], ['Women','Health','20%'], ['Men','Finance','30%']];
 const asset = process.argv[2] || path.join(__dirname,'../assets/data-visuals.js');
@@ -21,10 +21,10 @@ const server = createServer((req,res)=>{
  res.setHeader('content-type','text/html;charset=utf-8').end(`<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script defer src="/assets/data-visuals.js"></script><main><h1>Chart fixture</h1><section><h2>Published rows</h2><table><caption>Representation</caption><thead><tr><th>${l.group}</th><th>${l.category}</th><th>${l.measure}</th></tr></thead><tbody>${values.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></section><button id="outside">Outside chart</button></main></html>`);
 });
 const active = loc=>loc.evaluate(el=>el===document.activeElement);
-async function download(page,button){
+async function download(page,button,lang){
  await button.focus();
  const [file] = await Promise.all([page.waitForEvent('download'),page.keyboard.press('Enter')]);
- assert.equal(file.suggestedFilename(),'gc-equity-chart-rows.csv');
+ assert.equal(file.suggestedFilename(),lang==='fr'?'gc-equity-representation-lignes-filtrees-fr.csv':'gc-equity-representation-filtered-rows-en.csv');
  return readFileSync(await file.path(),'utf8');
 }
 async function refresh(page,control,schema){
@@ -59,14 +59,14 @@ async function refresh(page,control,schema){
     await page.keyboard.press('End');
     assert.equal(await dropdown.inputValue(),'Health');
     const csv=widget.getByRole('button',{name:l.csv,exact:true});
-    const before=await download(page,csv);
+    const before=await download(page,csv,lang);
     assert.equal(before,'\ufeff'+[l.group,l.category,l.measure].map(x=>'"'+x+'"').join(',')+'\r\n"Women","Health","20%"');
     await dropdown.focus();
     await refresh(page,dropdown);
     assert.equal(await dropdown.inputValue(),'Health');
     assert.equal(await dropdown.evaluate(el=>[...el.closest('.dv-advanced').querySelectorAll('details')].every(d=>d.open)&&el.closest('.dv-advanced').open),true);
     if(!await active(dropdown)) failures.push(lang+' '+width+' focus lost on the same categorical control');
-    assert.equal(await download(page,csv),before,'same model preserves the identical filtered CSV');
+    assert.equal(await download(page,csv,lang),before,'same model preserves the identical filtered CSV');
 
     const outside=page.locator('#outside');
     await outside.focus();
