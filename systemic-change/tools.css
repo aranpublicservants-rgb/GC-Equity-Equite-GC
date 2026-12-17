@@ -77,3 +77,17 @@ ol.steps li{margin:.45rem 0}
  }
  html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast)[data-tool=hub] body:has(.gce-global-shell) #app>.site-header a {color:#173044}
 }
+
+/* Global Public Service Equity uses the exact ARAN light default. The shared
+   ARAN layers already open the title on the pale-blue gradient; keep this
+   tool's panels, links, notices and tables on the same white and pale-blue
+   surfaces when the device prefers dark. Explicit dark and contrast choices
+   keep the palettes above. */
+@media screen {
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast)[data-tool=global-public-service-equity] {
+  color-scheme:light;--bg:#fff;--panel:#fff;--text:#173044;--muted:#486174;--line:#b9cad8;--accent:#0a5795;--head:transparent;--soft:#f1f6f9;--focus:#b23844;
+ }
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast)[data-tool=global-public-service-equity] button.primary {
+  background:#2d6099;color:#fff;border-color:#2d6099;
+ }
+}
