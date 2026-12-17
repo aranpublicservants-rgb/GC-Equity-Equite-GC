@@ -74,16 +74,33 @@ function render(){
   el("moreRows").textContent=shown<filtered.length?msg("Show more","Afficher plus"):msg("Show fewer","Afficher moins");
   el("moreRows").setAttribute("aria-expanded",String(shown>=filtered.length));
 }
+function csvCell(x){
+  let s=String(x??"");
+  if(/^[\s\uFEFF]*[=+@\t\r-]/.test(s)&&!/^-?\d+(?:\.\d+)?$/.test(s.trim()))s="'"+s;
+  return '"'+s.replace(/"/g,'""')+'"';
+}
+function downloadDate(){return new Date().toISOString().slice(0,10)}
+function fullFileName(){return msg("duty-to-accommodate-full-94-row-research-file-en.csv","obligation-d-accommodement-fichier-complet-94-entrees-fr.csv")}
+function nameFullDownload(){
+  document.querySelectorAll('a[href="data.csv"]').forEach(a=>a.download=fullFileName());
+}
 function exportCSV(){
-  let key=el("metricSelect").value,den=metricNames[key][2];
-  const columns=lang==="fr"?["Organisation","Indicateur","Pourcentage","Nombre de répondants","Audit 2026","Délai moyen de fermeture (jours)","Source SAFF","Source du plan"]:["Organization","Indicator","Percent","Sample_n","Audited_2026","Case_closure_days","PSES_source","Plan_source"];
-  const rows=[columns];
-  filtered.forEach(r=>rows.push([r.organization,metricNames[key][lang==="fr"?1:0],r[key],den?r[den]:"",r.audited_2026,r.audit_avg_calendar_days_to_case_closure,r.pses_source_url,r.plan_source_url]));
-  let body=rows.map(row=>row.map(x=>'"'+String(x||"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
-  let url=URL.createObjectURL(new Blob(["\uFEFF"+body],{type:"text/csv;charset=utf-8"}));
-  let a=document.createElement("a");a.href=url;a.download="dta-organization-comparison.csv";document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-  el("exportStatus").textContent=msg("CSV downloaded.","Fichier CSV téléchargé.");
+  try{
+    let key=el("metricSelect").value,den=metricNames[key][2],date=downloadDate();
+    const scope=msg("Filtered organizations: "+filtered.length+" of "+data.length,"Organisations filtrées : "+filtered.length+" sur "+data.length);
+    const columns=lang==="fr"?["Organisation","Indicateur","Pourcentage","Nombre de répondants","Audit 2026","Délai moyen de fermeture (jours)","Source SAFF","Source du plan","Portée","Date de téléchargement","Page source"]:["Organization","Indicator","Percent","Sample_n","Audited_2026","Case_closure_days","PSES_source","Plan_source","Scope","Download_date","Source_page"];
+    const rows=[columns];
+    filtered.forEach(r=>rows.push([r.organization,metricNames[key][lang==="fr"?1:0],r[key],den?r[den]:"",r.audited_2026,r.audit_avg_calendar_days_to_case_closure,r.pses_source_url,r.plan_source_url,scope,date,location.href]));
+    let body=rows.map(row=>row.map(csvCell).join(",")).join("\r\n")+"\r\n";
+    let url=URL.createObjectURL(new Blob(["\uFEFF"+body],{type:"text/csv;charset=utf-8"}));
+    let a=document.createElement("a");a.href=url;
+    a.download=msg("duty-to-accommodate-filtered-organizations-"+key+"-en-"+date+".csv","obligation-d-accommodement-organisations-filtrees-"+key+"-fr-"+date+".csv");
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+    el("exportStatus").textContent=msg("Download started.","Téléchargement commencé.");
+  }catch{
+    el("exportStatus").textContent=msg("The download could not start.","Le téléchargement n’a pas pu commencer.");
+  }
 }
 function letter(){
   const en="Subject: Workplace accommodation request\n\nHello,\n\nI would like to discuss a workplace barrier that affects my ability to participate fully at work: [describe the work situation and barrier].\n\nA possible adjustment would be: [suggest a solution or ask to review options together].\n\nPlease confirm the next step and expected timing. If the assessment takes time, I would also like to discuss interim support. I can provide relevant information about my work-related needs through the appropriate confidential channel.\n\nThank you.";
@@ -108,7 +125,7 @@ function setLang(l){
   });
   let u=new URL(location.href);if(l==="fr")u.searchParams.set("lang","fr");else u.searchParams.delete("lang");
   history.replaceState(null,"",u.pathname+u.search+u.hash);
-  letter();render();
+  nameFullDownload();letter();render();
 }
 function copy(){
   if(navigator.clipboard&&navigator.clipboard.writeText){

@@ -83,8 +83,10 @@ const server=http.createServer(async(req,res)=>{try{
   };
   await checkLinks(start);
   const legacy=p.locator('#gce-legacy-home-links');
-  A.equal(await legacy.evaluate(panel=>panel.open),false);
-  await legacy.locator(':scope > summary').click();
+  A.equal(await legacy.evaluate(panel=>panel.open),width>=1050);
+  if(width<1050)await legacy.locator(':scope > summary').click();
+  await legacy.locator('.gce-hub-resources .gce-sidebar-theme > summary').click();
+  A.equal(await legacy.locator('.gce-sidebar-theme[open]').count(),1);
   const oldLane=legacy.locator('.gce-public-lane[aria-labelledby="gce-public-lane-resources"]');
   A.equal(await oldLane.count(),1);
   for(const dest of targets){
