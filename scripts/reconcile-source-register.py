@@ -46,6 +46,11 @@ RULE_EXCLUDED = {
     'GC-0460': 'site content rule: no vaccination data',
     'GC-0515': 'site content rule: no personnel spending tables',
 }
+# Mixed eligible/excluded originals: RBPO/RPPO files contain eligible FTE
+# columns and excluded program spending columns. Keep the repository copies
+# for audit and FTE derivation, but never advertise the originals as hosted,
+# downloadable or searchable. Derived FTE evidence and analysis coverage stay.
+DOWNLOAD_EXCLUDED = {'GC-0361', 'GC-0362', 'GC-0366', 'GC-0367'}
 # Reviewed "used in analysis" decisions (data/register-analysis-review-*.json). Text matching credits an entry whenever
 # its dataset page is linked; these entries were checked by reading the code.
 # Restored originals kept as per-organization partitions (assets/restored-datasets.json) and the result of the publisher
@@ -456,6 +461,9 @@ def main():
                           departmental=0, analysis=[])
             status.pop('verifiedDrivePaths', None)
             status.pop('snapshotCoverage', None)
+        elif e['id'] in DOWNLOAD_EXCLUDED:
+            status.update(hosted=[], downloadable=False, searchable=False)
+            status.pop('verifiedDrivePaths', None)
         for k in ('verified', 'hosted', 'downloadable', 'searchable', 'departmental', 'analysis'):
             if status[k]:
                 counts[k] += 1

@@ -30,3 +30,9 @@ exclude:
   - data/ee-reports/esdc-federally-regulated-ee-annual-report-2025-en.pdf
   - data/ee-reports/esdc-federally-regulated-ee-annual-report-2024-en.pdf
   - data/public-source-archive-2026-11-24/pbo-personnel-expenditure-db.xlsx
+  # RBPO/RPPO originals mix eligible FTE with excluded program spending columns.
+  # Keep them for repository audit and FTE derivation only; do not publish the originals.
+  - data/public-source-archive-2026-11-24/rbpo-rppo-2020-21-to-2025-26-en.csv
+  - data/register-gaps-2026-11/u-985103c2cc5349e1/rbpo_rppo_fr.csv.gz
+  - data/public-source-archive-2026-11-24/rbpo-rppo-2018-to-2021-en.csv
+  - data/public-source-archive-2026-11-24/rbpo-rppo-2018-to-2021-fr.csv

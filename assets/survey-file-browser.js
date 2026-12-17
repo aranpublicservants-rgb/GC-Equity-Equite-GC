@@ -66,7 +66,7 @@ function catalogueSources(status,gaps,review,archive,added){
  const gapMap=new Map((gaps.entries||[]).map(e=>[e.id,e]));
  const known=new Map((added.packages||[]).flatMap(p=>p.files||[]).map(f=>[f.path,f]));
  const output=[];
- for(const r of status.rows.filter(x=>!x.excluded&&x.verified&&x.hosted?.length)){
+ for(const r of status.rows.filter(x=>!["GC-0361","GC-0362","GC-0366","GC-0367"].includes(x.id)&&!x.excluded&&x.verified&&x.hosted?.length)){
   const parts=[],seen=new Set();
   const add=p=>{if(seen.has(p.localPath))return;seen.add(p.localPath);parts.push(p)};
   for(const p of r.hosted){
