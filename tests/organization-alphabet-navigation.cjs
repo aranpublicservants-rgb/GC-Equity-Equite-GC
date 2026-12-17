@@ -6,11 +6,30 @@ async function verify(browser,lang,width){
   try{
     const home=new URL('?lang='+lang,base);
     await page.goto(home.href,{waitUntil:'domcontentloaded'});
+    const legacy=page.locator('#gce-legacy-home-links');
+    assert.equal(await legacy.evaluate(panel=>panel.open),width>=1050);
+    if(width<1050)await legacy.locator(':scope > summary').click();
+    await legacy.locator('.gce-hub-departments .gce-sidebar-theme > summary').click();
+    assert.equal(await legacy.locator('.gce-sidebar-theme[open]').count(),1);
     const topics=page.locator('.gce-hub-departments section[aria-labelledby="gce-home-lane-dept-find"]');
-    const directory=topics.locator('a[href*="organizations.html"][href$="#static-org-directory"]');
-    await directory.waitFor({state:'visible'});
+    const legacyFinder=topics.locator('a[href*="organizations.html"][href$="#static-org-directory"]');
+    await legacyFinder.waitFor({state:'visible'});
     assert.equal(await topics.locator('details').count(),0);
+    assert.equal(await legacyFinder.count(),1);
+    assert.equal(new URL(await legacyFinder.getAttribute('href'),base).searchParams.get('lang'),lang);
+    if(width<1050)await legacy.locator(':scope > summary').click();
+    const entry=page.locator('.gce-launch-entry[href*="website-directory/"][href$="#data"]');
+    await entry.waitFor({state:'visible'});
+    assert.equal(await entry.count(),1);
+    await entry.focus();
+    assert.equal(await entry.evaluate(e=>e===document.activeElement),true);
+    await page.keyboard.press('Enter');
+    await page.waitForURL(u=>u.pathname.endsWith('/website-directory/')&&u.hash==='#data'&&u.searchParams.get('lang')===lang);
+    await page.waitForFunction(lang=>document.documentElement.lang===lang,lang);
+    const directory=page.locator('#data a[href*="organizations.html"][href$="#static-org-directory"]');
+    await directory.waitFor({state:'visible'});
     assert.equal(await directory.count(),1);
+    assert.equal(new URL(await directory.getAttribute('href'),page.url()).searchParams.get('lang'),lang);
     await directory.focus();
     assert.equal(await directory.evaluate(e=>e===document.activeElement),true);
     await page.keyboard.press('Enter');
@@ -49,9 +68,17 @@ async function verify(browser,lang,width){
       assert.equal(new URL(fresh.url()).searchParams.get('lang'),lang);
     } finally {await fresh.close();}
     assert.equal(await page.locator('.org-alpha-index a').count(),21);
-    assert.equal(await page.locator('#static-org-directory details li a').count(),246);
-    assert.equal(await page.locator('#static-org-directory details li:not([data-directory-alias]) a').count(),233);
+    assert.equal(await page.locator('#static-org-directory details li a').count(),244);
+    assert.equal(await page.locator('#static-org-directory details li:not([data-directory-alias]) a').count(),231);
     assert.equal(await page.locator('a[href="youth/"]').count(),1);
+    for(const slug of ['bank-of-canada-museum','environmental-protection-review-canada']){
+      assert.equal(await page.locator('#static-org-directory a[href*="'+slug+'/"]').count(),0);
+    }
+    for (const letter of ['B','E']) {
+      const group=page.locator('#org-alpha-'+letter);
+      const count=await group.locator('li:not([hidden]) a').count();
+      assert.equal((await group.locator('summary').innerText()).match(/\d+$/)[0],String(count));
+    }
     await page.locator('.org-alpha-index a[href="#org-alpha-I"]').click();
     const isc=page.locator('#org-alpha-I li a').filter({hasText:'Indigenous Services Canada'});
     assert.equal(await isc.count(),1);

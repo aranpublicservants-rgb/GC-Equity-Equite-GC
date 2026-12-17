@@ -146,6 +146,23 @@ async function targets(page) {
       if (p === 'organizations.html') {
         await page.locator('#static-org-directory input[type=search]').waitFor({state: 'visible'});
         await page.locator('#org-profile-groups li:not([data-directory-alias]) > a:visible').first().waitFor({state: 'visible'});
+        // The static directory can be ready while the evidence readers are still building
+        // their controls. Snapshot focus only after the actual reader content renders.
+        await Promise.all([
+          '#work-location-filtered',
+          '#workforce-size-employment .table-wrap tbody tr',
+          '#tbs-age-employment-2024 [data-age-employment-year-picker]',
+          '#gce-placed-orgs-pses .gce-wv-head',
+          '#gce-placed-staffing-sos2017-organizations .gce-wv-head'
+        ].map(selector => page.locator(selector).first().waitFor({state: 'visible', timeout: 60000})));
+      }
+      if (p === 'staffing.html') {
+        // Wait for actual Staffing widgets before taking focus and layout snapshots.
+        await Promise.all([
+          '#wave3-psc .gce-wv-head',
+          '#gce-placed-staffing-snps-2023-2025-by-characteristic-2023b .gce-wv-head',
+          '#gce-placed-psc-adai-annex-d-2018-2019 .gce-wv-head'
+        ].map(selector => page.locator(selector).first().waitFor({state: 'visible', timeout: 60000})));
       }
       return await check(page);
     } finally {
