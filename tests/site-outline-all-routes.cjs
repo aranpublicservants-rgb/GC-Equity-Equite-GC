@@ -265,7 +265,7 @@ async function auditAranAccessibility(page){
         if(foldedSections.includes(p.slice(homePath.length)+url.hash))return p+url.hash;
         return p;
        });
-       const essential=['barrier-comparisons/','duty-to-accommodate/',t.lang==='fr'?'recourse/fr/':'recourse/','equity-history/','systemic-change/'];
+       const essential=['barrier-comparisons/','duty-to-accommodate/','recourse/','equity-history/','systemic-change/'];
        if(pages.length!==47||new Set(pages).size!==47||pages.some(path=>path.includes('/isc/')||path.endsWith('/isc'))||essential.some(path=>!routes.includes(new URL(path,location.href).pathname)))findings.push('home-public-start');
        const data=[...hub.querySelectorAll('.gce-home-data-cluster')];
        if(data.length!==3||data.some((section,i)=>{

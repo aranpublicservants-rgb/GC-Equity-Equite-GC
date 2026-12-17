@@ -101,7 +101,7 @@ const topics=[
         "recourse/",
         "Workplace support and recourse",
         "Soutien et recours au travail",
-        "recourse/fr/"
+        "recourse/?lang=fr"
       ]
     ]
   },

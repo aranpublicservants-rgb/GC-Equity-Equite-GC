@@ -30,7 +30,7 @@
     "wave15:snps2023_ee_status"
    ],
    "pages": [
-    "equity.html"
+    "organizations.html"
    ],
    "why": "2023 staffing survey answers by employment equity status: members of at least one group, of multiple groups, and of none"
   },
@@ -64,7 +64,7 @@
     "wave15rel:snps2023_religion"
    ],
    "pages": [
-    "equity.html"
+    "organizations.html"
    ],
    "why": "2023 staffing survey answers by religion"
   },
@@ -75,7 +75,7 @@
     "wave15fam:snps2023_marital_status"
    ],
    "pages": [
-    "equity.html"
+    "organizations.html"
    ],
    "why": "2023 staffing survey answers by dependants and by marital status"
   }

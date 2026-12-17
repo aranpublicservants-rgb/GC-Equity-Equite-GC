@@ -34,7 +34,7 @@
     dta: ['Duty to accommodate','Obligation de prendre des mesures d’adaptation','duty-to-accommodate/'],
     dtaHelp: ['Get help with accommodation','Obtenir de l’aide pour les mesures d’adaptation','duty-to-accommodate/index.html#employees'],
     dtaData: ['Compare accommodation implementation, 2024 survey','Comparer la mise en œuvre des mesures d’adaptation, sondage de 2024','barrier-comparisons/#en-q86','barrier-comparisons/#fr-q86'],
-    recourse: ['Recourse options and filing guidance','Options de recours et renseignements sur le dépôt','recourse/','recourse/fr/'],
+    recourse: ['Recourse options and filing guidance','Options de recours et renseignements sur le dépôt','recourse/','recourse/?lang=fr'],
     cases: ['Decisions and case examples','Décisions et exemples de cas','recourse/cases/'],
     call: ['Clerk’s Call to Action','Appel à l’action du greffier','call-to-action.html'],
     plans: ['Departmental plans and commitments','Plans et engagements ministériels','departmental-plans-2026-27/'],

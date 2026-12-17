@@ -41,7 +41,7 @@ letters = json.loads((ROOT / 'data/call-to-action-letters.json').read_text())
 assert all(o['name_fr'] for o in letters['organizations'])
 assert all(o['employer'] or o.get('employer_note') for o in letters['organizations'])
 
-for path in ['gc-workspace.js', 'equity.html', 'organizations.html', 'assets/search-index.json']:
+for path in ['gc-workspace.js', 'organizations.html', 'assets/search-index.json']:
     text = (ROOT / path).read_text()
     assert not re.search(r'explorer\.html(?:\?[^#"\s]*)?#(?:data|departments)\b', text), path
     assert not re.search(r'aran-raar/#(?:about|join|ways|work)-(?:en|fr)\b', text), path
