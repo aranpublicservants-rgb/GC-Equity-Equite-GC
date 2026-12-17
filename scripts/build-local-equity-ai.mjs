@@ -10,29 +10,55 @@ const registry=await read('assets/department-pages.json'),idx=await read('assets
 const mode=process.argv[2]||'--all';
 // A scoped removal updates both search artefacts without reading unrelated model inputs
 // or re-embedding unchanged pages. The author-approved forward contract is required.
-if(mode==='--retire-directory-forward-only'){
- const from='companion-sites/',to='website-directory/#browse',id='page-local-companion-sites/index.html';
+if(mode==='--retire-directory-forward-only'||mode==='--retire-forward-aliases-only'){
  const {forwardRetirements}=await read('scripts/keyword-search-named-destination-migrations-2026-12-15.json');
- if(forwardRetirements?.length!==1||forwardRetirements[0].from!==from||forwardRetirements[0].to!==to)throw Error('Directory forward retirement is not declared');
- let retiredExists=true;
- try{await fs.access(from+'index.html')}catch(err){if(err.code!=='ENOENT')throw err;retiredExists=false}
- if(retiredExists)throw Error('The retired directory forward still exists');
+ const approved=new Map([
+  ['companion-sites/','website-directory/#browse'],
+  ['accessibility-inclusion/','duty-to-accommodate/#accessibility'],
+  ['duty-to-accommodate/accessibility.html','duty-to-accommodate/#about-page'],
+  ['systemic-change/commitments-tracker/','call-to-action.html#commitments-tracker'],
+  ['duty-to-accommodate/evidence.html','duty-to-accommodate/#evidence-library'],
+  ['systemic-change/decision-equity-check/','systemic-change/decision-tools/?tool=decision-equity-check'],
+  ['systemic-change/equity-impact-simulator/','systemic-change/decision-tools/?tool=equity-impact-simulator'],
+  ['evidence-review.html','data-coverage.html#evidence-review'],
+  ['fswep-browser.html','staffing.html#fswep-referral-requests'],
+  ['systemic-change/hr-process-toolkit/','systemic-change/decision-tools/?tool=hr-process-toolkit'],
+  ['where-data-agree-guide.html','where-data-agree.html#guide'],
+  ['recourse/companion/','recourse/#guided-support'],
+  ['systemic-change/managers-equity-toolkit/','systemic-change/decision-tools/?tool=managers-equity-toolkit'],
+  ['resource-library/','website-directory/#community-resources']
+ ]);
+ if(!Array.isArray(forwardRetirements)||forwardRetirements.length!==approved.size||
+    forwardRetirements.some(({from,to})=>approved.get(from)!==to))throw Error('Forward alias retirements are not declared exactly');
+ const localFile=route=>route.endsWith('/')?route+'index.html':route;
  const sitemap=await fs.readFile('sitemap.xml','utf8');
- if(sitemap.includes('/'+from+'</loc>')||!sitemap.includes('/website-directory/</loc>'))throw Error('The canonical sitemap has not been updated');
- const directory=await fs.readFile('website-directory/index.html','utf8');
- if(!/\bid="browse"/.test(directory))throw Error('The retained browse anchor is missing');
+ for(const {from,to} of forwardRetirements){
+  let retiredExists=true;
+  try{await fs.access(localFile(from))}catch(err){if(err.code!=='ENOENT')throw err;retiredExists=false}
+  if(retiredExists)throw Error('A retired forward still exists: '+from);
+  const targetRoute=to.split(/[?#]/,1)[0];
+  if(sitemap.includes('/'+from+'</loc>')||!sitemap.includes('/'+targetRoute+'</loc>'))throw Error('The canonical sitemap has not been updated for '+from);
+  const target=await fs.readFile(localFile(targetRoute),'utf8');
+  const fragment=to.includes('#')?to.split('#').at(-1):'';
+  if(fragment&&!new RegExp('\\bid="'+fragment.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'"').test(target))throw Error('The retained anchor is missing: '+to);
+  const tool=new URL(to,'https://example.invalid/').searchParams.get('tool');
+  if(tool&&!target.includes(tool))throw Error('The retained tool is missing: '+to);
+ }
  const p='assets/local-search-pages.json',s='assets/semantic-vectors.json',pages=await read(p),vectors=await read(s);
- const counts=[[pages.docs,'public pages'],[vectors.rows,'vectors']].map(([entries,label])=>{
-  const exact=entries.filter(x=>x.id===id&&x.url===from).length;
-  if(exact>1||entries.filter(x=>x.id===id||x.url===from).length!==exact||
-     !entries.some(x=>x.url==='website-directory/'))throw Error('Unexpected directory forward rows in '+label);
-  return exact;
- });
- if(counts[0]!==counts[1])throw Error('Directory forward rows disagree across search artefacts');
- if(counts[0]===0){console.log('Directory forward search rows already removed');process.exit(0)}
- await write(p,{...pages,docs:pages.docs.filter(x=>x.id!==id)});
- await write(s,{...vectors,rows:vectors.rows.filter(x=>x.id!==id)});
- console.log('Preserved directory browse; removed exactly one retired page and its vector, no re-embedding');
+ const retiredIds=new Set();
+ let removedPages=0,removedVectors=0;
+ for(const {from} of forwardRetirements){
+  const id='page-local-'+localFile(from);retiredIds.add(id);
+  for(const [entries,label] of [[pages.docs,'public pages'],[vectors.rows,'vectors']]){
+   const exact=entries.filter(x=>x.id===id&&x.url===from).length;
+   if(exact>1||entries.filter(x=>x.id===id||x.url===from).length!==exact)throw Error('Unexpected retired forward rows in '+label+': '+from);
+   if(label==='public pages')removedPages+=exact;else removedVectors+=exact;
+  }
+ }
+ if(removedPages===0&&removedVectors===0){console.log('Forward alias search rows already removed');process.exit(0)}
+ await write(p,{...pages,docs:pages.docs.filter(x=>!retiredIds.has(x.id))});
+ await write(s,{...vectors,rows:vectors.rows.filter(x=>!retiredIds.has(x.id))});
+ console.log('Preserved canonical destinations; removed '+removedPages+' retired pages and '+removedVectors+' vectors, no re-embedding');
  process.exit(0);
 }
 if(!['--all','--findings-only','--pages-only','--vectors-only'].includes(mode))throw Error('Unknown build mode');

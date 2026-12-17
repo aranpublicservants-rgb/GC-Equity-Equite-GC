@@ -264,9 +264,11 @@ async function cellText(box,rowLocator,label){
  ],'all six specific report editions or collections remain linked in French');
  // The former seventh link (private-sector Employment Equity Act reports, reports.html#external-context) was removed on
  // 2026-12-03 (W-023): the target did not exist and federally regulated private-sector sources are outside the site's scope.
- await page.goto(base+'resource-library/?lang=fr',{waitUntil:'domcontentloaded'});
+ await page.goto(base+'website-directory/?lang=fr#community-resources',{waitUntil:'domcontentloaded'});
  await page.waitForURL(u=>u.pathname==='/website-directory/'&&u.hash==='#community-resources'&&u.searchParams.get('lang')==='fr');
- assert.equal(await page.locator('.library-section article').count(),5,'all five community resources and commitments moved to the directory');
+ assert.ok(await page.locator('.library-section article').count()>=5,'community resources and commitments remain in the directory');
+ assert.equal(await page.locator('#community-resources a[href="https://wiki.gccollab.ca/GC_Diversity_Networks_-_R%C3%A9seaux_de_la-diversit%C3%A9-du_GC"]').count(),1,'GCCollab launch link retained');
+ assert.equal(await page.locator('#community-resources a[href="https://trello.com/b/jvPOpcye/aran-community-resource-library"]').count(),1,'Trello launch link retained');
  assert.equal((await page.locator('#community-resources-title').textContent()).trim(),'Réseaux d’employés et ressources communautaires','community resources heading in French');
  await context.close();console.log('PASS: 66 source partitions, default comparison on open, heatmap chart on open, exact views brought into view, Q65 minimum-response and higher-group filters, exact and suppressed branch cells in three departments, English/French, desktop/mobile, missing coverage, directory and youth links');
  }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exit(1)});

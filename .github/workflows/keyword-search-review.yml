@@ -5,6 +5,8 @@ on:
       - 'scripts/replay-keyword-search.cjs'
       - 'scripts/probe-exact-named-destinations.cjs'
       - 'scripts/keyword-search-named-destinations-2026-11-30.json'
+      - 'scripts/keyword-search-named-destination-migrations-2026-12-15.json'
+      - 'scripts/resolve-named-destination-migrations.cjs'
       - 'gc-built-in-ai.js'
       - 'scripts/keyword-search-fresh-2026-11-30.json'
       - 'docs/project-inventory/search-evaluation.md'

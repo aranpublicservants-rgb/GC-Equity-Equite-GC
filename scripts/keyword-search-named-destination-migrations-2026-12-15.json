@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "frozenFixtureSha256": "4c8e5b514c09754d6c33fbe872fd3e415b7f64dd8f4695923f140bb3b08ce4fa",
-  "reason": "Two retired duplicate profiles retain their publisher references and exact bilingual search names on approved canonical profiles.",
+  "reason": "Two retired duplicate profiles retain their publisher references and exact bilingual search names on approved canonical profiles. Fourteen retired forwards retain their exact bilingual search names on approved canonical destinations; the frozen fixture itself is unchanged.",
   "retirements": [
     {
       "from": "bank-of-canada-museum/",
@@ -52,6 +52,188 @@
         [
           "fr",
           "Sites Web et outils par thème"
+        ]
+      ]
+    },
+    {
+      "from": "accessibility-inclusion/",
+      "to": "duty-to-accommodate/#accessibility",
+      "queries": [
+        [
+          "en",
+          "Accessibility and inclusion"
+        ],
+        [
+          "fr",
+          "Accessibilité et inclusion"
+        ]
+      ]
+    },
+    {
+      "from": "duty-to-accommodate/accessibility.html",
+      "to": "duty-to-accommodate/#about-page",
+      "queries": [
+        [
+          "en",
+          "Accessibility and plain-language statement"
+        ],
+        [
+          "fr",
+          "Déclaration sur l’accessibilité et le langage clair"
+        ]
+      ]
+    },
+    {
+      "from": "systemic-change/commitments-tracker/",
+      "to": "call-to-action.html#commitments-tracker",
+      "queries": [
+        [
+          "en",
+          "Commitments and accountability tracker"
+        ],
+        [
+          "fr",
+          "Suivi des engagements et de la responsabilisation"
+        ]
+      ]
+    },
+    {
+      "from": "duty-to-accommodate/evidence.html",
+      "to": "duty-to-accommodate/#evidence-library",
+      "queries": [
+        [
+          "en",
+          "DTA Evidence Library"
+        ],
+        [
+          "fr",
+          "Bibliothèque de données sur les mesures d’adaptation"
+        ]
+      ]
+    },
+    {
+      "from": "systemic-change/decision-equity-check/",
+      "to": "systemic-change/decision-tools/?tool=decision-equity-check",
+      "queries": [
+        [
+          "en",
+          "Decision equity check"
+        ],
+        [
+          "fr",
+          "Vérification de l’équité des décisions"
+        ]
+      ]
+    },
+    {
+      "from": "systemic-change/equity-impact-simulator/",
+      "to": "systemic-change/decision-tools/?tool=equity-impact-simulator",
+      "queries": [
+        [
+          "en",
+          "Equity impact simulator"
+        ],
+        [
+          "fr",
+          "Simulateur des effets sur l’équité"
+        ]
+      ]
+    },
+    {
+      "from": "evidence-review.html",
+      "to": "data-coverage.html#evidence-review",
+      "queries": [
+        [
+          "en",
+          "Evidence quality review: 50 checks"
+        ],
+        [
+          "fr",
+          "Examen de la qualité des données : 50 vérifications"
+        ]
+      ]
+    },
+    {
+      "from": "fswep-browser.html",
+      "to": "staffing.html#fswep-referral-requests",
+      "queries": [
+        [
+          "en",
+          "FSWEP public referral requests"
+        ],
+        [
+          "fr",
+          "Demandes de présentation de candidatures du PFETE"
+        ]
+      ]
+    },
+    {
+      "from": "systemic-change/hr-process-toolkit/",
+      "to": "systemic-change/decision-tools/?tool=hr-process-toolkit",
+      "queries": [
+        [
+          "en",
+          "HR process review toolkit"
+        ],
+        [
+          "fr",
+          "Outils d’examen des processus de ressources humaines"
+        ]
+      ]
+    },
+    {
+      "from": "where-data-agree-guide.html",
+      "to": "where-data-agree.html#guide",
+      "queries": [
+        [
+          "en",
+          "How to use Where the data agree"
+        ],
+        [
+          "fr",
+          "Guide de l’outil Là où les données concordent"
+        ]
+      ]
+    },
+    {
+      "from": "recourse/companion/",
+      "to": "recourse/#guided-support",
+      "queries": [
+        [
+          "en",
+          "Recourse Assistant"
+        ],
+        [
+          "fr",
+          "Assistant de recours"
+        ]
+      ]
+    },
+    {
+      "from": "systemic-change/managers-equity-toolkit/",
+      "to": "systemic-change/decision-tools/?tool=managers-equity-toolkit",
+      "queries": [
+        [
+          "en",
+          "The Manager’s Equity Toolkit"
+        ],
+        [
+          "fr",
+          "Trousse d’équité pour les gestionnaires"
+        ]
+      ]
+    },
+    {
+      "from": "resource-library/",
+      "to": "website-directory/#community-resources",
+      "queries": [
+        [
+          "en",
+          "Resource library"
+        ],
+        [
+          "fr",
+          "Bibliothèque de ressources"
         ]
       ]
     }

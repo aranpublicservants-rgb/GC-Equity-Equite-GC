@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'gc-built-in-ai.js'
+      - 'scripts/keyword-search-named-destinations-2026-11-30.json'
+      - 'scripts/keyword-search-named-destination-migrations-2026-12-15.json'
+      - 'scripts/resolve-named-destination-migrations.cjs'
       - 'gc-workspace.js'
       - 'assets/department-depth.js'
       - 'assets/department-branch-widget.js'
@@ -28,6 +31,9 @@ on:
   pull_request:
     paths:
       - 'gc-built-in-ai.js'
+      - 'scripts/keyword-search-named-destinations-2026-11-30.json'
+      - 'scripts/keyword-search-named-destination-migrations-2026-12-15.json'
+      - 'scripts/resolve-named-destination-migrations.cjs'
       - 'assets/department-*.js'
       - 'tests/local-equity-ai*'
       - 'tests/local-search-weak-match-browser.cjs'
