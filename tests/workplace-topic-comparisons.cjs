@@ -64,17 +64,38 @@ const server=http.createServer(async(req,res)=>{try{
    console.log('PASS deep link and French table fallback',slug);
   }finally{await fallback.close();}
  }
- await Promise.all([390,1280].map(async width=>{const p=await b.newPage({viewport:{width,height:900}});try{
-  await p.goto(base+'index.html?lang=en',{waitUntil:'domcontentloaded'});
-  const start=p.locator('.gce-public-lane[aria-labelledby="gce-public-lane-resources"]');
-  A.equal(await start.count(),1);
-  A.equal(await start.locator('details').count(),0);
-  for(const dest of ['recourse/','duty-to-accommodate/']){
-   const link=start.locator('a').filter({hasText:dest==='recourse/'?/^Recourse, complaints and deadlines$/:/^Duty to Accommodate$/});
+ await Promise.all([390,1280].flatMap(width=>['en','fr'].map(async lang=>{const p=await b.newPage({viewport:{width,height:900}});try{
+  await p.goto(base+'index.html?lang='+lang,{waitUntil:'domcontentloaded'});
+  await p.waitForFunction(lang=>document.documentElement.lang.startsWith(lang),lang);
+  const start=p.locator('.gce-launch-tools .gce-launch-grid > section').first();
+  A.ok(await start.isVisible());
+  const targets=['recourse/','duty-to-accommodate/'];
+  const checkLinks=async scope=>{
+   A.equal(await scope.locator('details').count(),0);
+   for(const dest of targets){
+    const link=scope.locator('a[href*="'+dest+'"]');
+    A.equal(await link.count(),1);
+    A.ok(await link.isVisible());
+    const to=new URL(await link.getAttribute('href'),base);
+    A.equal(to.pathname,new URL(dest==='recourse/'&&lang==='fr'?'recourse/fr/':dest,base).pathname);
+    A.equal(to.searchParams.get('lang'),lang);
+   }
+  };
+  await checkLinks(start);
+  const legacy=p.locator('#gce-legacy-home-links');
+  A.equal(await legacy.evaluate(panel=>panel.open),width>=1050);
+  if(width<1050)await legacy.locator(':scope > summary').click();
+  await legacy.locator('.gce-hub-resources .gce-sidebar-theme > summary').click();
+  A.equal(await legacy.locator('.gce-sidebar-theme[open]').count(),1);
+  const oldLane=legacy.locator('.gce-public-lane[aria-labelledby="gce-public-lane-resources"]');
+  A.equal(await oldLane.count(),1);
+  for(const dest of targets){
+   const link=oldLane.locator('a').filter({hasText:dest==='recourse/'?(lang==='fr'?/^Recours, plaintes et délais$/:/^Recourse, complaints and deadlines$/):(lang==='fr'?/^Obligation d’adaptation$/:/^Duty to Accommodate$/)});
    A.equal(await link.count(),1);
    A.ok(await link.isVisible());
-   A.equal(new URL(await link.getAttribute('href'),base).pathname,new URL(dest,base).pathname);
+   A.equal(new URL(await link.getAttribute('href'),base).pathname,new URL(dest==='recourse/'&&lang==='fr'?'recourse/fr/':dest,base).pathname);
   }
-  console.log('PASS independent homepage links',width);
- }finally{await p.close();}}));
+  A.equal(await oldLane.locator('details').count(),0);
+  console.log('PASS independent homepage links and optional directory preserved',width,lang);
+ }finally{await p.close();}})));
 }finally{await b.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exit(1)});

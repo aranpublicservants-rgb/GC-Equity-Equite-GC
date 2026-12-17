@@ -1,0 +1,96 @@
+{
+ "about": "Wave 12: Staffing and Non-Partisanship Survey 2023 and 2025 files by employee characteristic, federal public service rows. Each group page opens on its own group; the staffing page carries every characteristic as one switchable set. Response profiles reach department profiles only through data/waves-dept-index.json.",
+ "owner": "Shared placement mechanism (AI 1, December 2026)",
+ "placements": [
+  {
+   "id": "staffing-snps-2023-2025-by-characteristic-2025",
+   "views": [
+    "wave12snps25:snps2025_gender",
+    "wave12snps25:snps2025_disability"
+   ],
+   "pages": [
+    "staffing.html"
+   ],
+   "why": "Every SNPS 2023 and 2025 question answered by gender, disability status, 2SLGBTQIA+ identity, first official language, years of service and tenure"
+  },
+  {
+   "id": "staffing-snps-2023-2025-by-characteristic-2023",
+   "views": [
+    "wave12snps23:snps2023_gender",
+    "wave12snps23:snps2023_disability",
+    "wave12snps23:snps2023_2slgbtqia"
+   ],
+   "pages": [
+    "staffing.html"
+   ],
+   "why": "Every SNPS 2023 and 2025 question answered by gender, disability status, 2SLGBTQIA+ identity, first official language, years of service and tenure"
+  },
+  {
+   "id": "staffing-snps-2023-2025-by-characteristic-2023b",
+   "views": [
+    "wave12snps23b:snps2023_first_official_language",
+    "wave12snps23b:snps2023_years_of_service",
+    "wave12snps23b:snps2023_tenure"
+   ],
+   "pages": [
+    "staffing.html"
+   ],
+   "why": "Every SNPS 2023 and 2025 question answered by gender, disability status, 2SLGBTQIA+ identity, first official language, years of service and tenure"
+  },
+  {
+   "id": "women-snps-2023-2025-2025",
+   "views": [
+    "wave12snps25:snps2025_gender"
+   ],
+   "focus": "woman,female,femme",
+   "pages": [
+    "women-femmes/index.html"
+   ],
+   "why": "SNPS 2025 and 2023 answers from women, beside men's answers"
+  },
+  {
+   "id": "women-snps-2023-2025-2023",
+   "views": [
+    "wave12snps23:snps2023_gender"
+   ],
+   "focus": "woman,female,femme",
+   "pages": [
+    "women-femmes/index.html"
+   ],
+   "why": "SNPS 2025 and 2023 answers from women, beside men's answers"
+  },
+  {
+   "id": "disability-snps-2023-2025-2025",
+   "views": [
+    "wave12snps25:snps2025_disability"
+   ],
+   "focus": "at least one disability,au moins une incapacité",
+   "pages": [
+    "accessibility-inclusion/disability-data.html"
+   ],
+   "why": "SNPS 2025 and 2023 answers from employees with a disability, beside those without"
+  },
+  {
+   "id": "disability-snps-2023-2025-2023",
+   "views": [
+    "wave12snps23:snps2023_disability"
+   ],
+   "focus": "at least one disability,au moins une incapacité",
+   "pages": [
+    "accessibility-inclusion/disability-data.html"
+   ],
+   "why": "SNPS 2025 and 2023 answers from employees with a disability, beside those without"
+  },
+  {
+   "id": "pride-snps-2023",
+   "views": [
+    "wave12snps23:snps2023_2slgbtqia"
+   ],
+   "focus": "identifies as,s'identifie",
+   "pages": [
+    "pride-fierte/index.html"
+   ],
+   "why": "SNPS 2023 answers from 2SLGBTQIA+ employees, beside other employees"
+  }
+ ]
+}

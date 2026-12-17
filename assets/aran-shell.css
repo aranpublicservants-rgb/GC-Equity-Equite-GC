@@ -20,6 +20,8 @@
   body.gce-aran-shell .gce-aran-identity {display:block;max-width:none!important;margin:0!important;padding:0!important;background:#2D6099;color:#fff;font-size:.82rem;line-height:1.4}
   body.gce-aran-shell .gce-aran-identity-inner {width:var(--aran-width);min-height:44px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
   body.gce-aran-shell .gce-aran-tag {white-space:nowrap}
+  body.gce-aran-shell #gce-global-shell a.gce-aran-tag {color:#fff!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0 2px!important;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:none}
+  body.gce-aran-shell #gce-global-shell a.gce-aran-tag:is(:hover,:focus-visible) {color:#fff!important;background:#083c6b!important;text-decoration:underline;text-underline-offset:3px}
   body.gce-aran-shell .gce-aran-utility {display:flex;align-items:center;gap:0 16px;min-width:0}
   body.gce-aran-shell #gce-global-shell .gce-aran-access {position:relative;background:transparent!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
   body.gce-aran-shell #gce-global-shell :is(.gce-aran-utility-button,.gce-aran-utility .gce-global-language) {
@@ -98,3 +100,9 @@
 @media print {
   body.gce-aran-shell :is(.gce-aran-identity,.gce-aran-menu,.gce-aran-access) {display:none!important}
 }
+
+body.gce-aran-shell #gce-global-shell[data-aran-ready] > .gce-global-note{width:var(--aran-width);max-width:none!important;margin:4px auto 10px!important;padding:0!important;font-size:.8rem;line-height:1.4}
+/* End-of-page return link: ARAN link colour and a full-size tap target on every page (Dec 16). */
+html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gce-aran-shell .gce-return-to-start a{color:#0a5795!important}
+body.gce-aran-shell .gce-return-to-start a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+body.gce-aran-shell .gce-return-to-start a:hover{color:#083c6b!important;text-decoration-thickness:2px}

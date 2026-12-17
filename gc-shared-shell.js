@@ -42,7 +42,11 @@ function mount(){
   const other=fr()?'en':'fr',pair=fr()?['#enLang','#enBtn','button#en[aria-pressed]']:['#frLang','#frBtn','button#fr[aria-pressed]'];
   const readerHub=document.querySelector('main[data-gce-reader-hub="racialized"]');
   const hubLanguage=readerHub?'button[data-lang-btn="'+other+'"]':null;
-  const selectors=[...(hubLanguage?[hubLanguage]:[]),...pair,'#gcw-lang','#lang-switch','#language','#switch-language','#language-switch','#langbtn','#switch','#lang','a[hreflang="'+other+'"]'];
+  // These ARAN readers already have native language controls; adopt their exact existing controls.
+  const pagePath=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
+  const staticLanguage=pagePath==='official-employer-publications/'||pagePath==='recourse/cases/static.html';
+  const readerLanguage=pagePath==='recourse/cases/'?['#site-language']:staticLanguage?['body > header:not(#gce-global-shell) a[href="?lang='+other+'"]']:[];
+  const selectors=[...readerLanguage,...(hubLanguage?[hubLanguage]:[]),...pair,'#gcw-lang','#lang-switch','#language','#switch-language','#language-switch','#langbtn','#switch','#lang','a[hreflang="'+other+'"]'];
   for(const sel of selectors){for(const candidate of document.querySelectorAll(sel)){if((bar.contains(candidate)&&!candidate.closest('#gcw-header'))||!candidate.matches('button,a[href]')||candidate.closest('[hidden]')||(!candidate.getClientRects().length&&!candidate.matches('#gcw-lang')&&!(hubLanguage&&candidate.matches(hubLanguage)))||candidate.disabled)continue;
    const declared=candidate.getAttribute('hreflang')||candidate.getAttribute('lang');
    if(declared&&declared.toLowerCase().slice(0,2)!==other)continue;
@@ -60,19 +64,28 @@ function mount(){
  let extra=null;const extraTarget=document.getElementById('org-search')||document.getElementById('trk-search');
  if(extraTarget){extra=el('a','');extra.className='gce-global-skip';extra.dataset.gceSkipExtra='1';extra.href='#'+extraTarget.id;}
  const note=el('p','',bar);note.className='gce-global-note';
+ let departmentAssistant=null;
  function refresh(){
   brand.textContent=L('GC Equity / Équité-GC','Équité-GC / GC Equity');brand.href=route('index.html');brand.setAttribute('aria-label',L('GC Equity / Équité-GC home page','Équité-GC / GC Equity, page d’accueil'));
   if(guide){
    guide.lastElementChild.textContent=L('Site Assistant','Assistant du site');
    const youthPath=new URL('youth-and-students/',base).pathname;
    const isYouthTopic=location.pathname===youthPath||location.pathname===youthPath+'index.html';
-   guide.href=route('index.html',isYouthTopic?'gce-assistant-question':'gce-supporting-tools');
+   // Use the canonical employer only when the registry has matched this page.
+   // Do not infer an employer from query parameters or links on public-service-wide pages.
+   const destination=departmentAssistant?new URL(route('index.html','data-assistant')):null;
+   if(destination){destination.searchParams.set('gcaScope','org');destination.searchParams.set('gcaOrg',departmentAssistant);}
+   const href=destination?.href||route('index.html',isYouthTopic?'gce-assistant-question':'gce-supporting-tools');
+   if(guide.href!==href)guide.href=href;
   }
   nav.setAttribute('aria-label',L('GC Equity site navigation','Navigation du site Équité-GC'));
   for(let i=0;i<items.length;i++){const [path,hash,en,f]=items[i],a=links[i];a.textContent=L(en,f);a.href=route(path,hash);const u=new URL(a.href);const current=location.pathname.replace(/index\.html$/,'');const next=u.pathname.replace(/index\.html$/,'');if(next===current&&hash===location.hash.slice(1))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   const target=nativeLanguage();
   const nativePair='button#en[aria-pressed],button#fr[aria-pressed]';
-  const duplicates=target?.matches(nativePair)?[...document.querySelectorAll(nativePair)]:[target];
+  const staticPair='body > header:not(#gce-global-shell) a[href="?lang=en"],body > header:not(#gce-global-shell) a[href="?lang=fr"]';
+  const staticReaderPath=location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
+  const hasStaticPair=staticReaderPath==='official-employer-publications/'||staticReaderPath==='recourse/cases/static.html';
+  const duplicates=target?.matches(nativePair)?[...document.querySelectorAll(nativePair)]:hasStaticPair&&target?.matches(staticPair)?[...target.parentElement.querySelectorAll('a[href="?lang=en"],a[href="?lang=fr"]')]:[target];
   for(const duplicate of duplicates){
    if(!duplicate||!(duplicate.tagName==='BUTTON'||duplicate.closest('header')))continue;
    duplicate.dataset.gceNativeLanguage='1';duplicate.tabIndex=-1;duplicate.setAttribute('aria-hidden','true');
@@ -90,6 +103,8 @@ function mount(){
   fetch(new URL('assets/department-pages.json',base)).then(r=>r.ok?r.json():null).then(reg=>{
    const org=reg?.organizations?.find(o=>o.id===slug||o.path?.replace(/\/$/,'')===slug);
    if(!org)return;
+   departmentAssistant=org.en;
+   refresh();
    const paragraph=el('p'),a=el('a','',paragraph);a.id='gce-department-datasets';
    const label=()=>{
     a.textContent=L('Browse datasets for this department','Parcourir les jeux de données de cet organisme');
@@ -202,10 +217,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 /* Common chart explorer on every page with the shared site shell. */
-(()=>{const current=document.currentScript;if(!current?.src||document.querySelector('script[data-gce-visuals]')||window.GCEquityVisuals)return;const script=document.createElement('script');script.src=new URL('assets/data-visuals.js?v=20261206-title-first',current.src).href;script.dataset.gceVisuals='true';script.defer=true;document.head.append(script);})();
+(()=>{const current=document.currentScript;if(!current?.src||document.querySelector('script[data-gce-visuals]')||window.GCEquityVisuals)return;const script=document.createElement('script');script.src=new URL('assets/data-visuals.js?v=20261216-filtered-downloads',current.src).href;script.dataset.gceVisuals='true';script.defer=true;document.head.append(script);})();
 
 /* Lazy department-specific employee survey explorer. Original evidence sections remain intact. */
-(()=>{const current=document.currentScript;if(!current?.src)return;const init=()=>{if(!document.querySelector('#experience,#experience-fr')||document.querySelector('script[data-gce-pses-explorer]'))return;const script=document.createElement('script');script.src=new URL('assets/pses-explorer.js?v=20261127-1',current.src).href;script.dataset.gcePsesExplorer='1';script.defer=true;document.head.append(script);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
+(()=>{const current=document.currentScript;if(!current?.src)return;const init=()=>{if(!document.querySelector('#experience,#experience-fr')||document.querySelector('script[data-gce-pses-explorer]'))return;const script=document.createElement('script');script.src=new URL('assets/pses-explorer.js?v=20261216-lang',current.src).href;script.dataset.gcePsesExplorer='1';script.defer=true;document.head.append(script);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
 
 /* Readable native options and full keyboard/touch question menus, plus consolidated staffing evidence. */
 (()=>{const current=document.currentScript;if(!current?.src)return;for(const file of ['gc-option-descriptions.js','gc-staffing-explorer.js']){if(document.querySelector('script[data-gce-extension="'+file+'"]'))continue;const script=document.createElement('script');script.src=new URL(file+'?v=20261203-3',current.src).href;script.dataset.gceExtension=file;script.defer=true;document.head.append(script);}})();
@@ -285,12 +300,13 @@ const equityGroupOutline=iscEquityGroupOutline||/(?:^|\/)(?:women-femmes\/(?:ind
 const departmentProfiles=[...main.querySelectorAll('#lang-en,#lang-fr')].filter(p=>p.querySelector('.page-heading h1')&&p.querySelector('.page-grid > nav.contents > ol')&&p.querySelector('.page-grid > article'));
 const isDepartment=departmentProfiles.length===2;
 const departmentTopics=[
- ['overview','Start here','Commencer ici',['at-a-glance','data-guide']],
- ['workforce','Workforce and representation','Effectif et représentation',['who-works','identities']],
- ['experience','Workplace experience','Expérience au travail',['experience','harassment','accommodation']],
- ['careers','Hiring, careers and teams','Embauche, carrière et équipes',['hiring','branches']],
- ['accountability','Commitments, accountability and recourse','Engagements, responsabilisation et recours',['caf','conduct','promised','planned','accessibility-plan','recourse','coast-guard']],
- ['sources','Data, sources and action','Données, sources et action',['missing','data-library','publications','requests','actions','sources']]
+ ['overview','Overview','Aperçu',['at-a-glance']],
+ ['workforce','Who works here: Representation and executives','Qui travaille ici : Représentation et cadres',['who-works','identities']],
+ ['experience','Employee experience in the workplace','Expérience des employés en milieu de travail',['experience','harassment','accommodation']],
+ ['careers','Hiring, staffing, and advancement','Embauche, dotation et avancement',['hiring','branches']],
+ ['finder','Find data by topic','Trouver des données par sujet',['data-guide']],
+ ['accountability','Commitments, accessibility plans, and evidence gaps','Engagements, plans d’accessibilité et lacunes dans les données',['caf','conduct','promised','planned','accessibility-plan','recourse','coast-guard','missing']],
+ ['sources','Sources, methods, and related pages','Sources, méthodes et pages connexes',['data-library','publications','requests','actions','sources']]
 ];
 const departmentAliases={apercu:'at-a-glance','guide-donnees':'data-guide','qui-travaille':'who-works','effectif-civil':'who-works',identites:'identities','experience-fr':'experience',harcelement:'harassment','mesures-adaptation':'accommodation',embauche:'hiring',unites:'branches',secteurs:'branches',promesses:'promised',engagements:'promised',plans:'planned','plan-accessibilite':'accessibility-plan',recours:'recourse',fac:'caf',conduite:'conduct','garde-cotiere':'coast-guard',lacunes:'missing',manquant:'missing','donnees-manquantes':'missing',bibliotheque:'data-library','publications-fr':'publications',demandes:'requests',agir:'actions','sources-fr':'sources'};
 const departmentLabels={

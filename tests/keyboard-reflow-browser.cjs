@@ -25,7 +25,7 @@ const server = http.createServer((req, res) => {
 const MAIN = ['index.html', 'explorer.html', 'staffing.html', 'organizations.html', 'veterans-affairs-canada/index.html', 'women-femmes/index.html',
   'communities/indigenous/index.html', 'communities/black/index.html', 'youth-and-students/index.html',
   'accessibility-inclusion/disability-data.html', 'duty-to-accommodate/index.html', 'recourse/index.html', 'where-data-agree.html', 'call-to-action.html',
-  'systemic-change/index.html', 'systemic-change/commitments-tracker/index.html', 'systemic-change/department-evidence-explorer/index.html',
+  'systemic-change/index.html', 'systemic-change/decision-tools/index.html', 'systemic-change/department-evidence-explorer/index.html',
   'branch-equity.html', 'racism-hazard-prevention/index.html', 'career-development/index.html', 'equity-history/index.html', 'data-catalogue.html',
   'data-coverage.html', 'reports.html', 'website-directory/index.html'];
 const pages = process.argv.slice(3).length ? process.argv.slice(3) : MAIN.filter(p => fs.existsSync(path.join(root, p)));
@@ -143,7 +143,27 @@ async function targets(page) {
         page.waitForTimeout(1200),
         page.waitForLoadState('networkidle', {timeout: 60000})
       ]);
-      if (p === 'organizations.html') await page.locator('#rows tr').first().waitFor({state: 'visible'});
+      if (p === 'organizations.html') {
+        await page.locator('#static-org-directory input[type=search]').waitFor({state: 'visible'});
+        await page.locator('#org-profile-groups li:not([data-directory-alias]) > a:visible').first().waitFor({state: 'visible'});
+        // The static directory can be ready while the evidence readers are still building
+        // their controls. Snapshot focus only after the actual reader content renders.
+        await Promise.all([
+          '#work-location-filtered',
+          '#workforce-size-employment .table-wrap tbody tr',
+          '#tbs-age-employment-2024 [data-age-employment-year-picker]',
+          '#gce-placed-orgs-pses .gce-wv-head',
+          '#gce-placed-staffing-sos2017-organizations .gce-wv-head'
+        ].map(selector => page.locator(selector).first().waitFor({state: 'visible', timeout: 60000})));
+      }
+      if (p === 'staffing.html') {
+        // Wait for actual Staffing widgets before taking focus and layout snapshots.
+        await Promise.all([
+          '#wave3-psc .gce-wv-head',
+          '#gce-placed-staffing-snps-2023-2025-by-characteristic-2023b .gce-wv-head',
+          '#gce-placed-psc-adai-annex-d-2018-2019 .gce-wv-head'
+        ].map(selector => page.locator(selector).first().waitFor({state: 'visible', timeout: 60000})));
+      }
       return await check(page);
     } finally {
       await page.close();

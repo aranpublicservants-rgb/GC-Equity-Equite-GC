@@ -1,6 +1,7 @@
 // Compare actual pinned ARAN source with the candidate, not a mock or previous GC Equity page.
 // Evidence for visual review only: screenshots and measured properties are not approval.
 const { chromium } = require('playwright');
+const openDisplay=async p=>{const a=p.locator('#gce-global-shell details.gce-aran-access');if(await a.count()&&!await a.evaluate(e=>e.open))await a.locator(':scope > summary').click();await p.locator('#gce-display-theme').waitFor({state:'visible'});},closeDisplay=async p=>{const a=p.locator('#gce-global-shell details.gce-aran-access');if(await a.count()&&await a.evaluate(e=>e.open)){await p.keyboard.press('Escape');if(await a.evaluate(e=>e.open))await a.locator(':scope > summary').click();}};
 const fs = require('node:fs'), path = require('node:path'), http = require('node:http');
 const assert = require('node:assert/strict');
 const [candidate, reference, out] = process.argv.slice(2).map(x => path.resolve(x));
@@ -48,10 +49,23 @@ function serve(root,prefix) {
           await p.locator(title).waitFor({state:'visible'});
           await p.waitForFunction(l=>document.documentElement.lang.toLowerCase().startsWith(l),lang);
           if(site==='gce'){
-            await p.locator('#gce-display-theme').waitFor({state:'visible'});
+            await openDisplay(p);
             if(mode==='largest-native') await p.locator('#gce-display-size').selectOption('largest');
             if(mode==='contrast'||mode==='explicit-dark') await p.locator('#gce-display-theme').selectOption(mode==='contrast'?'contrast':'dark');
-            assert.equal(await p.locator('#gce-home-hub .gce-hub-card:visible').count(),3);
+            await closeDisplay(p);
+            const secondary=p.locator('#gce-legacy-home-links');
+            assert.equal(await secondary.evaluate(d=>d.open),width>=1050);
+            assert.equal(await p.locator('#gce-home-launch .gce-launch-entry:visible').count(),3);
+            assert.equal(await p.locator('#gce-home-hub .gce-hub-card:visible').count(),0);
+            if(!await secondary.evaluate(d=>d.open))await secondary.locator(':scope > summary').click();
+            const hashes=[];
+            for(const theme of await secondary.locator('.gce-sidebar-theme').all()){
+             await theme.locator(':scope > summary').click();
+             const card=theme.locator('.gce-hub-card:visible');assert.equal(await card.count(),1);
+             hashes.push(await card.evaluate(a=>a.hash));
+             assert.equal(await secondary.locator('.gce-sidebar-theme[open]').count(),1);
+            }
+            assert.deepEqual(hashes,['#department-data','#equity-groups','#equity-data','#resources-and-tools']);
           } else if(mode==='largest-native'||mode==='contrast'){
             await p.locator('[data-open-access]').first().click();
             if(mode==='largest-native') await p.locator('#text-size').selectOption('2');

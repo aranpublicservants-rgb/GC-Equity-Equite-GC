@@ -1,0 +1,55 @@
+name: Branch results show suppressed and no-respondent rows correctly
+on:
+  pull_request:
+    paths:
+      - assets/department-branch-widget.js
+      - isc/branch-comparison.js
+      - gc-dashboard.js
+      - scripts/branch-gap-core.js
+      - tests/branch-anscount-states.cjs
+      - tests/branch-anscount-dashboard.test.cjs
+      - scripts/test-branch-counts.cjs
+      - assets/branch-survey-themes.js
+      - branch-equity.html
+      - tests/branch-equity-page-states.cjs
+      - tests/branch-survey-themes.test.cjs
+      - .github/workflows/branch-anscount-states.yml
+permissions:
+  contents: read
+jobs:
+  states:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Branch count gate on a real extract
+        run: node scripts/test-branch-counts.cjs
+      - name: Homepage branch table gate
+        run: node --test tests/branch-anscount-dashboard.test.cjs
+      - name: Q65 comparison index is unchanged by the gate
+        run: |
+          node scripts/build-branch-q65-gaps.mjs
+          node --test tests/branch-q65-gaps.test.cjs
+          git diff --exit-code -- assets/branch-q65-gaps.json assets/branch-q65-gaps/
+      - name: Four states in English and French at 390px and 1280px
+        env:
+          GCE_H04_SHOTS: ${{ runner.temp }}/h04-shots
+        run: node tests/branch-anscount-states.cjs
+      - name: Branch equity page states in English and French at 390px and 1280px
+        env:
+          GCE_H04_SHOTS: ${{ runner.temp }}/h04-shots
+        run: |
+          node --test tests/branch-survey-themes.test.cjs
+          node tests/branch-equity-page-states.cjs
+      - name: Keep screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: h04-branch-states-screenshots
+          path: ${{ runner.temp }}/h04-shots
+          if-no-files-found: ignore

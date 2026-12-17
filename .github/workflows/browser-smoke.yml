@@ -83,7 +83,7 @@ jobs:
                 page.on('pageerror',e=>errors.push(e.message));
                 await page.goto(addr+'index.html?lang=en&view=table');
                 const choices=await page.$$eval('.gce-primary-choice',els=>els.map(a=>a.getAttribute('href')));
-                if(JSON.stringify(choices)!==JSON.stringify(['#department-data','#equity-groups','#equity-data']))throw Error('The three choices must stay on this page: '+choices);
+                if(JSON.stringify(choices)!==JSON.stringify(['#department-data','#equity-groups','#equity-data','#resources-and-tools']))throw Error('The four choices must stay on this page: '+choices);
                 await page.waitForFunction(()=>document.querySelectorAll('#public-output table').length>=10,null,{timeout:120000});
                 await page.waitForFunction(()=>document.querySelectorAll('#org-picker option').length>150,null,{timeout:30000});
                 const namedOptions=await page.locator('#org-picker option').allTextContents();
@@ -95,10 +95,16 @@ jobs:
                 if(!await page.locator('#public-topic-picker option').count()||!await page.locator('#org-topic-picker option').count())throw Error('Topic selectors missing');
                 if(!await page.locator('#public-organization-comparison table').count())throw Error('Department comparisons must be available on the main page');
                 await page.locator('#gce-supporting-tools > summary').click();
-                await page.locator('#understand-data summary').click();
-                if(!await page.locator('#understand-data table').isVisible())throw Error('The introductory source guide must open without leaving the page');
-                if(!/Staffing and Non-Partisanship Survey/.test(await page.locator('#understand-data').innerText()))throw Error('Survey abbreviations must be explained');
-                await page.locator('#understand-data summary').click();
+                const wordsLink=page.locator('.gce-words-link a[href*="sources.html"][href$="#understand-data"]');
+                if(await wordsLink.count()!==1||!await wordsLink.isVisible())throw Error('The homepage must keep one short link to the source guide on the Sources page');
+                const guidePage=await ctx.newPage();
+                const wordsDestination=await wordsLink.getAttribute('href');
+                await guidePage.goto(new URL(wordsDestination,page.url()).href);
+                const movedGuide=guidePage.locator('#understand-data');
+                if(!await movedGuide.evaluate(el=>el.open))await movedGuide.locator(':scope > summary').click();
+                if(!await movedGuide.locator('table').first().isVisible())throw Error('The introductory source guide must open on the Sources page');
+                if(!/Staffing and Non-Partisanship Survey/.test(await movedGuide.innerText()))throw Error('Survey abbreviations must be explained');
+                await guidePage.close();
                 await page.locator('#org-search').fill('Fisheries');
                 if(await page.locator('#org-picker option').count()!==2)throw Error('Organization search must narrow the list without selecting an employer');
                 if(await page.locator('#org-picker').inputValue())throw Error('Searching alone must not select an employer');
@@ -156,12 +162,11 @@ jobs:
                 await page.selectOption('#public-topic-picker','sources');
                 if(await page.locator('#public-topic-picker').inputValue()!=='sources'||!await page.locator('#public-data-library').isVisible())throw Error('Source topic navigation failed');
                 await page.selectOption('#public-topic-picker','all');
-                // Retain a real one-click topic-navigation check via the source guide's surviving staffing link.
-                if(!await supportingTools.evaluate(el=>el.open))await supportingTools.locator(':scope > summary').click();
-                const sourceGuide=page.locator('#understand-data');
-                if(!await sourceGuide.evaluate(el=>el.open))await sourceGuide.locator(':scope > summary').click();
-                await sourceGuide.locator('a[data-gce-scope="public"][data-gce-topic="staffing"]').click();
-                if(await page.locator('#public-topic-picker').inputValue()!=='staffing')throw Error('One-click topic navigation failed');
+                // Retain a real one-click topic-navigation check via the surviving workforce link.
+                const barrierStart=page.locator('#barrier-start');
+                if(!await barrierStart.evaluate(el=>el.open))await barrierStart.locator(':scope > summary').click();
+                await barrierStart.locator('a[data-gce-scope="public"][data-gce-topic="workforce"]').click();
+                if(await page.locator('#public-topic-picker').inputValue()!=='workforce')throw Error('One-click topic navigation failed');
                 await page.selectOption('#public-topic-picker','all');
 
                 await page.selectOption('#public-group-picker','i');
@@ -265,7 +270,7 @@ jobs:
                 if(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+3))throw Error('Main page overflows viewport: '+mode.name);
                 // Default selection opens the full profile on desktop and phone.
                 await page.goto(addr+'index.html?lang=en#department-data');
-                await page.waitForFunction(()=>document.querySelectorAll('#org-picker option').length===234&&!Array.from(document.querySelectorAll('#org-picker option')).some(o=>o.value==='Youth'),null,{timeout:60000});
+                await page.waitForFunction(()=>{const options=[...document.querySelectorAll('#org-picker option')];return options.length===232&&options.some(o=>o.value==='')&&!options.some(o=>['Youth','Bank of Canada Museum','Environmental Protection Review Canada'].includes(o.value));},null,{timeout:60000});
                 await page.selectOption('#org-picker','Canada Revenue Agency');
                 await page.waitForURL('**/cra/?lang=en');
                 await page.waitForFunction(()=>document.querySelectorAll('#lang-en .dp-group option').length>100,null,{timeout:30000});
