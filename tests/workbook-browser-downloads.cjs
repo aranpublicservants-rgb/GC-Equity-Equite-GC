@@ -109,6 +109,19 @@ const manifest = {files: [{id: 'GC-9998', path: archivePath, bytes: workbook.len
       assert.ok(csv.includes('"3","\'=SUM(A1:A2)","0"'), 'formula guard and zero preserved: ' + csv);
       assert.equal(await p.locator('#status').innerText(),
         fr ? 'Téléchargement commencé.' : 'Download started.');
+      // Search must export only matching rows, not the whole worksheet.
+      await p.locator('#search').fill('Women');
+      await p.waitForFunction(() => document.getElementById('count').textContent.startsWith('1 '), null, {timeout: 20000});
+      const [searchDownload] = await Promise.all([
+        p.waitForEvent('download', {timeout: 20000}),
+        p.locator('#export').click(),
+      ]);
+      const searchCsv = await fs.readFile(await searchDownload.path(), 'utf8');
+      assert.ok(searchCsv.includes('"2","Women","X"'), 'matching row exported: ' + searchCsv);
+      assert.ok(!searchCsv.includes('SUM(A1:A2)'), 'non-matching row excluded: ' + searchCsv);
+      assert.equal(await p.locator('#status').innerText(),
+        fr ? 'Téléchargement commencé.' : 'Download started.');
+      await p.locator('#search').fill('');
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true,
         'page fits the screen');
       assert.deepEqual(errors, []);
