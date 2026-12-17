@@ -1,0 +1,514 @@
+
+Étude sur les taux de promotion des groupes visés par l’équité en matière d’emploi
+Mise à jour quinquennale 
+Diffusion possible – Gouvernement ouvert
+Accessibilité : Le 7 octobre 2024, le présent document a été soumis à une vérification de l’accessibilité.
+Pour toute question concernant ce document, veuillez communiquer avec l’auteur.
+
+GCdocs no 23955727
+
+ TOC \o "1-2" \f \h \z Résumé PAGEREF _Toc189728049 \h 4
+Introduction PAGEREF _Toc189728050 \h 5
+Constatations PAGEREF _Toc189728051 \h 7
+Résultats à l’échelle de la fonction publique PAGEREF _Toc189728052 \h 7
+Résultats selon la catégorie professionnelle PAGEREF _Toc189728053 \h 8
+Taux de promotion relatifs au sein du groupe de la direction, et des groupes de relève au groupe de la direction PAGEREF _Toc189728054 \h 9
+Intersectionnalité PAGEREF _Toc189728055 \h 11
+Représentation des membres des groupes visés par l’équité en matière d’emploi à titre de postulants internes, dans la fonction publique fédérale, exprimée en pourcentage des promotions PAGEREF _Toc189728056 \h 13
+Conclusion PAGEREF _Toc189728057 \h 14
+Annexe A – Méthodologie PAGEREF _Toc189728058 \h 15
+Observations PAGEREF _Toc189728059 \h 17
+Modèles PAGEREF _Toc189728060 \h 19
+Interprétation PAGEREF _Toc189728061 \h 20
+Annexe B – Résultats globaux PAGEREF _Toc189728062 \h 21
+Annexe C – Résultats selon la catégorie professionnelle PAGEREF _Toc189728063 \h 22
+Annexe D – Résultats pour le groupe de la direction PAGEREF _Toc189728064 \h 27
+Annexe E – Intersectionnalité PAGEREF _Toc189728065 \h 30
+Annexe F – Propension à postuler PAGEREF _Toc189728066 \h 33
+Annexe G – Groupes de catégorie professionnelle équivalents à la direction (EX) et EX moins 01 PAGEREF _Toc189728067 \h 34
+Annexe H : Groupes dans les catégories professionnelles PAGEREF _Toc189728068 \h 35
+
+
+Termes clés utilisés dans ce rapport
+« fonction publique fédérale »
+ministères et organismes qui s’appuient sur l’autorité de la Commission pour procéder à des nominations, conformément à la Loi sur l’emploi dans la fonction publique. Les différents postes dans :   
+  
+les ministères figurant à l’annexe I de la Loi sur la gestion des finances publiques;  
+les organisations figurant à l’annexe IV de cette loi;
+les organismes distincts figurant à l’annexe V de la même loi 
+« employé » ou « fonctionnaire » 
+personne employée pour une période indéterminée dans la partie de la fonction publique où les nominations relèvent exclusivement de la Commission.  
+« groupes visés par l’équité en matière d’emploi »
+conformément à la Loi sur l’équité en matière d’emploi, les quatre groupes désignés sont les femmes, les membres des minorités visibles, les Autochtones et les personnes en situation de handicap.
+« groupe de comparaison » et « groupe de référence »
+groupe d’employés n’appartenant pas au groupe visé par l’équité en matière d’emploi pris en considération
+les groupes de comparaison des femmes sont les hommes, et les groupes de comparaison de chacun des trois autres groupes sont les personnes qui n’ont pas indiqué leur appartenance à l’un de ces groupes; par exemple, les groupes de comparaison des membres des minorités visibles et leurs sous-groupes sont les personnes qui ne se sont pas identifiées comme membre d’une minorité visible. 
+
+Résumé
+Cette mise à jour de l’Étude sur les taux de promotion des groupes désignés aux fins de l’équité en matière d’emploi a été entreprise dans le cadre du mandat de surveillance de la Commission de la fonction publique du Canada (CFP), qui consiste à évaluer l’intégrité du système de dotation de la fonction publique dans le cadre de ses responsabilités énoncées dans la Loi sur l’équité en matière d’emploi. L’objet principal de la mise à jour était de refléter les données les plus récentes sur l’équité en matière d’emploi et les tendances en matière de promotion. Les principales constatations de l’analyse peuvent être résumées comme suit : 
+Premièrement, les taux de promotion relatifs des membres des minorités visibles ont continué d’augmenter depuis la période étudiée allant de 2008 à 2021. La plupart des sous-groupes de minorités visibles ont connu cette augmentation des taux de promotion relatifs. Par exemple, le taux de promotion relatif des fonctionnaires noirs par rapport à leur groupe de comparaison est passé d’une valeur statistiquement non significative (1,1 %) au cours de la période de 2008 à 2021 à un taux de promotion relatif plus élevé (5,0 %) au cours de la dernière période étudiée, soit de 2010 à 2023 (voir le tableau 1 et le tableau 2).
+Deuxièmement, les personnes en situation de handicap ont vu leur taux de promotion relatif augmenter au cours des mêmes périodes de référence, mais il demeure nettement inférieur à celui des employés qui ne sont pas en situation de handicap. Le taux de promotion relatif des personnes en situation de handicap est passé de -12,6 % à -10,9 % entre la période d’étude de 2008 à 2021 et la période d’analyse la plus récente de 2010 à 2023 (voir le tableau 1).
+Troisièmement, le taux de promotion relatif des Autochtones par rapport aux non-Autochtones était de -6,9 % pour la période d’étude se terminant en 2023. Le taux de promotion relatif des Autochtones est demeuré inférieur à celui des non-Autochtones au cours de toutes les périodes étudiées (voir le tableau 1).
+Quatrièmement, les femmes de la catégorie Scientifique et professionnelle sont passées d’un taux de promotion relatif inférieur à celui des hommes (-3,1 %) au cours de la période d’étude allant de 2008 à 2021 à un taux de promotion relatif qui n’est pas statistiquement significatif (0,3 %) au cours de la période d’étude la plus récente (2010 à 2023). C’est la première fois que l’on observe un taux de promotion relatif positif chez les femmes dans la catégorie Scientifique et professionnelle pour l’ensemble des périodes étudiées (voir le tableau 6).
+Enfin, le rapport fournit des renseignements supplémentaires sur la façon dont les taux de promotion relatifs changent pour les employés qui sont membres de plusieurs groupes visés par l’équité en matière d’emploi dans la section de l’analyse de l’intersectionnalité. La mise à jour de l’étude originale de la Commission de la fonction publique en 2022 a fourni des résultats de l’intersectionnalité pour la première fois et le lecteur peut maintenant comparer cette deuxième série de résultats de l’intersectionnalité aux résultats précédents.
+Introduction
+La Commission de la fonction publique (CFP) du Canada est chargée de promouvoir et de maintenir une fonction publique fédérale non partisane, représentative et fondée sur le mérite. Dans le cadre de ses activités de surveillance, elle mène des enquêtes, ainsi que des activités de recherche et de vérification pour évaluer l’intégrité du système de dotation de la fonction publique et sa performance par rapport aux résultats escomptés. Cette étude fait partie de ces initiatives de surveillance et évalue la performance des membres des groupes visés par l’équité en matière d’emploi (femmes, membres des minorités visibles, Autochtones et personnes en situation de handicap) dans la recherche et l’obtention de promotions, par rapport à leurs groupes de comparaison. 
+L’étude élargit l’analyse de l’étude originale de 2019 de la CFP intitulée Étude sur les taux de promotion des groupes désignés aux fins de l’équité en matière d’emploi et de l’étude de la CFP de 2022 intitulée Étude sur les taux de promotions des groupes visés par l’équité en matière d’emploi – Mise à jour triennale pour inclure deux périodes d’étude supplémentaires, soit de 2009 à 2022 et de 2010 à 2023. Les tableaux présentés dans le rapport comprennent six périodes d’étude allant de 2005 à 2018, de 2006 à 2019, de 2007 à 2020, de 2008 à 2021, de 2009 à 2022 et de 2010 à 2023. Toutefois, les conclusions de l’analyse des tendances sont principalement axées sur les changements intervenus depuis la dernière mise à jour (2008-2021).
+La méthodologie statistique utilisée est expliquée à l’annexe A. L’étude est présentée en cinq sections : les résultats à l’échelle du gouvernement; les résultats par catégorie professionnelle; les cadres supérieurs; les intersectionnalités des groupes visés par l’équité en matière d’emploi et la propension à postuler les emplois annoncés.
+
+
+
+
+Notes sur la méthodologie
+Les résultats dans le présent document sont présentés sous forme de taux de promotion relatifs. Un taux de promotion relatif supérieur à zéro indique un taux de promotion plus élevé pour un groupe visé par l’équité en matière d’emploi donné que pour son groupe de comparaison. Inversement, un taux de promotion relatif négatif indique un taux de promotion inférieur pour un groupe visé par l’équité en matière d’emploi par rapport à son groupe de comparaison. Les résultats présentés dans les tableaux peuvent être accompagnés d’un astérisque, qui indique si le résultat présente un écart statistique significatif. L’absence d’astérisque signifie qu’il n’y a pas d’écart statistique significatif; un astérisque signifie qu’il y a un écart statistique significatif de l’ordre de 5 %, et deux astérisques indiquent un écart statistique de 1 %.
+
+Données
+L’ensemble des données utilisées pour cette analyse provient de deux sources. La première source de données, constituée des données administratives de la CFP sur l’embauche et la dotation, contient des données transactionnelles recueillies à partir du système de paye du gouvernement depuis avril 1990. Cette source a été utilisée pour identifier les promotions relatives et la plupart des variables explicatives utilisées dans l’analyse, comme la région et la catégorie professionnelle. La deuxième source de données, la Banque de données sur l’équité en matière d’emploi du Secrétariat du Conseil du Trésor du Canada, contient des renseignements sur l’équité en matière d’emploi que les employés ont eux-mêmes fournis. 
+
+Pour déterminer le statut d’équité en matière d’emploi, les femmes sont identifiées à l’aide du système de paye du gouvernement fédéral. Les trois autres groupes (membres des minorités visibles, personnes en situation de handicap et Autochtones) et les sous-groupes de minorités visibles sont identifiés par le biais de la Banque de données sur l’équité en matière d’emploi. Une approche rétrospective a été adoptée pour les membres des minorités visibles et les Autochtones. En d’autres termes, si un fonctionnaire s’est auto-identifié comme tel après l’année d’embauche, ce statut a été utilisé pour le fonctionnaire pendant toute la période à l’étude. Une approche rétrospective similaire n’a pas pu être adoptée pour les personnes en situation de handicap, car toutes les incapacités n’étaient pas nécessairement présentes lorsque l’employé s’est auto-identifié comme tel, et que ces incapacités peuvent également être temporaires. 
+
+Constatations
+Résultats à l’échelle de la fonction publique
+Le tableau 1 ci-dessous présente les taux de promotion relatifs pour les quatre groupes visés par l’équité en matière d’emploi dans le cadre de l’étude originale (2005 à 2018) et des cinq périodes subséquentes de 13 ans étudiées de 2010 à 2023 inclusivement. Le tableau 1 comprend les résultats pour le plus grand sous-groupe de membres de minorités visibles (les fonctionnaires noirs), tandis que les chiffres pour tous les autres sous-groupes de minorités visibles sont présentés au tableau 2. 
+Les résultats les plus notables du tableau 1 sont les suivants :
+Après avoir diminué au cours des trois périodes qui ont suivi l’étude originale, les taux de promotion relatifs des femmes ont augmenté au cours des deux dernières périodes étudiées. Les taux de promotion relatifs des femmes sont toujours demeurés supérieurs à ceux des hommes.
+Le taux de promotion relatif des membres des minorités visibles a continué à s’améliorer au cours des deux dernières périodes étudiées. Il est passé de 4,4 % pour la période de 2008 à 2021 à 9,5 % pour la période de 2010 à 2023.
+Les fonctionnaires noirs ont suivi la même tendance. Au cours de la période de 2008 à 2021, le taux de promotion relatif des employés noirs n’était pas statistiquement différent de celui de leur groupe de comparaison. Pour la période se terminant en 2023, les fonctionnaires noirs ont un taux de promotion relatif plus élevé (5,0 %).
+Les Autochtones continuent d’avoir des taux de promotion relatifs inférieurs à ceux des non-Autochtones (-6,9 % pour la période la plus récente se terminant en 2023).
+Les personnes en situation de handicap avaient des taux de promotion relatifs inférieurs pour chacune des deux périodes. Leur taux de promotion relatif a augmenté depuis la mise à jour triennale (de -12,6 % à -10,9 % pour les périodes se terminant en 2021 et 2023, respectivement).
+Tableau  SEQ Tableau \* ARABIC 1: : Écart dans les taux de promotion selon les groupes visés par l’équité en matière d’emploi par rapport à leurs groupes de comparaison (du 1er avril au 31 mars pour chaque période déclarée)
+
+Groupes visés par l’équité en matière d’emploi  | Étude originale 2005 à 2018  | 2006 à 2019  | 2007 à 2020  | 2008 à 2021  | 2009 à 2022  | 2010 à 2023  | 
+Femmes  | 4,3 %**  | 3,2 %**  | 2,8 %**  | 2,8 %**  | 3,5 %**  | 4,6 %**  | 
+Membres des minorités visibles  | 0,6 %  | 1,8 %  | 2,9 %**  | 4,4 %**  | 7,4 %**  | 9,5 %**  | 
+Personnes noires  | -4,8 %**  | -4,2 %**  | -3,1 %*  | -1,1 %  | 2,4 %*  | 5,0 %**  | 
+Autochtones  | -7,5 %**  | -8,4 %**  | -8,5 %**  | -7,5 %**  | -7,3 %**  | -6,9 %**  | 
+Personnes en situation de handicap  | -7,9 %**  | -9,4 %**  | -11,2 %**  | -12,6 %**  | -11,8 %**  | -10,9 %**  | 
+
+* Indique un écart statistique significatif de 5 %; ** Indique un écart statistique significatif de 1 % 
+Résultats selon la catégorie professionnelle
+L’étude originale, de même que la mise à jour triennale, portait sur les taux de promotion relatifs des membres des groupes visés par l’équité en matière d’emploi selon la catégorie professionnelle. Dans cette section, l’analyse a été actualisée en tenant compte des résultats de deux périodes d’étude supplémentaires (2009 à 2022 et 2010 à 2023) (voir tableaux 3 à 7). L’analyse ci-après est axée sur les constatations principales. Des résultats complets portant sur les cinq catégories professionnelles sont toutefois présentés à l’annexe C.
+Constatations
+Les femmes continuent d’afficher des taux de promotion relatifs plus élevés dans les catégories professionnelles Soutien administratif, Administration et service extérieur et Services de l’exploitation, mais affichent des taux de promotion relatifs nettement plus faibles dans la catégorie Technique. Dans les deux dernières périodes visées par cette étude (2009 à 2022 et 2010 à 2023), les taux de promotion relatifs des femmes n’étaient pas statistiquement significatifs par rapport à ceux des hommes dans la catégorie Scientifique et professionnelle. 
+Les Autochtones et les personnes en situation de handicap affichent des taux de promotion relatifs plus faibles dans les catégories Soutien administratif, Administration et service extérieur, ainsi que dans la catégorie Scientifique et professionnelle, et ce pendant les six périodes visées. Pour la période se terminant en 2023, les personnes en situation de handicap ont également eu un taux de promotion relatif plus faible dans la catégorie professionnelle Technique (10,6 %). Les Autochtones et les personnes en situation de handicap affichaient des taux de promotion relatifs nettement plus élevés dans la catégorie Services de l’exploitation (7,7 % et 33,2 % respectivement). 
+Les membres des minorités visibles affichent, en général, des taux de promotion relatifs qui sont comparables ou plus élevés dans toutes les catégories professionnelles; l’écart le plus élevé du taux de promotion relatif est observé dans les catégories professionnelles Soutien administratif (23,8 %), Administration et service extérieur (8,0 %) et Services de l’exploitation (19,3 %). 
+Enfin, pour les sous-groupes de minorités visibles, les deux périodes les plus récentes de notre étude ont affiché des résultats similaires à ceux de la période de 2008 à 2021. Les fonctionnaires noirs constituent la principale exception. Pour la période de 2010 à 2023, ils affichent des taux de promotion relatifs plus élevés dans les catégories professionnelles Soutien administratif (12,5 %), Administration et service extérieur (3,9 %) et Services de l’exploitation (29,9 %). Les taux de promotion relatifs ne sont pas statistiquement significatifs (par rapport à leur groupe de comparaison) dans les catégories Scientifique et professionnelle et Technique.
+Taux de promotion relatifs au sein du groupe de la direction, et des groupes de relève au groupe de la direction
+Comme dans l’étude originale et dans la mise à jour triennale, le présent rapport comporte des résultats actualisés sur les taux de promotion relatifs des membres des groupes visés par l’équité en matière d’emploi : 
+au sein du groupe de la direction (EX)
+des membres des groupes de relève (niveau EX moins 1) au niveau EX ou à des postes de niveau équivalent
+des membres des groupes de relève (niveau EX moins 1) au groupe EX uniquement
+Cette section présente les principales constatations concernant le groupe de la direction. Des résultats plus détaillés sont inclus dans les tableaux 8, 9 et 10 de l’annexe D.
+Promotions au sein du groupe de la direction (EX)
+Au sein du groupe de la direction, les taux de promotion relatifs des femmes ont continué à augmenter au cours des deux périodes supplémentaires ajoutées à l’étude. Pour la période se terminant en 2023, le taux de promotion relatif des femmes était de 8,8 %, tandis que le taux de promotion relatif des femmes dans le groupe de la direction n’était pas statistiquement différent de celui des hommes pour la période se terminant en 2022. 
+Les membres des minorités visibles ont également connu une augmentation constante de leur taux de promotion relatif. Leur groupe a vu son taux de promotion relatif devenir positif au cours de la période se terminant en 2022 (3,2 %) et continuer à augmenter au cours de la période suivante (4,5 %). Le changement le plus notable parmi les sous-groupes de minorités visibles était celui des dirigeants noirs. Ils ont affiché un taux de promotion relatif statistiquement plus élevé pour la période se terminant en 2023 (24,0 %), tandis que les taux de promotion relatifs par rapport aux dirigeants n’appartenant pas à une minorité visible n’étaient pas statistiquement significatifs au cours des périodes précédentes de notre étude.
+Les dirigeants autochtones ont continué d’afficher des taux de promotion relatifs qui n’étaient pas statistiquement significatifs par rapport à ceux des dirigeants non autochtones au cours des deux périodes supplémentaires de l’étude (-8,3 % pour la période se terminant en 2022, -0,9 % pour la période se terminant en 2023). Au cours de la période se terminant en 2023, les dirigeants en situation de handicap ont affiché un taux de promotion relatif plus faible (-15,6 %). 
+Promotions des membres des groupes de relève (niveau EX moins 1) au niveau EX ou à des postes de niveau équivalent
+Pour la période se terminant en 2023, les femmes (7,4 %), les dirigeants noirs (31,0 %) et les personnes d’origine mixte (22,4 %) affichaient des taux de promotion relatifs plus élevés. Les taux de promotion relatifs des groupes de la relève aux postes EX et équivalents EX pour tous les autres groupes visés par l’équité en matière d’emploi, y compris les autres sous-groupes de minorités visibles, n’étaient pas statistiquement significatifs. 
+Promotions des membres des groupes de relève (niveau EX moins 1) uniquement au groupe EX
+Pour la période d’étude allant de 2010 à 2023, les femmes (26,8 %), les fonctionnaires noirs (36,9 %) et autochtones (19,8 %) affichaient un taux de promotion relatif plus élevé du niveau EX moins 1 au groupe EX. Les employés chinois (-47,2 %) ont eu un taux de promotion relatif plus faible. Les taux de promotion relatifs pour tous les autres groupes visés par l’équité en matière d’emploi, y compris les autres sous-groupes de minorités visibles, n’étaient pas statistiquement significatifs.
+Intersectionnalité 
+L’intersectionnalité désigne l’effet combiné de l’appartenance à plus d’un groupe d’équité en matière d’emploi. Cette section présente certains résultats de notre analyse de l’intersectionnalité à titre d’exemple pour le lecteur lorsqu’il explore toutes les interactions fournies aux tableaux 11 et 12 de l’annexe E. De plus, le lecteur est invité à faire des comparaisons avec les tableaux d’intersectionnalité fournis dans l’Étude sur les taux de promotion des groupes visés par l’équité en matière d’emploi - Mise à jour triennale de 2022 de la CFP. 
+Interaction entre le genre et l’identification comme fonctionnaire noir 
+Comme le montrent nos résultats principaux (voir le tableau 1), les fonctionnaires noirs affichent un taux de promotion relatif plus élevé (5,0 % pour la période de 2010 à 2023). Les résultats présentés dans les tableaux 11a et 11b montrent l’effet combiné du genre et du fait d’être un fonctionnaire noir sur les chances d’obtenir une promotion. Plus précisément :
+Les hommes fonctionnaires noirs avaient un taux de promotion relatif plus élevé (9,9 %) que les hommes qui ne s’identifiaient pas comme membres d’une minorité visible.
+Le taux de promotion relatif des femmes noires fonctionnaires n’était pas statistiquement significatif (2,0 %) par rapport aux femmes qui ne s’identifiaient pas comme membres d’une minorité visible.
+Le taux de promotion relatif des femmes noires fonctionnaires n’était pas statistiquement significatif (-2,5 %) par rapport à celui des hommes fonctionnaires noirs.
+Les femmes qui ne se sont pas identifiées comme membres d’une minorité visible avaient un taux de promotion relatif plus élevé (5,0 %) que les hommes qui ne se sont pas identifiés comme membres d’une minorité visible.
+Autres interactions
+Cette étude a également mesuré les interactions entre d’autres facteurs et le statut d’équité en matière d’emploi. Le tableau 12 montre que les taux de promotion relatifs des fonctionnaires dans la région de la capitale nationale étaient beaucoup plus élevés que ceux des fonctionnaires à l’extérieur de la région de la capitale nationale (52,0 %). Lorsque l’on considère l’interaction avec le genre, on constate que :
+le taux de promotion relatif des femmes par rapport aux hommes était plus élevé (9,1 %) dans la région de la capitale nationale qu’à l’extérieur de la région (-2,5 %);
+le taux de promotion relatif des femmes dans la région de la capitale nationale par rapport aux femmes en dehors de la région (59,0 %) était plus élevé que celui des hommes (42,1 %) pour la même comparaison.
+Enfin, il convient de noter qu’il n’y avait pas d’effet d’intersectionnalité sur les taux de promotion relatifs des membres des minorités visibles et des Autochtones dans la région de la capitale nationale par rapport à ceux observés à l’extérieur de la région. En revanche, les personnes en situation de handicap affichaient des taux de promotion relatifs nettement inférieurs à ceux des personnes qui ne sont pas en situation de handicap dans la région de la capitale nationale (-15,2 %) comparativement à ceux observés à l’extérieur de la région (-3,5 %) (voir le tableau 12).  
+Représentation des membres des groupes visés par l’équité en matière d’emploi à titre de postulants internes, dans la fonction publique fédérale, exprimée en pourcentage des promotions
+Les taux de promotion relatifs dépendent à la fois de la réussite des groupes visés par l’équité en matière d’emploi dans le processus de dotation et de la probabilité que les membres de ces groupes posent leur candidature à une possibilité de promotion. En d’autres termes, un groupe ou un sous-groupe visé par l’équité en matière d’emploi peut être en situation de sous-promotion parce qu’il se heurte à des obstacles à l’étape de la candidature ou pendant le processus de dotation, ou à ces deux étapes à la fois. 
+Le tableau 13 présente les données relatives à la représentation de tous les groupes visés par l’équité en matière d’emploi, y compris les sous-groupes des minorités visibles en tant que postulants internes, par rapport à leur représentation dans la fonction publique fédérale pour les exercices financiers se terminant en 2018 et jusqu’en 2023. Les principaux résultats sont les suivants :
+La représentation des femmes qui postulent à des offres d’emploi et leur part des promotions continuent de dépasser leur représentation dans la fonction publique fédérale.
+La représentation des membres des minorités visibles en tant que postulants continue d’être supérieure à leur représentation dans la fonction publique fédérale ainsi qu’à leur part des promotions. Chez les sous-groupes de minorités visibles, ce constat valait également pour les fonctionnaires s’identifiant comme des fonctionnaires noirs, Asiatiques du Sud/Indiens de l’Est et Asiatiques de l’Ouest, Nord-Africains ou Arabes non blancs.
+Au cours de ces six exercices financiers, la représentation des Autochtones parmi les postulants a été inférieure à leur représentation au sein de la fonction publique fédérale. Toutefois, leur représentation dans les promotions continue d’être plus élevée que leur représentation en tant que postulants.
+Au cours des quatre dernières années, la représentation des personnes en situation de handicap en tant que postulants était supérieure à leur part dans les promotions. Au cours des deux dernières années, leur représentation en tant que postulants était également plus élevée que leur représentation dans la fonction publique fédérale. 
+Conclusion
+L’objectif principal de cette étude était de cerner les écarts potentiels dans les taux de promotion relatifs des groupes et sous-groupes visés par l’équité en matière d’emploi, et d’évaluer les progrès réalisés à cet égard sur six périodes comparables entre 2005 et 2023. Cette étude s’est appuyée sur les mêmes techniques d’analyse de survie que l’étude originale de 2019 et la mise à jour triennale de 2022.
+Cette mise à jour révèle une augmentation continue des taux de promotion relatifs des membres des minorités visibles au cours des deux dernières périodes étudiées. Cette tendance à la hausse est également observée dans les données du sous-groupe des fonctionnaires noirs. Ces derniers affichent désormais des taux de promotion relatifs plus élevés que les fonctionnaires qui ne font pas partie d’une minorité visible.
+En outre, la mise à jour n’a pas révélé d’amélioration notable des taux de promotion relatifs globaux pour les Autochtones par rapport aux non-Autochtones depuis la mise à jour triennale. La catégorie professionnelle Services de l’exploitation faisait figure d’exception, les Autochtones affichant désormais un taux de promotion relatif plus élevé.
+Enfin, cette mise à jour a montré que la baisse des taux de promotion relatifs des personnes en situation de handicap observée dans la mise à jour triennale est passée à une légère hausse au cours des deux périodes d’étude les plus récentes, mais ces taux demeurent négatifs dans l’ensemble.
+L’équité en matière d’emploi est une responsabilité partagée entre la CFP, le Bureau du dirigeant principal des ressources humaines et les ministères et organismes fédéraux. Dans cette optique, nous continuerons à travailler avec les principaux intervenants ainsi qu’avec les membres des groupes visés par l’équité en matière d’emploi afin de cerner et d’éliminer les obstacles à la progression de carrière.
+Annexe A – Méthodologie
+Le présent document s’inspire du « modèle de survie à risques proportionnels » de Cox pour évaluer le délai d’attente avant la première promotion ou entre deux promotions consécutives pour les fonctionnaires fédéraux canadiens. Ce type de modèle sert généralement à examiner la relation entre la « survie » d’un sujet et diverses variables explicatives. Ce type d’analyse provient de la recherche en sciences de la santé, où l’on compare l’incidence de divers traitements sur la survie des patients souffrant de maladies potentiellement mortelles. En raison des similitudes techniques dans la conception des expériences et des caractéristiques des ensembles de données, l’analyse de survie a connu une popularité considérable au-delà du champ étroit des sciences de la santé et a été utilisée avec succès dans un large éventail de domaines de recherche. Elle est particulièrement utile pour la recherche en sciences sociales visant à suivre le parcours d’un sujet jusqu’à ce qu’un certain événement d’intérêt se produise et à discerner les facteurs qui prédisent le délai écoulé jusqu’à ce que cet événement particulier survienne. Dans notre cas particulier, cet événement d’intérêt correspond à la promotion d’un fonctionnaire fédéral. Notre modèle nous a permis de comparer les « temps de survie » jusqu’à la promotion des membres d’un groupe visé par l’équité en matière d’emploi par comparaison à leurs groupes de comparaison.
+L’analyse de survie a également été largement utilisée dans la modélisation économétrique relative à l’analyse du marché du travail en ce qui concerne le maintien en poste des employés, leur avancement professionnel, les périodes de chômage et la durée de vie utile des produits, par exemple. Allison Milner et coll. (2018) (en anglais seulement) ont utilisé la méthode d’analyse de survie pour déterminer les caractéristiques de l’emploi associées à la cessation d’emploi et évaluer si elles étaient différentes pour les personnes en situation de handicap par rapport aux autres personnes. Un article de Daniela-Emanuela Danacica et d’Ana-Gabriela Babucea (2010) (en anglais seulement) a présenté une application de l’analyse de survie à la durée du chômage, en tenant compte de variables exogènes comme le genre et l’âge. L’étude de Janet M. Box-Steffensmeier, Raphael C. Cunha, et coll. (2015) (en anglais seulement), qui est plus étroitement liée à notre travail, a utilisé l’analyse de survie pour examiner l’incidence du genre sur le moment du départ et le délai d’attente pour obtenir une promotion dans les universités.
+Contrairement à la régression logistique qui calcule la probabilité qu’un événement se produise à partir de variables explicatives, la variable de réponse « hi(t) » dans les modèles à risques proportionnels de Cox est la fonction de risque à un moment donné « (t) ». Par conséquent, une hypothèse sous-jacente de notre analyse est que tous les employés, quel que soit leur statut au regard de l’équité en matière d’emploi, sont admissibles à une promotion à un moment donné. Toutefois, les fonctionnaires fédéraux sont uniquement admissibles à une promotion s’ils recherchent activement des possibilités de promotion. Notre analyse de la propension des divers groupes visés par l’équité en matière d’emploi à poser leur candidature aux processus de dotation tente de brosser un meilleur tableau des facteurs qui peuvent jouer dans les écarts des taux de promotion entre les groupes visés par l’équité en matière d’emploi.
+Le modèle utilisé dans cette analyse repose sur la formule suivante :
+hit= h0texp(β1xi1+β2xi2+⋯+βkxik),
+où « h » représente la fonction de risque; « x » désigne un ensemble de variables explicatives énumérées ci-dessous et allant de 1 à « k », selon chaque spécification du modèle; « β » représente les coefficients de ces variables; l’argument « (t) » représente le temps, et l’indice inférieur « i » désigne une transaction spécifique (c’est-à-dire une promotion ou une période d’attente menant à une cessation d’emploi) étant décrite par le modèle. Ici, « h0(t) » est le risque de référence, car « hi(t) » = « h0(t) » lorsque tous les « x » sont égaux à zéro. Le risque de référence n’est pas spécifié et peut prendre une forme quelconque. Si l’on considère deux observations différentes, c’est-à-dire « (i) » et « (i’) », le rapport des risques instantanés donné par la formule
+hi(t)hi’(t)=h0texp(β1xi1+β2xi2+⋯+βkxik)h0texp(β1xi’1+β2xi’2+⋯+βkxi’k) =exp(β1xi1+β2xi2+⋯+βkxik)exp(β1xi’1+β2xi’2+⋯+βkxi’k)
+est indépendant du temps « (t) » et proportionnel dans le temps. Le fait de ne pas avoir à formuler des hypothèses arbitraires, sinon contrefactuelles, au sujet de la forme du risque de référence est un avantage important de l’utilisation de la spécification de Cox.
+Observations
+En raison d’une transition dans la saisie des données en avril 1991, l’ensemble de données tient uniquement compte des personnes embauchées à la fonction publique après le 1er avril 1991, dont le parcours est suivi jusqu’à leur cessation d’emploi ou départ à la retraite, ou jusqu’au 31 mars 2023. Le choix de la date d’entrée en fonction se justifie par le fait qu’avant la transition d’avril 1991, les données n’établissent aucune distinction entre une promotion et les autres types de mesures de dotation (comme les employés nouvellement embauchés).
+Le délai de promotion désigne la période écoulée entre la date d’embauche et la première promotion ou l’intervalle entre deux promotions consécutives. Les ensembles de données comportent les éléments suivants : 1) observations; 2) nombre d’employés permanents; 3) période d’attente pour obtenir une promotion; 4) période d’attente interrompue. Une période d’attente interrompue correspond à la période écoulée (depuis la dernière promotion, ou depuis l’embauche initiale, s’il n’y a pas eu de promotion) qui a été interrompue en raison d’une cessation d’emploi ou de la fin de la période d’observation.
+
+Tableau  SEQ Tableau \* ARABIC 2: Nombre d'observations pour chaque période
+
+Période  | Observations totales  | Employés permanents  | Périodes d’attente  | Périodes d’attente interrompues  | 
+2005 à 2018  | 409 468  | 230 310  | 172 125  | 237 343  | 
+2006 à 2019  | 431 970  | 242 097  | 182 708  | 249 262  | 
+2007 à 2020  | 450 428  | 252 487  | 190 639  | 259 789  | 
+2008 à 2021  | 464 026  | 263 103  | 193 695  | 270 331  | 
+2009 à 2022  | 482 447  | 275 945  | 199 265  | 283 182  | 
+2010 à 2023  | 513 736  | 295 768  | 210 560  | 303 176  | 
+
+
+Voici les variables utilisées dans nos modèles :
+Temps : variable dépendante continue, définie comme la durée (en années) depuis l’embauche à la fonction publique fédérale jusqu’à la première promotion, la durée (en années) entre deux promotions consécutives, ou la durée de la période sans promotion.
+Promotion : indicateur d’événement correspondant à « 1 » si l’employé a obtenu une promotion ou à « 0 » dans le cas contraire.
+Femmes : variable indicatrice correspondant à « 1 » si la personne est identifiée comme telle dans le système de paye, ou à « 0 » dans le cas contraire.
+Sous-groupes de minorités visibles : variable indicatrice correspondant à « 1 » si la personne a indiqué son appartenance à un des sous-groupes dans la base de données relative à l’équité en matière d’emploi avant la fin de la période visée par l’étude, ou à « 0 » dans le cas contraire.
+Autochtones : variable indicatrice correspondant à « 1 » si la personne a indiqué son appartenance à ce groupe dans la base de données relative à l’équité en matière d’emploi avant la fin de la période visée par l’étude, ou à « 0 » dans le cas contraire.
+Personnes en situation de handicap : variable indicatrice correspondant à « 1 » si la personne a indiqué son appartenance à ce groupe dans la base de données relative à l’équité en matière d’emploi avant la fin de l’exercice financier au cours duquel la promotion a été obtenue, ou à « 0 » dans le cas contraire.
+Âge : variable continue, définie comme l’âge à l’embauche ou l’âge à la promotion précédente.
+Décile de salaire : variable indicatrice, dérivée du salaire actuel des fonctionnaires qui n’ont pas obtenu de promotion ainsi que du salaire des fonctionnaires avant leur promotion pour chaque exercice financier. Cette variable a servi de remplacement pour l’ancienneté. Le groupe de référence choisi était le décile de salaire « 1 ».
+Catégorie professionnelle : variable indicatrice, basée sur les définitions du Secrétariat du Conseil du Trésor du Canada. Le groupe de référence choisi est le groupe de la direction.
+Première langue officielle : variable indicatrice, définie comme « 0 » si le fonctionnaire est anglophone ou « 1 » s’il est francophone.
+Prime au bilinguisme : variable indicatrice, basée sur les exigences linguistiques du poste et le profil linguistique du fonctionnaire. Si le poste est bilingue et si le fonctionnaire satisfait aux exigences du poste, le tableau indique « 1 »; sinon « 0 ». La variable est basée sur le poste actuel, pour ceux qui n’ont obtenu aucune promotion, ou sur le nouveau poste, pour ceux qui ont obtenu une promotion.
+Région de la capitale nationale : variable indicatrice, définie comme « 1 » si le poste se trouve dans la région de la capitale nationale, ou « 0 » dans le cas contraire. La variable est basée sur le poste actuel, pour ceux qui n’ont obtenu aucune promotion, ou sur le nouveau poste, pour ceux qui ont obtenu une promotion.
+Congé non rémunéré : variable continue, définie comme la durée (en années) qu’un fonctionnaire a passée en congé non rémunéré. Pour les fonctionnaires qui n’ont obtenu aucune promotion, cette variable équivaut à tout le temps passé en congé non rémunéré au cours de leur carrière. Pour les fonctionnaires qui ont obtenu une promotion, il s’agit du temps passé en congé non rémunéré entre le début de leur carrière et leur promotion, ou du temps passé en congé non rémunéré entre des promotions consécutives.
+
+Modèles
+Aux fins du présent document, nous avons analysé deux modèles pour chacune des six périodes visées, en utilisant un certain nombre de variables explicatives et d’interactions. Notre modèle de référence a utilisé toutes les variables susmentionnées tout en tenant compte des promotions qui ont eu lieu entre :
+le 1er avril 2005 et le 31 mars 2018, pour les personnes embauchées le 1er avril 1991 ou après cette date;
+le 1er avril 2006 et le 31 mars 2019 pour les personnes embauchées le 1er avril 1992 ou après cette date;
+le 1er avril 2007 et le 31 mars 2020 pour les personnes embauchées le 1er avril 1993 ou après cette date;
+le 1er avril 2008 et le 31 mars 2021 pour les personnes embauchées le 1er avril 1994 ou après cette date;
+le 1er avril 2009 et le 31 mars 2022 pour les personnes embauchées le 1er avril 1995 ou après cette date;
+le 1er avril 2010 et le 31 mars 2023 pour les personnes embauchées le 1er avril 1996 ou après cette date.
+Le deuxième modèle se composait du modèle de référence enrichi de facteurs qui saisissent les interactions entre des paires de statuts d’équité en matière d’emploi, de même qu’entre chaque statut d’équité en matière d’emploi et l’âge, la première langue officielle, le bilinguisme, la présence dans la région de la capitale nationale et le congé non payé.
+Pour la même période et les mêmes variables explicatives, nous avons aussi analysé :
+les promotions au sein du groupe de la direction (c’est-à-dire un cadre supérieur promu à une poste de direction de niveau plus élevé);
+les promotions au groupe de la direction ou à un niveau équivalent visant les fonctionnaires qui occupaient un poste inférieur d’un niveau par rapport au groupe de la direction;
+les promotions au groupe de la direction visant des fonctionnaires qui occupaient un poste inférieur d’un niveau par rapport au groupe de la direction.
+Interprétation
+Tout au long du document, nous désignons les taux de risque par l’expression « taux de promotion relatifs » par souci de simplicité. Il ne faut pas confondre avec d’autres approches, comme la régression logistique pour les résultats dichotomiques, qui calcule la survenance d’un événement sur la base de variables indépendantes.
+Le rapport des risques instantanés (RRI) est en fait un rapport qui doit être interprété comme suit dans le contexte du présent document :  
+RRI = 0,5 : à un moment donné, deux fois moins de fonctionnaires issus d’un groupe visé par l’équité en matière d’emploi ont obtenu une promotion, par comparaison avec ceux qui n’appartenaient pas à ce groupe visé par l’équité en matière d’emploi;
+RRI = 1 : à un moment donné, autant de fonctionnaires issus d’un groupe visé par l’équité en matière d’emploi ont obtenu une promotion, par comparaison avec ceux qui n’appartenaient pas à ce groupe visé par l’équité en matière d’emploi;
+RRI = 2 : à un moment donné, deux fois plus de fonctionnaires issus d’un groupe visé par l’équité en matière d’emploi ont obtenu une promotion, par comparaison avec ceux qui n’appartenaient pas à ce groupe visé par l’équité en matière d’emploi;
+La communication des taux de promotion relatifs (TPR) dans le présent document est exprimée comme suit : TPR = RRI -1. Cela signifie que le signe plus (+) correspond à un « temps de survie » moindre (taux de promotion relatif plus élevé) par rapport au groupe de référence, tandis que le signe moins (-) correspond à un « temps de survie » plus long (taux de promotion plus faible) par rapport au groupe de référence.
+
+
+Annexe B – Résultats globaux
+Tableau  SEQ Tableau \* ARABIC 3: Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi par rapport à leurs groupes de comparaison (du 1er avril au 31 mars pour chaque période visée)
+
+Groupes visés par l’équité en matière d’emploi  | Étude originale2005 à 2018  | 2006 à 2019  | 2007 à 2020  | 2008 à 2021  | 2009 à 2022  | 2010 à 2023  | 
+Femmes  | 4.3%**  | 3.2%**  | 2.8%**  | 2.8%**  | 3.5%**  | 4.6%**  | 
+Membres des minorités visibles  | 0.6%  | 1.8%  | 2.9%**  | 4.4%**  | 7.4%**  | 9.5%**  | 
+Noirs  | -4.8%**  | -4.2%**  | -3.1%*  | -1.1%  | 2.4%*  | 5.0%**  | 
+Chinois  | 2.6%  | 3.0%*  | 2.7%*  | 3.7%**  | 4.9%**  | 5.4%**  | 
+Philippins  | -7.5%*  | -7.1%*  | -6.3%*  | -4.8%  | -1.4%  | 1.8%  | 
+Japonais  | -3.2%  | -1.6%  | -1.7%  | -3.3%  | -4.6%  | -2.9%  | 
+Coréens  | 6.0%  | 7.2%  | 7.2%  | 5.1%  | 10.2%*  | 16.6%**  | 
+Latino-Américains non blancs  | -6.4%*  | -1.8%  | 0.2%  | 3.1%  | 8.3%**  | 13.8%**  | 
+Personnes provenant d’origines mixtes  | 5.5%**  | 6.3%**  | 5.3%**  | 7.3%**  | 10.5%**  | 11.3%**  | 
+Asiatiques du Sud/Indiens de l’Est  | -0.1%  | 0.5%  | 2.0%  | 3.5%*  | 7.5%**  | 9.9%**  | 
+Asiatiques du Sud-Est  | -14.7%**  | -12.7%**  | -10.3%**  | -6.3%*  | -4.6%  | -1.0%  | 
+Asiatiques de l’Ouest, Nord-Africains ou Arabes non blancs  | 10.1%**  | 10.7%**  | 12.1%**  | 14.2%**  | 18.6%**  | 20.4**  | 
+Autres minorités visibles  | 4.3%  | 9.1%**  | 12.2%**  | 12.4%**  | 13.2%**  | 15.3**  | 
+Autochtones  | -7.5%**  | -8.4%**  | -8.5%**  | -7.5%**  | -7.3%**  | -6.9%**  | 
+Personnes en situation de handicap  | -7.9%**  | -9.4%**  | -11.2%**  | -12.6%**  | -11.8%**  | -10.9%**  | 
+
+* indique un écart statistique significatif de 5 %; ** indique un écart statistique significatif de 1 %
+
+Annexe C – Résultats selon la catégorie professionnelle
+Tableau  SEQ Tableau \* ARABIC 4: Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi, par rapport à leurs groupes de comparaison – Soutien administratif (du 1er avril au 31 mars pour chaque période visée)
+
+Groupes visés par l’équité en matière d’emploi  | Étude originale 2005 à 2018  | 2006 à 2019  | 2007 à 2020  | 2008 à 2021  | 2009 à 2022  | 2010 à 2023  | 
+Femmes  | 11.5%**  | 8.6%**  | 6.9%**  | 6.0%**  | 5.6%**  | 4.1%**  | 
+Membres des minorités visibles  | 6.2%**  | 8.6%**  | 11.1%**  | 13.6%**  | 18.5%**  | 23.8%**  | 
+Noirs  | -7.6%**  | -7.8%**  | -4.0%  | -0.4%  | 6.4%*  | 12.5%**  | 
+Chinois  | 15.7%**  | 18.1%**  | 18.6%**  | 23.2%**  | 25.9%**  | 27.9%**  | 
+Philippins  | 12.6%*  | 14.5%*  | 14.9%*  | 15.1%*  | 16.6%*  | 25.0%**  | 
+Japonais  | 7.8%  | 14.9%  | 23.5%  | 38.1%*  | 45.4%*  | 46.2%*  | 
+Coréens  | 21.4%  | 24.6%  | 31.0%  | 37.8%*  | 62.7%**  | 71.7%**  | 
+Latino-Américains non blancs  | -7.0%  | -3.0%  | 2.0%  | 8.6%  | 19.3%*  | 29.4%**  | 
+Personnes provenant d’origines mixtes  | 10.8%*  | 14.3%**  | 12.3%*  | 17.5%**  | 18.8%**  | 19.6%**  | 
+Asiatiques du Sud/Indiens de l’Est  | 3.7%  | 9.5%*  | 9.0%*  | 10.3%**  | 17.3%**  | 23.5%**  | 
+Asiatiques du Sud-Est  | 14.6%  | 13.0%  | 18.4%*  | 25.4%**  | 32.0%**  | 39.0%**  | 
+Asiatiques de l’Ouest, Nord-Africains ou Arabes non blancs  | 24.3%**  | 24.7%**  | 28.8%**  | 29.1%**  | 34.5**  | 37.6**  | 
+Autres minorités visibles  | 9.1%  | 16.5%**  | 23.8%**  | 18.5%**  | 16.4%**  | 22.9%**  | 
+Autochtones  | -11.6%**  | -13.8%**  | -14.1%**  | -14.7%**  | -17.5%**  | -19.3%**  | 
+Personnes en situation de handicap  | -20.3%**  | -21.3%**  | -23.7%**  | -24.9%**  | -25.2%**  | -23.1%**  | 
+
+* indique un écart statistique significatif de 5 %; ** indique un écart statistique significatif de 1 % 
+
+
+Tableau  SEQ Tableau \* ARABIC 5: Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi, par rapport à leurs groupes de comparaison – Administration et service extérieur (du 1er avril au 31 mars pour chaque période visée)
+
+Groupes visés par l’équité en matière d’emploi  | Étude originale 2005 à 2018  | 2006 à 2019  | 2007 à 2020  | 2008 à 2021  | 2009 à 2022  | 2010 à 2023  | 
+Femmes  | 10.0%**  | 8.8%**  | 7.7%**  | 7.3%**  | 7.0%**  | 8.1%**  | 
+Membres des minorités visibles  | -2.2%*  | -0.1%  | 1.3%  | 3.5%**  | 5.9%**  | 8.0%**  | 
+Noirs  | -5.3%**  | -3.9%*  | -3.3%  | -1.3%  | 1.7%  | 3.9%*  | 
+Chinois  | -1.7%  | -0.2%  | 1.5%  | 3.2%  | 4.0%*  | 4.9%*  | 
+Philippins  | -15.8%**  | -13.4%**  | -11.8%**  | -7.0%  | -2.1%  | 0.0%  | 
+Japonais  | -5.7%  | 1.1%  | -0.1%  | -0.8%  | -5.8%  | -3.0%  | 
+Coréens  | 2.2%  | 3.1%  | 4.2%  | 3.4%  | 4.1%  | 11.4%  | 
+Latino-Américains non blancs  | -11.5%  | -4.3%  | -1.9%  | 0.4%  | 5.6%  | 11.7%**  | 
+Personnes provenant d’origines mixtes  | 5.9%  | 6.3%*  | 3.5%  | 5.9%*  | 7.4%**  | 7.3%**  | 
+Asiatiques du Sud/Indiens de l’Est  | -3.1%  | -3.2%  | -1.1%  | 1.2%  | 3.3%  | 6.3%**  | 
+Asiatiques du Sud-Est  | -22.1%**  | -18.2%**  | -14.8%**  | -11.7%**  | -12.2%**  | -8.5%**  | 
+Asiatiques de l’Ouest, Nord-Africains ou Arabes non blancs  | 6.8%**  | 8.6%**  | 10.6%**  | 14%**  | 19.1%**  | 21.9%**  | 
+Autres minorités visibles  | 2.8%  | 9.6%**  | 12.4%**  | 13.5%**  | 14.5%**  | 15.5%**  | 
+Autochtones  | -6.7%**  | -7.1%**  | -8.0%**  | -7.0%**  | -6.4%**  | -5.7%**  | 
+Personnes en situation de handicap  | -3.3%  | -6.1%**  | -8.5%**  | -10.6%**  | -9.9%**  | -10.0%**  | 
+
+* indique un écart statistique significatif de 5 %; ** indique un écart statistique significatif de 1 %
+
+Tableau  SEQ Tableau \* ARABIC 6: Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi, par rapport à leurs groupes de comparaison – Services de l’exploitation (du 1er avril au 31 mars pour chaque période visée)
+
+Groupes visés par l’équité en matière d’emploi  | Étude originale2005 à 2018  | 2006 à 2019  | 2007 à 2020  | 2008 à 2021  | 2009 à 2022  | 2010 à 2023  | 
+Femmes  | 2.2%  | 1.1%  | 2.1%  | 5.4%*  | 8.5%*  | 11.0%**  | 
+Membres des minorités visibles  | 0.5%  | 3.9%  | 9.3%*  | 11.3%**  | 14.1%*  | 19.3%**  | 
+Noirs  | -0.1%  | 3.2%  | 12.1%  | 17.0%  | 20.2%**  | 29.9%**  | 
+Chinois  | 28.4%*  | 24.7%  | 22.9%  | 24.2%  | 21.1%  | 19.9%  | 
+Philippins  | -16.3%  | -10.7%  | -1.5%  | 3.7%  | 6.1%  | 8.9%  | 
+Japonais  | 2.7%  | 13.4%  | 1.5%  | 15.9%  | 28.1%  | 21.3%  | 
+Coréens  | -66.8%  | -83.7%**  | -69.8%**  | -37.3%  | -12.9%  | 31.0%  | 
+Latino-Américains non blancs   | -7.9%  | -10.7%  | -7.5%  | -2.9%  | 13.5%  | 22.0%  | 
+Personnes provenant d’origines mixtes  | 3.2%  | 12.2%  | 11.8%  | 4.9%  | 19.3%  | 17.5%  | 
+Asiatiques du Sud/Indiens de l’Est  | -12.1%  | -8.8%  | 4.1%  | 8.3%  | 15.1%  | 20.3%*  | 
+Asiatiques du Sud-Est  | -17.0%  | -5.2%  | -6.6%  | -12.9%  | -13.4%  | -3.0%  | 
+Asiatiques de l’Ouest, Nord-Africains ou Arabes non blancs  | 44.4%**  | 41.8%*  | 49.0%**  | 44.1%**  | 41.2%**  | 40.4%**  | 
+Autres minorités visibles  | 2.2%  | 8.3%  | 6.6%  | 7.3%  | 0.9%  | 6.5%  | 
+Autochtones  | -0.6%  | -0.8%  | 0.2%  | 5.2%  | 7.7%*  | 7.7%*  | 
+Personnes en situation de handicap  | 28.0%**  | 23.5%**  | 26.1%**  | 27.0%**  | 31.0%**  | 33.2%**  | 
+
+* indique un écart statistique significatif de 5 %; ** indique un écart statistique significatif de 1 %
+
+Tableau  SEQ Tableau \* ARABIC 7: Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi, par rapport à leurs groupes de comparaison – Scientifique et professionnel (du 1er avril au 31 mars pour chaque période visée)
+
+Groupes visés par l’équité en matière d’emploi  | Étude originale 2005 à 2018  | 2006 à 2019  | 2007 à 2020  | 2008 à 2021  | 2009 à 2022  | 2010 à 2023  | 
+Femmes  | -5.7%**  | -5.8%**  | -4.1%**  | -3.1%**  | -1.0%  | 0.3%  | 
+Membres des minorités visibles  | -0.3%  | -0.9%  | -1.3%  | -0.5%  | 3.4%*  | 4.7%**  | 
+Noirs  | -6.1%  | -6.3%*  | -6.8%*  | -6.4%*  | -3.6%  | -1.7%  | 
+Chinois  | 0.9%  | 0.0%  | -2.6%  | -3.0%  | -1.0%  | -1.1%  | 
+Philippins  | -8.9%  | -17.0%*  | -17.5%*  | -17.3%*  | -14.5%  | -11.7%  | 
+Japonais  | -10.6%  | -15.9%  | -17.5%  | -26.4%*  | -26.3%  | -24.9%  | 
+Coréens  | 9.8%  | 10.2%  | 7.9%  | 1.5%  | 10.0%  | 15.1%*  | 
+Latino-Américains non blancs   | -0.8%  | 2.6%  | 4.2%  | 8.3%  | 10.2%  | 13.7%*  | 
+Personnes provenant d’origines mixtes  | 2.7%  | 2.5%  | 4.5%  | 5.3%  | 11.9%**  | 14.4%**  | 
+Asiatiques du Sud/Indiens de l’Est  | 0.7%  | 0.0%  | 0.1%  | 1.0%  | 6.4%*  | 7.4%**  | 
+Asiatiques du Sud-Est  | -12.5%  | -14.2%*  | -15.7%*  | -10.3%  | -3.4%  | -2.4%  | 
+Asiatiques de l’Ouest, Nord-Africains ou Arabes non blancs  | 1.2%  | 0.4%  | 0.5%  | 2.5%  | 6.8%*  | 8.3%**  | 
+Autres minorités visibles  | 5.7%  | 5.5%  | 7.6%  | 9.3%*  | 13.4%**  | 12.2%**  | 
+Autochtones   | -13.3%**  | -13.6%**  | -11.2%**  | -9.6%**  | -8.7%**  | -7.3%**  | 
+Personnes en situation de handicap  | -13.9%**  | -13.5%**  | -14.1%**  | -15.1%**  | -14.3%**  | -11.0%**  | 
+
+* indique un écart statistique significatif de 5 %; ** indique un écart statistique significatif de 1 %
+
+Tableau  SEQ Tableau \* ARABIC 8: Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi, par rapport à leurs groupes de comparaison – Technique (du 1er avril au 31 mars pour chaque période visée)
+
+Groupes visés par l’équité en matière d’emploi  | Étude originale 2005 à 2018  | 2006 à 2019  | 2007 à 2020  | 2008 à 2021  | 2009 à 2022  | 2010 à 2023  | 
+Femmes  | -10.6%**  | -13.8%**  | -16.4%**  | -19.6%**  | -18.9%**  | -16.6%**  | 
+Membres des minorités visibles  | 7.0%*  | 5.3%  | 2.7%  | 0.9%  | 4.1%  | 6.8%*  | 
+Noirs  | 4.1%  | -0.1%  | -0.6%  | 2.2%  | 3.8%  | 6.7%  | 
+Chinois  | 6.8%  | 5.7%  | 2.1%  | 0.4%  | 7.4%  | 8.9%  | 
+Philippins  | -11.1%  | -8.6%  | -11.1%  | -21.5%  | -20.6%  | -19.3%  | 
+Japonais  | 17.3%  | 17.9%  | 14.1%  | -1.3%  | 12.6%  | 13.5%  | 
+Coréens  | 5.8%  | 18.6%  | -0.6%  | -21.4%  | -21.5%  | -19.5%  | 
+Latino-Américains non blancs  | 19.1%  | 10.7%  | -6.0%  | -9.7%  | -8.8%  | -13.3%  | 
+Personnes provenant d’origines mixtes  | -1.7%  | 0.7%  | 0.5%  | 2.8%  | 3.0%  | 12.8%  | 
+Asiatiques du Sud/Indiens de l’Est  | 5.1%  | 3.6%  | 4.5%  | 1.5%  | 10.4%  | 14.0%  | 
+Asiatiques du Sud-Est  | -18.8%  | -22.8%  | -24.0%  | -12.1%  | -11.5%  | -13.3%  | 
+Asiatiques de l’Ouest, Nord-Africains ou Arabes non blancs  | 65.5%**  | 61.5%**  | 55.5%**  | 41.4%**  | 38.7%**  | 32.4%**  | 
+Autres minorités visibles  | -3.9%  | -4.2%  | -3.5%  | -4.6%  | 8.8%  | 4.5%  | 
+Autochtones  | 1.1%  | 0.2%  | 1.6%  | -0.9%  | -2.3%  | -2.3%  | 
+Personnes en situation de handicap  | -2.0%  | -3.2%  | -5.4%  | -6.9%  | -7.6%  | -10.6%*  | 
+
+* indique un écart statistique significatif de 5 %; ** indique un écart statistique significatif de 1 %
+
+Annexe D – Résultats pour le groupe de la direction
+Tableau  SEQ Tableau \* ARABIC 9: Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi, par rapport à leurs groupes de comparaison – Promotions au sein du groupe de la direction (EX) (du 1er avril au 31 mars pour chaque période visée)
+
+Groupes visés par l’équité en matière d’emploi  | Étude originale 2005 à 2018  | 2006 à 2019  | 2007 à 2020  | 2008 à 2021  | 2009 à 2022  | 2010 à 2023  | 
+Femmes  | -2.7%  | -2.5%  | -2.9%  | 2.1%  | 4.7%  | 8.8%**  | 
+Membres des minorités visibles  | -15.6%**  | -14.7%**  | -7.1%  | -6.0%  | 3.2%  | 4.5%  | 
+Noirs  | 2.6%  | 3.7%  | 11.7%  | 10.7%  | 20.7%  | 24%*  | 
+Chinois  | -49.5%**  | -54.0%**  | -49.5%**  | -39.2%**  | -37.9%**  | -35.0%**  | 
+Philippins  | -56.5%  | -61.2%  | -61.3%  | -75.1%*  | -76.7%*  | -51.0%  | 
+Japonais  | 7.5%  | -67.1%  | -45.2%  | -55.2%  | -100.0%  | -74.4%  | 
+Coréens  | -30.3%  | -27.5%  | -25.2%  | -31.9%  | -27.4%  | -32.5%  | 
+Latino-Américains non blancs   | -11.4%  | -21.3%  | -7.8%  | -25.4%  | -32.0%  | -32.5%  | 
+Personnes provenant d’origines mixtes  | -37.2%*  | -37.7%  | -27.4%  | -19.1%  | -1.2%  | 2.2%  | 
+Asiatiques du Sud/Indiens de l’Est  | 6.0%  | 6.6%  | 14.6%  | 12.1%  | 24.7%*  | 18.3%*  | 
+Asiatiques du Sud-Est  | -60.1%  | -42.2%  | -29.3%  | -27.6%  | -4.5%  | 37.3%  | 
+Asiatiques de l’Ouest, Nord-Africains ou Arabes non blancs  | -5.4%  | 12.5%  | 13.1%  | 18.0%  | 25.8%*  | 15.2%  | 
+Autres minorités visibles  | -24.0%  | -31.3%**  | -12.6%  | -19.3%  | -12.8%  | 7.8%  | 
+Autochtones  | -11.3%  | -13.0%  | -11.2%  | -10.8%  | -8.3%  | -0.9%  | 
+Personnes en situation de handicap  | -17.7%  | -12.3%  | -14.3%  | -11.2%  | -11.1%  | -15.6%*  | 
+
+* indique un écart statistique significatif de 5 %; ** indique un écart statistique significatif de 1 %
+
+Tableau  SEQ Tableau \* ARABIC 10: Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi, par rapport à leurs groupes de comparaison – Promotions du niveau EX moins 1 au niveau EX ou à des postes de niveau équivalent (du 1er avril au 31 mars pour chaque période visée)
+
+Groupes visés par l’équité en matière d’emploi  | Étude originale 2005 à 2018  | 2006 à 2019  | 2007 à 2020  | 2008 à 2021  | 2009 à 2022  | 2010 à 2023  | 
+Femmes  | -3.6%  | -0.8%  | -1.1%  | 0.7%  | 4.5%  | 7.4%*  | 
+Membres des minorités visibles  | -0.5%  | 0.6%  | -1.7%  | 2.2%  | 6.5%  | 5.4%  | 
+Noirs  | 3.0%  | 6.5%  | 3.5%  | 16.5%  | 17.6%  | 31.0%**  | 
+Chinois  | 28.3%**  | 23.1%*  | 7.0%  | -1.4%  | 0.8%  | -8.0%  | 
+Philippins  | -17.2%  | -16.4%  | -25.2%  | -40.7%  | -56.7%  | -53.0%  | 
+Japonais  | -38.6%  | -36.6%  | -51.4%  | -31.5%  | -10.1%  | -13.3%  | 
+Coréens  | -43.1%  | -15.0%  | -6.2%  | -4.5%  | 17.0%  | 25.1%  | 
+Latino-Américains non blancs   | -35.8%  | -23.7%  | -24.3%  | -4.3%  | 5.7%  | -2.2%  | 
+Personnes provenant d’origines mixtes  | -12.5%  | -3.1%  | -2.7%  | 10.1%  | 17.9%  | 22.4%*  | 
+Asiatiques du Sud/Indiens de l’Est  | -12.2%  | -11.6%  | -12.2%  | -11.6%  | -12.1%  | -9.2%  | 
+Asiatiques du Sud-Est  | -13.8%  | -15.1%  | -11.1%  | -22.8%  | -13.4%  | -15.9%  | 
+Asiatiques de l’Ouest, Nord-Africains ou Arabes non blancs  | 5.8%  | -2.1%  | 7.7%  | 20.0%  | 28.2%**  | 19.3%  | 
+Autres minorités visibles  | 6.4%  | 1.3%  | 2.7%  | 2.5%  | 9.6%  | 9.6%  | 
+Autochtones  | -10.6%  | -6.5%  | -5.8%  | 6.7%  | 7.7%  | 8.1%  | 
+Personnes en situation de handicap  | 5.5%  | 2.7%  | -3.4%  | -11.4%  | -9.7%  | 5.3%  | 
+
+* indique un écart statistique significatif de 5 %; ** indique un écart statistique significatif de 1 %
+
+Tableau  SEQ Tableau \* ARABIC 11: Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi, par rapport à leurs groupes de comparaison – Promotions du niveau EX moins 1 au groupe EX uniquement (du 1er avril au 31 mars pour chaque période visée)
+
+Groupes visés par l’équité en matière d’emploi  | Étude originale 2005 à 2018  | 2006 à 2019  | 2007 à 2020  | 2008 à 2021  | 2009 à 2022  | 2010 à 2023  | 
+Femmes  | 15.6%**  | 18.5%**  | 18.7%**  | 20.8%**  | 25.8%**  | 26.8%**  | 
+Membres des minorités visibles  | -25.7%**  | -23.6%**  | -21.7%**  | -12.7%*  | -6.6%  | -3.4%  | 
+Noirs  | -17.8%  | -13.4%  | -8.4%  | 8.2%  | 17.9%  | 36.9%**  | 
+Chinois  | -53.5%**  | -48.1%**  | -50.8%**  | -54.4%**  | -51.3%**  | -47.2%**  | 
+Philippins  | -23.0%  | -9.4%  | -22.6%  | -29.7%  | -50.4%  | -41.8%  | 
+Japonais  | -43.8%  | -39.9%  | -68.1%  | -33.4%  | -27.6%  | -37.9%  | 
+Coréens  | -25.5%  | -6.0%  | -2.7%  | 3.1%  | 65.1%  | 57.6%  | 
+Latino-Américains non blancs   | -32.9%  | -20.2%  | -23.4%  | 2.7%  | 20.0%  | 16.7%  | 
+Personnes provenant d’origines mixtes  | -18.9%  | -16.9%  | -17.6%  | 4.3%  | 10.5%  | 16.8%  | 
+Asiatiques du Sud/Indiens de l’Est  | -15.6%  | -16.4%  | -17.2%  | -11.8%  | -14.0%  | -12.1%  | 
+Asiatiques du Sud-Est  | -40.5%  | -37.2%  | -28.8%  | -37.2%  | -30.7%  | -22.3%  | 
+Asiatiques de l’Ouest, Nord-Africains ou Arabes non blancs  | -15.7%  | -22.3%  | -10.6%  | 1.2%  | 10.0%  | 2.9%  | 
+Autres minorités visibles  | -9.1%  | -11.6%  | -4.7%  | 6.0%  | 17.0%  | 10.1%  | 
+Autochtones  | 3.5%  | 9.0%  | 8.8%  | 21.7%*  | 19.0%  | 19.8%*  | 
+Personnes en situation de handicap  | 2.4%  | 6.3%  | -0.1%  | -6.7%  | -2.9%  | 14.8%  | 
+
+* indique un écart statistique significatif de 5 %; ** indique un écart statistique significatif de 1 %
+
+
+Annexe E – Intersectionnalité
+Tableau  SEQ Tableau \* ARABIC 12a: Intersectionnalité : taux de promotion relatifs des groupes visés par l’équité en matière d’emploi, comparativement à leurs groupes de comparaison, conditionnés aux autres groupes visés par l’équité en matière d’emploi (du 1er avril 2010 au 31 mars 2023)
+
+Comparaison faite (taux de promotion relatif non conditionné)    | Conditionné au fait d’être un homme   | Conditionné au fait d’être une femme   | Conditionné au fait de ne pas être membre d’une minorité visible  | Conditionné au fait d’être membre d’une minorité visible  | Conditionné à l’appartenance au sous-groupe de minorités visibles : Noirs   | Conditionné à l’appartenance au sous-groupe de minorités visibles : Chinois   |  Conditionné à l’appartenance au sous-groupe de minorités visibles : Philippins  | Conditionné à l’appartenance au sous-groupe de minorités visibles : Japonais  | Conditionné à l’appartenance au sous-groupe de minorités visibles : Coréens  | Conditionné à l’appartenance au sous-groupe de minorités visibles : Latino-Américains non blancs  | 
+Femmes c. hommes (4.6%**)  | .  | .  | 5.0%**  | 3.1%**  | -2.5%  | 10.8%**  | 11.1%  | -4.0%  | 6.4%  | 4.5%  | 
+Membres des minorités visibles c. personne non membre des minorités visibles (9.5%**)  | 10.7%**  | 8.8%**  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Noirs c. personne non membre des minorités visibles (5.0%**)  | 9.9%**  | 2.0%  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Chinois c. personne non membre des minorités visibles 5.4%**)  | 1.9%  | 7.6%**  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Philippins c. personne non membre des minorités visibles (1.8%)  | -1.9%  | 3.9%  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Japonais c. personne non membre des minorités visibles (-2.9%)  | 2.9%  | -5.9%  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Coréens c. personne non membre des minorités visibles (16.6%**)  | 15.6%*  | 17.2%**  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Latino-Américains non blancs c. personne non membre des minorités visibles (13.8%**)  | 14.1%**  | 13.6%**  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Personnes provenant d’origines mixtes c. personne non membre des minorités visibles (11.3%**)  | 14.8%**  | 9.3%**  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Autres minorités visibles c. personne non membre des minorités visibles (15.3%**)  | 17.7%**  | 13.8%**  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Asiatiques du Sud/Indiens de l’Est c. personne non membre des minorités visibles (9.9%**)  | 11.9%**  | 8.5%**  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Asiatiques du Sud-Est c. personne non membre des minorités visibles (-1.0%)  | -5.1%  | 2.0%  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Asiatiques de l’Ouest, Nord-Africains ou Arabes non blancs c. personne non membre des minorités visibles (20.4%**)  | 21.3%**  | 19.7%**  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Autochtones c. non-Autochtones (-6.9**)  | -5.2%**  | -7.9%**  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Personnes en situation de handicap c. personnes qui ne sont pas en situation de handicap (-10.9%**)  | -12.9%**  | -9.6%**  | -10.5%**  | -13.0%**  | .  | .  | .  | .  | .  | .  | 
+Région de la capitale nationale c. extérieur de la région de la capitale nationale (52.0%**)  | 42.1%**  | 59.0%**  | 52.1%**  | 53.2%**  | 57.4%**  | 47.4%**  | 57.1%**  | 47.7%*  | 45.5%**  | 56.8%**  | 
+Francophones c. anglophones (-8.8%**)  | -5.3%**  | -10.9%**  | -9.7%**  | -3.8%**  | -0.7%  | 2.4%  | 23.9%  | -32.1%  | -23.6%  | -15.2%**  | 
+Touche la prime au bilinguisme c. ne touche pas la prime au bilinguisme (32.7%**)  | 30.0%**  | 34.6%**  | 33.1%**  | 32.4%**  | 30.2%**  | 34.3%**  | 40.6%**  | 23.8%  | 32.2%*  | 26.4%**  | 
+
+Note 1 : * indique un écart statistique significatif de 5 %; ** indique un écart statistique significatif de 1 %
+Note 2 : Le modèle d’interaction initial comprenait plusieurs interactions bilatérales pour chaque groupe visé par l’équité en matière d’emploi. Ce fait a donné lieu à plus de 20 000 taux de promotion relatifs à analyser. Pour pouvoir citer les taux de promotion relatifs réels, comme ils figurent dans le tableau 2, nous avons exécuté le modèle en prenant en considération uniquement une interaction bilatérale à la fois. 
+Note 3 : Les cellules vides dans le tableau s’expliquent par une des raisons suivantes : 
+Aucune interaction n’a été observée (par exemple, groupes de minorités visibles comparativement aux groupes qui ne sont pas des minorités visibles conditionnés à l’appartenance à des groupes de minorités visibles).
+Les interactions entre deux groupes visés par l’équité en matière d’emploi aboutiraient intuitivement à des nombres peu élevés (pour les Autochtones et les personnes en situation de handicap, par exemple).
+Les interactions qui n’ont pas été prises en compte dans le modèle des interactions principales (représentation régionale selon la première langue officielle, par exemple).
+Tableau  =12 12b: Intersectionnalité : taux de promotion relatifs des groupes visés par l’équité en matière d’emploi comparativement à leurs groupes de comparaison, conditionnés aux autres groupes visés par l’équité en matière d’emploi (du 1er avril 2010 au 31 mars 2023)
+
+Comparaison faite (taux de promotion relatif non conditionné)    | Conditionné à l’appartenance au sous-groupe de minorités visibles : Personnes provenant d’origines mixtes   | Conditionné à l’appartenance au sous-groupe de minorités visibles : autres  | Conditionné à l’appartenance au sous-groupe de minorités visibles : Asiatiques du Sud/Indiens de l’Est  | Conditionné à l’appartenance au sous-groupe de minorités visibles : Asiatiques du Sud-Est  | Conditionné à l’appartenance au sous-groupe  de minorités visibles : Asiatiques de l’Ouest, Nord-Africains ou Arabes non blancs  | Conditionné au fait de ne pas être Autochtone  | Conditionné au fait d’être Autochtone  | Conditionné au fait d’être une personne qui n’est pas en situation de handicap  | Conditionné au fait d’être une personne en situation de handicap  | 
+Femmes c. hommes (4.6%**)  | 0.0%  | 1.5%  | 1.8%  | 12.8%*  | 3.6%  | 4.7%**  | 1.7%  | 4.4%**  | 8.4%**  | 
+Membres des minorités visibles c. personne non membre des minorités visibles (9.5%**)  | .  | .  | .  | .  | .  | .  | .  | 9.7%**  | 6.6%*  | 
+Noirs c. personne non membre des minorités visibles (5.0%**)  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Chinois c. personne non membre des minorités visibles 5.4%**)  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Philippins c. personne non membre des minorités visibles (1.8%)  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Japonais c. personne non membre des minorités visibles (-2.9%)  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Coréens c. personne non membre des minorités visibles (16.6%**)  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Latino-Américains non blancs c. personne non membre des minorités visibles (13.8%**)  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Personnes provenant d’origines mixtes c. personne non membre des minorités visibles (11.3%**)  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Autres minorités visibles c. personne non membre des minorités visibles (15.3%**)  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Asiatiques du Sud/Indiens de l’Est c. personne non membre des minorités visibles (9.9%**)  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Asiatiques du Sud-Est c. personne non membre des minorités visibles (-1.0%)  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Asiatiques de l’Ouest, Nord-Africains ou Arabes non blancs c. personne non membre des minorités visibles (20.4%**)  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Autochtones c. non-Autochtones (-6.9**)  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Personnes en situation de handicap c. personnes qui ne sont pas en situation de handicap (-10.9%**)  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 
+Région de la capitale nationale c. extérieur de la région de la capitale nationale (52.0%**)  | 51.2%**  | 51.9%**  | 53.4%**  | 40.6%**  | 41.9%**  | 52.0%**  | 58.2%**  | 53.2%**  | 34.7%**  | 
+Francophones c. anglophones (-8.8%**)  | -12.3%**  | -10.7%**  | -3.0%  | -14.4%**  | 6.4%*  | -9.1%**  | -2.8%  | -8.8%**  | -9.9%**  | 
+Touche la prime au bilinguisme c. ne touche pas la prime au bilinguisme (32.7%**)  | 22.3%**  | 33.8%**  | 42.5%**  | 32.1%**  | 26.5%**  | 32.6%**  | 40.0%  | 33.1%**  | 29.8%**  | 
+
+Note 1 : * indique un écart statistique significatif de 5 %; ** indique un écart statistique significatif de 1 %
+Note 2 : Le modèle d’interaction initial comprenait plusieurs interactions bilatérales pour chaque groupe visé par l’équité en matière d’emploi. Ce fait a donné lieu à plus de 20 000 taux de promotion relatifs à analyser. Pour pouvoir citer les taux de promotion relatifs réels, comme ils figurent dans le tableau 2, nous avons exécuté le modèle en prenant en considération uniquement une interaction bilatérale à la fois. 
+Note 3 : Les cellules vides dans le tableau s’expliquent par une des raisons suivantes : 
+Aucune interaction n’a été observée (par exemple, groupes de minorités visibles comparativement aux groupes qui ne sont pas des minorités visibles conditionnés à l’appartenance à des groupes de minorités visibles).
+Les interactions entre deux groupes visés par l’équité en matière d’emploi aboutiraient intuitivement à des nombres peu élevés (pour les Autochtones et les personnes en situation de handicap, par exemple).
+Les interactions qui n’ont pas été prises en compte dans le modèle des interactions principales (représentation régionale selon la première langue officielle, par exemple).
+
+
+Tableau  SEQ Tableau \* ARABIC 13: Intersectionnalité : Taux de promotion relatifs des groupes visés par l’équité en matière d’emploi comparativement à leurs groupes de comparaison, conditionnés à des variables auxiliaires non liées à l’équité en matière d’emploi (du 1er avril 2010 au 31 mars 2023)
+
+Comparaison faite (taux de promotion relatif non conditionné)   | Conditionné à un emploi à l’extérieur de la région de la capitale nationale  | Conditionné à un emploi dans la région de la capitale nationale  | Conditionné à l’anglais comme première langue officielle  | Conditionné au français comme première langue officielle  | Conditionné au fait de ne pas toucher la prime au bilinguisme  | Conditionné au fait de toucher la prime au bilinguisme  | Conditionné au fait d’avoir 25 ans  | Conditionné au fait d’avoir 35 ans  | Conditionné au fait d’avoir 45 ans  | Conditionné au fait d’avoir 55 ans  | Conditionné au fait d’avoir 65 ans  | 
+Femmes c. hommes (4.6%**)  | -2.5%**  | 9.1%**  | 6.7%**  | 0.3%  | 3.3%**  | 7.0%**  | 1.9%**  | 4.7%**  | 7.5%**  | 10.4%**  | 13.4%**  | 
+Membres des minorités visibles c. personne non membre des minorités visibles (9.5%**)  | 9.0%**  | 9.8%**  | 7.8%**  | 14.9%**  | 9.7%**  | 9.1%**  | 5.7%**  | 9.8%**  | 14.1%**  | 18.6%**  | 23.3%**  | 
+Noirs c. personne non membre des minorités visibles (5.0%**)  | 2.6%  | 6.1%**  | 0.5%  | 10.6%**  | 6.1%**  | 3.6%*  | -5.6%**  | 4.4%**  | 15.4%**  | 17.6%**  | 41.0%**  | 
+Chinois c. personne non membre des minorités visibles (5.4%**)  | 7.3%**  | 3.9%*  | 4.4%**  | 18.3%**  | 5.4%**  | 6.2%*  | 11.7%**  | 4.6%**  | -2.2%  | -8.4%**  | -14.3%**  | 
+Philippins c. personne non membre des minorités visibles (1.8%)  | 0.5%  | 3.7%  | 0.8%  | 38.3%  | 1.4%  | 7.0%  | -3.4%  | 1.9%  | 7.4%  | 13.2%  | 19.3%  | 
+Japonais c. personne non membre des minorités visibles (-2.9%)  | -1.6%  | -4.4%  | -1.5%  | -25.9%  | -1.7%  | -8.6%  | -9.3%  | -3.5%  | 2.6%  | 9.1%  | 16.0%  | 
+Coréens c. personne non membre des minorités visibles (16.6%**)  | 19.7%**  | 14.4%*  | 17.6%**  | -0.5%  | 16.9%**  | 16.0%  | 22.0%**  | 15.0%**  | 8.3%  | 2.0%  | -3.90%  | 
+Latino-Américains non blancs c. personne non membre des minorités visibles (13.8%**)  | 11.5%**  | 14.9%**  | 15.5%**  | 8.4%  | 16.2%**  | 10.3%**  | 4.6%  | 13.4%**  | 22.9%**  | 33.3%**  | 44.5%**  | 
+Personnes provenant d’origines mixtes c. personne non membre des minorités visibles (11.3%**)  | 11.8%**  | 11.0%**  | 11.9%**  | 8.7%*  | 15.1%**  | 5.6%*  | 8.3%**  | 11.9%**  | 15.7%**  | 19.5%**  | 23.5%**  | 
+Autres minorités visibles c. personne non membre des minorités visibles (15.3%**)  | 15.4%**  | 15.2%**  | 15.6%**  | 14.2%**  | 15.1%**  | 15.6%**  | 8.0%**  | 15.9%**  | 24.4%**  | 33.4%**  | 43.2%**  | 
+Asiatiques du Sud/Indiens de l’Est c. personne non membre des minorités visibles (9.9%**)  | 9.4%**  | 10.3%**  | 9.3%**  | 17.3%**  | 9.0%**  | 16.6%**  | 6.0%**  | 10.3%**  | 14.9%**  | 19.6%**  | 24.5%**  | 
+Asiatique du Sud-Est c. personne non membre des minorités visibles (-1.0%)  | 4.1%  | -3.9%  | 0.1%  | -5.1%  | -0.7%  | -1.5%  | -1.3%  | -1.1%  | -0.9%  | -0.7%  | -0.5%  | 
+Asiatiques de l’Ouest, Nord-Africains ou Arabes non blancs c. personne non membre des minorités visibles (20.4%**)  | 27.4%**  | 18.8%**  | 13.8%**  | 34.0%**  | 23.2%**  | 17.0%**  | 13.1%**  | 21.4%**  | 30.4%**  | 40.0%**  | 50.4%**  | 
+Autochtones c. non-Autochtones (-6.9**)  | -8.9%**  | -5.2%**  | -8.9%**  | -2.5%  | -8.5%**  | -3.5%*  | -12.4%**  | -6.9%**  | -1.1%  | 5.1%*  | 11.7%**  | 
+Personnes en situation de handicap c. personnes qui ne sont pas en situation de handicap (-10.9%**)  | -3.5%*  | -15.2%**  | -10.6%**  | -11.7%**  | -10.2%**  | -12.4%**  | -18.4%**  | -12.1%**  | -5.3%**  | 2.0%  | 9.9%**  | 
+
+Note 1 : * indique un écart statistique significatif de 5 %; ** indique un écart statistique significatif de 1 %
+Note 2 : Le modèle d’interaction initial comprenait plusieurs interactions bilatérales pour chaque groupe visé par l’équité en matière d’emploi. Ce fait a donné lieu à plus de 20 000 taux de promotion relatifs à analyser. Pour pouvoir citer les taux de promotion relatifs réels, comme ils figurent dans le tableau 2, nous avons exécuté le modèle en prenant en considération uniquement une interaction bilatérale à la fois.
+
+Annexe F – Propension à postuler
+Tableau  SEQ Tableau \* ARABIC 14: Représentation des groupes visés par l’équité en matière d’emploi parmi les postulants, comparativement à l’effectif et aux promotions (à un poste pour une période indéterminée), pour l’ensemble des ministères et organismes assujettis à la Loi sur l’emploi dans la fonction publique (du 1er avril au 31 mars pour chaque période visée)
+
+Groupes visés par l’équité en matière d’emploi  | 2017-2018 Effectif  | 2017-2018 Postulants  | 2017-2018 Promotions  | 2018-2019 Effectif  | 2018-2019 Postulants  | 2018 à 2019 Promotions  | 2019 à 2020 Effectif  | 2019 à 2020 Postulants  | 2019 à 2020 Promotions  | 2020 à 2021 Effectif  | 2020 à 2021 Postulants  | 2020 à 2021 Promotions  | 2021 à 2022 Effectif  | 2021 à 2022 Postulants  | 2021 à 2022 Promotions  | 2022 à 2023 Effectif  | 2022 à 2023 Postulants  | 2022 à 2023 Promotions  | 
+Femmes  | 54.1%  | 60.7%  | 59.2%  | 54.2%  | 62.0%  | 60.3%  | 54.3%  | 60.7%  | 61.0%  | 54.8%  | 61.2%  | 60.5%  | 55.2%  | 62.8%  | 62.2%  | 55.7%  | 62.9%  | 63.2%  | 
+Membres des minorités visibles  | 15.4%  | 21.8%  | 17.1%  | 16.2%  | 22.7%  | 18.5%  | 17.1%  | 24.3%  | 19.6%  | 18.1%  | 26.7%  | 20.9%  | 19.4%  | 27.9%  | 23.0%  | 20.7%  | 28.9%  | 24.0%  | 
+Noirs  | 2.8%  | 5.1%  | 2.9%  | 3.0%  | 5.1%  | 3.2%  | 3.2%  | 5.6%  | 3.6%  | 3.5%  | 6.0%  | 4.2%  | 3.8%  | 6.6%  | 4.7%  | 4.2%  | 6.8%  | 5.0%  | 
+Chinois  | 3.0%  | 3.6%  | 3.9%  | 3.0%  | 3.4%  | 2.8%  | 3.1%  | 3.4%  | 2.8%  | 3.2%  | 3.6%  | 3.1%  | 3.3%  | 3.6%  | 3.4%  | 3.4%  | 3.4%  | 3.4%  | 
+Philippins  | 0.5%  | 0.8%  | 0.5%  | 0.6%  | 0.8%  | 0.6%  | 0.6%  | 0.8%  | 0.6%  | 0.7%  | 0.9%  | 0.7%  | 0.7%  | 1.0%  | 0.7%  | 0.8%  | 1.0%  | 0.9%  | 
+Japonais  | 0.1%  | 0.2%  | 0.1%  | 0.1%  | 0.1%  | 0.1%  | 0.1%  | 0.1%  | 0.1%  | 0.1%  | 0.1%  | 0.1%  | 0.1%  | 0.1%  | 0.1%  | 0.1%  | 0.1%  | 0.1%  | 
+Coréens  | 0.2%  | 0.3%  | 0.2%  | 0.2%  | 0.4%  | 0.2%  | 0.2%  | 0.4%  | 0.3%  | 0.3%  | 0.5%  | 0.3%  | 0.3%  | 0.5%  | 0.4%  | 0.3%  | 0.5%  | 0.4%  | 
+Latino-Américains non blancs   | 0.6%  | 1.0%  | 0.7%  | 0.6%  | 0.9%  | 0.8%  | 0.7%  | 1.0%  | 0.9%  | 0.8%  | 1.1%  | 0.9%  | 0.8%  | 1.2%  | 1.0%  | 1.0%  | 1.3%  | 1.3%  | 
+Personnes provenant d’origines mixtes  | 1.2%  | 1.8%  | 1.4%  | 1.2%  | 1.4%  | 1.6%  | 1.3%  | 1.5%  | 1.6%  | 1.5%  | 1.6%  | 1.8%  | 1.6%  | 1.5%  | 2.1%  | 1.7%  | 1.6%  | 2.0%  | 
+Asiatiques du Sud/Indiens de l’Est  | 2.7%  | 4.7%  | 2.6%  | 2.8%  | 4.7%  | 2.8%  | 2.9%  | 4.9%  | 3.1%  | 3.2%  | 5.8%  | 3.3%  | 3.5%  | 5.9%  | 3.9%  | 3.7%  | 6.2%  | 4.2%  | 
+Asiatiques du Sud-Est  | 0.7%  | 1.0%  | 0.6%  | 0.7%  | 0.9%  | 0.9%  | 0.7%  | 0.9%  | 0.8%  | 0.8%  | 0.9%  | 0.9%  | 0.8%  | 1.0%  | 1.0%  | 0.9%  | 1.0%  | 1.0%  | 
+Asiatiques de l’Ouest, Nord-Africains ou Arabes non blancs  | 1.7%  | 3.3%  | 2.4%  | 1.8%  | 3.2%  | 2.3%  | 1.9%  | 3.6%  | 2.7%  | 2.1%  | 4.0%  | 2.9%  | 2.3%  | 4.1%  | 3.1%  | 2.5%  | 4.6%  | 3.2%  | 
+Autres minorités visibles  | 2.0%  | 0.9%  | 2.6%  | 2.2%  | 0.9%  | 3.2%  | 2.3%  | 1.0%  | 3.2%  | 2.1%  | 1.1%  | 2.7%  | 2.1%  | 1.2%  | 2.7%  | 2.1%  | 1.2%  | 2.6%  | 
+Autochtones  | 5.3%  | 4.0%  | 5.0%  | 5.2%  | 4.0%  | 4.8%  | 5.2%  | 3.9%  | 5.0%  | 5.4%  | 3.7%  | 4.9%  | 5.3%  | 4.0%  | 5.1%  | 5.4%  | 4.3%  | 5.1%  | 
+Personnes en situation de handicap  | 5.4%  | 4.0%  | 4.0%  | 5.3%  | 4.4%  | 4.3%  | 5.3%  | 4.5%  | 4.1%  | 5.7%  | 5.1%  | 4.7%  | 6.2%  | 6.8%  | 5.8%  | 6.8%  | 8.3%  | 6.7%  | 
+
+
+
+
+Annexe G – Groupes de catégorie professionnelle équivalents à la direction (EX) et EX moins 01 
+
+Tableau  SEQ Tableau \* ARABIC 15: Groupes de catégorie professionnelle équivalents à la direction (EX) et EX moins 01
+
+Catégorie professionnelle  | Groupe professionnel  | 
+Direction (équivalent EX)    | AC 03 – Actuariat, AINOP 06/07/08 – Contrôle de la circulation aérienne, AOETP 01/02 – Navigation aérienne, AR 07 – Architecture et urbanisme, AS 08 – Services administratifs, AU 06 – Vérification, CO 04 – Commerce, CS 05/IT 05 – Systèmes d’ordinateurs, DE 03/04 – Art dentaire, DS 05/06/07/08 – Services scientifiques de la défense, EC 08 – Économique et services de sciences sociales , GX – Groupe de la direction supérieure, LA 02/03 – Droit, LC – Gestion du droit, LP 02/03/04/05 – Praticien du droit, MA 07 – Mathématique, MD 02/03/04/05 – Médecine, MT 08 – Météorologie, PC 05 – Sciences physiques, SEREM – Recherche scientifique, SERES03/04/05 – Recherche scientifique, SGPEM09 – Réglementation scientifique, SOMAO13 – Officiers et officières de navire, TI 09 – Inspection technique, UT 04 – Enseignement universitaire, VM 05 – Médecine vétérinaire, WP 07 – Programmes de bien-être social.  | 
+Direction (EX moins 01)    | AC 02 – Actuariat, AG 05 – Agriculture, AINOP 04/05 – Contrôle de la circulation aérienne, AOCAI 05/AOHPS 03 – Navigation aérienne, AR 06 – Architecture et urbanisme, AS 07 – Services administratifs, AU 05 – Vérification, BI 05 – Sciences  Biologiques, CH 05 – Chimie, CO 03 – Commerce, CS 04/IT 04 – Systèmes d’ordinateurs, DE 02 – Art dentaire, DS 04 – Services scientifiques de la défense, EC 07 – Économique et services de sciences sociales, EG 08 – Soutien technologique et scientifique, EL 09 – Électronique, EN 05 – Génie et arpentage, ES 06 – Économique et services de sciences sociales, FB 08 – Services frontaliers, FI 04/CT 04 – Gestion financière, FO 04 – Sciences forestières, FS 02 – Service extérieur, GT 08 Technicien divers, NDADV03/NDHME05 – Nutrition et diététiques, HR 05 – Recherche historique, IS 06 – Services d’information, LS 06 – Bibliothéconomie, MA 06 – Mathématiques, MDMOF01 – Médecine, MT 07 – Météorologie, NUCHN08/NUCON 01/NUHOS08 – Sciences infirmières, OM 06 – Organisation et méthodes, OP 04 – Ergothérapie et physiothérapie, PC 04 – Sciences physiques, PE 06 – Gestion du personnel, PG 06 – Achats et approvisionnements, PHADR04 – Pharmacie, PM 07 – Administration des programmes,  PR 05 – Services d’impression, PS 05 – Psychologie, RO 07 – Radiotélégraphie, SERES02 – Recherche scientifique, SG 07/08 – Réglementation scientifique, SI 07/08 – Soutien scientifique, SOINS02/SOMAO12 – Officiers et officières de navire, SWSCW05 – Travail social, TI 08 – Inspection technique, TR 05 – Traduction, VM 04 – Médecine vétérinaire, WP 06 – Programmes de bien-être social.  | 
+
+
+Annexe H : Groupes dans les catégories professionnelles
+Tableau  SEQ Tableau \* ARABIC 16: Groupes dans les catégories professionnelles
+
+Catégorie professionnelle  | Groupe professionnel  | 
+Direction  | EX – Direction  | 
+Scientifique et professionnel  | AC – Actuariat, AG – Agriculture, AR – Architecture et urbanisme, AU – Vérification, BI – Sciences biologiques, CH – Chimie, DE – Art dentaire, DS – Services scientifiques de la défense, EC – Économique et services de sciences sociales, ED – Éducation, EN – Génie et arpentage, FO – Sciences forestières, HR – Recherche historique, LA – Droit, LP – Praticien du droit, LS – Bibliothéconomie, MA – Mathématique, MD – Médicine, MT – Météorologie, ND – Nutrition et diététique, NU – Sciences infirmières, OP – Ergothérapie et physiothérapie, PC – Sciences physiques, PH – Pharmacie, PS – Psychologie, SE – Recherche scientifique, SG – Réglementation scientifique, SW – Bien-être social, UT – Enseignement universitaire, VM – Médicine vétérinaire  | 
+Administration et service extérieur  | AS – Services administratifs, CO – Commerce, IT (CS) – Systèmes d’ordinateurs, CT (FI) – Gestion financière, FS – Service extérieur, IS – Services d’information, OM – Organisation et méthodes, PE – Gestion du personnel, PG – Achats et approvisionnements, PL – Programmes de perfectionnement en leadership, PM – Administration des programmes, TR – Traduction, WP – Programmes de bien-être social  | 
+Technique  | AI – Contrôle de la circulation aérienne, AO – Navigation aérienne, DD – Dessin et illustrations, EG – Soutien technologique et scientifique, EL – Électronique, EU – Soutien de l’enseignement, GT – Technicien divers, PI – Inspection des produits primaires, PY – Photographie, RO – Radiotélégraphie, SO – Officiers et officières de navire, TI – lnspection technique  | 
+Soutien administratif  | CM – Communications, CR – Commis aux écritures et aux règlements, DA – Traitement des données, OE – Mécanographie, ST – Secrétariat, sténographie et dactylographie  | 
+Services de l’exploitation  | CX – Services correctionnels, FB – Services frontaliers, FR – Pompiers, GL – Manœuvres et hommes de métier, GS – Services divers, HP – Chauffage, force motrice et opération de machines fixes, HS – Services hospitaliers, LI – Gardiens de phare, PR – Service d’impression, SC – Équipage de navires, SR – Réparation de navires  | 
+
