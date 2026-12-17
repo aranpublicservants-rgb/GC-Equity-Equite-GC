@@ -37,7 +37,7 @@
   if(/ratio|index|indice|disproportionality|score/.test(h)||/^(value|valeur|n|nb|weighted_response|weighted response)$/.test(h))return 'number';
   if(/share|part ponderee|shr_w_resp/.test(h))return 'share';
   if(/salary|salaire|\$|\bcad\b/.test(h))return 'money';
-  if(/employees|employes|effectif|headcount|population|count|nombre|respondent|repondant|responses|reponses|total_w_resp|weighted total|total pondere|\bftes?\b|\betp\b|full.time equivalents?|equivalents? temps plein|\btotal\b|applicants|postulants|appointments|nominations|hired|\bhires\b|embauches|\bnumber\b|\bworkforce\b|\bdays\b|\bjours\b/.test(h))return 'count';
+  if(/employees|employes|effectif|headcount|population|count|nombre|respondent|repondant|responses|reponses|total_w_resp|weighted total|total pondere|\bftes?\b|\betp\b|full.time equivalents?|equivalents? temps plein|\btotal\b|applicants|postulants|appointments|nominations|hired|\bhires\b|embauches|\bnumber\b|\bworkforce\b|\bdays\b|\bjours\b|\(#\)\s*$/.test(h))return 'count';
   if(/^20\d{2}(?:[-–/]\d{2,4})?(?:\s*\(%\))?$/.test(h)&&vals.some(v=>numeric(v,lang)!==null))return hasPercent?'percent':'number';
   return null;
  }
