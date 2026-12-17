@@ -493,7 +493,7 @@ GC-0061,PSES,chief-accessibility-officer-office-of-the/index.html,Integrated (de
 GC-0061,PSES,cirnac/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
 GC-0061,PSES,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,communications-security-establishment/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
-GC-0061,PSES,communities/black/index.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0061,PSES,communities/black/index.html,Integrated,pses2022ee:pses2022_ee_fps; pses2022ee:pses2022_ee_orgs
 GC-0061,PSES,communities/filipino/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,communities/indigenous/fr.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0061,PSES,communities/indigenous/index.html,Integrated,pses2022ee:pses2022_ee_fps
@@ -759,7 +759,7 @@ GC-0062,PSES,chief-accessibility-officer-office-of-the/index.html,Integrated (de
 GC-0062,PSES,cirnac/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
 GC-0062,PSES,civilian-review-and-complaints-commission-for-the-rcmp/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,communications-security-establishment/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
-GC-0062,PSES,communities/black/index.html,Integrated,pses2022ee:pses2022_ee_fps
+GC-0062,PSES,communities/black/index.html,Integrated,pses2022ee:pses2022_ee_fps; pses2022ee:pses2022_ee_orgs
 GC-0062,PSES,communities/filipino/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,communities/indigenous/fr.html,Integrated,pses2022ee:pses2022_ee_fps
 GC-0062,PSES,communities/indigenous/index.html,Integrated,pses2022ee:pses2022_ee_fps
@@ -1296,6 +1296,7 @@ GC-0066,PSES,youth-and-students/index.html,Integrated (dedicated),assets/departm
 GC-0066,PSES,youth/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0067,PSES,barrier-comparisons/index.html,Integrated (dedicated),data/pses-2024-gc-0067-age-experiences.csv
 GC-0067,PSES,explorer.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-2-sous-ensemble-2.csv
+GC-0067,PSES,public-service-employee-survey/index.html,Integrated,pses2024careerService:pses2024_career_by_service
 GC-0067,PSES,register-copies.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-2-sous-ensemble-2.csv
 GC-0067,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-2-sous-ensemble-2.csv
 GC-0068,PSES,accessibility-inclusion/disability-data.html,Integrated,wave5:dta_intersectional_depts

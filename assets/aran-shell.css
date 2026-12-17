@@ -102,3 +102,7 @@
 }
 
 body.gce-aran-shell #gce-global-shell[data-aran-ready] > .gce-global-note{width:var(--aran-width);max-width:none!important;margin:4px auto 10px!important;padding:0!important;font-size:.8rem;line-height:1.4}
+/* End-of-page return link: ARAN link colour and a full-size tap target on every page (Dec 16). */
+html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gce-aran-shell .gce-return-to-start a{color:#0a5795!important}
+body.gce-aran-shell .gce-return-to-start a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+body.gce-aran-shell .gce-return-to-start a:hover{color:#083c6b!important;text-decoration-thickness:2px}
