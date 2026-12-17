@@ -698,11 +698,23 @@ if(!home){
    nav.dispatchEvent(new Event('gce:menu-updated'));
    nav.querySelectorAll('a').forEach(a=>{if(a.hash===location.hash)a.setAttribute('aria-current','location')});
   }
-  const queue=()=>{clearTimeout(timer);timer=setTimeout(refreshMenu,250)};
+  // Every generated outline follows the reader's language as soon as it changes.
+  // Content changes are batched, but a page that keeps updating its tables or
+  // charts must never postpone the refresh indefinitely, so a pending refresh is
+  // not restarted by later changes.
+  const refreshNow=()=>{clearTimeout(timer);timer=0;refreshMenu();};
+  const queue=()=>{
+   if(timer)return;
+   timer=setTimeout(()=>{timer=0;refreshMenu();},250);
+  };
+  // Page handlers may translate headings in the same event or mutation delivery.
+  // Refresh immediately, then reconcile once after those handlers finish.
+  const refreshLocale=()=>{refreshNow();queueMicrotask(refreshNow);};
   refreshMenu();
-  main.addEventListener('gce:content-rendered',()=>{clearTimeout(timer);refreshMenu();});
-  new MutationObserver(queue).observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-hidden']});
-  new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['lang']});
+  main.addEventListener('gce:content-rendered',refreshNow);
+  new MutationObserver(queue).observe(main,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','aria-hidden']});
+  new MutationObserver(refreshLocale).observe(root,{attributes:true,attributeFilter:['lang']});
+  document.addEventListener('langchange',refreshLocale);
   let scrollFrame=0;
   const currentSection=()=>{
    scrollFrame=0;if(!nav)return;
