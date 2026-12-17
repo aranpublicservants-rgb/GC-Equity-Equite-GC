@@ -51,7 +51,10 @@
   const questionLink = q("[data-p20-questionnaire]");
   const aggregate = q("[data-p20-aggregate]");
   const locale = () => document.documentElement.lang.toLowerCase().startsWith("fr") ? "fr" : "en";
-  let state = null, failed = false, loading = false, group = 0, topic = 6, result = null;
+  let state = null, failed = false, loading = false, group = 0, topic = 6, result = null, downloadOutcome = null;
+  const dlStatus = document.createElement("span");
+  dlStatus.setAttribute("role", "status"); dlStatus.className = "gce-download-status"; download.after(dlStatus);
+  const showDownloadStatus = () => { if (downloadOutcome === null) return; const lang = locale(); dlStatus.textContent = window.GCEDownloads ? window.GCEDownloads.statusText(downloadOutcome ? "downloadStarted" : "downloadFailed", lang) : (lang === "fr" ? (downloadOutcome ? "Téléchargement commencé." : "Le téléchargement n’a pas pu commencer.") : (downloadOutcome ? "Download started." : "The download could not start.")); };
   const node = (name, value) => Object.assign(document.createElement(name), {textContent: value ?? ""});
   function options(select, items, value) {
     select.replaceChildren(...items.map((name, i) => Object.assign(node("option", name), {value: String(i)})));
@@ -78,6 +81,8 @@
     col1.textContent = str.question;
     col2.textContent = str.result;
     download.textContent = str.export;
+    download.setAttribute("aria-label", str.export + ": " + table.caption.textContent);
+    showDownloadStatus();
     result = g.results.filter(([key]) => state.questions[key][4] === topic);
     const number = new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", {style:"percent", maximumFractionDigits:0});
     table.tBodies[0].replaceChildren(...result.map(([key, val]) => {
@@ -102,12 +107,18 @@
     });
     const header = ["survey_year","source_id","source_sha256","aggregate_id","aggregate_sha256","shard_sha256","method_id","method_sha256","source_sheet","source_cell","source_group_label","source_demographic_code","source_demographic_condition","aggregate_group_en","aggregate_group_fr",
       "group_en","group_fr","topic_en","topic_fr","question_code","question_en","question_fr","responses_counted_en","responses_counted_fr","published_percent","status"];
-    const doc = new Blob(["\uFEFF" + [header,...rows].map(csvLine).join("\r\n") + "\r\n"], {type:"text/csv;charset=utf-8"});
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(doc);
-    a.download = "pses-2020-gc-0051-group-" + (group+1) + "-topic-" + (topic+1) + "-" + locale() + ".csv";
-    document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    const text = "\uFEFF" + [header,...rows].map(csvLine).join("\r\n") + "\r\n";
+    const name = "pses-2020-gc-0051-group-" + (group+1) + "-topic-" + (topic+1) + "-" + locale() + ".csv";
+    let ok = window.GCEDownloads ? window.GCEDownloads.downloadText(name, text, "text/csv;charset=utf-8") : undefined;
+    if (ok === undefined) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([text], {type:"text/csv;charset=utf-8"}));
+      a.download = name;
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      ok = true;
+    }
+    downloadOutcome = ok; showDownloadStatus();
   });
   selectGroup.addEventListener("change", () => { group = Number(selectGroup.value); render(); });
   selectTopic.addEventListener("change", () => { topic = Number(selectTopic.value); render(); });

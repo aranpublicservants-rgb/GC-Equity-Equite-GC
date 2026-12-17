@@ -1,0 +1,31 @@
+name: T19-001 PSES history downloads
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/t19-pses-history-downloads.yml'
+      - 'assets/download-helper.js'
+      - 'assets/pses-2017-equity-history.js'
+      - 'assets/pses-2019-history.js'
+      - 'assets/pses-2020-confirmed-history.js'
+      - 'equity-history/index.html'
+      - 'tests/pses-history-downloads.cjs'
+permissions:
+  contents: read
+jobs:
+  downloads:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the pinned Chromium test runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx --no-install playwright install --with-deps chromium
+      - name: Verify PSES history downloads in English and French
+        run: node tests/pses-history-downloads.cjs
