@@ -71,8 +71,8 @@ if(root.origin!==location.origin)return;
 let state='idle', rows=[], year='2016_2017',measure='student';
 const tr=(a,b)=>document.documentElement.lang.toLowerCase().startsWith('fr')?b:a;
 function el(tag,parent,text){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;parent.append(n);return n;}
-const controls=el('div',host),status=el('p',host),tabHost=el('div',host),download=el('button',host);
-controls.className='ar1t-controls';status.setAttribute('role','status');tabHost.className='cta-scroll table-scroll';download.type='button';download.className='gce-wv-btn secondary';
+const controls=el('div',host),status=el('p',host),tabHost=el('div',host),download=el('button',host),downloadStatus=el('span',host);
+controls.className='ar1t-controls';status.setAttribute('role','status');tabHost.className='cta-scroll table-scroll';download.type='button';download.id='ar1t-download';download.className='gce-wv-btn secondary';downloadStatus.setAttribute('role','status');downloadStatus.className='gce-download-status';
 function filter(){
  const label=el('label',controls),name=el('span',label),input=el('select',label);
  return {name,input};
@@ -93,7 +93,7 @@ function render(){
  options(kind.input,Object.entries(measures).map(([k,m])=>[k,m[i+2]]),measure);
  options(fy.input,years.map(y=>[y,y.replace('_','–')]),year);
  controls.hidden=state!=='ready';
- download.textContent=tr('Download this table (CSV)','Télécharger ce tableau (CSV)');
+ download.textContent=tr('Download this table (CSV)','Télécharger ce tableau (CSV)');download.removeAttribute('aria-label');
  tabHost.replaceChildren();tabHost.removeAttribute('tabindex');tabHost.removeAttribute('role');tabHost.removeAttribute('aria-label');
  const name=r=>programs[r.program][i+1];
  const found=select(rows,year,measure).sort((a,b)=>coll.compare(name(a),name(b))||coll.compare(a.region[i],b.region[i]));
@@ -102,7 +102,7 @@ function render(){
  if(!found.length)return;
  const table=el('table',tabHost),title=measures[measure][i+2]+' · '+year.replace('_','–');
  table.dataset.gcwReady='yes';table.dataset.gceLocal='opt-out';
- el('caption',table,title);tabHost.tabIndex=0;tabHost.setAttribute('role','region');tabHost.setAttribute('aria-label',title);
+ el('caption',table,title);download.setAttribute('aria-label',download.textContent+': '+title);tabHost.tabIndex=0;tabHost.setAttribute('role','region');tabHost.setAttribute('aria-label',title);
  const h=el('tr',el('thead',table)), body=el('tbody',table);
  [tr('Recruitment program','Programme de recrutement'),tr('Region','Région'),tr('Published count','Nombre publié')].forEach(v=>{el('th',h,v).scope='col';});
  const fmt=new Intl.NumberFormat(tr('en-CA','fr-CA'));
@@ -110,9 +110,10 @@ function render(){
   const row=el('tr',body);el('th',row,name(r)).scope='row';el('td',row,r.region[i]);el('td',row,fmt.format(Number(r.n)));
  }
  download.onclick=()=>{
-  const url=URL.createObjectURL(new Blob([csv(found,i)],{type:'text/csv;charset=utf-8'}));
-  const a=el('a',host);a.href=url;a.download='GC-0203-'+measure+'-'+year.replace('_','-')+'-'+tr('en','fr')+'.csv';
-  a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const name='GC-0203-'+measure+'-'+year.replace('_','-')+'-'+tr('en','fr')+'.csv',text=csv(found,i);
+  let ok=window.GCEDownloads?window.GCEDownloads.downloadText(name,text,'text/csv;charset=utf-8'):undefined;
+  if(ok===undefined){const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));const a=el('a',host);a.href=url;a.download=name;a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);ok=true;}
+  downloadStatus.textContent=window.GCEDownloads?window.GCEDownloads.statusText(ok?'downloadStarted':'downloadFailed',tr('en','fr')):tr(ok?'Download started.':'The download could not start.',ok?'Téléchargement commencé.':'Le téléchargement n’a pas pu commencer.');
  };
 }
 async function load(){

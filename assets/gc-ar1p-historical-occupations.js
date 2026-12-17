@@ -63,8 +63,8 @@ if(root.origin!==location.origin)return;
 let year=years[0],kind=0,rows=[],state='idle';
 const tr=(a,b)=>document.documentElement.lang.toLowerCase().startsWith('fr')?b:a;
 function el(tag,p,text){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;p.append(n);return n;}
-const controls=el('div',host), status=el('p',host), tabHost=el('div',host), download=el('button',host);
-status.setAttribute('role','status');download.type='button';download.className='gce-wv-btn secondary';controls.className='ar1p-controls';
+const controls=el('div',host), status=el('p',host), tabHost=el('div',host), download=el('button',host), downloadStatus=el('span',host);
+status.setAttribute('role','status');download.type='button';download.id='ar1p-download';download.className='gce-wv-btn secondary';controls.className='ar1p-controls';downloadStatus.setAttribute('role','status');downloadStatus.className='gce-download-status';
 tabHost.className='cta-scroll';
 function filter(label,items,value,fn){
  const l=el('label',controls,label+' '),s=el('select',l);for(const [v,n] of items)s.add(new Option(n,v));
@@ -81,7 +81,7 @@ function render(){
  y.firstChild.nodeValue=tr('Fiscal year','Exercice')+' ';a.firstChild.nodeValue=tr('Staffing activity','Activité de dotation')+' ';
  for(let j=0;j<kinds.length;j++)activityInput.options[j].text=kinds[j][2+i];
  yearInput.disabled=activityInput.disabled=state!=='ready';
- download.hidden=!shown.length;download.textContent=tr('Download this table (CSV)','Télécharger ce tableau (CSV)');tabHost.replaceChildren();
+ download.hidden=!shown.length;download.textContent=tr('Download this table (CSV)','Télécharger ce tableau (CSV)');download.removeAttribute('aria-label');tabHost.replaceChildren();
  if(!shown.length){
   tabHost.removeAttribute('tabindex');tabHost.removeAttribute('role');tabHost.removeAttribute('aria-label');
   status.textContent=state==='error'?tr('Could not check the file. Use the publisher file below.','Impossible de vérifier le fichier. Utilisez le fichier de la source ci-dessous.'):tr('Loading the historical table…','Chargement du tableau historique…');
@@ -89,7 +89,7 @@ function render(){
  }
  status.textContent='';
  const table=el('table',tabHost),name=kinds[kind][2+i]+' · '+year.replace('_','–');
- const caption=el('caption',table,name),r=el('tr',el('thead',table)),body=el('tbody',table);
+ const caption=el('caption',table,name),r=el('tr',el('thead',table)),body=el('tbody',table);download.setAttribute('aria-label',download.textContent+': '+name);
  tabHost.tabIndex=0;tabHost.setAttribute('role','region');tabHost.setAttribute('aria-label',name);
  for(const v of [tr('Occupational group','Groupe professionnel'),tr('Published count','Nombre publié')])el('th',r,v).scope='col';
  for(const v of shown){
@@ -99,9 +99,10 @@ function render(){
   if(v.unresolved)cell.setAttribute('data-ar1p-held','');
  }
  download.onclick=()=>{
-  const url=URL.createObjectURL(new Blob([exportCsv(shown,i)],{type:'text/csv;charset=utf-8'}));
-  const a=el('a',host);a.href=url;a.download='GC-0199-'+year.replace('_','-')+'-'+kind+'-'+tr('en','fr')+'.csv';
-  a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const name='GC-0199-'+year.replace('_','-')+'-'+kind+'-'+tr('en','fr')+'.csv',text=exportCsv(shown,i);
+  let ok=window.GCEDownloads?window.GCEDownloads.downloadText(name,text,'text/csv;charset=utf-8'):undefined;
+  if(ok===undefined){const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));const a=el('a',host);a.href=url;a.download=name;a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);ok=true;}
+  downloadStatus.textContent=window.GCEDownloads?window.GCEDownloads.statusText(ok?'downloadStarted':'downloadFailed',tr('en','fr')):tr(ok?'Download started.':'The download could not start.',ok?'Téléchargement commencé.':'Le téléchargement n’a pas pu commencer.');
  };
 }
 async function load(){

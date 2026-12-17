@@ -434,7 +434,7 @@ function field(tag,id){
  const widget=make(tag,area);widget.id=id;return {label,widget};
 }
 const topic=field('select','ar1-topic'),year=field('select','ar1-year'),search=field('input','ar1-search');search.widget.type='search';
-const download=make('button',root,null,'gcw-btn');download.id='ar1-download';download.type='button';
+const download=make('button',root,null,'gcw-btn');download.id='ar1-download';download.type='button';const downloadStatus=make('span',root);downloadStatus.setAttribute('role','status');downloadStatus.className='gce-download-status';
 const count=make('p',root,null,'note');count.id='ar1-count';count.setAttribute('role','status');
 const wrap=make('div',root,null,'cta-scroll table-scroll');wrap.tabIndex=0;wrap.setAttribute('role','region');
 const table=make('table',wrap);table.id='ar1-results';
@@ -474,7 +474,7 @@ function localize(first=false){
  options(year,[['',L('All years','Tous les exercices')],...years.map(y=>[y,y])],keepYear);
  caption.textContent=L('Federal public service hiring and staffing volumes by fiscal year','Volumes d’embauche et de dotation dans la fonction publique fédérale par exercice');
  wrap.setAttribute('aria-label',caption.textContent);
- download.textContent=L('Download matching rows (CSV)','Télécharger les lignes correspondantes (CSV)');
+ download.textContent=L('Download matching rows (CSV)','Télécharger les lignes correspondantes (CSV)');download.setAttribute('aria-label',download.textContent+': '+caption.textContent);
  for(const el of document.querySelectorAll('[data-ar1-en]'))el.textContent=el.getAttribute(lang()==='en'?'data-ar1-en':'data-ar1-fr');
  for(const el of document.querySelectorAll('[data-ar1-notes]'))el.hidden=el.lang!==lang();
  render();
@@ -483,7 +483,10 @@ topic.widget.onchange=()=>{year.widget.value='';render();};year.widget.onchange=
 download.onclick=()=>{
  const q=s=>{const v=String(s);return '"'+(/^[=+@\t\r]|^-(?!\d+$)/.test(v)?"'"+v:v).replace(/"/g,'""')+'"';};
  const content=[headings.map(h=>L(...h)),...visible.map(r=>{const cells=text(r);cells[3]=r[4]??'';return cells;})].map(r=>r.map(q).join(',')).join('\r\n');
- const a=make('a',document.body);a.href=URL.createObjectURL(new Blob(['\ufeff'+content],{type:'text/csv;charset=utf-8'}));a.download='gc-equity-staffing-ar1-'+lang()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);a.remove();
+ const name='gc-equity-staffing-ar1-'+lang()+'.csv',text='\ufeff'+content;
+ let ok=window.GCEDownloads?window.GCEDownloads.downloadText(name,text,'text/csv;charset=utf-8'):undefined;
+ if(ok===undefined){const a=make('a',document.body);a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);a.remove();ok=true;}
+ downloadStatus.textContent=window.GCEDownloads?window.GCEDownloads.statusText(ok?'downloadStarted':'downloadFailed',lang()):L(ok?'Download started.':'The download could not start.',ok?'Téléchargement commencé.':'Le téléchargement n’a pas pu commencer.');
 };
 localize(true);
 new MutationObserver(()=>localize()).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

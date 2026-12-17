@@ -112,7 +112,7 @@
   const src = new URL("../data/psc/ar1q.csv",script.src);
   const content=section.querySelector("[data-ar1q-reader]");
   const tenureSrc=new URL("../data/psc/ar1z.csv",script.src);
-  const state={data:null,year:null,activity:null,failed:false,tenureOpen:false,tenureStatus:"idle",tenure:null};
+  const state={data:null,year:null,activity:null,failed:false,tenureOpen:false,tenureStatus:"idle",tenure:null,downloadStatus:"",tenureDownloadStatus:""};
   const tenureCopy={
     en:{
       show:"Show counts by employment duration",hide:"Hide counts by employment duration",total:"Published total",indeterminate:"Indeterminate",term:"Term",
@@ -206,10 +206,14 @@
       }
     }
     const dl=node("button",t.download); dl.type="button"; dl.id="ar1q-download";
+    dl.setAttribute("aria-label",t.download+": "+caption.textContent);
+    const dlStatus=node("span",state.downloadStatus);dlStatus.setAttribute("role","status");dlStatus.className="gce-download-status";
     dl.addEventListener("click",()=>{
-      const url=URL.createObjectURL(new Blob([exportCsv(data,state.year,state.activity)],{type:"text/csv;charset=utf-8"}));
-      const a=node("a"); a.href=url; a.download="GC-0200-"+state.year+"-"+locale+".csv";
-      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      const name="GC-0200-"+state.year+"-"+locale+".csv",text=exportCsv(data,state.year,state.activity);
+      let ok=window.GCEDownloads?window.GCEDownloads.downloadText(name,text,"text/csv;charset=utf-8"):undefined;
+      if(ok===undefined){const url=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"}));const a=node("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);ok=true;}
+      state.downloadStatus=window.GCEDownloads?window.GCEDownloads.statusText(ok?"downloadStarted":"downloadFailed",locale):(fr?(ok?"Téléchargement commencé.":"Le téléchargement n’a pas pu commencer."):(ok?"Download started.":"The download could not start."));
+      dlStatus.textContent=state.downloadStatus;
     });
     const extra=node("div");
     extra.id="ar1q-tenure-evidence";extra.hidden=!state.tenureOpen;
@@ -227,17 +231,20 @@
       if(showSplit){
         const splitDownload=node("button",tx.download);
         splitDownload.id="ar1q-tenure-download";splitDownload.type="button";
+        splitDownload.setAttribute("aria-label",tx.download+": "+caption.textContent);
+        const splitStatus=node("span",state.tenureDownloadStatus);splitStatus.setAttribute("role","status");splitStatus.className="gce-download-status";
         splitDownload.addEventListener("click",()=>{
-          const bytes=exportTenureCsv(data,state.tenure,state.year,state.activity);
-          const url=URL.createObjectURL(new Blob([bytes],{type:"text/csv;charset=utf-8"}));
-          const a=node("a");a.href=url;a.download="GC-0216-tenure-by-region-"+state.year+"-"+locale+".csv";
-          document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+          const name="GC-0216-tenure-by-region-"+state.year+"-"+locale+".csv",bytes=exportTenureCsv(data,state.tenure,state.year,state.activity);
+          let ok=window.GCEDownloads?window.GCEDownloads.downloadText(name,bytes,"text/csv;charset=utf-8"):undefined;
+          if(ok===undefined){const url=URL.createObjectURL(new Blob([bytes],{type:"text/csv;charset=utf-8"}));const a=node("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);ok=true;}
+          state.tenureDownloadStatus=window.GCEDownloads?window.GCEDownloads.statusText(ok?"downloadStarted":"downloadFailed",locale):(fr?(ok?"Téléchargement commencé.":"Le téléchargement n’a pas pu commencer."):(ok?"Download started.":"The download could not start."));
+          splitStatus.textContent=state.tenureDownloadStatus;
         });
-        extra.append(splitDownload);
+        extra.append(splitDownload,splitStatus);
       }
     }
     const toggleLine=node("p");toggleLine.append(toggle);
-    content.replaceChildren(controls,toggleLine,table,dl,extra);
+    content.replaceChildren(controls,toggleLine,table,dl,dlStatus,extra);
     if (["ar1q-year","ar1q-activity","ar1q-download","ar1q-tenure-toggle","ar1q-tenure-download","ar1q-tenure-source","ar1q-tenure-full"].includes(focused)) document.getElementById(focused)?.focus({preventScroll:true});
   }
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
