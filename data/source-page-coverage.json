@@ -23252,7 +23252,14 @@
      "reports.html"
     ],
     "Download only": [
-     "register-copies.html"
+     "canada-school-of-public-service/index.html",
+     "cra/index.html",
+     "esdc/index.html",
+     "public-service-commission-of-canada/index.html",
+     "public-services-and-procurement-canada/index.html",
+     "register-copies.html",
+     "shared-services-canada/index.html",
+     "treasury-board-of-canada-secretariat/index.html"
     ]
    }
   },
@@ -23271,7 +23278,8 @@
      "reports.html"
     ],
     "Download only": [
-     "register-copies.html"
+     "register-copies.html",
+     "treasury-board-of-canada-secretariat/index.html"
     ],
     "Citation only": [
      "data-catalogue.html",
