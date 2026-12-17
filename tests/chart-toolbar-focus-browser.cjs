@@ -23,7 +23,7 @@ const server = createServer((req, res) => {
 });
 
 async function run(page, origin, lang) {
-  const labels = {en:'Download chart rows (CSV)', fr:'Télécharger les lignes du graphique (CSV)'};
+  const labels = {en:'Download filtered rows (CSV)', fr:'Télécharger les lignes filtrées (CSV)'};
   await page.route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
   await page.goto(origin + prefix + 'veterans-affairs-canada/?lang=' + lang);
   const section = page.locator('#lang-' + lang);
@@ -64,7 +64,7 @@ async function run(page, origin, lang) {
   assert.equal(await csv.evaluate(n => n === document.activeElement), true, 'unchanged source refresh preserves focus');
   const download = page.waitForEvent('download');
   await page.keyboard.press('Enter');
-  assert.equal((await download).suggestedFilename(), 'gc-equity-chart-rows.csv');
+  assert.match((await download).suggestedFilename(), lang === 'fr' ? /-lignes-filtrees-fr\.csv$/ : /-filtered-rows-en\.csv$/);
 
   // An unrelated focus target must never be taken over by this widget.
   await csv.evaluate(n => {

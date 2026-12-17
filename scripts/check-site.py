@@ -268,3 +268,4 @@ subprocess.run(["node","--test","tests/accessibility-publication-finder.test.cjs
 
 # Verify contextual data routes, published identities, and every sitemap target.
 subprocess.run(['node','--test','tests/contextual-source-files.test.cjs'],cwd=ROOT,check=True)
+subprocess.run(['node','--test','tests/barrier-finder-source-alignment.test.cjs'],cwd=ROOT,check=True)

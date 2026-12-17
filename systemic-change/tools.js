@@ -69,8 +69,8 @@
       '<header class="site-header"><nav aria-label="' + esc(L("Site", "Site")) + '"><a href="' + esc(href(site.href)) + '">' + esc(L("GC Equity", "Équité-GC")) + "</a>" +
       (onHub ? "" : '<a href="' + esc(href("./")) + '">' + esc(L("Tools to make workplaces fairer", "Outils pour rendre les milieux de travail plus équitables")) + "</a>") +
       '<button type="button" class="lang" id="switch" lang="' + (lang === "en" ? "fr" : "en") + '">' + (lang === "en" ? "Français" : "English") + "</button></nav>" +
-      '<p class="note">' + esc(L("Independent resource of the Anti-Racism Ambassadors Network (ARAN). Not an official Government of Canada website.",
-        "Ressource indépendante du Réseau des ambassadeurs anti-racisme (RAAR). Ce n’est pas un site officiel du gouvernement du Canada.")) + "</p>" +
+      '<p class="note"' + (tabs.length ? ' id="independent-guide-notice"' : '') + '>' + esc(L("Independent resource of the Anti-Racism Ambassadors Network (ARAN). Not an official Government of Canada website.",
+        "Ressource indépendante du Réseau des ambassadeurs anti-racisme (RAAR). Ce n’est pas un site officiel du gouvernement du Canada.")) + (tabs.length ? ' ' + esc(L("To confirm what applies to your situation, please check your organization’s intranet or contact the office responsible.", "Pour vérifier ce qui s’applique à votre situation, veuillez consulter l’intranet de votre organisation ou communiquer avec le service responsable.")) : "") + "</p>" +
       "<h1>" + esc(tabs.length ? tr(tabPage().title) : simulator ? L("Compare two workplace options", "Comparez deux options en milieu de travail") : tr(P.title)) +
       '</h1><p class="intro">' + esc(tabs.length ? tr(tabPage().intro) : simulator ? L(
         "Compare how two options could affect employees. Note what would reduce the risks. This tool does not predict outcomes or give a risk score.",

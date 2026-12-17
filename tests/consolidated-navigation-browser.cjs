@@ -89,6 +89,9 @@ async function cellText(box,rowLocator,label){
  ]){
   const context=await browser.newContext({viewport:{width,height:850}}),page=await context.newPage();
   await page.goto(base+'?lang='+language,{waitUntil:'domcontentloaded'});
+  const legacy=page.locator('#gce-legacy-home-links');
+  if(!await legacy.evaluate(d=>d.open))await legacy.locator(':scope > summary').click();
+  await legacy.locator('.gce-hub-departments .gce-sidebar-theme > summary').click();
   await page.locator('#gce-home-hub .gce-hub-card[href="#department-data"]').click();
   await page.locator('#org-topic-picker').waitFor({state:'visible'});
   await page.waitForFunction(name=>Array.from(document.querySelector('#org-picker').options).some(o=>o.value===name),name,{timeout:60000});
@@ -239,9 +242,12 @@ async function cellText(box,rowLocator,label){
  await directoryBranch.click();
  await page.waitForURL(u=>u.pathname.endsWith('/branch-equity.html')&&u.hash==='#q65-comparisons');
  await page.goto(base+'?lang=fr',{waitUntil:'domcontentloaded'});
- const branchEntry=page.locator('#gce-home-hub .gce-hub-departments a[href*="orgTopic=branches"]');
+ await page.locator('#gce-home-launch .gce-launch-entry[href$="#data"]').click();
+ await page.waitForURL(u=>u.pathname.endsWith('/website-directory/')&&u.hash==='#data'&&u.searchParams.get('lang')==='fr');
+ const branchEntry=page.locator('#data a[href*="orgTopic=branches"][href$="#department-data"]');
  await branchEntry.waitFor({state:'visible'});
- assert.equal(new URL(await branchEntry.getAttribute('href')).searchParams.get('lang'),'fr');
+ assert.equal(await branchEntry.count(),1);
+ assert.equal(new URL(await branchEntry.getAttribute('href'),page.url()).searchParams.get('lang'),'fr');
  await branchEntry.click();
  await page.waitForURL(u=>u.searchParams.get('orgTopic')==='branches');
  await page.waitForFunction(()=>document.querySelector('#org-picker').options.length>1);

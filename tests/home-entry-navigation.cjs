@@ -6,9 +6,22 @@ const langs={
   fr:{cards:['Ministères et organismes','Groupes visés par l’équité','L’ensemble de la fonction publique','Ressources et outils'],sections:['Parcourir les sujets pour les ministères et organismes','Parcourir les sujets pour les groupes visés par l’équité'],assistant:'Assistant du site',accommodation:'Obligation d’adaptation'}
 };
 const base=process.env.GCE_TEST_BASE_URL||'http://127.0.0.1:8371/';
+async function openLegacy(page){
+  const section=page.locator('#gce-legacy-home-links');
+  if(!await section.evaluate(el=>el.open))await section.locator(':scope > summary').click();
+  assert.equal(await section.evaluate(el=>el.open),true);
+}
+async function openTheme(page,col){
+  await openLegacy(page);
+  const theme=page.locator('.gce-hub-'+col+' .gce-sidebar-theme');
+  if(!await theme.evaluate(d=>d.open))await theme.locator(':scope > summary').click();
+  assert.equal(await page.locator('#gce-home-hub .gce-sidebar-theme[open]').count(),1);
+}
 async function verifyPublicDataEntry(page,lang){
   await page.goto(new URL('?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(({lang,first})=>document.documentElement.lang.startsWith(lang)&&document.querySelector('#gce-home-hub .gce-hub-card h2')?.textContent===first,{lang,first:langs[lang].cards[0]});
+  await openLegacy(page);
+  await openTheme(page,'public');
   const publicCard=page.locator('.gce-hub-public .gce-hub-card');
   await publicCard.focus();
   await page.keyboard.press('Enter');
@@ -39,6 +52,34 @@ async function verify(browser,lang,width){
   try {
     await page.goto(new URL('?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(({lang,first})=>document.documentElement.lang.startsWith(lang)&&document.querySelector('#gce-home-hub .gce-hub-card h2')?.textContent===first,{lang,first:langs[lang].cards[0]});
+    const entry=page.locator('#gce-home-launch');
+    const mainLinks=entry.locator('.gce-launch-entry');
+    assert.equal(await mainLinks.count(),3);
+    assert.equal(await mainLinks.locator('button, input, select, textarea, a, [role="button"], [tabindex="0"]').count(),0,'entry links cannot contain interactive controls');
+    assert.deepEqual(await mainLinks.evaluateAll(links=>links.map(a=>{const u=new URL(a.href);return [u.pathname.endsWith('/website-directory/'),u.searchParams.get('lang'),u.hash]})),['data','groups','comparisons'].map(section=>[true,lang,'#'+section]));
+    const positions=await mainLinks.evaluateAll(links=>links.map(a=>{const b=a.getBoundingClientRect();return [b.x,b.y,b.width]}));
+    assert.ok(width<721?positions.every((p,i)=>!i||p[1]>positions[i-1][1]):positions.every((p,i)=>!i||(p[0]>positions[i-1][0]&&Math.abs(p[1]-positions[0][1])<2&&Math.abs(p[2]-positions[0][2])<2)));
+    const allTools=entry.locator('.gce-launch-all');
+    assert.equal(await allTools.evaluate(a=>{const u=new URL(a.href);return u.pathname.endsWith('/website-directory/')&&u.hash==='#resources-and-tools';}),true);
+    assert.equal(await allTools.evaluate(a=>new URL(a.href).searchParams.get('lang')),lang);
+    assert.deepEqual(await entry.locator('.gce-launch-tools h3').allTextContents(),lang==='fr'?['Aide en milieu de travail','Explorer et comparer','Outils de changement systémique']:['Workplace help','Explore and compare','Tools for systemic change']);
+    const search=entry.locator('form[role="search"]');
+    assert.equal(await search.locator('[name="tool"]').inputValue(),'search');
+    assert.equal(await search.locator('[name="lang"]').inputValue(),lang);
+    assert.equal(await search.locator('input[type="search"][name="q"]').isVisible(),true);
+    assert.match(await search.getAttribute('action'),/index\.html$/);
+    const rail=page.locator('#gce-legacy-home-links'), themes=rail.locator('.gce-sidebar-theme > summary');
+    assert.equal(await rail.evaluate(d=>d.open),width>=1050);
+    assert.equal(await themes.count(),4);
+    assert.equal(await rail.locator('.gce-sidebar-theme[open]').count(),0);
+    assert.equal(await rail.locator('.gce-sidebar-theme > summary:visible').count(),width>=1050?4:0);
+    if(width>=1050){
+      const [left,tools]=await Promise.all([rail.boundingBox(),entry.locator('.gce-launch-tools').boundingBox()]);
+      assert.ok(left.x<tools.x&&Math.abs(left.y+left.height-tools.y-tools.height)<=1,'rail is left of and stops at Tools and resources');
+    }
+    assert.deepEqual(await entry.locator('.gce-launch-tools .gce-launch-grid>section').evaluateAll(nodes=>nodes.map(x=>x.querySelectorAll('li>a').length)),[5,5,5]);
+    assert.equal(await page.locator('#gce-home-hub .gce-hub-card:visible').count(),0);
+    await openLegacy(page);
     const cards=page.locator('#gce-home-hub .gce-hub-card');
     assert.deepEqual(await cards.locator('h2').allTextContents(),langs[lang].cards);
     assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(x=>new URL(x.href).hash)),['#department-data','#equity-groups','#equity-data','#resources-and-tools']);
@@ -75,9 +116,11 @@ async function verify(browser,lang,width){
     assert.equal(await matrix.getAttribute('aria-describedby'),'gce-home-note-matrix');
     for(const [col,groups] of Object.entries(checks)){
       const card=page.locator('.gce-hub-'+col);
-      assert.equal(await card.locator('details').count(),0,'specialized links must be visible without opening menus');
+      assert.equal(await card.locator(':scope > details.gce-sidebar-theme').count(),1,'one native disclosure for each theme');
+      assert.equal(await card.locator('.gce-public-lane details').count(),0,'no further nested menus after opening a theme');
       assert.equal(await card.locator('.gce-public-lane').count(),groups.length);
       for(const [i,[id,heading,en,fr,rows]] of groups.entries()){
+        await openTheme(page,col);
         const section=card.locator('.gce-public-lane').nth(i), main=section.locator('h3'), links=section.locator('ul>li>a');
         assert.equal(await main.textContent(),lang==='fr'?fr:en);
         assert.equal(await links.count(),rows.length);
@@ -104,13 +147,18 @@ async function verify(browser,lang,width){
           await page.waitForFunction(id=>document.querySelector(id)?.open===true,heading);
           await page.goto(new URL('?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
           await page.waitForFunction(l=>document.documentElement.lang.startsWith(l),lang);
+          await openLegacy(page);
         }
       }
     }
     const homeHub=page.locator('#gce-home-hub');
     const descriptionLinks=homeHub.locator('.gce-public-lane a');
-    // The department shortcut has replaced one duplicate link in this inventory.
-    assert.equal(await descriptionLinks.count(),61);
+    // The branch survey link replaces two visible branch entries with one.
+    assert.equal(await descriptionLinks.count(),60);
+    const departments=homeHub.locator('.gce-hub-departments');
+    assert.equal(await departments.locator('a[href*="branch-equity.html"]').count(),1);
+    assert.equal(await departments.locator('a[href*="orgTopic=branches"]').count(),0);
+    await openTheme(page,'departments');
     const findDepartment=homeHub.locator('#gce-home-lane-dept-find a');
     await findDepartment.waitFor({state:'visible'});
     assert.equal(await findDepartment.evaluate(a=>new URL(a.href).pathname.endsWith('/organizations.html')&&new URL(a.href).hash==='#static-org-directory'),true);
@@ -131,7 +179,15 @@ async function verify(browser,lang,width){
     const descriptions=page.locator('#gce-home-note-toggle');
     await descriptions.click();
     assert.equal(await descriptions.getAttribute('aria-expanded'),'true');
-    assert.equal(await homeHub.locator('.gce-home-link-note:visible').count(),61);
+    let visibleNotes=0;
+    for(const col of Object.keys(checks)){
+      await openTheme(page,col);
+      const notes=homeHub.locator('.gce-hub-'+col+' .gce-home-link-note');
+      const shown=await homeHub.locator('.gce-hub-'+col+' .gce-home-link-note:visible').count();
+      assert.equal(shown,await notes.count(),'all descriptions in the open theme');
+      visibleNotes+=shown;
+    }
+    assert.equal(visibleNotes,60);
     await descriptions.click();
     assert.equal(await descriptions.getAttribute('aria-expanded'),'false');
     const dataLane=page.locator('#gce-public-lane-data').locator('..');
@@ -139,6 +195,7 @@ async function verify(browser,lang,width){
     assert.deepEqual(await dataLane.locator('.gce-home-data-cluster h4').allTextContents(),dataGroups.map(g=>g[lang==='fr'?1:0]));
     assert.deepEqual(await dataLane.locator('.gce-home-data-cluster').evaluateAll(groups=>groups.map(g=>g.querySelectorAll('li>a').length)),[5,2,5]);
     assert.equal(await page.locator('#gce-home-hub .gce-public-lane li a').filter({hasText:lang==='fr'?/appel à l’action/i:/call to action/i}).count(),1);
+    await openTheme(page,'resources');
     const publicCard=page.locator('.gce-hub-resources');
     const accommodation=publicCard.getByRole('link',{name:langs[lang].accommodation,exact:true});
     assert.equal(await accommodation.count(),1);
@@ -153,11 +210,20 @@ async function verify(browser,lang,width){
     assert.equal(await page.locator('#gce-supporting-tools').evaluate(x=>x.open),true);
     console.log('Homepage choices, accommodation and Site Assistant passed:',lang,width);
 
+    await page.goto(new URL('?lang='+lang+'&orgTopic=branches#department-data',base).href,{waitUntil:'domcontentloaded'});
+    const branchPicker=page.locator('#department-data #org-topic-picker');
+    await branchPicker.waitFor({state:'visible'});
+    await page.waitForFunction(()=>document.getElementById('org-topic-picker')?.value==='branches');
+    assert.equal(new URL(page.url()).searchParams.get('orgTopic'),'branches');
+    assert.equal(new URL(page.url()).hash,'#department-data');
+
     await verifyPublicDataEntry(page,lang);
 
     // Check the A–Z link inside the opened Departments panel, not its shortcut on the home card.
     await page.goto(new URL('?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(({lang,first})=>document.documentElement.lang===lang&&document.querySelector('#gce-home-hub .gce-hub-card h2')?.textContent===first,{lang,first:langs[lang].cards[0]});
+    await openLegacy(page);
+    await openTheme(page,'departments');
     await cards.first().click();
     const directory=page.locator('#department-data a[href*="organizations.html"][href$="#static-org-directory"]');
     assert.equal(await directory.count(),1);
@@ -211,6 +277,62 @@ async function verifyConsolidatedDestinations(browser,lang,width){
     console.log('Four direct tool tabs and commitments section verified:',lang,width);
   }finally{await page.close();}
 }
+async function verifyResourcesBookmarks(browser,lang,width){
+  const page=await browser.newPage({viewport:{width,height:850}});
+  try{
+    for(const id of ['resources-and-tools','resources-and-tools-title']){
+      await page.goto(new URL('?lang='+lang+'#'+id,base).href,{waitUntil:'domcontentloaded'});
+      assert.equal(await page.locator('#gc-dashboard').getAttribute('data-home-view'),'home');
+      assert.equal(await page.locator('#'+id).count(),1);
+      assert.equal(await page.locator('#'+id).isVisible(),true);
+      const credit=page.locator('#gcw-footer .gcw-credit a');
+      await credit.waitFor({state:'visible'});
+      assert.equal(await credit.innerText(),lang==='fr'?'Présenté par le Réseau des ambassadeurs de lutte contre le racisme':'Presented by the Anti-Racism Ambassadors Network');
+      assert.equal(new URL(await credit.getAttribute('href'),base).pathname,lang==='fr'?'/aran-raar/fr.html':'/aran-raar/');
+      assert.equal(await page.locator('#gc-dashboard .gce-launch-independent').isVisible(),true);
+      assert.equal(await page.locator('body .gce-global-note:visible').count(),0);
+      const panel=page.locator('#resources-and-tools.gce-launch-tools');
+      assert.equal(await panel.locator('h2').innerText(),lang==='fr'?'Outils et ressources':'Tools and resources');
+      assert.deepEqual(await panel.locator('.gce-launch-grid > section').evaluateAll(groups=>groups.map(section=>section.querySelectorAll('li > a').length)),[5,5,5]);
+      assert.equal(await panel.locator('a[href*="duty-to-accommodate/"]').count(),1);
+      assert.equal(await panel.locator('a[href*="recourse/"]').count(),1);
+    }
+    await page.goto(new URL('?lang='+lang+'#gce-prompts',base).href,{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('#gc-dashboard').getAttribute('data-home-view'),'home');
+    assert.equal(await page.locator('#gce-more-home').evaluate(panel=>panel.open),true);
+    assert.equal(await page.locator('#gce-more-home #gce-prompts').count(),1);
+    assert.equal(await page.locator('#gce-more-home #gce-prompts button').count(),0);
+    await page.goto(new URL('?lang='+lang+'#gce-supporting-tools',base).href,{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('#gc-dashboard').getAttribute('data-home-view'),'help');
+    assert.equal(await page.locator('#gce-supporting-tools').evaluate(panel=>panel.open),true);
+    assert.equal(await page.locator('#resources-and-tools').isVisible(),false);
+  }finally{await page.close();}
+}
+async function verifyLaunchSearchAndLegacyFragments(browser,lang,width){
+  const page=await browser.newPage({viewport:{width,height:850}});
+  try{
+    const home=new URL('?lang='+lang,base);
+    await page.goto(home.href,{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(l=>document.documentElement.lang.startsWith(l),lang);
+    assert.equal(await page.locator('#gce-legacy-home-links').evaluate(d=>d.open),width>=1050);
+    const search=page.locator('#gce-home-launch form');
+    const query=lang==='fr'?'dotation':'staffing';
+    await search.locator('input[name=q]').fill(query);
+    await search.getByRole('button',{name:lang==='fr'?'Rechercher':'Search',exact:true}).click();
+    await page.waitForURL(u=>u.searchParams.get('tool')==='search'&&u.searchParams.get('q')===query&&u.searchParams.get('lang')===lang);
+    await page.locator('#gcw-dialog').waitFor({state:'visible'});
+    assert.equal(await page.locator('#gcw-query').inputValue(),query);
+    await page.locator('#gcw-search-results a[href]').first().waitFor({state:'visible'});
+    await page.goto(new URL('?lang='+lang+'#gce-home-lane-dept-find',base).href,{waitUntil:'domcontentloaded'});
+    await page.locator('#gce-home-lane-dept-find a').waitFor({state:'visible'});
+    assert.equal(await page.locator('#gce-legacy-home-links').evaluate(d=>d.open),true);
+    await page.goto(home.href,{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('#gce-legacy-home-links').evaluate(d=>d.open),width>=1050);
+    await page.evaluate(()=>{location.hash='gce-home-lane-dept-find';});
+    await page.locator('#gce-home-lane-dept-find a').waitFor({state:'visible'});
+    assert.equal(await page.locator('#gce-legacy-home-links').evaluate(d=>d.open),true);
+  }finally{await page.close();}
+}
 async function verifyNoJavaScript(browser){
   const page=await browser.newPage({javaScriptEnabled:false});
   try {
@@ -218,6 +340,8 @@ async function verifyNoJavaScript(browser){
     assert.equal(await page.locator('#department-data a[href*="organizations.html"][href$="#static-org-directory"]').getAttribute('href'),'organizations.html#static-org-directory');
     const column=page.locator('.gce-hub-public');
     assert.equal(await column.locator('.gce-public-lane li a').count(),require('./home-specialized-links.json').public.reduce((n,g)=>n+g[4].length,0));
+    await openLegacy(page);
+    await openTheme(page,'public');
     assert.equal(await column.locator('.gce-public-lane li a').first().isVisible(),true,'the third column subpages remain visible with JS off');
     console.log('Departments panel directory keeps the original link with JavaScript off');
     await page.goto(new URL('barrier-finder.html#sources',base).href,{waitUntil:'domcontentloaded'});
@@ -232,6 +356,21 @@ async function verifyTouchDescriptions(browser,lang){
   const page=await browser.newPage({viewport:{width:390,height:850},isMobile:true,hasTouch:true});
   try{
     await page.goto(new URL('?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
+    assert.ok(await page.evaluate(()=>innerWidth<1050),'touch view uses the mobile layout');
+    const legacy=page.locator('#gce-legacy-home-links');
+    assert.equal(await legacy.evaluate(d=>d.open),false);
+    await legacy.locator(':scope > summary').press('Enter');
+    assert.equal(await legacy.evaluate(d=>d.open),true);
+    const jumps=page.locator('#gce-legacy-home-links .gce-hub-jumps button');
+    assert.equal(await jumps.count(),4);
+    for(let i=0;i<4;i++){
+      if(i===0)await jumps.nth(i).press('Enter');
+      else await jumps.nth(i).tap();
+      const cards=page.locator('#gce-legacy-home-links .gce-hub-card');
+      assert.equal(await cards.nth(i).evaluate(a=>a===document.activeElement),true,'mobile jump opens its theme before focusing');
+      assert.equal(await page.locator('#gce-legacy-home-links .gce-sidebar-theme[open]').count(),1);
+    }
+    await openTheme(page,'resources');
     const button=page.locator('#gce-home-note-toggle');
     await button.waitFor({state:'visible'});
     const note=page.locator('#gce-home-note-systemic-1');
@@ -246,6 +385,6 @@ async function verifyTouchDescriptions(browser,lang){
 }
 (async()=>{
   const b=await chromium.launch();
-  try {for(const lang of Object.keys(langs))for(const width of [390,1280]){await verify(b,lang,width);await verifyBarrierFinderNavigation(b,lang,width);await verifyConsolidatedDestinations(b,lang,width);}await verifyNoJavaScript(b);for(const lang of Object.keys(langs))await verifyTouchDescriptions(b,lang);}
+  try {for(const lang of Object.keys(langs))for(const width of [390,1280]){await verify(b,lang,width);await verifyBarrierFinderNavigation(b,lang,width);await verifyConsolidatedDestinations(b,lang,width);await verifyLaunchSearchAndLegacyFragments(b,lang,width);await verifyResourcesBookmarks(b,lang,width);}await verifyNoJavaScript(b);for(const lang of Object.keys(langs))await verifyTouchDescriptions(b,lang);}
   finally {await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

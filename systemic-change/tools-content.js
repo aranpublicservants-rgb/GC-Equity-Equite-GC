@@ -1,6 +1,12 @@
 /* Content of the GC Equity systemic change tools (English and French). Built from the earlier tool pages; see MAINTAINING.md. */
 window.GCE_TOOLS = {
  "S": {
+  "olrre": [
+   "Treasury Board: official-language designations for federal service points",
+   "Conseil du Trésor : désignations linguistiques des points de service fédéraux",
+   "https://www.canada.ca/en/treasury-board-secretariat/services/values-ethics/official-languages/public-services/official-languages-regulations-reapplication-exercise.html",
+   "https://www.canada.ca/fr/secretariat-conseil-tresor/services/valeurs-ethique/langues-officielles/services-public/exercice-revision-application-reglement-langues-officielles.html"
+  ],
   "ee": [
    "Employment Equity Act, s. 9",
    "Loi sur l’équité en matière d’emploi, art. 9",
@@ -854,12 +860,23 @@ window.GCE_TOOLS = {
             "Document duties, region and applicable minimum before decision. Audit rationale for profiles and changes, not employee language identity.",
             "Documenter fonctions, région et minimum applicable avant décision. Vérifier la justification des profils et des modifications, non l’identité linguistique des employés."
            ]
+          },
+          {
+           "l": [
+            "Public services: what the numbers cover",
+            "Services au public : ce que les chiffres couvrent"
+           ],
+           "v": [
+            "On October 23, 2025, Treasury Board’s workbook listed 9,614 records for federal service locations. Phase 1 results cover 8,750 offices: 7,978 had no change, 733 were newly designated bilingual and 39 were newly designated unilingual. The other 864 records were marked “To be determined” and are not included in these results. These figures describe language obligations for services to the public under Part IV of the Official Languages Act. They do not show when a designation took effect or what language profile a job requires.",
+            "Au 23 octobre 2025, le fichier du Conseil du Trésor comptait 9 614 fiches de points de service fédéraux. Les résultats de la phase 1 portent sur 8 750 bureaux : 7 978 sont sans changement, 733 ont été nouvellement désignés bilingues et 39 ont été nouvellement désignés unilingues. Les 864 autres fiches portaient la mention « À déterminer » et ne sont pas comprises dans ces résultats. Ces chiffres portent sur les obligations linguistiques relatives aux services au public, au titre de la partie IV de la Loi sur les langues officielles. Ils n’indiquent ni la date d’entrée en vigueur d’une désignation ni le profil linguistique requis pour un poste."
+           ]
           }
          ],
          "sources": [
           "qual",
           "manual",
-          "ol"
+          "ol",
+          "olrre"
          ]
         },
         {

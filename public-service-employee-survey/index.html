@@ -32,10 +32,10 @@ html[lang|=fr] :is(#h-federal-survey-comparisons,.pses-federal-scope) > [lang=en
 html:not([lang|=fr]) :is(#h-federal-survey-comparisons,.pses-federal-scope) > [lang=fr] {display:none!important}
 </style>
 <style>html:not([lang="fr"]) #pses-question-concordance [lang="fr"],html[lang="fr"] #pses-question-concordance [lang="en"]{display:none}</style>
-<link rel="stylesheet" href="../assets/aran-shell.css?v=20261213-all1" data-gce-aran="aran-shell.css">
+<link rel="stylesheet" href="../assets/aran-shell.css?v=20261216-polish1" data-gce-aran="aran-shell.css">
 <link rel="stylesheet" href="../assets/aran-workspace.css?v=20261213-all1" data-gce-aran="aran-workspace.css">
-<link rel="stylesheet" href="../assets/aran-pages.css?v=20261213-all1" data-gce-aran="aran-pages.css">
-<script src="../assets/aran-shell.js?v=20261213-all1" defer data-gce-aran-shell="js"></script>
+<link rel="stylesheet" href="../assets/aran-pages.css?v=20261216-polish2" data-gce-aran="aran-pages.css">
+<script src="../assets/aran-shell.js?v=20261216-brand1" defer data-gce-aran-shell="js"></script>
 </head><body class="gcw-page gce-aran-workspace gce-aran-pages">
 <main id="main" class="gcw-frame pses">
 <button id="lang-switch" class="gcw-btn" type="button" hidden><span lang="fr">Français</span></button>
@@ -47,6 +47,7 @@ html:not([lang|=fr]) :is(#h-federal-survey-comparisons,.pses-federal-scope) > [l
 <p><label for="measure" data-t="measure">Result shown (2024 sections)</label><select id="measure"></select></p>
 </form>
 <p id="pses-organization-comparison" hidden><a id="pses-organization-comparison-link" data-t="organizationComparison">Compare published organization results for this 2024 question</a> <span data-t="organizationComparisonNote">This opens a separate comparison of overall organization results. It does not carry over your employee group, branch or response filters.</span></p>
+<p><a href="#pses-2024-career-support-by-service"><span lang="en">Compare career support and promotion opportunities by years of service</span><span lang="fr">Comparer le soutien à la carrière et les possibilités de promotion selon les années de service</span></a></p>
 <p id="pses-workload-jump"><a href="#pses-2022-23-workload"><span lang="en">2022 to 2023 workload and stress results</span><span lang="fr">Résultats sur la charge de travail et le stress (2022-2023)</span></a></p>
 <p id="pses-gc44-jump"><a href="#pses-2020-respect-by-occupation"><span lang="en">2020 respect at work by occupational group</span><span lang="fr">Respect au travail selon le groupe professionnel (2020)</span></a></p>
 <p id="status" role="status" data-t="loading">Loading results…</p>
@@ -424,6 +425,19 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
   <p><a href="../data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv">Download verified 2022-23 PSES equity CSV / Télécharger le fichier CSV vérifié du SAFF 2022-2023 sur l’équité</a></p>
   <p><a href="../data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv" download>Download all published organization results (CSV) / Télécharger tous les résultats publiés par organisme (CSV)</a></p>
 </section>
+<section id="pses-2024-career-support-by-service">
+<div class="gce-wave-mount" data-gce-wave="pses2024careerService" data-gce-views="pses2024_career_by_service">
+<h2><span lang="en">Career support and promotion opportunities by years of service</span><span lang="fr">Soutien à la carrière et possibilités de promotion selon les années de service</span></h2>
+<p><a href="../data/pses-2024-gc-0067-career-by-service.csv" download><span lang="en">Download all results (bilingual CSV)</span><span lang="fr">Télécharger tous les résultats (CSV bilingue)</span></a></p>
+</div>
+<details>
+<summary><span lang="en">Read the two survey questions</span><span lang="fr">Lire les deux questions du sondage</span></summary>
+<p lang="en">Q43. My department or agency does a good job of supporting employee career development.</p>
+<p lang="fr">Q43. Mon ministère ou organisme met tout en œuvre pour appuyer ses employé(e)s dans leur perfectionnement professionnel.</p>
+<p lang="en">Q45. I believe I have opportunities for promotion within my department or agency, given my education, skills and experience.</p>
+<p lang="fr">Q45. J&#x27;estime avoir des possibilités d&#x27;obtenir une promotion au sein de mon ministère ou organisme, compte tenu de ma scolarité, de mes compétences et de mon expérience.</p>
+</details>
+</section>
 <section id="wave8-pses-data">
   <style>
     #wave8-pses-data [hidden]{display:none!important}
@@ -491,5 +505,5 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
   <script type="module" src="gc-pses-2018-workplace-theme.mjs"></script>
 </div>
 
-</main><script defer src="../assets/gc-waves-evidence.js?v=20261210-pses2022-org-reader"></script>
+</main><script defer src="../assets/gc-waves-evidence.js?v=20261216-pses2024-career-service"></script>
 </body></html>
