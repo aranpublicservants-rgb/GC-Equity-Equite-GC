@@ -33,16 +33,19 @@
       table.append(el('caption',title),head,body);
       const btn=el('button',tr('Download the selected group (CSV)','Télécharger les résultats du groupe sélectionné (CSV)'));
       btn.type='button';
+      btn.setAttribute('aria-label',btn.textContent+': '+title);
+      const dlStatus=el('span');dlStatus.setAttribute('role','status');dlStatus.className='gce-download-status';
       btn.onclick=()=>{
         const text='\ufeff'+[payload.head,...group.rows].map(r=>r.map(csvEscape).join(',')).join('\r\n')+'\r\n';
-        const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
-        const link=el('a');link.href=url;link.download='snps-2025-assessment-accommodations-received-'+cut.id+'-'+(j+1)+'.csv';
-        document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+        const name='snps-2025-assessment-accommodations-received-'+cut.id+'-'+(j+1)+'.csv';
+        let ok=window.GCEDownloads?window.GCEDownloads.downloadText(name,text,'text/csv;charset=utf-8'):undefined;
+        if(ok===undefined){const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));const link=el('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);ok=true;}
+        dlStatus.textContent=window.GCEDownloads?window.GCEDownloads.statusText(ok?'downloadStarted':'downloadFailed',tr('en','fr')):tr(ok?'Download started.':'The download could not start.',ok?'Téléchargement commencé.':'Le téléchargement n’a pas pu commencer.');
       };
       const link=el('a',tr('Original publisher data for this breakdown','Données originales de la source pour cette ventilation'));
       link.href=tr('https://open.canada.ca/data/en/dataset/','https://ouvert.canada.ca/data/fr/dataset/')+payload.package+'/resource/'+cut.resource;
       const source=el('p');source.append(link);
-      target.replaceChildren(el('p',payload.question[loc]),table,btn,source);
+      target.replaceChildren(el('p',payload.question[loc]),table,btn,dlStatus,source);
     };
     select.addEventListener('change',()=>{selected=select.value;dataView();});
     host.replaceChildren(label,select,target);dataView();
