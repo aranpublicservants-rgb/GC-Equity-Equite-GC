@@ -27,7 +27,7 @@ function entries(){
  // Use only complete source files already in the verified local manifest.
  // Employer-specific Employment Equity records remain in the employer view.
  const complete=(restored?.files||[]).filter(x=>!x.organizationField&&x.dataset!=='Employment Equity'&&x.path).map(x=>({
-   name:x.originalName,path:x.path,category:x.dataset==='Disproportionality Index supplementary imputation'?'derived':'restored',
+   name:x.originalName,path:x.path,category:x.dataset==='Salary imputation supplementary estimates'?'derived':'restored',
    titleEn:(/^(2023|2025) Staffing/.test(x.dataset||'')?x.dataset+' – ':'')+(x.title||x.dataset),
    titleFr:(/^(2023|2025) Staffing/.test(x.dataset||'')?('Sondage sur la dotation de '+x.dataset.slice(0,4)+' – '):'')+(x.title||x.dataset),
    dataset:x.dataset,publisherUrl:x.publisherUrl,rows:x.rows,sourceScope:x.dataset
