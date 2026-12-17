@@ -317,8 +317,8 @@ def barrier_dedicated_evidence(page, text):
             yield sid, "data/" + filename
 
 
-# Compact, checked witnesses for two existing 2024 PSES readers. The publisher
-# shards are not read here; unrelated reader pages are not candidates.
+# Compact, checked witnesses for existing PSES readers. The publisher shards
+# are not read here; unrelated reader pages are not candidates.
 PSES_NAMED_READERS = {
     "isc/black-employees/index.html": {
         "id": "GC-0077", "anchor": "matched-workplace-comparisons",
@@ -362,6 +362,46 @@ PSES_NAMED_READERS = {
                 "adb11061e1e15232cc961d2a6c12857d83d51dd9e49039b62e71b8d3266ad687",
         },
     },
+    "systemic-change/department-evidence-explorer/index.html": {
+        "id": "GC-0073", "anchor": None, "mount": None,
+        "page_tokens": ('<main id="main"',),
+        "src": "../department-evidence.js",
+        "script": "systemic-change/department-evidence.js",
+        "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-7-sous-ensemble-7.csv",
+        "hosted": "pses-data:pses/pses-2024/subset-7-sous-ensemble-7",
+        "tokens": (
+            'dir: "subset-7-sous-ensemble-7"', "units: true",
+            'partsManifest: "data/pses-large-manifest.json"',
+            "digest !== pin.sha256 || compressed.byteLength !== pin.bytes",
+            "n: f[head.ANSCOUNT]",
+            'field = fam.units && (q === "Q58" || q === "Q65") ? "ANSWER1"',
+            'L("Answered yes", "Réponse « Oui »")',
+        ),
+        "inputs": {},
+        "evidence": ("systemic-change/department-evidence.js",),
+    },
+    "where-data-agree.html": {
+        "id": "GC-0076", "anchor": "findings",
+        "mount": r'<ol\b[^>]*\bid="wda-findings"',
+        "src": "where-data-agree.js",
+        "script": "where-data-agree.js",
+        "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/main-principal.csv",
+        "hosted": "pses-data:pses/pses-2024/main-principal",
+        "tokens": (
+            "fetch(new URL('data/where-data-agree.json',location.href))",
+            "downloadAll:['Download every link with its numbers (CSV)'",
+        ),
+        "builder": "scripts/build-where-data-agree.py",
+        "builder_tokens": (
+            "dr == 'pses-2024/main-principal'",
+            "put(name, MAIN_CODES[b], y, q, cell(r[field]), cell(r['ANSCOUNT']))",
+            "if sha(fp) != part['sha256']",
+        ),
+        "inputs": {
+            "data/where-data-agree.json":
+                "1119c595a1117e30ea71c7d107253e5c47755037179d89d7d53a2ae0bb4105f5",
+        },
+    },
 }
 
 
@@ -382,21 +422,125 @@ def pses_named_evidence(page, text, sources_by_id):
             or spec["hosted"] not in (record.get("hosted") or ())):
         return unverified("publisher source or verified register scope changed")
     markup = re.sub(r"<!--.*?-->", "", text, flags=re.S)
-    block = named_region_markup(markup, spec["anchor"])
-    if block is None or not re.search(spec["mount"], block):
-        return unverified("named section or reader mount missing")
+    if not all(token in markup for token in spec.get("page_tokens", ())):
+        return unverified("named page mount missing")
+    if spec.get("anchor"):
+        block = named_region_markup(markup, spec["anchor"])
+        if block is None or not re.search(spec["mount"], block):
+            return unverified("named section or reader mount missing")
     if not re.search(rf'<script\b[^>]*\bsrc="{re.escape(spec["src"])}(?:\?[^"]*)?"', markup):
         return unverified("dedicated reader not included")
     try:
         reader = (ROOT / spec["script"]).read_text(encoding="utf-8")
         if not all(token in reader for token in spec["tokens"]):
             return unverified("reader data or scoped CSV path changed")
+        if spec.get("builder"):
+            builder = (ROOT / spec["builder"]).read_text(encoding="utf-8")
+            if not all(token in builder for token in spec["builder_tokens"]):
+                return unverified("derived-data builder scope changed")
         for path, digest in spec["inputs"].items():
             if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
                 return unverified(f"derived witness changed: {path}")
     except (OSError, UnicodeError) as exc:
         return unverified(f"reader or derived witness unavailable: {getattr(exc, 'filename', None) or 'invalid UTF-8'}")
-    return tuple((sid, path) for path in spec["inputs"])
+    return tuple((sid, path) for path in spec.get("evidence", spec["inputs"]))
+
+
+# Department group trends are derived once per organization. Count a profile
+# only when its own derived file carries the checked 2018 or 2019 source and
+# at least one displayed group series for that cycle; never infer use from a
+# source link or from another organization's file.
+DEPARTMENT_GROUP_TREND_SOURCES = {
+    "2018": {
+        "id": "GC-0027",
+        "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-saff/2018/2018_PSES_SAFF_Subset-2_Sous-ensemble-2.csv",
+        "hosted": "pses-data:pses/pses-2018/2018_PSES_SAFF_Subset-2_Sous-ensemble-2",
+        "sha256": "cf462953ffe53de9065fed6931a979e664e09712e4c1c9cb2921888d2e2488c7",
+    },
+    "2019": {
+        "id": "GC-0034",
+        "source": "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/Main_9.12.03.b_subset_2.csv",
+        "hosted": "pses-data:pses/pses-2019/Main_9.12.03.b_subset_2",
+        "sha256": "f6455457c5d7dbabadf1c6e3495e1d38237c363cb3dbd81f6c7be0373b503fed",
+    },
+}
+_DEPARTMENT_GROUP_TREND_PAGES = None
+_DEPARTMENT_GROUP_TREND_COMMON_OK = None
+
+
+def department_group_trend_evidence(page, text, sources_by_id):
+    global _DEPARTMENT_GROUP_TREND_PAGES, _DEPARTMENT_GROUP_TREND_COMMON_OK
+    if _DEPARTMENT_GROUP_TREND_PAGES is None:
+        organizations = json.loads(DEPT_PAGES.read_text(encoding="utf-8"))["organizations"]
+        _DEPARTMENT_GROUP_TREND_PAGES = {
+            (org.get("path") or "").rstrip("/") + "/index.html": org["id"]
+            for org in organizations if org.get("path") and org.get("id")
+        }
+    org_id = _DEPARTMENT_GROUP_TREND_PAGES.get(page)
+    if not org_id:
+        return ()
+    markup = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    static_loader = re.search(
+        rf'<script\b[^>]*\bsrc="\.\./assets/department-trends\.js(?:\?[^"]*)?"'
+        rf'[^>]*\bdata-org="{re.escape(org_id)}"',
+        markup,
+    )
+    dynamic_loader = re.search(
+        r'<script\b[^>]*\bsrc="\.\./assets/department-page\.js(?:\?[^"]*)?"',
+        markup,
+    )
+    if not static_loader and not dynamic_loader:
+        return ()
+    if _DEPARTMENT_GROUP_TREND_COMMON_OK is None:
+        try:
+            reader = (ROOT / "assets/department-trends.js").read_text(encoding="utf-8")
+            page_loader = (ROOT / "assets/department-page.js").read_text(encoding="utf-8")
+            builder = (ROOT / "scripts/build-department-group-trends.py").read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            _DEPARTMENT_GROUP_TREND_COMMON_OK = False
+        else:
+            _DEPARTMENT_GROUP_TREND_COMMON_OK = all(token in reader for token in (
+                "get('department-group-trends/').then(renderGroups)",
+                "const get = path => fetch(new URL(path + org + '.json', base))",
+                "const NP = l => L(l, 'Not published', 'Non publié');",
+            )) and all(token in page_loader for token in (
+                "renderSurvey();renderGuide();renderTrends();",
+                "t.src=new URL('assets/department-trends.js?v=20261127-5',base).href;t.dataset.org=D.id",
+            )) and all(token in builder for token in (
+                "'2018': ('pses-2018', '2018_PSES_SAFF_Subset-2_Sous-ensemble-2', {'2018'})",
+                "'2019': ('pses-2019', 'Main_9.12.03.b_subset_2', {'2019'})",
+                "if hashlib.sha256(raw).hexdigest() != part['sha256']:",
+                "v = [T.cell(row, field), (row.get('ANSCOUNT') or '').strip(), row['QUESTION']]",
+                "Values and response counts are copied as published; suppressed cells stay empty.",
+            ))
+    if not _DEPARTMENT_GROUP_TREND_COMMON_OK:
+        return ()
+    evidence_path = f"assets/department-group-trends/{org_id}.json"
+    try:
+        derived = json.loads((ROOT / evidence_path).read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return ()
+    if derived.get("organization") != org_id or not isinstance(derived.get("groups"), list):
+        return ()
+    witnessed = []
+    for cycle, spec in DEPARTMENT_GROUP_TREND_SOURCES.items():
+        record = sources_by_id.get(spec["id"], {})
+        source = (derived.get("sources") or {}).get(cycle) or {}
+        displayed = cycle in (derived.get("cycles") or ()) and any(
+            cycle in (group.get("published") or {})
+            and any(cycle in (row.get("values") or {}) for row in group.get("rows") or ())
+            for group in derived["groups"] if isinstance(group, dict)
+        )
+        if (displayed
+                and record.get("source") == spec["source"]
+                and record.get("approved") is True
+                and record.get("verified") == "partition-manifest-hash"
+                and not record.get("excluded")
+                and spec["hosted"] in (record.get("hosted") or ())
+                and source.get("url") == spec["source"]
+                and source.get("sha256") == spec["sha256"]):
+            witnessed.append((spec["id"], evidence_path))
+    return tuple(witnessed)
 
 
 SNPS_2023_STAFFING_SUBGROUPS = {
@@ -560,6 +704,9 @@ def build():
                 add(sid, page, "Integrated (dedicated)", data_path)
 
         for sid, data_path in pses_named_evidence(page, text, sources_by_id):
+            add(sid, page, "Integrated (dedicated)", data_path)
+
+        for sid, data_path in department_group_trend_evidence(page, text, sources_by_id):
             add(sid, page, "Integrated (dedicated)", data_path)
 
         for sid, data_path in snps_2023_staffing_evidence(page, text, sources_by_id):
