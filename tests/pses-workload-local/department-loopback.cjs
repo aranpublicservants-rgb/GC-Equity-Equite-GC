@@ -28,7 +28,10 @@ async function run(){
    try{
     const origin=new URL(base).origin;await ctx.route('**/*',x=>new URL(x.request().url()).origin===origin?x.continue():x.abort());
     const page=await ctx.newPage(),l=lang==='fr'?1:0;
-    const select='#pses-2022-23-workload',loc=route+'?lang='+lang+(national?select:'');
+    const select='#pses-2022-23-workload';
+    // On the ISC reader, the saved Employee Experience link opens the detailed evidence.
+    const detail=route==='isc/'?(l?'#experience-fr':'#experience'):'';
+    const loc=route+'?lang='+lang+(national?select:detail);
     const routingReceipt=hold?page.waitForResponse(r=>new URL(r.url()).pathname.endsWith('/'+mapPath)):null;
     const valueRequests=[];page.on('request',r=>{if(new URL(r.url()).pathname.endsWith('/'+dataPath))valueRequests.push(r.url());});
     const state=await page.goto(new URL(loc,base).href,{waitUntil:'domcontentloaded'});assert.equal(state.status(),200);

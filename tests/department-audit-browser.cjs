@@ -88,7 +88,7 @@ const server=http.createServer((req,res)=>{
     await explorer.locator('.guide-download').waitFor();
     await explorer.locator('.guide-group').selectOption('Racialized');
     await explorer.locator('.guide-topic').selectOption('all');
-    const result=explorer.locator('table tbody tr');
+    const result=explorer.locator('table tbody tr[data-isc-result]');
     await result.first().waitFor();
     assert.match(await result.first().innerText(),/21%/);
     assert.match(await result.first().innerText(),/22\.9%/);

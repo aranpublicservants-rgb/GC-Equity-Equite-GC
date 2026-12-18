@@ -22,6 +22,7 @@ const server=http.createServer(async(req,res)=>{
    await page.goto(base+'/isc/?lang='+lang,{waitUntil:'domcontentloaded'});
    const article=page.locator('#lang-'+lang+' article');
    await article.locator('.guide-download').waitFor();
+   await article.locator('.isc-master-reveal').click();
    await article.locator('.isc-detail-toggle').first().waitFor();
    await article.locator('.isc-detail-toggle').first().click();
    const tables=article.locator('table:visible');
