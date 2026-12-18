@@ -44,9 +44,15 @@ try{await Promise.all([390,1280].flatMap(width=>['en','fr'].map(async l=>{
    if(l==='fr')A.equal(new URL(await link.getAttribute('href')).searchParams.get('lang'),'fr');
   }
   const group=lang.locator('.guide-group');await group.selectOption('Black');
-  await lang.locator('[data-guide-topic="representation"]').click();
+  await lang.locator('.guide-topic').selectOption('all');
   const data=lang.locator('.isc-guide-answer table');await data.waitFor({timeout:25000});
   A.match(await data.innerText(),l==='en'?/4\.5%/:/4,5 %/);
+  A.equal(await data.locator('tbody tr').count(),35);
+  A.match(await data.innerText(),/26\s*%/);
+  A.equal(await lang.locator('section[aria-labelledby="'+who+'"] .isc-detail-body').isVisible(),false);
+  const [unified]=await Promise.all([p.waitForEvent('download'),lang.locator('.guide-download').click()]);
+  A.match(fs.readFileSync(await unified.path(),'utf8'),/STA_14A/);
+  await lang.locator('section[aria-labelledby="'+who+'"] .isc-detail-toggle').click();
   const [csv]=await Promise.all([p.waitForEvent('download'),lang.locator('section[aria-labelledby="'+who+'"] .table-tools button').first().click()]);
   const downloaded=fs.readFileSync(await csv.path(),'utf8');
   A.match(downloaded, l==='en'?/Black employees.{0,40}380/:/Personnes noires.{0,40}380/);
