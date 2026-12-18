@@ -52,6 +52,15 @@ try{await Promise.all([390,1280].flatMap(width=>['en','fr'].map(async l=>{
   A.equal(await lang.locator('section[aria-labelledby="'+who+'"] .isc-detail-body').isVisible(),false);
   const [unified]=await Promise.all([p.waitForEvent('download'),lang.locator('.guide-download').click()]);
   A.match(fs.readFileSync(await unified.path(),'utf8'),/STA_14A/);
+  await group.selectOption('breakdown:GC-0161:Another sexual orientation');
+  A.equal(await data.locator('tbody tr').count(),7);
+  A.match(await data.innerText(),l==='en'?/weighted survey base/:/base pondérée du sondage/);
+  A.match(await data.innerText(),/GC-0161/);
+  await group.selectOption('breakdown:disability-type:Mobility');
+  A.equal(await data.locator('tbody tr').count(),1);
+  A.match(await data.innerText(),l==='en'?/1\.3%/:/1,3 %/);
+  A.equal(await lang.locator('.isc-master-reveal').getAttribute('aria-expanded'),'false');
+  await lang.locator('.isc-master-reveal').click();
   await lang.locator('section[aria-labelledby="'+who+'"] .isc-detail-toggle').click();
   const [csv]=await Promise.all([p.waitForEvent('download'),lang.locator('section[aria-labelledby="'+who+'"] .table-tools button').first().click()]);
   const downloaded=fs.readFileSync(await csv.path(),'utf8');
