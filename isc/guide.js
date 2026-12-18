@@ -270,6 +270,60 @@ function iscFoldv(text) {
     }
   };
 }
+/* GC-0167; optional staffing breakdown, same results table; not a PSES linkage. */
+function iscDisabilityStaffing(text) {
+  function csv(text) {
+    let rows=[], row=[], cell='', quote=false;
+    text=text.replace(/^\uFEFF/,'');
+    const end=()=>{row.push(cell);cell='';if(row.some(Boolean))rows.push(row);row=[];};
+    for(let i=0;i<text.length;i++){
+      const c=text[i];
+      if(c==='"'){if(quote&&text[i+1]==='"'){cell+='"';i++;}else quote=!quote;}
+      else if(!quote&&c===','){row.push(cell);cell='';}
+      else if(!quote&&(c==='\n'||c==='\r')){if(c==='\r'&&text[i+1]==='\n')i++;end();}
+      else cell+=c;
+    }
+    if(quote)throw Error('Unclosed CSV quote');
+    end();
+    const header=rows.shift();
+    if(!header||new Set(header).size!==header.length||rows.some(r=>r.length!==header.length))throw Error('Unexpected CSV shape');
+    return rows.map(r=>Object.fromEntries(header.map((k,i)=>[k,r[i]])));
+  }
+  const pick=(l,p)=>l==='fr'?p[1]:p[0];
+  const num=x=>x===''||x===undefined?null:(Number.isFinite(Number(x))?Number(x):null);
+  const eligible={
+    STA_14A:['Respondents who took part in an advertised staffing process','Personnes ayant participé à un processus de dotation annoncé'],
+    STA_09C:['Respondents who took part in a staffing activity','Personnes ayant participé à une activité de dotation'],
+    STA_13:['All survey respondents','Ensemble des répondants au sondage'],
+    STA_04:['All survey respondents','Ensemble des répondants au sondage'],
+    STA_01A:['Respondents who answered (moderate or great extent)','Personnes ayant répondu (dans une certaine ou une grande mesure)'],
+    STA_01E:['Respondents who answered (moderate or great extent)','Personnes ayant répondu (dans une certaine ou une grande mesure)'],
+    STA_01F:['Respondents who answered (moderate or great extent)','Personnes ayant répondu (dans une certaine ou une grande mesure)']
+  };
+
+  const data=csv(text).filter(r=>r.register_id==='GC-0167'&&r.survey_year==='2025'&&r.organization_en==='Indigenous Services Canada');
+  const groups=new Map();
+  for(const r of data){
+    if(!eligible[r.question_code]||num(r.subgroup_pct)===null||num(r.subgroup_n)===null)throw Error('Unexpected ISC GC-0167 result');
+    if(!groups.has(r.subgroup_en))groups.set(r.subgroup_en,{choice:{value:r.subgroup_en,en:r.subgroup_en,fr:r.subgroup_fr},rows:[]});
+    const g=groups.get(r.subgroup_en);
+    if(g.rows.some(x=>x.question_code===r.question_code))throw Error('Duplicate disability staffing key');
+    g.rows.push(r);
+  }
+  if(data.length!==110||groups.size!==17)throw Error('Unexpected ISC GC-0167 scope');
+  return {
+   dimension:{value:'GC-0167',en:'Disability types in the staffing survey',fr:'Types d’incapacité dans le sondage sur la dotation'},
+   choices:[...groups.values()].map(x=>x.choice),
+   rows(group,l='en'){
+    return (groups.get(group)?.rows||[]).map(r=>({
+     id:r.question_code,topic:'hiring',label:r['measure_'+l],source:pick(l,['Staffing and Non-Partisanship Survey','Sondage sur la dotation et l’impartialité politique'])+' · GC-0167',year:'2025',
+     a:num(r.subgroup_pct),b:num(r.org_all_pct),n:num(r.subgroup_n),countKind:'weighted',weightedBase:num(r.subgroup_n),weightedComparisonBase:num(r.org_all_n),
+     base:pick(l,eligible[r.question_code])+'; '+pick(l,['Disability types can overlap. These weighted figures are not employee headcounts.','Les types d’incapacité peuvent se chevaucher. Ces résultats pondérés ne sont pas des effectifs.']),
+     url:r['source_url_'+l],compare:pick(l,['All eligible ISC respondents','Ensemble des répondants admissibles de SAC'])
+    }));
+   }
+  };
+}
 const connectedChoices=new Map();
 let breakdowns=null;
 const optionalText=path=>fetch(path,{signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw Error(path);return r.text();});
@@ -283,14 +337,20 @@ async function loadConnected(){
    const b=breakdowns;
    breakdowns={dimensions:[...b.dimensions,f.dimension],choices:id=>id==='GC-0081'?f.choices:b.choices(id),rows:(id,choice,l)=>id==='GC-0081'?f.rows(choice,l):b.rows(id,choice,l)};
   }catch{missingFoldv=true;}
+  let missingDisabilityStaffing=false;
+  try{
+   const f=iscDisabilityStaffing(await optionalText('employees-with-disabilities/staffing-disability-types-2025.csv'));
+   const b=breakdowns;
+   breakdowns={dimensions:[...b.dimensions,f.dimension],choices:id=>id==='GC-0167'?f.choices:b.choices(id),rows:(id,choice,l)=>id==='GC-0167'?f.rows(choice,l):b.rows(id,choice,l)};
+  }catch{missingDisabilityStaffing=true;}
   for(const dim of breakdowns.dimensions)for(const c of breakdowns.choices(dim.value))connectedChoices.set('breakdown:'+dim.value+':'+c.value,{...c,dim,topic:dim.value==='disability-type'?'representation':dim.value==='GC-0081'?'experience':'hiring'});
-  if(csvs.includes(null)||missingFoldv)throw Error('A detailed breakdown is unavailable');
+  if(csvs.includes(null)||missingFoldv||missingDisabilityStaffing)throw Error('A detailed breakdown is unavailable');
  }catch(e){for(const node of $$('.isc-breakdown-status'))node.textContent=L(node.dataset.lang,'Some detailed group filters could not load. Their original tables are available below.','Certains filtres détaillés n’ont pas pu être chargés. Les tableaux d’origine sont disponibles ci-dessous.');}
 }
 const integratedStaffing0165=new Set(['Black','Arab','Latin American','South Asian','Southeast Asian']);
 function appendConnected(root){if(!breakdowns)return;const l=root.dataset.lang,s=$('.guide-group',root);for(const dim of breakdowns.dimensions){const group=document.createElement('optgroup');group.label=dim[l];for(const [key,c] of connectedChoices)if(c.dim===dim&&!(dim.value==='GC-0161'&&Object.hasOwn(data[1].groups,c.value))&&!(dim.value==='GC-0165'&&integratedStaffing0165.has(c.value)&&Object.hasOwn(data[1].groups,c.value))){const option=document.createElement('option');option.value=key;option.textContent=c[l];group.append(option);}if(group.children.length)s.append(group);}}
-function connectedRows(l,group,topic){const c=connectedChoices.get(group);if(!c||!['key','all',c.topic].includes(topic))return [];if(c.dim.value==='GC-0081')return breakdowns.rows(c.dim.value,c.value,l);return breakdowns.rows(c.dim.value,c.value,l).map(r=>({...r,n:r.weightedBase??r.n,countKind:r.weightedBase!=null?'weighted':'representation'}));}
-function connectedScope(l,key){const c=connectedChoices.get(key);if(!c)return '';if(c.dim.value==='GC-0081')return L(l,'These 14 questions show how ISC respondents in this first-official-language and region group answered the 2024 employee survey. Check the response measure beside each question. The results do not show that language or region caused any difference.','Ces 14 questions montrent les réponses au sondage de 2024 des répondants de SAC selon leur première langue officielle et leur région. Lisez l’indicateur de réponse associé à chaque question. Ces résultats ne démontrent pas que la langue ou la région a causé un écart.');return c.topic==='representation'?L(l,'This breakdown shows the share of the ISC employment equity workforce reporting this disability type. Types can overlap; there is no matched survey comparison.','Cette ventilation montre la part de l’effectif de SAC visé par l’équité en emploi qui déclare ce type d’incapacité. Les types peuvent se chevaucher; il n’y a pas de comparaison de sondage correspondante.'):L(l,'These staffing survey results compare the selected group with ISC respondents eligible for the same question. A result not published for this group is not a zero.','Ces résultats du sondage sur la dotation comparent le groupe choisi aux répondants de SAC admissibles à la même question. Un résultat non publié pour ce groupe ne vaut pas zéro.');}
+function connectedRows(l,group,topic){const c=connectedChoices.get(group);if(!c||!['key','all',c.topic].includes(topic))return [];if(['GC-0081','GC-0167'].includes(c.dim.value))return breakdowns.rows(c.dim.value,c.value,l);return breakdowns.rows(c.dim.value,c.value,l).map(r=>({...r,n:r.weightedBase??r.n,countKind:r.weightedBase!=null?'weighted':'representation'}));}
+function connectedScope(l,key){const c=connectedChoices.get(key);if(!c)return '';if(c.dim.value==='GC-0167')return L(l,'These 2025 staffing survey results compare people reporting the selected disability type with all ISC respondents eligible for the same question. People can report more than one type. These are not hiring outcomes.','Ces résultats du sondage de 2025 sur la dotation comparent les personnes ayant déclaré le type d’incapacité choisi à l’ensemble des répondants de SAC admissibles à la même question. Une personne peut déclarer plusieurs types. Il ne s’agit pas de décisions d’embauche.');if(c.dim.value==='GC-0081')return L(l,'These 14 questions show how ISC respondents in this first-official-language and region group answered the 2024 employee survey. Check the response measure beside each question. The results do not show that language or region caused any difference.','Ces 14 questions montrent les réponses au sondage de 2024 des répondants de SAC selon leur première langue officielle et leur région. Lisez l’indicateur de réponse associé à chaque question. Ces résultats ne démontrent pas que la langue ou la région a causé un écart.');return c.topic==='representation'?L(l,'This breakdown shows the share of the ISC employment equity workforce reporting this disability type. Types can overlap; there is no matched survey comparison.','Cette ventilation montre la part de l’effectif de SAC visé par l’équité en emploi qui déclare ce type d’incapacité. Les types peuvent se chevaucher; il n’y a pas de comparaison de sondage correspondante.'):L(l,'These staffing survey results compare the selected group with ISC respondents eligible for the same question. A result not published for this group is not a zero.','Ces résultats du sondage sur la dotation comparent le groupe choisi aux répondants de SAC admissibles à la même question. Un résultat non publié pour ce groupe ne vaut pas zéro.');}
 
 const supportedRep={Indigenous:'i',Black:'b',Racialized:'v','Person with a disability':'d'};
 const frenchSources={rep:'https://www.canada.ca/fr/gouvernement/fonctionpublique/mieux-etre-inclusion-diversite-fonction-publique/diversite-equite-matiere-emploi/equite-emploi-rapports-annuel/equite-emploi-fonction-publique-canada-2024-2025.html',women:'https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/representation-femmes-fonction-publique-canada-ministere-organisme-estimations-disponibilite-sein-population-active.html',staff:'https://ouvert.canada.ca/data/fr/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22'};
