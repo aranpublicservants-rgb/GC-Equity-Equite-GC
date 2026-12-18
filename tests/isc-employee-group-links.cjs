@@ -25,7 +25,10 @@ const expected=[
   const links=menu.locator('a');
   A.equal(await links.count(),4);
   A.ok(await visible.locator('article table').count()>=12,'original evidence remains in ISC department page');
-  A.ok((await menu.boundingBox()).y<(await visible.locator('article').boundingBox()).y,'group links before data');
+  const explorer=visible.locator('.isc-guide');
+  await explorer.locator('table').waitFor({state:'visible',timeout:25000});
+  A.ok(await menu.isVisible(),'specialized group links remain accessible');
+  A.ok((await explorer.boundingBox()).y<(await menu.boundingBox()).y,'unified group-first explorer precedes specialized group links');
   for(let i=0;i<routes.length;i++){
    const a=links.nth(i),u=new URL(await a.evaluate(x=>x.href));
    const directFrench=lang==='fr'&&routes[i]==='black-employees';
