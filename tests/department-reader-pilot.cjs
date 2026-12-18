@@ -11,13 +11,13 @@ async function snapshot(page,lang){
   const root=document.getElementById('lang-'+l),article=root.querySelector('article');
   const section=document.querySelector('#lang-'+l+' .page-grid > article');
   const ids=[...section.children].map(e=>e.getAttribute('aria-labelledby')).filter(Boolean);
-  const tables=[...article.querySelectorAll('table')].map(e=>{
+  const tables=[...article.querySelectorAll('table')].filter(e=>!e.closest('[data-finance-survey-reader]')).map(e=>{
    // This flag is attached asynchronously by the shared table enhancer.
    // Compare all authored table markup, but not the enhancer's transient marker.
    const copy=e.cloneNode(true);copy.removeAttribute('data-gce-local');
    return copy.outerHTML.replace(/\s+/g,' ');
   }).sort();
-  const hrefs=[...article.querySelectorAll('a[href]')].map(e=>e.getAttribute('href')).sort();
+  const hrefs=[...article.querySelectorAll('a[href]')].filter(e=>!e.closest('[data-finance-survey-reader]')).map(e=>e.getAttribute('href')).sort();
   return {ids,tables,hrefs};
  },lang);
 }
@@ -56,6 +56,37 @@ try{
    assert.equal(await selectors.evaluate(e=>e.nextElementSibling?.getAttribute('aria-labelledby')),key.survey);
    assert.ok(await target.locator('table').first().isVisible());
    const exp=article.locator('section[aria-labelledby="'+key.survey+'"] .dp-bars').first();
+   const surveyReader=article.locator('[data-finance-survey-reader]');
+   if(await surveyReader.count()){
+    assert.equal(profile,'department-of-finance-canada');
+    const result=surveyReader.locator('table');
+    await result.waitFor({state:'visible'});
+    assert.equal(await result.count(),1);
+    assert.equal(await article.locator('.dp-survey table:visible,.dp-trend table:visible,.dp-group-trends table:visible').count(),0);
+    const ref=exp.locator('xpath=ancestor::details[1]');
+    assert.equal(await ref.getAttribute('open'),null);
+    const summary=ref.locator(':scope > summary');
+    await summary.focus();
+    await summary.press('Enter');
+    await exp.waitFor({state:'visible'});
+    await summary.press('Enter');
+    await exp.waitFor({state:'hidden'});
+    const picks=surveyReader.locator('select');
+    await picks.nth(1).selectOption('Q72');
+    await picks.nth(2).selectOption('Woman');
+    const [download]=await Promise.all([page.waitForEvent('download'),surveyReader.locator('button').click()]);
+    assert.equal(download.suggestedFilename(),'finance-pses-2024-'+lang+'.csv');
+    const csv=fs.readFileSync(await download.path(),'utf8');
+    const missing=lang==='fr'?'Non publié ou non comparable':'Not published or not comparable';
+    assert.equal(csv.trim().split(/\r?\n/).length,2);
+    assert.ok(csv.includes('"'+missing+'","'+missing+'","Q72",'));
+    assert.match(csv,/EEINFODV\.csv/);
+    assert.doesNotMatch(csv,/"(?:0%|0 %|275)"/);
+    await picks.nth(1).selectOption('Q12');
+    await picks.nth(2).selectOption('all');
+    await summary.press('Enter');
+    await exp.waitFor({state:'visible'});
+   }
    assert.ok(await exp.isVisible());
    const border=await exp.evaluate(e=>{const s=getComputedStyle(e),c=s.borderTopColor.match(/\d+/g)?.map(Number);return parseInt(s.borderTopWidth)>0&&c?.[0]>c?.[1]+45;});
    assert.ok(border,'existing red chart divider retained');
