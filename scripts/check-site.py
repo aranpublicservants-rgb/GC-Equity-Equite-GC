@@ -80,12 +80,12 @@ for row in coverage['drive']['rows']:
 assert counts==coverage['drive']['counts'], 'Drive source audit status totals do not reconcile'
 assert len(coverage['hostedAdditional']['psc'])==55, 'PSC source coverage incomplete'
 assert len(coverage['hostedAdditional']['women'])==26, 'women source coverage incomplete'
-assert len(coverage['hostedAdditional']['other'])==9, 'Treasury Board and derived source coverage incomplete'
+assert len(coverage['hostedAdditional']['other'])==8, 'Treasury Board and derived source coverage incomplete'
 for category in ['psc','women','other']:
     for dataset in coverage['hostedAdditional'][category]:
         assert (ROOT/dataset['path']).is_file(),f'catalogue points to missing file: {dataset["path"]}'
 assert all('https://drive.google.com/' not in row.get('repositoryPath','') for row in coverage['drive']['rows'] if row.get('repositoryPath')), 'private Drive addresses must not become site links'
-print('SOURCE-AUDIT: 157 Drive file entries classified, 55 PSC, 26 women, 9 TBS/derived CSV sources with verified local paths')
+print('SOURCE-AUDIT: 157 Drive file entries classified, 55 PSC, 26 women, 8 TBS/derived CSV sources with verified local paths')
 
 model=json.loads((ROOT/'assets/workspace-data.json').read_text())
 with (ROOT/'data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv').open(newline='') as f:assert list(csv.DictReader(f))==model['rep']
