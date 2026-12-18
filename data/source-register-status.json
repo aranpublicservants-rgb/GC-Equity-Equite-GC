@@ -7344,7 +7344,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 20,
+   "departmental": 21,
    "analysis": [
     "scripts/build-wave4-tbs-and-employers.py"
    ],
@@ -7371,7 +7371,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 20,
+   "departmental": 21,
    "analysis": [
     "scripts/build-wave4-tbs-and-employers.py"
    ],
@@ -7579,7 +7579,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [
     "scripts/build-wave7-pdfs-html-and-remaining.py"
    ],
@@ -10372,6 +10372,8 @@
    "approved": true,
    "verified": "page-snapshot",
    "hosted": [
+    "data/department-ee-2024-25/parks-canada/original/parks-canada-ee-report-2024-2025-en.html.gz",
+    "data/department-ee-2024-25/parks-canada/original/parks-canada-ee-report-2024-2025-fr.html.gz",
     "data/register-gaps-2026-11/u-2479e718fb189b78/page-snapshot.html.gz"
    ],
    "downloadable": true,
@@ -10432,6 +10434,8 @@
    "approved": true,
    "verified": "page-snapshot",
    "hosted": [
+    "data/department-ee-2024-25/canada-energy-regulator/original/cer-ee-report-2024-2025-en.pdf",
+    "data/department-ee-2024-25/canada-energy-regulator/original/cer-ee-report-2024-2025-fr.pdf",
     "data/register-gaps-2026-11/u-3a245f8e9789516d/page-snapshot.html.gz"
    ],
    "downloadable": true,
@@ -11160,7 +11164,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 1,
+   "departmental": 0,
    "analysis": [
     "scripts/build-wave7-pdfs-html-and-remaining.py"
    ],

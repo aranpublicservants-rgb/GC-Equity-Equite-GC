@@ -124,6 +124,8 @@ subprocess.run(['python3','scripts/build-staffing-static.py','--check'],cwd=ROOT
 subprocess.run(['python3','scripts/build-sources-static.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['python3','scripts/build-executive-population.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['python3','scripts/build-department-employer-files.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/build-department-ee-2024-25.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/build-psc-evidence.py','--check'],cwd=ROOT,check=True)
 psc=json.loads((ROOT/'data/psc/psc-equity.json').read_text())
 pcat=json.loads((ROOT/'data/psc/catalogue.json').read_text())
 assert len(pcat['files'])==len(list((ROOT/'data/psc').glob('*.csv'))) and all(f['url'].startswith('https://') for f in pcat['files']+pcat['snps'])

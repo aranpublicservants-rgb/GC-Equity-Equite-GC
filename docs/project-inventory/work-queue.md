@@ -1145,3 +1145,21 @@ CAP-004. PR #1145 was checked on the live site at `25dbc2284ecbfeb1b530458369065
 Signed base: `2a2c66851051bb5f9d5fb68b6f85a81b89f4d432`. The existing top Site Assistant uses the verified employer identity on a registered department profile. It preserves the selected language and existing group-specific links. Without the register, it opens the general Site Assistant without guessing an employer from the address or search terms. No page, data, download, or accessibility controls were removed.
 
 Local Chromium checks passed in English and French at 390 and 1280 pixels for canonical employer routing and one top Assistant entry. Additional checks preserved Black employees at ISC scope, kept Survey Explorer and Recourse general, and passed both language cases with an unavailable employer registry. Fresh checks on the released candidate, independent review, and public cache and route checks are still required. No deployment is claimed.
+
+### W-012 / CAP-038: Wave 12 2024-2025 tables for CER, Parks, FCAC and Polar (2026-12-16)
+
+32 tables in English and French added to four profiles from the Wave 12 package (CER 8, Parks 6, FCAC 10, Polar 8). Details, source differences and limitations: `docs/project-inventory/department-ee-2024-25-wave12-release-2026-12-16.md`. Baseline `7916b89019327b3e7d1ab433922903071b751a7e`; commit is the one that adds this entry. Remaining: phone and computer views not checked in a browser; TBS demographic snapshot from the same package not yet placed.
+
+### W-012 / CAP-038: Wave 13 part A, 2024-2025 tables for CRA and NRC (2026-12-17)
+
+39 tables in English and French added to two profiles (CRA 17, NRC 22). Details, source differences and limitations: `docs/project-inventory/department-ee-2024-25-wave13-cra-nrc-release-2026-12-17.md`. Remaining Wave 13: PSC studies on the PSC profile, TBS accessibility plan and Better Accommodation summary, OAG accessibility audit findings.
+
+### Charts batch 3: English and French open the same charts (2026-12-17)
+
+Shared chart component `assets/data-visuals.js`. Batch 2 left 8 pages where English and French opened a different number of charts. The cause was column headings: French headings such as "Nombre", "Embauches", "jours", "Effectif", "$ CA" and "Écart" were read as numbers, but the English headings "Number", "Student hires", "Median days to complete", "Workforce", "(CAD)" and "Change vs prior year" were not, so the English table showed no chart. English headings with "number", "hires", "appointments", "days", "workforce", "CAD" or a trailing "(#)" are now read the same way, and "change vs / from / since" is read as a difference in percentage points. A chart whose first column is a count now starts on the table's published percentage when one has at least two values, in both languages (for example Share (%) rather than headcount in the 2014 designated group tables, response rate rather than employees in the Survey of Staffing tables). Nothing is summed, averaged or recalculated; suppressed values stay suppressed.
+
+Render count on 202 shared-shell pages, main `fe53db4` against this change: tables 4,603 and 4,603; chart widgets 3,110 to 3,126; open charts 1,875 to 1,891; download controls 9,330 to 9,378; no page loses a table, chart or download. New open charts: DFO 2, Natural Resources Canada 4, Finance 4, Justice 4, PSC 1, CSE 1, and the Canada Energy Regulator profile's Table 3 in English ("Women: CER (#)" headings), which French already charted. Pages where English and French open a different number of charts: 9 to 0. Loader cache token is now `20261217-heading-parity`. Browser checks run in CI; live check after deployment still required.
+
+### W-012 / CAP-038: Wave 13 part B, PSC studies on the PSC profile (2026-12-17)
+
+55 tables in English and French from four PSC publications (annual report 2025 to 2026, pre-assessment audit, five-year promotion rate update, GC-0305), grouped by recruitment, assessment, appointments, promotion and representation. Details, clean-ups and limitations: `docs/project-inventory/psc-evidence-wave13-release-2026-12-17.md`. Remaining Wave 13: TBS accessibility plan and Better Accommodation summary, OAG accessibility audit findings.

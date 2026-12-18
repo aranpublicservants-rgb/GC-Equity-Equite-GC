@@ -41,7 +41,7 @@ const home = (lang, fragment = '') => new URL('?lang=' + lang + fragment, base).
         assert.equal(await sources.evaluate(node => node.open), false);
         const labels = await page.locator('a[data-gce-en][data-gce-fr]').evaluateAll(nodes =>
           nodes.filter(n => new URL(n.href).pathname.endsWith('/racialized-racises/')).map(n => n.textContent.trim()));
-        assert.deepEqual(labels, Array(2).fill(lang === 'fr' ? 'Personnes racisées' : 'Racialized'));
+        assert.deepEqual(labels, Array(3).fill(lang === 'fr' ? 'Personnes racisées' : 'Racialized'));
 
         await entry.click();
         const summary = question.locator(':scope > summary');
