@@ -16720,11 +16720,13 @@ GC-0276,PSC-staffing,veterans-review-and-appeal-board/index.html,Integrated,wave
 GC-0276,PSC-staffing,women-and-gender-equality-canada/index.html,Integrated,wave13:fps_pop_dept_age (department profile)
 GC-0276,PSC-staffing,youth-and-students/index.html,Download only,data/register-gaps-2026-11/u-3e34f63366a315ac/effectif-de-la-fonction-publique-federale-par-ministere-et-categorie-de-age-mars-2026.csv.gz
 GC-0277,PSC-staffing,equity.html,Integrated,wave5:tbs_march_2026_population_safe
+GC-0277,PSC-staffing,isc/index.html,Integrated (dedicated),data/tbs-march-average-age/ages.json
 GC-0277,PSC-staffing,organizations.html,Integrated,wave5:tbs_march_2026_population_safe
 GC-0277,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84
 GC-0277,PSC-staffing,systemic-change/equity-under-austerity/index.html,Integrated,wave5:tbs_march_2026_population_safe
 GC-0277,PSC-staffing,youth-and-students/index.html,Integrated,wave5:tbs_march_2026_population_safe
 GC-0278,PSC-staffing,equity.html,Integrated,wave5:tbs_march_2026_population_safe
+GC-0278,PSC-staffing,isc/index.html,Integrated (dedicated),data/tbs-march-average-age/ages.json
 GC-0278,PSC-staffing,organizations.html,Integrated,wave5:tbs_march_2026_population_safe
 GC-0278,PSC-staffing,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84
 GC-0278,PSC-staffing,systemic-change/equity-under-austerity/index.html,Integrated,wave5:tbs_march_2026_population_safe
