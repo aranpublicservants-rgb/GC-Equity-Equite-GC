@@ -4,6 +4,22 @@ const doc=typeof document==='undefined'?null:document;
 const id='natural-resources-canada', all='all';
 const TOPICS={experience:'Q12,Q24,Q25,Q42,Q43,Q45,Q47,Q49,Q51,Q52,Q53,Q77,Q78,Q81',harm:'Q58,Q65,Q63,Q70,Q72',accommodation:'Q84,Q85,Q86,Q87,Q88,Q44e,Q73p,Q73q'};
 const available=(d,t,topic,year)=>TOPICS[topic].split(',').filter(q=>Object.hasOwn(d.overall,q)&&(year==='2024'||t.rows.some(x=>x.q===q&&x.values[year]&&!(q==='Q42'&&year==='2011'))));
+function evidence(d,m,key,l) {
+  const fr=l==='fr', L=(a,b)=>fr?b:a;
+  const repKeys={'Indigenous':'i','Person with a disability':'d','Racialized':'v','Black':'b'};
+  const staffingKeys={all:'all',Woman:'woman',Man:'man','Person with a disability':'pwd',Indigenous:'ind',Racialized:'rac',Black:'black'};
+  const pct=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100?String(v):typeof v==='string'&&/^\d+(?:\.\d+)?$/.test(v)&&Number(v)<=100?v:'';
+  const number=v=>typeof v==='number'&&Number.isInteger(v)&&v>=0?String(v):'';
+  const women=key==='Woman'?d.women:null, rep=d.representation?.[repKeys[key]]?.['2025'];
+  const repSources={"Woman":"https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-public-service-representation-women-department-agency-departmental-workforce-availability-estimates.html","Indigenous":"https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-public-service-representation-indigenous-peoples-department-agency-departmental-workforce-availability-estimates.html","Person with a disability":"https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-public-service-representation-persons-disabilities-department-agency-departmental-workforce-availability-estimates.html","Racialized":"https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-public-service-representation-members-visible-minority-group-department-agency-departmental-workforce-availability-estimates.html","Black":"https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/distribution-public-service-canada-employees-designated-sub-group-department-members-visible-minorities.html"};
+  const repSource=repSources[key]||m.sources.tbs, staffKey=staffingKeys[key], current=d.staffing?.[staffKey];
+  const asPct=v=>{const n=pct(v);return n?n.replace('.',fr?',':'.')+(fr?' %':'%'):'';};
+  const localizedSources={tbs:'https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion.html',staffing:'https://ouvert.canada.ca/data/fr/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22'};
+  return [
+   {measure:L('Share of NRCan workforce','Part de l’effectif de RNCan'),period:'2025-03-31',value:key==='all'?number(d.representation?.i?.['2025']?.[0]):asPct(women?women['Women (%)']:rep?.[2]),base:number(women?women['Published count']:rep?.[1]),comparison:key==='all'?'':asPct(women?women['Departmental workforce availability for women (%)']:rep?.[3]),comparisonType:L('Published workforce availability','Disponibilité publiée de la main-d’œuvre'),code:'',source:repSource,note:key==='all'?L('Count of employees in the employment equity population; no benchmark applies.','Effectif visé par l’équité en matière d’emploi; aucun repère ne s’applique.'):L('Published workforce share and group headcount. No published benchmark is shown where unavailable.','Part et effectif publiés du groupe; aucun repère n’est affiché lorsqu’il est indisponible.')},
+   {measure:L('Reported bias or barriers in staffing','Préjugés ou obstacles signalés en dotation'),period:'2025',value:asPct(current?.STA_14A),base:'',comparison:asPct(d.staffing?.all?.STA_14A),comparisonType:L('All eligible NRCan respondents','Ensemble des répondants admissibles de RNCan'),code:'STA_14A',source:m.sources.staffing,note:L('Weighted survey result among participants in advertised staffing, not a hiring rate or complaint count.','Résultat pondéré du sondage auprès des participants à la dotation annoncée, et non taux d’embauche ou nombre de plaintes.')}
+  ];
+ }
 function read(d,m,t,g,p,q,year,key,lang){
  const fr=lang==='fr', question=m.definitions[q], group=key===all?null:p.groups[key];
  if(!question||!Object.hasOwn(d.overall,q)||(key!==all&&!group))return null;
@@ -20,7 +36,7 @@ function read(d,m,t,g,p,q,year,key,lang){
  return {question:question[lang], label:key===all?(fr?'Tous les répondants':'All respondents'):(historicalLabel||(fr?(group.fr||history?.fr||key):key)),
  code:row?.[2]||(year==='2024'?q:''), pct:validPct?pct.replace(',','.'):'', base:validPct&&/^\d+$/.test(base)?base:'', source };
 }
-if(typeof module==='object')module.exports={read,available,TOPICS};
+if(typeof module==='object')module.exports={read,available,evidence,TOPICS};
 if(!doc)return;
 const script=doc.currentScript;
 const base=new URL('../',script.src), json=async path=>{const r=await fetch(new URL(path,base));if(!r.ok)throw Error('data');return r.json();};
@@ -37,16 +53,17 @@ Promise.all([json('assets/department-page-model.json'),json('assets/department-s
   const fr=l==='fr', L=(a,b)=>fr?b:a;
   const page=doc.getElementById('lang-'+l), mount=page.querySelector('[data-nrcan-survey-reader]');
   if(!mount)throw Error('mount');
-  const block=make('section'), h=make('h3',L('Explore survey results','Explorer les résultats du sondage'));h.tabIndex=-1;h.id='nrcan-survey-'+l;
-  block.append(h,make('p',L('Choose a survey year and a question, then compare up to two groups. These are survey responses, not counts of employees.','Choisissez une année et une question, puis comparez jusqu’à deux groupes. Il s’agit de réponses au sondage, pas de dénombrements du personnel.')));
+  const block=make('section'), h=make('h3',L('Explore results for a group','Explorer les résultats d’un groupe'));h.tabIndex=-1;h.id='nrcan-survey-'+l;
+  block.append(h,make('p',L('Choose one or two groups. See their most recent published workforce and staffing results, then select a year and question for the employee survey. The sources count different populations.','Choisissez un ou deux groupes. Consultez les résultats publiés les plus récents sur l’effectif et la dotation, puis choisissez une année et une question du sondage auprès du personnel. Chaque source couvre une population différente.')));
   function control(key,label){const wrap=make('label',label+' '), s=make('select');wrap.append(s);block.append(wrap);s.addEventListener('change',()=>{state[key]=s.value;refresh.forEach(fn=>fn());});return s;}
-  const topic=control('topic',L('Topic','Thème'));
-  const year=control('year',L('Survey year','Année du sondage')), question=control('q',L('Question','Question')), a=control('a',L('First group','Premier groupe')), b=control('b',L('Compare with','Comparer avec'));
+  const a=control('a',L('First group','Premier groupe')), b=control('b',L('Compare with','Comparer avec'));
+  const topic=control('topic',L('Employee survey topic','Thème du sondage auprès du personnel'));
+  const year=control('year',L('Employee survey year','Année du sondage auprès du personnel')), question=control('q',L('Employee survey question','Question du sondage auprès du personnel'));
   const definition=make('p');definition.hidden=true;block.append(definition);
   const result=make('div'), status=make('p'), download=make('button',L('Download displayed results (CSV)','Télécharger les résultats affichés (CSV)'));status.setAttribute('role','status');download.type='button';block.append(status,result,download);
-  const heads=[L('Group','Groupe'),L('Published result','Résultat publié'),L('Rounded responses','Réponses arrondies'),L('Original question code','Code original de la question')], missing=L('Not published or not comparable','Non publié ou non comparable');
+  const heads=[L('Measure','Indicateur'),L('Group','Groupe'),L('Period','Période'),L('Published result','Résultat publié'),L('Comparison','Comparaison'),L('Count or rounded responses','Effectif ou réponses arrondies'),L('Population and source','Population et source')], missing=L('Not published or not comparable','Non publié ou non comparable');
   let file=[];
-  download.addEventListener('click',()=>{const link=make('a'),url=URL.createObjectURL(new Blob([csv(file)],{type:'text/csv;charset=utf-8'}));link.href=url;link.download='nrcan-pses-'+state.year+'-'+l+'.csv';doc.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);});
+  download.addEventListener('click',()=>{const link=make('a'),url=URL.createObjectURL(new Blob([csv(file)],{type:'text/csv;charset=utf-8'}));link.href=url;link.download='nrcan-group-evidence-'+state.year+'-'+l+'.csv';doc.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);});
   function options(s,items,key){s.replaceChildren(...items.map(([v,label])=>{const item=make('option',label);item.value=v;return item;}));s.value=state[key];}
   const update=()=>{
    const years=t.cycles.filter(c=>available(d,t,state.topic,c).length).slice().reverse();
@@ -60,20 +77,32 @@ Promise.all([json('assets/department-page-model.json'),json('assets/department-s
    if(state.a===state.b||!choices.some(x=>x[0]===state.b))state.b='';
    options(year,years.map(y=>[y,fr&&y==='2022-23'?'2022-2023':y]),'year');options(question,qs.map(([q,x])=>[q,x[l]]),'q');
    options(a,choices,'a');options(b,[['',L('No comparison','Aucune comparaison')],...choices.filter(x=>x[0]!==state.a)],'b');
-   const rows=[state.a,...(state.b?[state.b]:[])].map(readRow);
+   const keys=[state.a,...(state.b?[state.b]:[])];
+   const rows=keys.flatMap(key=>{
+    const r=readRow(key), workforceLabel=fr?(p.groups[key]?.fr||r.label):key;
+    const contextual=evidence(d,m,key,l).map(x=>({...x,label:key===all?L('All NRCan','Ensemble de RNCan'):workforceLabel}));
+    return [...contextual,{measure:r.question,label:r.label,period:state.year,
+      value:r.pct?r.pct.replace('.',fr?',':'.')+(fr?' %':'%'):'',base:r.base,comparison:'',comparisonType:'',
+      code:r.code,source:r.source,note:L('Employee survey responses to this question only.','Réponses à cette question du sondage auprès du personnel seulement.')}];
+   });
    definition.hidden=state.year==='2024';definition.textContent=L('Historical results use the 2024 wording as a topic label. Check the original question code and source for that year.','Pour les résultats historiques, le libellé de 2024 sert à identifier le sujet. Consultez le code et la source de la question de l’année choisie.');
-   const cap=state.year+' · '+rows[0].question, wrapper=make('div'), table=make('table'), thead=make('thead'), tr=make('tr'), tbody=make('tbody');
+   const cap=L('Published results for selected groups','Résultats publiés pour les groupes choisis'), wrapper=make('div'), table=make('table'), thead=make('thead'), tr=make('tr'), tbody=make('tbody');
    wrapper.className='table-scroll';wrapper.tabIndex=0;wrapper.setAttribute('role','region');wrapper.setAttribute('aria-label',cap);wrapper.dataset.exportReady='true';wrapper.dataset.noVisual='';
+   table.dataset.gceLocal='1'; // Native filtered CSV is already provided by this reader.
    table.append(make('caption',cap),thead,tbody);thead.append(tr);
    for(const label of heads){const th=make('th',label);th.scope='col';tr.append(th);}
-   file=[[L('Survey year','Année du sondage'),L('Question (2024 wording)','Question (libellé de 2024)'),...heads,L('Source','Source')]];
-   for(const r of rows){const line=make('tr'), th=make('th',r.label);th.scope='row';line.append(th);
-    const pct=r.pct?r.pct.replace('.',fr?',':'.')+(fr?' %':'%'):missing;
-    [pct,r.base||missing,r.code||missing].forEach(x=>line.append(make('td',x)));tbody.append(line);
-    file.push([state.year,r.question,r.label,pct,r.base||missing,r.code||missing,r.source||'']);
+   file=[[...heads.slice(0,6),L('Original question code','Code original de la question'),L('Comparison population','Population de comparaison'),L('Population note','Note sur la population'),L('Source','Source')]];
+   for(const r of rows){const row=make('tr'), th=make('th',r.measure);th.scope='row';row.append(th);
+    const comparison=r.comparison?r.comparison+(r.comparisonType?' · '+r.comparisonType:''):(r.comparisonType?missing:'');
+    [r.label,r.period,r.value||missing,comparison,r.base||''].forEach(x=>row.append(make('td',x)));
+    const provenance=make('td'), note=make('p',r.note);provenance.append(note);
+    if(r.code)provenance.append(make('p',L('Original question code: ','Code original de la question : ')+r.code));
+    if(r.source){const anchor=make('a',L('Official source','Source officielle'));anchor.href=r.source;provenance.append(anchor);}
+    row.append(provenance);tbody.append(row);
+    file.push([r.measure,r.label,r.period,r.value||missing,r.comparison||'',r.base||'',r.code||'',r.comparisonType||'',r.note,r.source||'']);
    }
-   wrapper.append(table);const source=make('p',L('Official sources: ','Sources officielles : '));source.className='source';
-   [...new Set(rows.map(r=>r.source).filter(Boolean))].forEach((url,i)=>{const link=make('a',L('Source ','Source ')+(i+1));link.href=url;source.append(i?' · ':'',link);});
+   wrapper.append(table);
+   const source=make('p',L('Workforce and staffing retain their own reporting periods when the employee survey year changes. Blank counts were not supplied or do not apply.','L’effectif et la dotation conservent leurs propres périodes lorsque l’année du sondage change. Les effectifs laissés en blanc ne sont pas fournis ou ne s’appliquent pas.'));
    result.replaceChildren(wrapper,source);status.textContent=L('Results shown: ','Résultats affichés : ')+rows.length;
   };
   refresh.push(update);prepared.push({block,mount,page,l});
