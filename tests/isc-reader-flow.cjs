@@ -73,6 +73,25 @@ try{await Promise.all([390,1280].flatMap(width=>['en','fr'].map(async l=>{
    A.match(result,l==='en'?/weighted survey base/:/base pondérée du sondage/);
    A.doesNotMatch(await row.locator('td').nth(1).innerText(),/%/);
   }
+  for(const [key,rate,n] of [['Hearing disability','44.3',50],['Mental health-related disability','25.8',316],['Mobility Disability','27.3',58],['Seeing disability','37.3',44],['Sensory or environmental disability','33.3',108]]){
+   await group.selectOption('breakdown:GC-0167:'+key);
+   const historical=data.locator('[data-isc-result]').filter({hasText:'GC-0142'});
+   await historical.waitFor({timeout:25000});
+   A.equal(await historical.count(),1);
+   const result=await historical.locator('td').nth(0).innerText();
+   A.ok(result.replace(/[\s\u00a0\u202f]/g,'').includes((l==='en'?rate:rate.replace('.',','))+'%'));
+   A.ok(result.includes(String(n)));
+   A.doesNotMatch(await historical.locator('td').nth(1).innerText(),/%/);
+   A.match(await historical.locator('details p').textContent(),l==='fr'?/sa définition peut avoir changé/:/not proof that its definition stayed the same/);
+   A.ok(await data.locator('[data-isc-result]').filter({hasText:'GC-0167'}).count()>0);
+  }
+  const [disabilityCsv]=await Promise.all([p.waitForEvent('download'),lang.locator('.guide-download').click()]);
+  const disability=fs.readFileSync(await disabilityCsv.path(),'utf8');
+  A.match(disability,/"STA_57"[^\r\n]*GC-0142[^\r\n]*"2023","33.3"/);
+  A.match(disability,/GC-0167[^\r\n]*2025/);
+  await group.selectOption('breakdown:GC-0167:Dexterity disability');
+  A.equal(await data.locator('[data-isc-result]').filter({hasText:'GC-0142'}).count(),0);
+  A.ok(await data.locator('[data-isc-result]').filter({hasText:'GC-0167'}).count()>0);
   await group.selectOption('Another sexual orientation');
   A.equal(await data.locator('[data-isc-result]').filter({hasText:'GC-0161'}).count(),7);
   A.equal(await data.locator('th[scope=rowgroup]').count(),3);
