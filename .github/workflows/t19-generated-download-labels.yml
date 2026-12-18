@@ -1,0 +1,20 @@
+name: T19-001 generated download labels
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/t19-generated-download-labels.yml'
+      - 'scripts/apply-view-placements.py'
+      - 'tests/test-apply-view-placements-download-labels.py'
+permissions:
+  contents: read
+jobs:
+  labels:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Verify generated download format and size labels
+        run: python3 tests/test-apply-view-placements-download-labels.py

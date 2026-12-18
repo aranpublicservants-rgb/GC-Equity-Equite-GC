@@ -116,6 +116,34 @@ def rel_prefix(page):
     return "../" * depth
 
 
+def download_label(csv, fr):
+    """Name the actual download format, and its size when over 1 MB."""
+    name = csv.lower()
+    compressed = name.endswith(".gz")
+    inner = name[:-3] if compressed else name
+    suffix = inner.rsplit(".", 1)[-1] if "." in inner else ""
+    table = suffix in {"csv", "tsv", "xls", "xlsx"}
+    if suffix in {"csv", "tsv", "xls", "xlsx", "json", "html", "pdf", "zip"}:
+        detail = suffix.upper()
+    elif compressed:
+        detail = "GZIP"
+    else:
+        detail = "fichier" if fr else "file"
+    if compressed and detail != "GZIP":
+        detail += ", GZIP"
+    path = ROOT / csv
+    if path.is_file() and path.stat().st_size > 1_000_000:
+        size = f"{path.stat().st_size / 1_000_000:.1f}"
+        detail += f", {size.replace('.', ',')} Mo" if fr else f", {size} MB"
+    if fr:
+        return f"Télécharger le {'tableau' if table else 'fichier'} publié ({detail})"
+    return (
+        f"Download the published {'table' if table else 'file'} ({detail}) / "
+        f"Télécharger le {'tableau' if table else 'fichier'} publié "
+        f"({detail.replace(' MB', ' Mo').replace('.', ',')})"
+    )
+
+
 def render_mount(entry, page, fr, summaries, prefix, suffix=""):
     views = entry["views"]
     wave = views[0].split(":")[0]
@@ -144,11 +172,11 @@ def render_mount(entry, page, fr, summaries, prefix, suffix=""):
         if src == override["match"]:
             src = override["fr"]
     if fr:
-        links = [f'<a href="{prefix}{html.escape(csv)}">Télécharger le tableau publié (CSV)</a>'] if csv else []
+        links = [f'<a href="{prefix}{html.escape(csv)}">{download_label(csv, True)}</a>'] if csv else []
         if src:
             links.append(f'<a href="{html.escape(src)}">Source de l’éditeur</a>')
     else:
-        links = [f'<a href="{prefix}{html.escape(csv)}">Download the published table (CSV) / Télécharger le tableau publié (CSV)</a>'] if csv else []
+        links = [f'<a href="{prefix}{html.escape(csv)}">{download_label(csv, False)}</a>'] if csv else []
         if src:
             links.append(f'<a href="{html.escape(src)}">Publisher source / Source de l’éditeur</a>')
     body = f'  <p><strong>{html.escape(title)}</strong></p>\n  <p>{" · ".join(links)}</p>'
