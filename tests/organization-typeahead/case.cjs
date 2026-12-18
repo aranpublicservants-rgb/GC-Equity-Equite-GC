@@ -12,6 +12,11 @@ async function verifyTypeahead({page,base,lang,width,native=false,noJS=false}){
   const homeResp=await page.goto(new URL(home+'?lang='+lang,base).href,{waitUntil:'domcontentloaded'});
   assert.equal(homeResp?.status(),200);
   const find=page.locator('#gce-home-lane-dept-find a');
+  // The approved homepage now places legacy links inside native disclosures.
+  // Open the same controls a visitor uses before asserting the link is visible.
+  for(const disclosure of [page.locator('#gce-legacy-home-links'),page.locator('#gce-home-hub .gce-hub-departments > details')]){
+   if(await disclosure.count()===1 && !(await disclosure.evaluate(el=>el.open)))await disclosure.locator(':scope > summary').click();
+  }
   await find.waitFor({state:'visible'});
   const entry=new URL(await find.getAttribute('href'),page.url());
   assert.ok(entry.pathname.endsWith('/organizations.html'));assert.equal(entry.hash,anchor);
@@ -34,6 +39,15 @@ async function verifyTypeahead({page,base,lang,width,native=false,noJS=false}){
  }
  const field=root.getByRole('combobox'),box=root.getByRole('listbox'),items=box.getByRole('option');
  await field.waitFor({state:'visible'}); assert.equal(await field.getAttribute('aria-expanded'),'false');
+ // The desktop contents rail must clear the full sticky header in either locale.
+ if(width===1280){
+  await page.waitForFunction(()=>document.body.dataset.gceStickyReader==='fit'&&document.querySelector('aside.gce-section-menu'));
+  const geometry=await page.evaluate(()=>{const h=document.getElementById('gce-global-shell'),m=document.querySelector('aside.gce-section-menu'),s=getComputedStyle(m);
+    return {header:h.getBoundingClientRect().height,top:parseFloat(s.top),maxHeight:parseFloat(s.maxHeight),viewport:innerHeight,position:s.position};});
+  assert.equal(geometry.position,'sticky');
+  assert.ok(geometry.top>=geometry.header,'contents rail must clear sticky header');
+  assert.ok(geometry.top+geometry.maxHeight<=geometry.viewport+1,'contents rail must fit below header');
+ }
  await field.fill(a.prefix.slice(0,1));assert.equal(await field.getAttribute('aria-expanded'),'false');
  if(lang==='en'){
   await field.fill('Indig');await box.waitFor({state:'visible'});

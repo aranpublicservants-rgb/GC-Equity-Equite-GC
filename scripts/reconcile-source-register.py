@@ -30,6 +30,7 @@ import gzip, hashlib, json, re, sys
 from pathlib import Path
 from functools import lru_cache
 from urllib.parse import unquote
+from source_register_drift import summarize_drift
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data/source-register-status.json'
@@ -479,7 +480,9 @@ def main():
     }
     text = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
     if '--check' in sys.argv:
-        if not OUT.exists() or OUT.read_text(encoding='utf-8') != text:
+        stored = OUT.read_text(encoding='utf-8') if OUT.exists() else None
+        if stored != text:
+            print('SOURCE REGISTER DRIFT:', json.dumps(summarize_drift(stored, out), ensure_ascii=False), file=sys.stderr)
             sys.exit('source-register-status.json is out of date: run scripts/reconcile-source-register.py')
         print('SOURCE REGISTER STATUS: current;', json.dumps(counts))
         return

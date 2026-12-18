@@ -1,5 +1,5 @@
 /* Shared graphical views use the same published cells as the tables. */
-(()=>{const current=document.currentScript;if(current?.src&&typeof document.querySelector==='function'&&!document.querySelector('script[data-gce-visuals]')){const script=document.createElement('script');script.src=new URL('../assets/data-visuals.js?v=20261214-source-decimals',current.src).href;script.dataset.gceVisuals='true';script.defer=true;document.head.append(script);}})();
+(()=>{const current=document.currentScript;if(current?.src&&typeof document.querySelector==='function'&&!document.querySelector('script[data-gce-visuals]')){const script=document.createElement('script');script.src=new URL('../assets/data-visuals.js?v=20261217-heading-parity',current.src).href;script.dataset.gceVisuals='true';script.defer=true;document.head.append(script);}})();
 /* DND evidence: direct published records, with source-specific populations. */
 (()=>{'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -21,7 +21,7 @@ function tableExports(root=document){$$('.table-scroll',root).forEach(w=>{if(w.d
 function setLanguage(next,update=true){
  const previous=lang;lang=next==='fr'?'fr':'en';document.documentElement.lang=lang;
  $('#lang-en').hidden=lang!=='en';$('#lang-fr').hidden=lang!=='fr';
- $$('[data-label-en]').forEach(n=>n.textContent=n.dataset[lang==='fr'?'labelFr':'labelEn']);
+ $$('[data-label-en]:not(.gce-switch-item)').forEach(n=>n.textContent=n.dataset[lang==='fr'?'labelFr':'labelEn']);
  const b=$('#language');b.textContent=L('Français','English');b.lang=L('fr','en');b.setAttribute('aria-label',L('Afficher cette page en français','Read this page in English'));
  $('#skip').textContent=L('Skip to main content','Aller au contenu principal');document.title=L('Equity at DND | GC Equity','Équité au MDN | Équité GC');
  if(update){const u=new URL(location.href);u.searchParams.set('lang',lang);const old=decodeURIComponent(u.hash.slice(1)),source=previous==='fr'?fr:en,target=lang==='fr'?fr:en;const i=source.indexOf(old);if(i>=0)u.hash=target[i];history.replaceState(null,'',u);if(u.hash){const n=document.getElementById(u.hash.slice(1));if(n)n.scrollIntoView();}}

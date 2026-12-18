@@ -1,0 +1,2382 @@
+                             NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Annual Report 2025 to 2026
+
+                                                                        NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+Aussi disponible en français sous le titre : Rapport annuel pour l’exercice financier 2025 à
+2026
+
+Information contained in this publication or product may be reproduced, in part or in
+whole, and by any means, for personal or public non-commercial purposes without
+charge or further permission, unless otherwise specified. Commercial reproduction and
+distribution are prohibited except with written permission from the Public Service
+Commission of Canada.
+
+For more information, contact
+Public Service Commission of Canada
+22 Eddy Street
+Gatineau (Quebec) K1A 0M7
+
+Email: cfp.infocom.psc@cfp-psc.gc.ca
+Website of publisher: https://www.canada.ca/en/public-service-commission.html
+
+© His Majesty the King in Right of Canada, as represented by the President of
+the Public Service Commission of Canada, 2026
+
+Cat. No. SC1E-PDF (Electronic PDF, English)
+ISSN 1912-0842
+
+Cat. No. SC1F-PDF (Electronic PDF, French)
+ISSN 1912-0850
+
+
+
+
+2
+
+                                                                                                                                NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Table of contents
+Message from the Commissioners ......................................................................................................... 4
+Public service workforce and hiring overview .................................................................................... 6
+Supporting departments and agencies during workforce adjustment ................................... 11
+Recruitment and talent pipelines .......................................................................................................... 13
+Making recruitment more effective and efficient ............................................................................ 19
+Upholding merit and non‑partisanship: oversight of staffing, language testing and
+political activities ......................................................................................................................................... 22
+Looking forward .......................................................................................................................................... 33
+Endnotes......................................................................................................................................................... 36
+Annex 1: Geographical distribution of public service external hires and Public Service
+Employment Act population .................................................................................................................... 42
+Annex 2: Public service student hires, by program and employment equity group .......... 44
+Annex 3: Employment equity group applicants to external advertised processes and
+hires, compared to workforce availability .......................................................................................... 46
+Annex 4: Employment equity group non-advertised appointments ........................................ 54
+Annex 5: Internal mobility: promotions and lateral movements ............................................... 58
+Annex 6: Investigation requests and outcomes ............................................................................... 60
+
+
+
+
+3
+
+                                                                      NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Message from the Commissioners
+We are pleased to present our Annual Report for Fiscal Year 2025 to 2026.
+
+During this fiscal year, departments and agencies adapted to their evolving workforce
+needs and a changing operating environment. In this context, the Public Service
+Commission of Canada has trained, informed and guided departments and agencies to
+carry out workforce adjustment in accordance with the regulatory framework, while
+supporting the response to emerging workforce needs.
+
+Among the initiatives undertaken by the Public Service Commission of Canada, the
+launch of the Pathway to Mobility initiative enabled employees across the core public
+administration, including those affected by workforce adjustment, to connect with job
+opportunities at the Department of National Defence, thereby supporting their priorities
+while retaining talent with transferable skills.
+
+This employee mobility initiative was complemented by targeted recruitment efforts.
+Renewal remains vital if the public service is to address the complex challenges it faces,
+which requires recruiting experts in a variety of disciplines and specialized occupations.
+This year, the Public Service Commission of Canada also completed the initial phase of
+its pilot project aiming to centralize the recruitment of common occupational groups, to
+provide streamlined and faster processes, and reduce duplication of effort across
+departments and agencies. This first phase of the pilot project showed that it is possible
+to respond more effectively to workforce needs while providing an enhanced experience
+for candidates.
+
+At the same time, the Public Service Commission of Canada continued to closely
+oversee public service hiring. This year, our monitoring activities revealed a concerning
+trend: an increase in cases of fraud and cheating in both recruitment and language
+assessment. The widespread adoption of artificial intelligence tools amplifies these risks
+and creates new challenges for fraud detection and prevention. The Public Service
+Commission of Canada is concerned by this emerging trend and is focusing on adapting
+its approaches to deal with this reality and the real risks it presents.
+
+Our progress reflects the dedication and collaboration of the many public service
+professionals and leaders who work every day to attract, assess and appoint the talent
+needed to serve Canadians effectively. This commitment is also demonstrated on the
+provincial, territorial and international stage, where we continue to exchange and
+collaborate with many partners, sharing lessons learned from our experiences and
+
+
+
+4
+
+                                                                         NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+learning from one another. We are confident that this spirit of stewardship, partnership
+and innovation will sustain a strong public service that is ready for the challenges that lie
+ahead.
+
+
+
+
+Marie-Chantal Girard             Fiona Spencer                    Hélène Laurendeau
+President                        Commissioner                     Commissioner
+
+
+
+
+5
+
+                                                                       NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Public service workforce and hiring overview
+Public service population
+The number of people employed under the Public Service Employment Act fell by 3.2%
+(8 906 fewer employees) over the fiscal year, to a total of 270 801 employees as of
+March 31, 2026.1, 2
+
+Count and year-over-year change, Public Service Employment Act
+population, March 31, 2026
+
+ Type                    Workforce             Year-over-year change in workforce
+ Indeterminate           238 887               -1.8%
+ Term                    23 493                -9.3%
+ Casual                  3 159                 -24.3%
+ Student                 5 262                 -19.0%
+ Total                   270 801               -3.2%
+
+
+Regional distribution across Canada
+As of March 31, 2026, more than half of the Public Service Employment Act population
+worked outside the National Capital Region (53.8%). This proportion remained
+consistent with the previous fiscal year (53.2%).3
+
+(Refer to the Public Service Employment Act population interactive map for more
+information on the regional distribution of total and employment equity group
+population, as well as external hiring.)4
+
+(Refer to Annex 1 for the geographical distribution of public service external hires and
+Public Service Employment Act population.)
+
+External hiring
+Staffing activity shifted in fiscal year 2025 to 2026 as departments and agencies adjusted
+to new priorities and revised funding levels. Overall hiring activity declined over this
+period.
+
+
+
+
+6
+
+                                                                        NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+There were 33 201 external hires (from outside the public service) this past fiscal year.
+This represents a decrease of 31.6% (15 356 fewer hires) compared to the previous fiscal
+year.
+
+While most departments and agencies reduced hiring, there were 2 notable exceptions.
+The Department of National Defence had an increase of 553 external indeterminate and
+term hires as part of the federal government’s commitment to invest more in defence,
+and Statistics Canada had an increase of 640 external indeterminate and term hires as
+part of a temporary surge to conduct the 2026 Census.
+
+Count and year-over-year change, external hires, March 31, 2026
+
+ Type                     External hires        Year-over-year change in external hires
+ Indeterminate            4 630                 -40.4% (3 132 fewer hires)
+ Term                     7 959                 -38.3% (4 936 fewer hires)
+ Casual                   8 691                 -31.8% (4 054 fewer hires)
+ Student                  11 921                -21.3% (3 234 fewer hires)
+ Total                    33 201                -31.6% (15 356 fewer hires)
+
+While a decline in hiring is expected in times of fiscal restraint and workforce reductions,
+departments and agencies are reflecting concomitantly on their renewal. Student
+recruitment plays an important role in this regard, offering mutual benefits: it provides
+early qualifying career experience while building a talent pipeline for the public service
+and the private sector.
+
+With the downturn in hiring, the number of external indeterminate and term hires with
+previous experience in a federal student recruitment program decreased, from 4 006 to
+2 467 hires between fiscal years 2024 to 2025 and 2025 to 2026.
+
+(Refer to Annex 2 for detailed information on student hiring by program and
+employment equity group.)
+
+Statistics Canada’s national recruitment effort for the 2026 Census
+Every 5 years, Statistics Canada conducts a large recruitment campaign to deliver the
+Census of Population.
+
+The 2026 Census recruitment initiative required strong planning, close collaboration and
+sustained dedication across teams nationwide. It included the creation of a specialized
+recruitment team during the peak period. Statistics Canada launched 33 hiring
+
+
+7
+
+                                                                       NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+processes for a wide range of roles, including entry-level clerical and administrative
+positions, leadership roles, as well as specialized positions in finance, information
+technology, human resources and communications.
+
+More than 5 500 applicants were assessed, and 1 000 were hired during the 2025 to
+2026 fiscal year.
+
+The success of this large-scale initiative hinged on effective collaboration among
+regional management, recruitment teams and key partners. This allowed the
+organization to meet tight timelines while maintaining high recruitment standards.
+
+Accessing public service opportunities
+Applicants to public service jobs
+In fiscal year 2025 to 2026, 1 363 federal public service job opportunities were
+advertised externally through the GC Jobs recruitment platform, a decrease of 33.5%
+compared with the previous fiscal year.5
+
+The number of unique applicants to those externally advertised job opportunities
+declined by 28.2%, from 280 294 the previous fiscal year to 201 224 in fiscal year 2025
+to 2026. As well, the total number of overall applications fell by 40.7%, from 590 923 to
+350 123 applications.
+
+Applicant shares varied across employment equity groups, with the proportion of visible
+minority applicants exceeding their workforce availability.6 Women, Indigenous Peoples
+and persons with disabilities were underrepresented.
+
+(Refer to Annex 3 for detailed applicant data for employment equity groups and
+subgroups.)
+
+(Refer to the interactive employment equity dashboard for more information on the
+representation of employment equity groups among applicants and in various types of
+appointments.)
+
+In fiscal year 2025 to 2026, there were 131 421 applicants to the Federal Student Work
+Experience Program and the Research Affiliate Program, a decrease of 11.9% compared
+to 149 239 applicants in the previous fiscal year.
+
+Non‑advertised processes
+In fiscal year 2025 to 2026, 44.2% of external hires and 64.9% of promotions were made
+through non-advertised processes. The use of non-advertised processes remained
+
+
+8
+
+                                                                                    NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+stable compared to the previous fiscal year, when the corresponding rates were 46.8%
+and 64.7%, respectively.
+
+Departments and agencies reported using non‑advertised processes mainly to meet
+immediate operational needs, in nearly half of all non‑advertised processes.7
+
+(Refer to Annex 4 for employment equity group non-advertised appointments.)
+
+Mobility
+Internal mobility
+During the fiscal year, 16.8% of indeterminate or term public servants changed roles
+through promotions, acting appointments or lateral movements, down from 24.8% the
+previous fiscal year. This is the third consecutive year that the mobility rate has
+declined.8
+
+The rates of promotion, acting appointment and lateral movement each decreased from
+the previous fiscal year. The rate of promotion alone decreased from 9.5% to 4.8%.
+
+(Refer to Annex 5 for information on promotions and lateral movements, within the
+same or between different departments or agencies.)
+
+Internal mobility rates, by fiscal year
+14.0%
+                                13.0%
+           12.3%                        12.5%
+                    12.1%
+12.0%                              11.4%          11.7%   11.4%
+               10.6%                                                        10.5%
+10.0%                                                 9.5%        9.5%
+                                                                         9.2%
+
+    8.0%                                                                                       7.2%
+                                                                                           7.0%
+    6.0%
+                                                                                        4.8%
+
+    4.0%
+
+    2.0%
+
+    0.0%
+            2021 to 2022         2022 to 2023      2023 to 2024    2024 to 2025         2025 to 2026
+
+
+                   Promotions               Acting appointments            Lateral movements
+
+
+
+
+9
+
+                                                                     NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+Text version: Internal mobility rates, by fiscal year
+ Type                      2021 to       2022 to        2023 to   2024 to   2025 to
+                           2022          2023           2024      2025      2026
+ Promotions                12.3%         13.0%          11.7%     9.5%      4.8%
+ Acting appointments       10.6%         11.4%          9.5%      9.2%      7.0%
+ Lateral movements         12.1%         12.5%          11.4%     10.5%     7.2%
+
+
+
+
+10
+
+                                                                       NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Supporting departments and agencies
+during workforce adjustment
+Selection of employees for retention or layoff
+In fiscal year 2025 to 2026, with departments and agencies undergoing workforce
+adjustment, the Public Service Commission of Canada provided proactive support for
+the selection of employees for retention or layoff (SERLO) processes. These were the first
+processes conducted under the revised Public Service Employment Regulations, which
+took effect on January 29, 2025.
+
+Throughout the year, we worked closely with key stakeholder networks, including the
+Human Resources Council, the Association of Professional Executives of the Public
+Service of Canada, and the National Managers’ Community, as well as with bargaining
+agents. As a result, more than 7 000 people participated in support activities, including
+scenario‑based learning sessions and moderated discussions, and received advice and
+guidance on inclusive assessment approaches.
+
+We focused on providing practical guidance, building a shared understanding of SERLO
+requirements, and supporting departments and agencies in their decision-making. The
+goal was to promote consistency in how SERLO is applied within the core public
+administration, given the importance of fairness, transparency and compassion during
+organizational change.
+
+The Pathway to Mobility initiative
+We launched the Pathway to Mobility in partnership with the Department of National
+Defence to facilitate the mobility of core public administration employees, including
+those affected by workforce adjustment and those with a priority entitlement. In
+October 2025, we created 8 inventories targeting various occupational groups and
+offering at-level job opportunities on the GC Jobs recruitment platform. The Pathway to
+Mobility is a new, flexible approach that helps the Department of National Defence fill
+critical positions by redeploying qualified and experienced public servants instead of
+relying on external hiring.
+
+Enabling timely staffing to meet operational growth
+The Department of National Defence benefitted from the Pathway to Mobility initiative
+by drawing on inventories of at-level candidates to meet rapid growth demands. This
+
+
+11
+
+                                                                     NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+approach streamlined staffing, reduced timelines and ensured access to skilled, job-
+ready talent. This initiative helped the department quickly expand its workforce to meet
+the investment objectives agreed upon with the North Atlantic Treaty Organization. In
+fiscal year 2025 to 2026, 286 lateral movements were carried out. As well as providing a
+practical high-impact solution for one department’s needs, it also advanced federal
+priorities by facilitating internal mobility across the public service.
+
+Expert guidance and assessment solutions
+We provided departments and agencies with expert guidance and targeted support to
+assist them in implementing valid, effective and inclusive assessment strategies,
+including for workforce adjustment. Through 67 unique engagements (workshops,
+coaching clinics, as well as activities for the Ambassador Network for Inclusive
+Assessments), we reached more than 2 650 participants from a wide range of
+departments and agencies.
+
+Our assessment specialists also worked with leadership teams from various departments
+and agencies to strengthen resilience, adaptability and confidence during these
+organizational transitions. Confidential coaching and counselling supported more than
+1 200 executives and managers in addressing workforce adjustment challenges,
+planning career transitions and preparing for selection processes, contributing to
+stronger leadership capacity during times of change.
+
+
+
+
+12
+
+                                                                       NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Recruitment and talent pipelines
+The Public Service Commission of Canada supports departments and agencies in their
+recruitment efforts, helping them access candidates with crucial skills while upholding
+fairness and integrity in staffing processes.
+
+We conduct outreach activities to promote in-demand public service careers and
+expand recruitment pipelines. These activities include career fairs, panel discussions and
+information sessions, as well as targeted engagement with academic institutions, official
+language minority communities across Canada and employment equity groups through
+networks, student groups and community organizations.
+
+In fiscal year 2025 to 2026, we held 518 outreach events across Canada, reaching over
+36 000 participants.
+
+Supporting Department of National Defence recruitment priorities
+To support a key Government of Canada priority to increase defence investments in line
+with North Atlantic Treaty Organization commitments, we delivered targeted staffing
+services for the Department of National Defence.
+
+We managed 10 staffing processes at once for PG (purchasing and supply), AS
+(administrative services) and several trades positions. The time between posting the
+advertisements and creating qualified candidate pools ranged from 50 to 73 days.
+
+We also strengthened outreach to attract candidates with essential skills. Our regional
+offices established partnerships with the Department of National Defence at the
+regional level to align outreach strategies, and to target promotion of in-demand
+occupations. This included joint participation in recruitment events across the country,
+such as Women in Skilled Trades and Federal Careers (Montréal), Buildex (Vancouver),
+the Construction Association of Nova Scotia 2026 Construction Job Fair, and the
+University of Victoria High Tech Co‑op and Career Fair.
+
+Black student recruitment initiative
+Fisheries and Oceans Canada was the first federal department to partner with the
+Canadian Black Scientist Network.
+
+As part of its holistic approach to improving the representation of Black employees at all
+levels, Fisheries and Oceans Canada launched a pilot project to increase representation
+of Black students in science roles and to support a more inclusive workforce. Through
+
+
+13
+
+                                                                             NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+this initiative, 17 Black science students have been identified for potential employment
+opportunities across the country, including 3 who received job offers in fiscal year 2025
+to 2026.
+
+The initiative uses the staffing flexibilities provided through the Specific Name Referral
+pilot under the Public Service Commission of Canada’s Federal Student Work Experience
+Program, which allow managers to hire students from underrepresented groups. This
+approach helps broaden access to opportunities and build a pool of skilled candidates
+for future recruitment.
+
+Based on these early positive results, Fisheries and Oceans Canada intends to expand
+the initiative to include all scientific and technical occupational groups to build a talent
+pipeline, supporting a more diverse workforce now and the future. The department will
+work with the Public Service Commission of Canada to promote the initiative within its
+pool of students.
+
+Digital Talent Co-op/Internship Initiative
+With the Treasury Board of Canada Secretariat’s Office of the Chief Information Officer,
+we advanced the Digital Talent Co-op/Internship Initiative. The goal was to strengthen
+the public service talent pipeline in key digital fields, including artificial intelligence (AI),
+data science and cybersecurity.
+
+In fiscal year 2025 to 2026, we expanded partnerships to 7 Canadian academic
+institutions, up from 2 the year before. As a result, 214 students participated across
+30 departments and agencies, benefiting from networking events and career
+development opportunities. One such initiative was an activity where students
+showcased their acquired skills and work-term accomplishments through concise
+3-minute elevator pitches to hiring managers, who in turn gained access to highly
+skilled, emerging digital talent.
+
+Persons with a priority entitlement
+Priority entitlements support people who experience career changes due to
+circumstances such as workforce adjustment, returning from extended leave or being
+medically released from the Canadian Armed Forces or the Royal Canadian Mounted
+Police.
+
+
+
+
+14
+
+                                                                      NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+In the 2025 to 2026 fiscal year, the number of new registrations of persons with a
+priority entitlement increased from 824 to 1 263 (+53.3%), while the total number of
+persons with a priority entitlement increased from 1 292 to 1 732 (+34.1%). This
+included an increase in the number of persons with a surplus priority entitlement
+following a workforce adjustment, which rose from 31 to 278. During the same period,
+the total number of priority appointments increased from 316 to 347 (+9.8%). The
+number of persons with a surplus priority entitlement who were hired increased to 102,
+compared to 24 in the previous fiscal year.
+
+Taking this increase into account, we have automated and streamlined processes to
+better support departments and agencies through workforce adjustment. The tracking
+system was updated and it now provides notifications of status changes for all affected
+employees; a quarterly dashboard was also produced.
+
+In the context of workforce reductions, an increase in the population of priority persons
+and a decrease in staffing requirements are to be expected. However, the ongoing
+renewal of the public service remains essential. This experienced talent pool will
+continue to provide departments and agencies with a timely and efficient hiring option
+when staffing needs arise, while supporting the continued employment of affected
+employees.
+
+Building understanding of priority entitlements
+The Public Service Commission of Canada, in collaboration with the Canada School of
+Public Service, developed a new video on understanding priority entitlements in staffing.
+Accessible only on the Government of Canada network, this tool supports managers and
+human resources professionals in learning the basics of priority entitlements.
+
+We also held an interactive session to:
+
+•     improve managers’ understanding of priority entitlements
+
+•     clarify their responsibilities as managers in home and hiring departments and
+      agencies
+
+•     support consistent application of priority entitlement requirements across
+      departments and agencies
+
+
+
+
+15
+
+                                                                        NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Appointment of veterans
+July 1, 2025, marked the 10‑year anniversary of the Veterans Hiring Act, which facilitates
+the hiring of eligible Canadian Armed Forces members and veterans in the federal
+public service through:9
+
+     •   priority appointments (priority entitlements)
+
+     •   access to internal jobs (mobility)
+
+     •   preference in external appointments
+
+Since the act came into force, there have been more than 1 000 appointments of
+Canadian Armed Forces members who were medically released for reasons attributable
+to service.
+
+By March 31, 2026, a record 73% of medically released Canadian Armed Forces
+members who activated their priority entitlement in fiscal year 2020 to 2021 had been
+appointed to a position in the federal public service. This result was attained within their
+5-year priority entitlement period. The number of new appointments of medically
+released Canadian Armed Forces members over the course of the fiscal year 2025 to
+2026 remained stable, with 71 appointments, compared to 75 in fiscal year 2024 to
+2025.
+
+During fiscal year 2025 to 2026, there were:
+
+     •   136 appointments under the mobility provision, compared to 122 the previous
+         year
+
+     •   55 appointments under the preference provision, compared to 96 the previous
+         year
+
+Hiring veterans to serve veterans
+Veterans Affairs Canada’s mandate is to serve veterans and their families. In fiscal year
+2025 to 2026, it introduced a recruitment and retention strategy to strengthen that
+mission by hiring veterans into positions that directly contribute to the department’s
+priorities and objectives.
+
+Aligned with a broader government-wide effort to increase the number of positions
+available for veterans and networking with departments and agencies, the strategy
+focuses on attracting veterans by:
+
+•        promoting the department as an employer of choice
+
+
+16
+
+                                                                           NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+•          recruiting through accessible, inclusive and effective recruitment practices
+
+•          supporting engagement and retention by fostering a healthy, supportive,
+           accessible and inclusive workplace
+
+To support this work, the department made job postings more accessible by using plain
+language to create a positive first impression for veterans. It also expanded the range of
+digital tools to connect with potential candidates, including an online professional
+networking platform and a job platform, Veterans Affairs Canada (VAC) JobConnex. By
+the end of the fiscal year, the platform included 120 veterans interested in federal public
+service opportunities.
+
+Second language evaluation pass rates
+Second language evaluation services offered by the Public Service Commission of
+Canada are an essential tool to safeguard fairness within staffing processes and ensure
+public servants serve Canadians in the official language of their choice.
+
+Pass rates are monitored in real time to ensure assessments remain valid, reliable and
+fair, in both official languages. The latest analysis, covering a 3-year period, confirms
+that second language tests continue to perform as expected in both official languages
+and for all employment equity groups. We also ensure that our tests meet rigorous
+professional standards, with pass rates largely reflecting bilingualism rates in the general
+population. The 2021 Census showed that Francophones are bilingual more often than
+Anglophones. For this reason, overall pass rates are expected to be higher in English
+than in French.
+
+Pass rates by test and level from, 2022 to 2025
+    Test                        Language of     Number of       Level B        Level C
+                                test            tests           (Intermediate) (Advanced)
+                                                analyzed
+    Oral Language               French          49 197          78.7%            36.9%
+    Assessment
+    Oral Language               English         47 143          96.5%            74.2%
+    Assessment
+    Reading comprehension*      French          52 293          84.6%            66.8%
+    Reading comprehension*      English         51 484          94.8%            77.3%
+    Written expression*         French          58 834          77.9%            57.6%
+    Written expression*         English         56 928          95.7%            91.1%
+*Data for unsupervised tests
+
+
+17
+
+                                                                        NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+Pass rates will vary by region where exposure to English or French varies. For example, in
+Quebec, pass rates are generally higher in French than in English.
+
+There are very few group differences among employment equity groups and subgroups.
+Where small differences exist, they align with well-documented patterns of bilingualism
+in Canada and exposure to official languages.
+
+Sharing insights on assessment practices
+At the 2025 Canadian Psychological Association Annual Convention held in St. John’s,
+Newfoundland and Labrador, assessment specialists from the Public Service Commission
+of Canada engaged with members of the academic and practitioner communities from
+across Canada to share evidence-based insights and approaches to evaluation.
+
+During this convention, we presented the results of applied research on innovative
+approaches to second-language assessments based on reaction time. The results
+demonstrated the potential of these tools to predict oral expression skills. As well, a
+discussion allowed us to share our second language assessment expertise.
+
+In partnership with the Department of National Defence, we delivered a workshop on
+inclusive assessment approaches, including person-centred design and case-by-case
+accommodation measures.
+
+Overall, the convention supported knowledge exchange and reinforced our
+commitment to modern and inclusive assessment practices.
+
+
+
+
+18
+
+                                                                        NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Making recruitment more effective and
+efficient
+Modernizing recruitment systems
+In fiscal year 2025 to 2026, the Public Service Commission of Canada simplified job
+advertisements on the GC Jobs recruitment platform to make them clearer and more
+accessible and to improve the overall experience of applicants. The layout is now more
+streamlined, operational requirements are presented more effectively and the language
+is clearer. We also added a section highlighting the Government of Canada’s
+commitment to equity, diversity and inclusion, reinforcing public service values and
+encouraging applicants to self-declare.
+
+We also updated job advertisements to better reflect modern treaty obligations,
+including those in effect in the Yukon. The changes helped clarify when certain qualified
+candidates may be given preference in staffing processes. In this way, we are ensuring
+that federal recruitment practices better reflect treaty commitments.
+
+As part of the Pathway to Mobility initiative, we also modernized certain aspects of the
+GC Jobs platform to advertise job opportunities at the same occupational group and
+level, increasing the visibility of mobility options that were not previously advertised. At
+the same time, we modernized the management of large candidate inventories through
+automation, reducing manual interventions and increasing the efficiency of staffing
+processes.
+
+These improvements formed part of a broader strategy to strengthen recruitment
+services while preparing for future modernization. We continued to enhance GC Jobs
+and undertook development work with the Treasury Board of Canada Secretariat to
+expand GC Digital Talent, a recruitment platform designed to support more modern,
+user-centred and skills-based hiring. This work allowed us to assess how GC Digital
+Talent could complement existing recruitment services and improve the recruitment
+experience in the near-term. In parallel, we worked with our partners to explore how
+Dayforce, the proposed government-wide human resource and pay system, could
+further support long-term recruitment modernization in an integrated manner by
+defining and validating future recruitment features.
+
+
+
+
+19
+
+                                                                         NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+AI-based job matching system
+In collaboration with the National Research Council Canada’s AI Accelerator, the Public
+Service Commission of Canada tested an AI-based job matching system. The test did
+not involve a real hiring process. We used résumés submitted to the GC Jobs
+recruitment platform and job posting data to shape matches. Open-source AI models
+extracted structured information on skills and experience from unstructured résumés to
+then compare it with the information provided in the job postings. Early testing showed
+the system was able to match job opportunities with candidates. This work could lead to
+future job matching enhancements and broader applications across several other
+priority initiatives.
+
+Use of alternative recruitment platforms in hiring
+In fiscal year 2025 to 2026, we assessed the use of alternative and complementary
+recruitment platforms across the public service (platforms other than GC Jobs). We
+asked departments and agencies using these platforms to provide us with monthly
+staffing data.
+
+We found gaps in coverage and consistency, indicating that data available through
+these platforms is less complete and less consistent than data from the Public Service
+Resourcing System (electronic tool behind GC Jobs). This means the use of these
+platforms limits our ability to monitor the full staffing picture and to report fully and
+consistently on staffing activities. It also creates duplication of tasks across departments
+and agencies related to procurement and to privacy and security assessments.
+
+We also conducted pilot projects to lead multiple staffing processes using alternative
+recruitment platforms. Our goal was to determine whether these platforms met the
+requirements of the Public Service Employment Act, Official Languages Act, Privacy Act
+and Accessible Canada Act. Results confirmed that core requirements are being met,
+with some gaps related to data and preferences for appointment. The evidence also
+suggests that combining AI with mandatory human validation can achieve faster and
+fairer candidate assessments.
+
+Using AI in hiring
+The Canadian Space Agency piloted a hiring process to explore how AI can be used in
+recruitment. Hiring managers used AI to help design the process, including screening
+criteria, interview questions and rating guides, while also testing assumptions about
+
+
+
+
+20
+
+                                                                      NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+bias, access and fairness. Candidates were encouraged to use AI tools throughout the
+process, from application to interview.
+
+Allowing the use of AI in the assessment process made it easier for evaluators to identify
+differences in judgment, critical thinking and adaptability.
+
+This approach also supported more in-depth assessment. Evaluators combined
+methods, including interviews and presentations, to better understand how candidates
+think, make decisions and apply judgment. This provided a more complete picture of
+each candidate, and those hired are already performing well.
+
+This pilot suggests that AI can help reveal differences when used in a structured process.
+It also highlights the need to adapt hiring processes for a workplace where AI is
+becoming an increasingly common tool.
+
+
+
+
+21
+
+                                                                         NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Upholding merit and non‑partisanship:
+oversight of staffing, language testing and
+political activities
+In fiscal year 2025 to 2026, the Public Service Commission of Canada maintained a
+strong focus on protecting merit and non‑partisanship through monitoring, oversight
+and guidance as well as on ensuring public servants fulfill their responsibilities related to
+maintaining the principle of political impartiality in the public service. Our work is
+essential to maintaining public trust in a professional, impartial public service and
+upholding staffing decisions that are fair, transparent and free from political influence.
+
+Oversight of the staffing system
+Audits
+Our oversight activities, such as audits and reviews, provide an overall view of how well
+staffing processes are working across the public service. Our audits examine staffing
+risks across departments and agencies and assess whether staffing practices align with
+legislative, regulatory and policy requirements. They allow us to identify the area or
+stage in the process where departments and agencies need more guidance or support,
+and what types of improvements could ensure the integrity and inclusiveness of the
+staffing system. We will continue to use data analytics and digital tools, including
+generative AI, to improve the quality and efficiency of our audit work.
+
+Audit on Access in the Pre-Assessment Process
+The Public Service Employment Act was amended in June 2021 to enshrine the
+Government of Canada’s commitment to an inclusive public service that reflects the
+diversity of Canada’s population. The act gives the Public Service Commission of Canada
+the authority to audit appointment processes to identify and to remove or mitigate
+biases and barriers affecting equity-seeking groups.10
+
+This year, we published the Audit on Access in the Pre-Assessment Process, which
+examined whether there were barriers that could affect job seekers at the application
+stage. We found that some requirements, such as overtime and travel, could have a
+negative impact on employment equity groups, as they are associated with a lower
+proportion of applications from these groups.
+
+
+
+
+22
+
+                                                                       NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+These results show the importance of identifying and removing or mitigating potential
+barriers early in staffing processes to make them truly equitable and accessible. Deputy
+heads play a key role by ensuring that human resources professionals and hiring
+managers are thoughtful and deliberate in developing job advertisements and not
+simply reusing previous advertisements word-for-word, to support a barrier-free
+application process for all Canadians.
+
+Results of the Review on the Use of Non-Advertised Appointment Processes
+Public service hiring can be done through advertised processes, which are open to
+public servants or to the public, or through non-advertised processes, where managers
+can identify a specific individual to be hired. Under the current delegated model, deputy
+heads are responsible for determining the circumstances in which each of these
+processes should be used, based on their specific context and hiring needs.
+
+Because non-advertised appointment processes make up a large share of staffing
+activities across the public service, an examination of their use in selected departments
+and agencies was required to better understand how they are being used.
+
+The Results of the Review on the Use of Non-Advertised Appointment Processes were
+positive overall. They indicate that departments and agencies have implemented the
+requirements to support the responsible use of non-advertised appointment processes
+and that their assessment practices were generally sound. These results are, to some
+extent, consistent with the 2025 Staffing and Non-Partisanship Survey, in which 71% of
+employees who responded said non-advertised processes are fair.
+
+We will continue, however, to monitor the use of non-advertised appointment processes
+and provide training and relevant information to managers. This work will help ensure
+these processes remain compliant with delegated staffing authorities and the strategic
+framework, and will help reduce the share (29%) of those who perceive them as unfair.
+
+Audit of the Royal Canadian Mounted Police’s Authority to Appoint Casual
+Workers for More Than 90 Days
+While we mainly conduct horizontal audits that look at staffing practices across the
+public service, sometimes we examine specific staffing authorities delegated to certain
+deputy heads, who are accountable for how those authorities are applied.
+
+In January 2026, we published the Audit of the Royal Canadian Mounted Police’s
+Authority to Appoint Casual Workers for More Than 90 Days. This targeted audit
+examined how the Royal Canadian Mounted Police exercised this authority in
+
+
+
+23
+
+                                                                        NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+accordance with the regulations governing it. This authority provides the flexibility to
+respond to operational demands in real time.
+
+Although a framework is in place to support the appointment of casual workers for
+more than 90 working days in a calendar year, the audit revealed that 30% of
+appointments examined did not meet the conditions set out in the regulations.
+
+The audit identified recommendations to address the issues found and ensure that
+these staffing activities comply with the regulations. The audit findings will also inform
+the upcoming review of the related regulations.
+
+Investigations
+Our investigations serve as an independent oversight function within the Government of
+Canada, examining concerns related to appointment processes and improper political
+activities. They allow us to address concerns of fraud in appointment processes and
+ensure hiring decisions are based on merit and free from errors, omissions and improper
+conduct. They aim to identify biases and barriers that may disadvantage persons
+belonging to any equity-seeking group. They also help protect the political impartiality
+of the public service by addressing improper political activities.
+
+By examining concerns raised by members of the public, public servants and hiring
+departments and agencies, or by initiating our own investigations, we help ensure public
+service jobs are staffed fairly and that federal employees act impartially. When an
+investigation is founded, the Commission takes action to correct the identified
+irregularity and prevent its recurrence.
+
+Overview of investigation cases and outcomes
+There were 235 requests for investigation received in fiscal year 2025 to 2026, compared
+to 287 in the previous fiscal year. Investigation output increased to 164 completed
+investigations, more than double the 80 completed in the previous year. The results
+indicate that our work to optimize the investigation function supports the timely
+conduct of investigations, improving their efficiency without compromising their
+integrity.
+
+In fiscal year 2025 to 2026, we resolved 16% more allegations during the preliminary
+review stage. We addressed low-risk cases early in the process through facilitated
+resolutions, by reminding people of their obligations and fixing issues promptly. This
+helped protect staffing integrity without requiring completed investigations. Thanks to
+this approach, our investigations can focus on the most serious allegations of
+
+
+
+24
+
+                                                                                        NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+irregularity, including cases of potential fraud, of the merit principle not being
+respected, or improper conduct.
+
+(Refer to Annex 6 for more details on the statistics regarding requests received, case
+outcomes and related breakdowns.)
+
+Founded investigation cases
+The number of founded investigation cases increased significantly in fiscal year 2025 to
+2026, rising from 20 in the previous fiscal year to 74. This increase can be explained in
+part by the fact that there were twice as many completed investigation cases.
+
+Founded investigation cases, by fiscal year
+
+     80
+
+     70                             66
+
+     60
+
+     50
+                                                                                            40
+     40
+                                            29
+     30
+                                                                                                 21
+     20             16                             17 18
+                               14                                                                     13
+          10   8                                            9          8   9
+     10
+                                                                                3
+     0
+          2021 to 2022         2022 to 2023        2023 to 2024        2024 to 2025         2025 to 2026
+
+            Fraud
+
+            Merit, error, omission or improper conduct in an external appointment process
+
+            Improper political activities
+
+
+Text version: Founded investigation cases, by fiscal year
+
+ Grounds                                     2021 to   2022 to     2023 to          2024 to      2025 to
+                                             2022      2023        2024             2025         2026
+ Fraud                                       10        14          17               8            40
+ Merit, error, omission or                   8         66          18               9            21
+ improper conduct in an
+ external appointment process
+ Improper political activities               16        29          9                3            13
+
+To note, fraud was the most common type of founded case in fiscal year 2025 to 2026. It
+accounted for 54% (40 of 74) of cases. Types of fraud included falsified qualifications or
+
+
+25
+
+                                                                         NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+credentials, misrepresented work experience and unauthorized access to assistance
+during the assessment. Founded investigations led to targeted corrective actions to
+strengthen staffing system integrity. In cases where sub-delegated managers were
+found to have engaged in fraud involving serious misconduct or where continued sub-
+delegation posed a risk to the integrity of the staffing process, the Commission ordered
+the removal of sub-delegated authorities. The Commission has also extended the
+duration of imposed conditions to up to 7 years in serious cases, particularly where
+factors such as recidivism indicate an ongoing risk.
+
+Findings and lessons learned from investigations of individual cases highlight areas of
+higher risk or where closer oversight is needed more than ever. Information gathered
+through investigations also helps us improve how we collect and analyze staffing data,
+making it easier to identify trends, recurring issues and potential concerns. We share
+insights from investigations with the departments and agencies concerned to help them
+strengthen their own detection and monitoring processes. We also publish summaries
+of investigation outcomes online to inform Canadians of key findings and potential risks
+of misconduct. Together, this strengthens a more focused and proactive approach to
+safeguarding the integrity and fairness of the staffing system.
+
+Where an investigation identifies serious cases of fraud relevant to another department
+or agency’s mandate, the Public Service Commission of Canada may disclose, on a case-
+by-case basis, information to appropriate departments, agencies or organizations. This
+may include referrals to:
+
+     •   law enforcement agencies, such as the Royal Canadian Mounted Police, where
+         findings raise potential concerns requiring law enforcement review
+
+     •   security partners, such as the Canadian Security Intelligence Service, where
+         information raises potential national security concerns
+
+     •   professional associations or regulatory bodies where concerns relate to
+         professional conduct, qualifications or credentialling requirements
+
+Research and analysis
+Evidence-based analysis is a cornerstone of our oversight of the staffing system. This
+includes surveys to gather information and feedback on policy and programs, as well as
+detailed research to monitor underlying trends in staffing across the federal public
+service and identify emerging challenges.
+
+
+
+
+26
+
+                                                                             NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+2025 Staffing and Non-Partisanship Survey
+The Staffing and Non-Partisanship Survey, conducted every few years since 2018,
+supports the assessment of the integrity of public service staffing. The fourth cycle was
+administered in spring/summer 2025 and a report was published in April 2026. The
+survey report provides insights into the perceptions of federal public service employees,
+hiring managers and staffing advisors.
+
+The survey was sent to all full-time indeterminate and term employees in departments
+and agencies subject to the Public Service Employment Act, as well as eligible Canadian
+Armed Forces and Royal Canadian Mounted Police members with public service
+employee direct reports. A total of 82 987 responses were received from
+80 departments and agencies, for a response rate of 30.9%. This is comparable to the
+response rate of 31.7% obtained in the 2023 survey.
+
+Awareness of political impartiality and non-partisanship remains high and has increased
+since 2023, with 94% of responding employees reporting they understand their
+obligation to remain politically impartial.
+
+However, nearly a quarter of managers (24%, same as in 2023) reported feeling pressure
+to select a particular candidate in an appointment process. Of those:
+
+     •   2% reported pressure from elected officials or political staffers
+
+     •   67% reported pressure from individuals with authority over them as managers
+         (compared to 68% in 2023)
+
+The continued pressure felt by managers raises concerns and underscores the need to
+ensure accountability for staffing decisions and preserve a non-partisan, merit-based
+public service. It is essential to maintain a clear separation between the political sphere,
+which is the responsibility of elected officials, and staffing decisions, which are strictly
+the responsibility of public servants.
+
+Perceptions of merit, fairness and transparency in staffing processes remained
+consistent with 2023 levels:
+
+     •   83% of respondents agreed that new hires can do the job
+
+     •   76% felt that staffing selections are fair
+
+     •   70% viewed staffing activities as transparent
+
+
+
+
+27
+
+                                                                          NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+As in previous surveys, members of employment equity and equity‑seeking groups
+reported less positive perceptions of the application of the principles of merit, fairness
+and transparency than other public servants.
+
+In the 2025 survey, managers reported more positive perceptions of the skills and
+abilities of persons with priority entitlements, with 60% of respondents viewing them as
+a valuable source of qualified candidates, up from 38% in 2023. This result confirms the
+importance and usefulness of the program for persons with priority entitlements as
+departments and agencies adapt to evolving workforce needs.
+
+The 2025 Staffing and Non‑Partisanship Survey highlights the need for departments and
+agencies to review their results and take tailored action. We have encouraged deputy
+heads and heads of human resources to examine their results to identify risks and
+pressure points so they can adjust their staffing strategies, human resource advice,
+manager training and oversight activities.
+
+We are using the survey findings to develop the content for orientation, outreach and
+oversight activities. This includes updating guidance on AI use in staffing, engaging with
+departments and agencies to promote innovative staffing practices, as well as
+strengthening support for equity‑seeking groups and persons with priority entitlements.
+
+Time between promotions and perceived quality of hires
+We analyzed whether employees are being promoted more quickly and whether this
+negatively impacts employee performance. This analysis, covering the period from fiscal
+year 2001 to 2002 up to fiscal year 2024 to 2025, shows that the average
+time between promotions ranged between 4.3 years and 6.0 years. The average time
+between promotions was 4.6 years in fiscal year 2024 to 2025. Shorter average periods
+between promotions were observed among public servants who:
+
+     •   are younger and in more junior or non-managerial roles
+
+     •   live and work in the National Capital Region
+
+     •   self-identify as a visible minority, including Black employees
+
+In contrast, longer periods between promotions were observed among Indigenous
+employees and employees with disabilities.
+
+This analysis also examined how employees and managers view the quality of hiring,
+using results from several cycles of the Staffing and Non-Partisanship Survey. Overall,
+views have stayed positive over time. Most employees indicated they were confident
+that their department or agency hires capable people who carry out their work
+
+
+28
+
+                                                                       NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+impartially, and managers indicated that new hires meet performance expectations. We
+found no link between how long it takes to be promoted and the perceived quality of
+the hire, which dispels the idea that people are being promoted too quickly.
+
+Proactive monitoring of the staffing system
+The Public Service Commission of Canada conducted an analysis to identify potentially
+problematic behaviour by GC Jobs applicants. Examples of this type of behaviour
+include using multiple accounts to apply for the same process or repeatedly changing
+one’s geographic location, citizenship or language profile to match new postings. This
+work supports the strengthening of our monitoring function alongside audits and
+investigations. The study also informs requirements for future recruitment platforms to
+ensure proactive monitoring is built in from the outset rather than retrofitted.
+
+Oversight of second language test integrity
+Test integrity is vital to merit-based hiring and public trust. Technological advances and
+increased access to tools such as generative AI, automatic translation software, mobile
+and wearable devices, and deepfakes can make it easier to cheat on tests.
+
+We continue to see year-over-year increases in suspected cheating in our unsupervised
+tests (administered online through the Candidate Assessment Tool) and in our virtually
+supervised second language tests (administered remotely by videoconference), although
+growth slowed during the past fiscal year.
+
+Reported cases of suspected cheating on the Public Service Commission
+of Canada’s second language tests by fiscal year
+ Cases                         2021 to     2022 to    2023 to      2024 to     2025 to
+                               2022        2023       2024         2025        2026
+ Number of reported cases      3           8          24           63          68
+ of suspected cheating
+
+In fiscal year 2025 to 2026, 68 cases of suspected cheating on our second language tests
+were reported. This number likely underrepresents the prevalence of cheating, especially
+for unsupervised assessments. Our anti-cheating strategy has 3 pillars: prevention,
+detection and response. This includes secure test design, monitoring tools, mitigation
+strategies and standardized protocols for handling suspected cheating.
+
+Each report is carefully assessed and actioned. Responses to cases of suspected
+cheating can include:
+
+
+29
+
+                                                                         NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+     •   ending test sessions early
+
+     •   suspending or invalidating test results
+
+     •   imposing conditions to increase the security of future tests, such as in-person
+         supervision
+
+     •   referring cases to the proper authority for investigation
+
+We took administrative action in 45 cases (66.2%) where we were not satisfied that
+standardized testing requirements were respected by test takers. Cases that result in
+administrative action are either referred internally for investigation or to the relevant
+department or agency for possible investigation.
+
+We are continuing our efforts to strengthen the prevention and detection of cheating. In
+fiscal year 2025 to 2026, 2 pilots were completed to evaluate how AI can support the
+detection of cheating in remotely supervised and unsupervised assessments. The pilots
+combined technical innovation with rigorous design and strong governance, integrating
+privacy, fairness and responsible AI considerations.
+
+The pilots demonstrated that AI could detect clear behavioural anomalies and generate
+structured, timestamped reports that could strengthen documentation and support
+more efficient review processes. Findings also reinforced the critical role of assessors in
+interpreting context and nuance, positioning AI as a complementary decision-support
+tool rather than a substitute for human judgment. To preserve the validity of our tests,
+we will continue to explore strategies and technological solutions to prevent cheating.
+
+Oversight of political activities
+Public servants must first request and obtain permission from the Commission before
+seeking nomination as, or becoming, a candidate in a municipal, provincial, territorial or
+federal election. The Commission grants permission only if it is satisfied that seeking
+candidacy and being a candidate will not impair or be perceived as impairing the
+employee’s ability to perform their duties in an impartial manner. This process helps
+safeguard the impartiality and neutrality of the public service, reinforcing public
+confidence.
+
+If the Commission is informed that a public servant sought nomination or was a
+candidate without first requesting and obtaining permission, the situation is reviewed to
+determine if an investigation is warranted by assessing the potential risks to political
+impartiality and compliance with legislative requirements. During fiscal year 2025 to
+2026, the Public Service Commission of Canada received 38 new allegations of improper
+
+
+30
+
+                                                                          NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+political activity. A total of 17 cases, received during the reporting fiscal year or in
+previous fiscal years, were referred for investigation. An additional 23 cases were closed
+after being assessed as presenting a low level of risk. In these cases, and if this was a
+first breach, the individuals at fault were reminded of their obligations and the possible
+consequences of failing to comply with these obligations.
+
+We also collaborate with deputy heads, who oversee the implementation of conditions
+imposed on permissions granted to their employees. As well, we provide advice and
+guidance to deputy heads, managers and employees on other political activities that are
+not related to candidacy.
+
+Candidacy decisions by level of election for fiscal year 2025 to 2026
+    Election level    Permission     Permission     No            Number of Permission
+                      requests       requests       decision      decisions requests
+                      carried over   received in    rendered      rendered  carried over
+                      from 2024 to   2025 to                                to 2026 to
+                      2025           2026                                   2027
+    Municipal         6              174            12            145           23
+    Provincial        0              7              2             2             3
+    and territorial
+    Federal           0              5              2             2             1
+    Total             6              186            16            149           27
+
+In fiscal year 2025 to 2026, there were 192 requests, which included 6 requests carried
+forward from the previous fiscal year and 186 new requests. Of these requests,
+149 decisions were rendered and 16 had no decision, due to circumstances such as
+withdrawals. The remaining 27 requests were carried forward to fiscal year 2026 to 2027.
+
+Balancing an employee’s rights to engage in political activities with the
+responsibility to maintain non-partisanship in the public service
+Among the requests for permission received by the Commission, one employee sought
+permission to stand for election as both Councillor and Mayor in a municipal election.
+
+The following were factors in the analysis of the request:
+
+•     the degree of visibility, authority and influence of the employee’s public service
+      position
+•     the organizational model and the scope of the employee’s role in their position
+
+
+
+31
+
+                                                                        NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+•    the distinction between the duties of the city Councillor and Mayor positions
+
+Given the distinct risks associated with each office, the Commission made 2 separate
+decisions after determining that the employee’s election as either Councillor or Mayor
+differed in the extent to which each could impair their ability to perform their duties in a
+politically impartial manner.
+
+Tailoring conditions of a permission is one way the Commission can address risks to
+political impartiality while respecting an employee’s right to participate in political
+candidacy.
+
+
+
+
+32
+
+                                                                       NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Looking forward
+The Public Service Commission of Canada must remain vigilant in a context of evolving
+workforce needs and expectations. We have modernized our approach to support more
+efficient and timely staffing across the public service. Through initiatives like the
+Pathway to Mobility, we will continue to test and refine approaches that improve hiring
+outcomes and uphold the merit-based system.
+
+Oversight remains vital to maintaining confidence in the staffing system. We will renew
+our approach to oversight by adding standardized reporting requirements for
+departments and agencies so that we can more effectively identify and monitor
+strengths and potential areas of non-compliance across the staffing system.
+
+Our aim remains to enable greater flexibility in staffing for departments and agencies
+while ensuring transparency, accountability and the integrity of the overall staffing
+system. Technological tools such as alternative recruitment platforms can lead to sound
+and timely staffing processes. We will encourage the use of platforms that comply with
+the Appointment Framework for candidate management and assessment by providing
+clear guidance on their use and ensuring reliable data monitoring and transfer.
+
+Across the public service, similar recruitment processes are often repeated for common
+jobs. This creates duplication and inefficiencies for managers, human resources
+professionals and candidates. To address this situation, we implemented a pilot project,
+now in its second stage, to provide centralized recruitment services for common hiring
+needs. The goal is to reduce the duplication of efforts and costs, and to improve the
+candidate experience, while maintaining strong, merit-based recruitment and
+assessment practices. Similarly, we are evaluating a centralized approach to northern
+recruitment, recognizing the need to maximize the talent pool and maintain a steady
+pace of staffing in the North.
+
+We will also continue to focus our efforts on managing the Priority Entitlement Program.
+Timely consideration of persons with a priority entitlement, including those affected by
+workforce adjustment, supports fairness and efficiency in staffing. It also helps
+departments and agencies fill positions faster by giving them access to qualified and
+experienced candidates who are already in the system.
+
+As well, building on lessons learned from the Pathway to Mobility initiative, we will
+strengthen internal mobility mechanisms and tools to support career development,
+
+
+
+
+33
+
+                                                                       NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+facilitate movement across departments and agencies and help meet evolving federal
+public service workforce needs.
+
+As digital and AI‑enabled tools play a larger role in assessing and recruiting, we will
+continue to encourage their responsible use. This will involve leveraging these tools to
+make assessment and recruitment processes more efficient, improve access to services
+and enhance the user experience, while protecting merit and ensuring fairness and
+transparency. We will continue to draw on lessons from research and pilots to inform
+our increased, safe and effective use of digital and AI tools.
+
+In parallel, we will further modernize our recruitment systems to better support evolving
+hiring needs, improve efficiency and enhance user experience.
+
+We will continue to explore automated, remote and in-person supervision to address
+suspected cheating and protect the integrity and validity of test results for merit-based
+staffing.
+
+Through our leadership of a federal–provincial–territorial community of practice on
+recruitment and development, we will continue to strengthen collaboration across
+jurisdictions. This forum supports the sharing of strategies and practical approaches to
+recruitment, retention and workforce development. It also supports alignment on key
+priorities, including youth employment, Indigenous recruitment and workforce needs in
+the North.
+
+In fiscal year 2025 to 2026, we began engaging with First Nations, Inuit and Métis and
+Indigenous leadership on the Affirmation of Indigenous Identity Form. Through targeted
+discussions, participants were invited to share insights, concerns and recommendations.
+We will continue these consultations in the coming year, and the perspectives shared
+will help inform our review of the form.
+
+We will also continue to communicate with departments and agencies through our
+Empowering Excellence newsletter, sharing timely updates and practical staffing support
+to promote consistency and efficiency across the public service.11
+
+Given the major contextual and technological changes over the last decade, we
+established a high-level advisory committee to examine ways to enhance the trust,
+integrity and competitiveness of hiring in the federal public service of Canada. The
+findings of this work will be considered by the Commission and then shared with
+Parliament and with Canadians.
+
+
+
+
+34
+
+                                                                         NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+This review coincides with the 10th anniversary of the New Direction in Staffing, a
+milestone that invites reflection on the evolution of the staffing system and the
+importance of ensuring the Commission is equipped to fully exercise its mandate in
+today’s labour market. The principles of flexibility, managerial accountability and
+proportionate oversight remain relevant and will continue to guide our efforts to sustain
+a staffing system that is resilient, merit-based, impartial, inclusive, representative and
+trusted by Canadians.
+
+
+
+
+35
+
+                                                                        NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Endnotes
+1. Departments and agencies subject to the Public Service Employment Act
+
+Unless stated otherwise, all data reflects population and staffing activities to and within
+departments and agencies subject to the Public Service Employment Act, for the fiscal
+year running from April 1, 2025, to March 31, 2026. This includes active employees in
+departments and agencies under the exclusive appointment authority of the Public
+Service Commission of Canada:
+
+     •   departments and agencies named in Schedule I of the Financial Administration
+         Act
+
+     •   most of the agencies in Schedule IV of the Financial Administration Act
+
+     •   some of the agencies in Schedule V of the Financial Administration Act
+
+This does not include separate agencies such as the Canada Revenue Agency, the
+Canadian Food Inspection Agency and Parks Canada.
+
+The population figures are based on pay data collected by Public Services and
+Procurement Canada, representing active employees of all tenures subject to the Public
+Service Employment Act as of March 31, 2026. By comparison, the Treasury Board of
+Canada Secretariat publishes estimates that include employees in both the core public
+administration and separate agencies. Although both organizations draw from the same
+underlying data source, differences in population coverage mean that their figures are
+not directly comparable.
+
+2. Types of appointments
+
+     •   “Indeterminate” refers to employment for an indefinite length of time
+
+     •   “Term” refers to employment for a fixed length of time
+
+     •   “Casual” refers to employment for up to 90 days each calendar year in a given
+         department or agency
+
+     •   “Student” refers to employment through one of the student employment
+         programs
+
+3. Public Service Employment Act workforce population and hires by region
+
+Some hiring records are not included in the breakdown because they were missing a
+regional indicator. Regional information is unknown for 188 people out of the
+
+
+36
+
+                                                                         NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+270 801 indeterminate and term employees who were in the Public Service Employment
+Act population on March 31, 2026. Regional information is also missing for 822 of the
+33 201 external hires during the 2025 to 2026 fiscal year. These cases need to be
+included for the hiring and population regional distribution to add up to the respective
+totals.
+
+4. Employment equity groups
+
+The 4 employment equity groups are defined in the Employment Equity Act and the
+Employment Equity Regulations. The proportion for each is calculated based on
+applicants’ self-declaration in the Public Service Resourcing System when applying to an
+indeterminate or a term position of 3 months or more.
+
+The term “women” refers to individuals who voluntarily indicate “female” or “woman” as
+their gender either when applying for a position in the federal public service through
+the Public Service Resourcing System or in pay system records. Effective September 27,
+2024, the Government of Canada’s Data Reference Standard on Gender defines gender as
+a classification based on a person’s reported gender identity and supports categories
+beyond a male/female binary.
+
+The term “members of visible minorities” is consistent with the Employment Equity Act
+and the Employment Equity Regulations and refers to people commonly known as
+members of racialized groups or racialized peoples or as persons of colour. For more
+information, please refer to the Government of Canada’s Guide on Equity, Diversity and
+Inclusion Terminology. The Treasury Board of Canada Secretariat recognizes the
+following visible minority sub-groups:
+
+     •   Black
+
+     •   Chinese
+
+     •   Filipino
+
+     •   Japanese
+
+     •   Korean
+
+     •   South Asian or East Indian (including Indian from India, Bangladeshi, Pakistani,
+         East Indian from Guyana, Trinidad and East Africa)
+
+     •   Southeast Asian (including Burmese, Cambodian, Laotian, Thai and Vietnamese)
+
+     •   Non-white West Asian, North African or Arab (including Egyptian, Libyan,
+         Lebanese and Iranian)
+
+
+37
+
+                                                                            NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+     •   Non-white Latin American (including Indigenous people from Central and South
+         America)
+
+     •   Persons of mixed origin (with a parent in one of the visible minority groups listed)
+
+     •   Other (including those who self-declared or self-identified as being a member of
+         a visible minority but did not select an identified subgroup)
+
+The term “Indigenous Peoples” is consistent with the United Nations Declaration on the
+Rights of Indigenous Peoples Act. In this report, it replaces the legislative term “Aboriginal
+peoples” used in the Employment Equity Act and the Employment Equity Regulations. The
+definition has not changed. The Treasury Board of Canada Secretariat identifies 4 sub-
+groups of Indigenous Peoples:
+
+     •   Inuit
+
+     •   North American Indian or First Nation
+
+     •   Métis
+
+     •   Other (including those who self-declared or self-identified as Indigenous and
+         either selected the “Other” group or none of the designated subgroups)
+
+The term “persons with disabilities” refers to individuals who self-declare as having a
+long-term or recurring physical, mental, sensory, psychiatric, or learning impairment that
+may result in barriers to employment. In the French version of the report, the term
+“personnes en situation de handicap” is used in place of the legislative term “personnes
+handicapées” found in the Employment Equity Act and the Employment Equity
+Regulations, reflecting current international usage. The definition remains unchanged.
+Treasury Board of Canada Secretariat includes the following types of disability:
+
+     •   coordination or dexterity limitations
+
+     •   mobility limitations
+
+     •   blindness or visual impairment
+
+     •   deaf or hearing impairment (hard of hearing)
+
+     •   speech impediment
+
+     •   other (persons who self-declare or self-identify as having a disability but do not
+         select a specific type of activity limitation are also grouped with “other disability”)
+
+
+
+
+38
+
+                                                                       NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+5. Applicants to externally advertised job positions
+
+For fiscal year 2025 to 2026, the count of unique applicants to externally advertised
+positions includes all individuals who submitted at least one application for an
+indeterminate, term or casual position through GC Jobs during the fiscal year. Data is
+based on applications recorded in the Public Service Resourcing System and do not
+include applicants who apply through an alternative recruitment platform, even if the
+initial job advertisement was posted on GC Jobs.
+
+Students who applied through programs such as the Federal Student Work Experience
+Program and the Research Affiliate Program are reported separately.
+
+Individuals who applied through both a student recruitment program as well as an
+externally advertised non-student position will appear in counts for both student and
+non-student applicants. Before this fiscal year, those enrolled in student recruitment
+programs were included in the overall counts of applicants to externally advertised
+positions, even if they did not apply separately for a non-student position.
+
+6. Workforce availability
+
+To compare the proportion of applicants and appointments from employment equity
+groups, the Treasury Board of Canada Secretariat uses a workforce availability measure,
+which estimates the representation of these groups within the Canadian labour force.
+
+Important updates recently made to the workforce availability methodology include:
+
+     •   fiscal year 2024 to 2025 onward: estimates were updated using data from the
+         latest Census and the Canadian Survey on Disability
+
+     •   fiscal year 2021 to 2022 onward: permanent residents were included in the
+         calculations, in addition to Canadian citizens
+
+     •   fiscal year 2021 to 2022 onward: the definition of disability was expanded to be
+         more inclusive by incorporating pain-related and mental health disabilities
+
+This report presents new data for fiscal year 2024 to 2025 that was not reported on in
+the last annual report. Employment equity hiring data for fiscal year 2025 to 2026 will be
+made available on the Open Government Portal once the Treasury Board of Canada
+Secretariat’s report on employment equity in the public service of Canada for fiscal year
+2025 to 2026 has been published.
+
+
+
+
+39
+
+                                                                       NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+7. Non-advertised appointments
+
+External non-advertised appointments include indeterminate and term hires where the
+non-advertised status of appointment was known. The Priority Information Management
+System collects administrative data on the rationale for using non-advertised
+appointment processes. It records the following reasons:
+
+     •   immediate needs (pressing operational needs or urgent situations)
+
+     •   change in tenure to retain a qualified employee in whom the department or
+         agency has invested
+
+     •   specialized skills
+
+     •   qualified candidate from a similar appointment process or an existing pool
+
+     •   shortage group
+
+     •   objectives related diversity, inclusion or land claims
+
+     •   remote location
+
+     •   at-level appointment where a deployment is not possible from a department or
+         agency not under the jurisdiction of the Public Service Employment Act
+
+     •   re-hire of a former public servant
+
+     •   student bridging
+
+8. Internal mobility: lateral movements, promotions and acting appointments
+
+The internal mobility rate is based on the number of indeterminate and term employees
+who experience at least one staffing activity during the fiscal year, divided by the total
+term and indeterminate population at the end of the fiscal year.
+
+     •   Acting appointment: Temporary performance by an employee of another
+         position, if the performance of those duties would have constituted a promotion
+         had they been appointed to the position. Acting appointments of less than 4
+         months are excluded.
+
+     •   Lateral movement: Include all types of lateral mobility (assignment, deployment,
+         secondment) and can either be internal to a department or agency, or take place
+         between departments/agencies subject to the Public Service Employment Act.
+
+
+
+
+40
+
+                                                                        NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+     •   Promotion: Appointment to a position with a higher pay level. Generally, a
+         promotion is deemed to have occurred when the new position’s maximum salary
+         is sufficiently higher than the maximum salary of the employee’s substantive
+         position.
+
+This rate is typically lower than the combined rates for promotions, lateral movements,
+and acting assignments, because some employees change roles more than once during
+the year.
+
+9. Veteran hiring provisions
+
+The public service staffing system includes 3 mechanisms to help hire veterans and to
+give access to public service job opportunities to Canadian Armed Forces members who
+are preparing for release:
+     •   priority entitlements: veterans who are medically released have a priority
+         entitlement and are appointed first when they meet the essential qualifications
+
+     •   preference: veterans who meet the essential qualifications for jobs open to the
+         public are appointed before other Canadian citizens and permanent residents
+
+     •   mobility: veterans and Canadian Armed Forces members can apply to internal
+         jobs as though they were public servants in the area of selection
+
+The use of the term “veteran” aims to support understanding of the entitlements. Please
+refer to the Public Service Employment Act for clarification on entitlements eligibility and
+terminology.
+
+10. Definition of equity-seeking groups
+
+Members of equity-seeking groups are disadvantaged based on one or more of the 13
+prohibited grounds of discrimination within the meaning of the Canadian Human Rights
+Act. This includes the 4 designated groups under the Employment Equity Act (women,
+Indigenous Peoples, persons with disabilities and members of visible minorities), as well
+as groups not currently designated under this act, such as the 2SLGBTQI+ (two-spirit,
+lesbian, gay, bisexual, transgender, queer, intersex and others) community.
+
+11. Empowering Excellence newsletters
+
+Some hyperlinks contained in the newsletters are accessible only within the Government
+of Canada network.
+
+
+
+
+41
+
+                                                                       NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Annex 1: Geographical distribution of public
+service external hires and Public Service
+Employment Act population
+Geographical distribution, as of March 31, 2026, of:
+
+     •   external hires that happened during fiscal year 2025 to 2026
+     •   people working for the federal public service who were appointed subject to the
+         Public Service Employment Act
+
+Geographical distribution of external hires during fiscal year 2025
+to 2026 and Public Service Employment Act population, as of
+March 31, 2026
+ Regions                                Hires                    Population
+ British Columbia                       2 897                    21 595
+ Alberta                                1 837                    14 186
+ Saskatchewan                           759                      5 401
+ Manitoba                               1 032                    8 514
+ Ontario (except NCR)                   3 847                    34 408
+ National Capital Region (NCR)          14 501                   125 056
+ Quebec (except NCR)                    3 715                    29 275
+ New Brunswick                          1 081                    11 138
+ Nova Scotia                            1 562                    11 405
+ Prince Edward Island                   303                      2 503
+ Newfoundland and Labrador              546                      4 360
+ Yukon                                  90                       391
+ Northwest Territories                  76                       503
+ Nunavut                                64                       287
+ International                          69                       1 591
+ Unknown*                               822                      188
+
+
+
+
+42
+
+                                                                      NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+* Some hiring records were missing a regional indicator, and for this reason are not
+included in the breakdown.
+
+Share of public servants working in and outside the National
+Capital Region, as of March 31, for each fiscal year
+ Region                     2021 to      2022 to     2023 to     2024 to      2025 to
+                            2022         2023        2024        2025         2026
+ National Capital Region    47.5%        47.6%       46.8%       46.7%        46.2%
+ Outside the                51.9%        52.2%       53.1%       53.2%        53.8%
+ National Capital Region
+ Unknown                    0.6%         0.1%        0.2%        0.1%         0.1%
+
+
+
+
+43
+
+                                                                    NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Annex 2: Public service student hires, by
+program and employment equity group
+Count of external hires, Federal Student Work Experience
+Program, Post-Secondary Co-op/Internship Program and
+Research Affiliate Program, by fiscal year
+
+
+
+
+Text version: Count of external hires, Federal Student Work Experience Program, Post-
+Secondary Co-op/Internship Program and Research Affiliate Program, by fiscal year
+ Programs                     2021 to     2022 to    2023 to     2024 to    2025 to
+                              2022        2023       2024        2025       2026
+ Federal Student Work         7 598       8 919      8 714       8 946      7 124
+ Experience Program
+ Post-Secondary Co-op/        5 495       5 889      6 042       6 041      4 642
+ Internship Program
+ Research Affiliate Program   131         123        140         150        123
+
+
+
+
+44
+
+                                                                 NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Count and share of Federal Student Work Experience Program
+external hires by employment equity group, fiscal year 2025 to
+2026
+ Employment equity groups        Appointments* Share of Federal Student Work
+                                               Experience Program appointments
+ Indigenous Peoples              364           5.1%
+ Persons with disabilities       637           8.9%
+ Members of visible minorities   2 289         32.1%
+ Women                           4 237         59.5%
+
+*People who self-declare in more than one designated employment equity group are
+included in the total count for each group (for example, an Indigenous woman is
+included in the total count for both women and Indigenous Peoples).
+
+
+
+
+45
+
+                                                                         NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Annex 3: Employment equity group
+applicants to external advertised processes
+and hires, compared to workforce availability
+Employment equity data for fiscal year 2025 to 2026 is not yet available due to the time
+required to validate and integrate self-identification data. For this reason, data on hires
+and workforce availability is presented up to fiscal year 2024 to 2025, the most recent
+available year.
+
+Share of employment equity group applicants to external
+advertised processes, compared to workforce availability, by fiscal
+year
+ Employment equity           Applicants     Workforce       Applicants       Workforce
+ groups                      (2024 to       availability    (2025 to         availability
+                             2025)          2024            2026)            2025
+ Indigenous Peoples          2.8%           4.1%            2.9%             4.0%
+ Persons with disabilities   6.4%           12.0%           5.8%             12.0%
+ Members of visible          35.0%          22.7%           34.4%            22.7%
+ minorities
+ Women                       49.0%          55.3%           45.2%            54.9%
+
+
+
+
+46
+
+                                                                                NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Indigenous Peoples: Applicants and hires to external advertised
+processes, compared to workforce availability, by fiscal year
+5.0%
+4.5%                             4.4%                                  4.4%
+                 4.2%                              4.2%
+4.0%                                                                           4.0%
+3.5%      3.2%                              3.2%
+                          3.0%                                                        2.9%
+3.0%                                                            2.8%
+
+2.5%
+
+2.0%
+
+1.5%
+1.0%
+
+0.5%
+
+0.0%
+         2021 to 2022     2022 to 2023     2023 to 2024        2024 to 2025           2025 to 2026
+
+
+                           Applicants     Hires       Workforce availability
+
+
+Text version: Indigenous Peoples: Applicants and hires to external advertised processes,
+compared to workforce availability, by fiscal year
+
+                           2021 to       2022 to      2023 to          2024 to           2025 to
+ Category
+                           2022          2023         2024             2025              2026
+ Applicants                3.2%          3.0%         3.2%             2.8%              2.9%
+                                                                                         Not
+ Hires                     4.2%          4.4%         4.2%             4.4%
+                                                                                         available
+                                                                                         Not
+ Workforce availability    3.8%          3.8%         4.1%             4.0%
+                                                                                         available
+
+
+
+
+47
+
+                                                                     NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Subgroup distribution for Indigenous Peoples: applicants to
+external advertised processes (past 2 fiscal years), and hires for
+fiscal year 2024 to 2025
+                                        Applicants      Hires           Applicants
+ Category
+                                        2024 to 2025    2024 to 2025    2025 to 2026
+ Inuit                                  4.6%            4.3%            6.1%
+ Métis                                  40.1%           39.1%           38.7%
+ North American Indian/First Nation     46.7%           46.8%           47.5%
+ Other                                  8.5%            9.8%            7.6%
+
+Note: These totals may exceed 100%, since a person can self-declare and self-identify in
+more than one category, as the categories above are not mutually exclusive.
+
+
+
+
+48
+
+                                                                                NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Persons with disabilities: Applicants and hires to external
+advertised processes, compared to workforce availability,
+by fiscal year
+ 14.0%
+
+ 12.0%                                                                  12.0%
+
+ 10.0%
+                                                                        8.6%
+                                                    8.0%
+ 8.0%
+                                   6.9%      6.7%                6.4%
+                   5.5%                                                              5.8%
+ 6.0%                       5.1%
+            4.8%
+
+ 4.0%
+
+ 2.0%
+
+ 0.0%
+          2021 to 2022     2022 to 2023      2023 to 2024       2024 to 2025        2025 to 2026
+
+
+                           Applicants      Hires       Workforce availability
+
+
+Text version: Persons with disabilities: Applicants and hires to external advertised
+processes, compared to workforce availability, by fiscal year
+
+                           2021 to        2022 to      2023 to          2024 to        2025 to
+ Category
+                           2022           2023         2024             2025           2026
+ Applicants                4.8%           5.1%         6.7%             6.4%           5.8%
+                                                                                       Not
+ Hires                     5.5%           6.9%         8.0%             8.6%
+                                                                                       available
+                                                                                       Not
+ Workforce availability    9.1%           9.2%         12.0%            12.0%
+                                                                                       available
+
+
+
+
+49
+
+                                                                     NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Subgroup distribution for persons with disabilities: applicants to
+external advertised processes (past 2 fiscal years), and hires for
+fiscal year 2024 to 2025
+                                        Applicants      Hires           Applicants
+ Category
+                                        2024 to 2025    2024 to 2025    2025 to 2026
+ Blind or visual impairment             4.4%            4.4%            4.2%
+ Coordination or dexterity              3.6%            3.5%            3.2%
+ Deaf or hard of hearing                6.5%            5.7%            6.3%
+ Mobility                               10.9%           7.7%            10.4%
+ Other disability                       81.6%           85.6%           82.5%
+ Speech impairment                      2.1%            1.5%            2.0%
+
+Note: These totals may exceed 100%, since a person can self-declare and self-identify in
+more than one category given that the categories above are not mutually exclusive.
+
+
+
+
+50
+
+                                                                                    NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Members of visible minorities: Applicants and hires to external
+advertised processes, compared to workforce availability, by fiscal
+year
+40.0%
+
+                                               34.2%                35.0%               34.4%
+35.0%
+                            30.6%
+            29.4%
+30.0%
+                                    26.9%              26.4%                27.1%
+25.0%               23.2%
+                                                                                    22.7%
+20.0%
+
+15.0%
+
+10.0%
+
+ 5.0%
+
+ 0.0%
+          2021 to 2022      2022 to 2023       2023 to 2024        2024 to 2025         2025 to 2026
+
+                            Applicants       Hires        Workforce availability
+
+
+Text version: Members of visible minorities: applicants and hires to external advertised
+processes, compared to workforce availability, by fiscal year
+
+                            2021 to         2022 to       2023 to            2024 to        2025 to
+ Category
+                            2022            2023          2024               2025           2026
+ Applicants                 29.4%           30.6%         34.2%              35.0%          34.4%
+                                                                                            Not
+ Hires                      23.2%           26.9%         26.4%              27.1%
+                                                                                            available
+                                                                                            Not
+ Workforce availability     17.2%           17.3%         22.7%              22.7%
+                                                                                            available
+
+
+
+
+51
+
+                                                                     NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Subgroup distribution for members of visible minorities:
+applicants to external advertised processes (past 2 fiscal years),
+and hires for fiscal year 2024 to 2025
+                                        Applicants      Hires           Applicants
+ Category
+                                        2024 to 2025    2024 to 2025    2025 to 2026
+ Black                                  29.3%           23.5%           29.6%
+ Chinese                                9.0%            9.8%            7.6%
+ Filipino                               4.4%            4.3%            4.4%
+ Japanese                               0.3%            0.5%            0.3%
+ Korean                                 1.2%            1.4%            1.2%
+ Non-white Latin American               4.4%            4.9%            4.3%
+ Non-white West Asian, North            11.6%           12.9%           10.8%
+ African or Arab
+ South Asian / East Indian              32.2%           21.8%           34.5%
+ Southeast Asian                        2.6%            5.2%            2.4%
+ Person of mixed origin                 4.6%            5.6%            4.6%
+ Other visible minority groups          6.9%            10.1%           6.7%
+
+Note: These totals may exceed 100%, since a person can self-declare and self-identify in
+more than one category given that the categories above are not mutually exclusive.
+
+
+
+
+52
+
+                                                                                    NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Women: Applicants and hires to external advertised processes,
+compared to workforce availability, by fiscal year
+70.0%
+
+                    60.1%           61.1%              60.3%
+60.0%       57.2%           55.6%                                           57.2%
+                                               52.8%
+                                                                                    54.9%
+50.0%                                                               49.0%
+                                                                                            45.2%
+
+40.0%
+
+
+30.0%
+
+
+20.0%
+
+
+10.0%
+
+
+ 0.0%
+          2021 to 2022      2022 to 2023       2023 to 2024        2024 to 2025         2025 to 2026
+
+                            Applicants       Hires        Workforce availability
+
+
+Text version: Women: applicants and hires to external advertised processes, compared
+to workforce availability, by fiscal year
+
+                            2021 to         2022 to       2023 to            2024 to          2025 to
+ Category
+                            2022            2023          2024               2025             2026
+ Applicants                 57.2%           55.6%         52.8%              49.0%            45.2%
+                                                                                              Not
+ Hires                      60.1%           61.1%         60.3%              57.2%
+                                                                                              available
+                                                                                              Not
+ Workforce availability     53.3%           53.7%         55.3%              54.9%
+                                                                                              available
+
+
+
+
+53
+
+                                                                     NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Annex 4: Employment equity group non-
+advertised appointments
+Non-advertised appointments in the charts in this annex include external hires,
+promotions and acting appointments of 4 months or more.
+
+Employment equity data for fiscal year 2025 to 2026 is not yet available due to the time
+required to validate and integrate self-identification data. For this reason, data is
+presented up to 2024 to 2025, the most recent available fiscal year.
+
+Indigenous Peoples: Share of non-advertised appointments
+compared to workforce availability, by fiscal year
+
+
+
+
+Text version: Indigenous Peoples: Share of non-advertised appointments compared to
+workforce availability, by fiscal year
+
+ Category                    2020 to     2021 to     2022 to     2023 to     2024 to
+                             2021        2022        2023        2024        2025
+ Indigenous Peoples          4.5%        5.1%        5.3%        5.0%        5.6%
+ Workforce availability      4.0%        3.8%        3.8%        4.1%        4.0%
+
+
+
+
+54
+
+                                                                    NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Persons with disabilities: Share of non-advertised appointments
+compared to workforce availability, by fiscal year
+
+
+
+
+Text version: Persons with disabilities: Share of non-advertised appointments compared
+to workforce availability, by fiscal year
+
+ Category                    2020 to    2021 to     2022 to     2023 to     2024 to
+                             2021       2022        2023        2024        2025
+ Persons with disabilities   4.6%       5.7%        6.7%        8.2%        9.3%
+ Workforce availability      9.0%       9.1%        9.2%        12.0%       12.0%
+
+
+
+
+55
+
+                                                                    NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Members of visible minorities: Share of non-advertised
+appointments compared to workforce availability, by fiscal year
+
+
+
+
+Text version: Members of visible minorities: Share of non-advertised appointments
+compared to workforce availability, by fiscal year
+
+ Category                 2020 to    2021 to       2022 to      2023 to     2024 to
+                          2021       2022          2023         2024        2025
+ Members of visible       21.0%      22.9%         23.8%        24.9%       24.4%
+ minorities
+ Workforce availability   15.3%      17.2%         17.3%        22.7%       22.7%
+
+
+
+
+56
+
+                                                                NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Women: Share of non-advertised appointments compared to
+workforce availability, by fiscal year
+
+
+
+
+Text version: Women: Share of non-advertised appointments compared to workforce
+availability, by fiscal year
+
+Category                 2020 to   2021 to     2022 to     2023 to      2024 to
+                         2021      2022        2023        2024         2025
+Women                    62.1%     64.2%       64.6%       63.3%        61.7%
+Workforce availability   52.7%     53.3%       53.7%       55.3%        54.9%
+
+
+
+
+57
+
+                                                                   NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Annex 5: Internal mobility: promotions and
+lateral movements
+Promotions, within the same or between different departments or
+agencies, by fiscal year
+
+
+
+
+Text version: Promotions, within the same or between different departments or
+agencies, by fiscal year
+
+ Promotions                  2021 to     2022 to    2023 to     2024 to    2025 to
+                             2022        2023       2024        2025       2026
+ Within the same             24 763      27 886     25 780      20 919     10 395
+ department or agency
+ Between departments or      3 610       4 340      4 118       3 616      1 390
+ agencies
+
+
+
+
+58
+
+                                                                   NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Lateral movements, within the same or between different
+departments or agencies, by fiscal year
+
+
+
+
+Text version: Lateral movements, within the same or between different departments or
+agencies, by fiscal year
+
+ Lateral movements           2021 to    2022 to     2023 to     2024 to    2025 to
+                             2022       2023        2024        2025       2026
+ Within the same             21 548     23 192      20 290      18 951     12 606
+ department or agency
+ Between departments or      5 530      6 581       5 710       5 566      3 200
+ agencies
+
+
+
+
+59
+
+                                                                            NON CLASSIFIÉ / UNCLASSIFIED
+
+
+
+
+Annex 6: Investigation requests and
+outcomes
+Investigation requests and outcomes, by fiscal year
+ Requests and outcomes                                  2024 to 2025         2025 to 2026
+ Requests received                                      287                  235
+ Cases closed following preliminary review              160                  186
+ Cases transferred into investigation phase             128                  78
+ Founded investigation cases                            20                   74
+ Completed investigation cases                          80                   164
+
+Note: The numbers may include cases initiated in previous fiscal years.
+
+In fiscal year 2025 to 2026, the number of requests received decreased and included:
+
+     •   97 cases related to allegations of error, omission or improper conduct, or to merit
+         not being met in external appointment processes (jobs open to the public)
+
+     •   9 cases from deputy heads to investigate, on their behalf, allegations of error,
+         omission or improper conduct in internal appointment processes (jobs open to
+         public servants)
+
+     •   91 cases related to allegations of fraud
+
+     •   38 cases related to allegations of improper political activities
+
+Cases closed during preliminary review included for example:
+
+     •   8 cases closed through facilitated resolution where departments and agencies
+         corrected issues informally
+
+     •   23 cases closed on political activity concerns assessed as low risk, with reminders
+         issued about obligations and consequences of non-compliance
+
+     •   50 cases assessed as low risk to staffing integrity and closed
+
+            o The preferred approach for these cases was to address the concerns raised
+              and take appropriate measures to protect merit and integrity, such as
+              withdrawing the candidacy or invalidating a result
+
+
+
+
+60
+

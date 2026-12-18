@@ -1,0 +1,37 @@
+name: PBO workbook exclusion headers
+on:
+  pull_request:
+    paths:
+      - 'tests/pbo-workbook-exclusion.py'
+      - '.github/workflows/pbo-workbook-exclusion.yml'
+      - 'data/public-source-archive-2026-11-24/fett-publicdata.xlsx'
+      - 'data/public-source-archive-2026-11-24/fett-monthly-20260915.xlsx'
+      - 'data/public-source-archive-2026-11-24/pbo-personnel-expenditure-db.xlsx'
+      - 'data/pbo-quarterly/employment.json'
+      - 'data/pbo-monthly-employment/**'
+      - 'scripts/build-pbo-*.py'
+      - '_config.yml'
+      - 'data/source-register-status.json'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/pbo-workbook-exclusion.py'
+      - '.github/workflows/pbo-workbook-exclusion.yml'
+      - 'data/public-source-archive-2026-11-24/fett-*.xlsx'
+      - 'data/pbo-quarterly/employment.json'
+      - 'data/pbo-monthly-employment/**'
+permissions:
+  contents: read
+jobs:
+  headers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install workbook reader
+        run: python -m pip install --disable-pip-version-check openpyxl
+      - name: Verify every PBO workbook sheet and header
+        run: python tests/pbo-workbook-exclusion.py

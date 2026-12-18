@@ -1,0 +1,1365 @@
+{
+ "about": "Public-service-wide staffing evidence published by the Public Service Commission of Canada, shown on the Commission’s department page. Values are copied as published; see scripts/build-psc-evidence.py.",
+ "page": "public-service-commission-of-canada/index.html",
+ "themes": [
+  {
+   "id": "recruitment",
+   "title": {
+    "en": "Recruitment",
+    "fr": "Recrutement"
+   }
+  },
+  {
+   "id": "assessment",
+   "title": {
+    "en": "Assessment",
+    "fr": "Évaluation"
+   }
+  },
+  {
+   "id": "appointments",
+   "title": {
+    "en": "Appointments",
+    "fr": "Nominations"
+   }
+  },
+  {
+   "id": "promotion",
+   "title": {
+    "en": "Promotion",
+    "fr": "Promotion"
+   }
+  },
+  {
+   "id": "representation",
+   "title": {
+    "en": "Representation",
+    "fr": "Représentation"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "id": "ar",
+   "title": {
+    "en": "Annual Report 2025 to 2026",
+    "fr": "Rapport annuel 2025 à 2026"
+   },
+   "about": {
+    "en": "Staffing under the Public Service Employment Act across the federal public service. Hiring tables run to fiscal year 2025 to 2026; employment equity tables run to 2024 to 2025 for hires and workforce availability.",
+    "fr": "Dotation en vertu de la Loi sur l’emploi dans la fonction publique dans l’ensemble de la fonction publique fédérale. Les tableaux sur l’embauche vont jusqu’à l’exercice 2025 à 2026; pour les embauches et la disponibilité dans la population active, les tableaux sur l’équité en matière d’emploi vont jusqu’à 2024 à 2025."
+   },
+   "sources": {
+    "en": "https://www.canada.ca/en/public-service-commission/services/publications/annual-reports/annual-report-2025-2026.html",
+    "fr": "https://www.canada.ca/fr/commission-fonction-publique/services/publications/rapports-annuels/rapport-annuel-2025-2026.html"
+   },
+   "originals": [
+    {
+     "lang": "en",
+     "path": "data/psc-evidence/original/psc-annual-report-2025-26-en.pdf",
+     "bytes": 970307,
+     "sha256": "0512b1c3b809da7314636fee3592c6ed2957b48dcc3c3c3d1fcb79c13335efc9",
+     "format": "PDF",
+     "source": "https://publications.gc.ca/collections/collection_2026/cfp-psc/SC1-2026-eng.pdf"
+    },
+    {
+     "lang": "fr",
+     "path": "data/psc-evidence/original/psc-annual-report-2025-26-fr.pdf",
+     "bytes": 792940,
+     "sha256": "52ef26cfc9a745d44190808fc826858e9ed1ce9178ae6ee42671a826b8917d91",
+     "format": "PDF",
+     "source": "https://publications.gc.ca/collections/collection_2026/cfp-psc/SC1-2026-fra.pdf"
+    }
+   ],
+   "sourceText": [
+    {
+     "lang": "en",
+     "path": "data/psc-evidence/source-text/annual-report-2025-26-en.txt"
+    },
+    {
+     "lang": "fr",
+     "path": "data/psc-evidence/source-text/annual-report-2025-26-fr.txt"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "pa",
+   "title": {
+    "en": "Audit on Access in the Pre-Assessment Process (2025)",
+    "fr": "Vérification de l’accès au processus de préévaluation (2025)"
+   },
+   "about": {
+    "en": "Job advertisements and applications in external advertised appointment processes from April 1, 2018, to March 31, 2023. Results are for the public service as a whole; the audit does not report results by department.",
+    "fr": "Annonces d’emploi et candidatures des processus de nomination externes annoncés du 1er avril 2018 au 31 mars 2023. Les résultats portent sur l’ensemble de la fonction publique; la vérification ne présente pas de résultats par ministère."
+   },
+   "sources": {
+    "en": "https://www.canada.ca/en/public-service-commission/services/publications/audit-access-pre-assessment-process.html",
+    "fr": "https://www.canada.ca/fr/commission-fonction-publique/services/publications/verification-acces-au-processus-de-preevaluation.html"
+   },
+   "originals": [
+    {
+     "lang": "en",
+     "path": "data/psc-evidence/original/psc-audit-access-pre-assessment-en.html.gz",
+     "bytes": 137873,
+     "sha256": "40717fdde03247526f78a17a021707f53796d6d6ee23e85a45232a8dc78dd522",
+     "format": "HTML, gzip"
+    },
+    {
+     "lang": "fr",
+     "path": "data/psc-evidence/original/psc-audit-access-pre-assessment-fr.html.gz",
+     "bytes": 161041,
+     "sha256": "cddbb9a6b0705fd6d9e7627d0af06fbd21487b243e0c4f9e919568fb0d9c3ad5",
+     "format": "HTML, gzip"
+    }
+   ],
+   "sourceText": [
+    {
+     "lang": "en",
+     "path": "data/psc-evidence/source-text/pre-assessment-audit-en.txt"
+    },
+    {
+     "lang": "fr",
+     "path": "data/psc-evidence/source-text/pre-assessment-audit-fr.txt"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "fy",
+   "title": {
+    "en": "Employment Equity Promotion Rate Study: Five-Year Update (2024)",
+    "fr": "Étude sur les taux de promotion des groupes visés par l’équité en matière d’emploi : mise à jour quinquennale (2024)"
+   },
+   "about": {
+    "en": "Promotion rates of employment equity groups compared with their comparators, for six study periods from 2005 to 2018 through 2010 to 2023, in departments and agencies under the Public Service Employment Act.",
+    "fr": "Taux de promotion des groupes visés par l’équité en matière d’emploi par rapport à leurs groupes de comparaison, pour six périodes d’étude allant de 2005 à 2018 à 2010 à 2023, dans les ministères et organismes assujettis à la Loi sur l’emploi dans la fonction publique."
+   },
+   "sources": {
+    "en": "https://www.canada.ca/en/public-service-commission/services/publications/open-info/employment-equity-promotion-rate-study-five-year-update-2024.html",
+    "fr": "https://www.canada.ca/fr/commission-fonction-publique/services/publications/open-info/etude-taux-promotion-groupes-vises-equite-matiere-emploi-mise-a-jour-quinquennale-2024.html"
+   },
+   "originals": [
+    {
+     "lang": "en",
+     "path": "data/ee-reports/psc-promotion-rate-study-five-year-update-2024-en.docx",
+     "bytes": 205921,
+     "sha256": "30dc8d1426ddc5693b1c4eadd2d401a8453999382c887183eb8d7de3abd0b667",
+     "format": "DOCX"
+    },
+    {
+     "lang": "fr",
+     "path": "data/ee-reports/psc-promotion-rate-study-five-year-update-2024-fr.docx",
+     "bytes": 217738,
+     "sha256": "b45cfa0677ffb75a2c2fe50e8099aead11ce6ba902eeed810451bbca04fe5831",
+     "format": "DOCX"
+    }
+   ],
+   "sourceText": [
+    {
+     "lang": "en",
+     "path": "data/psc-evidence/source-text/promotion-rate-five-year-update-en.txt"
+    },
+    {
+     "lang": "fr",
+     "path": "data/psc-evidence/source-text/promotion-rate-five-year-update-fr.txt"
+    }
+   ],
+   "notes": [
+    {
+     "en": "The results in this paper are reported as relative promotion rates, where a relative promotion rate above 0 indicates a higher promotion rate for a given employment equity group than its comparator. Conversely, a negative relative promotion rate indicates a lower promotion rate for an employment equity group compared to its comparator. Results presented in the tables may be accompanied by asterisks, which indicate the statistical significance of the finding. The absence of asterisks means no statistical significance, one asterisk means a statistical significance at the 5% level, and 2 asterisks denote a statistical difference at the 1% level.",
+     "fr": "Les résultats dans le présent document sont présentés sous forme de taux de promotion relatifs. Un taux de promotion relatif supérieur à zéro [0] indique un taux de promotion plus élevé pour un groupe visé par l’équité en matière d’emploi donné que pour son groupe de comparaison. Inversement, un taux de promotion relatif négatif indique un taux de promotion inférieur pour un groupe visé par l’équité en matière d’emploi par rapport à son groupe de comparaison. Les résultats présentés dans les tableaux peuvent être accompagnés d’un astérisque, qui indique si le résultat présente un écart statistique significatif. L’absence d’astérisque signifie qu’il n’y a pas d’écart statistique significatif; un astérisque signifie qu’il y a un écart statistique significatif de l’ordre de 5 %, et deux [2] astérisques indiquent un écart statistique de 1 %."
+    }
+   ]
+  },
+  {
+   "id": "gc0305",
+   "title": {
+    "en": "Audit of Employment Equity Representation in Recruitment",
+    "fr": "Vérification portant sur la représentation des groupes visés par l’équité en matière d’emploi lors du recrutement"
+   },
+   "about": {
+    "en": "A sample of external advertised appointment processes with closing dates between April 1, 2016, and March 31, 2017, drawn from 30 federal departments and agencies. Results are for the sample as a whole, not for each organization.",
+    "fr": "Un échantillon de processus de nomination externes annoncés dont la date de clôture se situait entre le 1er avril 2016 et le 31 mars 2017, tirés de 30 ministères et organismes fédéraux. Les résultats portent sur l’ensemble de l’échantillon, et non sur chaque organisation."
+   },
+   "sources": {
+    "en": "https://www.canada.ca/en/public-service-commission/services/publications/audit-of-employment-equity-representation-in-recruitment.html",
+    "fr": "https://www.canada.ca/fr/commission-fonction-publique/services/publications/verification-representation-groupes-vises-equite-matiere-demploi-lors-du-recrutement.html"
+   },
+   "originals": [
+    {
+     "lang": "en",
+     "path": "data/register-gaps-2026-11/u-c046910e862b9bba/audit-ee-eng.pdf.gz",
+     "bytes": 1200396,
+     "sha256": "eef3bb38cb0410aeba006629029df4e108a362e83d03a3ab8e45f9b138dd7eae",
+     "format": "PDF, gzip"
+    },
+    {
+     "lang": "fr",
+     "path": "data/register-gaps-2026-11/u-625410902b4071ea/audit-ee-fra.pdf.gz",
+     "bytes": 1276119,
+     "sha256": "707e366a7d87f333303c2b9d2a0920eec2234e7a354d968503dfaa1f572aa002",
+     "format": "PDF, gzip"
+    }
+   ],
+   "sourceText": [
+    {
+     "lang": "en",
+     "path": "data/psc-evidence/source-text/recruitment-audit-gc-0305-en.txt"
+    },
+    {
+     "lang": "fr",
+     "path": "data/psc-evidence/source-text/recruitment-audit-gc-0305-fr.txt"
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "tables": [
+  {
+   "id": "ar-03",
+   "source": "ar",
+   "theme": "recruitment",
+   "caption": {
+    "en": "Annex 2: Count of external student hires by program and fiscal year",
+    "fr": "Annexe 2 : Nombre d’embauches d’étudiants à l’externe par programme et par exercice financier"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/annual-report-2025-26/03-annex2-student-hires-by-program-en.csv",
+    "fr": "data/psc-evidence/annual-report-2025-26/03-annex2-student-hires-by-program-fr.csv"
+   }
+  },
+  {
+   "id": "ar-04",
+   "source": "ar",
+   "theme": "recruitment",
+   "caption": {
+    "en": "Annex 2: Count and share of Federal Student Work Experience Program external hires by employment equity group, fiscal year 2025 to 2026",
+    "fr": "Annexe 2 : Nombre et proportion d’embauches externes dans le cadre du Programme fédéral d’expérience de travail étudiant par groupe visé par l’équité en matière d’emploi, exercice financier 2025 à 2026"
+   },
+   "notes": [
+    {
+     "en": "*People who self-declare in more than one designated employment equity group are included in the total count for each group (for example, an Indigenous woman is included in the total count for both women and Indigenous Peoples).",
+     "fr": "* Les personnes qui s’autodéclarent membres de plus d’un groupe visé par l’équité en matière d’emploi font partie du nombre total pour chaque groupe (par exemple, une femme autochtone fait partie à la fois du nombre total des femmes et du nombre total des Autochtones)."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/annual-report-2025-26/04-annex2-fswep-hires-by-ee-group-2025-2026-en.csv",
+    "fr": "data/psc-evidence/annual-report-2025-26/04-annex2-fswep-hires-by-ee-group-2025-2026-fr.csv"
+   }
+  },
+  {
+   "id": "ar-05",
+   "source": "ar",
+   "theme": "recruitment",
+   "caption": {
+    "en": "Annex 3: Share of employment equity group applicants to external advertised processes, compared to workforce availability, by fiscal year",
+    "fr": "Annexe 3 : Proportion de postulants provenant d’un groupe visé par l’équité en matière d’emploi dans les processus externes annoncés, par rapport à la disponibilité dans la population active, par exercice financier"
+   },
+   "notes": [
+    {
+     "en": "Employment equity data for fiscal year 2025 to 2026 is not yet available due to the time required to validate and integrate self-identification data. For this reason, data on hires and workforce availability is presented up to fiscal year 2024 to 2025, the most recent available year.",
+     "fr": "Les données sur l’équité en matière d’emploi pour l’exercice financier 2025 à 2026 ne sont pas encore disponibles en raison du temps nécessaire pour valider et intégrer les données de l’auto-identification. Par conséquent, les données sur l’embauche et la disponibilité dans la population active sont présentées jusqu’à l’exercice financier 2024 à 2025, soit le plus récent disponible."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/annual-report-2025-26/05-annex3-ee-applicants-vs-wfa-summary-en.csv",
+    "fr": "data/psc-evidence/annual-report-2025-26/05-annex3-ee-applicants-vs-wfa-summary-fr.csv"
+   }
+  },
+  {
+   "id": "ar-06",
+   "source": "ar",
+   "theme": "recruitment",
+   "caption": {
+    "en": "Annex 3: Indigenous Peoples: Applicants and hires to external advertised processes, compared to workforce availability, by fiscal year",
+    "fr": "Annexe 3 : Autochtones : postulants et embauches dans le cadre des processus externes annoncés, par rapport à la disponibilité dans la population active, par exercice financier"
+   },
+   "notes": [
+    {
+     "en": "Employment equity data for fiscal year 2025 to 2026 is not yet available due to the time required to validate and integrate self-identification data. For this reason, data on hires and workforce availability is presented up to fiscal year 2024 to 2025, the most recent available year.",
+     "fr": "Les données sur l’équité en matière d’emploi pour l’exercice financier 2025 à 2026 ne sont pas encore disponibles en raison du temps nécessaire pour valider et intégrer les données de l’auto-identification. Par conséquent, les données sur l’embauche et la disponibilité dans la population active sont présentées jusqu’à l’exercice financier 2024 à 2025, soit le plus récent disponible."
+    }
+   ],
+   "siteNotes": [
+    {
+     "en": "“Not available” is shown as published. It is not a zero.",
+     "fr": "La mention « Non disponible » figure telle qu’elle est publiée. Elle ne signifie pas zéro."
+    }
+   ],
+   "csv": {
+    "en": "data/psc-evidence/annual-report-2025-26/06-annex3-indigenous-applicants-hires-wfa-en.csv",
+    "fr": "data/psc-evidence/annual-report-2025-26/06-annex3-indigenous-applicants-hires-wfa-fr.csv"
+   }
+  },
+  {
+   "id": "ar-07",
+   "source": "ar",
+   "theme": "recruitment",
+   "caption": {
+    "en": "Annex 3: Subgroup distribution for Indigenous Peoples: applicants to external advertised processes (past 2 fiscal years), and hires for fiscal year 2024 to 2025",
+    "fr": "Annexe 3 : Répartition des Autochtones par sous-groupe : postulants dans le cadre de processus externes annoncés (2 derniers exercices financiers), et embauches pour l’exercice financier 2024 à 2025"
+   },
+   "notes": [
+    {
+     "en": "Employment equity data for fiscal year 2025 to 2026 is not yet available due to the time required to validate and integrate self-identification data. For this reason, data on hires and workforce availability is presented up to fiscal year 2024 to 2025, the most recent available year.",
+     "fr": "Les données sur l’équité en matière d’emploi pour l’exercice financier 2025 à 2026 ne sont pas encore disponibles en raison du temps nécessaire pour valider et intégrer les données de l’auto-identification. Par conséquent, les données sur l’embauche et la disponibilité dans la population active sont présentées jusqu’à l’exercice financier 2024 à 2025, soit le plus récent disponible."
+    },
+    {
+     "en": "These totals may exceed 100%, since a person can self-declare and self-identify in more than one category, as the categories above are not mutually exclusive.",
+     "fr": "Il est possible que ces totaux dépassent 100 %, étant donné qu’une personne peut s’autodéclarer et s’auto-identifier pour plus d’une catégorie, puisque les catégories ci-dessus ne s’excluent pas mutuellement."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/annual-report-2025-26/07-annex3-indigenous-subgroups-en.csv",
+    "fr": "data/psc-evidence/annual-report-2025-26/07-annex3-indigenous-subgroups-fr.csv"
+   }
+  },
+  {
+   "id": "ar-08",
+   "source": "ar",
+   "theme": "recruitment",
+   "caption": {
+    "en": "Annex 3: Persons with disabilities: Applicants and hires to external advertised processes, compared to workforce availability, by fiscal year",
+    "fr": "Annexe 3 : Personnes en situation de handicap : postulants et embauches dans le cadre des processus externes annoncés, par rapport à la disponibilité dans la population active, par exercice financier"
+   },
+   "notes": [
+    {
+     "en": "Employment equity data for fiscal year 2025 to 2026 is not yet available due to the time required to validate and integrate self-identification data. For this reason, data on hires and workforce availability is presented up to fiscal year 2024 to 2025, the most recent available year.",
+     "fr": "Les données sur l’équité en matière d’emploi pour l’exercice financier 2025 à 2026 ne sont pas encore disponibles en raison du temps nécessaire pour valider et intégrer les données de l’auto-identification. Par conséquent, les données sur l’embauche et la disponibilité dans la population active sont présentées jusqu’à l’exercice financier 2024 à 2025, soit le plus récent disponible."
+    }
+   ],
+   "siteNotes": [
+    {
+     "en": "“Not available” is shown as published. It is not a zero.",
+     "fr": "La mention « Non disponible » figure telle qu’elle est publiée. Elle ne signifie pas zéro."
+    }
+   ],
+   "csv": {
+    "en": "data/psc-evidence/annual-report-2025-26/08-annex3-pwd-applicants-hires-wfa-en.csv",
+    "fr": "data/psc-evidence/annual-report-2025-26/08-annex3-pwd-applicants-hires-wfa-fr.csv"
+   }
+  },
+  {
+   "id": "ar-09",
+   "source": "ar",
+   "theme": "recruitment",
+   "caption": {
+    "en": "Annex 3: Subgroup distribution for persons with disabilities: applicants to external advertised processes (past 2 fiscal years), and hires for fiscal year 2024 to 2025",
+    "fr": "Annexe 3 : Répartition des personnes en situation de handicap par sous-groupe : postulants dans le cadre de processus externes annoncés (2 derniers exercices financiers), et embauches pour l’exercice financier 2024 à 2025"
+   },
+   "notes": [
+    {
+     "en": "Employment equity data for fiscal year 2025 to 2026 is not yet available due to the time required to validate and integrate self-identification data. For this reason, data on hires and workforce availability is presented up to fiscal year 2024 to 2025, the most recent available year.",
+     "fr": "Les données sur l’équité en matière d’emploi pour l’exercice financier 2025 à 2026 ne sont pas encore disponibles en raison du temps nécessaire pour valider et intégrer les données de l’auto-identification. Par conséquent, les données sur l’embauche et la disponibilité dans la population active sont présentées jusqu’à l’exercice financier 2024 à 2025, soit le plus récent disponible."
+    },
+    {
+     "en": "These totals may exceed 100%, since a person can self-declare and self-identify in more than one category given that the categories above are not mutually exclusive.",
+     "fr": "Il est possible que ces totaux dépassent 100 %, étant donné qu’une personne peut s’autodéclarer et s’auto-identifier pour plus d’une catégorie, puisque les catégories ci-dessus ne s’excluent pas mutuellement."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/annual-report-2025-26/09-annex3-pwd-subgroups-en.csv",
+    "fr": "data/psc-evidence/annual-report-2025-26/09-annex3-pwd-subgroups-fr.csv"
+   }
+  },
+  {
+   "id": "ar-10",
+   "source": "ar",
+   "theme": "recruitment",
+   "caption": {
+    "en": "Annex 3: Members of visible minorities: Applicants and hires to external advertised processes, compared to workforce availability, by fiscal year",
+    "fr": "Annexe 3 : Minorités visibles : postulants et embauches dans le cadre des processus externes annoncés, par rapport à la disponibilité dans la population active, par exercice financier"
+   },
+   "notes": [
+    {
+     "en": "Employment equity data for fiscal year 2025 to 2026 is not yet available due to the time required to validate and integrate self-identification data. For this reason, data on hires and workforce availability is presented up to fiscal year 2024 to 2025, the most recent available year.",
+     "fr": "Les données sur l’équité en matière d’emploi pour l’exercice financier 2025 à 2026 ne sont pas encore disponibles en raison du temps nécessaire pour valider et intégrer les données de l’auto-identification. Par conséquent, les données sur l’embauche et la disponibilité dans la population active sont présentées jusqu’à l’exercice financier 2024 à 2025, soit le plus récent disponible."
+    }
+   ],
+   "siteNotes": [
+    {
+     "en": "“Not available” is shown as published. It is not a zero.",
+     "fr": "La mention « Non disponible » figure telle qu’elle est publiée. Elle ne signifie pas zéro."
+    }
+   ],
+   "csv": {
+    "en": "data/psc-evidence/annual-report-2025-26/10-annex3-visible-minorities-applicants-hires-wfa-en.csv",
+    "fr": "data/psc-evidence/annual-report-2025-26/10-annex3-visible-minorities-applicants-hires-wfa-fr.csv"
+   }
+  },
+  {
+   "id": "ar-11",
+   "source": "ar",
+   "theme": "recruitment",
+   "caption": {
+    "en": "Annex 3: Subgroup distribution for members of visible minorities: applicants to external advertised processes (past 2 fiscal years), and hires for fiscal year 2024 to 2025",
+    "fr": "Annexe 3 : Répartition des minorités visibles par sous-groupe : postulants dans le cadre de processus externes annoncés (2 derniers exercices financiers), et embauches pour l’exercice financier 2024 à 2025"
+   },
+   "notes": [
+    {
+     "en": "Employment equity data for fiscal year 2025 to 2026 is not yet available due to the time required to validate and integrate self-identification data. For this reason, data on hires and workforce availability is presented up to fiscal year 2024 to 2025, the most recent available year.",
+     "fr": "Les données sur l’équité en matière d’emploi pour l’exercice financier 2025 à 2026 ne sont pas encore disponibles en raison du temps nécessaire pour valider et intégrer les données de l’auto-identification. Par conséquent, les données sur l’embauche et la disponibilité dans la population active sont présentées jusqu’à l’exercice financier 2024 à 2025, soit le plus récent disponible."
+    },
+    {
+     "en": "These totals may exceed 100%, since a person can self-declare and self-identify in more than one category given that the categories above are not mutually exclusive.",
+     "fr": "Il est possible que ces totaux dépassent 100 %, étant donné qu’une personne peut s’autodéclarer et s’auto-identifier pour plus d’une catégorie, puisque les catégories ci-dessus ne s’excluent pas mutuellement."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/annual-report-2025-26/11-annex3-visible-minorities-subgroups-en.csv",
+    "fr": "data/psc-evidence/annual-report-2025-26/11-annex3-visible-minorities-subgroups-fr.csv"
+   }
+  },
+  {
+   "id": "ar-12",
+   "source": "ar",
+   "theme": "recruitment",
+   "caption": {
+    "en": "Annex 3: Women: Applicants and hires to external advertised processes, compared to workforce availability, by fiscal year",
+    "fr": "Annexe 3 : Femmes : postulantes et embauches dans le cadre des processus externes annoncés, par rapport à la disponibilité dans la population active, par exercice financier"
+   },
+   "notes": [
+    {
+     "en": "Employment equity data for fiscal year 2025 to 2026 is not yet available due to the time required to validate and integrate self-identification data. For this reason, data on hires and workforce availability is presented up to fiscal year 2024 to 2025, the most recent available year.",
+     "fr": "Les données sur l’équité en matière d’emploi pour l’exercice financier 2025 à 2026 ne sont pas encore disponibles en raison du temps nécessaire pour valider et intégrer les données de l’auto-identification. Par conséquent, les données sur l’embauche et la disponibilité dans la population active sont présentées jusqu’à l’exercice financier 2024 à 2025, soit le plus récent disponible."
+    }
+   ],
+   "siteNotes": [
+    {
+     "en": "“Not available” is shown as published. It is not a zero.",
+     "fr": "La mention « Non disponible » figure telle qu’elle est publiée. Elle ne signifie pas zéro."
+    }
+   ],
+   "csv": {
+    "en": "data/psc-evidence/annual-report-2025-26/12-annex3-women-applicants-hires-wfa-en.csv",
+    "fr": "data/psc-evidence/annual-report-2025-26/12-annex3-women-applicants-hires-wfa-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t01",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Figure 1: Most and least frequently occurring potential barriers in job advertisements",
+    "fr": "Figure 1 : Obstacles potentiels les plus fréquents et les moins fréquents dans les annonces d’emploi"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t01-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t01-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t02",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Table 1: Top 7 barriers most strongly associated with lower application shares of employment equity groups",
+    "fr": "Tableau 1 : Les 7 obstacles les plus fortement associés à une plus faible part de candidatures des groupes visés par l’équité en matière d’emploi"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t02-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t02-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t03",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Figure 2: Number of barriers associated with lower application share of each employment equity group and visible minority sub-group",
+    "fr": "Figure 2 : Nombre d’obstacles associés à des parts de candidatures plus faibles pour chaque groupe visé par l’équité en matière d’emploi et chaque sous-groupe de minorités visibles"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t03-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t03-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t04",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Annex B: Frequency of 14 potential barriers appearing in job advertisements",
+    "fr": "Annexe B : Fréquence des 14 obstacles potentiels figurant dans les annonces d’emploi"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t04-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t04-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t05",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Annex C, Figure 3: Relationships between frequency of barriers and number of employment equity groups with negative relation",
+    "fr": "Annexe C, Figure 3 : Relations entre la fréquence des obstacles et le nombre de groupes visés par l’équité en matière d’emploi associés à une relation négative"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t05-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t05-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t06",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Annex D: Barriers associated with lower application shares: Women",
+    "fr": "Annexe D : Obstacles associés à des parts de candidatures plus faibles : Femmes"
+   },
+   "notes": [
+    {
+     "en": "The percentage change represents the difference in application share when a barrier is present in the advertisement compared to when it is absent, expressed as a percentage of the submission share. A percentage change between 0 and -2% was considered too small to draw meaningful conclusions.",
+     "fr": "La variation en pourcentage représente la différence entre les parts de candidatures lorsqu’un obstacle figure dans une annonce et lorsqu’il n’y figure pas, exprimée en pourcentage de la part de candidatures. Les variations en pourcentage de 0 % à -2 % ont été considérées comme trop faibles pour permettre de tirer des conclusions significatives."
+    }
+   ],
+   "siteNotes": [
+    {
+     "en": "Rows with no value are headings for the rows that follow, as in the report.",
+     "fr": "Les lignes sans valeur sont des intertitres pour les lignes qui suivent, comme dans le rapport."
+    }
+   ],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t06-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t06-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t07",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Annex D: Barriers associated with lower application shares: Persons with disabilities",
+    "fr": "Annexe D : Obstacles associés à des parts de candidatures plus faibles : Personnes en situation de handicap"
+   },
+   "notes": [
+    {
+     "en": "The percentage change represents the difference in application share when a barrier is present in the advertisement compared to when it is absent, expressed as a percentage of the submission share. A percentage change between 0 and -2% was considered too small to draw meaningful conclusions.",
+     "fr": "La variation en pourcentage représente la différence entre les parts de candidatures lorsqu’un obstacle figure dans une annonce et lorsqu’il n’y figure pas, exprimée en pourcentage de la part de candidatures. Les variations en pourcentage de 0 % à -2 % ont été considérées comme trop faibles pour permettre de tirer des conclusions significatives."
+    }
+   ],
+   "siteNotes": [
+    {
+     "en": "Rows with no value are headings for the rows that follow, as in the report.",
+     "fr": "Les lignes sans valeur sont des intertitres pour les lignes qui suivent, comme dans le rapport."
+    }
+   ],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t07-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t07-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t08",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Annex D: Barriers associated with lower application shares: Members of visible minorities",
+    "fr": "Annexe D : Obstacles associés à des parts de candidatures plus faibles : Minorités visibles"
+   },
+   "notes": [
+    {
+     "en": "The percentage change represents the difference in application share when a barrier is present in the advertisement compared to when it is absent, expressed as a percentage of the submission share. A percentage change between 0 and -2% was considered too small to draw meaningful conclusions.",
+     "fr": "La variation en pourcentage représente la différence entre les parts de candidatures lorsqu’un obstacle figure dans une annonce et lorsqu’il n’y figure pas, exprimée en pourcentage de la part de candidatures. Les variations en pourcentage de 0 % à -2 % ont été considérées comme trop faibles pour permettre de tirer des conclusions significatives."
+    }
+   ],
+   "siteNotes": [
+    {
+     "en": "Rows with no value are headings for the rows that follow, as in the report.",
+     "fr": "Les lignes sans valeur sont des intertitres pour les lignes qui suivent, comme dans le rapport."
+    }
+   ],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t08-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t08-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t09",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Annex D: Barriers associated with lower application shares: Indigenous Peoples",
+    "fr": "Annexe D : Obstacles associés à des parts de candidatures plus faibles : Autochtones"
+   },
+   "notes": [
+    {
+     "en": "The percentage change represents the difference in application share when a barrier is present in the advertisement compared to when it is absent, expressed as a percentage of the submission share. A percentage change between 0 and -2% was considered too small to draw meaningful conclusions.",
+     "fr": "La variation en pourcentage représente la différence entre les parts de candidatures lorsqu’un obstacle figure dans une annonce et lorsqu’il n’y figure pas, exprimée en pourcentage de la part de candidatures. Les variations en pourcentage de 0 % à -2 % ont été considérées comme trop faibles pour permettre de tirer des conclusions significatives."
+    }
+   ],
+   "siteNotes": [
+    {
+     "en": "Rows with no value are headings for the rows that follow, as in the report.",
+     "fr": "Les lignes sans valeur sont des intertitres pour les lignes qui suivent, comme dans le rapport."
+    }
+   ],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t09-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t09-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t10",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Annex D: Barriers associated with lower application shares: Black people",
+    "fr": "Annexe D : Obstacles associés à des parts de candidatures plus faibles : Personnes noires"
+   },
+   "notes": [
+    {
+     "en": "The percentage change represents the difference in application share when a barrier is present in the advertisement compared to when it is absent, expressed as a percentage of the submission share. A percentage change between 0 and -2% was considered too small to draw meaningful conclusions.",
+     "fr": "La variation en pourcentage représente la différence entre les parts de candidatures lorsqu’un obstacle figure dans une annonce et lorsqu’il n’y figure pas, exprimée en pourcentage de la part de candidatures. Les variations en pourcentage de 0 % à -2 % ont été considérées comme trop faibles pour permettre de tirer des conclusions significatives."
+    }
+   ],
+   "siteNotes": [
+    {
+     "en": "Rows with no value are headings for the rows that follow, as in the report.",
+     "fr": "Les lignes sans valeur sont des intertitres pour les lignes qui suivent, comme dans le rapport."
+    }
+   ],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t10-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t10-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t11",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Annex D: Barriers associated with lower application shares: Chinese people",
+    "fr": "Annexe D : Obstacles associés à des parts de candidatures plus faibles : Personnes originaires de la Chine"
+   },
+   "notes": [
+    {
+     "en": "The percentage change represents the difference in application share when a barrier is present in the advertisement compared to when it is absent, expressed as a percentage of the submission share. A percentage change between 0 and -2% was considered too small to draw meaningful conclusions.",
+     "fr": "La variation en pourcentage représente la différence entre les parts de candidatures lorsqu’un obstacle figure dans une annonce et lorsqu’il n’y figure pas, exprimée en pourcentage de la part de candidatures. Les variations en pourcentage de 0 % à -2 % ont été considérées comme trop faibles pour permettre de tirer des conclusions significatives."
+    }
+   ],
+   "siteNotes": [
+    {
+     "en": "Rows with no value are headings for the rows that follow, as in the report.",
+     "fr": "Les lignes sans valeur sont des intertitres pour les lignes qui suivent, comme dans le rapport."
+    }
+   ],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t11-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t11-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t12",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Annex D: Barriers associated with lower application shares: Non-white West Asian, North African or Arab people",
+    "fr": "Annexe D : Obstacles associés à des parts de candidatures plus faibles : Personnes non blanches d’Asie occidentale, d’Afrique du Nord ou arabes"
+   },
+   "notes": [
+    {
+     "en": "The percentage change represents the difference in application share when a barrier is present in the advertisement compared to when it is absent, expressed as a percentage of the submission share. A percentage change between 0 and -2% was considered too small to draw meaningful conclusions.",
+     "fr": "La variation en pourcentage représente la différence entre les parts de candidatures lorsqu’un obstacle figure dans une annonce et lorsqu’il n’y figure pas, exprimée en pourcentage de la part de candidatures. Les variations en pourcentage de 0 % à -2 % ont été considérées comme trop faibles pour permettre de tirer des conclusions significatives."
+    }
+   ],
+   "siteNotes": [
+    {
+     "en": "Rows with no value are headings for the rows that follow, as in the report.",
+     "fr": "Les lignes sans valeur sont des intertitres pour les lignes qui suivent, comme dans le rapport."
+    }
+   ],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t12-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t12-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t13",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Annex D: Barriers associated with lower application shares: South Asian / East Indian people",
+    "fr": "Annexe D : Obstacles associés à des parts de candidatures plus faibles : Personnes originaires de l’Asie du Sud ou de l’Inde orientale"
+   },
+   "notes": [
+    {
+     "en": "The percentage change represents the difference in application share when a barrier is present in the advertisement compared to when it is absent, expressed as a percentage of the submission share. A percentage change between 0 and -2% was considered too small to draw meaningful conclusions.",
+     "fr": "La variation en pourcentage représente la différence entre les parts de candidatures lorsqu’un obstacle figure dans une annonce et lorsqu’il n’y figure pas, exprimée en pourcentage de la part de candidatures. Les variations en pourcentage de 0 % à -2 % ont été considérées comme trop faibles pour permettre de tirer des conclusions significatives."
+    }
+   ],
+   "siteNotes": [
+    {
+     "en": "Rows with no value are headings for the rows that follow, as in the report.",
+     "fr": "Les lignes sans valeur sont des intertitres pour les lignes qui suivent, comme dans le rapport."
+    }
+   ],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t13-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t13-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t14",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Figure 4: Average percentage change of applications submitted and screened in for employment equity groups between April 1, 2018, and March 31, 2023",
+    "fr": "Figure 4 : Variation moyenne en pourcentage des candidatures soumises et présélectionnées pour les groupes visés par l’équité en matière d’emploi pour la période du 1er avril 2018 au 31 mars 2023"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t14-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t14-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t15",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Figure 5: Average percentage change of applications submitted and screened in for visible minority sub-groups between April 1, 2018, and March 31, 2023",
+    "fr": "Figure 5 : Variation moyenne en pourcentage des candidatures soumises et présélectionnées pour les sous-groupes de minorités visibles pour la période du 1er avril 2018 au 31 mars 2023"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t15-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t15-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t16",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Figure 6: Average percentage change of applications submitted and screened in for employment equity group intersections between April 1, 2018, and March 31, 2023",
+    "fr": "Figure 6 : Variation moyenne en pourcentage des candidatures soumises et présélectionnées pour les personnes appartenant à plus d’un groupe visé par l’équité en matière d’emploi (intersectionnalité) pour la période du 1er avril 2018 au 31 mars 2023"
+   },
+   "notes": [
+    {
+     "en": "The average percentage change is based on the average percentage point gap (which calculates the difference between the 5-year average screened-in share [%] and the 5-year average submitted share [%]) and calculates that percentage of average change from the average submitted share.",
+     "fr": "La variation moyenne en pourcentage est basée sur l’écart moyen en points de pourcentage (qui calcule la différence entre la part moyenne sur 5 ans des candidatures présélectionnées [%] et la part moyenne sur 5 ans des candidatures soumises [%]) et calcule ce pourcentage de changement moyen à partir de la part moyenne des candidatures soumises."
+    },
+    {
+     "en": "An average percentage change between 0 and -2% was considered too small to draw meaningful conclusions.",
+     "fr": "Les variations en pourcentage de 0 % à -2 % ont été considérées comme trop faibles pour permettre de tirer des conclusions significatives."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t16-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t16-fr.csv"
+   }
+  },
+  {
+   "id": "pa-t17",
+   "source": "pa",
+   "theme": "assessment",
+   "caption": {
+    "en": "Figure 7: Average percentage change of applications submitted and screened in for visible minority sub-groups within each employment equity group between April 1, 2018, and March 31, 2023",
+    "fr": "Figure 7 : Variation moyenne en pourcentage des candidatures soumises et présélectionnées pour les sous-groupes de minorités visibles au sein de chaque groupe visé par l’équité en matière d’emploi pour la période du 1er avril 2018 au 31 mars 2023"
+   },
+   "notes": [
+    {
+     "en": "The average percentage change is based on the average percentage point gap (which calculates the difference between the 5-year average screened-in share [%] and the 5-year average submitted share [%]) and calculates that percentage of average change from the average submitted share.",
+     "fr": "La variation moyenne en pourcentage est basée sur l’écart moyen en points de pourcentage (qui calcule la différence entre la part moyenne sur 5 ans des candidatures présélectionnées [%] et la part moyenne sur 5 ans des candidatures soumises [%]) et calcule ce pourcentage de changement moyen à partir de la part moyenne des candidatures soumises."
+    },
+    {
+     "en": "An average percentage change between 0 and -2% was considered too small to draw meaningful conclusions.",
+     "fr": "Les variations en pourcentage de 0 % à -2 % ont été considérées comme trop faibles pour permettre de tirer des conclusions significatives."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t17-en.csv",
+    "fr": "data/psc-evidence/pre-assessment-audit/psc-audit-access-pre-assessment-t17-fr.csv"
+   }
+  },
+  {
+   "id": "gc0305-02",
+   "source": "gc0305",
+   "theme": "assessment",
+   "caption": {
+    "en": "Table 2: Employment equity group representation rates following each stage of the recruitment process",
+    "fr": "Tableau 2 : Taux de représentation des groupes visés par l’équité en matière d’emploi après chaque étape du processus de recrutement"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/recruitment-audit-gc-0305/02-table2-ee-representation-by-stage-en.csv",
+    "fr": "data/psc-evidence/recruitment-audit-gc-0305/02-table2-ee-representation-by-stage-fr.csv"
+   }
+  },
+  {
+   "id": "gc0305-03",
+   "source": "gc0305",
+   "theme": "assessment",
+   "caption": {
+    "en": "Table 7: Visible minority sub-group members’ representation following each stage of the recruitment process",
+    "fr": "Tableau 7 : Taux de représentation des membres des sous-groupes de minorités visibles après chaque étape du processus de recrutement"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/recruitment-audit-gc-0305/03-table7-vm-subgroups-by-stage-en.csv",
+    "fr": "data/psc-evidence/recruitment-audit-gc-0305/03-table7-vm-subgroups-by-stage-fr.csv"
+   }
+  },
+  {
+   "id": "gc0305-04",
+   "source": "gc0305",
+   "theme": "assessment",
+   "caption": {
+    "en": "Table 8 (Annex B): Numbers of applications in audit sample by employment equity group and visible minority sub-group following each stage of the external advertised appointment process",
+    "fr": "Tableau 8 (Annexe B) : Nombre de demandes de l’échantillon de vérification ayant été présentées par un membre d’un groupe visé par l’équité en matière d’emploi ou un sous-groupe de minorités visibles, après chaque étape d’un processus de nomination externe annoncé"
+   },
+   "notes": [
+    {
+     "en": "Other visible minority sub-groups were included in the audit sample, but the numbers were too small to allow for separate reporting.",
+     "fr": "D’autres sous-groupes de minorités visibles furent inclus dans l’échantillon de vérification mais les nombres étaient trop petits pour permettre de rapporter sur ceux-ci de façon distincte."
+    },
+    {
+     "en": "Data on women are based on the number of applicants who identified their gender in their Public Service Resourcing System profile or from the federal government pay system, if available.",
+     "fr": "Les données sur les femmes sont fondées sur le nombre de postulants ayant indiqué leur genre dans leur profil du Système de ressourcement de la fonction publique, ou dans le système de paye du gouvernement fédéral, lorsque ces données sont disponibles."
+    },
+    {
+     "en": "Data on employment equity status were drawn from a combination of voluntary self-declaration of employment equity membership provided by individuals as part of their Public Service Resourcing System application, as well as self-identification of employment equity membership voluntarily provided by individuals upon appointment to the public service.",
+     "fr": "Les données sur l’appartenance des postulants à un groupe visé par l’équité en matière d’emploi proviennent d’une combinaison de la déclaration volontaire des individus dans la demande d’emploi qu’ils ont transmise dans le Système de ressourcement de la fonction publique, et de la déclaration volontaire des individus au moment de leur nomination à la fonction publique."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/recruitment-audit-gc-0305/04-table8-annex-b-application-counts-en.csv",
+    "fr": "data/psc-evidence/recruitment-audit-gc-0305/04-table8-annex-b-application-counts-fr.csv"
+   }
+  },
+  {
+   "id": "gc0305-05",
+   "source": "gc0305",
+   "theme": "assessment",
+   "caption": {
+    "en": "Table 9 (Annex B): Representation rates of applications in audit sample by employment equity group and visible minority sub-group following each stage of the external advertised appointment process",
+    "fr": "Tableau 9 (Annexe B) : Taux de représentation des demandes à partir de l’échantillon de vérification, selon le groupe visé par l’équité en matière d’emploi ou le sous-groupe de minorités visibles, après chaque étape d’un processus de nomination externe annoncé"
+   },
+   "notes": [
+    {
+     "en": "Numbers will not add to 100% as an application can belong to more than one employment equity group including visible minority sub-groups.",
+     "fr": "Les nombres ne totalisent pas 100 %, car certaines demandes d’emploi sont présentées par des personnes appartenant à plus d’un groupe visé par l’équité en matière d’emploi, y compris les sous-groupes de minorités visibles."
+    },
+    {
+     "en": "Data on women are based on the number of applicants who identified their gender in their Public Service Resourcing System profile or from the federal government pay system, if available.",
+     "fr": "Les données sur les femmes sont fondées sur le nombre de postulants ayant indiqué leur genre dans leur profil du Système de ressourcement de la fonction publique, ou dans le système de paye du gouvernement fédéral, lorsque ces données sont disponibles."
+    },
+    {
+     "en": "Data on employment equity status were drawn from a combination of voluntary self-declaration of employment equity membership provided by individuals as part of their Public Service Resourcing System application, as well as self-identification of employment equity membership voluntarily provided by individuals upon appointment to the public service.",
+     "fr": "Les données sur l’appartenance des postulants à un groupe visé par l’équité en matière d’emploi proviennent d’une combinaison de la déclaration volontaire des individus dans la demande d’emploi qu’ils ont transmise dans le Système de ressourcement de la fonction publique, et de la déclaration volontaire des individus au moment de leur nomination à la fonction publique."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/recruitment-audit-gc-0305/05-table9-annex-b-representation-rates-en.csv",
+    "fr": "data/psc-evidence/recruitment-audit-gc-0305/05-table9-annex-b-representation-rates-fr.csv"
+   }
+  },
+  {
+   "id": "ar-13",
+   "source": "ar",
+   "theme": "appointments",
+   "caption": {
+    "en": "Annex 4: Indigenous Peoples: Share of non-advertised appointments compared to workforce availability, by fiscal year",
+    "fr": "Annexe 4 : Autochtones : proportion de nominations non annoncées par rapport à la disponibilité dans la population active, par exercice financier"
+   },
+   "notes": [
+    {
+     "en": "Non-advertised appointments in the charts in this annex include external hires, promotions and acting appointments of 4 months or more.",
+     "fr": "Les nominations non annoncées présentées dans les tableaux de la présente annexe comprennent les embauches externes, les promotions et les nominations intérimaires de 4 mois ou plus."
+    },
+    {
+     "en": "Employment equity data for fiscal year 2025 to 2026 is not yet available due to the time required to validate and integrate self-identification data. For this reason, data is presented up to 2024 to 2025, the most recent available fiscal year.",
+     "fr": "Les données sur l’équité en matière d’emploi pour l’exercice financier 2025 à 2026 ne sont pas encore disponibles en raison du temps nécessaire pour valider et intégrer les données de l’auto-identification. Par conséquent, les données sont présentées jusqu’à l’exercice financier 2024 à 2025, soit le plus récent disponible."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/annual-report-2025-26/13-annex4-indigenous-non-advertised-en.csv",
+    "fr": "data/psc-evidence/annual-report-2025-26/13-annex4-indigenous-non-advertised-fr.csv"
+   }
+  },
+  {
+   "id": "ar-14",
+   "source": "ar",
+   "theme": "appointments",
+   "caption": {
+    "en": "Annex 4: Persons with disabilities: Share of non-advertised appointments compared to workforce availability, by fiscal year",
+    "fr": "Annexe 4 : Personnes en situation de handicap : proportion de nominations non annoncées par rapport à la disponibilité dans la population active, par exercice financier"
+   },
+   "notes": [
+    {
+     "en": "Non-advertised appointments in the charts in this annex include external hires, promotions and acting appointments of 4 months or more.",
+     "fr": "Les nominations non annoncées présentées dans les tableaux de la présente annexe comprennent les embauches externes, les promotions et les nominations intérimaires de 4 mois ou plus."
+    },
+    {
+     "en": "Employment equity data for fiscal year 2025 to 2026 is not yet available due to the time required to validate and integrate self-identification data. For this reason, data is presented up to 2024 to 2025, the most recent available fiscal year.",
+     "fr": "Les données sur l’équité en matière d’emploi pour l’exercice financier 2025 à 2026 ne sont pas encore disponibles en raison du temps nécessaire pour valider et intégrer les données de l’auto-identification. Par conséquent, les données sont présentées jusqu’à l’exercice financier 2024 à 2025, soit le plus récent disponible."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/annual-report-2025-26/14-annex4-pwd-non-advertised-en.csv",
+    "fr": "data/psc-evidence/annual-report-2025-26/14-annex4-pwd-non-advertised-fr.csv"
+   }
+  },
+  {
+   "id": "ar-15",
+   "source": "ar",
+   "theme": "appointments",
+   "caption": {
+    "en": "Annex 4: Members of visible minorities: Share of non-advertised appointments compared to workforce availability, by fiscal year",
+    "fr": "Annexe 4 : Minorités visibles : proportion de nominations non annoncées par rapport à la disponibilité dans la population active, par exercice financier"
+   },
+   "notes": [
+    {
+     "en": "Non-advertised appointments in the charts in this annex include external hires, promotions and acting appointments of 4 months or more.",
+     "fr": "Les nominations non annoncées présentées dans les tableaux de la présente annexe comprennent les embauches externes, les promotions et les nominations intérimaires de 4 mois ou plus."
+    },
+    {
+     "en": "Employment equity data for fiscal year 2025 to 2026 is not yet available due to the time required to validate and integrate self-identification data. For this reason, data is presented up to 2024 to 2025, the most recent available fiscal year.",
+     "fr": "Les données sur l’équité en matière d’emploi pour l’exercice financier 2025 à 2026 ne sont pas encore disponibles en raison du temps nécessaire pour valider et intégrer les données de l’auto-identification. Par conséquent, les données sont présentées jusqu’à l’exercice financier 2024 à 2025, soit le plus récent disponible."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/annual-report-2025-26/15-annex4-visible-minorities-non-advertised-en.csv",
+    "fr": "data/psc-evidence/annual-report-2025-26/15-annex4-visible-minorities-non-advertised-fr.csv"
+   }
+  },
+  {
+   "id": "ar-16",
+   "source": "ar",
+   "theme": "appointments",
+   "caption": {
+    "en": "Annex 4: Women: Share of non-advertised appointments compared to workforce availability, by fiscal year",
+    "fr": "Annexe 4 : Femmes : proportion de nominations non annoncées par rapport à la disponibilité dans la population active, par exercice financier"
+   },
+   "notes": [
+    {
+     "en": "Non-advertised appointments in the charts in this annex include external hires, promotions and acting appointments of 4 months or more.",
+     "fr": "Les nominations non annoncées présentées dans les tableaux de la présente annexe comprennent les embauches externes, les promotions et les nominations intérimaires de 4 mois ou plus."
+    },
+    {
+     "en": "Employment equity data for fiscal year 2025 to 2026 is not yet available due to the time required to validate and integrate self-identification data. For this reason, data is presented up to 2024 to 2025, the most recent available fiscal year.",
+     "fr": "Les données sur l’équité en matière d’emploi pour l’exercice financier 2025 à 2026 ne sont pas encore disponibles en raison du temps nécessaire pour valider et intégrer les données de l’auto-identification. Par conséquent, les données sont présentées jusqu’à l’exercice financier 2024 à 2025, soit le plus récent disponible."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/annual-report-2025-26/16-annex4-women-non-advertised-en.csv",
+    "fr": "data/psc-evidence/annual-report-2025-26/16-annex4-women-non-advertised-fr.csv"
+   }
+  },
+  {
+   "id": "ar-19",
+   "source": "ar",
+   "theme": "appointments",
+   "caption": {
+    "en": "Annex 6: Investigation requests and outcomes, by fiscal year",
+    "fr": "Annexe 6 : Demandes d’enquête et résultats, par exercice financier"
+   },
+   "notes": [
+    {
+     "en": "The numbers may include cases initiated in previous fiscal years.",
+     "fr": "Il est possible que les chiffres comprennent des cas initiés au cours des exercices financiers précédents."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/annual-report-2025-26/19-annex6-investigation-requests-outcomes-en.csv",
+    "fr": "data/psc-evidence/annual-report-2025-26/19-annex6-investigation-requests-outcomes-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t01",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 1: Difference in promotion rates by employment equity groups relative to their comparators (from April 1 to March 31 for each period reported)",
+    "fr": "Tableau 1 : Écart dans les taux de promotion selon les groupes visés par l’équité en matière d’emploi par rapport à leurs groupes de comparaison (du 1er avril au 31 mars pour chaque période déclarée)"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t01-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t01-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t02",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 2: Number of observations for each period",
+    "fr": "Tableau 2 : Nombre d’observations pour chaque période"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t02-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t02-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t03",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 3: Difference in promotion rates by employment equity groups relative to their comparators (from April 1 to March 31 for each period reported)",
+    "fr": "Tableau 3 : Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi par rapport à leurs groupes de comparaison (du 1er avril au 31 mars pour chaque période visée)"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t03-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t03-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t04",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 4: Difference in promotion rates by employment equity groups relative to their comparators - Administrative Support (from April 1 to March 31 for each period reported)",
+    "fr": "Tableau 4 : Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi, par rapport à leurs groupes de comparaison - Soutien administratif (du 1er avril au 31 mars pour chaque période visée)"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t04-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t04-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t05",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 5: Difference in promotion rates by employment equity groups relative to their comparators - Administrative and Foreign Services (from April 1 to March 31 for each period reported)",
+    "fr": "Tableau 5 : Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi, par rapport à leurs groupes de comparaison - Administration et service extérieur (du 1er avril au 31 mars pour chaque période visée)"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t05-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t05-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t06",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 6: Difference in promotion rates by employment equity groups relative to their comparators - Operational (from April 1 to March 31 for each period reported)",
+    "fr": "Tableau 6 : Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi, par rapport à leurs groupes de comparaison - Services de l’exploitation (du 1er avril au 31 mars pour chaque période visée)"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t06-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t06-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t07",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 7: Difference in promotion rates by employment equity groups relative to their comparators - Scientific and Professional (from April 1 to March 31 for each period reported)",
+    "fr": "Tableau 7 : Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi, par rapport à leurs groupes de comparaison - Scientifique et professionnel (du 1er avril au 31 mars pour chaque période visée)"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t07-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t07-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t08",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 8: Difference in promotion rates by employment equity groups relative to their comparators - Technical (from April 1 to March 31 for each period reported)",
+    "fr": "Tableau 8 : Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi, par rapport à leurs groupes de comparaison - Technique (du 1er avril au 31 mars pour chaque période visée)"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t08-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t08-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t09",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 9: Difference in promotion rates by employment equity groups relative to their comparators - Promotions within the EX group (from April 1 to March 31 for each period reported)",
+    "fr": "Tableau 9 : Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi, par rapport à leurs groupes de comparaison - Promotions au sein du groupe de la direction (EX) (du 1er avril au 31 mars pour chaque période visée)"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t09-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t09-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t10",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 10: Difference in promotion rates by employment equity groups relative to their comparators - Promotions from EX-minus-1 level to the EX group and EX-equivalent (from April 1 to March 31 for each period reported)",
+    "fr": "Tableau 10 : Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi, par rapport à leurs groupes de comparaison - Promotions du niveau EX moins 1 au niveau EX ou à des postes de niveau équivalent (du 1er avril au 31 mars pour chaque période visée)"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t10-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t10-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t11",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 11: Difference in promotion rates by employment equity groups relative to their comparators - Promotions from the EX-minus-1 level solely to the EX group (from April 1 to March 31 for each period reported)",
+    "fr": "Tableau 11 : Différence entre les taux de promotion selon les groupes visés par l’équité en matière d’emploi, par rapport à leurs groupes de comparaison - Promotions du niveau EX moins 1 au groupe EX uniquement (du 1er avril au 31 mars pour chaque période visée)"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t11-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t11-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t12",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 12a: Intersectionality: Relative promotion rates of employment equity groups as compared to their comparators conditioned on other employment equity groups (from April 1, 2010, to March 31, 2023)",
+    "fr": "Tableau 12a : Intersectionnalité : taux de promotion relatifs des groupes visés par l’équité en matière d’emploi, comparativement à leurs groupes de comparaison, conditionnés aux autres groupes visés par l’équité en matière d’emploi (du 1er avril 2010 au 31 mars 2023)"
+   },
+   "notes": [
+    {
+     "en": "The original interaction model included multiple 2way interactions for each employment equity group. This led to more than 20 000 relative promotion rates to analyze. To cite actual relative promotions rates as displayed in Table 2 meant executing the model considering only one 2way interaction at a time.",
+     "fr": "Le modèle d’interaction initial comprenait plusieurs interactions bilatérales pour chaque groupe visé par l’équité en matière d’emploi. Ce fait a donné lieu à plus de 20 000 taux de promotion relatifs à analyser. Pour pouvoir citer les taux de promotion relatifs réels, comme ils figurent dans le tableau 2, nous avons exécuté le modèle en prenant en considération uniquement une interaction bilatérale à la fois."
+    },
+    {
+     "en": "Empty cells in the table are due to one of the following:",
+     "fr": "Les cellules vides dans le tableau s’expliquent par une des raisons suivantes :",
+     "items": {
+      "en": [
+       "there were no interactions to cite (for example, visible minority groups as compared to non-visible minority groups conditions on visible minority groups)",
+       "interactions between 2 employment equity groups intuitively would lead to small numbers (for example, Indigenous Peoples and persons with disabilities)",
+       "interactions that were not included in the main interaction model (for example, region by first official language)"
+      ],
+      "fr": [
+       "Aucune interaction n’a été observée (par exemple, groupes de minorités visibles comparativement aux groupes qui ne sont pas des minorités visibles conditionnés à l’appartenance à des groupes de minorités visibles).",
+       "Les interactions entre deux groupes visés par l’équité en matière d’emploi aboutiraient intuitivement à des nombres peu élevés (pour les Autochtones et les personnes en situation de handicap, par exemple).",
+       "Les interactions qui n’ont pas été prises en compte dans le modèle des interactions principales (représentation régionale selon la première langue officielle, par exemple)."
+      ]
+     }
+    }
+   ],
+   "siteNotes": [
+    {
+     "en": "A period (.) marks an empty cell, as published.",
+     "fr": "Un point (.) indique une cellule vide, comme dans la publication."
+    }
+   ],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t12-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t12-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t13",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 12b: Intersectionality: Relative promotion rates of employment equity groups as compared to their comparators conditioned on other employment equity groups (from April 1, 2010, to March 31, 2023)",
+    "fr": "Tableau 12b : Intersectionnalité : taux de promotion relatifs des groupes visés par l’équité en matière d’emploi comparativement à leurs groupes de comparaison, conditionnés aux autres groupes visés par l’équité en matière d’emploi (du 1er avril 2010 au 31 mars 2023)"
+   },
+   "notes": [
+    {
+     "en": "The original interaction model included multiple 2way interactions for each employment equity group. This led to more than 20 000 relative promotion rates to analyze. To cite actual relative promotions rates as displayed in Table 2 meant executing the model considering only one 2way interaction at a time.",
+     "fr": "Le modèle d’interaction initial comprenait plusieurs interactions bilatérales pour chaque groupe visé par l’équité en matière d’emploi. Ce fait a donné lieu à plus de 20 000 taux de promotion relatifs à analyser. Pour pouvoir citer les taux de promotion relatifs réels, comme ils figurent dans le tableau 2, nous avons exécuté le modèle en prenant en considération uniquement une interaction bilatérale à la fois."
+    },
+    {
+     "en": "Empty cells in the table are due to one of the following:",
+     "fr": "Les cellules vides dans le tableau s’expliquent par une des raisons suivantes :",
+     "items": {
+      "en": [
+       "there were no interactions to cite (for example, visible minority groups as compared to non-visible minority groups conditions on visible minority groups)",
+       "interactions between 2 employment equity groups intuitively would lead to small numbers (for example, Indigenous Peoples and persons with disabilities)",
+       "interactions that were not included in the main interaction model (for example, region by first official language)"
+      ],
+      "fr": [
+       "Aucune interaction n’a été observée (par exemple, groupes de minorités visibles comparativement aux groupes qui ne sont pas des minorités visibles conditionnés à l’appartenance à des groupes de minorités visibles).",
+       "Les interactions entre deux groupes visés par l’équité en matière d’emploi aboutiraient intuitivement à des nombres peu élevés (pour les Autochtones et les personnes en situation de handicap, par exemple).",
+       "Les interactions qui n’ont pas été prises en compte dans le modèle des interactions principales (représentation régionale selon la première langue officielle, par exemple)."
+      ]
+     }
+    }
+   ],
+   "siteNotes": [
+    {
+     "en": "A period (.) marks an empty cell, as published.",
+     "fr": "Un point (.) indique une cellule vide, comme dans la publication."
+    }
+   ],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t13-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t13-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t14",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 13: Intersectionality: Relative promotion rates of employment equity groups as compared to their comparators conditioned on non-employment equity auxiliary variables (from April 1, 2010, to March 31, 2023)",
+    "fr": "Tableau 13 : Intersectionnalité : Taux de promotion relatifs des groupes visés par l’équité en matière d’emploi comparativement à leurs groupes de comparaison, conditionnés à des variables auxiliaires non liées à l’équité en matière d’emploi (du 1er avril 2010 au 31 mars 2023)"
+   },
+   "notes": [
+    {
+     "en": "The original interaction model included multiple 2way interactions for each employment equity group. This led to more than 20 000 relative promotion rates to analyze. To cite actual relative promotions rates as displayed in Table 2 meant executing the model considering only one 2way interaction at a time.",
+     "fr": "Le modèle d’interaction initial comprenait plusieurs interactions bilatérales pour chaque groupe visé par l’équité en matière d’emploi. Ce fait a donné lieu à plus de 20 000 taux de promotion relatifs à analyser. Pour pouvoir citer les taux de promotion relatifs réels, comme ils figurent dans le tableau 2, nous avons exécuté le modèle en prenant en considération uniquement une interaction bilatérale à la fois."
+    },
+    {
+     "en": "Empty cells in the table are due to one of the following:",
+     "fr": "Les cellules vides dans le tableau s’expliquent par une des raisons suivantes :",
+     "items": {
+      "en": [
+       "there were no interactions to cite (for example, visible minority groups as compared to non-visible minority groups conditions on visible minority groups)",
+       "interactions between 2 employment equity groups intuitively would lead to small numbers (for example, Indigenous Peoples and persons with disabilities)",
+       "interactions that were not included in the main interaction model (for example, region by first official language)"
+      ],
+      "fr": [
+       "Aucune interaction n’a été observée (par exemple, groupes de minorités visibles comparativement aux groupes qui ne sont pas des minorités visibles conditionnés à l’appartenance à des groupes de minorités visibles).",
+       "Les interactions entre deux groupes visés par l’équité en matière d’emploi aboutiraient intuitivement à des nombres peu élevés (pour les Autochtones et les personnes en situation de handicap, par exemple).",
+       "Les interactions qui n’ont pas été prises en compte dans le modèle des interactions principales (représentation régionale selon la première langue officielle, par exemple)."
+      ]
+     }
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t14-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t14-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t15",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 14: Representation of employment equity groups among applicants, as compared to population and promotions (indeterminate tenure), all departments and agencies under the Public Service Employment Act (from April 1 to March 31 for each period reported)",
+    "fr": "Tableau 14 : Représentation des groupes visés par l’équité en matière d’emploi parmi les postulants, comparativement à l’effectif et aux promotions (à un poste pour une période indéterminée), pour l’ensemble des ministères et organismes assujettis à la Loi sur l’emploi dans la fonction publique (du 1er avril au 31 mars pour chaque période visée)"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t15-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t15-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t16",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 15: Groups categorized as Executive Equivalent and Executive Minus 1",
+    "fr": "Tableau 15 : Groupes de catégorie professionnelle équivalents à la direction (EX) et EX moins 1"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t16-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t16-fr.csv"
+   }
+  },
+  {
+   "id": "fy-t17",
+   "source": "fy",
+   "theme": "promotion",
+   "caption": {
+    "en": "Table 16: Groups in occupational categories",
+    "fr": "Tableau 16 : Groupes dans les catégories professionnelles"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t17-en.csv",
+    "fr": "data/psc-evidence/promotion-rate-five-year-update/psc-ee-promotion-rate-5yr-update-2024-t17-fr.csv"
+   }
+  },
+  {
+   "id": "ar-02",
+   "source": "ar",
+   "theme": "representation",
+   "caption": {
+    "en": "Annex 1: Share of public servants working in and outside the National Capital Region, as of March 31, for each fiscal year",
+    "fr": "Annexe 1 : Proportion des fonctionnaires travaillant dans la région de la capitale nationale ou à l’extérieur de cette région en date du 31 mars, par exercice financier"
+   },
+   "notes": [],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/annual-report-2025-26/02-annex1-ncr-share-by-fiscal-year-en.csv",
+    "fr": "data/psc-evidence/annual-report-2025-26/02-annex1-ncr-share-by-fiscal-year-fr.csv"
+   }
+  },
+  {
+   "id": "gc0305-01",
+   "source": "gc0305",
+   "theme": "representation",
+   "caption": {
+    "en": "Table 1: 2018-2019 workforce availability and core public administration representation",
+    "fr": "Tableau 1 : Disponibilité au sein de la population active et représentation dans l’administration publique centrale en 2018-2019"
+   },
+   "notes": [
+    {
+     "en": "For the core public administration, workforce availability refers to the estimated availability of people in designated employment equity groups as a percentage of the workforce population. It is based on the population of Canadian citizens who are active in the workforce and who work in occupations that correspond to occupations in the core public administration. Availability is estimated from Census data, and estimates for persons with disabilities are derived from data, also collected by Statistics Canada, in the Canadian Survey on Disability.",
+     "fr": "Dans l’administration publique centrale, la disponibilité au sein de la population active signifie la disponibilité estimée des membres des groupes visés par l’équité en matière d’emploi proportionnellement à la population active. Elle est basée sur la population de citoyens canadiens qui font partie de la population active et qui exercent des professions correspondant aux professions présentes dans l’administration publique centrale. L’estimation de la disponibilité est basée sur les données du Recensement et les estimations relatives aux personnes en situation de handicap proviennent des données de l’Enquête canadienne sur l’incapacité, elles aussi recueillies par Statistique Canada."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/psc-evidence/recruitment-audit-gc-0305/01-table1-wfa-cpa-representation-2018-2019-en.csv",
+    "fr": "data/psc-evidence/recruitment-audit-gc-0305/01-table1-wfa-cpa-representation-2018-2019-fr.csv"
+   }
+  }
+ ]
+}
