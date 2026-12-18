@@ -1163,3 +1163,7 @@ Render count on 202 shared-shell pages, main `fe53db4` against this change: tabl
 ### W-012 / CAP-038: Wave 13 part B, PSC studies on the PSC profile (2026-12-17)
 
 55 tables in English and French from four PSC publications (annual report 2025 to 2026, pre-assessment audit, five-year promotion rate update, GC-0305), grouped by recruitment, assessment, appointments, promotion and representation. Details, clean-ups and limitations: `docs/project-inventory/psc-evidence-wave13-release-2026-12-17.md`. Remaining Wave 13: TBS accessibility plan and Better Accommodation summary, OAG accessibility audit findings.
+
+### W-012 / CAP-038: Wave 13 part C, OAG accessibility audit and TBS accessibility plan (2026-12-17)
+
+7 organization tables (OAG GC-0461, each organization's own figures only) and the TBS plan's Appendix B (GC-0462) in English and French on 7 profiles. GC-0463 stays held. Details and the register reconciler fix: `docs/project-inventory/access-evidence-wave13-release-2026-12-17.md`.

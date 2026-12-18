@@ -353,8 +353,10 @@ def main():
         same = sizes.get(size, []) if size and size > 400 else []
         if hosted and not verified and any(p in hosted for p, _ in same):
             verified = 'exact-size-' + next(h for p, h in same if p in hosted)
-        if not hosted and not verified and len(same) == 1:
+        stored_copy = any(f.get('path') or f.get('branch') == 'pses-data' for f in gaps.get(e['id'], []))
+        if not hosted and not verified and len(same) == 1 and not stored_copy:
             # One hosted file has exactly the register's byte count: that file is the copy.
+            # An entry with its own stored copy is identified by that copy, not by a size coincidence.
             path, how = same[0]
             hosted = [path]
             verified = 'exact-size-' + how
