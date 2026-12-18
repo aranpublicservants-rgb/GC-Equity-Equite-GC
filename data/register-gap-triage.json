@@ -472,31 +472,7 @@
    "departmental": 0
   },
   {
-   "id": "GC-0054",
-   "family": "PSES",
-   "name": "PSES 2022-23",
-   "period": "2022-23",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0056",
-   "family": "PSES",
-   "name": "PSES 2022-23",
-   "period": "2022-23",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0057",
    "family": "PSES",
    "name": "PSES 2022-23",
    "period": "2022-23",
@@ -1393,7 +1369,29 @@
    "departmental": 0
   },
   {
+   "id": "GC-0054",
+   "family": "PSES",
+   "name": "PSES 2022-23",
+   "period": "2022-23",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 0
+  },
+  {
    "id": "GC-0055",
+   "family": "PSES",
+   "name": "PSES 2022-23",
+   "period": "2022-23",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0057",
    "family": "PSES",
    "name": "PSES 2022-23",
    "period": "2022-23",
