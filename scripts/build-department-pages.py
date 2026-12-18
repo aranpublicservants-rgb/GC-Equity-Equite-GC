@@ -509,7 +509,9 @@ for rec in cross['organizations']:
  if slug=='national-research-council-of-canada':
   reviewed=(folder/'index.html').read_text()
   for key in ('who-works','qui-travaille','hiring','embauche'):
-   pattern=r'<section aria-labelledby="'+re.escape(key)+r'">[\s\S]*?</section>'
+   # Top-level sections start on their own lines; nested evidence blocks
+   # can contain many closing section tags, so match the next peer instead.
+   pattern=r'(?m)^<section aria-labelledby="'+re.escape(key)+r'">[\s\S]*?</section>(?=\n<section aria-labelledby=|\n</article>)'
    original=re.findall(pattern,reviewed)
    assert len(original)==1 and len(re.findall(pattern,body))==1,(slug,key,'reviewed section missing or ambiguous')
    body=re.sub(pattern,lambda _:original[0],body,count=1)
