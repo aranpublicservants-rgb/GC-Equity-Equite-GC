@@ -130,6 +130,6 @@ if(typeof document!=='undefined')(()=>{
    select.addEventListener('change',()=>{key=select.value;refresh();});
    filter.addEventListener('change',()=>{topic=filter.value;refresh();});
   }
-  refresh();setupDetails();for(const r of roots){const previous=r.closest('article > section')?.querySelector('.dfo-evidence-snapshot');if(previous&&!previous.contains(document.getElementById(location.hash.slice(1))))previous.hidden=true;}
+  refresh();setupDetails();
  }).catch(()=>roots.forEach(r=>r.querySelector('[role=status]').textContent=r.dataset.dfoReader==='fr'?'L’explorateur n’a pas pu se charger. Les tableaux d’origine demeurent accessibles ci-dessous.':'The reader could not load. The original tables remain available below.'));
 })();
