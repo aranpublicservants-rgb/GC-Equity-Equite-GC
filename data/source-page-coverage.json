@@ -12033,12 +12033,15 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 79,
+   "integratedPages": 80,
    "departmentProfiles": 77,
    "pages": {
     "Integrated": [
      "organizations.html",
      "staffing.html"
+    ],
+    "Integrated (dedicated)": [
+     "isc/index.html"
     ],
     "Citation only": [
      "equity-history/index.html",
