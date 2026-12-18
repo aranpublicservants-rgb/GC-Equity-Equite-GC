@@ -413,6 +413,32 @@ def content(s,d,l,sections):
   return '<ul>'+''.join('<li>'+B(en,fr)+'</li>' for en,fr in [('Headcounts, employment equity populations, FTEs, PSES rounded responses and staffing weighted totals are different measures.','Les effectifs, les populations d’équité, les ETP, les réponses arrondies du SAFF et les totaux pondérés de dotation sont des mesures différentes.'),('X, x, *, -1, blank and 9999 follow their source definitions. Missing and suppressed cells are never zero.','X, x, *, -1, une case vide et 9999 suivent les définitions de leur source. Les cellules manquantes et supprimées ne valent jamais zéro.'),('Groups can overlap. Do not add subgroup counts or reconstruct suppressed cells.','Les groupes peuvent se chevaucher. N’additionnez pas les sous-groupes et ne reconstituez pas les cellules supprimées.'),('The disability subgroup table is dated 2024; other subgroup or representation tables may be dated 2025. Keep their years and populations distinct.','Le tableau des sous-groupes liés au handicap date de 2024; d’autres tableaux peuvent dater de 2025. Gardez les années et populations distinctes.'),('A plan describes intended work. A self-assessment describes the organization’s reported progress. Compare each with measured outcomes.','Un plan décrit les travaux prévus. Une autoévaluation décrit les progrès déclarés par l’organisme. Comparez chaque document aux résultats mesurés.'),('Only explicit source labels are matched. A predecessor, combined entity, national total or other employer cannot fill missing results.','Seuls les libellés explicites sont associés. Un prédécesseur, une entité regroupée, un total national ou un autre employeur ne remplace pas un résultat manquant.')])+'</ul>'+sources(l,[source['tbs'],source['overall'],source['staffing']])
  raise ValueError(key)
 
+def health_reviewed_layout(key, fresh, l, prior):
+ # Transform freshly generated metrics. Only the two non-builder mounts are retained.
+ def before_table(caption):
+  marker='<caption>'+caption+'</caption>'
+  assert fresh.count(marker)==1,(l,key,caption,'reviewed archive header changed')
+  at=fresh.rfind('<div class="table-scroll"',0,fresh.index(marker))
+  assert at>=0,(l,key,caption,'reviewed archive wrapper missing')
+  return at
+ if key in ('who-works','experience'):
+  if key=='who-works':
+   caption=L(l,'Published representation by year','Représentation publiée par année')
+   title_=L(l,'More workforce evidence','Autres données sur l’effectif')
+  else:
+   caption=L(l,'Overall survey comparison, 2022 and 2024','Comparaison du sondage global, 2022 et 2024')
+   title_=L(l,'Compare all respondents in 2022 and 2024','Comparer l’ensemble des répondants en 2022 et en 2024')
+  at=before_table(caption)
+  return fresh[:at]+'<details><summary>'+title_+'</summary>'+fresh[at:]+'</details>'
+ if key=='hiring':
+  black=re.findall(r'<div class="dp-black-staffing-comparison" id="black-staffing-2025-department-'+l+r'">[\s\S]*?<p class="source">[\s\S]*?</p></div>',prior)
+  postings=re.findall(r'<section data-gc0252-snapshot="'+l+r'"[\s\S]*?</section>',prior)
+  assert len(black)==len(postings)==1,(l,key,'reviewed source mount missing or ambiguous')
+  caption=L(l,'Appointments by equity self-identification','Nominations selon l’auto-identification aux fins de l’équité')
+  at=before_table(caption)
+  return fresh[:at]+black[0]+fresh[at:]+postings[0]
+ return fresh
+
 base=(R/'dfo/index.html').read_text();header=base[:base.index('<main id="main"')]
 header=re.sub(r'<script[^>]*src="[^"]+"[^>]*></script>','',header)
 header=header.replace('href="site.css"','href="../assets/department-page.css"')
@@ -431,7 +457,13 @@ for rec in cross['organizations']:
  name=rec['en'];slug=special.get(name) or short.get(name) or re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',name).encode('ascii','ignore').decode().lower()).strip('-')[:100]
  if slug in used:slug+='-'+hashlib.sha256(name.encode()).hexdigest()[:8]
  used.add(slug);rec=dict(rec,id=slug,path=slug+'/')
- d=record(rec);sections=available_sections(d);d['sections']=[s['id'] for s in sections]
+ d=record(rec);sections=available_sections(d)
+ if slug=='health-canada':
+  reviewed='at-a-glance who-works hiring branches experience harassment accommodation promised planned accessibility-plan recourse missing actions data-library data-guide publications requests sources'.split()
+  by_id={s['id']:s for s in sections}
+  assert sorted(by_id)==sorted(reviewed),(slug,'reviewed section membership changed')
+  sections=[by_id[key] for key in reviewed]
+ d['sections']=[s['id'] for s in sections]
  entry={'id':slug,'en':name,'fr':rec['fr'],'path':slug+'/','aliases':rec['datasetNames'],'sections':d['sections'],'specialized':name in special,'catalogueCount':d['catalogueCount']}
  if name in special:
   special_html=(R/slug/'index.html').read_text()
@@ -464,7 +496,10 @@ for rec in cross['organizations']:
   opts=''.join('<option value="'+ident(s['id'])+'">'+E(title(s,d,l))+'</option>' for s in sections)
   body+='<div id="lang-'+l+'" lang="'+l+'"'+(' hidden' if fr else '')+'><div class="page-heading"><div class="container"><p class="eyebrow">GC Equity · '+L(l,'Department profile','Profil ministériel')+'</p><h1>'+E(d[l])+'</h1><p>'+L(l,'Workforce, employee experiences and published commitments','Effectif, expérience du personnel et engagements publiés')+'</p><p>'+link('../index.html?org='+quote(name)+'&view=table&lang='+l,L(l,'Back to this organization’s comparison tables','Retour aux tableaux comparatifs de cet organisme'))+'</p></div></div><div class="container"><div class="dp-selectors"><label>'+L(l,'Department or agency','Ministère ou organisme')+'<select class="dp-organization" aria-label="'+L(l,'Department or agency','Ministère ou organisme')+'"><option>'+E(d[l])+'</option></select></label><label>'+L(l,'Employee group for survey and staffing tables','Groupe pour les tableaux des sondages et de dotation')+'<select class="dp-group"><option value="all">'+L(l,'All respondents','Tous les répondants')+'</option></select></label></div><label class="mobile-jump">'+L(l,'Jump to a section','Aller à une section')+'<select>'+opts+'</select></label><div class="page-grid"><nav class="contents" aria-label="'+L(l,'On this page','Sur cette page')+'"><p class="nav-title">'+L(l,'On this page','Sur cette page')+'</p><ol>'+links+'</ol></nav><article>'
   for sec in sections:
-   ident_=ident(sec['id']);body+='<section aria-labelledby="'+ident_+'"><h2 id="'+ident_+'">'+E(title(sec,d,l))+'</h2>'+content(sec,d,l,sections)+'<div class="section-tools"><button class="print-section" type="button">'+L(l,'Print this section','Imprimer cette section')+'</button>'+link('#'+ident('at-a-glance'),L(l,'Back to top','Haut de la page'))+'</div></section>\n'
+   ident_=ident(sec['id']);section_body=content(sec,d,l,sections)
+   if slug=='health-canada':
+    section_body=health_reviewed_layout(sec['id'],section_body,l,(folder/'index.html').read_text())
+   body+='<section aria-labelledby="'+ident_+'"><h2 id="'+ident_+'">'+E(title(sec,d,l))+'</h2>'+section_body+'<div class="section-tools"><button class="print-section" type="button">'+L(l,'Print this section','Imprimer cette section')+'</button>'+link('#'+ident('at-a-glance'),L(l,'Back to top','Haut de la page'))+'</div></section>\n'
   body+='</article></div></div></div>'
  body+='</main><footer class="site-footer"><div class="container"><p data-label-en="Independent ARAN resource using published sources. Not a Government of Canada publication." data-label-fr="Ressource indépendante du RAAR utilisant des sources publiées. Il ne s’agit pas d’une publication du gouvernement du Canada.">Independent ARAN resource using published sources. Not a Government of Canada publication.</p></div></footer><div id="notice" class="visually-hidden" role="status"></div><script id="dp-data" type="application/json">'+json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script></body></html>\n'
  assert '\u2014' not in body,(name,'em dash in visitor content')
