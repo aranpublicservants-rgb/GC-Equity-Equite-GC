@@ -1761,14 +1761,15 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 2,
+   "integratedPages": 3,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
      "public-service-employee-survey/index.html"
     ],
     "Integrated (dedicated)": [
-     "barrier-comparisons/index.html"
+     "barrier-comparisons/index.html",
+     "isc/index.html"
     ],
     "Citation only": [
      "explorer.html",
