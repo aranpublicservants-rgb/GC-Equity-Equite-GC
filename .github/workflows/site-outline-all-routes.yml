@@ -7,6 +7,8 @@ on:
       - 'gc-shared-shell.*'
       - 'website-directory/routes.json'
       - 'tests/site-outline-all-routes.cjs'
+      - 'scripts/department_qa_scope.py'
+      - 'tests/test-department-qa-scope.py'
       - '.github/workflows/site-outline-all-routes.yml'
   pull_request:
     paths:
@@ -14,6 +16,8 @@ on:
       - 'gc-shared-shell.*'
       - 'website-directory/routes.json'
       - 'tests/site-outline-all-routes.cjs'
+      - 'scripts/department_qa_scope.py'
+      - 'tests/test-department-qa-scope.py'
       - '.github/workflows/site-outline-all-routes.yml'
   workflow_dispatch:
 permissions:
@@ -32,7 +36,22 @@ jobs:
           node-version: '22'
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
-      - run: node tests/site-outline-all-routes.cjs site-outline-report.json
+      - name: Determine exact changed-department QA scope
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 tests/test-department-qa-scope.py
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            git fetch --no-tags --depth=1 origin "$BASE_SHA"
+            python3 scripts/department_qa_scope.py --base "$BASE_SHA"
+          else
+            python3 scripts/department_qa_scope.py
+          fi
+      - name: Audit changed departments or the complete directory
+        env:
+          OUTLINE_ONLY: ${{ steps.scope.outputs.pages }}
+        run: node tests/site-outline-all-routes.cjs site-outline-report.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

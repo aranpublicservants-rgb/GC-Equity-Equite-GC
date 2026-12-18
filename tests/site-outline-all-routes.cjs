@@ -70,7 +70,11 @@ const batchTwoMarkers={
  'communities/filipino/':'filipino-aran',
 };
 const batchTwoMarker=route=>canonical(route)==='racism-hazard-prevention/index-fr.html'?'hazard-aran':batchTwoMarkers[canonical(route)];
-const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(r.path)||isSogiReader(r.path)||batchTwoMarker(r.path))?[1280,390,320]:[1280,390]).map(width=>({route:r.path,group:r.group,lang,width}))));
+const requested=process.env.OUTLINE_ONLY?process.env.OUTLINE_ONLY.split(',').map(canonical):[];
+const selectedRoutes=requested.length?allRoutes.filter(r=>requested.includes(canonical(r.path))):allRoutes;
+if(requested.some(p=>!selectedRoutes.some(r=>canonical(r.path)===p)))throw Error('A requested department is missing from the outline audit');
+console.log('Outline scope:',requested.length?'changed departments':'full site',selectedRoutes.length);
+const tasks=selectedRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(r.path)||isSogiReader(r.path)||batchTwoMarker(r.path))?[1280,390,320]:[1280,390]).map(width=>({route:r.path,group:r.group,lang,width}))));
 async function auditAranAccessibility(page){
  const disclosure=page.locator('#gce-global-shell details.gce-aran-access');
  const summary=disclosure.locator(':scope > summary.gce-aran-utility-button');
@@ -437,7 +441,7 @@ async function auditAranAccessibility(page){
  finally{await browser.close();server.close();}
  results.sort((a,b)=>a.route.localeCompare(b.route)||a.lang.localeCompare(b.lang)||a.width-b.width);
  const counts={};for(const r of results)for(const f of r.findings||[])counts[f]=(counts[f]||0)+1;
- const report={directoryEntries:pageRoutes.length,additionalTrackedPages:extra.length,attempts:results.length,verifiedWithoutFindings:results.filter(r=>!r.findings.length&&r.status===200&&!r.errors?.length).length,counts,results};
+ const report={scope:requested.length?'changed-departments':'full-site',selectedRoutes:selectedRoutes.length,directoryEntries:pageRoutes.length,additionalTrackedPages:extra.length,attempts:results.length,verifiedWithoutFindings:results.filter(r=>!r.findings.length&&r.status===200&&!r.errors?.length).length,counts,results};
  fs.writeFileSync(process.argv[2]||'site-outline-report.json',JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({...report,results:undefined}));
  for(const r of results.filter(r=>r.findings.length||r.errors?.length||r.status!==200))console.log(r.route,r.lang,r.width,r.status||'',r.findings.join(','),r.errors?.join('; ')||r.error||'');

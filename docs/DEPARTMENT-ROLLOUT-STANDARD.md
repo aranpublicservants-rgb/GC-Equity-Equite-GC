@@ -1,0 +1,18 @@
+# Department rollout standard: reuse the ISC pilot
+
+Status: proposed implementation; do not change the public departmental pages before ISC pilot #1594 is accepted. Coordinate with existing builder/preservation work (#1456) and the current NRCan and DND/DFO candidates. This is not an authorization to merge an unverified pilot.
+
+## One common reader structure
+
+Use the existing department-page-template.json and build-department-pages.py as the single source of truth, extending rather than replacing them. Map all existing anchors into eight categories, in order: overview (at-a-glance); workforce and careers (who-works, identities, hiring); workplace experience (experience, harassment, caf, conduct as applicable); duty to accommodate (accommodation); recourse (recourse); branch comparisons (branches); commitments and progress (promised, planned, accessibility-plan, coast-guard as applicable, missing, actions); evidence and tools (data-guide, data-library, publications, requests, sources). Specialist anchors and official bilingual labels are preserved. Empty categories are omitted, and no national figures substitute for missing local data. The exact ARAN design, Matrix entry points, links, captions, provenance, suppression, downloads, keyboard access and language parity are mandatory.
+
+## Publication sequence
+
+1. One coordinator owns each release branch. No contributor rebases or commits to a candidate being verified without coordination. Hold unrelated merges for the final validation window where practical. No duplicate branches for the same fix.
+2. Accept the exact ISC pilot first. Reuse existing preservation updater and builder contract rather than redesigning or hand-editing generated profiles. Preserve source sections byte-for-byte where possible; require deterministic and idempotent transformation, complete before/after evidence and link manifests and explicit exceptions for DFO, DND and ISC. Do not use a mass regeneration that erases curated sections, including NRCan.
+3. Test a representative high-data profile, a sparse profile and a specialized profile before rollout. Then apply one generated/preservation-checked batch, not 245 separate release cycles. Review every changed route, both languages and mobile/desktop, using automated checks. Human visual review of representative profiles and any exceptions.
+4. Run full shared-component regression once on the release candidate when common code changes. For PRs modifying only existing registered bilingual departmental landing pages, run accessibility/reflow and outline audits on every changed department instead of every unrelated route. Shared code, source changes, unknown paths, new/deleted/redirected routes, manual/scheduled and main publication runs retain full coverage. Existing check names stay intact. Keep keyboard journeys and screen-reader-tree suites. Scope fails closed to full coverage; requested pages cannot silently disappear from scoped tests.
+5. Remove directly duplicated validator calls: check-site.py already invokes check-dedicated-departments.py, so browser-smoke must not invoke it again immediately. Keep independent release gates until branch protection and required-check ownership are confirmed. Do not replace a required check with a skipped workflow or a false pass.
+6. Confirm deployment and live links against the actual deployed commit; record exact revision and checks, not stale results.
+
+No change to Site Assistant search/routing freeze, source scope, dataset values or existing publication requirements. Do not enable automatic merge without confirming required branch protections.
