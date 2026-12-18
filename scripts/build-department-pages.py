@@ -59,6 +59,17 @@ branchmeta=json.loads(re.search(r'<script type="application/json" id="eq-branch-
 template=J('data/department-page-template.json')['sections']
 template=[x for x in template if x['id'] not in ['identities','caf','conduct','coast-guard']]
 frids={'at-a-glance':'apercu','data-guide':'guide-donnees','who-works':'qui-travaille','experience':'experience-fr','harassment':'harcelement','accommodation':'mesures-adaptation','hiring':'embauche','branches':'unites','promised':'engagements','planned':'plans','accessibility-plan':'plan-accessibilite','recourse':'recours','missing':'lacunes','data-library':'bibliotheque','publications':'publications-fr','requests':'demandes','actions':'agir','sources':'sources-fr'}
+# Static presentation contract for generated department profiles. Keep these
+# values identical in update-department-presentation.py and
+# check-all-department-pages.py. The ARAN layer must be present in the HTML,
+# not appended only after JavaScript runs.
+ARAN_VERSION='20261216-polish1'
+ARAN_CSS=('aran-design.css','aran-shell.css','aran-department.css')
+ARAN_BODY_CLASSES=('gce-aran','gce-aran-shell','gce-aran-dept')
+DATA_LIBRARY_NOSCRIPT={
+ 'en':'The dataset picker needs JavaScript. The tables, source notes and direct download links already shown on this page remain available without it.',
+ 'fr':'Le sélecteur de jeux de données exige JavaScript. Les tableaux, les notes sur les sources et les liens de téléchargement direct déjà affichés sur cette page restent accessibles sans JavaScript.'
+}
 special={'Fisheries and Oceans Canada':'dfo','National Defence':'dnd','Indigenous Services Canada':'isc'}
 short={'Employment and Social Development Canada':'esdc','Canada Revenue Agency':'cra','Royal Canadian Mounted Police (public service employees)':'rcmp','Health Canada':'health-canada','Canadian Heritage':'canadian-heritage','Statistics Canada':'statistics-canada','Crown-Indigenous Relations and Northern Affairs Canada':'cirnac'}
 source={'tbs':'https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics.html','women':'https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-public-service-representation-women-department-agency-departmental-workforce-availability-estimates.html','pses':pses['sources']['groups'],'overall':pses['sources']['overallPublisherUrl'],'staffing':snps['dataset'],'psc':'https://www.canada.ca/en/public-service-commission.html','directory':'https://www.canada.ca/en/government/dept.html','recourse':'https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/recourse/'}
@@ -172,9 +183,9 @@ def available_sections(d):
  return [s for s in template if s['id'] in have]
 
 def title(s,d,l):
- if s['id']=='data-guide':return L(l,'Ask about '+d['en']+' data','Trouver des données sur cet organisme')
- if s['id']=='who-works':return L(l,'Who works at '+d['en'],'L’effectif de cet organisme')
- if s['id']=='data-library':return L(l,'All '+d['en']+' datasets','Tous les jeux de données de cet organisme')
+ if s['id']=='data-guide':return L(l,'Ask about '+d['en']+' data','Trouver des données : '+d['fr'])
+ if s['id']=='who-works':return L(l,'Who works at '+d['en'],'Effectif : '+d['fr'])
+ if s['id']=='data-library':return L(l,'All '+d['en']+' datasets','Jeux de données : '+d['fr'])
  return s[l].replace('{dept}',d[l])
 
 # Employer-specific scope reasons for thin pages; never fill a missing employer cell
@@ -372,7 +383,7 @@ def content(s,d,l,sections):
   intro=B('These are limits of the reviewed collection, not proof that records do not exist. Military and civilian populations and Coast Guard reporting periods must be kept separate. Employee subgroups are included where the issuing source publishes them.','Il s’agit des limites de la collection examinée, et non de preuves que des documents n’existent pas. Les populations civiles, militaires et les périodes de déclaration de la Garde côtière doivent être distinguées. Les sous-groupes figurent lorsque la source les publie.')
   return '<p>'+intro+'</p>'+dated+table(l,B('Evidence to obtain or clarify','Données à obtenir ou à préciser'),[B('Topic','Sujet'),B('Evidence gap','Lacune')],rows,[d['directoryUrl']])
  if key=='data-library':
-  return '<p>'+B('Read the source files whose published organization labels match this page. National totals and other employers’ rows are not substituted. Files and historical editions can overlap; rows are not employee counts.','Consultez les fichiers dont les libellés d’organisme publiés correspondent à cette page. Aucun total national ni résultat d’un autre employeur ne les remplace. Les fichiers et éditions peuvent se chevaucher; les lignes ne sont pas des effectifs.')+'</p><div class="dp-library"><label>'+B('Find a dataset','Trouver un jeu de données')+'<input class="dp-file-search" type="search"></label><label>'+B('Dataset','Jeu de données')+'<select class="dp-file-picker"><option>'+B('Loading the source register…','Chargement du registre…')+'</option></select></label><div class="dp-data-view" aria-live="polite"></div></div>'
+  return '<p>'+B('Read the source files whose published organization labels match this page. National totals and other employers’ rows are not substituted. Files and historical editions can overlap; rows are not employee counts.','Consultez les fichiers dont les libellés d’organisme publiés correspondent à cette page. Aucun total national ni résultat d’un autre employeur ne les remplace. Les fichiers et éditions peuvent se chevaucher; les lignes ne sont pas des effectifs.')+'</p><noscript><p class="note" data-gce-department-noscript="data-library">'+E(DATA_LIBRARY_NOSCRIPT[l])+'</p></noscript><div class="dp-library"><label>'+B('Find a dataset','Trouver un jeu de données')+'<input class="dp-file-search" type="search"></label><label>'+B('Dataset','Jeu de données')+'<select class="dp-file-picker"><option>'+B('Loading the source register…','Chargement du registre…')+'</option></select></label><div class="dp-data-view" aria-live="polite"></div></div>'
  if key=='publications':
   # Preserve the reviewed bilingual routes to original employer source tables.
   employer_tables={
@@ -418,8 +429,33 @@ header=re.sub(r'<script[^>]*src="[^"]+"[^>]*></script>','',header)
 header=header.replace('href="site.css"','href="../assets/department-page.css"')
 # DFO is a visual scaffold, not the identity or script configuration of other employers.
 header=re.sub(r'<link\b[^>]*rel="canonical"[^>]*>','',header,flags=re.I)
-header=re.sub(r'<link\b[^>]*(?:data-gce-shared-shell|department-depth\.css)[^>]*>','',header,flags=re.I)
-header=header.replace('</head>','<script src="../assets/department-page.js" defer></script></head>')
+header=re.sub(r'<link\b[^>]*(?:data-gce-shared-shell|data-gce-aran|department-depth\.css|assets/aran-(?:design|shell|department|pages)\.css)[^>]*>','',header,flags=re.I)
+# DFO is only a scaffold. Emit the complete static presentation contract for
+# every generated profile instead of relying on department-page.js to append
+# the ARAN layer after load. Keep the shared shell before the ARAN styles so
+# the ARAN cascade wins, and keep deferred scripts in dependency order.
+static_presentation=(
+ '<link rel="stylesheet" href="../gc-shared-shell.css?v=20261130-recourse-2" data-gce-shared-shell="css">'
+ +''.join('<link rel="stylesheet" href="../assets/'+name+'?v='+ARAN_VERSION+'" data-gce-aran="'+name+'">' for name in ARAN_CSS)
+ +'<script src="../assets/department-page.js" defer></script>'
+ +'<script src="../gc-shared-shell.js?v=20261127-2" defer data-gce-shared-shell="js"></script>'
+ +'<script src="../assets/aran-shell.js?v='+ARAN_VERSION+'" defer data-gce-aran-shell="js"></script>'
+)
+header=header.replace('</head>',static_presentation+'</head>')
+def _static_body_class(match):
+ attrs=match.group(1) or ''
+ class_match=re.search(r'\sclass=(["\'])(.*?)\1',attrs,re.I|re.S)
+ classes=[]
+ if class_match:
+  classes=[name for name in class_match.group(2).split() if name!='gce-aran-pages']
+ for name in ARAN_BODY_CLASSES:
+  if name not in classes:classes.append(name)
+ if class_match:
+  attrs=attrs[:class_match.start()]+' class="'+' '.join(classes)+'"'+attrs[class_match.end():]
+ else:
+  attrs+=' class="'+' '.join(classes)+'"'
+ return '<body'+attrs+'>'
+header=re.sub(r'<body\b([^>]*)>',_static_body_class,header,count=1,flags=re.I)
 common={'definitions':pses['definitions'],'staffingQuestions':snps['questions'],'staffingMethod':{'en':snps['method'],'fr':snps['method_fr']},'sources':source,'frids':frids}
 (R/'assets/department-page-model.json').write_text(json.dumps(common,ensure_ascii=False,separators=(',',':'))+'\n')
 branchdefs={k:v for k,v in branchmeta.items() if k!='departments'}
