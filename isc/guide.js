@@ -22,7 +22,7 @@ $('#reset-display').addEventListener('click',()=>{prefs={size:100,contrast:false
 const readJSON=path=>fetch(path).then(r=>{if(!r.ok)throw Error(path);return r.json();});
 const load=Promise.all([readJSON('data/reading-evidence.json'),readJSON('data/survey-summary.json'),readJSON('../assets/department-page-model.json'),readJSON('../data/isc-women-representation-2021-2025.json')]);
 /* Pure adapter: caller fetches the two existing CSVs; no DOM or global state. */
-function iscBreakdowns(staffCsv, workforceCsv) {
+function iscBreakdowns(staffCsv, workforceCsv, racialStaffCsv=null) {
   function csv(text) {
     let rows=[], row=[], cell='', quote=false;
     text=text.replace(/^\uFEFF/,'');
@@ -58,9 +58,17 @@ function iscBreakdowns(staffCsv, workforceCsv) {
   const S=staffCsv===null?[]:csv(staffCsv).filter(r=>r.organization_en==='Indigenous Services Canada'&&r.survey_year==='2025'&&['GC-0161','GC-0162'].includes(r.register_id));
   const W=workforceCsv===null?[]:csv(workforceCsv).filter(r=>r.organization_en==='Indigenous Services Canada'&&r.snapshot_date==='2025-03-31'&&r.employment_equity_population==='8389');
   if((staffCsv!==null&&S.length!==86)||(workforceCsv!==null&&W.length!==6)||S.some(r=>!eligible[r.question_code]))throw Error('Unexpected ISC publication slice');
+  let M=[];
+  if(racialStaffCsv!==null){
+    try{
+      const projected=csv(racialStaffCsv).filter(r=>r.register_id==='GC-0165'&&r.survey_year==='2025'&&r.organization_en==='Indigenous Services Canada');
+      if(projected.length!==54||new Set(projected.map(r=>r.subgroup_en)).size!==8||new Set(projected.map(r=>r.subgroup_en+'|'+r.question_code)).size!==54||projected.some(r=>!eligible[r.question_code]))throw Error('Unexpected ISC GC-0165 slice');
+      M=projected;
+    }catch{M=[];}
+  }
   const cache={};
-  for(const id of ['GC-0161','GC-0162']){
-    const a=S.filter(r=>r.register_id===id), groups=new Map();
+  for(const id of ['GC-0161','GC-0162','GC-0165']){
+    const a=(id==='GC-0165'?M:S).filter(r=>r.register_id===id), groups=new Map();
     for(const r of a){
       if(!groups.has(r.subgroup_en))groups.set(r.subgroup_en,{choice:{value:r.subgroup_en,en:r.subgroup_en,fr:r.subgroup_fr},rows:[]});
       const v=groups.get(r.subgroup_en);if(v.rows.some(q=>q.question_code===r.question_code))throw Error('Duplicate staffing key');v.rows.push(r);
@@ -69,7 +77,7 @@ function iscBreakdowns(staffCsv, workforceCsv) {
   }
   cache['disability-type']=new Map(W.map(r=>[r.group_en,{choice:{value:r.group_en,en:r.group_en,fr:r.group_fr},rows:[r]}]));
   return {
-    dimensions:[{value:'GC-0161',en:'Sexual orientation',fr:'Orientation sexuelle'},{value:'GC-0162',en:'Gender identity',fr:'Identité de genre'},{value:'disability-type',en:'Disability type (workforce)',fr:'Type d’incapacité (effectif)'}],
+    dimensions:[{value:'GC-0161',en:'Sexual orientation',fr:'Orientation sexuelle'},{value:'GC-0162',en:'Gender identity',fr:'Identité de genre'},{value:'GC-0165',en:'Racialized subgroups (staffing survey only)',fr:'Sous-groupes racisés (sondage sur la dotation seulement)'},{value:'disability-type',en:'Disability type (workforce)',fr:'Type d’incapacité (effectif)'}],
     choices:id=>[...(cache[id]?.values()||[])].map(x=>x.choice),
     rows(id,choice,l='en'){
       const group=cache[id]?.get(choice);
@@ -226,13 +234,14 @@ let breakdowns=null;
 const optionalText=path=>fetch(path,{signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw Error(path);return r.text();});
 async function loadConnected(){
  try{
-  const csvs=await Promise.all([optionalText('staffing-gender-sexual-orientation-2025.csv'),optionalText('data/tbs-disability-subgroups-isc-2025-03-31.csv')].map(p=>p.catch(()=>null)));
+  const csvs=await Promise.all([optionalText('staffing-gender-sexual-orientation-2025.csv'),optionalText('data/tbs-disability-subgroups-isc-2025-03-31.csv'),optionalText('../data/snps-wave1-2026-12/snps-2025-visible-minority-subgroups.csv')].map(p=>p.catch(()=>null)));
   breakdowns=iscBreakdowns(...csvs);
   for(const dim of breakdowns.dimensions)for(const c of breakdowns.choices(dim.value))connectedChoices.set('breakdown:'+dim.value+':'+c.value,{...c,dim,topic:dim.value==='disability-type'?'representation':'hiring'});
   if(csvs.includes(null))throw Error('A detailed breakdown is unavailable');
  }catch(e){for(const node of $$('.isc-breakdown-status'))node.textContent=L(node.dataset.lang,'Some detailed group filters could not load. Their original tables are available below.','Certains filtres détaillés n’ont pas pu être chargés. Les tableaux d’origine sont disponibles ci-dessous.');}
 }
-function appendConnected(root){if(!breakdowns)return;const l=root.dataset.lang,s=$('.guide-group',root);for(const dim of breakdowns.dimensions){const group=document.createElement('optgroup');group.label=dim[l];for(const [key,c] of connectedChoices)if(c.dim===dim&&!(dim.value==='GC-0161'&&Object.hasOwn(data[1].groups,c.value))){const option=document.createElement('option');option.value=key;option.textContent=c[l];group.append(option);}if(group.children.length)s.append(group);}}
+const integratedStaffing0165=new Set(['Black','Arab','Latin American','South Asian','Southeast Asian']);
+function appendConnected(root){if(!breakdowns)return;const l=root.dataset.lang,s=$('.guide-group',root);for(const dim of breakdowns.dimensions){const group=document.createElement('optgroup');group.label=dim[l];for(const [key,c] of connectedChoices)if(c.dim===dim&&!(dim.value==='GC-0161'&&Object.hasOwn(data[1].groups,c.value))&&!(dim.value==='GC-0165'&&integratedStaffing0165.has(c.value)&&Object.hasOwn(data[1].groups,c.value))){const option=document.createElement('option');option.value=key;option.textContent=c[l];group.append(option);}if(group.children.length)s.append(group);}}
 function connectedRows(l,group,topic){const c=connectedChoices.get(group);if(!c||!['key','all',c.topic].includes(topic))return [];return breakdowns.rows(c.dim.value,c.value,l).map(r=>({...r,n:r.weightedBase??r.n,countKind:r.weightedBase!=null?'weighted':'representation'}));}
 function connectedScope(l,key){const c=connectedChoices.get(key);if(!c)return '';return c.topic==='representation'?L(l,'This breakdown shows the share of the ISC employment equity workforce reporting this disability type. Types can overlap; there is no matched survey comparison.','Cette ventilation montre la part de l’effectif de SAC visé par l’équité en emploi qui déclare ce type d’incapacité. Les types peuvent se chevaucher; il n’y a pas de comparaison de sondage correspondante.'):L(l,'These staffing survey results compare the selected group with ISC respondents eligible for the same question. A result not published for this group is not a zero.','Ces résultats du sondage sur la dotation comparent le groupe choisi aux répondants de SAC admissibles à la même question. Un résultat non publié pour ce groupe ne vaut pas zéro.');}
 
@@ -265,7 +274,13 @@ function rowsFor(l,group){
  for(const [q,def] of Object.entries(model.staffingQuestions)){
   rows.push({id:q,topic:'hiring',label:def[l],question:def[l],source:sourceNames.staff,year:'2025',a:facts.staffing[staffKeys[group]]?.[q],b:facts.staffing.all?.[q],base:(fr?def.base_fr:def.base)+'; '+L(l,'weighted survey results, not employee counts.','résultats pondérés, et non effectifs.'),url:fr?frenchSources.staff:facts.sources.staffing,compare:L(l,'All eligible ISC respondents','Ensemble des répondants admissibles de SAC')});
  }
- const sourceSpecific=[...indigenousRows(group,l),...racialRows(group,l),...connectedRows(l,'breakdown:GC-0161:'+group,selectedTopic)];
+ const gc0165=integratedStaffing0165.has(group)?connectedRows(l,'breakdown:GC-0165:'+group,selectedTopic).filter(r=>{
+  const existing=rows.find(x=>x.topic==='hiring'&&x.id===r.id);
+  return !existing||(existing.year===r.year&&isPct(existing.b)&&Number(existing.b)===r.b&&(existing.a==null||existing.a===''||(isPct(existing.a)&&Number(existing.a)===r.a)));
+ }):[];
+ const replacements=new Set(gc0165.map(r=>r.id));
+ if(replacements.size)for(let i=rows.length-1;i>=0;i--)if(rows[i].topic==='hiring'&&replacements.has(rows[i].id))rows.splice(i,1);
+ const sourceSpecific=[...indigenousRows(group,l),...racialRows(group,l),...connectedRows(l,'breakdown:GC-0161:'+group,selectedTopic),...gc0165];
  return [...rows,...sourceSpecific].filter(r=>(selectedTopic==='all'||(selectedTopic==='key'?keySet.has(r.id)||sourceSpecific.includes(r):r.topic===selectedTopic))&&(r.countKind==='headcount'&&r.n!=null||isPct(r.a)||['X','x','*','-1'].includes(String(r.a))));
 }
 function render(root){
