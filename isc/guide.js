@@ -38,7 +38,7 @@ function rowsFor(l,group){
  const years=selectedTopic==='representation'?['2025','2024','2023','2022','2021']:['2025'];
  for(const year of years){
   const w=group==='Woman'?women.years[year]:null,entry=supportedRep[group]?facts.representation[supportedRep[group]]?.[year]:null;
-  rows.push({id:'rep'+year,topic:'representation',label:L(l,'Share of the workforce','Part de l’effectif')+' · '+year,source:sourceNames.rep,year,a:w?.representation??entry?.[2],b:w?.wfa??entry?.[3],n:group==='all'?facts.population:(w?.count??entry?.[1]),base:L(l,'Published employee count; comparison is workforce availability, not the survey average.','Effectif publié; la comparaison porte sur la disponibilité de la main-d’œuvre, et non sur la moyenne du sondage.'),url:w?women.source:facts.sources.tbs,compare:L(l,'Workforce availability','Disponibilité de la main-d’œuvre')});
+  rows.push({id:'rep'+year,topic:'representation',label:L(l,'Share of the workforce','Part de l’effectif')+' · '+year,source:sourceNames.rep,year,a:w?.representation??entry?.[2],b:w?.wfa??entry?.[3],n:group==='all'?women.years[year]?.population:(w?.count??entry?.[1]),base:L(l,'Published employee count; comparison is workforce availability, not the survey average.','Effectif publié; la comparaison porte sur la disponibilité de la main-d’œuvre, et non sur la moyenne du sondage.'),url:w?women.source:facts.sources.tbs,compare:L(l,'Workforce availability','Disponibilité de la main-d’œuvre')});
  }
  for(const [q,def] of Object.entries(survey.definitions)){
   const cell=group==='all'?facts.overall[q]:survey.groups[group]?.questions?.[q],overall=facts.overall[q];
