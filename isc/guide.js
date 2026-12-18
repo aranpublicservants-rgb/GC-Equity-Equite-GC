@@ -616,6 +616,8 @@ const iscDisability23Keys=new Map([
 ]);
 function makeIscDisability23(d){
  if(d.source_id!=='GC-0142'||d.source_blob!=='34d770675b17a44a14ca02fca4d8641ca3c7700a'||d.question!=='sta_57'||d.organization_en!=='Indigenous Services Canada'||d.organization_fr!=='Services aux Autochtones Canada'||d.period_start!=='2022-09-16'||d.period_end!=='2023-09-15'||d.rows?.length!==5)throw Error('Unexpected historical ISC staffing source');
+ const canonical='data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/1a6f545e-d7cf-4a46-abd2-ad29cf11b5ab';
+ if(d.source_release_en!=='https://open.canada.ca/'+canonical||d.source_release_fr!=='https://ouvert.canada.ca/'+canonical.replace('/en/','/fr/'))throw Error('Unexpected historical disability publisher link');
  const rows=new Map();
  for(const r of d.rows){
   const selectorKey='breakdown:GC-0167:'+r.related_selector;
@@ -630,7 +632,7 @@ function makeIscDisability23(d){
    source:L(l,'Staffing and Non-Partisanship Survey (GC-0142)','Sondage sur la dotation et l’impartialité politique (GC-0142)'),
    a:r.yes_pct,b:null,n:r.weighted_base,compare:'',countKind:'weighted',
    base:L(l,'Yes results for eligible ISC respondents in the 2023 survey category, September 16, 2022, to September 15, 2023. This is a related category, not proof that its definition stayed the same. Do not read it as a trend or as hiring outcomes.','Réponses « Oui » des répondants admissibles de SAC dans la catégorie du sondage de 2023, du 16 septembre 2022 au 15 septembre 2023. Il s’agit d’une catégorie apparentée; sa définition peut avoir changé. Il ne s’agit ni d’une tendance ni de résultats d’embauche.'),
-   url:L(l,'https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039','https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039')}];
+   url:L(l,d.source_release_en,d.source_release_fr)}];
  };
 }
 let iscDisability23Rows=()=>[],iscDisability23Requested=false;

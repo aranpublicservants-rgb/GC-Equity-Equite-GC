@@ -47,5 +47,7 @@
       "weighted_base": 108,
       "related_selector": "Sensory or environmental disability"
     }
-  ]
+  ],
+  "source_release_en": "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/1a6f545e-d7cf-4a46-abd2-ad29cf11b5ab",
+  "source_release_fr": "https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/1a6f545e-d7cf-4a46-abd2-ad29cf11b5ab"
 }
