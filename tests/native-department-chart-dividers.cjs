@@ -17,6 +17,13 @@ try{
    const response=await p.goto(new URL(route+'?lang='+lang,base).href,{waitUntil:'load'});
    A.equal(response.status(),200);
    await p.waitForFunction(l=>document.documentElement.lang.startsWith(l),lang);
+   if(route==='dfo/'){
+    const detail=p.locator('[data-dfo-master="'+lang+'"]');
+    await detail.waitFor({state:'visible'});
+    A.equal(await detail.getAttribute('aria-expanded'),'false');
+    await detail.click();
+    A.equal(await detail.getAttribute('aria-expanded'),'true');
+   }
    const cards=p.locator('.evidence-chart[data-lang="'+lang+'"]');
    A.deepEqual(await cards.evaluateAll(ns=>ns.map(n=>n.dataset.chart)),keys);
    for(const key of keys){

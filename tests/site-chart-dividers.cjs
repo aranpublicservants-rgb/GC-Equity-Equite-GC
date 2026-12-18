@@ -14,6 +14,14 @@ let idx=0;const pairs=cases.flatMap(x=>[390,1280].map(w=>[...x,w]));
 try{await Promise.all(Array.from({length:3},async()=>{while(idx<pairs.length){const [r,l,q,n,w]=pairs[idx++],p=await b.newPage({ignoreHTTPSErrors:true,viewport:{width:w,height:850}});
 try{if(process.env.GCE_TEST_CSS_OVERLAY)await p.route(u=>u.pathname.endsWith('/gc-shared-shell.css'),a=>a.fulfill({path:path.resolve(process.env.GCE_TEST_CSS_OVERLAY),contentType:'text/css'}));
 await p.goto(live+r+'?lang='+l,{waitUntil:'domcontentloaded',timeout:25000});
+if(r==='dfo/'){
+ await p.locator('#lang-'+l+' [data-dfo-result] > table').waitFor();
+ const master=p.locator('#lang-'+l+' [data-dfo-master]');
+ A.equal(await master.getAttribute('aria-expanded'),'false');
+ A.equal(await p.locator('#lang-'+l+' .dfo-evidence-snapshot').isVisible(),false);
+ await master.click();
+ A.equal(await master.getAttribute('aria-expanded'),'true');
+}
 await p.waitForFunction(({q,n})=>[...document.querySelectorAll(q)].filter(e=>e.getBoundingClientRect().height>1).length>=n,{q,n},{timeout:18000});
 const result=await p.locator(q).evaluateAll(items=>items.filter(e=>e.getBoundingClientRect().height>1).map(e=>{const s=getComputedStyle(e);return [s.borderTopWidth,s.borderTopStyle,s.borderTopColor]}));
 A.ok(result.every(([width,style,color])=>{const [r,g,b]=(color.match(/\d+/g)||[]).map(Number);return parseInt(width)>=1&&style==='solid'&&r-g>=45&&r-b>=30}),JSON.stringify({r,l,w,result}));
