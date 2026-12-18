@@ -74,5 +74,10 @@ for slug,code,en,fr,count,early in (
   hook=rb'(<h2 id="'+anchor.encode()+rb'">[^<]+</h2>)'
   assert len(re.findall(hook,page))==1
   page=re.sub(rb'<section data-gc0252-snapshot="'+lang.encode()+rb'".*?</section>',b'',page,count=1,flags=re.S)
-  page=re.sub(hook,lambda m:m[0]+card,page,count=1)
+  if code=='SHC':
+   tail=rb'(<h2 id="'+anchor.encode()+rb'">[^<]+</h2>[\s\S]*?)(<div class="section-tools">)'
+   assert len(re.findall(tail,page))==1
+   page=re.sub(tail,lambda m:m[1]+card+m[2],page,count=1)
+  else:
+   page=re.sub(hook,lambda m:m[0]+card,page,count=1)
  dest=out/p;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(page)
