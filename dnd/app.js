@@ -21,7 +21,7 @@ function tableExports(root=document){$$('.table-scroll',root).forEach(w=>{if(w.d
 function setLanguage(next,update=true){
  const previous=lang;lang=next==='fr'?'fr':'en';document.documentElement.lang=lang;
  $('#lang-en').hidden=lang!=='en';$('#lang-fr').hidden=lang!=='fr';
- $$('[data-label-en]').forEach(n=>n.textContent=n.dataset[lang==='fr'?'labelFr':'labelEn']);
+ $$('[data-label-en]:not(.gce-switch-item)').forEach(n=>n.textContent=n.dataset[lang==='fr'?'labelFr':'labelEn']);
  const b=$('#language');b.textContent=L('Français','English');b.lang=L('fr','en');b.setAttribute('aria-label',L('Afficher cette page en français','Read this page in English'));
  $('#skip').textContent=L('Skip to main content','Aller au contenu principal');document.title=L('Equity at DND | GC Equity','Équité au MDN | Équité GC');
  if(update){const u=new URL(location.href);u.searchParams.set('lang',lang);const old=decodeURIComponent(u.hash.slice(1)),source=previous==='fr'?fr:en,target=lang==='fr'?fr:en;const i=source.indexOf(old);if(i>=0)u.hash=target[i];history.replaceState(null,'',u);if(u.hash){const n=document.getElementById(u.hash.slice(1));if(n)n.scrollIntoView();}}

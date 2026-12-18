@@ -164,6 +164,16 @@ async function targets(page) {
           '#gce-placed-psc-adai-annex-d-2018-2019 .gce-wv-head'
         ].map(selector => page.locator(selector).first().waitFor({state: 'visible', timeout: 60000})));
       }
+      // Large evidence pages keep building tables and their controls after the load event. On a busy
+      // CI machine the walk could start while a page was still building (474 of about 3,450 controls on
+      // Organizations), and the controls changed under it. Wait until the number of focusable elements
+      // has stayed the same for 2 seconds. If a page never settles within 60 seconds, check it as it is.
+      await page.waitForFunction(() => {
+        const n = document.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]').length;
+        const s = window.__kbSettle || (window.__kbSettle = {n: -1, since: 0});
+        if (n !== s.n) { s.n = n; s.since = performance.now(); return false; }
+        return performance.now() - s.since >= 2000;
+      }, null, {polling: 250, timeout: 60000}).catch(() => {});
       return await check(page);
     } finally {
       await page.close();

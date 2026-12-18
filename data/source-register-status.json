@@ -8,7 +8,7 @@
   "hosted": 382,
   "downloadable": 382,
   "searchable": 243,
-  "departmental": 205,
+  "departmental": 206,
   "analysis": 262,
   "excluded": 156,
   "noEvidence": 0
@@ -1430,6 +1430,7 @@
    "departmental": 207,
    "analysis": [
     "data/pses-trend-2019-2024.json",
+    "scripts/build-department-pages.py",
     "scripts/build-department-profiles.py",
     "scripts/build-department-survey-trends.py",
     "scripts/build-group-hubs-pages.py",
@@ -7344,7 +7345,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 20,
+   "departmental": 21,
    "analysis": [
     "scripts/build-wave4-tbs-and-employers.py"
    ],
@@ -7371,7 +7372,7 @@
    ],
    "downloadable": true,
    "searchable": true,
-   "departmental": 20,
+   "departmental": 21,
    "analysis": [
     "scripts/build-wave4-tbs-and-employers.py"
    ],
@@ -7579,7 +7580,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 0,
+   "departmental": 1,
    "analysis": [
     "scripts/build-wave7-pdfs-html-and-remaining.py"
    ],

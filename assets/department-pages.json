@@ -5291,7 +5291,6 @@
       ],
       "sections": [
         "at-a-glance",
-        "data-guide",
         "who-works",
         "experience",
         "harassment",
@@ -5304,6 +5303,7 @@
         "missing",
         "data-library",
         "publications",
+        "data-guide",
         "requests",
         "actions",
         "sources"
