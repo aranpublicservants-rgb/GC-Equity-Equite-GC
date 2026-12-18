@@ -76,6 +76,14 @@ const server=http.createServer((req,res)=>{
    }
    assert.ok(await page.locator('#lang-en h2').count()>=8,slug+': section coverage');
    const overview=page.locator('#gce-department-overview');
+   if(slug==='dfo'){
+    await page.locator('#lang-en [data-dfo-result] > table').waitFor();
+    const master=page.locator('#lang-en [data-dfo-master]');
+    assert.equal(await master.getAttribute('aria-expanded'),'false');
+    assert.equal(await overview.isVisible(),false);
+    await master.click();
+    assert.equal(await master.getAttribute('aria-expanded'),'true');
+   }
    if(slug==='dfo'||slug==='dnd'||slug==='cra'){
     await overview.locator('#gce-overview-group').waitFor({timeout:60000});
     assert.equal(await overview.locator('.gce-overview-source').count(),3,slug+': all three source views displayed without clicking');
@@ -124,6 +132,10 @@ const server=http.createServer((req,res)=>{
    await page.waitForFunction(()=>document.documentElement.lang==='fr'&&!document.querySelector('#lang-fr').hidden,{timeout:10000});
    assert.ok(await page.locator('#lang-fr h2').count()>=8,slug+': French sections');
    if(slug==='dfo'){
+    const master=page.locator('#lang-fr [data-dfo-master]');
+    await page.locator('#lang-fr [data-dfo-result] > table').waitFor();
+    if(await master.getAttribute('aria-expanded')==='false')await master.click();
+    assert.equal(await master.getAttribute('aria-expanded'),'true');
     await page.locator('#dfo-merge-staffing-2023-fr summary').click();
     const source=page.locator('#dfo-merge-staffing-2023-fr [data-dfo-merge-source]').first();
     const id=await source.getAttribute('data-dfo-merge-source');

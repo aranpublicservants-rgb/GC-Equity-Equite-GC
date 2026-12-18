@@ -1248,6 +1248,7 @@ d77746e59c367140dc137e3bef2a65c796caa02f6adfc7246f69a532812f0776  data/psc-evide
 447f9f72e28cfdd0cf339262c05c8057986b7a14cff3d2fc44be81e852d49aa5  data/pses-2022-23/disability-workplace-gc0055.json
 724e9f83f2b9103c9c3d88fe67059f616628557a99f351c2896db0ec18f59e09  data/pses-2022-23/workload-comparisons.json
 a42492baa0d1624aa4a81d4022709ca7e649ad79c3a47d83aa745aacecef5e16  data/pses-2022-23/workload-organization-routing.json
+398f04d67a6e9380238ced0d13717be92364e5bca8f504ba1347c04a20df49d7  data/pses-2022-23-equity-2026-12/isc-pses-2022-23-gc0061.csv
 33326c319e153f4460514703750348641b0029e548858e5d396573fced167012  data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 47560f7c0a96fa7c3cb59e0abb0785be1d663ca35d042e1fadcf88d0420ff834  data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 0661b97701305ee26251668e40fbe4aed64fb2f08b8cf7fc9e233ea162cb4725  data/pses-2022-23-equity-2026-12/pses-2022-23-equity-summary.json
@@ -4692,7 +4693,7 @@ a2fb74679d63ea4cede06456aaddea95e99c9b9e135b52134696d1d90af116bd  data/snps-wave
 05c695e90faa5691d3bcd546d549e1b0ffc07379a9e55d6da871b882e268066c  data/snps-wave1-2026-12/snps-2025-visible-minority-subgroups.csv
 0c781d110fbfc2722dae39631a3120bbf551f8e08ff0ace57175169a1a2b40e1  data/snps-wave1-2026-12/snps-wave1-summary.json
 fc1dc23c12975344df46eec06c57dd43b4bda8e4ecee10e49bac658910f45e1e  data/source-dates.json
-b4ee43c76192337d9c768485159eaab78a910004e909bf14ab755e2e655905e1  data/source-page-coverage.csv
+1f3c6ab2f247b04589737ddd09e9b20a05a13263176e7a6c7c141dbebaf8a177  data/source-page-coverage.csv
 79c5a1964b1f9ed043f25eec286df70b3c3da44b4481da020e7ed68d868bf03e  data/source-page-coverage.json
 0ee931ddc7a7e528f6bd5c6b21db15bc7361c0ae3efdb905effad259a5680a43  data/source-page-holds.json
 0b345f311d01412958e5abbe9f710a4f7c46336cb7bd953830c4f75dcf8204c6  data/source-register-overrides-2026-11-27.json

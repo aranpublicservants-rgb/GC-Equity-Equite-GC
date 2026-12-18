@@ -30,7 +30,7 @@ async function run(){
     const page=await ctx.newPage(),l=lang==='fr'?1:0;
     const select='#pses-2022-23-workload';
     // On the ISC reader, the saved Employee Experience link opens the detailed evidence.
-    const detail=route==='isc/'?(l?'#experience-fr':'#experience'):'';
+    const detail=['isc/','dfo/'].includes(route)?(l?'#experience-fr':'#experience'):'';
     const loc=route+'?lang='+lang+(national?select:detail);
     const routingReceipt=hold?page.waitForResponse(r=>new URL(r.url()).pathname.endsWith('/'+mapPath)):null;
     const valueRequests=[];page.on('request',r=>{if(new URL(r.url()).pathname.endsWith('/'+dataPath))valueRequests.push(r.url());});

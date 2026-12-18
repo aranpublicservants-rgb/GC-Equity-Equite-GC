@@ -42,6 +42,8 @@ if(typeof document!=='undefined')(()=>{
   return all;
  };
  function toggleMaster(control,open){
+  const snapshot=control.closest("article > section")?.querySelector(".dfo-evidence-snapshot");
+  if(snapshot)snapshot.hidden=!open;
   for(const section of sections(control))section.hidden=!open;
   control.setAttribute('aria-expanded',String(open));
   control.textContent=open?control.dataset.dfoHide:control.dataset.dfoShow;
@@ -50,7 +52,7 @@ if(typeof document!=='undefined')(()=>{
   let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
   const target=document.getElementById(id),section=target?.closest('article > section');
   const snapshot=target?.closest('.dfo-evidence-snapshot');if(snapshot)snapshot.hidden=false;
-  const control=masters.find(c=>sections(c).includes(section));
+  const control=masters.find(c=>sections(c).includes(section)||(snapshot&&c.closest("article > section")===section));
   if(!target||!control||control.hidden)return;
   toggleMaster(control,true);
   for(let x=target;x&&x!==section;x=x.parentElement)if(x.matches('details'))x.open=true;
