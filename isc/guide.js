@@ -81,6 +81,146 @@ function iscBreakdowns(staffCsv, workforceCsv) {
 }
 
 
+/* ISC Indigenous subgroup supplement. Pure adapter, same evidence table. */
+function iscIndigenousSupplement(staffCsv) {
+  function csv(text) {
+    let rows=[], row=[], cell='', quote=false;
+    text=text.replace(/^\uFEFF/,'');
+    const end=()=>{row.push(cell);cell='';if(row.some(Boolean))rows.push(row);row=[];};
+    for(let i=0;i<text.length;i++){
+      const c=text[i];
+      if(c==='"'){if(quote&&text[i+1]==='"'){cell+='"';i++;}else quote=!quote;}
+      else if(!quote&&c===','){row.push(cell);cell='';}
+      else if(!quote&&(c==='\n'||c==='\r')){if(c==='\r'&&text[i+1]==='\n')i++;end();}
+      else cell+=c;
+    }
+    if(quote)throw Error('Unclosed CSV quote');
+    end();
+    const header=rows.shift();
+    if(!header||new Set(header).size!==header.length||rows.some(r=>r.length!==header.length))throw Error('Unexpected CSV shape');
+    return rows.map(r=>Object.fromEntries(header.map((k,i)=>[k,r[i]])));
+  }
+  const pick=(l,p)=>l==='fr'?p[1]:p[0];
+  const num=x=>x===''||x===undefined?null:(Number.isFinite(Number(x))?Number(x):null);
+  const eligible={
+    STA_14A:['Respondents who took part in an advertised staffing process','Personnes ayant participé à un processus de dotation annoncé'],
+    STA_09C:['Respondents who took part in a staffing activity','Personnes ayant participé à une activité de dotation'],
+    STA_13:['All survey respondents','Ensemble des répondants au sondage'],
+    STA_04:['All survey respondents','Ensemble des répondants au sondage'],
+    STA_01A:['Respondents who answered this question','Personnes ayant répondu à cette question'],
+    STA_01E:['Respondents who answered this question','Personnes ayant répondu à cette question'],
+    STA_01F:['Respondents who answered this question','Personnes ayant répondu à cette question']
+  };
+
+  const aliases=Object.freeze({'First Nation':'First Nations','Métis':'Métis','Inuk (Inuit)':'Inuk (Inuit)'});
+  const workforce=Object.freeze({'First Nation':[1545,18.4],'Métis':[609,7.3],'Inuk (Inuit)':[44,0.5]});
+  const sources={
+    en:'https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/distribution-public-service-canada-employees-designated-sub-group-department-indigenous-peoples.html',
+    fr:'https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/repartition-employes-fonction-publique-canada-sous-groupe-designe-ministere-peuples-autochtones.html'
+  };
+  const rows=csv(staffCsv).filter(r=>r.register_id==='GC-0166'&&r.survey_year==='2025'&&r.organization_en==='Indigenous Services Canada'&&Object.values(aliases).includes(r.subgroup_en));
+  const pairs=new Set(rows.map(r=>r.subgroup_en+'|'+r.question_code));
+  if(rows.length!==19||pairs.size!==19||rows.some(r=>!eligible[r.question_code]||num(r.subgroup_pct)===null||num(r.subgroup_n)===null))throw Error('Unexpected ISC Indigenous staffing slice');
+  return function supplementalRows(group,l='en'){
+    if(!Object.hasOwn(aliases,group))return [];
+    const [n,a]=workforce[group];
+    const rep={id:'indigenous-subgroup-rep2025',topic:'representation',label:pick(l,['Share of employment equity workforce','Part de l’effectif visé par l’équité en emploi']),source:pick(l,['Treasury Board employment equity workforce data','Données du Conseil du Trésor sur l’effectif visé par l’équité en emploi']),year:'2025',a,b:null,n,base:pick(l,['March 31, 2025; share of the 8,389 employees in the ISC employment equity population. No subgroup workforce availability benchmark is published in this source.','Au 31 mars 2025; part des 8 389 employés de SAC visés par l’équité en emploi. Cette source ne publie pas de point de référence de disponibilité pour ce sous-groupe.']),url:sources[l],compare:null};
+    const staff=rows.filter(r=>r.subgroup_en===aliases[group]).map(r=>({
+      id:r.question_code,topic:'hiring',label:r['measure_'+l],source:pick(l,['Staffing and Non-Partisanship Survey','Sondage sur la dotation et l’impartialité politique'])+' · GC-0166',year:'2025',a:num(r.subgroup_pct),b:num(r.org_all_pct),n:num(r.subgroup_n),countKind:'weighted',weightedBase:num(r.subgroup_n),weightedComparisonBase:num(r.org_all_n),base:pick(l,eligible[r.question_code])+'; '+pick(l,['weighted survey bases are not employee headcounts','les bases pondérées ne sont pas des effectifs']),url:r['source_url_'+l],question:pick(l,[r.measure_en,r.measure_fr])+(['STA_01A','STA_01E','STA_01F'].includes(r.question_code)?pick(l,[' (moderate or great extent)',' (dans une certaine ou grande mesure)']):''),compare:pick(l,['All eligible ISC respondents','Ensemble des répondants admissibles de SAC'])
+    }));
+    return [rep,...staff];
+  };
+}
+
+function csv(text) {
+  let rows=[], row=[], cell='', quote=false;
+  text=text.replace(/^\uFEFF/,'');
+  const end=()=>{row.push(cell);cell='';if(row.some(Boolean))rows.push(row);row=[];};
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(c==='"'){if(quote&&text[i+1]==='"'){cell+='"';i++;}else quote=!quote;}
+    else if(!quote&&c===','){row.push(cell);cell='';}
+    else if(!quote&&(c==='\n'||c==='\r')){if(c==='\r'&&text[i+1]==='\n')i++;end();}
+    else cell+=c;
+  }
+  if(quote)throw Error('Unclosed CSV quote');
+  end();
+  const header=rows.shift();
+  if(!header||new Set(header).size!==header.length||rows.some(r=>r.length!==header.length))throw Error('Unexpected CSV shape');
+  return rows.map(r=>Object.fromEntries(header.map((k,i)=>[k,r[i]])));
+}
+
+const iscRacializedWorkforce = Object.freeze({
+ path:'racialized-employees/isc-racialized-subgroups.csv',
+ source:{
+ en:'https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/distribution-public-service-canada-employees-designated-sub-group-department-members-visible-minorities.html',
+ fr:'https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/repartition-employes-fonction-publique-canada-sous-groupe-designe-ministere-membres-minorites-visibles.html'
+ },
+ // Only exact cross-source navigation labels; no join, denominator sharing, or sums.
+ sameDisplayLabel:Object.freeze({'Black':'Black','Southeast Asian':'Southeast Asian'})
+});
+function makeIscRacializedWorkforceRows(records,l,workforceLabel) {
+ const seen=new Set();
+ if(records.length!==55)throw Error('ISC subgroup workforce: unexpected row count');
+ for(const r of records) {
+  const k=r.year+'|'+r.en;
+  if(seen.has(k)||!/^202[1-5]$/.test(r.year)||!r.en||!r.fr||!/^\d+$/.test(r.total)||r.source!=='tbs-subgroups')throw Error('ISC subgroup workforce: unexpected key');
+  seen.add(k);
+  if(r.status==='suppressed') { if(r.count!==''||r.share!=='')throw Error('ISC subgroup workforce: suppression'); }
+  else if(r.status!=='published'||!/^\d+$/.test(r.count)||!/^\d+(?:\.\d+)?$/.test(r.share)||+r.share>100||+r.count>+r.total)throw Error('ISC subgroup workforce: evidence');
+ }
+ return records.filter(r=>r.en===workforceLabel).sort((a,b)=>Number(b.year)-Number(a.year)).map(r=>({
+  id:'subgroup-representation-'+r.year,topic:'representation',year:r.year,
+  label:(l==='fr'?r.fr:r.en)+' · '+r.year,source:l==='fr'?'SCT : équité en matière d’emploi':'TBS employment equity',
+  a:r.status==='suppressed'?null:r.share,b:null,n:r.status==='suppressed'?null:r.count,
+  suppressed:r.status==='suppressed',
+  compare:l==='fr'?'Aucun repère publié':'No benchmark published',
+  base:(l==='fr'?'Part de l’effectif visé par l’équité en emploi à SAC, selon l’auto-identification volontaire. Aucun repère de disponibilité n’est publié pour ce sous-groupe. Effectif du ministère : ':'Share of ISC’s employment-equity workforce, based on voluntary self-identification. No workforce availability benchmark is published for this subgroup. Department population: ')+r.total,
+  url:iscRacializedWorkforce.source[l==='fr'?'fr':'en']
+ }));
+}
+function makeRacialRows(text){
+ const records=csv(text);makeIscRacializedWorkforceRows(records,'en','Black');
+ const choices=[...new Map(records.map(r=>[r.en,r])).values()].filter(r=>!Object.hasOwn(iscRacializedWorkforce.sameDisplayLabel,r.en)).map(r=>({value:'workforce:'+r.en,en:r.en,fr:r.fr,label:r.en}));
+ const aliases=new Map(choices.map(r=>[r.value,r.label]));aliases.set('Southeast Asian','Southeast Asian');
+ return {choices,rows:(group,l)=>aliases.has(group)?makeIscRacializedWorkforceRows(records,l,aliases.get(group)).map(r=>({...r,a:r.suppressed?'X':r.a})):[]};
+}
+
+
+let indigenousRows=()=>[],racialRows=()=>[],racialChoices=[];
+const firstNations=new Set(['First Nation','Métis','Inuk (Inuit)','Indigenous, Woman','Indigenous, Executives']);
+const racialGroups=new Set(['Arab','Another racial group','East Asian','South Asian','Southeast Asian','West Asian','Latin American','White','Racialized, Executives','Racialized, Woman']);
+const disabilityGroups=/^Person with a .*(?:disability|health condition)$/;
+const sexGroups=new Set(['2SLGBTQIA+','Another gender','Transgender','Intersex','Two-Spirit','Asexual','Bisexual','Gay','Heterosexual','Lesbian','Pansexual','Queer','Questioning','Another sexual orientation']);
+const familyLabels={
+ representation:['Who works here','Qui fait partie de l’effectif','Treasury Board workforce figures describe representation at a point in time. Availability is shown only when published.','Les chiffres du Conseil du Trésor décrivent la représentation à une date donnée. La disponibilité est indiquée uniquement si elle est publiée.'],
+ employee:['What employees reported about work','Ce que le personnel a déclaré sur le travail','The Public Service Employee Survey covers workplace experience, including career development, discrimination and accommodation. Its figures are responses, not case counts.','Le Sondage auprès des fonctionnaires fédéraux porte sur l’expérience au travail, notamment le perfectionnement, la discrimination et les mesures d’adaptation. Il présente des réponses, pas des nombres de cas.'],
+ staffing:['What people reported about staffing','Ce que les répondants ont déclaré sur la dotation','The Staffing and Non-Partisanship Survey covers experiences and views of staffing. Results are weighted and are not counts of hires or appointments.','Le Sondage sur la dotation et l’impartialité politique porte sur les expériences et les perceptions de la dotation. Les résultats sont pondérés et ne comptent pas les embauches ni les nominations.']
+};
+function rowFamily(r){return r.topic==='representation'?'representation':r.id.startsWith('STA_')?'staffing':'employee';}
+function sourceBody(rows,locale,draw){const fr=locale==='fr';
+ return ['representation','employee','staffing'].map(k=>{const matched=rows.filter(r=>rowFamily(r)===k);if(!matched.length&&selectedTopic!=='all')return '';const title=familyLabels[k][fr?1:0],intro=familyLabels[k][fr?3:2],id='isc-source-'+locale+'-'+k;
+ return '<tbody aria-labelledby="'+id+'"><tr class="guide-source-family"><th id="'+id+'" scope="rowgroup" colspan="3">'+esc(title)+'<small>'+esc(intro)+'</small></th></tr>'+
+ (matched.length?matched.map(draw).join(''):'<tr><td colspan="3">'+esc(L(locale,'No result is available here for this group in this dataset.','Aucun résultat n’est affiché ici pour ce groupe dans cet ensemble de données.'))+'</td></tr>')+'</tbody>';}).join('');
+}
+function catalogGroup(root){const l=root.dataset.lang,select=$('.guide-group',root);
+ const has=new Set([...select.options].map(o=>o.value));
+ function addGroup(en,fr,entries){const list=entries.filter(([name])=>!has.has(name));if(!list.length)return;const cluster=document.createElement('optgroup');cluster.label=L(l,en,fr);for(const [k,names] of list){const o=document.createElement('option');o.value=k;o.textContent=names[l]||k;cluster.append(o);has.add(k);}select.append(cluster);}
+ const all=Object.entries(data[1].groups).filter(([,rec])=>Object.values(rec.questions||{}).some(x=>{const v=Array.isArray(x)?x[0]:x?.value;return isPct(v)||['X','x','*','-1'].includes(String(v));})).sort((a,b)=>(a[1][l]||a[0]).localeCompare(b[1][l]||b[0],l));
+ addGroup('First Nations, Inuit and Métis and published Indigenous groups','Premières Nations, Inuit et Métis et groupes autochtones publiés',all.filter(([k])=>firstNations.has(k)));
+ addGroup('Published racialized survey groups and comparisons','Groupes racisés et comparaisons publiés dans le sondage',all.filter(([k])=>racialGroups.has(k)));
+ addGroup('Disability-related survey categories','Catégories liées à l’incapacité dans le sondage',all.filter(([k])=>disabilityGroups.test(k)));
+ addGroup('Gender identity and sexual orientation in the employee survey','Identité de genre et orientation sexuelle dans le sondage auprès du personnel',all.filter(([k])=>sexGroups.has(k)));
+ addGroup('Other published employee survey groups','Autres groupes publiés du sondage auprès du personnel',all);
+}
+async function loadSubgroups(){
+ const [ind,rc]=await Promise.allSettled([optionalText('../data/snps-wave1-2026-12/snps-2025-indigenous-subgroups.csv').then(iscIndigenousSupplement), optionalText('racialized-employees/isc-racialized-subgroups.csv').then(makeRacialRows)]);
+ if(ind.status==='fulfilled')indigenousRows=ind.value;
+ if(rc.status==='fulfilled'){racialRows=rc.value.rows;racialChoices=rc.value.choices;for(const root of roots){const g=document.createElement('optgroup');g.label=L(root.dataset.lang,'Racialized workforce reporting categories','Catégories racisées dans les données sur l’effectif');for(const c of racialChoices){const o=document.createElement('option');o.value=c.value;o.textContent=c[root.dataset.lang];g.append(o);}if(g.children.length)$('.guide-group',root) .append(g);}}
+ if(ind.status==='rejected'||rc.status==='rejected')for(const n of $$('.isc-breakdown-status'))n.textContent=L(n.dataset.lang,'Some detailed group filters could not load. Their original tables are available below.','Certains filtres détaillés n’ont pas pu être chargés. Les tableaux d’origine sont disponibles ci-dessous.');
+ refresh();
+}
+
 const connectedChoices=new Map();
 let breakdowns=null;
 const optionalText=path=>fetch(path,{signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw Error(path);return r.text();});
@@ -92,7 +232,7 @@ async function loadConnected(){
   if(csvs.includes(null))throw Error('A detailed breakdown is unavailable');
  }catch(e){for(const node of $$('.isc-breakdown-status'))node.textContent=L(node.dataset.lang,'Some detailed group filters could not load. Their original tables are available below.','Certains filtres détaillés n’ont pas pu être chargés. Les tableaux d’origine sont disponibles ci-dessous.');}
 }
-function appendConnected(root){if(!breakdowns)return;const l=root.dataset.lang,s=$('.guide-group',root);for(const dim of breakdowns.dimensions){const group=document.createElement('optgroup');group.label=dim[l];for(const [key,c] of connectedChoices)if(c.dim===dim){const option=document.createElement('option');option.value=key;option.textContent=c[l];group.append(option);}if(group.children.length)s.append(group);}}
+function appendConnected(root){if(!breakdowns)return;const l=root.dataset.lang,s=$('.guide-group',root);for(const dim of breakdowns.dimensions){const group=document.createElement('optgroup');group.label=dim[l];for(const [key,c] of connectedChoices)if(c.dim===dim&&!(dim.value==='GC-0161'&&Object.hasOwn(data[1].groups,c.value))){const option=document.createElement('option');option.value=key;option.textContent=c[l];group.append(option);}if(group.children.length)s.append(group);}}
 function connectedRows(l,group,topic){const c=connectedChoices.get(group);if(!c||!['key','all',c.topic].includes(topic))return [];return breakdowns.rows(c.dim.value,c.value,l).map(r=>({...r,n:r.weightedBase??r.n,countKind:r.weightedBase!=null?'weighted':'representation'}));}
 function connectedScope(l,key){const c=connectedChoices.get(key);if(!c)return '';return c.topic==='representation'?L(l,'This breakdown shows the share of the ISC employment equity workforce reporting this disability type. Types can overlap; there is no matched survey comparison.','Cette ventilation montre la part de l’effectif de SAC visé par l’équité en emploi qui déclare ce type d’incapacité. Les types peuvent se chevaucher; il n’y a pas de comparaison de sondage correspondante.'):L(l,'These staffing survey results compare the selected group with ISC respondents eligible for the same question. A result not published for this group is not a zero.','Ces résultats du sondage sur la dotation comparent le groupe choisi aux répondants de SAC admissibles à la même question. Un résultat non publié pour ce groupe ne vaut pas zéro.');}
 
@@ -105,17 +245,17 @@ const topicFor=q=>['Q43','Q44e','Q45'].includes(q)?'hiring':['Q58','Q63','Q65','
 const keySet=new Set(['rep2025','Q65','Q58','Q42','Q45','Q86','Q87','STA_14A','STA_01E']);
 const isPct=v=>valid(v)&&Number(v)>=0&&Number(v)<=100;
 const fmt=(v,l)=>isPct(v)?Number(v).toLocaleString(l==='fr'?'fr-CA':'en-CA',{maximumFractionDigits:2})+(l==='fr'?' %':'%'):['X','x','*','-1'].includes(String(v))?L(l,'Suppressed','Supprimé'):L(l,'Not available','Non disponible');
-let selection='all',selectedTopic='key',selectedView='bars',data=null;
+let selection='all',selectedTopic='all',selectedView='bars',data=null;
 const roots=$$('.isc-guide');
-const choose=(l,group)=>group==='all'?L(l,'All ISC','Ensemble de SAC'):(connectedChoices.get(group)?.[l]||data?.[1].groups[group]?.[l]||group);
+const choose=(l,group)=>group==='all'?L(l,'All ISC','Ensemble de SAC'):(connectedChoices.get(group)?.[l]||racialChoices.find(c=>c.value===group)?.[l]||data?.[1].groups[group]?.[l]||group);
 function rowsFor(l,group){
  const [facts,survey,model,women]=data,fr=l==='fr',rows=[];
  if(connectedChoices.has(group))return connectedRows(l,group,selectedTopic);
  const sourceNames={rep:L(l,'Employment equity workforce data','Données sur l’équité en matière d’emploi'),pses:L(l,'Public Service Employee Survey','Sondage auprès des fonctionnaires fédéraux'),staff:L(l,'Staffing and Non-Partisanship Survey','Sondage sur la dotation et l’impartialité politique')};
- const years=selectedTopic==='representation'?['2025','2024','2023','2022','2021']:['2025'];
+ const years=['representation','all'].includes(selectedTopic)?['2025','2024','2023','2022','2021']:['2025'];
  for(const year of years){
   const w=group==='Woman'?women.years[year]:null,entry=supportedRep[group]?facts.representation[supportedRep[group]]?.[year]:null;
-  rows.push({id:'rep'+year,topic:'representation',label:L(l,'Share of the workforce','Part de l’effectif')+' · '+year,source:sourceNames.rep,year,a:w?.representation??entry?.[2],b:w?.wfa??entry?.[3],n:group==='all'?women.years[year]?.population:(w?.count??entry?.[1]),base:L(l,'Published employee count; comparison is workforce availability, not the survey average.','Effectif publié; la comparaison porte sur la disponibilité de la main-d’œuvre, et non sur la moyenne du sondage.'),url:fr?(w?frenchSources.women:frenchSources.rep):(w?women.source:facts.sources.tbs),compare:L(l,'Workforce availability','Disponibilité de la main-d’œuvre')});
+  rows.push({id:'rep'+year,topic:'representation',label:(group==='all'?L(l,'Employees in the employment equity workforce','Employés dans l’effectif visé par l’équité en emploi'):L(l,'Share of the workforce','Part de l’effectif'))+' · '+year,source:sourceNames.rep,year,a:w?.representation??entry?.[2],b:w?.wfa??entry?.[3],n:group==='all'?women.years[year]?.population:(w?.count??entry?.[1]),countKind:group==='all'?'headcount':'representation',base:L(l,'Published employee count; comparison is workforce availability, not the survey average.','Effectif publié; la comparaison porte sur la disponibilité de la main-d’œuvre, et non sur la moyenne du sondage.'),url:fr?(w?frenchSources.women:frenchSources.rep):(w?women.source:facts.sources.tbs),compare:group==='all'?null:L(l,'Workforce availability','Disponibilité de la main-d’œuvre')});
  }
  for(const [q,def] of Object.entries(survey.definitions)){
   const cell=group==='all'?facts.overall[q]:survey.groups[group]?.questions?.[q],overall=facts.overall[q];
@@ -125,14 +265,16 @@ function rowsFor(l,group){
  for(const [q,def] of Object.entries(model.staffingQuestions)){
   rows.push({id:q,topic:'hiring',label:def[l],question:def[l],source:sourceNames.staff,year:'2025',a:facts.staffing[staffKeys[group]]?.[q],b:facts.staffing.all?.[q],base:(fr?def.base_fr:def.base)+'; '+L(l,'weighted survey results, not employee counts.','résultats pondérés, et non effectifs.'),url:fr?frenchSources.staff:facts.sources.staffing,compare:L(l,'All eligible ISC respondents','Ensemble des répondants admissibles de SAC')});
  }
- return rows.filter(r=>(selectedTopic==='all'||(selectedTopic==='key'?keySet.has(r.id):r.topic===selectedTopic))&&(group==='all'||selectedTopic!=='key'||isPct(r.a)||['X','x','*','-1'].includes(String(r.a))));
+ const sourceSpecific=[...indigenousRows(group,l),...racialRows(group,l),...connectedRows(l,'breakdown:GC-0161:'+group,selectedTopic)];
+ return [...rows,...sourceSpecific].filter(r=>(selectedTopic==='all'||(selectedTopic==='key'?keySet.has(r.id)||sourceSpecific.includes(r):r.topic===selectedTopic))&&(r.countKind==='headcount'&&r.n!=null||isPct(r.a)||['X','x','*','-1'].includes(String(r.a))));
 }
 function render(root){
  if(!data)return;
  const l=root.dataset.lang,box=$('.isc-guide-answer',root),rows=rowsFor(l,selection),fr=l==='fr';
- const cell=(v,comparison=false,n=null,kind='representation',comparatorLabel='')=>'<td'+(comparison?' class="guide-comparison"':'')+'><strong>'+esc(fmt(v,l))+'</strong>'+(selectedView==='bars'&&isPct(v)?'<span class="guide-track" aria-hidden="true"><span class="guide-fill" style="width:'+Number(v)+'%"></span></span>':'')+(n!==null&&n!==undefined&&/^\d+$/.test(String(n))?'<small>'+esc(Number(n).toLocaleString(fr?'fr-CA':'en-CA'))+' '+(kind==='representation'?L(l,'employees','membres du personnel'):kind==='weighted'?L(l,'weighted survey base','base pondérée du sondage'):L(l,'rounded responses','réponses arrondies'))+'</small>':'')+(comparatorLabel?'<small>'+esc(comparatorLabel)+'</small>':'')+'</td>';
+ const cell=(v,comparison=false,n=null,kind='representation',comparatorLabel='')=>'<td'+(comparison?' class="guide-comparison"':'')+'><strong>'+esc(kind==='headcount'&&n!=null?Number(n).toLocaleString(fr?'fr-CA':'en-CA'):fmt(v,l))+'</strong>'+(selectedView==='bars'&&isPct(v)?'<span class="guide-track" aria-hidden="true"><span class="guide-fill" style="width:'+Number(v)+'%"></span></span>':'')+(kind!=='headcount'&&n!==null&&n!==undefined&&/^\d+$/.test(String(n))?'<small>'+esc(Number(n).toLocaleString(fr?'fr-CA':'en-CA'))+' '+(kind==='representation'?L(l,'employees','membres du personnel'):kind==='weighted'?L(l,'weighted survey base','base pondérée du sondage'):L(l,'rounded responses','réponses arrondies'))+'</small>':'')+(comparatorLabel?'<small>'+esc(comparatorLabel)+'</small>':'')+'</td>';
  const description=connectedScope(l,selection)||L(l,'Employment equity data shows who works here. The Public Service Employee Survey describes employees’ experiences. The Staffing and Non-Partisanship Survey describes perceived fairness and experiences in staffing. Compare results within each measure; different questions have different populations.','Les données d’équité décrivent l’effectif. Le Sondage auprès des fonctionnaires fédéraux décrit le vécu du personnel. Le Sondage sur la dotation et l’impartialité politique décrit l’équité perçue et les expériences de dotation. Comparez les résultats pour chaque indicateur; les populations varient selon la question.');
- const table='<div class="table-scroll" data-no-visual role="region" tabindex="0" aria-label="'+esc(L(l,'Selected group results','Résultats du groupe choisi'))+'"><table class="guide-table"><caption>'+esc(choose(l,selection))+' · '+L(l,'published results','résultats publiés')+'</caption><thead><tr><th scope="col">'+L(l,'What the measure tells you','Ce que l’indicateur vous dit')+'</th><th scope="col">'+L(l,'Selected group','Groupe choisi')+'</th><th scope="col">'+L(l,'Comparison','Comparaison')+'</th></tr></thead><tbody>'+(rows.length?'':'<tr><td colspan="3">'+esc(L(l,'No results are published for this group and topic in the reader. Try a different topic.','Aucun résultat publié dans cet explorateur pour ce groupe et ce sujet. Essayez un autre sujet.'))+'</td></tr>')+rows.map(r=>'<tr><th scope="row"><span class="guide-row-label">'+esc(r.label)+'</span><a class="guide-source" href="'+esc(r.url)+'">'+esc(r.source)+' · '+r.year+'</a><details><summary>'+L(l,'Question and population','Question et population')+'</summary><p>'+esc(r.question||r.label)+' ('+esc(r.id)+'). '+esc(r.base)+'</p>'+(r.comparisonUrl?'<a href="'+esc(r.comparisonUrl)+'">'+L(l,'Department-wide source','Source ministérielle')+'</a>':'')+'</details></th>'+cell(r.a,false,r.n,r.countKind||(r.topic==='representation'?'representation':'survey'))+cell(r.b,true,r.weightedComparisonBase??null,r.weightedComparisonBase!=null?'weighted':'survey',r.compare)+'</tr>').join('')+'</tbody></table></div>';
+ const draw=r=>'<tr data-isc-result><th scope="row"><span class="guide-row-label">'+esc(r.label)+'</span><a class="guide-source" href="'+esc(r.url)+'">'+esc(r.source)+' · '+r.year+'</a><details><summary>'+L(l,'Question and population','Question et population')+'</summary><p>'+esc(r.question||r.label)+' ('+esc(r.id)+'). '+esc(r.base)+'</p>'+(r.comparisonUrl?'<a href="'+esc(r.comparisonUrl)+'">'+L(l,'Department-wide source','Source ministérielle')+'</a>':'')+'</details></th>'+cell(r.a,false,r.n,r.countKind||(r.topic==='representation'?'representation':'survey'))+cell(r.b,true,r.weightedComparisonBase??null,r.weightedComparisonBase!=null?'weighted':'survey',r.compare)+'</tr>';
+ const table='<div class="table-scroll" data-no-visual role="region" tabindex="0" aria-label="'+esc(L(l,'Selected group results','Résultats du groupe choisi'))+'"><table class="guide-table"><caption>'+esc(choose(l,selection))+' · '+L(l,'published results','résultats publiés')+'</caption><thead><tr><th scope="col">'+L(l,'What the measure tells you','Ce que l’indicateur vous dit')+'</th><th scope="col">'+L(l,'Selected group','Groupe choisi')+'</th><th scope="col">'+L(l,'Comparison','Comparaison')+'</th></tr></thead>'+sourceBody(rows,l,draw)+(rows.length||selectedTopic==='all'?'':'<tbody><tr><td colspan="3">'+esc(L(l,'No results are available here for this group and topic. Try a different topic.','Aucun résultat n’est affiché ici pour ce groupe et ce sujet. Essayez un autre sujet.'))+'</td></tr></tbody>')+'</table></div>';
  box.innerHTML='<p class="guide-key-intro">'+esc(description)+'</p>'+table+'<p class="small">'+L(l,'For workforce representation, the comparison is published workforce availability where a benchmark exists. For survey rows, it is the department-wide result for that question, including the selected group. Missing or suppressed values are not zero. Differences are descriptive, not proof of a cause.','Pour la représentation, la comparaison est la disponibilité publiée de la main-d’œuvre lorsqu’un point de référence existe. Pour les sondages, il s’agit du résultat ministériel à la question, y compris le groupe choisi. Les valeurs manquantes ou supprimées ne sont pas des zéros. Les écarts sont descriptifs et ne prouvent pas une cause.')+'</p><details class="guide-sources"><summary>'+L(l,'What these sources can and cannot tell you','Ce que ces sources permettent ou non de comprendre')+'</summary><ul><li>'+L(l,'Representation: compare the published workforce share with availability where a benchmark exists. It does not show fairness at every level.','Représentation : comparez la part de l’effectif à la disponibilité lorsqu’un repère existe. Elle ne mesure pas l’équité à chaque niveau.')+'</li><li>'+L(l,'Employee survey: identify reported experiences and possible barriers. These are survey respondents, not all employees. Some questions have very small response bases.','Sondage auprès du personnel : repérez les expériences et obstacles possibles. Il s’agit de répondants, non de tout le personnel. Certaines questions ont de très petites bases.')+'</li><li>'+L(l,'Staffing survey: explore perceptions, bias, acting opportunities and offers. Results are weighted; they are not administrative hiring or promotion rates.','Sondage sur la dotation : examinez les perceptions, les préjugés, les intérims et les offres. Les résultats sont pondérés; ce ne sont pas des taux administratifs d’embauche ou de promotion.')+'</li></ul><p>'+L(l,'Coverage here: 27 retained 2024 employee-survey questions, seven 2025 staffing questions and 2021–2025 representation for published groups. Additional historical, branch, staffing and source files remain available in the detailed sections and data library.','Couverture ici : 27 questions conservées du sondage de 2024, sept questions de dotation de 2025 et la représentation de 2021 à 2025 pour les groupes publiés. Les autres fichiers historiques, de direction, de dotation et sources restent accessibles dans les sections détaillées et le catalogue.')+'</p></details>';
  $('.guide-status',root).textContent=rows.length+' '+L(l,'measures displayed. Change the topic to see more.','indicateurs affichés. Changez de sujet pour en voir davantage.');
  $('.guide-download',root).disabled=!rows.length;
@@ -160,8 +302,8 @@ document.addEventListener('click',event=>{
 for(const button of $$('.isc-detail-toggle')){button.addEventListener('click',()=>openDetail(button,button.getAttribute('aria-expanded')!=='true'));}
 load.then(result=>{
  data=result;if(result[0].organization!=='Indigenous Services Canada'||result[3].organization!=='Indigenous Services Canada')throw Error('Organization mismatch');
- for(const root of roots){const l=root.dataset.lang,select=$('.guide-group',root),existing=new Set([...select.options].map(o=>o.value)),extra=document.createElement('optgroup');extra.label=L(l,'Other published employee groups','Autres groupes publiés');for(const [key,rec] of Object.entries(data[1].groups).sort((a,b)=>(a[1][l]||a[0]).localeCompare(b[1][l]||b[0],l))){if(existing.has(key))continue;const option=document.createElement('option');option.value=key;option.textContent=rec[l]||key;extra.append(option);}select.append(extra);}
- refresh();for(const button of $$('.isc-detail-toggle')){button.hidden=false;openDetail(button,false);}setupMasters();revealAnchor();loadConnected().then(()=>{for(const root of roots)appendConnected(root);refresh();});
+ for(const root of roots)catalogGroup(root);
+ refresh();for(const button of $$('.isc-detail-toggle')){button.hidden=false;openDetail(button,false);}setupMasters();revealAnchor();loadConnected().then(()=>{for(const root of roots)appendConnected(root);refresh();});loadSubgroups();
 }).catch(()=>{for(const root of roots){$('.guide-status',root).textContent=L(root.dataset.lang,'The explorer could not load. The original evidence below remains available.','Impossible de charger l’explorateur. Les données originales ci-dessous restent accessibles.');}});
 $$('.isc-request-build').forEach(button=>button.addEventListener('click',()=>{const section=button.closest('section'),l=button.dataset.lang,topic=$('.isc-request-topic',section).value;$('.isc-request-draft',section).value=L(l,'Please provide aggregate Indigenous Services Canada data on: ','Veuillez fournir des données agrégées de Services aux Autochtones Canada sur : ')+topic+'.\n\n'+L(l,'Please include the reporting period, population, employee groups, levels and occupations where available, source definitions, published counts and percentages, suppressed-value rules, responsible office, and dated action status. Keep suppressed cells suppressed. Identify evidence that is unavailable and explain any population changes. Please distinguish commitments, activities and measured outcomes.','Veuillez préciser la période, la population, les groupes, les niveaux et professions disponibles, les définitions, les effectifs et pourcentages publiés, les règles de suppression, le bureau responsable et le suivi daté des mesures. Conservez les cellules supprimées. Précisez les données non disponibles et les changements de population. Distinguez les engagements, les activités et les résultats mesurés.');}));
 $$('.isc-request-download').forEach(button=>button.addEventListener('click',()=>{let text=$('.isc-request-draft',button.closest('section')).value;if(!text){$('.isc-request-build',button.closest('section')).click();text=$('.isc-request-draft',button.closest('section')).value;}const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='isc-data-request-'+button.dataset.lang+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}));
