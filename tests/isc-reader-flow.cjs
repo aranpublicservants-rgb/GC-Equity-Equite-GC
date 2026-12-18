@@ -62,7 +62,7 @@ try{await Promise.all([390,1280].flatMap(width=>['en','fr'].map(async l=>{
   A.match(unifiedCsv,/STA_14A/);
   A.match(unifiedCsv,/GC-0061[^\r\n]*2022–23/);
   A.match(unifiedCsv,/"STA_57"[^\r\n]*"30\.3"[^\r\n]*"133"/);
-  for(const [key,rate,n] of [['Black','30.3',133],['Arab','22.8',40],['Latin American','30.3',47],['South Asian','26.5',159],['breakdown:GC-0165:Chinese','22.6',104],['breakdown:GC-0165:Filipino','12.7',38]]){
+  for(const [key,rate,n] of [['Black','30.3',133],['Arab','22.8',40],['Latin American','30.3',47],['South Asian','26.5',159],['subgroup:Chinese','22.6',104],['subgroup:Filipino','12.7',38]]){
    await group.selectOption(key);
    const row=data.locator('[data-isc-result]').filter({hasText:'GC-0140'});
    await row.first().waitFor({timeout:25000});
