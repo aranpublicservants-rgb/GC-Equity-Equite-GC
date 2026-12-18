@@ -1430,6 +1430,7 @@
    "departmental": 207,
    "analysis": [
     "data/pses-trend-2019-2024.json",
+    "scripts/build-department-pages.py",
     "scripts/build-department-profiles.py",
     "scripts/build-department-survey-trends.py",
     "scripts/build-group-hubs-pages.py",
