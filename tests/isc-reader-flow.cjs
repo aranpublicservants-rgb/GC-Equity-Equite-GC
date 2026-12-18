@@ -51,13 +51,28 @@ try{await Promise.all([390,1280].flatMap(width=>['en','fr'].map(async l=>{
   const blackHistory=blackRows.filter({hasText:'GC-0061'});
   await blackHistory.first().waitFor({timeout:25000});
   A.equal(await blackHistory.count(),15);
-  A.equal(await blackRows.filter({hasNotText:'GC-0061'}).count(),39);
+  const blackStaffing=blackRows.filter({hasText:'GC-0140'});
+  await blackStaffing.first().waitFor({timeout:25000});
+  A.equal(await blackStaffing.count(),1);
+  A.equal(await blackRows.filter({hasNotText:/GC-0061|GC-0140/}).count(),39);
   A.match(await data.innerText(),/26\s*%/);
   A.equal(await lang.locator('section[aria-labelledby="'+who+'"] .isc-detail-body').isVisible(),false);
   const [unified]=await Promise.all([p.waitForEvent('download'),lang.locator('.guide-download').click()]);
   const unifiedCsv=fs.readFileSync(await unified.path(),'utf8');
   A.match(unifiedCsv,/STA_14A/);
   A.match(unifiedCsv,/GC-0061[^\r\n]*2022–23/);
+  A.match(unifiedCsv,/"STA_57"[^\r\n]*"30\.3"[^\r\n]*"133"/);
+  for(const [key,rate,n] of [['Black','30.3',133],['Arab','22.8',40],['Latin American','30.3',47],['South Asian','26.5',159],['breakdown:GC-0165:Chinese','22.6',104],['breakdown:GC-0165:Filipino','12.7',38]]){
+   await group.selectOption(key);
+   const row=data.locator('[data-isc-result]').filter({hasText:'GC-0140'});
+   await row.first().waitFor({timeout:25000});
+   A.equal(await row.count(),1);
+   const result=await row.locator('td').nth(0).innerText();
+   A.ok(result.replace(/[\s\u00a0\u202f]/g,'').includes((l==='en'?rate:rate.replace('.',','))+'%'));
+   A.ok(result.includes(String(n)));
+   A.match(result,l==='en'?/weighted survey base/:/base pondérée du sondage/);
+   A.doesNotMatch(await row.locator('td').nth(1).innerText(),/%/);
+  }
   await group.selectOption('Another sexual orientation');
   A.equal(await data.locator('[data-isc-result]').filter({hasText:'GC-0161'}).count(),7);
   A.equal(await data.locator('th[scope=rowgroup]').count(),3);
