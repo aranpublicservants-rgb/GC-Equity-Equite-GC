@@ -99,6 +99,9 @@ if(typeof document!=='undefined')(()=>{
    const all=adapter.rows(key,l),rows=all.filter(x=>topic==='all'||topic==='key'&&primary.has(x.id)||x.topic===topic);
    const number=new Intl.NumberFormat(l==='fr'?'fr-CA':'en-CA',{maximumFractionDigits:1}), val=(x,unit)=>x==null?L('Not published','Non publié'):number.format(x)+(unit==='percent'?L('%',' %'):'');
    const table=el('table'),caption=el('caption',group.selectedOptions[0].text+' · '+L('published results','résultats publiés'));
+   // This reader handles its own charts and scoped download.
+   table.dataset.gceLocal='1';
+   table.setAttribute('data-no-visual','');
    table.append(caption);
    if(rows.length){
     const headings=[L('Measure, source and year','Indicateur, source et année'),L('Selected result','Résultat choisi'),L('Comparison','Comparaison')],head=table.createTHead().insertRow();
