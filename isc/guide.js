@@ -372,7 +372,7 @@ function iscCareerByService(text){
  const all=csv(text).filter(r=>r.source_id==='GC-0067'&&['17','00'].includes(r.organization_code)&&codes.includes(r.service_group_code)&&qs.includes(r.question_code));
  const get=(org,band,q)=>all.find(r=>r.organization_code===org&&r.service_group_code===band&&r.question_code===q);
  if(all.length!==16||new Set(all.map(r=>[r.organization_code,r.service_group_code,r.question_code].join('|'))).size!==16||all.some(r=>r.publisher_status!=='published'||num(r.agree_pct)===null||num(r.published_rounded_response_count)===null)||all.filter(r=>r.organization_code==='17').some(r=>r.organization_en!=='Indigenous Services Canada'))throw Error('Unexpected ISC career coverage');
- const source='https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-2-sous-ensemble-2.csv';
+ const source='https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/data/pses-2024-gc-0067-career-by-service.csv';
  return {
    dimension:{value:'GC-0067',en:'Years in the federal public service (employee survey)',fr:'Années dans la fonction publique fédérale (sondage auprès du personnel)'},
    choices:codes.map(value=>{const r=get('17',value,'Q43');return {value,en:r.service_group_en,fr:r.service_group_fr};}),
