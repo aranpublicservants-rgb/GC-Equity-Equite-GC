@@ -99,6 +99,9 @@ for o in registry['organizations']:
   # Evidence-first profiles group the optional search guide with data sources.
   expected.remove('data-guide')
   expected.insert(expected.index('data-library')+1,'data-guide')
+ elif o['id']=='natural-resources-canada':
+  expected.remove('data-guide')
+  expected.insert(expected.index('publications')+1,'data-guide')
  assert expected==o['sections'],(o['en'],'wrong template order')
  for asset in page.assets:assert (p.parent/unquote(urlsplit(asset).path)).is_file(),(o['en'],asset)
  data=json.loads(re.search(r'<script id="dp-data" type="application/json">(.*?)</script>',text,re.S)[1]);seen[o['en']]=data
