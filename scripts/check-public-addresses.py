@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Keep every public page address working.
 
-data/public-addresses.json lists every page address the site has published. A change may add
-pages, but a listed address must keep a file: the page itself or a redirect page that sends
-visitors on. Redirect pages must point to a page that exists. Run by check-site.py.
+data/public-addresses.json lists every current published page address. A deliberate
+approved deletion removes the address and file together. Every other listed address must
+keep a file: the page itself or a redirect page that sends visitors on. Redirect pages
+must point to a page that exists. Run by check-site.py.
 
   python3 scripts/check-public-addresses.py            check (default)
   python3 scripts/check-public-addresses.py --update   add new pages to the list (never removes)
@@ -51,7 +52,7 @@ def main():
     pages = current_pages()
     if '--update' in sys.argv or not listed:
         merged = sorted(set(listed) | pages)
-        LIST.write_text(json.dumps({'schema': 1, 'purpose': 'Every published page address. Addresses are only added; a retired page keeps a redirect file.',
+        LIST.write_text(json.dumps({'schema': 1, 'purpose': 'Every current published page address. A deliberate approved deletion removes the address and file together; other retired pages keep a redirect file.',
                                     'addresses': merged}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
         print(f'Public addresses: {len(merged)} listed ({len(merged) - len(listed)} added).')
         listed = merged

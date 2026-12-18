@@ -26,7 +26,7 @@
     barriers: ['Compare workplace barriers','Comparer les obstacles au travail','barrier-comparisons/'],
     agree: ['Compare evidence from multiple sources','Comparer les données de plusieurs sources','where-data-agree.html'],
     hazard: ['Racism and discrimination as workplace hazards','Racisme et discrimination comme risques au travail','racism-hazard-prevention/','racism-hazard-prevention/index-fr.html'],
-    languages: ['Official languages and equity','Langues officielles et équité','systemic-change/official-languages-equity/'],
+    languages: ['Official languages and equity','Langues officielles et équité','systemic-change/decision-tools/?tool=hr-process-toolkit#language-profile'],
     exits: ['Published departures by equity group, 2024–25','Données publiées sur les départs par groupe visé par l’équité, 2024-2025','index.html?topic=workforce#public-workforce-flow'],
     workforceChange: ['Compare workforce changes across departments','Comparer les variations de l’effectif entre ministères','systemic-change/department-evidence-explorer/?lens=workforce'],
     work: ['Invisible work and recognition','Travail invisible et reconnaissance','systemic-change/invisible-work-project/'],

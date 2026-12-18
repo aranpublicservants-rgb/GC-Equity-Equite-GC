@@ -102,7 +102,7 @@ async function verify(browser,lang,width){
     // Count distinct visitor destinations. Ignore arbitrary filters and fragments,
     // except the four verified decision-tool tabs and the sections that replaced
     // separate pages when those pages were folded into a larger one.
-    const foldedSections=['call-to-action.html#commitments-tracker','staffing.html#fswep-referral-requests','where-data-agree.html#guide','duty-to-accommodate#evidence-library','website-directory#community-resources'];
+    const foldedSections=['call-to-action.html#commitments-tracker','staffing.html#fswep-referral-requests','where-data-agree.html#guide','duty-to-accommodate#evidence-library','website-directory#community-resources','recourse#guided-support'];
     const home=await page.evaluate(()=>new URL('.',location.href).pathname);
     const specialized=await page.locator('#gce-home-hub .gce-public-lane a').evaluateAll(nodes=>nodes.map(a=>a.href));
     const toolKeys=['decision-equity-check','equity-impact-simulator','managers-equity-toolkit','hr-process-toolkit'];

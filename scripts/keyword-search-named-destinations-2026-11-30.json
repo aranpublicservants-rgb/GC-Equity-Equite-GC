@@ -2896,12 +2896,12 @@
     [
       "en",
       "Recourse Assistant",
-      "recourse/companion/"
+      "recourse/#guided-support"
     ],
     [
       "fr",
       "Assistant de recours",
-      "recourse/companion/"
+      "recourse/#guided-support"
     ],
     [
       "en",
@@ -2996,22 +2996,22 @@
     [
       "en",
       "Commitments and accountability tracker",
-      "systemic-change/commitments-tracker/"
+      "call-to-action.html#commitments-tracker"
     ],
     [
       "fr",
       "Suivi des engagements et de la responsabilisation",
-      "systemic-change/commitments-tracker/"
+      "call-to-action.html#commitments-tracker"
     ],
     [
       "en",
       "Decision equity check",
-      "systemic-change/decision-equity-check/"
+      "systemic-change/decision-tools/?tool=decision-equity-check"
     ],
     [
       "fr",
       "Vérification de l’équité des décisions",
-      "systemic-change/decision-equity-check/"
+      "systemic-change/decision-tools/?tool=decision-equity-check"
     ],
     [
       "en",
@@ -3026,12 +3026,12 @@
     [
       "en",
       "Equity impact simulator",
-      "systemic-change/equity-impact-simulator/"
+      "systemic-change/decision-tools/?tool=equity-impact-simulator"
     ],
     [
       "fr",
       "Simulateur des effets sur l’équité",
-      "systemic-change/equity-impact-simulator/"
+      "systemic-change/decision-tools/?tool=equity-impact-simulator"
     ],
     [
       "en",
@@ -3056,12 +3056,12 @@
     [
       "en",
       "HR process review toolkit",
-      "systemic-change/hr-process-toolkit/"
+      "systemic-change/decision-tools/?tool=hr-process-toolkit"
     ],
     [
       "fr",
       "Outils d’examen des processus de ressources humaines",
-      "systemic-change/hr-process-toolkit/"
+      "systemic-change/decision-tools/?tool=hr-process-toolkit"
     ],
     [
       "en",
@@ -3086,12 +3086,12 @@
     [
       "en",
       "The Manager’s Equity Toolkit",
-      "systemic-change/managers-equity-toolkit/"
+      "systemic-change/decision-tools/?tool=managers-equity-toolkit"
     ],
     [
       "fr",
       "Trousse d’équité pour les gestionnaires",
-      "systemic-change/managers-equity-toolkit/"
+      "systemic-change/decision-tools/?tool=managers-equity-toolkit"
     ],
     [
       "en",
