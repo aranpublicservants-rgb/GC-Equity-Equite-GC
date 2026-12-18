@@ -2411,7 +2411,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 70,
+   "integratedPages": 71,
    "departmentProfiles": 66,
    "pages": {
     "Integrated": [
@@ -2419,6 +2419,9 @@
      "equity.html",
      "organizations.html",
      "public-service-employee-survey/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "isc/index.html"
     ],
     "Citation only": [
      "register-copies.html",
