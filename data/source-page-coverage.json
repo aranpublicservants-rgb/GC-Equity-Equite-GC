@@ -11,18 +11,18 @@
  },
  "eligibleTotals": {
   "Integrated": 233,
-  "Integrated (dedicated)": 94,
+  "Integrated (dedicated)": 96,
   "Download only": 2,
-  "Citation only": 37,
+  "Citation only": 35,
   "Not integrated": 0,
   "Held or excluded": 16,
   "eligible": 382
  },
  "allTotals": {
   "Integrated": 233,
-  "Integrated (dedicated)": 94,
+  "Integrated (dedicated)": 96,
   "Download only": 2,
-  "Citation only": 37,
+  "Citation only": 35,
   "Not integrated": 0,
   "Held or excluded": 172
  },
@@ -882,10 +882,13 @@
    "name": "PSES 2022-23",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "public-service-employee-survey/index.html"
+    ],
     "Citation only": [
      "source-access.html"
     ]
@@ -930,10 +933,13 @@
    "name": "PSES 2022-23",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "public-service-employee-survey/index.html"
+    ],
     "Citation only": [
      "source-access.html"
     ]

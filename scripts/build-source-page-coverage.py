@@ -399,6 +399,118 @@ def pses_named_evidence(page, text, sources_by_id):
     return tuple((sid, path) for path in spec["inputs"])
 
 
+def pses_gc0057_grade_evidence(page, text, sources_by_id, holds):
+    """Witness only the named ISC 2020 Q01 grade cohort; no network or bulk import."""
+    if page != "public-service-employee-survey/index.html":
+        return ()
+    sid = "GC-0057"
+    anchor = "pses-2020-isc-equipment-by-grade"
+    script = "assets/pses-gc0057-isc-grade.js"
+    directory = "pses-2022-2023/Subset-204-20--202022_2023-20PSES-20open-20dataset-20historical-20--20with-20labels_Sous-ensemble-204-20--20Ensemble-20de-20donn-C3-A9es-20ouvertes-20historique-20du-20SAFF-20de-202022_23"
+    source = "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%204%20-%202022_2023%20PSES%20open%20dataset%20historical%20-%20with%20labels_Sous-ensemble%204%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20historique%20du%20SAFF%20de%202022_23.csv"
+    raw = "https://raw.githubusercontent.com/aranpublicservants-rgb/GC-Equity-Equite-GC/"
+    commit = "4fb600a96c8985976cb3630b7fc86be3ed9ece2e"
+    filename = "17-01.csv.gz"
+    digest = "26782b1e4f751303956bd4fed30da08b8ed7e39171da80195a13ab8a06d85167"
+    raw_part = f"{raw}{commit}/pses/{directory}/{filename}"
+
+    def unverified(reason):
+        print(f"{sid} {page}: named reader not counted ({reason})", file=sys.stderr)
+        return ()
+
+    record = sources_by_id.get(sid, {})
+    if (sid in holds or record.get("excluded") or record.get("approved") is not True
+            or record.get("inventoryStatus") == "held" or record.get("period") != "2022-23"
+            or record.get("publisher") != "Treasury Board of Canada Secretariat"
+            or record.get("source") != source or record.get("verified") != "partition-manifest-hash"
+            or f"pses-data:pses/{directory}" not in (record.get("hosted") or ())):
+        return unverified("publisher source or approved register scope changed")
+
+    markup = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    if len(re.findall(rf'<section\b[^>]*\sid="{anchor}"(?=[\s>])', markup)) != 1:
+        return unverified("missing or duplicate named section")
+    block = named_region_markup(markup, anchor)
+    if (block is None or f'href="{source}"' not in block
+            or not re.search(r'<button\b[^>]*\sdata-isc-grade-load(?=[\s>])', block)
+            or not re.search(r'<p\b[^>]*\sdata-isc-grade-status(?=[\s>])', block)
+            or not re.search(r'<div\b[^>]*\sdata-isc-grade-results(?=[\s>])', block)
+            or not re.search(r'<script\s+src="\.\./assets/pses-gc0057-isc-grade\.js"\s+defer\s*>', block)):
+        return unverified("named reader not active in the publisher-linked section")
+    try:
+        reader_bytes = (ROOT / script).read_bytes()
+        if hashlib.sha256(reader_bytes).hexdigest() != "b0d99fbd309b4ecbad3160d8d35b84bff4f0bc13042bbe5d325931a8873c4654":
+            return unverified("reviewed reader scope changed")
+        reader = reader_bytes.decode("utf-8")
+        if f"const PART='{raw_part}';" not in reader or f"const SIZE=953849, HASH='{digest}';" not in reader:
+            return unverified("immutable partition reference, size or hash changed")
+        manifest = json.loads((ROOT / "data/pses-large-manifest.json").read_text(encoding="utf-8"))
+        archives = [src for dataset in manifest["datasets"] if dataset["folder"] == "pses-2022-2023"
+                    for src in dataset["sources"] if src["directory"] == directory and src["url"] == source]
+        if len(archives) != 1 or archives[0]["bytes"] != 1635997249:
+            return unverified("publisher archive manifest entry changed")
+        parts = [part for part in archives[0]["parts"] if part["file"] == filename]
+        if len(parts) != 1 or (parts[0]["rows"], parts[0]["bytes"], parts[0]["sha256"]) != (75424, 953849, digest):
+            return unverified("partition manifest witness changed")
+    except (OSError, ValueError, KeyError, TypeError):
+        return unverified("reader or manifest unavailable")
+    return ((sid, f"{script} (ISC 2020 Q01 occupational grades; {filename} @ {commit})"),)
+
+
+def pses_gc0054_career_evidence(page, text, sources_by_id, holds):
+    if page != "public-service-employee-survey/index.html":
+        return ()
+    sid = "GC-0054"
+    record = sources_by_id.get(sid, {})
+    source = "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%202%20-%202022_2023%20PSES%20open%20dataset%20-%20with%20labels_Sous-ensemble%202%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20du%20SAFF%20de%202022_23.csv"
+    directory = "pses-2022-2023/Subset-202-20--202022_2023-20PSES-20open-20dataset-20--20with-20labels_Sous-ensemble-202-20--20Ensemble-20de-20donn-C3-A9es-20ouvertes-20du-20SAFF-20de-202022_23"
+    if (sid in holds or record.get("excluded") or record.get("approved") is not True
+            or record.get("inventoryStatus") == "held" or record.get("period") != "2022-23"
+            or record.get("verified") != "partition-manifest-hash"
+            or record.get("publisher") != "Treasury Board of Canada Secretariat" or record.get("source") != source
+            or f"pses-data:pses/{directory}" not in (record.get("hosted") or ())):
+        return ()
+    anchor = "pses-2022-isc-career-by-service"
+    script = "assets/pses-gc0054-isc-career-tenure.js"
+    markup = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    block = named_region_markup(markup, anchor)
+    if (len(re.findall(rf'<section\b[^>]*\sid="{anchor}"(?=[\s>])', markup)) != 1
+            or block is None or f'href="{source}"' not in block
+            or not re.search(r'<script\s+src="\.\./assets/pses-gc0054-isc-career-tenure\.js"\s+defer\s*>', block)
+            or not all(f"data-tenure-{x}" in block for x in ("load", "compare", "controls", "question", "status", "results"))):
+        return ()
+    tokens = (
+        "const BASE='https://raw.githubusercontent.com/aranpublicservants-rgb/GC-Equity-Equite-GC/4fb600a96c8985976cb3630b7fc86be3ed9ece2e/pses/pses-2022-2023/Subset-202-20--202022_2023-20PSES-20open-20dataset-20--20with-20labels_Sous-ensemble-202-20--20Ensemble-20de-20donn-C3-A9es-20ouvertes-20du-20SAFF-20de-202022_23/';",
+        "const PARTS={\"isc\":{\"file\":\"17-01.csv.gz\",\"size\":302994,\"digest\":\"b272563f204fdd1028fd6736d6c88200f16cbcbe8f8dd7c0002df2a6e10c5f83\",\"id\":\"17\",\"en\":\"Indigenous Services Canada\",\"fr\":\"Services aux autochtones Canada\"},\"fps\":{\"file\":\"0-01.csv.gz\",\"size\":293435,\"digest\":\"261945aab294208d5c0e0efe0b2184686715f8d13c7668dbae57c200cd773990\",\"id\":\"0\",\"en\":\"Public Service\",\"fr\":\"Fonction publique\"}};",
+        "const QUESTIONS={\"Q27\":{\"en\":\"Question 27. I feel that my immediate supervisor supports my career goals.\",\"fr\":\"Question 27. J'estime que mon (ma) superviseur(e) immédiat(e) soutient mes aspirations professionnelles.\"},\"Q42\":{\"en\":\"Question 42. My department or agency does a good job of supporting employee career development.\",\"fr\":\"Question 42. Mon ministère ou organisme met tout en œuvre pour appuyer ses employé(e)s dans leur perfectionnement professionnel.\"},\"Q44\":{\"en\":\"Question 44. I believe I have opportunities for promotion within my department or agency, given my education, skills and experience.\",\"fr\":\"Question 44. J'estime avoir des possibilités d'obtenir une promotion au sein de mon ministère ou organisme, compte tenu de ma scolarité, de mes compétences et de mon expérience.\"}};",
+        "const BANDS=[{\"key\":\"D110 = 1\",\"code\":\"1046\",\"en\":\"Less than 3 years in the federal public service\",\"fr\":\"Moins de trois ans à la fonction publique fédérale\"},{\"key\":\"D110 = 2\",\"code\":\"1047\",\"en\":\"3 to 10 years in the federal public service\",\"fr\":\"3 à 10 ans à la fonction publique fédérale\"},{\"key\":\"D110 = 3\",\"code\":\"1048\",\"en\":\"11 to 20 years in the federal public service\",\"fr\":\"11 à 20 ans à la fonction publique fédérale\"},{\"key\":\"D110 = 4\",\"code\":\"1049\",\"en\":\"More than 20 years in the federal public service\",\"fr\":\"Plus de 20 ans à la fonction publique fédérale\"}];",
+        "g('SURVEYR')!=='2022'||!question||!band||g('LEVEL1ID')!==spec.id",
+        "['LEVEL2ID','LEVEL3ID','LEVEL4ID','LEVEL5ID'].some(k=>g(k)!=='0')",
+        "getPartition(compare?PARTS.fps:PARTS.isc)",
+        "compareButton.addEventListener('click',()=>activate(true));",
+        "n!==spec.size||hex!==spec.digest",
+    )
+    try:
+        reader = (ROOT / script).read_text(encoding="utf-8")
+        if not all(token in reader for token in tokens):
+            return ()
+        manifest = json.loads((ROOT / "data/pses-large-manifest.json").read_text(encoding="utf-8"))
+        archives = [src for ds in manifest["datasets"] if ds["folder"] == "pses-2022-2023"
+                    for src in ds["sources"] if src["directory"] == directory and src["url"] == source]
+        if len(archives) != 1 or archives[0]["bytes"] != 522021910:
+            return ()
+        receipts = {
+            "17-01.csv.gz": (14478, 302994, "b272563f204fdd1028fd6736d6c88200f16cbcbe8f8dd7c0002df2a6e10c5f83"),
+            "0-01.csv.gz": (14478, 293435, "261945aab294208d5c0e0efe0b2184686715f8d13c7668dbae57c200cd773990"),
+        }
+        for member, receipt in receipts.items():
+            matches = [part for part in archives[0]["parts"] if part["file"] == member]
+            if len(matches) != 1 or tuple(matches[0][k] for k in ("rows", "bytes", "sha256")) != receipt:
+                return ()
+    except (OSError, ValueError, KeyError, TypeError):
+        return ()
+    return ((sid, f"{script} (2022 ISC and inclusive public service, Q27/Q42/Q44 by federal tenure; 17-01.csv.gz and 0-01.csv.gz @ 4fb600a96c8985976cb3630b7fc86be3ed9ece2e)"),)
+
+
 SNPS_2023_STAFFING_SUBGROUPS = {
     "region2023": ("GC-0127", "da13eb88b53a378dcace546ab441cf9bafb52b1d5a9c4fca74de436f50b38e61"),
     "religion2023": ("GC-0139", "8acfef7da2dcb1eadbc80e44183bfe5786b5c8b955ad73d572e49c7880c97c22"),
@@ -561,6 +673,12 @@ def build():
 
         for sid, data_path in pses_named_evidence(page, text, sources_by_id):
             add(sid, page, "Integrated (dedicated)", data_path)
+
+        for sid, evidence in pses_gc0057_grade_evidence(page, text, sources_by_id, holds):
+            add(sid, page, "Integrated (dedicated)", evidence)
+
+        for sid, evidence in pses_gc0054_career_evidence(page, text, sources_by_id, holds):
+            add(sid, page, "Integrated (dedicated)", evidence)
 
         for sid, data_path in snps_2023_staffing_evidence(page, text, sources_by_id):
             add(sid, page, "Integrated (dedicated)", data_path)
