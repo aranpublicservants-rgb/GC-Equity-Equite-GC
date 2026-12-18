@@ -354,7 +354,7 @@ function planBlock(o){
  if(!p)return '';
  return '<h4>'+esc(tr('2026–27 departmental plan','Plan ministériel 2026-2027'))+'</h4><p>'+esc(tr('Mentions of six terms in the whole plan. A count measures wording, not a commitment or a result.','Mentions de six termes dans l’ensemble du plan. Un nombre mesure les mots employés, et non un engagement ou un résultat.'))+'</p>'+
   '<p>'+TERMS.map((t,i)=>'<span class="cta-pill">'+esc(tr(t[0],t[1]))+tr(': ',NB+': ')+esc(has(p.t[i])?num(p.t[i],0):tr('not available','non disponible'))+'</span>').join('')+'</p>'+
-  '<p><a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+esc(tr('Read the plan','Lire le plan'))+'</a> · <a href="'+esc(local('departmental-plans-2026-27/index.html?q='+encodeURIComponent(p.name)))+'">'+esc(tr('Compare all plans','Comparer tous les plans'))+'</a></p>';
+  '<p><a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+esc(tr('Read the plan','Lire le plan'))+'</a> · <a href="'+esc(new URL('departmental-plans-2026-27/?q='+encodeURIComponent(p.name)+'&lang='+(fr()?'fr':'en'),location.href).href)+'">'+esc(tr('Compare all plans','Comparer tous les plans'))+'</a></p>';
 }
 function renderRecord(){
  const o=CTA.organizations.find(x=>x.id===state.org)||CTA.organizations[0];
