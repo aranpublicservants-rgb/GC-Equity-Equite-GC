@@ -1,11 +1,17 @@
 (() => {
   'use strict';
-  const root=document.querySelector('[data-march-average-age]');
-  if(!root)return;
+  const roots=document.querySelectorAll('[data-march-average-age]');
+  if(!roots.length)return;
   const target=new URL('../data/tbs-march-average-age/ages.json',document.currentScript.src);
+  const load=fetch(target).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(v=>{
+    if(v.schema!==1||!v.data.en||!v.data.fr)throw Error('Unexpected data');
+    return v;
+  });
+  for(const root of roots) setup(root);
+  function setup(root){
   const get=k=>root.querySelector('[data-march-age-'+k+']');
   const year=get('year'),org=get('org'),table=get('table'),csv=get('csv'),status=get('status'),controls=get('controls'),view=get('view');
-  const lang=()=>document.documentElement.lang.toLowerCase().startsWith('fr')?'fr':'en';
+  const lang=()=>(root.dataset.marchAgeLang||document.documentElement.lang).toLowerCase().startsWith('fr')?'fr':'en';
   const copy={
     year:['March year','Année de référence (mars)'],org:['Organization','Organisme'],
     place:['Workforce population','Population de l’effectif'],all:['All organizations','Tous les organismes'],employees:['Average age (years)','Âge moyen (ans)'],
@@ -14,6 +20,7 @@
     loading:['Loading the published figures…','Chargement des chiffres publiés…'],
     failed:['The table could not be loaded. The original data are still available below.','Le tableau n’a pas pu être chargé. Les données d’origine demeurent disponibles ci-dessous.'],
     count:['Published rows','Lignes publiées'],
+    missing:['No published result for this organization and year.','Aucun résultat publié pour cet organisme et cette année.'],
     source:['Source ID','Identifiant source']
   };
   const t=k=>copy[k][lang()==='fr'?1:0];
@@ -35,11 +42,12 @@
     year.replaceChildren(...years.map(y=>opt(y,y)));
     year.value=years.includes(priorYear)?priorYear:years[0];
     const snapshot=d.snapshots[year.value];
-    const names=Object.keys(snapshot).sort((a,b)=>d.names[a].localeCompare(d.names[b],l==='fr'?'fr-CA':'en-CA'));
-    org.replaceChildren(opt('all',t('all')),...names.map(i=>opt(i,d.names[i])));
+    const scoped=root.hasAttribute('data-march-age-org-name');
+    const names=Object.keys(snapshot).filter(i=>!scoped||d.names[i]===root.dataset.marchAgeOrgName).sort((a,b)=>d.names[a].localeCompare(d.names[b],l==='fr'?'fr-CA':'en-CA'));
+    org.replaceChildren(...(scoped?[]:[opt('all',t('all'))]),...names.map(i=>opt(i,d.names[i])));
     org.value=names.includes(priorOrg)?priorOrg:'all';
     previousLocale=l;
-    visible=(org.value==='all'?names:[org.value]).flatMap(i=>snapshot[i].map(([g,n])=>[d.names[i],d.population[g],n]));
+    visible=(scoped||org.value==='all'?names:[org.value]).flatMap(i=>snapshot[i].filter(([g])=>!root.hasAttribute("data-march-age-population")||String(g)===root.dataset.marchAgePopulation).map(([g,n])=>[d.names[i],d.population[g],n]));
     const fmt=new Intl.NumberFormat(l==='fr'?'fr-CA':'en-CA');
     const rows=visible.map(([name,pop,age])=>{
       const tr=document.createElement('tr'), th=el('th',name);th.scope='row';
@@ -47,10 +55,10 @@
     });
     table.tBodies[0].replaceChildren(...rows);
     table.caption.textContent=t('caption')+' · '+march();
-    status.textContent=t('count')+': '+fmt.format(rows.length);
+    status.textContent=scoped&&!rows.length?t('missing'):t('count')+': '+fmt.format(rows.length);
     controls.hidden=false;
     view.hidden=false;
-    csv.disabled=false;
+    csv.disabled=!visible.length;
   }
   for(const control of [year,org])control.addEventListener('change',render);
   csv.addEventListener('click',()=>{
@@ -64,10 +72,8 @@
     const a=document.createElement('a');a.href=href;a.download='tbs-march-average-age-'+year.value+'-'+l+'.csv';document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(href),1000);
   });
-  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  if(!root.dataset.marchAgeLang)new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   render();
-  fetch(target).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(v=>{
-    if(v.schema!==1||!v.data.en||!v.data.fr)throw Error('Unexpected data');
-    payload=v;render();
-  }).catch(()=>{failed=true;render();});
+  load.then(v=>{payload=v;render();}).catch(()=>{failed=true;render();});
+  }
 })();
