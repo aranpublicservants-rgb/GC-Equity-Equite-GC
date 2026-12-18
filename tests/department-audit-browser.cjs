@@ -76,21 +76,26 @@ const server=http.createServer((req,res)=>{
    }
    assert.ok(await page.locator('#lang-en h2').count()>=8,slug+': section coverage');
    const overview=page.locator('#gce-department-overview');
-   if(slug==='isc'||slug==='dfo'||slug==='dnd'||slug==='cra'){
+   if(slug==='dfo'||slug==='dnd'||slug==='cra'){
     await overview.locator('#gce-overview-group').waitFor({timeout:60000});
     assert.equal(await overview.locator('.gce-overview-source').count(),3,slug+': all three source views displayed without clicking');
     assert.ok(await overview.locator('h3').first().isVisible());
     assert.equal(await overview.locator('h2').count(),0,'overview must not add a top-level section');
-    if(slug==='isc'){
-     await overview.locator('#gce-overview-group').selectOption('rac');
-     const rep=overview.locator('.gce-overview-source').nth(0).locator('tbody tr').first(),staff=overview.locator('.gce-overview-source').nth(2).locator('tbody tr').first();
-     assert.equal(await rep.locator('td').nth(0).locator('.gce-overview-number').textContent(),'21%');
-     assert.equal(await rep.locator('td').nth(1).locator('.gce-overview-number').textContent(),'22.9%');
-     assert.equal(await staff.locator('td').nth(0).locator('.gce-overview-number').textContent(),'17%');
-     assert.equal(await staff.locator('td').nth(1).locator('.gce-overview-number').textContent(),'14%');
-     await overview.locator('#gce-overview-group').selectOption('black');
-     assert.equal(await rep.locator('td').nth(1).locator('.gce-overview-number').textContent(),'Not available');
-    }
+
+   }
+   if(slug==='isc'){
+    const explorer=page.locator('#lang-en .isc-guide');
+    await explorer.locator('.guide-download').waitFor();
+    await explorer.locator('.guide-group').selectOption('Racialized');
+    await explorer.locator('.guide-topic').selectOption('all');
+    const result=explorer.locator('table tbody tr[data-isc-result]');
+    await result.first().waitFor();
+    assert.match(await result.first().innerText(),/21%/);
+    assert.match(await result.first().innerText(),/22\.9%/);
+    await explorer.locator('.guide-group').selectOption('Black');
+    assert.match(await result.first().innerText(),/4\.5%/);
+    assert.match(await result.first().innerText(),/Not available/);
+    assert.equal(await page.locator('#gce-department-overview').count(),0,'no duplicate overview');
    }
    const ids=await page.locator('#lang-en h2[id]').evaluateAll(els=>els.map(e=>e.id));
    const nav=await page.locator('#lang-en .contents a[href^="#"]').evaluateAll(els=>els.map(e=>e.getAttribute('href').slice(1)));
