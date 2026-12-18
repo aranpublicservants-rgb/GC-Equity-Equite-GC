@@ -440,6 +440,28 @@ def nrcan_staffing_layout(fresh,l,prior):
  assert at>=0,(l,'NRCan appointment wrapper missing')
  return fresh[:at]+black[0]+fresh[at:]+postings[0]+''.join(arch)
 
+def nrcan_reviewed_section(key,l,prior):
+ # These exact editorial sections own vetted static tables. Leave staffing and
+ # unrelated sections on their existing generation paths.
+ loc=('at-a-glance','who-works','experience','harassment','accommodation') if l=='en' else ('apercu','qui-travaille','experience-fr','harcelement','mesures-adaptation')
+ canonical=('at-a-glance','who-works','experience','harassment','accommodation')
+ i=canonical.index(key); anchor=loc[i]
+ pattern=r'<section aria-labelledby="'+re.escape(anchor)+r'">[\s\S]*?(?=\n<section aria-labelledby=|</article>)'
+ matches=re.findall(pattern,prior)
+ assert len(matches)==1,(l,anchor,'reviewed section is missing or ambiguous')
+ section=matches[0]
+ assert section.rstrip().endswith('</section>') and section.count('<div class="section-tools">')==1,(l,anchor,'reviewed boundary changed')
+ assert section.count('</table>')==(0,10,4,1,1)[i],(l,anchor,'reviewed tables changed')
+ required=(
+  ('class="nrcan-evidence-summary"','Interactive-data-matrix/'),
+  ('data-representation="true"','GC-0330','GC-0295/GC-0296'),
+  ('data-nrcan-survey-reader','data/natural-resources-canada-pses-2019-2020-2024.csv','data/natural-resources-canada-pses-2011-baseline.csv','subset-1-sous-ensemble-1.csv'),
+  ('data-nrcan-survey-topic="harm"','subset-1-sous-ensemble-1.csv'),
+  ('data-nrcan-survey-topic="accommodation"',),
+ )[i]
+ assert all(x in section for x in required),(l,anchor,'reviewed mount or source moved')
+ return section.rstrip()+'\n'
+
 base=(R/'dfo/index.html').read_text();header=base[:base.index('<main id="main"')]
 header=re.sub(r'<script[^>]*src="[^"]+"[^>]*></script>','',header)
 header=header.replace('href="site.css"','href="../assets/department-page.css"')
@@ -458,7 +480,13 @@ for rec in cross['organizations']:
  name=rec['en'];slug=special.get(name) or short.get(name) or re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',name).encode('ascii','ignore').decode().lower()).strip('-')[:100]
  if slug in used:slug+='-'+hashlib.sha256(name.encode()).hexdigest()[:8]
  used.add(slug);rec=dict(rec,id=slug,path=slug+'/')
- d=record(rec);sections=available_sections(d);d['sections']=[s['id'] for s in sections]
+ d=record(rec);sections=available_sections(d)
+ if slug=='natural-resources-canada':
+  ids=[s['id'] for s in sections]
+  assert ids.count('data-guide')==ids.count('publications')==1,(slug,'source section missing')
+  guide=sections.pop(ids.index('data-guide'))
+  sections.insert(next(i for i,s in enumerate(sections) if s['id']=='publications')+1,guide)
+ d['sections']=[s['id'] for s in sections]
  entry={'id':slug,'en':name,'fr':rec['fr'],'path':slug+'/','aliases':rec['datasetNames'],'sections':d['sections'],'specialized':name in special,'catalogueCount':d['catalogueCount']}
  if name in special:
   special_html=(R/slug/'index.html').read_text()
@@ -482,6 +510,9 @@ for rec in cross['organizations']:
   (folder/'index.html').write_text(moved)
   continue
  h=header.replace('Equity at DFO | Équité au MPO',E('Equity at '+name+' | GC Equity')).replace('Independent bilingual DFO equity evidence: representation, staffing, employee surveys, accommodation, commitments, results and downloadable source data.',E('Published equity evidence for '+name+': workforce, employee experiences, staffing and source records.'))
+ if slug=='natural-resources-canada':
+  assert h.count('</head>')==1,(slug,'head boundary missing')
+  h=h.replace('</head>','<script src="../assets/nrcan-survey-reader.js" defer></script></head>',1)
  if slug in trend_orgs:
   h=h.replace('</head>','<script src="../assets/department-trends.js" data-org="'+E(slug)+'" defer></script></head>')
  body=h+'<main id="main" tabindex="-1">'
@@ -491,6 +522,9 @@ for rec in cross['organizations']:
   opts=''.join('<option value="'+ident(s['id'])+'">'+E(title(s,d,l))+'</option>' for s in sections)
   body+='<div id="lang-'+l+'" lang="'+l+'"'+(' hidden' if fr else '')+'><div class="page-heading"><div class="container"><p class="eyebrow">GC Equity · '+L(l,'Department profile','Profil ministériel')+'</p><h1>'+E(d[l])+'</h1><p>'+L(l,'Workforce, employee experiences and published commitments','Effectif, expérience du personnel et engagements publiés')+'</p><p>'+link('../index.html?org='+quote(name)+'&view=table&lang='+l,L(l,'Back to this organization’s comparison tables','Retour aux tableaux comparatifs de cet organisme'))+'</p></div></div><div class="container"><div class="dp-selectors"><label>'+L(l,'Department or agency','Ministère ou organisme')+'<select class="dp-organization" aria-label="'+L(l,'Department or agency','Ministère ou organisme')+'"><option>'+E(d[l])+'</option></select></label><label>'+L(l,'Employee group for survey and staffing tables','Groupe pour les tableaux des sondages et de dotation')+'<select class="dp-group"><option value="all">'+L(l,'All respondents','Tous les répondants')+'</option></select></label></div><label class="mobile-jump">'+L(l,'Jump to a section','Aller à une section')+'<select>'+opts+'</select></label><div class="page-grid"><nav class="contents" aria-label="'+L(l,'On this page','Sur cette page')+'"><p class="nav-title">'+L(l,'On this page','Sur cette page')+'</p><ol>'+links+'</ol></nav><article>'
   for sec in sections:
+   if slug=='natural-resources-canada' and sec['id'] in ('at-a-glance','who-works','experience','harassment','accommodation'):
+    body+=nrcan_reviewed_section(sec['id'],l,(folder/'index.html').read_text())
+    continue
    ident_=ident(sec['id']);section_body=content(sec,d,l,sections)
    if slug=='natural-resources-canada' and sec['id']=='hiring':
     section_body=nrcan_staffing_layout(section_body,l,(folder/'index.html').read_text())
