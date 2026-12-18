@@ -1,0 +1,36 @@
+name: ARAN shell landings
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/aran-shell-landings.yml'
+      - 'accessibility-inclusion/duty-to-accommodate/accessibility.html'
+      - 'accessibility-inclusion/duty-to-accommodate/get-help.html'
+      - 'accessibility-inclusion/duty-to-accommodate/index.html'
+      - 'accessibility-inclusion/index.html'
+      - 'departments/dfo/index.html'
+      - 'departments/dnd/index.html'
+      - 'departments/index.html'
+      - 'duty-to-accommodate/accessibility.html'
+      - 'duty-to-accommodate/get-help.html'
+      - 'equity-history/employee-networks/historical-research/index.html'
+      - 'tests/aran-shell-landings.cjs'
+permissions:
+  contents: read
+jobs:
+  aran-shell-landings:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the pinned Chromium test runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.57.0
+          npx --no-install playwright install --with-deps chromium
+      - name: Verify ARAN shell landings in English and French
+        run: node tests/aran-shell-landings.cjs
