@@ -606,11 +606,46 @@ function requestIscSta57(key,topic){
 function iscSta57For(l,key,topic){
  return ['all','hiring'].includes(topic)?iscSta57Rows(l,key):[];
 }
+const iscDisability23Path='../data/isc-sta57-2023-gc0142.json';
+const iscDisability23Keys=new Map([
+ ['breakdown:GC-0167:Hearing disability',[3,'Hearing']],
+ ['breakdown:GC-0167:Mental health-related disability',[5,'Mental health']],
+ ['breakdown:GC-0167:Mobility Disability',[6,'Mobility']],
+ ['breakdown:GC-0167:Seeing disability',[9,'Seeing']],
+ ['breakdown:GC-0167:Sensory or environmental disability',[10,'Sensory or environment']]
+]);
+function makeIscDisability23(d){
+ if(d.source_id!=='GC-0142'||d.source_blob!=='34d770675b17a44a14ca02fca4d8641ca3c7700a'||d.question!=='sta_57'||d.organization_en!=='Indigenous Services Canada'||d.organization_fr!=='Services aux Autochtones Canada'||d.period_start!=='2022-09-16'||d.period_end!=='2023-09-15'||d.rows?.length!==5)throw Error('Unexpected historical ISC staffing source');
+ const rows=new Map();
+ for(const r of d.rows){
+  const selectorKey='breakdown:GC-0167:'+r.related_selector;
+  const match=iscDisability23Keys.get(selectorKey);
+  if(!match||rows.has(selectorKey)||r.group_index!==match[0]||r.label_en!==match[1]||!r.label_fr||!Number.isFinite(r.yes_pct)||r.yes_pct<0||r.yes_pct>100||!Number.isInteger(r.weighted_base)||r.weighted_base<=0)throw Error('Wrong historical disability group');
+  rows.set(selectorKey,r);
+ }
+ return (l,key)=>{
+  const r=rows.get(key);if(!r)return [];
+  return [{id:'STA_57',topic:'hiring',year:'2023',
+   label:L(l,'Felt disadvantaged in advertised staffing','Ont estimé avoir été désavantagés dans un processus de dotation annoncé')+' ('+L(l,r.label_en,r.label_fr)+')',
+   source:L(l,'Staffing and Non-Partisanship Survey (GC-0142)','Sondage sur la dotation et l’impartialité politique (GC-0142)'),
+   a:r.yes_pct,b:null,n:r.weighted_base,compare:'',countKind:'weighted',
+   base:L(l,'Yes results for eligible ISC respondents in the 2023 survey category, September 16, 2022, to September 15, 2023. This is a related category, not proof that its definition stayed the same. Do not read it as a trend or as hiring outcomes.','Réponses « Oui » des répondants admissibles de SAC dans la catégorie du sondage de 2023, du 16 septembre 2022 au 15 septembre 2023. Il s’agit d’une catégorie apparentée; sa définition peut avoir changé. Il ne s’agit ni d’une tendance ni de résultats d’embauche.'),
+   url:L(l,'https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039','https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039')}];
+ };
+}
+let iscDisability23Rows=()=>[],iscDisability23Requested=false;
+const iscDisability23Topic=t=>t==='hiring'||t==='all';
+function requestIscDisability23(key,topic){
+ if(iscDisability23Requested||!iscDisability23Keys.has(key)||!iscDisability23Topic(topic))return;
+ iscDisability23Requested=true;
+ optionalText(iscDisability23Path).then(JSON.parse).then(makeIscDisability23).then(rows=>{iscDisability23Rows=rows;refresh();},()=>{});
+}
+const iscDisability23For=(l,key,topic)=>iscDisability23Topic(topic)?iscDisability23Rows(l,key):[];
 function rowsFor(l,group){
  if(selectedTopic===pses22Topic)return pses22Rows(l,group);
  if(selectedTopic==='records')return group==='all'&&ar1Records?ar1Records.rows(ar1Year,l):[];
  const [facts,survey,model,women]=data,fr=l==='fr',rows=[];
- if(connectedChoices.has(group))return [...connectedRows(l,group,selectedTopic),...iscSta57For(l,group,selectedTopic)];
+ if(connectedChoices.has(group))return [...connectedRows(l,group,selectedTopic),...iscSta57For(l,group,selectedTopic),...iscDisability23For(l,group,selectedTopic)];
  const sourceNames={rep:L(l,'Employment equity workforce data','Données sur l’équité en matière d’emploi'),pses:L(l,'Public Service Employee Survey','Sondage auprès des fonctionnaires fédéraux'),staff:L(l,'Staffing and Non-Partisanship Survey','Sondage sur la dotation et l’impartialité politique')};
  const years=['representation','all'].includes(selectedTopic)?['2025','2024','2023','2022','2021']:['2025'];
  for(const year of years){
@@ -645,7 +680,7 @@ function render(root){
  $('.guide-status',root).textContent=selectedTopic===pses22Topic&&pses22State!=='ready'?(pses22State==='missing'?L(l,'The 2022–23 results could not load. Choose another topic.','Impossible de charger les résultats de 2022–2023. Choisissez un autre sujet.'):L(l,'Loading 2022–23 results…','Chargement des résultats de 2022–2023…')):rows.length+' '+L(l,'measures displayed. Change the topic to see more.','indicateurs affichés. Changez de sujet pour en voir davantage.');
  $('.guide-download',root).disabled=!rows.length;
 }
-function refresh(){requestIscSta57(selection,selectedTopic);const scope=connectedChoices.get(selection)?.topic;for(const root of roots){$('.guide-group',root).value=selection;const filter=$('.guide-topic',root);for(const opt of filter.options){opt.hidden=opt.value==='records'&&selection!=='all';opt.disabled=opt.hidden||!!scope&&!['key','all',scope].includes(opt.value);}refreshPses22Option(root,selection,selectedTopic);const ar1=$('.isc-ar1-period',root);if(ar1){ar1.hidden=selection!=='all'||selectedTopic!=='records';$('.guide-ar1-year',root).value=ar1Year;}filter.value=selectedTopic;$('.guide-view',root).value=selectedView;render(root);}}
+function refresh(){requestIscSta57(selection,selectedTopic);requestIscDisability23(selection,selectedTopic);const scope=connectedChoices.get(selection)?.topic;for(const root of roots){$('.guide-group',root).value=selection;const filter=$('.guide-topic',root);for(const opt of filter.options){opt.hidden=opt.value==='records'&&selection!=='all';opt.disabled=opt.hidden||!!scope&&!['key','all',scope].includes(opt.value);}refreshPses22Option(root,selection,selectedTopic);const ar1=$('.isc-ar1-period',root);if(ar1){ar1.hidden=selection!=='all'||selectedTopic!=='records';$('.guide-ar1-year',root).value=ar1Year;}filter.value=selectedTopic;$('.guide-view',root).value=selectedView;render(root);}}
 for(const root of roots){const l=root.dataset.lang;
  $('.guide-group',root).addEventListener('change',e=>{selection=e.target.value;if(selectedTopic===pses22Topic&&!pses22Allowed(selection))selectedTopic='key';if(selection!=='all'&&selectedTopic==='records')selectedTopic='key';const scope=connectedChoices.get(selection)?.topic;if(scope&&!['key','all',scope].includes(selectedTopic))selectedTopic='key';refresh();});
  $('.guide-topic',root).addEventListener('change',e=>{selectedTopic=e.target.value;refresh();});

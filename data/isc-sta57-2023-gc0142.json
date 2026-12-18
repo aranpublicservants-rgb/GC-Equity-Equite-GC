@@ -1,0 +1,51 @@
+{
+  "source_id": "GC-0142",
+  "question": "sta_57",
+  "period_start": "2022-09-16",
+  "period_end": "2023-09-15",
+  "organization_en": "Indigenous Services Canada",
+  "organization_fr": "Services aux Autochtones Canada",
+  "source_blob": "34d770675b17a44a14ca02fca4d8641ca3c7700a",
+  "rows": [
+    {
+      "group_index": 3,
+      "label_en": "Hearing",
+      "label_fr": "Trouble auditif",
+      "yes_pct": 44.3,
+      "weighted_base": 50,
+      "related_selector": "Hearing disability"
+    },
+    {
+      "group_index": 5,
+      "label_en": "Mental health",
+      "label_fr": "Problème de santé mentale",
+      "yes_pct": 25.8,
+      "weighted_base": 316,
+      "related_selector": "Mental health-related disability"
+    },
+    {
+      "group_index": 6,
+      "label_en": "Mobility",
+      "label_fr": "Problème de mobilité",
+      "yes_pct": 27.3,
+      "weighted_base": 58,
+      "related_selector": "Mobility Disability"
+    },
+    {
+      "group_index": 9,
+      "label_en": "Seeing",
+      "label_fr": "Trouble de la vue",
+      "yes_pct": 37.3,
+      "weighted_base": 44,
+      "related_selector": "Seeing disability"
+    },
+    {
+      "group_index": 10,
+      "label_en": "Sensory or environment",
+      "label_fr": "Trouble sensoriel ou lié à l'environnement",
+      "yes_pct": 33.3,
+      "weighted_base": 108,
+      "related_selector": "Sensory or environmental disability"
+    }
+  ]
+}

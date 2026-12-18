@@ -5257,10 +5257,11 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 1,
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
+     "isc/index.html",
      "staffing.html"
     ],
     "Citation only": [
