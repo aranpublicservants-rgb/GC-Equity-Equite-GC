@@ -17877,7 +17877,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 4,
+   "integratedPages": 5,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -17885,6 +17885,9 @@
      "organizations.html",
      "systemic-change/equity-under-austerity/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "isc/index.html"
     ],
     "Citation only": [
      "register-copies.html"
@@ -17897,7 +17900,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 4,
+   "integratedPages": 5,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -17905,6 +17908,9 @@
      "organizations.html",
      "systemic-change/equity-under-austerity/index.html",
      "youth-and-students/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "isc/index.html"
     ],
     "Citation only": [
      "register-copies.html"
