@@ -51,7 +51,12 @@ for folder,count in [('dfo',19),('dnd',22),('isc',18)]:
   # Keep workforce evidence and the Library before the optional Guide.
   expected.remove('data-guide')
   expected.insert(expected.index('publications'),'data-guide')
- elif folder in {'dnd','isc'}:
+ elif folder=='isc':
+  # ISC benchmark: the eight topic categories retain every original section.
+  benchmark=["at-a-glance","who-works","hiring","experience","harassment","accommodation","recourse","branches","promised","planned","accessibility-plan","missing","actions","data-guide","data-library","publications","requests","sources"]
+  assert len(benchmark)==len(expected) and set(benchmark)==set(expected),(folder,'benchmark coverage')
+  expected=benchmark
+ elif folder=='dnd':
   # These evidence-first profiles put the specialist finder after the evidence and publications.
   expected.remove('data-guide')
   expected.insert(expected.index('publications')+1,'data-guide')

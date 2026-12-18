@@ -28,7 +28,14 @@ try{await Promise.all([390,1280].flatMap(width=>['en','fr'].map(async l=>{
   // Shared scripts may add related links, but the original static headings must stay in order in both menus.
   A.deepEqual(select.filter(id=>order.includes(id)),order.filter(id=>select.includes(id)));
   A.deepEqual(nav.filter(id=>order.includes(id)),order.filter(id=>nav.includes(id)));
-  A.ok(order.indexOf(who)<order.indexOf(guide));A.ok(order.indexOf(guide)>order.indexOf(l==='en'?'data-library':'bibliotheque'));
+  // ISC benchmark: exact eight-category sequence, with every existing section still present.
+  const benchmark=l==='en'?["at-a-glance","who-works","hiring","experience","harassment","accommodation","recourse","branches","promised","planned","accessibility-plan","missing","actions","data-guide","data-library","publications","requests","sources"]:["apercu","qui-travaille","embauche","experience-fr","harcelement","mesures-adaptation","recours","unites","promesses","plans","plan-accessibilite","manquant","agir","guide-donnees","bibliotheque","publications-fr","demandes","sources-fr"];
+  A.deepEqual(order.filter(id=>benchmark.includes(id)),benchmark);
+  A.equal(await lang.locator('.isc-benchmark-nav > li').count(),8);
+  A.equal(await lang.locator('.isc-benchmark-nav details > summary').count(),4);
+  A.equal(await lang.locator('.mobile-jump optgroup').count(),4);
+  A.ok(order.indexOf(who)<order.indexOf(guide));
+  A.ok(order.indexOf(guide)<order.indexOf(l==='en'?'data-library':'bibliotheque'));
   const relatedIds=['equity-explorer/','racialized-employees/'];
   for(const id of relatedIds){
    const link=lang.locator('a[href*="/isc/'+id+'"]');
