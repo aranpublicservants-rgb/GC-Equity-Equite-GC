@@ -134,9 +134,9 @@ const server=http.createServer((req,res)=>{
    // The shared department menu replaces the duplicate legacy jump selector
    // on mobile. Verify actual navigation, collapsed state and exact section order.
    const phoneMenu=small.locator('#lang-fr .gce-dept-menu-disclosure');
-   await phoneMenu.locator('summary').waitFor();
+   await phoneMenu.locator(':scope > summary').waitFor();
    assert.equal(await phoneMenu.evaluate(details=>details.open),false,slug+': phone section menu starts collapsed');
-   await phoneMenu.locator('summary').click();
+   await phoneMenu.locator(':scope > summary').click();
    const anchors=phoneMenu.locator('a[href^="#"]');
    assert.ok(await anchors.first().isVisible(),slug+': mobile section links open');
    const frIds=await small.locator('#lang-fr h2[id]').evaluateAll(els=>els.map(e=>e.id));
