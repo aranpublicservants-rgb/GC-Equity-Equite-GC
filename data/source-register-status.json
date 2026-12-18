@@ -9,7 +9,7 @@
   "downloadable": 382,
   "searchable": 243,
   "departmental": 206,
-  "analysis": 262,
+  "analysis": 264,
   "excluded": 156,
   "noEvidence": 0
  },
@@ -1179,7 +1179,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-source-page-coverage.py"
+   ],
    "excluded": null
   },
   {
@@ -1239,7 +1241,9 @@
    "downloadable": true,
    "searchable": false,
    "departmental": 0,
-   "analysis": [],
+   "analysis": [
+    "scripts/build-source-page-coverage.py"
+   ],
    "excluded": null
   },
   {
