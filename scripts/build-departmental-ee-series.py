@@ -87,7 +87,7 @@ for i, yr in enumerate((2018, 2019, 2020)):
 # CSIS: time series, as of March 31
 f = src("GC-0389"); r = read(f); head = r[2][1:5]
 for x in r[3:]:
-    m = re.fullmatch(r"(\d{4})/(\d{4})", x[0])
+    m = re.fullmatch(r"(\d{4})/(\d{4})", x[0].strip())
     if not m: continue
     assert int(m.group(2)) == int(m.group(1)) + 1
     for lab, v in zip(head, x[1:5]): add("Canadian Security Intelligence Service", "GC-0389", f, f"{m.group(2)}-03-31", lab, v)
