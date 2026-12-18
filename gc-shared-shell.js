@@ -321,14 +321,16 @@ function setupDepartmentProfiles(){
  if(!isDepartment)return false;
  const prepared=departmentProfiles.map(profile=>{
   const nav=profile.querySelector('.page-grid > nav.contents'),list=nav.querySelector(':scope > ol'),items=[...list.children];
-  if(!items.length||items.some(li=>!li.matches('li')||!li.querySelector(':scope > a[href^="#"]')))return null;
+  const benchmark=list.classList.contains('isc-benchmark-nav')&&/(?:^|\/)isc\/(?:index\.html)?$/.test(location.pathname);
+  if(!items.length||items.some(li=>!li.matches('li')||(!benchmark&&!li.querySelector(':scope > a[href^="#"]'))))return null;
   const fr=profile.lang==='fr';
-  const rows=items.map(li=>{const a=li.querySelector('a');const id=a.hash.slice(1);const key=departmentAliases[id]||id;return {li,a,id,key}});
+  const rowItems=benchmark?[...list.querySelectorAll('li')].filter(li=>li.querySelector(':scope > a[href^="#"]')):items;
+  const rows=rowItems.map(li=>{const a=li.querySelector(':scope > a[href^="#"]');const id=a.hash.slice(1);const key=departmentAliases[id]||id;return {li,a,id,key}});
   if(rows.some(row=>!document.getElementById(row.id)))return null;
-  return {profile,nav,list,rows,fr};
+  return {profile,nav,list,rows,fr,benchmark};
  });
  if(prepared.some(x=>!x))return false;
- for(const {profile,nav,list,rows,fr} of prepared){
+ for(const {profile,nav,list,rows,fr,benchmark} of prepared){
   const T=(en,f)=>fr?f:en;
   const disclosure=document.createElement('details');disclosure.className='gce-dept-menu-disclosure';
   const summary=document.createElement('summary');summary.textContent=T('Explore this department','Explorer cet organisme');
@@ -337,6 +339,7 @@ function setupDepartmentProfiles(){
   list.classList.add('gce-dept-topic-list');list.before(disclosure);disclosure.append(summary,list);
   // The table of contents follows the article, including sections added as its data loads.
   function groupRows(){
+   if(benchmark)return; // ISC already supplies its eight native topic categories.
    let prior=null,sub=null;
    for(const row of rows){
     const group=main.hasAttribute('data-reader-first')&&row.key==='data-guide'
@@ -410,7 +413,7 @@ function setupDepartmentProfiles(){
   }
   document.addEventListener('gce-department-coverage-updated',event=>{
    if(event.detail?.language!==profile.lang)return;
-   const refreshed=[...list.children].map(li=>{
+   const refreshed=(benchmark?[...list.querySelectorAll('li')]:[...list.children]).map(li=>{
     const a=li.querySelector(':scope > a[href^="#"]');if(!a)return null;
     const id=a.hash.slice(1);return {li,a,id,key:departmentAliases[id]||id};
    }).filter(Boolean);
@@ -447,7 +450,7 @@ function setupDepartmentProfiles(){
     }
    });
   });
-  const openCurrent=()=>{if(smallSectionMenu.matches)return;const a=rows.find(row=>row.a.hash===location.hash);if(a)disclosure.open=true;};
+  const openCurrent=()=>{if(smallSectionMenu.matches)return;const a=rows.find(row=>row.a.hash===location.hash);if(a){disclosure.open=true;if(benchmark){const group=a.a.closest('details');if(group)group.open=true;}}};
   window.addEventListener('hashchange',openCurrent);
   const hero=profile.querySelector('.page-heading .container');if(hero)hero.classList.add('gce-dept-hero-inner');
   // Remove no content: empty metric grids are only decorative placeholders.
