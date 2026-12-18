@@ -568,11 +568,49 @@ function refreshPses22Option(root,group,topic){
  option.hidden=option.disabled=!pses22Allowed(group);
  if(!option.disabled&&(topic===pses22Topic||pses22Inline(topic)))requestPses22();
 }
+/* Drop into ISC guide scope. Use existing L, refresh and readJSON. */
+const iscSta57Path='../data/isc-sta57-2023-gc0140.json';
+const iscSta57Groups=new Map([
+ ['Black',['racialized','Black']],['Arab',['racialized','Arab']],
+ ['Latin American',['racialized','Latin American']],['South Asian',['racialized','South Asian']],
+ ['breakdown:GC-0165:Chinese',['racialized','Chinese']],
+ ['breakdown:GC-0165:Filipino',['racialized','Filipino']]
+]);
+function makeIscSta57(d){
+ if(d.source_id!=='GC-0140'||d.question!=='sta_57'||d.period_start!=='2022-09-16'||d.period_end!=='2023-09-15'||d.organization_en!=='Indigenous Services Canada'||d.organization_fr!=='Services aux Autochtones Canada'||d.derived_from_sha256!=='e5f888911412dcb370265ceaa38ed5d34bfa642a19e41d9b9694c8f84ab81346'||d.rows?.length!==6)throw Error('Unexpected ISC historical staffing source');
+ const byName=new Map(d.rows.map(r=>[r.group_en,r]));
+ if(byName.size!==6)throw Error('Duplicate ISC staffing group');
+ for(const [family,name] of iscSta57Groups.values()){
+  const r=byName.get(name);
+  if(family!=='racialized'||!r||!r.group_fr||!Number.isFinite(r.yes_pct)||r.yes_pct<0||r.yes_pct>100||!Number.isInteger(r.weighted_base)||r.weighted_base<=0)throw Error('Unexpected ISC historical staffing group');
+ }
+ const canonical='data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039';
+ if(d.source_release_en!=='https://open.canada.ca/'+canonical||d.source_release_fr!=='https://ouvert.canada.ca/'+canonical.replace('/en/','/fr/'))throw Error('Unexpected publisher link');
+ return (l,key)=>{
+  const name=iscSta57Groups.get(key)?.[1],r=byName.get(name);
+  if(!r)return [];
+  return [{id:'STA_57',topic:'hiring',year:'2023',
+    label:L(l,'Felt disadvantaged in an advertised staffing process','Ont estimé avoir été désavantagés dans un processus de dotation annoncé'),
+    source:L(l,'Staffing and Non-Partisanship Survey (GC-0140)','Sondage sur la dotation et l’impartialité politique (GC-0140)'),
+    a:r.yes_pct,b:null,n:r.weighted_base,compare:'',countKind:'weighted',url:L(l,d.source_release_en,d.source_release_fr),
+    base:L(l,'The 2023 staffing survey asked eligible ISC respondents whether they felt disadvantaged in an advertised staffing process from September 16, 2022, to September 15, 2023. This is the percentage who said yes, not a count of hiring decisions or complaints. The 2025 survey uses different questions and cannot be used here to show a trend.',
+      'Le sondage sur la dotation de 2023 demandait aux répondants admissibles de SAC s’ils estimaient avoir été désavantagés dans un processus de dotation annoncé du 16 septembre 2022 au 15 septembre 2023. Il s’agit du pourcentage de réponses « Oui », et non d’un nombre de décisions d’embauche ou de plaintes. Les questions du sondage de 2025 sont différentes et ne permettent pas d’établir une tendance ici.')}];
+ };
+}
+let iscSta57Rows=()=>[],iscSta57Requested=false;
+function requestIscSta57(key,topic){
+ if(iscSta57Requested||!iscSta57Groups.has(key)||!['all','hiring'].includes(topic))return;
+ iscSta57Requested=true;
+ optionalText(iscSta57Path).then(JSON.parse).then(makeIscSta57).then(r=>{iscSta57Rows=r;refresh();},()=>{});
+}
+function iscSta57For(l,key,topic){
+ return ['all','hiring'].includes(topic)?iscSta57Rows(l,key):[];
+}
 function rowsFor(l,group){
  if(selectedTopic===pses22Topic)return pses22Rows(l,group);
  if(selectedTopic==='records')return group==='all'&&ar1Records?ar1Records.rows(ar1Year,l):[];
  const [facts,survey,model,women]=data,fr=l==='fr',rows=[];
- if(connectedChoices.has(group))return connectedRows(l,group,selectedTopic);
+ if(connectedChoices.has(group))return [...connectedRows(l,group,selectedTopic),...iscSta57For(l,group,selectedTopic)];
  const sourceNames={rep:L(l,'Employment equity workforce data','Données sur l’équité en matière d’emploi'),pses:L(l,'Public Service Employee Survey','Sondage auprès des fonctionnaires fédéraux'),staff:L(l,'Staffing and Non-Partisanship Survey','Sondage sur la dotation et l’impartialité politique')};
  const years=['representation','all'].includes(selectedTopic)?['2025','2024','2023','2022','2021']:['2025'];
  for(const year of years){
@@ -594,7 +632,7 @@ function rowsFor(l,group){
  const replacements=new Set(gc0165.map(r=>r.id));
  if(replacements.size)for(let i=rows.length-1;i>=0;i--)if(rows[i].topic==='hiring'&&replacements.has(rows[i].id))rows.splice(i,1);
  const sourceSpecific=[...indigenousRows(group,l),...iscFirstNationsHistoricalStaffing(group,l),...racialRows(group,l),...connectedRows(l,'breakdown:GC-0161:'+group,selectedTopic),...gc0165];
- return [...rows,...sourceSpecific,...(pses22Inline(selectedTopic)?pses22Rows(l,group):[])].filter(r=>(selectedTopic==='all'||(selectedTopic==='key'?keySet.has(r.id)||sourceSpecific.includes(r):r.topic===selectedTopic))&&(r.countKind==='headcount'&&r.n!=null||isPct(r.a)||['X','x','*','-1'].includes(String(r.a))));
+ return [...rows,...sourceSpecific,...iscSta57For(l,group,selectedTopic),...(pses22Inline(selectedTopic)?pses22Rows(l,group):[])].filter(r=>(selectedTopic==='all'||(selectedTopic==='key'?keySet.has(r.id)||sourceSpecific.includes(r):r.topic===selectedTopic))&&(r.countKind==='headcount'&&r.n!=null||isPct(r.a)||['X','x','*','-1'].includes(String(r.a))));
 }
 function render(root){
  if(!data)return;
@@ -607,7 +645,7 @@ function render(root){
  $('.guide-status',root).textContent=selectedTopic===pses22Topic&&pses22State!=='ready'?(pses22State==='missing'?L(l,'The 2022–23 results could not load. Choose another topic.','Impossible de charger les résultats de 2022–2023. Choisissez un autre sujet.'):L(l,'Loading 2022–23 results…','Chargement des résultats de 2022–2023…')):rows.length+' '+L(l,'measures displayed. Change the topic to see more.','indicateurs affichés. Changez de sujet pour en voir davantage.');
  $('.guide-download',root).disabled=!rows.length;
 }
-function refresh(){const scope=connectedChoices.get(selection)?.topic;for(const root of roots){$('.guide-group',root).value=selection;const filter=$('.guide-topic',root);for(const opt of filter.options){opt.hidden=opt.value==='records'&&selection!=='all';opt.disabled=opt.hidden||!!scope&&!['key','all',scope].includes(opt.value);}refreshPses22Option(root,selection,selectedTopic);const ar1=$('.isc-ar1-period',root);if(ar1){ar1.hidden=selection!=='all'||selectedTopic!=='records';$('.guide-ar1-year',root).value=ar1Year;}filter.value=selectedTopic;$('.guide-view',root).value=selectedView;render(root);}}
+function refresh(){requestIscSta57(selection,selectedTopic);const scope=connectedChoices.get(selection)?.topic;for(const root of roots){$('.guide-group',root).value=selection;const filter=$('.guide-topic',root);for(const opt of filter.options){opt.hidden=opt.value==='records'&&selection!=='all';opt.disabled=opt.hidden||!!scope&&!['key','all',scope].includes(opt.value);}refreshPses22Option(root,selection,selectedTopic);const ar1=$('.isc-ar1-period',root);if(ar1){ar1.hidden=selection!=='all'||selectedTopic!=='records';$('.guide-ar1-year',root).value=ar1Year;}filter.value=selectedTopic;$('.guide-view',root).value=selectedView;render(root);}}
 for(const root of roots){const l=root.dataset.lang;
  $('.guide-group',root).addEventListener('change',e=>{selection=e.target.value;if(selectedTopic===pses22Topic&&!pses22Allowed(selection))selectedTopic='key';if(selection!=='all'&&selectedTopic==='records')selectedTopic='key';const scope=connectedChoices.get(selection)?.topic;if(scope&&!['key','all',scope].includes(selectedTopic))selectedTopic='key';refresh();});
  $('.guide-topic',root).addEventListener('change',e=>{selectedTopic=e.target.value;refresh();});
