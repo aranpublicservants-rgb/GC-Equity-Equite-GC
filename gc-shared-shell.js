@@ -325,7 +325,7 @@ function setupDepartmentProfiles(){
   if(!items.length||items.some(li=>!li.matches('li')||(!benchmark&&!li.querySelector(':scope > a[href^="#"]'))))return null;
   const fr=profile.lang==='fr';
   const rowItems=benchmark?[...list.querySelectorAll('li')].filter(li=>li.querySelector(':scope > a[href^="#"]')):items;
-  const rows=rowItems.map(li=>{const a=li.querySelector(':scope > a[href^="#"]');const id=a.hash.slice(1);const key=departmentAliases[id]||id;return {li,a,id,key}});
+  const rows=rowItems.map(li=>{const a=benchmark?li.querySelector(':scope > a[href^="#"]'):li.querySelector('a');const id=a.hash.slice(1);const key=departmentAliases[id]||id;return {li,a,id,key}});
   if(rows.some(row=>!document.getElementById(row.id)))return null;
   return {profile,nav,list,rows,fr,benchmark};
  });
