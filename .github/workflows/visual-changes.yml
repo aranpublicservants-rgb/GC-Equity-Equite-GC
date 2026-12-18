@@ -6,6 +6,11 @@ on:
   pull_request:
     paths: ['**.html', '**.css', '**.js', 'assets/**', '.github/workflows/visual-changes.yml', 'tests/visual-changes-browser.cjs']
   workflow_dispatch:
+# Cancel only superseded automatic runs for the same PR. Keep release and manual runs isolated.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && github.run_attempt == '1' && format('visual-changes-pr-{0}', github.event.pull_request.number) || format('visual-changes-run-{0}-{1}', github.run_id, github.run_attempt) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == '1' }}
+
 permissions:
   contents: read
 jobs:

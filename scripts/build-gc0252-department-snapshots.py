@@ -74,5 +74,14 @@ for slug,code,en,fr,count,early in (
   hook=rb'(<h2 id="'+anchor.encode()+rb'">[^<]+</h2>)'
   assert len(re.findall(hook,page))==1
   page=re.sub(rb'<section data-gc0252-snapshot="'+lang.encode()+rb'".*?</section>',b'',page,count=1,flags=re.S)
-  page=re.sub(hook,lambda m:m[0]+card,page,count=1)
+  if code=='RSN':
+   # NRCan leads with current staffing. The posting file is separate
+   # from appointments and belongs before the first archived dataset.
+   first_archive=x('Published staffing records and student hiring','Données publiées sur la dotation et l’embauche étudiante').encode()
+   cutoff=rb'(<details><summary>'+re.escape(first_archive)+rb'</summary>)'
+   scoped=hook+rb'((?:(?!\n<section aria-labelledby=|\n</article>)[\s\S])*?)'+cutoff
+   assert len(re.findall(scoped,page))==1,(code,lang,'reviewed staffing archive missing or ambiguous')
+   page=re.sub(scoped,lambda m:m[1]+m[2]+card+m[3],page,count=1)
+  else:
+   page=re.sub(hook,lambda m:m[0]+card,page,count=1)
  dest=out/p;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(page)

@@ -106,3 +106,20 @@ body.gce-aran-shell #gce-global-shell[data-aran-ready] > .gce-global-note{width:
 html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast],[data-contrast=on],.dark,.hc,.high-contrast) body.gce-aran-shell .gce-return-to-start a{color:#0a5795!important}
 body.gce-aran-shell .gce-return-to-start a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 body.gce-aran-shell .gce-return-to-start a:hover{color:#083c6b!important;text-decoration-thickness:2px}
+
+/* Named staffing and organizations readers: measure the sticky ARAN header,
+   not a fixed offset. Retain normal scrolling on compact/short viewports. */
+@media screen and (min-width:851px) {
+  body.gce-aran-shell[data-gce-sticky-reader="fit"] aside.gce-section-menu {
+    top:calc(var(--gce-reader-header-height,0px) + 1rem);
+    max-height:calc(100dvh - var(--gce-reader-header-height,0px) - 2rem);
+  }
+  body.gce-aran-shell[data-gce-sticky-reader="flow"] aside.gce-section-menu {
+    position:static;max-height:none;
+  }
+}
+@media screen and (min-width:721px) {
+  body.gce-aran-shell[data-gce-sticky-reader] .gce-page-layout > main :is(section[id],h2[id],h3[id]) {
+    scroll-margin-top:max(5rem,calc(var(--gce-reader-header-height,0px) + 1rem))!important;
+  }
+}

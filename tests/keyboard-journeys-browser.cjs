@@ -43,15 +43,18 @@ const focusInfo = p => p.evaluate(() => { const e = document.activeElement; retu
     log('J1 skip ' + tag, 'second skip link lands on a visible control', /skip|passer/i.test(s2) && vis2, s2 + ' href=' + href2 + ' hidden before=' + (target2 === false) + ' -> ' + await focusInfo(p) + ' visible=' + vis2);
     // J2: homepage -> A-Z directory -> find ISC -> profile
     await p.goto(base + 'organizations.html?lang=' + lang); await p.waitForTimeout(1500);
-    const found = await tabTo(p, () => { const e = document.activeElement; return e && (e.matches('input[type=search],input[type=text]')); });
+    // The desktop contents rail also has a search input. J2 must exercise the
+    // organization finder, not the first search input in the page's tab order.
+    const found = await tabTo(p, () => document.activeElement?.matches('#static-org-directory #q[role="combobox"]'));
     let opened = false, statusTxt = '';
     if (found) {
       await p.keyboard.type(lang === 'fr' ? 'Services aux Autochtones' : 'Indigenous Services'); await p.waitForTimeout(600);
-      statusTxt = await p.evaluate(() => [...document.querySelectorAll('[role=status],[aria-live]')].map(s => s.textContent.trim()).filter(Boolean).join(' / ').slice(0, 120));
-      opened = await tabTo(p, () => { const e = document.activeElement; return e && e.tagName === 'A' && /\/isc\/|Indigenous Services|Services aux Autochtones/.test(e.getAttribute('href') + ' ' + e.textContent); }, 60);
+      statusTxt = await p.evaluate(() => { const s = document.querySelector('#static-org-directory #count[role="status"]'); return s && !s.hidden ? s.textContent.trim() : ''; });
+      opened = await tabTo(p, () => { const e = document.activeElement; return e && e.matches('#org-profile-groups a[href]') && /\/isc\/$/.test(new URL(e.href).pathname); }, 60);
       if (opened) { await Promise.all([p.waitForLoadState('load'), p.keyboard.press('Enter')]); await p.waitForTimeout(1500); }
     }
-    log('J2 find department ' + tag, 'type in the directory search, hear a result count, reach and open ISC by keyboard', found && opened && /\/isc\//.test(p.url()), 'search=' + found + ' status="' + statusTxt + '" url=' + p.url().replace(base, ''));
+    const correctCount = statusTxt === (lang === 'fr' ? '1 profil trouvé.' : '1 profile found.');
+    log('J2 find department ' + tag, 'type in the directory search, hear a result count, reach and open ISC by keyboard', found && correctCount && opened && /\/isc\//.test(p.url()), 'search=' + found + ' status="' + statusTxt + '" url=' + p.url().replace(base, ''));
     // J3: profile section menu and staffing question by keyboard
     if (!/\/isc\//.test(p.url())) { await p.goto(base + 'isc/?lang=' + lang); await p.waitForTimeout(2000); }
     await p.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); });

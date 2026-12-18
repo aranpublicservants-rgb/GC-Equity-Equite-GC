@@ -413,6 +413,55 @@ def content(s,d,l,sections):
   return '<ul>'+''.join('<li>'+B(en,fr)+'</li>' for en,fr in [('Headcounts, employment equity populations, FTEs, PSES rounded responses and staffing weighted totals are different measures.','Les effectifs, les populations d’équité, les ETP, les réponses arrondies du SAFF et les totaux pondérés de dotation sont des mesures différentes.'),('X, x, *, -1, blank and 9999 follow their source definitions. Missing and suppressed cells are never zero.','X, x, *, -1, une case vide et 9999 suivent les définitions de leur source. Les cellules manquantes et supprimées ne valent jamais zéro.'),('Groups can overlap. Do not add subgroup counts or reconstruct suppressed cells.','Les groupes peuvent se chevaucher. N’additionnez pas les sous-groupes et ne reconstituez pas les cellules supprimées.'),('The disability subgroup table is dated 2024; other subgroup or representation tables may be dated 2025. Keep their years and populations distinct.','Le tableau des sous-groupes liés au handicap date de 2024; d’autres tableaux peuvent dater de 2025. Gardez les années et populations distinctes.'),('A plan describes intended work. A self-assessment describes the organization’s reported progress. Compare each with measured outcomes.','Un plan décrit les travaux prévus. Une autoévaluation décrit les progrès déclarés par l’organisme. Comparez chaque document aux résultats mesurés.'),('Only explicit source labels are matched. A predecessor, combined entity, national total or other employer cannot fill missing results.','Seuls les libellés explicites sont associés. Un prédécesseur, une entité regroupée, un total national ou un autre employeur ne remplace pas un résultat manquant.')])+'</ul>'+sources(l,[source['tbs'],source['overall'],source['staffing']])
  raise ValueError(key)
 
+def nrcan_staffing_layout(fresh,l,prior):
+ # Keep the freshly built current staffing and appointment rows. Preserve
+ # three externally maintained archive blocks, plus two supplemental mounts.
+ anchor=L(l,'hiring','embauche')
+ begin='<section aria-labelledby="'+anchor+'">'
+ scopes=re.findall(r'(?m)^'+re.escape(begin)+r'[\s\S]*?</section>(?=\n<section aria-labelledby=|\n</article>)',prior)
+ assert len(scopes)==1,(l,'NRCan staffing scope missing')
+ original=scopes[0]
+ archive_titles=(
+  L(l,'Published staffing records and student hiring','Données publiées sur la dotation et l’embauche étudiante'),
+  L(l,'Staffing survey response profiles, 2011 to 2013','Profils des répondants aux enquêtes sur la dotation, 2011 à 2013'),
+  L(l,'Staffing survey breakdowns and response profile, 2018','Ventilations du sondage sur la dotation et profil des répondants, 2018'),
+ )
+ arch=[]
+ for title,count in zip(archive_titles,(4,1,11)):
+  found=re.findall(r'<details><summary>'+re.escape(title)+r'</summary>[\s\S]*?</details>',original)
+  assert len(found)==1 and found[0].count('</table>')==count,(l,title,'NRCan archive changed')
+  arch.append(found[0])
+ black=re.findall(r'<div class="dp-black-staffing-comparison" id="black-staffing-2025-department-'+l+r'">[\s\S]*?<p class="source">[\s\S]*?</p></div>',original)
+ postings=re.findall(r'<section data-gc0252-snapshot="'+l+r'"[\s\S]*?</section>',original)
+ assert len(black)==len(postings)==1,(l,'NRCan supplemental staffing mount missing')
+ caption='<caption>'+L(l,'Appointments by equity self-identification','Nominations selon l’auto-identification aux fins de l’équité')+'</caption>'
+ assert fresh.count(caption)==1,(l,'NRCan appointment table missing')
+ at=fresh.rfind('<div class="table-scroll"',0,fresh.index(caption))
+ assert at>=0,(l,'NRCan appointment wrapper missing')
+ return fresh[:at]+black[0]+fresh[at:]+postings[0]+''.join(arch)
+
+def nrcan_reviewed_section(key,l,prior):
+ # These exact editorial sections own vetted static tables. Leave staffing and
+ # unrelated sections on their existing generation paths.
+ loc=('at-a-glance','who-works','experience','harassment','accommodation') if l=='en' else ('apercu','qui-travaille','experience-fr','harcelement','mesures-adaptation')
+ canonical=('at-a-glance','who-works','experience','harassment','accommodation')
+ i=canonical.index(key); anchor=loc[i]
+ pattern=r'<section aria-labelledby="'+re.escape(anchor)+r'">[\s\S]*?(?=\n<section aria-labelledby=|</article>)'
+ matches=re.findall(pattern,prior)
+ assert len(matches)==1,(l,anchor,'reviewed section is missing or ambiguous')
+ section=matches[0]
+ assert section.rstrip().endswith('</section>') and section.count('<div class="section-tools">')==1,(l,anchor,'reviewed boundary changed')
+ assert section.count('</table>')==(0,10,4,1,1)[i],(l,anchor,'reviewed tables changed')
+ required=(
+  ('class="nrcan-evidence-summary"','Interactive-data-matrix/'),
+  ('data-representation="true"','GC-0330','GC-0295/GC-0296'),
+  ('data-nrcan-survey-reader','data/natural-resources-canada-pses-2019-2020-2024.csv','data/natural-resources-canada-pses-2011-baseline.csv','subset-1-sous-ensemble-1.csv'),
+  ('data-nrcan-survey-topic="harm"','subset-1-sous-ensemble-1.csv'),
+  ('data-nrcan-survey-topic="accommodation"',),
+ )[i]
+ assert all(x in section for x in required),(l,anchor,'reviewed mount or source moved')
+ return section.rstrip()+'\n'
+
 base=(R/'dfo/index.html').read_text();header=base[:base.index('<main id="main"')]
 header=re.sub(r'<script[^>]*src="[^"]+"[^>]*></script>','',header)
 header=header.replace('href="site.css"','href="../assets/department-page.css"')
@@ -431,7 +480,13 @@ for rec in cross['organizations']:
  name=rec['en'];slug=special.get(name) or short.get(name) or re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',name).encode('ascii','ignore').decode().lower()).strip('-')[:100]
  if slug in used:slug+='-'+hashlib.sha256(name.encode()).hexdigest()[:8]
  used.add(slug);rec=dict(rec,id=slug,path=slug+'/')
- d=record(rec);sections=available_sections(d);d['sections']=[s['id'] for s in sections]
+ d=record(rec);sections=available_sections(d)
+ if slug=='natural-resources-canada':
+  ids=[s['id'] for s in sections]
+  assert ids.count('data-guide')==ids.count('publications')==1,(slug,'source section missing')
+  guide=sections.pop(ids.index('data-guide'))
+  sections.insert(next(i for i,s in enumerate(sections) if s['id']=='publications')+1,guide)
+ d['sections']=[s['id'] for s in sections]
  entry={'id':slug,'en':name,'fr':rec['fr'],'path':slug+'/','aliases':rec['datasetNames'],'sections':d['sections'],'specialized':name in special,'catalogueCount':d['catalogueCount']}
  if name in special:
   special_html=(R/slug/'index.html').read_text()
@@ -455,6 +510,9 @@ for rec in cross['organizations']:
   (folder/'index.html').write_text(moved)
   continue
  h=header.replace('Equity at DFO | Équité au MPO',E('Equity at '+name+' | GC Equity')).replace('Independent bilingual DFO equity evidence: representation, staffing, employee surveys, accommodation, commitments, results and downloadable source data.',E('Published equity evidence for '+name+': workforce, employee experiences, staffing and source records.'))
+ if slug=='natural-resources-canada':
+  assert h.count('</head>')==1,(slug,'head boundary missing')
+  h=h.replace('</head>','<script src="../assets/nrcan-survey-reader.js" defer></script></head>',1)
  if slug in trend_orgs:
   h=h.replace('</head>','<script src="../assets/department-trends.js" data-org="'+E(slug)+'" defer></script></head>')
  body=h+'<main id="main" tabindex="-1">'
@@ -464,7 +522,13 @@ for rec in cross['organizations']:
   opts=''.join('<option value="'+ident(s['id'])+'">'+E(title(s,d,l))+'</option>' for s in sections)
   body+='<div id="lang-'+l+'" lang="'+l+'"'+(' hidden' if fr else '')+'><div class="page-heading"><div class="container"><p class="eyebrow">GC Equity · '+L(l,'Department profile','Profil ministériel')+'</p><h1>'+E(d[l])+'</h1><p>'+L(l,'Workforce, employee experiences and published commitments','Effectif, expérience du personnel et engagements publiés')+'</p><p>'+link('../index.html?org='+quote(name)+'&view=table&lang='+l,L(l,'Back to this organization’s comparison tables','Retour aux tableaux comparatifs de cet organisme'))+'</p></div></div><div class="container"><div class="dp-selectors"><label>'+L(l,'Department or agency','Ministère ou organisme')+'<select class="dp-organization" aria-label="'+L(l,'Department or agency','Ministère ou organisme')+'"><option>'+E(d[l])+'</option></select></label><label>'+L(l,'Employee group for survey and staffing tables','Groupe pour les tableaux des sondages et de dotation')+'<select class="dp-group"><option value="all">'+L(l,'All respondents','Tous les répondants')+'</option></select></label></div><label class="mobile-jump">'+L(l,'Jump to a section','Aller à une section')+'<select>'+opts+'</select></label><div class="page-grid"><nav class="contents" aria-label="'+L(l,'On this page','Sur cette page')+'"><p class="nav-title">'+L(l,'On this page','Sur cette page')+'</p><ol>'+links+'</ol></nav><article>'
   for sec in sections:
-   ident_=ident(sec['id']);body+='<section aria-labelledby="'+ident_+'"><h2 id="'+ident_+'">'+E(title(sec,d,l))+'</h2>'+content(sec,d,l,sections)+'<div class="section-tools"><button class="print-section" type="button">'+L(l,'Print this section','Imprimer cette section')+'</button>'+link('#'+ident('at-a-glance'),L(l,'Back to top','Haut de la page'))+'</div></section>\n'
+   if slug=='natural-resources-canada' and sec['id'] in ('at-a-glance','who-works','experience','harassment','accommodation'):
+    body+=nrcan_reviewed_section(sec['id'],l,(folder/'index.html').read_text())
+    continue
+   ident_=ident(sec['id']);section_body=content(sec,d,l,sections)
+   if slug=='natural-resources-canada' and sec['id']=='hiring':
+    section_body=nrcan_staffing_layout(section_body,l,(folder/'index.html').read_text())
+   body+='<section aria-labelledby="'+ident_+'"><h2 id="'+ident_+'">'+E(title(sec,d,l))+'</h2>'+section_body+'<div class="section-tools"><button class="print-section" type="button">'+L(l,'Print this section','Imprimer cette section')+'</button>'+link('#'+ident('at-a-glance'),L(l,'Back to top','Haut de la page'))+'</div></section>\n'
   body+='</article></div></div></div>'
  body+='</main><footer class="site-footer"><div class="container"><p data-label-en="Independent ARAN resource using published sources. Not a Government of Canada publication." data-label-fr="Ressource indépendante du RAAR utilisant des sources publiées. Il ne s’agit pas d’une publication du gouvernement du Canada.">Independent ARAN resource using published sources. Not a Government of Canada publication.</p></div></footer><div id="notice" class="visually-hidden" role="status"></div><script id="dp-data" type="application/json">'+json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script></body></html>\n'
  assert '\u2014' not in body,(name,'em dash in visitor content')
@@ -474,7 +538,7 @@ for rec in cross['organizations']:
  if slug=='national-research-council-of-canada':
   reviewed=(folder/'index.html').read_text()
   for key in ('who-works','qui-travaille','hiring','embauche'):
-   pattern=r'<section aria-labelledby="'+re.escape(key)+r'">[\s\S]*?</section>'
+   pattern=r'(?m)^<section aria-labelledby="'+re.escape(key)+r'">[\s\S]*?</section>(?=\n<section aria-labelledby=|\n</article>)'
    original=re.findall(pattern,reviewed)
    assert len(original)==1 and len(re.findall(pattern,body))==1,(slug,key,'reviewed section missing or ambiguous')
    body=re.sub(pattern,lambda _:original[0],body,count=1)

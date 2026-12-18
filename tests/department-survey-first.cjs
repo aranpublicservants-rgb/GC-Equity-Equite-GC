@@ -5,8 +5,6 @@ const {chromium}=require('playwright');
 const BASE=process.env.GCE_TEST_BASE_URL||'http://127.0.0.1:8391/';
 const WORKFORCE='../data/restored/16c75ddc-475b-4e62-b883-d5517181c9cf.csv';
 const PROFILES={
- 'canada-energy-regulator':{rows:17,group:true},
- 'parks-canada':{rows:17,group:true},
  'office-of-the-correctional-investigator':{rows:14,group:false}
 };
 const MAPS={
@@ -136,5 +134,21 @@ function ordered(list,...ids){
   await guard.locator('section[aria-labelledby="who-works"] caption').filter({hasText:'Representation and labour market availability'}).waitFor({state:'visible'});
   assert.ok(await guard.locator('section[aria-labelledby="who-works"] a[href="../data/nrc-ee-representation-2022-2025.csv"]').count());
   console.log('PASS untouched NRC representation guard');
+  // CER and Parks Canada now publish whole-workforce tables (2024-2025 reports), so the
+  // executive-only survey-first layout must not apply and the report tables must stay in place.
+  for(const [slug,anchor,caption] of [['canada-energy-regulator','cer','Table 1. Designated Group Totals by Province'],['parks-canada','parks','Table 1. Representation of designated group members in Parks Canada by province']]){
+   for(const lang of ['en','fr']){
+    const k=MAPS[lang];
+    await guard.goto(new URL(slug+'/?lang='+lang,BASE).href,{waitUntil:'load'});
+    await rootFor(guard,lang).locator('.dp-org-search').waitFor({state:'attached',timeout:25000});
+    assert.equal(await guard.locator('main').getAttribute('data-reader-first'),null,slug+' keeps the standard order');
+    const block=inSection(guard,lang,k.work).locator('#'+anchor+'-ee-2024-25-who-'+lang);
+    assert.equal(await block.count(),1,slug+' '+lang+' report block in the workforce section');
+    assert.ok(await block.locator('table').count()>=1);
+    if(lang==='en')await block.locator('caption').filter({hasText:caption}).first().waitFor({state:'attached'});
+    assert.ok(await block.locator('a[href$="-'+lang+'.csv"][download]').count()>=1);
+    console.log('PASS full workforce guard',slug,lang);
+   }
+  }
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
