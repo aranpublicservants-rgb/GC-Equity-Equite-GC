@@ -328,6 +328,95 @@ html[lang^="fr"] #staffing-ar6-context [lang="en"],html:not([lang^="fr"]) #staff
 <p data-en="Public Service Commission data, snapshot November 5, 2026. The complete public file contains 72,822 request records. The original source columns and values are kept unchanged in this browser." data-fr="Données de la Commission de la fonction publique, version du 5 novembre 2026. Le fichier public complet contient 72 822 demandes. Les colonnes et les valeurs originales sont conservées dans cette consultation.">Public Service Commission data, snapshot November 5, 2026. The complete public file contains 72,822 request records. The original source columns and values are kept unchanged in this browser.</p>
 <div class="warning" role="note"><strong data-en="Interpretation limit" data-fr="Limite d’interprétation">Interpretation limit</strong><p data-en="These are departmental requests for referrals to the Federal Student Work Experience Program. They are not counts of hires, offers, unique applicants or employment-equity representation. Do not infer suppressed counts or combine them with employee survey results." data-fr="Il s’agit des demandes ministérielles de présentation au Programme fédéral d’expérience de travail étudiant. Ce ne sont pas des nombres d’embauches, d’offres, de personnes candidates uniques ni de représentation des groupes d’équité en matière d’emploi. Ne déduisez pas de chiffres supprimés et ne les combinez pas aux résultats des sondages auprès du personnel.">These are departmental requests for referrals to the Federal Student Work Experience Program. They are not counts of hires, offers, unique applicants or employment-equity representation. Do not infer suppressed counts or combine them with employee survey results.</p></div>
 <p><a id="student-hiring-evidence-link" href="youth-and-students/?lang=en#student-hiring-activity" data-en="Looking for hires instead? See published student hiring activity by program." data-fr="Vous cherchez les embauches? Consultez les activités d’embauche d’étudiants publiées par programme.">Looking for hires instead? See published student hiring activity by program.</a></p>
+<div id="staffing-student-experience">
+<div class="gce-next-en" lang="en" data-staffing-ses-lang="en" data-failure="The results could not load. The full survey tables are still available." data-missing="Not published">
+<h3>Student work experience by organization</h3><p>The 2025 Student Experience Survey asked student employees about work. These are survey answers, not hiring outcomes or results for all employees.</p>
+<div data-staffing-ses-controls hidden><label>Organization <select></select></label>
+<div class="table-scroll"><table data-gce-local="1" data-no-visual><caption>Student work experience by organization</caption><thead><tr><th scope="col">Measure</th><th scope="col">Share who agreed</th></tr></thead><tbody><tr><th scope="row">Felt part of the team</th><td></td></tr><tr><th scope="row">Rated work experience positively</th><td></td></tr><tr><th scope="row">Would seek a federal public service career</th><td></td></tr></tbody></table></div>
+<button type="button">Download selected results (CSV)</button></div><p role="status"></p>
+<p><a href="youth-and-students/?lang=en#student-experience-survey">See the full student survey results</a>.</p>
+</div>
+<div class="gce-next-fr" lang="fr" data-staffing-ses-lang="fr" data-failure="Impossible de charger les résultats. Les tableaux complets du sondage restent accessibles." data-missing="Non publié">
+<h3>Expérience de travail des étudiants par organisation</h3><p>Le Sondage sur l’expérience étudiante de 2025 portait sur le travail des étudiants et étudiantes en emploi. Il s’agit de réponses à un sondage, et non de résultats d’embauche ou de résultats pour l’ensemble du personnel.</p>
+<div data-staffing-ses-controls hidden><label>Organisation <select></select></label>
+<div class="table-scroll"><table data-gce-local="1" data-no-visual><caption>Expérience de travail des étudiants par organisation</caption><thead><tr><th scope="col">Indicateur</th><th scope="col">Proportion en accord</th></tr></thead><tbody><tr><th scope="row">Se sont sentis membres de l’équipe</th><td></td></tr><tr><th scope="row">Ont évalué positivement leur expérience de travail</th><td></td></tr><tr><th scope="row">Envisageraient une carrière dans la fonction publique fédérale</th><td></td></tr></tbody></table></div>
+<button type="button">Télécharger les résultats sélectionnés (CSV)</button></div><p role="status"></p>
+<p><a href="youth-and-students/?lang=fr#student-experience-survey">Consulter les résultats complets du sondage</a>.</p>
+</div>
+</div>
+<script>
+(()=>{
+/* Pure detached Staffing student survey model. No fetch or DOM writes here. */
+const studentStaffingPaths={en:'youth-and-students/data/student-experience-2025-organizations-en.csv',fr:'youth-and-students/data/experience-etudiante-2025-organisations-fr.csv'};
+function studentStaffingCsv(text){
+ const out=[];let row=[],cell='',quoted=false;
+ const end=()=>{row.push(cell);if(row.some(Boolean))out.push(row);row=[];cell='';};
+ text=text.replace(/^\uFEFF/,'');
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++;}else quoted=!quoted;}
+  else if(!quoted&&c===','){row.push(cell);cell='';}
+  else if(!quoted&&(c==='\n'||c==='\r')){if(c==='\r'&&text[i+1]==='\n')i++;end();}
+  else cell+=c;
+ }
+ if(quoted)throw Error('Unclosed CSV quote');end();return out;
+}
+function studentStaffingModel(text,lang){
+ if(!Object.hasOwn(studentStaffingPaths,lang))throw Error('Unknown locale');
+ const [head,...data]=studentStaffingCsv(text), columns=lang==='fr'?
+  ['Année du sondage','Code de l’organisation (level1ID)','Organisation','Traité comme membre de l’équipe (% d’accord)','Expérience de travail positive dans l’ensemble (% d’accord)','Chercherait une carrière dans la fonction publique fédérale (% d’accord)']:
+  ['Survey year','Organization code (level1ID)','Organization','Made to feel part of the team (% agree)','Overall positive work experience (% agree)','Would seek a career in the federal public service (% agree)'];
+ if(!head||head.length!==14||data.length!==46||new Set(head).size!==head.length)throw Error('Unexpected student CSV shape');
+ const [year,code,org,...metrics]=columns.map(x=>head.indexOf(x));if([year,code,org,...metrics].includes(-1))throw Error('Unexpected student CSV columns');
+ const forms=lang==='fr'?['Non publié','Non publiée']:['Not published'];
+ const choices=new Map();
+ for(const r of data){
+  if(r.length!==head.length||r[year]!=='2025'||!/^\d+$/.test(r[code])||!r[org]||choices.has(r[code]))throw Error('Unexpected student row');
+  const values=metrics.map(i=>{
+   const v=r[i].trim(), m=v.match(/^(\d{1,3})\s*%$/);
+   if(m&&+m[1]<=100)return{value:+m[1],text:v};
+   if(!v||forms.includes(v)||/^[Xx*]$/.test(v))return{value:null,text:forms[0]};
+   throw Error('Unexpected student survey result: '+v);
+  });
+  choices.set(r[code],{code:r[code],name:r[org],values});
+ }
+ if(!choices.has('0')||JSON.stringify(choices.get('0').values.map(r=>r.value))!=='[93,94,83]')throw Error('Missing national student results');
+ const headers=columns.slice(2), quote=x=>'"'+String(x).replace(/"/g,'""')+'"';
+ return {source:studentStaffingPaths[lang],choices:[...choices.values()].map(({code,name})=>({code,name})),get:code=>choices.get(code)??null,
+ csv:code=>{const r=choices.get(code);return !r?null:[headers,[r.name,...r.values.map(x=>x.text)]].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';}};
+}
+
+
+const root=document.getElementById('staffing-student-experience'), panels=[...root.querySelectorAll('[data-staffing-ses-lang]')];
+const state=new Map();let choice='0';
+function refresh(){
+ const lang=document.documentElement.lang.toLowerCase().startsWith('fr')?'fr':'en';
+ const panel=panels.find(x=>x.dataset.staffingSesLang===lang);
+ const status=panel.querySelector('[role=status]'), controls=panel.querySelector('[data-staffing-ses-controls]'), select=controls.querySelector('select');
+ let entry=state.get(lang);if(!entry){
+  entry={};state.set(lang,entry);
+  fetch(studentStaffingPaths[lang],{signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw Error('Source unavailable');return r.text();}).then(t=>{entry.model=studentStaffingModel(t,lang);refresh();}).catch(()=>{entry.failed=true;refresh();});
+ }
+ if(entry.failed){controls.hidden=true;status.textContent=panel.dataset.failure;return;}
+ if(!entry.model)return;
+ const m=entry.model;
+ if(!select.options.length){
+  for(const item of m.choices){const o=document.createElement('option');o.value=item.code;o.textContent=item.name;select.append(o);}
+  select.addEventListener('change',()=>{choice=select.value;refresh();});
+  controls.querySelector('button').addEventListener('click',()=>{
+   const csv=m.csv(select.value);if(!csv)return;
+   const u=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
+   const a=document.createElement('a');a.href=u;a.download='student-work-experience-2025-'+lang+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);
+  });
+ }
+ const selected=m.get(choice)||m.get('0');
+ select.value=selected.code;
+ controls.querySelectorAll('tbody td').forEach((td,i)=>{td.textContent=selected.values[i].value===null?panel.dataset.missing:selected.values[i].text;});
+ status.textContent='';controls.hidden=false;
+}
+new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});refresh();
+})();
+</script>
 <p><a href="https://open.canada.ca/data/en/dataset/3fe41e48-850e-4df2-81db-9df16d3c56a5" target="_blank" rel="noopener noreferrer" data-en="Read the official dataset and documentation" data-fr="Consulter le jeu de données et la documentation officiels">Read the official dataset and documentation</a> · <a download href="data/open-canada-2026-11/psc-fswep-referrals/fswep_depts_ads_referrals_opengov-as-of-november-5-2026-single-tab.csv.gz" data-en="Download the complete archived CSV (GZIP)" data-fr="Télécharger le fichier CSV intégral archivé (GZIP)">Download the complete archived CSV (GZIP)</a></p>
 <div class="controls">
 <section id="fswep-snapshot-comparison" data-fswep-snapshots style="border-top:2px solid #b23844;margin:1.2rem 0;padding-top:.8rem"></section><button type="button" id="fswep-load" data-en="Load public records" data-fr="Charger les données publiques">Load public records</button>
