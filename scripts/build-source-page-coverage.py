@@ -511,6 +511,52 @@ def pses_gc0054_career_evidence(page, text, sources_by_id, holds):
     return ((sid, f"{script} (2022 ISC and inclusive public service, Q27/Q42/Q44 by federal tenure; 17-01.csv.gz and 0-01.csv.gz @ 4fb600a96c8985976cb3630b7fc86be3ed9ece2e)"),)
 
 
+def pses_gc0058_arrangement_evidence(page, text, sources_by_id, holds):
+    if page != "public-service-employee-survey/index.html":
+        return ()
+    sid = "GC-0058"
+    anchor = "pses-2022-isc-work-arrangement"
+    script = "assets/pses-gc0058-isc-work-arrangement.mjs"
+    commit = "4fb600a96c8985976cb3630b7fc86be3ed9ece2e"
+    directory = "pses-2022-2023/Subset-205-20--202022_2023-20PSES-20open-20dataset-20--20with-20labels_Sous-ensemble-205-20--20Ensemble-20de-20donn-C3-A9es-20ouvertes-20du-20SAFF-20de-202022_23"
+    source = "https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%205%20-%202022_2023%20PSES%20open%20dataset%20-%20with%20labels_Sous-ensemble%205%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20du%20SAFF%20de%202022_23.csv"
+    digest = "564667a507c6e973097e1efdd98fa0e675e12f517060058e4e30f47533b63dc3"
+    record = sources_by_id.get(sid, {})
+    if (sid in holds or record.get("excluded") or record.get("approved") is not True
+            or record.get("inventoryStatus") == "held" or record.get("period") != "2022-23"
+            or record.get("verified") != "partition-manifest-hash"
+            or record.get("publisher") != "Treasury Board of Canada Secretariat" or record.get("source") != source
+            or f"pses-data:pses/{directory}" not in (record.get("hosted") or ())):
+        return ()
+    markup = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    block = named_region_markup(markup, anchor)
+    if (len(re.findall(rf'<section\b[^>]*\sid="{anchor}"(?=[\s>])', markup)) != 1
+            or block is None or f'href="{source}"' not in block
+            or not re.search(r'<script\s+type="module"\s+src="\.\./assets/pses-gc0058-isc-work-arrangement\.mjs"\s*>', block)
+            or not all(f"data-wa-{name}" in block for name in ("load", "status", "results"))):
+        return ()
+    try:
+        payload = (ROOT / script).read_bytes()
+        if hashlib.sha256(payload).hexdigest() != "9c9c2309f822d5c2a6e9f027f8521ba357ff14c10250b87b2150ed6e0dba45b6":
+            return ()
+        reader = payload.decode("utf-8")
+        raw = f"https://raw.githubusercontent.com/aranpublicservants-rgb/GC-Equity-Equite-GC/{commit}/pses/{directory}/17-01.csv.gz"
+        if not all(token in reader for token in
+                   (raw, digest, "const bytes=698788", "g('SURVEYR')!=='2022'||g('QUESTION')!=='Q98'")):
+            return ()
+        manifest = json.loads((ROOT / "data/pses-large-manifest.json").read_text(encoding="utf-8"))
+        archives = [x for ds in manifest["datasets"] if ds["folder"] == "pses-2022-2023"
+                    for x in ds["sources"] if x["directory"] == directory and x["url"] == source]
+        if len(archives) != 1 or archives[0]["bytes"] != 997376725:
+            return ()
+        parts = [x for x in archives[0]["parts"] if x["file"] == "17-01.csv.gz"]
+        if len(parts) != 1 or tuple(parts[0][x] for x in ("rows", "bytes", "sha256")) != (31750, 698788, digest):
+            return ()
+    except (OSError, ValueError, KeyError, TypeError):
+        return ()
+    return ((sid, f"{script} (2022 ISC Q98 career concern by work arrangement; 17-01.csv.gz @ {commit})"),)
+
+
 SNPS_2023_STAFFING_SUBGROUPS = {
     "region2023": ("GC-0127", "da13eb88b53a378dcace546ab441cf9bafb52b1d5a9c4fca74de436f50b38e61"),
     "religion2023": ("GC-0139", "8acfef7da2dcb1eadbc80e44183bfe5786b5c8b955ad73d572e49c7880c97c22"),
@@ -678,6 +724,9 @@ def build():
             add(sid, page, "Integrated (dedicated)", evidence)
 
         for sid, evidence in pses_gc0054_career_evidence(page, text, sources_by_id, holds):
+            add(sid, page, "Integrated (dedicated)", evidence)
+
+        for sid, evidence in pses_gc0058_arrangement_evidence(page, text, sources_by_id, holds):
             add(sid, page, "Integrated (dedicated)", evidence)
 
         for sid, data_path in snps_2023_staffing_evidence(page, text, sources_by_id):
