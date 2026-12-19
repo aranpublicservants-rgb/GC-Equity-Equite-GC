@@ -333,14 +333,14 @@ html[lang^="fr"] #staffing-ar6-context [lang="en"],html:not([lang^="fr"]) #staff
 <h3>Student work experience by organization</h3><p>The 2025 Student Experience Survey asked student employees about work. These are survey answers, not hiring outcomes or results for all employees.</p>
 <div data-staffing-ses-controls hidden><label>Organization <select></select></label>
 <div class="table-scroll"><table data-gce-local="1" data-no-visual><caption>Student work experience by organization</caption><thead><tr><th scope="col">Measure</th><th scope="col">Share who agreed</th></tr></thead><tbody><tr><th scope="row">Felt part of the team</th><td></td></tr><tr><th scope="row">Rated work experience positively</th><td></td></tr><tr><th scope="row">Would seek a federal public service career</th><td></td></tr></tbody></table></div>
-<button type="button">Download selected results (CSV)</button></div><p role="status"></p>
+<button type="button" data-staffing-ses-download>Download selected results (CSV)</button></div><p role="status"></p>
 <p><a href="youth-and-students/?lang=en#student-experience-survey">See the full student survey results</a>.</p>
 </div>
 <div class="gce-next-fr" lang="fr" data-staffing-ses-lang="fr" data-failure="Impossible de charger les résultats. Les tableaux complets du sondage restent accessibles." data-missing="Non publié">
 <h3>Expérience de travail des étudiants par organisation</h3><p>Le Sondage sur l’expérience étudiante de 2025 portait sur le travail des étudiants et étudiantes en emploi. Il s’agit de réponses à un sondage, et non de résultats d’embauche ou de résultats pour l’ensemble du personnel.</p>
 <div data-staffing-ses-controls hidden><label>Organisation <select></select></label>
 <div class="table-scroll"><table data-gce-local="1" data-no-visual><caption>Expérience de travail des étudiants par organisation</caption><thead><tr><th scope="col">Indicateur</th><th scope="col">Proportion en accord</th></tr></thead><tbody><tr><th scope="row">Se sont sentis membres de l’équipe</th><td></td></tr><tr><th scope="row">Ont évalué positivement leur expérience de travail</th><td></td></tr><tr><th scope="row">Envisageraient une carrière dans la fonction publique fédérale</th><td></td></tr></tbody></table></div>
-<button type="button">Télécharger les résultats sélectionnés (CSV)</button></div><p role="status"></p>
+<button type="button" data-staffing-ses-download>Télécharger les résultats sélectionnés (CSV)</button></div><p role="status"></p>
 <p><a href="youth-and-students/?lang=fr#student-experience-survey">Consulter les résultats complets du sondage</a>.</p>
 </div>
 </div>
@@ -403,7 +403,7 @@ function refresh(){
  if(!select.options.length){
   for(const item of m.choices){const o=document.createElement('option');o.value=item.code;o.textContent=item.name;select.append(o);}
   select.addEventListener('change',()=>{choice=select.value;refresh();});
-  controls.querySelector('button').addEventListener('click',()=>{
+  controls.querySelector('[data-staffing-ses-download]').addEventListener('click',()=>{
    const csv=m.csv(select.value);if(!csv)return;
    const u=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
    const a=document.createElement('a');a.href=u;a.download='student-work-experience-2025-'+lang+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);
