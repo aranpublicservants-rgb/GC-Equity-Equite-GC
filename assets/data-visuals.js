@@ -11,7 +11,7 @@
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  // A period heading may carry a reference date, for example "Year (March 31)" or "Au 31 mars".
  const isPeriod=s=>{const t=norm(s).replace(/\s*\([^)]*\)$/,'');return /^(?:year|annee|exercice|fiscal.?year|survey.?year|surveyr|period|periode|reporting period|reference period|month|mois|date|month_end_date|month_year_e)$/i.test(t)||/^(?:as (?:at|of) march 31|au 31 mars)$/.test(t);};
- const difference=s=>/difference|ecart|percentage.point|points? de pourcentage/.test(norm(s));
+ const difference=s=>/difference|ecart|percentage.point|points? de pourcentage|\bchange (?:vs|versus|from|since)\b/.test(norm(s));
  function numeric(v,lang='en',allowNegativeOne=false){
   if(v===null||v===undefined)return null;
   let s=String(v).trim();if(!s||missing.test(norm(s))||(!allowNegativeOne&&s==='-1'))return null;
@@ -36,8 +36,8 @@
   if(hasPercent||/%|percentage|pourcentage|representation|availability|disponibilite|\bwfa\b|\bdpa\b|positive|negative|\bagree\b|mostpos|mostneg|answer[1-7]|reponse.*\(%\)|published result|resultat publie|weighted result|resultat pondere/.test(h))return 'percent';
   if(/ratio|index|indice|disproportionality|score/.test(h)||/^(value|valeur|n|nb|weighted_response|weighted response)$/.test(h))return 'number';
   if(/share|part ponderee|shr_w_resp/.test(h))return 'share';
-  if(/salary|salaire|\$/.test(h))return 'money';
-  if(/employees|employes|effectif|headcount|population|count|nombre|respondent|repondant|responses|reponses|total_w_resp|weighted total|total pondere|\bftes?\b|\betp\b|full.time equivalents?|equivalents? temps plein|\btotal\b|applicants|postulants|appointments|nominations|hired|embauches/.test(h))return 'count';
+  if(/salary|salaire|\$|\bcad\b/.test(h))return 'money';
+  if(/employees|employes|effectif|headcount|population|count|nombre|respondent|repondant|responses|reponses|total_w_resp|weighted total|total pondere|\bftes?\b|\betp\b|full.time equivalents?|equivalents? temps plein|\btotal\b|applicants|postulants|appointments|nominations|hired|\bhires\b|embauches|\bnumber\b|\bworkforce\b|\bdays\b|\bjours\b|\(#\)\s*$/.test(h))return 'count';
   if(/^20\d{2}(?:[-–/]\d{2,4})?(?:\s*\(%\))?$/.test(h)&&vals.some(v=>numeric(v,lang)!==null))return hasPercent?'percent':'number';
   return null;
  }
@@ -259,7 +259,7 @@
   /* A table may ask for a starting chart (type, categories, heatmap columns, measure, row limit). Only values that fit this table are used. */
   function preferred(state,p){const c=p.chart;if(!c)return;const dim=i=>Number.isInteger(i)&&p.dimensions.some(d=>d.index===i);if(['bars','dots','heatmap'].includes(c.kind))state.kind=c.kind;if(dim(c.x))state.x=c.x;if(dim(c.column)&&c.column!==state.x)state.column=c.column;if(Number.isInteger(c.measure)&&p.metrics.some(m=>m.index===c.measure)){state.measure=c.measure;state.compare='';}if([20,40,100,250].includes(Number(c.limit)))state.limit=Number(c.limit);}
   function makeState(p){
-   const primary=p.metrics.find(m=>/representation/.test(norm(m.label)))||p.metrics.find(m=>m.kind==='percent'&&/published result|resultat publie|positive|agree/.test(norm(m.label)))||p.metrics[0];const benchmark=p.metrics.find(m=>m.kind===primary.kind&&m.index!==primary.index&&/availability|disponibilite|\bwfa\b|\bdpa\b|all respondents in this|tous les repondants de/.test(norm(m.label)));
+   const primary=p.metrics.find(m=>/representation/.test(norm(m.label)))||p.metrics.find(m=>m.kind==='percent'&&/published result|resultat publie|positive|agree/.test(norm(m.label)))||(['count','number'].includes(p.metrics[0].kind)&&p.metrics.find(m=>m.kind==='percent'&&p.rows.filter(r=>finite(numeric(r[m.index],p.lang))).length>=2))||p.metrics[0];const benchmark=p.metrics.find(m=>m.kind===primary.kind&&m.index!==primary.index&&/availability|disponibilite|\bwfa\b|\bdpa\b|all respondents in this|tous les repondants de/.test(norm(m.label)));
    const state={view:'table',kind:'bars',measure:primary.index,compare:benchmark?.index??'',x:defaultDimension(p),column:'',search:'',limit:40,sort:'source',filters:{}};
    try{/* Tables remain visible until a chart is explicitly requested. */}catch(e){}
    if(doc.getElementById('prefer-tables')?.checked||doc.body.classList.contains('dp-tables-only')||doc.body.classList.contains('prefer-tables'))state.view='table';preferred(state,p);

@@ -1,0 +1,50 @@
+{
+  "source_id": "GC-0140",
+  "source_release_en": "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039",
+  "source_release_fr": "https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039",
+  "derived_from": "data/snps-2023-subgroup-barriers.json",
+  "derived_from_sha256": "e5f888911412dcb370265ceaa38ed5d34bfa642a19e41d9b9694c8f84ab81346",
+  "organization_en": "Indigenous Services Canada",
+  "organization_fr": "Services aux Autochtones Canada",
+  "question": "sta_57",
+  "period_start": "2022-09-16",
+  "period_end": "2023-09-15",
+  "rows": [
+    {
+      "group_en": "Black",
+      "group_fr": "Noir",
+      "yes_pct": 30.3,
+      "weighted_base": 133
+    },
+    {
+      "group_en": "Arab",
+      "group_fr": "Arabe",
+      "yes_pct": 22.8,
+      "weighted_base": 40
+    },
+    {
+      "group_en": "Latin American",
+      "group_fr": "Latino-Américain",
+      "yes_pct": 30.3,
+      "weighted_base": 47
+    },
+    {
+      "group_en": "South Asian",
+      "group_fr": "Sud-Asiatique",
+      "yes_pct": 26.5,
+      "weighted_base": 159
+    },
+    {
+      "group_en": "Chinese",
+      "group_fr": "Chinois",
+      "yes_pct": 22.6,
+      "weighted_base": 104
+    },
+    {
+      "group_en": "Filipino",
+      "group_fr": "Philippin",
+      "yes_pct": 12.7,
+      "weighted_base": 38
+    }
+  ]
+}

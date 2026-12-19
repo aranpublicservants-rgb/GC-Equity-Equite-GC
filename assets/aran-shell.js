@@ -21,6 +21,16 @@ function mount(){const bar=document.getElementById('gce-global-shell');if(!bar||
  // ARAN's identity line spans the window. On pages whose body is inset (a margin or a centred width), widen the header to the window.
  let bled=false;const bleed=()=>{const st=bar.style;if(bled)for(const k of ['margin-left','width','max-width','box-sizing'])st.removeProperty(k);bled=false;const r=bar.getBoundingClientRect(),w=document.documentElement.clientWidth;if(Math.abs(r.left)<=1&&Math.abs(r.width-w)<=1)return;bled=true;st.setProperty('box-sizing','border-box','important');st.setProperty('max-width','none','important');st.setProperty('width',w+'px','important');st.setProperty('margin-left',(parseFloat(getComputedStyle(bar).marginLeft)-r.left)+'px','important');};
  bleed();addEventListener('resize',()=>requestAnimationFrame(bleed));addEventListener('load',bleed);
+ // Keep the desktop reader rail and anchors below the real header, including
+ // changes in header height when the language or text size changes.
+ if(['staffing.html','organizations.html'].some(p=>new URL(p,brand.href).pathname===location.pathname)){
+  const measure=()=>{const h=getComputedStyle(bar).position==='sticky'?Math.ceil(bar.getBoundingClientRect().height):0;
+   const value=h+'px';if(document.body.style.getPropertyValue('--gce-reader-header-height')!==value)document.body.style.setProperty('--gce-reader-header-height',value);
+   const mode=h&&innerHeight-h>=160?'fit':'flow';if(document.body.dataset.gceStickyReader!==mode)document.body.dataset.gceStickyReader=mode;
+  };
+  measure();if(typeof ResizeObserver==='function')new ResizeObserver(measure).observe(bar);
+  addEventListener('resize',measure);addEventListener('load',measure);
+ }
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){for(const d of [acc,menu])if(d.open){d.open=false;d.querySelector('summary').focus();}}});
  return true;}
 if(!mount()){const o=new MutationObserver(()=>{if(mount())o.disconnect();});o.observe(document.body,{childList:true,subtree:true});setTimeout(()=>o.disconnect(),10000);}

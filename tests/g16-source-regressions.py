@@ -153,7 +153,8 @@ class G16SourceChecks(unittest.TestCase):
         programs = [r for r in read_csv("data/public-source-archive-2026-11-24/federal-programs-actual-planned-employees.csv") if r["year"] == "2017"]
         drr = read_csv("data/public-source-archive-2026-11-24/drr-actual-fte-2017-18-en.csv")
         self.assertEqual(len(programs), 476)
-        self.assertEqual(len(drr), 1154)
+        # 1,154 CSV rows including the header; DictReader yields 1,153 records.
+        self.assertEqual(len(drr), 1153)
         def sums(rows, org, field):
             out = {}
             missing = 0

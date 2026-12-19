@@ -1,7 +1,7 @@
 {
  "about": {
-  "en": "Department-published employment equity reports for 2024-2025 (Wave 12). Values are copied as published. Originals are stored unchanged; HTML pages are gzip-compressed. sha256 and bytes describe the original file as supplied in the Wave 12 source package.",
-  "fr": "Rapports ministériels sur l’équité en matière d’emploi publiés pour 2024-2025 (vague 12). Les valeurs sont copiées telles que publiées."
+  "en": "Department-published employment equity reports for 2024-2025 (Waves 12 and 13). Values are copied as published. Originals are stored unchanged; HTML pages are gzip-compressed. sha256 and bytes describe the original file as supplied in the Wave 12 source package.",
+  "fr": "Rapports ministériels sur l’équité en matière d’emploi publiés pour 2024-2025 (vagues 12 et 13). Les valeurs sont copiées telles que publiées."
  },
  "departments": [
   {
@@ -32,7 +32,7 @@
     },
     {
      "en": "In Table 4, the English report gives 39 employees in group 04 (Semi-Professionals and Technicians) and the French report gives 31 for the same row. Each language version is shown as published. GC Equity has not chosen between the two figures.",
-     "fr": "Au tableau 4, le rapport anglais indique 39 employés dans la catégorie 04 (semi-professionnels et techniciens) et le rapport français en indique 31 pour la même ligne. Chaque version est présentée telle que publiée. GC Équité n’a pas choisi entre les deux chiffres."
+     "fr": "Au tableau 4, le rapport anglais indique 39 employés dans la catégorie 04 (semi-professionnels et techniciens) et le rapport français en indique 31 pour la même ligne. Chaque version est présentée telle que publiée. Équité GC n’a pas choisi entre les deux chiffres."
     }
    ],
    "originals": [
@@ -733,6 +733,1104 @@
      "csv": {
       "en": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t7-departures-en.csv",
       "fr": "data/department-ee-2024-25/polar-knowledge-canada/polar-knowledge-canada-2024-25-t7-departures-fr.csv"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "cra",
+   "page": "cra/index.html",
+   "register": null,
+   "anchor": "cra",
+   "name": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+   },
+   "report": {
+    "en": "Employment Equity, Diversity and Inclusion at the Canada Revenue Agency, annual report 2024-2025",
+    "fr": "L’équité en matière d’emploi, la diversité et l’inclusion à l’Agence du revenu du Canada, rapport annuel 2024-2025"
+   },
+   "sources": {
+    "en": "https://www.canada.ca/en/revenue-agency/corporate/careers-cra/employment-equity-diversity-inclusion/employment-equity-diversity-inclusion-cra.html",
+    "fr": "https://www.canada.ca/content/dam/cra-arc/annualreports/emed-repport-annuel-2024-25.pdf"
+   },
+   "intro": {
+    "en": "Tables from Appendix A of the Canada Revenue Agency’s Employment Equity, Diversity and Inclusion annual report for 2024-2025. Workforce figures are as of March 31, 2025. Hiring, separation and promotion cover April 1, 2024, to March 31, 2025. The report covers permanent employees and term employees of three months or more, including employees on leave, and does not include students or terms of less than three months. Data on Indigenous peoples, persons with disabilities and visible minorities come from voluntary self-identification, and data on women come from employee files. Some tables leave out the executive group (EX and DM), as their notes say. These tables add detail to the CRA tables above. Values are shown as the publisher printed them.",
+    "fr": "Tableaux tirés de l’annexe A du rapport annuel 2024-2025 de l’Agence du revenu du Canada sur l’équité en matière d’emploi, la diversité et l’inclusion. Les données sur l’effectif sont au 31 mars 2025. L’embauche, la cessation d’emploi et la promotion portent sur la période du 1er avril 2024 au 31 mars 2025. Le rapport vise les employés permanents et les employés nommés pour une période déterminée de trois mois ou plus, y compris les employés en congé, et ne comprend pas les étudiants ni les employés nommés pour moins de trois mois. Les données sur les Autochtones, les personnes en situation de handicap et les minorités visibles proviennent de l’auto-identification volontaire, et les données sur les femmes proviennent des dossiers des employés. Certains tableaux excluent le groupe de la direction (EX et DM), comme l’indiquent leurs notes. Ces tableaux complètent les tableaux de l’ARC ci-dessus. Les valeurs sont présentées telles que publiées."
+   },
+   "notes": [
+    {
+     "en": "Where the report prints “Suppressed”, the CRA did not publish the value. Where it prints a dash (-), no value is given.",
+     "fr": "Lorsque le rapport indique « Supprimé », l’ARC n’a pas publié la valeur. Lorsqu’il indique un tiret (-), aucune valeur n’est donnée."
+    }
+   ],
+   "originals": [
+    {
+     "lang": "en",
+     "path": "data/ee-reports/cra-eedi-annual-report-2024-25.pdf",
+     "bytes": 938620,
+     "sha256": "878b5f739dc5ed340031477c0432670a6aba392062c49f2cd64dfa92f1f1af18",
+     "format": "PDF",
+     "source": "https://www.canada.ca/content/dam/cra-arc/annualreports/eedi-annual-report-2024-25.pdf"
+    },
+    {
+     "lang": "fr",
+     "path": "data/department-ee-2024-25/cra/original/cra-eedi-annual-report-2024-2025-fr.pdf",
+     "bytes": 943951,
+     "sha256": "2698231aa8886577820f6e3837537ea67b7061bf6d93da7d5b57bd41283a6212",
+     "format": "PDF",
+     "source": "https://www.canada.ca/content/dam/cra-arc/annualreports/emed-repport-annuel-2024-25.pdf"
+    }
+   ],
+   "sourceText": [
+    {
+     "lang": "en",
+     "path": "data/department-ee-2024-25/cra/source-text/cra-2024-25-en.txt"
+    },
+    {
+     "lang": "fr",
+     "path": "data/department-ee-2024-25/cra/source-text/cra-2024-25-fr.txt"
+    }
+   ],
+   "tables": [
+    {
+     "id": "t1-1",
+     "section": "who",
+     "caption": {
+      "en": "Table 1.1. National representation of designated groups in comparison to Labour Market Availability (LMA)",
+      "fr": "Tableau 1.1. Représentation nationale des groupes désignés par rapport à la disponibilité sur le marché du travail (DMT)"
+     },
+     "notes": [
+      {
+       "en": "Data source for tables 1.1 to 1.5: Corporate Administrative Systems as of March 31, 2025.",
+       "fr": "Source des tableaux 1.1 à 1.5 : Données obtenues à partir des Systèmes administratifs d’entreprise au 31 mars 2025."
+      },
+      {
+       "en": "Columns reflecting internal representation and LMA are not to be calculated vertically.",
+       "fr": "Les colonnes reflétant la représentation interne et la DMT ne doivent pas être calculées verticalement."
+      },
+      {
+       "en": "Number of CRA employees: does not include the executive group (EX and DM). The number of employees include CRA permanent and term employees who did not self-identify as an employment equity designated group member.",
+       "fr": "Nombre d’employés à l’ARC : les données ne comprennent pas le groupe de la direction (groupes EX et DM). Le nombre d’employés comprend les employés permanents et les employés nommés pour une période déterminée de l’ARC qui ne se sont pas identifiés comme membres d’un groupe désigné d’équité en matière d’emploi."
+      },
+      {
+       "en": "The LMA rate for Indigenous peoples, visible minorities, and women is from the 2021 Census. The LMA rate for persons with disabilities is from the 2022 Canadian Survey on Disability.",
+       "fr": "Le taux de la DMT pour les Autochtones, les minorités visibles et les femmes est fondé sur le Recensement de 2021. Le taux de la DMT pour les personnes en situation de handicap est fondé sur l’Enquête canadienne sur l’incapacité de 2022."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t1-1-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t1-1-fr.csv"
+     }
+    },
+    {
+     "id": "t1-2",
+     "section": "who",
+     "caption": {
+      "en": "Table 1.2. Number of CRA employees and representation of Indigenous peoples by work location",
+      "fr": "Tableau 1.2. Nombre d’employés de l’ARC et représentation des Autochtones par lieu de travail"
+     },
+     "notes": [
+      {
+       "en": "Data source for tables 1.1 to 1.5: Corporate Administrative Systems as of March 31, 2025.",
+       "fr": "Source des tableaux 1.1 à 1.5 : Données obtenues à partir des Systèmes administratifs d’entreprise au 31 mars 2025."
+      },
+      {
+       "en": "Notes: The National Capital Region includes Ottawa, Gatineau, and surrounding areas. Provinces and territories with less than 10 employees are not included to respect the confidentiality of information.",
+       "fr": "Remarques : La région de la capitale nationale comprend Ottawa, Gatineau et les régions avoisinantes. Les provinces et les territoires qui comptent moins de 10 employés ne sont pas inclus afin de respecter la confidentialité des renseignements."
+      },
+      {
+       "en": "Number of CRA employees: does not include the executive group (EX and DM). The number of employees include CRA permanent and term employees who did not self-identify as an employment equity designated group member.",
+       "fr": "Nombre d’employés à l’ARC : les données ne comprennent pas le groupe de la direction (groupes EX et DM). Le nombre d’employés comprend les employés permanents et les employés nommés pour une période déterminée de l’ARC qui ne se sont pas identifiés comme membres d’un groupe désigné d’équité en matière d’emploi."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t1-2-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t1-2-fr.csv"
+     }
+    },
+    {
+     "id": "t1-3",
+     "section": "who",
+     "caption": {
+      "en": "Table 1.3. Number of CRA employees and representation of persons with disabilities by work location",
+      "fr": "Tableau 1.3. Nombre d’employés de l’ARC et représentation des personnes en situation de handicap par lieu de travail"
+     },
+     "notes": [
+      {
+       "en": "Data source for tables 1.1 to 1.5: Corporate Administrative Systems as of March 31, 2025.",
+       "fr": "Source des tableaux 1.1 à 1.5 : Données obtenues à partir des Systèmes administratifs d’entreprise au 31 mars 2025."
+      },
+      {
+       "en": "Notes: The National Capital Region includes Ottawa, Gatineau, and surrounding areas. Provinces and territories with less than 10 employees are not included to respect the confidentiality of information.",
+       "fr": "Remarques : La région de la capitale nationale comprend Ottawa, Gatineau et les régions avoisinantes. Les provinces et les territoires qui comptent moins de 10 employés ne sont pas inclus afin de respecter la confidentialité des renseignements."
+      },
+      {
+       "en": "Number of CRA employees: does not include the executive group (EX and DM). The number of employees include CRA permanent and term employees who did not self-identify as an employment equity designated group member.",
+       "fr": "Nombre d’employés à l’ARC : les données ne comprennent pas le groupe de la direction (groupes EX et DM). Le nombre d’employés comprend les employés permanents et les employés nommés pour une période déterminée de l’ARC qui ne se sont pas identifiés comme membres d’un groupe désigné d’équité en matière d’emploi."
+      },
+      {
+       "en": "In this table the report prints 1,099 employees for Newfoundland and Labrador and 1,206 for Nova Scotia. Tables 1.2, 1.4 and 1.5 print 2,575 and 1,099. The figures are shown as published, and GC Equity has not changed them.",
+       "fr": "Dans ce tableau, le rapport indique 1 099 employés pour Terre-Neuve-et-Labrador et 1 206 pour la Nouvelle-Écosse. Les tableaux 1.2, 1.4 et 1.5 indiquent 2 575 et 1 099. Les chiffres sont présentés tels que publiés et Équité GC ne les a pas modifiés."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t1-3-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t1-3-fr.csv"
+     }
+    },
+    {
+     "id": "t1-4",
+     "section": "who",
+     "caption": {
+      "en": "Table 1.4. Number of CRA employees and representation of visible minorities by work location",
+      "fr": "Tableau 1.4. Nombre d’employés de l’ARC et représentation des minorités visibles par lieu de travail"
+     },
+     "notes": [
+      {
+       "en": "Data source for tables 1.1 to 1.5: Corporate Administrative Systems as of March 31, 2025.",
+       "fr": "Source des tableaux 1.1 à 1.5 : Données obtenues à partir des Systèmes administratifs d’entreprise au 31 mars 2025."
+      },
+      {
+       "en": "Notes: The National Capital Region includes Ottawa, Gatineau, and surrounding areas. Provinces and territories with less than 10 employees are not included to respect the confidentiality of information.",
+       "fr": "Remarques : La région de la capitale nationale comprend Ottawa, Gatineau et les régions avoisinantes. Les provinces et les territoires qui comptent moins de 10 employés ne sont pas inclus afin de respecter la confidentialité des renseignements."
+      },
+      {
+       "en": "Number of CRA employees: does not include the executive group (EX and DM). The number of employees include CRA permanent and term employees who did not self-identify as an employment equity designated group member.",
+       "fr": "Nombre d’employés à l’ARC : les données ne comprennent pas le groupe de la direction (groupes EX et DM). Le nombre d’employés comprend les employés permanents et les employés nommés pour une période déterminée de l’ARC qui ne se sont pas identifiés comme membres d’un groupe désigné d’équité en matière d’emploi."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t1-4-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t1-4-fr.csv"
+     }
+    },
+    {
+     "id": "t1-5",
+     "section": "who",
+     "caption": {
+      "en": "Table 1.5. Number of CRA employees and representation of women by work location",
+      "fr": "Tableau 1.5. Nombre d’employés de l’ARC et représentation des femmes par lieu de travail"
+     },
+     "notes": [
+      {
+       "en": "Data source for tables 1.1 to 1.5: Corporate Administrative Systems as of March 31, 2025.",
+       "fr": "Source des tableaux 1.1 à 1.5 : Données obtenues à partir des Systèmes administratifs d’entreprise au 31 mars 2025."
+      },
+      {
+       "en": "Notes: The National Capital Region includes Ottawa, Gatineau, and surrounding areas. Provinces and territories with less than 10 employees are not included to respect the confidentiality of information.",
+       "fr": "Remarques : La région de la capitale nationale comprend Ottawa, Gatineau et les régions avoisinantes. Les provinces et les territoires qui comptent moins de 10 employés ne sont pas inclus afin de respecter la confidentialité des renseignements."
+      },
+      {
+       "en": "Number of CRA employees: does not include the executive group (EX and DM). The number of employees include CRA permanent and term employees who did not self-identify as an employment equity designated group member.",
+       "fr": "Nombre d’employés à l’ARC : les données ne comprennent pas le groupe de la direction (groupes EX et DM). Le nombre d’employés comprend les employés permanents et les employés nommés pour une période déterminée de l’ARC qui ne se sont pas identifiés comme membres d’un groupe désigné d’équité en matière d’emploi."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t1-5-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t1-5-fr.csv"
+     }
+    },
+    {
+     "id": "t2-1",
+     "section": "who",
+     "caption": {
+      "en": "Table 2.1. Representation of designated groups in the executive level",
+      "fr": "Tableau 2.1. Représentation des groupes désignés au sein du groupe de la direction"
+     },
+     "notes": [
+      {
+       "en": "Data source: Corporate Administrative Systems as of March 31, 2025.",
+       "fr": "Source des données : Données obtenues à partir des Systèmes administratifs d’entreprise au 31 mars 2025."
+      },
+      {
+       "en": "The total number of CRA executives as of March 31, 2025, was 483. Representation is the proportion of executives who self-identified as designated group members. Data is not to be calculated vertically.",
+       "fr": "Le nombre total de cadres supérieurs de l’ARC au 31 mars 2025 était de 483. La représentation est la proportion des cadres qui se sont identifiés comme membres d’un groupe désigné. Les données ne doivent pas être calculées verticalement."
+      },
+      {
+       "en": "The LMA rate for Indigenous peoples, visible minorities, and women is from the 2021 Census. The LMA rate for persons with disabilities is from the 2022 Canadian Survey on Disability.",
+       "fr": "Le taux de la DMT pour les Autochtones, les minorités visibles et les femmes est fondé sur le Recensement de 2021. Le taux de la DMT pour les personnes en situation de handicap est fondé sur l’Enquête canadienne sur l’incapacité de 2022."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t2-1-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t2-1-fr.csv"
+     }
+    },
+    {
+     "id": "t2-2",
+     "section": "who",
+     "caption": {
+      "en": "Table 2.2. Representation of Indigenous peoples by employment equity occupational group",
+      "fr": "Tableau 2.2. Représentation des Autochtones par catégories professionnelles de l’équité en matière d’emploi"
+     },
+     "notes": [
+      {
+       "en": "Data source for tables 2.2 to 2.5: Corporate Administrative Systems, as of March 31, 2025.",
+       "fr": "Source des tableaux 2.2 à 2.5 : Données obtenues à partir des Systèmes administratifs d’entreprise au 31 mars 2025."
+      },
+      {
+       "en": "Columns reflecting internal representation and LMA are not to be calculated vertically.",
+       "fr": "Les colonnes reflétant la représentation interne et la DMT ne doivent pas être calculées verticalement."
+      },
+      {
+       "en": "Number of CRA employees: this does not include the executive group (EX and DM).",
+       "fr": "Nombre d’employés de l’ARC : ces données ne comprennent pas le groupe de la direction (groupes EX et DM)."
+      },
+      {
+       "en": "The LMA rate for Indigenous peoples, visible minorities, and women is from the 2021 Census. The LMA rate for persons with disabilities is from the 2022 Canadian Survey on Disability.",
+       "fr": "Le taux de la DMT pour les Autochtones, les minorités visibles et les femmes est fondé sur le Recensement de 2021. Le taux de la DMT pour les personnes en situation de handicap est fondé sur l’Enquête canadienne sur l’incapacité de 2022."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t2-2-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t2-2-fr.csv"
+     }
+    },
+    {
+     "id": "t2-3",
+     "section": "who",
+     "caption": {
+      "en": "Table 2.3. Representation of persons with disabilities by employment equity occupational group",
+      "fr": "Tableau 2.3. Représentation des personnes en situation de handicap par catégories professionnelles de l’équité en matière d’emploi"
+     },
+     "notes": [
+      {
+       "en": "Data source for tables 2.2 to 2.5: Corporate Administrative Systems, as of March 31, 2025.",
+       "fr": "Source des tableaux 2.2 à 2.5 : Données obtenues à partir des Systèmes administratifs d’entreprise au 31 mars 2025."
+      },
+      {
+       "en": "Columns reflecting internal representation and LMA are not to be calculated vertically.",
+       "fr": "Les colonnes reflétant la représentation interne et la DMT ne doivent pas être calculées verticalement."
+      },
+      {
+       "en": "Number of CRA employees: this does not include the executive group (EX and DM).",
+       "fr": "Nombre d’employés de l’ARC : ces données ne comprennent pas le groupe de la direction (groupes EX et DM)."
+      },
+      {
+       "en": "The LMA rate for Indigenous peoples, visible minorities, and women is from the 2021 Census. The LMA rate for persons with disabilities is from the 2022 Canadian Survey on Disability.",
+       "fr": "Le taux de la DMT pour les Autochtones, les minorités visibles et les femmes est fondé sur le Recensement de 2021. Le taux de la DMT pour les personnes en situation de handicap est fondé sur l’Enquête canadienne sur l’incapacité de 2022."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t2-3-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t2-3-fr.csv"
+     }
+    },
+    {
+     "id": "t2-4",
+     "section": "who",
+     "caption": {
+      "en": "Table 2.4. Representation of visible minorities by employment equity occupational group",
+      "fr": "Tableau 2.4. Représentation des minorités visibles par catégories professionnelles de l’équité en matière d’emploi"
+     },
+     "notes": [
+      {
+       "en": "Data source for tables 2.2 to 2.5: Corporate Administrative Systems, as of March 31, 2025.",
+       "fr": "Source des tableaux 2.2 à 2.5 : Données obtenues à partir des Systèmes administratifs d’entreprise au 31 mars 2025."
+      },
+      {
+       "en": "Columns reflecting internal representation and LMA are not to be calculated vertically.",
+       "fr": "Les colonnes reflétant la représentation interne et la DMT ne doivent pas être calculées verticalement."
+      },
+      {
+       "en": "Number of CRA employees: this does not include the executive group (EX and DM).",
+       "fr": "Nombre d’employés de l’ARC : ces données ne comprennent pas le groupe de la direction (groupes EX et DM)."
+      },
+      {
+       "en": "The LMA rate for Indigenous peoples, visible minorities, and women is from the 2021 Census. The LMA rate for persons with disabilities is from the 2022 Canadian Survey on Disability.",
+       "fr": "Le taux de la DMT pour les Autochtones, les minorités visibles et les femmes est fondé sur le Recensement de 2021. Le taux de la DMT pour les personnes en situation de handicap est fondé sur l’Enquête canadienne sur l’incapacité de 2022."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t2-4-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t2-4-fr.csv"
+     }
+    },
+    {
+     "id": "t2-5",
+     "section": "who",
+     "caption": {
+      "en": "Table 2.5. Representation of women by employment equity occupational group",
+      "fr": "Tableau 2.5. Représentation des femmes par catégories professionnelles de l’équité en matière d’emploi"
+     },
+     "notes": [
+      {
+       "en": "Data source for tables 2.2 to 2.5: Corporate Administrative Systems, as of March 31, 2025.",
+       "fr": "Source des tableaux 2.2 à 2.5 : Données obtenues à partir des Systèmes administratifs d’entreprise au 31 mars 2025."
+      },
+      {
+       "en": "Columns reflecting internal representation and LMA are not to be calculated vertically.",
+       "fr": "Les colonnes reflétant la représentation interne et la DMT ne doivent pas être calculées verticalement."
+      },
+      {
+       "en": "Number of CRA employees: this does not include the executive group (EX and DM).",
+       "fr": "Nombre d’employés de l’ARC : ces données ne comprennent pas le groupe de la direction (groupes EX et DM)."
+      },
+      {
+       "en": "The LMA rate for Indigenous peoples, visible minorities, and women is from the 2021 Census. The LMA rate for persons with disabilities is from the 2022 Canadian Survey on Disability.",
+       "fr": "Le taux de la DMT pour les Autochtones, les minorités visibles et les femmes est fondé sur le Recensement de 2021. Le taux de la DMT pour les personnes en situation de handicap est fondé sur l’Enquête canadienne sur l’incapacité de 2022."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t2-5-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t2-5-fr.csv"
+     }
+    },
+    {
+     "id": "t3-1",
+     "section": "who",
+     "caption": {
+      "en": "Table 3.1. Distribution of designated group members by salary",
+      "fr": "Tableau 3.1. Répartition des membres des groupes désignés selon le salaire"
+     },
+     "notes": [
+      {
+       "en": "Data source: Corporate Administrative Systems, as of March 31, 2025. Totals include the executive group (EX and DM).",
+       "fr": "Source des données : Données obtenues à partir des Systèmes administratifs d’entreprise au 31 mars 2025. Les totaux comprennent le groupe de la direction (EX et DM)."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t3-1-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t3-1-fr.csv"
+     }
+    },
+    {
+     "id": "t4-1",
+     "section": "who",
+     "caption": {
+      "en": "Table 4.1. Distribution of designated group members by age groups",
+      "fr": "Tableau 4.1. Répartition des membres des groupes désignés par groupes d’âge"
+     },
+     "notes": [
+      {
+       "en": "Data source for tables 4.1 to 4.2: Corporate Administrative Systems, as of March 31, 2025.",
+       "fr": "Source des tableaux 4.1 à 4.2 : Données obtenues à partir des Systèmes administratifs d’entreprise au 31 mars 2025."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t4-1-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t4-1-fr.csv"
+     }
+    },
+    {
+     "id": "t4-2",
+     "section": "who",
+     "caption": {
+      "en": "Table 4.2. Average age of CRA designated group members",
+      "fr": "Tableau 4.2. Représentation de l’âge moyen des membres de groupes désignés à l’ARC"
+     },
+     "notes": [
+      {
+       "en": "Data source for tables 4.1 to 4.2: Corporate Administrative Systems, as of March 31, 2025.",
+       "fr": "Source des tableaux 4.1 à 4.2 : Données obtenues à partir des Systèmes administratifs d’entreprise au 31 mars 2025."
+      },
+      {
+       "en": "Average age: this includes the executive group (EX) and the Deputy Minister group (DM).",
+       "fr": "Âge moyen : ces données incluent le groupe de la direction (EX) et le groupe des sous-ministres (DM)."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t4-2-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t4-2-fr.csv"
+     }
+    },
+    {
+     "id": "t5-1",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 5.1. Hiring",
+      "fr": "Tableau 5.1. Embauche"
+     },
+     "notes": [
+      {
+       "en": "Data source: Corporate Administrative Systems from April 1, 2024, to March 31, 2025.",
+       "fr": "Source des données : Données obtenues à partir des Systèmes administratifs d’entreprise du 1er avril 2024 au 31 mars 2025."
+      },
+      {
+       "en": "Note: Representation at the CRA includes permanent employees and term employees of three months or more. It includes the executive group (EX and DM).",
+       "fr": "Remarque : La représentation à l’ARC comprend les employés permanents et les employés nommés pour une période déterminée de trois mois ou plus. Elle comprend le groupe de la direction (EX et DM)."
+      },
+      {
+       "en": "Hiring only includes first-time/new external hires to the CRA as well as “students bridged”. It cannot be compared to separation as it is based on a different sample of information.",
+       "fr": "L’embauche ne comprend que les employés embauchés pour la première fois ou les nouveaux employés embauchés à l’externe, y compris les étudiants qui ont été intégrés à l’ARC. Elle ne peut pas être comparée à la cessation d’emploi, puisqu’elle provient d’un ensemble de données différent."
+      },
+      {
+       "en": "The report’s table also has rows for later fiscal years up to 2029-2030, with no figures yet.",
+       "fr": "Le tableau du rapport comprend aussi des lignes pour les exercices suivants, jusqu’en 2029-2030, sans données pour le moment."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t5-1-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t5-1-fr.csv"
+     }
+    },
+    {
+     "id": "t5-2",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 5.2. Separation",
+      "fr": "Tableau 5.2. Cessation d’emploi"
+     },
+     "notes": [
+      {
+       "en": "Data source: Corporate Administrative Systems from April 1, 2024, to March 31, 2025.",
+       "fr": "Source des données : Données obtenues à partir des Systèmes administratifs d’entreprise du 1er avril 2024 au 31 mars 2025."
+      },
+      {
+       "en": "Note: Representation at the CRA includes permanent employees and term employees of three months or more. It includes the executive group (EX and DM).",
+       "fr": "Remarque : La représentation à l’ARC comprend les employés permanents et les employés nommés pour une période déterminée de trois mois ou plus. Elle comprend le groupe de la direction (EX et DM)."
+      },
+      {
+       "en": "The report’s table also has rows for later fiscal years up to 2029-2030, with no figures yet.",
+       "fr": "Le tableau du rapport comprend aussi des lignes pour les exercices suivants, jusqu’en 2029-2030, sans données pour le moment."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t5-2-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t5-2-fr.csv"
+     }
+    },
+    {
+     "id": "t5-3",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 5.3. Promotion",
+      "fr": "Tableau 5.3. Promotion"
+     },
+     "notes": [
+      {
+       "en": "Data source: Corporate Administrative Systems from April 1, 2024, to March 31, 2025.",
+       "fr": "Source des données : Données obtenues à partir des Systèmes administratifs d’entreprise du 1er avril 2024 au 31 mars 2025."
+      },
+      {
+       "en": "Note: Representation at the CRA includes permanent employees and term employees of three months or more. It includes the executive group (EX and DM).",
+       "fr": "Remarque : La représentation à l’ARC comprend les employés permanents et les employés nommés pour une période déterminée de trois mois ou plus. Elle comprend le groupe de la direction (EX et DM)."
+      },
+      {
+       "en": "The report’s table also has rows for later fiscal years up to 2029-2030, with no figures yet.",
+       "fr": "Le tableau du rapport comprend aussi des lignes pour les exercices suivants, jusqu’en 2029-2030, sans données pour le moment."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t5-3-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t5-3-fr.csv"
+     }
+    },
+    {
+     "id": "t6",
+     "section": "who",
+     "caption": {
+      "en": "Table 6. 2SLGBTQI+ statistics",
+      "fr": "Tableau 6. Statistiques sur les personnes 2ELGBTQI+"
+     },
+     "notes": [
+      {
+       "en": "Data source: Workforce Profile Questionnaire.",
+       "fr": "Source des données : Questionnaire sur le profil de l’effectif."
+      },
+      {
+       "en": "Number of CRA employees: this does not include the executive group (EX and DM).",
+       "fr": "Nombre d’employés de l’ARC : ces données ne comprennent pas le groupe de la direction (groupes EX et DM)."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/cra/cra-2024-25-t6-en.csv",
+      "fr": "data/department-ee-2024-25/cra/cra-2024-25-t6-fr.csv"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "national-research-council-of-canada",
+   "page": "national-research-council-of-canada/index.html",
+   "register": "GC-0420",
+   "anchor": "nrc",
+   "name": {
+    "en": "National Research Council Canada",
+    "fr": "Conseil national de recherches Canada"
+   },
+   "report": {
+    "en": "NRC employment equity annual report, 2024-2025",
+    "fr": "Rapport annuel du CNRC sur l’équité en matière d’emploi, 2024-2025"
+   },
+   "sources": {
+    "en": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2024-2025",
+    "fr": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2024-2025"
+   },
+   "intro": {
+    "en": "Tables from the National Research Council Canada’s employment equity annual report for 2024-2025. On March 31, 2025, the NRC employed 4,590 people in 12 EE occupational groups. The data cover indeterminate employees and term employees of 3 months or more, and do not include students, employees on secondment, terms of fewer than 3 months or visiting workers. Data on women come from information given at hire, and data on the other groups come from a voluntary self-identification survey. Representation for 2024-2025 is compared with the 2021 Census and the 2022 Canadian Survey on Disability, and 2023-2024 with the 2016 Census and the 2017 survey, so the report says to compare the two years with care. These tables add detail to the NRC tables above. Values are shown as the publisher printed them. A number in square brackets was added by GC Equity where the English report writes the number in words.",
+    "fr": "Tableaux tirés du rapport annuel 2024-2025 du Conseil national de recherches Canada sur l’équité en matière d’emploi. Le 31 mars 2025, le CNRC employait 4 590 personnes dans 12 catégories professionnelles de l’EE. Les données visent les employés nommés pour une période indéterminée et les employés nommés pour 3 mois ou plus, et ne comprennent pas les étudiants, les employés en détachement, les employés nommés pour moins de 3 mois ni les travailleurs invités. Les données sur les femmes proviennent des renseignements fournis au moment du recrutement, et les données sur les autres groupes proviennent d’un sondage d’auto-identification volontaire. La représentation de 2024-2025 est comparée au recensement de 2021 et à l’Enquête canadienne sur l’incapacité de 2022, et celle de 2023-2024 au recensement de 2016 et à l’enquête de 2017; le rapport indique donc de comparer les deux années avec prudence. Ces tableaux complètent les tableaux du CNRC ci-dessus. Les valeurs sont présentées telles que publiées. Un chiffre entre crochets a été ajouté par Équité GC lorsque le rapport anglais écrit le nombre en lettres."
+   },
+   "notes": [
+    {
+     "en": "In order to adhere to confidentiality requirements related to self-identification information, all statistics involving 5 or fewer employees are not included in the tables in this report and are instead indicated by \"SUPP\". Data on women does not come from a self-identification survey and are not subject to the same restrictions.",
+     "fr": "Afin de satisfaire aux exigences de confidentialité liées aux renseignements d’auto-identification, nous n’avons pas présenté les statistiques concernant 5 employés ou moins dans les tableaux de ce rapport. Nous avons remplacé les données par « SUPP ». Les données sur les femmes ne proviennent pas d’un sondage d’auto-identification et ne sont pas soumises aux mêmes restrictions."
+    },
+    {
+     "en": "GC Equity shows the report’s dashes as hyphens (-). A hyphen before a number marks a negative number. A hyphen on its own means the report gives no data for that cell.",
+     "fr": "Équité GC présente les tirets du rapport sous forme de traits d’union (-). Un trait d’union devant un nombre indique un nombre négatif. Un trait d’union seul signifie que le rapport ne donne aucune donnée pour cette cellule."
+    }
+   ],
+   "originals": [
+    {
+     "lang": "en",
+     "path": "data/register-gaps-2026-11/u-4754bcf91e7d92e6/page-snapshot.html.gz",
+     "bytes": 193287,
+     "sha256": "9f9cc355dd8b9feb29d2a5c7d256f93bb49692ddb9afe7c3f1bfa972f6fc4ec2",
+     "format": "HTML",
+     "source": "https://nrc.canada.ca/en/corporate/planning-reporting/employment-equity-annual-report-2024-2025"
+    },
+    {
+     "lang": "fr",
+     "path": "data/register-gaps-2026-11/u-16fe15c7baefba0b/page-snapshot.html.gz",
+     "bytes": 215249,
+     "sha256": "912e9fa528de3b2340b8e84dc15fb651f175a4c0fbccb141889b5dccc0182366",
+     "format": "HTML",
+     "source": "https://nrc.canada.ca/fr/organisation/planification-rapports/rapport-annuel-lequite-matiere-demploi-2024-2025"
+    }
+   ],
+   "sourceText": [
+    {
+     "lang": "en",
+     "path": "data/department-ee-2024-25/national-research-council-of-canada/source-text/national-research-council-of-canada-2024-25-en.txt"
+    },
+    {
+     "lang": "fr",
+     "path": "data/department-ee-2024-25/national-research-council-of-canada/source-text/national-research-council-of-canada-2024-25-fr.txt"
+    }
+   ],
+   "tables": [
+    {
+     "id": "t1a",
+     "section": "who",
+     "caption": {
+      "en": "Table 1a. Designated group: Women",
+      "fr": "Tableau 1a. Groupe désigné : Femmes"
+     },
+     "notes": [
+      {
+       "en": "Note a: LMA = labour market availability. Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025.",
+       "fr": "Note a : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      },
+      {
+       "en": "Note b: This result is calculated as the NRC representation relative to labour market availability (representation at the NRC/LMA).",
+       "fr": "Note b : Ce résultat est calculé comme la représentation au CNRC par rapport à la disponibilité sur le marché du travail (représentation au CNRC/DMT)."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t1a-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t1a-fr.csv"
+     }
+    },
+    {
+     "id": "t1b",
+     "section": "who",
+     "caption": {
+      "en": "Table 1b. Designated group: Indigenous Peoples",
+      "fr": "Tableau 1b. Groupe désigné : Autochtones"
+     },
+     "notes": [
+      {
+       "en": "Note a: LMA = labour market availability. Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025.",
+       "fr": "Note a : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      },
+      {
+       "en": "Note b: This result is calculated as the NRC representation relative to labour market availability (representation at the NRC/LMA).",
+       "fr": "Note b : Ce résultat est calculé comme la représentation au CNRC par rapport à la disponibilité sur le marché du travail (représentation au CNRC/DMT)."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t1b-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t1b-fr.csv"
+     }
+    },
+    {
+     "id": "t1c",
+     "section": "who",
+     "caption": {
+      "en": "Table 1c. Designated group: Persons with disabilities",
+      "fr": "Tableau 1c. Groupe désigné : Personnes en situation de handicap"
+     },
+     "notes": [
+      {
+       "en": "Note a: LMA = labour market availability. Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025.",
+       "fr": "Note a : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      },
+      {
+       "en": "Note b: This result is calculated as the NRC representation relative to labour market availability (representation at the NRC/LMA).",
+       "fr": "Note b : Ce résultat est calculé comme la représentation au CNRC par rapport à la disponibilité sur le marché du travail (représentation au CNRC/DMT)."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t1c-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t1c-fr.csv"
+     }
+    },
+    {
+     "id": "t1d",
+     "section": "who",
+     "caption": {
+      "en": "Table 1d. Designated group: Racialized persons",
+      "fr": "Tableau 1d. Groupe désigné : Personnes racisées"
+     },
+     "notes": [
+      {
+       "en": "Note a: LMA = labour market availability. Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025.",
+       "fr": "Note a : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      },
+      {
+       "en": "Note b: This result is calculated as the NRC representation relative to labour market availability (representation at the NRC/LMA).",
+       "fr": "Note b : Ce résultat est calculé comme la représentation au CNRC par rapport à la disponibilité sur le marché du travail (représentation au CNRC/DMT)."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t1d-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t1d-fr.csv"
+     }
+    },
+    {
+     "id": "t2",
+     "section": "who",
+     "caption": {
+      "en": "Table 2. Representation of designated groups by EE occupational group: FY 2024 to 2025",
+      "fr": "Tableau 2. Représentation des membres des groupes désignés par catégorie professionnelle de l'EE : exercice 2024-2025"
+     },
+     "notes": [
+      {
+       "en": "SUPP = suppressed. To respect confidentiality, the employment equity numbers have been suppressed.",
+       "fr": "SUPP = supprimé; pour respecter la confidentialité, les chiffres relatifs à l'équité en matière d'emploi ont été supprimés."
+      },
+      {
+       "en": "Note a: Workforce totals may not equal the sum of components due to rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note a : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages dans ce tableau sont arrondis à la 1re décimale."
+      },
+      {
+       "en": "Note b: Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025",
+       "fr": "Note b : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t2-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t2-fr.csv"
+     }
+    },
+    {
+     "id": "t3",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 3. Women: Hires, promotions and terminations by EE occupational group",
+      "fr": "Tableau 3. Femmes : recrutements, avancements et cessations d'emploi par catégorie professionnelle de l'EE"
+     },
+     "notes": [
+      {
+       "en": "Note a: LMA = labour market availability. Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025",
+       "fr": "Note a : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      },
+      {
+       "en": "Note b: Workforce totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note b : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t3-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t3-fr.csv"
+     }
+    },
+    {
+     "id": "t3a",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 3a. Women: Hires, promotions and terminations in 2024",
+      "fr": "Tableau 3a. Femmes : recrutements, avancements et cessations d'emploi en 2024"
+     },
+     "notes": [
+      {
+       "en": "Note a: LMA = labour market availability. Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025",
+       "fr": "Note a : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      },
+      {
+       "en": "Note b: Workforce totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note b : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t3a-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t3a-fr.csv"
+     }
+    },
+    {
+     "id": "t3b",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 3b. Women: Hires, promotions and terminations in 2025",
+      "fr": "Tableau 3b. Femmes : recrutements, avancements et cessations d'emploi en 2025"
+     },
+     "notes": [
+      {
+       "en": "Note a: LMA = labour market availability. Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025",
+       "fr": "Note a : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      },
+      {
+       "en": "Note b: Workforce totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note b : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t3b-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t3b-fr.csv"
+     }
+    },
+    {
+     "id": "t4",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 4. Indigenous Peoples: Hires, promotions and terminations by EE occupational group",
+      "fr": "Tableau 4. Autochtones : recrutements, avancements et cessations d'emploi par catégorie professionnelle de l'EE"
+     },
+     "notes": [
+      {
+       "en": "SUPP = suppressed. To respect confidentiality, the employment equity numbers have been suppressed.",
+       "fr": "SUPP = supprimé; pour respecter la confidentialité, les chiffres relatifs à l'équité en matière d'emploi ont été supprimés."
+      },
+      {
+       "en": "Note a: LMA = labour market availability. Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025.",
+       "fr": "Note a : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      },
+      {
+       "en": "Note b: Workforce totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note b : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t4-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t4-fr.csv"
+     }
+    },
+    {
+     "id": "t4a",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 4a. Indigenous Peoples: Hires, promotions and terminations in 2024",
+      "fr": "Tableau 4a. Autochtones : recrutements, avancements et cessations d'emploi en 2024"
+     },
+     "notes": [
+      {
+       "en": "SUPP = suppressed. To respect confidentiality, the employment equity numbers have been suppressed.",
+       "fr": "SUPP = supprimé; pour respecter la confidentialité, les chiffres relatifs à l'équité en matière d'emploi ont été supprimés."
+      },
+      {
+       "en": "Note a: LMA = labour market availability. Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025.",
+       "fr": "Note a : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      },
+      {
+       "en": "Note b: Workforce totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note b : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t4a-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t4a-fr.csv"
+     }
+    },
+    {
+     "id": "t4b",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 4b. Indigenous Peoples: Hires, promotions and terminations in 2025",
+      "fr": "Tableau 4b. Autochtones : recrutements, avancements et cessations d'emploi en 2025"
+     },
+     "notes": [
+      {
+       "en": "SUPP = suppressed. To respect confidentiality, the employment equity numbers have been suppressed.",
+       "fr": "SUPP = supprimé; pour respecter la confidentialité, les chiffres relatifs à l'équité en matière d'emploi ont été supprimés."
+      },
+      {
+       "en": "Note a: LMA = labour market availability. Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025.",
+       "fr": "Note a : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      },
+      {
+       "en": "Note b: Workforce totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note b : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t4b-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t4b-fr.csv"
+     }
+    },
+    {
+     "id": "t5",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 5. Persons with disabilities: Hires, promotions and terminations by EE occupational group",
+      "fr": "Tableau 5. Personnes en situation de handicap : recrutements, avancements et cessations d'emploi par catégorie professionnelle de l'EE"
+     },
+     "notes": [
+      {
+       "en": "SUPP = suppressed. To respect confidentiality, the employment equity numbers have been suppressed.",
+       "fr": "SUPP = supprimé; pour respecter la confidentialité, les chiffres relatifs à l'équité en matière d'emploi ont été supprimés."
+      },
+      {
+       "en": "Note a: LMA = labour market availability. Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025.",
+       "fr": "Note a : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      },
+      {
+       "en": "Note b: Workforce totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note b : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t5-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t5-fr.csv"
+     }
+    },
+    {
+     "id": "t5a",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 5a. Persons with disabilities: Hires, promotions and terminations in 2024",
+      "fr": "Tableau 5a. Personnes en situation de handicap : recrutements, avancements et cessations d'emploi en 2024"
+     },
+     "notes": [
+      {
+       "en": "SUPP = suppressed. To respect confidentiality, the employment equity numbers have been suppressed.",
+       "fr": "SUPP = supprimé; pour respecter la confidentialité, les chiffres relatifs à l'équité en matière d'emploi ont été supprimés."
+      },
+      {
+       "en": "Note a: LMA = labour market availability. Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025.",
+       "fr": "Note a : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      },
+      {
+       "en": "Note b: Workforce totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note b : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t5a-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t5a-fr.csv"
+     }
+    },
+    {
+     "id": "t5b",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 5b. Persons with disabilities: Hires, promotions and terminations in 2025",
+      "fr": "Tableau 5b. Personnes en situation de handicap : recrutements, avancements et cessations d'emploi en 2025"
+     },
+     "notes": [
+      {
+       "en": "SUPP = suppressed. To respect confidentiality, the employment equity numbers have been suppressed.",
+       "fr": "SUPP = supprimé; pour respecter la confidentialité, les chiffres relatifs à l'équité en matière d'emploi ont été supprimés."
+      },
+      {
+       "en": "Note a: LMA = labour market availability. Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025.",
+       "fr": "Note a : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      },
+      {
+       "en": "Note b: Workforce totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note b : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t5b-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t5b-fr.csv"
+     }
+    },
+    {
+     "id": "t6",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 6. Racialized persons: Hires, promotions and terminations by EE occupational group",
+      "fr": "Tableau 6. Personnes racisées : recrutements, avancements et cessations d'emploi par catégorie professionnelle de l'EE"
+     },
+     "notes": [
+      {
+       "en": "SUPP = suppressed. To respect confidentiality, the employment equity numbers have been suppressed.",
+       "fr": "SUPP = supprimé; pour respecter la confidentialité, les chiffres relatifs à l'équité en matière d'emploi ont été supprimés."
+      },
+      {
+       "en": "Note a: LMA = labour market availability. Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025.",
+       "fr": "Note a : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      },
+      {
+       "en": "Note b: Workforce totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note b : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages dans ce tableau sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t6-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t6-fr.csv"
+     }
+    },
+    {
+     "id": "t6a",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 6a. Racialized persons: Hires, promotions and terminations in 2024",
+      "fr": "Tableau 6a. Personnes racisées : recrutements, avancements et cessations d'emploi en 2024"
+     },
+     "notes": [
+      {
+       "en": "SUPP = suppressed. To respect confidentiality, the employment equity numbers have been suppressed.",
+       "fr": "SUPP = supprimé; pour respecter la confidentialité, les chiffres relatifs à l'équité en matière d'emploi ont été supprimés."
+      },
+      {
+       "en": "Note a: LMA = labour market availability. Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025.",
+       "fr": "Note a : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      },
+      {
+       "en": "Note b: Workforce totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note b : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages dans ce tableau sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t6a-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t6a-fr.csv"
+     }
+    },
+    {
+     "id": "t6b",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 6b. Racialized persons: Hires, promotions and terminations in 2025",
+      "fr": "Tableau 6b. Personnes racisées : recrutements, avancements et cessations d'emploi en 2025"
+     },
+     "notes": [
+      {
+       "en": "SUPP = suppressed. To respect confidentiality, the employment equity numbers have been suppressed.",
+       "fr": "SUPP = supprimé; pour respecter la confidentialité, les chiffres relatifs à l'équité en matière d'emploi ont été supprimés."
+      },
+      {
+       "en": "Note a: LMA = labour market availability. Source: 2016 census and the 2017 CSD for FY 2023 to 2024 and 2021 census and the 2022 CSD for FY 2024 to 2025.",
+       "fr": "Note a : DMT = disponibilité sur le marché du travail. Source : recensement de 2016 et ECI de 2017 pour les exercices 2023 à 2024 et recensement de 2021 et ECI de 2022 pour les exercices 2024 à 2025."
+      },
+      {
+       "en": "Note b: Workforce totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note b : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages dans ce tableau sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t6b-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t6b-fr.csv"
+     }
+    },
+    {
+     "id": "t7",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 7. Hires of designated groups by EE occupational group",
+      "fr": "Tableau 7. Recrutements des groupes désignés, par catégorie professionnelle de l'EE"
+     },
+     "notes": [
+      {
+       "en": "SUPP = suppressed. To respect confidentiality, the employment equity numbers have been suppressed.",
+       "fr": "SUPP = supprimé; pour respecter la confidentialité, les chiffres relatifs à l'équité en matière d'emploi ont été supprimés."
+      },
+      {
+       "en": "Dashes indicate no data.",
+       "fr": "Les tirets indiquent qu'aucune donnée n'est disponible."
+      },
+      {
+       "en": "Note a: Hire totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note a : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t7-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t7-fr.csv"
+     }
+    },
+    {
+     "id": "t8",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 8. Promotions of designated groups by EE occupational group",
+      "fr": "Tableau 8. Promotions des groupes désignés, par catégorie professionnelle de l'EE"
+     },
+     "notes": [
+      {
+       "en": "SUPP = suppressed. To respect confidentiality, the employment equity numbers have been suppressed.",
+       "fr": "SUPP = supprimé; pour respecter la confidentialité, les chiffres relatifs à l'équité en matière d'emploi ont été supprimés."
+      },
+      {
+       "en": "Dashes indicate no data.",
+       "fr": "Les tirets indiquent qu'aucune donnée n'est disponible."
+      },
+      {
+       "en": "Note a: Promotion totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note a : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages dans ce tableau sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t8-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t8-fr.csv"
+     }
+    },
+    {
+     "id": "t9",
+     "section": "hiring",
+     "caption": {
+      "en": "Table 9. Terminations of designated groups by EE occupational group",
+      "fr": "Tableau 9. Cessations d'emploi des groupes désignés, par catégorie professionnelle de l'EE"
+     },
+     "notes": [
+      {
+       "en": "SUPP = suppressed. To respect confidentiality, the employment equity numbers have been suppressed.",
+       "fr": "SUPP = supprimé; pour respecter la confidentialité, les chiffres relatifs à l'EE ont été supprimés."
+      },
+      {
+       "en": "Note a: Termination totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note a : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages dans ce tableau sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t9-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t9-fr.csv"
+     }
+    },
+    {
+     "id": "t10",
+     "section": "who",
+     "caption": {
+      "en": "Table 10. Representation of designated groups by geographic region",
+      "fr": "Tableau 10. Représentation des groupes désignés, selon la région géographique"
+     },
+     "notes": [
+      {
+       "en": "SUPP = suppressed. To respect confidentiality, the employment equity numbers have been suppressed.",
+       "fr": "SUPP = supprimé; pour respecter la confidentialité, les chiffres relatifs à l'équité en matière d'emploi ont été supprimés."
+      },
+      {
+       "en": "Note a: Workforce totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note a : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages dans ce tableau sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t10-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t10-fr.csv"
+     }
+    },
+    {
+     "id": "t11",
+     "section": "who",
+     "caption": {
+      "en": "Table 11. Representation of designated groups by salary range",
+      "fr": "Tableau 11. Représentation des groupes désignés, selon l'échelle salariale"
+     },
+     "notes": [
+      {
+       "en": "SUPP = suppressed. To respect confidentiality, the employment equity numbers have been suppressed.",
+       "fr": "SUPP = supprimé; pour respecter la confidentialité, les chiffres relatifs à l'équité en matière d'emploi ont été supprimés."
+      },
+      {
+       "en": "Note a: Workforce totals may not equal the sum of components because of rounding. Percentages are rounded to one [1] decimal place.",
+       "fr": "Note a : Les totaux pourraient ne pas correspondre à la somme de leurs parties, les chiffres ayant été arrondis. Tous les pourcentages dans ce tableau sont arrondis à la 1re décimale."
+      }
+     ],
+     "csv": {
+      "en": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t11-en.csv",
+      "fr": "data/department-ee-2024-25/national-research-council-of-canada/national-research-council-of-canada-2024-25-t11-fr.csv"
      }
     }
    ]

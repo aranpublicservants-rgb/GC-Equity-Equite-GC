@@ -407,11 +407,13 @@ GC-0053,PSES,transport-canada/index.html,Integrated,data/pses-2022-23/workload-c
 GC-0053,PSES,transportation-safety-board-of-canada/index.html,Integrated,data/pses-2022-23/workload-comparisons.json (department profile)
 GC-0053,PSES,treasury-board-of-canada-secretariat/index.html,Integrated,data/pses-2022-23/workload-comparisons.json (department profile)
 GC-0053,PSES,veterans-affairs-canada/index.html,Integrated,data/pses-2022-23/workload-comparisons.json (department profile)
+GC-0054,PSES,public-service-employee-survey/index.html,Integrated (dedicated),"assets/pses-gc0054-isc-career-tenure.js (2022 ISC and inclusive public service, Q27/Q42/Q44 by federal tenure; 17-01.csv.gz and 0-01.csv.gz @ 4fb600a96c8985976cb3630b7fc86be3ed9ece2e)"
 GC-0054,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%202%20-%202022_2023%20PSES%20open%20dataset%20-%20with%20labels_Sous-ensemble%202%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20du%20SAFF%20de%202022_23.csv
 GC-0055,PSES,accessibility-inclusion/disability-data.html,Integrated (dedicated),data/pses-2022-23/disability-workplace-gc0055.json
 GC-0055,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%203%20-%202022_2023%20PSES%20open%20dataset%20-%20with%20labels_Sous-ensemble%203%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20du%20SAFF%20de%202022_23.csv
 GC-0056,PSES,barrier-comparisons/index.html,Integrated (dedicated),data/gc-0056-national-q64-by-occupation-2022-23.csv
 GC-0056,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%204%20-%202022_2023%20PSES%20open%20dataset%20-%20with%20labels_Sous-ensemble%204%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20du%20SAFF%20de%202022_23.csv
+GC-0057,PSES,public-service-employee-survey/index.html,Integrated (dedicated),assets/pses-gc0057-isc-grade.js (ISC 2020 Q01 occupational grades; 17-01.csv.gz @ 4fb600a96c8985976cb3630b7fc86be3ed9ece2e)
 GC-0057,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%204%20-%202022_2023%20PSES%20open%20dataset%20historical%20-%20with%20labels_Sous-ensemble%204%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20historique%20du%20SAFF%20de%202022_23.csv
 GC-0058,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%205%20-%202022_2023%20PSES%20open%20dataset%20-%20with%20labels_Sous-ensemble%205%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20du%20SAFF%20de%202022_23.csv
 GC-0059,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%206%20-%202022_2023%20PSES%20open%20dataset%20-%20with%20labels_Sous-ensemble%206%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20du%20SAFF%20de%202022_23.csv
@@ -565,7 +567,7 @@ GC-0061,PSES,isc/black-employees/fr.html,Integrated (dedicated),data/pses-2022-2
 GC-0061,PSES,isc/black-employees/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,isc/employees-with-disabilities/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,isc/equity-explorer/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
-GC-0061,PSES,isc/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
+GC-0061,PSES,isc/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/isc-pses-2022-23-gc0061.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,isc/indigenous-employees/fr.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,isc/indigenous-employees/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,isc/racialized-employees/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
@@ -1296,6 +1298,7 @@ GC-0066,PSES,youth-and-students/index.html,Integrated (dedicated),assets/departm
 GC-0066,PSES,youth/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0067,PSES,barrier-comparisons/index.html,Integrated (dedicated),data/pses-2024-gc-0067-age-experiences.csv
 GC-0067,PSES,explorer.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-2-sous-ensemble-2.csv
+GC-0067,PSES,isc/index.html,Integrated (dedicated),data/pses-2024-gc-0067-career-by-service.csv
 GC-0067,PSES,public-service-employee-survey/index.html,Integrated,pses2024careerService:pses2024_career_by_service
 GC-0067,PSES,register-copies.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-2-sous-ensemble-2.csv
 GC-0067,PSES,source-access.html,Citation only,https://www.canada.ca/content/dam/tbs-sct/documents/datasets/ses-2025/subset-2-sous-ensemble-2.csv
@@ -1967,6 +1970,7 @@ GC-0081,PSES,immigration-and-refugee-board-of-canada/index.html,Integrated,wave8
 GC-0081,PSES,immigration-refugees-and-citizenship-canada/index.html,Integrated,wave8:pses2024_foldv (department profile)
 GC-0081,PSES,impact-assessment-agency-of-canada/index.html,Integrated,wave8:pses2024_foldv (department profile)
 GC-0081,PSES,innovation-science-and-economic-development-canada/index.html,Integrated,wave8:pses2024_foldv (department profile)
+GC-0081,PSES,isc/index.html,Integrated (dedicated),data/wave8-pses-data-2026-12/pses-2024-official-languages-foldv-by-department.csv
 GC-0081,PSES,library-and-archives-canada/index.html,Integrated,wave8:pses2024_foldv (department profile)
 GC-0081,PSES,national-film-board-of-canada/index.html,Integrated,wave8:pses2024_foldv (department profile)
 GC-0081,PSES,national-research-council-of-canada/index.html,Integrated,wave8:pses2024_foldv (department profile)
@@ -4099,6 +4103,7 @@ GC-0140,PSC-surveys,communities/indigenous/index.html,Citation only,https://open
 GC-0140,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0140,PSC-surveys,isc/index.html,Integrated (dedicated),data/isc-sta57-2023-gc0140.json
 GC-0140,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0140,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
@@ -4378,6 +4383,7 @@ GC-0142,PSC-surveys,communities/indigenous/index.html,Citation only,https://open
 GC-0142,PSC-surveys,dfo/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0142,PSC-surveys,equity.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0142,PSC-surveys,explorer.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
+GC-0142,PSC-surveys,isc/index.html,Integrated (dedicated),data/isc-sta57-2023-gc0142.json
 GC-0142,PSC-surveys,pride-fierte/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0142,PSC-surveys,racialized-racises/asian/fr.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
 GC-0142,PSC-surveys,racialized-racises/asian/index.html,Citation only,https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039
@@ -9315,7 +9321,7 @@ GC-0165,PSC-surveys,isc/black-employees/fr.html,Integrated (dedicated),data/snps
 GC-0165,PSC-surveys,isc/black-employees/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,isc/employees-with-disabilities/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,isc/equity-explorer/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0165,PSC-surveys,isc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0165,PSC-surveys,isc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-2025-visible-minority-subgroups.csv; data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,isc/indigenous-employees/fr.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,isc/indigenous-employees/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,isc/racialized-employees/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9579,7 +9585,7 @@ GC-0166,PSC-surveys,isc/black-employees/fr.html,Integrated (dedicated),data/snps
 GC-0166,PSC-surveys,isc/black-employees/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,isc/employees-with-disabilities/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,isc/equity-explorer/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
-GC-0166,PSC-surveys,isc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0166,PSC-surveys,isc/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-2025-indigenous-subgroups.csv; data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,isc/indigenous-employees/fr.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,isc/indigenous-employees/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,isc/racialized-employees/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -10519,6 +10525,7 @@ GC-0215,PSC-staffing,indian-oil-and-gas-canada/index.html,Integrated,wave3:psc_a
 GC-0215,PSC-staffing,indigenous-and-northern-affairs-canada/index.html,Integrated,wave3:psc_ar1_org_activities (department profile)
 GC-0215,PSC-staffing,innovation-science-and-economic-development-canada/index.html,Integrated,wave3:psc_ar1_org_activities (department profile)
 GC-0215,PSC-staffing,international-joint-commission/index.html,Integrated,wave3:psc_ar1_org_activities (department profile)
+GC-0215,PSC-staffing,isc/index.html,Integrated (dedicated),data/isc-staffing-records-gc0215.csv
 GC-0215,PSC-staffing,law-commission-of-canada/index.html,Integrated,wave3:psc_ar1_org_activities (department profile)
 GC-0215,PSC-staffing,library-and-archives-canada/index.html,Integrated,wave3:psc_ar1_org_activities (department profile)
 GC-0215,PSC-staffing,military-grievances-external-review-committee/index.html,Integrated,wave3:psc_ar1_org_activities (department profile)
@@ -17779,6 +17786,7 @@ GC-0304,PSC-staffing,racism-hazard-prevention/index-fr.html,Integrated,wave7:oag
 GC-0304,PSC-staffing,racism-hazard-prevention/index.html,Integrated,wave7:oag_and_psc_pdf_pptx_findings
 GC-0304,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-01e56443a278f399/dsad-6002-analysis-part-3-fra.docx.gz; data/register-gaps-2026-11/u-25d093f5a77e0ba0/dsad-6002-analysis-part-3-eng.docx.gz; data/register-gaps-2026-11/u-46e8611fabe8b87e/dsad-6002-analysis-part-3-fra1.pdf.gz; data/register-gaps-2026-11/u-86aa41c81fa58f98/dsad-6002-analysis-part-3-eng1.pdf.gz
 GC-0304,PSC-staffing,reports.html,Integrated,wave7:oag_and_psc_pdf_pptx_findings
+GC-0305,PSC-staffing,public-service-commission-of-canada/index.html,Download only,data/register-gaps-2026-11/u-625410902b4071ea/audit-ee-fra.pdf.gz; data/register-gaps-2026-11/u-c046910e862b9bba/audit-ee-eng.pdf.gz
 GC-0305,PSC-staffing,racism-hazard-prevention/index-fr.html,Integrated,wave7:oag_and_psc_pdf_pptx_findings
 GC-0305,PSC-staffing,racism-hazard-prevention/index.html,Integrated,wave7:oag_and_psc_pdf_pptx_findings
 GC-0305,PSC-staffing,register-copies.html,Download only,data/register-gaps-2026-11/u-625410902b4071ea/audit-ee-fra.pdf.gz; data/register-gaps-2026-11/u-c046910e862b9bba/audit-ee-eng.pdf.gz
@@ -21056,17 +21064,24 @@ GC-0459,harassment-violence,racism-hazard-prevention/index-fr.html,Integrated,wa
 GC-0459,harassment-violence,racism-hazard-prevention/index.html,Integrated,wave7:oag_and_psc_pdf_pptx_findings
 GC-0459,harassment-violence,register-copies.html,Download only,data/register-gaps-2026-11/u-b3988b0086c17957/vg-automne-2019-rapport-1-le-respect-en-milieu-de-travail-fr.pdf.gz; data/register-gaps-2026-11/u-ddda16e02c496101/ag-fall-2019-report-1-respect-in-the-workplace-en.pdf.gz
 GC-0459,harassment-violence,reports.html,Integrated,wave7:oag_and_psc_pdf_pptx_findings
+GC-0461,accessibility,canada-school-of-public-service/index.html,Download only,data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz; data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz
+GC-0461,accessibility,cra/index.html,Download only,data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz; data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz
+GC-0461,accessibility,esdc/index.html,Download only,data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz; data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz
+GC-0461,accessibility,public-service-commission-of-canada/index.html,Download only,data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz; data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz
+GC-0461,accessibility,public-services-and-procurement-canada/index.html,Download only,data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz; data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz
 GC-0461,accessibility,racism-hazard-prevention/index-fr.html,Integrated,wave7:oag_and_psc_pdf_pptx_findings
 GC-0461,accessibility,racism-hazard-prevention/index.html,Integrated,wave7:oag_and_psc_pdf_pptx_findings
 GC-0461,accessibility,register-copies.html,Download only,data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz; data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz
 GC-0461,accessibility,reports.html,Integrated,wave7:oag_and_psc_pdf_pptx_findings
+GC-0461,accessibility,shared-services-canada/index.html,Download only,data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz; data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz
+GC-0461,accessibility,treasury-board-of-canada-secretariat/index.html,Download only,data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz; data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz
 GC-0462,accessibility,data-catalogue.html,Citation only,GC-0462
 GC-0462,accessibility,data-coverage.html,Citation only,GC-0462; https://www.canada.ca/en/treasury-board-secretariat/accessibility/accessibility-plans/tbs-accessibility-plan-2022-25-our-future-is-accessible.html
 GC-0462,accessibility,recourse/fr/index.html,Integrated,wave7:html_tbs_accessibility_chrc
 GC-0462,accessibility,recourse/index.html,Integrated,wave7:html_tbs_accessibility_chrc
 GC-0462,accessibility,register-copies.html,Download only,data/register-gaps-2026-11/u-2f97338be4e05439/tbs-accessibility-plan-2022-25-our-future-is-accessible.html.gz; data/register-gaps-2026-11/u-97790a6ed86ffe88/plan-sur-laccessibilite-du-sct-pour-2022-2025-notre-avenir-est-accessible.html.gz
 GC-0462,accessibility,reports.html,Integrated,wave7:html_tbs_accessibility_chrc
-GC-0462,accessibility,treasury-board-of-canada-secretariat/index.html,Citation only,https://www.canada.ca/en/treasury-board-secretariat/accessibility/accessibility-plans/tbs-accessibility-plan-2022-25-our-future-is-accessible.html
+GC-0462,accessibility,treasury-board-of-canada-secretariat/index.html,Download only,data/register-gaps-2026-11/u-2f97338be4e05439/tbs-accessibility-plan-2022-25-our-future-is-accessible.html.gz; data/register-gaps-2026-11/u-97790a6ed86ffe88/plan-sur-laccessibilite-du-sct-pour-2022-2025-notre-avenir-est-accessible.html.gz
 GC-0463,accessibility,register-copies.html,Download only,data/register-gaps-2026-11/u-ca63950c6b516297/BT39-91-2025-eng.pdf.gz
 GC-0464,accessibility,register-copies.html,Citation only,https://publications.gc.ca/collections/collection_2026/sct-tbs/BT39-91-2025-eng.pdf
 GC-0514,PBO,accessibility-standards-canada/index.html,Integrated,wave5:employment_only_fte_pbo_infobase (department profile)
