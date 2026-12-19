@@ -1,7 +1,13 @@
 /* Additive CRA occupational representation source; consumes existing publisher CSV only. */
 const SRC={
+ disability:['2-3','7a2e21fde9ecf1ea23f1e5df42aad443c333070d','f78501315249650776b8a42e6bcecc91be776b01'],
+ women:['2-5','3d4090ab2c046c500e513a8378e21818b06283b4','00d54d70f3151cc0ed0acf26736f65e1b8ad1443'],
  indigenous:['2-2','1f789548f113188d034035ec59bd823e27e6a446','a9557c3170d07c758474fd4c1abcdb5a2065bcbe'],
  racialized:['2-4','5f4c7798e6f26e41d6285cc47d8fdcef59a081d6','38a47b9067cf6db280a8bb8afc4c9aeadeb916fe']
+};
+const LABELS={
+ indigenous:['Indigenous peoples','Autochtones'],racialized:['Visible minorities','Minorités visibles'],
+ disability:['Persons with disabilities','Personnes en situation de handicap'],women:['Women','Femmes']
 };
 const CODES=['02','03','04','05','07','10','11','12+13'];
 const ROOT='data/department-ee-2024-25/cra/';
@@ -26,7 +32,7 @@ export function parseCraOccupations(csv,{group,lang,repoBase}){
        throw new Error('Invalid CRA occupation row');
     return {
       table:t,group,metric:'occupation-representation',scope:'workforce-excluding-ex-dm',
-      sourceGroup:lang==='fr'?(group==='indigenous'?'Autochtones':'Minorités visibles'):(group==='indigenous'?'Indigenous peoples':'Visible minorities'),
+      sourceGroup:LABELS[group][lang==='fr'?1:0], benchmarkSource:group==='disability'?'canadian-survey-disability-2022':'census-2021',
       occupation,occupationCode:codes,snapshot:'2025-03-31',status:suppressed?'not-published':'published',
       total:suppressed?null:num(total),count:suppressed?null:num(count),
       percent:suppressed?null:+precision(percent),percentRaw:suppressed?null:precision(percent),
