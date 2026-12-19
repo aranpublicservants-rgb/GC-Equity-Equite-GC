@@ -1,0 +1,49 @@
+name: G16 statistical evidence regressions
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/g16-statistical-regressions.yml'
+      - 'tests/fixtures/g16-base-cases.json'
+      - 'tests/fixtures/g16-ar4d-drive-comparison.json'
+      - 'tests/g16-*'
+      - 'gc-dashboard.js'
+      - 'assets/department-branch-widget.js'
+      - 'assets/department-branch-definitions.json'
+      - 'assets/branch-survey-themes.js'
+      - 'branch-equity.html'
+      - 'data/pses-2024-branches/**'
+      - 'data/wave2-pses-2026-12/pses-2024-ee-intersectional-and-subgroups.csv'
+      - 'canada-border-services-agency/data/canada-border-services-agency-annual-fte-2017-2026.csv'
+      - 'communities/indigenous/index.html'
+      - 'communities/indigenous/fr.html'
+      - 'housing-infrastructure-and-communities-canada/index.html'
+      - 'women-and-gender-equality-canada/index.html'
+      - 'health-canada/index.html'
+      - 'impact-assessment-agency-of-canada/index.html'
+      - 'canada-border-services-agency/index.html'
+      - 'staffing-advertisement-source-notes.txt'
+      - 'assets/department-profile-index.json'
+      - 'communities/black/index.html'
+      - 'duty-to-accommodate/dta-racialized-black-by-department.csv'
+      - 'scripts/build-wave6-historical-context.py'
+      - 'data/source-page-coverage.json'
+      - 'data/public-source-archive-2026-11-24/drr-actual-fte-2017-18-en.csv'
+      - 'data/public-source-archive-2026-11-24/federal-programs-actual-planned-employees.csv'
+      - 'data/psc/ar4d.csv'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/g16-source-regressions.test.cjs
+      - run: python3 tests/g16-source-regressions.py
+      # Existing H04 workflow owns full branch-browser coverage; do not execute it twice.
