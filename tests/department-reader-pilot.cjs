@@ -54,7 +54,7 @@ try{
    }
    const selectors=article.locator('.dp-selectors');
    assert.equal(await selectors.evaluate(e=>e.nextElementSibling?.getAttribute('aria-labelledby')),key.survey);
-   const readerPrefix=profile==='canadian-heritage'?'pch':profile==='canada-border-services-agency'?'cbsa':profile==='transport-canada'?'transport':profile==='department-of-justice-canada'?'justice':null;
+   const readerPrefix=profile==='canadian-heritage'?'pch':profile==='canada-border-services-agency'?'cbsa':profile==='transport-canada'?'transport':profile==='department-of-justice-canada'?'justice':profile==='environment-and-climate-change-canada'?'eccc':null;
    if(readerPrefix){
     const reader=article.locator('[data-'+readerPrefix+'-reader]');
     assert.equal(await reader.count(),1);
