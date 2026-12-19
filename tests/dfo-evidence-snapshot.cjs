@@ -20,6 +20,12 @@ const server=http.createServer((req,res)=>{
     if(process.env.GCE_TEST_OVERLAY)await p.route(u=>u.pathname===new URL(url).pathname,r=>r.fulfill({contentType:'text/html; charset=utf-8',path:path.join(root,'dfo/index.html')}));
     await p.goto(url+'?lang='+l,{waitUntil:'domcontentloaded',timeout:45000});
     const x=p.locator('#dfo-evidence-snapshot-'+l), group=x.locator('select');
+    await p.locator('#lang-'+l+' [data-dfo-result] > table').waitFor();
+    const master=p.locator('#lang-'+l+' [data-dfo-master]');
+    A.equal(await master.getAttribute('aria-expanded'),'false');
+    A.equal(await group.isVisible(),false);
+    await master.click();
+    A.equal(await master.getAttribute('aria-expanded'),'true');
     await group.waitFor();
     A.equal(await group.inputValue(),'racialized');
     const measures=x.locator('[data-dfo-snapshot-value]');

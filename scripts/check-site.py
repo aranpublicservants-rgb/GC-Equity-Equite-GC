@@ -124,6 +124,9 @@ subprocess.run(['python3','scripts/build-staffing-static.py','--check'],cwd=ROOT
 subprocess.run(['python3','scripts/build-sources-static.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['python3','scripts/build-executive-population.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['python3','scripts/build-department-employer-files.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/build-department-ee-2024-25.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/build-psc-evidence.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/build-accessibility-evidence.py','--check'],cwd=ROOT,check=True)
 psc=json.loads((ROOT/'data/psc/psc-equity.json').read_text())
 pcat=json.loads((ROOT/'data/psc/catalogue.json').read_text())
 assert len(pcat['files'])==len(list((ROOT/'data/psc').glob('*.csv'))) and all(f['url'].startswith('https://') for f in pcat['files']+pcat['snps'])
@@ -228,7 +231,8 @@ subprocess.run(['python3','scripts/build-source-page-coverage.py','--check'],cwd
 subprocess.run(['python3','scripts/apply-table-switches.py','--check'],cwd=ROOT,check=True)
 subprocess.run(['node','scripts/check-workspace.mjs'],cwd=ROOT,check=True)
 subprocess.run(['node','scripts/check-findings.js'],cwd=ROOT,check=True)
-print(f'PASS: all published pages, local assets, JavaScript, published-data checksums, {meta["totalRows"]:,} branch rows, {len(index["docs"])} search entries, {len(orgs)} Call to Action records with {len(findings)} findings checked against the data, {len(pcat['files'])} Public Service Commission files, and snapshot provenance')
+psc_count = len(pcat['files'])
+print(f'PASS: all published pages, local assets, JavaScript, published-data checksums, {meta["totalRows"]:,} branch rows, {len(index["docs"])} search entries, {len(orgs)} Call to Action records with {len(findings)} findings checked against the data, {psc_count} Public Service Commission files, and snapshot provenance')
 
 # The assistant must index the source files shipped in this revision.
 subprocess.run(["python3","scripts/build-assistant-catalogue.py","--check"],cwd=ROOT,check=True)
@@ -249,6 +253,7 @@ subprocess.run(["node","--test","tests/plain-search.test.cjs"],cwd=ROOT,check=Tr
 # New supplementary official employer datasets: publisher scope, publication and local files.
 subprocess.run(["node","--check","assets/employer-equity-csv-viewer.js"],cwd=ROOT,check=True)
 subprocess.run(["node","--test","tests/employer-equity-sources.test.cjs"],cwd=ROOT,check=True)
+subprocess.run(["python3","tests/test-source-register-drift.py"],cwd=ROOT,check=True)
 subprocess.run(["python3","scripts/reconcile-source-register.py","--check"],cwd=ROOT,check=True)
 subprocess.run(["python3","scripts/build-data-coverage.py","--check"],cwd=ROOT,check=True)
 subprocess.run(["python3","scripts/check-internal-links.py"],cwd=ROOT,check=True)

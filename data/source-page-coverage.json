@@ -11,20 +11,20 @@
  },
  "eligibleTotals": {
   "Integrated": 233,
-  "Integrated (dedicated)": 94,
-  "Download only": 0,
-  "Citation only": 37,
+  "Integrated (dedicated)": 96,
+  "Download only": 2,
+  "Citation only": 35,
   "Not integrated": 0,
-  "Held or excluded": 18,
+  "Held or excluded": 16,
   "eligible": 382
  },
  "allTotals": {
   "Integrated": 233,
-  "Integrated (dedicated)": 94,
-  "Download only": 0,
-  "Citation only": 37,
+  "Integrated (dedicated)": 96,
+  "Download only": 2,
+  "Citation only": 35,
   "Not integrated": 0,
-  "Held or excluded": 174
+  "Held or excluded": 172
  },
  "pagesWithIntegratedEvidence": 266,
  "sourceCatalogsNotCounted": [
@@ -882,10 +882,13 @@
    "name": "PSES 2022-23",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "public-service-employee-survey/index.html"
+    ],
     "Citation only": [
      "source-access.html"
     ]
@@ -930,10 +933,13 @@
    "name": "PSES 2022-23",
    "family": "PSES",
    "eligible": true,
-   "status": "Citation only",
-   "integratedPages": 0,
+   "status": "Integrated (dedicated)",
+   "integratedPages": 1,
    "departmentProfiles": 0,
    "pages": {
+    "Integrated (dedicated)": [
+     "public-service-employee-survey/index.html"
+    ],
     "Citation only": [
      "source-access.html"
     ]
@@ -1761,14 +1767,15 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 2,
+   "integratedPages": 3,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
      "public-service-employee-survey/index.html"
     ],
     "Integrated (dedicated)": [
-     "barrier-comparisons/index.html"
+     "barrier-comparisons/index.html",
+     "isc/index.html"
     ],
     "Citation only": [
      "explorer.html",
@@ -2411,7 +2418,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 70,
+   "integratedPages": 71,
    "departmentProfiles": 66,
    "pages": {
     "Integrated": [
@@ -2419,6 +2426,9 @@
      "equity.html",
      "organizations.html",
      "public-service-employee-survey/index.html"
+    ],
+    "Integrated (dedicated)": [
+     "isc/index.html"
     ],
     "Citation only": [
      "register-copies.html",
@@ -4937,10 +4947,11 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 1,
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
+     "isc/index.html",
      "staffing.html"
     ],
     "Citation only": [
@@ -5246,10 +5257,11 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 1,
+   "integratedPages": 2,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
+     "isc/index.html",
      "staffing.html"
     ],
     "Citation only": [
@@ -12023,12 +12035,15 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 79,
+   "integratedPages": 80,
    "departmentProfiles": 77,
    "pages": {
     "Integrated": [
      "organizations.html",
      "staffing.html"
+    ],
+    "Integrated (dedicated)": [
+     "isc/index.html"
     ],
     "Citation only": [
      "equity-history/index.html",
@@ -18826,6 +18841,7 @@
      "reports.html"
     ],
     "Download only": [
+     "public-service-commission-of-canada/index.html",
      "register-copies.html"
     ]
    }
@@ -22681,7 +22697,7 @@
    "name": "Parks Canada employment equity reports, 2019-2020 to 2024-2025",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Held or excluded",
+   "status": "Download only",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
@@ -22692,11 +22708,6 @@
     "Citation only": [
      "data-catalogue.html"
     ]
-   },
-   "reason": "The hosted Parks Canada copy is only the index page that links to six annual reports. It has no tables, and the reports are not in the repository.",
-   "hold": {
-    "status": "held",
-    "reason": "The hosted Parks Canada copy is only the index page that links to six annual reports. It has no tables, and the reports are not in the repository."
    }
   },
   {
@@ -22726,7 +22737,7 @@
    "name": "Canada Energy Regulator employment equity reports, 2019-2020 to 2024-2025",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Held or excluded",
+   "status": "Download only",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
@@ -22737,11 +22748,6 @@
     "Citation only": [
      "data-catalogue.html"
     ]
-   },
-   "reason": "The hosted Canada Energy Regulator copy is only the index page that links to annual reports. It has no tables, and the reports are not in the repository.",
-   "hold": {
-    "status": "held",
-    "reason": "The hosted Canada Energy Regulator copy is only the index page that links to annual reports. It has no tables, and the reports are not in the repository."
    }
   },
   {
@@ -23247,7 +23253,14 @@
      "reports.html"
     ],
     "Download only": [
-     "register-copies.html"
+     "canada-school-of-public-service/index.html",
+     "cra/index.html",
+     "esdc/index.html",
+     "public-service-commission-of-canada/index.html",
+     "public-services-and-procurement-canada/index.html",
+     "register-copies.html",
+     "shared-services-canada/index.html",
+     "treasury-board-of-canada-secretariat/index.html"
     ]
    }
   },
@@ -23266,12 +23279,12 @@
      "reports.html"
     ],
     "Download only": [
-     "register-copies.html"
+     "register-copies.html",
+     "treasury-board-of-canada-secretariat/index.html"
     ],
     "Citation only": [
      "data-catalogue.html",
-     "data-coverage.html",
-     "treasury-board-of-canada-secretariat/index.html"
+     "data-coverage.html"
     ]
    }
   },

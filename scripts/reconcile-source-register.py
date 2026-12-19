@@ -30,6 +30,7 @@ import gzip, hashlib, json, re, sys
 from pathlib import Path
 from functools import lru_cache
 from urllib.parse import unquote
+from source_register_drift import summarize_drift
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data/source-register-status.json'
@@ -352,8 +353,10 @@ def main():
         same = sizes.get(size, []) if size and size > 400 else []
         if hosted and not verified and any(p in hosted for p, _ in same):
             verified = 'exact-size-' + next(h for p, h in same if p in hosted)
-        if not hosted and not verified and len(same) == 1:
+        stored_copy = any(f.get('path') or f.get('branch') == 'pses-data' for f in gaps.get(e['id'], []))
+        if not hosted and not verified and len(same) == 1 and not stored_copy:
             # One hosted file has exactly the register's byte count: that file is the copy.
+            # An entry with its own stored copy is identified by that copy, not by a size coincidence.
             path, how = same[0]
             hosted = [path]
             verified = 'exact-size-' + how
@@ -479,7 +482,9 @@ def main():
     }
     text = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
     if '--check' in sys.argv:
-        if not OUT.exists() or OUT.read_text(encoding='utf-8') != text:
+        stored = OUT.read_text(encoding='utf-8') if OUT.exists() else None
+        if stored != text:
+            print('SOURCE REGISTER DRIFT:', json.dumps(summarize_drift(stored, out), ensure_ascii=False), file=sys.stderr)
             sys.exit('source-register-status.json is out of date: run scripts/reconcile-source-register.py')
         print('SOURCE REGISTER STATUS: current;', json.dumps(counts))
         return

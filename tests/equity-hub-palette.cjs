@@ -131,7 +131,17 @@ async function black(page, base, lang, fixed, fallback) {
       assert.ok(await chart.isVisible(), 'department comparison chart remains inline');
       assert.ok(await chart.locator('figcaption').innerText(), 'chart has a direct title');
       assert.ok(await chart.locator('.bt-bar-label').count() >= 2, 'chart labels remain visible');
-      assert.ok(await chart.locator('button.bt-chart-download').isVisible(), 'chart download remains available');
+      const downloads = chart.locator('button.bt-chart-download');
+      assert.equal(await downloads.count(), 3, 'SVG, PNG and CSV chart downloads are present');
+      const labels = lang === 'fr'
+        ? ['Télécharger le graphique (SVG)', 'Télécharger le graphique (PNG)', 'Télécharger les lignes du graphique (CSV)']
+        : ['Download chart (SVG)', 'Download chart (PNG)', 'Download chart rows (CSV)'];
+      for (const label of labels) {
+        const button = downloads.filter({hasText: label});
+        assert.equal(await button.count(), 1, label + ': unique control');
+        assert.ok(await button.isVisible(), label + ': visible control');
+        assert.ok(await button.isEnabled(), label + ': enabled control');
+      }
     }
   }
   const grouped = figures.locator('svg').filter({has:page.locator('polyline')});
