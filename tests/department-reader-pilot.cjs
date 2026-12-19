@@ -54,6 +54,20 @@ try{
    }
    const selectors=article.locator('.dp-selectors');
    assert.equal(await selectors.evaluate(e=>e.nextElementSibling?.getAttribute('aria-labelledby')),key.survey);
+   if(profile==='canadian-heritage'){
+    const reader=article.locator('[data-pch-reader]');
+    assert.equal(await reader.count(),1);
+    const active=reader.locator('[data-pch-result] > table');
+    await active.waitFor({state:'visible'});
+    assert.equal(await active.count(),1);
+    const archive=article.locator('[data-pch-master]');
+    assert.equal(await archive.getAttribute('aria-expanded'),'false');
+    assert.equal(await target.locator('table').first().isVisible(),false);
+    await archive.focus();
+    await archive.press('Enter');
+    assert.equal(await archive.getAttribute('aria-expanded'),'true');
+    await target.locator('table').first().waitFor({state:'visible'});
+   }
    assert.ok(await target.locator('table').first().isVisible());
    const exp=article.locator('section[aria-labelledby="'+key.survey+'"] .dp-bars').first();
    const surveyReader=article.locator('[data-finance-survey-reader]');
