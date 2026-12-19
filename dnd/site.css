@@ -38,3 +38,7 @@ th,td,.stat,.stat-card,.answer-facts strong{overflow-wrap:break-word;word-break:
 /* Link-only cards (no figure) use the full card width at narrow widths. */
 .stat-card:not(:has(.stat)){display:block}
 @media(max-width:400px){.stat-card:has(.stat){grid-template-columns:minmax(4rem,max-content) minmax(0,1fr)}.stat{white-space:nowrap}}
+
+@media (min-width: 851px) {
+  .evidence-chart > h3[id^="dnd-sub-"] { scroll-margin-block-start: 12rem; }
+}
