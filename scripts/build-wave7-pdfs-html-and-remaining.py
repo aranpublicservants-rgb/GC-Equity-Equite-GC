@@ -345,7 +345,7 @@ def main():
                 "subtitleEn": "Complete 2013-14 Core Public Administration departmental EE table including Ali's Dec 7 rulings for OIC/OPC (241 combined) and WED predecessor history for PrairiesCan (286).",
                 "subtitleFr": "Tableau complet 2013-2014 de l'APC incluant les décisions du 7 décembre pour CI/CPVP (241 combinés) et l'historique DEO pour PrairiesCan (286).",
                 "sourceIds": ["GC-0330"],
-                "sourceUrl": "https://open.canada.ca/data/en/dataset/a5e8f893-e9b8-42c2-991a-99f776a327b6",
+                "sourceUrl": "https://open.canada.ca/data/en/dataset/896e90b8-5e4e-4a90-8655-91ba53e1709a",
                 "sourceLabelEn": "TBS Employment Equity in the Public Service of Canada 2013-14 (Table 1)",
                 "sourceLabelFr": "L'équité en matière d'emploi dans la fonction publique du Canada 2013-2014 (Tableau 1)",
                 "csvPath": "data/wave7-pdfs-html-2026-12/tbs-2013-14-ee-baseline-and-ali-rulings.csv",

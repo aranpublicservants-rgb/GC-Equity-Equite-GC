@@ -732,7 +732,7 @@ def main():
                 "subtitleEn": "Verified non-held March 2026 Treasury Board population series (2010 to 2026). The three EN/FR publisher-mismatch pairs remain excluded on hold.",
                 "subtitleFr": "Séries vérifiées de mars 2026 du SCT (2010 à 2026). Les trois paires présentant des divergences éditeur EN/FR demeurent en attente.",
                 "sourceIds": ["GC-0267", "GC-0268", "GC-0277", "GC-0278", "GC-0283", "GC-0285", "GC-0287", "GC-0289", "GC-0291", "GC-0293"],
-                "sourceUrl": "https://open.canada.ca/data/en/dataset/c5823d28-66a3-485a-b7c1-f0789e18954c",
+                "sourceUrl": "https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84",
                 "sourceLabelEn": "TBS Open Data: Population of the Federal Public Service (March 2026)",
                 "sourceLabelFr": "Données ouvertes du SCT : Effectif de la fonction publique fédérale (mars 2026)",
                 "csvPath": "data/wave5-silos-fte-2026-12/tbs-march-2026-fps-population-safe-cuts.csv",
