@@ -74,7 +74,7 @@ try{await Promise.all([390,1280].flatMap(width=>['en','fr'].map(async l=>{
    A.doesNotMatch(await row.locator('td').nth(1).innerText(),/%/);
   }
   for(const [key,rate,n] of [['Hearing disability','44.3',50],['Mental health-related disability','25.8',316],['Mobility Disability','27.3',58],['Seeing disability','37.3',44],['Sensory or environmental disability','33.3',108]]){
-   await group.selectOption('breakdown:GC-0167:'+key);
+   await group.selectOption(key==='Mobility Disability'?'subgroup:Mobility':'breakdown:GC-0167:'+key);
    const historical=data.locator('[data-isc-result]').filter({hasText:'GC-0142'});
    await historical.waitFor({timeout:25000});
    A.equal(await historical.count(),1);
@@ -97,9 +97,14 @@ try{await Promise.all([390,1280].flatMap(width=>['en','fr'].map(async l=>{
   A.equal(await data.locator('th[scope=rowgroup]').count(),3);
   A.match(await data.innerText(),l==='en'?/weighted survey base/:/base pondérée du sondage/);
   A.match(await data.innerText(),/GC-0161/);
-  await group.selectOption('breakdown:disability-type:Mobility');
+  A.equal(await group.locator('option[value="subgroup:Mobility"]').count(),1);
+  A.equal(await group.locator('option[value="breakdown:disability-type:Mobility"],option[value="breakdown:GC-0167:Mobility Disability"]').count(),0);
+  await group.selectOption('subgroup:Mobility');
+  await lang.locator('.guide-topic').selectOption('representation');
   A.equal(await data.locator('[data-isc-result]').count(),1);
   A.match(await data.innerText(),l==='en'?/1\.3%/:/1,3 %/);
+  await lang.locator('.guide-topic').selectOption('all');
+  A.equal(await group.inputValue(),'subgroup:Mobility');
   await group.selectOption('First Nation');
   A.match(await data.innerText(),l==='en'?/18\.4%/:/18,4 %/);
   A.match(await data.innerText(),/GC-0166/);
