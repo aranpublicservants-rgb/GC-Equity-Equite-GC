@@ -50,7 +50,7 @@ if(host){
   out.replaceChildren();
   if(!rows){if(failed)status.textContent=L('Could not load these results. Retry or use the official archive link below.','Impossible de charger ces résultats. Réessayez ou utilisez le lien vers l’archive officielle ci-dessous.');return;}
   const div=el('div',out);div.className='table-scroll';div.tabIndex=0;div.setAttribute('role','region');div.setAttribute('aria-labelledby','isc-work-arrangement-title');
-  const t=el('table',div);el('caption',t,q[fr()?1:0]);
+  const t=el('table',div);t.dataset.gceLocal='1';t.setAttribute('data-no-visual','');el('caption',t,q[fr()?1:0]);
   const head=el('tr',el('thead',t));[L('Work arrangement','Modalité de travail'),L('Agreed','En accord'),L('Published rounded response count','Nombre de réponses publié et arrondi')].forEach(x=>el('th',head,x).scope='col');
   const body=el('tbody',t),fmt=new Intl.NumberFormat(fr()?'fr-CA':'en-CA');
   for(const r of rows){
