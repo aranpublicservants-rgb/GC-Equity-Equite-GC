@@ -54,13 +54,14 @@ try{
    }
    const selectors=article.locator('.dp-selectors');
    assert.equal(await selectors.evaluate(e=>e.nextElementSibling?.getAttribute('aria-labelledby')),key.survey);
-   if(profile==='canadian-heritage'){
-    const reader=article.locator('[data-pch-reader]');
+   const readerPrefix=profile==='canadian-heritage'?'pch':profile==='canada-border-services-agency'?'cbsa':null;
+   if(readerPrefix){
+    const reader=article.locator('[data-'+readerPrefix+'-reader]');
     assert.equal(await reader.count(),1);
-    const active=reader.locator('[data-pch-result] > table');
+    const active=reader.locator('[data-'+readerPrefix+'-result] > table');
     await active.waitFor({state:'visible'});
     assert.equal(await active.count(),1);
-    const archive=article.locator('[data-pch-master]');
+    const archive=article.locator('[data-'+readerPrefix+'-master]');
     assert.equal(await archive.getAttribute('aria-expanded'),'false');
     assert.equal(await target.locator('table').first().isVisible(),false);
     await archive.focus();
