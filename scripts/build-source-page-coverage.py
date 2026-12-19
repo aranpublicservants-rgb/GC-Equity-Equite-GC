@@ -537,7 +537,7 @@ def pses_gc0058_arrangement_evidence(page, text, sources_by_id, holds):
         return ()
     try:
         payload = (ROOT / script).read_bytes()
-        if hashlib.sha256(payload).hexdigest() != "9c9c2309f822d5c2a6e9f027f8521ba357ff14c10250b87b2150ed6e0dba45b6":
+        if hashlib.sha256(payload).hexdigest() != "2fcd4dd242adc32e7ea8f33ba2c6dcb9c42cbfe21d48400edc5c1644065483c9":
             return ()
         reader = payload.decode("utf-8")
         raw = f"https://raw.githubusercontent.com/aranpublicservants-rgb/GC-Equity-Equite-GC/{commit}/pses/{directory}/17-01.csv.gz"
