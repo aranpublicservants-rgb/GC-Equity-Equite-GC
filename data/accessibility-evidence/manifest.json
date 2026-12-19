@@ -1,0 +1,417 @@
+{
+ "about": "Wave 13 part C. OAG Accessibility in the Public Service (2026, GC-0461): each audited organization's figures on its own page; TBS Accessibility Plan 2022 to 2025 (GC-0462) Appendix B on the TBS page. GC-0463 stays held (data/source-page-holds.json).",
+ "sources": [
+  {
+   "id": "oag-accessibility-2026",
+   "register": "GC-0461",
+   "title": {
+    "en": "Accessibility in the Public Service (2026)",
+    "fr": "L’accessibilité dans la fonction publique (2026)"
+   },
+   "publisher": {
+    "en": "Office of the Auditor General of Canada",
+    "fr": "Bureau du vérificateur général du Canada"
+   },
+   "sources": {
+    "en": "https://open.canada.ca/data/en/dataset/185db560-7164-4178-b851-bec848ca1f5d",
+    "fr": "https://ouvert.canada.ca/data/fr/dataset/185db560-7164-4178-b851-bec848ca1f5d"
+   },
+   "originals": [
+    {
+     "lang": "en",
+     "path": "data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz",
+     "format": "PDF",
+     "bytes": 1111462,
+     "sha256": "8d9746640b33d2c4e2359824819f692532bada3582558e4bcecd3bb618a32918"
+    },
+    {
+     "lang": "fr",
+     "path": "data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz",
+     "format": "PDF",
+     "bytes": 1405412,
+     "sha256": "2e8acbd1644bf0d67d9e53846530b1ddaf129664e6ebfb8745ca24c43b64215b"
+    }
+   ],
+   "sourceText": [
+    {
+     "lang": "en",
+     "path": "data/accessibility-evidence/source-text/oag-accessibility-2026-en.txt"
+    },
+    {
+     "lang": "fr",
+     "path": "data/accessibility-evidence/source-text/oag-accessibility-2026-fr.txt"
+    }
+   ],
+   "exhibits": [
+    {
+     "id": "e1",
+     "label": {
+      "en": "Exhibit 1",
+      "fr": "Pièce 1"
+     },
+     "csv": {
+      "en": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-e1-en.csv",
+      "fr": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-e1-fr.csv"
+     }
+    },
+    {
+     "id": "e2",
+     "label": {
+      "en": "Exhibit 2",
+      "fr": "Pièce 2"
+     },
+     "csv": {
+      "en": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-e2-en.csv",
+      "fr": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-e2-fr.csv"
+     }
+    },
+    {
+     "id": "e3",
+     "label": {
+      "en": "Exhibit 3",
+      "fr": "Pièce 3"
+     },
+     "csv": {
+      "en": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-e3-en.csv",
+      "fr": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-e3-fr.csv"
+     }
+    },
+    {
+     "id": "e4",
+     "label": {
+      "en": "Exhibit 4",
+      "fr": "Pièce 4"
+     },
+     "csv": {
+      "en": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-e4-en.csv",
+      "fr": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-e4-fr.csv"
+     }
+    },
+    {
+     "id": "sv",
+     "label": {
+      "en": "About the Audit",
+      "fr": "À propos de l’audit"
+     },
+     "csv": {
+      "en": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-sv-en.csv",
+      "fr": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-sv-fr.csv"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tbs-accessibility-plan",
+   "register": "GC-0462",
+   "title": {
+    "en": "TBS Accessibility Plan 2022 to 2025: Our Future Is Accessible",
+    "fr": "Plan sur l’accessibilité du SCT pour 2022 à 2025 : Notre avenir est accessible"
+   },
+   "publisher": {
+    "en": "Treasury Board of Canada Secretariat",
+    "fr": "Secrétariat du Conseil du Trésor du Canada"
+   },
+   "sources": {
+    "en": "https://www.canada.ca/en/treasury-board-secretariat/accessibility/accessibility-plans/tbs-accessibility-plan-2022-25-our-future-is-accessible.html",
+    "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/accessibilite/plans-accessibilite/plan-sur-laccessibilite-du-sct-pour-2022-2025-notre-avenir-est-accessible.html"
+   },
+   "originals": [
+    {
+     "lang": "en",
+     "path": "data/register-gaps-2026-11/u-2f97338be4e05439/tbs-accessibility-plan-2022-25-our-future-is-accessible.html.gz",
+     "format": "HTML",
+     "bytes": 133549,
+     "sha256": "a0cf0a4aa1a3fd8de2385737828af66484bc92bdc8d05e61cc29bfa94fcc4afa"
+    },
+    {
+     "lang": "fr",
+     "path": "data/register-gaps-2026-11/u-97790a6ed86ffe88/plan-sur-laccessibilite-du-sct-pour-2022-2025-notre-avenir-est-accessible.html.gz",
+     "format": "HTML",
+     "bytes": 164347,
+     "sha256": "adf10a8113bceff048720cbc17f2005f8742d7fb5038d6c70174b1d064fa6524"
+    }
+   ],
+   "sourceText": [
+    {
+     "lang": "en",
+     "path": "data/accessibility-evidence/source-text/tbs-accessibility-plan-appendix-b-en.txt"
+    },
+    {
+     "lang": "fr",
+     "path": "data/accessibility-evidence/source-text/tbs-accessibility-plan-appendix-b-fr.txt"
+    }
+   ]
+  }
+ ],
+ "oag": [
+  {
+   "id": "oag-cra",
+   "source": "oag-accessibility-2026",
+   "page": "cra/index.html",
+   "org": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+   },
+   "notes": [
+    {
+     "label": {
+      "en": "Exhibit 1",
+      "fr": "Pièce 1"
+     },
+     "en": "Workforce availability estimates are from 2023–24. Information from 2024–25 was not publicly available.",
+     "fr": "Les estimations de la disponibilité au sein de la population active sont tirées de l’exercice 2023‑2024. Les données de 2024‑2025 n’étaient pas accessibles au public."
+    },
+    {
+     "label": {
+      "en": "Exhibit 3",
+      "fr": "Pièce 3"
+     },
+     "en": "Closed cases are those that were addressed (reviewed, decisions made, and solutions implemented as applicable). Accommodation requests handled directly and uniquely with supervisors may not be tracked and do not appear here.",
+     "fr": "Les demandes fermées sont celles qui ont été traitées (elles ont fait l’objet d’un examen, des décisions ont été prises et des solutions ont été mises en œuvre au besoin). Les demandes de mesures d’adaptation traitées directement et uniquement par des superviseures ou superviseurs ne font pas nécessairement l’objet d’un suivi et ne sont donc pas affichées ici."
+    },
+    {
+     "label": {
+      "en": "Exhibits 3 and 4",
+      "fr": "Pièces 3 et 4"
+     },
+     "en": "Information on closed requests is approximate because of an inconsistent approach for registering request closures.",
+     "fr": "Les données sur les demandes fermées sont approximatives, car l’approche adoptée pour consigner la fermeture des demandes était incohérente."
+    }
+   ],
+   "siteNotes": [
+    {
+     "en": "The report prints negative differences with a dash; they are shown here with a minus sign (-).",
+     "fr": "Le rapport imprime les écarts négatifs avec un tiret; ils sont présentés ici avec un signe moins (-)."
+    }
+   ],
+   "csv": {
+    "en": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-cra-en.csv",
+    "fr": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-cra-fr.csv"
+   }
+  },
+  {
+   "id": "oag-csps",
+   "source": "oag-accessibility-2026",
+   "page": "canada-school-of-public-service/index.html",
+   "org": {
+    "en": "Canada School of Public Service",
+    "fr": "École de la fonction publique du Canada"
+   },
+   "notes": [
+    {
+     "label": {
+      "en": "Exhibit 1",
+      "fr": "Pièce 1"
+     },
+     "en": "Workforce availability estimates are from 2023–24. Information from 2024–25 was not publicly available.",
+     "fr": "Les estimations de la disponibilité au sein de la population active sont tirées de l’exercice 2023‑2024. Les données de 2024‑2025 n’étaient pas accessibles au public."
+    },
+    {
+     "label": {
+      "en": "Exhibit 3",
+      "fr": "Pièce 3"
+     },
+     "en": "Closed cases are those that were addressed (reviewed, decisions made, and solutions implemented as applicable). Accommodation requests handled directly and uniquely with supervisors may not be tracked and do not appear here.",
+     "fr": "Les demandes fermées sont celles qui ont été traitées (elles ont fait l’objet d’un examen, des décisions ont été prises et des solutions ont été mises en œuvre au besoin). Les demandes de mesures d’adaptation traitées directement et uniquement par des superviseures ou superviseurs ne font pas nécessairement l’objet d’un suivi et ne sont donc pas affichées ici."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-csps-en.csv",
+    "fr": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-csps-fr.csv"
+   }
+  },
+  {
+   "id": "oag-esdc",
+   "source": "oag-accessibility-2026",
+   "page": "esdc/index.html",
+   "org": {
+    "en": "Employment and Social Development Canada",
+    "fr": "Emploi et Développement social Canada"
+   },
+   "notes": [
+    {
+     "label": {
+      "en": "Exhibit 1",
+      "fr": "Pièce 1"
+     },
+     "en": "Workforce availability estimates are from 2023–24. Information from 2024–25 was not publicly available.",
+     "fr": "Les estimations de la disponibilité au sein de la population active sont tirées de l’exercice 2023‑2024. Les données de 2024‑2025 n’étaient pas accessibles au public."
+    },
+    {
+     "label": {
+      "en": "Exhibit 3",
+      "fr": "Pièce 3"
+     },
+     "en": "Closed cases are those that were addressed (reviewed, decisions made, and solutions implemented as applicable). Accommodation requests handled directly and uniquely with supervisors may not be tracked and do not appear here.",
+     "fr": "Les demandes fermées sont celles qui ont été traitées (elles ont fait l’objet d’un examen, des décisions ont été prises et des solutions ont été mises en œuvre au besoin). Les demandes de mesures d’adaptation traitées directement et uniquement par des superviseures ou superviseurs ne font pas nécessairement l’objet d’un suivi et ne sont donc pas affichées ici."
+    }
+   ],
+   "siteNotes": [
+    {
+     "en": "The report prints negative differences with a dash; they are shown here with a minus sign (-).",
+     "fr": "Le rapport imprime les écarts négatifs avec un tiret; ils sont présentés ici avec un signe moins (-)."
+    }
+   ],
+   "csv": {
+    "en": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-esdc-en.csv",
+    "fr": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-esdc-fr.csv"
+   }
+  },
+  {
+   "id": "oag-psc",
+   "source": "oag-accessibility-2026",
+   "page": "public-service-commission-of-canada/index.html",
+   "org": {
+    "en": "Public Service Commission of Canada",
+    "fr": "Commission de la fonction publique du Canada"
+   },
+   "notes": [
+    {
+     "label": {
+      "en": "Exhibit 1",
+      "fr": "Pièce 1"
+     },
+     "en": "Workforce availability estimates are from 2023–24. Information from 2024–25 was not publicly available.",
+     "fr": "Les estimations de la disponibilité au sein de la population active sont tirées de l’exercice 2023‑2024. Les données de 2024‑2025 n’étaient pas accessibles au public."
+    },
+    {
+     "label": {
+      "en": "Exhibit 3",
+      "fr": "Pièce 3"
+     },
+     "en": "Closed cases are those that were addressed (reviewed, decisions made, and solutions implemented as applicable). Accommodation requests handled directly and uniquely with supervisors may not be tracked and do not appear here.",
+     "fr": "Les demandes fermées sont celles qui ont été traitées (elles ont fait l’objet d’un examen, des décisions ont été prises et des solutions ont été mises en œuvre au besoin). Les demandes de mesures d’adaptation traitées directement et uniquement par des superviseures ou superviseurs ne font pas nécessairement l’objet d’un suivi et ne sont donc pas affichées ici."
+    },
+    {
+     "label": {
+      "en": "Exhibits 3 and 4",
+      "fr": "Pièces 3 et 4"
+     },
+     "en": "Information on closed requests is approximate because of limited information on 90 records.",
+     "fr": "Les données sur les demandes fermées sont approximatives, car les renseignements sur 90 dossiers étaient limités."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-psc-en.csv",
+    "fr": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-psc-fr.csv"
+   }
+  },
+  {
+   "id": "oag-pspc",
+   "source": "oag-accessibility-2026",
+   "page": "public-services-and-procurement-canada/index.html",
+   "org": {
+    "en": "Public Services and Procurement Canada",
+    "fr": "Services publics et Approvisionnement Canada"
+   },
+   "notes": [
+    {
+     "label": {
+      "en": "Exhibit 1",
+      "fr": "Pièce 1"
+     },
+     "en": "Workforce availability estimates are from 2023–24. Information from 2024–25 was not publicly available.",
+     "fr": "Les estimations de la disponibilité au sein de la population active sont tirées de l’exercice 2023‑2024. Les données de 2024‑2025 n’étaient pas accessibles au public."
+    },
+    {
+     "label": {
+      "en": "Exhibit 3",
+      "fr": "Pièce 3"
+     },
+     "en": "Closed cases are those that were addressed (reviewed, decisions made, and solutions implemented as applicable). Accommodation requests handled directly and uniquely with supervisors may not be tracked and do not appear here.",
+     "fr": "Les demandes fermées sont celles qui ont été traitées (elles ont fait l’objet d’un examen, des décisions ont été prises et des solutions ont été mises en œuvre au besoin). Les demandes de mesures d’adaptation traitées directement et uniquement par des superviseures ou superviseurs ne font pas nécessairement l’objet d’un suivi et ne sont donc pas affichées ici."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-pspc-en.csv",
+    "fr": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-pspc-fr.csv"
+   }
+  },
+  {
+   "id": "oag-ssc",
+   "source": "oag-accessibility-2026",
+   "page": "shared-services-canada/index.html",
+   "org": {
+    "en": "Shared Services Canada",
+    "fr": "Services partagés Canada"
+   },
+   "notes": [
+    {
+     "label": {
+      "en": "Exhibit 1",
+      "fr": "Pièce 1"
+     },
+     "en": "Workforce availability estimates are from 2023–24. Information from 2024–25 was not publicly available.",
+     "fr": "Les estimations de la disponibilité au sein de la population active sont tirées de l’exercice 2023‑2024. Les données de 2024‑2025 n’étaient pas accessibles au public."
+    },
+    {
+     "label": {
+      "en": "Exhibit 3",
+      "fr": "Pièce 3"
+     },
+     "en": "Closed cases are those that were addressed (reviewed, decisions made, and solutions implemented as applicable). Accommodation requests handled directly and uniquely with supervisors may not be tracked and do not appear here.",
+     "fr": "Les demandes fermées sont celles qui ont été traitées (elles ont fait l’objet d’un examen, des décisions ont été prises et des solutions ont été mises en œuvre au besoin). Les demandes de mesures d’adaptation traitées directement et uniquement par des superviseures ou superviseurs ne font pas nécessairement l’objet d’un suivi et ne sont donc pas affichées ici."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-ssc-en.csv",
+    "fr": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-ssc-fr.csv"
+   }
+  },
+  {
+   "id": "oag-tbs",
+   "source": "oag-accessibility-2026",
+   "page": "treasury-board-of-canada-secretariat/index.html",
+   "org": {
+    "en": "Treasury Board of Canada Secretariat",
+    "fr": "Secrétariat du Conseil du Trésor du Canada"
+   },
+   "notes": [
+    {
+     "label": {
+      "en": "Exhibit 1",
+      "fr": "Pièce 1"
+     },
+     "en": "Workforce availability estimates are from 2023–24. Information from 2024–25 was not publicly available.",
+     "fr": "Les estimations de la disponibilité au sein de la population active sont tirées de l’exercice 2023‑2024. Les données de 2024‑2025 n’étaient pas accessibles au public."
+    },
+    {
+     "label": {
+      "en": "Exhibit 3",
+      "fr": "Pièce 3"
+     },
+     "en": "Closed cases are those that were addressed (reviewed, decisions made, and solutions implemented as applicable). Accommodation requests handled directly and uniquely with supervisors may not be tracked and do not appear here.",
+     "fr": "Les demandes fermées sont celles qui ont été traitées (elles ont fait l’objet d’un examen, des décisions ont été prises et des solutions ont été mises en œuvre au besoin). Les demandes de mesures d’adaptation traitées directement et uniquement par des superviseures ou superviseurs ne font pas nécessairement l’objet d’un suivi et ne sont donc pas affichées ici."
+    }
+   ],
+   "siteNotes": [],
+   "csv": {
+    "en": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-tbs-en.csv",
+    "fr": "data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-tbs-fr.csv"
+   }
+  }
+ ],
+ "tbs": {
+  "id": "tbs-plan-appendix-b",
+  "source": "tbs-accessibility-plan",
+  "page": "treasury-board-of-canada-secretariat/index.html",
+  "caption": {
+   "en": "Appendix B: Built Environment Action Plan, 90 Elgin Accessibility Report Review and Action Plan",
+   "fr": "Annexe B. Plan d’action pour l’environnement bâti, Examen et plan d’action du rapport sur l’accessibilité au 90, rue Elgin"
+  },
+  "siteNotes": [
+   {
+    "en": "Dashes in the plan are shown as hyphens. Empty Responsibility cells are empty in the plan.",
+    "fr": "Les tirets du plan sont présentés comme des traits d’union. Les cellules vides de la colonne Responsabilité sont vides dans le plan."
+   }
+  ],
+  "csv": {
+   "en": "data/accessibility-evidence/tbs-accessibility-plan/tbs-accessibility-plan-2022-25-appendix-b-en.csv",
+   "fr": "data/accessibility-evidence/tbs-accessibility-plan/tbs-accessibility-plan-2022-25-appendix-b-fr.csv"
+  }
+ }
+}

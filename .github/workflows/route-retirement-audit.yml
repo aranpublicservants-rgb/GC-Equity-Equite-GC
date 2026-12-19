@@ -8,6 +8,11 @@ on:
       - 'tests/test-discover-route-retirements.py'
       - 'tests/test-audit-route-retirement.py'
       - '.github/workflows/route-retirement-audit.yml'
+# Cancel only superseded automatic runs for the same PR. Keep release and manual runs isolated.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && github.run_attempt == '1' && format('route-retirement-audit-pr-{0}', github.event.pull_request.number) || format('route-retirement-audit-run-{0}-{1}', github.run_id, github.run_attempt) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == '1' }}
+
 permissions:
   contents: read
 jobs:
