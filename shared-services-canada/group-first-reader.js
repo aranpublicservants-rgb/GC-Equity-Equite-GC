@@ -7,7 +7,30 @@ const STAFF={all:'all',Woman:'woman',Man:'man','Person with a disability':'pwd',
 const n=v=>v==null||String(v).trim()===''||!Number.isFinite(Number(v))?null:Number(v);
 const trip=(cell)=>[n(cell?.[0]),n(cell?.[1])];
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-function createSSCAdapter(profile, partition, model){
+
+const SSC_AUDIT_LABELS={
+ en:['Exhibit 2','Promotion rate (percentage) for persons with disabilities (average of 2023-24 and 2024-25)','Promotion rate (percentage) for persons without disabilities (average of 2023-24 and 2024-25)'],
+ fr:['Pièce 2','Taux de promotion (pourcentage) des personnes en situation de handicap (moyenne pour 2023-2024 et 2024-2025)','Taux de promotion (pourcentage) des personnes non en situation de handicap (moyenne pour 2023-2024 et 2024-2025)']
+};
+function readSSCAudit(root,lang){
+ if(!root||!Object.prototype.hasOwnProperty.call(SSC_AUDIT_LABELS,lang))return null;
+ const [exhibit,...labels]=SSC_AUDIT_LABELS[lang];
+ const rows=[...root.querySelectorAll('table tr')];
+ const values=labels.map(label=>{
+  const found=rows.filter(r=>r.cells.length===3&&r.cells[0].textContent.trim()===label&&r.cells[2].textContent.trim()===exhibit);
+  if(found.length!==1)return null;
+  const raw=found[0].cells[1].textContent.trim();
+  if(!/^\d+(?:[.,]\d+)?\s*%$/.test(raw))return null;
+  const value=Number(raw.slice(0,-1).trim().replace(',','.'));
+  return value>=0&&value<=100?value:null;
+ });
+ const path='../data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-ssc-'+lang+'.csv';
+ const links=[...root.querySelectorAll('a[download]')].filter(a=>a.getAttribute('href')===path);
+ if(values.some(v=>v===null)||links.length!==1)return null;
+ return {value:values[0],comparator:values[1],source:links[0].href};
+}
+
+function createSSCAdapter(profile, partition, model, auditByLocale={}){
  if(profile.id!=='shared-services-canada'||profile.combinedPopulation!==false||profile.psesOrganization!==SSC||partition.organization!==SSC||
     !profile.sourceNames?.psesDetailed?.includes(SSC)||!profile.sourceNames?.psesSummary?.includes(SSC)||
     profile.representationName!==SSC||!profile.sourceNames?.tbsRepresentation?.includes(SSC)||!profile.sourceNames?.snps2025?.includes(SSC)||
@@ -33,6 +56,8 @@ function createSSCAdapter(profile, partition, model){
    const def=model.staffingQuestions[q], group=profile.staffing[STAFF[key]];
    out.push({topic:'staffing',id:q,year:'2025',label:def[lang],value:n(group?.[q]),base:null,population:fr?def.base_fr:def.base,comparator:key==='all'?null:n(profile.staffing.all?.[q]),comparisonKind:'same-question-SSC-eligible-respondents',source:model.sources.staffing,unit:'percent',baseKind:'weighted-survey-result-no-headcount'});
   }
+  const audit=key==='Person with a disability'?auditByLocale[lang]:null;
+  if(audit)out.push({topic:'staffing',id:'OAG-2026-E2-SSC',year:fr?'2023-2024 / 2024-2025':'2023-24 / 2024-25',label:L('Promotion rate (two-year audit average)','Taux de promotion (moyenne sur deux ans selon l’audit)'),value:audit.value,comparator:audit.comparator,comparisonKind:'same-audit-ssc-employees-without-disabilities',unit:'percent',source:audit.source});
   return out;
  }
  return {rows,choices};
@@ -115,7 +140,7 @@ if(typeof document!=='undefined')(()=>{
      if(row.base!=null)result.append(el('br'),el('small',(row.baseKind==='rounded-question-responses'?L('Rounded responses: ','Réponses arrondies : '):L('Published employees: ','Effectif publié : '))+number.format(row.base)));
      if(row.population)result.append(el('br'),el('small',row.population+' · '+L('Weighted result','Résultat pondéré')));
      const cmp=tr.insertCell();
-     const meaning=row.comparisonKind==='workforce-availability'?L('Workforce availability','Disponibilité de la main-d’œuvre'):L('All eligible Shared Services Canada respondents','Ensemble des répondants admissibles de Services partagés Canada');
+     const meaning=row.comparisonKind==='workforce-availability'?L('Workforce availability','Disponibilité de la main-d’œuvre'):row.comparisonKind==='same-audit-ssc-employees-without-disabilities'?L('SSC employees without disabilities','Personnel de SPC sans handicap'):L('All eligible Shared Services Canada respondents','Ensemble des répondants admissibles de Services partagés Canada');
      cmp.append(key==='all'?L('Not applicable','Sans objet'):val(row.comparator,row.unit));
      if(key!=='all'&&row.comparator!=null)cmp.append(el('br'),el('small',meaning));
     }
@@ -133,7 +158,8 @@ if(typeof document!=='undefined')(()=>{
  Promise.all([get('assets/department-page-model.json').then(r=>r.json()),get(profile.psesEntry.path).then(r=>r.text()).then(async s=>{
   const a=Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0));return new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
  })]).then(([model,partition])=>{
-  adapter=createSSCAdapter(profile,partition,model);
+  const audits=Object.fromEntries(['en','fr'].map(l=>[l,readSSCAudit(document.getElementById('access-evidence-oag-'+l),l)]));
+  adapter=createSSCAdapter(profile,partition,model,audits);
   for(const r of roots){
    const l=r.dataset.sscReader,select=r.querySelector('[data-ssc-group]'),filter=r.querySelector('[data-ssc-topic]');
    for(const x of adapter.choices(l)){const o=el('option',x.label);o.value=x.key;select.append(o);}

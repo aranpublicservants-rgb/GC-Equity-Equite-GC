@@ -104,7 +104,8 @@ async function cellText(box,rowLocator,label){
  }
  for(const [slug,lang,width] of [['isc','en',1366],['cra','fr',390],['agriculture-and-agri-food-canada','en',390]]){
   const context=await browser.newContext({viewport:{width,height:850}}),page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
-  await page.goto(base+slug+'/?lang='+lang,{waitUntil:'domcontentloaded'});const box=page.locator('#branch-results');
+  // ISC keeps branch details collapsed until the published section is opened.
+  await page.goto(base+slug+'/?lang='+lang+(slug==='isc'?'#branches':''),{waitUntil:'domcontentloaded'});const box=page.locator('#branch-results');
   await box.waitFor({timeout:30000});await box.scrollIntoViewIfNeeded();
   /* Opening the section loads the results and shows the default comparison without any selection. */
   await box.locator('#gce-branch-output tbody tr').first().waitFor({timeout:60000});
