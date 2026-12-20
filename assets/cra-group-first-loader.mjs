@@ -1,6 +1,7 @@
 import {loadCraReportEvidence,craRowsForGroup} from './cra-report-evidence.mjs';
 import {loadCraPses,craPsesRows} from './cra-pses-optional.mjs';
 import {loadCraOccupations} from './cra-occupation-source.mjs';
+import {loadCraAge} from './cra-age-source.mjs';
 import {loadCraRegions} from './cra-work-location-source.mjs';
 const BASE = new URL('../',import.meta.url);
 const T={
@@ -23,6 +24,16 @@ const OCC_EXTRA={
  en:{disability:'The disability benchmark comes from the 2022 Canadian Survey on Disability.',census:'This benchmark comes from the 2021 Census.',totals:'The occupational and national tables publish different group totals. This view shows named occupations only.'},
  fr:{disability:'Le repère pour les personnes en situation de handicap provient de l’Enquête canadienne sur l’incapacité de 2022.',census:'Ce repère provient du Recensement de 2021.',totals:'Les tableaux par profession et le tableau national publient des totaux de groupe différents. Cette vue présente uniquement les professions nommées.'}
 };
+const AGE={
+ en:{topic:'Workforce detail: representation by age',band:'Age group',mean:'Average age (years)',note:'These March 31, 2025 age tables use their own published CRA workforce base (54,159). Average age includes executives and deputy ministers. This snapshot does not show hiring or retention trends.',columns:['Topic','Employee group selected','Measure','Age group','Snapshot','Published group count','Published age-group total','Percent','Average age (years)','Source CSV']},
+ fr:{topic:'Effectif : représentation selon l’âge',band:'Groupe d’âge',mean:'Âge moyen (années)',note:'Ces tableaux au 31 mars 2025 utilisent l’effectif de référence publié par l’ARC (54 159). L’âge moyen comprend les membres de la direction et les sous-ministres. Ce portrait ne montre pas les tendances d’embauche ni de maintien en poste.',columns:['Sujet','Groupe sélectionné','Mesure','Groupe d’âge','Date de référence','Effectif publié du groupe','Total publié du groupe d’âge','Pourcentage','Âge moyen (années)','CSV source']}
+};
+export function craAgeScopedCsv(data,{lang,group}){
+ const a=AGE[lang],quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+ const rows=data.bands.map(r=>[a.topic,group,a.band,r.band,r.snapshot,group==='all'?null:r.count,r.total,r.percentRaw,null,r.sourceCsv]);
+ rows.push([a.topic,group,a.mean,null,data.mean.snapshot,null,null,null,data.mean.valueRaw,data.mean.sourceCsv]);
+ return '\uFEFF'+[a.columns,...rows].map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n';
+}
 const CSV_LABELS={
  en:['Source family','Topic','Employee group selected','Survey comparison','Question or measure','Published cohort or scope','Period','Percent','Published group count','Published total','Rounded responses','CRA labour market availability percent','Status','Source'],
  fr:['Famille de sources','Sujet','Groupe sélectionné','Comparaison du sondage','Question ou mesure','Groupe ou population publié','Période','Pourcentage','Effectif publié du groupe','Total publié','Nombre arrondi de réponses','Disponibilité sur le marché du travail de l’ARC (%)','Statut','Source']
@@ -47,7 +58,7 @@ const setup=(mount,lang)=>{
  exportButton.addEventListener('click',()=>{
   if(!exportState)return;
   const {rows,meta}=exportState;
-  const url=URL.createObjectURL(new Blob([craScopedCsv(rows,meta)],{type:'text/csv;charset=utf-8'}));
+  const url=URL.createObjectURL(new Blob([meta.topic==='age'?craAgeScopedCsv(rows,meta):craScopedCsv(rows,meta)],{type:'text/csv;charset=utf-8'}));
   const a=el('a');a.href=url;a.download='cra-'+meta.topic+'-'+meta.group+'-'+lang+'.csv';
   document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -61,13 +72,14 @@ const setup=(mount,lang)=>{
    l.append(s);return [l,s];
  };
  const [gl,group]=filter(t.group,[['',t.choose],['all',p[5]],...Object.entries(t.groups),['black',p[12]]]);
- const [tl,topic]=filter(t.topic,[['workforce',t.workforce],['occupation',o[0]],['location',w[0]],['staffing',t.staffing],['survey',p[0]],['harassment',p[1]],['accommodation',p[2]]]);
+ const [tl,topic]=filter(t.topic,[['workforce',t.workforce],['occupation',o[0]],['location',w[0]],['age',AGE[lang].topic],['staffing',t.staffing],['survey',p[0]],['harassment',p[1]],['accommodation',p[2]]]);
  const [cl,compare]=filter(p[3],[['none',p[4]],['overall',p[5]],['counterpart',p[6]]]);
  const surveyNote=el('p',p[11]), occupationNote=el('p',o[2]), locationNote=el('p',w[2]);locationNote.hidden=true;surveyNote.hidden=true;occupationNote.hidden=true;cl.hidden=true;
  gl.style.display=tl.style.display='block';
  status.setAttribute('role','status');result.className='table-scroll';result.tabIndex=0;result.setAttribute('role','region');result.setAttribute('aria-label',t.title);
  title.id='cra-report-reader-title-'+lang;panel.setAttribute('aria-labelledby',title.id);panel.append(title,help,surveyNote,occupationNote,locationNote,gl,tl,cl,status,exportButton,result);mount.append(panel);
  const sources={workforce:['1-1','2-1','6'],staffing:['5-1','5-2','5-3']};
+ const ageCache=new Map();
  const cache=new Map(), occupationCache=new Map(), locationCache=new Map();
  let revision=0;
  const psesTopics=['survey','harassment','accommodation'];
@@ -81,7 +93,7 @@ const setup=(mount,lang)=>{
   if(chosenTopic==='occupation'){
    const extra=OCC_EXTRA[lang];
    occupationNote.textContent=[o[2],occupationalGroup?(chosenGroup==='disability'?extra.disability:extra.census):'', ['disability','women'].includes(chosenGroup)?extra.totals:''].filter(Boolean).join(' ');
-  }locationNote.hidden=chosenTopic!=='location';help.hidden=isSurvey||chosenTopic==='occupation'||chosenTopic==='location';
+  }locationNote.hidden=chosenTopic!=='location';help.hidden=isSurvey||chosenTopic==='occupation'||chosenTopic==='location'||chosenTopic==='age';
   compare.options[2].disabled=!['indigenous','disability','racialized','black','2slgbtqi-plus'].includes(chosenGroup);
   if(compare.options[2].disabled&&compare.value==='counterpart')compare.value='none';
   if(!chosenGroup){status.textContent=t.choose;return;}
@@ -109,6 +121,34 @@ const setup=(mount,lang)=>{
     result.append(table);
     enableExport(rows,{topic:chosenTopic,group:chosenGroup,comparison:chosenGroup==='all'?'none':compare.value,survey:true});
    }catch(error){if(request===revision)status.textContent=t.failed;}
+   return;
+  }
+  if(chosenTopic==='age'){
+   if(chosenGroup!=='all'&&!occupationalGroup){status.textContent=t.empty;return;}
+   const a=AGE[lang],all=chosenGroup==='all';
+   try{
+    if(!ageCache.has(chosenGroup))ageCache.set(chosenGroup,loadCraAge({group:chosenGroup,lang,repoBase:BASE}).catch(error=>{ageCache.delete(chosenGroup);throw error;}));
+    const data=await ageCache.get(chosenGroup);
+    if(request!==revision)return;
+    if(!data){status.textContent=t.empty;return;}
+    const note=el('p',a.note), mean=el('p',a.mean+': '+pct.format(data.mean.value)+' · ');
+    mean.append(link(data.mean.sourceView,t.source+' 4.2'));
+    const table=el('table'),caption=el('caption',a.topic+' : '+(all?p[5]:t.groups[chosenGroup])),thead=el('thead'),header=el('tr'),body=el('tbody');
+    table.dataset.gceLocal='1';
+    for(const title of all?[a.band,t.base]:[a.band,t.count,t.base,t.share]){
+     const th=el('th',title);th.scope='col';header.append(th);
+    }
+    thead.append(header);
+    for(const r of data.bands){
+     const row=el('tr'),band=el('th',r.band);band.scope='row';row.append(band);
+     for(const value of all?[fmt.format(r.total)]:[fmt.format(r.count),fmt.format(r.total),pct.format(r.percent)])row.append(el('td',value));
+     body.append(row);
+    }
+    table.append(caption,thead,body);
+    const source=el('p');source.append(link(data.total.sourceView,t.source+' 4.1'));
+    result.append(note,mean,table,source);
+    status.textContent='';enableExport(data,{topic:'age',group:chosenGroup});
+   }catch{if(request===revision)status.textContent=t.failed;}
    return;
   }
   if(chosenTopic==='occupation'||chosenTopic==='location'){
