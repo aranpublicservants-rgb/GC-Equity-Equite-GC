@@ -99,6 +99,10 @@ for o in registry['organizations']:
   # Evidence-first profiles group the optional search guide with data sources.
   expected.remove('data-guide')
   expected.insert(expected.index('data-library')+1,'data-guide')
+ elif o['id']=='health-canada':
+  order='at-a-glance who-works hiring branches experience harassment accommodation promised planned accessibility-plan recourse missing actions data-library data-guide publications requests sources'.split()
+  assert sorted(order)==sorted(expected),(o['en'],'reviewed Health section membership changed')
+  expected=order
  elif o['id']=='natural-resources-canada':
   expected.remove('data-guide')
   expected.insert(expected.index('publications')+1,'data-guide')
@@ -106,6 +110,8 @@ for o in registry['organizations']:
  for asset in page.assets:assert (p.parent/unquote(urlsplit(asset).path)).is_file(),(o['en'],asset)
  data=json.loads(re.search(r'<script id="dp-data" type="application/json">(.*?)</script>',text,re.S)[1]);seen[o['en']]=data
  assert data['en']==o['en'] and data['fr']==o['fr'] and data['path']==o['path']
+ if o['id']=='health-canada':
+  assert data['sections']==expected,(o['en'],'wrong interactive section order')
  if data['psesEntry']:
   raw=json.loads(gzip.decompress(base64.b64decode((R/data['psesEntry']['path']).read_bytes())))
   assert raw['organization']==data['psesOrganization'] and data['overall']==raw['overall'],o['en']

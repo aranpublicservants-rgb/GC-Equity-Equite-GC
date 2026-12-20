@@ -475,12 +475,56 @@ branchdefs={k:v for k,v in branchmeta.items() if k!='departments'}
 (R/'assets/department-branch-definitions.json').write_text(json.dumps(branchdefs,ensure_ascii=False,separators=(',',':'))+'\n')
 trend_index=R/'assets/department-survey-trends.json'
 trend_orgs=set(json.loads(trend_index.read_text())['organizations']) if trend_index.exists() else set()
+def write_retained_health(folder, d, sections):
+ import tempfile
+ prior_path=folder/'index.html'
+ prior=prior_path.read_bytes()
+ old_match=re.findall(rb'<script id="dp-data" type="application/json">([\s\S]*?)</script>',prior)
+ assert len(old_match)==1, 'Health embedded data missing/ambiguous'
+ old=json.loads(old_match[0])
+ assert old['id']==d['id']=='health-canada'
+ assert old['sections']==d['sections'], 'Health embedded/registry order differs'
+ # Fail closed on data drift until all dependent table/reader views are known.
+ # Replacing only a historical table while another view still shows the old period would be wrong.
+ for key in ('representation','history','hiring'):
+  assert old[key]==d[key], ('Health shared evidence changed; reconcile dependent views',key)
+ wanted=('who-works','experience','hiring')
+ selected={s['id']:s for s in sections if s['id'] in wanted}
+ assert set(selected)==set(wanted)
+ specs=[
+  ('who-works','Published representation by year','Représentation publiée par année'),
+  ('experience','Overall survey comparison, 2022 and 2024','Comparaison du sondage global, 2022 et 2024'),
+  ('hiring','Appointments by equity self-identification','Nominations selon l’auto-identification aux fins de l’équité'),
+ ]
+ pieces=[]; keys=[]
+ for l in ('en','fr'):
+  pieces.append('<div id="lang-'+l+'">')
+  for sid, en, fr in specs:
+   anchor=frids[sid] if l=='fr' else sid
+   keys.append([l,anchor,L(l,en,fr)])
+   pieces.append('<h2 id="'+E(anchor)+'">'+E(anchor)+'</h2>'+content(selected[sid],d,l,sections))
+  pieces.append('</div>')
+ with tempfile.TemporaryDirectory(prefix='gce-health-retention-') as t:
+  tmp=Path(t); gen=tmp/'generated.html'; manifest=tmp/'keys.json'
+  gen.write_text(''.join(pieces),encoding='utf-8')
+  manifest.write_text(json.dumps(keys,ensure_ascii=False),encoding='utf-8')
+  out=subprocess.check_output([sys.executable,str(R/'scripts/retain-health-generated-tables.py'),
+   str(prior_path),str(gen),str(manifest)],cwd=R)
+ # Current signed inputs regenerate identical owned tables and hence identical page.
+ assert out==prior, 'Health content outside verified byte-identical round trip'
+ prior_path.write_bytes(out)
+
 registry=[];used=set();counts={'representation':0,'surveys':0,'staffing':0,'plans':0,'noReadingFigures':0}
 for rec in cross['organizations']:
  name=rec['en'];slug=special.get(name) or short.get(name) or re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',name).encode('ascii','ignore').decode().lower()).strip('-')[:100]
  if slug in used:slug+='-'+hashlib.sha256(name.encode()).hexdigest()[:8]
  used.add(slug);rec=dict(rec,id=slug,path=slug+'/')
  d=record(rec);sections=available_sections(d)
+ if slug=='health-canada':
+  ids='at-a-glance who-works hiring branches experience harassment accommodation promised planned accessibility-plan recourse missing actions data-library data-guide publications requests sources'.split()
+  mapped={v['id']:v for v in sections}
+  assert len(mapped)==len(sections) and set(mapped)==set(ids),(slug,'unexpected reviewed section membership')
+  sections=[mapped[k] for k in ids]
  if slug=='natural-resources-canada':
   ids=[s['id'] for s in sections]
   assert ids.count('data-guide')==ids.count('publications')==1,(slug,'source section missing')
@@ -508,6 +552,9 @@ for rec in cross['organizations']:
   canonical='https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/'+target+'/'
   moved='<!doctype html><html lang="en"><head><meta charset="utf-8"><title>'+E(name)+'</title><link rel="canonical" href="'+E(canonical)+'"><meta http-equiv="refresh" content="0;url='+E(destination)+'"></head><body><main><h1>Department page moved / Page de l’organisme déplacée</h1><p>'+link(destination,'View the consolidated organization profile / Voir le profil consolidé de l’organisme')+'</p></main><script>location.replace(new URL('+json.dumps(destination)+'+location.search+location.hash,location.href));</script></body></html>\\n'
   (folder/'index.html').write_text(moved)
+  continue
+ if slug=='health-canada':
+  write_retained_health(folder,d,sections)
   continue
  h=header.replace('Equity at DFO | Équité au MPO',E('Equity at '+name+' | GC Equity')).replace('Independent bilingual DFO equity evidence: representation, staffing, employee surveys, accommodation, commitments, results and downloadable source data.',E('Published equity evidence for '+name+': workforce, employee experiences, staffing and source records.'))
  if slug=='natural-resources-canada':
