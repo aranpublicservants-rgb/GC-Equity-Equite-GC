@@ -44,13 +44,7 @@ async function cellText(box,rowLocator,label){
   if(extra){await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute('href')),'#'+extra);await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement?.id),extra);}
   await page.locator('a[data-gce-primary-skip]').focus();await page.keyboard.press('Enter');
   await page.waitForFunction(id=>document.activeElement?.id===id,target,{timeout:10000});
-  if(route==='dfo/'){
-   const details=page.locator('.gce-local-table-tools:visible').first();await details.waitFor();
-   assert.equal(await details.locator('button[data-local-label]').count(),4);
-   assert.equal(await details.locator('button[data-local-label]:visible').count(),0);
-   await details.locator('.gce-local-table-toggle').click();assert.equal(await details.locator('button[data-local-label]:visible').count(),4);
-   assert.ok((await details.locator('button[data-local-label]').first().getAttribute('aria-label')).includes(':'));
-  }
+  if(route==='dfo/')await checkDfoOwnAndLegacyControls(page,lang,assert);
   if(extra==='trk-search'){
    const labels=await page.locator('main a[aria-label^="Source:"],main a[aria-label^="Sources:"]').evaluateAll(a=>a.map(x=>x.getAttribute('aria-label')));
    assert.ok(labels.length>0);assert.equal(new Set(labels).size,labels.length);
@@ -110,7 +104,8 @@ async function cellText(box,rowLocator,label){
  }
  for(const [slug,lang,width] of [['isc','en',1366],['cra','fr',390],['agriculture-and-agri-food-canada','en',390]]){
   const context=await browser.newContext({viewport:{width,height:850}}),page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
-  await page.goto(base+slug+'/?lang='+lang,{waitUntil:'domcontentloaded'});const box=page.locator('#branch-results');
+  // ISC keeps branch details collapsed until the published section is opened.
+  await page.goto(base+slug+'/?lang='+lang+(slug==='isc'?'#branches':''),{waitUntil:'domcontentloaded'});const box=page.locator('#branch-results');
   await box.waitFor({timeout:30000});await box.scrollIntoViewIfNeeded();
   /* Opening the section loads the results and shows the default comparison without any selection. */
   await box.locator('#gce-branch-output tbody tr').first().waitFor({timeout:60000});
@@ -270,3 +265,42 @@ async function cellText(box,rowLocator,label){
  assert.equal((await page.locator('#community-resources-title').textContent()).trim(),'Réseaux d’employés et ressources communautaires','community resources heading in French');
  await context.close();console.log('PASS: 66 source partitions, default comparison on open, heatmap chart on open, exact views brought into view, Q65 minimum-response and higher-group filters, exact and suppressed branch cells in three departments, English/French, desktop/mobile, missing coverage, directory and youth links');
  }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exit(1)});
+
+/* Isolated proposed replacement for the DFO branch in consolidated-navigation-browser.cjs.
+ * Use this only on loopback. In integration keep the original global skip-link checks.
+ * page must be in an acceptDownloads:true context.
+ */
+async function checkDfoOwnAndLegacyControls(page, lang, assert) {
+ const reader=page.locator('[data-dfo-reader="'+lang+'"]');
+ const group=reader.locator('[data-dfo-group]');
+ await group.locator('option').first().waitFor({state:'attached'});
+ assert.ok(await group.isEnabled());
+ const keys=await group.locator('option').evaluateAll(es=>es.map(e=>e.value));
+ const k=keys.find(k=>k==='Black')??keys.find(k=>k&&k!=='all');
+ assert.ok(k,'published comparison group');
+ await group.selectOption(k);
+ const result=reader.locator('[data-dfo-result] table');
+ await result.waitFor({state:'visible'});
+ assert.equal(await result.count(),1);
+ assert.equal(await result.getAttribute('data-gce-local'),'1');
+ assert.equal(await reader.locator('.gce-local-table-tools').count(),0,'the native result does not use the generic toolbar');
+ const rows=await result.locator('tbody tr').count();
+ assert.ok(rows>0);
+ const response=page.waitForEvent('download');
+ await reader.locator('[data-dfo-download]').press('Enter');
+ const f=await response, parts=[];
+ for await(const block of await f.createReadStream())parts.push(block);
+ assert.equal(f.suggestedFilename(),'dfo-equity-results-'+lang+'.csv');
+ assert.equal(Buffer.concat(parts).toString('utf8').trim().split(/\r?\n/).length,rows+1);
+ // Preserve generic-toolbar coverage on the same DFO route, but only for legacy source tables.
+ const source=page.locator('[data-dfo-master="'+lang+'"]');
+ await source.waitFor({state:'visible'});
+ if(await source.getAttribute('aria-expanded')==='false')await source.press('Enter');
+ const details=page.locator('#lang-'+lang+' .gce-local-table-tools:visible').first();
+ await details.waitFor({state:'visible'});
+ assert.equal(await details.locator('button[data-local-label]').count(),4);
+ assert.equal(await details.locator('button[data-local-label]:visible').count(),0);
+ await details.locator('.gce-local-table-toggle').press('Enter');
+ assert.equal(await details.locator('button[data-local-label]:visible').count(),4);
+ assert.ok((await details.locator('button[data-local-label]').first().getAttribute('aria-label')).includes(':'));
+}
