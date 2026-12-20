@@ -1,0 +1,22 @@
+name: Thin profile employer sections
+on:
+  pull_request:
+    paths:
+      - 'via-rail-canada/index.html'
+      - 'great-lakes-pilotage-authority-canada/index.html'
+      - 'business-development-bank-of-canada/index.html'
+      - 'international-development-research-centre/index.html'
+      - 'veterans-ombudsman-office-of-the/index.html'
+      - 'windsor-detroit-bridge-authority/index.html'
+      - 'assets/department-pages.json'
+      - 'tests/thin-profile-employer-sections.py'
+      - '.github/workflows/thin-profile-employer-sections.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  thin-profile-employer-sections:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/thin-profile-employer-sections.py
