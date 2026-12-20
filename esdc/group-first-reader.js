@@ -7,7 +7,32 @@ const STAFF={all:'all',Woman:'woman',Man:'man','Person with a disability':'pwd',
 const n=v=>v==null||String(v).trim()===''||!Number.isFinite(Number(v))?null:Number(v);
 const trip=(cell)=>[n(cell?.[0]),n(cell?.[1])];
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-function createESDCAdapter(profile, partition, model){
+const ESDC_AUDIT={
+ en:['Exhibit 3','Number of requests active at some point during the audit period','Number of requests closed','Percentage of closed requests'],
+ fr:['Pièce 3','Nombre de demandes actives à un moment donné pendant la période d’audit','Nombre de demandes fermées','Pourcentage de demandes fermées']
+};
+function readEsdcClosure(root,lang){
+ if(!root||!Object.hasOwn(ESDC_AUDIT,lang))return null;
+ const [exhibit,...labels]=ESDC_AUDIT[lang];
+ const rows=[...root.querySelectorAll('table tr')];
+ const values=labels.map(label=>{
+  const matches=rows.filter(r=>r.cells.length===3&&r.cells[0].textContent.trim()===label&&r.cells[2].textContent.trim()===exhibit);
+  return matches.length===1?matches[0].cells[1].textContent.trim():'';
+ });
+ const [rawActive,rawClosed,rawShare]=values;
+ const group=lang==='fr'?/^(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)$/ : /^(?:\d{1,3}(?:,\d{3})+|\d+)$/;
+ if(!group.test(rawActive)||!group.test(rawClosed)||!/^\d{1,3}\s*%$/.test(rawShare))return null;
+ const [active,closed]=[rawActive,rawClosed].map(s=>Number(s.replace(/[, \u00a0\u202f]/g,'')));
+ const share=Number(rawShare.slice(0,-1).trim());
+ if(!Number.isSafeInteger(active)||!Number.isSafeInteger(closed)||active<=0||closed>active||Math.round(closed/active*100)!==share)return null;
+ const path='../data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-esdc-'+lang+'.csv';
+ const links=[...root.querySelectorAll('a[download]')].filter(a=>a.getAttribute('href')===path);
+ if(links.length!==1)return null;
+ return {active,closed,share,source:links[0].href};
+}
+
+
+function createESDCAdapter(profile, partition, model, auditByLocale={}){
  if(profile.id!=='esdc'||profile.combinedPopulation!==false||profile.psesOrganization!==ESDC||partition.organization!==ESDC||
     !profile.sourceNames?.psesDetailed?.includes(ESDC)||!profile.sourceNames?.psesSummary?.includes(ESDC)||
     profile.representationName!==ESDC||!profile.sourceNames?.tbsRepresentation?.includes(ESDC)||!profile.sourceNames?.snps2025?.includes(ESDC)||
@@ -33,6 +58,8 @@ function createESDCAdapter(profile, partition, model){
    const def=model.staffingQuestions[q], group=profile.staffing[STAFF[key]];
    out.push({topic:'staffing',id:q,year:'2025',label:def[lang],value:n(group?.[q]),base:null,population:fr?def.base_fr:def.base,comparator:key==='all'?null:n(profile.staffing.all?.[q]),comparisonKind:'same-question-ESDC-eligible-respondents',source:model.sources.staffing,unit:'percent',baseKind:'weighted-survey-result-no-headcount'});
   }
+  const audit=key==='all'?auditByLocale[lang]:null;
+  if(audit)out.push({topic:'accommodation',id:'OAG-2026-E3-ESDC',year:L('2026 audit','audit de 2026'),label:L('Accommodation requests closed during the audit','Demandes de mesures d’adaptation fermées pendant l’audit'),value:audit.share,unit:'percent',base:audit.active,baseKind:'active-accommodation-requests-during-audit',closed:audit.closed,source:audit.source});
   return out;
  }
  return {rows,choices};
@@ -98,6 +125,7 @@ if(typeof document!=='undefined')(()=>{
    const fr=r.dataset.esdcReader==='fr',l=fr?'fr':'en',L=(e,f)=>fr?f:e;
    const group=r.querySelector('[data-esdc-group]'),filter=r.querySelector('[data-esdc-topic]'),status=r.querySelector('[role=status]'),wrapper=r.querySelector('[data-esdc-result]'),button=r.querySelector('[data-esdc-download]');
    group.value=key;filter.value=topic;
+   filter.querySelector('option[value="accommodation"]').disabled=key!=='all';
    const all=adapter.rows(key,l),rows=all.filter(x=>topic==='all'||topic==='key'&&primary.has(x.id)||x.topic===topic);
    const number=new Intl.NumberFormat(l==='fr'?'fr-CA':'en-CA',{maximumFractionDigits:1}), val=(x,unit)=>x==null?L('Not published','Non publié'):number.format(x)+(unit==='percent'?L('%',' %'):'');
    const table=el('table');table.dataset.gceLocal='1';table.setAttribute('data-no-visual','');
@@ -112,7 +140,8 @@ if(typeof document!=='undefined')(()=>{
      th.scope='row';link.href=row.source;th.append(el('br'),link);tr.append(th);
      const result=tr.insertCell();result.append(val(row.value,row.unit));
      if(row.unit==='percent'&&row.value!=null&&row.value>=0&&row.value<=100){const bar=el('meter');bar.min=0;bar.max=100;bar.value=row.value;bar.setAttribute('aria-hidden','true');result.append(el('br'),bar);}
-     if(row.base!=null)result.append(el('br'),el('small',(row.baseKind==='rounded-question-responses'?L('Rounded responses: ','Réponses arrondies : '):L('Published employees: ','Effectif publié : '))+number.format(row.base)));
+     if(row.baseKind==='active-accommodation-requests-during-audit')result.append(el('br'),el('small',number.format(row.closed)+' / '+number.format(row.base)+' '+L('tracked requests closed. Requests handled only by supervisors may not have been tracked. Closure does not necessarily mean an accommodation was granted.','demandes suivies ont été fermées. Les demandes traitées uniquement par la supervision peuvent ne pas avoir été consignées. La fermeture ne signifie pas nécessairement qu’une mesure a été accordée.')));
+     else if(row.base!=null)result.append(el('br'),el('small',(row.baseKind==='rounded-question-responses'?L('Rounded responses: ','Réponses arrondies : '):L('Published employees: ','Effectif publié : '))+number.format(row.base)));
      if(row.population)result.append(el('br'),el('small',row.population+' · '+L('Weighted result','Résultat pondéré')));
      const cmp=tr.insertCell();
      const meaning=row.comparisonKind==='workforce-availability'?L('Workforce availability','Disponibilité de la main-d’œuvre'):L('All eligible ESDC respondents','Ensemble des répondants admissibles de l’EDSC');
@@ -125,7 +154,7 @@ if(typeof document!=='undefined')(()=>{
    button.disabled=!rows.length;
    button.onclick=()=>{
     const headers=fr?['Groupe','Indicateur','Code','Année','Résultat','Unité','Base','Type de base','Population','Comparaison','Type de comparaison','Base de comparaison','Source']:['Group','Measure','Code','Year','Result','Unit','Base','Base type','Population','Comparison','Comparison type','Comparison base','Source'];
-    const content=[headers,...rows.map(x=>[group.selectedOptions[0].text,x.label,x.id,x.year,x.value,x.unit,x.base,x.baseKind,x.population,x.comparator,x.comparisonKind,x.comparisonBase,x.source])].map(a=>a.map(csv).join(',')).join('\r\n');
+    const content=[headers,...rows.map(x=>[group.selectedOptions[0].text,x.label,x.id,x.year,x.value,x.unit,x.base,x.baseKind,x.closed==null?x.population:(String(x.closed)+L(' tracked requests closed',' demandes suivies fermées')),x.comparator,x.comparisonKind,x.comparisonBase,x.source])].map(a=>a.map(csv).join(',')).join('\r\n');
     const url=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=url;a.download='esdc-equity-results-'+l+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
    };
   }
@@ -133,12 +162,13 @@ if(typeof document!=='undefined')(()=>{
  Promise.all([get('assets/department-page-model.json').then(r=>r.json()),get(profile.psesEntry.path).then(r=>r.text()).then(async s=>{
   const a=Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0));return new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
  })]).then(([model,partition])=>{
-  adapter=createESDCAdapter(profile,partition,model);
+  const auditByLocale=Object.fromEntries(['en','fr'].map(l=>[l,readEsdcClosure(document.getElementById('access-evidence-oag-esdc-'+l),l)]));
+  adapter=createESDCAdapter(profile,partition,model,auditByLocale);
   for(const r of roots){
    const l=r.dataset.esdcReader,select=r.querySelector('[data-esdc-group]'),filter=r.querySelector('[data-esdc-topic]');
    for(const x of adapter.choices(l)){const o=el('option',x.label);o.value=x.key;select.append(o);}
    select.disabled=false;filter.disabled=false;
-   select.addEventListener('change',()=>{key=select.value;refresh();});
+   select.addEventListener('change',()=>{key=select.value;if(key!=='all'&&topic==='accommodation')topic='all';refresh();});
    filter.addEventListener('change',()=>{topic=filter.value;refresh();});
   }
   refresh();setupDetails();
