@@ -504,7 +504,7 @@ function addLocalTableDownloads(scope){
       var lines=[headers].concat(current.map(function(row){return Array.from(row.cells);}));
       var csv="\ufeff"+lines.map(function(row){return row.map(function(cell){return quote(cell.textContent);}).join(",");}).join("\r\n");
       var url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;
-      a.download="gc-equity-black-"+(staffing?"staffing-2023":wrap.closest("#deptCmpOut")?"department-comparison":"table-"+Array.from(document.querySelectorAll("#content .tblwrap")).filter(function(item){return !item.closest("#black-staffing-2025");}).indexOf(wrap))+"-"+lang+".csv";
+      a.download="gc-equity-black-"+(staffing?"staffing-2023":wrap.closest("#black-cpa-workforce-actions-2024-25")?"workforce-actions-2024-25":wrap.closest("#deptCmpOut")?"department-comparison":"table-"+Array.from(document.querySelectorAll("#content .tblwrap")).filter(function(item){return !item.closest("#black-staffing-2025,#black-cpa-workforce-actions-2024-25");}).indexOf(wrap))+"-"+lang+".csv";
       document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},3000);
     });
     (staffing||wrap.closest('.black-exact-data > details')||wrap).before(btn);
@@ -673,6 +673,25 @@ function blackStaffEvidence(){
     L('Published weighted percentages, not headcounts. The questions can have different eligible respondents. “Not published” does not mean zero; organizations without a result for either question are not shown. Source: <a href="https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/1c3e883f-b5c4-4ac8-96f0-f9757139bd13">Public Service Commission subgroup data</a>.',
       'Pourcentages pondérés publiés, et non des effectifs. Les populations admissibles peuvent différer selon la question. « Non publié » ne signifie pas zéro; les organismes sans résultat pour les deux questions ne sont pas affichés. Source : <a href="https://open.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/1c3e883f-b5c4-4ac8-96f0-f9757139bd13">Données par sous-groupe de la Commission de la fonction publique</a>.'));
 }
+// GC-0355, official Table 10. Published counts and shares, not individual rates.
+function blackWorkforceActions2025(){
+  var title=L("Black employees’ share of each workforce action, 2024 to 2025","Part du personnel noir pour chaque mouvement de personnel, 2024 à 2025");
+  var heads=[L("Workforce action","Mouvement de personnel"),L("Black employee actions","Mouvements concernant le personnel noir"),L("All employee actions","Mouvements concernant l’ensemble du personnel"),L("Black share","Part du personnel noir")];
+  var source=L("https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/diversity-inclusion-statistics/employment-equity-demographic-snapshot-2024-2025.html","https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/statistiques-ressources-humaines/statistiques-diversite-inclusion/apercu-donnees-demographiques-equite-matiere-emploi-2024-2025.html");
+  var rows=[
+    [L("Hires","Embauches"),"1256","19720","6.4"],
+    [L("Promotions","Promotions"),"1475","25449","5.8"],
+    [L("Separations","Cessations d’emploi"),"616","15472","4.0"]
+  ];
+  var table=dataTable(title,heads.map(function(h){return '<th scope="col">'+escHtml(h)+'</th>';}).join(""),rows.map(function(r){
+    return '<tr><th scope="row">'+escHtml(r[0])+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+pct(r[3])+'</td></tr>';
+  }).join(""));
+  return '<section id="black-cpa-workforce-actions-2024-25" aria-labelledby="black-cpa-workforce-actions-title"><h4 id="black-cpa-workforce-actions-title">'+L("Counts behind the latest hiring, promotion and separation figures","Nombres derrière les plus récents chiffres d’embauche, de promotion et de cessation d’emploi")+'</h4>'
+    +'<p>'+L("These figures cover the core public administration. Each percentage is the share of that type of action involving Black employees. It is not the percentage of Black employees who were hired, promoted or separated. The counts are by action, not a count of unique employees across the three rows. Separations include more than layoffs.",
+      "Ces chiffres portent sur l’administration publique centrale. Chaque pourcentage indique la part de ce type de mouvement qui concerne le personnel noir. Il ne s’agit pas du pourcentage du personnel noir qui a été embauché, promu ou qui a quitté son emploi. Les nombres portent sur les mouvements, et non sur les personnes distinctes dans les trois lignes. Les cessations d’emploi ne se limitent pas aux mises en disponibilité.")+'</p>'
+    +table+'<p class="note"><a href="'+source+'">'+L("Treasury Board demographic snapshot, Table 10","Aperçu démographique du Conseil du Trésor, tableau 10")+'</a></p></section>';
+}
+
 function blackPromotionEvidence(){
   var controls='<label for="black-promotion-filter">'+L('Show promotion results for','Afficher les résultats de promotion pour')+'</label> <select id="black-promotion-filter"><option value="all">'+L('All comparisons','Toutes les comparaisons')+'</option><option value="overall">'+L('Black employees overall','Ensemble des employés noirs')+'</option><option value="sex">'+L('Black women and Black men','Femmes noires et hommes noirs')+'</option></select>';
   var rows=blackRates.map(function(r,i){
@@ -1126,6 +1145,7 @@ function render(){
       aria:L("Black share of hires, promotions and separations across nine fiscal years.","Part noire des embauches, promotions et d\u00e9parts sur neuf exercices.") })
     + '<figcaption>'+L("Black share of hires, promotions, and separations, fiscal years 2016-17 to 2024-25. The dashed line is the current workforce share.","Part noire des embauches, promotions et d\u00e9parts, exercices 2016-2017 \u00e0 2024-2025. La ligne pointill\u00e9e est la part actuelle de l'effectif.")+'</figcaption></figure>');
   H.push(srTable(L("Black share of hires, promotions and separations by fiscal year","Part noire des embauches, promotions et d\u00e9parts par exercice"), [L("Fiscal year","Exercice"), L("Hires","Embauches"), L("Promotions","Promotions"), L("Separations","D\u00e9parts")], DATA.flows.fy.map(function(y, i){ return [y, pct(DATA.flows.hires[i]), pct(DATA.flows.promos[i]), pct(DATA.flows.seps[i])]; })));
+  H.push(blackWorkforceActions2025());
   H.push(blackPromotionEvidence());
   H.push('<h3>'+L("Representation in the executive ranks","Repr\u00e9sentation dans les rangs de cadres")+'</h3>');
   H.push(exLevelTable());
