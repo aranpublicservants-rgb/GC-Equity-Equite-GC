@@ -6,6 +6,10 @@ const groups={
   'dfo/':['trend','benchmark','experience','accommodation','staffing','fte'],
   'isc/equity-explorer/':['trend','benchmark','experience','accommodation','staffing','fte']
 };
+const dndHeadings={
+ en:{trend:'dnd-sub-2',benchmark:'dnd-sub-3',experience:'dnd-sub-5',accommodation:'dnd-sub-8',staffing:'dnd-sub-10',caf:'dnd-sub-13',fte:'dnd-sub-23'},
+ fr:{trend:'dnd-sub-27',benchmark:'dnd-sub-28',experience:'dnd-sub-30',accommodation:'dnd-sub-33',staffing:'dnd-sub-35',caf:'dnd-sub-38',fte:'dnd-sub-48'},
+};
 const red=['2px','solid','rgb(178, 56, 68)'];
 const border=e=>{const s=getComputedStyle(e);return [s.borderTopWidth,s.borderTopStyle,s.borderTopColor];};
 (async()=>{const b=await chromium.launch({executablePath:process.env.GCE_TEST_CHROMIUM,...(live&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});
@@ -17,15 +21,32 @@ try{
    const response=await p.goto(new URL(route+'?lang='+lang,base).href,{waitUntil:'load'});
    A.equal(response.status(),200);
    await p.waitForFunction(l=>document.documentElement.lang.startsWith(l),lang);
+   if(route==='dfo/'){
+    const detail=p.locator('[data-dfo-master="'+lang+'"]');
+    await detail.waitFor({state:'visible'});
+    A.equal(await detail.getAttribute('aria-expanded'),'false');
+    await detail.click();
+    A.equal(await detail.getAttribute('aria-expanded'),'true');
+   }
    const cards=p.locator('.evidence-chart[data-lang="'+lang+'"]');
    A.deepEqual(await cards.evaluateAll(ns=>ns.map(n=>n.dataset.chart)),keys);
+   const cardFor=key=>route==='dnd/'
+    ? cards.and(p.locator('[data-chart="'+key+'"]'))
+    : cards.filter({has:p.locator('#chart-'+key+'-'+lang)});
    for(const key of keys){
-    const card=cards.filter({has:p.locator('#chart-'+key+'-'+lang)});
+    const card=cardFor(key);
+    if(route==='dnd/'){
+     const id=dndHeadings[lang][key];
+     A.equal(await card.count(),1,lang+key+' unique chart');
+     A.equal(await card.locator(':scope > h3#'+id).count(),1,lang+key+' authored heading');
+     A.equal(await p.locator('#'+id).count(),1,lang+key+' unique bookmark');
+     A.equal(await card.getAttribute('aria-labelledby'),id,lang+key+' chart heading relationship');
+    }
     const plot=card.locator('.chart-plot');
     await plot.locator('svg[role="img"],.bar-line').first().waitFor({state:'visible',timeout:16000});
     A.deepEqual(await card.evaluate(border),red,route+lang+key+' open red separator');
    }
-   const trend=cards.filter({has:p.locator('#chart-trend-'+lang)});
+   const trend=cardFor('trend');
    const select=trend.locator('.chart-controls select').first();
    const first=await select.inputValue(),opts=await select.locator('option').evaluateAll(os=>os.map(o=>o.value));
    const second=opts.find(v=>v!==first);
@@ -47,3 +68,4 @@ try{
   }finally{await p.close();}
  }
 }finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
+

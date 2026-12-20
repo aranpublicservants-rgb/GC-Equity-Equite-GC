@@ -16,6 +16,11 @@ on:
       - 'website-directory/**'
       - 'docs/project-inventory/**'
       - 'scripts/scan-project-inventory.py'
+# Cancel only superseded automatic runs for the same PR. Keep release and manual runs isolated.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && github.run_attempt == '1' && format('project-inventory-pr-{0}', github.event.pull_request.number) || format('project-inventory-run-{0}-{1}', github.run_id, github.run_attempt) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == '1' }}
+
 permissions:
   contents: read
 jobs:

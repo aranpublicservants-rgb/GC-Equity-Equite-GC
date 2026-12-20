@@ -7,9 +7,26 @@ import argparse, collections, hashlib, json, re, subprocess, sys, tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 
-R=Path(__file__).resolve().parents[1]
-def git(*args,cwd=R):
-    return subprocess.check_output(['git',*args],cwd=cwd,text=True)
+AUDIT_HOME=Path(__file__).resolve().parents[1]
+R=AUDIT_HOME
+BUILDER = 'scripts/build-department-pages.py'
+NRC_OLD = '   pattern=r\'<section aria-labelledby="\'+re.escape(key)+r\'">[\\s\\S]*?</section>\''
+NRC_NEW = '   pattern=r\'(?m)^<section aria-labelledby="\'+re.escape(key)+r\'">[\\s\\S]*?</section>(?=\\n<section aria-labelledby=|\\n</article>)\''
+
+def normalize_nrc_baseline(text):
+    """Apply only the audited boundary correction, not the PR builder."""
+    if NRC_OLD not in text:
+        return text, False
+    start = " if slug=='national-research-council-of-canada':"
+    end = " (folder/'index.html').write_text(body)"
+    before, sep, tail = text.partition(start)
+    block, stop, after = tail.partition(end)
+    if not sep or not stop or text.count(NRC_OLD) != 1 or block.count(NRC_OLD) != 1:
+        raise SystemExit('Baseline NRC patch is not an exact single reviewed match.')
+    return before + sep + block.replace(NRC_OLD,NRC_NEW,1) + stop + after, True
+
+def git(*args,cwd=None):
+    return subprocess.check_output(['git',*args],cwd=cwd or R,text=True)
 def readj(p): return json.loads(p.read_text(encoding='utf-8'))
 def digest(s): return hashlib.sha256(s.encode('utf-8')).hexdigest()
 def clean(s): return ' '.join(s.split())
@@ -132,7 +149,24 @@ def check(work,script,*args):
     p=subprocess.run([sys.executable,str(work/script),*args],cwd=work,text=True,capture_output=True)
     return {'script':script,'exit':p.returncode,'stdout':p.stdout[-4000:],'stderr':p.stderr[-4000:]}
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',required=True);args=p.parse_args()
+    global R
+    p=argparse.ArgumentParser()
+    p.add_argument('--output',required=True)
+    p.add_argument('--baseline-checkout',type=Path)
+    p.add_argument('--baseline-commit')
+    args=p.parse_args()
+    if (args.baseline_checkout is None) != (args.baseline_commit is None):
+        p.error('baseline checkout and commit must be supplied together')
+    if args.baseline_checkout is not None:
+        R=args.baseline_checkout.resolve()
+        if (not re.fullmatch(r'[0-9a-f]{40}',args.baseline_commit)
+                or R==AUDIT_HOME or not (R/'.git').is_file()
+                or Path(git('rev-parse','--show-toplevel').strip()).resolve()!=R
+                or git('rev-parse','HEAD').strip()!=args.baseline_commit
+                or subprocess.run(['git','symbolic-ref','-q','HEAD'],cwd=R,capture_output=True).returncode!=1):
+            p.error('baseline must be a separate detached worktree at the pinned commit')
+        if (AUDIT_HOME/BUILDER).read_text(encoding='utf-8').count(NRC_NEW)!=1:
+            p.error('current builder does not contain the same reviewed NRC boundary')
     dest=Path(args.output).resolve()
     # Never write an audit report inside the source checkout.
     if dest.is_relative_to(R):raise SystemExit('Choose an output path outside the repository.')
@@ -150,6 +184,14 @@ def main():
             reg=readj(work/'assets/department-pages.json')
             paths=[o['path']+'index.html' for o in reg['organizations']]
             (work/'.department-builder-review').write_text(str(work.resolve()),encoding='utf-8')
+            nrc_normalized=False
+            if args.baseline_checkout is not None:
+                candidate=work/BUILDER
+                with candidate.open(encoding='utf-8',newline='') as handle:
+                    original=handle.read()
+                fixed,nrc_normalized=normalize_nrc_baseline(original)
+                if nrc_normalized:
+                    candidate.write_bytes(fixed.encode('utf-8'))
             run=check(work,'scripts/build-department-pages.py','--isolated-review')
             if run['exit']==0:
                 shell=check(work,'scripts/apply-shared-shell.py')
@@ -189,7 +231,7 @@ def main():
                 for profile in profiles:counts.update(set(profile[key]))
                 return dict(counts.most_common())
             priorities={key:affected(key) for key in ('removed_sections','added_sections','changed_sections','changed_embedded_keys','lost_ids','lost_links','lost_links_after_reviewed_redirects','lost_scripts','lost_controls')}
-            report={'baseline':baseline,'normal_invocation_refused':True,'flagged_normal_invocation_refused':True,
+            report={'baseline':baseline,'normalized_legacy_nrc_boundary':nrc_normalized,'normal_invocation_refused':True,'flagged_normal_invocation_refused':True,
                 'summary':summary,'reconciliation_priorities':priorities,'protected_nrc_sections':list(protected),'survey_review_summary':{'sections_checked':sum(len(p['survey_review']) for p in profiles),'sections_with_identical_table_suffix':sum(v['table_and_following_text_equal'] for p in profiles for v in p['survey_review'].values()),'sections_with_changed_chart_selection':sum(v['previous_chart_codes']!=v['candidate_chart_codes'] for p in profiles for v in p['survey_review'].values())},'builder':run,'shared_shell':shell,'evidence_gap_patch':gaps,'candidate_checks':tests,'profiles':profiles,
                 'safe_to_publish':False,'reason':'Legacy generator output is a review candidate only. A passing check does not establish preservation of reviewed wording or controls.'}
             dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

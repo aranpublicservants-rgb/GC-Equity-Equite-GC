@@ -262,7 +262,7 @@ def build_pride():
     f_fr.append(SP['f_inter'][1])
     f_en.append(SP['f_staff'][0])
     f_fr.append(SP['f_staff'][1])
-    f_en.append('Treasury Board’s 2017–2025 employment equity series does not publish a separate workforce count or workforce availability estimate for 2SLGBTQIA+ employees. The survey results on this page describe respondents. <a href="#gaps">See what the data does not show</a>.')
+    f_en.append('Treasury Board’s 2017 to 2025 employment equity series does not publish a separate workforce count or workforce availability estimate for 2SLGBTQIA+ employees. The survey results on this page describe respondents. <a href="#gaps">See what the data does not show</a>.')
     f_fr.append('La série de 2017 à 2025 du Conseil du Trésor sur l’équité en matière d’emploi ne publie ni effectif distinct ni estimation de la disponibilité au sein de la population active pour le personnel 2ELGBTQIA+. Les résultats de sondage de cette page décrivent les répondants. <a href="#gaps">Voir ce que les données ne montrent pas</a>.')
 
     findings = section('findings', 'Main findings', 'Principaux constats',
@@ -535,8 +535,8 @@ def build_pride():
                        + srcline('src-pses24branch', '2024 PSES, employee groups by second organizational level (EELEVEL2ID)', 'SAFF 2024, groupes d’employés par deuxième niveau organisationnel (EELEVEL2ID)'))
 
     gaps = section('gaps', 'What the published data does not show', 'Ce que les données publiées ne montrent pas',
-                   UL(['<strong>Representation.</strong> Treasury Board’s 2017–2025 employment equity series does not publish a separate workforce count or workforce availability estimate for 2SLGBTQIA+ employees.',
-                       '<strong>Hiring, promotion, separation and pay.</strong> The Treasury Board employment equity annual reports for 2017–2025 do not provide these workforce measures separately for 2SLGBTQIA+ employees. The staffing survey results on this page describe survey respondents, not workforce totals.',
+                   UL(['<strong>Representation.</strong> Treasury Board’s 2017 to 2025 employment equity series does not publish a separate workforce count or workforce availability estimate for 2SLGBTQIA+ employees.',
+                       '<strong>Hiring, promotion, separation and pay.</strong> The Treasury Board employment equity annual reports for 2017 to 2025 do not provide these workforce measures separately for 2SLGBTQIA+ employees. The staffing survey results on this page describe survey respondents, not workforce totals.',
                        '<strong>Executives.</strong> The 2024 survey file used here does not combine 2SLGBTQIA+ identity with executive status, so the experience of 2SLGBTQIA+ executives cannot be read from it.',
                        '<strong>Intersections.</strong> Results for 2SLGBTQIA+ employees by racial and Indigenous group are available for ten anti-racism and career questions of the 2024 survey only (see the intersections section). They are not available for harassment, discrimination, general mental health or the other survey questions, for staffing, or by organization.',
                        '<strong>Staffing by organization.</strong> The PSC open data gives staffing results by organization for 2SLGBTQIA+ respondents in 2023 and by sexual orientation and identity in 2025, but many results in small organizations are not published. The 2023 and 2025 groups are defined differently and cannot be compared directly.',
@@ -564,7 +564,7 @@ def build_pride():
 
     body = (hero(('Federal public service data', 'Données sur la fonction publique fédérale'),
                  ('2SLGBTQIA+ employees in the federal public service', 'Employés 2ELGBTQIA+ dans la fonction publique fédérale'),
-                 ('This page brings together published survey results on harassment and discrimination, careers, mental health and staffing. It includes results by organization and branch where available. Treasury Board’s 2017–2025 employment equity series does not publish a separate workforce count or workforce availability estimate for 2SLGBTQIA+ employees.',
+                 ('This page brings together published survey results on harassment and discrimination, careers, mental health and staffing. It includes results by organization and branch where available. Treasury Board’s 2017 to 2025 employment equity series does not publish a separate workforce count or workforce availability estimate for 2SLGBTQIA+ employees.',
                   'Cette page rassemble des résultats de sondages publiés sur le harcèlement et la discrimination, la carrière, la santé mentale et la dotation. Elle présente aussi des résultats par organisme et par direction générale lorsqu’ils sont disponibles. La série de 2017 à 2025 du Conseil du Trésor sur l’équité en matière d’emploi ne publie ni effectif distinct ni estimation de la disponibilité au sein de la population active pour le personnel 2ELGBTQIA+.'),
                  ('Employee survey results from 2022 and 2024. Staffing survey results from 2023 and 2025.', 'Résultats des sondages auprès des fonctionnaires de 2022 et de 2024. Résultats des sondages sur la dotation de 2023 et de 2025.'),
                  ('Read the main findings', 'Lire les principaux constats'))

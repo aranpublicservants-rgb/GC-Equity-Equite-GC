@@ -25,11 +25,19 @@ def git(*args, cwd=R):
     return subprocess.check_output(['git', *args], cwd=cwd, text=True)
 
 
-def run_audit(checkout, output):
-    p = subprocess.run([sys.executable, str(checkout / AUDIT), '--output', str(output)],
-                       cwd=checkout, text=True, capture_output=True)
-    report = json.loads(output.read_text(encoding='utf-8')) if output.exists() else None
-    return p, report
+def run_audit(checkout, output, *, baseline=None):
+    with tempfile.TemporaryDirectory(prefix='gce-drift-report-') as tmp:
+        fresh = Path(tmp) / 'report.json'
+        command = [sys.executable, str(R / AUDIT), '--output', str(fresh)]
+        if baseline is not None:
+            command += ['--baseline-checkout', str(checkout), '--baseline-commit', baseline]
+        p = subprocess.run(command, cwd=checkout, text=True, capture_output=True)
+        report = None
+        if fresh.is_file():
+            data = fresh.read_bytes()
+            report = json.loads(data)
+            output.write_bytes(data)
+        return p, report
 
 
 def signature(proc, report):
@@ -74,13 +82,19 @@ def main():
         wt = Path(tmp) / 'base'
         git('worktree', 'add', '--detach', str(wt), a.base)
         try:
-            bproc, base = run_audit(wt, out / 'base.json')
+            bproc, base = run_audit(wt, out / 'base.json', baseline=a.base)
         finally:
             git('worktree', 'remove', '--force', str(wt))
     hproc, head = run_audit(R, out / 'head.json')
 
     bsig, hsig = signature(bproc, base), signature(hproc, head)
+    if base is None or base.get('baseline') != a.base:
+        raise SystemExit(f'Cannot compare builder drift without a fresh report for the pinned base: {bsig}')
+    if head is None or head.get('baseline') != git('rev-parse', 'HEAD').strip():
+        raise SystemExit(f'Cannot compare builder drift without a fresh report for this checkout: {hsig}')
     failures, notes = [], []
+    if base.get('normalized_legacy_nrc_boundary'):
+        notes.append('The pinned base audit used only the reviewed NRC extractor correction in its disposable candidate.')
     if hsig != 'builder ok' and hsig != bsig:
         failures.append(f'New builder or guard failure. Base: {bsig}. This pull request: {hsig}.')
     elif hsig != 'builder ok':

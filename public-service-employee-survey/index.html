@@ -50,6 +50,8 @@ html:not([lang|=fr]) :is(#h-federal-survey-comparisons,.pses-federal-scope) > [l
 <p><a href="#pses-2024-career-support-by-service"><span lang="en">Compare career support and promotion opportunities by years of service</span><span lang="fr">Comparer le soutien à la carrière et les possibilités de promotion selon les années de service</span></a></p>
 <p id="pses-workload-jump"><a href="#pses-2022-23-workload"><span lang="en">2022 to 2023 workload and stress results</span><span lang="fr">Résultats sur la charge de travail et le stress (2022-2023)</span></a></p>
 <p id="pses-gc44-jump"><a href="#pses-2020-respect-by-occupation"><span lang="en">2020 respect at work by occupational group</span><span lang="fr">Respect au travail selon le groupe professionnel (2020)</span></a></p>
+<p id="pses-gc0057-jump"><a href="#pses-2020-isc-equipment-by-grade"><span lang="en">2020 tools and equipment by ISC occupational grade</span><span lang="fr">Outils et équipement à SAC selon le groupe et le niveau professionnels (2020)</span></a></p>
+<p id="pses-gc0054-jump"><a href="#pses-2022-isc-career-by-service"><span lang="en">2022 career support by years of federal service at ISC</span><span lang="fr">Soutien à la carrière à SAC selon les années de service à la fonction publique fédérale (2022)</span></a></p>
 <p id="status" role="status" data-t="loading">Loading results…</p>
 <section id="history" aria-labelledby="h-history"><h2 id="h-history" data-t="history">Results over time</h2>
 <p><label for="hgroup" data-t="group">Employee group</label> <select id="hgroup"></select></p><div id="history-out"></div></section>
@@ -406,6 +408,28 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
 <p><span lang="en">Source: Treasury Board of Canada Secretariat, Public Service Employee Survey, 2020, Subset 4.</span><span lang="fr">Source : Secrétariat du Conseil du Trésor du Canada, Sondage auprès des fonctionnaires fédéraux de 2020, sous-ensemble 4.</span> <a lang="en" href="https://open.canada.ca/data/en/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/39f42f93-8ea4-4de2-b4d2-174b6b31e412">Original data</a><a lang="fr" href="https://ouvert.canada.ca/data/fr/dataset/4301f4bb-1daa-4b50-afab-d1193b5d2284/resource/39f42f93-8ea4-4de2-b4d2-174b6b31e412">Données originales</a></p>
 <script type="module" src="../assets/pses-gc0044-respect.js"></script>
 </section>
+<section id="pses-2020-isc-equipment-by-grade" class="gce-survey-theme" aria-labelledby="isc-grade-q01-title">
+<style>html[lang|=fr] #pses-2020-isc-equipment-by-grade [lang|=en],html:not([lang|=fr]) #pses-2020-isc-equipment-by-grade [lang|=fr],html[lang|=fr] #pses-gc0057-jump [lang|=en],html:not([lang|=fr]) #pses-gc0057-jump [lang|=fr]{display:none}#pses-2020-isc-equipment-by-grade select{max-inline-size:100%}</style>
+<h2 id="isc-grade-q01-title"><span lang="en">Tools and equipment by ISC occupational grade, 2020</span><span lang="fr">Outils et équipement à SAC selon le groupe et le niveau professionnels, 2020</span></h2>
+<p><span lang="en">Compare what employees at Indigenous Services Canada reported in response to one survey question about having the tools, technology and equipment needed for their work. These are 2020 responses, not headcounts or current results.</span><span lang="fr">Comparez les réponses du personnel de Services aux Autochtones Canada à une question sur les outils, la technologie et l’équipement nécessaires au travail. Ce sont des réponses de 2020, non des effectifs ni des résultats actuels.</span></p>
+<button type="button" data-isc-grade-load hidden><span lang="en">Show grade results</span><span lang="fr">Afficher les résultats par niveau</span></button>
+<p data-isc-grade-status role="status"></p><div data-isc-grade-results></div>
+<p><a href="https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%204%20-%202022_2023%20PSES%20open%20dataset%20historical%20-%20with%20labels_Sous-ensemble%204%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20historique%20du%20SAFF%20de%202022_23.csv"><span lang="en">Download the full official 2022–23 historical archive (CSV, about 1.6 GB)</span><span lang="fr">Télécharger l’archive historique officielle complète de 2022-2023 (CSV, environ 1,6 Go)</span></a></p>
+<script src="../assets/pses-gc0057-isc-grade.js" defer></script>
+</section>
+<section id="pses-2022-isc-career-by-service" class="gce-survey-theme" aria-labelledby="isc-career-tenure-title">
+<style>html[lang|=fr] #pses-2022-isc-career-by-service [lang|=en],html:not([lang|=fr]) #pses-2022-isc-career-by-service [lang|=fr],html[lang|=fr] #pses-gc0054-jump [lang|=en],html:not([lang|=fr]) #pses-gc0054-jump [lang|=fr]{display:none}#pses-2022-isc-career-by-service select{max-inline-size:100%}</style>
+<h2 id="isc-career-tenure-title"><span lang="en">Career support by years of federal service at ISC, 2022</span><span lang="fr">Soutien à la carrière selon les années de service à la fonction publique fédérale, SAC, 2022</span></h2>
+<p><span lang="en">See how ISC employees with different lengths of federal service answered questions about supervisor support, career development and promotion opportunities. These are 2022 survey responses, not counts of promotions. The optional public service comparison includes ISC.</span><span lang="fr">Voyez comment le personnel de SAC a répondu aux questions sur le soutien du superviseur, le perfectionnement et les possibilités de promotion, selon les années de service à la fonction publique fédérale. Ce sont des réponses au sondage de 2022, non des nombres de promotions. La comparaison facultative avec la fonction publique comprend SAC.</span></p>
+<button type="button" data-tenure-load hidden><span lang="en">Show ISC results</span><span lang="fr">Afficher les résultats de SAC</span></button>
+<button type="button" data-tenure-compare hidden><span lang="en">Add the public service comparison</span><span lang="fr">Ajouter la comparaison avec la fonction publique</span></button>
+<div data-tenure-controls hidden><label><span lang="en">Survey question</span><span lang="fr">Question du sondage</span> <select data-tenure-question><option value="Q27">Supervisor supports career goals</option><option value="Q42">Employer supports career development</option><option value="Q44">Perceived promotion opportunities</option></select></label></div>
+<p data-tenure-status role="status"></p><div data-tenure-results></div>
+<p><a href="https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%202%20-%202022_2023%20PSES%20open%20dataset%20-%20with%20labels_Sous-ensemble%202%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20du%20SAFF%20de%202022_23.csv"><span lang="en">Download the full official data for Subset 2 (CSV, about 522 MB)</span><span lang="fr">Télécharger les données officielles complètes du sous-ensemble 2 (CSV, environ 522 Mo)</span></a></p>
+<script src="../assets/pses-gc0054-isc-career-tenure.js" defer></script>
+</section>
+
+
 <section id="sources" aria-labelledby="h-sources"><h2 id="h-sources" data-t="read">How to read these results, and sources</h2>
 <ul>
 <li data-t="r1">Percentages are copied from the Treasury Board of Canada Secretariat open data. Response counts are shown as published.</li>
@@ -438,6 +462,16 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
 <p lang="fr">Q45. J&#x27;estime avoir des possibilités d&#x27;obtenir une promotion au sein de mon ministère ou organisme, compte tenu de ma scolarité, de mes compétences et de mon expérience.</p>
 </details>
 </section>
+<section id="pses-2022-isc-work-arrangement" class="gce-survey-theme" aria-labelledby="isc-work-arrangement-title">
+<style>html[lang|=fr] #pses-2022-isc-work-arrangement [lang|=en],html:not([lang|=fr]) #pses-2022-isc-work-arrangement [lang|=fr]{display:none}</style>
+<h2 id="isc-work-arrangement-title"><span lang="en">Career concerns by work arrangement at ISC, 2022</span><span lang="fr">Préoccupations liées à la carrière selon la modalité de travail à SAC, 2022</span></h2>
+<p><span lang="en">See who agreed they might miss career opportunities if they spent less time on-site than others. These are survey responses, not promotion outcomes or evidence that work location caused a difference. Response counts are published and rounded; they are not employee headcounts. An unpublished result is not zero.</span><span lang="fr">Voyez la part des répondants qui craignaient de manquer des possibilités d’emploi s’ils passaient moins de temps sur place que d’autres. Il s’agit de réponses au sondage, non de promotions ni d’une preuve que le lieu de travail a causé un écart. Les nombres de réponses sont publiés et arrondis; ce ne sont pas des effectifs. Un résultat non publié ne vaut pas zéro.</span></p>
+<button type="button" data-wa-load hidden><span lang="en">Show results</span><span lang="fr">Afficher les résultats</span></button>
+<p data-wa-status role="status"></p><div data-wa-results></div>
+<p><a href="https://www.canada.ca/content/dam/tbs-sct/documents/datasets/pses-2022-23/Subset%205%20-%202022_2023%20PSES%20open%20dataset%20-%20with%20labels_Sous-ensemble%205%20-%20Ensemble%20de%20donn%C3%A9es%20ouvertes%20du%20SAFF%20de%202022_23.csv"><span lang="en">Download the full official historical data file (CSV, about 997 MB)</span><span lang="fr">Télécharger le fichier officiel complet de données historiques (CSV, environ 997 Mo)</span></a></p>
+<script type="module" src="../assets/pses-gc0058-isc-work-arrangement.mjs"></script>
+</section>
+
 <section id="wave8-pses-data">
   <style>
     #wave8-pses-data [hidden]{display:none!important}

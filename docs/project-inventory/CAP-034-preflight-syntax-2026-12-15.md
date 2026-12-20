@@ -1,0 +1,5 @@
+# CAP-034: earlier syntax diagnostics and smoke trigger coverage
+
+Base 06daedbe0fc1b3376d879fb2fc200332f983f2e1. Preflight previously syntax-checked changed JavaScript and JSON but not Python or shell source. Browser smoke did not explicitly cover .mjs, .cjs, scripts/** or _config.yml changes. Add syntax-only checks without executing changed source; preserve regular-file and repository-boundary validation, strict JSON numeric handling, Node syntax checks, department contract and deep builder drift checks. Eight isolated regression cases run before changed-file preflight. Expand smoke triggers without removing any existing trigger, test, step or acceptance threshold. No changes to pages, datasets, accessibility or design.
+
+The existing #349 cancellation pilot, #1205 diagnostics and #1239 release safety work remain separate. #229 is the existing dependency-version update; it touches both workflow files but must be reconciled separately, not combined here. Verify all candidate CI and confirm trigger coverage before release. No runtime savings claimed without measurement. No branch-protection change.
