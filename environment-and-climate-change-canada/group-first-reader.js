@@ -35,7 +35,17 @@ function createECCCAdapter(profile, partition, model){
   }
   return out;
  }
- return {rows,choices};
+ function workforceHistory(key,lang='en'){
+  if(!has(REP,key))return [];
+  const series=profile.representation[REP[key]];
+  if(!series)return [];
+  const fr=lang==='fr';
+  return Object.keys(series).filter(year=>/^20(1[7-9]|2[0-4])$/.test(year)).sort().map(year=>{
+   const [total,employees,share]=series[year];
+   return {topic:'workforce',id:'REP-HISTORY',year,label:fr?'Part de l’effectif visé par l’équité en emploi (historique)':'Share of the employment equity workforce (historical)',value:n(share),base:n(employees),population:n(total)==null?null:(fr?'Effectif total visé : ':'Total employment equity workforce: ')+new Intl.NumberFormat(fr?'fr-CA':'en-CA').format(n(total)),comparator:null,comparisonKind:'not-applicable-historical-representation',source:model.sources.tbs,unit:'percent',baseKind:'published-employee-count'};
+  });
+ }
+ return {rows,choices,workforceHistory};
 }
 if(typeof module==='object')module.exports={createECCCAdapter};
 
@@ -98,7 +108,8 @@ if(typeof document!=='undefined')(()=>{
    const fr=r.dataset.ecccReader==='fr',l=fr?'fr':'en',L=(e,f)=>fr?f:e;
    const group=r.querySelector('[data-eccc-group]'),filter=r.querySelector('[data-eccc-topic]'),status=r.querySelector('[role=status]'),wrapper=r.querySelector('[data-eccc-result]'),button=r.querySelector('[data-eccc-download]');
    group.value=key;filter.value=topic;
-   const all=adapter.rows(key,l),rows=all.filter(x=>topic==='all'||topic==='key'&&primary.has(x.id)||x.topic===topic);
+   const all=adapter.rows(key,l),baseRows=all.filter(x=>topic==='all'||topic==='key'&&primary.has(x.id)||x.topic===topic);
+   const rows=topic==='workforce'?[...baseRows,...adapter.workforceHistory(key,l)]:baseRows;
    const number=new Intl.NumberFormat(l==='fr'?'fr-CA':'en-CA',{maximumFractionDigits:1}), val=(x,unit)=>x==null?L('Not published','Non publié'):number.format(x)+(unit==='percent'?L('%',' %'):'');
    const table=el('table');table.dataset.gceLocal='1';table.setAttribute('data-no-visual','');
    const caption=el('caption',group.selectedOptions[0].text+' · '+L('published results','résultats publiés'));
@@ -113,10 +124,10 @@ if(typeof document!=='undefined')(()=>{
      const result=tr.insertCell();result.append(val(row.value,row.unit));
      if(row.unit==='percent'&&row.value!=null&&row.value>=0&&row.value<=100){const bar=el('meter');bar.min=0;bar.max=100;bar.value=row.value;bar.setAttribute('aria-hidden','true');result.append(el('br'),bar);}
      if(row.base!=null)result.append(el('br'),el('small',(row.baseKind==='rounded-question-responses'?L('Rounded responses: ','Réponses arrondies : '):L('Published employees: ','Effectif publié : '))+number.format(row.base)));
-     if(row.population)result.append(el('br'),el('small',row.population+' · '+L('Weighted result','Résultat pondéré')));
+     if(row.population)result.append(el('br'),el('small',row.id==='REP-HISTORY'?row.population:row.population+' · '+L('Weighted result','Résultat pondéré')));
      const cmp=tr.insertCell();
      const meaning=row.comparisonKind==='workforce-availability'?L('Workforce availability','Disponibilité de la main-d’œuvre'):L('All eligible Environment and Climate Change Canada respondents','Ensemble des répondants admissibles d’Environnement et Changement climatique Canada');
-     cmp.append(key==='all'?L('Not applicable','Sans objet'):val(row.comparator,row.unit));
+     cmp.append(key==='all'||row.id==='REP-HISTORY'?L('Not applicable','Sans objet'):val(row.comparator,row.unit));
      if(key!=='all'&&row.comparator!=null)cmp.append(el('br'),el('small',meaning));
     }
    }
