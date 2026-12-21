@@ -363,15 +363,45 @@
           "Les proportions sont exprimées en fractions (0,544 correspond à 54,4 %). Les nombres pondérés tiennent compte de la non-réponse et sont des estimations arrondies, et non des effectifs ou des dénominateurs exacts. La CFP publie les résultats comptant au moins 10 réponses valides non pondérées; une valeur absente n’est pas un zéro."
         ]
       }
+    },
+    {
+      "canonical_id": "GC-0127",
+      "public_path": "GC-0127-SNPS-2023-region-federal-20261220-v1.csv",
+      "sha256": "e2348bc50974c45c894465302ea1cde8517e1498b14eb4a291ae13496fa9aac8",
+      "byte_count": 702655,
+      "observation_count": 4159,
+      "title_en": "2023 Staffing and Non-Partisanship Survey: federal public service results by region",
+      "title_fr": "Sondage sur la dotation et l’impartialité politique de 2023 : résultats de la fonction publique fédérale selon la région",
+      "asset_class": "structured_data",
+      "format": "csv",
+      "ai_studio_ready": "yes",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039",
+        "publisher_csv": "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/cdabf3bd-cfca-42b0-a58f-1d963a1af5ec",
+        "publisher_resource_fr": "https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/cdabf3bd-cfca-42b0-a58f-1d963a1af5ec",
+        "methodology_en": "https://www.canada.ca/en/public-service-commission/services/publications/open-info/snps-data-release-supporting-documentation.html",
+        "methodology_fr": "https://www.canada.ca/fr/commission-fonction-publique/services/publications/open-info/snps-publication-donnees-document-appui.html"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "National survey estimates by published region, not department results, headcounts, or staffing outcomes. Preserve the published region names; do not match them to employer or workplace geography.",
+          "Compare only the same question, response and eligible group. Shares are fractions (0.544 means 54.4%). Weighted respondent counts are rounded estimates, not unweighted sample counts, unique people or exact denominators. The PSC requires at least 10 valid unweighted responses to publish. Missing results are not zero."
+        ],
+        "fr": [
+          "Estimations nationales du sondage par région publiée, et non des résultats ministériels, des effectifs ou des résultats de dotation. Conserver les noms de régions publiés sans les apparier à des employeurs ou à des lieux de travail.",
+          "Comparer seulement la même question, la même réponse et le même groupe admissible. Les proportions sont exprimées en fractions (0,544 correspond à 54,4 %). Les nombres pondérés sont des estimations arrondies, et non des tailles d’échantillon non pondérées, des nombres de personnes distinctes ou des dénominateurs exacts. La CFP exige au moins 10 réponses valides non pondérées pour publier un résultat. Une valeur absente n’est pas un zéro."
+        ]
+      }
     }
   ],
   "summary": {
-    "total_items": 11,
+    "total_items": 12,
     "by_asset_class": {
-      "structured_data": 11
+      "structured_data": 12
     },
     "by_ai_studio_ready": {
-      "yes": 11
+      "yes": 12
     }
   }
 }
