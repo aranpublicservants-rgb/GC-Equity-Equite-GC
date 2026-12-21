@@ -459,15 +459,42 @@
           "Conserver « Je préfère ne pas répondre » et « Je ne sais pas » comme réponses distinctes, et non comme groupes d’état matrimonial."
         ]
       }
+    },
+    {
+      "canonical_id": "GC-0211",
+      "public_path": "GC-0211-PSC-AR1CC-legacy-staffing-public-v1.csv",
+      "sha256": "6d1e7da6b59cf3b2775ab1e7f94fe0f6171498b8f1aa46c97a47f81333f4d841",
+      "byte_count": 966116,
+      "observation_count": 4279,
+      "title_en": "Historical federal hiring and staffing activities by organization and region, 2015–16 to 2017–18",
+      "title_fr": "Activités historiques d’embauche et de dotation dans la fonction publique fédérale selon l’organisation et la région, de 2015-2016 à 2017-2018",
+      "asset_class": "structured_data",
+      "format": "csv",
+      "ai_studio_ready": "yes",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
+        "publisher_csv": "https://www.canada.ca/content/dam/psc-cfp/documents/data-donnees/ar-ra/2016/staff-dot/CFPPSC_AR1CC.csv"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "Counts of hiring and staffing activities under the Public Service Employment Act by published organization and region. This is the historical AR1CC edition through March 2018, not current staffing, distinct individuals, hiring rates or employment equity outcomes.",
+          "Keep published bilingual organization and region labels separate; do not match organization keys across sources or splice with the modern AR1GG file. Only the internal route column was removed. Fiscal-year labels use hyphens in place of publisher underscores; published values are unchanged."
+        ],
+        "fr": [
+          "Nombre d’activités d’embauche et de dotation assujetties à la Loi sur l’emploi dans la fonction publique, selon l’organisation et la région publiées. Il s’agit de la série historique AR1CC jusqu’en mars 2018, et non de la dotation actuelle, du nombre de personnes distinctes, de taux d’embauche ou de résultats en matière d’équité en emploi.",
+          "Conserver séparément les libellés bilingues publiés pour les organisations et les régions. Ne pas apparier les organisations entre sources ni prolonger cette série avec le fichier récent AR1GG. Seule la colonne interne de routage a été retirée. Les années utilisent des traits d’union à la place des traits de soulignement de la source; les valeurs publiées restent inchangées."
+        ]
+      }
     }
   ],
   "summary": {
-    "total_items": 14,
+    "total_items": 15,
     "by_asset_class": {
-      "structured_data": 14
+      "structured_data": 15
     },
     "by_ai_studio_ready": {
-      "yes": 14
+      "yes": 15
     }
   }
 }

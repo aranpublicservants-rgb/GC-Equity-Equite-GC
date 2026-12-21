@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.3",
+  "update_id": "public-20261221-10",
+  "previous_update": "ai-studio-incremental-update-20261221-09.txt",
+  "catalogue": "ai-studio-catalog.json",
+  "catalogue_sha256": "2019cd05648743a04ea2640136c543871ee98c9c702e76712cd4f7a1205c0709",
+  "added": [
+    {
+      "canonical_id": "GC-0211",
+      "public_path": "GC-0211-PSC-AR1CC-legacy-staffing-public-v1.csv",
+      "sha256": "6d1e7da6b59cf3b2775ab1e7f94fe0f6171498b8f1aa46c97a47f81333f4d841",
+      "byte_count": 966116,
+      "observation_count": 4279
+    }
+  ],
+  "updated": [],
+  "removed": []
+}
