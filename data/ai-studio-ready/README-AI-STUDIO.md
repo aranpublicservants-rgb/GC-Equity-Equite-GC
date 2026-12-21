@@ -27,3 +27,9 @@ GC-0140 et GC-0142 présentent des estimations nationales de réponses au sondag
 GC-0214 counts student hiring activities, not distinct people or equity outcomes. Keep publisher organization labels separate and do not use them to join datasets.
 
 GC-0214 compte les activités d’embauche étudiante, et non les personnes distinctes ou les résultats en matière d’équité. Conserver séparément les noms publiés des organisations et ne pas les utiliser pour relier des ensembles de données.
+
+### Hiring activities by age / Activités d’embauche selon l’âge
+
+GC-0230 counts activities, not people or rates. Show April to September 2026 separately from completed years; do not annualize the partial period. Keep published totals and averages separate from organization counts.
+
+GC-0230 compte des activités, et non des personnes ou des taux. Présenter avril à septembre 2026 séparément des exercices terminés; ne pas annualiser la période partielle. Présenter les totaux et moyennes publiés séparément des nombres par organisation.

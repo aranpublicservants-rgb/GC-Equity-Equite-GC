@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.3",
+  "update_id": "public-20261221-05",
+  "previous_update": "ai-studio-incremental-update-20261221-04.txt",
+  "catalogue": "ai-studio-catalog.json",
+  "catalogue_sha256": "11f7276a5f3583c95346afc3f6ed714033bfa660f92f89fcdce51a1e6038e114",
+  "added": [
+    {
+      "canonical_id": "GC-0230",
+      "public_path": "GC-0230-PSC-hiring-by-age-public-v1.csv",
+      "sha256": "81bf1d28303e6ab43e7178d7c49c6e138bc874ea004ac1dabdc4e3fe522c3d96",
+      "byte_count": 3435252,
+      "observation_count": 15756
+    }
+  ],
+  "updated": [],
+  "removed": []
+}

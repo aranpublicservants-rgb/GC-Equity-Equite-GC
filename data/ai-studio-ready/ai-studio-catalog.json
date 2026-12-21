@@ -269,15 +269,46 @@
           "Cette version retire le champ de chemin d’accès aux pages du projet. Les 4 206 lignes correspondent à la publication bilingue AR1FF de la Commission de la fonction publique pour chaque champ conservé."
         ]
       }
+    },
+    {
+      "canonical_id": "GC-0230",
+      "public_path": "GC-0230-PSC-hiring-by-age-public-v1.csv",
+      "sha256": "81bf1d28303e6ab43e7178d7c49c6e138bc874ea004ac1dabdc4e3fe522c3d96",
+      "byte_count": 3435252,
+      "observation_count": 15756,
+      "title_en": "Federal public service hiring activities by age group and organization",
+      "title_fr": "Activités d’embauche dans la fonction publique fédérale selon le groupe d’âge et l’organisation",
+      "asset_class": "structured_data",
+      "format": "csv",
+      "ai_studio_ready": "yes",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
+        "publisher_csv": "https://open.canada.ca/data/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c/resource/0c1b0f39-adbe-4fe4-8aa6-1d97cdf1dfb3/download/demo_age.csv"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "Counts of staffing activities under the Public Service Employment Act, not distinct people or hiring rates. Students are excluded. Age groups are under 35 and 35 or older.",
+          "Show the 2026–27 Q2 fiscal-year-to-date results (April 1 to September 30, 2026) separately from completed years. Do not annualize the partial figures, treat them as full-year results, or divide by March 31 workforce counts.",
+          "Keep the published public service total and each published average separate from organization counts. Do not sum or reconstruct benchmarks. Preserve employer labels as published; never use them to join sources. A published zero is not the same as an absent combination.",
+          "This copy removes the project’s organization route column. Publisher labels and values are unchanged."
+        ],
+        "fr": [
+          "Nombre d’activités de dotation assujetties à la Loi sur l’emploi dans la fonction publique, et non de personnes distinctes ni de taux d’embauche. Les étudiants sont exclus. Les groupes sont les moins de 35 ans et les 35 ans ou plus.",
+          "Afficher le cumul au T2 de 2026–2027 (du 1er avril au 30 septembre 2026) séparément des exercices terminés. Ne pas annualiser ces chiffres partiels, les traiter comme des résultats annuels ni les diviser par les effectifs au 31 mars.",
+          "Présenter le total de la fonction publique et chaque moyenne publiée séparément des nombres par organisation. Ne pas additionner ni reconstituer les valeurs de référence. Conserver les noms d’employeurs publiés, sans les utiliser pour relier les sources. Un zéro publié se distingue d’une combinaison absente.",
+          "Cette copie retire la colonne de routage du projet. Les libellés et les valeurs de la source restent inchangés."
+        ]
+      }
     }
   ],
   "summary": {
-    "total_items": 8,
+    "total_items": 9,
     "by_asset_class": {
-      "structured_data": 8
+      "structured_data": 9
     },
     "by_ai_studio_ready": {
-      "yes": 8
+      "yes": 9
     }
   }
 }
