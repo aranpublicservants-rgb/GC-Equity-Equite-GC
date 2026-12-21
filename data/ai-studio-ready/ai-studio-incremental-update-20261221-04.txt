@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.3",
+  "update_id": "public-20261221-04",
+  "previous_update": "ai-studio-incremental-update-20261221-03.txt",
+  "catalogue": "ai-studio-catalog.json",
+  "catalogue_sha256": "298f1323b83a91bc4418d1273027b72290e95ed8204f7a4093b63f1709d093e9",
+  "added": [
+    {
+      "canonical_id": "GC-0214",
+      "public_path": "GC-0214-PSC-ar1ff-student-hiring-public-v1.csv",
+      "sha256": "3504cf32e15d96b6999a35b266e441373a6319bcffdcf134091d98cc34b5bb30",
+      "byte_count": 577439,
+      "observation_count": 4206
+    }
+  ],
+  "updated": [],
+  "removed": []
+}

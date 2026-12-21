@@ -237,15 +237,47 @@
           "Utiliser question_code avec le même libellé bilingue publié et la même population admissible. La collecte du sondage s’est déroulée du 20 septembre au 17 novembre 2023."
         ]
       }
+    },
+    {
+      "canonical_id": "GC-0214",
+      "public_path": "GC-0214-PSC-ar1ff-student-hiring-public-v1.csv",
+      "sha256": "3504cf32e15d96b6999a35b266e441373a6319bcffdcf134091d98cc34b5bb30",
+      "byte_count": 577439,
+      "observation_count": 4206,
+      "title_en": "Public Service Commission: student hiring activity by organization, region and program",
+      "title_fr": "Commission de la fonction publique : activité d’embauche d’étudiants selon l’organisation, la région et le programme",
+      "asset_class": "structured_data",
+      "format": "csv",
+      "ai_studio_ready": "yes",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
+        "publisher_csv": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/4ae8e18c-3bfe-4386-ac13-c270a1067513/download/ar1ff.csv",
+        "publisher_resource_fr": "https://ouvert.canada.ca/data/fr/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/4ae8e18c-3bfe-4386-ac13-c270a1067513"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "Counts describe student hiring activity for fiscal years 2017–18 through 2024–25. They are not counts of unique employees, total staffing activity, representation or employment equity outcomes.",
+          "Keep students separate from employment equity groups. Present as a standalone student hiring view by fiscal year, source organization, source region and program. Treat Unknown as a published region label, not as zero or as a named region.",
+          "Preserve exact English and French organization labels as distinct source labels. No aliases, shared page routes, organization joins, cross-source correlations or inferred comparators. An absent row is not zero.",
+          "This projection removes the project’s organization route field. All 4,206 rows match the Public Service Commission’s bilingual AR1FF publication for every retained field."
+        ],
+        "fr": [
+          "Ces nombres décrivent l’activité d’embauche d’étudiants pour les exercices 2017–2018 à 2024–2025. Il ne s’agit ni de nombres de personnes distinctes, ni de totaux de dotation, ni de mesures de représentation ou d’équité en matière d’emploi.",
+          "Présenter les étudiants séparément des groupes visés par l’équité en matière d’emploi. Utiliser une vue distincte par exercice, organisation et région telles que publiées, et programme. Conserver la catégorie publiée Inconnu : ce n’est ni un zéro ni une région nommée.",
+          "Conserver séparément les noms exacts d’organisations publiés en français et en anglais. Ne pas utiliser d’alias ou de chemin commun de page, apparier les organisations, calculer des corrélations entre sources ni inférer de comparateurs. L’absence d’une ligne ne signifie pas zéro.",
+          "Cette version retire le champ de chemin d’accès aux pages du projet. Les 4 206 lignes correspondent à la publication bilingue AR1FF de la Commission de la fonction publique pour chaque champ conservé."
+        ]
+      }
     }
   ],
   "summary": {
-    "total_items": 7,
+    "total_items": 8,
     "by_asset_class": {
-      "structured_data": 7
+      "structured_data": 8
     },
     "by_ai_studio_ready": {
-      "yes": 7
+      "yes": 8
     }
   }
 }
