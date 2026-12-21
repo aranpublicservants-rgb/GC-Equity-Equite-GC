@@ -300,15 +300,46 @@
           "Cette copie retire la colonne de routage du projet. Les libellés et les valeurs de la source restent inchangés."
         ]
       }
+    },
+    {
+      "canonical_id": "GC-0233",
+      "public_path": "GC-0233-PSC-hiring-by-occupation-public-v1.csv",
+      "sha256": "b90f94a44bce107becb03e57e8ccf59c374b9babbe6f7feb81a500e90f131ecb",
+      "byte_count": 5318003,
+      "observation_count": 28912,
+      "title_en": "Federal public service hiring activities by occupational group and organization",
+      "title_fr": "Activités d’embauche dans la fonction publique fédérale selon le groupe professionnel et l’organisation",
+      "asset_class": "structured_data",
+      "format": "csv",
+      "ai_studio_ready": "yes",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c",
+        "publisher_csv": "https://open.canada.ca/data/dataset/26ffad36-ca9b-431c-8f6d-a6df02665e2c/resource/ba48f743-388d-46de-ac6b-4d1a3bc47806/download/demo_group.csv"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "Counts of hiring activities under the Public Service Employment Act, not distinct people or employment equity outcomes. Preserve all six published hiring types and the original bilingual occupation and organization labels. Do not use organization labels to join sources.",
+          "Separate 2026-2027 Q2 year to date (April 1 to September 30, 2026; December 2 edition) from completed years. Do not annualize these figures or treat them as a full year. Use 2025-2026 as the default complete year.",
+          "Each organization and year shows its main occupational groups by code; a missing code can be in Other. A published zero is a genuine zero, not an absent combination.",
+          "Use Public Service - Total as published, not a sum of organization rows. Treat Public Service - Average, Micro - Average, Small - Average, Medium - Average and Large - Average as separate publisher comparators with undocumented calculation methods. Never add them to totals. Only the internal project route column was removed."
+        ],
+        "fr": [
+          "Nombre d’activités d’embauche assujetties à la Loi sur l’emploi dans la fonction publique, et non de personnes distinctes ni de résultats en matière d’équité en emploi. Conserver les six types d’embauche et les libellés bilingues publiés. Ne pas utiliser les noms des organisations pour relier des sources.",
+          "Présenter séparément 2026-2027, cumul au T2 (du 1er avril au 30 septembre 2026; édition du 2 décembre). Ne pas annualiser ces chiffres ni les traiter comme un exercice complet. Par défaut, afficher le dernier exercice complet, 2025-2026.",
+          "Pour chaque organisation et exercice, la source présente les principaux groupes professionnels par code. Un code absent peut être compris dans Autre (Other dans la source). Un zéro publié est une valeur réelle, et non une combinaison absente.",
+          "Utiliser Fonction Publique - Total tel que publié, sans additionner les lignes par organisation. Présenter Fonction Publique - Moyenne, Micro - Moyenne, Petite - Moyenne, Moyenne - Moyenne et Large - Moyenne séparément comme points de comparaison; leur mode de calcul n’est pas documenté. Ne pas les ajouter aux totaux. Seule la colonne interne de routage a été retirée."
+        ]
+      }
     }
   ],
   "summary": {
-    "total_items": 9,
+    "total_items": 10,
     "by_asset_class": {
-      "structured_data": 9
+      "structured_data": 10
     },
     "by_ai_studio_ready": {
-      "yes": 9
+      "yes": 10
     }
   }
 }
