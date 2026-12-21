@@ -348,6 +348,7 @@ b002c2eeb5f3bd19ab0d653c80c681db75b3a7ff3a9eb5bde84bc10f3fff087f  data/accessibi
 c04f5bd678519e4fb28f85c16799579e47b60aaf92338aada1e742196312cccf  data/accessibility-evidence/source-text/tbs-accessibility-plan-appendix-b-fr.txt
 2f6465e6dee69a1add6253f4197def6c535176c3aa28742c7eaded64134eb134  data/accessibility-evidence/tbs-accessibility-plan/tbs-accessibility-plan-2022-25-appendix-b-en.csv
 dd2b81fa98cf58055d382064b3b84700c137ba9543a2fb56d188c2f85339aee9  data/accessibility-evidence/tbs-accessibility-plan/tbs-accessibility-plan-2022-25-appendix-b-fr.csv
+e2348bc50974c45c894465302ea1cde8517e1498b14eb4a291ae13496fa9aac8  data/ai-studio-ready/GC-0127-SNPS-2023-region-federal-20261220-v1.csv
 02554738f713e18325d5fe4671b3743d34c3ea7ef7b3afda3d5cbfb59fbc80c2  data/ai-studio-ready/GC-0139-SNPS-2023-religion-federal-20261220-v1.csv
 3d4894202a3fd426bf10ceb5bf45233602ffb0119e44066d366cb55564e6ca31  data/ai-studio-ready/GC-0140-SNPS-2023-visible-minority-subgroups-federal-20261220-v1.csv
 ef61ddcd109008be5588ffd5c2b420a3b5cff3e00a4a46ec98cf3ffbd7643bdc  data/ai-studio-ready/GC-0142-SNPS-2023-disability-types-federal-20261220-v1.csv
@@ -359,8 +360,8 @@ b90f94a44bce107becb03e57e8ccf59c374b9babbe6f7feb81a500e90f131ecb  data/ai-studio
 bf6611be753c7371adf480ec8cc274baa8e85b09ea4495e0ebc906665a045137  data/ai-studio-ready/GC-0270-TBS-FPS-population-by-department-or-agency-bilingual-2010-2026-20261220-v1.csv
 e1e8d6e218b1b3c067eddbbca7f6a79624a2afc072b00bc38c0cc3c801079c46  data/ai-studio-ready/GC-0274-TBS-FPS-population-by-department-and-province-bilingual-2010-2026-20261220-v1.csv
 44f544a9773e54a8747d4f767656a31da02e8351b1993f8f9b677b8aeb270847  data/ai-studio-ready/GC-0284-TBS-FPS-population-by-province-and-tenure-bilingual-2010-2026-20261220-v1.csv
-9a5fa30e985c6576586773067c1b2a1cfc6b475d266332ca2d0a4bc6af36e8b6  data/ai-studio-ready/README-AI-STUDIO.md
-3d66b45c69f6ac60aabceea2fa6ca2e2edfcb3a5158b670e80cf35ba90a3de38  data/ai-studio-ready/ai-studio-catalog.json
+13ee598f32c02786baba89c0c3cb8178ad857e03378fd4afe064707927bdda39  data/ai-studio-ready/README-AI-STUDIO.md
+7f02fd4ecc657740b7620c9c08b3f6b24bd376ccf5cb3dba6963594269782a38  data/ai-studio-ready/ai-studio-catalog.json
 de8aee7bc5059b7fd8fa1dc0e229a42cece9b4ba3dfe7d4edb52431be1be0ad3  data/ai-studio-ready/ai-studio-incremental-update-20261221-01.txt
 57b149bb7136e8574ecc0d61821d80c9486d8a4cb01b4e399b4127751d05d793  data/ai-studio-ready/ai-studio-incremental-update-20261221-02.txt
 d8d4aa54f505c95cb932aa5f514514d2111d064fd38ea4bdf6e0d6bb1b64d9b5  data/ai-studio-ready/ai-studio-incremental-update-20261221-03.txt
@@ -368,6 +369,7 @@ d8d4aa54f505c95cb932aa5f514514d2111d064fd38ea4bdf6e0d6bb1b64d9b5  data/ai-studio
 8fb2aa685f57134d1215851a4cced4834f622bf463e379b51c5d59ebc853d8e6  data/ai-studio-ready/ai-studio-incremental-update-20261221-05.txt
 1e6f0e7134f8d6168f9509626f082c8ede0c3a132fd8ed0fe7ad344a45e926e5  data/ai-studio-ready/ai-studio-incremental-update-20261221-06.txt
 fde70a523e0129246455d9dd42f7dcc944ef7dbaaad9e7f257cd0d039f8e07b8  data/ai-studio-ready/ai-studio-incremental-update-20261221-07.txt
+f94044f6027e7bf33c3d3f5a649bdb107db31142c8dd62720c73781f5766a121  data/ai-studio-ready/ai-studio-incremental-update-20261221-08.txt
 4548d502e249bc067e99bac92fcf0092c97c946cca271ab8dc28c1280e128bb9  data/barrier-finder/journey-2024-25.csv
 b0e08d454606dcf6b0fc140f4cd922962b0bfc943e00aed4d9a6e02c34d7e8f7  data/barrier-finder/journey-2024-25.json
 6cfc9cc9196a4c406031ade8c6802e8d541e5883bed8413e78e1cde0e621a767  data/call-to-action-comparisons.json

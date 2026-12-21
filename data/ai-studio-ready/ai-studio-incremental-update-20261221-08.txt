@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.3",
+  "update_id": "public-20261221-08",
+  "previous_update": "ai-studio-incremental-update-20261221-07.txt",
+  "catalogue": "ai-studio-catalog.json",
+  "catalogue_sha256": "7f02fd4ecc657740b7620c9c08b3f6b24bd376ccf5cb3dba6963594269782a38",
+  "added": [
+    {
+      "canonical_id": "GC-0127",
+      "public_path": "GC-0127-SNPS-2023-region-federal-20261220-v1.csv",
+      "sha256": "e2348bc50974c45c894465302ea1cde8517e1498b14eb4a291ae13496fa9aac8",
+      "byte_count": 702655,
+      "observation_count": 4159
+    }
+  ],
+  "updated": [],
+  "removed": []
+}
