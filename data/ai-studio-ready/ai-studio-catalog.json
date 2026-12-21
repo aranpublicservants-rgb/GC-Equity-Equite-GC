@@ -57,15 +57,129 @@
           "Mise en garde sur les petits nombres pour les territoires, l’Île-du-Prince-Édouard et l’extérieur du Canada : le fichier ne fournit aucun nombre; les variations d’une année à l’autre peuvent donc refléter un petit nombre de nominations."
         ]
       }
+    },
+    {
+      "canonical_id": "GC-0270",
+      "title_en": "Federal public service statistics - Population by department or agency, March 2010 to March 2026",
+      "title_fr": "Statistiques sur la fonction publique fédérale - Population selon le ministère ou l’organisme, mars 2010 à mars 2026",
+      "asset_class": "structured_data",
+      "format": "csv",
+      "public_path": "GC-0270-TBS-FPS-population-by-department-or-agency-bilingual-2010-2026-20261220-v1.csv",
+      "sha256": "bf6611be753c7371adf480ec8cc274baa8e85b09ea4495e0ebc906665a045137",
+      "byte_count": 153714,
+      "ai_studio_ready": "yes",
+      "observation_count": 1569,
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84"
+      },
+      "bilingual_disclosures": {
+        "coverage": {
+          "en": "Coverage, as stated in the About the data document: Pay System as of March 31 of each year; includes active employees of all tenures, Governor in Council appointees, deputy ministers and federal judges; excludes inactive employees, ministers' exempt staff, locally engaged staff outside Canada, RCMP Regular Force and Civilian members and Canadian Forces members; RCMP counts are public service employees only; CSIS, the National Capital Commission, Canada Investment and Savings and Canadian Forces Non-Public Funds are not included.",
+          "fr": "Couverture, selon le document Au sujet des données : Système de paye au 31 mars de chaque année; comprend les employés actifs quelle que soit la durée de leur emploi, les personnes nommées par le gouverneur en conseil, les sous-ministres et les juges fédéraux; exclut les employés inactifs, le personnel exonéré des ministres, les employés engagés sur place à l’étranger, les membres réguliers et civils de la GRC et les membres des Forces canadiennes; les effectifs de la GRC visent uniquement les employés de la fonction publique; le SCRS, la Commission de la capitale nationale, Placements Épargne Canada et les Fonds non publics des Forces canadiennes ne sont pas inclus."
+        },
+        "special_cells": {
+          "en": "* is a suppressed value. TBS's About the data document for this dataset says: Suppressed values are displayed as * and will be read as a zero in any tabulation such as pivot tables. Keep * as published, never show or count it as 0, and hold the cell from charts and calculations. Where one language file shows * and the other shows a number, show * in both languages and hold the cell (GC Equity display rule). Never show the other language's number.",
+          "fr": "La valeur * est une valeur supprimée. Le document Au sujet des données du SCT pour cet ensemble indique : Les valeurs supprimées sont affichées comme un astérisque (*) et elles seront désignées comme un « zéro » dans tout tableau, comme des tableaux croisés dynamiques. Conserver * tel que publié, ne jamais l’afficher ni le compter comme 0, et exclure la cellule des graphiques et des calculs. Lorsqu’un fichier montre * et que le fichier de l’autre langue montre un nombre, afficher * dans les deux langues et exclure la cellule (règle d’affichage de GC Équité). Ne jamais afficher le nombre de l’autre langue."
+        },
+        "scope_limits": {
+          "en": "Population counts only. These files hold no salary data. Do not infer departmental salaries from them, and do not add departmental EDI spending or PBO personnel expenditure.",
+          "fr": "Effectifs seulement. Ces fichiers ne contiennent aucune donnée salariale. Ne pas en déduire de salaires par ministère et ne pas y ajouter les dépenses ministérielles en EDI ni les dépenses en personnel du DPB."
+        },
+        "export": {
+          "en": "Suppressed, disputed or unavailable cells are omitted from these CSVs. Absence is not zero. Do not infer omitted values or calculate residuals. Preserve each exact published employer name; do not align renamed employers or combine held organization pairs across sources.",
+          "fr": "Les cellules supprimées, contestées ou indisponibles sont omises de ces fichiers CSV. Une valeur absente n’est pas un zéro. Ne pas déduire les valeurs omises ni calculer de valeurs résiduelles. Conserver le nom exact publié de chaque employeur; ne pas apparier les employeurs renommés ni combiner entre sources les paires d’organisations mises en attente."
+        },
+        "universe_labels": {
+          "en": "TBS's About the data document for this dataset (Federal public service statistics, English and French, hosted copies checked by sha256) says the federal public service has 2 population segments: the core public administration and separate agencies (French: l’administration publique centrale et les organismes distincts). The files give them as the codes CPA and SA (French APC and OD), matching the initials. GC Equity also checked that the 2010 and 2026 totals match another table in the same release that spells them out: CPA 216,596 and 270,477; SA 66,384 and 74,805. Show Core public administration and Separate agencies in English and Administration publique centrale and Organismes distincts in French.",
+          "fr": "Le document Au sujet des données du SCT pour cet ensemble (Statistiques sur la fonction publique fédérale, en anglais et en français, copies hébergées vérifiées par sha256) indique que la fonction publique fédérale comprend 2 segments d’effectif : l’administration publique centrale et les organismes distincts. Les fichiers les désignent par les codes CPA et SA (en français APC et OD), qui correspondent aux initiales. GC Équité a aussi vérifié que les totaux de 2010 et de 2026 concordent avec un autre tableau de la même diffusion qui les écrit en toutes lettres : CPA 216 596 et 270 477; SA 66 384 et 74 805. Afficher Core public administration et Separate agencies en anglais, et Administration publique centrale et Organismes distincts en français."
+        }
+      }
+    },
+    {
+      "canonical_id": "GC-0274",
+      "title_en": "Federal public service statistics - Population by department and province or territory of work, March 2010 to March 2026",
+      "title_fr": "Statistiques sur la fonction publique fédérale - Population selon le ministère et la province ou le territoire de travail, mars 2010 à mars 2026",
+      "asset_class": "structured_data",
+      "format": "csv",
+      "public_path": "GC-0274-TBS-FPS-population-by-department-and-province-bilingual-2010-2026-20261220-v1.csv",
+      "sha256": "e1e8d6e218b1b3c067eddbbca7f6a79624a2afc072b00bc38c0cc3c801079c46",
+      "byte_count": 1297398,
+      "ai_studio_ready": "yes",
+      "observation_count": 10945,
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84"
+      },
+      "bilingual_disclosures": {
+        "coverage": {
+          "en": "Coverage, as stated in the About the data document: Pay System as of March 31 of each year; includes active employees of all tenures, Governor in Council appointees, deputy ministers and federal judges; excludes inactive employees, ministers' exempt staff, locally engaged staff outside Canada, RCMP Regular Force and Civilian members and Canadian Forces members; RCMP counts are public service employees only; CSIS, the National Capital Commission, Canada Investment and Savings and Canadian Forces Non-Public Funds are not included.",
+          "fr": "Couverture, selon le document Au sujet des données : Système de paye au 31 mars de chaque année; comprend les employés actifs quelle que soit la durée de leur emploi, les personnes nommées par le gouverneur en conseil, les sous-ministres et les juges fédéraux; exclut les employés inactifs, le personnel exonéré des ministres, les employés engagés sur place à l’étranger, les membres réguliers et civils de la GRC et les membres des Forces canadiennes; les effectifs de la GRC visent uniquement les employés de la fonction publique; le SCRS, la Commission de la capitale nationale, Placements Épargne Canada et les Fonds non publics des Forces canadiennes ne sont pas inclus."
+        },
+        "special_cells": {
+          "en": "* is a suppressed value. TBS's About the data document for this dataset says: Suppressed values are displayed as * and will be read as a zero in any tabulation such as pivot tables. Keep * as published, never show or count it as 0, and hold the cell from charts and calculations. Where one language file shows * and the other shows a number, show * in both languages and hold the cell (GC Equity display rule). Never show the other language's number.",
+          "fr": "La valeur * est une valeur supprimée. Le document Au sujet des données du SCT pour cet ensemble indique : Les valeurs supprimées sont affichées comme un astérisque (*) et elles seront désignées comme un « zéro » dans tout tableau, comme des tableaux croisés dynamiques. Conserver * tel que publié, ne jamais l’afficher ni le compter comme 0, et exclure la cellule des graphiques et des calculs. Lorsqu’un fichier montre * et que le fichier de l’autre langue montre un nombre, afficher * dans les deux langues et exclure la cellule (règle d’affichage de GC Équité). Ne jamais afficher le nombre de l’autre langue."
+        },
+        "scope_limits": {
+          "en": "Population counts only. These files hold no salary data. Do not infer departmental salaries from them, and do not add departmental EDI spending or PBO personnel expenditure.",
+          "fr": "Effectifs seulement. Ces fichiers ne contiennent aucune donnée salariale. Ne pas en déduire de salaires par ministère et ne pas y ajouter les dépenses ministérielles en EDI ni les dépenses en personnel du DPB."
+        },
+        "export": {
+          "en": "Suppressed, disputed or unavailable cells are omitted from these CSVs. Absence is not zero. Do not infer omitted values or calculate residuals. Preserve each exact published employer name; do not align renamed employers or combine held organization pairs across sources.",
+          "fr": "Les cellules supprimées, contestées ou indisponibles sont omises de ces fichiers CSV. Une valeur absente n’est pas un zéro. Ne pas déduire les valeurs omises ni calculer de valeurs résiduelles. Conserver le nom exact publié de chaque employeur; ne pas apparier les employeurs renommés ni combiner entre sources les paires d’organisations mises en attente."
+        },
+        "work_geography": {
+          "en": "Province or territory refers to place of work, not residence.",
+          "fr": "La province ou le territoire désigne le lieu de travail, et non le lieu de résidence."
+        }
+      }
+    },
+    {
+      "canonical_id": "GC-0284",
+      "title_en": "Federal public service statistics - Population by province or territory of work and tenure, March 2010 to March 2026",
+      "title_fr": "Statistiques sur la fonction publique fédérale - Population selon la province ou le territoire de travail et la durée d’emploi, mars 2010 à mars 2026",
+      "asset_class": "structured_data",
+      "format": "csv",
+      "public_path": "GC-0284-TBS-FPS-population-by-province-and-tenure-bilingual-2010-2026-20261220-v1.csv",
+      "sha256": "44f544a9773e54a8747d4f767656a31da02e8351b1993f8f9b677b8aeb270847",
+      "byte_count": 80317,
+      "ai_studio_ready": "yes",
+      "observation_count": 1111,
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84"
+      },
+      "bilingual_disclosures": {
+        "coverage": {
+          "en": "Coverage, as stated in the About the data document: Pay System as of March 31 of each year; includes active employees of all tenures, Governor in Council appointees, deputy ministers and federal judges; excludes inactive employees, ministers' exempt staff, locally engaged staff outside Canada, RCMP Regular Force and Civilian members and Canadian Forces members; RCMP counts are public service employees only; CSIS, the National Capital Commission, Canada Investment and Savings and Canadian Forces Non-Public Funds are not included.",
+          "fr": "Couverture, selon le document Au sujet des données : Système de paye au 31 mars de chaque année; comprend les employés actifs quelle que soit la durée de leur emploi, les personnes nommées par le gouverneur en conseil, les sous-ministres et les juges fédéraux; exclut les employés inactifs, le personnel exonéré des ministres, les employés engagés sur place à l’étranger, les membres réguliers et civils de la GRC et les membres des Forces canadiennes; les effectifs de la GRC visent uniquement les employés de la fonction publique; le SCRS, la Commission de la capitale nationale, Placements Épargne Canada et les Fonds non publics des Forces canadiennes ne sont pas inclus."
+        },
+        "special_cells": {
+          "en": "* is a suppressed value. TBS's About the data document for this dataset says: Suppressed values are displayed as * and will be read as a zero in any tabulation such as pivot tables. Keep * as published, never show or count it as 0, and hold the cell from charts and calculations. Where one language file shows * and the other shows a number, show * in both languages and hold the cell (GC Equity display rule). Never show the other language's number.",
+          "fr": "La valeur * est une valeur supprimée. Le document Au sujet des données du SCT pour cet ensemble indique : Les valeurs supprimées sont affichées comme un astérisque (*) et elles seront désignées comme un « zéro » dans tout tableau, comme des tableaux croisés dynamiques. Conserver * tel que publié, ne jamais l’afficher ni le compter comme 0, et exclure la cellule des graphiques et des calculs. Lorsqu’un fichier montre * et que le fichier de l’autre langue montre un nombre, afficher * dans les deux langues et exclure la cellule (règle d’affichage de GC Équité). Ne jamais afficher le nombre de l’autre langue."
+        },
+        "scope_limits": {
+          "en": "Population counts only. These files hold no salary data. Do not infer departmental salaries from them, and do not add departmental EDI spending or PBO personnel expenditure.",
+          "fr": "Effectifs seulement. Ces fichiers ne contiennent aucune donnée salariale. Ne pas en déduire de salaires par ministère et ne pas y ajouter les dépenses ministérielles en EDI ni les dépenses en personnel du DPB."
+        },
+        "export": {
+          "en": "Suppressed, disputed or unavailable cells are omitted from these CSVs. Absence is not zero. Do not infer omitted values or calculate residuals. Preserve each exact published employer name; do not align renamed employers or combine held organization pairs across sources.",
+          "fr": "Les cellules supprimées, contestées ou indisponibles sont omises de ces fichiers CSV. Une valeur absente n’est pas un zéro. Ne pas déduire les valeurs omises ni calculer de valeurs résiduelles. Conserver le nom exact publié de chaque employeur; ne pas apparier les employeurs renommés ni combiner entre sources les paires d’organisations mises en attente."
+        },
+        "tenure": {
+          "en": "The counts are grouped by tenure and place of work, not by employment equity group.",
+          "fr": "Les effectifs sont répartis selon la durée de l’emploi et le lieu de travail, et non selon le groupe visé par l’équité en matière d’emploi."
+        }
+      }
     }
   ],
   "summary": {
-    "total_items": 2,
+    "total_items": 5,
     "by_asset_class": {
-      "structured_data": 2
+      "structured_data": 5
     },
     "by_ai_studio_ready": {
-      "yes": 2
+      "yes": 5
     }
   }
 }
