@@ -43,3 +43,5 @@ GC-0233 compte les activités, et non les personnes. Présenter avril à septemb
 GC-0139 adds national staffing survey estimates by religion. Keep the published aggregate separate from individual communities. / GC-0139 ajoute les estimations nationales du sondage sur la dotation selon la religion. Présenter séparément le regroupement publié et les différentes communautés.
 
 GC-0127 shows national staffing survey estimates by published region. Do not match regions to employers or work locations. / GC-0127 présente les estimations nationales du sondage sur la dotation selon la région publiée. Ne pas apparier les régions à des employeurs ou à des lieux de travail.
+
+GC-0136 and GC-0137 add national staffing survey estimates by education and marital status. They do not measure workforce prevalence or hiring outcomes. / GC-0136 et GC-0137 ajoutent les estimations nationales du sondage sur la dotation selon le niveau de scolarité et l’état matrimonial. Elles ne mesurent ni les proportions dans l’ensemble de l’effectif ni les résultats d’embauche.
