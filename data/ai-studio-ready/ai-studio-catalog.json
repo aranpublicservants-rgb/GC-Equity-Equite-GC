@@ -171,15 +171,81 @@
           "fr": "Les effectifs sont répartis selon la durée de l’emploi et le lieu de travail, et non selon le groupe visé par l’équité en matière d’emploi."
         }
       }
+    },
+    {
+      "canonical_id": "GC-0140",
+      "public_path": "GC-0140-SNPS-2023-visible-minority-subgroups-federal-20261220-v1.csv",
+      "sha256": "3d4894202a3fd426bf10ceb5bf45233602ffb0119e44066d366cb55564e6ca31",
+      "byte_count": 692524,
+      "observation_count": 5482,
+      "title_en": "2023 Staffing and Non-Partisanship Survey: federal public service results by visible minority subgroup",
+      "title_fr": "Sondage sur la dotation et l’impartialité politique de 2023 : résultats de la fonction publique fédérale selon le sous-groupe de minorités visibles",
+      "asset_class": "structured_data",
+      "format": "csv",
+      "ai_studio_ready": "yes",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039",
+        "publisher_csv": "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/1c3e883f-b5c4-4ac8-96f0-f9757139bd13",
+        "methodology_en": "https://www.canada.ca/en/public-service-commission/services/publications/open-info/snps-data-release-supporting-documentation.html",
+        "methodology_fr": "https://www.canada.ca/fr/commission-fonction-publique/services/publications/open-info/snps-publication-donnees-document-appui.html"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "These are national survey response estimates, not departmental results or appointment rates. No employer matching or departmental placement.",
+          "Shares are fractions in the CSV (0.544 means 54.4%). Weighted respondent estimates are rounded to whole numbers, not unweighted sample counts, unique people or exact denominators. The publisher releases a result only where there are at least 10 valid unweighted responses.",
+          "All respondents is the response base for the applicable subgroup or type and question, not the entire survey. Keep published response labels and do not pool bases or treat preference-response categories as disability types. Missing combinations are not zero.",
+          "Use question_code with the same published bilingual question and eligible respondent population. The survey collected responses from September 20 to November 17, 2023."
+        ],
+        "fr": [
+          "Ces résultats d’enquête sont des estimations nationales, et non des résultats ministériels ou des taux de nomination. Ne pas apparier les employeurs ni afficher ces résultats sur des pages ministérielles.",
+          "Les proportions sont exprimées en fractions dans le CSV (0,544 correspond à 54,4 %). Les nombres de répondants pondérés sont des estimations arrondies à l’unité, et non des tailles d’échantillon non pondérées, des nombres de personnes distinctes ou des dénominateurs exacts. La source ne publie un résultat que s’il y a au moins 10 réponses valides non pondérées.",
+          "Tous les répondants désigne la base de réponse du sous-groupe ou du type et de la question concernés, et non l’ensemble du sondage. Conserver les catégories de réponse publiées sans regrouper les bases ni assimiler les réponses de préférence à des types de handicap. L’absence d’une combinaison ne signifie pas zéro.",
+          "Utiliser question_code avec le même libellé bilingue publié et la même population admissible. La collecte du sondage s’est déroulée du 20 septembre au 17 novembre 2023."
+        ]
+      }
+    },
+    {
+      "canonical_id": "GC-0142",
+      "public_path": "GC-0142-SNPS-2023-disability-types-federal-20261220-v1.csv",
+      "sha256": "ef61ddcd109008be5588ffd5c2b420a3b5cff3e00a4a46ec98cf3ffbd7643bdc",
+      "byte_count": 990884,
+      "observation_count": 6766,
+      "title_en": "2023 Staffing and Non-Partisanship Survey: federal public service results by disability type",
+      "title_fr": "Sondage sur la dotation et l’impartialité politique de 2023 : résultats de la fonction publique fédérale selon le type de handicap",
+      "asset_class": "structured_data",
+      "format": "csv",
+      "ai_studio_ready": "yes",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039",
+        "publisher_csv": "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/1a6f545e-d7cf-4a46-abd2-ad29cf11b5ab",
+        "methodology_en": "https://www.canada.ca/en/public-service-commission/services/publications/open-info/snps-data-release-supporting-documentation.html",
+        "methodology_fr": "https://www.canada.ca/fr/commission-fonction-publique/services/publications/open-info/snps-publication-donnees-document-appui.html"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "These are national survey response estimates, not departmental results or appointment rates. No employer matching or departmental placement.",
+          "Shares are fractions in the CSV (0.544 means 54.4%). Weighted respondent estimates are rounded to whole numbers, not unweighted sample counts, unique people or exact denominators. The publisher releases a result only where there are at least 10 valid unweighted responses.",
+          "All respondents is the response base for the applicable subgroup or type and question, not the entire survey. Keep published response labels and do not pool bases or treat preference-response categories as disability types. Missing combinations are not zero.",
+          "Use question_code with the same published bilingual question and eligible respondent population. The survey collected responses from September 20 to November 17, 2023."
+        ],
+        "fr": [
+          "Ces résultats d’enquête sont des estimations nationales, et non des résultats ministériels ou des taux de nomination. Ne pas apparier les employeurs ni afficher ces résultats sur des pages ministérielles.",
+          "Les proportions sont exprimées en fractions dans le CSV (0,544 correspond à 54,4 %). Les nombres de répondants pondérés sont des estimations arrondies à l’unité, et non des tailles d’échantillon non pondérées, des nombres de personnes distinctes ou des dénominateurs exacts. La source ne publie un résultat que s’il y a au moins 10 réponses valides non pondérées.",
+          "Tous les répondants désigne la base de réponse du sous-groupe ou du type et de la question concernés, et non l’ensemble du sondage. Conserver les catégories de réponse publiées sans regrouper les bases ni assimiler les réponses de préférence à des types de handicap. L’absence d’une combinaison ne signifie pas zéro.",
+          "Utiliser question_code avec le même libellé bilingue publié et la même population admissible. La collecte du sondage s’est déroulée du 20 septembre au 17 novembre 2023."
+        ]
+      }
     }
   ],
   "summary": {
-    "total_items": 5,
+    "total_items": 7,
     "by_asset_class": {
-      "structured_data": 5
+      "structured_data": 7
     },
     "by_ai_studio_ready": {
-      "yes": 5
+      "yes": 7
     }
   }
 }
