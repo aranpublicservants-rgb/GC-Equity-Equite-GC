@@ -1,8 +1,8 @@
 # GC Equity public data staging / Données publiques préparées pour Équité GC
 
-Start with [the public catalogue](ai-studio-catalog.json). It lists each CSV, its official source, checksum and bilingual disclosure. Read the [incremental update](ai-studio-incremental-update-20261221-02.txt) as plain-text JSON. Only files listed in this catalogue are part of this mirror.
+Start with [the public catalogue](ai-studio-catalog.json). It lists each CSV, its official source, checksum and bilingual disclosure. Read the [latest incremental update](ai-studio-incremental-update-20261221-10.txt) as plain-text JSON. Only files listed in this catalogue are part of this mirror.
 
-Consultez d’abord [le catalogue public](ai-studio-catalog.json). Il indique chaque fichier CSV, sa source officielle, sa somme de contrôle et sa note explicative bilingue. Lisez [la mise à jour différentielle](ai-studio-incremental-update-20261221-02.txt) comme un fichier JSON en texte brut. Seuls les fichiers répertoriés dans ce catalogue font partie de cette copie.
+Consultez d’abord [le catalogue public](ai-studio-catalog.json). Il indique chaque fichier CSV, sa source officielle, sa somme de contrôle et sa note explicative bilingue. Lisez [la dernière mise à jour différentielle](ai-studio-incremental-update-20261221-10.txt) comme un fichier JSON en texte brut. Seuls les fichiers répertoriés dans ce catalogue font partie de cette copie.
 
 The PSC files contain aggregate appointment percentages, not counts or individual records. The Treasury Board of Canada Secretariat files contain federal workforce counts, not salaries. Follow the population, comparison and suppression notes for each file. Keep blanks blank and show the bilingual notes next to charts and downloads. GitHub staging does not confirm that AI Studio has imported or used a file.
 
