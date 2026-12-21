@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.3",
+  "edition": "public staging mirror",
+  "catalog": [
+    {
+      "canonical_id": "GC-0226",
+      "title_en": "Appointments to the public service by employment equity group and sex, 2013-2014 to 2022-2023",
+      "title_fr": "Nominations à la fonction publique selon le groupe visé par l’équité en matière d’emploi et le sexe, de 2013-2014 à 2022-2023",
+      "asset_class": "structured_data",
+      "format": "csv",
+      "public_path": "GC-0226-PSC-AR4D-appointments-by-group-and-sex-20261220-v1.csv",
+      "sha256": "ecf6cb91fbb55150321dd14caad29f5cae3efee1cc170e9aad7e2baf5277e144",
+      "byte_count": 15694,
+      "ai_studio_ready": "yes",
+      "observation_count": 60,
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a",
+        "publisher_csv": "https://open.canada.ca/data/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a/resource/ef7e5729-7a5b-40ed-baf2-0d8cadb01341/download/ar4d.csv"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "* The English source label reads \"Percentage of appointments to the public service\" and the French source label reads \"Pourcentage de nominations externes\" (percentage of external appointments). Both describe appointments made from outside the public service. Show both labels as published and keep this note beside the chart and download.",
+          "Source values are shown with the precision published. Displayed figures may be rounded for reading; downloads keep the full value."
+        ],
+        "fr": [
+          "* L’étiquette anglaise de la source est « Percentage of appointments to the public service » (pourcentage des nominations à la fonction publique) et l’étiquette française est « Pourcentage de nominations externes ». Les deux désignent des nominations de personnes venant de l’extérieur de la fonction publique. Afficher les deux étiquettes telles que publiées et garder cette note à côté du graphique et du téléchargement.",
+          "Les valeurs de la source sont présentées avec la précision publiée. Les chiffres affichés peuvent être arrondis pour la lecture; les téléchargements conservent la valeur complète."
+        ]
+      }
+    },
+    {
+      "canonical_id": "GC-0227",
+      "title_en": "Appointments to the public service by employment equity group and region, 2015-2016 to 2022-2023",
+      "title_fr": "Nominations à la fonction publique selon le groupe visé par l’équité en matière d’emploi et la région, de 2015-2016 à 2022-2023",
+      "asset_class": "structured_data",
+      "format": "csv",
+      "public_path": "GC-0227-PSC-AR4E-appointments-by-group-and-region-20261220-v1.csv",
+      "sha256": "cfea22d791cc012580303fe0ec98fb790d81001ea386392e1a911e3ee0dfd2ca",
+      "byte_count": 141163,
+      "ai_studio_ready": "yes",
+      "observation_count": 512,
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a",
+        "publisher_csv": "https://open.canada.ca/data/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a/resource/3bcb7687-787d-499d-b9ca-83fc9c49a6a4/download/ar4e.csv"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "* The English source label reads \"Percentage of appointments to the public service\" and the French source label reads \"Pourcentage de nominations externes\" (percentage of external appointments). Both describe appointments made from outside the public service. Show both labels as published and keep this note beside the chart and download.",
+          "A blank cell means the source file gives no value. It is not zero and has not been estimated.",
+          "Small numbers caution for the territories, Prince Edward Island and Outside Canada: the file gives no counts, so year-to-year changes may reflect a small number of appointments."
+        ],
+        "fr": [
+          "* L’étiquette anglaise de la source est « Percentage of appointments to the public service » (pourcentage des nominations à la fonction publique) et l’étiquette française est « Pourcentage de nominations externes ». Les deux désignent des nominations de personnes venant de l’extérieur de la fonction publique. Afficher les deux étiquettes telles que publiées et garder cette note à côté du graphique et du téléchargement.",
+          "Une cellule vide signifie que le fichier source ne fournit aucune valeur. Il ne s’agit pas d’un zéro et aucune estimation n’a été faite.",
+          "Mise en garde sur les petits nombres pour les territoires, l’Île-du-Prince-Édouard et l’extérieur du Canada : le fichier ne fournit aucun nombre; les variations d’une année à l’autre peuvent donc refléter un petit nombre de nominations."
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "total_items": 2,
+    "by_asset_class": {
+      "structured_data": 2
+    },
+    "by_ai_studio_ready": {
+      "yes": 2
+    }
+  }
+}

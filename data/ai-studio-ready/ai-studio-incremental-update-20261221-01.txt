@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.3",
+  "update_id": "public-initial-20261221-01",
+  "catalogue": "ai-studio-catalog.json",
+  "added": [
+    {
+      "canonical_id": "GC-0226",
+      "public_path": "GC-0226-PSC-AR4D-appointments-by-group-and-sex-20261220-v1.csv",
+      "sha256": "ecf6cb91fbb55150321dd14caad29f5cae3efee1cc170e9aad7e2baf5277e144",
+      "byte_count": 15694,
+      "observation_count": 60
+    },
+    {
+      "canonical_id": "GC-0227",
+      "public_path": "GC-0227-PSC-AR4E-appointments-by-group-and-region-20261220-v1.csv",
+      "sha256": "cfea22d791cc012580303fe0ec98fb790d81001ea386392e1a911e3ee0dfd2ca",
+      "byte_count": 141163,
+      "observation_count": 512
+    }
+  ],
+  "updated": [],
+  "removed": []
+}
