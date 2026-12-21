@@ -21,3 +21,9 @@ Approved footer template / Modèle de pied de page approuvé :
 GC-0140 and GC-0142 are national survey response estimates, not appointment rates or department results. A share of 0.544 means 54.4%. Weighted response counts are rounded estimates, not headcounts. Compare the same question and eligible response group. Missing combinations are not zero.
 
 GC-0140 et GC-0142 présentent des estimations nationales de réponses au sondage, et non des taux de nomination ou des résultats ministériels. Une proportion de 0,544 correspond à 54,4 %. Les nombres de réponses pondérés sont des estimations arrondies, et non des effectifs réels. Comparer la même question et le même groupe admissible de répondants. Une combinaison absente n’est pas un zéro.
+
+### Student hiring / Embauche étudiante
+
+GC-0214 counts student hiring activities, not distinct people or equity outcomes. Keep publisher organization labels separate and do not use them to join datasets.
+
+GC-0214 compte les activités d’embauche étudiante, et non les personnes distinctes ou les résultats en matière d’équité. Conserver séparément les noms publiés des organisations et ne pas les utiliser pour relier des ensembles de données.
