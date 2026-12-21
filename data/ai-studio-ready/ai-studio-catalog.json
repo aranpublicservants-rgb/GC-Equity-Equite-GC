@@ -331,15 +331,47 @@
           "Utiliser Fonction Publique - Total tel que publié, sans additionner les lignes par organisation. Présenter Fonction Publique - Moyenne, Micro - Moyenne, Petite - Moyenne, Moyenne - Moyenne et Large - Moyenne séparément comme points de comparaison; leur mode de calcul n’est pas documenté. Ne pas les ajouter aux totaux. Seule la colonne interne de routage a été retirée."
         ]
       }
+    },
+    {
+      "canonical_id": "GC-0139",
+      "public_path": "GC-0139-SNPS-2023-religion-federal-20261220-v1.csv",
+      "sha256": "02554738f713e18325d5fe4671b3743d34c3ea7ef7b3afda3d5cbfb59fbc80c2",
+      "byte_count": 891392,
+      "observation_count": 6164,
+      "title_en": "2023 Staffing and Non-Partisanship Survey: federal public service results by religion",
+      "title_fr": "Sondage sur la dotation et l’impartialité politique de 2023 : résultats de la fonction publique fédérale selon la religion",
+      "asset_class": "structured_data",
+      "format": "csv",
+      "ai_studio_ready": "yes",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039",
+        "publisher_csv": "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/5daa5fd7-6597-4edf-93b5-ea2b43854df4",
+        "publisher_resource_fr": "https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/5daa5fd7-6597-4edf-93b5-ea2b43854df4",
+        "methodology_en": "https://www.canada.ca/en/public-service-commission/services/publications/open-info/snps-data-release-supporting-documentation.html",
+        "methodology_fr": "https://www.canada.ca/fr/commission-fonction-publique/services/publications/open-info/snps-publication-donnees-document-appui.html"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "National survey estimates, not population counts or staffing outcomes. No departmental placement or employer matching.",
+          "Keep the published categories distinct. Do not add the Has a religion aggregate to individual communities. Compare only within the same question and eligible response base.",
+          "Shares are fractions (0.544 means 54.4%). Weighted counts account for non-response and are rounded estimates, not headcounts or exact denominators. The PSC publishes results with at least 10 valid unweighted responses; missing is not zero."
+        ],
+        "fr": [
+          "Estimations nationales du sondage, et non des effectifs de population ou des résultats de dotation. Ne pas afficher par ministère ni apparier les employeurs.",
+          "Conserver séparément les catégories publiées. Ne pas additionner le groupe « a une religion » aux différentes communautés. Comparer seulement la même question et la même base de réponse admissible.",
+          "Les proportions sont exprimées en fractions (0,544 correspond à 54,4 %). Les nombres pondérés tiennent compte de la non-réponse et sont des estimations arrondies, et non des effectifs ou des dénominateurs exacts. La CFP publie les résultats comptant au moins 10 réponses valides non pondérées; une valeur absente n’est pas un zéro."
+        ]
+      }
     }
   ],
   "summary": {
-    "total_items": 10,
+    "total_items": 11,
     "by_asset_class": {
-      "structured_data": 10
+      "structured_data": 11
     },
     "by_ai_studio_ready": {
-      "yes": 10
+      "yes": 11
     }
   }
 }
