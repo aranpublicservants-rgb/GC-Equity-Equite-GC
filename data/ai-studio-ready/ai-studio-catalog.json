@@ -393,15 +393,81 @@
           "Comparer seulement la même question, la même réponse et le même groupe admissible. Les proportions sont exprimées en fractions (0,544 correspond à 54,4 %). Les nombres pondérés sont des estimations arrondies, et non des tailles d’échantillon non pondérées, des nombres de personnes distinctes ou des dénominateurs exacts. La CFP exige au moins 10 réponses valides non pondérées pour publier un résultat. Une valeur absente n’est pas un zéro."
         ]
       }
+    },
+    {
+      "canonical_id": "GC-0136",
+      "public_path": "GC-0136-SNPS-2023-education-federal-20261220-v1.csv",
+      "sha256": "fc0a811e4766ba4f4d822ed84847b993adaf87838727deaa6139162bef017481",
+      "byte_count": 956356,
+      "observation_count": 4095,
+      "title_en": "2023 Staffing and Non-Partisanship Survey: federal public service results by education",
+      "title_fr": "Sondage sur la dotation et l’impartialité politique de 2023 : résultats de la fonction publique fédérale selon le niveau de scolarité",
+      "asset_class": "structured_data",
+      "format": "csv",
+      "ai_studio_ready": "yes",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039",
+        "publisher_csv": "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/05442d31-89b6-4b97-a40f-7ee8f1cf756e",
+        "publisher_resource_fr": "https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/05442d31-89b6-4b97-a40f-7ee8f1cf756e",
+        "methodology_en": "https://www.canada.ca/en/public-service-commission/services/publications/open-info/snps-data-release-supporting-documentation.html",
+        "methodology_fr": "https://www.canada.ca/fr/commission-fonction-publique/services/publications/open-info/snps-publication-donnees-document-appui.html"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "National survey estimates, not workforce prevalence, hiring outcomes or departmental results. No employer matching or departmental placement.",
+          "Compare only the same question, response and eligible population. Keep each published category and answer base separate; the all-respondents breakdown benchmark is not a question-specific response base.",
+          "Shares are fractions (0.544 means 54.4%). Weighted counts are rounded estimates, not headcounts or exact denominators. PSC publishes results with at least 10 valid unweighted responses. Missing is not zero."
+        ],
+        "fr": [
+          "Estimations nationales du sondage, et non des proportions dans l’ensemble de l’effectif, des résultats d’embauche ou des résultats ministériels. Ne pas apparier les employeurs ni afficher par ministère.",
+          "Comparer seulement la même question, la même réponse et la même population admissible. Conserver séparément chaque catégorie et base de réponse publiée. Le groupe de référence de tous les répondants ne constitue pas la base de réponse propre à une question.",
+          "Les proportions sont exprimées en fractions (0,544 correspond à 54,4 %). Les nombres pondérés sont des estimations arrondies, et non des effectifs ou des dénominateurs exacts. La CFP publie les résultats comptant au moins 10 réponses valides non pondérées. Une valeur absente n’est pas un zéro."
+        ]
+      }
+    },
+    {
+      "canonical_id": "GC-0137",
+      "public_path": "GC-0137-SNPS-2023-marital-status-federal-20261220-v1.csv",
+      "sha256": "69e31fefd72b4b2acb4808131650d3a1c90cd6f805bb723d24e9a16bb6d5b432",
+      "byte_count": 646196,
+      "observation_count": 4535,
+      "title_en": "2023 Staffing and Non-Partisanship Survey: federal public service results by marital status",
+      "title_fr": "Sondage sur la dotation et l’impartialité politique de 2023 : résultats de la fonction publique fédérale selon l’état matrimonial",
+      "asset_class": "structured_data",
+      "format": "csv",
+      "ai_studio_ready": "yes",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039",
+        "publisher_csv": "https://open.canada.ca/data/en/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/bf726802-12f3-4337-a5a0-facd70299a28",
+        "publisher_resource_fr": "https://ouvert.canada.ca/data/fr/dataset/88f45a5c-bc57-4483-bc85-2c19bc342039/resource/bf726802-12f3-4337-a5a0-facd70299a28",
+        "methodology_en": "https://www.canada.ca/en/public-service-commission/services/publications/open-info/snps-data-release-supporting-documentation.html",
+        "methodology_fr": "https://www.canada.ca/fr/commission-fonction-publique/services/publications/open-info/snps-publication-donnees-document-appui.html"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "National survey estimates, not workforce prevalence, hiring outcomes or departmental results. No employer matching or departmental placement.",
+          "Compare only the same question, response and eligible population. Keep each published category and answer base separate; the all-respondents breakdown benchmark is not a question-specific response base.",
+          "Shares are fractions (0.544 means 54.4%). Weighted counts are rounded estimates, not headcounts or exact denominators. PSC publishes results with at least 10 valid unweighted responses. Missing is not zero.",
+          "Keep Prefer not to answer and Don’t know as separate published responses, not marital-status groups."
+        ],
+        "fr": [
+          "Estimations nationales du sondage, et non des proportions dans l’ensemble de l’effectif, des résultats d’embauche ou des résultats ministériels. Ne pas apparier les employeurs ni afficher par ministère.",
+          "Comparer seulement la même question, la même réponse et la même population admissible. Conserver séparément chaque catégorie et base de réponse publiée. Le groupe de référence de tous les répondants ne constitue pas la base de réponse propre à une question.",
+          "Les proportions sont exprimées en fractions (0,544 correspond à 54,4 %). Les nombres pondérés sont des estimations arrondies, et non des effectifs ou des dénominateurs exacts. La CFP publie les résultats comptant au moins 10 réponses valides non pondérées. Une valeur absente n’est pas un zéro.",
+          "Conserver « Je préfère ne pas répondre » et « Je ne sais pas » comme réponses distinctes, et non comme groupes d’état matrimonial."
+        ]
+      }
     }
   ],
   "summary": {
-    "total_items": 12,
+    "total_items": 14,
     "by_asset_class": {
-      "structured_data": 12
+      "structured_data": 14
     },
     "by_ai_studio_ready": {
-      "yes": 12
+      "yes": 14
     }
   }
 }

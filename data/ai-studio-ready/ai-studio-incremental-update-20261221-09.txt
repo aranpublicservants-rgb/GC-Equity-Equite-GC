@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.3",
+  "update_id": "public-20261221-09",
+  "previous_update": "ai-studio-incremental-update-20261221-08.txt",
+  "catalogue": "ai-studio-catalog.json",
+  "catalogue_sha256": "be5564b7de0cfdc90043818bfdbcaa43c1df04d48c25dccd65ddea45d2bcd2b9",
+  "added": [
+    {
+      "canonical_id": "GC-0136",
+      "public_path": "GC-0136-SNPS-2023-education-federal-20261220-v1.csv",
+      "sha256": "fc0a811e4766ba4f4d822ed84847b993adaf87838727deaa6139162bef017481",
+      "byte_count": 956356,
+      "observation_count": 4095
+    },
+    {
+      "canonical_id": "GC-0137",
+      "public_path": "GC-0137-SNPS-2023-marital-status-federal-20261220-v1.csv",
+      "sha256": "69e31fefd72b4b2acb4808131650d3a1c90cd6f805bb723d24e9a16bb6d5b432",
+      "byte_count": 646196,
+      "observation_count": 4535
+    }
+  ],
+  "updated": [],
+  "removed": []
+}
