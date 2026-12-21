@@ -15,3 +15,9 @@ Approved footer template / Modèle de pied de page approuvé :
 ```html
 <footer><p>GC Equity is an independent project. Government of Canada material remains under the Open Government Licence – Canada or publisher terms and is not relicensed here. / Équité GC est un projet indépendant. Le contenu du gouvernement du Canada demeure sous la Licence du gouvernement ouvert – Canada ou les conditions de l’éditeur et n’est pas réaccordé ici. <a href="/sources-methodology-contributors/">Sources, methodology and contributors / Sources, méthodologie et contributeurs</a></p></footer>
 ```
+
+### 2023 staffing survey / Sondage sur la dotation de 2023
+
+GC-0140 and GC-0142 are national survey response estimates, not appointment rates or department results. A share of 0.544 means 54.4%. Weighted response counts are rounded estimates, not headcounts. Compare the same question and eligible response group. Missing combinations are not zero.
+
+GC-0140 et GC-0142 présentent des estimations nationales de réponses au sondage, et non des taux de nomination ou des résultats ministériels. Une proportion de 0,544 correspond à 54,4 %. Les nombres de réponses pondérés sont des estimations arrondies, et non des effectifs réels. Comparer la même question et le même groupe admissible de répondants. Une combinaison absente n’est pas un zéro.
