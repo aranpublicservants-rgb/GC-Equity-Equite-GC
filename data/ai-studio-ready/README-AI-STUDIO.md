@@ -39,3 +39,5 @@ GC-0230 compte des activités, et non des personnes ou des taux. Présenter avri
 GC-0233 counts activities, not people. Keep the April to September 2026 period separate from completed years. A group not shown may be included in Other; use publisher totals as published.
 
 GC-0233 compte les activités, et non les personnes. Présenter avril à septembre 2026 séparément des exercices terminés. Un groupe non affiché peut être compris dans Autre; conserver les totaux publiés.
+
+GC-0139 adds national staffing survey estimates by religion. Keep the published aggregate separate from individual communities. / GC-0139 ajoute les estimations nationales du sondage sur la dotation selon la religion. Présenter séparément le regroupement publié et les différentes communautés.
