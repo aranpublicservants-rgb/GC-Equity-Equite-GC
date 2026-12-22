@@ -87,6 +87,8 @@ async function verify(browser,lang,width){
     const pane=page.locator('#lang-'+lang);
     await pane.waitFor({state:'visible'});
     assert.equal(await pane.locator('.isc-group-profiles a').count(),4);
+    // The ISC profile keeps its detailed sections behind one button. Open them the way a visitor does.
+    await pane.locator('.isc-master-reveal').first().click();
     for(const leaf of ['equity-explorer','indigenous-employees','racialized-employees','black-employees','employees-with-disabilities']){
       const link=pane.locator('a[href*="/isc/'+leaf+'/"]').first();
       assert.ok(await link.isVisible(),'ISC profile must retain '+leaf);
