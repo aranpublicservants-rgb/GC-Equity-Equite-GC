@@ -1,6 +1,6 @@
-.gce-hf{color-scheme:light;--bg:#fff;--ink:#173044;--mute:#4a5f73;--line:#c9d8e6;--dot:#2D6099;--red:#B23844;--band:#1f4a78;min-width:0}
-:root[data-theme=dark] .gce-hf{color-scheme:dark;--bg:#152635;--ink:#eaf2f9;--mute:#a9bccd;--line:#2c4359;--dot:#74aee6;--red:#ff8a94}
-:root[data-theme=contrast] .gce-hf{color-scheme:light;--bg:#fff;--ink:#000;--mute:#000;--line:#595959;--dot:#003a75;--red:#8f0010}
+.gce-hf{color-scheme:light;--bg:#fff;--ink:#173044;--mute:#4a5f73;--line:#c9d8e6;--dot:#2D6099;--red:#B23844;--gold:#8a5a00;--band:#1f4a78;min-width:0}
+:root[data-theme=dark] .gce-hf{color-scheme:dark;--bg:#152635;--ink:#eaf2f9;--mute:#a9bccd;--line:#2c4359;--dot:#74aee6;--red:#ff8a94;--gold:#f0c060}
+:root[data-theme=contrast] .gce-hf{color-scheme:light;--bg:#fff;--ink:#000;--mute:#000;--line:#595959;--dot:#003a75;--red:#8f0010;--gold:#5c3b00}
 .gce-hf-card{border:0;border-top:1px solid var(--line);padding:0;margin:0;min-width:0;background:none;scroll-margin-top:5rem}
 div.gce-hf-card{border-top:2px solid #B23844;padding:1.2rem 0 1.4rem}
 .gce-hf-card[open]{border-top:2px solid #B23844;padding-bottom:1.6rem}
@@ -20,6 +20,9 @@ div.gce-hf-card>.gce-hf-kicker{margin-bottom:1rem}
 .gce-hf-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:.75rem}
 .gce-hf-choices{display:flex;flex-wrap:wrap;gap:8px;width:100%}
 .gce-hf-controls label{display:block;width:100%;font-size:.95rem;color:var(--mute)}
+.gce-hf-controls select{font:inherit;min-height:44px;width:100%;max-width:440px;border:1px solid var(--dot);border-radius:6px;background:var(--bg);color:var(--ink);padding:6px 10px}
+.gce-hf-time{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;width:100%}
+.gce-hf-time label{width:auto;flex:1 1 12rem}
 .gce-hf-controls input[type=range]{width:100%;max-width:440px;height:44px;margin:0;accent-color:var(--dot)}
 .gce-hf-controls button,.gce-hf-filter button,.gce-hf-filter select{font:inherit;min-height:44px;max-width:100%;border:1px solid var(--dot);border-radius:6px;background:var(--bg);color:var(--ink);padding:6px 12px;cursor:pointer}
 .gce-hf-controls button[aria-pressed=true]{background:var(--dot);border-color:var(--dot);color:#fff}

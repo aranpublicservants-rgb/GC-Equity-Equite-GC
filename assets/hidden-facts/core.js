@@ -2,8 +2,8 @@
  * One component is used in two places:
  *   <div data-gce-hf="themes"></div>          every fact, grouped under the theme sections of hidden-facts.html
  *   <section data-gce-hf="group" data-gce-hf-group="black"></section>   one selector and one chart on an equity group page
- * Data:     data/hidden-facts/catalogue.json (theme, group and file for each fact) and set-1.json to set-4.json (texts and figures)
- * Drawings: assets/hidden-facts/set-1.js to set-4.js
+ * Data:     data/hidden-facts/catalogue.json (theme, group and file for each fact) and set-1.json to set-5.json (texts and figures)
+ * Drawings: assets/hidden-facts/set-1.js to set-5.js
  * Downloads: data/hidden-facts/csv/ (one bilingual file for each fact)
  */
 (() => {
@@ -81,14 +81,14 @@
         tb.textContent = ''; const r = C.tab(); el(tb, 'caption', pick(text.h)); const hr = el(el(tb, 'thead'), 'tr'); r[0].forEach(x => { el(hr, 'th', x || T('Result', 'Résultat')).scope = 'col'; }); const bd = el(tb, 'tbody'); r.slice(1).forEach(q => { const w = el(bd, 'tr'); q.forEach((x, i) => { const c = el(w, i ? 'td' : 'th', x); if (!i) c.scope = 'row'; }); });
       },
       words() {
-        kick.textContent = pick(text.g); h.textContent = pick(text.h); a1.textContent = T('What the picture shows', 'Ce que montre l’image'); b1.textContent = pick(text.w); a2.textContent = T('What to keep in mind', 'Ce qu’il faut garder en tête'); b2.textContent = pick(text.n);
+        kick.textContent = pick(text.g); h.textContent = pick(text.h); if (!o.shown) svg.setAttribute('aria-label', pick(text.h)); a1.textContent = T('What the picture shows', 'Ce que montre l’image'); b1.textContent = pick(text.w); a2.textContent = T('What to keep in mind', 'Ce qu’il faut garder en tête'); b2.textContent = pick(text.n);
         s1.textContent = T('Sources', 'Sources'); ul.textContent = ''; text.s.forEach(x => el(ul, 'li', pick(x))); s2.textContent = T('See the numbers', 'Voir les chiffres'); sc.setAttribute('aria-label', T('Table of figures', 'Tableau des chiffres'));
         down.textContent = T('Download the numbers (CSV)', 'Télécharger les chiffres (CSV)'); down.setAttribute('aria-label', down.textContent + ' : ' + pick(text.h));
       },
       show() { if (o.shown) return; o.shown = true; o.update(); },
       remove() { C.stop && C.stop(); cards.delete(o); if (set.live[key] === o) delete set.live[key]; box.remove(); } };
     set.live[key] = o; cards.add(o); o.words();
-    if (fold) box.addEventListener('toggle', e => { if (e.target === box && box.open) o.show(); });
+    if (fold) box.addEventListener('toggle', e => { if (e.target !== box || !box.open || o.shown) return; if (near) { box.gceShow = o.show; near.observe(box); } else o.show(); });
     return o;
   }
 
@@ -99,7 +99,7 @@
 
   async function themes(host) {
     const cat = await loadCatalogue(), all = {};
-    for (const n of [1, 2, 3, 4]) all[n] = await loadSet(n);
+    (await Promise.all([1, 2, 3, 4, 5].map(loadSet))).forEach((s, i) => { all[i + 1] = s; });
     host.classList.add('gce-hf');
     const bar = el(host, 'div', null, 'gce-hf-filter'), lab = el(bar, 'label'), sel = el(bar, 'select'), every = el(bar, 'button'), count = el(bar, 'p'); every.type = 'button'; sel.id = 'gce-hf-group'; lab.htmlFor = sel.id; count.setAttribute('role', 'status');
     const made = [];
@@ -126,7 +126,7 @@
     let now = items.find(f => f.id === g.first) || items[0], live = null;
     const names = () => { h.textContent = pick(g.heading); intro.textContent = T(`Each chart puts published federal sources side by side. There are ${items.length} to choose from.`, `Chaque graphique met en parallèle des sources fédérales publiées. Il y en a ${items.length} au choix.`); lab.textContent = T('Choose a fact', 'Choisir un fait'); next.textContent = T('Next fact', 'Fait suivant'); more.textContent = T('See the facts by theme', 'Voir les faits par thème'); const u = new URL(url('hidden-facts.html')); u.searchParams.set('group', key); if (L) u.searchParams.set('lang', 'fr'); more.href = u.href;
       sel.textContent = ''; cat.themes.forEach(th => { const q = items.filter(f => f.theme === th.key); if (!q.length) return; const og = el(sel, 'optgroup'); og.label = pick(th.label); q.forEach(f => { const o = el(og, 'option', pick(f.title)); o.value = f.id; o.selected = f === now; }); }); };
-    const put = async () => { const want = now, set = await loadSet(want.set); if (want !== now) return; live && live.remove(); const C = set.charts[want.key], k = C.seg && C.seg().map(q => q[0]).find(q => own.includes(q)); if (k) set.state[want.key] = k; live = card(stage, want, set, false); live.show(); };
+    const put = async () => { const want = now, set = await loadSet(want.set); if (want !== now) return; live && live.remove(); const C = set.charts[want.key], k = C.seg && C.seg().map(q => q[0]).find(q => own.includes(q)); if (k) set.state[want.key] = k; C.prefer && C.prefer(key); live = card(stage, want, set, false); live.show(); };
     sel.onchange = () => { now = items.find(f => f.id === sel.value); put(); };
     next.onclick = () => { const o = [...sel.options]; sel.selectedIndex = (sel.selectedIndex + 1) % o.length; sel.onchange(); };
     names(); await put(); listeners.push(names);

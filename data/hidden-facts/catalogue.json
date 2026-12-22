@@ -25,6 +25,14 @@
    ]
   },
   {
+   "key": "leave",
+   "id": "theme-leave",
+   "label": [
+    "Leaving and job cuts",
+    "Départs et réductions d’effectif"
+   ]
+  },
+  {
    "key": "harm",
    "id": "theme-harm",
    "label": [
@@ -76,7 +84,7 @@
     "Hidden facts about everyone",
     "Faits cachés sur l’ensemble du personnel"
    ],
-   "first": "gce-trend-90"
+   "first": "gce-trend-123"
   },
   {
    "key": "black",
@@ -88,7 +96,7 @@
     "Hidden facts about Black employees",
     "Faits cachés sur les employés noirs"
    ],
-   "first": "gce-trend-89"
+   "first": "gce-trend-138"
   },
   {
    "key": "racialized",
@@ -100,7 +108,7 @@
     "Hidden facts about racialized employees",
     "Faits cachés sur les employés racisés"
    ],
-   "first": "gce-trend-88"
+   "first": "gce-trend-133"
   },
   {
    "key": "indigenous",
@@ -112,7 +120,7 @@
     "Hidden facts about Indigenous employees",
     "Faits cachés sur les employés autochtones"
    ],
-   "first": "gce-trend-82"
+   "first": "gce-trend-136"
   },
   {
    "key": "women",
@@ -124,7 +132,7 @@
     "Hidden facts about women",
     "Faits cachés sur les femmes"
    ],
-   "first": "gce-trend-66"
+   "first": "gce-trend-139"
   },
   {
    "key": "disability",
@@ -136,7 +144,7 @@
     "Hidden facts about employees with disabilities",
     "Faits cachés sur les employés en situation de handicap"
    ],
-   "first": "gce-trend-79"
+   "first": "gce-trend-140"
   },
   {
    "key": "2slgbtqia",
@@ -148,10 +156,723 @@
     "Hidden facts about 2SLGBTQIA+ employees",
     "Faits cachés sur les employés 2ELGBTQIA+"
    ],
-   "first": "gce-trend-87"
+   "first": "gce-trend-131"
   }
  ],
  "facts": [
+  {
+   "id": "gce-trend-92",
+   "theme": "who",
+   "groups": [
+    "racialized"
+   ],
+   "set": 5,
+   "key": "spy",
+   "title": [
+    "Canada’s spy agency went from 0.6% to 17% racialized staff in 30 years",
+    "En 30 ans, le personnel racisé du service de renseignement du Canada est passé de 0,6 % à 17 %"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-92.csv"
+  },
+  {
+   "id": "gce-trend-103",
+   "theme": "hire",
+   "groups": [
+    "black"
+   ],
+   "set": 5,
+   "key": "hirebl",
+   "title": [
+    "Where departments hire the most, 6.5% of staff are Black. Where they hire the least, 4.0%",
+    "Là où les ministères embauchent le plus, 6,5 % du personnel est noir. Là où ils embauchent le moins, 4,0 %"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-103.csv"
+  },
+  {
+   "id": "gce-trend-108",
+   "theme": "lead",
+   "groups": [
+    "women"
+   ],
+   "set": 5,
+   "key": "t2pw",
+   "title": [
+    "Where women are the largest share, there are almost twice as many moves from term to permanent",
+    "Là où la part des femmes est la plus grande, il y a presque deux fois plus de passages à un emploi permanent"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-108.csv"
+  },
+  {
+   "id": "gce-trend-111",
+   "theme": "life",
+   "groups": [
+    "all"
+   ],
+   "set": 5,
+   "key": "phxjob",
+   "title": [
+    "On teams with the most pay problems, 55% say pay issues weighed on a job decision. On teams with the fewest, 31%",
+    "Dans les équipes ayant le plus de problèmes de paye, 55 % disent que la paye a pesé sur une décision d’emploi. Dans celles qui en ont le moins, 31 %"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-111.csv"
+  },
+  {
+   "id": "gce-trend-140",
+   "theme": "harm",
+   "groups": [
+    "disability"
+   ],
+   "set": 5,
+   "key": "cntd",
+   "title": [
+    "In all 195 branches that can be compared, employees with disabilities report more discrimination than their colleagues",
+    "Dans les 195 directions générales comparables, les employés en situation de handicap déclarent plus de discrimination que leurs collègues"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-140.csv"
+  },
+  {
+   "id": "gce-trend-139",
+   "theme": "leave",
+   "groups": [
+    "women"
+   ],
+   "set": 5,
+   "key": "cutw",
+   "title": [
+    "Departments with the most women lost 9% of their staff in two years. Those with the fewest lost 2%",
+    "Les ministères comptant le plus de femmes ont perdu 9 % de leur effectif en deux ans. Ceux qui en comptent le moins, 2 %"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-139.csv"
+  },
+  {
+   "id": "gce-trend-138",
+   "theme": "harm",
+   "groups": [
+    "black",
+    "racialized",
+    "indigenous"
+   ],
+   "set": 5,
+   "key": "cntr",
+   "title": [
+    "In 64 of 77 branches, Black employees report more discrimination than their colleagues",
+    "Dans 64 directions générales sur 77, les employés noirs déclarent plus de discrimination que leurs collègues"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-138.csv"
+  },
+  {
+   "id": "gce-trend-137",
+   "theme": "harm",
+   "groups": [
+    "women",
+    "2slgbtqia"
+   ],
+   "set": 5,
+   "key": "cntw",
+   "title": [
+    "In 204 of 300 branches, women report more harassment than their colleagues",
+    "Dans 204 directions générales sur 300, les femmes déclarent plus de harcèlement que leurs collègues"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-137.csv"
+  },
+  {
+   "id": "gce-trend-136",
+   "theme": "harm",
+   "groups": [
+    "indigenous"
+   ],
+   "set": 5,
+   "key": "xind",
+   "title": [
+    "Where others report the most harassment, 17% of Indigenous employees report discrimination. Where others report the least, 9%",
+    "Là où les autres déclarent le plus de harcèlement, 17 % des employés autochtones déclarent de la discrimination. Là où ils en déclarent le moins, 9 %"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-136.csv"
+  },
+  {
+   "id": "gce-trend-135",
+   "theme": "harm",
+   "groups": [
+    "black"
+   ],
+   "set": 5,
+   "key": "xbl",
+   "title": [
+    "Where others report the most discrimination, Black employees report nearly twice as much of it as where others report the least",
+    "Là où les autres déclarent le plus de discrimination, les employés noirs en déclarent presque deux fois plus que là où les autres en déclarent le moins"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-135.csv"
+  },
+  {
+   "id": "gce-trend-134",
+   "theme": "harm",
+   "groups": [
+    "disability"
+   ],
+   "set": 5,
+   "key": "xpwd",
+   "title": [
+    "Where colleagues report the most harassment, 23% of employees with disabilities report discrimination",
+    "Là où les collègues déclarent le plus de harcèlement, 23 % des employés en situation de handicap déclarent de la discrimination"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-134.csv"
+  },
+  {
+   "id": "gce-trend-133",
+   "theme": "harm",
+   "groups": [
+    "racialized"
+   ],
+   "set": 5,
+   "key": "xvm",
+   "title": [
+    "Where non-racialized employees report more harassment, racialized employees do too",
+    "Là où les employés non racisés déclarent plus de harcèlement, les employés racisés aussi"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-133.csv"
+  },
+  {
+   "id": "gce-trend-132",
+   "theme": "harm",
+   "groups": [
+    "women"
+   ],
+   "set": 5,
+   "key": "xwom",
+   "title": [
+    "Branch by branch, harassment of women rises and falls with harassment of their colleagues",
+    "D’une direction générale à l’autre, le harcèlement des femmes monte et descend avec celui de leurs collègues"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-132.csv"
+  },
+  {
+   "id": "gce-trend-131",
+   "theme": "harm",
+   "groups": [
+    "2slgbtqia"
+   ],
+   "set": 5,
+   "key": "xlg",
+   "title": [
+    "Where colleagues report more harassment, 2SLGBTQIA+ employees report more discrimination",
+    "Là où les collègues déclarent plus de harcèlement, les employés 2ELGBTQIA+ déclarent plus de discrimination"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-131.csv"
+  },
+  {
+   "id": "gce-trend-130",
+   "theme": "harm",
+   "groups": [
+    "all"
+   ],
+   "set": 5,
+   "key": "xman",
+   "title": [
+    "Where staff report the most harassment, 15% of middle managers do too. Where they report the least, 10%",
+    "Là où le personnel déclare le plus de harcèlement, 15 % des gestionnaires intermédiaires en déclarent aussi. Là où il en déclare le moins, 10 %"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-130.csv"
+  },
+  {
+   "id": "gce-trend-129",
+   "theme": "harm",
+   "groups": [
+    "all"
+   ],
+   "set": 5,
+   "key": "xfr",
+   "title": [
+    "Where English speakers report more harassment, French speakers do too",
+    "Là où les anglophones déclarent plus de harcèlement, les francophones aussi"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-129.csv"
+  },
+  {
+   "id": "gce-trend-128",
+   "theme": "leave",
+   "groups": [
+    "all"
+   ],
+   "set": 5,
+   "key": "cutt",
+   "title": [
+    "Having more temporary staff did not clearly decide which departments shrank",
+    "Avoir plus de personnel temporaire n’a pas clairement déterminé quels ministères ont rétréci"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-128.csv"
+  },
+  {
+   "id": "gce-trend-127",
+   "theme": "leave",
+   "groups": [
+    "racialized"
+   ],
+   "set": 5,
+   "key": "chvm",
+   "title": [
+    "In a year of cuts, departments that grew most gained 1.5 points of racialized staff. Those that shrank most gained 0.5",
+    "Dans une année de réductions, les ministères qui ont le plus grandi ont gagné 1,5 point de personnel racisé. Ceux qui ont le plus rétréci en ont gagné 0,5"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-127.csv"
+  },
+  {
+   "id": "gce-trend-126",
+   "theme": "leave",
+   "groups": [
+    "black"
+   ],
+   "set": 5,
+   "key": "retb",
+   "title": [
+    "Black employees are the largest share of staff where the fewest people retire: 6.5% against 3.7%",
+    "La part des employés noirs est la plus grande là où le moins de gens prennent leur retraite : 6,5 % contre 3,7 %"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-126.csv"
+  },
+  {
+   "id": "gce-trend-125",
+   "theme": "leave",
+   "groups": [
+    "indigenous"
+   ],
+   "set": 5,
+   "key": "resi",
+   "title": [
+    "Resignations are most common where Indigenous employees are the largest share of staff",
+    "Les démissions sont les plus courantes là où la part des employés autochtones est la plus grande"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-125.csv"
+  },
+  {
+   "id": "gce-trend-124",
+   "theme": "leave",
+   "groups": [
+    "all"
+   ],
+   "set": 5,
+   "key": "harq",
+   "title": [
+    "Where harassment is most common, more people resign",
+    "Là où le harcèlement est le plus courant, plus de gens démissionnent"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-124.csv"
+  },
+  {
+   "id": "gce-trend-123",
+   "theme": "harm",
+   "groups": [
+    "all"
+   ],
+   "set": 5,
+   "key": "teams",
+   "title": [
+    "On teams with the most harassment, reported discrimination is twice as high",
+    "Dans les équipes où le harcèlement est le plus élevé, la discrimination déclarée est deux fois plus élevée"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-123.csv"
+  },
+  {
+   "id": "gce-trend-122",
+   "theme": "harm",
+   "groups": [
+    "all",
+    "disability"
+   ],
+   "set": 5,
+   "key": "within",
+   "title": [
+    "Two thirds of the difference in discrimination is between teams in the same department",
+    "Les deux tiers des écarts de discrimination se trouvent entre des équipes d’un même ministère"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-122.csv"
+  },
+  {
+   "id": "gce-trend-121",
+   "theme": "speak",
+   "groups": [
+    "black",
+    "disability",
+    "racialized",
+    "women"
+   ],
+   "set": 5,
+   "key": "gaps",
+   "title": [
+    "For Black employees, the gap on how discrimination is handled grew from 8 points to 20 in five years",
+    "Pour les employés noirs, l’écart sur le traitement de la discrimination est passé de 8 à 20 points en cinq ans"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-121.csv"
+  },
+  {
+   "id": "gce-trend-120",
+   "theme": "harm",
+   "groups": [
+    "all"
+   ],
+   "set": 5,
+   "key": "old11",
+   "title": [
+    "Thirteen years later, the departments with the most harassment are often the same ones",
+    "Treize ans plus tard, les ministères où le harcèlement est le plus courant sont souvent les mêmes"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-120.csv"
+  },
+  {
+   "id": "gce-trend-119",
+   "theme": "harm",
+   "groups": [
+    "all"
+   ],
+   "set": 5,
+   "key": "harst",
+   "title": [
+    "Six years later, the same departments still report the most harassment",
+    "Six ans plus tard, les mêmes ministères déclarent encore le plus de harcèlement"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-119.csv"
+  },
+  {
+   "id": "gce-trend-118",
+   "theme": "harm",
+   "groups": [
+    "all"
+   ],
+   "set": 5,
+   "key": "disst",
+   "title": [
+    "The departments with the most discrimination in 2019 still had more of it in 2024",
+    "Les ministères où la discrimination était la plus élevée en 2019 en avaient encore plus en 2024"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-118.csv"
+  },
+  {
+   "id": "gce-trend-117",
+   "theme": "harm",
+   "groups": [
+    "indigenous"
+   ],
+   "set": 5,
+   "key": "harind",
+   "title": [
+    "Indigenous employees are more likely to work in departments where harassment is common",
+    "Les employés autochtones travaillent plus souvent dans des ministères où le harcèlement est courant"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-117.csv"
+  },
+  {
+   "id": "gce-trend-116",
+   "theme": "harm",
+   "groups": [
+    "black"
+   ],
+   "set": 5,
+   "key": "harbl",
+   "title": [
+    "Black employees are a larger share of staff in departments where less harassment is reported",
+    "Les employés noirs forment une plus grande part du personnel dans les ministères où moins de harcèlement est déclaré"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-116.csv"
+  },
+  {
+   "id": "gce-trend-115",
+   "theme": "harm",
+   "groups": [
+    "women"
+   ],
+   "set": 5,
+   "key": "harw",
+   "title": [
+    "Harassment is no higher and no lower where more women work, in five surveys",
+    "Le harcèlement n’est ni plus ni moins élevé là où plus de femmes travaillent, dans cinq sondages"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-115.csv"
+  },
+  {
+   "id": "gce-trend-114",
+   "theme": "harm",
+   "groups": [
+    "all"
+   ],
+   "set": 5,
+   "key": "disize",
+   "title": [
+    "The largest departments report more discrimination than the smallest, in all four surveys",
+    "Les plus grands ministères déclarent plus de discrimination que les plus petits, dans les quatre sondages"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-114.csv"
+  },
+  {
+   "id": "gce-trend-113",
+   "theme": "acc",
+   "groups": [
+    "disability"
+   ],
+   "set": 5,
+   "key": "accreq",
+   "title": [
+    "Where more people ask for accommodation, more people say accommodation issues cause them stress",
+    "Là où plus de gens demandent des mesures d’adaptation, plus de gens disent que ces questions leur causent du stress"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-113.csv"
+  },
+  {
+   "id": "gce-trend-112",
+   "theme": "life",
+   "groups": [
+    "all"
+   ],
+   "set": 5,
+   "key": "phxhar",
+   "title": [
+    "Teams with more pay problems also report more harassment",
+    "Les équipes ayant plus de problèmes de paye déclarent aussi plus de harcèlement"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-112.csv"
+  },
+  {
+   "id": "gce-trend-110",
+   "theme": "life",
+   "groups": [
+    "all"
+   ],
+   "set": 5,
+   "key": "phxst",
+   "title": [
+    "The departments with the most pay problems in 2020 still had the most in 2024",
+    "Les ministères ayant le plus de problèmes de paye en 2020 en avaient encore le plus en 2024"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-110.csv"
+  },
+  {
+   "id": "gce-trend-109",
+   "theme": "lead",
+   "groups": [
+    "indigenous"
+   ],
+   "set": 5,
+   "key": "actprov",
+   "title": [
+    "Acting jobs are rarest where Indigenous employees are the largest share of staff",
+    "Les emplois par intérim sont les plus rares là où la part des employés autochtones est la plus grande"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-109.csv"
+  },
+  {
+   "id": "gce-trend-107",
+   "theme": "lead",
+   "groups": [
+    "women"
+   ],
+   "set": 5,
+   "key": "prow",
+   "title": [
+    "More women means more acting jobs. It does not clearly mean more promotions",
+    "Plus de femmes, plus d’emplois par intérim. Mais pas clairement plus de promotions"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-107.csv"
+  },
+  {
+   "id": "gce-trend-106",
+   "theme": "lead",
+   "groups": [
+    "women"
+   ],
+   "set": 5,
+   "key": "actw",
+   "title": [
+    "Acting jobs are most common where women are the largest share of staff",
+    "Les emplois par intérim sont les plus courants là où la part des femmes est la plus grande"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-106.csv"
+  },
+  {
+   "id": "gce-trend-105",
+   "theme": "lead",
+   "groups": [
+    "racialized"
+   ],
+   "set": 5,
+   "key": "latvm",
+   "title": [
+    "The more racialized a job group is, the more its people move sideways",
+    "Plus un groupe professionnel est racisé, plus ses membres changent de poste sans monter"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-105.csv"
+  },
+  {
+   "id": "gce-trend-104",
+   "theme": "lead",
+   "groups": [
+    "women"
+   ],
+   "set": 5,
+   "key": "latw",
+   "title": [
+    "In job groups with the most women, sideways moves are more than twice as common",
+    "Dans les groupes professionnels comptant le plus de femmes, les mutations latérales sont plus de deux fois plus courantes"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-104.csv"
+  },
+  {
+   "id": "gce-trend-102",
+   "theme": "hire",
+   "groups": [
+    "racialized",
+    "black",
+    "indigenous",
+    "disability"
+   ],
+   "set": 5,
+   "key": "nonadv",
+   "title": [
+    "Hiring without a job ad shows no clear link with diversity, for four groups over nine years",
+    "L’embauche sans offre d’emploi n’a pas de lien clair avec la diversité, pour quatre groupes sur neuf ans"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-102.csv"
+  },
+  {
+   "id": "gce-trend-101",
+   "theme": "hire",
+   "groups": [
+    "racialized",
+    "black"
+   ],
+   "set": 5,
+   "key": "ads",
+   "title": [
+    "Departments that post the fewest public job ads for their size have more racialized staff: 29% against 22%",
+    "Les ministères qui affichent le moins d’offres publiques pour leur taille ont plus de personnel racisé : 29 % contre 22 %"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-101.csv"
+  },
+  {
+   "id": "gce-trend-100",
+   "theme": "hire",
+   "groups": [
+    "black",
+    "racialized"
+   ],
+   "set": 5,
+   "key": "appl",
+   "title": [
+    "Departments with the most applicants for each job ad have more Black employees: 6.3% against 4.0%",
+    "Les ministères qui reçoivent le plus de candidatures par offre ont plus d’employés noirs : 6,3 % contre 4,0 %"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-100.csv"
+  },
+  {
+   "id": "gce-trend-91",
+   "theme": "who",
+   "groups": [
+    "racialized"
+   ],
+   "set": 5,
+   "key": "wfa",
+   "title": [
+    "In all 14 job families, Canada’s workforce became more racialized between 2006 and 2021",
+    "Dans les 14 familles d’emploi, la part des personnes racisées dans la population active du Canada a augmenté de 2006 à 2021"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-91.csv"
+  },
+  {
+   "id": "gce-trend-93",
+   "theme": "who",
+   "groups": [
+    "women"
+   ],
+   "set": 5,
+   "key": "termw",
+   "title": [
+    "Where women are the largest share of staff, term contracts are almost twice as common",
+    "Là où la part des femmes est la plus grande, les contrats à durée déterminée sont presque deux fois plus courants"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-93.csv"
+  },
+  {
+   "id": "gce-trend-94",
+   "theme": "who",
+   "groups": [
+    "racialized"
+   ],
+   "set": 5,
+   "key": "pvm",
+   "title": [
+    "Province by province, the racialized share of federal staff closely follows the local workforce",
+    "D’une province à l’autre, la part du personnel fédéral racisé suit de près celle de la population active locale"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-94.csv"
+  },
+  {
+   "id": "gce-trend-95",
+   "theme": "who",
+   "groups": [
+    "indigenous"
+   ],
+   "set": 5,
+   "key": "pind",
+   "title": [
+    "In the Northwest Territories, Indigenous people are 40% of the workforce and 16% of federal staff",
+    "Dans les Territoires du Nord-Ouest, les Autochtones forment 40 % de la population active et 16 % du personnel fédéral"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-95.csv"
+  },
+  {
+   "id": "gce-trend-96",
+   "theme": "who",
+   "groups": [
+    "disability"
+   ],
+   "set": 5,
+   "key": "ppwd",
+   "title": [
+    "In all 13 provinces and territories, the federal share of employees with disabilities is below the local workforce",
+    "Dans les 13 provinces et territoires, la part fédérale des employés en situation de handicap est inférieure à celle de la population active locale"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-96.csv"
+  },
+  {
+   "id": "gce-trend-97",
+   "theme": "who",
+   "groups": [
+    "women"
+   ],
+   "set": 5,
+   "key": "pwom",
+   "title": [
+    "Women are about half of workers everywhere. In federal offices, it runs from 49% in Nova Scotia to 63% in Yukon",
+    "Les femmes forment environ la moitié des travailleurs partout. Dans les bureaux fédéraux, leur part va de 49 % en Nouvelle-Écosse à 63 % au Yukon"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-97.csv"
+  },
+  {
+   "id": "gce-trend-98",
+   "theme": "hire",
+   "groups": [
+    "racialized",
+    "indigenous"
+   ],
+   "set": 5,
+   "key": "hprov",
+   "title": [
+    "Eight years in a row, federal hiring followed the makeup of each province",
+    "Pendant huit ans, l’embauche fédérale a suivi la composition de chaque province"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-98.csv"
+  },
+  {
+   "id": "gce-trend-99",
+   "theme": "hire",
+   "groups": [
+    "racialized"
+   ],
+   "set": 5,
+   "key": "eeh",
+   "title": [
+    "Where the most new hires self-identify, the racialized share of staff is 6 points higher",
+    "Là où les nouvelles recrues sont les plus nombreuses à s’auto-identifier, la part du personnel racisé est plus élevée de 6 points"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-99.csv"
+  },
   {
    "id": "gce-trend-90",
    "theme": "speak",
